@@ -120,6 +120,9 @@ class PlannerSwissWorkspaceUiTest {
         reveal(search).assertHeightIsAtLeast(48.dp).performTextReplacement("Синтетический запрос")
         reveal(search).assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("Синтетический запрос")))
         reveal(search).performTextReplacement("")
+        reveal(search).assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString(""))).performImeAction()
+        reveal(search).assertIsNotFocused()
+        println("PLANNER_SWISS_SEARCH_IME_DONE scope=$scope")
         reveal(create).assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).performClick()
         compose.waitUntil(10_000){compose.onAllNodes(name).fetchSemanticsNodes().size==1}
         compose.onNodeWithText("Новый план").assertExists()
@@ -140,6 +143,17 @@ class PlannerSwissWorkspaceUiTest {
             if(compose.onAllNodes(actualHeading and hasAnyAncestor(hasScrollAction()),useUnmergedTree=true).fetchSemanticsNodes().size==1)textNode.performScrollTo()
             val layouts=mutableListOf<TextLayoutResult>();textNode.assertIsDisplayed().performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(layouts))}
             val t=layouts.single();assertEquals(font,t.layoutInput.density.fontScale,0f)
+            val lineLeft=(0 until t.lineCount).minOf { t.getLineLeft(it) }
+            val lineRight=(0 until t.lineCount).maxOf { t.getLineRight(it) }
+            val lineTop=(0 until t.lineCount).minOf { t.getLineTop(it) }
+            val lineBottom=(0 until t.lineCount).maxOf { t.getLineBottom(it) }
+            val glyphs=t.layoutInput.text.text.indices.filter { !t.layoutInput.text.text[it].isWhitespace() }.map { t.getBoundingBox(it) }
+            val visible=textNode.getBoundsInRoot();val full=textNode.getUnclippedBoundsInRoot()
+            println("PLANNER_SWISS_HEADING_DIAG scope=$scope ow=${t.didOverflowWidth} oh=${t.didOverflowHeight} max=${t.multiParagraph.didExceedMaxLines} ell=${(0 until t.lineCount).any(t::isLineEllipsized)} " +
+                "w=${t.size.width} h=${t.size.height} paragraphW=${t.multiParagraph.width.roundToInt()} paragraphH=${t.multiParagraph.height.roundToInt()} lines=${t.lineCount} visibleEnd=${t.getLineEnd(t.lineCount-1,visibleEnd=true)} length=${t.layoutInput.text.length} " +
+                "lineL=${lineLeft.roundToInt()} lineR=${lineRight.roundToInt()} lineT=${lineTop.roundToInt()} lineB=${lineBottom.roundToInt()} " +
+                "glyphL=${glyphs.minOf{it.left}.roundToInt()} glyphR=${glyphs.maxOf{it.right}.roundToInt()} glyphT=${glyphs.minOf{it.top}.roundToInt()} glyphB=${glyphs.maxOf{it.bottom}.roundToInt()} " +
+                "visibleW=${(visible.right-visible.left).value.roundToInt()} visibleH=${(visible.bottom-visible.top).value.roundToInt()} fullW=${(full.right-full.left).value.roundToInt()} fullH=${(full.bottom-full.top).value.roundToInt()}")
             assertFalse(t.didOverflowHeight || t.didOverflowWidth || t.multiParagraph.didExceedMaxLines || (0 until t.lineCount).any(t::isLineEllipsized))
             assertEquals(t.layoutInput.text.length,t.getLineEnd(t.lineCount-1,visibleEnd=true))
             compose.onNodeWithTag("planner-swiss-photo",useUnmergedTree=true).assertDoesNotExist()
