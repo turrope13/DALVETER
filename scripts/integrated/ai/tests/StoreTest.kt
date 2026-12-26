@@ -24,6 +24,16 @@ fun storeTests(): Int {
         fun staged()=Files.newDirectoryStream(root,".incoming-*.part").use{it.count()}
         expect("missing",failure{s.inspect(a,budget())}==StoreCode.NOT_FOUND)
         expect("short stream",failure{install(data=bytes.copyOf(20))}==StoreCode.SIZE)
+        val invalidCount = object : java.io.InputStream() {
+            override fun read(): Int = -1
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                bytes.copyInto(b, destinationOffset = off, endIndex = minOf(bytes.size, len))
+                return len + 1
+            }
+        }
+        expect("overreported import read rejected",failure{s.install(a,budget()){invalidCount}}==StoreCode.SIZE)
+        expect("overreported GGUF header read rejected",backendFailure{GgufProbe.inspect(invalidCount,32)}==ErrorCode.MODEL_INVALID)
+        expect("overreported input leaves no staged file",staged()==0)
         expect("long stream",failure{install(data=bytes+byteArrayOf(1))}==StoreCode.SIZE)
         expect("hash mismatch",failure{install(data=bytes.copyOf().also{it[31]=5})}==StoreCode.HASH)
         val bad=bytes.copyOf().also{it[0]=0}; val invalid=a.copy(sha256=hash(bad))

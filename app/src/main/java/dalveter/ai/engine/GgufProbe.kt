@@ -10,8 +10,9 @@ object GgufProbe {
         val header = ByteArray(24)
         var offset = 0
         while (offset < header.size) {
-            val n = input.read(header, offset, header.size-offset)
-            if (n <= 0) throw BackendFailure(ErrorCode.MODEL_INVALID)
+            val remaining = header.size - offset
+            val n = input.read(header, offset, remaining)
+            if (n <= 0 || n > remaining) throw BackendFailure(ErrorCode.MODEL_INVALID)
             offset += n
         }
         if (!header.copyOfRange(0,4).contentEquals(byteArrayOf(71,71,85,70))) throw BackendFailure(ErrorCode.MODEL_INVALID)
