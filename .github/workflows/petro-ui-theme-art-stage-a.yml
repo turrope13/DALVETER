@@ -1,0 +1,150 @@
+name: DALVETER UI Theme atlas V2 asset characterization
+on:
+  push:
+    branches: ['integration/petro-v2-theme-art-20261226']
+    paths: ['.github/workflows/petro-ui-theme-art-stage-a.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-theme-art-stage-a
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-v2-theme-art-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '7aa8450f8e7722f2926e9f950934e4bf2bafb4d6' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-theme-art-stage-a]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 7aa8450f8e7722f2926e9f950934e4bf2bafb4d6
+      SOURCE_TREE: a6eb7a7f294a7695c98790d176f16c55a87074b6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          require() {
+            local label="$1"; shift
+            if "$@"; then echo "THEME_ART_STAGE_A_SCOPE_PASS=$label"
+            else echo "THEME_ART_STAGE_A_SCOPE_REJECT=$label"; exit 1; fi
+          }
+          require head test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          require parent test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          require parent_tree test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          require exact_paths test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\n' '.github/workflows/petro-ui-theme-art-stage-a.yml' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtworkAssetTest.kt')"
+          require exact_test test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtworkAssetTest.kt)" = 'cefa19bd033a8dcc315fcd9196b3faab0d7cac2b'
+          require decoder_source test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 'e8ee10f26644603d8cf9acc617b7714a0107f09f'
+          require decoder_policy test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraImagePolicy.kt)" = '45e1610a893d6e032ac07a7c43684cde7ce0794e'
+          require presentation_source test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          require manifest test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = '04b343913a88ea80e8e37132950a082d4923518d'
+          require provenance test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = '980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb'
+          require art_taiga test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/taiga.webp | cut -d' ' -f1)" = '6fd18749cdd1153ca7a4ed63e51b6602bcacd222db904a4e9f22c90b39beac17'
+          require art_marble test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/marble.webp | cut -d' ' -f1)" = 'de1abb785a1d197b89935d7e86d913cd3d66e2c5cd4ecf1eb6f7d1f9fc20c9e3'
+          require art_aurora test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/aurora.webp | cut -d' ' -f1)" = 'f2b6d488f39185143018a19c4fe7fe83f630f4ecbb24cdab572cb42660202925'
+          require art_graphite test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/graphite.webp | cut -d' ' -f1)" = 'a0ca4be099d627db259bab5e42acfc29337747c13897c11aac0a1283298736bb'
+          require art_wood test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/wood.webp | cut -d' ' -f1)" = '55ee63d5daa167473af3a4ef430747b515569323321aff358409006e6822189a'
+          require art_lake test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/lake.webp | cut -d' ' -f1)" = '0b235bbae5ae121d1d3f9fe46384a7b4524a961fc14d6b77c4ab68242c02c965'
+          require art_stone test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/stone.webp | cut -d' ' -f1)" = 'a0c3298529584aa557602aad968bd24826fb745604a7b88420ea7a8a2804afe4'
+          require clean test -z "$(git status --porcelain)"
+          require wrapper test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17'
+          require distribution grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          require jdk test -x "$JAVA_HOME_17_X64/bin/java"
+          require sdk test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-theme-art-stage-a" >> "$GITHUB_ENV"
+      - name: Run exact existing-asset test without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/weather-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/weather-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkAssetTest.exactSevenLocalAssetsDecodeWithinExistingBound')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/weather-dry.txt" 2>&1 || { echo WEATHER_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/weather-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/weather-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/weather-test.log" 2>&1 || rc=$?
+          echo "UI_THEME_ART_STAGE_A_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/theme-art-stage-a.rc"
+          test "$rc" -eq 0
+      - name: Require exact seven existing asset decoder receipts and one test pass
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.theme.DalveterV2ThemeArtworkAssetTest'
+          file='DalveterV2ThemeArtworkAssetTest.kt'
+          name='exactSevenLocalAssetsDecodeWithinExistingBound'
+          expected=[f'V2_THEME_ATLAS_ASSET_OK theme={theme} dimensions=384x384' for theme in ('taiga','marble','aurora','graphite','wood','lake','stone')]
+          types={'java.lang.AssertionError','org.junit.ComparisonFailure','java.lang.IllegalStateException','java.lang.IllegalArgumentException'}
+          def reject(code,case=None):
+              print('THEME_ART_STAGE_A_REJECT',code)
+              if case is not None:
+                  f=case.find('failure')
+                  if f is None:f=case.find('error')
+                  if f is not None:
+                      typ=f.get('type','')
+                      print('THEME_ART_STAGE_A_FAILURE_TYPE',typ if typ in types else 'other')
+                      m=re.search(r'\bat '+re.escape(cls)+r'\.[A-Za-z0-9_$.]+\('+re.escape(file)+r':(\d{1,4})\)',f.text or '')
+                      if m:print('THEME_ART_STAGE_A_SOURCE_FRAME',f'{file}:{int(m[1])}')
+              raise SystemExit(1)
+          seen=0
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if path.stat().st_size>4_000_000:reject('xml_oversized')
+              try:root=ET.parse(path).getroot()
+              except (ET.ParseError,OSError):reject('xml_invalid')
+              for case in root.iter('testcase'):
+                  if case.get('classname')!=cls or case.get('name')!=name or seen:reject('unexpected_or_duplicate_test',case)
+                  if any(case.find(tag) is not None for tag in ('failure','error','skipped')):reject('failure_error_or_skip',case)
+                  stdout='\n'.join(n.text or '' for n in case.findall('system-out'))
+                  markers=[l for l in stdout.splitlines() if l.startswith('V2_THEME_ATLAS_ASSET_OK')]
+                  if markers!=expected:reject('missing_duplicate_or_wrong_asset_receipt',case)
+                  for marker in markers:print(marker)
+                  seen+=1
+          rcfile=Path(os.environ['RUNNER_TEMP'])/'theme-art-stage-a.rc'
+          if not rcfile.is_file() or rcfile.stat().st_size>8 or rcfile.read_text()!='0\n':reject('missing_wrong_gradle_rc')
+          if seen!=1:reject('missing_exact_test')
+          print('THEME_ART_STAGE_A_TESTS executed=1 passed=1 failed=0 skipped=0 assets=7')
+          print('THEME_ART_STAGE_A_CHARACTERIZATION_OK existing local asset decoder/cache only; no rendering claim')
+          PYCODE
