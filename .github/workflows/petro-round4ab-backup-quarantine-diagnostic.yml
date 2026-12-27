@@ -1,0 +1,228 @@
+name: DALVETER Round4AB unchanged backup quarantine diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4ab-backup-quarantine-diagnostic-20261227']
+    paths: ['.github/workflows/petro-round4ab-backup-quarantine-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-round4ab-backup-quarantine-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4ab-backup-quarantine-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'bf2c8228b2346ec15b606da28f8fff7b6e551426' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4ab-backup-quarantine-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: bf2c8228b2346ec15b606da28f8fff7b6e551426
+      SOURCE_TREE: 07c9ee1a9cda2d3e5b6fc602c300c36b295ee5e1
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged Round4AB source and exact backup weather tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-round4ab-backup-quarantine-diagnostic.yml)"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-backup-quarantine.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-round4ab-backup-quarantine-diagnostic.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-backup-quarantine.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = 167f64b0b4b5f88214817429fcd41f1281642e9b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = 9606a2920a30c79e9fc08f71b9cb434efe057ee3
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherUncertainWriteTest.kt)" = 4f429cf98ef4a601bcaae2369de8566c54f0d99b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/BackupArchiveTest.kt)" = 715616a793497ab4d72ae94b4812c19c7d17b031
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/BackupGearNullBoundaryTest.kt)" = 60858d99629bbae14a09c217235fcf436e660b2c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/BackupOptionalMediaNullBoundaryTest.kt)" = e16b8240918d1bfc083b13ff0c241612988e4561
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AppProductFlowsUiTest.kt)" = ffdaf02d02a25f7b50d5da25f1d993389e915b03
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-round4ab-backup-quarantine" >> "$GITHUB_ENV"
+          echo 'BACKUP_QUARANTINE_SCOPE_OK exact unchanged source and tests'
+      - name: Run exact backup controls fresh then with uncertain-write test in a new single-worker invocation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/backup-order.init.gradle" <<'GROOVY'
+          gradle.projectsEvaluated {
+            gradle.rootProject.allprojects { p ->
+              p.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { t ->
+                t.doFirst {
+                  assert t.forkEvery == 16L
+                  assert t.maxParallelForks == 1
+                  t.logger.lifecycle('BACKUP_DIAG_FORK_POLICY classes='+t.forkEvery+' parallel='+t.maxParallelForks)
+                }
+                t.beforeTest { d ->
+                  def worker='unknown'
+                  for (def parent=d.parent; parent!=null; parent=parent.parent) {
+                    if (parent.name ==~ /Gradle Test Executor [0-9]+/) { worker=parent.name.tokenize(' ').last(); break }
+                  }
+                  t.logger.lifecycle('BACKUP_DIAG_ORDER '+worker+' '+d.className+'#'+d.name)
+                }
+              }
+            }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/backup-order.init.gradle"
+            :app:testDebugUnitTest)
+          backup=(
+            --tests ru.dikora.app.data.backup.BackupArchiveTest.fullReplacePayloadRecoversPlacesAfterPartialMutation
+            --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreAllElevenModulesMergeAddNewPreservesExisting
+            --tests ru.dikora.app.data.backup.BackupArchiveTest.preparedBackupRejectsSameLengthPhotoReplacement
+            --tests ru.dikora.app.data.backup.BackupGearNullBoundaryTest.missingLiteralNullFilenameStillBlocksExport
+            --tests ru.dikora.app.data.backup.BackupGearNullBoundaryTest.exportOmitsOnlyAbsentGearPhotos
+            --tests ru.dikora.app.ui.AppProductFlowsUiTest.backupCenterFullWorkflow
+            --tests ru.dikora.app.ui.AppProductFlowsUiTest.backupRollbackRejectsUnverifiedExportWithoutChangingPlaces
+            --tests ru.dikora.app.data.backup.BackupOptionalMediaNullBoundaryTest.weatherExportKeepsObservationsWithoutPhotoAndIncludesTheActualPhoto
+            --tests ru.dikora.app.data.backup.BackupOptionalMediaNullBoundaryTest.communityMissingRealAvatarStillBlocksExport
+            --tests ru.dikora.app.data.backup.BackupOptionalMediaNullBoundaryTest.communityExportKeepsProfileWithoutAvatarAndIncludesDraftPhoto
+            --tests ru.dikora.app.data.backup.BackupOptionalMediaNullBoundaryTest.weatherMissingRealPhotoStillBlocksExport
+          )
+          uncertain=(--tests ru.dikora.app.data.weather.WeatherUncertainWriteTest.failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter)
+          for mode in fresh shared; do
+            extra=()
+            if test "$mode" = shared; then extra=("${uncertain[@]}"); fi
+            bash gradlew "${args[@]}" "${backup[@]}" "${extra[@]}" --dry-run > "$RUNNER_TEMP/backup-$mode-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/backup-$mode-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/backup-$mode-dry.txt"; then exit 1; fi
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for mode in fresh shared; do
+            extra=()
+            if test "$mode" = shared; then extra=("${uncertain[@]}"); fi
+            rc=0
+            bash gradlew "${args[@]}" "${backup[@]}" "${extra[@]}" > "$RUNNER_TEMP/backup-$mode.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/backup-$mode.rc"
+            echo "BACKUP_DIAG_GRADLE_RC mode=$mode rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/backup-$mode.log" | tail -20 || true
+            test -d app/build/test-results/testDebugUnitTest
+            mkdir "$RUNNER_TEMP/backup-$mode-xml"
+            cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/backup-$mode-xml/"
+            rm -rf app/build/test-results/testDebugUnitTest
+          done
+      - name: Classify exact unchanged test identities and sanitized quarantine evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          b='ru.dikora.app.data.backup.'
+          expect={
+              b+'BackupArchiveTest':'fullReplacePayloadRecoversPlacesAfterPartialMutation restoreAllElevenModulesMergeAddNewPreservesExisting preparedBackupRejectsSameLengthPhotoReplacement',
+              b+'BackupGearNullBoundaryTest':'missingLiteralNullFilenameStillBlocksExport exportOmitsOnlyAbsentGearPhotos',
+              'ru.dikora.app.ui.AppProductFlowsUiTest':'backupCenterFullWorkflow backupRollbackRejectsUnverifiedExportWithoutChangingPlaces',
+              b+'BackupOptionalMediaNullBoundaryTest':'weatherExportKeepsObservationsWithoutPhotoAndIncludesTheActualPhoto communityMissingRealAvatarStillBlocksExport communityExportKeepsProfileWithoutAvatarAndIncludesDraftPhoto weatherMissingRealPhotoStillBlocksExport'
+          }
+          backup={(cls,m) for cls,methods in expect.items() for m in methods.split()}
+          uncertain=('ru.dikora.app.data.weather.WeatherUncertainWriteTest','failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter')
+          assert len(backup)==11
+          temp=Path(os.environ['RUNNER_TEMP'])
+          result={}
+          for mode in ('fresh','shared'):
+              desired=backup if mode=='fresh' else backup|{uncertain}
+              passed=set();failed={};seen=set();suites=set()
+              files=list((temp/('backup-'+mode+'-xml')).glob('TEST-*.xml'))
+              assert {p.name for p in files}=={'TEST-'+x[0]+'.xml' for x in desired}
+              for p in files:
+                  assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+                  root=ET.parse(p).getroot();cls=root.get('name')
+                  assert root.tag=='testsuite' and cls not in suites and int(root.get('tests','-1'))==sum(x[0]==cls for x in desired)
+                  suites.add(cls)
+                  for t in root.iter('testcase'):
+                      key=(t.get('classname'),t.get('name'))
+                      assert key in desired and key not in seen;seen.add(key)
+                      assert not t.findall('skipped')
+                      f=t.findall('failure')+t.findall('error')
+                      assert len(f)<=1
+                      if not f:
+                          passed.add(key);print('BACKUP_DIAG_CASE',mode,key,'PASS');continue
+                      err=f[0];typ=err.get('type','')
+                      assert re.fullmatch(r'[A-Za-z_][A-Za-z0-9_$.]{0,159}',typ)
+                      msg=(err.get('message') or '')+' '+(err.text or '')
+                      categories=[]
+                      if 'WEATHER store is unreadable' in msg:categories.append('weather_unreadable')
+                      if 'Запись WEATHER не подтверждена' in msg:categories.append('weather_unconfirmed')
+                      if 'Перезапусти приложение для повторного чтения с диска' in msg:categories.append('weather_restart_required')
+                      if 'WEATHER photo is missing or unreadable' in msg:categories.append('weather_photo_missing')
+                      if 'GEAR photo is missing or unreadable' in msg:categories.append('gear_photo_missing')
+                      if 'COMMUNITY photo is missing or unreadable' in msg:categories.append('community_photo_missing')
+                      if 'Merge restore failed' in msg:categories.append('merge_failed')
+                      failed[key]=categories
+                      print('BACKUP_DIAG_CASE',mode,key,'FAIL',typ,'categories',','.join(categories) or 'unclassified')
+                      trace=err.text or ''
+                      frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',trace)
+                      for frame in frames[:4]:print('BACKUP_DIAG_FRAME',mode,key,frame)
+              assert seen==desired and len(passed)+len(failed)==len(desired)
+              digest=hashlib.sha256(json.dumps(sorted(seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+              rc=(temp/('backup-'+mode+'.rc')).read_text().strip()
+              assert rc==('1' if failed else '0')
+              log=temp/('backup-'+mode+'.log');assert log.is_file() and log.stat().st_size<=160_000_000
+              order=[]
+              for line in log.open(errors='replace'):
+                  x=re.fullmatch(r'BACKUP_DIAG_ORDER ([0-9]+|unknown) ([A-Za-z0-9_.$]+)#([A-Za-z0-9_.$]+)\s*',line)
+                  if x and x.groups()[1:] in desired:order.append(x.groups())
+              for n,row in enumerate(order):print('BACKUP_DIAG_ORDER_RECEIPT',mode,n,*row)
+              print('BACKUP_DIAG_COUNTS',mode,'pass',len(passed),'fail',len(failed),'suites',len(suites),'identity',digest,'order_count',len(order),'order_unique',len(set(x[1:] for x in order)))
+              result[mode]=(passed,failed,order)
+          fp,ff,fo=result['fresh'];sp,sf,so=result['shared']
+          # Exact old test, no production changes; classify only actual evidence.
+          by_order={tuple(x[1:]):(i,x[0]) for i,x in enumerate(so)}
+          confirm=[]
+          if uncertain in sp and uncertain in by_order:
+              uidx,uw=by_order[uncertain]
+              for key,cats in sf.items():
+                  if key not in backup or key not in by_order:continue
+                  i,w=by_order[key]
+                  if i>uidx and 'weather_unconfirmed' in cats and ('weather_unreadable' in cats or 'weather_restart_required' in cats):
+                      confirm.append((key,uw,w))
+          if fp==backup and confirm:
+              print('BACKUP_QUARANTINE_REPRODUCED fresh11pass shared_original_uncertain_pass and actual WEATHER quarantine blocks later backup')
+              for key,uw,w in confirm:print('BACKUP_QUARANTINE_LINK',key,'uncertain_worker',uw,'backup_worker',w)
+          elif ff:
+              print('BACKUP_QUARANTINE_FRESH_FAILURE independent defect or prior contamination unresolved')
+          elif not sf:
+              print('BACKUP_QUARANTINE_NOT_REPRODUCED shared order shown; no cause confirmed')
+          else:
+              print('BACKUP_QUARANTINE_OTHER_FAILURE actual categories above; no cause confirmed')
+          print('BACKUP_QUARANTINE_DIAGNOSTIC_ONLY unchanged source not full acceptance')
+          PY
