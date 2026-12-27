@@ -1,0 +1,174 @@
+name: DALVETER exact Swiss appearance grid two-size root geometry diagnostic
+on:
+  push:
+    branches: ['integration/petro-swiss-appearance-grid-root-diagnostic-20261227']
+    paths: ['.github/workflows/petro-swiss-appearance-grid-root-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-appearance-grid-root-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '480b07b03e5e87132031cfb014853040c9c303bd' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-appearance-grid-root-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 480b07b03e5e87132031cfb014853040c9c303bd
+      SOURCE_TREE: 44904ee23f07b9be7df3855813f384c1ce82b92e
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact combined source and appearance grid diagnostic test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-appearance-grid-root-diagnostic.yml
+          f=app/src/test/java/ru/dikora/app/ui/SwissAppearanceGridRootDiagnosticTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$f")"
+          test "$(git rev-parse "HEAD:$f")" = ee9cbc2e2293fd68216f2e86d2e4aa07cbb07b76
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f395347db9c7c80d2c86383bbd8f84d2043787be
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = ae5c5079d6085f122448c8444d88ab28d3466266
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt)" = 5d9719b6c10e9236ca1e44b1d71cffb34643d9d3
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissProfileActualUiTest.kt)" = 5a2d48ae24943f796857c8b09bde872452f1f9b1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/AppearanceScreenUiTest.kt)" = 61ff7c9daa9c37c72d04b410f1be2344fd6dd5b7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/weather_panorama.webp)" = 0b9d7622b9f05ff2cfe9a618c2ffa68d22c32d09
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = 82f1fc73f34b39d391ff5556825dbc998dad42ba
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = 0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = c2ce9c2ac43822fa2cce21af03877723a39f1792
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/graphite.webp)" = bf3d1a5762412ff57020af7e2375f760bf314dcd
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/marble.webp)" = 76130e30d8d7d80f1ddb675369c23133c487726a
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = 04b343913a88ea80e8e37132950a082d4923518d
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = 980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-capture.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$f"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-capture.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-appearance-grid-root-diagnostic" >> "$GITHUB_ENV"
+          echo 'APPEARANCE_GRID_DIAG_SCOPE_OK exact combined source; test-only; no full or physical acceptance claim'
+      - name: Run exact two real appearance root draft diagnostic cases without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.SwissAppearanceGridRootDiagnosticTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "APPEARANCE_GRID_DIAG_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/fieldkit-capture-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/capture-test.log" | tail -20 || true
+          test "$rc" -eq 0
+
+
+
+      - name: Require exact two appearance root diagnostics and measured draft deltas
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.SwissAppearanceGridRootDiagnosticTest'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          tests=list(root.iter('testcase'))
+          assert len(tests)==2 and {t.get('name') for t in tests}=={'appearanceGridNormal390','appearanceGridLarge320'} and all(t.get('classname')==cls for t in tests)
+          allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+          for t in tests:
+              for err in t.findall('failure')+t.findall('error'):
+                  typ=err.get('type','')
+                  print('APPEARANCE_GRID_DIAG_TYPE',t.get('name'),typ if typ in allowed else 'other')
+                  for n in re.findall(r'SwissAppearanceGridRootDiagnosticTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('APPEARANCE_GRID_DIAG_SAFE_FRAME',t.get('name'),n)
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          tiles={};photos={};deltas={}
+          for line in out:
+              if line.startswith('APPEARANCE_GRID_DIAG_TILE '):
+                  m=re.fullmatch(r'APPEARANCE_GRID_DIAG_TILE case=(normal|large) index=([0-7]) role=1 label=1 touch=1 leftDp=([0-9]{1,3}) widthDp=([0-9]{1,3}) heightDp=([0-9]{1,3}) captionTopDp=([0-9]{1,3}) captionHeightDp=([0-9]{1,3})',line)
+                  assert m and (m[1],int(m[2])) not in tiles
+                  x,w,h,t,ch=map(int,m.groups()[2:]);assert 0<=x<390 and 48<=w<=390 and 48<=h<=844 and 64<=t<=h+1 and 1<=ch<=h
+                  tiles[m[1],int(m[2])]=(x,w,h,t,ch);print(line)
+              elif line.startswith('APPEARANCE_GRID_DIAG_PHOTO '):
+                  m=re.fullmatch(r'APPEARANCE_GRID_DIAG_PHOTO case=(normal|large) index=([0-7]) widthPx=([0-9]{1,3}) heightPx=64 samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2})',line)
+                  assert m and (m[1],int(m[2])) not in photos
+                  w,matched,c=map(int,m.groups()[2:]);assert 48<=w<=390 and 29<=matched<=36 and 12<=c<=36
+                  photos[m[1],int(m[2])]=(w,matched,c);print(line)
+              elif line.startswith('APPEARANCE_GRID_DIAG_DELTA '):
+                  m=re.fullmatch(r'APPEARANCE_GRID_DIAG_DELTA case=(normal|large) tile=(swiss|taiga|marble|wood) leftDp=([0-9]{1,3}) widthDp=([0-9]{1,3}) beforeCaptionTopDp=([0-9]{1,3}) afterCaptionTopDp=([0-9]{1,3}) beforeHeightDp=([0-9]{1,3}) afterHeightDp=([0-9]{1,3}) beforeCaptionHeightDp=([0-9]{1,3}) afterCaptionHeightDp=([0-9]{1,3})',line)
+                  assert m and (m[1],m[2]) not in deltas
+                  x,w,t0,t1,h0,h1,c0,c1=map(int,m.groups()[2:]);assert 0<=x<390 and 48<=w<=390 and 64<=t0<=h0+1 and 64<=t1<=h1+1 and 1<=c0<=h0<=844 and 1<=c1<=h1<=844
+                  deltas[m[1],m[2]]=(x,w,t0,t1,h0,h1,c0,c1);print(line)
+          assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          assert all(t.find('failure') is None and t.find('error') is None and t.find('skipped') is None for t in tests)
+          assert (temp/'fieldkit-capture-rc').read_text()=='0\n'
+          assert set(tiles)==set(photos)=={(c,i) for c in ('normal','large') for i in range(8)}
+          assert set(deltas)=={(c,k) for c in ('normal','large') for k in ('swiss','taiga','marble','wood')}
+          for (c,i),g in tiles.items():assert abs(g[1]-photos[c,i][0])<=1
+          for c in ('normal','large'):
+              for i,k in enumerate(('swiss','taiga','marble','wood')):
+                  x,w,h,t,ch=tiles[c,i];dx,dw,t0,t1,h0,h1,c0,c1=deltas[c,k]
+                  assert (x,w,t,h,ch)==(dx,dw,t0,h0,c0)
+                  print('APPEARANCE_GRID_DIAG_MEASURED_DELTA',c,k,'captionTopDp='+str(t1-t0),'tileHeightDp='+str(h1-h0),'captionHeightDp='+str(c1-c0))
+          guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD caseBits=11011 night=0')]
+          fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=11011 night=0')]
+          releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11011 night=0')]
+          assert len(guards)==22 and len(fixtures)==len(releases)==2 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',2),('PREPARED_BEFORE_ROOT','0',2),('ROOT_READY','1',16),('AFTER_CLEANUP','1',2)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          for c in ('normal','large'):
+              marker='APPEARANCE_GRID_DIAG_ROUTE case='+c+' realMoreProfileAppearance=1 radio8=1 selectedOne=1 draftBaseSwitch=1 iconDraftPreserved=1 noApply=1 noConfirm=1 returned=1 committedUnchanged=1 synthetic=1'
+              assert out.count(marker)==1;print(marker)
+          print('APPEARANCE_GRID_DIAG_PASS exact=2 realAppearanceBack=2 radioControls=16 nativeThumbs=16 geometryDeltas=8 draftPreserved=2 privacy=22 noApply=1 APK=0 AAB=0 noUpload=1 noFullClaim=1')
+          PY
