@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.screens
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -69,6 +71,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -358,31 +361,33 @@ private fun SwissHubLayout(
                 letterSpacing = 0.sp)
             Column(Modifier.fillMaxWidth().dvTestTag("${header.rootTag}-swiss"),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Column(Modifier.padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
-                    DalveterHubCompleteText(title, titleStyle, swiss.ink, widthPx, Modifier.semantics { heading() })
-                    subtitle?.takeIf { it.isNotBlank() }?.let {
-                        DalveterHubCompleteText(it, bodyStyle, swiss.mutedInk, widthPx)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.padding(horizontal = 18.dp)) {
+                        SwissHubMasthead(header.rootTag, swiss, pageWidth.value, font)
+                        DalveterHubCompleteText(title, titleStyle, swiss.ink, widthPx, Modifier.semantics { heading() })
+                        subtitle?.takeIf { it.isNotBlank() }?.let {
+                            DalveterHubCompleteText(it, bodyStyle, swiss.mutedInk, widthPx)
+                        }
                     }
+                    // Selected theme artwork is an independent opaque decorative band; Tools has no photo.
+                    // Canonical uses exact approved trip and lake images; other V2 themes use their atlas. Never a real route/weather claim.
+                    val canonical = appearance.basePalette == AppearanceBasePalette.SWISS
+                    // Canonical Swiss photography is part of the layout, not glass or motion.
+                    // Older seven V2 palette decorations still honor the existing OFF/zero policy.
+                    val artAllowed = (canonical || (appearance.glassMode != AppearanceGlassMode.OFF && appearance.glassIntensity > 0)) &&
+                        config.screenWidthDp >= 360 && config.screenHeightDp >= 640 && font.isFinite() && font > 0f && font <= 1.15f
+                    val artPath = if (!artAllowed || header == HubV2Header.TOOLS) null else if (canonical) {
+                        if (header == HubV2Header.OUTING) "images/planner_hero.jpg" else "images/dalveter/themes-v2/lake.webp"
+                    } else resolveDalveterV2ThemeArtwork(appearance,config.screenWidthDp,config.screenHeightDp,font)
+                    if (artPath != null) {
+                        DikoraAssetImage(assetPath = artPath, contentDescription = null,
+                            modifier = Modifier.fillMaxWidth().height(if (header == HubV2Header.OUTING) 160.dp else 130.dp).background(swiss.panel)
+                                .dvTestTag("${header.rootTag}-swiss-photo"),
+                            contentScale = ContentScale.Crop, shape = RectangleShape,
+                            maxEdge = if (canonical && header == HubV2Header.OUTING) 780 else 384)
+                    }
+                    headerContent?.let { Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp)) { it() } }
                 }
-                // Selected theme artwork is an independent opaque decorative band; Tools has no photo.
-                // Canonical uses exact approved trip and lake images; other V2 themes use their atlas. Never a real route/weather claim.
-                val canonical = appearance.basePalette == AppearanceBasePalette.SWISS
-                // Canonical Swiss photography is part of the layout, not glass or motion.
-                // Older seven V2 palette decorations still honor the existing OFF/zero policy.
-                val artAllowed = (canonical || (appearance.glassMode != AppearanceGlassMode.OFF && appearance.glassIntensity > 0)) &&
-                    config.screenWidthDp >= 360 && config.screenHeightDp >= 640 && font.isFinite() && font > 0f && font <= 1.15f
-                val artPath = if (!artAllowed || header == HubV2Header.TOOLS) null else if (canonical) {
-                    if (header == HubV2Header.OUTING) "images/planner_hero.jpg" else "images/dalveter/themes-v2/lake.webp"
-                } else resolveDalveterV2ThemeArtwork(appearance,config.screenWidthDp,config.screenHeightDp,font)
-                if (artPath != null) {
-                    DikoraAssetImage(assetPath = artPath, contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().height(if (header == HubV2Header.OUTING) 160.dp else 130.dp).background(swiss.panel)
-                            .dvTestTag("${header.rootTag}-swiss-photo"),
-                        contentScale = ContentScale.Crop, shape = RectangleShape,
-                        maxEdge = if (canonical && header == HubV2Header.OUTING) 780 else 384)
-                }
-                headerContent?.let { Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp)) { it() } }
                 sections.filter { it.actions.isNotEmpty() }.forEachIndexed { sectionIndex, section ->
                     Column(Modifier.padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(if (header == HubV2Header.TOOLS) gap else 0.dp)) {
                         if (section.title.isNotBlank()) {
@@ -420,6 +425,41 @@ private fun SwissHubLayout(
                 }
             }
         }
+    }
+}
+
+/** Passive editorial masthead: there is no menu action on the hub model. */
+@Composable
+private fun SwissHubMasthead(tag: String, swiss: DalveterSwissTokens, widthDp: Float, font: Float) {
+    val compact = widthDp < 320f || !font.isFinite() || font > 1.15f
+    Column(Modifier.fillMaxWidth().dvTestTag("$tag-swiss-masthead")) {
+        if (compact) {
+            Text("DALVETER", Modifier.fillMaxWidth().dvTestTag("$tag-swiss-wordmark"),
+                color = swiss.ink, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Black)
+        } else {
+            Row(Modifier.fillMaxWidth().heightIn(min = 40.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text("DALVETER", Modifier.dvTestTag("$tag-swiss-wordmark"), color = swiss.ink,
+                    fontSize = 31.sp, lineHeight = 36.sp, fontWeight = FontWeight.Black)
+                Canvas(Modifier.size(37.dp, 27.dp).dvTestTag("$tag-swiss-mark")) {
+                    val mountain = Path().apply {
+                        moveTo(0f, size.height); lineTo(size.width*.25f, size.height*.33f)
+                        lineTo(size.width*.39f, size.height*.55f); lineTo(size.width*.59f, 0f)
+                        lineTo(size.width, size.height); lineTo(size.width*.71f, size.height)
+                        lineTo(size.width*.49f, size.height*.45f); lineTo(size.width*.36f, size.height*.68f)
+                        lineTo(size.width*.26f, size.height*.49f); lineTo(size.width*.13f, size.height); close()
+                    }
+                    drawPath(mountain, swiss.accent)
+                }
+                Spacer(Modifier.weight(1f))
+                Box(Modifier.size(27.dp, 4.dp).background(swiss.accent).dvTestTag("$tag-swiss-dash"))
+            }
+        }
+        Text("АУТДОР / ПУТЕШЕСТВИЯ", color = swiss.ink,
+            fontSize = 10.sp, lineHeight = 15.sp, letterSpacing = 0.6.sp)
+        Spacer(Modifier.height(8.dp))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline)
+            .dvTestTag("$tag-swiss-masthead-rule"))
     }
 }
 

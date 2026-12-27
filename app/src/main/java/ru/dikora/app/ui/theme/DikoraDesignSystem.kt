@@ -190,7 +190,7 @@ object DikoraTokens {
 }
 
 @Composable
-fun DikoraModuleHeader(title: String, subtitle: String, icon: ImageVector, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun DikoraModuleHeader(title: String, subtitle: String, icon: ImageVector, onBack: () -> Unit, modifier: Modifier = Modifier, fullWidthTitle: Boolean = false) {
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = DikoraTokens.headerGutter, vertical = DikoraTokens.spaceSmall)) {
         val showIcon = showDikoraModuleHeaderIcon(maxWidth.value, fontScale)
@@ -199,7 +199,7 @@ fun DikoraModuleHeader(title: String, subtitle: String, icon: ImageVector, onBac
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад")
             }
             Column(Modifier.weight(1f).padding(start = DikoraTokens.spaceTight)) {
-                Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+                Text(title, modifier = (if (fullWidthTitle) Modifier.fillMaxWidth() else Modifier).semantics { heading() }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
                 if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (showIcon) Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(DikoraTokens.iconMedium))

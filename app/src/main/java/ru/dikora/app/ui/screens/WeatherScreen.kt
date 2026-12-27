@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -193,6 +194,7 @@ internal fun weatherSectionScrollThumb(
 /** Existing section selection and horizontal scroll; the thin position cue is decorative. */
 @Composable
 internal fun WeatherSectionRail(selectedSection: WeatherSection, onSelect: (WeatherSection) -> Unit) {
+    val canonicalChrome=weatherSwissCanonicalChromeOrNull()
     val railScroll = rememberScrollState()
     Row(
         Modifier.fillMaxWidth().horizontalScroll(railScroll).dvTestTag("dv_weather_sections")
@@ -200,7 +202,8 @@ internal fun WeatherSectionRail(selectedSection: WeatherSection, onSelect: (Weat
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         WeatherSection.entries.forEach { section ->
-            FilterChip(
+            if (canonicalChrome != null) WeatherSwissCanonicalTab(section, selectedSection == section, canonicalChrome) { onSelect(section) }
+            else FilterChip(
                 selected = selectedSection == section,
                 onClick = { onSelect(section) },
                 // The visual chip itself, not only Material's surrounding touch padding,
@@ -212,8 +215,8 @@ internal fun WeatherSectionRail(selectedSection: WeatherSection, onSelect: (Weat
         }
     }
 
-    val trackColor = MaterialTheme.colorScheme.outlineVariant
-    val thumbColor = MaterialTheme.colorScheme.primary
+    val trackColor = canonicalChrome?.rule ?: MaterialTheme.colorScheme.outlineVariant
+    val thumbColor = canonicalChrome?.red ?: MaterialTheme.colorScheme.primary
     Canvas(Modifier.fillMaxWidth().height(5.dp).dvTestTag("dv_weather_scroll_indicator")) {
         val thumb = weatherSectionScrollThumb(
             size.width, railScroll.maxValue, railScroll.value,
@@ -507,12 +510,16 @@ fun WeatherScreen(
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
-        DikoraExpeditionHeader(
+    val canonicalChrome=weatherSwissCanonicalChromeOrNull()
+    val weatherSubtitle = if (selectedSection == WeatherSection.NOW && metCityPilotEnabled()) ""
+        else "Погода и личные наблюдения · локально"
+    Column(Modifier.fillMaxSize().then(if (canonicalChrome!=null)
+        Modifier.background(canonicalChrome.canvas).testTag("weather-swiss-canonical-shell") else Modifier)) {
+        if (canonicalChrome!=null) WeatherSwissCanonicalHeader(canonicalChrome, weatherSubtitle,onBack)
+        else DikoraExpeditionHeader(
             title = "Погода",
             assetPath = "visual/bg_overcast_mountain_river.webp",
-            subtitle = if (selectedSection == WeatherSection.NOW && metCityPilotEnabled()) ""
-                else "Погода и личные наблюдения · локально",
+            subtitle = weatherSubtitle,
             icon = Icons.Rounded.Cloud,
             onBack = onBack
         )
@@ -1145,16 +1152,19 @@ private fun WeatherPresentationCard(
 private fun StatusCard(status: WeatherDataStatus, detail: String) {
     val colors = MaterialTheme.colorScheme
     val unavailable = status == WeatherDataStatus.ERROR || status == WeatherDataStatus.UNAVAILABLE || status == WeatherDataStatus.NOT_CONFIGURED
-    val (container, textColor) = when (status) {
+    val canonicalChrome=weatherSwissCanonicalChromeOrNull()?.takeIf{unavailable}
+    val (container, textColor) = if (canonicalChrome!=null) canonicalChrome.canvas to canonicalChrome.ink else when (status) {
         WeatherDataStatus.CURRENT -> colors.secondaryContainer to colors.onSecondaryContainer
         WeatherDataStatus.STALE -> colors.tertiaryContainer to colors.onTertiaryContainer
         WeatherDataStatus.ERROR, WeatherDataStatus.UNAVAILABLE, WeatherDataStatus.NOT_CONFIGURED ->
             colors.errorContainer to colors.onErrorContainer
     }
-    Card(Modifier.fillMaxWidth(), shape = weatherCardShape(), colors = CardDefaults.cardColors(containerColor = container, contentColor = textColor)) {
+    Card(Modifier.fillMaxWidth(), shape = if(canonicalChrome!=null) RoundedCornerShape(0.dp) else weatherCardShape(),
+        colors = CardDefaults.cardColors(containerColor = container, contentColor = textColor),
+        border = canonicalChrome?.let { BorderStroke(1.dp,it.functionalRed) }) {
         Column(Modifier.padding(15.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DalveterAssetIcon(if (unavailable || status == WeatherDataStatus.STALE) R.drawable.dv_action_warning else R.drawable.dv_action_info, tint = textColor)
+                DalveterAssetIcon(if (unavailable || status == WeatherDataStatus.STALE) R.drawable.dv_action_warning else R.drawable.dv_action_info, tint = canonicalChrome?.functionalRed ?: textColor)
                 Text(status.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = textColor, modifier = Modifier.weight(1f))
             }
             Text(detail, modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = textColor)

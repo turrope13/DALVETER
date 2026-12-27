@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +29,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
@@ -38,6 +40,7 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Report
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -68,13 +71,16 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -109,10 +115,17 @@ import ru.dikora.app.data.community.CommunityTheme
 import ru.dikora.app.data.community.CommunityVisibility
 import ru.dikora.app.data.community.CommunityWriteResult
 import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.data.appearance.AppearanceGlassMode
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterV2DecorativeMotif
+import ru.dikora.app.ui.theme.DalveterSwissTokens
+import ru.dikora.app.ui.theme.DalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterVisualGrammar
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
+import ru.dikora.app.ui.theme.dalveterSwissActionShape
+import ru.dikora.app.ui.theme.dalveterV2ThemeArtworkPath
 import ru.dikora.app.ui.theme.dalveterV2PanelChrome
 import ru.dikora.app.ui.theme.resolveDalveterV2Presentation
 import ru.dikora.app.ui.theme.DikoraAssetImage
@@ -470,12 +483,25 @@ fun CommunityScreen(
                     screenError?.let { CommunityNotice(it, error = true) }
                     when (section) {
                         CommunitySection.OVERVIEW -> {
-                            CommunitySectionHeading("Мастерская материалов", "Локальные материалы и подготовка · публикация в интернете не подключена", v2Illustration = true)
-                            DikoraPrimaryButton(onClick = ::openNewDraft,
-                                modifier = Modifier.fillMaxWidth().testTag("community-create-draft")) {
-                                DalveterStyledIcon(DalveterIconKey.ADD, contentDescription = null, modifier = Modifier.size(22.dp))
-                                Spacer(Modifier.size(6.dp))
-                                Text("Создать черновик")
+                            val swiss = communitySwissEditorialTokensOrNull()
+                            if (swiss != null) {
+                                CommunitySwissEditorialHeading(swiss)
+                                CommunitySwissCreateDraftAction(swiss, ::openNewDraft)
+                                // Real local section destinations, not fictitious network feeds.
+                                CommunitySwissSectionRow("Черновики", "Локальные материалы", DalveterIconKey.NOTES,
+                                    "drafts", swiss) { section = CommunitySection.DRAFTS }
+                                CommunitySwissSectionRow("Мои публикации", "Только подтверждённые сервером", DalveterIconKey.OFFLINE,
+                                    "publications", swiss) { section = CommunitySection.PUBLICATIONS }
+                                CommunitySwissSectionRow("Личные материалы", "Тексты и фото на устройстве", DalveterIconKey.PROFILE,
+                                    "personal", swiss) { section = CommunitySection.PERSONAL }
+                            } else {
+                                CommunitySectionHeading("Мастерская материалов", "Локальные материалы и подготовка · публикация в интернете не подключена", v2Illustration = true)
+                                DikoraPrimaryButton(onClick = ::openNewDraft,
+                                    modifier = Modifier.fillMaxWidth().testTag("community-create-draft")) {
+                                    DalveterStyledIcon(DalveterIconKey.ADD, contentDescription = null, modifier = Modifier.size(22.dp))
+                                    Spacer(Modifier.size(6.dp))
+                                    Text("Создать черновик")
+                                }
                             }
                             CommunityMetricGrid(listOf(
                                 CommunityMetric("drafts", "Черновики", localDrafts.count { it.status == CommunityDraftStatus.DRAFT }.toString()),
@@ -1371,6 +1397,94 @@ private fun CommunityEmptyCard(title: String, message: String) {
             } else CommunityDecorativeBadge(DalveterIconKey.NOTES, 48.dp)
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(message, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        }
+    }
+}
+
+/** Explicit opt-in; profile and network truth are independent from appearance. */
+@Composable
+internal fun communitySwissEditorialTokensOrNull(): DalveterSwissTokens? {
+    if (LocalDalveterVisualGrammar.current != DalveterVisualGrammar.SWISS) return null
+    val appearance = LocalDalveterAppearanceSettings.current
+    val config = LocalConfiguration.current
+    val font = LocalDensity.current.fontScale
+    val canonical = appearance.basePalette == AppearanceBasePalette.SWISS
+    if (appearance.basePalette !in setOf(
+            AppearanceBasePalette.SWISS, AppearanceBasePalette.TAIGA_V2, AppearanceBasePalette.MARBLE_V2,
+            AppearanceBasePalette.AURORA_V2, AppearanceBasePalette.GRAPHITE_V2,
+            AppearanceBasePalette.WOOD_V2, AppearanceBasePalette.LAKE_V2, AppearanceBasePalette.STONE_V2
+        ) || (!canonical && (appearance.glassMode == AppearanceGlassMode.OFF || appearance.glassIntensity <= 0)) ||
+        config.screenWidthDp < 360 || config.screenHeightDp < 640 ||
+        !font.isFinite() || font <= 0f || font > 1.15f
+    ) return null
+    return resolveDalveterSwissPresentation(MaterialTheme.colorScheme, appearance)
+}
+
+/** The approved reference uses the credited CC0 forest photograph; no user,
+ * post, active community, actual location or personal photograph is inferred. */
+@Composable
+private fun CommunitySwissEditorialHeading(tokens: DalveterSwissTokens) {
+    val palette = LocalDalveterAppearanceSettings.current.basePalette
+    val canonical = palette == AppearanceBasePalette.SWISS
+    val photo = if (canonical) "images/dalveter/swiss/community/forest.webp"
+        else requireNotNull(dalveterV2ThemeArtworkPath(palette))
+    Column(Modifier.fillMaxWidth().background(tokens.canvas).padding(top = 12.dp, bottom = 8.dp)
+        .testTag("community-swiss-heading")) {
+        Text("Мастерская материалов", modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp, lineHeight = 32.sp),
+            fontWeight = FontWeight.Black, color = tokens.ink)
+        Text("Локальные материалы и подготовка · публикация в интернете не подключена",
+            modifier = Modifier.padding(top = 4.dp, bottom = 10.dp), style = MaterialTheme.typography.bodyMedium,
+            color = tokens.mutedInk)
+        DikoraAssetImage(photo, contentDescription = null,
+            modifier = Modifier.fillMaxWidth().height(187.dp).testTag("community-swiss-photo"),
+            shape = RoundedCornerShape(0.dp), maxEdge = if (canonical) 640 else 384)
+        Text("Иллюстрация · не публикация", modifier = Modifier.padding(top = 4.dp),
+            style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+        if (canonical) Text("Фото: Andrey Efenstor Pivovarov · CC0", style = MaterialTheme.typography.labelSmall,
+            color = tokens.mutedInk)
+        Text("Локальные материалы", modifier = Modifier.padding(top = 10.dp),
+            style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 19.sp, letterSpacing = 0.6.sp),
+            color = tokens.accentText, fontWeight = FontWeight.ExtraBold)
+        Text("Люди, маршруты и опыт.", modifier = Modifier.padding(top = 4.dp),
+            style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp, lineHeight = 32.sp),
+            color = tokens.ink, fontWeight = FontWeight.Black)
+    }
+}
+
+@Composable
+private fun CommunitySwissCreateDraftAction(tokens: DalveterSwissTokens, onCreate: () -> Unit) {
+    val font = LocalDensity.current.fontScale
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+            .testTag("community-create-draft"), shape = dalveterSwissActionShape(maxWidth.value, font),
+            colors = ButtonDefaults.buttonColors(containerColor = tokens.actionFill, contentColor = tokens.actionInk),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 16.dp, end = 24.dp, top = 8.dp, bottom = 8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("Создать черновик", modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 26.sp), fontWeight = FontWeight.Bold)
+                Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(24.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CommunitySwissSectionRow(title: String, subtitle: String, icon: DalveterIconKey, tag: String,
+    tokens: DalveterSwissTokens, onOpen: () -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.divider))
+        Row(Modifier.fillMaxWidth().heightIn(min = 68.dp).clickable(role = Role.Button, onClick = onOpen)
+            .testTag("community-swiss-row-$tag").padding(horizontal = 4.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            DalveterStyledIcon(icon, contentDescription = null, modifier = Modifier.size(24.dp), tint = tokens.iconInk)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+            }
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp),
+                tint = tokens.accentText)
         }
     }
 }

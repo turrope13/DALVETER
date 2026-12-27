@@ -499,7 +499,8 @@ fun PlannerScreen(
             title = "План",
             subtitle = "Путешествия и подготовка к выездам",
             icon = Icons.Rounded.CalendarMonth,
-            onBack = onBack
+            onBack = onBack,
+            fullWidthTitle = true
         )
         PlannerSectionSelector(
             current = workspaceSection,
