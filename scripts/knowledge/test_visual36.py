@@ -23,7 +23,7 @@ class Visual36(unittest.TestCase):
                 self.assertTrue(photo['identityReviewed'])
                 seen.setdefault(photo['sha256'],set()).add(key)
                 self.assertEqual(photo['sha256'], hashlib.sha256((ASSETS/photo['assetPath']).read_bytes()).hexdigest())
-        self.assertEqual([{'animal-snow-leopard','mammal-snow-leopard-irbis'}],
+        self.assertEqual([],
                          [ids for ids in seen.values() if len(ids)>1])
         self.assertEqual(set(seen),{p.stem for p in (ASSETS/'knowledge/photos').glob('*.webp')})
     def test_misidentified_fungus_images_are_quarantined(self):

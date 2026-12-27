@@ -29,6 +29,11 @@ ALLOWED_CATEGORIES = {
 }
 
 ALLOWED_LICENSES = {
+    "CC-BY-SA-2.5": r"/licenses/by-sa/2\.5(?:/deed\.[a-zA-Z-]+)?/?$",
+    "CC-BY-2.5": r"/licenses/by/2\.5(?:/deed\.[a-zA-Z-]+)?/?$",
+    "CC-BY-SA-3.0-NL": r"/licenses/by-sa/3\.0/nl(?:/deed\.[a-zA-Z-]+)?/?$",
+    "CC-BY-SA-3.0-DE": r"/licenses/by-sa/3\.0/de(?:/deed\.[a-zA-Z-]+)?/?$",
+    "CC-BY-SA-2.0-DE": r"/licenses/by-sa/2\.0/de(?:/deed\.[a-zA-Z-]+)?/?$",
     "Public-domain": r"/publicdomain/mark/1\.0/?$",
     "CC0-1.0": r"/publicdomain/zero/1\.0(?:/deed\.[a-zA-Z-]+)?/?$",
     "CC-BY-2.0": r"/licenses/by/2\.0(?:/deed\.[a-zA-Z-]+)?/?$",

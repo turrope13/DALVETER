@@ -3,6 +3,9 @@ import re
 from urllib.parse import urlsplit
 
 LICENSE_PATHS = {
+    "CC-BY-SA-2.0-DE": "/licenses/by-sa/2.0/de",
+    "CC-BY-SA-3.0-DE": "/licenses/by-sa/3.0/de",
+    "CC-BY-SA-3.0-NL": "/licenses/by-sa/3.0/nl",
     "CC-BY-2.0": "/licenses/by/2.0",
     "CC-BY-2.5": "/licenses/by/2.5",
     "CC-BY-SA-2.0": "/licenses/by-sa/2.0",

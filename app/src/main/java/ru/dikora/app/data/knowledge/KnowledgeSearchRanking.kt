@@ -22,6 +22,7 @@ internal fun rankKnowledgeText(
     val scientific = normalize(article.scientificName.orEmpty())
     val titleWords = words(title)
     val scientificWords = words(scientific)
+    val aliases = article.synonyms.map(normalize)
     val subjects = article.subjects.map(normalize)
     val subjectWords = subjects.flatMap { words(it) }.toHashSet()
     // Allocate and normalize long fields only if a term cannot match a structured field.
@@ -58,6 +59,7 @@ internal fun rankKnowledgeText(
     val phraseScore = when {
         title == query -> 6_000
         scientific == query -> 5_500
+        query in aliases -> 5_000
         title.startsWith(query) && terms.all { it in titleWords } -> 3_000
         scientific.startsWith(query) && terms.all { it in scientificWords } -> 2_500
         query in subjects -> 2_000
@@ -73,7 +75,9 @@ internal fun rankKnowledgeText(
         val weight = when {
             term in titleWords -> 100
             term in scientificWords -> 90
+            term in aliases -> 80
             term in subjectWords -> 65
+            aliases.any { term in it } -> 45
             title.contains(term) -> 40
             scientific.contains(term) -> 35
             subjects.any { it.contains(term) } -> 25

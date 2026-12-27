@@ -207,6 +207,18 @@ private fun String.toCatalog(): KnowledgeCatalog {
     return KnowledgeCatalog(revision, articles).also(::validateCatalog)
 }
 
+private fun JSONObject.catalogTerms(key: String): Set<String> {
+    if (!has(key)) return emptySet()
+    val values = optJSONArray(key) ?: throw JSONException("Повреждено поле $key.")
+    if (values.length() > 32) throw JSONException("Слишком много значений $key.")
+    return buildSet {
+        for (i in 0 until values.length()) {
+            val value = values.opt(i) as? String ?: throw JSONException("Ожидался текст в поле $key.")
+            if (!add(value)) throw JSONException("Повтор значения $key.")
+        }
+    }
+}
+
 private fun JSONObject.toArticle(): KnowledgeArticle {
     if (!has("isOfflineAvailable") || opt("isOfflineAvailable") !is Boolean) throw JSONException("Флаг офлайн-доступности повреждён.")
     if (!has("isArchived") || opt("isArchived") !is Boolean) throw JSONException("Флаг архива повреждён.")
@@ -227,6 +239,8 @@ private fun JSONObject.toArticle(): KnowledgeArticle {
         catalogRevision = requiredInt("catalogRevision"),
         isArchived = getBoolean("isArchived"),
         scientificName = optionalString("scientificName"),
+        synonyms = catalogTerms("synonyms"),
+        relatedIds = catalogTerms("relatedIds"),
         subjects = if (!has("subjects")) emptySet() else {
             val values = optJSONArray("subjects") ?: throw JSONException("Повреждён список субъектов.")
             buildSet {
@@ -312,6 +326,8 @@ private fun KnowledgeArticle.toJson() = JSONObject()
     .put("sourceTitle", sourceTitle).put("sourceUrl", sourceUrl ?: JSONObject.NULL)
     .put("sourceStatus", sourceStatus.name).put("verifiedAt", verifiedAt ?: JSONObject.NULL)
     .put("scientificName", scientificName ?: JSONObject.NULL)
+    .put("synonyms", JSONArray(synonyms.toList()))
+    .put("relatedIds", JSONArray(relatedIds.toList()))
     .put("evidence", JSONArray().apply {
         evidence.forEach { row ->
             put(JSONObject().put("kind", row.kind.name).put("checkedOn", row.checkedOn).put("sourceUrl", row.sourceUrl))

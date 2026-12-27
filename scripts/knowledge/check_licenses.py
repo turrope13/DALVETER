@@ -9,15 +9,22 @@ from photo_policy import LICENSE_PATHS, license_findings
 
 ASSETS = Path(__file__).resolve().parents[2] / "app/src/main/assets"
 APP_MATCHER = Path(__file__).resolve().parents[2] / "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt"
-APP_PATTERNS = (
-    "/publicdomain/zero/1",
-    "/publicdomain/mark/1",
-    "/licenses/by-sa/[0-9.]+",
-    "/licenses/by/[0-9.]+",
-)
+
 
 def matcher_drift(source):
-    return [pattern for pattern in APP_PATTERNS if pattern not in source]
+    """Expand the Kotlin version template and compare each code to its exact deed."""
+    actual = {}
+    for line in source.splitlines():
+        keys, arrow, path = line.strip().partition(" -> ")
+        if not arrow or not keys.startswith('"') or not path.startswith('"/'):
+            continue
+        for quoted in keys.split(","):
+            key = quoted.strip().strip('"')
+            actual[key] = path.strip('"').replace(
+                "${key.substringAfterLast('-')}", key.rsplit("-", 1)[-1]
+            )
+    return [code for code, path in LICENSE_PATHS.items() if actual.get(code.upper()) != path]
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
