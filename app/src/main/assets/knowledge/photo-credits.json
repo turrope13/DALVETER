@@ -2502,10 +2502,10 @@
     "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/760393091/original.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "description": "Лещ (Abramis brama). iNaturalist, запись GBIF 6906825495.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1100 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/9c51c792ae9cc9fce73d605e0037e10c7eff93c09d86a4b2a845ded2efa70a84.webp",
-    "sha256": "9c51c792ae9cc9fce73d605e0037e10c7eff93c09d86a4b2a845ded2efa70a84"
+    "assetPath": "knowledge/photos/d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31.webp",
+    "sha256": "d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31"
   },
   "fish-herring": {
     "author": "Mikael Nyman",
