@@ -207,6 +207,10 @@ private fun DalveterHubScreenLayout(
             )
             val density = LocalDensity.current
             val fullWidthPx = with(density) { maxWidth.roundToPx() }
+            // Only active legacy V2 Tools: preserve narrow/enlarged and OFF cards exactly.
+            val legacyArtwork = if (v2Header == HubV2Header.TOOLS && homeStyle && columns == 2 &&
+                maxWidth.value >= 320f && fontScale.isFinite() && fontScale > 0f && fontScale <= 1.15f)
+                fieldKitArtwork else emptyMap()
             val gapPx = with(density) { gridGap.roundToPx() }
             val tilePaddingPx = with(density) { (if (compact) 12.dp else 14.dp).roundToPx() }
             // Weight-based peer cells may differ by one raster pixel. Measure the
@@ -281,8 +285,22 @@ private fun DalveterHubScreenLayout(
 
                 headerContent?.invoke()
 
+                // Caption starts at the first decorated section; map/offline cards above it
+                // retain the same positions and their original content.
+                val firstLegacyArtSection = visibleSections.indexOfFirst { section ->
+                    section.actions.any { legacyArtwork.containsKey(it) }
+                }
                 visibleSections.forEachIndexed { sectionIndex, section ->
                     Column(verticalArrangement = Arrangement.spacedBy(gridGap)) {
+                        if (sectionIndex == firstLegacyArtSection) {
+                            DalveterHubCompleteText(
+                                text = "Иллюстрации · не текущие условия",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                widthPx = fullWidthPx,
+                                modifier = Modifier.dvTestTag("tools-legacy-photo-caption"),
+                            )
+                        }
                         if (section.title.isNotBlank()) {
                             DalveterHubCompleteText(
                                 text = section.title,
@@ -306,6 +324,7 @@ private fun DalveterHubScreenLayout(
                                     horizontal = horizontalSingles,
                                     centerCopy = centerCopyForHub,
                                     v2Tokens = v2Tokens,
+                                    artwork = legacyArtwork[row.single()],
                                 )
                             } else {
                                 // Reserve the taller actual title before laying out either subtitle.
@@ -330,6 +349,7 @@ private fun DalveterHubScreenLayout(
                                             centerCopy = centerCopyForHub,
                                             peerTitleHeightPx = peerTitleHeightPx,
                                             v2Tokens = v2Tokens,
+                                            artwork = legacyArtwork[action],
                                         )
                                     }
                                 }
@@ -606,6 +626,7 @@ private fun DalveterHubTile(
     centerCopy: Boolean = false,
     peerTitleHeightPx: Int = 0,
     v2Tokens: DalveterV2PresentationTokens? = null,
+    artwork: FieldKitArtwork? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
@@ -772,6 +793,16 @@ private fun DalveterHubTile(
                 badge()
                 direction()
             }
+            // Separate opaque crop, not a clickable child and never behind text.
+            if (artwork != null) DikoraAssetImage(
+                assetPath = artwork.assetPath,
+                contentDescription = null,
+                modifier = Modifier.fillMaxWidth().height(72.dp).background(colors.surface)
+                    .dvTestTag("tools-legacy-photo-${artwork.key}"),
+                contentScale = ContentScale.Crop,
+                shape = RectangleShape,
+                maxEdge = 384,
+            )
             copy(Modifier)
         }
     }
@@ -1324,12 +1355,11 @@ fun ToolsHubScreen(
         }
         add(DalveterHubAction("Офлайн-карты", "Пакеты территорий и состояние данных", Icons.Rounded.CloudOff, onOpenOfflineCenter))
     }
-    val calculationActions = buildList {
-        onOpenFieldMode?.let { open ->
-            add(DalveterHubAction("Полевые расчёты", "Измерения в полевом режиме", Icons.Rounded.Build, open))
-        }
-        add(DalveterHubAction("Снаряжение", "Комплекты и расчёт веса", Icons.Rounded.Backpack, onOpenGear))
+    val fieldAction = onOpenFieldMode?.let { open ->
+        DalveterHubAction("Полевые расчёты", "Измерения в полевом режиме", Icons.Rounded.Build, open)
     }
+    val gearAction = DalveterHubAction("Снаряжение", "Комплекты и расчёт веса", Icons.Rounded.Backpack, onOpenGear)
+    val calculationActions = listOfNotNull(fieldAction, gearAction)
     // Existing callers without a real direct tool handler retain their complete original screen.
     if (swissTokens != null && onOpenDirectFieldTool != null) {
         val kit = listOf(
@@ -1379,31 +1409,39 @@ fun ToolsHubScreen(
         )
         return
     }
+    // Only the seven existing non-map legacy destinations receive the authored atlas.
+    // These are decoration identities bound to actual action objects, never filtered indices.
+    val weatherAction = DalveterHubAction("Прогноз и небесные явления", "Погода, наблюдения, восход и закат", Icons.Rounded.Cloud, onOpenWeather)
+    val knowledgeAction = DalveterHubAction("Справочник", "Виды, статьи и определители", Icons.AutoMirrored.Rounded.MenuBook, onOpenKnowledge)
+    val aiAction = DalveterHubAction("Локальный помощник", "Ответы и анализ доступных материалов", Icons.Rounded.AutoAwesome, onOpenAi)
+    val safetyAction = DalveterHubAction("План безопасности", "Контрольное время и памятки", Icons.Rounded.Security, onOpenSafety)
+    val catalogAction = DalveterHubAction("Каталог инструментов", "Поиск по функциям приложения", Icons.Rounded.Search, onOpenCatalog)
+    val legacyArtwork = if (swissTokens == null) buildMap {
+        put(weatherAction, FieldKitArtwork("weather", "images/dalveter/themes-v2/lake.webp"))
+        fieldAction?.let { put(it, FieldKitArtwork("field", "images/dalveter/themes-v2/graphite.webp")) }
+        put(gearAction, FieldKitArtwork("gear", "images/dalveter/themes-v2/wood.webp"))
+        put(knowledgeAction, FieldKitArtwork("knowledge", "images/dalveter/themes-v2/taiga.webp"))
+        put(aiAction, FieldKitArtwork("ai", "images/dalveter/themes-v2/aurora.webp"))
+        put(safetyAction, FieldKitArtwork("safety", "images/dalveter/themes-v2/stone.webp"))
+        put(catalogAction, FieldKitArtwork("catalog", "images/dalveter/themes-v2/marble.webp"))
+    } else emptyMap()
     SearchableDalveterHubScreen(
         title = "Инструменты",
         subtitle = "Навигация, условия и полезные помощники",
         sections = listOf(
             DalveterHubSection("Навигация", navigationActions),
-            DalveterHubSection("Погода и астрономия", listOf(
-                DalveterHubAction("Прогноз и небесные явления", "Погода, наблюдения, восход и закат", Icons.Rounded.Cloud, onOpenWeather),
-            )),
+            DalveterHubSection("Погода и астрономия", listOf(weatherAction)),
             DalveterHubSection("Расчёты", calculationActions),
-            DalveterHubSection("Природа", listOf(
-                DalveterHubAction("Справочник", "Виды, статьи и определители", Icons.AutoMirrored.Rounded.MenuBook, onOpenKnowledge),
-                DalveterHubAction("Локальный помощник", "Ответы и анализ доступных материалов", Icons.Rounded.AutoAwesome, onOpenAi),
-            )),
-            DalveterHubSection("Безопасность", listOf(
-                DalveterHubAction("План безопасности", "Контрольное время и памятки", Icons.Rounded.Security, onOpenSafety),
-            )),
-            DalveterHubSection("Все возможности", listOf(
-                DalveterHubAction("Каталог инструментов", "Поиск по функциям приложения", Icons.Rounded.Search, onOpenCatalog),
-            )),
+            DalveterHubSection("Природа", listOf(knowledgeAction, aiAction)),
+            DalveterHubSection("Безопасность", listOf(safetyAction)),
+            DalveterHubSection("Все возможности", listOf(catalogAction)),
         ),
         rootTag = "dalveter-hub-tools",
         searchLabel = "Поиск по инструментам",
         allowFavorites = true,
         v2Header = HubV2Header.TOOLS,
         swissTokens = swissTokens,
+        fieldKitArtwork = legacyArtwork,
     )
 }
 
