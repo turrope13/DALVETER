@@ -1,0 +1,351 @@
+name: DALVETER exact dark and custom Swiss Tools native photo-grid screenshot evidence
+on:
+  push:
+    branches: ['integration/petro-swiss-fieldkit-photo-variant-capture-20261227']
+    paths: ['.github/workflows/petro-swiss-fieldkit-photo-variant-capture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-fieldkit-photo-variant-capture-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'd7567d179390bea2f99ca2c6e185f61a999f24cc' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-fieldkit-photo-variant-capture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: d7567d179390bea2f99ca2c6e185f61a999f24cc
+      SOURCE_TREE: 41ec563709573609bb632d0e3a46157e05c67d50
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact accepted variant source and capture-test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-fieldkit-photo-variant-capture.yml
+          f=app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitVariantPhotoCaptureTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$f")"
+          test "$(git rev-parse "HEAD:$f")" = 8e86e60294e863ef216b2f22a37ae78c3012b4ef
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitVariantPhotoRootUiTest.kt)" = 0a3508990e55251134845d5b3e7ec9f115a18ccb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 4bb7f41aec78b76f16d7a332c7321af232007ee2
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-fieldkit-photo-variant-green.yml)" = 0c1dbdbe799af29223ae914a6f7d362b89329738
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = 82f1fc73f34b39d391ff5556825dbc998dad42ba
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = 0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/weather_hero.jpg)" = 9e4268d27a58d93534b7be5fe50a65cdf29a3895
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = 44c8067a2be0a566a55ebd12e217331d0a7447d4
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = c2ce9c2ac43822fa2cce21af03877723a39f1792
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-capture.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$f"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-capture.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-fieldkit-photo-variant-capture" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/swiss-fieldkit-photo-variant-png" >> "$GITHUB_ENV"
+          echo 'FIELDKIT_VARIANT_NATIVE_CAPTURE_SCOPE_OK exact targeted variant source; test-only; no full or physical acceptance claim'
+      - name: Bind exact actual dark and custom Swiss native targeted GREEN receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52144612116'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='d7567d179390bea2f99ca2c6e185f61a999f24cc'
+          assert r['id']==52144612116 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-fieldkit-photo-variant-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161242569165 and job['run_id']==52144612116 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact variant RED tree and one production gate change only','Bind actual strict variant RED and prior light targeted native receipts','Run unchanged six variant controls retained light and three root GREEN methods separately','Require exact ten GREEN tests actual 24 positive and 72 rejected negatives'):assert steps.get(n)==('completed','success')
+          print('FIELDKIT_VARIANT_NATIVE_CAPTURE_PRIOR_GREEN_OK 52144612116 161242569165')
+          PYMETA
+      - name: Draw three exact verified native root windows in separate isolated JVM groups
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR" "$RUNNER_TEMP/fieldkit-variant-capture"
+          base=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I gradle/preview-screenshots.init.gradle :app:testDebugUnitTest)
+          dark=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoCaptureTest.captureActualDarkSwissFieldKitNativeInsetGrid')
+          customLight=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoCaptureTest.captureActualCustomLightSwissFieldKitNativeInsetGrid')
+          customDark=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoCaptureTest.captureActualCustomDarkSwissFieldKitNativeInsetGrid')
+          for group in dark customLight customDark; do
+            declare -n filters="$group"
+            bash gradlew "${base[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/variant-capture-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/variant-capture-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/variant-capture-$group-dry.txt"; then exit 1; fi
+            unset -n filters
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for group in dark customLight customDark; do
+            test ! -e app/build/test-results/testDebugUnitTest
+            declare -n filters="$group"
+            rc=0
+            bash gradlew "${base[@]}" "${filters[@]}" > "$RUNNER_TEMP/variant-capture-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/variant-capture-$group.rc"
+            echo "FIELDKIT_VARIANT_CAPTURE_GRADLE_RC group=$group rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/variant-capture-$group.log" | tail -20 || true
+            test -d app/build/test-results/testDebugUnitTest
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/fieldkit-variant-capture/$group"
+            unset -n filters
+          done
+      - name: Require exact three capture tests with native positives negatives routes privacy and caption
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoCaptureTest'
+          scopes={'dark':(1,0,'captureActualDarkSwissFieldKitNativeInsetGrid'),'customLight':(0,1,'captureActualCustomLightSwissFieldKitNativeInsetGrid'),'customDark':(1,1,'captureActualCustomDarkSwissFieldKitNativeInsetGrid')}
+          proof={}
+          for group,(night,custom,method) in scopes.items():
+              files=list((temp/'fieldkit-variant-capture'/group).glob('TEST-*.xml'))
+              assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+              root=ET.parse(f).getroot()
+              assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='1'
+              tests=list(root.iter('testcase'));assert len(tests)==1;t=tests[0]
+              assert t.get('classname')==cls and t.get('name')==method and t.find('skipped') is None
+              errors=t.findall('failure')+t.findall('error')
+              if errors:
+                  for err in errors:
+                      typ=err.get('type','')
+                      allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+                      print('FIELDKIT_VARIANT_CAPTURE_DIAG_TYPE',group,typ if typ in allowed else 'other')
+                      for n in re.findall(r'SwissToolsFieldKitVariantPhotoCaptureTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('FIELDKIT_VARIANT_CAPTURE_SAFE_FRAME',group,n)
+              assert not errors and all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+              assert (temp/('variant-capture-'+group+'.rc')).read_text()=='0\n'
+              out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+              required=['FIELDKIT_VARIANT_BASELINE_GEOMETRY scope='+group+' rows=8 peerWidth=173 pitch=127 labels=16 touch=8 nativeSubtitleColors=8','FIELDKIT_VARIANT_PHOTO_TERMINAL_READY scope='+group+' photos=8 caption=1 originalRoutes=8 noLocationNetwork=1',
+                'SWISS_TOOLS_ROOT_ORIGINAL_CONTROLS_OK routes=3 favorites=1 noLocationNetwork=1','SWISS_TOOLS_ROOT_SAFETY_APPROVED_OVERVIEW_OK overview=1 plans=1 backOverview=1 local_guest=1','SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1']
+              required += ['SWISS_TOOLS_ROOT_ORIGINAL_ROUTE_OK route='+r+' local_guest=1 returned=1' for r in ('nature','weather','safety')]
+              required += ['SWISS_TOOLS_ROOT_DIRECT_ROUTE_OK route='+r+' actual_panel=1 returned=1' for r in ('compass','altitude','distance','sun','moon')]
+              assert all(out.count(x)==1 for x in required)
+              assert sum(out.count('SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot='+str(i)+' noRegion=1 noRefresh=1') for i in (0,1))==1
+              prefix=' caseBits=11001 night='+str(night)
+              guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD'+prefix)]
+              fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE'+prefix)]
+              releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE'+prefix)]
+              assert len(guards)==16 and len(fixtures)==len(releases)==1 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+              for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',13),('AFTER_CLEANUP','1',1)]:
+                  assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+              pal=re.compile(r'FIELDKIT_VARIANT_PALETTE scope='+group+r' dark='+str(night)+r' custom='+str(custom)+r' canvasMilli=([0-9]{1,5}) panelMilli=([0-9]{1,5}) opaque=1')
+              palettes=[m for line in out if (m:=pal.fullmatch(line))]
+              assert len(palettes)==1 and all(4500<=int(x)<=21000 for x in palettes[0].groups())
+              route_pat='(compass|altitude|distance|sun|moon|weather|nature|safety)'
+              numeric={};negatives={};photos={};screen=[];caption=[]
+              for line in out:
+                  if line.startswith('FIELDKIT_VARIANT_CAPTION_NATIVE'):
+                      m=re.fullmatch(r'FIELDKIT_VARIANT_CAPTION_NATIVE scope='+group+r' contrastMilli=([0-9]{1,5}) canvasOpaque=1 resolvedInk=1',line)
+                      assert m and 4500<=int(m[1])<=21000
+                      caption.append(int(m[1]));print(line)
+                  elif line.startswith('FIELDKIT_INSET_NATIVE_DIAG'):
+                      m=re.fullmatch(r'FIELDKIT_INSET_NATIVE_DIAG route='+route_pat+r' samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2}) width=([0-9]{1,4}) height=([0-9]{1,4}) sourceWidth=([0-9]{1,4}) sourceHeight=([0-9]{1,4})',line)
+                      assert m
+                      key,*counts=m.groups();matched,colors,w,h,sw,sh=map(int,counts)
+                      assert key not in numeric and 29<=matched<=36 and 12<=colors<=36 and (w,h)==(80,38) and 1<=sw<=8192 and 1<=sh<=8192
+                      numeric[key]={'matches':matched,'colors':colors,'source_width':sw,'source_height':sh};print(group,line)
+                  elif line.startswith('FIELDKIT_INSET_NEGATIVES'):
+                      m=re.fullmatch(r'FIELDKIT_INSET_NEGATIVES route='+route_pat+r' samples=36 wrongCrop=([0-9]{1,2}) flat=([0-9]{1,2}) wrongAsset=([0-9]{1,2})',line)
+                      assert m
+                      key,*counts=m.groups();counts=tuple(map(int,counts))
+                      assert key not in negatives and all(0<=n<29 for n in counts)
+                      negatives[key]={'wrong_crop':counts[0],'flat':counts[1],'wrong_asset':counts[2]};print(group,line)
+                  elif line.startswith('FIELDKIT_INSET_NATIVE_PHOTO'):
+                      m=re.fullmatch(r'FIELDKIT_INSET_NATIVE_PHOTO route='+route_pat+r' samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2})',line)
+                      assert m
+                      key,a,b=m.groups();assert key not in photos
+                      photos[key]=(int(a),int(b))
+                  elif line.startswith('FIELDKIT_VARIANT_NATIVE_CAPTURE'):
+                      m=re.fullmatch(r'FIELDKIT_VARIANT_NATIVE_CAPTURE scope='+group+r' width=390 height=844 sameVerifiedFrame=1 photoProofs=8 rejectedNegatives=24 colors=([0-9]{1,4}) synthetic=1 physical=0',line)
+                      assert m and 8<=int(m[1])<=6776
+                      screen.append(int(m[1]));print(line)
+              keys={'compass','altitude','distance','sun','moon','weather','nature','safety'}
+              assert set(numeric)==set(negatives)==set(photos)==keys and len(screen)==1
+              assert caption==[int(palettes[0][1])]
+              assert all(photos[k]==(numeric[k]['matches'],numeric[k]['colors']) for k in keys)
+              proof[group]={'native_screen_sampled_colors':screen[0],'caption_contrast_milli':caption[0],'dark':bool(night),'custom':bool(custom),
+                  'photos':{k:{**numeric[k],**negatives[k]} for k in keys}}
+              print('FIELDKIT_VARIANT_NATIVE_CAPTURE_TEST_PASS scope='+group+' exact=1 photoPositive=8 negatives=24 privacy=16 routes=8 sameFrame=1 APK=0 AAB=0 synthetic=1 physical=0')
+          (temp/'fieldkit-variant-native-proof.json').write_text(json.dumps(proof,sort_keys=True))
+          print('FIELDKIT_VARIANT_NATIVE_CAPTURE_TESTS_PASS exact=3 nativePositives=24 rejectedNegatives=72 originals=24 privacy=48 screenshots=3')
+          PY
+      - name: Validate exactly three distinct original PNGs and create provenance manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYPREVIEW'
+          import os, hashlib, struct, zlib, json
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          scopes={'dark','customLight','customDark'}
+          expected={f'swiss-tools-fieldkit-{r}-native-guest.png' for r in scopes}
+          proof_path=Path(os.environ['RUNNER_TEMP'])/'fieldkit-variant-native-proof.json'
+          assert proof_path.is_file() and not proof_path.is_symlink() and 0<proof_path.stat().st_size<=12000
+          proof=json.loads(proof_path.read_text())
+          assert set(proof)==scopes
+          for r,case in proof.items():
+              assert set(case)=={'native_screen_sampled_colors','caption_contrast_milli','dark','custom','photos'}
+              assert 8<=case['native_screen_sampled_colors']<=6776 and 4500<=case['caption_contrast_milli']<=21000
+              assert set(case['photos'])=={'compass','altitude','distance','sun','moon','weather','nature','safety'}
+          records=[]
+          entries=list(d.iterdir())
+          assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          file_hashes=set(); pixel_hashes=set(); sampled_fingerprints=[]
+          def paeth(a,b,c):
+              p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes()
+              assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  # Native Android screenshots previously verified use exactly these
+                  # harmless colour metadata chunks. Reject arbitrary text/EXIF/ICC and trailing bytes.
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              z=zlib.decompressobj()
+              raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256();sample=[]
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  if channels==4: assert all(row[j]==255 for j in range(3,stride,4)), 'nonopaque native screenshot'
+                  # Normalize RGBA/RGB to actual RGB content for duplicate checks.
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):
+                          v=tuple(rgb[x:x+3]);seen_colors.add(v);sample.append(v)
+                  prev=row
+              route=file.name.removeprefix('swiss-tools-fieldkit-').removesuffix('-native-guest.png')
+              assert route in scopes and len(seen_colors)==proof[route]['native_screen_sampled_colors']
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes
+              file_hashes.add(digest);pixel_hashes.add(pixels);sampled_fingerprints.append(sample)
+              records.append({'scope':route,'name':file.name,'width':w,'height':h,'sha256':digest,'pixel_sha256':pixels,
+                  'opaque':True,'sampled_colors':len(seen_colors)})
+              print('FIELDKIT_VARIANT_NATIVE_CAPTURE_PNG_OK',file.name,w,h,digest,pixels)
+          assert len(file_hashes)==len(pixel_hashes)==len(records)==3 and {x['scope'] for x in records}==scopes
+          for i,a in enumerate(sampled_fingerprints):
+              for b in sampled_fingerprints[i+1:]:
+                  assert len(a)==len(b) and sum(x!=y for x,y in zip(a,b))>=24,'near-duplicate variant visual rendering'
+          manifest={'kind':'synthetic_robolectric_actual_dikora_root_fieldkit_variant_photo_grid','physical_device':False,'full_integration_acceptance_claim':False,
+              'exact_source_commit':'d7567d179390bea2f99ca2c6e185f61a999f24cc','exact_source_tree':'41ec563709573609bb632d0e3a46157e05c67d50',
+              'production_blob':'4bb7f41aec78b76f16d7a332c7321af232007ee2','accepted_fixture_blob':'0a3508990e55251134845d5b3e7ec9f115a18ccb',
+              'capture_commit':os.environ['GITHUB_SHA'],'targeted_green_run':52144612116,'targeted_green_job':161242569165,
+              'theme':'Swiss','locale':'ru-rRU','sdk':34,'density_dpi':160,'font_scale':1.0,
+              'files':records,'proof':proof,'geometry':{'first_fold':True,'peer_width':173,'pitch':127,'labels':16,'visible_touch_controls':8,'actual_tools_dock':True},
+              'original_routes_per_frame':8,'privacy_guards_per_frame':16,'empty_guest':True,'same_verified_native_frames':True,'caption_per_frame':1,'favorites_unchanged':True,
+              'location_permission_denied_shadow':True,'internet_permission_denied_shadow':True,'map_consent':False,'weather_no_region_no_refresh':True}
+          with (d/'swiss-tools-fieldkit-variant-native-guest.manifest.json').open('x',encoding='utf-8') as f:json.dump(manifest,f,sort_keys=True,indent=2);f.write('\n')
+          assert {p.name for p in d.iterdir()}==expected|{'swiss-tools-fieldkit-variant-native-guest.manifest.json'}
+          print('FIELDKIT_VARIANT_NATIVE_CAPTURE_MANIFEST_OK native count=3; synthetic; same verified frames; no physical or full acceptance claim')
+          PYPREVIEW
+      - name: Upload only three verified synthetic native screenshots and manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-swiss-fieldkit-photo-variant-native-evidence
+          path: |
+            ${{ runner.temp }}/swiss-fieldkit-photo-variant-png/swiss-tools-fieldkit-dark-native-guest.png
+            ${{ runner.temp }}/swiss-fieldkit-photo-variant-png/swiss-tools-fieldkit-customLight-native-guest.png
+            ${{ runner.temp }}/swiss-fieldkit-photo-variant-png/swiss-tools-fieldkit-customDark-native-guest.png
+            ${{ runner.temp }}/swiss-fieldkit-photo-variant-png/swiss-tools-fieldkit-variant-native-guest.manifest.json
+          if-no-files-found: error
+          retention-days: 7
