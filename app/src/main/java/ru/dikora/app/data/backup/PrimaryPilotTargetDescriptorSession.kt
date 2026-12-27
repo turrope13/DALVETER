@@ -28,6 +28,7 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
     private val acquiredRoots: List<RootIdentity>,
     private val inspectionRecord: RestoreOperationJournal.Record?,
     private val inspectionOnly: Boolean,
+    private val bindingRootIdentity: RootIdentity?,
 ) : Closeable {
     enum class Decision { DENIED, PINNED, EXACT_REOPEN }
 
@@ -188,6 +189,13 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
         }
     }
 
+    /** Diagnostic binding decision only, never a permit or a writer. */
+    enum class BindingDecision { DENIED, BOUND, EXACT_REOPEN }
+    @Suppress("UNUSED_PARAMETER")
+    fun pinOperationBindingBeforePrepared(operationId: UUID): BindingDecision = BindingDecision.DENIED
+    @Suppress("UNUSED_PARAMETER")
+    fun inspectOperationBinding(operationId: UUID): BindingDecision = BindingDecision.DENIED
+
     private inline fun decide(block: () -> Decision): Decision = try {
         block()
     } catch (cancelled: CancellationException) {
@@ -301,9 +309,19 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
             operationId: UUID): PrimaryPilotTargetDescriptorSession? =
             open(journal, snapshots, references, descriptorRoot, target, operationId)
 
+        fun openForBindingPreparation(journal: RestoreOperationJournal, snapshots: RestoreSnapshotStore,
+            references: RestoreSnapshotReferenceStore, descriptorRoot: Path, target: OwnedTarget,
+            bindingRoot: Path): PrimaryPilotTargetDescriptorSession? =
+            open(journal, snapshots, references, descriptorRoot, target, null, bindingRoot)
+
+        fun openForBindingInspection(journal: RestoreOperationJournal, snapshots: RestoreSnapshotStore,
+            references: RestoreSnapshotReferenceStore, descriptorRoot: Path, target: OwnedTarget,
+            operationId: UUID, bindingRoot: Path): PrimaryPilotTargetDescriptorSession? =
+            open(journal, snapshots, references, descriptorRoot, target, operationId, bindingRoot)
+
         private fun open(journal: RestoreOperationJournal, snapshots: RestoreSnapshotStore,
             references: RestoreSnapshotReferenceStore, descriptorRoot: Path, target: OwnedTarget,
-            inspectionId: UUID?): PrimaryPilotTargetDescriptorSession? {
+            inspectionId: UUID?, bindingRoot: Path? = null): PrimaryPilotTargetDescriptorSession? {
             val lease = LocalRestoreWriteBarrier.instance.tryExclusive() ?: return null
             var transferred = false
             try {
@@ -313,6 +331,12 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
                 check(descriptor == descriptorRoot && owner == target.ownerRoot && prefs == target.preferencesRoot)
                 val roots = listOf(journal.storageRoot(), snapshots.storageRoot(), references.storageRoot(), descriptor, owner, prefs)
                 requireDisjointRestoreRoots(*roots.toTypedArray())
+                val binding = bindingRoot?.let {
+                    val checked = checkedRestoreRoot(it.toFile())
+                    check(checked == it)
+                    requireDisjointRestoreRoots(*(roots + checked).toTypedArray())
+                    rootIdentity(checked)
+                }
                 val identity = roots.map(::rootIdentity)
                 check(targetMarkerMatches(target))
                 for (name in listOf(target.gearFile, target.plannerFile)) {
@@ -324,7 +348,7 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
                     if (record != null && !record.state.isTerminal) return null
                 } else if (record == null || record.id != inspectionId || record.state !in setOf(RestoreJournalPhase.PREPARING, RestoreJournalPhase.PREPARED)) return null
                 return PrimaryPilotTargetDescriptorSession(lease, journal, snapshots, references, descriptor,
-                    target, identity, record, inspectionId != null).also { transferred = true }
+                    target, identity, record, inspectionId != null, binding).also { transferred = true }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {

@@ -267,7 +267,88 @@ class PrimaryPilotTargetDescriptorSessionTest {
         assertEquals(expected.second, verified.canonicalUtf8)
     }
 
-    private inner class Fixture : AutoCloseable {
+    @Test fun genuinePinnedDescriptorAndFourVerifiedEntriesShouldBindBeforePrepared() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            val expected = f.stagedExpectations(preparing.id)
+            assertEquals(4, expected.size)
+            for (entry in expected) assertStaged(entry, f.session.readStagedPrimary(entry.first))
+            f.assertActualEvidence(preparing)
+            val root = requireNotNull(f.bindingRoot)
+            assertTrue(root.listFiles()!!.isEmpty())
+            val observed = f.session.pinOperationBindingBeforePrepared(preparing.id)
+            println("PRIMARY_BINDING_VALID_OBSERVED $observed actualExclusive=true phase=PREPARING descriptorPinned=true fourVerifiedEntries=true syntheticOnly=true noMutation=true")
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.BOUND, observed)
+            val bindingFile = File(root, "${preparing.id}.primary-operation-binding-v1")
+            assertEquals(setOf(bindingFile.name), root.list()!!.toSet())
+            assertTrue(Files.isRegularFile(bindingFile.toPath(), LinkOption.NOFOLLOW_LINKS) && bindingFile.length() in 1..16384L)
+            val pinned = bindingFile.readBytes()
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.EXACT_REOPEN, f.session.inspectOperationBinding(preparing.id))
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            f.session.close()
+            requireNotNull(f.inspect(preparing.id, f.baseline.target)).use {
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.EXACT_REOPEN, it.inspectOperationBinding(preparing.id))
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, it.pinOperationBindingBeforePrepared(preparing.id))
+                assertArrayEquals(pinned, bindingFile.readBytes())
+            }
+            requireNotNull(f.inspect(preparing.id, f.candidate.target)).use {
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, it.inspectOperationBinding(preparing.id))
+                assertArrayEquals(pinned, bindingFile.readBytes())
+            }
+            assertEquals(prepared, f.journal.readForRecovery())
+        }
+    }
+
+    @Test fun missingDescriptorWrongOperationOrPreparedPhaseCannotBind() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.begin()
+            f.pinActualReferences(preparing)
+            f.assertActualEvidence(preparing)
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            assertEquals(PrimaryPilotTargetDescriptorSession.Decision.PINNED, f.session.pinBeforePrepared(preparing.id))
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.pinOperationBindingBeforePrepared(UUID.randomUUID()))
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            assertEquals(prepared, f.journal.readForRecovery())
+            assertTrue(requireNotNull(f.bindingRoot).listFiles()!!.isEmpty())
+        }
+    }
+
+    @Test fun partialPendingOrConflictingBindingNeverPromotedOrRewritten() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            val root = requireNotNull(f.bindingRoot)
+            val base = File(root, "${preparing.id}.primary-operation-binding-v1")
+            val states = listOf(base to byteArrayOf(1,2), File(root, "${base.name}.pending") to byteArrayOf(3,4), File(root, "${base.name}.bak") to byteArrayOf(5,6))
+            for ((file, bytes) in states) {
+                assertTrue(file.createNewFile()); file.writeBytes(bytes)
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.pinOperationBindingBeforePrepared(preparing.id))
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.inspectOperationBinding(preparing.id))
+                for ((existing, expected) in states.filter { it.first.exists() }) assertArrayEquals(expected, existing.readBytes())
+            }
+            assertEquals(states.map { it.first.name }.toSet(), root.list()!!.toSet())
+        }
+    }
+
+    @Test fun closedLeaseForeignScopeOrCompetingOwnerCannotBind() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            assertNull(f.open(f.baseline.target))
+            assertNull(LocalRestoreWriteBarrier.instance.tryExclusive())
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            f.session.close()
+            requireNotNull(f.inspect(preparing.id, f.candidate.target)).use { foreign ->
+                assertEquals(PrimaryPilotTargetDescriptorSession.Decision.DENIED, foreign.inspectPinned(preparing.id))
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, foreign.inspectOperationBinding(preparing.id))
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            }
+            assertEquals(prepared, f.journal.readForRecovery())
+            assertTrue(requireNotNull(f.bindingRoot).listFiles()!!.isEmpty())
+        }
+    }
+
+    private inner class Fixture(binding: Boolean = false) : AutoCloseable {
+        val bindingRoot = if (binding) folder.newFolder() else null
         val journal = RestoreOperationJournal(folder.newFolder())
         val snapshots = RestoreSnapshotStore(folder.newFolder(), 65536L)
         val refs = RestoreSnapshotReferenceStore(folder.newFolder())
@@ -276,10 +357,12 @@ class PrimaryPilotTargetDescriptorSessionTest {
         val candidate = OwnedPrimary("candidate", folder.newFolder())
         var session = requireNotNull(open(baseline.target))
 
-        fun open(target: PrimaryPilotTargetDescriptorSession.OwnedTarget) = PrimaryPilotTargetDescriptorSession.openForPreparation(
-            journal, snapshots, refs, checkedRestoreRoot(descriptorRoot), target)
-        fun inspect(id: UUID, target: PrimaryPilotTargetDescriptorSession.OwnedTarget) = PrimaryPilotTargetDescriptorSession.openForInspection(
-            journal, snapshots, refs, checkedRestoreRoot(descriptorRoot), target, id)
+        fun open(target: PrimaryPilotTargetDescriptorSession.OwnedTarget) =
+            if (bindingRoot == null) PrimaryPilotTargetDescriptorSession.openForPreparation(journal, snapshots, refs, checkedRestoreRoot(descriptorRoot), target)
+            else PrimaryPilotTargetDescriptorSession.openForBindingPreparation(journal, snapshots, refs, checkedRestoreRoot(descriptorRoot), target, checkedRestoreRoot(bindingRoot))
+        fun inspect(id: UUID, target: PrimaryPilotTargetDescriptorSession.OwnedTarget) =
+            if (bindingRoot == null) PrimaryPilotTargetDescriptorSession.openForInspection(journal, snapshots, refs, checkedRestoreRoot(descriptorRoot), target, id)
+            else PrimaryPilotTargetDescriptorSession.openForBindingInspection(journal, snapshots, refs, checkedRestoreRoot(descriptorRoot), target, id, checkedRestoreRoot(bindingRoot))
 
         fun begin(): RestoreOperationJournal.Record {
             check(session.isHeld())
