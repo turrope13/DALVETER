@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -44,6 +45,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -102,6 +104,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -381,6 +384,18 @@ fun AiAssistantScreen(
                     }
                 }
     }
+    val compactHistoryControls = (messageCount > 0 || processing) &&
+        (LocalConfiguration.current.screenWidthDp < 360 || LocalDensity.current.fontScale >= 1.3f)
+    val topActions: @Composable () -> Unit = {
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            TextButton(onClick = { showGuide = true }, modifier = Modifier.dvTestTag("dv_ai_guide")) {
+                Text("Офлайн-справка")
+            }
+            TextButton(onClick = { newConversation() }, enabled = !mutationLoading && !processing, modifier = Modifier.dvTestTag("dv_ai_new")) { Text("Новый диалог") }
+            TextButton(onClick = { showHistory = true }, enabled = !processing && !mutationLoading, modifier = Modifier.dvTestTag("dv_ai_history")) { Text("История (${current?.conversations?.size ?: 0})") }
+            moreMenu()
+        }
+    }
     Scaffold(
         bottomBar = {
             // Measure the composer before optional content so Send stays tappable on short screens.
@@ -419,14 +434,7 @@ fun AiAssistantScreen(
         Column(Modifier.fillMaxSize().padding(padding)) {
             if(swiss!=null) AiSwissHeader(swiss,onBack)
             else DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
-            if(!swissEmpty) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                TextButton(onClick = { showGuide = true }, modifier = Modifier.dvTestTag("dv_ai_guide")) {
-                    Text("Офлайн-справка")
-                }
-                TextButton(onClick = { newConversation() }, enabled = !mutationLoading && !processing, modifier = Modifier.dvTestTag("dv_ai_new")) { Text("Новый диалог") }
-                TextButton(onClick = { showHistory = true }, enabled = !processing && !mutationLoading, modifier = Modifier.dvTestTag("dv_ai_history")) { Text("История (${current?.conversations?.size ?: 0})") }
-                moreMenu()
-            }
+            if (!swissEmpty && !compactHistoryControls) topActions()
             error?.let { AiNotice(it, isError = true) }
             if (!showComposer) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -458,7 +466,8 @@ fun AiAssistantScreen(
                     ) { Text("Настроить локальную модель Qwen") }
                 }
             }
-            val actualControls: @Composable () -> Unit = {
+            val actualControls: @Composable (Dp?) -> Unit = { railMax ->
+            val railActionModifier = if (railMax != null) Modifier.widthIn(max = railMax).heightIn(min = 48.dp) else Modifier
             if (swissEmpty && swiss != null) AiSwissPrivacyStatus(swiss,privacySummary,modeLabel,onProvider={showAiSettings=true})
             else AiPrivacyStatusCard(
                 privacySummary = privacySummary,
@@ -471,7 +480,7 @@ fun AiAssistantScreen(
             }
                 if (launchContext.module != null) AiNotice("Точка входа: ${launchContext.module.label}${launchContext.title?.let { " · $it" }.orEmpty()}. Контекст читается только при включённом доступе к этому модулю.")
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    AiMode.entries.forEach { mode -> FilterChip(selected = selectedMode == mode, enabled = !processing, onClick = { selectedMode = mode; scope.launch { withContext(Dispatchers.IO) { repository.updatePreferences { it.copy(mode = mode) } }.also { if (it is AiWriteResult.Saved) snapshot = it.snapshot } } }, label = { Text(mode.label) }) }
+                    AiMode.entries.forEach { mode -> FilterChip(selected = selectedMode == mode, enabled = !processing, onClick = { selectedMode = mode; scope.launch { withContext(Dispatchers.IO) { repository.updatePreferences { it.copy(mode = mode) } }.also { if (it is AiWriteResult.Saved) snapshot = it.snapshot } } }, modifier = railActionModifier, label = { Text(mode.label) }) }
                 }
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).dvTestTag("dv_ai_prompts").padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(
@@ -482,7 +491,11 @@ fun AiAssistantScreen(
                         Triple("sonar", "Подбери бюджетный эхолот", AiMode.GEAR),
                         Triple("bear", "Что делать при встрече с медведем?", AiMode.SAFETY),
                         Triple("fishing_gear", "Проверь снаряжение к рыбалке", AiMode.GEAR)
-                    ).forEach { (id, prompt, mode) -> TextButton(onClick = { selectedMode = mode; send(prompt) }, enabled = !processing && !mutationLoading, modifier = Modifier.dvTestTag("dv_ai_prompt_$id")) { Text(prompt, maxLines = 1, overflow = TextOverflow.Ellipsis) } }
+                    ).forEach { (id, prompt, mode) ->
+                        TextButton(onClick = { selectedMode = mode; send(prompt) }, enabled = !processing && !mutationLoading, modifier = railActionModifier.dvTestTag("dv_ai_prompt_$id")) {
+                            if (railMax == null) Text(prompt, maxLines = 1, overflow = TextOverflow.Ellipsis) else Text(prompt)
+                        }
+                    }
                 }
                 actionNotice?.let { notice ->
                     Surface(
@@ -497,7 +510,24 @@ fun AiAssistantScreen(
                     }
                 }
             }
-                if(!swissEmpty) actualControls()
+                if (!swissEmpty) {
+                    if (compactHistoryControls) {
+                        // Compact history keeps the toolbar inside the same bounded controls viewport.
+                        // The fixed header and composer retain their existing placement; history gets the remaining body.
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            if (maxHeight.value.isFinite()) {
+                                val railMax = (maxWidth - 24.dp).coerceAtLeast(48.dp)
+                                Column(Modifier.fillMaxWidth().heightIn(max = maxHeight * 0.45f).verticalScroll(rememberScrollState())) {
+                                    topActions()
+                                    actualControls(railMax)
+                                }
+                            } else {
+                                topActions()
+                                actualControls(null)
+                            }
+                        }
+                    } else actualControls(null)
+                }
                 val greetingContent: @Composable () -> Unit = {
                         if(!swissEmpty) Text("Привет!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                         Text("Задай конкретный вопрос. Я распознаю несколько тематик, ищу локальные записи и показываю источники. При недостатке данных скажу об этом.", style = MaterialTheme.typography.bodyMedium)
@@ -532,7 +562,7 @@ fun AiAssistantScreen(
                                 AiSwissActionRow("Офлайн-справка","Материалы без сети и модели",Icons.AutoMirrored.Rounded.MenuBook,swiss,"dv_ai_guide",onClick={showGuide=true})
                                 moreMenu()
                             }
-                            actualControls()
+                            actualControls(null)
                             Column(Modifier.fillMaxWidth().padding(horizontal=18.dp)){greetingContent()}
                             auxiliaryActions()
                         }
@@ -1203,6 +1233,10 @@ private fun AiMessageCard(
         Column(Modifier.padding(12.dp)) {
             val headerTitle = when {
                 user -> "Ты"
+                message.role == AiMessageRole.ASSISTANT && message.evidenceSummary.startsWith("Онлайн-пилот DALVETER · ответ удалённой модели; факты не проверены.") ->
+                    "Тестовый онлайн-пилот · факты не проверены"
+                message.role == AiMessageRole.ASSISTANT && message.evidenceSummary.startsWith("Онлайн-пилот недоступен · офлайн-ответ DALVETER. ") ->
+                    "Офлайн-ответ DALVETER · пилот недоступен"
                 message.evidenceSummary.startsWith("Офлайн-справка DALVETER.") -> "Справка DALVETER · без нейросети"
                 message.evidenceSummary.startsWith("Офлайн-поиск по энциклопедии") -> "Энциклопедия · офлайн-поиск"
                 isQwenAnswerEvidence(message.evidenceSummary) -> "Модель Qwen2.5 · на телефоне"
@@ -1239,11 +1273,15 @@ private fun AiMessageCard(
                 }
                 if (message.evidenceSummary.isNotBlank()) Text("Основание: ${message.evidenceSummary}", Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 message.sources.forEach { source -> TextButton(onClick = { onSource(source) }) { Text("${source.module.label}: ${source.title}${source.detail.takeIf(String::isNotBlank)?.let { " · $it" }.orEmpty()}", maxLines = 2, overflow = TextOverflow.Ellipsis) } }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = onCopy) { Icon(Icons.Rounded.ContentCopy, null); Text("Копировать") }
-                    TextButton(onClick = { onRate(AiAnswerRating.USEFUL) }) { Text(if (message.rating == AiAnswerRating.USEFUL) "✓ Полезно" else "Полезно") }
-                    TextButton(onClick = { onRate(AiAnswerRating.NOT_USEFUL) }) { Text(if (message.rating == AiAnswerRating.NOT_USEFUL) "✓ Не помогло" else "Не помогло") }
+                val compactReplyActions = LocalConfiguration.current.screenWidthDp < 360 || LocalDensity.current.fontScale >= 1.3f
+                val replyActions: @Composable (Modifier) -> Unit = { actionModifier ->
+                    TextButton(onClick = onCopy, modifier = actionModifier) { Icon(Icons.Rounded.ContentCopy, null); Text("Копировать") }
+                    TextButton(onClick = { onRate(AiAnswerRating.USEFUL) }, modifier = actionModifier.heightIn(min = 48.dp)) { Text(if (message.rating == AiAnswerRating.USEFUL) "✓ Полезно" else "Полезно") }
+                    TextButton(onClick = { onRate(AiAnswerRating.NOT_USEFUL) }, modifier = actionModifier.heightIn(min = 48.dp)) { Text(if (message.rating == AiAnswerRating.NOT_USEFUL) "✓ Не помогло" else "Не помогло") }
                 }
+                if (compactReplyActions) {
+                    Column(Modifier.fillMaxWidth()) { replyActions(Modifier.fillMaxWidth().heightIn(min = 48.dp)) }
+                } else Row(verticalAlignment = Alignment.CenterVertically) { replyActions(Modifier) }
             }
         }
     }

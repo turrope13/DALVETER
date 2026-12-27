@@ -16,6 +16,17 @@ class AiRepository(
     val cloudProvider: CloudAiProvider = CloudAiProvider(),
     val localLlmProvider: LocalLlmProvider? = null
 ) {
+    private var onlinePilotTransport: AiOnlinePilotTransport? = null
+
+    /** Isolated injection seam. Ordinary construction has no pilot transport. */
+    internal constructor(
+        storage: AiStorage,
+        gateway: AiContextGateway,
+        onlinePilotTransport: AiOnlinePilotTransport,
+    ) : this(storage, gateway) {
+        this.onlinePilotTransport = onlinePilotTransport
+    }
+
     fun load(): AiLoadResult = storage.load()
 
     fun updatePreferences(transform: (AiPreferences) -> AiPreferences): AiWriteResult = storage.update { snapshot ->
@@ -154,13 +165,23 @@ class AiRepository(
         mode: AiMode,
         encyclopediaOnly: Boolean,
     ): AiWriteResult {
-        val question = sanitizeAiText(prompt).trim()
+        val pilotRequested = isReservedAiPilotCommand(prompt)
+        val pilot = if (pilotRequested) {
+            if (encyclopediaOnly || mode != AiMode.LOCAL) return AiWriteResult.Failure(AI_PILOT_DISABLED_MESSAGE)
+            onlinePilotTransport ?: return AiWriteResult.Failure(AI_PILOT_DISABLED_MESSAGE)
+        } else null
+        val question = if (pilotRequested) {
+            parseAiPilotQuestion(prompt) ?: return AiWriteResult.Failure(AI_PILOT_DISABLED_MESSAGE)
+        } else sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot ?: return AiWriteResult.Failure((storage.load() as? AiLoadResult.Failure)?.message ?: "Не удалось прочитать историю AI.")
         val conversation = before.conversations.singleOrNull { it.id == conversationId }
             ?: return AiWriteResult.Failure("Диалог AI больше не найден. Создай новый диалог.")
         if (conversation.messages.size + 2 > AiStorage.MAX_MESSAGES_PER_CONVERSATION) return AiWriteResult.Failure("Диалог достиг лимита ${AiStorage.MAX_MESSAGES_PER_CONVERSATION} сообщений. Создай новый диалог; история не удалена.")
         val preferences = before.preferences.copy(mode = mode)
+        if (pilotRequested && (preferences.providerMode != AiProviderMode.AUTO || !preferences.isCloudConsentGranted)) {
+            return AiWriteResult.Failure(AI_PILOT_DISABLED_MESSAGE)
+        }
         if (preferences.providerMode == AiProviderMode.DISABLED) return AiWriteResult.Failure("Интеллектуальный ассистент отключён в настройках.")
         val previous = conversation.messages.filter { it.role == AiMessageRole.USER && it.createdAt >= (conversation.contextResetAt ?: 0L) }.takeLast(5).map { it.text }
         val fieldGuide = fieldAdviceLimit(question, previous)?.let { limit ->
@@ -171,7 +192,11 @@ class AiRepository(
         } ?: findFishingMethodsGuide(question, mode, conversation.context)
         val fixedAppHelp = AiTopicRouting.isFixedAppHelp(question)
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
-        val context = if (fieldGuide != null) {
+        // Synthetic pilot scope is deliberately narrow; unclassified free-form text is local.
+        val eligiblePilot = pilot != null && fieldGuide == null && !fixedAppHelp && requested == null &&
+            conversation.context == AiLaunchContext() && !AiFollowUpPolicy.isFollowUp(question) &&
+            isSyntheticArithmeticPilotQuestion(question)
+        val context = if (eligiblePilot || fieldGuide != null) {
             AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false)
         } else if (encyclopediaOnly) try {
             gateway.read(preferences.copy(usePersonalData = false), AiLaunchContext(), AiModule.KNOWLEDGE)
@@ -182,14 +207,14 @@ class AiRepository(
         } else if (fixedAppHelp) AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false) else try { gateway.read(preferences, conversation.context, requested, analyzeAll = mode == AiMode.DATA, relatedModules = relatedModulesFor(requested ?: conversation.context.module)) }
         catch (cancelled: CancellationException) { throw cancelled }
         catch (error: Exception) { AiContextRead(emptyList(), listOf(error.message ?: "Не удалось прочитать разрешённые источники."), emptySet()) }
-        val chatTurns = modelHistory(conversation, preferences)
+        val chatTurns = if (pilotRequested) emptyList() else modelHistory(conversation, preferences)
             .map { QwenChatTurn(role = if (it.role == AiMessageRole.USER) "user" else "assistant", text = it.text) }
 
         // 1. Internet Product & Gear Search detection
         val isGearPriceSearch = listOf("найди", "купить", "цена", "цены", "дешевле", "эхолот", "катушк", "палатк", "комплект").any { question.contains(it, true) } &&
             (question.contains("руб", true) || question.contains("купить", true) || question.contains("дешев", true) || question.contains("эхолот", true) || question.contains("катушк", true))
         val structured = useLocalEvidence(requested, mode, conversation.context)
-        val productReport = if (fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
+        val productReport = if (!pilotRequested && fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
             internetSearchEngine.searchProducts(question, isOnline = true, context.records)
         } else null
 
@@ -223,7 +248,45 @@ class AiRepository(
         } else if (fixedAppHelp) {
             // Fixed application guidance must not be sent to a model or read personal stores.
             engine.answer(question, mode, conversation.context, context).copy(providerAttribution = AiProviderType.DETERMINISTIC_CORE)
-        } else if (structured) {
+        } else if (eligiblePilot) {
+            // Revalidate immediately before dispatch; an in-flight call cannot be recalled here.
+            val latest = (storage.load() as? AiLoadResult.Success)?.snapshot
+                ?: return AiWriteResult.Failure("Не удалось подтвердить разрешение онлайн-пилота.")
+            val current = latest.conversations.singleOrNull { it.id == conversationId }
+                ?: return AiWriteResult.Failure("Диалог удалён до запроса.")
+            try {
+                requireAiRequestUnchanged(before, conversation, latest, current)
+                require(latest.preferences.isCloudConsentGranted && latest.preferences.providerMode == AiProviderMode.AUTO)
+            } catch (_: IllegalArgumentException) {
+                return AiWriteResult.Failure("Разрешение или контекст изменились; онлайн-запрос отменён.")
+            }
+            currentCoroutineContext().ensureActive()
+            // Only the composed protocol adapter requires this concrete, request-local storage permit.
+            // The original direct fake seam stays unchanged; the app's normal constructor remains null.
+            val permit = if (pilot is AiProtocolPilotTransport) AiPilotRequestPermit.capture(storage, before, conversation) else null
+            val outcome = try {
+                if (pilot is AiProtocolPilotTransport) pilot.askWithPermit(question, checkNotNull(permit))
+                else checkNotNull(pilot).ask(question)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                AiOnlinePilotOutcome.Unavailable
+            }
+            currentCoroutineContext().ensureActive()
+            // A denied or unreadable permit cannot become an offline fallback saved under a stale request.
+            if (permit != null && !permit.stillCurrent()) return AiWriteResult.Failure("Разрешение или контекст изменились; ответ не сохранён.")
+            val remoteText = (outcome as? AiOnlinePilotOutcome.Answer)?.text?.let(::boundedPilotAnswer)
+            if (remoteText != null) {
+                AiAnswer(text = remoteText, mode = mode, evidenceSummary =
+                    "Онлайн-пилот DALVETER · ответ удалённой модели; факты не проверены.",
+                    providerAttribution = AiProviderType.CLOUD_LLM)
+            } else {
+                val fallback = engine.answer(question, mode, AiLaunchContext(), context)
+                fallback.copy(evidenceSummary = "Онлайн-пилот недоступен · офлайн-ответ DALVETER. " + fallback.evidenceSummary,
+                    actionDraft = null, providerAttribution = AiProviderType.DETERMINISTIC_CORE)
+            }
+        } else if (pilotRequested || structured) {
+            // Explicit pilot commands that are not in its narrow safe scope use only local evidence.
             engine.answer(question, mode, conversation.context, context, previous,
                 preferences.userProfile, preferences.feedbackProfile)
                 .copy(providerAttribution = AiProviderType.DETERMINISTIC_CORE)
@@ -308,6 +371,7 @@ class AiRepository(
             requestJob?.ensureActive()
             val current = latest.conversations.singleOrNull { it.id == conversationId } ?: error("Диалог удалён до сохранения ответа.")
             requireAiRequestUnchanged(before, conversation, latest, current)
+            if (pilotRequested) require(latest.preferences.isCloudConsentGranted && latest.preferences.providerMode == AiProviderMode.AUTO)
             val title = if (current.messages.isEmpty()) question.take(72).ifBlank { "Диалог AI" } else current.title
             val updated = current.copy(title = title, updatedAt = maxOf(now + 1, current.updatedAt + 1L), context = current.context, messages = current.messages + user + response)
             latest.copy(preferences = if (encyclopediaOnly) latest.preferences else latest.preferences.copy(mode = mode), conversations = (latest.conversations.map { if (it.id == conversationId) updated else it }).sortedByDescending { it.updatedAt })
@@ -320,6 +384,8 @@ class AiRepository(
         mode: AiMode,
         onToken: suspend (String) -> Unit
     ): AiWriteResult {
+        // A pilot exchange is committed once, never published as unverified partial tokens.
+        if (isReservedAiPilotCommand(prompt)) return askAndSave(conversationId, prompt, mode, encyclopediaOnly = false)
         val question = sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot
@@ -480,6 +546,52 @@ internal data class AiInsightBatch(
     val warnings: List<String>,
 )
 
+private const val AI_PILOT_DISABLED_MESSAGE =
+    "Онлайн-помощник не подключён. Команды /онлайн и /pc пока отключены; задай вопрос без команды."
+
+private const val AI_PILOT_QUESTION_LIMIT = 800
+private const val AI_PILOT_ANSWER_LIMIT = AiStorage.MAX_MESSAGE_LENGTH
+
+private fun wellFormedPilotText(text: String): Boolean = text.indices.all { i ->
+    val c = text[i]
+    when {
+        c.isHighSurrogate() -> i + 1 < text.length && text[i + 1].isLowSurrogate()
+        c.isLowSurrogate() -> i > 0 && text[i - 1].isHighSurrogate()
+        c.category == CharCategory.FORMAT -> false
+        c.isISOControl() -> c == '\n' || c == '\r' || c == '\t'
+        else -> true
+    }
+}
+
+private fun parseAiPilotQuestion(prompt: String): String? {
+    // Bound the command as well as the raw question before any redaction or storage access.
+    if (prompt.length > AI_PILOT_QUESTION_LIMIT + 64 || !wellFormedPilotText(prompt) || prompt.any { it.isISOControl() }) return null
+    val parts = prompt.trimStart().split(Regex("\\s+"), limit = 3)
+    if (parts.size != 3 || !parts[0].equals("/онлайн", ignoreCase = true) || parts[1] != "согласен") return null
+    val raw = parts[2].trim()
+    if (raw.isEmpty() || raw.length > AI_PILOT_QUESTION_LIMIT || isReservedAiPilotCommand(raw)) return null
+    return sanitizeAiText(raw, AI_PILOT_QUESTION_LIMIT).trim().takeIf { it.isNotBlank() }
+}
+
+// Synthetic-only allowlist: an explicit calculation request, two bounded integers, one operator.
+// A redacted credential label may remain but never its original value. All uncertain text is local.
+private val syntheticArithmeticPilot = Regex(
+    "(?:сколько будет|вычисли|посчитай)\\s+[0-9]{1,6}\\s*(?:плюс|минус|умножить на|разделить на|[+*×÷/−-])\\s*[0-9]{1,6}\\s*\\??(?:\\s+(?:пароль|password)\\s*:\\s*\\[скрыто\\])?",
+    RegexOption.IGNORE_CASE
+)
+private fun isSyntheticArithmeticPilotQuestion(question: String): Boolean = syntheticArithmeticPilot.matches(question)
+
+private fun boundedPilotAnswer(text: String): String? {
+    if (text.isBlank() || text.length > AI_PILOT_ANSWER_LIMIT || !wellFormedPilotText(text)) return null
+    return sanitizeAiText(text, AI_PILOT_ANSWER_LIMIT).trim().takeIf { it.isNotBlank() }
+}
+
+/** Only a reserved first token; ordinary questions mentioning a command stay on the existing path. */
+internal fun isReservedAiPilotCommand(prompt: String): Boolean {
+    val token = prompt.trimStart().takeWhile { !it.isWhitespace() }
+    return token.equals("/онлайн", ignoreCase = true) || token.equals("/pc", ignoreCase = true)
+}
+
 /** Reject results produced from a previous conversation or privacy/provider configuration. */
 internal fun requireAiRequestUnchanged(
     before: AiSnapshot,
@@ -496,6 +608,51 @@ internal fun requireAiRequestUnchanged(
     // user profile changes must invalidate an answer generated under the former configuration.
     require(latest.preferences.copy(mode = before.preferences.mode) == before.preferences) {
         "Настройки AI изменились во время генерации. Ответ не сохранён."
+    }
+}
+
+/**
+ * Opaque call-scoped permit based on the actual repository storage and original request snapshot.
+ * Not a caller-supplied Boolean, transport credential, returned result, or exchange descriptor.
+ * Observe changes without holding any storage lock across a suspend/dispatch; no recall guarantee.
+ */
+internal class AiPilotRequestPermit private constructor(
+    private val storage: AiStorage,
+    private val before: AiSnapshot,
+    private val conversation: AiConversation,
+) {
+    private var begun = false
+    private var denied = false
+
+    internal fun begin(): Boolean {
+        if (begun || denied) { denied = true; return false }
+        begun = true
+        return stillCurrent()
+    }
+
+    internal fun stillCurrent(): Boolean {
+        if (!begun || denied) return false
+        val valid = try {
+            val latest = (storage.load() as? AiLoadResult.Success)?.snapshot
+            val current = latest?.conversations?.singleOrNull { it.id == conversation.id }
+            if (latest == null || current == null) false else {
+                requireAiRequestUnchanged(before, conversation, latest, current)
+                latest.preferences.isCloudConsentGranted && latest.preferences.providerMode == AiProviderMode.AUTO
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            false
+        }
+        if (!valid) denied = true // Sticky only for this call, even if a changed setting is later restored.
+        return valid
+    }
+
+    override fun toString(): String = "AiPilotRequestPermit(redacted)"
+
+    companion object {
+        internal fun capture(storage: AiStorage, before: AiSnapshot, conversation: AiConversation): AiPilotRequestPermit =
+            AiPilotRequestPermit(storage, before, conversation)
     }
 }
 
