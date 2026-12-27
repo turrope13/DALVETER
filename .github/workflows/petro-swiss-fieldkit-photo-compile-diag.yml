@@ -1,0 +1,166 @@
+name: DALVETER exact Swiss Tools field-kit photo compiler diagnostic only
+on:
+  push:
+    branches: ['integration/petro-swiss-fieldkit-photo-compile-diag-20261227']
+    paths: ['.github/workflows/petro-swiss-fieldkit-photo-compile-diag.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-fieldkit-photo-compile-diag
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-fieldkit-photo-compile-diag-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '59d38b47c449542f9bbf9e73184c4b6a9321b910' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-fieldkit-photo-compile-diag]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 59d38b47c449542f9bbf9e73184c4b6a9321b910
+      SOURCE_TREE: 394260821d61f99e443e03f2aecac378bff5d3a2
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact failed test fixture unchanged and workflow-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-fieldkit-photo-compile-diag.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-photo-compile.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-photo-compile.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt)" = 3280ad413e793650e7c115276af58da4a62f6f06
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-fieldkit-photo-red.yml)" = bf41a56bb0259cf58cf7de0570f6eb42880d0087
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-fieldkit-photo-compile-diag" >> "$GITHUB_ENV"
+          echo 'FIELDKIT_PHOTO_COMPILE_SCOPE_OK unchanged failed fixture; workflow-only'
+      - name: Bind actual previous compile-stage and classifier failure
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52133124152'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='59d38b47c449542f9bbf9e73184c4b6a9321b910'
+          assert r['id']==52133124152 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-fieldkit-photo-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161204407314 and job['run_id']==52133124152 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact accepted independent source and added photo test-only scope','Bind actual accepted independent no-Weather full regression'):assert steps.get(n)==('completed','success')
+          for n in ('Run exact existing controls fallback and root photo RED in separate JVM groups','Require exact terminal missing-photo RED and three independent unchanged controls'):assert steps.get(n)==('completed','failure')
+          print('FIELDKIT_PHOTO_COMPILE_PRIOR_FAILURE_METADATA_OK 52133124152 161204407314')
+          PYMETA
+      - name: Compile once without executing any tests or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e app/build/test-results/testDebugUnitTest
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle :app:compileDebugUnitTestKotlin)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/photo-compile-dry.txt" 2>&1
+          grep -q '^:app:compileDebugUnitTestKotlin SKIPPED$' "$RUNNER_TEMP/photo-compile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(test[^ ]*|connected[^ ]*|assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/photo-compile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/photo-compile.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/photo-compile.rc"
+          echo "FIELDKIT_PHOTO_COMPILE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/photo-compile.log" | tail -10 || true
+          test "$rc" = 0 || test "$rc" = 1
+      - name: Classify only exact fixture compiler line and allowlisted category
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          log=temp/'photo-compile.log'
+          assert log.is_file() and not log.is_symlink() and 0<log.stat().st_size<=50_000_000
+          rc=(temp/'photo-compile.rc').read_text().strip();assert rc in ('0','1')
+          filename='app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt'
+          # Only known exact git path under the checkout, numeric location and fixed categories.
+          # Never print compiler message, raw source, absolute path, or surrounding log.
+          pattern=re.compile(r'^e: (?:file://)?[^\r\n]*?/'+re.escape(filename)+r':([0-9]{1,5}):([0-9]{1,4})\s+([^\r\n]{1,2000})$')
+          categories=[
+              ('conflicting_import',re.compile(r"Conflicting import, imported name 'Modifier' is ambiguous\.?")),
+              ('unresolved_modifier',re.compile(r"Unresolved reference(?:: |\s+)'?Modifier'?\.?")),
+              ('unresolved_reference',re.compile(r'Unresolved reference.*')),
+              ('overload_ambiguity',re.compile(r'Overload resolution ambiguity.*')),
+              ('type_mismatch',re.compile(r'(?:Argument type mismatch|Type mismatch|Initializer type mismatch|Return type mismatch).*')),
+              ('inaccessible',re.compile(r'Cannot access.*')),
+          ]
+          target=[];unmatched=0;failed=False
+          for line in log.open(errors='replace'):
+              line=line.rstrip('\r\n')
+              if line=='> Task :app:compileDebugUnitTestKotlin FAILED':failed=True
+              if not line.startswith('e: '):continue
+              m=pattern.fullmatch(line)
+              if not m:unmatched+=1;continue
+              loc,col,msg=m.groups()
+              kind=next((k for k,p in categories if p.fullmatch(msg)),'other')
+              target.append((int(loc),int(col),kind))
+          assert len(target)<=50 and unmatched<=200
+          for loc,col,kind in sorted(set(target)):print('FIELDKIT_PHOTO_COMPILER_DIAG line='+str(loc)+' column='+str(col)+' category='+kind)
+          print('FIELDKIT_PHOTO_COMPILER_RESULT rc='+rc+' exactFixture='+str(len(target))+' otherErrors='+str(unmatched)+' taskFailed='+str(int(failed))+' tests=0 APK=0 AAB=0')
+          if rc=='0':
+              assert not failed and not target and unmatched==0
+              print('FIELDKIT_PHOTO_COMPILE_NONREPRO no tests executed')
+          else:
+              assert failed and target and unmatched==0
+              print('FIELDKIT_PHOTO_COMPILE_FAILURE_CLASSIFIED no tests executed')
+          PY
