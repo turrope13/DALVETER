@@ -23,12 +23,17 @@ class RiskReview29Test(unittest.TestCase):
             self.assertEqual('PARTIALLY_VERIFIED',row['sourceStatus'])
             self.assertEqual('https://www.rpohv.ru/security/?nick=20240726',row['sourceUrl'])
             self.assertIn('не провер',row['body'])
-    def test_unavailable_official_documents_not_promoted(self):
-        for ident in ('safety-autumn-fishing-weather','rules-hunting-official-check'):
-            row=self.rows[ident]
-            self.assertEqual('NEEDS_VERIFICATION',row['sourceStatus'])
-            self.assertIsNone(row['verifiedAt'])
-            self.assertIn('11.12.2026',row['body'])
+    def test_hunting_reference_scope57(self):
+        row=self.rows['rules-hunting-official-check']
+        self.assertEqual('PARTIALLY_VERIFIED',row['sourceStatus'])
+        self.assertIn('consultant.ru',row['sourceUrl'])
+        self.assertIn('не подтверждены',row['body'])
+        self.assertIn('региональные акты',row['body'])
+    def test_autumn_fishing_scope_review57(self):
+        row=self.rows['safety-autumn-fishing-weather']
+        self.assertEqual('PARTIALLY_VERIFIED',row['sourceStatus'])
+        self.assertIn('индексированной выдержке',row['body'])
+        self.assertIn('SAFETY_GUIDANCE',[e['kind'] for e in row['evidence']])
     def test_cold_water_scoped_source_review32(self):
         row=self.rows['safety-cold-water']
         self.assertEqual('PARTIALLY_VERIFIED',row['sourceStatus'])

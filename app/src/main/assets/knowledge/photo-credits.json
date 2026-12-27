@@ -6958,5 +6958,29 @@
     "identityReviewed": true,
     "assetPath": "knowledge/photos/0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b.webp",
     "sha256": "0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b"
+  },
+  "fish-peled": {
+    "author": "Ilya Filippov",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/348806368",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/348806368/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Пелядь (Coregonus peled). iNaturalist, запись GBIF 4516898563.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/35cc571be2d62e7c2a187dab0886813d8a79ac153e93a0cc1e6b1886d3974bfd.webp",
+    "sha256": "35cc571be2d62e7c2a187dab0886813d8a79ac153e93a0cc1e6b1886d3974bfd"
+  },
+  "plant-maryin-root": {
+    "author": "Igor Karyakin",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/661369949",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/661369949/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Пион уклоняющийся (Paeonia anomala). iNaturalist, запись GBIF 6334696432.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/1395d68c5722cd9042a8e90ac78c3bb3b4dd9ce90aa9b979c36b450182b1e10e.webp",
+    "sha256": "1395d68c5722cd9042a8e90ac78c3bb3b4dd9ce90aa9b979c36b450182b1e10e"
   }
 }

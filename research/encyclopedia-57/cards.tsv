@@ -1,0 +1,742 @@
+id	title	category	change	status	scientific_name	sources	evidence	covers
+fish-perch-eu	Окунь речной	FISH	same	PARTIALLY_VERIFIED	Perca fluviatilis	https://www.gbif.org/taxon/6V3PB	TAXONOMY	True
+fish-pike	Щука	FISH	same	PARTIALLY_VERIFIED	Esox lucius	https://www.fishbase.se/summary/Esox-lucius.html	TAXONOMY	True
+fish-zander	Судак	FISH	same	PARTIALLY_VERIFIED	Sander lucioperca	https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?genus=Sander&species=lucioperca&tbl=species	TAXONOMY	False
+bird-mallard	Кряква	BIRDS	same	PARTIALLY_VERIFIED	Anas platyrhynchos	https://www.gbif.org/ru/species/9761484	TAXONOMY	True
+bird-capercaillie	Глухарь	BIRDS	same	PARTIALLY_VERIFIED	Tetrao urogallus	https://www.gbif.org/taxon/55QS7	TAXONOMY	True
+bird-whooper-swan	Лебедь-кликун	BIRDS	same	PARTIALLY_VERIFIED	Cygnus cygnus	https://www.gbif.org/taxon/32ZQ7	TAXONOMY	True
+mammal-moose	Лось	MAMMALS	same	PARTIALLY_VERIFIED	Alces alces	https://www.mammaldiversity.org/taxon/1006285/	TAXONOMY	True
+mammal-red-fox	Лисица обыкновенная	MAMMALS	same	PARTIALLY_VERIFIED	Vulpes vulpes	https://www.mammaldiversity.org/taxon/1005977/	TAXONOMY	True
+mammal-brown-bear	Бурый медведь: наблюдение с дистанции	MAMMALS	edited	PARTIALLY_VERIFIED	Ursus arctos	https://www.mammaldiversity.org/taxon/1005935/	TAXONOMY	True
+plant-berries-caution	Ягоды: безопасное определение прежде сбора	PLANTS	same	PARTIALLY_VERIFIED	-	https://www.rpohv.ru/security/?nick=20240726	SAFETY_GUIDANCE	True
+plant-conifers	Сосна и ель: первые признаки для наблюдения	PLANTS	same	PARTIALLY_VERIFIED	-	https://www.canr.msu.edu/news/pine_spruce_or_fir_getting_to_know_michigan_evergreen_trees	TAXONOMY	True
+tracks-hoofprints	Копытные следы: что можно и нельзя заключить	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-fox	Следы лисицы	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-hare	Заячья дорожка на снегу	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+gear-layering	Одежда слоями для переменчивой погоды	GEAR	edited	PARTIALLY_VERIFIED	-	https://www.rei.com/learn/expert-advice/layering-basics.html?related-style-id=203404	SAFETY_GUIDANCE	False
+gear-day-pack	Проверка дневного рюкзака	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+guide-first-outing	Первый выход: маршрут и план возврата	GUIDES	edited	PARTIALLY_VERIFIED	-	https://24.mchs.gov.ru/deyatelnost/press-centr/novosti/5810328	SAFETY_GUIDANCE	False
+guide-leave-no-trace	Бережное наблюдение за природой	GUIDES	same	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/000/wildlifewatching.htm	SAFETY_GUIDANCE	False
+season-finland-overview	Сезоны природы России: как читать местные признаки	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://www.usanpn.org/node/223	-	False
+safety-emergency-plan	Экстренная связь в России	SAFETY	same	PARTIALLY_VERIFIED	-	https://60.mchs.gov.ru/deyatelnost/press-centr/novosti/5790783	-	False
+safety-cold-water	Холодная вода и риск переохлаждения	SAFETY	same	PARTIALLY_VERIFIED	-	https://53.mchs.gov.ru/deyatelnost/rekomendacii-naseleniyu/pravila-povedeniya-na-vodnyh-obektah/kak-izbezhat-pereohlazhdeniya-v-vode	SAFETY_GUIDANCE	False
+rules-fishing-official-check	Рыбалка в России: как проверить ограничения	REGULATIONS	same	PARTIALLY_VERIFIED	-	https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/	-	False
+rules-hunting-official-check	Охота в России: как проверить документы и территорию	REGULATIONS	edited	PARTIALLY_VERIFIED	-	https://www.consultant.ru/document/cons_doc_LAW_361066/2ff7a8c72de3994f30496a0ccbb1ddafdaddf518/	-	False
+fish-roach	Плотва	FISH	same	PARTIALLY_VERIFIED	Rutilus rutilus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-bream	Лещ	FISH	same	PARTIALLY_VERIFIED	Abramis brama	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+bird-common-crane	Серый журавль	BIRDS	same	PARTIALLY_VERIFIED	Grus grus	https://www.gbif.org/taxon/3HFDF	TAXONOMY	True
+bird-great-spotted-woodpecker	Большой пёстрый дятел	BIRDS	same	PARTIALLY_VERIFIED	Dendrocopos major	https://api.gbif.org/v1/species/2477968	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammal-eurasian-lynx	Рысь	MAMMALS	same	PARTIALLY_VERIFIED	Lynx lynx	https://www.mammaldiversity.org/taxon/1006007/	TAXONOMY	True
+mammal-eurasian-beaver	Обыкновенный бобр	MAMMALS	same	PARTIALLY_VERIFIED	Castor fiber	https://www.mammaldiversity.org/taxon/1001958/	TAXONOMY	True
+plant-birch	Берёзы	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/2875008	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-sphagnum	Сфагновые мхи	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/2668958	TAXONOMY,RUSSIAN_OCCURRENCES	True
+tracks-beaver-signs	Признаки присутствия бобра	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+guide-nature-observation	Дневник наблюдений природы	GUIDES	same	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/000/wildlifewatching.htm	SAFETY_GUIDANCE	False
+gear-pack-fit	Настройка рюкзака	GEAR	edited	PARTIALLY_VERIFIED	-	https://www.rei.com/learn/expert-advice/backpack.html?related-style-id=151847	-	False
+gear-footwear	Обувь для маршрута	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-offline-navigation	Офлайн-навигация	GEAR	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+guide-route-review	Проверка маршрута перед выходом	GUIDES	edited	PARTIALLY_VERIFIED	-	https://18.mchs.gov.ru/deyatelnost/poleznaya-informaciya/rekomendacii-naseleniyu/pamyatki/bezopasnost-na-prirode/turistam-idushchim-v-pohod	SAFETY_GUIDANCE	False
+guide-field-notes	Полевые записи	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.inaturalist.org/posts/2035-observation-location-accuracy	-	True
+guide-water-planning	Планирование запаса воды	GUIDES	same	PARTIALLY_VERIFIED	-	https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html	SAFETY_GUIDANCE	False
+season-spring-thaw	Весенняя распутица	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://home.nps.gov/glac/planyourvisit/watersafety.htm	SAFETY_GUIDANCE	False
+season-autumn-daylight	Осенний световой день	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/hiking-safety.htm	SAFETY_GUIDANCE	False
+guide-trip-review	Разбор завершённого похода	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/upload/NPS-Trip-Planning-Guide-Package-1.pdf#page=8	-	False
+fish-tench	Линь	FISH	same	PARTIALLY_VERIFIED	Tinca tinca	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-ruff	Ёрш	FISH	same	PARTIALLY_VERIFIED	Gymnocephalus cernua	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-burbot	Налим	FISH	same	PARTIALLY_VERIFIED	Lota lota	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-crucian	Золотой карась	FISH	same	PARTIALLY_VERIFIED	Carassius carassius	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-bleak	Уклейка	FISH	same	PARTIALLY_VERIFIED	Alburnus alburnus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-ide	Язь	FISH	same	PARTIALLY_VERIFIED	Leuciscus idus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-chub	Голавль	FISH	same	PARTIALLY_VERIFIED	Squalius cephalus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-rudd	Краснопёрка	FISH	same	PARTIALLY_VERIFIED	Scardinius erythrophthalmus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-whitefish	Сиги	FISH	edited	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/2350934	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-grayling	Хариус	FISH	same	PARTIALLY_VERIFIED	Thymallus thymallus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-salmon	Атлантический лосось	FISH	same	PARTIALLY_VERIFIED	Salmo salar	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-trout	Кумжа	FISH	same	PARTIALLY_VERIFIED	Salmo trutta	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+birds-teal	Чирок-свистунок	BIRDS	same	PARTIALLY_VERIFIED	Anas crecca	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-goldeneye	Обыкновенный гоголь	BIRDS	same	PARTIALLY_VERIFIED	Bucephala clangula	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-tufted-duck	Хохлатая чернеть	BIRDS	same	PARTIALLY_VERIFIED	Aythya fuligula	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-goosander	Большой крохаль	BIRDS	same	PARTIALLY_VERIFIED	Mergus merganser	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-black-grouse	Тетерев	BIRDS	same	PARTIALLY_VERIFIED	Lyrurus tetrix	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-hazel-grouse	Рябчик	BIRDS	same	PARTIALLY_VERIFIED	Tetrastes bonasia	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-willow-ptarmigan	Белая куропатка	BIRDS	same	PARTIALLY_VERIFIED	Lagopus lagopus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-white-tailed-eagle	Орлан-белохвост	BIRDS	same	PARTIALLY_VERIFIED	Haliaeetus albicilla	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-osprey	Скопа	BIRDS	same	PARTIALLY_VERIFIED	Pandion haliaetus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-raven	Ворон	BIRDS	same	PARTIALLY_VERIFIED	Corvus corax	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-jay	Сойка	BIRDS	same	PARTIALLY_VERIFIED	Garrulus glandarius	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-magpie	Сорока	BIRDS	same	PARTIALLY_VERIFIED	Pica pica	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-great-tit	Большая синица	BIRDS	same	PARTIALLY_VERIFIED	Parus major	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-blue-tit	Лазоревка	BIRDS	same	PARTIALLY_VERIFIED	Cyanistes caeruleus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-bullfinch	Снегирь	BIRDS	same	PARTIALLY_VERIFIED	Pyrrhula pyrrhula	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-blackbird	Чёрный дрозд	BIRDS	same	PARTIALLY_VERIFIED	Turdus merula	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-fieldfare	Рябинник	BIRDS	same	PARTIALLY_VERIFIED	Turdus pilaris	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-cuckoo	Обыкновенная кукушка	BIRDS	same	PARTIALLY_VERIFIED	Cuculus canorus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-tawny-owl	Серая неясыть	BIRDS	same	PARTIALLY_VERIFIED	Strix aluco	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-great-grey-owl	Бородатая неясыть	BIRDS	same	PARTIALLY_VERIFIED	Strix nebulosa	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-black-woodpecker	Желна	BIRDS	same	PARTIALLY_VERIFIED	Dryocopus martius	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-kingfisher	Обыкновенный зимородок	BIRDS	same	PARTIALLY_VERIFIED	Alcedo atthis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+mammals-wolf	Волк	MAMMALS	same	PARTIALLY_VERIFIED	Canis lupus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-roe-deer	Европейская косуля	MAMMALS	same	PARTIALLY_VERIFIED	Capreolus capreolus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-red-deer	Благородный олень	MAMMALS	same	PARTIALLY_VERIFIED	Cervus elaphus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-wild-boar	Кабан	MAMMALS	same	PARTIALLY_VERIFIED	Sus scrofa	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-mountain-hare	Заяц-беляк	MAMMALS	same	PARTIALLY_VERIFIED	Lepus timidus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-brown-hare	Заяц-русак	MAMMALS	same	PARTIALLY_VERIFIED	Lepus europaeus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-squirrel	Обыкновенная белка	MAMMALS	same	PARTIALLY_VERIFIED	Sciurus vulgaris	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-otter	Выдра	MAMMALS	same	PARTIALLY_VERIFIED	Lutra lutra	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-badger	Барсук	MAMMALS	same	PARTIALLY_VERIFIED	Meles meles	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-pine-marten	Лесная куница	MAMMALS	same	PARTIALLY_VERIFIED	Martes martes	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-stoat	Горностай	MAMMALS	same	PARTIALLY_VERIFIED	Mustela erminea	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-weasel	Ласка	MAMMALS	same	PARTIALLY_VERIFIED	Mustela nivalis	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-raccoon-dog	Енотовидная собака	MAMMALS	same	PARTIALLY_VERIFIED	Nyctereutes procyonoides	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-hedgehog	Европейский ёж	MAMMALS	same	PARTIALLY_VERIFIED	Erinaceus europaeus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+plants-pine	Сосна обыкновенная	PLANTS	same	PARTIALLY_VERIFIED	Pinus sylvestris	https://powo.science.kew.org/taxon/263353-1	TAXONOMY	True
+plants-spruce	Ель европейская	PLANTS	same	PARTIALLY_VERIFIED	Picea abies	https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A262609-1	TAXONOMY	True
+plants-aspen	Осина	PLANTS	same	PARTIALLY_VERIFIED	Populus tremula	https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A302387-2	TAXONOMY	True
+plants-alder	Ольха	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/2876099	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plants-rowan	Рябина обыкновенная	PLANTS	same	PARTIALLY_VERIFIED	Sorbus aucuparia	https://www.gbif.org/species/3012167	TAXONOMY	True
+plants-juniper	Можжевельник обыкновенный	PLANTS	same	PARTIALLY_VERIFIED	Juniperus communis	https://www.gbif.org/species/2684709	TAXONOMY	True
+plants-willow	Ивы	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/3039576	TAXONOMY,RUSSIAN_OCCURRENCES	False
+plants-bilberry	Черника	PLANTS	same	PARTIALLY_VERIFIED	Vaccinium myrtillus	https://www.gbif.org/species/2882833	TAXONOMY	False
+plants-lingonberry	Брусника	PLANTS	same	PARTIALLY_VERIFIED	Vaccinium vitis-idaea	https://www.gbif.org/species/2882835	TAXONOMY	True
+plants-cranberry	Клюква	PLANTS	same	PARTIALLY_VERIFIED	-	https://www.kuzbs.ru/index.php/ru/kollekcii/s/104-semejstvo-ericaceae/261-oxycoccus-palustris-klyukva-bolotnaya	TAXONOMY	True
+plants-cloudberry	Морошка	PLANTS	same	PARTIALLY_VERIFIED	Rubus chamaemorus	https://www.gbif.org/species/2998290	TAXONOMY	True
+plants-heather	Вереск обыкновенный	PLANTS	same	PARTIALLY_VERIFIED	Calluna vulgaris	https://www.gbif.org/species/2882482	TAXONOMY	True
+plants-horsetail	Хвощи	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/2687913	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plants-reindeer-lichen	Кустистые лишайники	PLANTS	same	PARTIALLY_VERIFIED	-	https://britishlichensociety.org.uk/sites/default/files/document-downloads/Next%20Steps%20Field%20Guide%20Part%202.PDF#page=2	TAXONOMY	True
+tracks-squirrel-signs	Следы белки	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-boar-signs	Следы кабана	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-deer-signs	Следы оленевых	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-bird-tracks	Следы птиц	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-woodpecker-signs	Признаки активности дятлов	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-animal-trail	Звериные тропы	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	True
+tracks-track-photo	Фотографирование следов	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/000/animaltracks.htm	-	False
+tracks-track-weather	Влияние погоды на следы	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/000/animaltracks.htm	-	False
+birds-chaffinch	Зяблик	BIRDS	same	PARTIALLY_VERIFIED	Fringilla coelebs	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-brambling	Вьюрок	BIRDS	same	PARTIALLY_VERIFIED	Fringilla montifringilla	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-greenfinch	Зеленушка	BIRDS	same	PARTIALLY_VERIFIED	Chloris chloris	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-goldfinch	Щегол	BIRDS	same	PARTIALLY_VERIFIED	Carduelis carduelis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-siskin	Чиж	BIRDS	same	PARTIALLY_VERIFIED	Spinus spinus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-waxwing	Свиристель	BIRDS	same	PARTIALLY_VERIFIED	Bombycilla garrulus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-nuthatch	Поползень	BIRDS	same	PARTIALLY_VERIFIED	Sitta europaea	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-treecreeper	Обыкновенная пищуха	BIRDS	same	PARTIALLY_VERIFIED	Certhia familiaris	https://www.gbif.org/species/2487603	TAXONOMY	True
+birds-robin	Зарянка	BIRDS	same	PARTIALLY_VERIFIED	Erithacus rubecula	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-redstart	Обыкновенная горихвостка	BIRDS	same	PARTIALLY_VERIFIED	Phoenicurus phoenicurus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-wagtail	Белая трясогузка	BIRDS	same	PARTIALLY_VERIFIED	Motacilla alba	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-starling	Обыкновенный скворец	BIRDS	same	PARTIALLY_VERIFIED	Sturnus vulgaris	https://www.gbif.org/species/9809229	TAXONOMY	False
+birds-lapwing	Чибис	BIRDS	same	PARTIALLY_VERIFIED	Vanellus vanellus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-curlew	Большой кроншнеп	BIRDS	same	PARTIALLY_VERIFIED	Numenius arquata	https://www.gbif.org/species/2481792	TAXONOMY	True
+birds-snipe	Бекас	BIRDS	same	PARTIALLY_VERIFIED	Gallinago gallinago	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-woodcock	Вальдшнеп	BIRDS	same	PARTIALLY_VERIFIED	Scolopax rusticola	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-grey-heron	Серая цапля	BIRDS	same	PARTIALLY_VERIFIED	Ardea cinerea	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-cormorant	Большой баклан	BIRDS	same	PARTIALLY_VERIFIED	Phalacrocorax carbo	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-common-tern	Речная крачка	BIRDS	same	PARTIALLY_VERIFIED	Sterna hirundo	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-black-headed-gull	Озёрная чайка	BIRDS	same	PARTIALLY_VERIFIED	Chroicocephalus ridibundus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-common-gull	Сизая чайка	BIRDS	same	PARTIALLY_VERIFIED	Larus canus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-eider	Обыкновенная гага	BIRDS	same	PARTIALLY_VERIFIED	Somateria mollissima	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-mute-swan	Лебедь-шипун	BIRDS	same	PARTIALLY_VERIFIED	Cygnus olor	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-greylag	Серый гусь	BIRDS	same	PARTIALLY_VERIFIED	Anser anser	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-barnacle-goose	Белощёкая казарка	BIRDS	same	PARTIALLY_VERIFIED	Branta leucopsis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-kestrel	Обыкновенная пустельга	BIRDS	same	PARTIALLY_VERIFIED	Falco tinnunculus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-sparrowhawk	Перепелятник	BIRDS	same	PARTIALLY_VERIFIED	Accipiter nisus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-buzzard	Обыкновенный канюк	BIRDS	same	PARTIALLY_VERIFIED	Buteo buteo	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+fish-eel	Европейский угорь	FISH	same	PARTIALLY_VERIFIED	Anguilla anguilla	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-smelt	Европейская корюшка	FISH	same	PARTIALLY_VERIFIED	Osmerus eperlanus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-vendace	Ряпушка	FISH	same	PARTIALLY_VERIFIED	Coregonus albula	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-stickleback	Трёхиглая колюшка	FISH	same	PARTIALLY_VERIFIED	Gasterosteus aculeatus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-nine-spined	Девятииглая колюшка	FISH	same	PARTIALLY_VERIFIED	Pungitius pungitius	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-flounder	Речная камбала	FISH	same	PARTIALLY_VERIFIED	Platichthys flesus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-herring	Атлантическая сельдь	FISH	same	PARTIALLY_VERIFIED	Clupea harengus	https://www.fishbase.se/summary/clupea-harengus.html	TAXONOMY	True
+fish-sprat	Европейский шпрот	FISH	same	PARTIALLY_VERIFIED	Sprattus sprattus	https://www.fishbase.se/summary/Sprattus-sprattus	TAXONOMY	True
+fish-gudgeon	Обыкновенный пескарь	FISH	same	PARTIALLY_VERIFIED	Gobio gobio	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-dace	Елец	FISH	same	PARTIALLY_VERIFIED	Leuciscus leuciscus	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-silver-bream	Густера	FISH	same	PARTIALLY_VERIFIED	Blicca bjoerkna	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+fish-asp	Жерех	FISH	same	PARTIALLY_VERIFIED	Leuciscus aspius	https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list	TAXONOMY	True
+plants-oak	Дуб черешчатый	PLANTS	same	PARTIALLY_VERIFIED	Quercus robur	https://powo.science.kew.org/taxon/304293-2	TAXONOMY	True
+plants-maple	Клён остролистный	PLANTS	same	PARTIALLY_VERIFIED	Acer platanoides	https://powo.science.kew.org/taxon/781455-1	TAXONOMY	True
+plants-lime	Липа мелколистная	PLANTS	same	PARTIALLY_VERIFIED	Tilia cordata	https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A835277-1	TAXONOMY	True
+plants-ash	Ясень обыкновенный	PLANTS	same	PARTIALLY_VERIFIED	Fraxinus excelsior	https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A609009-1	TAXONOMY	True
+plants-bird-cherry	Черёмуха обыкновенная	PLANTS	same	PARTIALLY_VERIFIED	Prunus padus	https://www.gbif.org/species/3021037	TAXONOMY	True
+plants-hazel	Лещина обыкновенная	PLANTS	same	PARTIALLY_VERIFIED	Corylus avellana	https://www.gbif.org/species/2875979	TAXONOMY	True
+plants-blackcurrant	Смородина чёрная	PLANTS	same	PARTIALLY_VERIFIED	Ribes nigrum	https://www.gbif.org/species/2986192	TAXONOMY	True
+plants-raspberry	Малина обыкновенная	PLANTS	same	PARTIALLY_VERIFIED	Rubus idaeus	https://www.gbif.org/species/2993094	TAXONOMY	True
+plants-wild-strawberry	Земляника лесная	PLANTS	same	PARTIALLY_VERIFIED	Fragaria vesca	https://www.gbif.org/species/3029817	TAXONOMY	True
+plants-wood-sorrel	Кислица обыкновенная	PLANTS	same	PARTIALLY_VERIFIED	Oxalis acetosella	https://www.gbif.org/species/8211958	TAXONOMY	True
+plants-lily-valley	Ландыш майский	PLANTS	same	PARTIALLY_VERIFIED	Convallaria majalis	https://www.rpohv.ru/security/?nick=20240726	TAXONOMY	True
+plants-baneberry	Воронец колосистый	PLANTS	same	PARTIALLY_VERIFIED	Actaea spicata	https://powo.science.kew.org/taxon/303913-2	TAXONOMY	True
+plants-daphne	Волчеягодник весной — цветки на ветвях	PLANTS	same	PARTIALLY_VERIFIED	-	https://www.rpohv.ru/security/?nick=20240726	SAFETY_GUIDANCE	True
+plants-nettle	Крапива двудомная	PLANTS	same	PARTIALLY_VERIFIED	Urtica dioica	https://www.gbif.org/species/7960979	TAXONOMY	True
+plants-fireweed	Иван-чай узколистный	PLANTS	same	PARTIALLY_VERIFIED	Chamaenerion angustifolium	https://www.gbif.org/species/6428353	TAXONOMY	True
+plants-meadowsweet	Таволга вязолистная	PLANTS	same	PARTIALLY_VERIFIED	Filipendula ulmaria	https://www.gbif.org/species/2987999	TAXONOMY	True
+plants-yarrow	Тысячелистник обыкновенный	PLANTS	same	PARTIALLY_VERIFIED	Achillea millefolium	https://www.gbif.org/species/3120060	TAXONOMY	True
+plants-dandelion	Одуванчики	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/7787708	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plants-reed	Тростник обыкновенный	PLANTS	same	PARTIALLY_VERIFIED	Phragmites australis	https://api.gbif.org/v1/species/5290149	TAXONOMY,RUSSIAN_OCCURRENCES	False
+plants-water-lily	Кувшинки	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/2882411	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plants-yellow-water-lily	Кубышка жёлтая	PLANTS	same	PARTIALLY_VERIFIED	Nuphar lutea	https://www.gbif.org/species/7551339	TAXONOMY	False
+plants-sundew	Росянки	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/3190721	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plants-bog-rosemary	Подбел многолистный	PLANTS	same	PARTIALLY_VERIFIED	Andromeda polifolia	https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A30021967-2	TAXONOMY	True
+plants-clubmoss	Плауны	PLANTS	same	PARTIALLY_VERIFIED	-	https://plants.ces.ncsu.edu/plants/lycopodium-clavatum/	TAXONOMY	True
+plants-polytrichum	Кукушкин лён	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/2683053	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammals-mink	Американская норка	MAMMALS	same	PARTIALLY_VERIFIED	Neovison vison	https://api.gbif.org/v1/species/2433652	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammals-polecat	Лесной хорёк	MAMMALS	same	PARTIALLY_VERIFIED	Mustela putorius	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-water-vole	Водяная полёвка	MAMMALS	same	PARTIALLY_VERIFIED	Arvicola amphibius	https://www.gbif.org/species/4265185	TAXONOMY	True
+mammals-bank-vole	Рыжая полёвка	MAMMALS	same	PARTIALLY_VERIFIED	Clethrionomys glareolus	https://api.gbif.org/v1/species/2439140	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammals-wood-mouse	Лесная мышь	MAMMALS	same	PARTIALLY_VERIFIED	Apodemus sylvaticus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-shrew	Обыкновенная бурозубка	MAMMALS	same	PARTIALLY_VERIFIED	Sorex araneus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-mole	Европейский крот	MAMMALS	same	PARTIALLY_VERIFIED	Talpa europaea	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-bat	Летучие мыши	MAMMALS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/734	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammals-ringed-seal	Кольчатая нерпа	MAMMALS	same	PARTIALLY_VERIFIED	Pusa hispida	https://www.gbif.org/species/5219369	TAXONOMY	True
+mammals-grey-seal	Серый тюлень	MAMMALS	same	PARTIALLY_VERIFIED	Halichoerus grypus	https://www.gbif.org/species/2434806	TAXONOMY	True
+tracks-snow-track	Следы на снегу	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/000/animaltracks.htm	-	True
+tracks-mud-track	Следы на влажном грунте	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/000/animaltracks.htm	-	False
+tracks-feather-find	Найденные перья	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.allaboutbirds.org/news/theres-a-bird-nesting-near-my-house-what-should-i-do/	SAFETY_GUIDANCE	False
+tracks-pellet-find	Погадки птиц	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-bark-rub	Потёртости коры	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-feeding-sign	Следы кормления	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+gear-headlamp	Налобный фонарь	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	True
+gear-powerbank	Внешний аккумулятор	GEAR	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/hiking-safety.htm	-	True
+gear-drybag	Гермомешок	GEAR	edited	PARTIALLY_VERIFIED	-	https://www.rei.com/product/C12279/sealline-discovery-dry-bag-5-liters	-	True
+gear-rainwear	Дождевая одежда	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-gloves	Походные перчатки	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-socks	Походные носки	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-trekking-poles	Треккинговые палки	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	True
+gear-sleeping-pad	Туристический коврик	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-sleeping-bag	Спальный мешок	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-tent	Палатка	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	True
+gear-repair-kit	Ремонтный комплект	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-compass	Компас	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-map-case	Защита бумажной карты	GEAR	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-binoculars	Бинокль	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-camera	Камера для наблюдений	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-water-container	Ёмкость для питьевой воды	GEAR	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-first-aid-kit	Походная аптечка	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-whistle	Сигнальный свисток	GEAR	same	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+gear-reflective	Светоотражающие элементы	GEAR	edited	PARTIALLY_VERIFIED	-	https://assets.publishing.service.gov.uk/media/61ba1439e90e070449d49fe0/the-highway-code-alteration-to-the-highway-code.pdf#page=6	-	False
+gear-gear-check	Проверка снаряжения	GEAR	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+guides-packing-list	Список вещей	GUIDES	edited	PARTIALLY_VERIFIED	-	https://33.mchs.gov.ru/deyatelnost/press-centr/novosti/5778906	SAFETY_GUIDANCE	False
+guides-group-plan	Подготовка группового выхода	GUIDES	edited	PARTIALLY_VERIFIED	-	https://06.mchs.gov.ru/deyatelnost/press-centr/novosti/5758267	SAFETY_GUIDANCE	False
+guides-turnaround	Время разворота	GUIDES	edited	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/hiking-safety.htm	SAFETY_GUIDANCE	False
+guides-offline-check	Проверка телефона без сети	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm	SAFETY_GUIDANCE	False
+guides-photo-scale	Масштаб на полевой фотографии	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/wwphotography.htm	SAFETY_GUIDANCE	False
+guides-photo-light	Свет при наблюдениях	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/wwphotography.htm	SAFETY_GUIDANCE	False
+guides-birdwatching	Наблюдение за птицами	GUIDES	same	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/000/wildlifewatching.htm	SAFETY_GUIDANCE	False
+guides-forest-observation	Наблюдение в лесу	GUIDES	same	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/000/wildlifewatching.htm	SAFETY_GUIDANCE	False
+guides-shore-observation	Наблюдение с берега	GUIDES	edited	PARTIALLY_VERIFIED	-	https://home.nps.gov/glac/planyourvisit/watersafety.htm	SAFETY_GUIDANCE	False
+guides-phenology	Фенологический дневник	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.usanpn.org/node/223	-	False
+guides-repeat-observation	Повторные наблюдения	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.usanpn.org/node/223	-	False
+guides-uncertain-id	Неуверенное определение вида	GUIDES	edited	PARTIALLY_VERIFIED	-	https://help.inaturalist.org/en/support/solutions/articles/151000170241-what-is-an-identification-	-	False
+guides-privacy-nature	Приватность природных наблюдений	GUIDES	edited	PARTIALLY_VERIFIED	-	https://help.inaturalist.org/en/support/solutions/articles/151000233080	-	False
+guides-route-alternatives	Запасные маршруты	GUIDES	edited	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/hiking-safety.htm	SAFETY_GUIDANCE	False
+guides-rest-planning	Планирование остановок	GUIDES	edited	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/hiking-safety.htm	SAFETY_GUIDANCE	False
+guides-waste-pack	Возврат отходов	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/000/idkt_lnt.htm	-	False
+guides-gear-drying	Просушка экипировки	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.rei.com/learn/expert-advice/caring-sleeping-bag.html	-	False
+guides-trip-budget	Планирование расходов похода	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.consumerfinance.gov/documents/7276/cfpb_my-new-money-goal_worksheet.pdf#page=2	-	False
+guides-field-log-quality	Качество полевых записей	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.inaturalist.org/posts/2035-observation-location-accuracy	-	False
+guides-map-reading	Чтение топографической карты	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.usgs.gov/faqs/what-a-topographic-map?items_per_page=6&page=1	-	False
+seasonal-winter-daylight	Зимний световой день	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/hiking-safety.htm	SAFETY_GUIDANCE	False
+seasonal-summer-heat	Летняя жара	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/heat-and-cold-illness-in-travelers.html	SAFETY_GUIDANCE	False
+seasonal-autumn-rain	Осенние дожди	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://home.nps.gov/articles/hiking-safety.htm	SAFETY_GUIDANCE	False
+seasonal-spring-birds	Весенние наблюдения птиц	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://www.usanpn.org/node/223	-	False
+seasonal-autumn-migration	Осенние миграции	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://www.usanpn.org/node/223	-	False
+seasonal-winter-tracks	Зимние следы	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/000/animaltracks.htm	-	False
+seasonal-summer-insects	Летняя активность насекомых	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://www.cdc.gov/ticks/prevention/	SAFETY_GUIDANCE	False
+seasonal-spring-flowering	Весеннее цветение	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://www.usanpn.org/node/223	-	False
+seasonal-autumn-leaves	Осенняя окраска листьев	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://www.usanpn.org/node/223	-	False
+seasonal-freeze-thaw	Замерзание и оттаивание	SEASONAL	edited	PARTIALLY_VERIFIED	-	https://home.nps.gov/glac/planyourvisit/watersafety.htm	SAFETY_GUIDANCE	False
+tracks-lynx-sign	Признаки присутствия рыси	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-wolf-sign	Признаки присутствия волка	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-otter-sign	Признаки присутствия выдры	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-marten-sign	Следы куньих	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-badger-sign	Признаки присутствия барсука	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-nest-observation	Найденное птичье гнездо	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.allaboutbirds.org/news/theres-a-bird-nesting-near-my-house-what-should-i-do/	SAFETY_GUIDANCE	False
+tracks-cone-sign	Обработанные шишки	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/blog/animal-tracks-id-kids	-	False
+tracks-track-series	Серия отпечатков	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/000/animaltracks.htm	-	False
+tracks-track-overlap	Перекрывающиеся следы	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/000/animaltracks.htm	-	False
+tracks-track-sketch	Зарисовка следа	TRACKS	edited	PARTIALLY_VERIFIED	-	https://www.nps.gov/articles/000/animaltracks.htm	-	False
+plants-silver-birch	Берёза повислая	PLANTS	same	PARTIALLY_VERIFIED	Betula pendula	https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A295174-1	TAXONOMY	True
+plants-downy-birch	Берёза пушистая	PLANTS	same	PARTIALLY_VERIFIED	Betula pubescens	https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A295185-1	TAXONOMY	True
+plants-grey-alder	Ольха серая	PLANTS	same	PARTIALLY_VERIFIED	Alnus incana	https://powo.science.kew.org/taxon/30106706-2	TAXONOMY	True
+plants-black-alder	Ольха чёрная	PLANTS	same	PARTIALLY_VERIFIED	Alnus glutinosa	https://powo.science.kew.org/taxon/30036759-2	TAXONOMY	True
+plants-goat-willow	Ива козья	PLANTS	same	PARTIALLY_VERIFIED	Salix caprea	https://powo.science.kew.org/taxon/303599-2	TAXONOMY	True
+plants-buckthorn	Крушина ломкая	PLANTS	same	PARTIALLY_VERIFIED	Frangula alnus	https://powo.science.kew.org/taxon/717344-1	TAXONOMY	True
+plants-honeysuckle	Жимолость лесная	PLANTS	same	PARTIALLY_VERIFIED	Lonicera xylosteum	https://powo.science.kew.org/taxon/149194-1	TAXONOMY	True
+plants-twinflower	Линнея северная	PLANTS	same	PARTIALLY_VERIFIED	Linnaea borealis	https://www.gbif.org/species/5334220	TAXONOMY	True
+plants-may-lily	Майник двулистный	PLANTS	same	PARTIALLY_VERIFIED	Maianthemum bifolium	https://www.gbif.org/species/2769317	TAXONOMY	True
+plants-wood-anemone	Ветреница дубравная	PLANTS	same	PARTIALLY_VERIFIED	Anemone nemorosa	https://www.gbif.org/species/3033263	TAXONOMY	True
+plants-hepatica	Печёночница благородная	PLANTS	same	PARTIALLY_VERIFIED	Hepatica nobilis	https://www.gbif.org/species/5371699	TAXONOMY	True
+plants-marsh-marigold	Калужница болотная	PLANTS	same	PARTIALLY_VERIFIED	Caltha palustris	https://www.gbif.org/species/5371685	TAXONOMY	True
+plants-globeflower	Купальница европейская	PLANTS	same	PARTIALLY_VERIFIED	Trollius europaeus	https://www.gbif.org/species/3033289	TAXONOMY	True
+plants-wood-geranium	Герань лесная	PLANTS	same	PARTIALLY_VERIFIED	Geranium sylvaticum	https://www.gbif.org/species/2891147	TAXONOMY	True
+plants-red-clover	Клевер луговой	PLANTS	same	PARTIALLY_VERIFIED	Trifolium pratense	https://www.gbif.org/species/8324121	TAXONOMY	True
+plants-white-clover	Клевер ползучий	PLANTS	same	PARTIALLY_VERIFIED	Trifolium repens	https://www.gbif.org/species/5358748	TAXONOMY	True
+plants-plantain	Подорожник большой	PLANTS	same	PARTIALLY_VERIFIED	Plantago major	https://www.gbif.org/species/3189767	TAXONOMY	True
+plants-coltsfoot	Мать-и-мачеха	PLANTS	same	PARTIALLY_VERIFIED	Tussilago farfara	https://www.gbif.org/species/3149879	TAXONOMY	True
+plants-tansy	Пижма обыкновенная	PLANTS	same	PARTIALLY_VERIFIED	Tanacetum vulgare	https://www.gbif.org/species/3118274	TAXONOMY	True
+plants-mugwort	Полынь обыкновенная	PLANTS	same	PARTIALLY_VERIFIED	Artemisia vulgaris	https://www.gbif.org/species/3120946	TAXONOMY	True
+plants-angelica	Дягили	PLANTS	same	PARTIALLY_VERIFIED	-	https://old.bigenc.ru/biology/text/1969923	TAXONOMY	True
+plants-cow-parsley	Купырь лесной	PLANTS	same	PARTIALLY_VERIFIED	Anthriscus sylvestris	https://www.gbif.org/species/5371742	TAXONOMY	True
+plants-water-hemlock	Опасные зонтичные у воды — как избежать отравления	PLANTS	same	PARTIALLY_VERIFIED	-	https://pda.04.rospotrebnadzor.ru/index.php/san-nadzor/2015-10-01-05-48-10/4730-21052015.html	SAFETY_GUIDANCE	True
+plants-bogbean	Вахта трёхлистная	PLANTS	same	PARTIALLY_VERIFIED	Menyanthes trifoliata	https://www.gbif.org/species/5341511	TAXONOMY	True
+plants-marsh-cinquefoil	Сабельник болотный	PLANTS	same	PARTIALLY_VERIFIED	Comarum palustre	https://www.gbif.org/species/3020532	TAXONOMY	True
+plants-timothy	Тимофеевка луговая	PLANTS	same	PARTIALLY_VERIFIED	Phleum pratense	https://www.gbif.org/species/9014945	TAXONOMY	True
+plants-orchard-grass	Ежа сборная	PLANTS	same	PARTIALLY_VERIFIED	Dactylis glomerata	https://www.gbif.org/species/2705308	TAXONOMY	True
+plants-bracken	Орляк обыкновенный	PLANTS	same	PARTIALLY_VERIFIED	Pteridium aquilinum	https://www.gbif.org/species/5275012	TAXONOMY	True
+plants-male-fern	Щитовник мужской	PLANTS	same	PARTIALLY_VERIFIED	Dryopteris filix-mas	https://www.gbif.org/species/5275132	TAXONOMY	True
+plants-lady-fern	Кочедыжник женский	PLANTS	same	PARTIALLY_VERIFIED	Athyrium filix-femina	https://www.gbif.org/species/5275044	TAXONOMY	True
+plants-field-horsetail	Хвощ полевой	PLANTS	same	PARTIALLY_VERIFIED	Equisetum arvense	https://www.gbif.org/species/7924597	TAXONOMY	True
+plants-haircap-moss	Кукушкин лён обыкновенный	PLANTS	same	PARTIALLY_VERIFIED	Polytrichum commune	https://www.gbif.org/species/2683084	TAXONOMY	True
+plants-feather-moss	Плевроциум Шребера	PLANTS	same	PARTIALLY_VERIFIED	Pleurozium schreberi	https://www.gbif.org/species/2679715	TAXONOMY	True
+birds-coal-tit	Московка	BIRDS	same	PARTIALLY_VERIFIED	Periparus ater	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-crested-tit	Хохлатая синица	BIRDS	same	PARTIALLY_VERIFIED	Lophophanes cristatus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-willow-tit	Пухляк	BIRDS	same	PARTIALLY_VERIFIED	Poecile montanus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-long-tailed-tit	Ополовник	BIRDS	same	PARTIALLY_VERIFIED	Aegithalos caudatus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-goldcrest	Желтоголовый королёк	BIRDS	same	PARTIALLY_VERIFIED	Regulus regulus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-wren	Крапивник	BIRDS	same	PARTIALLY_VERIFIED	Troglodytes troglodytes	https://www.gbif.org/species/5231438	TAXONOMY	True
+birds-dunnock	Лесная завирушка	BIRDS	same	PARTIALLY_VERIFIED	Prunella modularis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-willow-warbler	Пеночка-весничка	BIRDS	same	PARTIALLY_VERIFIED	Phylloscopus trochilus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-chiffchaff	Пеночка-теньковка	BIRDS	same	PARTIALLY_VERIFIED	Phylloscopus collybita	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-wood-warbler	Пеночка-трещотка	BIRDS	same	PARTIALLY_VERIFIED	Phylloscopus sibilatrix	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-blackcap	Славка-черноголовка	BIRDS	same	PARTIALLY_VERIFIED	Sylvia atricapilla	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-garden-warbler	Садовая славка	BIRDS	same	PARTIALLY_VERIFIED	Sylvia borin	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-whitethroat	Серая славка	BIRDS	same	PARTIALLY_VERIFIED	Curruca communis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-pied-flycatcher	Мухоловка-пеструшка	BIRDS	same	PARTIALLY_VERIFIED	Ficedula hypoleuca	https://www.gbif.org/species/2492606	TAXONOMY	True
+birds-spotted-flycatcher	Серая мухоловка	BIRDS	same	PARTIALLY_VERIFIED	Muscicapa striata	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-song-thrush	Певчий дрозд	BIRDS	same	PARTIALLY_VERIFIED	Turdus philomelos	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-redwing	Белобровик	BIRDS	same	PARTIALLY_VERIFIED	Turdus iliacus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-mistle-thrush	Дрозд-деряба	BIRDS	same	PARTIALLY_VERIFIED	Turdus viscivorus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-yellowhammer	Обыкновенная овсянка	BIRDS	same	PARTIALLY_VERIFIED	Emberiza citrinella	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-reed-bunting	Камышовая овсянка	BIRDS	same	PARTIALLY_VERIFIED	Emberiza schoeniclus	https://api.gbif.org/v1/species/2491557	TAXONOMY,RUSSIAN_OCCURRENCES	True
+birds-tree-pipit	Лесной конёк	BIRDS	same	PARTIALLY_VERIFIED	Anthus trivialis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-meadow-pipit	Луговой конёк	BIRDS	same	PARTIALLY_VERIFIED	Anthus pratensis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-skylark	Полевой жаворонок	BIRDS	same	PARTIALLY_VERIFIED	Alauda arvensis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-barn-swallow	Деревенская ласточка	BIRDS	same	PARTIALLY_VERIFIED	Hirundo rustica	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-house-martin	Городская ласточка	BIRDS	same	PARTIALLY_VERIFIED	Delichon urbicum	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-sand-martin	Береговая ласточка	BIRDS	same	PARTIALLY_VERIFIED	Riparia riparia	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-swift	Чёрный стриж	BIRDS	same	PARTIALLY_VERIFIED	Apus apus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-wood-pigeon	Вяхирь	BIRDS	same	PARTIALLY_VERIFIED	Columba palumbus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-stock-dove	Клинтух	BIRDS	same	PARTIALLY_VERIFIED	Columba oenas	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-hooded-crow	Серая ворона	BIRDS	same	PARTIALLY_VERIFIED	Corvus cornix	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-jackdaw	Галка	BIRDS	same	PARTIALLY_VERIFIED	Coloeus monedula	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-rook	Грач	BIRDS	same	PARTIALLY_VERIFIED	Corvus frugilegus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-nutcracker	Кедровка	BIRDS	same	PARTIALLY_VERIFIED	Nucifraga caryocatactes	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-crossbill	Клёст-еловик	BIRDS	same	PARTIALLY_VERIFIED	Loxia curvirostra	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-hawfinch	Дубонос	BIRDS	same	PARTIALLY_VERIFIED	Coccothraustes coccothraustes	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-house-sparrow	Домовый воробей	BIRDS	same	PARTIALLY_VERIFIED	Passer domesticus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-tree-sparrow	Полевой воробей	BIRDS	same	PARTIALLY_VERIFIED	Passer montanus	https://www.gbif.org/species/5231198	TAXONOMY	True
+birds-little-grebe	Малая поганка	BIRDS	same	PARTIALLY_VERIFIED	Tachybaptus ruficollis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-great-crested-grebe	Большая поганка	BIRDS	same	PARTIALLY_VERIFIED	Podiceps cristatus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-coot	Лысуха	BIRDS	same	PARTIALLY_VERIFIED	Fulica atra	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-moorhen	Камышница	BIRDS	same	PARTIALLY_VERIFIED	Gallinula chloropus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-water-rail	Водяной пастушок	BIRDS	same	PARTIALLY_VERIFIED	Rallus aquaticus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-corncrake	Коростель	BIRDS	same	PARTIALLY_VERIFIED	Crex crex	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-spotted-crake	Погоныш	BIRDS	same	PARTIALLY_VERIFIED	Porzana porzana	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-red-necked-grebe	Серощекая поганка	BIRDS	same	PARTIALLY_VERIFIED	Podiceps grisegena	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-slavonian-grebe	Красношейная поганка	BIRDS	same	PARTIALLY_VERIFIED	Podiceps auritus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-red-throated-diver	Краснозобая гагара	BIRDS	same	PARTIALLY_VERIFIED	Gavia stellata	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-black-throated-diver	Чернозобая гагара	BIRDS	same	PARTIALLY_VERIFIED	Gavia arctica	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-pintail	Шилохвость	BIRDS	same	PARTIALLY_VERIFIED	Anas acuta	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-shoveler	Широконоска	BIRDS	same	PARTIALLY_VERIFIED	Spatula clypeata	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-wigeon	Свиязь	BIRDS	same	PARTIALLY_VERIFIED	Mareca penelope	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-gadwall	Серая утка	BIRDS	same	PARTIALLY_VERIFIED	Mareca strepera	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-pochard	Красноголовый нырок	BIRDS	same	PARTIALLY_VERIFIED	Aythya ferina	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-scaup	Морская чернеть	BIRDS	same	PARTIALLY_VERIFIED	Aythya marila	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-long-tailed-duck	Морянка	BIRDS	same	PARTIALLY_VERIFIED	Clangula hyemalis	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-common-scoter	Синьга	BIRDS	same	PARTIALLY_VERIFIED	Melanitta nigra	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-velvet-scoter	Турпан	BIRDS	same	PARTIALLY_VERIFIED	Melanitta fusca	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-red-breasted-merganser	Длинноносый крохаль	BIRDS	same	PARTIALLY_VERIFIED	Mergus serrator	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-smew	Луток	BIRDS	same	PARTIALLY_VERIFIED	Mergellus albellus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-shelduck	Пеганка	BIRDS	same	PARTIALLY_VERIFIED	Tadorna tadorna	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-oystercatcher	Кулик-сорока	BIRDS	same	PARTIALLY_VERIFIED	Haematopus ostralegus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-ringed-plover	Галстучник	BIRDS	same	PARTIALLY_VERIFIED	Charadrius hiaticula	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-little-ringed-plover	Малый зуёк	BIRDS	same	PARTIALLY_VERIFIED	Charadrius dubius	https://api.gbif.org/v1/species/7937336	TAXONOMY,RUSSIAN_OCCURRENCES	True
+birds-golden-plover	Золотистая ржанка	BIRDS	same	PARTIALLY_VERIFIED	Pluvialis apricaria	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-grey-plover	Тулес	BIRDS	same	PARTIALLY_VERIFIED	Pluvialis squatarola	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-dunlin	Чернозобик	BIRDS	same	PARTIALLY_VERIFIED	Calidris alpina	https://www.gbif.org/species/2481759	TAXONOMY	True
+birds-little-stint	Кулик-воробей	BIRDS	same	PARTIALLY_VERIFIED	Calidris minuta	https://www.gbif.org/species/2481749	TAXONOMY	True
+birds-ruff	Турухтан	BIRDS	same	PARTIALLY_VERIFIED	Calidris pugnax	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-common-sandpiper	Перевозчик	BIRDS	same	PARTIALLY_VERIFIED	Actitis hypoleucos	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-green-sandpiper	Черныш	BIRDS	same	PARTIALLY_VERIFIED	Tringa ochropus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-wood-sandpiper	Фифи	BIRDS	same	PARTIALLY_VERIFIED	Tringa glareola	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-redshank	Травник	BIRDS	same	PARTIALLY_VERIFIED	Tringa totanus	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-greenshank	Большой улит	BIRDS	same	PARTIALLY_VERIFIED	Tringa nebularia	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-whimbrel	Средний кроншнеп	BIRDS	same	PARTIALLY_VERIFIED	Numenius phaeopus	https://www.gbif.org/species/2481784	TAXONOMY	True
+birds-bar-tailed-godwit	Малый веретенник	BIRDS	same	PARTIALLY_VERIFIED	Limosa lapponica	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-black-tailed-godwit	Большой веретенник	BIRDS	same	PARTIALLY_VERIFIED	Limosa limosa	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-arctic-tern	Полярная крачка	BIRDS	same	PARTIALLY_VERIFIED	Sterna paradisaea	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-little-tern	Малая крачка	BIRDS	same	PARTIALLY_VERIFIED	Sternula albifrons	https://avibase.bsc-eoc.org/checklist.jsp?region=ru	TAXONOMY	True
+birds-herring-gull	Серебристая чайка	BIRDS	same	PARTIALLY_VERIFIED	Larus argentatus	https://www.gbif.org/species/2481139	TAXONOMY	True
+birds-great-black-backed-gull	Морская чайка	BIRDS	same	PARTIALLY_VERIFIED	Larus marinus	https://www.gbif.org/species/2481172	TAXONOMY	True
+mammals-harvest-mouse	Мышь-малютка	MAMMALS	same	PARTIALLY_VERIFIED	Micromys minutus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-yellow-necked-mouse	Желтогорлая мышь	MAMMALS	same	PARTIALLY_VERIFIED	Apodemus flavicollis	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-field-mouse	Полевая мышь	MAMMALS	same	PARTIALLY_VERIFIED	Apodemus agrarius	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-house-mouse	Домовая мышь	MAMMALS	same	PARTIALLY_VERIFIED	Mus musculus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-brown-rat	Серая крыса	MAMMALS	same	PARTIALLY_VERIFIED	Rattus norvegicus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-field-vole	Пашенная полёвка	MAMMALS	same	PARTIALLY_VERIFIED	Microtus agrestis	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-common-vole	Обыкновенная полёвка	MAMMALS	same	PARTIALLY_VERIFIED	Microtus arvalis	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-root-vole	Полёвка-экономка	MAMMALS	same	PARTIALLY_VERIFIED	Microtus oeconomus	https://api.gbif.org/v1/species/2438635	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammals-water-shrew	Обыкновенная кутора	MAMMALS	same	PARTIALLY_VERIFIED	Neomys fodiens	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-pygmy-shrew	Малая бурозубка	MAMMALS	same	PARTIALLY_VERIFIED	Sorex minutus	https://ecosystema.ru/04materials/karm/mamm.htm	TAXONOMY	True
+mammals-northern-bat	Северный кожанок	MAMMALS	same	PARTIALLY_VERIFIED	Eptesicus nilssonii	https://www.gbif.org/species/7261816	TAXONOMY	True
+mammals-daubenton-bat	Водяная ночница	MAMMALS	same	PARTIALLY_VERIFIED	Myotis daubentonii	https://www.gbif.org/species/2432439	TAXONOMY	True
+mammals-brown-long-eared-bat	Бурый ушан	MAMMALS	same	PARTIALLY_VERIFIED	Plecotus auritus	https://www.gbif.org/species/5218507	TAXONOMY	True
+mammals-common-pipistrelle	Нетопырь-карлик	MAMMALS	same	PARTIALLY_VERIFIED	Pipistrellus pipistrellus	https://www.gbif.org/species/5218465	TAXONOMY	True
+mammals-noctule	Рыжая вечерница	MAMMALS	same	PARTIALLY_VERIFIED	Nyctalus noctula	https://www.gbif.org/species/5218524	TAXONOMY	True
+mammals-harbour-seal	Обыкновенный тюлень	MAMMALS	same	PARTIALLY_VERIFIED	Phoca vitulina	https://www.gbif.org/species/2434793	TAXONOMY	True
+mammals-harbour-porpoise	Морская свинья	MAMMALS	same	PARTIALLY_VERIFIED	Phocoena phocoena	https://www.gbif.org/species/2440669	TAXONOMY	True
+mammals-wolverine	Росомаха	MAMMALS	same	PARTIALLY_VERIFIED	Gulo gulo	https://www.mammaldiversity.org/taxon/1005816/	TAXONOMY	True
+mammals-arctic-fox	Песец	MAMMALS	same	PARTIALLY_VERIFIED	Vulpes lagopus	https://www.mammaldiversity.org/taxon/1005972/	TAXONOMY	True
+mammals-reindeer	Северный олень	MAMMALS	same	PARTIALLY_VERIFIED	Rangifer tarandus	https://www.gbif.org/species/5220114	TAXONOMY	True
+fungi-porcini	Белый гриб	FUNGI	same	PARTIALLY_VERIFIED	-	https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/penny-bun	TAXONOMY	True
+fungi-birch-bolete	Подберёзовик обыкновенный	FUNGI	same	PARTIALLY_VERIFIED	Leccinum scabrum	https://www.gbif.org/species/9141390	TAXONOMY	True
+fungi-orange-bolete	Подосиновик красный	FUNGI	same	PARTIALLY_VERIFIED	Leccinum aurantiacum	https://www.gbif.org/species/2524513	TAXONOMY	True
+fungi-bay-bolete	Польский гриб	FUNGI	same	PARTIALLY_VERIFIED	Imleria badia	https://www.gbif.org/species/7832732	TAXONOMY	True
+fungi-slippery-jack	Маслёнок обыкновенный	FUNGI	same	PARTIALLY_VERIFIED	Suillus luteus	https://www.gbif.org/species/7777157	TAXONOMY	True
+fungi-granulated-bolete	Маслёнок зернистый	FUNGI	same	PARTIALLY_VERIFIED	Suillus granulatus	https://www.gbif.org/species/8146046	TAXONOMY	True
+fungi-larch-bolete	Маслёнок лиственничный	FUNGI	same	PARTIALLY_VERIFIED	Suillus grevillei	https://www.gbif.org/species/5239864	TAXONOMY	True
+fungi-velvet-bolete	Моховик зелёный	FUNGI	same	PARTIALLY_VERIFIED	Xerocomus subtomentosus	https://www.gbif.org/species/2519457	TAXONOMY	True
+fungi-bitter-bolete	Жёлчный гриб	FUNGI	same	PARTIALLY_VERIFIED	Tylopilus felleus	https://www.gbif.org/taxon/59TVS	TAXONOMY	True
+fungi-chanterelle	Лисичка обыкновенная	FUNGI	same	PARTIALLY_VERIFIED	Cantharellus cibarius	https://www.gbif.org/species/5249504	TAXONOMY	True
+fungi-false-chanterelle	Ложная лисичка	FUNGI	same	PARTIALLY_VERIFIED	Hygrophoropsis aurantiaca	https://www.gbif.org/taxon/3NBTS	TAXONOMY	True
+fungi-funnel-chanterelle	Лисичка трубчатая	FUNGI	same	PARTIALLY_VERIFIED	Craterellus tubaeformis	https://www.gbif.org/species/2554536	TAXONOMY	True
+fungi-black-trumpet	Вороночник рожковидный	FUNGI	same	PARTIALLY_VERIFIED	Craterellus cornucopioides	https://www.gbif.org/species/2554662	TAXONOMY	True
+fungi-hedgehog-fungus	Ежовик жёлтый	FUNGI	same	PARTIALLY_VERIFIED	Hydnum repandum	https://www.gbif.org/species/2554716	TAXONOMY	True
+fungi-fly-agaric	Мухомор красный	FUNGI	edited	PARTIALLY_VERIFIED	Amanita muscaria	https://www.binran.ru/files/publications/monographs/Macromycete_toxins_2025.pdf#page=22	TAXONOMY,SAFETY_GUIDANCE	True
+fungi-panther-cap	Мухомор пантерный	FUNGI	edited	PARTIALLY_VERIFIED	Amanita pantherina	https://www.binran.ru/files/publications/monographs/Macromycete_toxins_2025.pdf#page=22	TAXONOMY,SAFETY_GUIDANCE	True
+fungi-death-cap	Бледная поганка	FUNGI	edited	PARTIALLY_VERIFIED	Amanita phalloides	https://www.binran.ru/files/publications/monographs/Macromycete_toxins_2025.pdf#page=45	TAXONOMY,SAFETY_GUIDANCE	True
+fungi-destroying-angel	Мухомор вонючий	FUNGI	same	PARTIALLY_VERIFIED	Amanita virosa	https://www.gbif.org/species/5240323	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fungi-blusher	Мухомор серо-розовый	FUNGI	same	PARTIALLY_VERIFIED	Amanita rubescens	https://www.gbif.org/species/7496350	TAXONOMY	True
+fungi-grisette	Поплавок серый	FUNGI	same	PARTIALLY_VERIFIED	Amanita vaginata	https://www.gbif.org/species/5240306	TAXONOMY	True
+fungi-honey-fungus	Опёнок осенний	FUNGI	same	PARTIALLY_VERIFIED	-	https://www.rhs.org.uk/science/pdf/plant-health/snl17-p5-revised.pdf#page=1	TAXONOMY	True
+fungi-sulphur-tuft	Ложноопёнок серно-жёлтый	FUNGI	edited	PARTIALLY_VERIFIED	Hypholoma fasciculare	https://www.binran.ru/files/publications/monographs/Macromycete_toxins_2025.pdf#page=98	TAXONOMY,SAFETY_GUIDANCE	True
+fungi-brick-tuft	Ложноопёнок кирпично-красный	FUNGI	same	PARTIALLY_VERIFIED	Hypholoma lateritium	https://www.gbif.org/species/2533424	TAXONOMY	True
+fungi-funeral-bell	Галерина окаймлённая	FUNGI	same	PARTIALLY_VERIFIED	Galerina marginata	https://www.gbif.org/taxon/3F4GN	TAXONOMY	True
+fungi-oyster	Вёшенка обыкновенная	FUNGI	same	PARTIALLY_VERIFIED	Pleurotus ostreatus	https://www.gbif.org/species/2526530	TAXONOMY	True
+fungi-birch-polypore	Берёзовый трутовик	FUNGI	same	PARTIALLY_VERIFIED	Fomitopsis betulina	https://www.gbif.org/species/9819973	TAXONOMY	False
+fungi-tinder	Трутовик настоящий	FUNGI	same	PARTIALLY_VERIFIED	Fomes fomentarius	https://www.gbif.org/species/8068867	TAXONOMY	True
+fungi-red-belted	Трутовик окаймлённый	FUNGI	same	PARTIALLY_VERIFIED	Fomitopsis pinicola	https://www.gbif.org/species/2542395	TAXONOMY	True
+fungi-turkey-tail	Траметес разноцветный	FUNGI	same	PARTIALLY_VERIFIED	Trametes versicolor	https://www.gbif.org/species/2548311	TAXONOMY	True
+fungi-artist-conk	Трутовик плоский	FUNGI	same	PARTIALLY_VERIFIED	Ganoderma applanatum	https://www.gbif.org/species/2549834	TAXONOMY	True
+fungi-chaga	Чага	FUNGI	same	PARTIALLY_VERIFIED	Inonotus obliquus	https://www.gbif.org/species/2521089	TAXONOMY	True
+fungi-puffball	Дождевик жемчужный	FUNGI	same	PARTIALLY_VERIFIED	Lycoperdon perlatum	https://www.gbif.org/species/5243258	TAXONOMY	True
+fungi-earthball	Ложнодождевик обыкновенный	FUNGI	same	PARTIALLY_VERIFIED	Scleroderma citrinum	https://www.gbif.org/taxon/4VPLV	TAXONOMY	True
+fungi-stinkhorn	Весёлка обыкновенная	FUNGI	same	PARTIALLY_VERIFIED	Phallus impudicus	https://www.gbif.org/species/3314876	TAXONOMY	True
+fungi-morel	Сморчок настоящий	FUNGI	same	PARTIALLY_VERIFIED	Morchella esculenta	https://www.gbif.org/species/2594602	TAXONOMY	True
+fungi-false-morel	Строчок обыкновенный	FUNGI	edited	PARTIALLY_VERIFIED	Gyromitra esculenta	https://www.binran.ru/files/publications/monographs/Macromycete_toxins_2025.pdf#page=31	TAXONOMY,SAFETY_GUIDANCE	False
+fungi-scarlet-cup	Саркосцифа алая	FUNGI	same	PARTIALLY_VERIFIED	Sarcoscypha coccinea	https://www.gbif.org/species/8156721	TAXONOMY	True
+fungi-orange-peel	Алеврия оранжевая	FUNGI	same	PARTIALLY_VERIFIED	Aleuria aurantia	https://www.gbif.org/species/5258678	TAXONOMY	True
+fungi-jelly-ear	Аурикулярия уховидная	FUNGI	same	PARTIALLY_VERIFIED	Auricularia auricula-judae	https://api.gbif.org/v1/species/5249271	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fungi-yellow-jelly	Дрожалка оранжевая	FUNGI	same	PARTIALLY_VERIFIED	Tremella mesenterica	https://www.gbif.org/species/11945016	TAXONOMY	True
+fungi-inkcap	Навозник белый	FUNGI	same	PARTIALLY_VERIFIED	Coprinus comatus	https://www.gbif.org/species/7987658	TAXONOMY	False
+fungi-mica-cap	Навозник мерцающий	FUNGI	same	PARTIALLY_VERIFIED	Coprinellus micaceus	https://www.gbif.org/species/2534578	TAXONOMY	True
+fungi-parasol	Зонтик пёстрый	FUNGI	same	PARTIALLY_VERIFIED	Macrolepiota procera	https://www.gbif.org/species/8914748	TAXONOMY	True
+fungi-shaggy-parasol	Зонтик краснеющий	FUNGI	same	PARTIALLY_VERIFIED	Chlorophyllum rhacodes	https://www.gbif.org/species/5955395	TAXONOMY	True
+fungi-field-mushroom	Шампиньон обыкновенный	FUNGI	same	PARTIALLY_VERIFIED	Agaricus campestris	https://www.gbif.org/species/5243458	TAXONOMY,SAFETY_GUIDANCE	True
+fungi-yellow-stainer	Шампиньон желтокожий	FUNGI	same	PARTIALLY_VERIFIED	Agaricus xanthodermus	https://www.gbif.org/taxon/65PSN	TAXONOMY	True
+fungi-wood-blewit	Рядовка фиолетовая	FUNGI	same	PARTIALLY_VERIFIED	Lepista nuda	https://api.gbif.org/v1/species/5242048	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fungi-clouded-agaric	Говорушка дымчатая	FUNGI	same	PARTIALLY_VERIFIED	Clitocybe nebularis	https://www.gbif.org/species/2531072	TAXONOMY	True
+fungi-woolly-milkcap	Волнушка розовая	FUNGI	same	PARTIALLY_VERIFIED	Lactarius torminosus	https://www.gbif.org/species/8122710	TAXONOMY	True
+fungi-saffron-milkcap	Рыжик настоящий	FUNGI	same	PARTIALLY_VERIFIED	Lactarius deliciosus	https://www.gbif.org/species/5248629	TAXONOMY	True
+insects-brimstone	Лимонница	INSECTS	same	PARTIALLY_VERIFIED	Gonepteryx rhamni	https://api.gbif.org/v1/species/1920712	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-peacock	Павлиний глаз	INSECTS	same	PARTIALLY_VERIFIED	Aglais io	https://api.gbif.org/v1/species/4535827	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-small-tortoiseshell	Крапивница	INSECTS	same	PARTIALLY_VERIFIED	Aglais urticae	https://api.gbif.org/v1/species/1894840	TAXONOMY,RUSSIAN_OCCURRENCES	False
+insects-red-admiral	Адмирал	INSECTS	same	PARTIALLY_VERIFIED	Vanessa atalanta	https://api.gbif.org/v1/species/1898286	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-painted-lady	Репейница	INSECTS	same	PARTIALLY_VERIFIED	Vanessa cardui	https://api.gbif.org/v1/species/4299368	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-mourning-cloak	Траурница	INSECTS	same	PARTIALLY_VERIFIED	Nymphalis antiopa	https://api.gbif.org/v1/species/5130682	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-comma	Углокрыльница C-белое	INSECTS	same	PARTIALLY_VERIFIED	Polygonia c-album	https://api.gbif.org/v1/species/1898544	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-large-white	Капустница	INSECTS	same	PARTIALLY_VERIFIED	Pieris brassicae	https://api.gbif.org/v1/species/1920506	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-small-white	Репница	INSECTS	same	PARTIALLY_VERIFIED	Pieris rapae	https://api.gbif.org/v1/species/1920496	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-green-veined-white	Брюквенница	INSECTS	same	PARTIALLY_VERIFIED	Pieris napi	https://api.gbif.org/v1/species/1920494	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-orange-tip	Зорька	INSECTS	same	PARTIALLY_VERIFIED	Anthocharis cardamines	https://api.gbif.org/v1/species/1919712	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-swallowtail	Махаон	INSECTS	same	PARTIALLY_VERIFIED	Papilio machaon	https://api.gbif.org/v1/species/8225376	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-common-blue	Голубянка Икар	INSECTS	same	PARTIALLY_VERIFIED	Polyommatus icarus	https://api.gbif.org/v1/species/5140214	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-holly-blue	Голубянка крушинная	INSECTS	same	PARTIALLY_VERIFIED	Celastrina argiolus	https://api.gbif.org/v1/species/1925918	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-small-copper	Червонец пятнистый	INSECTS	same	PARTIALLY_VERIFIED	Lycaena phlaeas	https://api.gbif.org/v1/species/1929697	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-green-hairstreak	Малинница	INSECTS	same	PARTIALLY_VERIFIED	Callophrys rubi	https://api.gbif.org/v1/species/1932411	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-silver-washed-fritillary	Перламутровка большая	INSECTS	same	PARTIALLY_VERIFIED	Argynnis paphia	https://api.gbif.org/v1/species/1909398	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-dark-green-fritillary	Перламутровка Аглая	INSECTS	same	PARTIALLY_VERIFIED	Argynnis aglaja	https://api.gbif.org/v1/species/4535447	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-speckled-wood	Краеглазка Эгерия	INSECTS	same	PARTIALLY_VERIFIED	Pararge aegeria	https://api.gbif.org/v1/species/8049830	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-ringlet	Глазок цветочный	INSECTS	same	PARTIALLY_VERIFIED	Aphantopus hyperantus	https://api.gbif.org/v1/species/1896841	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-meadow-brown	Бархатница волоокая	INSECTS	same	PARTIALLY_VERIFIED	Maniola jurtina	https://api.gbif.org/v1/species/5135513	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-small-heath	Сенница Памфил	INSECTS	same	PARTIALLY_VERIFIED	Coenonympha pamphilus	https://api.gbif.org/v1/species/1911461	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-large-skipper	Толстоголовка фавн	INSECTS	same	PARTIALLY_VERIFIED	Ochlodes sylvanus	https://api.gbif.org/v1/species/1946844	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-small-skipper	Толстоголовка лесная	INSECTS	same	PARTIALLY_VERIFIED	Thymelicus sylvestris	https://api.gbif.org/v1/species/8273661	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-elephant-hawk	Бражник средний винный	INSECTS	same	PARTIALLY_VERIFIED	Deilephila elpenor	https://api.gbif.org/v1/species/1864377	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-poplar-hawk	Бражник тополёвый	INSECTS	same	PARTIALLY_VERIFIED	Laothoe populi	https://api.gbif.org/v1/species/5124007	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-lime-hawk	Бражник липовый	INSECTS	same	PARTIALLY_VERIFIED	Mimas tiliae	https://api.gbif.org/v1/species/5123922	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-hummingbird-hawk	Языкан обыкновенный	INSECTS	same	PARTIALLY_VERIFIED	Macroglossum stellatarum	https://api.gbif.org/v1/species/1864652	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-emperor-moth	Малый ночной павлиний глаз	INSECTS	same	PARTIALLY_VERIFIED	Saturnia pavonia	https://api.gbif.org/v1/species/1867820	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-garden-tiger	Медведица кайя	INSECTS	same	PARTIALLY_VERIFIED	Arctia caja	https://api.gbif.org/v1/species/5115874	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-seven-spot	Семиточечная божья коровка	INSECTS	same	PARTIALLY_VERIFIED	Coccinella septempunctata	https://api.gbif.org/v1/species/4990191	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-two-spot	Двухточечная божья коровка	INSECTS	same	PARTIALLY_VERIFIED	Adalia bipunctata	https://api.gbif.org/v1/species/1043097	TAXONOMY,RUSSIAN_OCCURRENCES	False
+insects-harlequin	Божья коровка арлекин	INSECTS	same	PARTIALLY_VERIFIED	Harmonia axyridis	https://api.gbif.org/v1/species/4989904	TAXONOMY,RUSSIAN_OCCURRENCES	False
+insects-twenty-two-spot	Двадцатидвухточечная коровка	INSECTS	same	PARTIALLY_VERIFIED	Psyllobora vigintiduopunctata	https://api.gbif.org/v1/species/4452252	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-rose-chafer	Бронзовка золотистая	INSECTS	same	PARTIALLY_VERIFIED	Cetonia aurata	https://api.gbif.org/v1/species/1077829	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-cockchafer	Майский жук западный	INSECTS	same	PARTIALLY_VERIFIED	Melolontha melolontha	https://api.gbif.org/v1/species/4990995	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-garden-chafer	Хрущик садовый	INSECTS	same	PARTIALLY_VERIFIED	Phyllopertha horticola	https://api.gbif.org/v1/species/4425804	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-stag-beetle	Жук-олень	INSECTS	same	PARTIALLY_VERIFIED	Lucanus cervus	https://api.gbif.org/v1/species/5743122	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-lesser-stag	Малый жук-олень	INSECTS	same	PARTIALLY_VERIFIED	Dorcus parallelipipedus	https://api.gbif.org/v1/species/5743112	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-rhinoceros-beetle	Жук-носорог	INSECTS	same	PARTIALLY_VERIFIED	Oryctes nasicornis	https://api.gbif.org/v1/species/4995700	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-tiger-beetle	Скакун полевой	INSECTS	same	PARTIALLY_VERIFIED	Cicindela campestris	https://api.gbif.org/v1/species/4480485	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-violet-ground	Жужелица фиолетовая	INSECTS	same	PARTIALLY_VERIFIED	Carabus violaceus	https://api.gbif.org/v1/species/4470765	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-great-diving	Плавунец окаймлённый	INSECTS	same	PARTIALLY_VERIFIED	Dytiscus marginalis	https://api.gbif.org/v1/species/1038064	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-whirligig	Вертячки	INSECTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/9646	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-burying-beetle	Могильщик погребальный	INSECTS	same	PARTIALLY_VERIFIED	Nicrophorus vespillo	https://api.gbif.org/v1/species/1039017	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-bloody-nosed	Кровяной листоед	INSECTS	same	PARTIALLY_VERIFIED	-	https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/bloody-nosed-beetle	TAXONOMY	True
+insects-aspen-leaf	Листоед тополёвый	INSECTS	same	PARTIALLY_VERIFIED	Chrysomela populi	https://api.gbif.org/v1/species/4459737	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-lily-beetle	Трещалка лилейная	INSECTS	same	PARTIALLY_VERIFIED	Lilioceris lilii	https://api.gbif.org/v1/species/1048809	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-musk-beetle	Усач мускусный	INSECTS	same	PARTIALLY_VERIFIED	Aromia moschata	https://api.gbif.org/v1/species/5001643	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-four-spotted	Стрекоза четырёхпятнистая	INSECTS	same	PARTIALLY_VERIFIED	Libellula quadrimaculata	https://api.gbif.org/v1/species/1427915	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-broad-bodied	Стрекоза плоская	INSECTS	same	PARTIALLY_VERIFIED	Libellula depressa	https://api.gbif.org/v1/species/1427883	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-black-tailed	Прямобрюх решётчатый	INSECTS	same	PARTIALLY_VERIFIED	Orthetrum cancellatum	https://api.gbif.org/v1/species/1428686	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-common-darter	Стрекоза обыкновенная	INSECTS	same	PARTIALLY_VERIFIED	Sympetrum vulgatum	https://api.gbif.org/v1/species/1428311	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-ruddy-darter	Стрекоза кроваво-красная	INSECTS	same	PARTIALLY_VERIFIED	Sympetrum sanguineum	https://api.gbif.org/v1/species/1428217	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-black-darter	Стрекоза чёрная	INSECTS	same	PARTIALLY_VERIFIED	Sympetrum danae	https://api.gbif.org/v1/species/1428334	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-brown-hawker	Коромысло большое	INSECTS	same	PARTIALLY_VERIFIED	Aeshna grandis	https://api.gbif.org/v1/species/1425264	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-southern-hawker	Коромысло синее	INSECTS	same	PARTIALLY_VERIFIED	Aeshna cyanea	https://api.gbif.org/v1/species/1425240	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-migrant-hawker	Коромысло рыжеватое	INSECTS	same	PARTIALLY_VERIFIED	Aeshna isoceles	https://api.gbif.org/v1/species/4513948	TAXONOMY,RUSSIAN_OCCURRENCES	False
+insects-emperor-dragonfly	Дозорщик-император	INSECTS	same	PARTIALLY_VERIFIED	Anax imperator	https://api.gbif.org/v1/species/5051775	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-banded-demoiselle	Красотка блестящая	INSECTS	same	PARTIALLY_VERIFIED	Calopteryx splendens	https://api.gbif.org/v1/species/1427067	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-beautiful-demoiselle	Красотка-девушка	INSECTS	same	PARTIALLY_VERIFIED	Calopteryx virgo	https://api.gbif.org/v1/species/1427037	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-azure-damselfly	Стрелка лазоревая	INSECTS	same	PARTIALLY_VERIFIED	Coenagrion puella	https://api.gbif.org/v1/species/1421964	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-blue-tailed	Стрелка изящная	INSECTS	same	PARTIALLY_VERIFIED	Coenagrion pulchellum	https://api.gbif.org/v1/species/1421980	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-large-red	Лютка красная	INSECTS	same	PARTIALLY_VERIFIED	Pyrrhosoma nymphula	https://api.gbif.org/v1/species/1423540	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-honeybee	Медоносная пчела	INSECTS	same	PARTIALLY_VERIFIED	Apis mellifera	https://api.gbif.org/v1/species/1341976	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-buff-tailed	Шмель земляной	INSECTS	same	PARTIALLY_VERIFIED	Bombus terrestris	https://api.gbif.org/v1/species/1340503	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-red-tailed	Шмель каменный	INSECTS	same	PARTIALLY_VERIFIED	Bombus lapidarius	https://api.gbif.org/v1/species/1340301	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-tree-bumblebee	Шмель городской	INSECTS	same	PARTIALLY_VERIFIED	Bombus hypnorum	https://api.gbif.org/v1/species/1340513	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-common-wasp	Оса обыкновенная	INSECTS	same	PARTIALLY_VERIFIED	Vespula vulgaris	https://api.gbif.org/v1/species/1311671	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-german-wasp	Оса германская	INSECTS	same	PARTIALLY_VERIFIED	Vespula germanica	https://api.gbif.org/v1/species/1311649	TAXONOMY,RUSSIAN_OCCURRENCES	False
+insects-hornet	Шершень обыкновенный	INSECTS	same	PARTIALLY_VERIFIED	Vespa crabro	https://api.gbif.org/v1/species/1311527	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-wood-ant	Рыжий лесной муравей	INSECTS	same	PARTIALLY_VERIFIED	Formica rufa	https://api.gbif.org/v1/species/1315132	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-black-ant	Чёрный садовый муравей	INSECTS	same	PARTIALLY_VERIFIED	Lasius niger	https://api.gbif.org/v1/species/5035785	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-red-ant	Мирмика рыжая	INSECTS	same	PARTIALLY_VERIFIED	Myrmica rubra	https://api.gbif.org/v1/species/1318874	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-marmalade-hoverfly	Журчалка перевязанная	INSECTS	same	PARTIALLY_VERIFIED	Episyrphus balteatus	https://api.gbif.org/v1/species/1536449	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-drone-fly	Ильница цепкая	INSECTS	same	PARTIALLY_VERIFIED	Eristalis tenax	https://api.gbif.org/v1/species/1541217	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-housefly	Комнатная муха	INSECTS	same	PARTIALLY_VERIFIED	Musca domestica	https://api.gbif.org/v1/species/1524843	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-earwig	Уховёртка обыкновенная	INSECTS	same	PARTIALLY_VERIFIED	Forficula auricularia	https://api.gbif.org/v1/species/1419845	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-cross-spider	Крестовик обыкновенный	ARACHNIDS	same	PARTIALLY_VERIFIED	Araneus diadematus	https://api.gbif.org/v1/species/2160133	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-four-spot	Крестовик четырёхпятнистый	ARACHNIDS	same	PARTIALLY_VERIFIED	Araneus quadratus	https://api.gbif.org/v1/species/2159735	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-marbled-orb	Крестовик мраморный	ARACHNIDS	same	PARTIALLY_VERIFIED	Araneus marmoreus	https://api.gbif.org/v1/species/2159970	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-wasp-spider	Аргиопа Брюнниха	ARACHNIDS	same	PARTIALLY_VERIFIED	Argiope bruennichi	https://api.gbif.org/v1/species/5170994	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-bridge-spider	Лариниоидес мостовой	ARACHNIDS	same	PARTIALLY_VERIFIED	Larinioides sclopetarius	https://api.gbif.org/v1/species/2159209	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-nursery-web	Пизаура удивительная	ARACHNIDS	same	PARTIALLY_VERIFIED	Pisaura mirabilis	https://api.gbif.org/v1/species/2150764	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-raft-spider	Доломедес каёмчатый	ARACHNIDS	same	PARTIALLY_VERIFIED	Dolomedes fimbriatus	https://api.gbif.org/v1/species/2150955	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-wolf-spiders	Пауки-волки	ARACHNIDS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/3417	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-zebra-jumper	Скакун-зебра	ARACHNIDS	same	PARTIALLY_VERIFIED	Salticus scenicus	https://api.gbif.org/v1/species/2172595	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-jumping-spiders	Пауки-скакунчики	ARACHNIDS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/5644	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-flower-crab	Паук цветочный	ARACHNIDS	same	PARTIALLY_VERIFIED	Misumena vatia	https://api.gbif.org/v1/species/2165951	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-cellar-spider	Паук-сенокосец домовый	ARACHNIDS	same	PARTIALLY_VERIFIED	Pholcus phalangioides	https://api.gbif.org/v1/species/2149937	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-house-funnel	Домовые воронковые пауки	ARACHNIDS	same	PARTIALLY_VERIFIED	-	https://araneae.nmbe.ch/data/246/Tegenaria_domestica?lang=de	TAXONOMY	True
+arachnids-water-spider	Паук-серебрянка	ARACHNIDS	same	PARTIALLY_VERIFIED	Argyroneta aquatica	https://api.gbif.org/v1/species/2179068	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-sheet-web	Пауки-линифииды	ARACHNIDS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/3415	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-harvestman	Сенокосцы	ARACHNIDS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/907	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-shepherd-harvestman	Сенокосец обыкновенный	ARACHNIDS	same	PARTIALLY_VERIFIED	Phalangium opilio	https://api.gbif.org/v1/species/5776654	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-castor-tick	Иксодовый клещ	ARACHNIDS	same	PARTIALLY_VERIFIED	-	https://ukhsa.blog.gov.uk/2026/06/30/what-are-ticks-and-how-can-you-avoid-being-bitten/	TAXONOMY	True
+arachnids-taiga-tick	Таёжный клещ	ARACHNIDS	same	PARTIALLY_VERIFIED	Ixodes persulcatus	https://api.gbif.org/v1/species/2182352	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-ornate-tick	Луговой клещ	ARACHNIDS	same	PARTIALLY_VERIFIED	Dermacentor reticulatus	https://api.gbif.org/v1/species/2183432	TAXONOMY,RUSSIAN_OCCURRENCES	True
+arachnids-velvet-mite	Краснотелковые клещи	ARACHNIDS	same	PARTIALLY_VERIFIED	-	https://www.bugguide.net/node/view/2419	TAXONOMY	True
+arachnids-pseudoscorpion	Ложноскорпионы	ARACHNIDS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/1161	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-common-frog	Травяная лягушка	AMPHIBIANS	same	PARTIALLY_VERIFIED	Rana temporaria	https://api.gbif.org/v1/species/2426805	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-moor-frog	Остромордая лягушка	AMPHIBIANS	same	PARTIALLY_VERIFIED	Rana arvalis	https://api.gbif.org/v1/species/2426789	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-pool-frog	Прудовая лягушка	AMPHIBIANS	same	PARTIALLY_VERIFIED	Pelophylax lessonae	https://api.gbif.org/v1/species/2426654	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-marsh-frog	Озёрная лягушка	AMPHIBIANS	same	PARTIALLY_VERIFIED	Pelophylax ridibundus	https://api.gbif.org/v1/species/2426661	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-edible-frog	Съедобная лягушка	AMPHIBIANS	same	PARTIALLY_VERIFIED	-	https://pmc.ncbi.nlm.nih.gov/articles/PMC6683362/	TAXONOMY	True
+amphibians-common-toad	Обыкновенная жаба	AMPHIBIANS	same	PARTIALLY_VERIFIED	Bufo bufo	https://api.gbif.org/v1/species/5217160	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-natterjack	Камышовая жаба	AMPHIBIANS	same	PARTIALLY_VERIFIED	Epidalea calamita	https://api.gbif.org/v1/species/2422507	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-green-toad	Зелёная жаба	AMPHIBIANS	same	PARTIALLY_VERIFIED	Bufotes viridis	https://api.gbif.org/v1/species/9529916	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-spadefoot	Обыкновенная чесночница	AMPHIBIANS	same	PARTIALLY_VERIFIED	Pelobates fuscus	https://api.gbif.org/v1/species/2430567	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-fire-bellied	Краснобрюхая жерлянка	AMPHIBIANS	same	PARTIALLY_VERIFIED	Bombina bombina	https://api.gbif.org/v1/species/2423443	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-tree-frog	Обыкновенная квакша	AMPHIBIANS	same	PARTIALLY_VERIFIED	Hyla arborea	https://api.gbif.org/v1/species/2427573	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-smooth-newt	Обыкновенный тритон	AMPHIBIANS	same	PARTIALLY_VERIFIED	Lissotriton vulgaris	https://api.gbif.org/v1/species/5218405	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-great-crested	Гребенчатый тритон	AMPHIBIANS	same	PARTIALLY_VERIFIED	Triturus cristatus	https://api.gbif.org/v1/species/2431885	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-viviparous-lizard	Живородящая ящерица	REPTILES	same	PARTIALLY_VERIFIED	Zootoca vivipara	https://api.gbif.org/v1/species/9702100	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-sand-lizard	Прыткая ящерица	REPTILES	same	PARTIALLY_VERIFIED	Lacerta agilis	https://api.gbif.org/v1/species/6159223	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-slow-worm	Веретеница ломкая	REPTILES	same	PARTIALLY_VERIFIED	Anguis fragilis	https://api.gbif.org/v1/species/2468095	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-eastern-slow-worm	Восточная веретеница	REPTILES	same	PARTIALLY_VERIFIED	Anguis colchica	https://api.gbif.org/v1/species/8356845	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-grass-snake	Обыкновенный уж	REPTILES	same	PARTIALLY_VERIFIED	Natrix natrix	https://api.gbif.org/v1/species/6161347	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-smooth-snake	Медянка обыкновенная	REPTILES	same	PARTIALLY_VERIFIED	Coronella austriaca	https://api.gbif.org/v1/species/5959617	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-adder	Обыкновенная гадюка	REPTILES	same	PARTIALLY_VERIFIED	Vipera berus	https://api.gbif.org/v1/species/5960862	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-pond-turtle	Европейская болотная черепаха	REPTILES	same	PARTIALLY_VERIFIED	Emys orbicularis	https://api.gbif.org/v1/species/8909809	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-red-eared-slider	Красноухая черепаха	REPTILES	same	PARTIALLY_VERIFIED	Trachemys scripta	https://api.gbif.org/v1/species/2443002	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-kaluga	Калуга	FISH	same	PARTIALLY_VERIFIED	Acipenser dauricus	https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=9768	TAXONOMY	True
+fish-baikal-golomyanka	Большая голомянка	FISH	same	PARTIALLY_VERIFIED	Comephorus baikalensis	https://www.fishbase.se/summary/Comephorus-baikalensis.html	TAXONOMY	True
+amphibians-siberian-salamander	Сибирский углозуб	AMPHIBIANS	same	PARTIALLY_VERIFIED	Salamandrella keyserlingii	https://api.gbif.org/v1/species/5218334	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-oriental-fire-bellied	Дальневосточная жерлянка	AMPHIBIANS	same	PARTIALLY_VERIFIED	Bombina orientalis	https://api.gbif.org/v1/species/2423441	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-amur-ratsnake	Амурский полоз	REPTILES	same	PARTIALLY_VERIFIED	Elaphe schrenckii	https://api.gbif.org/v1/species/2458438	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammal-baikal-seal	Байкальская нерпа	MAMMALS	same	PARTIALLY_VERIFIED	Pusa sibirica	https://www.mammaldiversity.org/taxon/1005929/	TAXONOMY	True
+fish-amur-pike	Амурская щука	FISH	same	PARTIALLY_VERIFIED	Esox reichertii	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2346630&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-amur-catfish	Амурский сом	FISH	same	PARTIALLY_VERIFIED	Silurus asotus	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2337594&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-sakhalin-taimen	Сахалинский таймень	FISH	same	PARTIALLY_VERIFIED	Parahucho perryi	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2351406&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-siberian-taimen	Обыкновенный таймень	FISH	same	PARTIALLY_VERIFIED	Hucho taimen	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2351408&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-baikal-small-golomyanka	Малая голомянка	FISH	same	PARTIALLY_VERIFIED	Comephorus dybowskii	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2334857&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	False
+fish-amur-sturgeon	Амурский осётр	FISH	same	PARTIALLY_VERIFIED	Acipenser schrenckii	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2402124&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-siberian-sturgeon	Сибирский осётр	FISH	same	PARTIALLY_VERIFIED	Acipenser baerii	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=4287131&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-silver-carp	Белый толстолобик	FISH	same	PARTIALLY_VERIFIED	Hypophthalmichthys molitrix	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2362473&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-chum	Кета	FISH	same	PARTIALLY_VERIFIED	Oncorhynchus keta	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5204014&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-sockeye	Нерка	FISH	same	PARTIALLY_VERIFIED	Oncorhynchus nerka	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5204039&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-pink-salmon	Горбуша	FISH	same	PARTIALLY_VERIFIED	Oncorhynchus gorbuscha	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5204037&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-coho	Кижуч	FISH	same	PARTIALLY_VERIFIED	Oncorhynchus kisutch	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5204034&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-pollock	Минтай	FISH	same	PARTIALLY_VERIFIED	Gadus chalcogrammus	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2415769&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-atlantic-cod	Атлантическая треска	FISH	same	PARTIALLY_VERIFIED	Gadus morhua	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=8084280&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-pacific-cod	Тихоокеанская треска	FISH	same	PARTIALLY_VERIFIED	Gadus macrocephalus	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2415853&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-navaga	Северная навага	FISH	same	PARTIALLY_VERIFIED	Eleginus nawaga	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5214950&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-far-east-navaga	Дальневосточная навага	FISH	same	PARTIALLY_VERIFIED	Eleginus gracilis	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5214948&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-halibut	Белокорый палтус	FISH	same	PARTIALLY_VERIFIED	Hippoglossus hippoglossus	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2409218&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-greenland-halibut	Чёрный палтус	FISH	same	PARTIALLY_VERIFIED	Reinhardtius hippoglossoides	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2409383&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-arctic-polar-cod	Сайка	FISH	same	PARTIALLY_VERIFIED	Boreogadus saida	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2415752&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+animal-stellers-sea-lion	Сивуч	MAMMALS	same	PARTIALLY_VERIFIED	Eumetopias jubatus	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2433462&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+animal-spotted-seal	Ларга	MAMMALS	same	PARTIALLY_VERIFIED	Phoca largha	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2434791&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+animal-sea-otter	Калан	MAMMALS	same	PARTIALLY_VERIFIED	Enhydra lutris	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2433670&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+animal-kamchatka-marmot	Черношапочный сурок	MAMMALS	same	PARTIALLY_VERIFIED	Marmota camtschatica	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2437376&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+animal-siberian-musk-deer	Кабарга	MAMMALS	same	PARTIALLY_VERIFIED	Moschus moschiferus	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2440988&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+animal-snow-leopard	Наблюдение за ирбисом	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.catsg.org/living-species-snowleopard	-	False
+animal-amur-lemming	Амурский лемминг	MAMMALS	same	PARTIALLY_VERIFIED	Lemmus amurensis	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5219839&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	False
+bird-stellers-sea-eagle	Белоплечий орлан	BIRDS	same	PARTIALLY_VERIFIED	Haliaeetus pelagicus	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2480445&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-red-crowned-crane	Японский журавль	BIRDS	same	PARTIALLY_VERIFIED	Grus japonensis	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2474944&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-daurian-crane	Даурский журавль	BIRDS	same	PARTIALLY_VERIFIED	Grus vipio	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2474942&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-baikal-teal	Клоктун	BIRDS	same	PARTIALLY_VERIFIED	Sibirionetta formosa	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=9235549&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-mandarin	Мандаринка	BIRDS	same	PARTIALLY_VERIFIED	Aix galericulata	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2498388&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-korean-pine	Сосна корейская	PLANTS	same	PARTIALLY_VERIFIED	Pinus koraiensis	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5284979&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-dahurian-larch	Лиственница Гмелина	PLANTS	same	PARTIALLY_VERIFIED	Larix gmelinii	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2686170&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-dwarf-siberian-pine	Кедровый стланик	PLANTS	same	PARTIALLY_VERIFIED	Pinus pumila	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5285355&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-rhododendron-dauricum	Рододендрон даурский	PLANTS	same	PARTIALLY_VERIFIED	Rhododendron dauricum	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=7327670&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-siberian-spruce	Ель сибирская	PLANTS	same	PARTIALLY_VERIFIED	Picea obovata	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5284765&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-manchurian-walnut	Орех маньчжурский	PLANTS	same	PARTIALLY_VERIFIED	Juglans mandshurica	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=4205640&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-amur-cork-tree	Бархат амурский	PLANTS	same	PARTIALLY_VERIFIED	Phellodendron amurense	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=3190154&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-far-eastern-frog	Дальневосточная лягушка	AMPHIBIANS	same	PARTIALLY_VERIFIED	Rana dybowskii	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2426803&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-siberian-frog	Сибирская лягушка	AMPHIBIANS	same	PARTIALLY_VERIFIED	Rana amurensis	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2426773&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-pallas-pitviper	Щитомордник Палласа	REPTILES	same	PARTIALLY_VERIFIED	Gloydius halys	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=8544034&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+reptiles-transcaucasian-ratsnake	Закавказский полоз	REPTILES	same	PARTIALLY_VERIFIED	Zamenis hohenackeri	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2458535&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-dybowski-swallowtail	Хвостоносец ксут	INSECTS	same	PARTIALLY_VERIFIED	Papilio xuthus	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=1937819&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+insects-maack-swallowtail	Хвостоносец Маака	INSECTS	same	PARTIALLY_VERIFIED	Papilio maackii	https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=1938168&has_coordinate=true&has_geospatial_issue=false	TAXONOMY,RUSSIAN_OCCURRENCES	True
+guide-park-kivach	Заповедник Кивач: подготовка посещения	GUIDES	same	PARTIALLY_VERIFIED	-	https://zapkivach.ru/turistam/pravila/	-	False
+guide-park-kurshskaya-kosa	Куршская коса: выбор открытой экотропы	GUIDES	same	PARTIALLY_VERIFIED	-	https://park-kosa.ru/vnimaniyu-gostej-naczionalnogo-parka	-	False
+guide-park-taganay	Таганай: подготовка маршрута и стоянок	GUIDES	same	PARTIALLY_VERIFIED	-	https://www.taganay.org/black-sep?language=ru	-	False
+guide-park-zuratkul	Зюраткуль: подъезд и начало маршрута	GUIDES	same	PARTIALLY_VERIFIED	-	https://www.zuratkul.ru/node/13648	-	False
+guide-park-krasnoyarsk-stolby	Красноярские Столбы: посещение по тропам	GUIDES	same	PARTIALLY_VERIFIED	-	https://kras-stolby.ru/posetitelyam/pravila-posescheniya/	-	False
+guide-park-losinyi-ostrov	Лосиный остров: городская прогулка на ООПТ	GUIDES	same	PARTIALLY_VERIFIED	-	https://losinyiostrov.ru/turizm-i-otdykh/informatsionnye-materialy/	-	False
+guide-park-valday	Валдай: подготовка посещения озёр и троп	GUIDES	same	PARTIALLY_VERIFIED	-	https://www.valdaypark.ru/rules	-	False
+guide-park-samarskaya-luka	Самарская Лука: маршрут с учётом зонирования	GUIDES	same	PARTIALLY_VERIFIED	-	https://npsamluka.ru/about/documents/	-	False
+guide-park-kenozero	Кенозерье: визит-центр и разрешение	GUIDES	same	PARTIALLY_VERIFIED	-	https://www.kenozero.ru/permit/	-	False
+guide-park-kronotsky	Кроноцкий заповедник: согласование экскурсии	GUIDES	same	PARTIALLY_VERIFIED	-	https://kronoki.ru/ru/visit/information-for-all/preparing-for-travel/	-	False
+safety-mchs-route-notification	МЧС: проверка необходимости уведомления о маршруте	SAFETY	same	PARTIALLY_VERIFIED	-	https://mchs.gov.ru/deyatelnost/registraciya-turistskih-grupp	-	False
+guide-weather-warning-bulletin	Гидрометцентр: проверка опасных погодных явлений	GUIDES	same	PARTIALLY_VERIFIED	-	https://meteoinfo.ru/hazardsbull	-	False
+safety-lost-forest-stop	Потеря ориентировки в лесу	SAFETY	same	PARTIALLY_VERIFIED	-	https://60.mchs.gov.ru/deyatelnost/press-centr/novosti/5809934	-	False
+guide-rescue-location-report	Как описать своё местоположение спасателям	GUIDES	same	PARTIALLY_VERIFIED	-	https://04.mchs.gov.ru/rekomendacii-naseleniyu/pered-pohodom-vazhno-znat	-	False
+safety-ice-thaw	Лёд во время оттепели и весной	SAFETY	same	PARTIALLY_VERIFIED	-	https://39.mchs.gov.ru/deyatelnost/deyatelnost/pravila-povedeniya-i-mery-bezopasnosti-na-ldu	-	False
+safety-ice-current-risk	Лёд у течения и впадения рек	SAFETY	same	PARTIALLY_VERIFIED	-	https://39.mchs.gov.ru/deyatelnost/deyatelnost/pravila-povedeniya-i-mery-bezopasnosti-na-ldu	-	False
+gear-tick-protective-clothing	Одежда для мест обитания клещей	GEAR	same	PARTIALLY_VERIFIED	-	https://44.rospotrebnadzor.ru/osnovnye_napravlenij/profilaktika_infekci/3544/	-	False
+safety-tick-attached	Обнаружен присосавшийся клещ	SAFETY	same	PARTIALLY_VERIFIED	-	https://44.rospotrebnadzor.ru/osnovnye_napravlenij/profilaktika_infekci/7032/	SAFETY_GUIDANCE	False
+guide-mountain-route-weather	Горный маршрут: изменение погоды	GUIDES	same	PARTIALLY_VERIFIED	-	https://23.mchs.gov.ru/deyatelnost/poleznaya-informaciya/registraciya-turistskih-grupp/rekomendacii-dlya-turistov/pamyatka-turista-i-rekomendacii-po-tehnike-bezopasnosti-na-gornyh-i-peshehodnyh-marshrutah	-	False
+guide-mchs-return-confirmation	Завершение зарегистрированного маршрута	GUIDES	same	PARTIALLY_VERIFIED	-	https://89.mchs.gov.ru/deyatelnost/press-centr/novosti/5804297	-	False
+guide-weather-warning-timezone	Часовой пояс погодного предупреждения	GUIDES	same	PARTIALLY_VERIFIED	-	https://eip.meteo.ru/weather-warnings	-	False
+guide-autumn-forest-visibility	Осенний лес: видимость и раннее возвращение	GUIDES	same	PARTIALLY_VERIFIED	-	https://25.mchs.gov.ru/deyatelnost/press-centr/novosti/5843350	-	False
+mammal-sable	Соболь	MAMMALS	same	PARTIALLY_VERIFIED	Martes zibellina	https://academic.oup.com/mspecies/article/43/876/75/2642981	TAXONOMY	True
+mammal-siberian-chipmunk	Сибирский бурундук	MAMMALS	same	PARTIALLY_VERIFIED	Eutamias sibiricus	https://www.mammaldiversity.org/taxon/1001719/	TAXONOMY	True
+mammal-russian-desman	Русская выхухоль	MAMMALS	same	PARTIALLY_VERIFIED	Desmana moschata	https://reference-global.com/article/10.2478/fsmu-2019-0012	TAXONOMY	True
+mammal-bobak	Степной сурок (байбак)	MAMMALS	same	PARTIALLY_VERIFIED	Marmota bobak	https://www.mammaldiversity.org/taxon/1001724/	TAXONOMY	True
+mammal-siberian-weasel	Колонок	MAMMALS	same	PARTIALLY_VERIFIED	Mustela sibirica	https://www.mammaldiversity.org/taxon/1005877/	TAXONOMY	True
+mammal-gray-marmot	Серый сурок	MAMMALS	same	PARTIALLY_VERIFIED	Marmota baibacina	https://www.mammaldiversity.org/taxon/1001723/	TAXONOMY	True
+mammal-tarbagan	Тарбаган (монгольский сурок)	MAMMALS	same	PARTIALLY_VERIFIED	Marmota sibirica	https://www.mammaldiversity.org/taxon/1001736/	TAXONOMY	True
+mammal-common-hamster	Хомяк обыкновенный	MAMMALS	same	PARTIALLY_VERIFIED	Cricetus cricetus	https://www.mammaldiversity.org/taxon/1002207/	TAXONOMY	True
+mammal-roborovski-hamster	Хомячок Роборовского	MAMMALS	same	PARTIALLY_VERIFIED	Phodopus roborovskii	https://www.mammaldiversity.org/taxon/1002214/	TAXONOMY	True
+mammal-long-tailed-hamster	Длиннохвостый хомячок	MAMMALS	same	PARTIALLY_VERIFIED	Cricetulus longicaudatus	https://www.mammaldiversity.org/taxon/1002205/	TAXONOMY	True
+mammal-radde-hamster	Хомяк Радде	MAMMALS	same	PARTIALLY_VERIFIED	Mesocricetus raddei	https://www.mammaldiversity.org/taxon/1002211/	TAXONOMY	False
+mammal-rat-like-hamster	Крысовидный хомячок	MAMMALS	same	PARTIALLY_VERIFIED	Tscherskia triton	https://www.mammaldiversity.org/taxon/1002216/	TAXONOMY	True
+safety-thunderstorm-trip	Гроза: перенос выхода	SAFETY	same	PARTIALLY_VERIFIED	-	https://mchs.gov.ru/deyatelnost/bezopasnost-grazhdan/deystviya-pri-groze_6	-	False
+safety-autumn-fishing-weather	Осенняя рыбалка: условия отмены выхода	SAFETY	edited	PARTIALLY_VERIFIED	-	https://69.mchs.gov.ru/deyatelnost/press-centr/novosti/5822983	SAFETY_GUIDANCE	False
+gear-bright-forest-clothing	Заметная одежда для лесного выхода	GEAR	edited	PARTIALLY_VERIFIED	-	https://04.mchs.gov.ru/deyatelnost/press-centr/novosti/5815362	-	False
+mammal-tiger	Тигр	MAMMALS	same	PARTIALLY_VERIFIED	Panthera tigris	https://www.mammaldiversity.org/taxon/1006023/	TAXONOMY	True
+mammal-leopard	Леопард	MAMMALS	same	PARTIALLY_VERIFIED	Panthera pardus	https://www.mammaldiversity.org/taxon/1006022/	TAXONOMY	True
+mammal-polar-bear	Белый медведь	MAMMALS	same	PARTIALLY_VERIFIED	Ursus maritimus	https://www.mammaldiversity.org/taxon/1005936/	TAXONOMY	True
+guide-park-pribaikalsky	Прибайкальский национальный парк: проверка маршрута	GUIDES	same	PARTIALLY_VERIFIED	-	https://baikal-1.ru/tourism/rules/	-	False
+guide-reserve-baikalo-lensky	Байкало-Ленский заповедник: организованное посещение	GUIDES	same	PARTIALLY_VERIFIED	-	https://baikal-1.ru/tourism/rules/	-	False
+guide-park-zabaikalsky	Забайкальский национальный парк: план посещения	GUIDES	same	PARTIALLY_VERIFIED	-	https://zapovednoe-podlemorye.ru/	-	False
+guide-park-sochi	Сочинский национальный парк: экологические тропы	GUIDES	same	PARTIALLY_VERIFIED	-	https://npsochi.ru/rules/recreational-site-rules/	-	False
+guide-park-kislovodsky	Кисловодский национальный парк: бережная прогулка	GUIDES	same	PARTIALLY_VERIFIED	-	https://kispark.ru/visitors/rules/?special_version=Y	-	False
+guide-park-bashkiria	Национальный парк Башкирия: оформление посещения	GUIDES	edited	PARTIALLY_VERIFIED	-	https://npbashkiria.ru/resolution	-	False
+guide-park-leopard-land	Земля леопарда: подготовка экскурсии	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.leopard-land.ru/services/excursions	-	False
+rules-fishing-basin-azov-black-sea	Азово-Черноморский рыбохозяйственный бассейн: поиск правил	REGULATIONS	same	PARTIALLY_VERIFIED	-	https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/	-	False
+rules-fishing-basin-baikal	Байкальский рыбохозяйственный бассейн: поиск правил	REGULATIONS	same	PARTIALLY_VERIFIED	-	https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/	-	False
+rules-fishing-basin-volga-caspian	Волжско-Каспийский рыбохозяйственный бассейн: поиск правил	REGULATIONS	same	PARTIALLY_VERIFIED	-	https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/	-	False
+rules-fishing-basin-west-siberia	Западно-Сибирский рыбохозяйственный бассейн: поиск правил	REGULATIONS	same	PARTIALLY_VERIFIED	-	https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/	-	False
+rules-fishing-basin-northern	Северный рыбохозяйственный бассейн: поиск правил	REGULATIONS	same	PARTIALLY_VERIFIED	-	https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/	-	False
+rules-fishing-basin-east-siberia	Восточно-Сибирский рыбохозяйственный бассейн: поиск правил	REGULATIONS	same	PARTIALLY_VERIFIED	-	https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/	-	False
+rules-fishing-basin-far-east	Дальневосточный рыбохозяйственный бассейн: поиск правил	REGULATIONS	same	PARTIALLY_VERIFIED	-	https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/	-	False
+rules-fishing-basin-western	Западный рыбохозяйственный бассейн: поиск правил	REGULATIONS	same	PARTIALLY_VERIFIED	-	https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/	-	False
+fish-weatherfish	Вьюн обыкновенный	FISH	same	PARTIALLY_VERIFIED	Misgurnus fossilis	https://www.fishbase.se/summary/Misgurnus-fossilis	TAXONOMY	True
+fish-spined-loach	Щиповка обыкновенная	FISH	same	PARTIALLY_VERIFIED	Cobitis taenia	https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=643&genusname=Cobitis&speciesname=taenia	TAXONOMY	True
+fish-bitterling-eu	Горчак европейский	FISH	same	PARTIALLY_VERIFIED	Rhodeus amarus	https://www.fishbase.se/summary/Rhodeus_amarus.html	TAXONOMY	True
+safety-mushroom-poisoning	Подозрение на отравление грибами	SAFETY	same	PARTIALLY_VERIFIED	-	https://base.garant.ru/412311256/	SAFETY_GUIDANCE	False
+bird-white-throated-dipper	Обыкновенная оляпка	BIRDS	same	PARTIALLY_VERIFIED	Cinclus cinclus	https://portal.kgilc.ru/redbook/?q=Cinclus_cinclus	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-eurasian-three-toed-woodpecker	Трёхпалый дятел	BIRDS	same	PARTIALLY_VERIFIED	Picoides tridactylus	https://pt-zapovednik.ru/picoides-tridactylus/	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-eurasian-wryneck	Вертишейка	BIRDS	same	PARTIALLY_VERIFIED	Jynx torquilla	https://zapbureya.ru/news/neobychnyj-dyatel-vertishejka/	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-siberian-jay	Кукша	BIRDS	same	PARTIALLY_VERIFIED	Perisoreus infaustus	https://magterra.ru/new/wp-content/uploads/2025/03/KNIZhKA-NA-site.pdf#page=55	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-common-minnow	Гольян обыкновенный	FISH	same	PARTIALLY_VERIFIED	Phoxinus phoxinus	https://site.kizhi.karelia.ru/nature/ryibyi/24	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-sunbleak	Верховка	FISH	same	PARTIALLY_VERIFIED	Leucaspius delineatus	https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/verhovka	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-siberian-stone-loach	Сибирский усатый голец	FISH	same	PARTIALLY_VERIFIED	Barbatula toni	https://www.ibpn.ru/barbatula-toni	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-horned-puffin	Ипатка	BIRDS	same	PARTIALLY_VERIFIED	Fratercula corniculata	https://magterra.ru/new/wp-content/uploads/2025/03/KNIZhKA-NA-site.pdf#page=45	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-spectacled-guillemot	Очковый чистик	BIRDS	same	PARTIALLY_VERIFIED	Cepphus carbo	https://birds.ibpn.ru/cepphus-carbo	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-grey-tailed-tattler	Сибирский пепельный улит	BIRDS	same	PARTIALLY_VERIFIED	Tringa brevipes	https://birds.ibpn.ru/heteroscelus-brevipes	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-brant-goose	Чёрная казарка	BIRDS	same	PARTIALLY_VERIFIED	Branta bernicla	https://birds.ibpn.ru/branta-bernicla	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammal-snow-leopard-irbis	Снежный барс (ирбис)	MAMMALS	same	PARTIALLY_VERIFIED	Panthera uncia	https://www.catsg.org/living-species-snowleopard	TAXONOMY	True
+mammal-siberian-ibex	Сибирский горный козёл (козерог)	MAMMALS	same	PARTIALLY_VERIFIED	Capra sibirica	https://www.gbif.org/species/2441052	TAXONOMY	True
+mammal-muskox	Овцебык	MAMMALS	same	PARTIALLY_VERIFIED	Ovibos moschatus	https://www.gbif.org/species/2441108	TAXONOMY	True
+mammal-walrus	Морж	MAMMALS	same	PARTIALLY_VERIFIED	Odobenus rosmarus	https://www.gbif.org/species/5218819	TAXONOMY	True
+mammal-daurian-hedgehog	Даурский ёж	MAMMALS	same	PARTIALLY_VERIFIED	Mesechinus dauuricus	https://www.gbif.org/species/2437143	TAXONOMY	True
+fish-lenok-sharp-snouted	Ленок острорылый	FISH	same	PARTIALLY_VERIFIED	Brachymystax lenok	https://www.gbif.org/species/2351356	TAXONOMY	True
+fish-nelma	Нельма	FISH	same	PARTIALLY_VERIFIED	Stenodus leucichthys nelma	https://api.gbif.org/v1/species/6169611	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-muksun	Муксун	FISH	same	PARTIALLY_VERIFIED	Coregonus muksun	https://www.gbif.org/species/2351196	TAXONOMY	True
+fish-baikal-omul	Омуль байкальский	FISH	same	PARTIALLY_VERIFIED	Coregonus migratorius	https://www.gbif.org/species/2350989	TAXONOMY	True
+fish-sterlet	Стерлядь	FISH	same	PARTIALLY_VERIFIED	Acipenser ruthenus	https://www.gbif.org/species/2402168	TAXONOMY	True
+fish-amur-snakehead	Змееголов амурский	FISH	same	PARTIALLY_VERIFIED	Channa argus	https://www.gbif.org/species/4284921	TAXONOMY	True
+fungi-satans-bolete	Сатанинский гриб	FUNGI	same	PARTIALLY_VERIFIED	Rubroboletus satanas	https://www.gbif.org/species/7722553	TAXONOMY	True
+fungi-scarletina-bolete	Дубовик крапчатый	FUNGI	same	PARTIALLY_VERIFIED	Neoboletus erythropus	https://www.gbif.org/species/9723190	TAXONOMY	True
+fungi-ugly-milkcap	Груздь чёрный (чернушка)	FUNGI	same	PARTIALLY_VERIFIED	Lactarius necator	https://www.gbif.org/species/5248670	TAXONOMY	True
+fungi-shaggy-scalycap	Чешуйчатка обыкновенная	FUNGI	same	PARTIALLY_VERIFIED	Pholiota squarrosa	https://www.gbif.org/species/2534205	TAXONOMY	True
+fungi-deadly-webcap	Паутинник красноватый	FUNGI	same	PARTIALLY_VERIFIED	Cortinarius rubellus	https://www.binran.ru/files/publications/monographs/Macromycete_toxins_2025.pdf#page=117	TAXONOMY	True
+fungi-chicken-of-the-woods	Трутовик серно-жёлтый	FUNGI	same	PARTIALLY_VERIFIED	Laetiporus sulphureus	https://www.gbif.org/species/9072021	TAXONOMY	True
+bird-snowy-owl	Белая сова	BIRDS	same	PARTIALLY_VERIFIED	Bubo scandiacus	https://www.gbif.org/species/5959143	TAXONOMY	True
+plant-rhodiola-rosea	Родиола розовая (золотой корень)	PLANTS	same	PARTIALLY_VERIFIED	Rhodiola rosea	https://www.gbif.org/species/2985688	TAXONOMY	True
+plant-korean-ginseng	Женьшень обыкновенный	PLANTS	same	PARTIALLY_VERIFIED	Panax ginseng	https://www.gbif.org/species/5372262	TAXONOMY	True
+fungi-giant-false-morel	Строчок гигантский	FUNGI	same	PARTIALLY_VERIFIED	Gyromitra gigas	https://www.gbif.org/species/12197740	TAXONOMY	True
+fungi-verpa-bohemica	Сморчковая шапочка	FUNGI	same	PARTIALLY_VERIFIED	Verpa bohemica	https://www.gbif.org/species/5259057	TAXONOMY	True
+fungi-livid-pinkgill	Энтолома ядовитая (оловянная)	FUNGI	same	PARTIALLY_VERIFIED	Entoloma sinuatum	https://www.gbif.org/species/2539308	TAXONOMY	True
+fungi-velvet-shank	Фламмулина бархатистоножковая (зимний опёнок)	FUNGI	same	PARTIALLY_VERIFIED	Flammulina velutipes	https://www.gbif.org/species/3341441	TAXONOMY	True
+fungi-hedgehog-sweet-tooth	Ежовик пёстрый	FUNGI	same	PARTIALLY_VERIFIED	Sarcodon imbricatus	https://www.gbif.org/species/5238865	TAXONOMY	True
+fish-chinook-salmon	Чавыча	FISH	same	PARTIALLY_VERIFIED	Oncorhynchus tshawytscha	https://www.gbif.org/species/5204024	TAXONOMY	True
+fish-dolly-varden-malma	Мальма (тихоокеанский голец)	FISH	same	PARTIALLY_VERIFIED	Salvelinus malma	https://www.gbif.org/species/4284020	TAXONOMY	True
+fish-masu-salmon-sima	Сима (вишнёвый лосось)	FISH	same	PARTIALLY_VERIFIED	Oncorhynchus masou	https://www.gbif.org/species/5711979	TAXONOMY	True
+fish-arctic-grayling	Сибирский хариус	FISH	same	PARTIALLY_VERIFIED	Thymallus arcticus	https://www.gbif.org/species/5711974	TAXONOMY	True
+plant-herb-paris	Вороний глаз четырёхлистный	PLANTS	same	PARTIALLY_VERIFIED	Paris quadrifolia	https://www.gbif.org/species/5295911	TAXONOMY	True
+plant-mezereon-daphne	Волчье лыко (волчеягодник обыкновенный)	PLANTS	same	PARTIALLY_VERIFIED	Daphne mezereum	https://www.gbif.org/species/5420852	TAXONOMY	True
+plant-water-hemlock-cicuta	Вех ядовитый (цикута)	PLANTS	same	PARTIALLY_VERIFIED	Cicuta virosa	https://www.gbif.org/species/5371864	TAXONOMY	True
+plant-red-elderberry	Бузина красная	PLANTS	same	PARTIALLY_VERIFIED	Sambucus racemosa	https://www.gbif.org/species/2888723	TAXONOMY	True
+plant-marsh-labrador-tea	Багульник болотный	PLANTS	same	PARTIALLY_VERIFIED	Rhododendron tomentosum	https://www.gbif.org/species/6400569	TAXONOMY	True
+guide-knots-camp-basics	Базовые походные узлы: булинь, стремя, грейпвайн	GUIDES	edited	PARTIALLY_VERIFIED	-	https://www.scouting.org/wp-content/uploads/2018/08/3364018OLskills_Aug.pdf#page=50	-	False
+guide-fire-in-rain	Костёр в сырую погоду и под дождём	GUIDES	same	PARTIALLY_VERIFIED	-	https://70.mchs.gov.ru/deyatelnost/pozharoopasnyy-period/pamyatka	SAFETY_GUIDANCE	False
+guide-navigation-without-gps	Если пропал GPS и потеряны ориентиры	GUIDES	same	PARTIALLY_VERIFIED	-	https://69.mchs.gov.ru/deyatelnost/poleznaya-informaciya/obshchie-rekomendacii/zabludilis-v-lesu	SAFETY_GUIDANCE	False
+guide-water-purification-field	Обеззараживание воды в походе	GUIDES	same	PARTIALLY_VERIFIED	-	https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html	SAFETY_GUIDANCE	False
+safety-hypothermia-field	Переохлаждение (гипотермия): признаки и помощь на маршруте	SAFETY	same	PARTIALLY_VERIFIED	-	https://mchs.gov.ru/deyatelnost/bezopasnost-grazhdan/pervaya-pomoshch-pri-obshchem-pereohlazhdenii	SAFETY_GUIDANCE	False
+plants-rushes	Ситники	PLANTS	same	PARTIALLY_VERIFIED	-	https://api.gbif.org/v1/species/2701072	TAXONOMY,RUSSIAN_OCCURRENCES	True
+amphibians-alpine-newt	Альпийский тритон	AMPHIBIANS	same	NEEDS_VERIFICATION	Ichthyosaura alpestris	-	-	False
+mammal-manul	Манул	MAMMALS	same	PARTIALLY_VERIFIED	Otocolobus manul	https://xn--80ahned9aho.xn--p1ai/info/manul/	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-siberian-crane	Стерх	BIRDS	same	PARTIALLY_VERIFIED	Grus leucogeranus	https://www.ebirds.ru/vid/116.htm	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-lady-slipper	Башмачок настоящий	PLANTS	same	PARTIALLY_VERIFIED	Cypripedium calceolus	https://www.altzapovednik.ru/gallery/nature/flora/bashmachok-nastoyacshii.aspx?Page=1	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-amur-sleeper	Ротан-головешка	FISH	same	PARTIALLY_VERIFIED	Perccottus glenii	https://zapoved-mordovia.ru/ru/mord-zapovednik/priroda/fauna/pozvonochnye/kostnye-ryby/rotan-perccottus-glenii-dybowski-1877.html	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fungi-austrian-cup	Саркосцифа австрийская	FUNGI	same	PARTIALLY_VERIFIED	Sarcoscypha austriaca	https://www.loodusmuuseum.ee/ru/sarkoscifa-avstriyskaya	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammal-caspian-seal	Каспийская нерпа	MAMMALS	same	PARTIALLY_VERIFIED	Pusa caspica	https://astrakhanzapoved.ru/%D1%82%D1%8E%D0%BB%D0%B5%D0%BD%D1%8C-%D0%BA%D0%B0%D1%81%D0%BF%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9/	TAXONOMY,RUSSIAN_OCCURRENCES	False
+bird-harlequin-duck	Каменушка	BIRDS	same	PARTIALLY_VERIFIED	Histrionicus histrionicus	https://www.bird.bsu.ru/web/index.php?id=413&r=site%2Fviews-details	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-king-eider	Гага-гребенушка	BIRDS	same	PARTIALLY_VERIFIED	Somateria spectabilis	https://www.ebirds.ru/vid/61.htm	TAXONOMY,RUSSIAN_OCCURRENCES	True
+bird-little-bustard	Стрепет	BIRDS	same	PARTIALLY_VERIFIED	Tetrax tetrax	https://orensteppe.org/content/strepet	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-arctic-char	Арктический голец	FISH	same	PARTIALLY_VERIFIED	Salvelinus alpinus	https://ru.russiansalmon.org/map/salvelinus-alpinus/	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fish-tugun	Тугун	FISH	same	PARTIALLY_VERIFIED	Coregonus tugun	https://ru.russiansalmon.org/map/coregonus-tugun/	TAXONOMY,RUSSIAN_OCCURRENCES	False
+plant-dwarf-lily	Лилия карликовая	PLANTS	same	PARTIALLY_VERIFIED	Lilium pumilum	https://zapovedtravel.ru/Flora?cardId=&id=7bf24780-b25e-4da8-a234-1488c88bc8ff	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-large-slipper	Башмачок крупноцветковый	PLANTS	same	PARTIALLY_VERIFIED	Cypripedium macranthos	https://altzapovednik.ru/gallery/nature/flora/bashmachok-krypnocvetkovyi.aspx	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fungi-red-cage	Решёточник красный	FUNGI	edited	PARTIALLY_VERIFIED	Clathrus ruber	https://gbmt.ru/ru/exposition/tsarstvo-gribov/reshyetochnik-krasnyy/	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fungi-coral-tooth	Ежовик коралловидный	FUNGI	same	PARTIALLY_VERIFIED	Hericium coralloides	https://www.b-kokshaga.ru/about/news/ezhovik-korallovidnyy-hericium-coralloides/	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fungi-brown-rollrim	Свинушка тонкая	FUNGI	same	PARTIALLY_VERIFIED	Paxillus involutus	https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/brown-roll-rim	TAXONOMY,RUSSIAN_OCCURRENCES	True
+mammal-asian-black-bear	Белогрудый медведь	MAMMALS	new	PARTIALLY_VERIFIED	Ursus thibetanus	https://udm-zoo.ru/animals/Koshki/8995/	TAXONOMY,RUSSIAN_OCCURRENCES	False
+bird-white-headed-duck	Савка	BIRDS	new	PARTIALLY_VERIFIED	Oxyura leucocephala	https://www.ebirds.ru/vid/68.htm	TAXONOMY,RUSSIAN_OCCURRENCES	False
+fish-peled	Пелядь	FISH	new	PARTIALLY_VERIFIED	Coregonus peled	https://ru.russiansalmon.org/map/coregonus-peled/	TAXONOMY,RUSSIAN_OCCURRENCES	True
+plant-maryin-root	Пион уклоняющийся	PLANTS	new	PARTIALLY_VERIFIED	Paeonia anomala	https://www.altzapovednik.ru/gallery/nature/flora/pion-yklonyayuschiisya.aspx	TAXONOMY,RUSSIAN_OCCURRENCES	True
+fungi-netted-stinkhorn	Сетконоска сдвоенная	FUNGI	new	PARTIALLY_VERIFIED	Phallus duplicatus	https://www.biodat.ru/db/rbp/rb.php?src=1&vid=528	TAXONOMY,RUSSIAN_OCCURRENCES	False
