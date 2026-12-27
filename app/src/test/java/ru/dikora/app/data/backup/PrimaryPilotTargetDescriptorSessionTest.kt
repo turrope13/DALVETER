@@ -347,6 +347,85 @@ class PrimaryPilotTargetDescriptorSessionTest {
         }
     }
 
+    @Test fun genuineBindingCannotBeRepinnedOrPromotedAfterTamper() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.BOUND, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            val file = File(requireNotNull(f.bindingRoot), "${preparing.id}.primary-operation-binding-v1")
+            val pinned = file.readBytes()
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            assertArrayEquals(pinned, file.readBytes())
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.EXACT_REOPEN, f.session.inspectOperationBinding(preparing.id))
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            f.session.close()
+            val damaged = pinned.copyOf().also { it[it.lastIndex] = (it.last().toInt() xor 1).toByte() }
+            file.writeBytes(damaged)
+            requireNotNull(f.inspect(preparing.id, f.baseline.target)).use {
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, it.inspectOperationBinding(preparing.id))
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, it.pinOperationBindingBeforePrepared(preparing.id))
+                assertArrayEquals(damaged, file.readBytes())
+            }
+            assertEquals(prepared, f.journal.readForRecovery())
+        }
+    }
+
+    @Test fun replacingPinnedDescriptorOrIndependentReferenceCannotReopenBinding() {
+        for (replaceDescriptor in listOf(true, false)) {
+            Fixture(binding = true).use { f ->
+                val preparing = f.prepareGenuineDescriptor()
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.BOUND, f.session.pinOperationBindingBeforePrepared(preparing.id))
+                val binding = File(requireNotNull(f.bindingRoot), "${preparing.id}.primary-operation-binding-v1")
+                val pinned = binding.readBytes()
+                val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+                f.session.close()
+                val root = if (replaceDescriptor) f.descriptorRoot else f.refs.storageRoot().toFile()
+                val original = root.listFiles()!!.single()
+                check(original.canonicalFile == original.absoluteFile && original.parentFile == root.canonicalFile &&
+                    Files.isRegularFile(original.toPath(), LinkOption.NOFOLLOW_LINKS))
+                val originalBytes = original.readBytes()
+                val damaged = originalBytes.copyOf().also { it[it.lastIndex] = (it.last().toInt() xor 1).toByte() }
+                val retained = File(folder.newFolder(), "original-pinned-fixture")
+                Files.move(original.toPath(), retained.toPath())
+                assertTrue(original.createNewFile()); original.writeBytes(damaged)
+                requireNotNull(f.inspect(preparing.id, f.baseline.target)).use {
+                    assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, it.inspectOperationBinding(preparing.id))
+                    assertArrayEquals(damaged, original.readBytes())
+                    assertArrayEquals(originalBytes, retained.readBytes())
+                    assertArrayEquals(pinned, binding.readBytes())
+                }
+                assertEquals(prepared, f.journal.readForRecovery())
+            }
+        }
+    }
+
+    @Test fun replacingBindingRootWithIdenticalBytesCannotReopenInSameOrFreshLease() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.BOUND, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            val root = requireNotNull(f.bindingRoot)
+            val file = root.listFiles()!!.single()
+            val pinned = file.readBytes()
+            val oldRoot = File(folder.root, "retained-binding-${UUID.randomUUID()}")
+            check(!oldRoot.exists() && root.canonicalFile.parentFile == folder.root.canonicalFile)
+            Files.move(root.toPath(), oldRoot.toPath())
+            assertTrue(root.mkdir())
+            val replacement = File(root, file.name)
+            assertTrue(replacement.createNewFile()); replacement.writeBytes(pinned)
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.inspectOperationBinding(preparing.id))
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            assertArrayEquals(pinned, replacement.readBytes())
+            assertArrayEquals(pinned, File(oldRoot, file.name).readBytes())
+            // The journal remains PREPARING; no transition may be inferred from copied bytes.
+            f.session.close()
+            requireNotNull(f.inspect(preparing.id, f.baseline.target)).use {
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, it.inspectOperationBinding(preparing.id))
+                assertArrayEquals(pinned, replacement.readBytes())
+                assertArrayEquals(pinned, File(oldRoot, file.name).readBytes())
+            }
+            assertEquals(preparing, f.journal.readForRecovery())
+        }
+    }
+
     private inner class Fixture(binding: Boolean = false) : AutoCloseable {
         val bindingRoot = if (binding) folder.newFolder() else null
         val journal = RestoreOperationJournal(folder.newFolder())
