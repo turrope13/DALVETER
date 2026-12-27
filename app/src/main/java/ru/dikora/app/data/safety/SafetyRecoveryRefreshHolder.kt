@@ -42,20 +42,84 @@ internal class SafetyRecoveryRefreshTicket internal constructor() {
 }
 
 /**
- * Unused Phase4E1 deny-default presentation seam. Only warning inputs can change display.
- * No optimistic result, correlation resolution, refresh ordering or coalescing implemented.
- * No Context, storage, worker, OS or UI side effects.
+ * Unused, process-local presentation reducer. Exactly one active refresh and at most one
+ * coalesced follow-up. Only the identity of the current ticket may publish an observation.
+ * No persisted state, authority, Context, storage, worker, OS or UI side effects.
  */
 internal class SafetyRecoveryRefreshHolder {
     private var displayed = SafetyRecoveryProjectionState.CHECKING
+    private var active: SafetyRecoveryRefreshTicket? = null
+    private var queued = false
+    private var unresolved = false
+    private var pendingCorrelation: SafetyRecoveryCorrelation? = null
+    private var previouslyResolved = false
+
     @Synchronized fun state(): SafetyRecoveryProjectionState = displayed
-    @Synchronized fun requestRefresh(): SafetyRecoveryRefreshTicket? = SafetyRecoveryRefreshTicket()
+
+    @Synchronized fun requestRefresh(): SafetyRecoveryRefreshTicket? {
+        if (active != null) {
+            queued = true
+            return null
+        }
+        // Never hide an existing warning during IO or cache a prior optimistic state.
+        if (!unresolved) displayed = SafetyRecoveryProjectionState.CHECKING
+        return SafetyRecoveryRefreshTicket().also { active = it }
+    }
+
     @Synchronized fun complete(
         ticket: SafetyRecoveryRefreshTicket,
         observation: SafetyRecoveryRefreshObservation
     ): SafetyRecoveryRefreshTicket? {
-        if (observation.state == SafetyRecoveryProjectionState.PENDING ||
-            observation.state == SafetyRecoveryProjectionState.AMBIGUOUS) displayed = observation.state
+        if (active !== ticket) return null // Stale, duplicate or another holder's ticket.
+        if (queued) {
+            queued = false
+            // A newer refresh is already owed. An older warning can remain visible, but
+            // an optimistic outcome is not published while that newer observation is pending.
+            if (observation.state == SafetyRecoveryProjectionState.PENDING ||
+                observation.state == SafetyRecoveryProjectionState.AMBIGUOUS) applyObservation(observation)
+            return SafetyRecoveryRefreshTicket().also { active = it }
+        }
+        active = null
+        applyObservation(observation)
         return null
+    }
+
+    private fun applyObservation(observation: SafetyRecoveryRefreshObservation) {
+        when (observation.state) {
+            SafetyRecoveryProjectionState.PENDING -> {
+                unresolved = true
+                // A fresh unknown incident (no coherent marker correlation) cannot be resolved
+                // by an older known generation. Known newer current correlation supersedes older.
+                pendingCorrelation = observation.correlation
+                previouslyResolved = false
+                displayed = SafetyRecoveryProjectionState.PENDING
+            }
+            SafetyRecoveryProjectionState.AMBIGUOUS, SafetyRecoveryProjectionState.CHECKING -> {
+                // Preserve correlation only from a prior unresolved, coherent pending observation.
+                // Unknown evidence cannot manufacture a new correlation or a resolution.
+                if (!unresolved) pendingCorrelation = null
+                unresolved = true
+                previouslyResolved = false
+                displayed = SafetyRecoveryProjectionState.AMBIGUOUS
+            }
+            SafetyRecoveryProjectionState.NO_RECORDED_INCIDENT -> {
+                // Absence is an ordinary neutral observation only without a known prior incident
+                // or a previously observed resolution whose evidence has now disappeared.
+                if (unresolved || previouslyResolved) {
+                    if (!unresolved) pendingCorrelation = null
+                    unresolved = true
+                    previouslyResolved = false
+                    displayed = SafetyRecoveryProjectionState.AMBIGUOUS
+                } else displayed = SafetyRecoveryProjectionState.NO_RECORDED_INCIDENT
+            }
+            SafetyRecoveryProjectionState.RESOLVED_RECORD -> {
+                val correlation = observation.correlation ?: return
+                if (unresolved && pendingCorrelation != correlation) return
+                unresolved = false
+                pendingCorrelation = null
+                previouslyResolved = true
+                displayed = SafetyRecoveryProjectionState.RESOLVED_RECORD
+            }
+        }
     }
 }
