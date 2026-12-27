@@ -92,7 +92,7 @@ class SwissSafetyOverviewRootUiTest {
         }
     }).around(compose)
 
-    private val dock = hasTestTag("dv_nav_glass_surface")
+    private val dock = hasTestTag("dv_nav_swiss_surface")
     private val tab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
     private val button = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
 
