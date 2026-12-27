@@ -1328,7 +1328,12 @@ private fun SwissAppearanceFeaturedGrid(selected:AppearanceBasePalette,enabled:B
                             Box(Modifier.fillMaxWidth().height(64.dp).background(tokens.panel)) {
                                 DikoraAssetImage(assetPath=asset,contentDescription=null,modifier=Modifier.fillMaxSize(),shape=RectangleShape,maxEdge=128)
                             }
-                            Box(Modifier.fillMaxWidth().height(if(active)3.dp else 1.dp).background(if(active)tokens.accent else tokens.hairline))
+                            // Reserve the same space for every caption; preserve the original
+                            // top-aligned 3dp selected accent and 1dp inactive hairline.
+                            Box(Modifier.fillMaxWidth().height(3.dp)) {
+                                Box(Modifier.fillMaxWidth().height(if(active)3.dp else 1.dp)
+                                    .background(if(active)tokens.accent else tokens.hairline))
+                            }
                             Text(caption,modifier=Modifier.fillMaxWidth(),textAlign=TextAlign.Center,
                                 style=MaterialTheme.typography.bodyMedium,fontWeight=if(active)FontWeight.Bold else FontWeight.Medium,
                                 color=if(active)tokens.accentText else tokens.ink)
