@@ -14,7 +14,8 @@ class AiRepository(
     private val actionEngine: AiActionEngine = gateway.createActionEngine(),
     val internetSearchEngine: InternetSearchEngine = InternetSearchEngine(),
     val cloudProvider: CloudAiProvider = CloudAiProvider(),
-    val localLlmProvider: LocalLlmProvider? = null
+    val localLlmProvider: LocalLlmProvider? = null,
+    private val labCredential: (() -> String?)? = null
 ) {
     fun load(): AiLoadResult = storage.load()
 
@@ -154,7 +155,14 @@ class AiRepository(
         mode: AiMode,
         encyclopediaOnly: Boolean,
     ): AiWriteResult {
-        val question = sanitizeAiText(prompt).trim()
+        val hybrid = prompt.trimStart().startsWith("/онлайн", true)
+        val question = if (hybrid) {
+            if (encyclopediaOnly || mode != AiMode.LOCAL)
+                return AiWriteResult.Failure("Выбери локального помощника.")
+            val raw = Regex("""/онлайн +согласен +([^\r\n]{1,500})""", RegexOption.IGNORE_CASE).matchEntire(prompt.trim())
+                ?: return AiWriteResult.Failure("Через Tuna будет передан текст вопроса. Не вводи личные данные. Для одного запроса введи /онлайн согласен и вопрос до 500 символов.")
+            sanitizeAiText(raw.groupValues[1]).trim()
+        } else sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot ?: return AiWriteResult.Failure((storage.load() as? AiLoadResult.Failure)?.message ?: "Не удалось прочитать историю AI.")
         val conversation = before.conversations.singleOrNull { it.id == conversationId }
@@ -171,7 +179,7 @@ class AiRepository(
         } ?: findFishingMethodsGuide(question, mode, conversation.context)
         val fixedAppHelp = AiTopicRouting.isFixedAppHelp(question)
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
-        val context = if (fieldGuide != null) {
+        val context = if (hybrid || fieldGuide != null) {
             AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false)
         } else if (encyclopediaOnly) try {
             gateway.read(preferences.copy(usePersonalData = false), AiLaunchContext(), AiModule.KNOWLEDGE)
@@ -189,7 +197,7 @@ class AiRepository(
         val isGearPriceSearch = listOf("найди", "купить", "цена", "цены", "дешевле", "эхолот", "катушк", "палатк", "комплект").any { question.contains(it, true) } &&
             (question.contains("руб", true) || question.contains("купить", true) || question.contains("дешев", true) || question.contains("эхолот", true) || question.contains("катушк", true))
         val structured = useLocalEvidence(requested, mode, conversation.context)
-        val productReport = if (fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
+        val productReport = if (!hybrid && fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
             internetSearchEngine.searchProducts(question, isOnline = true, context.records)
         } else null
 
@@ -215,6 +223,14 @@ class AiRepository(
         // 2. Provider resolution: Local Neural (Qwen) -> Cloud (BYOK) -> Local Core 3.0 Fallback
         var answer = if (fieldGuide != null) {
             fieldGuide
+        } else if (hybrid) {
+            val card = labCard(question)
+            val key = if (preferences.providerMode == AiProviderMode.AUTO && card != null && !structured)
+                labCredential?.invoke()?.takeIf { it.matches(Regex("[a-f0-9]{64}")) } else null
+            val matched = if (key != null && card != null) labRef(question, key) == card[0] else false
+            AiAnswer(text = if (card == null) "Недостаточно проверенных данных R59. Открой поиск по энциклопедии."
+                else (if (matched) "Qwen · " + card[1] + "\n" else "Офлайн · ") + card[2] + "\nИсточник R59 · " + card[3],
+                mode = mode, insufficientData = card == null, evidenceSummary = "R59 · проверен только указанный фрагмент")
         } else if (encyclopediaOnly) {
             engine.searchEncyclopedia(question, context.records).let { result ->
                 if (context.warnings.isEmpty()) result
@@ -320,6 +336,7 @@ class AiRepository(
         mode: AiMode,
         onToken: suspend (String) -> Unit
     ): AiWriteResult {
+        if (prompt.trimStart().startsWith("/онлайн", true)) return ask(conversationId, prompt, mode)
         val question = sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot
@@ -537,4 +554,59 @@ internal fun deleteConfirmedLocalAiConversation(storage: AiStorage, expected: Ai
         val current = snapshot.conversations.singleOrNull { it.id == expected.id }
         require(current == expected) { "Диалог изменился или уже удалён. Проверь историю и подтверди удаление заново." }
         snapshot.copy(conversations = snapshot.conversations.filterNot { it.id == expected.id })
+    }
+
+internal fun labCard(q: String): List<String>? {
+    if (Regex("съе|гриб|доз|яд|бол|лекар|руж|патрон|уби|травм|леч|опас|можно ли есть", RegexOption.IGNORE_CASE).containsMatchIn(q)) return null
+    val patterns = listOf("окун.*(латин|науч)|(?:латин|науч).*окун", "сло[яеиёв].*одеж|одеж.*сло", "перв.*поход|план.*маршрут", "наблюд.*животн")
+    val index = patterns.indices.singleOrNull { Regex(patterns[it], RegexOption.IGNORE_CASE).containsMatchIn(q) } ?: return null
+    return listOf(
+        listOf("fish-perch-eu","Окунь речной","Perca fluviatilis","https://www.gbif.org/taxon/6V3PB"),
+        listOf("gear-layering","Одежда слоями для переменчивой погоды","Базовый слой отводит влагу, утепляющий удерживает тепло, наружный защищает от ветра и осадков.","https://www.rei.com/learn/expert-advice/layering-basics.html?related-style-id=203404"),
+        listOf("guide-first-outing","Первый выход: маршрут и план возврата","Оцени условия заранее, учти время возврата и держи группу вместе.","https://home.nps.gov/articles/hiking-safety.htm"),
+        listOf("guide-leave-no-trace","Бережное наблюдение за природой","Наблюдай через оптику, не приманивай животных кормом.","https://home.nps.gov/articles/000/wildlifewatching.htm")
+    )[index]
+}
+
+private suspend fun labRef(question: String, key: String): String? =
+    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val connection = java.net.URL("https://nimble-hedgehog-2471.a.tuna.free/v1/ask").openConnection() as javax.net.ssl.HttpsURLConnection
+        try {
+            connection.instanceFollowRedirects = false
+            connection.useCaches = false
+            connection.connectTimeout = 7000
+            connection.readTimeout = 30000
+            connection.requestMethod = "POST"
+            connection.doOutput = true
+            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            connection.setRequestProperty("Authorization", "Bearer $key")
+            val payload = org.json.JSONObject().put("question", question).toString().toByteArray(Charsets.UTF_8)
+            connection.setFixedLengthStreamingMode(payload.size)
+            currentCoroutineContext().ensureActive()
+            connection.outputStream.use { it.write(payload) }
+            if (connection.responseCode != 200 ||
+                !connection.contentType.orEmpty().substringBefore(';').equals("application/json", true)
+            ) return@withContext null
+            val bytes = java.io.ByteArrayOutputStream()
+            connection.inputStream.use { stream ->
+                val buffer = ByteArray(2048)
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val n = stream.read(buffer)
+                    if (n < 0) break
+                    if (bytes.size() + n > 16384) return@withContext null
+                    bytes.write(buffer, 0, n)
+                }
+            }
+            org.json.JSONObject(bytes.toString("UTF-8")).getString("ref")
+                .trim().takeIf { it.isNotBlank() && it.length <= 2400 }
+        } catch (_: java.io.IOException) {
+            null
+        } catch (_: org.json.JSONException) {
+            null
+        } catch (_: SecurityException) {
+            null
+        } finally {
+            connection.disconnect()
+        }
     }
