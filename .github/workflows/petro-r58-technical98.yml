@@ -1,0 +1,246 @@
+name: DALVETER exact R58 existing 98 technical regression (no packages)
+on:
+  push:
+    branches: ['integration/petro-r58-technical98-20261227']
+    paths: ['.github/workflows/petro-r58-technical98.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: petro-r58-technical98
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-r58-technical98-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '215acaef1c10db232616cfc58e604525bf1ddd1f' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      !github.event.forced && !github.event.deleted && !github.event.created &&
+      startsWith(github.event.head_commit.message, '[r58-technical98]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 215acaef1c10db232616cfc58e604525bf1ddd1f
+      SOURCE_TREE: 32ef3d1c5866dbcced7819fdb17b5b60b58f2246
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin unchanged R58 source, original test inventory and fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          wf=.github/workflows/petro-r58-technical98.yml
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$wf")"
+          test -z "$(git status --porcelain)"
+          idx="$RUNNER_TEMP/r58-technical98-reconstruct.index"
+          test ! -e "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree "$GITHUB_SHA"
+          GIT_INDEX_FILE="$idx" git update-index --force-remove -- "$wf"
+          test "$(GIT_INDEX_FILE="$idx" git write-tree)" = "$SOURCE_TREE"
+          rm -f "$idx"
+          t=app/src/test/java/ru/dikora/app/data/knowledge
+          d=app/src/main/java/ru/dikora/app/data/knowledge
+          test "$(git rev-parse "HEAD:$t/KnowledgePhotoMetadataTest.kt")" = c33c71fb5850a84bb6813b0b5dbd983e4f545cb9
+          test "$(git rev-parse "HEAD:$t/KnowledgeRepositoryTest.kt")" = 3102725cc9ef8ea94d4c9cf1bd7673e303c6e03c
+          test "$(git rev-parse "HEAD:$t/KnowledgeCacheIntegrityTest.kt")" = 47a1e3b3796a570f13e024b9af78c210b7fc2184
+          test "$(git rev-parse "HEAD:$t/KnowledgeCollectionRepositoryTest.kt")" = 938a8465e7b920d5dcb55a280b987f395a1ef6a0
+          test "$(git rev-parse "HEAD:$t/KnowledgeSearchHistoryNormalizationTest.kt")" = 5b3e0e50567e9a05b51ee792fcba401a43cf1e53
+          test "$(git rev-parse "HEAD:$t/KnowledgeSearchRankingTest.kt")" = 703f17ae32f8298d3492cee7c548ab155919b6d3
+          test "$(git rev-parse "HEAD:$t/KnowledgeLab55Test.kt")" = 1d97beb477c45c3715a636ce349681ec94be4286
+          test "$(git rev-parse "HEAD:$t/KnowledgePublicCatalogPrivacyTest.kt")" = 517f80b557d42ff7fc435c31c86021b6cd0565c8
+          test "$(git rev-parse "HEAD:$d/KnowledgeRepository.kt")" = af488a2d7d88969afdf599ec43c74452b416b8f9
+          test "$(git rev-parse "HEAD:$d/KnowledgeStorage.kt")" = 1433dd08ffa978a186bf305d3c43dd3f36f164bb
+          test "$(git rev-parse "HEAD:$d/KnowledgeModels.kt")" = d4f81097af3c5c77f732fa1809d94c742956fda5
+          test "$(git rev-parse "HEAD:$d/KnowledgeDiscovery.kt")" = a2230042711d196902649877879d64b333b3d890
+          test "$(git rev-parse "HEAD:$d/KnowledgeSearchRanking.kt")" = 20e7bbebfa80fd644b3ceb2270404a63979583fa
+          test "$(git rev-parse "HEAD:$d/KnowledgeCatalogValidation.kt")" = 449f93bf8f4dd2a8326cbac024ff1c7537b7e33a
+          test "$(git rev-parse "HEAD:$d/KnowledgePhotoMetadata.kt")" = 3cf6119174e088fffa99a0be5c7f6bdf65d1ff47
+          test "$(git rev-parse "HEAD:$d/KnowledgeCollectionRepository.kt")" = 7eea7cc2eff7ba9fdd42f32b2b19cbca744f259b
+          test "$(git rev-parse "HEAD:$d/KnowledgeCollectionStorage.kt")" = ccc6a2284b388c866942c4725d47a32f0fb1df8f
+          test "$(git rev-parse "HEAD:$d/KnowledgeSearchHistoryStore.kt")" = f9054ec1fae99f6b5a2104d3c644863fd561a66f
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          asset=app/src/main/assets/knowledge/catalog-v1.json
+          credit=app/src/main/assets/knowledge/photo-credits.json
+          test "$(git rev-parse "HEAD:$asset")" = af0059c1d4a4d4a3fdd9d5f21730f2f8046cd9e8
+          test "$(git rev-parse "HEAD:$credit")" = c982780d53427132084a41af7e11ff27ce236cb9
+          test "$(wc -c < "$asset")" -eq 2073673
+          test "$(wc -c < "$credit")" -eq 487278
+          printf '%s  %s\n' 54bad6cb2a879648d4d81584fa5c14e499c42fff8e877007900f0c84ee81c19f "$asset" 8187acd6e8207f757b5cdae736fcb1cf50982ebb455fe8b439e6b1345f4e901b "$credit" | sha256sum --check
+          python3 - <<'PY'
+          import json,re,hashlib
+          from pathlib import Path
+          root=Path('app/src/main/assets/knowledge')
+          doc=json.loads((root/'catalog-v1.json').read_bytes())
+          rows={r['id']:r for r in doc['articles']}
+          credits=json.loads((root/'photo-credits.json').read_bytes())
+          assert doc['revision']==58 and len(doc['articles'])==len(rows)==1000
+          assert sum(not r['isArchived'] for r in rows.values())==999
+          assert len(credits)==582 and set(credits)=={i for i,r in rows.items() if r.get('imageAssetPath')}
+          assert len(list((root/'photos').glob('*.webp')))==582
+          assert hashlib.sha256(''.join(i+'\n' for i in sorted(credits)).encode('ascii')).hexdigest()=='ab1bc7b9c6d7b1d0b8ac7b9bfac806d50d37b3ebeed07be384d53bbf24c4c716'
+          expected={
+              'KnowledgePhotoMetadataTest': 10,
+              'KnowledgeRepositoryTest': 26,
+              'KnowledgeCacheIntegrityTest': 12,
+              'KnowledgeCollectionRepositoryTest': 20,
+              'KnowledgeSearchHistoryNormalizationTest': 7,
+              'KnowledgeSearchRankingTest': 14,
+              'KnowledgeLab55Test': 4,
+              'KnowledgePublicCatalogPrivacyTest': 5,
+          }
+          t=Path('app/src/test/java/ru/dikora/app/data/knowledge')
+          for cls,count in expected.items():
+              src=(t/(cls+'.kt')).read_text()
+              assert len(re.findall(r'@Test\b',src))==count
+              assert not re.search(r'@Ignore\b|\bAssume\.|\bassume(?:True|False|NotNull)\b',src)
+              print(f'R58_TECH98_ORIGINAL_TEST_CLASS class={cls} count={count}')
+          assert sum(expected.values())==98
+          print('R58_TECH98_SOURCE_PIN_OK classes=8 cases=98 catalogue=1000 active=999 photoCredits=582')
+          PY
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-r58-technical98" >> "$GITHUB_ENV"
+      - name: Require actual pinned migration and full native decode run metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,json,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          pins={
+              52094487912: (
+                  'c2cbda7270597a383f2f04f5ed6fe4a736072038',
+                  'integration/petro-r58-migration-acceptance-20261227',
+                  '.github/workflows/petro-r58-migration-acceptance.yml',
+                  'DALVETER R58 migration acceptance',161080728917,
+                  ('Verify source guard and fixture','Run exact migration tests without packaging','Verify exact test evidence and clean fixture')),
+              52107455608: (
+                  '53c65d84e2ac0aedcfdba531b022743f289d9df1',
+                  'integration/petro-r58-full-native-webp-decode-20261227',
+                  '.github/workflows/petro-r58-full-native-webp-decode.yml',
+                  'DALVETER exact R58 full WebP native pixel decode',161122448624,
+                  ('Verify source guard and full declared-photo manifest','Run exact full native graphics sequential pixel decode without packaging','Require exact executed native pixel test and no packages')),
+          }
+          repo='turrope13/DALVETER'
+          def get(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          for run,(sha,branch,path,name,job_id,steps_required) in pins.items():
+              base=f'https://api.github.com/repos/{repo}/actions/runs/{run}'
+              r=get(base);j=get(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==sha and r['head_branch']==branch
+              assert r['path'].split('@',1)[0]==path and r['name']==name
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['repository']['full_name']==r['head_repository']['full_name']==repo
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0]
+              assert job['id']==job_id and job['head_sha']==sha and job['status']=='completed' and job['conclusion']=='success'
+              steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+              for step in steps_required: assert steps.get(step)==('completed','success')
+              print(f'R58_TECH98_PRIOR_RECEIPT_METADATA_OK run={run} job={job_id} head={sha}')
+          PY
+      - name: Run existing eight classes exactly without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeRepositoryTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeCacheIntegrityTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeCollectionRepositoryTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeSearchHistoryNormalizationTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeLab55Test'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/r58-tech98-dry.txt" 2>&1 || { tail -30 "$RUNNER_TEMP/r58-tech98-dry.txt"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/r58-tech98-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/r58-tech98-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/r58-tech98-log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/r58-tech98-rc"
+          echo "R58_TECH98_GRADLE_EXIT=$rc"
+          if ! compgen -G 'app/build/test-results/testDebugUnitTest/TEST-*.xml' > /dev/null; then
+            tail -60 "$RUNNER_TEMP/r58-tech98-log"
+            exit 1
+          fi
+      - name: Require exact executed 98 test identities and zero failures or skips
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -f "$RUNNER_TEMP/r58-tech98-rc"
+          python3 - <<'PY'
+          import os, xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          classes={
+              'KnowledgePhotoMetadataTest': ["coverMustBelongToRequestedArticleAndMatchItsDigest","licenseMustMatchExactSupportedDeedVersion","licenseUrlLengthFollowsSourceLimit","invalidGalleryRowsCannotHideValidAttributedCover","byteVerificationFailureHidesCoverOrAdditionalPhoto","galleryCapPreservesOrderAndCountsEveryOmittedRow","sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities","allBundledPhotosHaveMatchingReviewedAttribution","bundledVisualsAndPinsDecodeOffline","everyBundledGalleryPassesByteVerification"],
+              'KnowledgeRepositoryTest': ["catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes","offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded","identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords","damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite","russianCatalogFacetsAndPhotosAreConsistent","syntheticCatalogSizesSupportCombinedSearch","searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks","favoriteAndPersonalNoteAreStoredAndCanBeReopened","openingArticleAddsItToRecentlyViewed","catalogueUpdatePreservesStableIdsAndPersonalData","personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp","stableIdsDoNotChangeAcrossContentUpdate","corruptedCatalogueAndPersonalDataAreNotOverwritten","searchRanksTitlesAndSupportsReorderedRussianWords","searchIncludesStructuredRussianRegionsAndSubjects","searchSortsStableIdsAndChecksCancellationDuringRanking","duplicateCatalogUpdatePreservesExistingArticles","damagedPersonalStorageDoesNotPreventOfflineReading","catalogueCacheInvalidatesAcrossInstancesAndCorruption","catalogAndRetiredPersonalRecordsUseOnePersonalRead","openingArticleDoesNotReloadWholeCatalogueForHistory","firstLaunchCacheWriteFailureKeepsBundledArticlesReadable","failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData","confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead","unreadableBundleWarnsWhenStoredCatalogRemainsReadable","stableArticleOrderUsesIdForEquivalentRussianTitles"],
+              'KnowledgeCacheIntegrityTest': ["personalCacheObservesExternalChangesAndCorruption","failedPersonalCommitWithMatchingMemoryIsNotSuccess","successfulPersonalCommitWithoutMatchingReadbackIsRejected","failedCatalogCommitWithMatchingMemoryIsNotSuccess","successfulCatalogCommitWithoutMatchingReadbackIsRejected","ambiguousEntriesNeverReachUiOrDirectLinks","bundledProviderRetriesReadFailureAndCachesSuccess","bundledProviderDoesNotCacheInvalidCatalogue","bundledProviderPropagatesCancellationAndAllowsRetry","ambiguousOrTrailingPersonalJsonCannotBeSilentlyRewritten","invalidUnicodeInEditedNoteDoesNotReplaceConfirmedPersonalDocument","orderCacheUsesCatalogIdentityNotRevisionAlone"],
+              'KnowledgeCollectionRepositoryTest': ["createCollectionGeneratesUuidAndAllowsDuplicateNames","retryCreateWithSameIdIsIdempotentAndConflictingPayloadIsRejected","renamePreservesIdAndValidatesTrimmedName","updateDetailsPreservesIdArticlesAndOrder","addRemoveAndMultipleCollectionsKeepLinksIndependentAndUnique","batchAddPreservesInputOrderAndJsonRoundTripUsesProductionStorage","reorderRequiresExactMembershipAndPersistsRequestedOrder","updatedAtChangesOnlyWhenDataActuallyChanges","collectionDeletionDoesNotTouchOtherCollectionsOrPersonalRecords","invalidAndOverLimitNamesDescriptionsAndArticleCountsFailWithoutTruncation","whitespaceOnlyArticleIdIsRejectedAndLegacyLinkIsNotSilentlyRemoved","collectionLimitAndMissingCollectionHaveClearFailures","corruptedJsonAndDuplicateIdsAreRejectedAndNotOverwritten","successfulCommitThenReadBackFailureIsUncertainAndRetryDoesNotDuplicate","transientReadBackFailureIsRetriedBeforeReturning","commitFalseThenReadBackOfWrittenStateReturnsUncertainAndRetryIsIdempotent","identicalRetryDoesNotReportSuccessWithoutAnotherConfirmedCommit","commitFalseAndUnchangedReadBackIsReportedAsNotWritten","longMaxValueUpdatedAtFailsWithoutChangingDocument","twoProductionStorageInstancesSerializeConcurrentAddsWithoutLosingEither"],
+              'KnowledgeSearchHistoryNormalizationTest': ["spacesAndCaseDoNotCreateDuplicateQueries","oversizedQueryDoesNotReplaceExistingHistory","oversizedOrOverfullDocumentRemainsUntouched","exclusiveAdmissionBlocksHistoryWritesButAllowsReads","nonstandardJsonIsNeverSilentlyRewritten","invalidUnicodeInputDoesNotChangeHistory","historyLimitRetainsMostRecentQueries"],
+              'KnowledgeSearchRankingTest': ["exactScientificNameBeatsIncidentalMention","wholeTitleWordBeatsSubstringWithoutLosingRecall","structuredSubjectBeatsBodyMention","reorderedTermsAndUnicodeStillMatchAcrossFields","wholeBodyWordOutranksSubstringAndUnmatchedArticle","bodyTermsCanMatchDifferentFieldsAndMissingTermRejects","bodyScanningHonorsCancellation","punctuationAndCanonicalUnicodeMatchScientificAndRussianNames","punctuationOnlyQueryDoesNotShowEveryArticle","stableIdSearchAcceptsHyphenAndSpaceVariants","identicalRelevanceUsesStableExistingOrdering","russianStressMarksDoNotHideExactTitleOrChangeRanking","stressWithYoAndHyphenRetainsExistingScopedFilters","stressNormalizationPreservesOtherMarksAndRussianShortI"],
+              'KnowledgeLab55Test': ["normalizedAliasParticipatesInSearchAndSpellingSuggestions","personalTieBreakAndSubjectOrderPreserveFilters","curatedComparisonBeatsIncidentalCategoryAndRejectsBrokenReferences","upgradeAndStaleFavoriteDoNotOverwriteNotesOrRetiredIds"],
+              'KnowledgePublicCatalogPrivacyTest': ["publicCatalogNeverReadsOrIncludesPersonalNotesAndFlags","privateStoreFailureCannotPreventPublicCatalogRead","publicOfflineFallbackRetainsCatalogWarningsWithoutPersonalAccess","publicUpgradePreservesRetiredArticlesWithoutReadingTheirPersonalHistory","cancellationOfPublicCatalogReadNeverOpensPersonalStore"],
+          }
+          pkg='ru.dikora.app.data.knowledge.'
+          expected={(pkg+cls,test) for cls,tests in classes.items() for test in tests}
+          assert len(expected)==98 and len(classes)==8
+          seen=set(); failures=[]; skips=[]; passed=Counter()
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert path.stat().st_size <= 8000000
+              for node in ET.parse(path).getroot().iter('testcase'):
+                  key=(node.get('classname'),node.get('name'))
+                  assert key in expected and key not in seen,key
+                  seen.add(key)
+                  f=node.find('failure'); err=node.find('error'); skip=node.find('skipped')
+                  fail=f if f is not None else err
+                  if fail is not None:
+                      failures.append(key)
+                      print(f'R58_TECH98_FAIL class={key[0]} test={key[1]} type={fail.get("type","")[:100]} message={fail.get("message","")[:300]}')
+                  elif skip is not None: skips.append(key)
+                  else: passed[key[0]]+=1
+          for cls,tests in classes.items():
+              q=pkg+cls
+              print(f'R58_TECH98_CLASS class={cls} expected={len(tests)} executed={sum(k[0]==q for k in seen)} passed={passed[q]}')
+          print(f'R58_TECH98_EXECUTED cases={len(seen)} expected=98 passed={sum(passed.values())} failures={len(failures)} skips={len(skips)}')
+          assert seen==expected and not failures and not skips, (sorted(expected-seen),failures,skips)
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'r58-tech98-rc').read_text())
+          assert rc==0
+          print('R58_TECH98_OK actual=98 passed=98 fail=0 skip=0 originalTestsUnchanged=true releaseGreen=false fullSuiteNotRun=true')
+          PY
+          test -z "$(git status --porcelain)"
