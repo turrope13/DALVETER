@@ -32,7 +32,8 @@ class RiskReview29Test(unittest.TestCase):
     def test_cold_water_scoped_source_review32(self):
         row=self.rows['safety-cold-water']
         self.assertEqual('PARTIALLY_VERIFIED',row['sourceStatus'])
-        self.assertEqual(32,row['catalogRevision'])
+        self.assertEqual(56,row['catalogRevision'])
+        self.assertIn('safety-hypothermia-field',row['relatedIds'])
         self.assertIsNotNone(row['verifiedAt'])
         self.assertTrue(row['sourceUrl'].startswith('https://53.mchs.gov.ru/'))
         self.assertIn('112',row['body'])

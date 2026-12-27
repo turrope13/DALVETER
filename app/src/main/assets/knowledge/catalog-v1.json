@@ -281,12 +281,19 @@
       "sourceTitle": "НИАЦ РПОХБВ ФНЦГ им. Ф.Ф. Эрисмана — Ядовитые ягоды и растения",
       "sourceUrl": "https://www.rpohv.ru/security/?nick=20240726",
       "sourceStatus": "PARTIALLY_VERIFIED",
-      "verifiedAt": 1796947200000,
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 55,
+      "catalogRevision": 56,
       "isArchived": false,
       "relatedIds": [
         "plants-daphne"
+      ],
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://rpohv.ru/security/?nick=20240726"
+        }
       ]
     },
     {
@@ -294,17 +301,24 @@
       "title": "Сосна и ель: первые признаки для наблюдения",
       "category": "PLANTS",
       "summary": "У сосны иголки обычно собраны в пучки, у ели — расположены по одной; одного признака всё равно может быть недостаточно.",
-      "body": "У сосны обыкновенной (Pinus sylvestris) хвоя обычно располагается парами, а у ели европейской (Picea abies) — по одной иголке на коротких выступах ветви. Это удобные начальные признаки для наблюдения. Форма кроны, кора и шишки дополняют определение, но зависят от возраста дерева и условий роста.\n\nНе ломай ветви и не собирай шишки в охраняемых местах или там, где это запрещено. Для точного определения сравни несколько признаков с ботаническим источником.",
+      "body": "У сосны обыкновенной (Pinus sylvestris) хвоя обычно располагается парами, а у ели европейской (Picea abies) — по одной иголке на коротких выступах ветви. Это удобные начальные признаки для наблюдения. Форма кроны, кора и шишки дополняют определение, но зависят от возраста дерева и условий роста.\n\nНе ломай ветви и не собирай шишки в охраняемых местах или там, где это запрещено. Для точного определения сравни несколько признаков с ботаническим источником.\n\nСравни основание хвоинок на нескольких побегах. Длинные пучки характерны для сосен. У ели отдельная хвоинка крепится к маленькому выступу. Это сравнение двух родов, а не определитель всех хвойных.",
       "imageAssetPath": "knowledge/photos/bcdd5460ce85a53e77c4090b91e857a2ad48fb3453d933703c123ae13e537206.webp",
       "regionalNotes": "Российский ареал или применимость этой карточки пока не подтверждены. Сверяй данные для конкретного места.",
       "seasonalNotes": "Хвоя сохраняется несколько лет, шишки и молодые побеги меняются в течение года; цвет сам по себе ненадёжен.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "Университет штата Мичиган · сравнение хвойных",
+      "sourceUrl": "https://www.canr.msu.edu/news/pine_spruce_or_fir_getting_to_know_michigan_evergreen_trees",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 46,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.canr.msu.edu/news/pine_spruce_or_fir_getting_to_know_michigan_evergreen_trees"
+        }
+      ]
     },
     {
       "id": "tracks-hoofprints",
@@ -488,7 +502,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797033600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 32,
+      "catalogRevision": 56,
       "isArchived": false,
       "subjects": [
         "холодная вода",
@@ -500,6 +514,9 @@
           "checkedOn": "2026-12-12",
           "sourceUrl": "https://53.mchs.gov.ru/deyatelnost/rekomendacii-naseleniyu/pravila-povedeniya-na-vodnyh-obektah/kak-izbezhat-pereohlazhdeniya-v-vode"
         }
+      ],
+      "relatedIds": [
+        "safety-hypothermia-field"
       ]
     },
     {
@@ -2429,17 +2446,24 @@
       "title": "Клюква",
       "category": "PLANTS",
       "summary": "Стелющиеся побеги и мелкие листья; не выходи на болото ради определения.",
-      "body": "## Признаки\nСтелющиеся побеги и мелкие листья; не выходи на болото ради определения.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.",
+      "body": "## Признаки\nСтелющиеся побеги и мелкие листья; не выходи на болото ради определения.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.\n\nПример для сравнения — клюква болотная (Oxycoccus palustris). Ссылка относится к этому растению и не подтверждает определение ягоды на месте.",
       "imageAssetPath": "knowledge/photos/8e33f94a8219bfb02dd8c8957129fb9f294207e02e0ecd675bd1b97df9d80e90.webp",
       "regionalNotes": "Распространение и региональную применимость уточняй по местным данным наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость могут меняться в течение года.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "Кузбасский ботанический сад · клюква болотная",
+      "sourceUrl": "https://www.kuzbs.ru/index.php/ru/kollekcii/s/104-semejstvo-ericaceae/261-oxycoccus-palustris-klyukva-bolotnaya",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.kuzbs.ru/index.php/ru/kollekcii/s/104-semejstvo-ericaceae/261-oxycoccus-palustris-klyukva-bolotnaya"
+        }
+      ]
     },
     {
       "id": "plants-cloudberry",
@@ -2528,17 +2552,24 @@
       "title": "Кустистые лишайники",
       "category": "PLANTS",
       "summary": "Разветвлённые слоевища; определение вида требует дополнительных признаков.",
-      "body": "## Признаки\nРазветвлённые слоевища; определение вида требует дополнительных признаков.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.",
+      "body": "## Признаки\nРазветвлённые слоевища; определение вида требует дополнительных признаков.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.\n\nКустистая форма встречается у разных лишайников. Например, у эвернии сливовой ветви уплощённые и разветвлённые. Кустистые лишайники не образуют один род.",
       "imageAssetPath": "knowledge/photos/41179baa2bb7b64ea82514663e295049af63f735e42c12e6f5161ea96007b569.webp",
       "regionalNotes": "Распространение и региональную применимость уточняй по местным данным наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость могут меняться в течение года.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "Британское лихенологическое общество · Evernia prunastri",
+      "sourceUrl": "https://britishlichensociety.org.uk/sites/default/files/document-downloads/Next%20Steps%20Field%20Guide%20Part%202.PDF#page=2",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://britishlichensociety.org.uk/sites/default/files/document-downloads/Next%20Steps%20Field%20Guide%20Part%202.PDF#page=2"
+        }
+      ]
     },
     {
       "id": "tracks-squirrel-signs",
@@ -4030,13 +4061,20 @@
       "sourceTitle": "НИАЦ РПОХБВ ФНЦГ им. Ф.Ф. Эрисмана — Ядовитые ягоды и растения",
       "sourceUrl": "https://www.rpohv.ru/security/?nick=20240726",
       "sourceStatus": "PARTIALLY_VERIFIED",
-      "verifiedAt": 1796947200000,
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 55,
+      "catalogRevision": 56,
       "isArchived": false,
       "relatedIds": [
         "plant-mezereon-daphne",
         "plant-berries-caution"
+      ],
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://rpohv.ru/security/?nick=20240726"
+        }
       ]
     },
     {
@@ -4325,17 +4363,24 @@
       "title": "Плауны",
       "category": "PLANTS",
       "summary": "Стелющиеся побеги с мелкими листьями и спороносными колосками.",
-      "body": "## Признаки\nСтелющиеся побеги с мелкими листьями и спороносными колосками.",
+      "body": "## Признаки\nСтелющиеся побеги с мелкими листьями и спороносными колосками.\n\nУ плауна булавовидного (Lycopodium clavatum) от стелющегося стебля отходят приподнятые ветви. Источник описывает один пример группы. Не выдёргивай длинные побеги из подстилки.",
       "imageAssetPath": "knowledge/photos/fff9a91f6cb952968d673f8c83eb904cecb0dec6886fc84aa9ed4c79b0e3a8a1.webp",
       "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость меняются в зависимости от сезона.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "Университет штата Северная Каролина · Lycopodium clavatum",
+      "sourceUrl": "https://plants.ces.ncsu.edu/plants/lycopodium-clavatum/",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://plants.ces.ncsu.edu/plants/lycopodium-clavatum/"
+        }
+      ]
     },
     {
       "id": "plants-polytrichum",
@@ -6335,17 +6380,24 @@
       "title": "Дягили",
       "category": "PLANTS",
       "summary": "Крупные сложные листья и зонтики; сходны с опасными зонтичными, не пробуй.",
-      "body": "## Признаки\nКрупные сложные листья и зонтики; сходны с опасными зонтичными, не пробуй.",
+      "body": "## Признаки\nКрупные сложные листья и зонтики; сходны с опасными зонтичными, не пробуй.\n\nДудник (Angelica) — род семейства зонтичных. Форма соцветия сама по себе не отличает его от опасных растений. Ограничься наблюдением без контакта.",
       "imageAssetPath": "knowledge/photos/d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91.webp",
       "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость меняются по сезону.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "Большая российская энциклопедия · Дудник",
+      "sourceUrl": "https://old.bigenc.ru/biology/text/1969923",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://old.bigenc.ru/biology/text/1969923"
+        }
+      ]
     },
     {
       "id": "plants-cow-parsley",
@@ -9178,16 +9230,16 @@
       "title": "Белый гриб",
       "category": "FUNGI",
       "summary": "Не ешь по этой карточке. Трубчатый гименофор, массивная ножка с сетчатым рисунком.",
-      "body": "## Признаки\nТрубчатый гименофор, массивная ножка с сетчатым рисунком.\n\n## Важно\nНе употребляй гриб на основании этой карточки или фотографии. Определение требует специалиста; внешние признаки могут совпадать у опасных видов.",
+      "body": "## Признаки\nТрубчатый гименофор, массивная ножка с сетчатым рисунком.\n\n## Важно\nНе употребляй гриб на основании этой карточки или фотографии. Определение требует специалиста; внешние признаки могут совпадать у опасных видов.\n\nСравни с жёлчным грибом. Сетчатый узор на ножке бывает у обоих. Не проверяй вкус. Ссылка описывает Boletus edulis и не подтверждает съедобность находки.",
       "imageAssetPath": "knowledge/photos/b6834e2956ef7d6f03d31e770f5b334a81abaaa9863d69e9d9349ab5716e2ece.webp",
       "regionalNotes": "Проверяй распространение по региональным микологическим данным.",
       "seasonalNotes": "Появление плодовых тел зависит от вида, погоды и региона.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "Woodland Trust · Boletus edulis",
+      "sourceUrl": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/penny-bun",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 55,
+      "catalogRevision": 56,
       "isArchived": false,
       "synonyms": [
         "Боровик",
@@ -9195,6 +9247,13 @@
       ],
       "relatedIds": [
         "fungi-bitter-bolete"
+      ],
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/penny-bun"
+        }
       ]
     },
     {
@@ -9724,20 +9783,27 @@
       "title": "Опёнок осенний",
       "category": "FUNGI",
       "summary": "Не ешь по этой карточке. Группы плодовых тел на древесине, часто кольцо на ножке.",
-      "body": "## Опасный двойник\nСмертельно ядовитая галерина окаймлённая тоже растёт на древесине. Группа бурых шляпок или кольцо на ножке не подтверждают, что это опята. Не определяй съедобность по фото.\n\n## Признаки\nГруппы плодовых тел на древесине, часто кольцо на ножке.\n\n## Важно\nНе употребляй гриб на основании этой карточки или фотографии. Определение требует специалиста; внешние признаки могут совпадать у опасных видов.",
+      "body": "## Опасный двойник\nСмертельно ядовитая галерина окаймлённая тоже растёт на древесине. Группа бурых шляпок или кольцо на ножке не подтверждают, что это опята. Не определяй съедобность по фото.\n\n## Признаки\nГруппы плодовых тел на древесине, часто кольцо на ножке.\n\n## Важно\nНе употребляй гриб на основании этой карточки или фотографии. Определение требует специалиста; внешние признаки могут совпадать у опасных видов.\n\nПод общим названием объединяют несколько видов Armillaria. Фотография одного из них не позволяет распространить определение на всю группу.",
       "imageAssetPath": "knowledge/photos/d02520e62d9d34d47da905c28c64720cdf45e53dcca2cfdf50754c26c5a5673f.webp",
       "regionalNotes": "Проверяй распространение по региональным микологическим данным.",
       "seasonalNotes": "Появление плодовых тел зависит от вида, погоды и региона.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "Королевское садоводческое общество · род Armillaria",
+      "sourceUrl": "https://www.rhs.org.uk/science/pdf/plant-health/snl17-p5-revised.pdf#page=1",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 55,
+      "catalogRevision": 56,
       "isArchived": false,
       "relatedIds": [
         "fungi-funeral-bell",
         "fungi-sulphur-tuft"
+      ],
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.rhs.org.uk/science/pdf/plant-health/snl17-p5-revised.pdf#page=1"
+        }
       ]
     },
     {
@@ -11860,17 +11926,24 @@
       "title": "Кровяной листоед",
       "category": "INSECTS",
       "summary": "Округлое тёмное тело и массивные ноги.",
-      "body": "## Признаки\nОкруглое тёмное тело и массивные ноги.",
+      "body": "## Признаки\nОкруглое тёмное тело и массивные ноги.\n\nУ Timarcha tenebricosa защитная реакция сопровождается выделением красной жидкости изо рта. Не тревожь жука, чтобы увидеть эту реакцию. Источник описывает пример, а не распространение в России.",
       "imageAssetPath": "knowledge/photos/f51d8561dab5b16a6889077fe79e9fb50e246a91b2a2dbd937f9c6bedf95aab6.webp",
       "regionalNotes": "Проверяй распространение по региональным данным.",
       "seasonalNotes": "Активность зависит от стадии развития, сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "The Wildlife Trusts · Timarcha tenebricosa",
+      "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/bloody-nosed-beetle",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/bloody-nosed-beetle"
+        }
+      ]
     },
     {
       "id": "insects-aspen-leaf",
@@ -13205,17 +13278,24 @@
       "title": "Домовые воронковые пауки",
       "category": "ARACHNIDS",
       "summary": "Длинные ноги и воронковидные убежища из паутины.",
-      "body": "## Признаки\nДлинные ноги и воронковидные убежища из паутины.",
+      "body": "## Признаки\nДлинные ноги и воронковидные убежища из паутины.\n\nОдин из представителей — домовый паук Tegenaria domestica. Воронка из паутины помогает заметить убежище, но не подтверждает вид.",
       "imageAssetPath": "knowledge/photos/533d2c18f4b459f8a825ae0aa6f4b88b96d365ab730e3ce7231c18d0d308f745.webp",
       "regionalNotes": "Российский ареал или применимость этой карточки пока не подтверждены. Сверяй данные для конкретного места.",
       "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "Araneae · Tegenaria domestica",
+      "sourceUrl": "https://araneae.nmbe.ch/data/246/Tegenaria_domestica?lang=de",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://araneae.nmbe.ch/data/246/Tegenaria_domestica?lang=de"
+        }
+      ]
     },
     {
       "id": "arachnids-water-spider",
@@ -13346,17 +13426,28 @@
       "title": "Иксодовый клещ",
       "category": "ARACHNIDS",
       "summary": "Небольшой клещ с четырьмя парами ног у взрослых; вид по фото не всегда различим.",
-      "body": "## Признаки\nНебольшой клещ с четырьмя парами ног у взрослых; вид по фото не всегда различим.",
+      "body": "## Признаки\nНебольшой клещ с четырьмя парами ног у взрослых; вид по фото не всегда различим.\n\nИксодовые клещи — семейство. Лесной клещ Ixodes ricinus и таёжный клещ Ixodes persulcatus относятся к разным видам. Не откладывай обращение за помощью ради определения по снимку.",
       "imageAssetPath": "knowledge/photos/fa5d9108535488db4eb8b034cfa651fd20249de6d217e70c44413aa78eabe328.webp",
       "regionalNotes": "Российский ареал или применимость этой карточки пока не подтверждены. Сверяй данные для конкретного места.",
       "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "UK Health Security Agency · иксодовые клещи",
+      "sourceUrl": "https://ukhsa.blog.gov.uk/2026/06/30/what-are-ticks-and-how-can-you-avoid-being-bitten/",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://ukhsa.blog.gov.uk/2026/06/30/what-are-ticks-and-how-can-you-avoid-being-bitten/"
+        }
+      ],
+      "relatedIds": [
+        "arachnids-taiga-tick",
+        "safety-tick-attached"
+      ]
     },
     {
       "id": "arachnids-taiga-tick",
@@ -13386,6 +13477,9 @@
           "checkedOn": "2026-12-27",
           "sourceUrl": "https://api.gbif.org/v1/occurrence/search?country=RU&taxon_key=2182352&limit=0&facet=month&facet=stateProvince"
         }
+      ],
+      "relatedIds": [
+        "arachnids-castor-tick"
       ]
     },
     {
@@ -13423,17 +13517,24 @@
       "title": "Краснотелковые клещи",
       "category": "ARACHNIDS",
       "summary": "У многих взрослых ярко-красное бархатистое тело.",
-      "body": "## Признаки\nУ многих взрослых ярко-красное бархатистое тело.",
+      "body": "## Признаки\nУ многих взрослых ярко-красное бархатистое тело.\n\nПример семейства — Trombidiidae. Красная окраска встречается и у других клещей. Источник посвящён систематике и не описывает российский ареал.",
       "imageAssetPath": "knowledge/photos/56fd9823fd7f129bf6ef6f127b0dd1b7926fd32d0f41bc701cf972ed9dbd6d79.webp",
       "regionalNotes": "Российский ареал или применимость этой карточки пока не подтверждены. Сверяй данные для конкретного места.",
       "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "BugGuide · семейство Trombidiidae",
+      "sourceUrl": "https://www.bugguide.net/node/view/2419",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.bugguide.net/node/view/2419"
+        }
+      ]
     },
     {
       "id": "arachnids-pseudoscorpion",
@@ -13560,6 +13661,9 @@
           "checkedOn": "2026-12-27",
           "sourceUrl": "https://api.gbif.org/v1/occurrence/search?country=RU&taxon_key=2426654&limit=0&facet=month&facet=stateProvince"
         }
+      ],
+      "relatedIds": [
+        "amphibians-edible-frog"
       ]
     },
     {
@@ -13590,6 +13694,9 @@
           "checkedOn": "2026-12-27",
           "sourceUrl": "https://api.gbif.org/v1/occurrence/search?country=RU&taxon_key=2426661&limit=0&facet=month&facet=stateProvince"
         }
+      ],
+      "relatedIds": [
+        "amphibians-edible-frog"
       ]
     },
     {
@@ -13597,17 +13704,28 @@
       "title": "Съедобная лягушка",
       "category": "AMPHIBIANS",
       "summary": "Гибридная форма зелёных лягушек; название не является рекомендацией употребления.",
-      "body": "## Признаки\nГибридная форма зелёных лягушек; название не является рекомендацией употребления.\n\n## Наблюдение\nНаблюдай с берега, не бери животное в руки и не переноси между водоёмами.\n\n## Ограничения\nОдин внешний признак не подтверждает вид и не позволяет оценить безопасность контакта.",
+      "body": "## Признаки\nГибридная форма зелёных лягушек; название не является рекомендацией употребления.\n\n## Наблюдение\nНаблюдай с берега, не бери животное в руки и не переноси между водоёмами.\n\n## Ограничения\nОдин внешний признак не подтверждает вид и не позволяет оценить безопасность контакта.\n\nГибридная форма Pelophylax esculentus связана с прудовой и озёрной лягушками. По зелёной окраске различить эти формы нельзя.",
       "imageAssetPath": "knowledge/photos/96ca66826b9e084383dfbc42e68515ff1c97e82cfdcdc889316795bb0b0e1f6f.webp",
       "regionalNotes": "Российский ареал или применимость этой карточки пока не подтверждены. Сверяй данные для конкретного места.",
       "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "Population genomics of Pelophylax water frogs · PMC6683362",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683362/",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683362/"
+        }
+      ],
+      "relatedIds": [
+        "amphibians-pool-frog",
+        "amphibians-marsh-frog"
+      ]
     },
     {
       "id": "amphibians-common-toad",
@@ -16238,7 +16356,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797033600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 31,
+      "catalogRevision": 56,
       "isArchived": false,
       "regions": [],
       "subjects": [
@@ -16252,6 +16370,9 @@
           "checkedOn": "2026-12-12",
           "sourceUrl": "https://44.rospotrebnadzor.ru/osnovnye_napravlenij/profilaktika_infekci/7032/"
         }
+      ],
+      "relatedIds": [
+        "arachnids-castor-tick"
       ]
     },
     {
@@ -18811,21 +18932,30 @@
       "id": "safety-hypothermia-field",
       "title": "Переохлаждение (гипотермия): признаки и помощь на маршруте",
       "category": "SAFETY",
-      "summary": "Как распознать ранние признаки переохлаждения в сырую ветреную погоду и правильно согреть пострадавшего.",
-      "body": "Переохлаждение наступает не только в мороз — чаще всего оно случается при +2…+10 °C под дождём и ветром в промокшей одежде.\n\nРанние признаки: сильная дрожь, замедленная речь, потеря координации, апатия. Опасный сигнал — внезапное прекращение дрожи при сохраняющемся холоде.\n\nПомощь: немедленно укрой от ветра, смени мокрую одежду на сухую, изолируй от холодной земли (коврик + спальник), дай тёплое сладкое питьё (если человек в сознании, БЕЗ алкоголя). Не растирай конечности снегом. При спутанности сознания — вызов 112.",
+      "summary": "При подозрении на переохлаждение звони 112. Укрой человека от ветра и холода.",
+      "body": "Обрати внимание на дрожь, сильную усталость, невнятную речь, спутанность сознания и замедленное дыхание. Не жди появления всех признаков.\n\nПри подозрении на переохлаждение звони 112. Сообщи место и состояние человека. Следуй указаниям диспетчера.\n\nЕсли это безопасно, укрой человека от ветра, изолируй от холодной земли. В укрытии замени мокрую одежду сухой, укутай тело и голову, оставив лицо открытым. Оставайся рядом и следи за дыханием.\n\nНе растирай конечности, не используй горячую ванну или грелку. Не давай алкоголь.",
       "imageAssetPath": null,
       "regionalNotes": "Актуально для всех регионов, особенно в горах, тундре и на воде.",
-      "seasonalNotes": "Наивысший риск весной, осенью и в ветреную сырую погоду.",
-      "sourceTitle": "Редакционная карточка DALVETER (требует сверки источников)",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "seasonalNotes": "Переохлаждение возможно и при плюсовой температуре, особенно в мокрой одежде.",
+      "sourceTitle": "МЧС России · первая помощь при общем переохлаждении",
+      "sourceUrl": "https://mchs.gov.ru/deyatelnost/bezopasnost-grazhdan/pervaya-pomoshch-pri-obshchem-pereohlazhdenii",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 42,
+      "catalogRevision": 56,
       "isArchived": false,
       "regions": [],
       "scientificName": null,
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nhs.uk/conditions/hypothermia/"
+        }
+      ],
+      "relatedIds": [
+        "safety-cold-water"
+      ]
     },
     {
       "id": "plants-rushes",

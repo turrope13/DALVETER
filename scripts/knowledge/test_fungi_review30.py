@@ -21,7 +21,9 @@ class FungiReview30(unittest.TestCase):
                 self.assertTrue(any(e['kind']=='TAXONOMY' and e['sourceUrl']==row['sourceUrl'] for e in row['evidence']))
                 self.assertIn('этим источником не подтверждены',row['body'])
                 self.assertIn('Не употребляй гриб',row['body'])
-    def test_unreviewed_cards_not_promoted(self):
-        row=self.rows['fungi-porcini'];self.assertEqual(row['sourceStatus'],'NEEDS_VERIFICATION')
-        self.assertIsNone(row['sourceUrl'])
+    def test_porcini_reference_does_not_confirm_edibility(self):
+        row=self.rows['fungi-porcini'];self.assertEqual(row['sourceStatus'],'PARTIALLY_VERIFIED')
+        self.assertIn('woodlandtrust.org.uk',row['sourceUrl'])
+        self.assertIn('не подтверждает съедобность',row['body'])
+        self.assertEqual(['TAXONOMY'],[e['kind'] for e in row['evidence']])
 if __name__=='__main__': unittest.main()
