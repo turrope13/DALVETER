@@ -1,0 +1,268 @@
+name: DALVETER systemic Compose focused original 38 diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-systemic-compose-focused38-20261227']
+    paths: ['.github/workflows/petro-systemic-compose-focused38.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-systemic-compose-focused38
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-systemic-compose-focused38-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'cb607207d0831b6ec193e74046515fde128b4b9b' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[systemic-compose-focused38]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: cb607207d0831b6ec193e74046515fde128b4b9b
+      SOURCE_TREE: 57cca65db9455fdbf5c27a50df6e2401b6d18e5d
+      BASE: 2c0a96a8b7b94dcbce5e85b6448b9ebc1c3ae5de
+      BASE_TREE: f7bf93fb7eda8fbb6dcb4f628ae6c2c591628c74
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exactly three test-only diagnostics and unchanged production source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          ai=app/src/test/java/ru/dikora/app/ui/AiAssistantDraftUiTest.kt
+          glass=app/src/test/java/ru/dikora/app/ui/DalveterGlassHomeCaptureTest.kt
+          weather=app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt
+          test "$(git diff --name-status "$BASE" "$SOURCE" | LC_ALL=C sort)" = "$(printf 'M\t%s\nM\t%s\nM\t%s\n' "$ai" "$glass" "$weather" | LC_ALL=C sort)"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-systemic-compose-focused38.yml)"
+          test "$(git rev-parse "$BASE:$ai")" = 4eefe26b38db65749efbc5c39bdb0c7c3e40f47f
+          test "$(git rev-parse "$BASE:$glass")" = 066ecc2181f626c6a6af3ed702627c18fa75bc7d
+          test "$(git rev-parse "$BASE:$weather")" = 1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953
+          test "$(git rev-parse "HEAD:$ai")" = 8ea7d447ca66640661e73f6c0defa62f3f536c7f
+          test "$(git rev-parse "HEAD:$glass")" = 01c3d00b73a4fa6e76091fb9c6682a73fe39ecd8
+          test "$(git rev-parse "HEAD:$weather")" = 6c21582e869f97ad1441aa3089d1ae2038a6f16f
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-systemic-compose.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-systemic-compose-focused38.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          git update-index --cacheinfo 100644,4eefe26b38db65749efbc5c39bdb0c7c3e40f47f,"$ai"
+          git update-index --cacheinfo 100644,066ecc2181f626c6a6af3ed702627c18fa75bc7d,"$glass"
+          git update-index --cacheinfo 100644,1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953,"$weather"
+          test "$(git write-tree)" = "$BASE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-systemic-compose.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-systemic-compose-focused38" >> "$GITHUB_ENV"
+          echo 'SYSTEMIC_COMPOSE_SCOPE_OK exact three tests only; production and all other source unchanged'
+      - name: Bind exact failed full and last accepted full receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          prefix='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'
+          rows=[
+              (52150879324,161261270353,'5b6f324a3adba56f40e3b353ea6234ad07ddab12','integration/petro-round4ab-variant-grammar-partitioned-full-reviewed-retry-20261227','.github/workflows/petro-round4ab-variant-grammar-partitioned-full-reviewed-retry.yml','DALVETER Round4AB variant grammar partitioned full reviewed retry (no visual acceptance)','failure',{'Verify source scope and existing wrapper':'success','Require actual Round4A full and isolated Round4B Weather 61 metadata':'success','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB':'failure','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'}),
+              (52146701438,161247911800,'f4527e0e252c32763177952586c5f80c3ddded50','integration/petro-round4ab-variant-grammar-partitioned-full-20261227','.github/workflows/petro-round4ab-variant-grammar-partitioned-full.yml','DALVETER Round4AB variant grammar partitioned full regression (no visual acceptance)','failure',{'Verify source scope and existing wrapper':'success','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB':'failure','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'}),
+              (52136147459,161214092831,'1e3936783dd5e9d41b38a5493f0178ba5e1b086a','integration/petro-round4ab-r59-neutral-partitioned-full-index-fix-20261227','.github/workflows/petro-round4ab-r59-neutral-partitioned-full-index-fix.yml','DALVETER Round4AB R59 neutral partitioned full regression index fix (no visual acceptance)','success',{'Verify source scope and existing wrapper':'success','Verify full JVM evidence, exact known skip and Lint without packaging':'success'}),
+          ]
+          allowed={prefix+str(row[0])+suffix for row in rows for suffix in ('','/jobs?filter=latest&per_page=100')}
+          def get(url):
+              assert url in allowed
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          for run,job_id,head,branch,path,name,conclusion,needed in rows:
+              base=prefix+str(run);r=get(base);j=get(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path and r['name']==name
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']==conclusion
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0];assert job['id']==job_id and job['head_sha']==head and job['status']=='completed' and job['conclusion']==conclusion
+              steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+              for step,state in needed.items():assert steps.get(step)==('completed',state)
+              print('SYSTEMIC_COMPOSE_PRIOR_METADATA_OK',run,job_id,conclusion)
+          PYMETA
+      - name: Run three original class contexts with original fork policy and observed order
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/systemic-order.init.gradle" <<'GROOVY'
+          gradle.projectsEvaluated {
+            gradle.rootProject.allprojects { p ->
+              p.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { t ->
+                t.doFirst {
+                  assert t.forkEvery == 16L
+                  assert t.maxParallelForks == 1
+                  t.logger.lifecycle('SYSTEMIC_COMPOSE_FORK_POLICY classes='+t.forkEvery+' parallel='+t.maxParallelForks)
+                }
+                def workerOf={ d ->
+                  for (def parent=d.parent; parent!=null; parent=parent.parent) {
+                    if (parent.name ==~ /Gradle Test Executor [0-9]+/) { return parent.name.tokenize(' ').last() }
+                  }
+                  return 'unknown'
+                }
+                t.beforeTest { d -> t.logger.lifecycle('SYSTEMIC_COMPOSE_START '+workerOf(d)+' '+d.className+'#'+d.name) }
+                t.afterTest { d,r -> t.logger.lifecycle('SYSTEMIC_COMPOSE_END '+workerOf(d)+' '+d.className+'#'+d.name+' '+r.resultType.name()+' durationMs='+Math.max(0L,r.endTime-r.startTime)) }
+              }
+            }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/systemic-order.init.gradle" :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.AiAssistantDraftUiTest
+            --tests ru.dikora.app.ui.DalveterGlassHomeCaptureTest
+            --tests ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest)
+          dry="$RUNNER_TEMP/systemic-compose-dry.txt"
+          bash gradlew "${args[@]}" --dry-run > "$dry" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$dry"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$dry"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/systemic-compose.log" 2>&1 || rc=$?
+          test "$rc" = 0 || test "$rc" = 1
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/systemic-compose.rc"
+          echo "SYSTEMIC_COMPOSE_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/systemic-compose.log" | tail -20 || true
+      - name: Classify exact original identities observed worker order and safe diagnostic markers
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          expected=set(tuple(x) for x in [["ru.dikora.app.ui.AiAssistantDraftUiTest","anInFlightInsightDropsResultsWhenModuleAccessIsRevoked"],["ru.dikora.app.ui.AiAssistantDraftUiTest","consentTogglesExposeTheirNamesAndStillRequireSave"],["ru.dikora.app.ui.AiAssistantDraftUiTest","inFlightReplyCannotCommitAfterOnlyPermissionsChange"],["ru.dikora.app.ui.AiAssistantDraftUiTest","keepsDraftWhenConversationHasReachedItsLimit"],["ru.dikora.app.ui.AiAssistantDraftUiTest","localConsentEditDoesNotRestoreCloudConsentRevokedWhilePrivacyDialogWasOpen"],["ru.dikora.app.ui.AiAssistantDraftUiTest","localModelDeletionReportsRefusalAndCanBeRetried"],["ru.dikora.app.ui.AiAssistantDraftUiTest","offlineGuidePreservesDraftAndCreatesNoHistory"],["ru.dikora.app.ui.AiAssistantDraftUiTest","offlineGuideRejectsUnsupportedAdviceAndPersistsBothReplies"],["ru.dikora.app.ui.AiAssistantDraftUiTest","onlyAUserQuestionCanBeReusedAndReuseNeverSubmitsOrReplacesADraft"],["ru.dikora.app.ui.AiAssistantDraftUiTest","restoresSeparateDraftsAndClearsOnlyTheSentDraft"],["ru.dikora.app.ui.AiAssistantDraftUiTest","reviewedRussianFishingQuestionUsesOfflineGuideWithSourcesWithoutModelPreflight"],["ru.dikora.app.ui.AiAssistantDraftUiTest","sendsDraftFromShortScreenAtDoubleFontScale"],["ru.dikora.app.ui.AiAssistantDraftUiTest","staleEncyclopediaReplyCannotCommitAfterAnotherWriterResetsTheConversation"],["ru.dikora.app.ui.AiAssistantDraftUiTest","staleModuleEditDoesNotRestoreAnotherModuleJustRevoked"],["ru.dikora.app.ui.AiAssistantDraftUiTest","wifiEditDoesNotRestoreLocalConsentRevokedWhileProviderDialogWasOpen"],["ru.dikora.app.ui.DalveterGlassHomeCaptureTest","clearRoundedCompactDarkHome"],["ru.dikora.app.ui.DalveterGlassHomeCaptureTest","clearRoundedCompactLightHome"],["ru.dikora.app.ui.DalveterGlassHomeCaptureTest","frostComfortableDarkHome"],["ru.dikora.app.ui.DalveterGlassHomeCaptureTest","frostComfortableLightHome"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","canonicalSwissEnlargedKeepsSafetyControlsWithoutArt"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","canonicalSwissOffStillKeepsCorePhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","canonicalSwissUsesExactBundledEditorialPhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","canonicalSwissZeroIntensityStillKeepsCorePhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","configuredProviderDoesNotGainDecorOrReceiveRequestWithoutPlace"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","enlargedTextKeepsControlsWithoutDecor"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","glassOffDoesNotGainPhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","legacyPaletteDoesNotGainPhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","shortLandscapeKeepsControlsWithoutDecor"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","swissAuroraEditorialPhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","swissGraphiteEditorialPhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","swissLakeEditorialPhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","swissMissingPointNeverInventsMetrics"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","swissRealPointUsesOnlyActualFieldsAndLargeTemperature"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","swissStoneEditorialPhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","swissWoodEditorialPhoto"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","v2MarbleLightAddsLabeledRealPhotoToEmptyForecastAndHourly"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","v2TaigaDarkAddsLabeledRealPhotoToEmptyForecastAndHourly"],["ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest","zeroIntensityDoesNotGainPhoto"]])
+          assert len(expected)==38 and len({c for c,m in expected})==3
+          digest=hashlib.sha256(json.dumps(sorted(expected),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          assert digest=='c867e6d5809c1098767962ac0555b2a37ae74ff51dc5fb67cc150e716f29a928'
+          targets={
+              'ai':('ru.dikora.app.ui.AiAssistantDraftUiTest','restoresSeparateDraftsAndClearsOnlyTheSentDraft'),
+              'glass':('ru.dikora.app.ui.DalveterGlassHomeCaptureTest','clearRoundedCompactDarkHome'),
+              'weather':('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest','canonicalSwissUsesExactBundledEditorialPhoto'),
+          }
+          classes={c for c,m in expected}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+c+'.xml' for c in classes}
+          results={};failed={};documents={}
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+              root=ET.parse(p).getroot();cls=root.get('name')
+              assert root.tag=='testsuite' and cls in classes and cls not in documents
+              documents[cls]=root
+              cases=list(root.iter('testcase'));assert len(cases)==sum(c==cls for c,m in expected)==int(root.get('tests','-1'))
+              for case in cases:
+                  key=(case.get('classname'),case.get('name'))
+                  assert key in expected and key not in results and case.find('skipped') is None
+                  errors=case.findall('failure')+case.findall('error');assert len(errors)<=1
+                  if not errors:
+                      results[key]='PASS';print('SYSTEMIC_COMPOSE_CASE',key,'PASS');continue
+                  e=errors[0];typ=e.get('type','')
+                  assert re.fullmatch(r'[A-Za-z_][A-Za-z0-9_$.]{0,159}',typ)
+                  results[key]='FAIL';failed[key]=typ
+                  print('SYSTEMIC_COMPOSE_CASE',key,'FAIL',typ)
+                  frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app\.|androidx\.compose\.|androidx\.test\.espresso\.|org\.robolectric\.)[A-Za-z0-9_$.<>]+\((?:[A-Za-z0-9_$.]+\.(?:kt|java):[0-9]{1,6}|Native Method|Unknown Source)\))',e.text or '')
+                  for frame in frames[:12]:print('SYSTEMIC_COMPOSE_SAFE_FRAME',key,frame)
+          assert set(results)==expected
+          rc=(temp/'systemic-compose.rc').read_text().strip();assert rc==('1' if failed else '0')
+          # Exact process-local test-method marker; no raw stdout or stack dumps.
+          pattern=r'SYSTEMIC_COMPOSE_METHOD_RESULT scope=(ai|glass|weather) state=(PASS|FAIL) stage=([A-Za-z][A-Za-z0-9_]{0,63}) loader=([0-9]{1,10}) heapUsed=([0-9]{1,13}) heapMax=([0-9]{1,13}) threads=([0-9]{1,6})'
+          markers={}
+          for scope,key in targets.items():
+              root=documents[key[0]]
+              lines=[line for node in root.iter('system-out') for line in (node.text or '').splitlines()]
+              if scope=='glass':
+                  glass_kind=r'(?:none|illegal_argument|illegal_state|assertion|compose_timeout|app_not_idle|other)'
+                  safe_patterns=(
+                      r'GLASS_HOME_DIAG_RULE_BEGIN case=[1-4] phase=0',
+                      r'GLASS_HOME_DIAG_BODY_FAIL case=[1-4] phase=[0-9]{1,2} kind='+glass_kind,
+                      r'GLASS_HOME_DIAG_CLEANUP_COMPLETE case=[1-4] phase=93',
+                      r'GLASS_HOME_DIAG_RULE_RESULT case=[1-4] phase=[0-9]{1,2} bodyPhase=[0-9]{1,2} result=(?:pass|fail) kind='+glass_kind,
+                  )
+                  for line in lines:
+                      if any(re.fullmatch(pat,line) for pat in safe_patterns):print(line)
+              if scope=='weather':
+                  sections=r'(?:now|forecast|hourly)'
+                  stages=r'(?:lookup|scroll|display|enabled|height|click|selected)'
+                  safe_patterns=(
+                      r'WEATHER_EDITORIAL_SELECT_OK section='+sections+r' click=returned selected=passed',
+                      r'WEATHER_EDITORIAL_SELECT_FAIL section='+sections+r' stage='+stages+r' clickReturned=(?:true|false)',
+                      r'WEATHER_EDITORIAL_SELECT_POSTFAIL section='+sections+r' unavailable',
+                  )
+                  for line in lines:
+                      if any(re.fullmatch(pat,line) for pat in safe_patterns):print(line)
+              hits=[q for line in lines if (q:=re.fullmatch(pattern,line)) and q[1]==scope]
+              assert len(hits)<=1
+              if not hits:
+                  print('SYSTEMIC_COMPOSE_METHOD_MARKER_UNAVAILABLE',scope,'actual',results[key],'failure may precede method body or occur in rule cleanup')
+                  continue
+              q=hits[0];state,stage,loader,used,maximum,threads=q.groups()[1:]
+              allowed_stage=(re.fullmatch(r'(?:SHOW_ASSISTANT|WAIT_HISTORY_INITIAL|INPUT_FIRST|OPEN_SECOND|INPUT_SECOND|RESTORE_STATE|WAIT_HISTORY_RESTORED|ASSERT_SECOND_RESTORED|REOPEN_FIRST|ASSERT_FIRST_RESTORED|SEND_FIRST|WAIT_SENT_DRAFT_CLEARED|READ_PERSISTED|CHECK_PERSISTED|REOPEN_SECOND|ASSERT_SECOND_RETAINED|COMPLETE)',stage) if scope=='ai' else
+                  re.fullmatch(r'(?:rule_setup|context_before_try|save_fixture_preferences|enable_edge_to_edge|set_content|await_home|home_dimensions_idle|open_more|scroll_profile|open_profile|open_appearance|appearance_selected_controls|appearance_slider|appearance_apply_and_back|return_home|await_empty_home|wait_idle|first_viewport|final_preferences_idle|capture_enter|body_complete|viewport_dock_and_count|viewport_cards|viewport_dock_roles|viewport_dock_targets|viewport_dock_text|viewport_final_geometry|capture_preconditions|capture_wait_idle|capture_draw_idle|cleanup_raw_preferences|cleanup_dark_theme|cleanup_welcome|rule_teardown|rule_complete|unknown)',stage) if scope=='glass' else
+                  re.fullmatch(r'(?:start|complete|verify_start|select_(?:now|forecast|hourly)_(?:lookup|scroll|display|enabled|height|click|selected)|verify_(?:now|forecast|hourly)_(?:content|photo))',stage))
+              assert allowed_stage
+              loader,used,maximum,threads=map(int,(loader,used,maximum,threads))
+              assert 0<=loader<=4294967295 and 0<=used<=maximum and 0<maximum<=10**12 and 0<=threads<=100000
+              print(q[0]);markers[scope]=(state,loader)
+              if state!=results[key]:print('SYSTEMIC_COMPOSE_METHOD_XML_STATE_DIFFERS',scope,'method',state,'xml',results[key],'rule lifecycle may differ; no cause claimed')
+          log=temp/'systemic-compose.log';assert log.is_file() and log.stat().st_size<=160_000_000
+          starts=[];ends=[]
+          for line in log.open(errors='replace'):
+              q=re.fullmatch(r'SYSTEMIC_COMPOSE_START ([0-9]+|unknown) ([A-Za-z0-9_.$]+)#([A-Za-z0-9_.$]+)\s*',line)
+              if q and (q[2],q[3]) in expected:starts.append(q.groups())
+              q=re.fullmatch(r'SYSTEMIC_COMPOSE_END ([0-9]+|unknown) ([A-Za-z0-9_.$]+)#([A-Za-z0-9_.$]+) (SUCCESS|FAILURE|SKIPPED) durationMs=([0-9]{1,10})\s*',line)
+              if q and (q[2],q[3]) in expected:ends.append(q.groups())
+          for i,row in enumerate(starts):print('SYSTEMIC_COMPOSE_ORDER_START',i,*row)
+          for i,row in enumerate(ends):print('SYSTEMIC_COMPOSE_ORDER_END',i,*row)
+          order_valid=len(starts)==len(ends)==38 and {tuple(x[1:3]) for x in starts}=={tuple(x[1:3]) for x in ends}==expected
+          workers={x[0] for x in starts+ends}
+          same_worker=order_valid and len(workers)==1 and 'unknown' not in workers
+          print('SYSTEMIC_COMPOSE_ORDER_PROOF',int(order_valid),int(same_worker),'starts',len(starts),'ends',len(ends),'uniqueStart',len({tuple(x[1:3]) for x in starts}))
+          if order_valid:
+              assert all(results[(c,m)]==('PASS' if status=='SUCCESS' else 'FAIL') and status!='SKIPPED' for w,c,m,status,duration in ends)
+          print('SYSTEMIC_COMPOSE_CLASSLOADER_WITNESSES',len(markers),'same_worker',int(same_worker),'opaque identities only; numeric equality not proof of same loader')
+          print('SYSTEMIC_COMPOSE_EXACT',len(results),'suites',len(classes),'pass',sum(v=='PASS' for v in results.values()),'fail',len(failed),'digest',digest)
+          print('SYSTEMIC_COMPOSE_ORIGINAL_FAILED_METHODS',[(scope,results[key]) for scope,key in targets.items()])
+          print('SYSTEMIC_COMPOSE_DIAGNOSTIC_ONLY no full acceptance, no production changes; causes unconfirmed')
+          PY
