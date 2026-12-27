@@ -887,6 +887,24 @@ internal fun PlannerWorkspaceSummaryFrame(
     val dark = colors.background.luminance() < 0.5f
     val top = if (dark) colors.surfaceContainerHigh else colors.surface
     val bottom = if (dark) colors.surface else colors.surfaceContainerLow
+    // Canonical light Swiss gets an independent, authored decorative illustration.
+    // It never represents a saved trip, current conditions or a personal photo.
+    // The existing seven legacy presentations, custom accents and enlarged/compact
+    // layouts retain their previous summary, metrics and disclosure geometry.
+    val config = androidx.compose.ui.platform.LocalConfiguration.current
+    val font = LocalDensity.current.fontScale
+    val swiss = if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current ==
+        ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS)
+        ru.dikora.app.ui.theme.resolveDalveterSwissPresentation(colors, appearance) else null
+    val swissArt = swiss?.takeIf {
+        appearance.basePalette == ru.dikora.app.data.appearance.AppearanceBasePalette.SWISS &&
+            appearance.accentHex == null && appearance.navigationAccentHex == null &&
+            !compact && !dark && it.canvas == Color.White && it.panel.alpha == 1f && it.mutedInk.alpha == 1f &&
+            ru.dikora.app.ui.theme.dalveterSwissContrast(it.mutedInk, top) >= 4.5f &&
+            ru.dikora.app.ui.theme.dalveterSwissContrast(it.mutedInk, bottom) >= 4.5f &&
+            config.screenWidthDp >= 390 && config.screenHeightDp >= 844 &&
+            font.isFinite() && font > 0f && font <= 1.15f
+    }
     Card(modifier = Modifier.fillMaxWidth().testTag("planner-summary"),
         shape = RoundedCornerShape(radius),
         colors = CardDefaults.cardColors(containerColor = if (premium) colors.surface else colors.surfaceContainerHigh, contentColor = colors.onSurface),
@@ -918,6 +936,17 @@ internal fun PlannerWorkspaceSummaryFrame(
                         ru.dikora.app.ui.theme.DalveterV2DecorativeMotif(Modifier.matchParentSize(), appearance, colors)
                     }
                 }
+            }
+            if (swissArt != null) {
+                Text("Иллюстрация · не текущие условия",
+                    modifier = Modifier.fillMaxWidth().testTag("planner-swiss-summary-photo-caption"),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 15.sp),
+                    color = swissArt.mutedInk)
+                DikoraAssetImage(assetPath = "images/dalveter/themes-v2/stone.webp", contentDescription = null,
+                    modifier = Modifier.fillMaxWidth().height(72.dp).background(swissArt.panel)
+                        .testTag("planner-swiss-summary-photo"),
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    shape = androidx.compose.ui.graphics.RectangleShape, maxEdge = 384)
             }
             if (premium) FilledTonalButton(onClick = onToggle,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget).testTag("planner-summary-toggle"),

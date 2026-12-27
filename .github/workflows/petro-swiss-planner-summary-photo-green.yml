@@ -1,0 +1,255 @@
+name: DALVETER strict Swiss Planner summary photo root GREEN and fallbacks
+on:
+  push:
+    branches: ['integration/petro-swiss-planner-summary-photo-green-20261227']
+    paths: ['.github/workflows/petro-swiss-planner-summary-photo-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-planner-summary-photo-green-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '515c5c66852c0474f2d959671f294d1fe4c2a052' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-planner-summary-photo-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 515c5c66852c0474f2d959671f294d1fe4c2a052
+      SOURCE_TREE: 3c76d3f1767ca56f9aef5f027461176816f16ba7
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact one Planner summary production change and immutable prior tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-planner-summary-photo-green.yml
+          f=app/src/test/java/ru/dikora/app/ui/SwissPlannerSummaryPhotoRootUiTest.kt
+          h=app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt
+          g=app/src/test/java/ru/dikora/app/ui/SwissPlannerSummaryPhotoFallbackComponentUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nA\t%s\n' "$w" "$h" "$g")"
+          test "$(git rev-parse "HEAD:$f")" = a29f1e4ef6c5fd5e933f96761314485cfd18526f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissPlannerSummaryRootDiagnosticTest.kt)" = 5381312ab6e9373cb3acb28e73e84c8d41bed00a
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f395347db9c7c80d2c86383bbd8f84d2043787be
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse "$SOURCE:$h")" = 8f286bfdcb65ecbadfab7eb3afcaaec248975238
+          test "$(git rev-parse "HEAD:$h")" = 7598cbef0a43b3b00346bbd284576786df8e80e8
+          test "$(git rev-parse "HEAD:$g")" = 9a838fbdc9dd4486fda384ed86b94f8c3dd4443a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = ff447c15eeb9ad370da1ac7811aed4b320c6260a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt)" = 69fdcb8015113e598fb901acefd5491dce878d01
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2NativeArtUiTest.kt)" = 18e3967b8340cc418326f39fea61047f1ea59b57
+          test "$(git rev-parse HEAD:app/src/main/assets/images/planner_hero.jpg)" = f4ec57ed10ef588e275006e3e2bec59e1a2d0de6
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = 04b343913a88ea80e8e37132950a082d4923518d
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = 980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-capture.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$g"
+          git update-index --cacheinfo 100644,8f286bfdcb65ecbadfab7eb3afcaaec248975238,"$h"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-capture.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-planner-summary-photo-green" >> "$GITHUB_ENV"
+          echo 'PLANNER_SUMMARY_PHOTO_GREEN_SCOPE_OK exact one Planner summary production file; prior tests unchanged; no full or physical acceptance claim'
+      - name: Bind exact prior baseline Planner two-root diagnostic pass
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52173601275'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='bc2fcb12402e2d9807658f958d021449b901c545'
+          assert r['id']==52173601275 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-planner-summary-root-diagnostic.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161334204118 and job['run_id']==52173601275 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact combined source and Planner diagnostic test-only scope','Run exact two Planner root diagnostic cases without packaging','Require exact two Planner root diagnostics and bounded visual evidence'):assert steps.get(n)==('completed','success')
+          print('PLANNER_SUMMARY_PHOTO_PRIOR_DIAG_OK 52173601275 161334204118 exact=2 truthfulMetrics=8 privacy=18 baselinePhotoTag=0')
+          PYMETA
+      - name: Bind exact strict Planner photo terminal RED receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52174791748'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='515c5c66852c0474f2d959671f294d1fe4c2a052'
+          assert r['id']==52174791748 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-planner-summary-photo-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161338110488 and job['run_id']==52174791748 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact baseline Planner diagnostic parent and additive RED scope','Bind exact prior baseline Planner two-root diagnostic pass','Run exact two strict Planner photo root cases without packaging','Require exact terminal Swiss photo RED and actual large fallback PASS'):assert steps.get(n)==('completed','success')
+          print('PLANNER_SUMMARY_PHOTO_PRIOR_RED_OK 52174791748 161338110488 exact=2 normalTerminalRed=1 largeFallbackPass=1 nativeNewPhotoProofs=0 privacy=18')
+          PYMETA
+      - name: Run exact two strict Planner photo root and four component fallback cases without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.SwissPlannerSummaryPhotoRootUiTest' --tests 'ru.dikora.app.ui.SwissPlannerSummaryPhotoFallbackComponentUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "PLANNER_SUMMARY_PHOTO_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/fieldkit-capture-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/capture-test.log" | tail -20 || true
+          test "$rc" -eq 0
+
+
+      - name: Require exact six GREEN tests and native authored photo plus negative proofs
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.SwissPlannerSummaryPhotoRootUiTest'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          comp='ru.dikora.app.ui.SwissPlannerSummaryPhotoFallbackComponentUiTest'
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml','TEST-'+comp+'.xml'}
+          f=next(p for p in files if p.name=='TEST-'+cls+'.xml');assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          tests=list(root.iter('testcase'))
+          assert len(tests)==2 and {t.get('name') for t in tests}=={'plannerSummarySwissPhotoNormal390','plannerSummaryPhotoLargeTextFallback320'} and all(t.get('classname')==cls for t in tests)
+          allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+          for t in tests:
+              for err in t.findall('failure')+t.findall('error'):
+                  typ=err.get('type','')
+                  print('PLANNER_SUMMARY_PHOTO_GREEN_TYPE',t.get('name'),typ if typ in allowed else 'other')
+                  for n in re.findall(r'SwissPlannerSummaryPhotoRootUiTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('PLANNER_SUMMARY_PHOTO_GREEN_SAFE_FRAME',t.get('name'),n)
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          metrics={};surfaces={}
+          for line in out:
+              if line.startswith('PLANNER_SUMMARY_DIAG_METRIC '):
+                  m=re.fullmatch(r'PLANNER_SUMMARY_DIAG_METRIC case=(normal|large) index=([0-3]) truthful=1 labels=2 widthDp=([0-9]{1,3}) heightDp=([0-9]{1,3})',line)
+                  assert m and (m[1],int(m[2])) not in metrics
+                  w,h=int(m[3]),int(m[4]);assert 48<=w<=390 and 88<=h<=844
+                  metrics[m[1],int(m[2])]=(w,h);print(line)
+              elif line.startswith('PLANNER_SUMMARY_DIAG_SURFACE '):
+                  m=re.fullmatch(r'PLANNER_SUMMARY_DIAG_SURFACE case=(normal|large) samples=36 colors=([0-9]{1,2}) dominant=([0-9]{1,2}) visibleWidthPx=([0-9]{1,3}) visibleHeightPx=([0-9]{1,3}) photoTag=0 motifTag=0',line)
+                  assert m and m[1] not in surfaces
+                  c,d,w,h=map(int,m.groups()[1:]);assert 1<=c<=36 and 1<=d<=36 and 48<=w<=390 and 48<=h<=844
+                  surfaces[m[1]]=(c,d,w,h);print(line)
+          assert set(metrics)=={(c,i) for c in ('normal','large') for i in range(4)} and set(surfaces)=={'normal','large'}
+          guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD caseBits=11000 night=0')]
+          fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=11000 night=0')]
+          releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11000 night=0')]
+          assert len(guards)==18 and len(fixtures)==len(releases)==2 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',2),('PREPARED_BEFORE_ROOT','0',2),('ROOT_READY','1',12),('AFTER_CLEANUP','1',2)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          for c in ('normal','large'):
+              marker='PLANNER_SUMMARY_DIAG_ROUTE case='+c+' actualPlanner=1 realExpandCollapse=1 truthfulMetrics=4 photoTag=0 motifTag=0 returned=1 mapOpened=0 synthetic=1'
+              assert out.count(marker)==1;print(marker)
+          assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          assert all(t.find('failure') is None and t.find('error') is None and t.find('skipped') is None for t in tests)
+          assert (temp/'fieldkit-capture-rc').read_text()=='0\n'
+          for marker in ('PLANNER_SUMMARY_PHOTO_STATES case=normal photo=111 caption=111','PLANNER_SUMMARY_PHOTO_STATES case=large photo=000 caption=000',
+                        'PLANNER_SUMMARY_PHOTO_TERMINAL case=normal present=1 caption=1 expected=1',
+                        'PLANNER_SUMMARY_PHOTO_FALLBACK case=large bands=0 caption=0 metrics=4 expandCollapse=1 actualBack=1'):
+              assert out.count(marker)==1;print(marker)
+          photos=[]
+          for line in out:
+              if line.startswith('PLANNER_SUMMARY_PHOTO_NATIVE '):
+                  m=re.fullmatch(r'PLANNER_SUMMARY_PHOTO_NATIVE case=normal samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2}) flat=([0-9]{1,2}) wrongAsset=([0-9]{1,2}) caption=1 passive=1 geometry=1',line)
+                  assert m and 29<=int(m[1])<=36 and 12<=int(m[2])<=36 and 0<=int(m[3])<29 and 0<=int(m[4])<29
+                  photos.append(line);print(line)
+          assert len(photos)==1
+          compfile=next(p for p in files if p.name=='TEST-'+comp+'.xml')
+          assert compfile.is_file() and not compfile.is_symlink() and 0<compfile.stat().st_size<=4_000_000
+          cr=ET.parse(compfile).getroot()
+          assert cr.tag=='testsuite' and cr.get('name')==comp and cr.get('tests')=='4'
+          cts=list(cr.iter('testcase'))
+          names={'darkPreservesSummaryWithoutSwissPhoto','customPreservesSummaryWithoutSwissPhoto','compactPreservesSummaryWithoutSwissPhoto','legacyRetainsOriginalPhotoAndMotifWithoutSwissPhoto'}
+          assert len(cts)==4 and {t.get('name') for t in cts}==names and all(t.get('classname')==comp for t in cts)
+          for t in cts:
+              for err in t.findall('failure')+t.findall('error'):
+                  typ=err.get('type','')
+                  print('PLANNER_SUMMARY_PHOTO_COMPONENT_TYPE',t.get('name'),typ if typ in allowed else 'other')
+                  for n in re.findall(r'SwissPlannerSummaryPhotoFallbackComponentUiTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('PLANNER_SUMMARY_PHOTO_COMPONENT_SAFE_FRAME',t.get('name'),n)
+          co='\n'.join(x.text or '' for x in cr.iter('system-out')).splitlines()
+          assert all(cr.get(k)=='0' for k in ('failures','errors','skipped'))
+          assert all(t.find('failure') is None and t.find('error') is None and t.find('skipped') is None for t in cts)
+          for c in ('dark','custom','compact','legacy'):
+              legacy='1' if c=='legacy' else '0'
+              marker='PLANNER_SUMMARY_PHOTO_COMPONENT_FALLBACK case='+c+' swissPhoto=0 swissCaption=0 legacyPhoto='+legacy+' legacyMotif='+legacy+' toggles=2 actualComponent=1 root=0'
+              assert co.count(marker)==1;print(marker)
+          print('PLANNER_SUMMARY_PHOTO_STRICT_GREEN exact=6 root=2 component=4 nativePositive=1 negatives=2 largeFallbackPass=1 otherFallbacks=4 actualPlannerBack=2 expandCollapse=2 truthfulMetrics=8 metricLabelsAndValues=16 privacy=18 APK=0 AAB=0 noUpload=1')
+          PY
