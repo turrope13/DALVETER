@@ -16,7 +16,8 @@ internal object MetCacheWarning {
             "Проверьте часы устройства. Актуальность прогноза не подтверждена."
         if (now < validUntil) return null
         val received = formatter.format(Instant.ofEpochMilli(fetchedAt))
-        return "Сохранённый прогноз устарел. Получен $received МСК. " +
+        val ageMinutes = (now - fetchedAt) / 60_000L
+        return "Сохранённый прогноз устарел. Получен $received МСК. Возраст данных — $ageMinutes мин. " +
             "Не используйте его как актуальный прогноз."
     }
 }
