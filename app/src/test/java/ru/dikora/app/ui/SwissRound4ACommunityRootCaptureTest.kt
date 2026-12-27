@@ -248,11 +248,29 @@ class SwissRound4ACommunityRootCaptureTest {
                 await(bottomTab(tabName),deadline).assertIsDisplayed()
                     .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
             }
-            val actionMatcher=hasTestTag("home-cta-community") and hasText("Открыть сообщество") and hasClickAction()
-            home.performScrollToNode(actionMatcher)
-            await(actionMatcher,deadline).assertIsDisplayed().assertIsEnabled()
+            // Exact accepted HomeSwissPresentationUiTest locates the action by tag
+            // and independently proves the actual descendant Text. Do not mix
+            // merged text/click matchers into LazyColumn's scroll target.
+            val actionTag=hasTestTag("home-cta-community")
+            println("ROUND4A_COMMUNITY_HOME_CTA_SCROLL_START merged="+
+                compose.onAllNodes(actionTag).fetchSemanticsNodes().size+
+                " unmerged="+compose.onAllNodes(actionTag,useUnmergedTree=true).fetchSemanticsNodes().size)
+            home.performScrollToNode(actionTag)
+            val action=await(actionTag,deadline).assertIsDisplayed().assertIsEnabled()
+                .assertHasClickAction().assert(button)
                 .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
-                .performTouchInput { click(center) }
+            val text=compose.onNode(hasText("Открыть сообщество") and hasAnyAncestor(actionTag) and
+                SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true)
+                .assertIsDisplayed()
+            val actionLayouts=mutableListOf<TextLayoutResult>()
+            text.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(actionLayouts))}
+            val actionLayout=actionLayouts.single()
+            assertEquals("Открыть сообщество",actionLayout.layoutInput.text.text)
+            assertFalse(actionLayout.didOverflowHeight||actionLayout.multiParagraph.didExceedMaxLines||
+                (0 until actionLayout.lineCount).any(actionLayout::isLineEllipsized))
+            assertEquals("Открыть сообщество".length,actionLayout.getLineEnd(actionLayout.lineCount-1,visibleEnd=true))
+            println("ROUND4A_COMMUNITY_HOME_CTA_SEMANTICS_OK tag=1 realText=1 button=1 click=1")
+            action.performTouchInput { click(center) }
             fun routeDeadline()=System.nanoTime()+TimeUnit.SECONDS.toNanos(60)
             val masthead=await(hasTestTag("community-swiss-masthead"),routeDeadline()).assertIsDisplayed()
             // Exact production root hides its dock during Community overlay.
