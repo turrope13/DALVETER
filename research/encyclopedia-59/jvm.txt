@@ -1,0 +1,6 @@
+JUnit version 4.13.2
+...............FIELD_NORMALIZATIONS first=1503 repeats=0 rows=500
+...........................................................
+Time: 0.986
+
+OK (74 tests)

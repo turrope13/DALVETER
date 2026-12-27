@@ -1,0 +1,15 @@
+photos 582  articles 582  allowed deeds 13
+   189  CC-BY-SA-3.0
+   171  CC-BY-SA-4.0
+    53  CC-BY-4.0
+    36  CC-BY-2.0
+    28  CC-BY-3.0
+    27  CC-BY-SA-2.0
+    26  Public-domain
+    20  CC0-1.0
+    18  CC-BY-SA-2.5
+     6  CC-BY-SA-2.0-DE
+     5  CC-BY-2.5
+     2  CC-BY-SA-3.0-DE
+     1  CC-BY-SA-3.0-NL
+licenses ok

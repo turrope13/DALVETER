@@ -1,0 +1,26 @@
+{
+  "revision": 59,
+  "total": 1000,
+  "active": 999,
+  "integrity_errors": [],
+  "status_counts": {
+    "PARTIALLY_VERIFIED": 999
+  },
+  "category_counts": {
+    "AMPHIBIANS": 17,
+    "ARACHNIDS": 22,
+    "BIRDS": 208,
+    "FISH": 71,
+    "FUNGI": 66,
+    "GEAR": 27,
+    "GUIDES": 55,
+    "INSECTS": 81,
+    "MAMMALS": 79,
+    "PLANTS": 299,
+    "REGULATIONS": 10,
+    "REPTILES": 12,
+    "SAFETY": 11,
+    "SEASONAL": 13,
+    "TRACKS": 28
+  }
+}
