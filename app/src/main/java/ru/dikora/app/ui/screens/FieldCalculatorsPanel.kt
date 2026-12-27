@@ -209,7 +209,7 @@ private fun FieldTravelCalculator() {
 }
 
 @Composable
-private fun FieldBearingCalculator() {
+internal fun FieldBearingCalculator() {
     var latA by rememberSaveable { mutableStateOf("") }
     var lonA by rememberSaveable { mutableStateOf("") }
     var latB by rememberSaveable { mutableStateOf("") }
