@@ -1,0 +1,206 @@
+name: DALVETER exact unchanged legacy V2 Tools nine runtime XML diagnostic
+on:
+  push:
+    branches: ['integration/petro-legacy-v2-tools-photo-runtime-diagnostic-20261227']
+    paths: ['.github/workflows/petro-legacy-v2-tools-photo-runtime-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-legacy-v2-tools-photo-runtime-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-legacy-v2-tools-photo-runtime-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '57dedb57b989d7be008465620f86227b42af66c4' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[legacy-v2-tools-photo-runtime-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 57dedb57b989d7be008465620f86227b42af66c4
+      SOURCE_TREE: 56a5a0eb22bb4f40c8cb3d4d5a995e1b2b0b7a81
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact failed test fixture unchanged and workflow-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-legacy-v2-tools-photo-runtime-diagnostic.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-photo-compile.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-photo-compile.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/LegacyV2ToolsPhotoComponentUiTest.kt)" = 64026e98b0f2dbe979e715654d21ce496cf42758
+          test "$(git rev-parse HEAD:.github/workflows/petro-legacy-v2-tools-photo-geometry-fixed-red.yml)" = a908279292e07c35df22c7e022a60251574a9b4c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 711473b629e9a043313a4293f262c7d95240a75b
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-fieldkit-photo-compile-diag" >> "$GITHUB_ENV"
+          echo 'LEGACY_V2_PHOTO_RUNTIME_DIAG_SCOPE_OK unchanged failed fixture; workflow-only'
+      - name: Bind actual previous runtime-stage and strict classifier failure
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52146569586'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='57dedb57b989d7be008465620f86227b42af66c4'
+          assert r['id']==52146569586 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-legacy-v2-tools-photo-geometry-fixed-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161247495830 and job['run_id']==52146569586 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact geometry API-only correction and unchanged production','Bind actual prior full and light targeted GREEN and native screenshot receipts','Bind exact failed compile and successful unchanged diagnostic receipts','Run exact nine legacy component methods without packaging'):assert steps.get(n)==('completed','success')
+          assert steps.get('Require only seven terminal missing-photo REDs and two fallback passes')==('completed','failure')
+          print('LEGACY_V2_PHOTO_RUNTIME_DIAG_PRIOR_FAILURE_METADATA_OK 52146569586 161247495830')
+          PYMETA
+      - name: Run exact nine legacy component methods without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          base=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          filters=(--tests 'ru.dikora.app.ui.LegacyV2ToolsPhotoComponentUiTest')
+          bash gradlew "${base[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/legacy-v2-photo-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/legacy-v2-photo-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/legacy-v2-photo-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${base[@]}" "${filters[@]}" > "$RUNNER_TEMP/legacy-v2-photo.log" 2>&1 || rc=$?
+          test "$rc" = 0 || test "$rc" = 1
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/legacy-v2-photo.rc"
+          echo "LEGACY_V2_PHOTO_GRADLE_RC rc=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/legacy-v2-photo.log" | tail -20 || true
+          test -d app/build/test-results/testDebugUnitTest
+      - name: Classify all nine XML cases without raw messages or strict RED acceptance
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.LegacyV2ToolsPhotoComponentUiTest'
+          native={x+'LegacyPhotoBands':x.upper()+'_V2' for x in ('taiga','marble','aurora','graphite','wood','lake','stone')}
+          controls={'legacyOffKeepsOriginalTilesWithoutPhotoBands','legacyEnlargedKeepsOriginalTilesWithoutPhotoBands'}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='9'
+          tests=list(root.iter('testcase'))
+          assert len(tests)==9 and {x.get('name') for x in tests}==set(native)|controls and all(x.get('classname')==cls for x in tests)
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          rc=(Path(os.environ['RUNNER_TEMP'])/'legacy-v2-photo.rc').read_text().strip()
+          assert rc in ('0','1')
+          def phase(line):
+              if line in (296,297):return 'search_input'
+              if line==298:return 'search_result'
+              if line==299:return 'search_exclusion'
+              if line==300:return 'search_clear'
+              if line in (301,302,303):return 'favorites_edit'
+              if line==304:return 'favorites_toggle'
+              if line==305:return 'favorites_result'
+              if line in (306,307):return 'favorites_exclusion_or_toggle'
+              if line in (308,309,310):return 'callback_identity'
+              if line==184:return 'terminal_photo'
+              if 187<=line<=200:return 'fallback'
+              if 272<=line<=294:return 'contrast'
+              if 223<=line<=270:return 'photo_oracle'
+              if 208<=line<=222:return 'text_geometry'
+              return 'other'
+          def category(msg,trace):
+              lower=msg.lower()
+              if 'LEGACY_V2_PHOTO_REQUIRED expected=7 caption=1' in msg and 'expected:<(7, 1)>' in msg and 'but was:<(0, 0)>' in msg:return 'terminal_missing_photo_exact'
+              if ('expected exactly' in lower or 'expected 1 node' in lower) and ('no nodes' in lower or 'could not find' in lower or 'found 0' in lower):return 'node_missing'
+              if ('expected exactly' in lower or 'expected 1 node' in lower) and ('found' in lower or 'multiple' in lower):return 'node_cardinality'
+              if 'assertisdisplayed' in lower or 'not displayed' in lower or '.assertIsDisplayed(' in trace:return 'not_displayed'
+              if 'hasclickaction' in lower or 'onclick is defined' in lower or 'has click action' in lower or '.assertHasClickAction(' in trace:return 'click_semantics'
+              if 'scrollto' in lower or 'scroll to' in lower or '.performScrollTo(' in trace:return 'scroll_action'
+              if 'performtextinput' in lower or 'text input' in lower or '.performTextInput(' in trace:return 'text_input'
+              if 'text/background native contrast' in lower:return 'contrast_threshold'
+              if 'clipped' in lower or 'width' in lower or 'height' in lower:return 'geometry_assertion'
+              if 'timeout' in lower:return 'timeout'
+              if 'not idle' in lower:return 'not_idle'
+              return 'other_assertion_or_error'
+          passed=failed=skipped=terminal=0
+          for x in sorted(tests,key=lambda n:n.get('name')):
+              name=x.get('name');errors=x.findall('failure')+x.findall('error')
+              assert len(errors)<=1
+              if x.find('skipped') is not None:
+                  skipped+=1;print('LEGACY_V2_CASE method='+name+' result=SKIP');continue
+              if not errors:
+                  passed+=1;print('LEGACY_V2_CASE method='+name+' result=PASS');continue
+              failed+=1;e=errors[0];typ=e.get('type','')
+              allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+              trace=e.text or '';msg=e.get('message','')
+              assert len(trace)<=1_000_000 and len(msg)<=100_000
+              frames=[int(n) for n in re.findall(r'LegacyV2ToolsPhotoComponentUiTest\.kt:([0-9]{1,5})',trace)[:12]]
+              line=frames[0] if frames else 0
+              cat=category(msg,trace)
+              terminal+=int(cat=='terminal_missing_photo_exact')
+              print('LEGACY_V2_CASE method='+name+' result=FAIL type='+(typ if typ in allowed else 'other')+' phase='+phase(line)+' category='+cat+' frameCount='+str(len(frames)))
+              for n in frames:print('LEGACY_V2_CASE_SAFE_FRAME method='+name+' line='+str(n))
+          for palette in native.values():
+              marker='LEGACY_V2_PHOTO_TERMINAL palette='+palette+' labels=18 routes=7 mapsOpened=0 photos=0 caption=0 controls=3 syntheticComponent=1'
+              print('LEGACY_V2_TERMINAL_MARKER palette='+palette+' exactMissingPhotoMarkerCount='+str(out.count(marker)))
+          for mode in ('off','large'):
+              marker='LEGACY_V2_PHOTO_FALLBACK mode='+mode+' originalRows=9 photos=0 caption=0 controls=3 syntheticComponent=1'
+              print('LEGACY_V2_FALLBACK_MARKER mode='+mode+' exactMarkerCount='+str(out.count(marker)))
+          assert passed+failed+skipped==9
+          assert int(root.get('failures','0'))+int(root.get('errors','0'))==failed and int(root.get('skipped','0'))==skipped
+          assert (rc=='0')==(failed==0)
+          print('LEGACY_V2_XML_DIAGNOSTIC_COMPLETE rc='+rc+' actualTests=9 pass='+str(passed)+' fail='+str(failed)+' skip='+str(skipped)+' exactTerminalMissingPhoto='+str(terminal)+' strictRedAccepted=0 productionChanged=0 noPackages=1')
+          PY
