@@ -604,8 +604,8 @@ private suspend fun labRef(question: String, key: String): String? =
                     bytes.write(buffer, 0, n)
                 }
             }
-            org.json.JSONObject(bytes.toString("UTF-8")).getString("ref")
-                .trim().takeIf { it.isNotBlank() && it.length <= 2400 }
+            org.json.JSONObject(bytes.toString("UTF-8")).takeIf { it.optBoolean("confirmed", false) }?.getString("ref")
+                ?.trim()?.takeIf { it.isNotBlank() && it.length <= 2400 }
         } catch (_: java.io.IOException) {
             null
         } catch (_: org.json.JSONException) {
