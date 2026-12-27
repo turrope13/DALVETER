@@ -404,6 +404,104 @@ class AiOnlinePilotSyntheticContractTest {
         println("AI_PILOT_FAKE_CONTROL case=changes before=8 during=8 fakeCalls=8 callbacks=0")
     }
 
+    @Test fun pilotRemoteEvidenceSurvivesActualSharedPreferencesReopenAndConsentRevocation()=runBlocking {
+        verifyDurablePilotOutcome(AiOnlinePilotOutcome.Answer("$remoteAnswer пароль: syntheticOutputSecret"),stream=false,remote=true)
+    }
+
+    @Test fun pilotOfflineFallbackEvidenceSurvivesActualSharedPreferencesReopenAndConsentRevocation()=runBlocking {
+        verifyDurablePilotOutcome(AiOnlinePilotOutcome.Unavailable,stream=true,remote=false)
+    }
+
+    private suspend fun verifyDurablePilotOutcome(outcome:AiOnlinePilotOutcome,stream:Boolean,remote:Boolean) {
+        val context=ApplicationProvider.getApplicationContext<Context>()
+        assertTrue(context.javaClass==Application::class.java&&context===RuntimeEnvironment.getApplication())
+        shadowOf(RuntimeEnvironment.getApplication()).denyPermissions(Manifest.permission.INTERNET)
+        assertEquals(PackageManager.PERMISSION_DENIED,context.checkSelfPermission(Manifest.permission.INTERNET))
+        // Own an isolated synthetic preference file; never open the canonical app AI namespace.
+        val name="ai_pilot_durable_test_"+java.util.UUID.randomUUID().toString()
+        assertNotEquals(SharedPreferencesAiStorage.PREFERENCES_NAME,name)
+        val prefs=context.getSharedPreferences(name,Context.MODE_PRIVATE)
+        assertTrue(prefs.all.isEmpty())
+        try {
+            val storage=SharedPreferencesAiStorage(prefs)
+            val fake=FakeTransport(outcome)
+            val writer=buildRepository(context,storage,fake)
+            assertNull(writer.localLlmProvider)
+            assertTrue(writer.updateProviderMode(AiProviderMode.AUTO) is AiWriteResult.Saved)
+            assertTrue(writer.updateCloudSettings("",true) is AiWriteResult.Saved)
+            val created=writer.createConversation() as AiWriteResult.Saved
+            val id=created.snapshot.conversations.single().id
+            assertTrue(created.snapshot.preferences.isCloudConsentGranted)
+            assertTrue(created.snapshot.preferences.userCloudApiKey.isEmpty())
+            val rawQuestion="$question пароль: syntheticInputSecret"
+            val sanitizedQuestion="$question пароль: [скрыто]"
+            assertEquals(sanitizedQuestion,sanitizeAiText(rawQuestion))
+            var callbacks=0
+            val result=if(stream)writer.askStream(id,"/онлайн согласен $rawQuestion",AiMode.LOCAL){callbacks++}
+                else writer.ask(id,"/онлайн согласен $rawQuestion",AiMode.LOCAL)
+            assertTrue(result is AiWriteResult.Saved)
+            assertEquals(listOf(sanitizedQuestion),fake.questions);assertEquals(0,callbacks)
+            val written=(result as AiWriteResult.Saved).snapshot
+            val pair=written.conversations.single().messages
+            assertEquals(2,pair.size);assertEquals(AiMessageRole.USER,pair.first().role)
+            assertEquals(sanitizedQuestion,pair.first().text);assertEquals(AiMessageRole.ASSISTANT,pair.last().role)
+            val answer=pair.last()
+            assertTrue(answer.sources.isEmpty());assertNull(answer.actionDraft)
+            if(remote){
+                assertEquals(onlineEvidence,answer.evidenceSummary)
+                assertEquals("$remoteAnswer пароль: [скрыто]",answer.text)
+            }else{
+                assertTrue(answer.evidenceSummary.startsWith(offlineEvidence));assertTrue(answer.text.isNotBlank())
+                assertFalse(answer.text.contains(remoteAnswer));assertFalse(answer.evidenceSummary.startsWith(onlineEvidence))
+            }
+            // Inspect only the owned synthetic JSON, never print its contents or generated IDs.
+            fun checkEncodedPair() {
+                val raw=requireNotNull(prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))
+                assertEquals(setOf(SharedPreferencesAiStorage.SNAPSHOT_KEY),prefs.all.keys)
+                assertFalse(raw.contains("syntheticInputSecret"));assertFalse(raw.contains("syntheticOutputSecret"))
+                assertFalse(raw.contains("/онлайн согласен"))
+                val document=org.json.JSONObject(raw)
+                assertEquals(1,document.getInt("schemaVersion"))
+                assertEquals("",document.getJSONObject("preferences").getString("userCloudApiKey"))
+                val messages=document.getJSONArray("conversations").getJSONObject(0).getJSONArray("messages")
+                assertEquals(2,messages.length());assertEquals(sanitizedQuestion,messages.getJSONObject(0).getString("text"))
+                val stored=messages.getJSONObject(1)
+                assertEquals(answer.text,stored.getString("text"));assertEquals(answer.evidenceSummary,stored.getString("evidenceSummary"))
+                assertTrue(stored.isNull("actionDraft"));assertEquals(0,stored.getJSONArray("sources").length())
+            }
+            checkEncodedPair()
+            val reopened=buildRepository(context,SharedPreferencesAiStorage(context.getSharedPreferences(name,Context.MODE_PRIVATE)),null)
+            assertNull(reopened.localLlmProvider)
+            val observed=(reopened.load() as AiLoadResult.Success).snapshot
+            assertEquals(written,observed)
+            assertTrue(reopened.updateCloudSettings("",false) is AiWriteResult.Saved)
+            val finalReader=buildRepository(context,SharedPreferencesAiStorage(context.getSharedPreferences(name,Context.MODE_PRIVATE)),null)
+            val revoked=(finalReader.load() as AiLoadResult.Success).snapshot
+            assertFalse(revoked.preferences.isCloudConsentGranted);assertTrue(revoked.preferences.userCloudApiKey.isEmpty())
+            assertEquals(pair,revoked.conversations.single().messages);checkEncodedPair()
+            val priorRaw=prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null)
+            assertTrue(finalReader.ask(id,command,AiMode.LOCAL) is AiWriteResult.Failure)
+            assertTrue(finalReader.askStream(id,command,AiMode.LOCAL){callbacks++} is AiWriteResult.Failure)
+            assertEquals(priorRaw,prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null));assertEquals(0,callbacks)
+            assertEquals(revoked,(finalReader.load() as AiLoadResult.Success).snapshot)
+            assertEquals(listOf(sanitizedQuestion),fake.questions)
+            // Ordinary offline request still saves through the default repository, without pilot evidence.
+            val ordinary=finalReader.ask(id,"Можно ли есть неизвестный гриб?",AiMode.LOCAL)
+            assertTrue(ordinary is AiWriteResult.Saved)
+            val after=(SharedPreferencesAiStorage(context.getSharedPreferences(name,Context.MODE_PRIVATE)).load() as AiLoadResult.Success).snapshot
+            val all=after.conversations.single().messages
+            assertEquals(4,all.size);assertEquals(pair,all.take(2))
+            assertTrue(all.last().text.contains("Я не могу определить съедобность"))
+            assertTrue(all.last().evidenceSummary.startsWith("Офлайн-справка DALVETER."))
+            assertEquals(listOf(sanitizedQuestion),fake.questions);assertEquals(0,callbacks)
+        } finally {
+            assertTrue(prefs.edit().clear().commit());assertTrue(prefs.all.isEmpty())
+            assertTrue(context.deleteSharedPreferences(name))
+            assertTrue(context.getSharedPreferences(name,Context.MODE_PRIVATE).all.isEmpty())
+        }
+        println("AI_PILOT_DURABLE_OK remote=$remote stream=$stream actualCodec=1 reopened=2 revoked=1 pair=2 fakeCalls=1 defaultDenied=2 ordinaryRisk=1 rawSecretAbsent=1 cleanup=1 callbacks=0")
+    }
+
     private fun buildRepository(
         context: Context,
         storage: AiStorage,
