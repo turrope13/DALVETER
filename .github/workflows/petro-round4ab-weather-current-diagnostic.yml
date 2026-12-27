@@ -1,0 +1,193 @@
+name: DALVETER combined unchanged Weather CURRENT diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4ab-weather-current-diagnostic-20261227']
+    paths: ['.github/workflows/petro-round4ab-weather-current-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-round4ab-weather-current-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4ab-weather-current-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '8d6c4d4e7218d7d8646dbe8607ffd4bb5a6b3d07' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4ab-weather-current-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE: 8d6c4d4e7218d7d8646dbe8607ffd4bb5a6b3d07
+      SOURCE_TREE: 45f0a27bce931643534b31dc9b86fa33b4e07c6c
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged combined source and both original Weather tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE 86398479f1fd69c58799146bfc218cc9094431a8"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-round4ab-weather-current-diagnostic.yml)"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-current.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-round4ab-weather-current-diagnostic.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-current.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = e5d058bf920a6afc2ff873179c5c4a4c176ba8dc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = 966c8ce7093e07439ca8f37a48e0fa9df655d336
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherHeadlessScreenMatrixTest.kt)" = 0843390b50762e381221a8db303c5e9052f5948b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt)" = f55cbcbc81aac79359d606cef5c52991385e149c
+          for p in app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt app/src/test/java/ru/dikora/app/ui/WeatherHeadlessScreenMatrixTest.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt; do
+            test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "86398479f1fd69c58799146bfc218cc9094431a8:$p")"
+          done
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-current-diag" >> "$GITHUB_ENV"
+          echo 'WEATHER_CURRENT_DIAG_SCOPE_OK unchanged combined source and prior accepted Weather blobs'
+      - name: Bind exact failed combined full and accepted prior full receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          prefix='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'
+          rows=[
+              (52125540184,161180106456,'b5c512aa748ec9aee2f528f9c93d1886d3b8427f','integration/petro-round4ab-weather80-tools-safety-backup-triple-full-20261227','.github/workflows/petro-round4ab-weather80-tools-safety-backup-triple-full.yml','DALVETER Round4AB Weather80 Tools Safety Backup triple full regression (no visual acceptance)','failure',{'Verify source scope and existing wrapper':'success','Require actual Round4A full and isolated Round4B Weather 61 metadata':'success','Run both original quarantine tests in independent JVM invocations then remaining JVM tests and Lint, no APK/AAB':'failure','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'}),
+              (52121256267,161166424174,'89644541084ad72e3ab10e068a4745009199c64f','integration/petro-round4ab-weather80-triple-full-20261227','.github/workflows/petro-round4ab-weather80-triple-full.yml','DALVETER Round4AB Weather80 triple full regression (no visual acceptance)','success',{'Verify source scope and existing wrapper':'success','Verify full JVM evidence, exact known skip and Lint without packaging':'success'}),
+              (52122181632,161169359952,'2505c39257f512d80dce9115ba0d23beabc384bc','integration/petro-round4a-tools-safety-backup-no-weather-fixed-full-20261227','.github/workflows/petro-round4a-tools-safety-backup-no-weather-fixed-full.yml','DALVETER A plus Tools Safety Backup full regression no Weather (no visual acceptance)','success',{'Verify exact A source-only overlay and unchanged Weather Map scope':'success','Verify full JVM evidence, exact known skip and Lint without packaging':'success'}),
+              (52115694457,161148672457,'0cab2ee2ce9a608c93a1b5f0b180e8f6f3cfe875','integration/petro-round4b-weather-analysis-panel-green-20261227','.github/workflows/petro-round4b-weather-analysis-panel-green.yml','DALVETER Round4B Weather analysis panel chrome exact GREEN (no packages)','success',{'Require exact analysis GREEN 11 and deduplicated full targeted80':'success'}),
+          ]
+          allowed={prefix+str(row[0])+suffix for row in rows for suffix in ('','/jobs?filter=latest&per_page=100')}
+          def get(url):
+              assert url in allowed
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          for run,job_id,head,branch,path,name,conclusion,needed in rows:
+              base=prefix+str(run);r=get(base);j=get(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path and r['name']==name
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']==conclusion
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0];assert job['id']==job_id and job['head_sha']==head and job['status']=='completed' and job['conclusion']==conclusion
+              steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+              for step,state in needed.items():assert steps.get(step)==('completed',state)
+              print('WEATHER_CURRENT_DIAG_PRIOR_METADATA_OK',run,job_id,conclusion)
+          PYMETA
+      - name: Run exact two original failing methods independently in fresh JVMs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          matrix=ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest.freshDark200
+          expiry=ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest.mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather
+          for group in matrix expiry; do
+            if test "$group" = matrix; then method="$matrix"; else method="$expiry"; fi
+            dry="$RUNNER_TEMP/current-$group-dry.txt"
+            bash gradlew "${args[@]}" --tests "$method" --dry-run > "$dry" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$dry"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$dry"; then exit 1; fi
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for group in matrix expiry; do
+            if test "$group" = matrix; then method="$matrix"; else method="$expiry"; fi
+            rc=0
+            bash gradlew "${args[@]}" --tests "$method" > "$RUNNER_TEMP/current-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/current-$group.rc"
+            echo "WEATHER_CURRENT_DIAG_RC group=$group rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/current-$group.log" | tail -20 || true
+            test -d app/build/test-results/testDebugUnitTest
+            mkdir "$RUNNER_TEMP/current-$group-xml"
+            mv app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/current-$group-xml/"
+            test -z "$(find app/build/test-results/testDebugUnitTest -maxdepth 1 -name 'TEST-*.xml' -print)"
+          done
+      - name: Classify exact unchanged test identities and sanitized CURRENT evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          expected={
+              'matrix':('ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest','freshDark200'),
+              'expiry':('ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest','mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather'),
+          }
+          results={}
+          for group,key in expected.items():
+              files=list((temp/('current-'+group+'-xml')).glob('TEST-*.xml'))
+              assert {p.name for p in files}=={'TEST-'+key[0]+'.xml'}
+              p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+              root=ET.parse(p).getroot()
+              assert root.tag=='testsuite' and root.get('name')==key[0] and root.get('tests')=='1'
+              cases=list(root.iter('testcase'));assert len(cases)==1
+              c=cases[0];assert (c.get('classname'),c.get('name'))==key and c.find('skipped') is None
+              errors=c.findall('failure')+c.findall('error');assert len(errors)<=1
+              rc=(temp/('current-'+group+'.rc')).read_text().strip();assert rc==('1' if errors else '0')
+              if not errors:
+                  results[group]='PASS';print('WEATHER_CURRENT_DIAG_CASE',group,key,'PASS')
+                  continue
+              e=errors[0];typ=e.get('type','')
+              assert re.fullmatch(r'[A-Za-z_][A-Za-z0-9_$.]{0,159}',typ)
+              results[group]='FAIL';print('WEATHER_CURRENT_DIAG_CASE',group,key,'FAIL',typ)
+              msg=(e.get('message') or '')+' '+(e.text or '')
+              frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',e.text or '')
+              for frame in frames[:6]:print('WEATHER_CURRENT_DIAG_FRAME',group,frame)
+              allowed=(r'WEATHER-MATRIX-DIAG timeoutMs=20000 fresh=(?:true|false) dark=(?:true|false) fontScale=(?:1\.0|2\.0) '
+                  r'expectedRegional=(?:true|false) pilotEnabled=(?:true|false) regionNullBefore=(?:true|false) regionNullAfterTimeout=(?:true|false|unavailable) '
+                  r'loadEntered=[0-9]{1,6} loadReturned=[0-9]{1,6} writes=[0-9]{1,6} treeAfterTimeout=(?:unavailable|available nodes=[0-9]{1,6} '
+                  r'nowSelected=[0-9]{1,6} hero=[0-9]{1,6} nowHeading=[0-9]{1,6} loading=[0-9]{1,6} error=[0-9]{1,6} location=[0-9]{1,6} '
+                  r'choosePlace=[0-9]{1,6} expected=[0-9]{1,6} current=[0-9]{1,6} ordinaryStatus=[0-9]{1,6} ordinaryHint=[0-9]{1,6} '
+                  r'pilotHint=[0-9]{1,6} otherRegionHint=[0-9]{1,6} pilotFetch=[0-9]{1,6})(?![A-Za-z0-9_])')
+              for line in sorted(set(re.findall(allowed,msg))):print('WEATHER_CURRENT_DIAG_SAFE',group,line)
+          assert set(results)==set(expected)
+          digest=hashlib.sha256(json.dumps(sorted(expected.values()),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('WEATHER_CURRENT_DIAG_EXACT',len(results),'digest',digest,'matrix',results['matrix'],'expiry',results['expiry'])
+          if all(v=='PASS' for v in results.values()):
+              print('WEATHER_CURRENT_DIAG_FRESH_PASS_BOTH original failures not reproduced in independent JVMs; cause unconfirmed')
+          else:
+              print('WEATHER_CURRENT_DIAG_FRESH_FAILURE original test failure reproduced or distinct error; inspect safe frames; cause unconfirmed')
+          print('WEATHER_CURRENT_DIAG_ONLY no full acceptance, no source changes or packages')
+          PY
