@@ -1,0 +1,265 @@
+name: DALVETER combined exact R59 targeted 9 plus direct R54 migration
+on:
+  push:
+    branches: ['integration/petro-r59-combined-targeted10-20261227']
+    paths: ['.github/workflows/petro-r59-combined-targeted10.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: petro-r59-combined-targeted10
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-r59-combined-targeted10-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '7a98fb43b02523a34599397b40baa3d286cd6721' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[r59-combined-targeted10]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 7a98fb43b02523a34599397b40baa3d286cd6721
+      SOURCE_TREE: 48f062dcbf7042b200f2414529bce91b39c8d5fd
+      BASE: 9318200bf6768e64bf7fd96073a3843af4b672ce
+      COMBINED: 8d6c4d4e7218d7d8646dbe8607ffd4bb5a6b3d07
+      COMBINED_TREE: 45f0a27bce931643534b31dc9b86fa33b4e07c6c
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify combined R59 overlay guard and exact R54 fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          wf=.github/workflows/petro-r59-combined-targeted10.yml
+          testfile=app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR54ToR59SharedPreferencesMigrationTest.kt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $COMBINED"
+          test "$(git rev-parse "$COMBINED^{tree}")" = "$COMBINED_TREE"
+          manifest="$RUNNER_TEMP/r59-overlay52.tsv"
+          cat > "$manifest" <<'MANIFEST'
+          status	path	old_blob_r54_ab_tools	new_blob_r59_tested
+          M	app/src/main/assets/knowledge/catalog-v1.json	907b429a92f0935c759f4781c43ccba235065b7d	4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          M	app/src/main/assets/knowledge/photo-credits.json	e02bcb741b42de0bfcd0a951dae9a8a9c895778a	27648f90fe5490ef1b6eacac8f266667ab21d974
+          A	app/src/main/assets/knowledge/photos/04c8948f973face53ad343f5a852504ed2c77171a806e3a9c09403d9cf2b777f.webp	-	daea2385d9ccfcb0f559d21e36302c16579e8312
+          A	app/src/main/assets/knowledge/photos/04f0f16198d94187eae151054f4b078598a08d3f873530843f31fac90130e435.webp	-	54045b41c1b7611266aee8ba6d87789bb1ee2be6
+          D	app/src/main/assets/knowledge/photos/08f144ab6ae5d3b5bc693084f539d5f4a634c12f65538d5805c972f5e80b4c78.webp	858235b91a46dff00929f989c801e9941523a262	-
+          A	app/src/main/assets/knowledge/photos/0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b.webp	-	67eaeb2b37155b571d2ebf6f755b5251a5137945
+          D	app/src/main/assets/knowledge/photos/0b41a1990f6b71745cc4009edd9bf67a781639dada218cf7abc8639cf05a9760.webp	686d79f798d57dc7ba7f59a1cd785797878ea087	-
+          A	app/src/main/assets/knowledge/photos/121c4d52f07b5e58df1c3b1ace01b8a14cf5359e52739d88ca79204920728857.webp	-	a168e73d26cd4e4a8363c4c8ef4dd413aeb62f56
+          A	app/src/main/assets/knowledge/photos/1395d68c5722cd9042a8e90ac78c3bb3b4dd9ce90aa9b979c36b450182b1e10e.webp	-	3cabec26e60a5d450f237a82907f0040667bef77
+          A	app/src/main/assets/knowledge/photos/1cca549f086e90c33aed6e953f526a5539cea5b7d2029efe26ee3cbe9f26e616.webp	-	624ef552d6971b9a5060484118e9890be13a5b02
+          A	app/src/main/assets/knowledge/photos/1e5eef506bf0d4976362514ebf48a8868d55d4b58317cd919c48ac86d1f28e3c.webp	-	a3bf8d053448447397b51d468bfb7f23db3ca870
+          A	app/src/main/assets/knowledge/photos/251d4491cb0cd1078e9b303212c22aaf98f909a369cbe0f95b708f14009aa070.webp	-	05a42195632cae41d1b502e66e4c050b112b0201
+          D	app/src/main/assets/knowledge/photos/31528e3fd4f9c31ee88142fa4ddd4e0da005f834ab4dc452a6cab7e5b27b1cb9.webp	d6c0e9ee699fdfd6248f3183f2b3ee71b89b0dab	-
+          A	app/src/main/assets/knowledge/photos/35cc571be2d62e7c2a187dab0886813d8a79ac153e93a0cc1e6b1886d3974bfd.webp	-	9ebd3c725af27d7d9480113ba5ef2cd4a4626482
+          D	app/src/main/assets/knowledge/photos/38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8.webp	1d3c82f3d716c71d5ea6c23cabc8e82092deae0c	-
+          D	app/src/main/assets/knowledge/photos/44db5f377fc768b25c4619bc4fcd7937d82dc43abc93ab6abb8eaa8ec136bfbe.webp	6d1c30e537a8573bd6f256a8dd54fd46c91d6693	-
+          A	app/src/main/assets/knowledge/photos/48f92fdb97dcfc4d09a27a91d04736fe738520becf1227e6eeea9dc5ef902c10.webp	-	9a391cc7a59f5bd6fce2080d36c1b0a8d11927c0
+          A	app/src/main/assets/knowledge/photos/5b21fa6a5ac3d6f04127382827a991185460002dbbc0971132bbdb90503cdb56.webp	-	fcfa85fb5103d37db0de9d2d61160f26949e670f
+          A	app/src/main/assets/knowledge/photos/61e39aa9de577a840feb4c505cffdfe4c19749518bd0c46171270656cd313693.webp	-	89a6363fe5943ef4694263070ac6c1cee66ba958
+          A	app/src/main/assets/knowledge/photos/629962abd216269bdd659381a7458a30e538c3461533e77a8d3d2cfb7054fd02.webp	-	48ebae445277d8779a0d0ced6b09f7466116aa71
+          A	app/src/main/assets/knowledge/photos/6a08af873d0b976272a7c5433ff5eb5ff616d6d39d377c885fdcddd35ed3661a.webp	-	3c548899ee9b7e48f6356859210cfca006ea481d
+          D	app/src/main/assets/knowledge/photos/6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7.webp	1495e4d70dc5296035098387318e7c5c60abef3b	-
+          A	app/src/main/assets/knowledge/photos/6cb4206f71622b6045a4160b50d19e8bdeda1b648868c105a817ce0ceaf419d4.webp	-	cff330632b90e79f41fd8cd1a205133d03b5f730
+          D	app/src/main/assets/knowledge/photos/7310ff7d381af3a087f403cc5d2e4489b777a47182b57fc28112276e3160fc21.webp	185ae23fd19a4d45848fdd451fcfcedc5622a57a	-
+          D	app/src/main/assets/knowledge/photos/818281e1c009692b691a4bdf81bc24f473e54f9517faa3d2a075d8f92c7797ab.webp	574f9357a1163f351146a7626818eb77bd58ddd0	-
+          A	app/src/main/assets/knowledge/photos/8859feb5a9e5fb1f21849a1d5c558d1faad9ccfa2f44f6cec196a1e106782fb2.webp	-	e551c16d3bae0abe16d652e2534d767c27b2f960
+          A	app/src/main/assets/knowledge/photos/90f52a6672cdec1d023266f1c3ecf3b9e155abd16e28f92f13a1e7326f1e03fb.webp	-	a70554f56ef621501e1edb54a8122f1022e46b81
+          D	app/src/main/assets/knowledge/photos/979ee8881550d30417e7186982bb16e6cc0b7adb733b8593ae7080417f932cb2.webp	2c1cebbeae9b296394f2219dbb10bbd7a1699482	-
+          D	app/src/main/assets/knowledge/photos/b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1.webp	a6d363d8c7ec3efea070d0b654a6c12e7a40e599	-
+          A	app/src/main/assets/knowledge/photos/b878ea8a736c65bc86e912590c29dd7f6293403a2731c70ccad9312c67723d1f.webp	-	0d5d3ea76fe90282483fb3f530d666b90f5b9b9c
+          A	app/src/main/assets/knowledge/photos/ba23d57d64daec2ec366cb603fc8d47882fd76bac34737e24fb3a1f7812a1be8.webp	-	974698b4fcdd42dad4c0d6d12181ed8cc98ddba8
+          A	app/src/main/assets/knowledge/photos/bbc8dc181f942481018192633fb5c8c03ab62864792c512cdfa73afcb80aa667.webp	-	471a5a9aa473f363f8117474ab17ccbade31a476
+          A	app/src/main/assets/knowledge/photos/c115914e370c1068e3f353614d692e5bf8016543a1dbf313987ffcc21c96a848.webp	-	9ae8f79d48f596bcec6b7a62c7940b2531d46158
+          A	app/src/main/assets/knowledge/photos/c1c4da81fdb0de436f92019affe1d398ab8e4166611deab7eb99039389e52251.webp	-	d3c3c57351d945967ab952f7bdc4059d5a458390
+          A	app/src/main/assets/knowledge/photos/d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31.webp	-	a3990e9f5b0939ac9d6c173e9c4c81dfbdce92ff
+          A	app/src/main/assets/knowledge/photos/d76cf82edf6662799844a5bd3383a18b4d96c835a7b09d57ec7cbe155d181cc8.webp	-	da7d2ff64cff16a097f23f0095d89dc706eff28c
+          A	app/src/main/assets/knowledge/photos/e9bea008e2147668e278a9b6e6aea30325fa2169896cd913be4c3d3e847d2cfb.webp	-	80f726c9be9b6e148c3efc1a00bbb2a309ca2101
+          A	app/src/main/assets/knowledge/photos/eae4ddd890524161cfaf0881adda0d54eadf7c4159ca469ded8c35c814cd93f2.webp	-	a225bfe57fee5e777d3277f26aa7e2ba07789360
+          D	app/src/main/assets/knowledge/photos/f538d2dc26f40a2ddf293dff409051469ff7db4e4fb2e16d8abf87b83804bc45.webp	8b67af3f5ba29911440af40d41cae4122eff8918	-
+          A	app/src/main/assets/knowledge/photos/fb46f90cfff5aa42825b5b55c8174f3f577b36abe831a0decdc956719fb5e19a.webp	-	dd569ac6f915e4345293b3023428063b6810fc15
+          M	app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCatalogValidation.kt	1e5d50ca3a4ae62f22bcb24900deb74b72351956	449f93bf8f4dd2a8326cbac024ff1c7537b7e33a
+          M	app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDiscovery.kt	90b65ddb92ea839a7db500e5a6ce359fd1d8249c	a2230042711d196902649877879d64b333b3d890
+          M	app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeModels.kt	cc3f2f6353cfbd67c080776ab0420c325f9fb4a4	d4f81097af3c5c77f732fa1809d94c742956fda5
+          M	app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt	d2c7f36657f7f9870fb464d55ec7c78646bfdfb0	3cf6119174e088fffa99a0be5c7f6bdf65d1ff47
+          M	app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt	ecc1ab497a5e366a4f493d11273c50f4b3cd6e96	af488a2d7d88969afdf599ec43c74452b416b8f9
+          M	app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchRanking.kt	03fbf5d40d214c470e230e23b5d5c9f874c7c9a6	20e7bbebfa80fd644b3ceb2270404a63979583fa
+          M	app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt	e6cae85f806676cfeed75bf841aa88e852992f42	1433dd08ffa978a186bf305d3c43dd3f36f164bb
+          M	app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeEditorialSourcesTest.kt	8f4462b8edae0c205675c0a036fa69f05c245c55	2e277016430e5710ea5dd9dd274f7cb9ec0bd92d
+          A	app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeLab55Test.kt	-	1d97beb477c45c3715a636ce349681ec94be4286
+          M	app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeProtectedAreasExpansionTest.kt	73ad268c98b11f65b133321f5c42f8b6c007b5f5	148eb7677fed2e1c1018359cac5616c7e6cd5c89
+          A	app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt	-	c82d8c31bdd93610d42488fc24176bd44e2e0636
+          M	app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeTaxonomyReview25Test.kt	d23f43cbd3ed35b3b28a7a302b4c51f014c1f871	3c473b58002dd3bfb607681fb7c1cbedda4558a7
+          MANIFEST
+          test "$(wc -c < "$manifest")" -eq 7914
+          printf '%s  %s\n' a40fb60d3572b24f028f82b3575f180004832917470a1eec2df25a53f9607f20 "$manifest" | sha256sum --check
+          python3 - "$manifest" <<'PY'
+          import csv,sys,os,subprocess
+          from collections import Counter
+          def git(*args):
+              return subprocess.check_output(['git',*args],text=True).strip()
+          def blob(commit,path):
+              p=subprocess.run(['git','rev-parse','--verify',f'{commit}:{path}'],capture_output=True,text=True)
+              return p.stdout.strip() if p.returncode==0 else '-'
+          rows=list(csv.DictReader(open(sys.argv[1],encoding='ascii'),delimiter='\t'))
+          assert len(rows)==52 and len({r['path'] for r in rows})==52
+          assert Counter(r['status'] for r in rows)=={'A':29,'D':11,'M':12}
+          before=os.environ['COMBINED']; after=os.environ['SOURCE']
+          expected={(r['status'],r['path']) for r in rows}
+          actual={tuple(line.split('\t')) for line in git('diff','--no-renames','--name-status',before,after).splitlines()}
+          assert actual==expected
+          for r in rows:
+              p=r['path']
+              assert p.startswith(('app/src/main/assets/knowledge/','app/src/main/java/ru/dikora/app/data/knowledge/','app/src/test/java/ru/dikora/app/data/knowledge/'))
+              assert blob(before,p)==r['old_blob_r54_ab_tools']
+              assert blob(after,p)==r['new_blob_r59_tested']
+          print('R59_COMBINED_OVERLAY52_OK added=29 deleted=11 modified=12 paths=52')
+          PY
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' "$wf" "$testfile" | LC_ALL=C sort)"
+          test "$(git rev-parse "HEAD:$testfile")" = 413b8d4a290457d37bab6a9daa55831f5eee03ac
+          printf '%s  %s\n' b465d7f1e03c8fe3642a1ed6c01c2612adf6bc50cf700eba54c9a820273ea147 "$testfile" | sha256sum --check
+          test -z "$(git status --porcelain)"
+          idx="$RUNNER_TEMP/r59-reconstruct.index"
+          test ! -e "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree "$GITHUB_SHA"
+          GIT_INDEX_FILE="$idx" git update-index --force-remove -- "$wf" "$testfile"
+          test "$(GIT_INDEX_FILE="$idx" git write-tree)" = "$SOURCE_TREE"
+          rm -f "$idx"
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-r59-sharedprefs" >> "$GITHUB_ENV"
+          asset=app/src/main/assets/knowledge/catalog-v1.json
+          fixture=app/src/test/resources/knowledge-r54-pinned.json
+          test "$(git rev-parse "$SOURCE:$asset")" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git hash-object "$asset")" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse "HEAD:app/src/main/assets/knowledge/photo-credits.json")" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          test ! -e "$fixture"
+          git fetch --no-tags --depth=1 origin "$BASE"
+          test "$(git rev-parse "$BASE:$asset")" = 907b429a92f0935c759f4781c43ccba235065b7d
+          mkdir -p "$(dirname "$fixture")"
+          git show "$BASE:$asset" > "$fixture"
+          test "$(wc -c < "$fixture")" -eq 1140039
+          printf '%s  %s\n' 557017e11928e5e439ded0dae954d7911493a5649c5b584b820e60269985183a "$fixture" | sha256sum -c
+          echo R59_COMBINED_PINNED_SOURCE_AND_R54_FIXTURE_OK
+      - name: Require actual combined full and donor R59 prior receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,json,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          pins={
+              52130574735: ('d8a6c401dce2893d9b4753ee001880a8bf99de0c',1,161196224279,
+                  'integration/petro-round4ab-all-partitioned-full-20261227',
+                  '.github/workflows/petro-round4ab-all-partitioned-full.yml',
+                  ('Verify source scope and existing wrapper','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging')),
+              52120464046: ('aa9071ef783e0bb6c2d2ad29d74ce9b565fa98e8',2,161169544512,
+                  'encyclopedia/r59-audit','.github/workflows/encyclopedia-r59-robolectric.yml',
+                  ('Run full debug JVM suite including Robolectric','Report all failures and knowledge totals')),
+          }
+          repo='turrope13/DALVETER'
+          def get(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          for run,(sha,attempt,jobid,branch,path,steps_required) in pins.items():
+              base=f'https://api.github.com/repos/{repo}/actions/runs/{run}'
+              r=get(base+f'/attempts/{attempt}')
+              jobs=get(base+f'/attempts/{attempt}/jobs?per_page=100')
+              assert r['id']==run and r['head_sha']==sha and r['head_branch']==branch
+              assert r['path'].split('@',1)[0]==path and r['run_attempt']==attempt
+              assert r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['repository']['full_name']==r['head_repository']['full_name']==repo
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert jobs['total_count']==1 and len(jobs['jobs'])==1
+              job=jobs['jobs'][0]
+              assert job['id']==jobid and job['head_sha']==sha and job['status']=='completed' and job['conclusion']=='success'
+              steps={v['name']:(v['status'],v['conclusion']) for v in job['steps']}
+              for step in steps_required: assert steps.get(step)==('completed','success')
+              print(f'R59_TARGET10_PRIOR_METADATA_OK run={run} attempt={attempt} job={jobid} head={sha}')
+          PY
+      - name: Run exact five donor classes plus direct migration without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeProtectedAreasExpansionTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeLab55Test'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeR54ToR59SharedPreferencesMigrationTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/r59-dry.txt" 2>&1 || { tail -30 "$RUNNER_TEMP/r59-dry.txt"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/r59-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/r59-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Verify exact test evidence and clean fixture
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'rm -f app/src/test/resources/knowledge-r54-pinned.json' EXIT
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          pkg='ru.dikora.app.data.knowledge.'
+          classes={
+              'KnowledgeEditorialSourcesTest':['limitedSourceReviewNeverClaimsVerification','newSafetyAndGearCardsAreSearchableOffline'],
+              'KnowledgeProtectedAreasExpansionTest':['newProtectedAreaCardsAreOfflineAndReflectSourceReviewLimits'],
+              'KnowledgeTaxonomyReview25Test':['reviewedTaxaKeepStableIdsAndExplicitEvidenceScope'],
+              'KnowledgeLab55Test':['normalizedAliasParticipatesInSearchAndSpellingSuggestions','personalTieBreakAndSubjectOrderPreserveFilters','curatedComparisonBeatsIncidentalCategoryAndRejectsBrokenReferences','upgradeAndStaleFavoriteDoNotOverwriteNotesOrRetiredIds'],
+              'KnowledgeR59BundledPhotosTest':['everyR59CoverResolvesOfflineThroughProductionGallery'],
+              'KnowledgeR54ToR59SharedPreferencesMigrationTest':['exactR54ToR59UpgradePreservesSyntheticPrivateDocumentsAndRejectsRollback'],
+          }
+          expected={(pkg+cls,method) for cls,methods in classes.items() for method in methods}
+          assert len(expected)==10
+          seen=set(); failures=skips=0; marker=False
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4000000
+              suite=ET.parse(p).getroot()
+              marker |= 'R54_TO_R59_SHARED_PREFS_MIGRATION_OK catalogue=1000 active=999 retainedIds=720 addedIds=280 preservedPrivateDocs=3 personalWriteCalls=0 blockedRetry=true rollbackRejected=true syntheticOnly=true' in (suite.findtext('system-out') or '')
+              for c in suite.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen, key
+                  seen.add(key)
+                  failures+=int(c.find('failure') is not None or c.find('error') is not None)
+                  skips+=int(c.find('skipped') is not None)
+          for cls,methods in classes.items():
+              print(f'R59_TARGET10_CLASS class={cls} expected={len(methods)} executed={sum(k[0]==pkg+cls for k in seen)}')
+          print(f'R59_TARGET10_EXECUTED cases={len(seen)} expected=10 failures={failures} skips={skips} directMigrationMarker={int(marker)}')
+          assert seen==expected and failures==0 and skips==0 and marker
+          print("R59_COMBINED_TARGET10_OK donorTests=9 directMigration=1 failures=0 skips=0 fullCombinedR59NotRun=true")
+          PY
