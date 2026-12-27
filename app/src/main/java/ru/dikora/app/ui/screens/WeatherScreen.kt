@@ -1254,6 +1254,7 @@ internal fun WeatherForecastPointCard(
                 point.feelsLikeC?.let { add(R.drawable.dv_weather_metric_feels_like to "Ощущается как: ${formatNumber(it)} °C") }
                 point.precipitationProbabilityPercent?.let { add(R.drawable.dv_weather_metric_precipitation to "Вероятность осадков: $it%") }
                 point.precipitationMm?.let { add(R.drawable.dv_weather_metric_precipitation to "Осадки: ${formatNumber(it)} мм") }
+                point.precipitationNext6hMm?.let { add(R.drawable.dv_weather_metric_precipitation to weatherSixHourPrecipitationLabel(it)) }
                 point.windSpeedMps?.let { add(R.drawable.dv_weather_condition_wind to "Ветер: ${formatNumber(it)} м/с${point.windDirectionDegrees?.let { angle -> " · $angle°" }.orEmpty()}") }
                 if (point.windSpeedMps == null) point.windDirectionDegrees?.let { add(R.drawable.dv_weather_condition_wind to "Направление ветра: $it°") }
                 point.windGustMps?.let { add(R.drawable.dv_weather_condition_gusts to "Порывы: ${formatNumber(it)} м/с") }
@@ -1754,3 +1755,10 @@ private fun forecastValidityLabel(
 }
 private fun formatWeatherDate(timestamp: Long): String = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale("ru")).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(timestamp))
 private fun formatNumber(number: Double?): String = number?.let { String.format(Locale.ROOT, "%.1f", it).trimEnd('0').trimEnd('.') } ?: "—"
+
+/** A separate six-hour accumulation. Do not round a small amount into a false zero. */
+internal fun weatherSixHourPrecipitationAmount(value: Double): String =
+    java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString().replace('.', ',')
+
+internal fun weatherSixHourPrecipitationLabel(value: Double): String =
+    "Осадки за следующие 6 часов: ${weatherSixHourPrecipitationAmount(value)} мм"

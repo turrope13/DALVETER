@@ -126,6 +126,7 @@ internal fun WeatherSwissNowEditorial(
             point.feelsLikeC?.let { add("Ощущается как: ${number(it)} °C") }
             point.precipitationProbabilityPercent?.let { add("Вероятность осадков: $it%") }
             point.precipitationMm?.let { add("Осадки: ${number(it)} мм") }
+            point.precipitationNext6hMm?.let { add(weatherSixHourPrecipitationLabel(it)) }
             if(point.windSpeedMps==null)point.windDirectionDegrees?.let{add("Направление ветра: $it°")}
             point.windGustMps?.let { add("Порывы: ${number(it)} м/с") }
             point.visibilityKm?.let { add("Видимость: ${number(it)} км") }
@@ -219,3 +220,4 @@ private fun weatherSwissPreviewValue(p:WeatherForecastPoint,number:(Double?)->St
         ?: p.windGustMps?.let{"Порывы: ${number(it)} м/с"}
         ?: p.visibilityKm?.let{"Видимость: ${number(it)} км"}
         ?: p.feelsLikeC?.let{"Ощущается: ${number(it)} °C"}
+        ?: p.precipitationNext6hMm?.let{"6 ч: ${weatherSixHourPrecipitationAmount(it)} мм"}
