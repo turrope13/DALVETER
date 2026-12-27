@@ -1,0 +1,185 @@
+name: DALVETER Swiss Round3 Tools Safety exact Kotlin compile diagnostic
+on:
+  push:
+    branches: ['integration/petro-swiss-round3-tools-safety-compile-diagnostic-20261227']
+    paths: ['.github/workflows/petro-swiss-round3-tools-safety-compile-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-round3-tools-safety-compile-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-round3-tools-safety-compile-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '7dbcfbc52f06db9cf77256dc39653f1d2d2951ef' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-round3-tools-safety-compile-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE: 7dbcfbc52f06db9cf77256dc39653f1d2d2951ef
+      SOURCE_TREE: 4e3592e200681bd3bddfb0f17f2d3329590adbde
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged failed integration source and diagnostic workflow only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-round3-tools-safety-compile-diagnostic.yml)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt)" = c31916bffc294ccc31f7a07a810a1afccc7eeacd
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt)" = 1ac3f3651e0973af8718e777639b73096c8a4335
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt)" = 05f9a253fae4480c2e8106e6bf2d95fc6da6b35f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = f3f7c3a5cfe0e400c46db34fd8e7c20ded25fea5
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt)" = 9e376b0403b5e40a78f593f338ae953d42ad4a16
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt)" = acbad5000d905c88aa3d65271e641e52adf49997
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt)" = 2613032d66cf2bc63155cdcea42c1a3bf8486b30
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-round3-tools-safety-targeted.yml)" = 687d47b62e724ff928e6417e3a4f4a5f4ac48630
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-swiss-round3-tools-safety-compile-diagnostic.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-round3-tools-safety-compile-diagnostic" >> "$GITHUB_ENV"
+          echo 'ROUND3_COMPILE_DIAG_SCOPE_OK unchanged candidate only new diagnostic workflow'
+      - name: Bind exact previous failed integrated run metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52103201033'
+          def read(url):
+              assert url in (base,base+'/jobs?filter=latest&per_page=100')
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-compile-diagnostic'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.status==200 and reply.geturl()==url
+                  raw=reply.read(1_000_001)
+              assert len(raw)<=1_000_000
+              obj=json.loads(raw);assert isinstance(obj,dict)
+              return obj
+          try:
+              r=read(base);j=read(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==52103201033 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push'
+              assert r['status']=='completed' and r['conclusion']=='failure' and r['head_branch']=='integration/petro-swiss-round3-tools-safety-targeted-20261227'
+              assert r['name']=='DALVETER Swiss fixed Round3 Tools Safety targeted integration' and r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-round3-tools-safety-targeted.yml'
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0]
+              assert job['id']==161108736110 and job['run_id']==52103201033 and job['head_sha']==os.environ['SOURCE']
+              assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+              steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+              for name in ('Verify fixed Round3 exact baseline and nine production five test overlay scope','Bind exact accepted Round3 full Tools visual and Safety actual root receipts'):
+                  assert steps.get(name)==('completed','success')
+              for name in ('Run exact combined actual routes visual safety and retained Round3 components','Require 111 exact passing tests with actual integrated route and visual privacy receipts'):
+                  assert steps.get(name)==('completed','failure')
+          except Exception:raise SystemExit('ROUND3_COMPILE_DIAG_PRIOR_METADATA_REJECT') from None
+          print('ROUND3_COMPILE_DIAG_PRIOR_FAILURE_OK exact previous candidate not accepted, scope passed compile/tests failed')
+          PYMETA
+      - name: Run exact compile only without APK AAB or test task
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:compileDebugKotlin)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/compile-diagnostic-dry.txt" 2>&1
+          grep -q '^:app:compileDebugKotlin SKIPPED$' "$RUNNER_TEMP/compile-diagnostic-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?|test[^ ]*|compileDebugUnitTestKotlin)[[:space:]]' "$RUNNER_TEMP/compile-diagnostic-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/compile-diagnostic.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/compile-diagnostic.rc"
+          echo "ROUND3_COMPILE_DIAG_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/compile-diagnostic.log" | tail -20 || true
+      - name: Report only bounded source compiler diagnostics without raw logs
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test ! -e app/build/test-results/testDebugUnitTest
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYDIAG'
+          import re,os
+          from pathlib import Path
+          base=Path(os.environ['RUNNER_TEMP'])
+          log=base/'compile-diagnostic.log';rcfile=base/'compile-diagnostic.rc'
+          assert log.is_file() and not log.is_symlink() and 0<log.stat().st_size<=32_000_000
+          assert rcfile.is_file() and rcfile.stat().st_size<=8
+          rc=int(rcfile.read_text().strip())
+          lines=log.read_text(errors='replace').splitlines()
+          if rc==0:
+              assert any(re.match(r'BUILD SUCCESSFUL in ',line) for line in lines)
+              print('ROUND3_COMPILE_DIAG_COMPILED exact unchanged source, diagnostic compile only not 111-test acceptance')
+              raise SystemExit(0)
+          path=r'(app/src/main/java/ru/dikora/app/[A-Za-z0-9_/.]+\.kt)'
+          patterns=[re.compile(r'^e:\s+.*?'+path+r':([0-9]{1,6}):([0-9]{1,6})\s*(.*)'),
+                    re.compile(r'^e:\s+.*?'+path+r':\s*\(([0-9]{1,6}),\s*([0-9]{1,6})\):?\s*(.*)')]
+          found=set()
+          for line in lines:
+              match=next((m for p in patterns if (m:=p.match(line))),None)
+              if match:
+                  rel,row,col,reason=match.groups()
+                  # Only repo-relative Kotlin locations and bounded compiler text; no raw logs or external paths.
+                  reason=re.sub(r'https?://\S+','[URL]',reason)
+                  assert '..' not in rel.split('/')
+                  reason=re.sub(r'(?:[A-Za-z]:[\\/]|/)[^\s,;\)\]]+','[PATH]',reason)
+                  reason=re.sub(r'(?i)\b(?:token|secret|password|key)\s*=\s*\S+','[REDACTED]',reason)
+                  reason=re.sub(r'\b[A-Za-z0-9_-]{48,}\b','[LONG_ID]',reason)
+                  reason=''.join(c for c in reason if c.isprintable())[:220]
+                  entry=(rel,int(row),int(col),reason)
+                  if entry not in found:
+                      found.add(entry)
+                      if len(found)<=40:print('ROUND3_COMPILE_DIAG_KOTLIN',rel,row,col,reason)
+          if found:
+              print('ROUND3_COMPILE_DIAG_CONFIRMED source_errors='+str(len(found))+' no tests, no packaging')
+              assert len(found)<=40
+          else:
+              known=('Gradle build daemon disappeared unexpectedly','OutOfMemoryError','Could not resolve all files','Could not connect to Kotlin compile daemon','Internal compiler error','Kotlin daemon')
+              classified=[name for name in known if any(name in l for l in lines)]
+              if classified:
+                  print('ROUND3_COMPILE_DIAG_INFRA_OR_COMPILER',','.join(classified),'no source-line diagnostics')
+              else:
+                  print('ROUND3_COMPILE_DIAG_UNCLASSIFIED no bounded source-line diagnostic')
+              raise SystemExit(1)
+          PYDIAG
