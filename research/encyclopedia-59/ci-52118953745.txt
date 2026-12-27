@@ -1,0 +1,14 @@
+https://github.com/turrope13/DALVETER/actions/runs/52118953745/job/161159098754
+bcadae960158240a40c67ee120bc4e952c59443a
+Selected diagnostic lines. SKIPPED on the task graph is from --dry-run.
+:app:testDebugUnitTest SKIPPED
+java.lang.AssertionError: expected:<NEEDS_VERIFICATION> but was:<PARTIALLY_VERIFIED>
+androidx.test.espresso.AppNotIdleException: Compose did not get idle after 5631920 attempts in 60 SECONDS. Please check your measure/layout lambdas, they may be causing an infinite composition loop. O
+java.lang.AssertionError: WEATHER-MATRIX-DIAG timeoutMs=20000 fresh=false dark=false fontScale=2.0 expectedRegional=true pilotEnabled=true regionNullBefore=true regionNullAfterTimeout=true loadEntered
+2804 tests completed, 3 failed, 1 skipped
+BUILD FAILED in 10m 3s
+all {'tests': 2804, 'failures': 3, 'errors': 0, 'skipped': 1}
+knowledge {'tests': 276, 'failures': 1, 'errors': 0, 'skipped': 0}
+FAILED ru.dikora.app.data.knowledge.KnowledgeProtectedAreasExpansionTest newProtectedAreaCardsAreOfflineAndReflectSourceReviewLimits
+FAILED ru.dikora.app.ui.HomePremiumBadgeUiTest flatGlyphsRespectBothPacksAndReliefIsActualIndependentArtwork
+FAILED ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest missingLight200

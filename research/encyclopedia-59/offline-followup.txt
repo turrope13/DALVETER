@@ -1,0 +1,8 @@
+PASS 57 original and offline image pairs
+...............................................................................
+----------------------------------------------------------------------
+Ran 79 tests in 0.815s
+
+OK
+licenses ok
+PASS: 1000 cards, 999 active, 0 integrity errors

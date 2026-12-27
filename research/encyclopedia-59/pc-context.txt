@@ -1,0 +1,6 @@
+https://github.com/turrope13/DALVETER-AI-FACTORY/actions/runs/52120344194/job/161163515072
+4473e9f8de61bd6121e46e2c90bcf53d95bacc31
+Windows self-hosted, isolated synthetic workload, no application data.
+Input bytes 757780 search response bytes 188
+PASS synthetic 15000 index/search
+PASS portable Context Mode 2.2.25

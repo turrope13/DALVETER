@@ -1,0 +1,18 @@
+PASS: 17 caption edits only in app/src/main, all 582 credits retain authors, licenses, URLs and assets
+fish-whitefish
+fish-kaluga
+mammal-siberian-chipmunk
+plant-conifers
+bird-whooper-swan
+plants-cranberry
+plants-water-lily
+guide-field-notes
+plants-dandelion
+gear-headlamp
+gear-drybag
+gear-trekking-poles
+gear-tent
+fungi-ugly-milkcap
+birds-ruff
+plant-berries-caution
+fish-nelma

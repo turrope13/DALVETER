@@ -1,0 +1,15 @@
+https://github.com/turrope13/DALVETER/actions/runs/52120032813/job/161162515293
+8c52abd715fedf0e539b39b3860740f5515f7bc8
+Selected diagnostic lines. SKIPPED on the task graph is from --dry-run.
+:app:testDebugUnitTest SKIPPED
+java.lang.AssertionError: expected:<NEEDS_VERIFICATION> but was:<PARTIALLY_VERIFIED>
+androidx.test.espresso.AppNotIdleException: Compose did not get idle after 4174170 attempts in 60 SECONDS. Please check your measure/layout lambdas, they may be causing an infinite composition loop. O
+2805 tests completed, 2 failed, 1 skipped
+BUILD FAILED in 10m 28s
+all {'tests': 2805, 'failures': 2, 'errors': 0, 'skipped': 1}
+knowledge {'tests': 277, 'failures': 1, 'errors': 0, 'skipped': 0}
+FAILED ru.dikora.app.data.knowledge.KnowledgeProtectedAreasExpansionTest newProtectedAreaCardsAreOfflineAndReflectSourceReviewLimits
+FAILED ru.dikora.app.ui.HomePremiumBadgeUiTest flatGlyphsRespectBothPacksAndReliefIsActualIndependentArtwork
+R59 ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest 2 0 0 0
+R59 ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test 1 0 0 0
+R59 ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest 1 0 0 0

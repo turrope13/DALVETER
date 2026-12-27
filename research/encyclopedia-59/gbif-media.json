@@ -1,0 +1,242 @@
+{
+  "fungi-puffball": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "b758f3de8d299327af978f46dea6c4395fafced04f1d680b00ae4368110e9187",
+    "key": 6130930681,
+    "species": "Lycoperdon perlatum",
+    "media": {
+      "creator": "joqatana",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/605767833/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/605767833"
+    }
+  },
+  "plant-large-slipper": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "4a1862bd234082a7afbbdd01cadd6e6aa1bb224f9bde7e0ac7c49b2722bdeb82",
+    "key": 6398615211,
+    "species": "Cypripedium macranthos",
+    "media": {
+      "creator": "Алёна Осипова",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/673867123/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/673867123"
+    }
+  },
+  "fungi-red-cage": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "283d2bd27ef79f48ac6931aa61f00ce23b43849ba3c7f403dabe6a3b7c54e014",
+    "key": 5938073688,
+    "species": "Clathrus ruber",
+    "media": {
+      "creator": "Annette Herz",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/605588402/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/605588402"
+    }
+  },
+  "plant-dwarf-lily": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "a22e3a4193aaea977e6730e3507ce89ce8c75c01913f9f8c73c04162659cc68f",
+    "key": 4903962910,
+    "species": "Lilium pumilum",
+    "media": {
+      "creator": "Анна Васильченко",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/400559223/original.jpeg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/400559223"
+    }
+  },
+  "plant-maryin-root": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "c13e8d9d9d58a21aa5cf1a8d8d90185879f42f36a9dacc099aa47179776c80ec",
+    "key": 6334696432,
+    "species": "Paeonia anomala",
+    "media": {
+      "creator": "Igor Karyakin",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/661369949/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/661369949"
+    }
+  },
+  "fungi-coral-tooth": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "7386a21f3ebd0096ae36fc13c6af660eba9217af9194b8f36a0615efd8381ce1",
+    "key": 6130528463,
+    "species": "Hericium coralloides",
+    "media": {
+      "creator": "Alex",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/608668729/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/608668729"
+    }
+  },
+  "fungi-brown-rollrim": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "26ade79eaf770d88161100e3c8c583e9d5dda6f44d493f7459a2c5b321a1d729",
+    "key": 6130380077,
+    "species": "Paxillus involutus",
+    "media": {
+      "creator": "Carl Ramirez",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/606463121/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/606463121"
+    }
+  },
+  "amphibians-oriental-fire-bellied": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "a961f9b0c5348cc0534a5a38183f926ea667b19aba125a8fb0b589f5064fe2a7",
+    "key": 6273687914,
+    "species": "Bombina orientalis",
+    "media": {
+      "creator": "Svyatoslav Knyazev",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/657130214/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/657130214"
+    }
+  },
+  "reptiles-amur-ratsnake": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "cd2974d3275642bf8be348a495b6eacfb1498ebd55d53d55e240e2d096ead081",
+    "key": 6352312707,
+    "species": "Elaphe schrenckii",
+    "media": {
+      "creator": "Tatyana Petrenko",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/668622084/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/668622084"
+    }
+  },
+  "fish-bream": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "759d3be02220cf0fcd17ccfa8bde233e9a7fde08f1407072b54063892fdd16a8",
+    "key": 6906825495,
+    "species": "Abramis brama",
+    "media": {
+      "creator": "Sergey Basalaev",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/760393091/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/760393091"
+    }
+  },
+  "fish-herring": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "ae7e95326980f353b9990b7be04e6b11887b3f904973e4c82083bb671b076251",
+    "key": 6320233495,
+    "species": "Clupea harengus",
+    "media": {
+      "creator": "Mikael Nyman",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/653555864/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/653555864"
+    }
+  },
+  "fish-greenland-halibut": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "af9f3be8f28c7fad9ccf042d95b289f2e8ab1031fa76c2fb9d0ebc366cf24a48",
+    "key": 6320386456,
+    "species": "Reinhardtius hippoglossoides",
+    "media": {
+      "creator": "Julien Savoie",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/661749398/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/661749398"
+    }
+  },
+  "bird-great-spotted-woodpecker": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "b60252b1f19b8c431ca7c9caddf03141af025a6a43b1f4594158a414d3f70e03",
+    "key": 5938071012,
+    "species": "Dendrocopos major",
+    "media": {
+      "creator": "Ирина Хохрякова",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/605104718/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/605104718"
+    }
+  },
+  "fish-chub": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "b68449fc2ad2a4efea874b01b2e7eb88962d13120baf50f6471cad6386cc80e9",
+    "key": 6147423215,
+    "species": "Squalius cephalus",
+    "media": {
+      "creator": "Felix Früchtl",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/612910667/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/612910667"
+    }
+  },
+  "bird-snowy-owl": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "a0955ce09e55406e31d6fe57389f114d2c6f2821033dda2bfc66aa47b121624e",
+    "key": 5938213312,
+    "species": "Bubo scandiacus",
+    "media": {
+      "creator": "Dan MacNeal",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/605144600/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/605144600"
+    }
+  },
+  "bird-harlequin-duck": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "b7d78aba0c91d63e8c1f32263b110f08857811a6abe3c991fad43787bf0d85e2",
+    "key": 5938353691,
+    "species": "Histrionicus histrionicus",
+    "media": {
+      "creator": "Michael, Antoni,Saygin and Nihat Hinczewski",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/604706638/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/604706638"
+    }
+  },
+  "bird-king-eider": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "b1280c39b757db65f5dfb12fbc7f0f62487fbd58549508fff8ed8eb29d4f2a08",
+    "key": 6422275836,
+    "species": "Somateria spectabilis",
+    "media": {
+      "creator": "Daniel Benák",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/653236277/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/653236277"
+    }
+  },
+  "bird-little-bustard": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "73493c63b33033fe699afc04254619d3fe63e7b0f2fb4b4efdeb6368d1c9c2c9",
+    "key": 6400053067,
+    "species": "Tetrax tetrax",
+    "media": {
+      "creator": "MATVEI K",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/655964047/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/655964047"
+    }
+  },
+  "fish-arctic-char": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "8f471cf3109464afd5f2d381ffc62b050544e7975f03c2b87db5e3aad819a7e5",
+    "key": 3705397122,
+    "species": "Salvelinus alpinus",
+    "media": {
+      "creator": "Andrea Battisti",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/181327766/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/181327766"
+    }
+  },
+  "fish-peled": {
+    "retrieved": "2026-12-27",
+    "responseSHA256": "d1b85b6711240a38074400e07ed4a3be9de48e0cc3ba5ee44a186c8c9ae2066f",
+    "key": 4516898563,
+    "species": "Coregonus peled",
+    "media": {
+      "creator": "Ilya Filippov",
+      "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/348806368/original.jpg",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "references": "https://www.inaturalist.org/photos/348806368"
+    }
+  }
+}
