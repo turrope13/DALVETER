@@ -154,7 +154,15 @@ class AiRepository(
         mode: AiMode,
         encyclopediaOnly: Boolean,
     ): AiWriteResult {
-        val question = sanitizeAiText(prompt).trim()
+        val online = if (isOnlineCommand(prompt)) {
+            if (encyclopediaOnly || mode != AiMode.LOCAL)
+                return AiWriteResult.Failure("Онлайн-вопросы доступны в режиме «Локальный помощник».")
+            parseOnlineQuestion(prompt) ?: return AiWriteResult.Failure(
+                "Текст вопроса пройдёт через Tuna на сервер владельца DALVETER. Не указывай личные данные и координаты. " +
+                    "Для согласия на один запрос введи /онлайн согласен и вопрос до 800 символов."
+            )
+        } else null
+        val question = online ?: sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot ?: return AiWriteResult.Failure((storage.load() as? AiLoadResult.Failure)?.message ?: "Не удалось прочитать историю AI.")
         val conversation = before.conversations.singleOrNull { it.id == conversationId }
@@ -171,7 +179,7 @@ class AiRepository(
         } ?: findFishingMethodsGuide(question, mode, conversation.context)
         val fixedAppHelp = AiTopicRouting.isFixedAppHelp(question)
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
-        val context = if (fieldGuide != null) {
+        val context = if (online != null || fieldGuide != null) {
             AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false)
         } else if (encyclopediaOnly) try {
             gateway.read(preferences.copy(usePersonalData = false), AiLaunchContext(), AiModule.KNOWLEDGE)
@@ -189,7 +197,7 @@ class AiRepository(
         val isGearPriceSearch = listOf("найди", "купить", "цена", "цены", "дешевле", "эхолот", "катушк", "палатк", "комплект").any { question.contains(it, true) } &&
             (question.contains("руб", true) || question.contains("купить", true) || question.contains("дешев", true) || question.contains("эхолот", true) || question.contains("катушк", true))
         val structured = useLocalEvidence(requested, mode, conversation.context)
-        val productReport = if (fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
+        val productReport = if (online == null && fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
             internetSearchEngine.searchProducts(question, isOnline = true, context.records)
         } else null
 
@@ -223,6 +231,15 @@ class AiRepository(
         } else if (fixedAppHelp) {
             // Fixed application guidance must not be sent to a model or read personal stores.
             engine.answer(question, mode, conversation.context, context).copy(providerAttribution = AiProviderType.DETERMINISTIC_CORE)
+        } else if (online != null) {
+            if (preferences.providerMode != AiProviderMode.AUTO || structured)
+                return AiWriteResult.Failure("Выбери автоматический режим и задай общий вопрос без анализа личных записей.")
+            val endpoint = dalveterAskUrl(DALVETER_TUNA_HOST)
+                ?: return AiWriteResult.Failure("Онлайн-сервер ещё не подключён. Задай вопрос без /онлайн.")
+            val reply = askOnlineQwen(endpoint, question)
+                ?: return AiWriteResult.Failure("Сервер занят или недоступен. Повтори позже или задай вопрос без /онлайн.")
+            AiAnswer(text = "Qwen · онлайн, возможны ошибки\n\n$reply", mode = mode,
+                evidenceSummary = "Qwen 2.5 1.5B на сервере DALVETER. Отправлен только текущий вопрос, без истории и записей.")
         } else if (structured) {
             engine.answer(question, mode, conversation.context, context, previous,
                 preferences.userProfile, preferences.feedbackProfile)
@@ -320,6 +337,7 @@ class AiRepository(
         mode: AiMode,
         onToken: suspend (String) -> Unit
     ): AiWriteResult {
+        if (isOnlineCommand(prompt)) return ask(conversationId, prompt, mode)
         val question = sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot
@@ -537,4 +555,68 @@ internal fun deleteConfirmedLocalAiConversation(storage: AiStorage, expected: Ai
         val current = snapshot.conversations.singleOrNull { it.id == expected.id }
         require(current == expected) { "Диалог изменился или уже удалён. Проверь историю и подтверди удаление заново." }
         snapshot.copy(conversations = snapshot.conversations.filterNot { it.id == expected.id })
+    }
+
+// Reserved by the owner and verified over HTTPS on 2026-12-27.
+// No user-supplied URL, fallback domain or secret in the client.
+private const val DALVETER_TUNA_HOST = "nimble-hedgehog-2471.a.tuna.free"
+private val onlineSession by lazy { UUID.randomUUID().toString().replace("-", "") }
+
+private fun isOnlineCommand(prompt: String): Boolean =
+    prompt.trimStart().startsWith("/онлайн", ignoreCase = true) ||
+        prompt.trimStart().startsWith("/pc", ignoreCase = true)
+
+internal fun parseOnlineQuestion(prompt: String): String? {
+    val question = Regex("""(?i)/онлайн +согласен +([^\r\n]{1,800})""")
+        .matchEntire(prompt.trim())?.groupValues?.get(1) ?: return null
+    if (question.any { it.isISOControl() }) return null
+    return sanitizeAiText(question).trim().takeIf { it.isNotBlank() }
+}
+
+internal fun dalveterAskUrl(host: String): String? {
+    if (!Regex("""[a-z]+-[a-z]+-[0-9]{4}\.a\.tuna\.free""").matches(host)) return null
+    return "https://$host/v1/ask"
+}
+
+private suspend fun askOnlineQwen(endpoint: String, question: String): String? =
+    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val connection = java.net.URL(endpoint).openConnection() as javax.net.ssl.HttpsURLConnection
+        try {
+            connection.instanceFollowRedirects = false
+            connection.useCaches = false
+            connection.connectTimeout = 7000
+            connection.readTimeout = 75000
+            connection.requestMethod = "POST"
+            connection.doOutput = true
+            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            connection.setRequestProperty("X-Dalveter-Session", onlineSession)
+            val payload = org.json.JSONObject().put("question", question).toString().toByteArray(Charsets.UTF_8)
+            connection.setFixedLengthStreamingMode(payload.size)
+            currentCoroutineContext().ensureActive()
+            connection.outputStream.use { it.write(payload) }
+            if (connection.responseCode != 200 ||
+                !connection.contentType.orEmpty().substringBefore(';').equals("application/json", true)
+            ) return@withContext null
+            val bytes = java.io.ByteArrayOutputStream()
+            connection.inputStream.use { stream ->
+                val buffer = ByteArray(2048)
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val n = stream.read(buffer)
+                    if (n < 0) break
+                    if (bytes.size() + n > 16384) return@withContext null
+                    bytes.write(buffer, 0, n)
+                }
+            }
+            org.json.JSONObject(bytes.toString("UTF-8")).getString("answer")
+                .trim().takeIf { it.isNotBlank() && it.length <= 2400 }
+        } catch (_: java.io.IOException) {
+            null
+        } catch (_: org.json.JSONException) {
+            null
+        } catch (_: SecurityException) {
+            null
+        } finally {
+            connection.disconnect()
+        }
     }
