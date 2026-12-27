@@ -16,15 +16,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-ai-pilot-attribution-root-20261227' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '1c05103131b7d41a5fa561c6c44134834be4f9bb' && github.event.after == github.sha &&
+      github.event.before == '1dd843c48a18775842a62143da11a5c062544880' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[ai-pilot-attribution-root]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: 1c05103131b7d41a5fa561c6c44134834be4f9bb
-      SOURCE_TREE: 156908586e04ada03b95396b657688e856b92cc7
+      SOURCE: 1dd843c48a18775842a62143da11a5c062544880
+      SOURCE_TREE: 263529a1013abe218d054f41a6f0af95af641720
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -46,14 +46,14 @@ jobs:
           w=.github/workflows/petro-ai-pilot-attribution-root.yml
           p=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt
           t=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionScreenUiTest.kt
-          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$p")"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'M\t%s\nM\t%s\n' "$w" "$p")"
           test "$(git rev-parse HEAD:$t)" = 233e111d28ed98058909ce8dfb9208f89bea77ae
           printf '%s  %s\n' 244b2706baa59cfcab317081988de78be734c122afe7ab7a9a3134df5c74b163 "$t" | sha256sum --check
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = d9cff3d55c667eba156cbd0436c40250a6494fa2
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiOnlinePilotTransport.kt)" = 4ce3c6a38a922cb0383adb1a32572518fca996cd
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt)" = 91907d5412c009fbfc1bd69e9abfd1981b0af699
-          test "$(git rev-parse HEAD:$p)" = bf6f9a8ddf9a55cbac01fa4c66885b53f2b17777
-          printf '%s  %s\n' af2e7b94324f499afa069320d11adef959bc82d5e40ea57fd9eae6dac207e517 "$p" | sha256sum --check
+          test "$(git rev-parse HEAD:$p)" = 627978f1b0529ee59aceab1ef8b9baa3c4cb5ba1
+          printf '%s  %s\n' e485b28c27b020b7b615f168e24aba58f06c10865ca5acf45b2510b96751166d "$p" | sha256sum --check
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = 0b59638ef1a77169745fd1d902e40306f96f231d
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
@@ -61,9 +61,20 @@ jobs:
           test "$(git rev-parse "$SOURCE:$t")" = 233e111d28ed98058909ce8dfb9208f89bea77ae
           cmp <(git show "$SOURCE:$t") "$t"
           echo 'AI_PILOT_ATTRIBUTION_FIXTURE_UNCHANGED_OK'
+          python3 - <<'PYDIFF'
+          import os,subprocess
+          from pathlib import Path
+          p='app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt'
+          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+p])
+          a=b'import ru.dikora.app.data.knowledge.KnowledgeCatalogStorage\n'
+          b=b'import ru.dikora.app.data.knowledge.KnowledgeCatalog\n'+a
+          assert old.count(a)==1 and b not in old and Path(p).read_bytes()==old.replace(a,b)
+          print('AI_PILOT_ATTRIBUTION_ROOT_ONLY_IMPORT_ADDED oldFrames=752,753,758,765 newFrames=753,754,759,766')
+          PYDIFF
           export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ai-attribution-red.index"
           git read-tree HEAD
-          git update-index --force-remove "$w" "$p"
+          git update-index --cacheinfo "100644,4942c98dbeaae54ddc91b9c47bd1a87d316d75f5,$w"
+          git update-index --cacheinfo "100644,bf6f9a8ddf9a55cbac01fa4c66885b53f2b17777,$p"
           test "$(git write-tree)" = "$SOURCE_TREE"
           unset GIT_INDEX_FILE
           rm -f "$RUNNER_TEMP/exact-ai-attribution-red.index"
@@ -147,15 +158,28 @@ jobs:
           print('AI_PILOT_ATTRIBUTION_PRIOR_STRICT6_RED_METADATA_OK')
           base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52174895884'
           r=get('');j=get('/jobs?filter=latest&per_page=100')
-          assert r['id']==52174895884 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['id']==52174895884 and r['head_sha']=='1c05103131b7d41a5fa561c6c44134834be4f9bb' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
           assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-green.yml'
           assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
           assert j['total_count']==1 and len(j['jobs'])==1
-          job=j['jobs'][0];assert job['id']==161338448497 and job['run_id']==52174895884 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          job=j['jobs'][0];assert job['id']==161338448497 and job['run_id']==52174895884 and job['head_sha']=='1c05103131b7d41a5fa561c6c44134834be4f9bb' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
           steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
           for n in ('Checkout exact SHA without retained credentials','Verify exact strict RED parent and only two attribution branches','Bind exact actual durable 21 GREEN metadata','Run exact normal and large screen methods independently without packages','Require exact six native screen GREENs and label markers'):
               assert steps.get(n)==('completed','success')
           print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_STRICT6_GREEN_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52176370132'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52176370132 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161343241543 and job['run_id']==52176370132 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Run exact normal and large actual root methods independently without packages')==('completed','failure')
+          assert steps.get('Require four actual root GREENs with all privacy and cleanup receipts')==('completed','failure')
+          print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_COMPILE_FAILURE_METADATA_OK')
           PY
       - name: Run exact normal and large actual root methods independently without packages
         shell: bash

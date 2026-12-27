@@ -13,6 +13,7 @@ import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgePersonalStorage
 import ru.dikora.app.data.knowledge.KnowledgeRepository
 import ru.dikora.app.data.knowledge.KnowledgeWriteResult
 import ru.dikora.app.data.knowledge.KnowledgeCatalogLoadResult
+import ru.dikora.app.data.knowledge.KnowledgeCatalog
 import ru.dikora.app.data.knowledge.KnowledgeCatalogStorage
 import ru.dikora.app.data.knowledge.KnowledgeSourceStatus
 import ru.dikora.app.data.knowledge.KnowledgeCategory
