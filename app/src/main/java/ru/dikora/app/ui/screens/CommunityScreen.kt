@@ -439,7 +439,7 @@ fun CommunityScreen(
     }
     val referenceSwiss = if (LocalDalveterAppearanceSettings.current.basePalette == AppearanceBasePalette.SWISS)
         communitySwissEditorialTokensOrNull() else null
-    val referenceOverview = referenceSwiss != null && section == CommunitySection.OVERVIEW
+    val referenceOverview = referenceSwiss != null && section == CommunitySection.OVERVIEW && snapshot != null && loadError == null
     Scaffold { padding ->
         Column(Modifier.fillMaxSize().padding(padding).then(if(referenceSwiss!=null) Modifier.background(referenceSwiss.canvas) else Modifier)) {
             if(referenceSwiss != null) {
@@ -1474,21 +1474,38 @@ private fun CommunitySwissReferenceMasthead(tokens: DalveterSwissTokens,onBack:(
 
 @Composable
 private fun CommunitySwissReferenceTabs(section:CommunitySection,tokens:DalveterSwissTokens,onSelect:(CommunitySection)->Unit) {
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
     BoxWithConstraints(Modifier.fillMaxWidth().background(tokens.canvas)) {
-        val tabWidth=maxWidth
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-            CommunitySection.entries.forEach { item ->
-                val isSelected=section==item
-                Column(Modifier.widthIn(min=72.dp,max=tabWidth).heightIn(min=48.dp)
-                    .clickable(role=Role.Tab,onClick={onSelect(item)}).semantics { selected=isSelected }
-                    .testTag("community-section-${item.name}"),
-                    horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Bottom) {
-                    Text(item.title,modifier=Modifier.padding(horizontal=12.dp,vertical=12.dp),
-                        style=MaterialTheme.typography.labelLarge,fontWeight=if(isSelected)FontWeight.Bold else FontWeight.Medium,
-                        color=if(isSelected)tokens.accentText else tokens.ink)
-                    Box(Modifier.width(32.dp).height(3.dp).then(if(isSelected)
-                        Modifier.background(tokens.accent).testTag("community-swiss-tab-accent-${item.name}") else Modifier))
+        // Keep the 48dp explicit scroll action outside the bounded, gesture-scrollable rail.
+        val tabWidth = (maxWidth - 48.dp).coerceAtLeast(72.dp)
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).horizontalScroll(scroll),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                CommunitySection.entries.forEach { item ->
+                    val isSelected=section==item
+                    Column(Modifier.widthIn(min=72.dp,max=tabWidth).heightIn(min=48.dp)
+                        .clickable(role=Role.Tab,onClick={onSelect(item)}).semantics { selected=isSelected }
+                        .testTag("community-section-${item.name}"),
+                        horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Bottom) {
+                        Text(item.title,modifier=Modifier.padding(horizontal=12.dp,vertical=12.dp),
+                            style=MaterialTheme.typography.labelLarge,fontWeight=if(isSelected)FontWeight.Bold else FontWeight.Medium,
+                            color=if(isSelected)tokens.accentText else tokens.ink)
+                        Box(Modifier.width(32.dp).height(3.dp).then(if(isSelected)
+                            Modifier.background(tokens.accent).testTag("community-swiss-tab-accent-${item.name}") else Modifier))
+                    }
                 }
+            }
+            val forward = scroll.canScrollForward
+            IconButton(
+                onClick={ scope.launch { scroll.scrollTo(if (scroll.canScrollForward) scroll.maxValue else 0) } },
+                modifier=Modifier.size(48.dp).testTag("community-swiss-tabs-scroll"),
+                enabled=forward || scroll.canScrollBackward
+            ) {
+                Icon(
+                    if (forward) Icons.AutoMirrored.Rounded.ArrowForward else Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription=if (forward) "Последние разделы" else "Первые разделы",
+                    tint=tokens.accentText
+                )
             }
         }
     }
