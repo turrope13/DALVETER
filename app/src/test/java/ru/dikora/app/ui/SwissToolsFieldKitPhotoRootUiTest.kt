@@ -518,13 +518,44 @@ class SwissToolsFieldKitPhotoRootUiTest {
             val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
             try {
                 view.draw(Canvas(frame));val origin=IntArray(2);view.getLocationInWindow(origin)
+                // Independent CPU reference for the actual stock Compose Image(bitmap) path:
+                // Default alignment Center, ContentScale.Crop, BitmapPainter FilterQuality.Low
+                // (bilinear), integer destination size and integer Center translation.
+                // AndroidX PainterModifier.kt at 62445fc4172c325a24c1cc656088365a7d522c88
+                // and BitmapPainter.kt at b827e60cec1f802a9fa2dbfbe6a0ddd7576bafca.
+                // Sample the SAME destination pixel centers, not floor() of ideal source u/v.
+                fun reference(bitmap:Bitmap,px:Double,py:Double,w:Float,h:Float,centered:Boolean=true):Int {
+                    val scale=maxOf(w/bitmap.width,h/bitmap.height)
+                    val dw=(bitmap.width*scale).roundToInt()
+                    val dh=(bitmap.height*scale).roundToInt()
+                    val dx=if(centered)((w.roundToInt()-dw)/2f).roundToInt()else 0
+                    val dy=if(centered)((h.roundToInt()-dh)/2f).roundToInt()else 0
+                    val sx=((px-dx)*bitmap.width/dw-.5).coerceIn(0.0,bitmap.width-1.0)
+                    val sy=((py-dy)*bitmap.height/dh-.5).coerceIn(0.0,bitmap.height-1.0)
+                    val x0=sx.toInt();val y0=sy.toInt()
+                    val x1=(x0+1).coerceAtMost(bitmap.width-1);val y1=(y0+1).coerceAtMost(bitmap.height-1)
+                    val fx=sx-x0;val fy=sy-y0
+                    val a=bitmap.getPixel(x0,y0);val b=bitmap.getPixel(x1,y0)
+                    val c=bitmap.getPixel(x0,y1);val d=bitmap.getPixel(x1,y1)
+                    fun channel(shift:Int):Int {
+                        fun value(pixel:Int)=(pixel shr shift) and 255
+                        return ((1-fx)*(1-fy)*value(a)+fx*(1-fy)*value(b)+
+                            (1-fx)*fy*value(c)+fx*fy*value(d)).roundToInt().coerceIn(0,255)
+                    }
+                    return android.graphics.Color.argb(channel(24),channel(16),channel(8),channel(0))
+                }
+                // Independent wrong-reference controls use actual captured pixels; not a second draw.
+                // Same scale but incorrect top-left crop, flat white, distinct source per route.
+                val wrongKeys=mapOf("compass" to "altitude","altitude" to "distance","distance" to "moon",
+                    "sun" to "moon","moon" to "weather","weather" to "nature","nature" to "safety","safety" to "compass")
                 for((key,pair) in assets) {
                     val original=requireNotNull(DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(pair.first,384)))
                     val pb=requireNotNull(bounds[key])
-                    val scale=maxOf(pb.width/original.width,pb.height/original.height)
-                    val cw=pb.width/scale;val ch=pb.height/scale
-                    val left=(original.width-cw)/2f;val top=(original.height-ch)/2f
+                    val wrongPath=requireNotNull(assets[wrongKeys.getValue(key)]).first
+                    assertTrue(wrongPath!=pair.first)
+                    val wrongOriginal=requireNotNull(DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(wrongPath,384)))
                     val colors=mutableSetOf<Int>();var matching=0
+                    var wrongCrop=0;var flat=0;var wrongAsset=0
                     val samples=listOf(.15f,.3f,.45f,.6f,.75f,.9f)
                     fun delta(a:Int,z:Int)=listOf(16,8,0).sumOf{shift->abs(((a shr shift) and 255)-((z shr shift) and 255))}
                     for(u in samples)for(v in samples) {
@@ -533,12 +564,18 @@ class SwissToolsFieldKitPhotoRootUiTest {
                         assertTrue(x in 0 until frame.width&&y in 0 until frame.height)
                         val pixel=frame.getPixel(x,y)
                         assertEquals(255,android.graphics.Color.alpha(pixel));colors.add(pixel)
-                        val expected=original.getPixel((left+cw*u).toInt().coerceIn(0,original.width-1),
-                            (top+ch*v).toInt().coerceIn(0,original.height-1))
+                        val px=x+origin[0]+.5-pb.left;val py=y+origin[1]+.5-pb.top
+                        val expected=reference(original,px,py,pb.width,pb.height)
+                        assertEquals(255,android.graphics.Color.alpha(expected))
                         if(delta(pixel,expected)<=80)matching++
+                        if(delta(pixel,reference(original,px,py,pb.width,pb.height,centered=false))<=80)wrongCrop++
+                        if(delta(pixel,android.graphics.Color.WHITE)<=80)flat++
+                        if(delta(pixel,reference(wrongOriginal,px,py,pb.width,pb.height))<=80)wrongAsset++
                     }
                     println("FIELDKIT_INSET_NATIVE_DIAG route=$key samples=36 matching=$matching colors=${colors.size} width=${pb.width.roundToInt()} height=${pb.height.roundToInt()} sourceWidth=${original.width} sourceHeight=${original.height}")
+                    println("FIELDKIT_INSET_NEGATIVES route=$key samples=36 wrongCrop=$wrongCrop flat=$flat wrongAsset=$wrongAsset")
                     assertTrue("Native opaque original inset art",matching>=29&&colors.size>=12)
+                    assertTrue("Wrong crop, flat and wrong source must all be rejected",wrongCrop<29&&flat<29&&wrongAsset<29)
                     println("FIELDKIT_INSET_NATIVE_PHOTO route=$key samples=36 matching=$matching colors=${colors.size}")
                 }
             } finally { frame.recycle() }
