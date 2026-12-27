@@ -557,9 +557,9 @@ internal fun deleteConfirmedLocalAiConversation(storage: AiStorage, expected: Ai
         snapshot.copy(conversations = snapshot.conversations.filterNot { it.id == expected.id })
     }
 
-// Set only after the owner has reserved and tested this exact free Tuna address.
+// Reserved by the owner and verified over HTTPS on 2026-12-27.
 // No user-supplied URL, fallback domain or secret in the client.
-private const val DALVETER_TUNA_HOST = ""
+private const val DALVETER_TUNA_HOST = "nimble-hedgehog-2471.a.tuna.free"
 private val onlineSession by lazy { UUID.randomUUID().toString().replace("-", "") }
 
 private fun isOnlineCommand(prompt: String): Boolean =
