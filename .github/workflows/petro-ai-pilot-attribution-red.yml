@@ -16,15 +16,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-ai-pilot-attribution-red-20261227' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == 'b8de9ab94cc7d82dd5370f979c35e2ebc01d8995' && github.event.after == github.sha &&
+      github.event.before == 'fe4f9ea8b48d598f3cf2cb79b05946b8d1c9914a' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[ai-pilot-attribution-red]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: b8de9ab94cc7d82dd5370f979c35e2ebc01d8995
-      SOURCE_TREE: 04ffcd25842cc7ceac740fd36310aee625536c50
+      SOURCE: fe4f9ea8b48d598f3cf2cb79b05946b8d1c9914a
+      SOURCE_TREE: 9844363adf615490ee6e45183b9b5b63009ebe58
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -45,7 +45,7 @@ jobs:
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
           w=.github/workflows/petro-ai-pilot-attribution-red.yml
           t=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionScreenUiTest.kt
-          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'M\t%s\nM\t%s\n' "$w" "$t")"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'M\t%s\n' "$w")"
           test "$(git rev-parse HEAD:$t)" = 233e111d28ed98058909ce8dfb9208f89bea77ae
           printf '%s  %s\n' 244b2706baa59cfcab317081988de78be734c122afe7ab7a9a3134df5c74b163 "$t" | sha256sum --check
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = d9cff3d55c667eba156cbd0436c40250a6494fa2
@@ -54,22 +54,12 @@ jobs:
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = b391ef4d906d1a80c75e4932aefcb50c654ad27d
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
           test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiOnlinePilotSyntheticContractTest.kt)" = fccbedfd3c4398eac52b6f2c8c925c5dfed1b8ca
-          python3 - <<'PYDIFF'
-          import os,subprocess
-          from pathlib import Path
-          p='app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionScreenUiTest.kt'
-          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+p])
-          a=b'assertEquals(full.width.value,visible.width.value,1f)'
-          b=b'assertEquals(full.height.value,visible.height.value,1f)'
-          assert old.count(a)==old.count(b)==1
-          expected=old.replace(a,b'assertEquals((full.right-full.left).value,(visible.right-visible.left).value,1f)').replace(b,b'assertEquals((full.bottom-full.top).value,(visible.bottom-visible.top).value,1f)')
-          assert Path(p).read_bytes()==expected
-          print('AI_PILOT_ATTRIBUTION_TWO_BOUND_MEMBER_REPLACEMENTS_ONLY')
-          PYDIFF
+          test "$(git rev-parse "$SOURCE:$t")" = 233e111d28ed98058909ce8dfb9208f89bea77ae
+          cmp <(git show "$SOURCE:$t") "$t"
+          echo 'AI_PILOT_ATTRIBUTION_FIXTURE_UNCHANGED_OK'
           export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ai-attribution-red.index"
           git read-tree HEAD
-          git update-index --cacheinfo "100644,df21157f9e0107c033c3794f6271e999dd1071f4,$w"
-          git update-index --cacheinfo "100644,71c57f8d3db75c648b728399430ba4c63f9554d1,$t"
+          git update-index --cacheinfo "100644,b4a718523fbc7096bb03c9ff0894f19add344419,$w"
           test "$(git write-tree)" = "$SOURCE_TREE"
           unset GIT_INDEX_FILE
           rm -f "$RUNNER_TEMP/exact-ai-attribution-red.index"
@@ -117,17 +107,29 @@ jobs:
           print('AI_PILOT_ATTRIBUTION_PRIOR21_GREEN_METADATA_OK')
           base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52172052155'
           r=get('');j=get('/jobs?filter=latest&per_page=100')
-          assert r['id']==52172052155 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['id']==52172052155 and r['head_sha']=='b8de9ab94cc7d82dd5370f979c35e2ebc01d8995' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
           assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-red.yml'
           assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
           assert j['total_count']==1 and len(j['jobs'])==1
-          job=j['jobs'][0];assert job['id']==161329205410 and job['run_id']==52172052155 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          job=j['jobs'][0];assert job['id']==161329205410 and job['run_id']==52172052155 and job['head_sha']=='b8de9ab94cc7d82dd5370f979c35e2ebc01d8995' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
           steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
           for n in ('Checkout exact SHA without retained credentials','Verify exact durable parent and only new native screen fixture','Bind exact actual durable 21 GREEN metadata'):
               assert steps.get(n)==('completed','success')
           assert steps.get('Run exact normal and large screen methods independently without packages')==('completed','failure')
           assert steps.get('Require only four exact terminal attribution REDs plus two ordinary GREENs')==('completed','failure')
           print('AI_PILOT_ATTRIBUTION_PRIOR_COMPILE_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52172881645'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52172881645 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161331901246 and job['run_id']==52172881645 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact durable parent and only new native screen fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large screen methods independently without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Require only four exact terminal attribution REDs plus two ordinary GREENs')==('completed','failure')
+          print('AI_PILOT_ATTRIBUTION_PRIOR_CLASSIFIER_FAILURE_METADATA_OK')
           PY
       - name: Run exact normal and large screen methods independently without packages
         shell: bash
@@ -167,32 +169,47 @@ jobs:
           from pathlib import Path
           temp=Path(os.environ['RUNNER_TEMP'])
           cls='ru.dikora.app.ui.AiSyntheticPilotAttributionScreenUiTest'
+          all_groups=[]
           for scope in ('Normal','Large'):
-              files=list((temp/('ai-attr-'+scope+'-xml')).glob('TEST-*.xml'))
-              assert [p.name for p in files]==['TEST-'+cls+'.xml']
-              p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
-              root=ET.parse(p).getroot()
-              assert root.get('name')==cls and root.get('tests')=='3' and root.get('skipped')=='0' and root.get('errors')=='0'
-              rows=list(root.iter('testcase'))
-              want={'remote'+scope,'fallback'+scope,'ordinaryLabels'+scope}
-              assert len(rows)==3 and {t.get('name') for t in rows}==want
-              out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
-              for l in out:
-                  if re.fullmatch(r'AI_PILOT_ATTRIBUTION_(?:READY|TERMINAL|ORDINARY) [A-Za-z0-9_= ]+',l):print(l)
-              good=True
-              for t in rows:
-                  n=t.get('name');assert t.get('classname')==cls and t.find('skipped') is None
-                  e=t.findall('failure')+t.findall('error')
-                  if e:
-                      for frame in re.findall(r'AiSyntheticPilotAttributionScreenUiTest\.kt:([0-9]{1,5})',e[0].text or '')[:6]:print('AI_PILOT_ATTRIBUTION_SAFE_FRAME',n,frame)
-                  if n.startswith('ordinary'):
-                      good=good and not e and out.count(f'AI_PILOT_ATTRIBUTION_ORDINARY case={scope.lower()} controls=8 noWrites=1 cleanup=1')==1
-                  else:
-                      exact=e and len(e)==1 and e[0].get('type')=='java.lang.AssertionError' and e[0].get('message')=='AI_PILOT_ATTRIBUTION_REQUIRED'
-                      exact=exact and re.search(r'AiSyntheticPilotAttributionScreenUiTest\.verifyPilot\(AiSyntheticPilotAttributionScreenUiTest\.kt:227\)',e[0].text or '') is not None
-                      ready=[l for l in out if re.fullmatch(r'AI_PILOT_ATTRIBUTION_READY case='+n+r' codec=1 revoked=1 text=1 evidence=1 user=1 actions=2 noWrites=1 fakeCalls=1 contrastMilli=[0-9]+',l)]
-                      good=good and bool(exact) and len(ready)==1 and int(ready[0].rsplit('=',1)[1])>=4500 and out.count(f'AI_PILOT_ATTRIBUTION_TERMINAL case={n} expected=0 oldLocal=1 cleanup=1')==1
-              assert good
-              assert (temp/('ai-attr-'+scope+'-rc')).read_text().strip()=='1'
+              try:
+                  files=list((temp/('ai-attr-'+scope+'-xml')).glob('TEST-*.xml'))
+                  assert [p.name for p in files]==['TEST-'+cls+'.xml']
+                  p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+                  root=ET.parse(p).getroot()
+                  assert root.get('name')==cls and root.get('tests')=='3' and root.get('skipped')=='0' and root.get('errors')=='0'
+                  rows=list(root.iter('testcase'))
+                  want={'remote'+scope,'fallback'+scope,'ordinaryLabels'+scope}
+                  assert len(rows)==3 and {t.get('name') for t in rows}==want
+                  out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+                  for l in out:
+                      if re.fullmatch(r'AI_PILOT_ATTRIBUTION_(?:READY|TERMINAL|ORDINARY) [A-Za-z0-9_= ]+',l):print(l)
+                  good=True
+                  for t in rows:
+                      n=t.get('name');assert t.get('classname')==cls and t.find('skipped') is None
+                      e=t.findall('failure')+t.findall('error')
+                      if e:
+                          for frame in re.findall(r'AiSyntheticPilotAttributionScreenUiTest\.kt:([0-9]{1,5})',e[0].text or '')[:6]:print('AI_PILOT_ATTRIBUTION_SAFE_FRAME',n,frame)
+                      if n.startswith('ordinary'):
+                          success=not e
+                          marker=out.count(f'AI_PILOT_ATTRIBUTION_ORDINARY case={scope.lower()} controls=8 noWrites=1 cleanup=1')==1
+                          print(f'AI_PILOT_ATTRIBUTION_COMPARE case={n} success={int(success)} marker={int(marker)}')
+                          good=good and success and marker
+                      else:
+                          single=len(e)==1
+                          typ=single and e[0].get('type')=='java.lang.AssertionError'
+                          message=single and e[0].get('message') in ('AI_PILOT_ATTRIBUTION_REQUIRED','java.lang.AssertionError: AI_PILOT_ATTRIBUTION_REQUIRED')
+                          frame=single and re.search(r'AiSyntheticPilotAttributionScreenUiTest\.verifyPilot\(AiSyntheticPilotAttributionScreenUiTest\.kt:227\)',e[0].text or '') is not None
+                          ready=[l for l in out if re.fullmatch(r'AI_PILOT_ATTRIBUTION_READY case='+n+r' codec=1 revoked=1 text=1 evidence=1 user=1 actions=2 noWrites=1 fakeCalls=1 contrastMilli=[0-9]+',l)]
+                          ready_ok=len(ready)==1 and int(ready[0].rsplit('=',1)[1])>=4500
+                          marker=out.count(f'AI_PILOT_ATTRIBUTION_TERMINAL case={n} expected=0 oldLocal=1 cleanup=1')==1
+                          print(f'AI_PILOT_ATTRIBUTION_COMPARE case={n} single={int(single)} type={int(typ)} message={int(message)} frame={int(frame)} ready={int(ready_ok)} marker={int(marker)}')
+                          good=good and single and typ and message and frame and ready_ok and marker
+                  rc=(temp/('ai-attr-'+scope+'-rc')).read_text().strip()=='1'
+                  print(f'AI_PILOT_ATTRIBUTION_GROUP scope={scope} exact={int(good)} expectedRc={int(rc)}')
+                  all_groups.append(good and rc)
+              except (AssertionError,OSError,ET.ParseError,ValueError):
+                  print(f'AI_PILOT_ATTRIBUTION_GROUP scope={scope} exact=0 structural=0')
+                  all_groups.append(False)
+          assert all_groups==[True,True]
           print('AI_PILOT_ATTRIBUTION_STRICT_RED_ACCEPTED exact6 expectedRed4 ordinaryPass2 codec4 revoked4 noWrites6 cleanup6 screenOnly1 rootUnchanged1 packages0')
           PY
