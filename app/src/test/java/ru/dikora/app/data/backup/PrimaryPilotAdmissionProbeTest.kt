@@ -88,6 +88,39 @@ class PrimaryPilotAdmissionProbeTest {
         }
     }
 
+    @Test fun exactPrimaryClosureSupportsPlannerAndRejectsMissingOrExtraVerifiedModules() {
+        Fixture().use { f ->
+            val request = f.enterApplying()
+            f.assertActualEvidence(request)
+            assertEquals(PrimaryPilotAdmissionProbe.Decision.ELIGIBLE_FOR_PROBE,
+                f.probe.assess(request.copy(module = PrimaryPilotAdmissionProbe.Module.PLANNER)))
+        }
+        val transforms: List<(List<RestoreSnapshotSource>) -> List<RestoreSnapshotSource>> = listOf(
+            { sources -> sources.filter { it.name == RestorePrimaryReadbackSources.GEAR_PRIMARY_NAME } },
+            { sources -> sources + RestoreSnapshotSource("gear.favorites-v1.json") { "[]".byteInputStream() } }
+        )
+        for (transform in transforms) {
+            Fixture().use { f ->
+                val request = f.enterApplying(transform)
+                f.assertActualEvidence(request) // Both snapshots genuinely verified, but wrong exact module closure.
+                assertEquals(PrimaryPilotAdmissionProbe.Decision.DENIED, f.probe.assess(request))
+            }
+        }
+    }
+
+    @Test fun existingApplyingCannotAcquireFreshCandidateProbe() {
+        Fixture().use { f ->
+            val request = f.enterApplying()
+            f.assertActualEvidence(request)
+            f.probe.close()
+            assertFalse(f.probe.isHeld())
+            assertNull(PrimaryPilotAdmissionProbe.open(f.journal, f.snapshots, f.refs, f.target))
+            assertEquals(RestoreJournalPhase.APPLYING, f.journal.readForRecovery()?.state)
+            assertEquals(RestoreStartupDecision.RECOVERY_REQUIRED, RestoreStartupPolicy.inspect(f.journal).decision)
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use { successor -> assertTrue(successor.isHeld()) }
+        }
+    }
+
     private inner class Fixture : AutoCloseable {
         val target = folder.newFolder()
         val journal = RestoreOperationJournal(folder.newFolder())
@@ -98,10 +131,10 @@ class PrimaryPilotAdmissionProbeTest {
         val probe = requireNotNull(PrimaryPilotAdmissionProbe.open(journal, snapshots, refs, target))
         private var applying: RestoreOperationJournal.Record? = null
 
-        fun enterApplying(): PrimaryPilotAdmissionProbe.Request {
+        fun enterApplying(transform: (List<RestoreSnapshotSource>) -> List<RestoreSnapshotSource> = { it }): PrimaryPilotAdmissionProbe.Request {
             check(probe.isHeld())
             val prepared = RestorePreparationCoordinator(journal, snapshots, refs).prepare(
-                baseline.sources(), candidate.sources(), isolationStillHeld = probe::isHeld)
+                transform(baseline.sources()), transform(candidate.sources()), isolationStillHeld = probe::isHeld)
             val record = journal.transitionForRecovery(prepared, RestoreJournalPhase.APPLYING)
             applying = record
             val pair = refs.read(record.id)
