@@ -1,0 +1,166 @@
+name: DALVETER Round3 exact photo and AI lint GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-round3-photo-lint-green-20261227']
+    paths: ['.github/workflows/petro-round3-photo-lint-green.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-round3-photo-lint-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round3-photo-lint-green-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '64424a1181a572204a530630011c930ca910a1f0' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round3-photo-lint-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE: 64424a1181a572204a530630011c930ca910a1f0
+      SOURCE_TREE: df3f092f70ba7996a8cf187ae603d11be623d364
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact two-path Round3 fix and all photo inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE d0321deba469225603204b3f0f20f29881ed9ef9"
+          test "$(git diff --name-status d0321deba469225603204b3f0f20f29881ed9ef9 "$SOURCE" | LC_ALL=C sort)" = "$(printf 'M\t%s\nM\t%s\n' app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt app/src/test/java/ru/dikora/app/ui/theme/DalveterSwissPhotoAssetTest.kt | LC_ALL=C sort)"
+          git diff -w --exit-code d0321deba469225603204b3f0f20f29881ed9ef9 "$SOURCE" -- app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = b391ef4d906d1a80c75e4932aefcb50c654ad27d
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-round3-photo-lint-green.yml)"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-photo-lint.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-round3-photo-lint-green.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-photo-lint.index"
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterSwissPhotoAssetTest.kt)" = ef1f3739e552a047abe82af43b1a7a5c92f6bcf1
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/weather_panorama.webp)" = 0b9d7622b9f05ff2cfe9a618c2ffa68d22c32d09
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community_hikers.webp)" = c4879ad56e81d455226f5f0f61a9a76304c0ffb9
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = 44c8067a2be0a566a55ebd12e217331d0a7447d4
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/manifest.json)" = 463686cedff4bc74ec1d85bce5dad6ce7da423c7
+          printf '%s  %s\n' \
+            7d720968ce06991e093f1944f62883a1b3dc304319f2a1ffe8cd6b62f92af442 app/src/main/assets/images/dalveter/swiss/weather_panorama.webp \
+            b8d8fb5139374632ac6955568fe7e5011ac010e25a6766822902779ce7874e73 app/src/main/assets/images/dalveter/swiss/community_hikers.webp \
+            4c36f3eba10d09757f846c70168e1111438ff7d667330dc9c6994fa68585de51 app/src/main/assets/images/dalveter/swiss/community/forest.webp | sha256sum --check
+          test "$(wc -c < app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = 189028
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-round3-photo-lint-green" >> "$GITHUB_ENV"
+          echo 'ROUND3_PHOTO_LINT_FIX_SCOPE_OK exact two-path source, unchanged artwork, AI whitespace-only'
+      - name: Run exact photo and nine AI workspace tests plus Lint without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e app/build/reports/lint-results-debug.xml
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest --tests ru.dikora.app.ui.theme.DalveterSwissPhotoAssetTest --tests ru.dikora.app.ui.AiSwissWorkspaceUiTest :app:lintDebug)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/round3-photo-lint-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/round3-photo-lint-green-dry.txt"
+          grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/round3-photo-lint-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/round3-photo-lint-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/round3-photo-lint-green.log" 2>&1 || rc=$?
+          echo "ROUND3_PHOTO_LINT_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/round3-photo-lint-green.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/round3-photo-lint-green.log" | tail -20 || true
+          exit "$rc"
+      - name: Require strict ten passing tests, original and nested forest markers, and Lint zero errors
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import hashlib,json,os,re,sys,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          photo='ru.dikora.app.ui.theme.DalveterSwissPhotoAssetTest'
+          ai='ru.dikora.app.ui.AiSwissWorkspaceUiTest'
+          expect={
+              photo:{'exactOriginalReferencePhotosDecodeWithCorrectDimensionsAndTransparency'},
+              ai:set('swissCanonicalInitialNativeWorkspace swissCanonicalEffectsOffNativePhoto swissCanonicalZeroStrengthNativePhoto swissLargeInitialControlsNoPhoto swissMediumInitialControlsNoPhoto swissLandscapeInitialControlsNoPhoto v2SwissEffectsOffInitialNoPhoto v2SwissZeroStrengthInitialNoPhoto legacyInitialControlsStillWork'.split()),
+          }
+          def bounded_xml(p):
+              assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+              return ET.parse(p).getroot()
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+s+'.xml' for s in expect}
+          seen=set();passed=set();photo_markers=[]
+          for p in files:
+              root=bounded_xml(p);cls=root.get('name')
+              assert root.tag=='testsuite' and cls in expect
+              assert root.get('tests')==str(len(expect[cls])) and all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+              for t in root.iter('testcase'):
+                  key=(t.get('classname'),t.get('name'))
+                  assert key[0]==cls and key[1] in expect[cls] and key not in seen
+                  seen.add(key)
+                  assert not (t.findall('failure')+t.findall('error')+t.findall('skipped'))
+                  passed.add(key);print('ROUND3_FIX_CASE_PASS',key)
+              if cls==photo:
+                  def markers(nodes):
+                      return [l for n in nodes for l in (n.text or '').splitlines() if l.startswith(('SWISS_REFERENCE_ASSETS_OK','SWISS_NESTED_FOREST_OK'))]
+                  suite=markers(root.findall('system-out'))
+                  case=markers([n for t in root.iter('testcase') for n in t.findall('system-out')])
+                  assert not(suite and case) or sorted(suite)==sorted(case)
+                  photo_markers=suite if suite else case
+          expected={(cls,m) for cls,methods in expect.items() for m in methods}
+          assert passed==seen==expected and len(seen)==10
+          digest=hashlib.sha256(json.dumps(sorted(seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          assert digest=='caa8e76d8d619acbe3be48aeb841baf1dcbd3de520828fac1a7af974f74eb613'
+          assert Counter(photo_markers)==Counter(['SWISS_REFERENCE_ASSETS_OK exact=2','SWISS_NESTED_FOREST_OK exact=1'])
+          for marker in photo_markers:print('ROUND3_FIX_PHOTO',marker)
+          lint=bounded_xml(Path('app/build/reports/lint-results-debug.xml'))
+          counts=Counter()
+          base=Path.cwd().resolve()
+          for issue in lint.iter('issue'):
+              severity=issue.get('severity','Unknown').lower()
+              counts[severity if severity in ('information','warning','error','fatal','ignore') else 'unknown']+=1
+              if severity not in ('error','fatal'):continue
+              issue_id=issue.get('id','')
+              assert re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,100}',issue_id)
+              for loc in list(issue.iter('location'))[:12]:
+                  raw=loc.get('file','');p=Path(raw)
+                  try:rel=p.resolve().relative_to(base).as_posix()
+                  except (ValueError,OSError):rel='OUTSIDE_REPOSITORY'
+                  if not re.fullmatch(r'app/[A-Za-z0-9_./-]{1,250}',rel) or '..' in rel.split('/'):
+                      rel='OUTSIDE_APP_SCOPE'
+                  line=loc.get('line','');col=loc.get('column','')
+                  print('ROUND3_FIX_LINT_ISSUE',issue_id,severity,rel,int(line) if line.isdigit() else 0,int(col) if col.isdigit() else 0)
+          print('ROUND3_FIX_LINT_COUNTS',dict(counts))
+          assert not any(counts[x] for x in ('error','fatal','unknown'))
+          assert (Path(os.environ['RUNNER_TEMP'])/'round3-photo-lint-green.rc').read_text().strip()=='0'
+          print('ROUND3_FIX_TARGETED_GREEN exact10 tests, original2 plus nested forest, lint no errors; full acceptance pending',digest)
+          PY
