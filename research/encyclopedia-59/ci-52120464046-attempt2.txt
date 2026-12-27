@@ -1,0 +1,11 @@
+https://github.com/turrope13/DALVETER/actions/runs/52120464046/job/161169544512
+aa9071ef783e0bb6c2d2ad29d74ce9b565fa98e8
+Selected diagnostic lines. SKIPPED on the task graph is from --dry-run.
+:app:testDebugUnitTest SKIPPED
+BUILD SUCCESSFUL in 9m 11s
+all {'tests': 2805, 'failures': 0, 'errors': 0, 'skipped': 1}
+knowledge {'tests': 277, 'failures': 0, 'errors': 0, 'skipped': 0}
+R59 ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest 1 0 0 0
+R59 ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest 2 0 0 0
+R59 ru.dikora.app.data.knowledge.KnowledgeProtectedAreasExpansionTest 1 0 0 0
+R59 ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test 1 0 0 0

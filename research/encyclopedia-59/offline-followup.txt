@@ -1,7 +1,7 @@
-PASS 57 original and offline image pairs
+PASS 62 original and offline image pairs
 ...............................................................................
 ----------------------------------------------------------------------
-Ran 79 tests in 0.815s
+Ran 79 tests in 0.758s
 
 OK
 licenses ok
