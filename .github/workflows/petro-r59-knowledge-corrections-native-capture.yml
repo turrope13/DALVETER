@@ -1,0 +1,383 @@
+name: DALVETER exact R59 corrected category and search native frames
+on:
+  push:
+    branches: ['integration/petro-r59-knowledge-corrections-native-capture-20261227']
+    paths: ['.github/workflows/petro-r59-knowledge-corrections-native-capture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-r59-knowledge-corrections-native-capture-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '20eda66fd514028ff5a69093be1498e766b7807a' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[r59-knowledge-corrections-native-capture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 20eda66fd514028ff5a69093be1498e766b7807a
+      SOURCE_TREE: 61c3d1630e898e1e7ed2252f6afceba28f54d467
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact combined source and capture-test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-r59-knowledge-corrections-native-capture.yml app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgeCorrectionsNativeCaptureTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgeCorrectionsNativeCaptureTest.kt)" = d1ca424f0cca57ba1b399a17e31ae280f8b23a35
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgeDomainFilterSwissRootUiTest.kt)" = 84918ceb2ecd656efad397c56b05001e115c3b2c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeDomainFilterTextInkUiTest.kt)" = 1e4f2be6e187aa1ade5665374b64f559b126e377
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgePluralRootUiTest.kt)" = 5e9cdede7116e5fc109e79154eb74764c949cd63
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 9c2880f6feb7601ff902b742781e244663d19202
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = cfa57ca11c428e79157e5b917b49537152d15785
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f188852662772228cde209d04d4f4091a53183f4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt)" = 3cf6119174e088fffa99a0be5c7f6bdf65d1ff47
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = b692ebe497dfb07f245697d956ce3760622cc276
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = 0a436b32ed93c1adb1084fd966e91c66c00bc4ec
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-r59-knowledge-corrections-native-capture.yml app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgeCorrectionsNativeCaptureTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-r59-knowledge-corrections-capture" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/swiss-r59-corrections-native-png" >> "$GITHUB_ENV"
+          echo 'R59_CORRECTION_SCOPE_OK test-only exact combined source candidate; app and assets unchanged; no full acceptance claim'
+      - name: Bind prior accepted baseline, native capture and exact four-case donor
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          runs={
+              52136147459:('1e3936783dd5e9d41b38a5493f0178ba5e1b086a',161214092831,
+                  'integration/petro-round4ab-r59-neutral-partitioned-full-index-fix-20261227','.github/workflows/petro-round4ab-r59-neutral-partitioned-full-index-fix.yml',
+                  ('Verify source scope and existing wrapper','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB',
+                   'Verify full JVM evidence, exact known skip and Lint without packaging')),
+              52134540907:('0766f1cb0c73979d66abea03bdb781fd62d1623f',161208923555,
+                  'integration/petro-r59-combined-targeted10-20261227','.github/workflows/petro-r59-combined-targeted10.yml',
+                  ('Verify combined R59 overlay guard and exact R54 fixture','Require actual combined full and donor R59 prior receipts',
+                   'Run exact five donor classes plus direct migration without packaging','Verify exact test evidence and clean fixture'))
+          }
+          def metadata(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-visual-capture'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.status==200 and reply.geturl()==url
+                  raw=reply.read(1_000_001)
+              assert len(raw)<=1_000_000
+              obj=json.loads(raw);assert isinstance(obj,dict)
+              return obj
+          try:
+              for rid,(sha,jid,branch,path,steps) in runs.items():
+                  base=f'https://api.github.com/repos/turrope13/DALVETER/actions/runs/{rid}'
+                  r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+                  assert r['id']==rid and r['head_sha']==sha and r['run_attempt']==1 and r['event']=='push'
+                  assert r['status']=='completed' and r['conclusion']=='success' and r['head_branch']==branch
+                  assert r['path'].split('@',1)[0]==path and r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+                  assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+                  assert j['total_count']==1 and len(j['jobs'])==1
+                  job=j['jobs'][0]
+                  assert job['id']==jid and job['run_id']==rid and job['head_sha']==sha
+                  assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+                  completed={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+                  assert all(completed.get(name)==('completed','success') for name in steps)
+              # Actual old R59 three-frame capture establishes native actual route and prior evidence.
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52141832273'
+              r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==52141832273 and r['head_sha']=='08eb66f2506231dcd48545bf8820b85ab2f34cf0'
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['head_branch']=='integration/petro-r59-native-knowledge-root-capture-search-settle-20261227'
+              assert r['path'].split('@',1)[0]=='.github/workflows/petro-r59-native-knowledge-root-capture-search-settle.yml'
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0]
+              assert job['id']==161234412442 and job['head_sha']==r['head_sha'] and job['conclusion']=='success'
+              steps={v['name']:(v['status'],v['conclusion']) for v in job['steps']}
+              for step in ('Verify exact combined source and capture-test-only scope','Bind exact accepted combined R59 full and targeted direct migration',
+                           'Draw three native R59 window screenshots in isolated synthetic guest','Require exact R59 root test and three bounded native draws',
+                           'Validate exactly three distinct original PNGs and create provenance manifest','Upload only three verified synthetic native screenshots and manifest'):
+                  assert steps.get(step)==('completed','success')
+              artifacts=metadata(base+'/artifacts?per_page=100')
+              assert artifacts['total_count']==1 and len(artifacts['artifacts'])==1
+              art=artifacts['artifacts'][0]
+              assert art['id']==17989911057 and art['size_in_bytes']==543305 and art['digest']=='sha256:18ddf242d468974cc9a0641d66969dcb4cad644cae197797b559000613367c4f'
+              # Same-group four-case donor is accepted; no claim this combined candidate passed full.
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52150866197'
+              r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==52150866197 and r['head_sha']=='cb5dabf96fd129f1abd67fc875f6bfe62b02e936'
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['head_branch']=='integration/petro-r59-swiss-domain-filter-fourcase-gate-20261227'
+              assert r['path'].split('@',1)[0]=='.github/workflows/petro-r59-swiss-domain-filter-fourcase-gate.yml'
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0]
+              assert job['id']==161261228650 and job['head_sha']==r['head_sha'] and job['conclusion']=='success'
+              steps={v['name']:(v['status'],v['conclusion']) for v in job['steps']}
+              for step in ('Verify exact combined source and fourcase-workflow-only scope','Bind exact failed four-case and isolated legacy PASS',
+                           'Run unchanged Swiss and legacy route tests plus independent selected label ink',
+                           'Require four passing identities and actual selected fill and ink'):
+                  assert steps.get(step)==('completed','success')
+              artifacts=metadata(base+'/artifacts?per_page=100')
+              assert artifacts['total_count']==0 and not artifacts['artifacts']
+          except Exception:raise SystemExit('R59_CORRECTION_PRIOR_METADATA_REJECT') from None
+          print('R59_CORRECTION_PRIOR_OK baselineFull=2952 targeted=10 oldNative3=1 donorFourcase4=1 priorCauseNotProved=1 combinedFullNotClaimed=1')
+          PYMETA
+      - name: Draw two corrected native R59 window screenshots in isolated synthetic guest
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.SwissR59KnowledgeCorrectionsNativeCaptureTest.actualCorrectedFishCategoryAndSearchNativeFrames')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "SWISS_TOOLS_CAPTURE_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/tools-capture-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/capture-test.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Require exact real root grammar selection and two native draws
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import os,re,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.SwissR59KnowledgeCorrectionsNativeCaptureTest'
+          method='actualCorrectedFishCategoryAndSearchNativeFrames'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].name=='TEST-'+cls+'.xml' and files[0].is_file() and not files[0].is_symlink()
+          assert 0<files[0].stat().st_size<=4_000_000
+          root=ET.parse(files[0]).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls
+          cases=root.findall('testcase');assert len(cases)==len(list(root.iter('testcase')))==1
+          c=cases[0];assert c.get('classname')==cls and c.get('name')==method
+          f=c.find('failure');errs=c.find('error');skip=c.find('skipped')
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          markers=(
+              'R59_KNOWLEDGE_CATALOGUE_OK revision=59 total=1000 active=999 offline=999 actualRoot=1',
+              'R59_KNOWLEDGE_CATEGORY_OK fish=71',
+              'R59_KNOWLEDGE_CATEGORY_HEADINGS_OK total=2 list=1 outer=1',
+              'R59_KNOWLEDGE_SEARCH_STAGE awaitingCurrentCount',
+              'R59_KNOWLEDGE_SEARCH_SETTLED_OK currentCount=1 previousCountAbsent=1 queryExact=1 pending=0 error=0',
+              'R59_KNOWLEDGE_SEARCH_STAGE scrollingFish',
+              'R59_KNOWLEDGE_SEARCH_STAGE fishDisplayed',
+              'R59_KNOWLEDGE_SEARCH_OK querySynthetic=1 fishRoach=1 galleryMetadata=1 imageCacheReady=1 detailNotOpened=1 historyNotSubmitted=1',
+              'R59_SWISS_DOMAIN_CONTROLS_OK actualRoot=1 categoryCount=71 searchCount=1 liveRegion=1 fishCache=1 privateStoresEmpty=1',
+              'R59_SWISS_DOMAIN_ROUTE_OK initial=71 filtered=27 restored=71 selectedStates=1',
+              'R59_SWISS_DOMAIN_FILL_OBSERVED expected=FFE9111C initial=FFE9111C filtered=FFE9111C restored=FFE9111C',
+              'R59_CORRECTION_CAPTURE_VERIFIED files=2 actualRoot=1 native=1 category=71 search=1 swissSelectedFill=FFE9111C privateStoresEmpty=1 physical=0 rightsVerified=0',
+          )
+          for marker in markers:
+              if out.count(marker)==1:print('SYNTHETIC_PROOF',marker)
+          if f is not None or errs is not None:
+              x=f if f is not None else errs
+              typ=x.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','androidx.compose.ui.test.ComposeTimeoutException'}
+              print('R59_CORRECTION_DIAG',typ if typ in allowed else 'other')
+              for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]{1,120}\([A-Za-z0-9_]{1,80}\.kt:[0-9]{1,6}\))',x.text or '')[:4]:print('R59_CORRECTION_FRAME',frame)
+          assert f is None and errs is None and skip is None
+          assert all(root.get(k)==v for k,v in {'tests':'1','failures':'0','errors':'0','skipped':'0'}.items())
+          assert (Path(os.environ['RUNNER_TEMP'])/'tools-capture-rc').read_text()=='0\n'
+          assert all(out.count(marker)==1 for marker in markers)
+          proof={}
+          for line in out:
+              if not line.startswith('R59_CORRECTION_NATIVE'):continue
+              m=re.fullmatch(r'R59_CORRECTION_NATIVE route=(fish-category|fish-search) width=390 height=844 dock=1 colors=([0-9]{1,4})',line)
+              assert m is not None
+              route,colors=m.groups();colors=int(colors)
+              assert route not in proof and 8<=colors<=6776
+              proof[route]={'sampled_colors':colors,'dock':1}
+          assert set(proof)=={'fish-category','fish-search'}
+          group=[l for l in out if 'caseBits=11001 night=0' in l]
+          fixtures=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE caseBits=')]
+          guards=[l for l in group if l.startswith('STAGE2_JOURNAL_GUARD caseBits=')]
+          releases=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=')]
+          assert len(fixtures)==len(releases)==1 and len(guards)==8
+          assert all(l.endswith('accepted=1') for l in fixtures+guards+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',5),('AFTER_CLEANUP','1',1)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          with (Path(os.environ['RUNNER_TEMP'])/'r59-correction-root-proof.json').open('x') as outproof:json.dump(proof,outproof,sort_keys=True)
+          print('R59_CORRECTION_TEST_PASS actualRoot=1 native=2 category=71_material search=1_material selectedFill=FFE9111C privateStoresEmpty=1')
+          PYTEST
+      - name: Validate exactly two distinct original PNGs and create provenance manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYPREVIEW'
+          import os, hashlib, struct, zlib, json
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          routes=('fish-category','fish-search')
+          expected={f'swiss-r59-corrected-{r}-guest.png' for r in routes}
+          proof_path=Path(os.environ['RUNNER_TEMP'])/'r59-correction-root-proof.json'
+          assert proof_path.is_file() and not proof_path.is_symlink() and proof_path.stat().st_size<=3000
+          proof=json.loads(proof_path.read_text());assert set(proof)==set(routes)
+          for route,observed in proof.items():
+              assert set(observed)=={'sampled_colors','dock'}
+              assert all(type(n) is int for n in observed.values()) and 8<=observed['sampled_colors']<=6776
+              assert observed['dock']==1
+          records=[]
+          entries=list(d.iterdir())
+          assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          file_hashes=set(); pixel_hashes=set(); sampled_fingerprints=[]
+          def paeth(a,b,c):
+              p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes()
+              assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  # Native Android screenshots previously verified use exactly these
+                  # harmless colour metadata chunks. Reject arbitrary text/EXIF/ICC and trailing bytes.
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              z=zlib.decompressobj()
+              raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256();sample=[]
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  if channels==4: assert all(row[j]==255 for j in range(3,stride,4)), 'nonopaque native screenshot'
+                  # Normalize RGBA/RGB to actual RGB content for duplicate checks.
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):
+                          v=tuple(rgb[x:x+3]);seen_colors.add(v);sample.append(v)
+                  prev=row
+              route=file.name.removeprefix('swiss-r59-corrected-').removesuffix('-guest.png')
+              assert len(seen_colors)>=8 and len(seen_colors)==proof[route]['sampled_colors'],'sampled colors must match actual native draw receipt'
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes,'duplicate screenshot'
+              file_hashes.add(digest);pixel_hashes.add(pixels);sampled_fingerprints.append(sample)
+              record={'route':route,'name':file.name,'width':w,'height':h,'sha256':digest,'pixel_sha256':pixels,
+                  'opaque':True,'sampled_colors':len(seen_colors),'actual_dock':bool(proof[route]['dock'])}
+              records.append(record)
+              print('R59_CORRECTION_PNG_OK',file.name,w,h,digest,pixels)
+          # More than encoded byte differences: every pair must render distinct colour content.
+          for i,a in enumerate(sampled_fingerprints):
+              for b in sampled_fingerprints[i+1:]:
+                  assert len(a)==len(b) and sum(x!=y for x,y in zip(a,b))>=24,'near-duplicate visual rendering'
+          assert len(file_hashes)==len(pixel_hashes)==len(records)==2 and {r['route'] for r in records}==set(routes)
+          manifest={'kind':'synthetic_robolectric_native_actual_dikora_root_r59_corrections','physical_device':False,
+              'exact_source_commit':'20eda66fd514028ff5a69093be1498e766b7807a','exact_source_tree':'61c3d1630e898e1e7ed2252f6afceba28f54d467',
+              'capture_commit':os.environ['GITHUB_SHA'],'combined_full_acceptance_claimed':False,
+              'prior_full_run':52136147459,'prior_full_job':161214092831,
+              'prior_target_run':52134540907,'prior_target_job':161208923555,
+              'prior_native_run':52141832273,'prior_native_job':161234412442,'prior_native_artifact':17989911057,
+              'donor_fourcase_run':52150866197,'donor_fourcase_job':161261228650,
+              'theme':'Swiss','locale':'ru-rRU','sdk':34,'density_dpi':160,'font_scale':1.0,
+              'catalogue_revision':59,'catalogue_total':1000,'active_offline':999,
+              'files':records,'proof':{'actual_root_navigation':'Tools -> Nature -> fish category -> public domain filters -> synthetic typed search',
+                  'private_stores_empty':True,'public_catalogue_cache_allowed':True,'search_history_not_submitted':True,
+                  'category_heading_roles':{'total':2,'results_list':1,'outer_module':1},
+                  'fish_category_count':71,'fish_category_label':'71 материал','filtered_count':27,'restored_count':71,
+                  'current_query_count':1,'current_query_label':'1 материал','current_query_exact':True,'search_pending':False,'search_error':False,
+                  'selected_swiss_fill':'FFE9111C','selected_swiss_native_states_checked':3,'selected_search_fill_checked':True,
+                  'article_detail_not_opened':True,'fish_roach_gallery_metadata_checked':True,'fish_roach_image_cache_ready':True,
+                  'location_permission_denied_shadow':True,'internet_permission_denied_shadow':True,'map_consent':False,
+                  'photo_rights_verified':False,'photo_identity_verified':False,'physical_device_acceptance':False}}
+          with (d/'swiss-r59-corrections-guest.manifest.json').open('x',encoding='utf-8') as f:json.dump(manifest,f,sort_keys=True,indent=2);f.write('\n')
+          assert {p.name for p in d.iterdir()}==expected|{'swiss-r59-corrections-guest.manifest.json'}
+          print('R59_CORRECTION_MANIFEST_OK native count=2; synthetic Robolectric; no physical, rights or combined full claim')
+          PYPREVIEW
+      - name: Upload only two verified corrected synthetic native screenshots and manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-r59-native-corrections-evidence
+          path: |
+            ${{ runner.temp }}/swiss-r59-corrections-native-png/swiss-r59-corrected-fish-category-guest.png
+            ${{ runner.temp }}/swiss-r59-corrections-native-png/swiss-r59-corrected-fish-search-guest.png
+            ${{ runner.temp }}/swiss-r59-corrections-native-png/swiss-r59-corrections-guest.manifest.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
