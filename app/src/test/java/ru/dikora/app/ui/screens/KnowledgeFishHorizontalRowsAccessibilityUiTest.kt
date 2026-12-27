@@ -123,7 +123,47 @@ class KnowledgeFishHorizontalRowsAccessibilityUiTest {
             stage("route","category","open")
             val fishTile=hasTestTag("knowledge-swiss-section-FISHES") and hasClickAction()
             list.performScrollToNode(fishTile)
-            await(fishTile).assertIsDisplayed().assertIsEnabled().performTouchInput{click(center)}
+            val fishControl=await(fishTile).assertHasClickAction()
+            if(font>=2f) {
+                // In the prior actual enlarged run the unique descendant was discovered,
+                // but assertIsDisplayed failed. The catalogue groups categories in one
+                // LazyColumn item. Record exact geometry, then use one direct descendant
+                // scroll only if it has not already been fully revealed.
+                fun routeGeometry(phase:String):Boolean {
+                    val displayed=runCatching{fishControl.assertIsDisplayed();true}.getOrDefault(false)
+                    val visible=runCatching{fishControl.getBoundsInRoot()}.getOrNull()
+                    val full=runCatching{fishControl.getUnclippedBoundsInRoot()}.getOrNull()
+                    val viewport=runCatching{list.getBoundsInRoot()}.getOrNull()
+                    val touch=runCatching{fishControl.fetchSemanticsNode().touchBoundsInRoot}.getOrNull()
+                    fun px(value:Float?)=if(value!=null&&value.isFinite())value.toInt() else -1
+                    val complete=displayed&&visible!=null&&full!=null&&viewport!=null&&
+                        (full.right-full.left).value>0f&&(full.bottom-full.top).value>0f&&
+                        abs(visible.left.value-full.left.value)<=1f&&abs(visible.right.value-full.right.value)<=1f&&
+                        abs(visible.top.value-full.top.value)<=1f&&abs(visible.bottom.value-full.bottom.value)<=1f&&
+                        full.left.value>=viewport.left.value-1f&&full.right.value<=viewport.right.value+1f&&
+                        full.top.value>=viewport.top.value-1f&&full.bottom.value<=viewport.bottom.value+1f
+                    println("R59_SCROLL_ROUTE_GEOMETRY device=$device phase=$phase displayed=${if(displayed)1 else 0} complete=${if(complete)1 else 0} "+
+                        "fullL=${px(full?.left?.value)} fullT=${px(full?.top?.value)} fullR=${px(full?.right?.value)} fullB=${px(full?.bottom?.value)} "+
+                        "visibleL=${px(visible?.left?.value)} visibleT=${px(visible?.top?.value)} visibleR=${px(visible?.right?.value)} visibleB=${px(visible?.bottom?.value)} "+
+                        "viewportL=${px(viewport?.left?.value)} viewportT=${px(viewport?.top?.value)} viewportR=${px(viewport?.right?.value)} viewportB=${px(viewport?.bottom?.value)} "+
+                        "touchW=${px(touch?.width)} touchH=${px(touch?.height)}")
+                    return complete
+                }
+                val alreadyComplete=routeGeometry("before")
+                println("R59_SCROLL_ROUTE_DIRECT_SCROLL device=$device attempted=${if(alreadyComplete)0 else 1}")
+                var complete=false
+                try {
+                    if(!alreadyComplete)fishControl.performScrollTo()
+                } finally {
+                    complete=routeGeometry("after")
+                }
+                fishControl.assertIsDisplayed().assertHasClickAction().assertIsEnabled()
+                assertTrue("Enlarged fish category target must be fully revealed inside its actual list viewport",complete)
+                val touch=fishControl.fetchSemanticsNode().touchBoundsInRoot
+                assertTrue("Enlarged fish category actionable touch target must be at least 48dp",touch.width>=48f&&touch.height>=48f)
+                println("R59_SCROLL_ROUTE_REVEALED device=$device complete=1 touchAtLeast48=1 priorCauseNotProved=1")
+            }
+            fishControl.assertIsDisplayed().assertIsEnabled().performTouchInput{click(center)}
             list.performScrollToIndex(0)
             val live=SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion) and listAncestor
             val categoryCount=hasText("71 материал") and live
