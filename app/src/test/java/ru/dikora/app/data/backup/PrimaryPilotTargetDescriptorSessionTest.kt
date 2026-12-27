@@ -426,6 +426,97 @@ class PrimaryPilotTargetDescriptorSessionTest {
         }
     }
 
+    @Test fun genuineBoundFreshPreparedSessionShouldIssueAndConsumeDiagnosticHandle() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            val expected = f.stagedExpectations(preparing.id)
+            assertEquals(4, expected.size)
+            for (entry in expected) assertStaged(entry, f.session.readStagedPrimary(entry.first))
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.BOUND, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.EXACT_REOPEN, f.session.inspectOperationBinding(preparing.id))
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            assertEquals(prepared, f.journal.readForRecovery())
+            assertTrue(f.session.isHeld())
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.EXACT_REOPEN, f.session.inspectOperationBinding(preparing.id))
+            val bindingFile = requireNotNull(f.bindingRoot).listFiles()!!.single()
+            val pinned = bindingFile.readBytes()
+            val handle = f.session.issueDiagnosticHandle(preparing.id)
+            println("PRIMARY_DIAGNOSTIC_VALID_OBSERVED ${if (handle == null) "UNAVAILABLE" else "AVAILABLE"} actualExclusive=true samePrepared=true bindingPinned=true fourVerifiedEntries=true syntheticOnly=true noWriter=true")
+            assertNotNull("Fresh bound diagnostic handle must be available", handle)
+            // Future GREEN only; this handle is not a permit and no writer receives it.
+            val issued = requireNotNull(handle)
+            assertNull(f.session.issueDiagnosticHandle(preparing.id))
+            assertEquals(PrimaryPilotTargetDescriptorSession.DiagnosticCheck.CONSUMED, f.session.consumeDiagnosticHandle(issued))
+            assertEquals(PrimaryPilotTargetDescriptorSession.DiagnosticCheck.DENIED, f.session.consumeDiagnosticHandle(issued))
+            assertNull(f.session.issueDiagnosticHandle(preparing.id))
+            assertArrayEquals(pinned, bindingFile.readBytes())
+            f.session.close()
+            assertEquals(PrimaryPilotTargetDescriptorSession.DiagnosticCheck.DENIED, f.session.consumeDiagnosticHandle(issued))
+            requireNotNull(f.inspect(preparing.id, f.baseline.target)).use {
+                assertNull(it.issueDiagnosticHandle(preparing.id))
+                assertEquals(PrimaryPilotTargetDescriptorSession.DiagnosticCheck.DENIED, it.consumeDiagnosticHandle(issued))
+            }
+            assertEquals(prepared, f.journal.readForRecovery())
+        }
+    }
+
+    @Test fun missingBindingOrWrongOperationPhaseCannotIssue() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            assertNull(f.session.issueDiagnosticHandle(preparing.id))
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.BOUND, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            assertNull(f.session.issueDiagnosticHandle(preparing.id))
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            assertNull(f.session.issueDiagnosticHandle(UUID.randomUUID()))
+            val applying = f.journal.transitionForRecovery(prepared, RestoreJournalPhase.APPLYING)
+            assertNull(f.session.issueDiagnosticHandle(preparing.id))
+            assertEquals(applying, f.journal.readForRecovery())
+        }
+    }
+
+    @Test fun reopenedPreparedOrForeignOwnerCannotIssue() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.BOUND, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            val file = requireNotNull(f.bindingRoot).listFiles()!!.single()
+            val pinned = file.readBytes()
+            f.session.close()
+            requireNotNull(f.inspect(preparing.id, f.baseline.target)).use {
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.EXACT_REOPEN, it.inspectOperationBinding(preparing.id))
+                assertNull(it.issueDiagnosticHandle(preparing.id))
+            }
+            requireNotNull(f.inspect(preparing.id, f.candidate.target)).use {
+                assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, it.inspectOperationBinding(preparing.id))
+                assertNull(it.issueDiagnosticHandle(preparing.id))
+            }
+            assertEquals(prepared, f.journal.readForRecovery())
+            assertArrayEquals(pinned, file.readBytes())
+        }
+    }
+
+    @Test fun closedCompetingOrChangedBindingScopeCannotIssue() {
+        Fixture(binding = true).use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.BOUND, f.session.pinOperationBindingBeforePrepared(preparing.id))
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            assertNull(LocalRestoreWriteBarrier.instance.tryExclusive())
+            assertNull(f.open(f.baseline.target))
+            val file = requireNotNull(f.bindingRoot).listFiles()!!.single()
+            val damaged = file.readBytes().also { it[it.lastIndex] = (it.last().toInt() xor 1).toByte() }
+            file.writeBytes(damaged)
+            assertEquals(PrimaryPilotTargetDescriptorSession.BindingDecision.DENIED, f.session.inspectOperationBinding(preparing.id))
+            assertNull(f.session.issueDiagnosticHandle(preparing.id))
+            f.session.close()
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use { successor ->
+                assertTrue(successor.isHeld())
+                assertNull(f.session.issueDiagnosticHandle(preparing.id))
+            }
+            assertArrayEquals(damaged, file.readBytes())
+            assertEquals(prepared, f.journal.readForRecovery())
+        }
+    }
+
     private inner class Fixture(binding: Boolean = false) : AutoCloseable {
         val bindingRoot = if (binding) folder.newFolder() else null
         val journal = RestoreOperationJournal(folder.newFolder())

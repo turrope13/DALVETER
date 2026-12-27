@@ -288,6 +288,17 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
         return (body + "sha256|${sha(body)}\n".toByteArray(Charsets.UTF_8)).also { check(it.size in 1..16384) }
     }
 
+    /** Diagnostic identity only. No storage or coordinator accepts this type. */
+    sealed interface DiagnosticHandle
+    enum class DiagnosticCheck { DENIED, CONSUMED }
+
+    // Compile-safe deliberate refusal. No handle implementation or issuance exists in RED.
+    @Suppress("UNUSED_PARAMETER")
+    fun issueDiagnosticHandle(operationId: UUID): DiagnosticHandle? = null
+
+    @Suppress("UNUSED_PARAMETER")
+    fun consumeDiagnosticHandle(handle: DiagnosticHandle): DiagnosticCheck = DiagnosticCheck.DENIED
+
     private inline fun decide(block: () -> Decision): Decision = try {
         block()
     } catch (cancelled: CancellationException) {
