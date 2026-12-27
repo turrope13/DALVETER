@@ -73,6 +73,37 @@ internal class SafetyDeferredMarkerStore(context: Context) {
     internal data class NoticeCandidate(val generation: UUID, val requested: Boolean)
     internal enum class NoticeClaim { CLAIMED, COALESCED, UNRESOLVED }
 
+    /** Exact in-memory read observation only. No path, plan data or mutation authority is exposed. */
+    internal data class PendingEligibilityObservation(
+        val generation: UUID,
+        private val reason: SafetyDeferredReason,
+        private val noticeRequested: Boolean,
+        private val rootIdentities: List<Pair<Path, String>>
+    ) {
+        override fun toString(): String = "PendingEligibilityObservation"
+    }
+
+    /** Reuses the canonical bounded PENDING parser and the actual independent-root guards. */
+    fun observePendingForEligibility(): PendingEligibilityObservation? = synchronized(lock) {
+        try {
+            val scope = scope(create = false) ?: return@synchronized null
+            guard(scope)
+            val record = readRecord(scope) ?: return@synchronized null
+            guard(scope)
+            check(readRecord(scope) == record)
+            guard(scope)
+            PendingEligibilityObservation(
+                record.generation, record.reason, record.notice == NoticeState.NOTICE_REQUESTED,
+                listOf(scope.parent.path to scope.parent.key, scope.root.path to scope.root.key,
+                    scope.journal.path to scope.journal.key)
+            )
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     fun noticeCandidate(): NoticeCandidate? = synchronized(lock) {
         try {
             val scope = scope(create = false) ?: return@synchronized null
