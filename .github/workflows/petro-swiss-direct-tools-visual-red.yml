@@ -1,0 +1,238 @@
+name: DALVETER Swiss direct Tools visual reference RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-direct-tools-visual-red-20261227']
+    paths: ['.github/workflows/petro-swiss-direct-tools-visual-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-direct-tools-visual-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '2d0987d4d74dd6bb97d65996cd7eacd358393028' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-direct-tools-visual-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 2d0987d4d74dd6bb97d65996cd7eacd358393028
+      SOURCE_TREE: b1e561c229a9e39aeaab2f20829ceb621edd64c5
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact application source and new visual assertion only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-direct-tools-visual-red.yml app/src/test/java/ru/dikora/app/ui/screens/SwissDirectToolsVisualReferenceUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissDirectToolsVisualReferenceUiTest.kt)" = b0d0fdc7110c1fda03d4b22d149180eb9eb68389
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = af58d7c5d013c88076e78334b2a601ff0e9b65a4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 1326c7375d710d9393a874e3e9bd5d256cb0125d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt)" = deb113916c091fbcbcfc81b079566096137cf8c8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt)" = 1ac3f3651e0973af8718e777639b73096c8a4335
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt)" = b591e6e8cd61fe79a0a7fa42ce0693e0c9ecffad
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = b7fc08368d44a62564b806312f2a0433fec3ee5e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = d3f547c064bb2abf564e265385af871102060c58
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt)" = 010eb92c1f50832ec2ecf1e745c61700009f8835
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = 980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = 04b343913a88ea80e8e37132950a082d4923518d
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = 82f1fc73f34b39d391ff5556825dbc998dad42ba
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = 0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb
+          printf '%s\n' \
+            '6fd18749cdd1153ca7a4ed63e51b6602bcacd222db904a4e9f22c90b39beac17  app/src/main/assets/images/dalveter/themes-v2/taiga.webp' \
+            'a0c3298529584aa557602aad968bd24826fb745604a7b88420ea7a8a2804afe4  app/src/main/assets/images/dalveter/themes-v2/stone.webp' \
+            '0b235bbae5ae121d1d3f9fe46384a7b4524a961fc14d6b77c4ab68242c02c965  app/src/main/assets/images/dalveter/themes-v2/lake.webp' \
+            'f2b6d488f39185143018a19c4fe7fe83f630f4ecbb24cdab572cb42660202925  app/src/main/assets/images/dalveter/themes-v2/aurora.webp' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-swiss-direct-tools-visual-red.yml app/src/test/java/ru/dikora/app/ui/screens/SwissDirectToolsVisualReferenceUiTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-direct-tools-visual-red" >> "$GITHUB_ENV"
+          echo 'SWISS_DIRECT_VISUAL_RED_SCOPE_OK test-only; unchanged source and actual exact original commission art'
+      - name: Bind previously verified actual native Tools routes and screenshot capture
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          runs={
+              52090253484:('2d0987d4d74dd6bb97d65996cd7eacd358393028',161067119911,
+                  'integration/petro-swiss-tools-direct-root-green-20261227','.github/workflows/petro-swiss-tools-direct-root-green.yml',
+                  ('Verify source scope and existing wrapper','Run exact actual Tools root GREEN and retained component tests','Require all eight actual routes, retained compact and large controls and privacy')),
+              52091559841:('b4ed3200fbd797b50c2731dd1932ec116ce3eb68',161071347412,
+                  'integration/petro-swiss-tools-direct-root-capture-20261227','.github/workflows/petro-swiss-tools-direct-root-capture.yml',
+                  ('Verify accepted source and capture-test-only scope','Draw five original native window screenshots in isolated synthetic guest',
+                   'Require actual eight routes and five bounded native draws with fixture privacy','Validate exactly five distinct original PNGs and create provenance manifest',
+                   'Upload only five verified synthetic native screenshots and manifest'))
+          }
+          def read(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-direct-visual'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.status==200 and reply.geturl()==url
+                  raw=reply.read(1_000_001)
+              assert len(raw)<=1_000_000
+              obj=json.loads(raw);assert isinstance(obj,dict)
+              return obj
+          try:
+              for rid,(sha,jid,branch,path,steps) in runs.items():
+                  base=f'https://api.github.com/repos/turrope13/DALVETER/actions/runs/{rid}'
+                  r=read(base);j=read(base+'/jobs?filter=latest&per_page=100')
+                  assert r['id']==rid and r['head_sha']==sha and r['run_attempt']==1 and r['event']=='push'
+                  assert r['status']=='completed' and r['conclusion']=='success' and r['head_branch']==branch
+                  assert r['path'].split('@',1)[0]==path and r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+                  assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+                  assert j['total_count']==1 and len(j['jobs'])==1
+                  job=j['jobs'][0]
+                  assert job['id']==jid and job['run_id']==rid and job['head_sha']==sha
+                  assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+                  completed={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+                  assert all(completed.get(name)==('completed','success') for name in steps)
+          except Exception:raise SystemExit('SWISS_DIRECT_VISUAL_PRIOR_SOURCE_REJECT') from None
+          print('SWISS_DIRECT_VISUAL_PRIOR_SOURCE_OK exact prior native 8-route GREEN, five real original captures')
+          PYMETA
+      - name: Run new actual direct visual RED and unchanged strict root and hub controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.SwissToolsDirectRootUiTest
+            --tests ru.dikora.app.ui.screens.SwissToolsReferenceUiTest
+            --tests ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/tools-visual-red-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/tools-visual-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/tools-visual-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/tools-visual-red.log" 2>&1 || rc=$?
+          echo "SWISS_DIRECT_VISUAL_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/tools-visual-red.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/tools-visual-red.rc"
+          test "$rc" -eq 1
+      - name: Require only two exact visual RED assertions after actual retained routes and privacy
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import re,os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          root_cls='ru.dikora.app.ui.SwissToolsDirectRootUiTest'
+          comp='ru.dikora.app.ui.screens.SwissToolsReferenceUiTest'
+          visual='ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest'
+          expect={root_cls:{'swissToolsActualRootHasFiveDistinctDirectPanels'},
+              comp:{'swissFieldKitEightRealRowsAndCompactFavorites','swissFieldKitDoubleFontExistingControls'},
+              visual:{'swissDirectToolsNormalVisualReference','swissDirectToolsLargeTextFallback'}}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==3
+          roots={}
+          for file in files:
+              assert file.is_file() and not file.is_symlink() and 0<file.stat().st_size<=4_000_000
+              doc=ET.parse(file).getroot()
+              suite=doc.get('name')
+              assert suite in expect and suite not in roots and doc.tag=='testsuite'
+              assert doc.get('tests')==str(len(expect[suite])) and all(doc.get(k)=='0' for k in ('errors','skipped'))
+              cases=list(doc.iter('testcase'))
+              assert len(cases)==len(expect[suite]) and {c.get('name') for c in cases}==expect[suite]
+              for c in cases:
+                  assert c.get('classname')==suite and not(c.findall('error')+c.findall('skipped'))
+              roots[suite]=doc
+          assert set(roots)==set(expect)
+          def stdout(doc):return '\n'.join(x.text or '' for x in doc.iter('system-out')).splitlines()
+          for cls in (root_cls,comp):
+              assert roots[cls].get('failures')=='0' and not list(roots[cls].iter('failure'))
+          out=stdout(roots[root_cls])
+          for route in ('weather','nature','safety'):
+              assert out.count('SWISS_TOOLS_ROOT_ORIGINAL_ROUTE_OK route='+route+' local_guest=1 returned=1')==1
+          assert out.count('SWISS_TOOLS_ROOT_ORIGINAL_CONTROLS_OK routes=3 favorites=1 noLocationNetwork=1')==1
+          assert sum(out.count('SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot='+str(pilot)+' noRegion=1 noRefresh=1') for pilot in (0,1))==1
+          for route in ('compass','altitude','distance','sun','moon'):
+              assert out.count('SWISS_TOOLS_ROOT_DIRECT_ROUTE_OK route='+route+' actual_panel=1 returned=1')==1
+          assert out.count('SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1')==1
+          group=[l for l in out if 'caseBits=11001 night=0' in l]
+          fixtures=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE caseBits=')]
+          guards=[l for l in group if l.startswith('STAGE2_JOURNAL_GUARD caseBits=')]
+          releases=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=')]
+          assert len(fixtures)==len(releases)==1 and len(guards)==14
+          assert all(l.endswith('accepted=1') for l in fixtures+guards+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',11),('AFTER_CLEANUP','1',1)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          cout=stdout(roots[comp])
+          for scope in ('normal','large'):
+              assert cout.count('SWISS_FIELD_KIT_ORIGINAL_CONTROLS_OK scope='+scope+' weather=1 nature=1 safety=1 favorites=1 noOther=1')==1
+              assert cout.count('SWISS_FIELD_KIT_GEOMETRY_PASS scope='+scope+' direct=8')==1
+          assert cout.count('SWISS_FIELD_KIT_CONTROL_PASS scope=large')==1
+          doc=roots[visual];assert doc.get('failures')=='2'
+          vout=stdout(doc);routes=('compass','altitude','distance','sun','moon')
+          for case in doc.findall('testcase'):
+              scope='normal' if case.get('name')=='swissDirectToolsNormalVisualReference' else 'large'
+              artwork=5 if scope=='normal' else 0
+              failures=case.findall('failure');assert len(failures)==1
+              f=failures[0];msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+              if not msg.startswith('SWISS_DIRECT_VISUAL_REQUIRED'):
+                  allowed={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','androidx.compose.ui.test.ComposeTimeoutException'}
+                  typ=f.get('type','');print('SWISS_DIRECT_VISUAL_RED_DIAG',scope,typ if typ in allowed else 'other')
+                  for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]{1,120}\([A-Za-z0-9_]{1,80}\.kt:[0-9]{1,6}\))',f.text or '')[:4]:print('SWISS_DIRECT_VISUAL_RED_FRAME',frame)
+              assert f.get('type')=='java.lang.AssertionError'
+              m=re.fullmatch(r'SWISS_DIRECT_VISUAL_REQUIRED scope='+scope+r' mastheads=0/5 artwork=0/'+str(artwork)+r' captions=0/'+str(artwork)+r' controls=5/5 geometry=([0-5])/5',msg)
+              assert m is not None
+              assert 'SwissDirectToolsVisualReferenceUiTest.kt:' in (f.text or '') and 'Suppressed:' not in (f.text or '') and 'Caused by:' not in (f.text or '')
+              assert vout.count('SWISS_DIRECT_VISUAL_ASSETS_OK scope='+scope+' original=4 checksums=4 noThirdParty=1')==1
+              assert vout.count('SWISS_DIRECT_VISUAL_CONTROLS_OK scope='+scope+' real=5 empty=1 reads=1 writes=0 denied=4')==1
+              actual=[]
+              for route in routes:
+                  markers=[re.fullmatch(r'SWISS_DIRECT_VISUAL_ROUTE scope='+scope+r' route='+route+r' masthead=0 photo=0 caption=0 controls=1 geometry=([01])',l) for l in vout]
+                  markers=[x for x in markers if x];assert len(markers)==1
+                  actual.append(int(markers[0].group(1)))
+              assert sum(actual)==int(m.group(1))
+              print('SWISS_DIRECT_VISUAL_EXPECTED_RED scope='+scope+' mastheads=0/5 artwork=0/'+str(artwork)+' controls=5/5 geometry='+m.group(1)+'/5')
+          assert (Path(os.environ['RUNNER_TEMP'])/'tools-visual-red.rc').read_text()=='1\n'
+          print('SWISS_DIRECT_VISUAL_RED_CONFIRMED expected2 actual3pass; all eight strict routes, privacy14, visual controls10, art checks8, no packages')
+          PYTEST
