@@ -8,6 +8,9 @@ import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.security.MessageDigest
 import java.util.UUID
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.FutureTask
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -89,6 +92,94 @@ class SafetyDeferredMarkerStoreTest {
         assertFalse(f.store().eligibleForFreshReconciliation(UUID.randomUUID()))
         assertArrayEquals(hostile, journalFile.readBytes())
         assertFalse(f.root.exists())
+    }
+
+    @Test fun concurrentSameProcessMarksCreateOneGenerationAndCoalesceAcrossReopen() {
+        val f = Fixture()
+        f.journal.begin()
+        val ready = CountDownLatch(2)
+        val start = CountDownLatch(1)
+        val tasks = List(2) {
+            FutureTask {
+                ready.countDown()
+                check(start.await(5, TimeUnit.SECONDS))
+                f.store().mark(SafetyDeferredReason.UNSAFE_JOURNAL)
+            }
+        }
+        val threads = tasks.map { task -> Thread(task, "synthetic-marker-writer").apply { isDaemon = true; start() } }
+        try {
+            assertTrue(ready.await(5, TimeUnit.SECONDS)); start.countDown()
+            assertEquals(setOf(SafetyDeferredMarkOutcome.CREATED, SafetyDeferredMarkOutcome.COALESCED),
+                tasks.map { it.get(10, TimeUnit.SECONDS) }.toSet())
+        } finally {
+            start.countDown(); tasks.forEach { it.cancel(true) }; threads.forEach { it.join(5000) }
+        }
+        assertTrue(threads.none { it.isAlive })
+        val pinned = f.marker().readBytes()
+        readCanonicalPending(pinned)
+        assertEquals(SafetyDeferredMarkOutcome.COALESCED, f.store().mark(SafetyDeferredReason.UNKNOWN_JOURNAL))
+        assertEquals(SafetyRecoveryStatus.PENDING, f.store().status())
+        assertArrayEquals(pinned, f.marker().readBytes())
+        assertEquals(setOf(f.marker().name), f.root.list()!!.toSet())
+        println("SAFETY_MARKER_CONCURRENT oneCreatedOneCoalesced=true unchanged=true")
+    }
+
+    @Test fun postWriteRootChangeCannotConfirmCommitAndOriginalMarkerRemainsPending() {
+        val f = Fixture()
+        f.journal.begin()
+        val alternate = File(f.app.noBackupFilesDir.parentFile, "synthetic-other-no-backup-${UUID.randomUUID()}")
+        assertTrue(alternate.mkdir())
+        val changed = object : ContextWrapper(f.app) {
+            override fun getApplicationContext(): Context = this
+            override fun getSharedPreferences(name: String, mode: Int) =
+                throw AssertionError("Marker must not access any preferences")
+            override fun getNoBackupFilesDir(): File =
+                if (f.marker().isFile && f.marker().length() > 0) alternate else f.app.noBackupFilesDir
+        }
+        val uncertain = SafetyDeferredMarkerStore(changed)
+        assertEquals(SafetyDeferredMarkOutcome.UNRESOLVED, uncertain.mark(SafetyDeferredReason.UNSAFE_JOURNAL))
+        val actual = f.marker().readBytes()
+        readCanonicalPending(actual) // genuine write happened; root confirmation still failed.
+        assertNotEquals(SafetyRecoveryStatus.CLEAR, uncertain.status())
+        assertFalse(File(alternate, "safety-deferred-v1").exists())
+        assertEquals(SafetyRecoveryStatus.PENDING, f.store().status())
+        assertArrayEquals(actual, f.marker().readBytes())
+        println("SAFETY_MARKER_POSTWRITE_UNCERTAIN actualFile=true changedRootDenied=true originalPending=true")
+    }
+
+    @Test fun cleanNoPendingJournalDoesNotCreateMarkerOrClaimReconciled() {
+        val f = Fixture()
+        assertEquals(RestoreStartupDecision.NO_PENDING_OPERATION, RestoreStartupPolicy.inspect(f.journal).decision)
+        assertEquals(SafetyRecoveryStatus.CHECKING, f.store().status())
+        assertFalse(f.store().eligibleForFreshReconciliation(UUID.randomUUID()))
+        assertFalse(f.root.exists())
+        assertTrue(f.root.mkdir())
+        assertEquals(SafetyRecoveryStatus.CHECKING, f.store().status())
+        assertTrue(f.root.listFiles()!!.isEmpty())
+        assertFalse(f.store().eligibleForFreshReconciliation(UUID.randomUUID()))
+        assertTrue(f.app.filesDir.listFiles()!!.none { it.name.startsWith("restore-operation.state") })
+        println("SAFETY_MARKER_CLEAN_ABSENCE journalReady=true statusChecking=true noMarkerWrite=true")
+    }
+
+    @Test fun symlinkRootOrMarkerIsNotFollowedOrOverwritten() {
+        val f = Fixture()
+        f.journal.begin()
+        val elsewhere = File(f.app.noBackupFilesDir.parentFile, "synthetic-symlink-target-${UUID.randomUUID()}")
+        assertTrue(elsewhere.mkdir())
+        Files.createSymbolicLink(f.root.toPath(), elsewhere.toPath())
+        assertEquals(SafetyDeferredMarkOutcome.UNRESOLVED, f.store().mark(SafetyDeferredReason.UNSAFE_JOURNAL))
+        assertTrue(elsewhere.listFiles()!!.isEmpty())
+        assertTrue(Files.isSymbolicLink(f.root.toPath()))
+        Files.delete(f.root.toPath()) // test-owned link only, not its target.
+        assertTrue(f.root.mkdir())
+        val target = File(elsewhere, "synthetic-marker-target")
+        val bytes = "owned target".toByteArray(); assertTrue(target.createNewFile()); target.writeBytes(bytes)
+        Files.createSymbolicLink(f.marker().toPath(), target.toPath())
+        assertEquals(SafetyDeferredMarkOutcome.UNRESOLVED, f.store().mark(SafetyDeferredReason.UNSAFE_JOURNAL))
+        assertNotEquals(SafetyRecoveryStatus.CLEAR, f.store().status())
+        assertTrue(Files.isSymbolicLink(f.marker().toPath()))
+        assertArrayEquals(bytes, target.readBytes())
+        println("SAFETY_MARKER_SYMLINK rootDenied=true markerDenied=true targetUnchanged=true")
     }
 
     private fun readCanonicalPending(bytes: ByteArray): UUID {
