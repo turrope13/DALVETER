@@ -151,6 +151,49 @@ class AiSyntheticPilotAttributionRootCaptureTest {
     @Test @Config(qualifiers="ru-rRU-sw320dp-w320dp-h844dp-mdpi",fontScale=2f)
     fun captureFallbackLarge()=render("fallbackLarge",false,320,844,2f)
 
+    private fun createHistory(context:Context,prefs:SharedPreferences,remote:Boolean):History=runBlocking {
+        val fake=FakeTransport(if(remote)AiOnlinePilotOutcome.Answer("$remoteAnswer пароль: syntheticOutputSecret") else AiOnlinePilotOutcome.Unavailable)
+        val writer=buildRepository(context,SharedPreferencesAiStorage(prefs),fake)
+        assertTrue(writer.updateProviderMode(AiProviderMode.AUTO) is AiWriteResult.Saved)
+        assertTrue(writer.updateCloudSettings("",true) is AiWriteResult.Saved)
+        val id=(writer.createConversation() as AiWriteResult.Saved).snapshot.conversations.single().id
+        val written=(writer.ask(id,"/онлайн согласен $question пароль: syntheticInputSecret",AiMode.LOCAL) as AiWriteResult.Saved).snapshot
+        val pair=written.conversations.single().messages
+        assertEquals(2,pair.size);assertEquals(AiMessageRole.USER,pair.first().role);assertEquals(AiMessageRole.ASSISTANT,pair.last().role)
+        assertEquals("$question пароль: [скрыто]",pair.first().text);assertEquals(listOf(pair.first().text),fake.questions)
+        val answer=pair.last()
+        assertTrue(answer.sources.isEmpty());assertNull(answer.actionDraft)
+        if(remote){assertEquals(onlineEvidence,answer.evidenceSummary);assertEquals("$remoteAnswer пароль: [скрыто]",answer.text)}
+        else {assertTrue(answer.evidenceSummary.startsWith(offlineEvidence+" "));assertFalse(answer.text.contains(remoteAnswer));assertTrue(answer.text.isNotBlank())}
+        val reopen=buildRepository(context,SharedPreferencesAiStorage(context),null)
+        assertEquals(written,(reopen.load() as AiLoadResult.Success).snapshot)
+        assertTrue(reopen.updateCloudSettings("",false) is AiWriteResult.Saved)
+        val finalReader=buildRepository(context,SharedPreferencesAiStorage(context),null)
+        assertNull(finalReader.localLlmProvider)
+        val revoked=(finalReader.load() as AiLoadResult.Success).snapshot
+        assertFalse(revoked.preferences.isCloudConsentGranted);assertTrue(revoked.preferences.userCloudApiKey.isEmpty())
+        assertEquals(pair,revoked.conversations.single().messages)
+        val before=prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null)
+        assertTrue(finalReader.ask(id,"/онлайн согласен $question",AiMode.LOCAL) is AiWriteResult.Failure)
+        assertEquals(before,prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))
+        // Original local guidance control generated through actual ordinary repository, not a seeded message.
+        val ordinary=(finalReader.ask(id,"Можно ли есть неизвестный гриб?",AiMode.LOCAL) as AiWriteResult.Saved).snapshot
+        val all=ordinary.conversations.single().messages
+        assertEquals(4,all.size);assertEquals(pair,all.take(2))
+        assertTrue(all.last().evidenceSummary.startsWith("Офлайн-справка DALVETER."));assertTrue(all.last().text.contains("Я не могу определить съедобность"))
+        val snapshot=(SharedPreferencesAiStorage(context).load() as AiLoadResult.Success).snapshot
+        assertEquals(ordinary,snapshot)
+        val raw=requireNotNull(prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))
+        assertEquals(setOf(SharedPreferencesAiStorage.SNAPSHOT_KEY),prefs.all.keys)
+        assertFalse(raw.contains("syntheticInputSecret")||raw.contains("syntheticOutputSecret"))
+        val doc=org.json.JSONObject(raw);assertEquals(1,doc.getInt("schemaVersion"))
+        assertEquals("",doc.getJSONObject("preferences").getString("userCloudApiKey"))
+        val encoded=doc.getJSONArray("conversations").getJSONObject(0).getJSONArray("messages")
+        assertEquals(4,encoded.length());assertEquals(answer.evidenceSummary,encoded.getJSONObject(1).getString("evidenceSummary"))
+        assertEquals(answer.text,encoded.getJSONObject(1).getString("text"));assertEquals(1,fake.questions.size)
+        History(raw,snapshot,fake)
+    }
+
     private fun render(case:String,remote:Boolean,widthExpected:Int,heightExpected:Int,fontExpected:Float) {
         diagnosticCase=case
         val label="Инструменты"; val slug="tools"; val caseBits="11001"

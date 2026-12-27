@@ -16,15 +16,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-ai-pilot-native-capture-20261227' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == 'dc365a266152f8b45308f1a26fcce24dd3652f63' && github.event.after == github.sha &&
+      github.event.before == 'af16d0e41f6cc5924de6a425ddcb0c7b02aa77be' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[ai-pilot-native-capture]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: dc365a266152f8b45308f1a26fcce24dd3652f63
-      SOURCE_TREE: 3b46af02743205d118b1d2996041df6ffcd27127
+      SOURCE: af16d0e41f6cc5924de6a425ddcb0c7b02aa77be
+      SOURCE_TREE: da5e618c426817d343483af9f916a9601af93d0a
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -48,14 +48,14 @@ jobs:
           v=app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt
           u=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt
           t=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionScreenUiTest.kt
-          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$p")"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'M\t%s\nM\t%s\n' "$w" "$p")"
           test "$(git rev-parse HEAD:$t)" = 233e111d28ed98058909ce8dfb9208f89bea77ae
           printf '%s  %s\n' 244b2706baa59cfcab317081988de78be734c122afe7ab7a9a3134df5c74b163 "$t" | sha256sum --check
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = d9cff3d55c667eba156cbd0436c40250a6494fa2
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiOnlinePilotTransport.kt)" = 4ce3c6a38a922cb0383adb1a32572518fca996cd
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt)" = 91907d5412c009fbfc1bd69e9abfd1981b0af699
-          test "$(git rev-parse HEAD:$p)" = e23c00ec0f8ccf0c3828220a782847c4a06d3ef8
-          printf '%s  %s\n' 7540028f73e165ef39952a258ae1c95e52c7ac50f8eb6602279e558da56878b7 "$p" | sha256sum --check
+          test "$(git rev-parse HEAD:$p)" = a0074456d1fe29200ce9b844ab12ccd7b96e03ac
+          printf '%s  %s\n' bab9f25013c43f47f24023b9353335954084aa0c3465780637bebb0c5c8ea829 "$p" | sha256sum --check
           test "$(git rev-parse HEAD:$v)" = a9c7f6dfae28343bcb1fb65335bf5b2be96c2b2a
           test "$(git rev-parse "$SOURCE:$v")" = a9c7f6dfae28343bcb1fb65335bf5b2be96c2b2a
           cmp <(git show "$SOURCE:$v") "$v"
@@ -73,9 +73,24 @@ jobs:
           cmp <(git show "$SOURCE:$t") "$t"
           echo 'AI_PILOT_ATTRIBUTION_FIXTURE_UNCHANGED_OK'
           # Exact approved source blob and original source; inverse tree pins all test and app paths.
+          python3 - <<'PYDIFF'
+          import os,subprocess
+          from pathlib import Path
+          p='app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootCaptureTest.kt'
+          u='app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt'
+          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+p])
+          accepted=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+u])
+          a=accepted.index(b'    private fun createHistory(')
+          b=accepted.index(b'    @Test @Config(qualifiers="ru-rRU-sw320dp-w320dp-h760dp-mdpi",fontScale=2f)\n    fun actualCompactControlsReachability()',a)
+          helper=accepted[a:b]
+          needle=b'    private fun render(case:String,remote:Boolean,widthExpected:Int,heightExpected:Int,fontExpected:Float)'
+          assert old.count(needle)==1 and helper not in old and Path(p).read_bytes()==old.replace(needle,helper+needle)
+          print('AI_PILOT_NATIVE_CAPTURE_EXACT_ACCEPTED_WRITER_HELPER_RESTORED')
+          PYDIFF
           export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ai-attribution-red.index"
           git read-tree HEAD
-          git update-index --force-remove "$w" "$p"
+          git update-index --cacheinfo "100644,3da6ba6055f1964fc0f8465d5874257db2ca1918,$w"
+          git update-index --cacheinfo "100644,e23c00ec0f8ccf0c3828220a782847c4a06d3ef8,$p"
           test "$(git write-tree)" = "$SOURCE_TREE"
           unset GIT_INDEX_FILE
           rm -f "$RUNNER_TEMP/exact-ai-attribution-red.index"
@@ -291,15 +306,30 @@ jobs:
           print('AI_PILOT_TOP_RAIL_PRIOR_EXACT_RED_METADATA_OK')
           base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52189038707'
           r=get('');j=get('/jobs?filter=latest&per_page=100')
-          assert r['id']==52189038707 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['id']==52189038707 and r['head_sha']=='dc365a266152f8b45308f1a26fcce24dd3652f63' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
           assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-top-rail-green.yml'
           assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
           assert j['total_count']==1 and len(j['jobs'])==1
-          job=j['jobs'][0];assert job['id']==161384120514 and job['run_id']==52189038707 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          job=j['jobs'][0];assert job['id']==161384120514 and job['run_id']==52189038707 and job['head_sha']=='dc365a266152f8b45308f1a26fcce24dd3652f63' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
           steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
           for n in ('Checkout exact SHA without retained credentials','Verify exact top-rail RED parent and only conditional toolbar relocation','Bind exact actual durable 21 GREEN metadata','Run exact root five and retained component six independently without packages','Require exact explicit root5 and retained component6 actual GREEN receipts'):
               assert steps.get(n)==('completed','success')
           print('AI_PILOT_NATIVE_CAPTURE_PRIOR_EXACT11_GREEN_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52190051870'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52190051870 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-native-capture.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161387388849 and job['run_id']==52190051870 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact accepted strict11 source and capture-only scope','Bind exact actual durable 21 GREEN metadata'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Render exact two actual native guest history frames without packages')==('completed','failure')
+          assert steps.get('Require actual two native captures and genuine full root route proof')==('completed','failure')
+          assert steps.get('Validate exact two original PNGs and create provenance manifest')==('completed','skipped')
+          assert steps.get('Upload only verified synthetic native AI history screenshots and manifest')==('completed','skipped')
+          print('AI_PILOT_NATIVE_CAPTURE_PRIOR_COMPILE_FAILURE_METADATA_OK')
           # Previously inspected actual unique prompt5 full296x130 visible296x127 after twelve rail reveals and 25 complete controls.
           # Prior inspected safe log receipt: stage=mode_0 phase=bounds witnesses=14 unique full328x38 visible308x38.
           # Prior inspected safe log receipt: stage=consent_off phase=scroll witnesses=13 count=2; not a new runtime receipt.
