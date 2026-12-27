@@ -1,0 +1,148 @@
+name: DALVETER Round4AB exact two UI diagnostics (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4ab-ui-diagnostic-20261227']
+    paths: ['.github/workflows/petro-round4ab-ui-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-round4ab-ui-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4ab-ui-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'bf2c8228b2346ec15b606da28f8fff7b6e551426' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4ab-ui-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: bf2c8228b2346ec15b606da28f8fff7b6e551426
+      SOURCE_TREE: 07c9ee1a9cda2d3e5b6fc602c300c36b295ee5e1
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact source and sole diagnostic catch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          f=app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt
+          w=.github/workflows/petro-round4ab-ui-diagnostic.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$f")"
+          test "$(git rev-parse "$SOURCE:$f")" = 0a436b32ed93c1adb1084fd966e91c66c00bc4ec
+          test "$(git rev-parse "HEAD:$f")" = 5305b153ebe12977d71154b38ad6791e8b6dd268
+          printf '%s  %s\n' 2f9488c39ccfb3a5ba60f1b1b9ef0be928d2a635d4aa4fe43eb2f16a102ae56d "$f" | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)" = bd6d53d39a8a9228577f6e77cb07a0da16a3af71
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = a4d4bef7ee20c71d2fb5e0c323cf4b2b00dbf82a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = d9faef3f8adaa5f44ad90021ee598b26295f335a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ab-ui-diag.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,0a436b32ed93c1adb1084fd966e91c66c00bc4ec,$f"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-ab-ui-diag.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ab-ui-diagnostic" >> "$GITHUB_ENV"
+          echo 'AB_UI_DIAG_SCOPE_OK exact source; only catch/rethrow and workflow'
+      - name: Run exact two UI methods once with no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest.pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover
+            --tests ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest.loadErrorKeepsRealTabsAndRetryRecovers)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/ab-ui-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/ab-ui-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/ab-ui-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/ab-ui.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/ab-ui-rc"
+          echo "AB_UI_DIAG_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/ab-ui.log" | tail -20 || true
+          test "$rc" = 0 || test "$rc" = 1
+      - name: Classify exact XML and bounded synthetic diagnostic markers
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          prefix='ru.dikora.app.ui.screens.'
+          expect={
+              prefix+'KnowledgeCatalogueExpressiveUiTest':'pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover',
+              prefix+'CommunitySwissTabRailUiTest':'loadErrorKeepsRealTabsAndRetryRecovers',
+          }
+          patterns={
+              prefix+'KnowledgeCatalogueExpressiveUiTest':r'KNOWLEDGE_REVEAL_DIAG list=[0-9]{1,3} selectedMerged=[0-9]{1,3} selectedUnmerged=[0-9]{1,3} fishMerged=[0-9]{1,3} filterHeader=[0-9]{1,3} mammalHeading=[0-9]{1,3}|KNOWLEDGE_REVEAL_DIAG_UNAVAILABLE',
+              prefix+'CommunitySwissTabRailUiTest':r'COMMUNITY_ERROR_DIAG merged=[0-9]{1,3} unmerged=[0-9]{1,3} leaf=[0-9]{1,3} retryMerged=[0-9]{1,3} retryAction=[0-9]{1,3} retryUnmerged=[0-9]{1,3} init=[0-9]{1,3} reads=[0-9]{1,3} failures=[0-9]{1,3}',
+          }
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+c+'.xml' for c in expect}
+          seen=set(); failures=0
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+              root=ET.parse(p).getroot(); cls=root.get('name')
+              assert root.tag=='testsuite' and cls in expect and cls not in seen and root.get('tests')=='1'
+              seen.add(cls)
+              tests=list(root.iter('testcase'))
+              assert len(tests)==1
+              t=tests[0];assert t.get('classname')==cls and t.get('name')==expect[cls] and t.find('skipped') is None
+              errs=t.findall('failure')+t.findall('error'); assert len(errs)<=1
+              assert sum(int(root.get(k,'0')) for k in ('failures','errors'))==len(errs) and root.get('skipped','0')=='0'
+              stdout='\n'.join(x.text or '' for x in root.iter('system-out'))
+              markers=[line for line in stdout.splitlines() if re.fullmatch(patterns[cls],line)]
+              assert len(markers)<=1
+              if errs:
+                  failures+=1
+                  err=errs[0];typ=err.get('type','')
+                  if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_$.]{0,159}',typ):typ='other'
+                  print('AB_UI_DIAG_CASE',cls,expect[cls],'FAIL',typ)
+                  for n in re.findall(re.escape(cls.split('.')[-1])+r'\.kt:([0-9]{1,5})',err.text or '')[:6]:
+                      print('AB_UI_DIAG_SAFE_FRAME',cls,n)
+                  if markers:print(markers[0])
+                  else:print('AB_UI_DIAG_MARKER_ABSENT',cls)
+              else:
+                  assert not markers
+                  print('AB_UI_DIAG_CASE',cls,expect[cls],'PASS')
+          assert seen==set(expect)
+          rc=(Path(os.environ['RUNNER_TEMP'])/'ab-ui-rc').read_text().strip()
+          assert rc==('1' if failures else '0')
+          print(f'AB_UI_DIAG_RESULT tests=2 passed={2-failures} failed={failures} skips=0 APK=0 AAB=0 targetedOnly=1')
+          if failures:raise SystemExit(1)
+          PY

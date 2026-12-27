@@ -138,7 +138,20 @@ class KnowledgeCatalogueExpressiveUiTest {
         awaitText("← Все разделы · Сбросить фильтры").assertExists()
         // Actual route uses the selected mammal section; it must not show the fish fixture.
         val selectedTitle = catalogue.articles.single { it.id == "mammal-radde-hamster" }.title
-        reveal(hasText(selectedTitle))
+        try {
+            reveal(hasText(selectedTitle))
+        } catch (failure: AssertionError) {
+            // Fixed synthetic counters only; no retry, new click, explicit wait or raw tree.
+            runCatching {
+                fun count(matcher: SemanticsMatcher, unmerged: Boolean = false) =
+                    compose.onAllNodes(matcher, useUnmergedTree = unmerged).fetchSemanticsNodes().size.coerceAtMost(999)
+                println("KNOWLEDGE_REVEAL_DIAG list=${count(hasTestTag("knowledge-catalogue-list"))}" +
+                    " selectedMerged=${count(hasText(selectedTitle))} selectedUnmerged=${count(hasText(selectedTitle), true)}" +
+                    " fishMerged=${count(hasText(fish.title))} filterHeader=${count(hasText("← Все разделы · Сбросить фильтры"))}" +
+                    " mammalHeading=${count(hasText(KnowledgeBrowseSection.MAMMALS.title))}")
+            }.onFailure { println("KNOWLEDGE_REVEAL_DIAG_UNAVAILABLE") }
+            throw failure
+        }
         awaitText(selectedTitle).assertExists()
         compose.onNodeWithText(fish.title).assertDoesNotExist()
         println("KNOWLEDGE_PAIR_EQUAL_AFTER_REAL_COVER_OK")
