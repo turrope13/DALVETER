@@ -1,0 +1,119 @@
+name: DALVETER exact R59 SharedPreferences migration
+on:
+  push:
+    branches: ['integration/petro-r59-sharedprefs-migration-20261227']
+    paths: ['.github/workflows/petro-r59-sharedprefs-migration.yml']
+permissions:
+  contents: read
+concurrency:
+  group: petro-r59-sharedprefs-migration
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-r59-sharedprefs-migration-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'aa9071ef783e0bb6c2d2ad29d74ce9b565fa98e8' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[r59-sharedprefs-migration]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: aa9071ef783e0bb6c2d2ad29d74ce9b565fa98e8
+      SOURCE_TREE: 4c62e37f25ec979df52238c9d671ad5e51b487f8
+      BASE: 215acaef1c10db232616cfc58e604525bf1ddd1f
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify R59 source guard and exact R58 fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          wf=.github/workflows/petro-r59-sharedprefs-migration.yml
+          testfile=app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59SharedPreferencesMigrationTest.kt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' "$wf" "$testfile" | LC_ALL=C sort)"
+          test "$(git rev-parse "HEAD:$testfile")" = ea97e90692c9dac764e94db6bc3413a2573b18a6
+          printf '%s  %s\n' 3db338e6f08bf371f1f08179f31f0fc982afc264c2336932b43765786fec8151 "$testfile" | sha256sum --check
+          test -z "$(git status --porcelain)"
+          idx="$RUNNER_TEMP/r59-reconstruct.index"
+          test ! -e "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree "$GITHUB_SHA"
+          GIT_INDEX_FILE="$idx" git update-index --force-remove -- "$wf" "$testfile"
+          test "$(GIT_INDEX_FILE="$idx" git write-tree)" = "$SOURCE_TREE"
+          rm -f "$idx"
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-r59-sharedprefs" >> "$GITHUB_ENV"
+          asset=app/src/main/assets/knowledge/catalog-v1.json
+          fixture=app/src/test/resources/knowledge-r58-pinned.json
+          test "$(git rev-parse "$SOURCE:$asset")" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git hash-object "$asset")" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse "HEAD:app/src/main/assets/knowledge/photo-credits.json")" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          test ! -e "$fixture"
+          git fetch --no-tags --depth=1 origin "$BASE"
+          test "$(git rev-parse "$BASE:$asset")" = af0059c1d4a4d4a3fdd9d5f21730f2f8046cd9e8
+          mkdir -p "$(dirname "$fixture")"
+          git show "$BASE:$asset" > "$fixture"
+          test "$(wc -c < "$fixture")" -eq 2073673
+          printf '%s  %s\n' 54bad6cb2a879648d4d81584fa5c14e499c42fff8e877007900f0c84ee81c19f "$fixture" | sha256sum -c
+          echo R59_PINNED_SOURCE_AND_R58_FIXTURE_OK
+      - name: Run exact synthetic SharedPreferences migration without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.data.knowledge.KnowledgeR59SharedPreferencesMigrationTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/r59-dry.txt" 2>&1 || { tail -30 "$RUNNER_TEMP/r59-dry.txt"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/r59-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/r59-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Verify exact test evidence and clean fixture
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'rm -f app/src/test/resources/knowledge-r58-pinned.json' EXIT
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.data.knowledge.KnowledgeR59SharedPreferencesMigrationTest'
+          expected={(cls,'exactR58ToR59UpgradePreservesAllFourSyntheticDocumentsAndRejectsRollback')}
+          seen=set(); failures=skips=0; marker=False
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4000000
+              suite=ET.parse(p).getroot()
+              marker |= 'R59_SHARED_PREFS_MIGRATION_OK catalogue=1000 active=999 preservedPrivateDocs=3 stableIds=1000 rollbackRejected=true syntheticOnly=true' in (suite.findtext('system-out') or '')
+              for c in suite.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen, key
+                  seen.add(key)
+                  failures+=int(c.find('failure') is not None or c.find('error') is not None)
+                  skips+=int(c.find('skipped') is not None)
+          print(f'R59_SHARED_PREFS_TEST executed={len(seen)} expected=1 failed={failures} skipped={skips}')
+          assert seen==expected and failures==0 and skips==0 and marker
+          PY
