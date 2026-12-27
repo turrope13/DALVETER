@@ -7,7 +7,6 @@ import android.content.SharedPreferences
 import android.util.Xml
 import java.io.File
 import java.io.FileOutputStream
-import java.lang.management.ManagementFactory
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.security.MessageDigest
@@ -162,7 +161,7 @@ class ColdPrimaryFixtureTest {
         require(Files.isDirectory(path.toPath(), LinkOption.NOFOLLOW_LINKS))
         return path
     }
-    private fun processIdentity(): String = ManagementFactory.getRuntimeMXBean().name.substringBefore('@').also { require(it.matches(Regex("[1-9][0-9]{0,9}"))) }
+    private fun processIdentity(): String = Files.readSymbolicLink(File("/proc/self").toPath()).toString().also { require(it.matches(Regex("[1-9][0-9]{0,9}"))) }
     private fun boundedBytes(file: File): ByteArray {
         require(file.canonicalFile == file.absoluteFile && Files.isRegularFile(file.toPath(), LinkOption.NOFOLLOW_LINKS) && file.length() in 1..131072L)
         return file.readBytes().also { require(it.size in 1..131072) }

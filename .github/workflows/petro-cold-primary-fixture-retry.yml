@@ -1,0 +1,222 @@
+name: DALVETER cold JVM primary fixture retry (no packages)
+on:
+  push:
+    branches: ['integration/petro-cold-primary-fixture-test-20261227']
+    paths: ['.github/workflows/petro-cold-primary-fixture-retry.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-cold-primary-fixture-test
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-cold-primary-fixture-test-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c12eccaf1a3f3c0cf36e021d30bd6c80f3d9960f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[cold-primary-fixture-retry]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: c12eccaf1a3f3c0cf36e021d30bd6c80f3d9960f
+      SOURCE_TREE: afa43d2cf117a382594fd8d073113416de5181e7
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact failed test-only parent, unchanged public fail-closed source and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-cold-primary-fixture-retry.yml app/src/test/java/ru/dikora/app/data/backup/ColdPrimaryFixtureTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = 9606a2920a30c79e9fc08f71b9cb434efe057ee3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreAdmission.kt)" = ce8fab3abd14e8d6abdb38831fc4eea53b7730bf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestorePreparationCoordinator.kt)" = cc7b73fb59f6d5624fa57fc27547d893e0f7d53e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt)" = 7e9242c07048fc0e25b8e26572505eb0b5829f6c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotStore.kt)" = bfd2d209e43133bcf3dfb69ca75c93342b6425c2
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotReferenceStore.kt)" = f5deb14bce352afbaad80bf697eeeefe51cbd6b8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreReferenceEvidenceReader.kt)" = 736a1af9d61eade6e65fe3efec380aa0913acfbc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreLiveReadbackVerifier.kt)" = e23cdc447c36998090e1113fe80f75b901a8a5e6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/gear/GearStorage.kt)" = 400fab1989d69e953c178d1d08f04d4682dfd807
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/planner/PlannerStorage.kt)" = f0a9212c6fb11616164e3fda173468719b6c3b5b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestorePrimaryReadbackSources.kt)" = 887e04300f295e55588a3e311ea715a1e7b16db3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/MainActivity.kt)" = f44a7bceb9af554644053153238e48f9c77c82ad
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestorePrimaryReadbackSourcesTest.kt)" = 08bcd64a51113eecc063ca04724b9a3f2d318c07
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreWriteBarrierPilotTest.kt)" = 145f2d5ef35fbfe78b17cf963b622adc032daadf
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreStartupPolicyTest.kt)" = b6f5f021636a8723e6052d7da0fedb736bf3ca39
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreStartupDiagnosticsTest.kt)" = ad0c079bfd46109c49de33f257aa03e816451c1c
+          test "$(git rev-parse HEAD:.github/workflows/petro-cold-primary-fixture-test.yml)" = 491cdf72a461f894c982f07af8e675f6742572ae
+          test "$(git rev-parse "$SOURCE":app/src/test/java/ru/dikora/app/data/backup/ColdPrimaryFixtureTest.kt)" = efe5024da44876748314dbf74f59b44360cf5750
+          python3 - <<'PYPATCH'
+          import os,subprocess,pathlib
+          path='app/src/test/java/ru/dikora/app/data/backup/ColdPrimaryFixtureTest.kt'
+          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+path])
+          assert old.count(b'import java.lang.management.ManagementFactory\n')==1
+          before=b"ManagementFactory.getRuntimeMXBean().name.substringBefore('@')"
+          after=b'Files.readSymbolicLink(File("/proc/self").toPath()).toString()'
+          assert old.count(before)==1
+          assert pathlib.Path(path).read_bytes()==old.replace(b'import java.lang.management.ManagementFactory\n',b'').replace(before,after)
+          print('COLD_PRIMARY_RETRY_EXACT_PID_ONLY_PATCH')
+          PYPATCH
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/ColdPrimaryFixtureTest.kt)" = 2e44d8bbf02d77e0ff0bdbbdd761752f941c1818
+          printf '%s\n' '11e3aa2eb51df7d49541c79c860cb45f5ddd0c8b9bd9baa4bfdd084c486930ad  app/src/test/java/ru/dikora/app/data/backup/ColdPrimaryFixtureTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/cold-primary-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-cold-primary-fixture-retry.yml
+          git update-index --cacheinfo 100644,efe5024da44876748314dbf74f59b44360cf5750,app/src/test/java/ru/dikora/app/data/backup/ColdPrimaryFixtureTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/cold-primary-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-cold-primary" >> "$GITHUB_ENV"
+      - name: Bind exact prior compile failure and actual runtime-not-run marker
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER/actions
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' "$api/runs/52109475771" > "$RUNNER_TEMP/cold-prior-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' "$api/runs/52109475771/jobs" > "$RUNNER_TEMP/cold-prior-jobs.json"
+          # curl strips Authorization on cross-host redirect (no --location-trusted).
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' "$api/jobs/161128863739/logs" > "$RUNNER_TEMP/cold-prior-job.log"
+          python3 - <<'PYPRIOR'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'cold-prior-run.json').read_text())
+          assert run['id']==52109475771 and run['head_sha']=='c12eccaf1a3f3c0cf36e021d30bd6c80f3d9960f'
+          assert run['head_branch']=='integration/petro-cold-primary-fixture-test-20261227' and run['path']=='.github/workflows/petro-cold-primary-fixture-test.yml'
+          assert run['run_attempt']==1 and run['event']=='push' and run['status']=='completed' and run['conclusion']=='failure'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          jobs=json.loads((temp/'cold-prior-jobs.json').read_text())
+          assert jobs['total_count']==1 and len(jobs['jobs'])==1
+          job=jobs['jobs'][0];assert job['id']==161128863739 and job['run_id']==run['id'] and job['name']=='verify' and job['conclusion']=='failure'
+          steps={s['name']:s['conclusion'] for s in job['steps']}
+          assert steps['Verify exact Round4A parent, unchanged public fail-closed source and test-only scope']=='success'
+          assert steps['Run exact independent JVM stages A B and 16 retained controls']=='failure'
+          assert steps['Require 18 exact identities and fresh JVM evidence without packaging']=='failure'
+          raw=(temp/'cold-prior-job.log').read_text(errors='strict')
+          # Timestamp-anchored real output, not the echoed Bash/Python script in setup logs.
+          lines=[m[1] for l in raw.splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert [l for l in lines if l.startswith('COLD_PRIMARY_GRADLE_RC ')]==['COLD_PRIMARY_GRADLE_RC phase=A rc=1']
+          assert [l for l in lines if l.startswith('COLD_PRIMARY_COMPILER_LINE ')]==['COLD_PRIMARY_COMPILER_LINE 10:18','COLD_PRIMARY_COMPILER_LINE 165:45']
+          assert 'AssertionError: Missing/failed actual execution A' in lines
+          assert not any(l.startswith(('COLD_PRIMARY_A_OK','COLD_PRIMARY_B_OK','COLD_PRIMARY_ACCEPTED','COLD_PRIMARY_PASS')) for l in lines)
+          print('COLD_PRIMARY_PRIOR_COMPILE_ONLY_FAILURE_BOUND exact2frames phaseA_rc1 phaseB_not_run controls_not_run')
+          PYPRIOR
+          rm -f "$RUNNER_TEMP/cold-prior-job.log"
+      - name: Run exact independent JVM stages A B and 16 retained controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DALVETER_COLD_FIXTURE="$RUNNER_TEMP/cold-primary-fixture"
+          mkdir -m 700 "$DALVETER_COLD_FIXTURE"
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          base=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest)
+          cls=ru.dikora.app.data.backup
+          bash gradlew "${base[@]}" --tests "$cls.ColdPrimaryFixtureTest.writeOwnedPrimaryDocumentsAndPinColdFixture" --dry-run > "$RUNNER_TEMP/cold-primary-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/cold-primary-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/cold-primary-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          run_group() {
+            local phase="$1"; shift
+            local rc=0
+            export DALVETER_COLD_PHASE="$phase"
+            bash gradlew "${base[@]}" "$@" > "$RUNNER_TEMP/cold-primary-$phase.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/cold-primary-$phase.rc"
+            echo "COLD_PRIMARY_GRADLE_RC phase=$phase rc=$rc"
+            if test -d app/build/test-results/testDebugUnitTest; then
+              mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/cold-primary-results-$phase"
+            fi
+            if test "$rc" != 0; then
+              grep -E '^e: .*ColdPrimaryFixtureTest\.kt:[0-9]+(:[0-9]+)?' "$RUNNER_TEMP/cold-primary-$phase.log" | sed -E 's#^.*ColdPrimaryFixtureTest\.kt:([0-9]+(:[0-9]+)?).*#COLD_PRIMARY_COMPILER_LINE \1#' || true
+              return "$rc"
+            fi
+          }
+          run_group A --tests "$cls.ColdPrimaryFixtureTest.writeOwnedPrimaryDocumentsAndPinColdFixture"
+          test -f "$DALVETER_COLD_FIXTURE/fixture.txt"
+          (cd "$DALVETER_COLD_FIXTURE"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/cold-primary-pinned.sha256"
+          run_group B --tests "$cls.ColdPrimaryFixtureTest.freshJvmReadsExactOwnedPrimaryDocumentsWithoutRestoring"
+          (cd "$DALVETER_COLD_FIXTURE"; sha256sum --check "$RUNNER_TEMP/cold-primary-pinned.sha256")
+          run_group controls --tests "$cls.RestorePrimaryReadbackSourcesTest" --tests "$cls.RestoreWriteBarrierPilotTest" --tests "$cls.RestoreStartupPolicyTest" --tests "$cls.RestoreStartupDiagnosticsTest"
+      - name: Require 18 exact identities and fresh JVM evidence without packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          prefix='ru.dikora.app.data.backup.'
+          cls='ColdPrimaryFixtureTest'
+          groups={
+            'A':{cls:{'writeOwnedPrimaryDocumentsAndPinColdFixture'}},
+            'B':{cls:{'freshJvmReadsExactOwnedPrimaryDocumentsWithoutRestoring'}},
+            'controls':{
+              'RestorePrimaryReadbackSourcesTest':{'adapterReadsExactWriterDocumentsAndMatchesPinnedPrimaryFingerprintsWithoutEdits','partialPrimaryAdapterCannotConfirmAnExpectedSidecar','absentDocumentsDoNotCountAsConfirmedExplicitlyEmptyDocuments','unknownTruncatedNoncanonicalAndDifferentDocumentsAreNotNormalizedIntoEvidence','rejectedOrUncertainWriteCannotBeUpgradedToConfirmedByReadCache','copiedOrForeignReceiptsCannotAuthorizeEvenIdenticalBytes','cancellationAfterReadingPreferencesPropagatesWithoutPublishingAStream'},
+              'RestoreWriteBarrierPilotTest':{'exclusiveLeaseRejectsPilotStoreWritesBeforeTransform'},
+              'RestoreStartupPolicyTest':{'everyStateHasSafeStartupDecision'},
+              'RestoreStartupDiagnosticsTest':{'conflictingRecordsAreReportedWithoutPromotingOrRemovingFiles','orphanedPendingWriteIsDistinctFromCorruptCommittedRecord','terminalBaseDoesNotAuthorizeStartupWhenNextWriteIsPending','pendingWriteAfterInspectionCannotBeOverwrittenByAbort','coordinatorCannotApplyWithPendingJournalWrite','invalidRecordDoesNotExposePrivateBytesOrAllowStartup','committedRecoveryStateStillDoesNotAuthorizeStartupOrPreparationAbort'}}}
+          temp=Path(os.environ['RUNNER_TEMP']); seen=set(); markers={}; failures=0
+          assert sum(len(ns) for group in groups.values() for ns in group.values())==18
+          for phase,classes in groups.items():
+            rc=temp/f'cold-primary-{phase}.rc'
+            assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='0\n',f'Missing/failed actual execution {phase}'
+            paths=list((temp/f'cold-primary-results-{phase}').glob('TEST-*.xml'))
+            assert len(paths)==len(classes)
+            suites=set(); actual=set()
+            for path in paths:
+              assert not path.is_symlink() and path.stat().st_size<=8_000_000
+              root=ET.parse(path).getroot(); full=root.get('name'); assert full.startswith(prefix); name=full[len(prefix):]
+              assert name in classes and name not in suites;suites.add(name)
+              assert root.get('tests')==str(len(classes[name]))
+              for t in root.iter('testcase'):
+                method=t.get('name'); key=(name,method)
+                assert t.get('classname')==full and method in classes[name] and key not in seen;seen.add(key);actual.add(key)
+                if any(t.find(tag) is not None for tag in ('failure','error','skipped')):
+                  failures+=1;print('COLD_PRIMARY_SAFE_FAIL',phase,name,method)
+                else: print('COLD_PRIMARY_PASS',phase,name,method)
+              assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+              if name==cls:
+                lines=[line for out in root.iter('system-out') for line in (out.text or '').splitlines() if line.startswith('COLD_PRIMARY_')]
+                assert len(lines)==1;markers[phase]=lines[0]
+            assert suites==set(classes) and actual=={(c,n) for c,ns in classes.items() for n in ns}
+          a=re.fullmatch(r'COLD_PRIMARY_A_OK process=([1-9][0-9]{0,9}) docs=2 confirmedWrites=2 diskMatches=true syntheticJournal=true',markers['A'])
+          b=re.fullmatch(r'COLD_PRIMARY_B_OK process=([1-9][0-9]{0,9}) sourceProcess=([1-9][0-9]{0,9}) docs=2 exactLink=true edits=0 startup=RECOVERY_REQUIRED noRestore=true',markers['B'])
+          assert a and b and a[1]==b[2] and a[1]!=b[1]
+          assert len(seen)==18 and failures==0
+          print('COLD_PRIMARY_ACCEPTED exact18 freshJvm2 retained16 skips0 primaryDocuments2 independentProcess=true syntheticFixture=true logicalReadability=true publicRestore=false transactionProved=false migrationProved=false physicalCrashProved=false')
+          PYCODE
