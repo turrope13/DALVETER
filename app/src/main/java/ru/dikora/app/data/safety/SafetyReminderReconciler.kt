@@ -4,7 +4,7 @@ import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.util.concurrent.CancellationException
 
 /** Serializes local alarm registration and cancellation across scheduler instances.
- * Actual alarm delivery is deliberately not gated by restore admission. */
+ * Receiver-only guarded variants recheck the persisted startup journal while the monitor is held. */
 internal object SafetyReminderReconciler {
     private val lock = Any()
 
@@ -16,11 +16,22 @@ internal object SafetyReminderReconciler {
         load: () -> SafetyLoadResult,
         cancel: (String) -> Unit,
         schedule: (SafetyPlan) -> SafetyReminderState
+    ): SafetyReminderState = reconcileGuarded(previous, load, cancel, schedule) { true }
+
+    internal fun reconcileGuarded(
+        previous: List<SafetyPlan>,
+        load: () -> SafetyLoadResult,
+        cancel: (String) -> Unit,
+        schedule: (SafetyPlan) -> SafetyReminderState,
+        stillReady: () -> Boolean
     ): SafetyReminderState = mutate({ SafetyReminderState.SYSTEM_UNAVAILABLE }) {
-        val current = readPlans(load) ?: return@mutate SafetyReminderState.SYSTEM_UNAVAILABLE
+        if (!stillReady()) return@mutate SafetyReminderState.SYSTEM_UNAVAILABLE
+        val current = readPlans(load)
+        if (!stillReady() || current == null) return@mutate SafetyReminderState.SYSTEM_UNAVAILABLE
         val states = mutableListOf<SafetyReminderState>()
         for (id in obsoleteSafetyReminderIds(previous, current)) {
             if (id.isBlank()) continue
+            if (!stillReady()) return@mutate SafetyReminderState.SYSTEM_UNAVAILABLE
             try {
                 cancel(id)
             } catch (cancelled: CancellationException) {
@@ -29,7 +40,10 @@ internal object SafetyReminderReconciler {
                 states.add(SafetyReminderState.SYSTEM_UNAVAILABLE)
             }
         }
-        for (plan in current) states.add(scheduleSafely(plan, schedule))
+        for (plan in current) {
+            if (!stillReady()) return@mutate SafetyReminderState.SYSTEM_UNAVAILABLE
+            states.add(scheduleSafely(plan, schedule))
+        }
         summarizeSafetyReminderStates(states)
     }
 
@@ -38,26 +52,41 @@ internal object SafetyReminderReconciler {
         expected: SafetyPlan,
         load: () -> SafetyLoadResult,
         schedule: (SafetyPlan) -> SafetyReminderState
+    ): SafetyReminderState = scheduleCurrentGuarded(expected, load, schedule) { true }
+
+    internal fun scheduleCurrentGuarded(
+        expected: SafetyPlan,
+        load: () -> SafetyLoadResult,
+        schedule: (SafetyPlan) -> SafetyReminderState,
+        stillReady: () -> Boolean
     ): SafetyReminderState = mutate({ SafetyReminderState.SYSTEM_UNAVAILABLE }) {
+        if (!stillReady()) return@mutate SafetyReminderState.SYSTEM_UNAVAILABLE
         val current = readPlans(load)?.singleOrNull { it.id == expected.id }
-            ?: return@mutate SafetyReminderState.SYSTEM_UNAVAILABLE
+        if (!stillReady() || current == null) return@mutate SafetyReminderState.SYSTEM_UNAVAILABLE
         if (current.returnAt != expected.returnAt || current.status != expected.status)
             return@mutate SafetyReminderState.SYSTEM_UNAVAILABLE
         scheduleSafely(current, schedule)
     }
 
     /** Serialize the final durable-state check and notification with alarm reconciliation.
-     * This is read-only with respect to documents, so restore admission is not acquired.
-     * A subsequent successful reconciliation can remove an already delivered obsolete notice. */
+     * Receiver callers own an outer normal lease and pass their startup recheck.
+     * Ordinary internal callers retain the original behavior. */
     fun deliverCurrent(
         expected: SafetyPlan, warning: Boolean, clock: () -> Long,
         load: () -> SafetyLoadResult, deliver: () -> Unit
+    ): Boolean = deliverCurrentGuarded(expected, warning, clock, load, { true }, deliver)
+
+    internal fun deliverCurrentGuarded(
+        expected: SafetyPlan, warning: Boolean, clock: () -> Long,
+        load: () -> SafetyLoadResult, stillReady: () -> Boolean, deliver: () -> Unit
     ): Boolean = synchronized(lock) {
+        if (!stillReady()) return@synchronized false
         val deadline = expected.returnAt ?: return@synchronized false
         val current = readPlans(load)?.singleOrNull { it.id == expected.id }
-            ?: return@synchronized false
+        if (!stillReady() || current == null) return@synchronized false
         if (safetyAlarmDecision(current, deadline, warning, clock()) != SafetyAlarmDecision.DELIVER)
             return@synchronized false
+        if (!stillReady()) return@synchronized false
         deliver()
         true
     }
