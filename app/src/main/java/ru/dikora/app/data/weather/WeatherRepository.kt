@@ -252,7 +252,9 @@ class WeatherRepository(
     fun saveForecast(forecast: WeatherForecast): WeatherWriteResult = saveForecastForLocation(forecast, null)
 
     private fun saveForecastForLocation(forecast: WeatherForecast, requested: WeatherLocation?,
-        before: WeatherLoadResult.Success? = null): WeatherWriteResult = storage.update { snapshot ->
+        before: WeatherLoadResult.Success? = null,
+        authorized: () -> Boolean = { true }): WeatherWriteResult = storage.update { snapshot ->
+        require(authorized()) { "Запрос больше не разрешён." }
         require(forecast.metCache == null) { "HTTP-метаданные сохраняются только через проверенную транзакцию MET." }
         val location = snapshot.locations.singleOrNull { it.id == forecast.locationId }
             ?: error("Нельзя сохранить прогноз для невыбранного места.")
@@ -363,12 +365,19 @@ class WeatherRepository(
                     if (result.forecast.locationId != location.id) {
                         fallback(WeatherForecastResult.Failure("Источник вернул прогноз для другого места."),
                             WeatherForecastFallback.ERROR)
-                    } else when (val saved = saveForecastForLocation(result.forecast, location, before)) {
-                        is WeatherWriteResult.Updated -> result
-                        is WeatherWriteResult.Failure -> fallback(
-                            WeatherForecastResult.Failure("Прогноз получен, но его локальное сохранение не подтверждено: ${saved.message}"),
-                            WeatherForecastFallback.ERROR
-                        )
+                    } else {
+                        var deniedAtCommit = false
+                        val saved = saveForecastForLocation(result.forecast, location, before) {
+                            authorized().also { if (!it) deniedAtCommit = true }
+                        }
+                        if (deniedAtCommit || !authorized()) return denied
+                        when (saved) {
+                            is WeatherWriteResult.Updated -> result
+                            is WeatherWriteResult.Failure -> fallback(
+                                WeatherForecastResult.Failure("Прогноз получен, но его локальное сохранение не подтверждено: ${saved.message}"),
+                                WeatherForecastFallback.ERROR
+                            )
+                        }
                     }
                 }
                 WeatherForecastResult.NotConfigured -> fallback(result, WeatherForecastFallback.NOT_CONFIGURED)
