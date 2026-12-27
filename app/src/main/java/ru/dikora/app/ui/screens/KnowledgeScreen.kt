@@ -101,6 +101,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -1075,6 +1076,9 @@ fun KnowledgeScreen(
                         }
                         Text(knowledgeResultCountLabel(domainCount), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         if (domainFilters.isNotEmpty()) {
+                            val swissDomain = if (LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS)
+                                resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
+                            else null
                             Row(
                                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 4.dp),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -1084,7 +1088,11 @@ fun KnowledgeScreen(
                                         selected = activeFilter == filter,
                                         onClick = { domainQuickFilter = filter },
                                         label = { Text(filter.label) },
-                                        modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)
+                                        modifier = Modifier.heightIn(min = DikoraTokens.touchTarget),
+                                        colors = if (swissDomain != null) FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = swissDomain.actionFill,
+                                            selectedLabelColor = swissDomain.actionInk
+                                        ) else FilterChipDefaults.filterChipColors()
                                     )
                                 }
                             }
