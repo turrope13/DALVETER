@@ -1,0 +1,163 @@
+name: DALVETER primary admission decision contract strict RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-primary-admission-probe-red-20261227']
+    paths: ['.github/workflows/petro-primary-admission-probe-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-primary-admission-probe-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-primary-admission-probe-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '009dde77bc0fbe12d0a016e9a852b56afa368ab5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[primary-admission-probe-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 009dde77bc0fbe12d0a016e9a852b56afa368ab5
+      SOURCE_TREE: 0289801fd77b364ac67d4358d6b258f4e7573f34
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact Round4A parent and isolated unused deny-default probe scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-primary-admission-probe-red.yml app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbe.kt app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbeTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = 9606a2920a30c79e9fc08f71b9cb434efe057ee3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreAdmission.kt)" = ce8fab3abd14e8d6abdb38831fc4eea53b7730bf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestorePreparationCoordinator.kt)" = cc7b73fb59f6d5624fa57fc27547d893e0f7d53e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt)" = 7e9242c07048fc0e25b8e26572505eb0b5829f6c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotStore.kt)" = bfd2d209e43133bcf3dfb69ca75c93342b6425c2
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotReferenceStore.kt)" = f5deb14bce352afbaad80bf697eeeefe51cbd6b8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreReferenceEvidenceReader.kt)" = 736a1af9d61eade6e65fe3efec380aa0913acfbc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreLiveReadbackVerifier.kt)" = e23cdc447c36998090e1113fe80f75b901a8a5e6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/gear/GearStorage.kt)" = 400fab1989d69e953c178d1d08f04d4682dfd807
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/planner/PlannerStorage.kt)" = f0a9212c6fb11616164e3fda173468719b6c3b5b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestorePrimaryReadbackSources.kt)" = 887e04300f295e55588a3e311ea715a1e7b16db3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/MainActivity.kt)" = f44a7bceb9af554644053153238e48f9c77c82ad
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestorePrimaryReadbackSourcesTest.kt)" = 08bcd64a51113eecc063ca04724b9a3f2d318c07
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreWriteBarrierPilotTest.kt)" = 145f2d5ef35fbfe78b17cf963b622adc032daadf
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreStartupPolicyTest.kt)" = b6f5f021636a8723e6052d7da0fedb736bf3ca39
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreStartupDiagnosticsTest.kt)" = ad0c079bfd46109c49de33f257aa03e816451c1c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbe.kt)" = 210899c1764bf15b11435a361b0e7f9f4269fedd
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbeTest.kt)" = 96d182547cebd8fabfcaf2f91d1535deeb204e85
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/BackupArchiveTest.kt)" = 715616a793497ab4d72ae94b4812c19c7d17b031
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/PortableDataContractTest.kt)" = 8751a6b64b5ecf27875c07b06077a293608ee310
+          test "$(git grep -l 'PrimaryPilotAdmissionProbe' -- app/src/main/java)" = app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbe.kt
+          printf '%s\n' '95cce353e9dbef2b14386f1cd9f8f98b17e75cfbbfe97496224935c72e115af0  app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbe.kt' '2581ce30c56f07c4e92e6e29fb74c0acf4577dad9c19ce4664ebd33ff0772be7  app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbeTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/primary-admission-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-primary-admission-probe-red.yml app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbe.kt app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbeTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/primary-admission-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+      - name: Run five probe contracts, sixteen retained controls and two public archive isolation controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.backup.PrimaryPilotAdmissionProbeTest'
+            --tests 'ru.dikora.app.data.backup.RestorePrimaryReadbackSourcesTest'
+            --tests 'ru.dikora.app.data.backup.RestoreWriteBarrierPilotTest'
+            --tests 'ru.dikora.app.data.backup.RestoreStartupPolicyTest'
+            --tests 'ru.dikora.app.data.backup.RestoreStartupDiagnosticsTest'
+            --tests 'ru.dikora.app.data.backup.BackupArchiveTest.previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia'
+            --tests 'ru.dikora.app.data.backup.PortableDataContractTest.restoreGateRemainsDisabledWithoutTransactionAndRollbackEvidence')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-probe-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-probe-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-probe-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-probe-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-probe-test.rc"
+          echo "PRIMARY_PROBE_GRADLE_RC=$rc"
+          grep -E '^e: .*PrimaryPilotAdmissionProbe(Test)?\.kt:[0-9]+(:[0-9]+)?' "$RUNNER_TEMP/primary-probe-test.log" | sed -E 's#^.*(PrimaryPilotAdmissionProbe(Test)?\.kt):([0-9]+(:[0-9]+)?).*#PRIMARY_PROBE_COMPILER_LINE \1 \3#' || true
+      - name: Require only exact behavioral RED with all 22 controls passing and no packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          prefix='ru.dikora.app.data.backup.'
+          probe='PrimaryPilotAdmissionProbeTest'
+          positive='freshActualAdmissionAndPinnedOperationShouldBeEligibleOnlyForProbe'
+          classes={
+            probe:{positive,'ordinaryPrimaryUpdatesAndSecondAdmissionRemainBlocked','wrongOperationPhaseRoleAndReferenceRemainDenied','foreignTargetAndActualRollingBackRejectCandidateProbe','releasedAdmissionCannotAuthorizeEvenPinnedOperation'},
+            'RestorePrimaryReadbackSourcesTest':{'adapterReadsExactWriterDocumentsAndMatchesPinnedPrimaryFingerprintsWithoutEdits','partialPrimaryAdapterCannotConfirmAnExpectedSidecar','absentDocumentsDoNotCountAsConfirmedExplicitlyEmptyDocuments','unknownTruncatedNoncanonicalAndDifferentDocumentsAreNotNormalizedIntoEvidence','rejectedOrUncertainWriteCannotBeUpgradedToConfirmedByReadCache','copiedOrForeignReceiptsCannotAuthorizeEvenIdenticalBytes','cancellationAfterReadingPreferencesPropagatesWithoutPublishingAStream'},
+            'RestoreWriteBarrierPilotTest':{'exclusiveLeaseRejectsPilotStoreWritesBeforeTransform'},
+            'RestoreStartupPolicyTest':{'everyStateHasSafeStartupDecision'},
+            'RestoreStartupDiagnosticsTest':{'conflictingRecordsAreReportedWithoutPromotingOrRemovingFiles','orphanedPendingWriteIsDistinctFromCorruptCommittedRecord','terminalBaseDoesNotAuthorizeStartupWhenNextWriteIsPending','pendingWriteAfterInspectionCannotBeOverwrittenByAbort','coordinatorCannotApplyWithPendingJournalWrite','invalidRecordDoesNotExposePrivateBytesOrAllowStartup','committedRecoveryStateStillDoesNotAuthorizeStartupOrPreparationAbort'},
+            'BackupArchiveTest':{'previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia'},
+            'PortableDataContractTest':{'restoreGateRemainsDisabledWithoutTransactionAndRollbackEvidence'}}
+          assert sum(map(len,classes.values()))==23
+          rc=Path(os.environ['RUNNER_TEMP'])/'primary-probe-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='1\n'
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths)==len(classes)
+          seen=set();suites=set();accepted_red=0;passed=0;marker_ok=False
+          for path in paths:
+            assert not path.is_symlink() and path.stat().st_size<=8_000_000
+            root=ET.parse(path).getroot();full=root.get('name');assert full.startswith(prefix);name=full[len(prefix):]
+            assert name in classes and name not in suites;suites.add(name)
+            assert root.get('tests')==str(len(classes[name])) and root.get('errors')=='0' and root.get('skipped')=='0'
+            assert root.get('failures')==('1' if name==probe else '0')
+            for t in root.iter('testcase'):
+              method=t.get('name');key=(name,method);assert t.get('classname')==full and method in classes[name] and key not in seen;seen.add(key)
+              assert t.find('skipped') is None and t.find('error') is None
+              failures=t.findall('failure')
+              if name==probe and method==positive:
+                assert len(failures)==1;f=failures[0]
+                assert f.get('type')=='java.lang.AssertionError' and 'expected:<ELIGIBLE_FOR_PROBE> but was:<DENIED>' in (f.get('message') or f.text or '')
+                assert re.search(r'PrimaryPilotAdmissionProbeTest\.freshActualAdmissionAndPinnedOperationShouldBeEligibleOnlyForProbe\(PrimaryPilotAdmissionProbeTest\.kt:33\)',f.text or '')
+                accepted_red+=1;print('PRIMARY_PROBE_EXPECTED_RED',name,method)
+              else:
+                assert not failures;passed+=1;print('PRIMARY_PROBE_CONTROL_PASS',name,method)
+            if name==probe:
+              lines=[line for out in root.iter('system-out') for line in (out.text or '').splitlines() if line.startswith('PRIMARY_PROBE_VALID_OBSERVED ')]
+              marker_ok=lines==['PRIMARY_PROBE_VALID_OBSERVED DENIED actualExclusive=true pinnedPair=true phase=APPLYING syntheticOnly=true noMutation=true']
+          assert seen=={(c,n) for c,ns in classes.items() for n in ns} and suites==set(classes)
+          assert accepted_red==1 and passed==22 and marker_ok
+          print('PRIMARY_PROBE_STRICT_RED_ACCEPTED exact23 expectedBehavioralRed1 negative4 retained16 archive2 skips0 compilePassed=true actualExclusive=true pinnedPair=true decisionOnly=true permit=false writer=false publicRestore=false migrationProved=false')
+          PYCODE
