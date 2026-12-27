@@ -255,10 +255,11 @@ class SwissHubMastheadRootUiTest {
                         .assertHeightIsAtLeast(48.dp).assertIsOff()
                     assertUnclipped(edit,"favorite editor");assertUnclipped(filter,"favorite filter")
                     completeText(hubTag,"Избранное")
-                    // Visible only. Never invoke either map or offline callback.
-                    assertSamePeerGeometry(actualTile(hubTag,"Карта и места",deadline),
-                        actualTile(hubTag,"Офлайн-карты",deadline))
-                    completeText(hubTag,"Карта и места");completeText(hubTag,"Офлайн-карты")
+                    // The approved eight-tool field kit now owns the first fold.
+                    // Keep the original equal, complete and visible peer proof for the actual first row.
+                    assertSamePeerGeometry(actualTile(hubTag,"Компас",deadline),
+                        actualTile(hubTag,"Высота",deadline))
+                    completeText(hubTag,"Компас");completeText(hubTag,"Высота")
                     null
                 }
                 "more" -> {
@@ -322,6 +323,15 @@ class SwissHubMastheadRootUiTest {
             verifyNativeBrand(markB,dashB,swiss.accent.toArgb())
             assertReadyGuest()
             println("SWISS_HUB_MASTHEAD_NATIVE_OK hub=$slug passive=1 rule=1 reference=1")
+            if (slug == "tools") {
+                // The same real Map/Places and offline controls follow the field kit; reveal them by actual scrolling.
+                // Never invoke either callback, preserve their original peer geometry and complete text checks.
+                assertSamePeerGeometry(actualTile(hubTag,"Карта и места",deadline,reveal=true),
+                    actualTile(hubTag,"Офлайн-карты",deadline,reveal=true))
+                completeText(hubTag,"Карта и места");completeText(hubTag,"Офлайн-карты")
+                println("SWISS_TOOLS_MASTHEAD_FIELD_KIT_AND_NAVIGATION_OK visibleDirect=2 scrollNavigation=2 noMapAction=1")
+                assertReadyGuest()
+            }
         } catch (failure: Throwable) {
             primaryFailure = failure
             throw failure
@@ -631,9 +641,10 @@ class SwissHubMastheadRootUiTest {
         return compose.onNode(matcher)
     }
 
-    private fun actualTile(hubTag: String, label: String, deadline: Long): SemanticsNodeInteraction {
+    private fun actualTile(hubTag: String, label: String, deadline: Long, reveal: Boolean = false): SemanticsNodeInteraction {
         val node = await(button and hasText(label) and hasClickAction() and hasAnyAncestor(hasTestTag(hubTag)), deadline)
-            .assertIsDisplayed().assertIsEnabled().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        if (reveal) node.performScrollTo()
+        node.assertIsDisplayed().assertIsEnabled().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         assertUnclipped(node, label)
         return node
     }

@@ -80,7 +80,7 @@ class DalveterLaunchTest {
         tab("Карта").performClick()
         tab("Карта").assertIsSelected()
         tab("Инструменты").performClick().assertIsSelected()
-        hubAction("dalveter-hub-tools", "Справочник").performClick()
+        hubAction("dalveter-hub-tools", "Природа").performClick()
         compose.waitUntil(15_000) {
             compose.onAllNodes(hasTestTag("knowledge-catalogue-search") and hasClickAction()).fetchSemanticsNodes().size == 1
         }
@@ -317,7 +317,7 @@ class DalveterLaunchTest {
     @Test fun screenshotEncyclopedia() {
         enterHome()
         tab("Инструменты").performClick()
-        hubAction("dalveter-hub-tools", "Справочник").performClick()
+        hubAction("dalveter-hub-tools", "Природа").performClick()
         compose.waitUntil(15_000) {
             compose.onAllNodes(hasTestTag("knowledge-catalogue-search") and hasClickAction()).fetchSemanticsNodes().size == 1
         }

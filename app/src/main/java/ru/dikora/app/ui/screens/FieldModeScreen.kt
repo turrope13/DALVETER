@@ -955,7 +955,7 @@ internal fun compassLabel(degrees: Int): String {
 }
 
 @Composable
-private fun FieldCompassPanel() {
+internal fun FieldCompassPanel(embeddedInDirectTool: Boolean = false) {
     val context = LocalContext.current
     var azimuth by remember { mutableFloatStateOf(Float.NaN) }
     var hasSensor by remember { mutableStateOf<Boolean?>(null) }
@@ -983,14 +983,14 @@ private fun FieldCompassPanel() {
         manager?.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_UI)
         onDispose { manager?.unregisterListener(listener) }
     }
-    FieldCompassReadout(hasSensor, azimuth)
+    FieldCompassReadout(hasSensor, azimuth, embeddedInDirectTool)
 }
 
 /** The sensor owner passes its actual state; the readout owns presentation only. */
 @Composable
-internal fun FieldCompassReadout(hasSensor: Boolean?, azimuth: Float) {
+internal fun FieldCompassReadout(hasSensor: Boolean?, azimuth: Float, embeddedInDirectTool: Boolean = false) {
     if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS) {
-        SwissFieldCompassReadout(hasSensor, azimuth)
+        SwissFieldCompassReadout(hasSensor, azimuth, showHeading = !embeddedInDirectTool)
         return
     }
     when (hasSensor) {
