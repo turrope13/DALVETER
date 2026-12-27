@@ -351,6 +351,7 @@ class AiSyntheticPilotAttributionRootUiTest {
             println("AI_PILOT_COMPACT_CONTROLS_READY root=1 width=320 font=200 codec=1 revoked=1 noWrites=1")
             var stage="header";var target:SemanticsMatcher?=null;var unmerged=false;var phase="lookup"
             var witnesses=0
+            var topFixed=0;var topNested=0;var controlsViewportId:Int?=null
             fun begin(scope:String,matcher:SemanticsMatcher,tree:Boolean=false):SemanticsNodeInteraction {
                 stage=scope;target=matcher;unmerged=tree;phase="lookup"
                 return compose.onNode(matcher,useUnmergedTree=tree)
@@ -361,18 +362,30 @@ class AiSyntheticPilotAttributionRootUiTest {
                     val semantics=node.fetchSemanticsNode()
                     // Compose performScrollTo reveals only its closest scroll parent.
                     // For nested mode/prompt rails, first reveal the real horizontal rail in its outer vertical viewport.
-                    if(stage.startsWith("mode_")||stage.startsWith("prompt_")) {
+                    val topAction=stage in setOf("guide","new","history")
+                    if(topAction||stage.startsWith("mode_")||stage.startsWith("prompt_")) {
                         var inner=semantics.parent
                         while(inner!=null&&!inner.config.contains(SemanticsActions.ScrollBy))inner=inner.parent
                         val rail=requireNotNull(inner)
                         check(rail.config.contains(SemanticsProperties.HorizontalScrollAxisRange))
                         var outer=rail.parent
                         while(outer!=null&&!outer.config.contains(SemanticsActions.ScrollBy))outer=outer.parent
-                        val vertical=requireNotNull(outer)
-                        check(vertical.config.contains(SemanticsProperties.VerticalScrollAxisRange))
-                        compose.onNode(SemanticsMatcher("actual horizontal rail") { it.id==rail.id },useUnmergedTree=unmerged)
-                            .performScrollTo().assertIsDisplayed()
-                        println("AI_PILOT_COMPACT_NESTED_RAIL_REVEALED stage=$stage")
+                        if(topAction&&outer==null) {
+                            // Historical layout pins the toolbar: the original horizontal item scroll still applies.
+                            topFixed++
+                            println("AI_PILOT_COMPACT_TOP_RAIL stage=$stage nested=0")
+                        } else {
+                            val vertical=requireNotNull(outer)
+                            check(vertical.config.contains(SemanticsProperties.VerticalScrollAxisRange))
+                            compose.onNode(SemanticsMatcher("actual horizontal rail") { it.id==rail.id },useUnmergedTree=unmerged)
+                                .performScrollTo().assertIsDisplayed()
+                            println("AI_PILOT_COMPACT_NESTED_RAIL_REVEALED stage=$stage")
+                            controlsViewportId=vertical.id
+                            if(topAction) {
+                                topNested++
+                                println("AI_PILOT_COMPACT_TOP_RAIL stage=$stage nested=1")
+                            }
+                        }
                     }
                     // Use real existing ScrollBy ancestor only; a pinned control must already be displayed.
                     var ancestor=semantics.parent
@@ -466,8 +479,23 @@ class AiSyntheticPilotAttributionRootUiTest {
                 println("AI_PILOT_COMPACT_CONTROLS_PASS witnesses=$witnesses noWrites=1 fakeCalls=1")
                 // Root history must be a genuine nonzero scrollable area, not replaced by a controls-only screen.
                 val history=begin("history_list",messageList);visible(history,scroll=false)
+                val viewportId=requireNotNull(controlsViewportId)
+                val controls=compose.onNode(SemanticsMatcher("actual vertical controls viewport") { it.id==viewportId })
+                val footer=compose.onNode(hasTestTag("dv_ai_search_encyclopedia"))
+                val cf=controls.getUnclippedBoundsInRoot();val cv=controls.getBoundsInRoot()
+                val hf=history.getUnclippedBoundsInRoot();val hv=history.getBoundsInRoot()
+                val ff=footer.getUnclippedBoundsInRoot();val fv=footer.getBoundsInRoot()
+                fun h(top:androidx.compose.ui.unit.Dp,bottom:androidx.compose.ui.unit.Dp)=(bottom-top).value.roundToInt()
+                println("AI_PILOT_COMPACT_LAYOUT_BOUNDS controlsFullH="+h(cf.top,cf.bottom)+" controlsVisibleH="+h(cv.top,cv.bottom)+
+                    " historyFullH="+h(hf.top,hf.bottom)+" historyVisibleH="+h(hv.top,hv.bottom)+
+                    " footerFullH="+h(ff.top,ff.bottom)+" footerVisibleH="+h(fv.top,fv.bottom)+" topFixed=$topFixed topNested=$topNested")
                 phase="scroll";history.performScrollToIndex(1);compose.waitForIdle()
                 completeLabel(offlineLabel,colors.surface)
+                val labelNode=compose.onNode(hasText(offlineLabel) and layout,useUnmergedTree=true)
+                val lf=labelNode.getUnclippedBoundsInRoot();val lv=labelNode.getBoundsInRoot()
+                println("AI_PILOT_COMPACT_LAYOUT_LABEL fullH="+h(lf.top,lf.bottom)+" visibleH="+h(lv.top,lv.bottom))
+                // Placement is a separate final assertion; no historical fixed toolbar can pass the relocation contract.
+                phase="placement";assertEquals(0,topFixed);assertEquals(3,topNested)
                 historyUnchanged()
                 println("AI_PILOT_COMPACT_HISTORY_PASS history=1 labels=1 noWrites=1")
             } catch(failure:Throwable) {
