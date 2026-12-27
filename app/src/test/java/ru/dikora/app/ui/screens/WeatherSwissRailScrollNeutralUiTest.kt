@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.SemanticsActions
@@ -41,7 +44,7 @@ import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(
-    sdk = [34], qualifiers = "ru-rRU-sw320dp-w320dp-h640dp-mdpi",
+    sdk = [34], qualifiers = "ru-rRU-sw390dp-w390dp-h844dp-mdpi",
     application = Application::class, fontScale = 1f
 )
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -56,6 +59,9 @@ class WeatherSwissRailScrollNeutralUiTest {
         var neutralFrames=0;var redFrames=0
         compose.setContent {
             DikoraAppearanceTheme(darkTheme = false, appearance = AppearanceSettings(basePalette=AppearanceBasePalette.SWISS, glassMode=AppearanceGlassMode.OFF, glassIntensity=0, motion=AppearanceMotion.OFF)) {
+                val chrome=weatherSwissCanonicalChromeOrNull()
+                val config=LocalConfiguration.current;val density=LocalDensity.current
+                SideEffect { println("WEATHER_NEUTRAL_RAIL_DIAG_GUARD case=corrected width=${config.screenWidthDp} height=${config.screenHeightDp} font100=${(density.fontScale*100).roundToInt()} canonical=${chrome!=null}") }
                 Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                     WeatherSectionRail(selected.value) { section ->
                         clicks += section
@@ -208,6 +214,9 @@ class WeatherSwissRailScrollNeutralUiTest {
             try {
                 view.draw(Canvas(bitmap))
                 val hits=(5 until w-5).count{dx->(h-5 until h).any{dy->near(bitmap.getPixel(x+dx,y+dy),red)}}
+                val white=(5 until w-5).count{dx->near(bitmap.getPixel(x+dx,y+6),Color.White.toArgb())}
+                val redAll=(0 until h).sumOf{dy->(0 until w).count{dx->near(bitmap.getPixel(x+dx,y+dy),red)}}
+                println("WEATHER_NEUTRAL_RAIL_DIAG_INK section=${section.name} viewW=${view.width} viewH=${view.height} x=$x y=$y w=$w h=$h redBottom=$hits redAll=$redAll white=$white")
                 assertTrue("Actual selected-tab red underline",hits*100>=(w-10)*80)
                 hits
             }finally{bitmap.recycle()}
