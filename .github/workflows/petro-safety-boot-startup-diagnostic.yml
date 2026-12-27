@@ -1,0 +1,187 @@
+name: DALVETER actual Safety boot receiver startup diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-safety-boot-startup-diagnostic-20261227']
+    paths: ['.github/workflows/petro-safety-boot-startup-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-safety-boot-startup-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-safety-boot-startup-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'cdc5e87c1c2aacee25c617ee2a46d293e38590c2' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[safety-boot-startup-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: cdc5e87c1c2aacee25c617ee2a46d293e38590c2
+      SOURCE_TREE: 032ab8aac9de98f77f3e556f54d454ccb131ea1b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact accepted R59 parent and actual receiver test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' .github/workflows/petro-safety-boot-startup-diagnostic.yml app/src/test/java/ru/dikora/app/data/safety/SafetyBootReceiverPersistedStartupDiagnosticTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/AndroidManifest.xml)" = 0b8c8f077e1223adf51bf48f69fa4cae69140c85
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/MainActivity.kt)" = f44a7bceb9af554644053153238e48f9c77c82ad
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyReminderScheduler.kt)" = a27f4de9a8cda7d1e0d211c9093d953aa0e141d5
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyStorage.kt)" = 81a5aea48665dc0718525b9ff1e709f40dd82998
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeadlineStatus.kt)" = 8d4ca017437df84ccd3fcde85df59a9c4a8dd523
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyReminderReconciler.kt)" = 4bbdb9ebb747193ce0f7ae7cd6897ea5f7564f2a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyBootReceiverPersistedStartupDiagnosticTest.kt)" = adf5fe1b60544eae2a381ec17b521aaf46357623
+          printf '%s\n' '0d57303a163a416270477a614cea79bb6c69dd535b7d26760ef0f5718a98a0fd  app/src/test/java/ru/dikora/app/data/safety/SafetyBootReceiverPersistedStartupDiagnosticTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/primary-admission-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-safety-boot-startup-diagnostic.yml
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/safety/SafetyBootReceiverPersistedStartupDiagnosticTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/primary-admission-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+      - name: Bind exact accepted R59 full regression metadata and actual evidence
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52136147459" > "$RUNNER_TEMP/r59-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52136147459/jobs" > "$RUNNER_TEMP/r59-jobs.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/git/commits/1e3936783dd5e9d41b38a5493f0178ba5e1b086a" > "$RUNNER_TEMP/r59-head.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161214092831/logs" > "$RUNNER_TEMP/r59-job.log"
+          python3 - <<'PYPRIOR'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'r59-run.json').read_text())
+          assert run['id']==52136147459 and run['head_sha']=='1e3936783dd5e9d41b38a5493f0178ba5e1b086a'
+          assert run['head_branch']=='integration/petro-round4ab-r59-neutral-partitioned-full-index-fix-20261227' and run['path']=='.github/workflows/petro-round4ab-r59-neutral-partitioned-full-index-fix.yml'
+          assert run['run_attempt']==1 and run['event']=='push' and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          head=json.loads((temp/'r59-head.json').read_text())
+          assert head['tree']['sha']=='91ed6ea149141095751d3982a0c568b324d7f364'
+          assert [p['sha'] for p in head['parents']]==['cdc5e87c1c2aacee25c617ee2a46d293e38590c2']
+          jobs=json.loads((temp/'r59-jobs.json').read_text());assert jobs['total_count']==1 and len(jobs['jobs'])==1
+          job=jobs['jobs'][0];assert job['id']==161214092831 and job['run_id']==run['id'] and job['conclusion']=='success'
+          assert any(s['name']=='Verify full JVM evidence, exact known skip and Lint without packaging' and s['conclusion']=='success' for s in job['steps'])
+          raw=(temp/'r59-job.log').read_text(errors='strict')
+          lines=[m[1] for l in raw.splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          expected={"RECONCILE_FULL_GRADLE_RC=0","RECONCILE_FULL_TESTS {'pass': 2951, 'skipped': 1} expected 2952 suites 554 duplicates 0","RECONCILE_FULL_SKIPS [('ru.dikora.app.data.ai.RealQwenInferenceTest', 'testRealQwenInferenceExecutionOrBlocked')]","RECONCILE_FULL_IDENTITY_SHA256 27b9da255a4f2bda0d4fd44c7c294cd5756bc74c9015c498fb8db9e6f56f8026","RECONCILE_LINT {'warning': 51, 'information': 30}","ROUND4AB_R59_NEUTRAL_PARTITIONED_TECHNICAL_ONLY exact all methods with four original isolated, R59 and neutral receipts, original2 plus nested forest, and Lint; Weather failure cause unconfirmed, visual acceptance pending"}
+          assert expected <= set(lines)
+          print('SAFETY_RECEIVER_PRIOR_R59_FULL_BOUND exact2952 passes2951 knownSkip1 suites554')
+          PYPRIOR
+          rm -f "$RUNNER_TEMP/r59-job.log"
+      - name: Bind exact prior reminder receiver diagnostic on same accepted R59 source
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52139524322" > "$RUNNER_TEMP/reminder-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/git/commits/1cfd459c0bd09c56cd42c85a139745826378855b" > "$RUNNER_TEMP/reminder-head.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161224943366/logs" > "$RUNNER_TEMP/reminder-job.log"
+          python3 - <<'PYREM'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'reminder-run.json').read_text())
+          assert run['id']==52139524322 and run['head_sha']=='1cfd459c0bd09c56cd42c85a139745826378855b'
+          assert run['head_branch']=='integration/petro-safety-receiver-startup-diagnostic-20261227' and run['path']=='.github/workflows/petro-safety-receiver-startup-diagnostic.yml'
+          assert run['event']=='push' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          head=json.loads((temp/'reminder-head.json').read_text())
+          assert head['tree']['sha']=='1f9498f1cf5fe5ec3cf57c8df4e46020ebc4d6d4'
+          assert [p['sha'] for p in head['parents']]==['cdc5e87c1c2aacee25c617ee2a46d293e38590c2']
+          lines=[m[1] for l in (temp/'reminder-job.log').read_text(errors='strict').splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert [l for l in lines if l.startswith('SAFETY_RECEIVER_GRADLE_RC=')]==['SAFETY_RECEIVER_GRADLE_RC=0']
+          controls=[l for l in lines if l.startswith('SAFETY_RECEIVER_PASS ')];assert len(controls)==len(set(controls))==4
+          assert [l for l in lines if l.startswith('SAFETY_RECEIVER_DIAGNOSTIC_ACCEPTED ')]==['SAFETY_RECEIVER_DIAGNOSTIC_ACCEPTED exact4 skips0 cleanDueDelivered=true pendingDueGap=true corruptDueGap=true pendingRescheduleGap=true actualReceiver=true shadowOSOnly=true noUserData=true bootReceiverTested=false productionGate=false desiredBehavior=false publicRestore=false']
+          print('SAFETY_BOOT_PRIOR_REMINDER_GAP_BOUND exact4 currentBehaviorOnly=true')
+          PYREM
+          rm -f "$RUNNER_TEMP/reminder-job.log"
+      - name: Run four actual Safety boot receiver diagnostics with synthetic journals
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.safety.SafetyBootReceiverPersistedStartupDiagnosticTest' )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-staged-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-staged-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-staged-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-staged-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-staged-test.rc"
+          echo "SAFETY_BOOT_GRADLE_RC=$rc"
+          grep -E '^e: .*PrimaryPilotTargetDescriptorSession(Test)?\.kt:[0-9]+(:[0-9]+)?' "$RUNNER_TEMP/primary-staged-test.log" | sed -E 's#^.*(PrimaryPilotTargetDescriptorSession(Test)?\.kt):([0-9]+(:[0-9]+)?).*#PRIMARY_STAGED_COMPILER_LINE \1 \3#' || true
+
+
+      - name: Require exact4 current boot receiver observations without packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.data.safety.SafetyBootReceiverPersistedStartupDiagnosticTest'
+          names={'cleanJournalActualBootReconcilesCurrentSyntheticPlan','preparedJournalActualBootStillReadsAndReconcilesCurrentSyntheticPlan','applyingJournalActualBootStillReadsAndReconcilesCurrentSyntheticPlan','corruptJournalActualBootStillReadsAndReconcilesCurrentSyntheticPlan'}
+          rc=Path(os.environ['RUNNER_TEMP'])/'primary-staged-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='0\n'
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(paths)==1
+          path=paths[0];assert not path.is_symlink() and path.stat().st_size<=8_000_000
+          root=ET.parse(path).getroot()
+          assert root.get('name')==cls and root.get('tests')=='4' and all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          seen=set()
+          for t in root.iter('testcase'):
+            method=t.get('name');assert t.get('classname')==cls and method in names and method not in seen;seen.add(method)
+            assert not any(t.find(tag) is not None for tag in ('failure','error','skipped'))
+            print('SAFETY_BOOT_PASS',method)
+          assert seen==names
+          markers=[line for out in root.iter('system-out') for line in (out.text or '').splitlines() if line.startswith('SAFETY_BOOT_')]
+          expected={'SAFETY_BOOT_CLEAN actualPrefsOnce=true shadowAlarms2=true exactDeadline=true pendingFinished=true noEdits=true','SAFETY_BOOT_PREPARED_GAP actualPrefsOnce=true shadowAlarms2=true exactDeadline=true pendingFinished=true noEdits=true','SAFETY_BOOT_APPLYING_GAP actualPrefsOnce=true shadowAlarms2=true exactDeadline=true pendingFinished=true noEdits=true','SAFETY_BOOT_CORRUPT_GAP actualPrefsOnce=true shadowAlarms2=true exactDeadline=true pendingFinished=true noEdits=true'}
+          assert len(markers)==4 and set(markers)==expected
+          print('SAFETY_BOOT_DIAGNOSTIC_ACCEPTED exact4 skips0 cleanReconcile=true preparedGap=true applyingGap=true corruptGap=true actualBootReceiver=true exactSinglePrefsRead=true shadowOSOnly=true syntheticBroadcastRoute=true physicalBoot=false noUserData=true productionGate=false desiredBehavior=false publicRestore=false')
+          PYCODE
