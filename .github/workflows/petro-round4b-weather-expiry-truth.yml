@@ -1,0 +1,321 @@
+name: DALVETER Round4B default offline mounted expiry truth 62 (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4b-weather-expiry-truth-20261227']
+    paths: ['.github/workflows/petro-round4b-weather-expiry-truth.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-round4b-weather-expiry-truth
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4b-weather-expiry-truth-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '403d23e89650ab347af5a9228efbf6052bae2618' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4b-weather-expiry-truth]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 403d23e89650ab347af5a9228efbf6052bae2618
+      SOURCE_TREE: 459d56471b6dfe00ddfbe4fe5107bf82c5570140
+      ACCEPTED_CODE: c6d8349a75dc79da598e263696938644cc2b4df8
+      ACCEPTED_CODE_TREE: e46533c39ce700a8ff4e2cb3f612f0b7439eb3fb
+      BASE: 64424a1181a572204a530630011c930ca910a1f0
+      BASE_TREE: df3f092f70ba7996a8cf187ae603d11be623d364
+      WEATHER_GREEN_HEAD: 403d23e89650ab347af5a9228efbf6052bae2618
+      WEATHER_GREEN_RUN: '52103234471'
+      WEATHER_GREEN_JOB: '161108838538'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged Round4B source and expiry test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $ACCEPTED_CODE"
+          test "$(git rev-list --parents -n1 "$ACCEPTED_CODE")" = "$ACCEPTED_CODE $BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-parse "$ACCEPTED_CODE^{tree}")" = "$ACCEPTED_CODE_TREE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-round4b-weather-expiry-truth.yml app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt)"
+          test "$(git diff --name-status "$ACCEPTED_CODE" "$SOURCE")" = "$(printf 'A\t%s\n' .github/workflows/petro-round4b-weather-targeted.yml)"
+          test "$(git diff --name-status "$BASE" "$ACCEPTED_CODE")" = "$(printf '%s\n' 'M	app/src/main/java/ru/dikora/app/data/weather/MetCacheWarning.kt' 'M	app/src/main/java/ru/dikora/app/data/weather/MetForecastAdapter.kt' 'M	app/src/main/java/ru/dikora/app/data/weather/MetRefreshPipeline.kt' 'M	app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt' 'M	app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt' 'A	app/src/main/java/ru/dikora/app/data/weather/WeatherOutlook.kt' 'A	app/src/main/java/ru/dikora/app/data/weather/WeatherReconnect.kt' 'M	app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt' 'M	app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt' 'M	app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt' 'M	app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt' 'A	app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt' 'A	app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt' 'M	app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt' 'A	app/src/test/java/ru/dikora/app/data/weather/WeatherLegacyCacheZeroMigrationTest.kt' 'A	app/src/test/java/ru/dikora/app/data/weather/WeatherOutlookTest.kt' 'A	app/src/test/java/ru/dikora/app/data/weather/WeatherUncertainWriteTest.kt' 'A	app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourBoundedAmountTest.kt' 'A	app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourPrecipitationUiTest.kt' 'A	app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissMastheadConsistencyUiTest.kt' 'A	app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt')"
+          test "$(git rev-parse HEAD:.github/workflows/petro-round4b-weather-targeted.yml)" = 88ad006559cc2a33c66d8031e717e6b246706249
+          test "$(git rev-parse HEAD:app/src/main/AndroidManifest.xml)" = 0b8c8f077e1223adf51bf48f69fa4cae69140c85
+          test "$(git rev-parse HEAD:app/src/main/assets/images/weather_hero.jpg)" = 9e4268d27a58d93534b7be5fe50a65cdf29a3895
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt)" = 56021079ebc4097e8cd22812339efb2027b6d5ac
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/MetCacheWarning.kt)" = 0dcecad597546961aca43755ff3b3cdf23152ee5
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/MetForecastAdapter.kt)" = 3829de983a026a705a28558015e54b4e5f6f512f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/MetRefreshPipeline.kt)" = de27bda24767f1ddc114356d26fbdece272d98de
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt)" = 0da364f83d8f56c714641f0c4469e31e1d04452f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt)" = 4d5cc91a343355ba1fa99924d93ec92f5f1c96c0
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherOutlook.kt)" = a1f4d0f68e38181b1c4c5aeece2cebf5d825990c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherReconnect.kt)" = d9bff4f7c4173b908da8ce4ef7b7b3e803a73e9a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = 966c8ce7093e07439ca8f37a48e0fa9df655d336
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = 167f64b0b4b5f88214817429fcd41f1281642e9b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = fcdae3816505f4e2c904e535d18cf8c3c22bd67b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt)" = a4ccec4a36aee7c81f2a6346ae8cbf58c7c2ba09
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt)" = 7ee7511e5af130bbe4d93fea6e2ea020dcb3fe95
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 18470a98b8bf6f11f7c090112f5db0db1e889754
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt)" = c9d64419e7f033bba9ec0585873b5b38ad4ef315
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt)" = fa5b5b57097ebd32fcf33313db8b6dde029e5f10
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherLegacyCacheZeroMigrationTest.kt)" = 21aa6dbf83d952b06ccfa884b2b5536bde9cf2db
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherOutlookTest.kt)" = cad88a9e79efd57ef9c4d1bd3f6738c3193a1bb7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherUncertainWriteTest.kt)" = 4f429cf98ef4a601bcaae2369de8566c54f0d99b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherForecastClockRollbackUiTest.kt)" = ddd40ee0bb3b384ba5bd8608ca52b2a0c76404e8
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherHeadlessScreenMatrixTest.kt)" = 0843390b50762e381221a8db303c5e9052f5948b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherLastKnownUiTest.kt)" = ab9236b3f2472e680f8486511147adc286139a85
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherStorageSignedZeroTest.kt)" = 174147d1ca3f9403b3d718a1f03afc70c1ebaba9
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourBoundedAmountTest.kt)" = 2e0bfd331900084d76fb5aa33fce231f85e01542
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourPrecipitationUiTest.kt)" = 8b04cbdb27f178c0f4a6dd34d9e663307e47645c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissMastheadConsistencyUiTest.kt)" = 1543af0bb99be9b3772b25246932e93e4ae08338
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt)" = 6f535ca9be68ec899b496d8a40e48a3b3c464f62
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt)" = ccbb2df4c752c41b224099c147e5fb01eb33476e
+          grep -Fq 'val forecastProvider: WeatherForecastProvider = NotConfiguredWeatherProvider()' app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expiry-truth-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-round4b-weather-expiry-truth.yml
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          git update-index --force-remove .github/workflows/petro-round4b-weather-targeted.yml
+          test "$(git write-tree)" = "$ACCEPTED_CODE_TREE"
+          git update-index --cacheinfo 100644,65414bbf814051806ee83a4c169514cb978ba3c6,app/src/main/java/ru/dikora/app/data/weather/MetCacheWarning.kt
+          git update-index --cacheinfo 100644,bcaae67998315fa1700bc91fe0afc0e418bbbfea,app/src/main/java/ru/dikora/app/data/weather/MetForecastAdapter.kt
+          git update-index --cacheinfo 100644,80c3a7605f314f44a7f3455471c56f94b15058fa,app/src/main/java/ru/dikora/app/data/weather/MetRefreshPipeline.kt
+          git update-index --cacheinfo 100644,c060774aaed2f8fd4de8241b36534b48e587eee6,app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt
+          git update-index --cacheinfo 100644,210eda622d2edadaa763b489367724155199c34d,app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt
+          git update-index --force-remove app/src/main/java/ru/dikora/app/data/weather/WeatherOutlook.kt
+          git update-index --force-remove app/src/main/java/ru/dikora/app/data/weather/WeatherReconnect.kt
+          git update-index --cacheinfo 100644,40581c727f226a9bacdae7e207762d41f25850ce,app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt
+          git update-index --cacheinfo 100644,dafcb952730066c09096dd96dc5c4c47d2525adc,app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt
+          git update-index --cacheinfo 100644,cd9e45b84867943a234c250edeb49fbb0d3e46cf,app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt
+          git update-index --cacheinfo 100644,2d52baabadde8c341bfb70df7b37d06d2d509353,app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt
+          git update-index --force-remove app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt
+          git update-index --cacheinfo 100644,8d3b6915421f32a29f96d38004cd05a0a409ca29,app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/weather/WeatherLegacyCacheZeroMigrationTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/weather/WeatherOutlookTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/weather/WeatherUncertainWriteTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourBoundedAmountTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourPrecipitationUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissMastheadConsistencyUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt
+          test "$(git write-tree)" = "$BASE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expiry-truth-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-round4b-weather-expiry-truth" >> "$GITHUB_ENV"
+      - name: Bind exact actual Round4B targeted61 GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              assert url in ('https://api.github.com/repos/turrope13/DALVETER/actions/runs/52103234471',
+                             'https://api.github.com/repos/turrope13/DALVETER/actions/runs/52103234471/jobs?filter=latest&per_page=100')
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52103234471'
+          r=get(url);j=get(url+'/jobs?filter=latest&per_page=100')
+          assert r['id']==52103234471 and r['head_sha']==os.environ['WEATHER_GREEN_HEAD'] and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-round4b-weather-20261227' and r['name']=='DALVETER Round4B isolated weather targeted union 61 (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-round4b-weather-targeted.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==161108838538 and job['run_id']==52103234471 and job['head_sha']==os.environ['WEATHER_GREEN_HEAD']
+          assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='verify'
+          observed={q['name']:(q['status'],q['conclusion']) for q in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact Round4B weather overlay and unchanged accepted baseline',
+                    'Run 60 weather controls and one uncertain-write test in independent Gradle invocations',
+                    'Require exact 61 tests and all prior native, truth, storage and consent receipts'):
+              assert observed.get(n)==('completed','success')
+          print('ROUND4B_WEATHER_CAPTURE_PRIOR61_METADATA_OK')
+          PYCODE
+      - name: Run 61 weather controls including mounted expiry truth and one uncertain-write test in independent Gradle invocations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          base=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+             :app:testDebugUnitTest)
+          retained=(--tests 'ru.dikora.app.ui.screens.WeatherSwissNowEditorialUiTest' --tests 'ru.dikora.app.data.weather.WeatherDataIntegrityTest' --tests 'ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest' --tests 'ru.dikora.app.ui.screens.WeatherSixHourPrecipitationUiTest' --tests 'ru.dikora.app.ui.screens.WeatherSwissMastheadConsistencyUiTest' --tests 'ru.dikora.app.ui.screens.WeatherSixHourBoundedAmountTest' --tests 'ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest' --tests 'ru.dikora.app.ui.WeatherLastKnownUiTest' --tests 'ru.dikora.app.ui.WeatherForecastClockRollbackUiTest' --tests 'ru.dikora.app.data.weather.WeatherOutlookTest' --tests 'ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest' --tests 'ru.dikora.app.ui.WeatherStorageSignedZeroTest' --tests 'ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest')
+          uncertain=(--tests 'ru.dikora.app.data.weather.WeatherUncertainWriteTest')
+          for group in retained uncertain; do
+            declare -n filters="$group"
+            bash gradlew "${base[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/round4b-expiry-truth-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/round4b-expiry-truth-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/round4b-expiry-truth-$group-dry.txt"; then exit 1; fi
+            unset -n filters
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          mkdir "$RUNNER_TEMP/round4b-expiry-truth62"
+          for group in retained uncertain; do
+            test ! -e app/build/test-results/testDebugUnitTest
+            declare -n filters="$group"
+            rc=0
+            bash gradlew "${base[@]}" "${filters[@]}" > "$RUNNER_TEMP/round4b-expiry-truth-$group-test.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/round4b-expiry-truth-$group-test.rc"
+            echo "WEATHER_EXPIRY_TRUTH_GRADLE_RC group=$group rc=$rc"
+            if test -d app/build/test-results/testDebugUnitTest; then
+              mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/round4b-expiry-truth62/$group"
+            fi
+            unset -n filters
+          done
+          test "$(cat "$RUNNER_TEMP/round4b-expiry-truth-retained-test.rc")" = 0
+          test "$(cat "$RUNNER_TEMP/round4b-expiry-truth-uncertain-test.rc")" = 0
+      - name: Require exact 62 tests including mounted offline expiry and all prior receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          suites={"ru.dikora.app.ui.screens.WeatherSwissNowEditorialUiTest":["emptyGuestHasPassiveHeroButNeverFabricatesWeather","syntheticStoredCurrentUsesActualEditorialGeometryAndFields"],"ru.dikora.app.data.weather.WeatherDataIntegrityTest":["malformedForecastArrayAndSchemaArePreserved","ambiguousMapLocationsCannotBeSaved","exhaustedWeatherVersionsNeverWrapOrDecrease","weatherPhotoDeletionRejectsDirectoriesAndInvalidNames","sharedPhotoSurvivesReplacementAndLastReferenceControlsDeletion","discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto","newObservationCannotClaimAbsentPhoto","newObservationCannotClaimDirectoryAsPhoto","legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved","corruptedMetadataNeverAuthorizesPhotoDeletion","forecastForAnotherLocationIsRejectedAndCacheIsIdentified","freshCacheIsReusedUntilExactExpiryThenOfflineFallbackPreservesTimestamps","noCacheReturnsOriginalFailureAndDoesNotCreateForecast","rejectedSaveReturnsExplicitErrorWithUnchangedLastGoodForecast","cancellationDoesNotBecomeAnErrorFallbackOrSaveLateProviderData","unchangedObservationKeepsRevisionAcrossRepositoryReopen","staleObservationCannotOverwriteOrRecreateDeletedRecord","renamedMapPlaceWithoutCoordinatesInvalidatesOnlyItsOwnForecast","delayedForecastCannotOverwriteNewerCacheOrChangedLocation","conflictingAndStaleForecastCannotReplaceCurrentCache","metValidatorPersistsWithForecastAndIsRemovedWithPlace","corruptedMetMetadataDoesNotOverwriteSnapshot","delayedResponseCannotReplaceConcurrentCommitWithEarlierReceipt","selectionRoundTripInvalidatesInFlightResultButKeepsFavoriteAndPhoto","exceptionAfterReopenKeepsStaleCacheAndDoesNotExposeTransportDetails","validatedNetworkRefreshesOnceThenReusesCache","changedRegionWhileOfflineCancelsPendingRefresh","sixHourRainSurvivesReopeningWithoutCreatingHourlyRain"],"ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest":["revocationInsideStorageTransactionCannotPersistNewForecast","unchangedConsentAllowsOtherwiseIdenticalNewForecast"],"ru.dikora.app.ui.screens.WeatherSixHourPrecipitationUiTest":["sixHourOnlyKeepsItsOwnIntervalInNowPreviewAndHourlyCards","legacyOneHourRainKeepsExistingValueAndNoSixHourValueAppears"],"ru.dikora.app.ui.screens.WeatherSwissMastheadConsistencyUiTest":["currentCanonicalMastheadMatchesHomeBrandInkAndFilledSymbol","canonicalBackActionAndTruthfulGuestControlsRemainReal"],"ru.dikora.app.ui.screens.WeatherSixHourBoundedAmountTest":["tinyPositiveAmountsUseExplicitBoundWithoutZeroOrUnboundedText","zeroThresholdAndOrdinaryAmountsKeepTheirExactLegacyLabels"],"ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest":["freshLight100","freshLight200","freshDark100","freshDark200","missingLight100","missingLight200","missingDark100","missingDark200"],"ru.dikora.app.ui.WeatherLastKnownUiTest":["expiredCurrentOnlyCacheKeepsLastKnownValueVisible","expiredFuturePointIsNotPresentedAsLastKnownWeather","freshNearbyValuesAreStillShownNormally"],"ru.dikora.app.ui.WeatherForecastClockRollbackUiTest":["rollingClockBackHidesAlreadyReadForecastUntilTimeIsCorrected","mountedForecastReturnsAtExactReceiptTime","elapsedValidityDoesNotHideConfirmedHistoricalValues"],"ru.dikora.app.data.weather.WeatherUncertainWriteTest":["failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter"],"ru.dikora.app.data.weather.WeatherOutlookTest":["changingZoneRegroupsSamplesAcrossMidnightWithoutInventingCoverage","staleIsHistoryAndFutureReceiptOrOtherRegionIsRejected","solarEventsRespectCivilDateAcrossAntimeridianAndMissingPolarSupport","invalidMetricOrWrongRegionCannotEnterMetCache"],"ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest":["signedZeroLegacyCacheAllowsUnrelatedFavoriteWriteWithoutLoss","positiveZeroLegacyCacheKeepsOrdinaryFieldsAndFavoriteWrite"],"ru.dikora.app.ui.WeatherStorageSignedZeroTest":["observationZeroWriteIsConfirmed","unchangedPositiveZeroIsConfirmed"],"ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest":["mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather"]}
+          uncertain='ru.dikora.app.data.weather.WeatherUncertainWriteTest'
+          new_cls='ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest'
+          new_key=(new_cls,'mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather')
+          expected={(c,n) for c,names in suites.items() for n in names}
+          assert len(expected)==62 and len(suites)==14
+          temp=Path(os.environ['RUNNER_TEMP'])
+          root_dir=temp/'round4b-expiry-truth62'
+          seen=set()
+          outputs={}
+          failures=set()
+          rc_by_group={}
+          for group,expected_classes in [('retained',set(suites)-{uncertain}),('uncertain',{uncertain})]:
+              rc=temp/('round4b-expiry-truth-'+group+'-test.rc')
+              assert rc.is_file() and rc.stat().st_size<=8
+              rc_by_group[group]=rc.read_text().strip()
+              files=list((root_dir/group).glob('TEST-*.xml'))
+              assert len(files)==len(expected_classes) and all(f.stat().st_size<=4_000_000 for f in files)
+              for file in files:
+                  root=ET.parse(file).getroot()
+                  cls=root.get('name')
+                  assert cls in expected_classes and file.name=='TEST-'+cls+'.xml' and cls not in outputs
+                  assert root.get('tests')==str(len(suites[cls])) and root.get('skipped')=='0'
+                  cases=set()
+                  for case in root.iter('testcase'):
+                      key=(case.get('classname'),case.get('name'))
+                      assert key[0]==cls and key in expected and key not in seen and not case.findall('skipped')
+                      seen.add(key);cases.add(key[1])
+                      failed=case.findall('failure')+case.findall('error')
+                      if failed:
+                          failures.add(key)
+                          f=failed[0]
+                          typ=f.get('type','')
+                          allowed={'java.lang.AssertionError','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException'}
+                          print('WEATHER_EXPIRY_TRUTH_FAILURE',cls,key[1],typ if typ in allowed else 'other')
+                          frames=re.findall(r'(?m)^\s*at '+re.escape(cls)+r'\.([A-Za-z0-9_$]+)\([A-Za-z0-9]+\.kt:(\d{1,4})\)',f.text or '')
+                          for method,line in frames[:6]:print('WEATHER_EXPIRY_TRUTH_FRAME',cls,key[1],method,line)
+                  assert cases==set(suites[cls])
+                  outputs[cls]=[l for t in root.iter('system-out') for l in (t.text or '').splitlines() if l.startswith('WEATHER_')]
+                  print('WEATHER_EXPIRY_TRUTH_SUITE',cls,'PASS' if not any(k[0]==cls for k in failures) else 'FAIL',len(cases),'group='+group)
+          assert seen==expected and set(outputs)==set(suites)
+          if failures:
+              print('WEATHER_EXPIRY_TRUTH_FAILURE_SUMMARY count='+str(len(failures))+' onlyNew='+str(failures=={new_key}))
+              for l in outputs[new_cls]:
+                  if re.fullmatch(r'WEATHER_OFFLINE_EXPIRY_(CURRENT_OK cache=true source=true receipt=true validUntil=true sixHour=true preview=true|STALE_NOW_OK exactExpiry=true historical=true sameTime=true sixHour=true cache=true expiry=true noCurrent=true|STALE_HOURLY_OK sameTime=true sixHour=true cache=true expiry=true noCurrent=true) provider=NotConfigured writes=0 maps=0',l):
+                      print(l)
+              raise AssertionError('Do not alter source without exact new failure diagnosis')
+          assert rc_by_group=={'retained':'0','uncertain':'0'}
+          header='ru.dikora.app.ui.screens.WeatherSwissMastheadConsistencyUiTest'
+          now='ru.dikora.app.ui.screens.WeatherSwissNowEditorialUiTest'
+          h=outputs[header]
+          expected_header=['WEATHER_MASTHEAD_ORIGINAL_OK guest=true back=true controls=true writes=0 provider=NotConfigured maps=0',
+                           'WEATHER_MASTHEAD_BACK_CONTROL_OK guest=true backCalls=1 writes=0 provider=NotConfigured maps=0']
+          assert sorted(l for l in h if not l.startswith('WEATHER_MASTHEAD_MEASURE '))==sorted(expected_header)
+          measures=[re.fullmatch(r'WEATHER_MASTHEAD_MEASURE font100=(\d{1,5}) weight=(\d{1,4}) black=(\d{1,5}) blackW=(\d{1,3}) blackH=(\d{1,3}) red=(\d{1,5}) redW=(\d{1,3}) redH=(\d{1,3})',l) for l in h if l.startswith('WEATHER_MASTHEAD_MEASURE ')]
+          assert len(measures)==1 and measures[0]
+          f,weight,black,bw,bh,redInk,rw,rh=map(int,measures[0].groups())
+          assert f==3700 and weight==900 and 0<black<bw*bh<=390*844 and 0<redInk<rw*rh<=58*844
+          assert black>=1450 and bw>=150 and bh>=21 and redInk>=350 and rw>=37 and rh>=27
+          print('WEATHER_MASTHEAD_ACTUAL_MEASURE',f,weight,black,bw,bh,redInk,rw,rh)
+          lines=outputs[now]
+          fixed={
+           'WEATHER_NOW_ORIGINAL_OK case=empty truth=true locationControls=true noValues=true writes=0 requests=0 mapActions=0',
+           'WEATHER_NOW_ORIGINAL_OK case=seeded truth=true locationControls=true source=true values=5 banner=true writes=0 requests=0 mapActions=0',
+           'WEATHER_NOW_OLD_TEMP_MEASURE sp100=5400 weight=900',
+           'WEATHER_NOW_SUMMARY_OK temp=actual54sp cloud=actual60percent',
+           'WEATHER_NOW_METRICS_OK equal=3 actualUnits=true',
+           'WEATHER_NOW_HOURS_OK count=5 actualTimes=true actualValues=true equalColumns=true',
+           'WEATHER_NOW_DAYS_OK count=1 actualTime=true actualValue=true'}
+          from collections import Counter
+          prefixes=('WEATHER_NOW_HERO_NATIVE_OK ','WEATHER_NOW_OLD_METRICS_MEASURE ')
+          assert Counter(l for l in lines if not l.startswith(prefixes))==Counter(fixed)
+          metric=[re.fullmatch(r'WEATHER_NOW_OLD_METRICS_MEASURE ySpread=(\d{1,3})',l) for l in lines if l.startswith(prefixes[1])]
+          assert len(metric)==1 and metric[0] and 0<=int(metric[0][1])<=24
+          photos=[l for l in lines if l.startswith(prefixes[0])]
+          assert len(photos)==2
+          for l in photos:
+              m=re.fullmatch(r'WEATHER_NOW_HERO_NATIVE_OK width=390 height=155 samples=(\d{1,4}) bins=(\d{1,3}) matched=(\d{1,4}) bright=(\d{1,4})/(\d{1,4}) dark=(\d{1,4})/(\d{1,4})',l)
+              assert m is not None
+              n,b,hit,bright,bh,dark,dh=map(int,m.groups())
+              assert 100<=n<=1800 and 12<=b<=min(n,512) and 0<=hit<=n and hit*100>=n*75 and 10<=bright<=n and 10<=dark<=n and bright+dark<=n and 0<=bh<=bright and bh*100>=bright*60 and 0<=dh<=dark and dh*100>=dark*60 and bh+dh<=hit
+              print('WEATHER_MASTHEAD_RETAINED_NATIVE_PHOTO',n,b,hit,bright,bh,dark,dh)
+          def check(classname,expected_lines,prefix):
+              actual=[l for l in outputs[classname] if l.startswith(prefix)]
+              assert sorted(actual)==sorted(expected_lines),(classname,actual)
+              for line in expected_lines: print(line)
+          check('ru.dikora.app.ui.screens.WeatherSixHourPrecipitationUiTest',[
+              'WEATHER_SIX_HOUR_ONLY detail=true preview=true hourly=true truthfulEmpty=true writes=0 requests=0 mapActions=0',
+              'WEATHER_SIX_HOUR_LEGACY_CONTROL_OK writes=0 requests=0 mapActions=0'],'WEATHER_SIX_HOUR_')
+          check('ru.dikora.app.ui.screens.WeatherSixHourBoundedAmountTest',[
+              'WEATHER_SIX_HOUR_TINY_ONLY bounded=true labelsBounded=true lengthBounded=true neverZero=true',
+              'WEATHER_SIX_HOUR_TINY_LEGACY_CONTROL_OK zero=true threshold=true ordinary=true upper=true'],'WEATHER_SIX_HOUR_')
+          check('ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest',[
+              'WEATHER_LEGACY_ZERO_MIGRATION case=signed signedCount=3 confirmed=true favorite=true logicalPreserved=true rawUnchanged=false preflightDenied=false',
+              'WEATHER_LEGACY_ZERO_MIGRATION case=positive signedCount=0 confirmed=true favorite=true logicalPreserved=true rawUnchanged=false preflightDenied=false'],'WEATHER_LEGACY_ZERO_MIGRATION ')
+          check('ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest',[
+              'WEATHER_CONSENT_BOUNDARY_CONTROL_OK provider=1 transaction=1 authorized=true persistedNew=true',
+              'WEATHER_CONSENT_BOUNDARY_REVOKED provider=1 transaction=1 denied=true snapshotUnchanged=true bytesUnchanged=true reopenedOld=true'],'WEATHER_CONSENT_BOUNDARY_')
+          check(new_cls,[
+              'WEATHER_OFFLINE_EXPIRY_CURRENT_OK cache=true source=true receipt=true validUntil=true sixHour=true preview=true provider=NotConfigured writes=0 maps=0',
+              'WEATHER_OFFLINE_EXPIRY_STALE_NOW_OK exactExpiry=true historical=true sameTime=true sixHour=true cache=true expiry=true noCurrent=true provider=NotConfigured writes=0 maps=0',
+              'WEATHER_OFFLINE_EXPIRY_STALE_HOURLY_OK sameTime=true sixHour=true cache=true expiry=true noCurrent=true provider=NotConfigured writes=0 maps=0'],'WEATHER_OFFLINE_EXPIRY_')
+          print('WEATHER_OFFLINE_EXPIRY_TRUTH_ACCEPTED exact62 classes14 skip0 mountedExactExpiry1 allPrior61 retained; no provider activation or full integration claim')
+          PYCODE
