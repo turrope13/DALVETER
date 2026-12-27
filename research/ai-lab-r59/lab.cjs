@@ -39,7 +39,7 @@ function gateway(keys,pick=select,ms=27000){
  try{
  const [j]=await Promise.race([pick(q),new Promise((_,reject)=>{timer=setTimeout(reject,ms)})])
  const [ref,title,fact,url]=cards[i]
- send(200,{answer:j===i?fact+'\nR59 · '+title+' · '+url:no,ref:j===i?ref:null})
+ send(200,{answer:fact+'\nR59 · '+title+' · '+url,ref,confirmed:j===i})
  }catch{send(503)}finally{clearTimeout(timer);busy=false}
  })
  app.maxConnections=16
