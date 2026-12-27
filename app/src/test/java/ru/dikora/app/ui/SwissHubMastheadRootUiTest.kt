@@ -260,12 +260,6 @@ class SwissHubMastheadRootUiTest {
                     assertSamePeerGeometry(actualTile(hubTag,"Компас",deadline),
                         actualTile(hubTag,"Высота",deadline))
                     completeText(hubTag,"Компас");completeText(hubTag,"Высота")
-                    // The same real Map/Places and offline controls follow the field kit; reveal them by actual scrolling.
-                    // Never invoke either callback, preserve their original peer geometry and complete text checks.
-                    assertSamePeerGeometry(actualTile(hubTag,"Карта и места",deadline,reveal=true),
-                        actualTile(hubTag,"Офлайн-карты",deadline,reveal=true))
-                    completeText(hubTag,"Карта и места");completeText(hubTag,"Офлайн-карты")
-                    println("SWISS_TOOLS_MASTHEAD_FIELD_KIT_AND_NAVIGATION_OK visibleDirect=2 scrollNavigation=2 noMapAction=1")
                     null
                 }
                 "more" -> {
@@ -329,6 +323,15 @@ class SwissHubMastheadRootUiTest {
             verifyNativeBrand(markB,dashB,swiss.accent.toArgb())
             assertReadyGuest()
             println("SWISS_HUB_MASTHEAD_NATIVE_OK hub=$slug passive=1 rule=1 reference=1")
+            if (slug == "tools") {
+                // The same real Map/Places and offline controls follow the field kit; reveal them by actual scrolling.
+                // Never invoke either callback, preserve their original peer geometry and complete text checks.
+                assertSamePeerGeometry(actualTile(hubTag,"Карта и места",deadline,reveal=true),
+                    actualTile(hubTag,"Офлайн-карты",deadline,reveal=true))
+                completeText(hubTag,"Карта и места");completeText(hubTag,"Офлайн-карты")
+                println("SWISS_TOOLS_MASTHEAD_FIELD_KIT_AND_NAVIGATION_OK visibleDirect=2 scrollNavigation=2 noMapAction=1")
+                assertReadyGuest()
+            }
         } catch (failure: Throwable) {
             primaryFailure = failure
             throw failure
