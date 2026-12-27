@@ -102,6 +102,37 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
         }
     }
 
+    /** Read-only staged primary contract. No caller path/payload or mutation permission. */
+    enum class PrimaryModule(val logicalName: String) {
+        GEAR(RestorePrimaryReadbackSources.GEAR_PRIMARY_NAME),
+        PLANNER(RestorePrimaryReadbackSources.PLANNER_PRIMARY_NAME),
+    }
+    data class StagedReadRequest(
+        val operationId: UUID,
+        val role: RestoreCheckpointRole,
+        val module: PrimaryModule,
+        val selectedReference: RestoreSnapshotReference,
+        val expectedEntrySha256: String,
+        val expectedEntryLength: Long,
+    )
+    sealed interface StagedReadResult {
+        data object Unavailable : StagedReadResult
+        /** Immutable read-only logical bytes as strict canonical UTF-8. Never a permit or receipt. */
+        sealed interface Verified : StagedReadResult {
+            val operationId: UUID
+            val role: RestoreCheckpointRole
+            val module: PrimaryModule
+            val selectedReference: RestoreSnapshotReference
+            val entrySha256: String
+            val entryLength: Long
+            val canonicalUtf8: String
+        }
+    }
+
+    // Deliberate, compile-safe default for the reviewed B0b reader contract. No data published.
+    @Suppress("UNUSED_PARAMETER")
+    fun readStagedPrimary(request: StagedReadRequest): StagedReadResult = StagedReadResult.Unavailable
+
     private inline fun decide(block: () -> Decision): Decision = try {
         block()
     } catch (cancelled: CancellationException) {

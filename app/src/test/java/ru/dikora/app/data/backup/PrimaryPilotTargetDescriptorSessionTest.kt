@@ -8,6 +8,7 @@ import android.util.Xml
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption
+import java.security.MessageDigest
 import java.util.UUID
 import org.junit.Assert.*
 import org.junit.Rule
@@ -153,6 +154,119 @@ class PrimaryPilotTargetDescriptorSessionTest {
         }
     }
 
+    @Test fun exactPinnedPrimaryDocumentsShouldBeReadableByRoleAndModule() {
+        Fixture().use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            val expected = f.stagedExpectations(preparing.id)
+            assertEquals(4, expected.size)
+            val first = expected.first()
+            val observed = f.session.readStagedPrimary(first.first)
+            val decision = if (observed is PrimaryPilotTargetDescriptorSession.StagedReadResult.Verified) "VERIFIED" else "UNAVAILABLE"
+            println("PRIMARY_STAGED_VALID_OBSERVED $decision actualExclusive=true phase=PREPARING descriptorPinned=true pinnedPair=true ownedXml=true syntheticOnly=true noMutation=true")
+            // Sole intended B0b behavioral RED. All genuine descriptor prerequisites already passed.
+            assertTrue("Verified staged primary document must be available", observed is PrimaryPilotTargetDescriptorSession.StagedReadResult.Verified)
+            assertStaged(first, observed)
+            for (entry in expected.drop(1)) assertStaged(entry, f.session.readStagedPrimary(entry.first))
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            f.session.close()
+            requireNotNull(f.inspect(preparing.id, f.baseline.target)).use { reopened ->
+                assertEquals(PrimaryPilotTargetDescriptorSession.Decision.EXACT_REOPEN, reopened.inspectPinned(preparing.id))
+                for (entry in expected) assertStaged(entry, reopened.readStagedPrimary(entry.first))
+            }
+            assertEquals(prepared, f.journal.readForRecovery())
+        }
+    }
+
+    @Test fun wrongOperationRoleModuleReferenceOrEntryHashNeverPublishesDocument() {
+        Fixture().use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            val expected = f.stagedExpectations(preparing.id)
+            val request = expected.first().first
+            val otherReference = f.refs.read(preparing.id).candidate
+            val wrongRequests = listOf(
+                request.copy(operationId = UUID.randomUUID()),
+                request.copy(role = RestoreCheckpointRole.CANDIDATE),
+                request.copy(module = PrimaryPilotTargetDescriptorSession.PrimaryModule.PLANNER),
+                request.copy(selectedReference = otherReference),
+                request.copy(expectedEntrySha256 = "0".repeat(64)),
+                request.copy(expectedEntryLength = request.expectedEntryLength + 1),
+            )
+            for (bad in wrongRequests) assertEquals(PrimaryPilotTargetDescriptorSession.StagedReadResult.Unavailable, f.session.readStagedPrimary(bad))
+            assertEquals(PrimaryPilotTargetDescriptorSession.Decision.EXACT_REOPEN, f.session.inspectPinned(preparing.id))
+        }
+    }
+
+    @Test fun missingOrTamperedDescriptorAndStagedEntryNeverPublishDocument() {
+        Fixture().use { f ->
+            val preparing = f.begin()
+            f.pinActualReferences(preparing)
+            f.assertActualEvidence(preparing)
+            val request = f.stagedExpectations(preparing.id).first().first
+            assertEquals(PrimaryPilotTargetDescriptorSession.StagedReadResult.Unavailable, f.session.readStagedPrimary(request))
+            assertTrue(f.descriptorRoot.listFiles()!!.isEmpty())
+        }
+        Fixture().use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            val request = f.stagedExpectations(preparing.id).first().first
+            val descriptor = File(f.descriptorRoot, "${preparing.id}.primary-target-v1")
+            val damaged = descriptor.readBytes().also { it[it.lastIndex] = (it.last().toInt() xor 1).toByte() }
+            descriptor.writeBytes(damaged) // only the genuine owned test descriptor, not a live primary document
+            assertEquals(PrimaryPilotTargetDescriptorSession.StagedReadResult.Unavailable, f.session.readStagedPrimary(request))
+            assertArrayEquals(damaged, descriptor.readBytes())
+        }
+        for (remove in listOf(false, true)) {
+            Fixture().use { f ->
+                val preparing = f.prepareGenuineDescriptor()
+                val request = f.stagedExpectations(preparing.id).first().first
+                val root = f.snapshots.storageRoot().toFile()
+                val data = File(File(File(root, preparing.id.toString()), "BASELINE"), "data")
+                val staged = File(data, RestorePrimaryReadbackSources.GEAR_PRIMARY_NAME)
+                check(staged.canonicalFile == staged.absoluteFile && staged.parentFile == data && staged.toPath().startsWith(root.toPath()))
+                check(Files.isRegularFile(staged.toPath(), LinkOption.NOFOLLOW_LINKS))
+                val damaged = staged.readBytes().also { it[0] = (it[0].toInt() xor 1).toByte() }
+                if (remove) assertTrue(staged.delete()) else staged.writeBytes(damaged)
+                assertFalse(f.snapshots.verify(f.refs.read(preparing.id).baseline).verified)
+                assertEquals(PrimaryPilotTargetDescriptorSession.StagedReadResult.Unavailable, f.session.readStagedPrimary(request))
+                if (remove) assertFalse(staged.exists()) else assertArrayEquals(damaged, staged.readBytes())
+            }
+        }
+    }
+
+    @Test fun closedOrJournalChangedAdmissionAndForeignTargetDenyWithoutLiveEdits() {
+        Fixture().use { f ->
+            val preparing = f.prepareGenuineDescriptor()
+            val request = f.stagedExpectations(preparing.id).first().first
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            f.session.close()
+            requireNotNull(f.inspect(preparing.id, f.candidate.target)).use { foreign ->
+                assertEquals(PrimaryPilotTargetDescriptorSession.Decision.DENIED, foreign.inspectPinned(preparing.id))
+                assertEquals(PrimaryPilotTargetDescriptorSession.StagedReadResult.Unavailable, foreign.readStagedPrimary(request))
+                assertEquals(PrimaryPilotTargetDescriptorSession.StagedReadResult.Unavailable, f.session.readStagedPrimary(request))
+            }
+            requireNotNull(f.inspect(preparing.id, f.baseline.target)).use { reopened ->
+                assertEquals(PrimaryPilotTargetDescriptorSession.Decision.EXACT_REOPEN, reopened.inspectPinned(preparing.id))
+                val applying = f.journal.transitionForRecovery(prepared, RestoreJournalPhase.APPLYING)
+                assertEquals(applying, f.journal.readForRecovery())
+                assertEquals(PrimaryPilotTargetDescriptorSession.StagedReadResult.Unavailable, reopened.readStagedPrimary(request))
+                assertEquals(RestoreStartupDecision.RECOVERY_REQUIRED, RestoreStartupPolicy.inspect(f.journal).decision)
+            }
+            assertNull(f.inspect(preparing.id, f.baseline.target))
+        }
+    }
+
+    private fun assertStaged(expected: Pair<PrimaryPilotTargetDescriptorSession.StagedReadRequest, String>,
+        result: PrimaryPilotTargetDescriptorSession.StagedReadResult) {
+        val verified = result as PrimaryPilotTargetDescriptorSession.StagedReadResult.Verified
+        val request = expected.first
+        assertEquals(request.operationId, verified.operationId)
+        assertEquals(request.role, verified.role)
+        assertEquals(request.module, verified.module)
+        assertEquals(request.selectedReference, verified.selectedReference)
+        assertEquals(request.expectedEntrySha256, verified.entrySha256)
+        assertEquals(request.expectedEntryLength, verified.entryLength)
+        assertEquals(expected.second, verified.canonicalUtf8)
+    }
+
     private inner class Fixture : AutoCloseable {
         val journal = RestoreOperationJournal(folder.newFolder())
         val snapshots = RestoreSnapshotStore(folder.newFolder(), 65536L)
@@ -178,6 +292,28 @@ class PrimaryPilotTargetDescriptorSessionTest {
             val after = snapshots.create(record.id, RestoreSnapshotKind.CANDIDATE, candidate.sources(), ::guard)
             refs.persist(RestoreSnapshotReferences(before, after), snapshots, ::guard)
             guard()
+        }
+        fun prepareGenuineDescriptor(): RestoreOperationJournal.Record {
+            val record = begin()
+            pinActualReferences(record)
+            assertActualEvidence(record)
+            assertEquals(PrimaryPilotTargetDescriptorSession.Decision.PINNED, session.pinBeforePrepared(record.id))
+            assertEquals(PrimaryPilotTargetDescriptorSession.Decision.EXACT_REOPEN, session.inspectPinned(record.id))
+            assertEquals(setOf("${record.id}.primary-target-v1"), descriptorRoot.list()!!.toSet())
+            return record
+        }
+        fun stagedExpectations(id: UUID): List<Pair<PrimaryPilotTargetDescriptorSession.StagedReadRequest, String>> {
+            val pair = refs.read(id)
+            return listOf(RestoreCheckpointRole.BASELINE to baseline, RestoreCheckpointRole.CANDIDATE to candidate).flatMap { (role, source) ->
+                val reference = if (role == RestoreCheckpointRole.BASELINE) pair.baseline else pair.candidate
+                val docs = source.sources().associate { it.name to it.open().use { stream -> stream.readBytes().toString(Charsets.UTF_8) } }
+                PrimaryPilotTargetDescriptorSession.PrimaryModule.values().map { module ->
+                    val text = docs.getValue(module.logicalName)
+                    val bytes = text.toByteArray(Charsets.UTF_8)
+                    val hash = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+                    PrimaryPilotTargetDescriptorSession.StagedReadRequest(id, role, module, reference, hash, bytes.size.toLong()) to text
+                }
+            }
         }
         fun assertActualEvidence(record: RestoreOperationJournal.Record) {
             assertTrue(session.isHeld())
