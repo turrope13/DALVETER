@@ -16,6 +16,17 @@ class AiRepository(
     val cloudProvider: CloudAiProvider = CloudAiProvider(),
     val localLlmProvider: LocalLlmProvider? = null
 ) {
+    private var onlinePilotTransport: AiOnlinePilotTransport? = null
+
+    /** Isolated injection seam. Ordinary construction has no pilot transport. */
+    internal constructor(
+        storage: AiStorage,
+        gateway: AiContextGateway,
+        onlinePilotTransport: AiOnlinePilotTransport,
+    ) : this(storage, gateway) {
+        this.onlinePilotTransport = onlinePilotTransport
+    }
+
     fun load(): AiLoadResult = storage.load()
 
     fun updatePreferences(transform: (AiPreferences) -> AiPreferences): AiWriteResult = storage.update { snapshot ->

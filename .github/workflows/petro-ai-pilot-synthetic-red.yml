@@ -1,0 +1,223 @@
+name: DALVETER AI synthetic deny-default original entry synthetic fake-contract strict RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-ai-pilot-synthetic-red-20261227']
+    paths: ['.github/workflows/petro-ai-pilot-synthetic-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ai-pilot-synthetic-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ai-pilot-synthetic-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '5b73a1cae2941d237eb7e3aa9cfb0380a2cc7482' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ai-pilot-synthetic-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 5b73a1cae2941d237eb7e3aa9cfb0380a2cc7482
+      SOURCE_TREE: 8b8a77600ab1bbb8b5e70b22183c37f82983da56
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact accepted deny-default parent and unused internal seam
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          f=app/src/test/java/ru/dikora/app/data/ai/AiOnlinePilotDeniedDefaultTest.kt
+          w=.github/workflows/petro-ai-pilot-synthetic-red.yml
+          p=app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt
+          i=app/src/main/java/ru/dikora/app/data/ai/AiOnlinePilotTransport.kt
+          t=app/src/test/java/ru/dikora/app/data/ai/AiOnlinePilotSyntheticContractTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\nM\t%s\nA\t%s\n' "$w" "$i" "$p" "$t")"
+          test "$(git rev-parse HEAD:$f)" = 825e61dbef072254bae00f86abdc807670ba7924
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiReservedPilotCommandTest.kt)" = 275c142ae160053454e8a23fdfdea7544b057229
+          test "$(git rev-parse "$SOURCE:$p")" = 13f912e4aabfb1f6a379afbe4d653d40eeb63113
+          test "$(git rev-parse HEAD:$p)" = e8524769671dc2dd29622b03ddb5fcab430b8ac4
+          test "$(git rev-parse HEAD:$i)" = 4ce3c6a38a922cb0383adb1a32572518fca996cd
+          test "$(git rev-parse HEAD:$t)" = 66722f8a6a9189118e4d407b69cb6985ca9812f8
+          printf '%s  %s\n' faf051d097ff0fe964ab75929f5906f3f015b70107ed22348d00db02bcad2fbd "$p" 0a384b8fa6c42d9737d936921bf3947d3b165bc93d06576fba4e012d87ff8622 "$i" 2a42a0bf4e6ea7ccccdf03d734ad4512c4c3cd147786b6227eb8be40066a81da "$t" | sha256sum --check
+          python3 - <<'PYDIFF'
+          import os,subprocess
+          from pathlib import Path
+          p='app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt'
+          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+p]).decode()
+          a=') {\n    fun load(): AiLoadResult = storage.load()'
+          b=''') {
+              private var onlinePilotTransport: AiOnlinePilotTransport? = null
+
+              /** Isolated injection seam. Ordinary construction has no pilot transport. */
+              internal constructor(
+                  storage: AiStorage,
+                  gateway: AiContextGateway,
+                  onlinePilotTransport: AiOnlinePilotTransport,
+              ) : this(storage, gateway) {
+                  this.onlinePilotTransport = onlinePilotTransport
+              }
+
+              fun load(): AiLoadResult = storage.load()'''
+          assert old.count(a)==1 and old.replace(a,b).encode()==Path(p).read_bytes()
+          print('AI_PILOT_SYNTHETIC_UNUSED_SEAM_EXACT_OK')
+          PYDIFF
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt)" = 8400734544b01a8849ef03d7219a69c18baa19f4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiContext.kt)" = ba06c53e6a9d23fa50c7cb8f0697357ee960c632
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt)" = 91907d5412c009fbfc1bd69e9abfd1981b0af699
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiTextPrivacy.kt)" = fc3d79b822aa698b8fab35399149dfda268a3aa6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/FieldAdvicePolicy.kt)" = 3abee59a6255ac51eb610a84c5a638da33da63a8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiLocalEngine.kt)" = 2772a2549387ebf4f43295c74de9f0c65db71b99
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = b391ef4d906d1a80c75e4932aefcb50c654ad27d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiAssistantDraftUiTest.kt)" = 4eefe26b38db65749efbc5c39bdb0c7c3e40f47f
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ai-pilot-red.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$i" "$t"
+          git update-index --cacheinfo "100644,13f912e4aabfb1f6a379afbe4d653d40eeb63113,$p"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-ai-pilot-red.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ai-pilot-synthetic-red" >> "$GITHUB_ENV"
+          echo 'AI_PILOT_SYNTHETIC_SCOPE_OK unused seam only; exact deny guards and original6 unchanged'
+      - name: Bind exact actual deny-default GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52166191593'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52166191593 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-default-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161310335868 and job['run_id']==52166191593 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict RED parent and only deny-default command guards','Run exact original four repository and two parser tests, no packages or model','Require exact six passing tests and all six denial cases'):
+              assert steps.get(n)==('completed','success')
+          print('AI_PILOT_SYNTHETIC_PRIOR6_GREEN_METADATA_OK')
+          PY
+      - name: Run exact original six then fake contract seven independently, no packages or model
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          for group in original fake; do
+            if [[ "$group" = original ]]; then
+              filters=(--tests ru.dikora.app.data.ai.AiOnlinePilotDeniedDefaultTest --tests ru.dikora.app.data.ai.AiReservedPilotCommandTest)
+            else
+              filters=(--tests ru.dikora.app.data.ai.AiOnlinePilotSyntheticContractTest)
+            fi
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/ai-pilot-synthetic-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/ai-pilot-synthetic-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/ai-pilot-synthetic-$group-dry.txt"; then exit 1; fi
+            if [[ "$group" = original ]]; then bash scripts/ci/cache-robolectric-sdks.sh; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/ai-pilot-synthetic-$group.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/ai-pilot-synthetic-$group-rc"
+            echo "AI_PILOT_SYNTHETIC_GRADLE_RC group=$group rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/ai-pilot-synthetic-$group.log" | tail -20 || true
+            test "$rc" = 0 || test "$rc" = 1
+            mkdir "$RUNNER_TEMP/ai-pilot-synthetic-$group-xml"
+            cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/ai-pilot-synthetic-$group-xml/"
+          done
+      - name: Require exact five behavioral REDs and eight passing original or fake controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.data.ai.AiOnlinePilotDeniedDefaultTest'
+          parser='ru.dikora.app.data.ai.AiReservedPilotCommandTest'
+          fake='ru.dikora.app.data.ai.AiOnlinePilotSyntheticContractTest'
+          red={
+              'explicitGrantSendsOnlySanitizedQuestionAndPersistsRemoteEvidence':'AI_PILOT_FAKE_REQUIRED case=positive accepted=0 blocked=2 calls=0',
+              'unavailableAndTimeoutUseOnlyTruthfulOfflineFallback':'AI_PILOT_FAKE_REQUIRED case=fallback accepted=0 blocked=4 calls=0',
+              'explicitRiskKnowledgeWeatherSafetyPersonalAndFixedHelpRemainLocal':'AI_PILOT_FAKE_REQUIRED case=localPriority accepted=0 blocked=6 calls=0',
+              'changedConsentOrRevisionBeforeSendAndDuringRequestCannotPersistRemote':'AI_PILOT_FAKE_REQUIRED case=revision before=0 during=0 noTransition=4 calls=0',
+              'cancellationPropagatesWithoutPersistingOrFallback':'AI_PILOT_FAKE_REQUIRED case=cancellation accepted=0 blocked=2 calls=0'
+          }
+          expected={cls:{'explicitPilotCommandMustFailClosedBeforeSavingOnAskAndStream','disabledAssistantStillRejectsBothEntriesWithoutHistoryChanges','ordinaryOfflineQuestionKeepsExistingAskAndStreamBehavior','ordinaryRiskRefusalAndSyntheticKnowledgeSourcesStayLocal'},parser:{'reservedFirstTokenIsRecognizedEvenWithoutValidGrant','ordinaryTextAndLongerTokensAreNotReservedCommands'},fake:set(red)|{'disabledConsentInvalidGrantAndNullTransportDenyWithoutHistory','ordinaryQuestionWithInjectedFakeNeverUsesPilot'}}
+          seen=set();output={};failed={}
+          for group,classes in [('original',{cls,parser}),('fake',{fake})]:
+              files=list((temp/('ai-pilot-synthetic-'+group+'-xml')).glob('TEST-*.xml'))
+              assert {p.name for p in files}=={'TEST-'+c+'.xml' for c in classes}
+              for p in files:
+                  assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+                  root=ET.parse(p).getroot();c=root.get('name')
+                  assert c in classes and root.get('tests')==str(len(expected[c])) and root.get('skipped')=='0' and root.get('errors')=='0'
+                  for t in root.iter('testcase'):
+                      n=t.get('name');assert t.get('classname')==c and n in expected[c] and (c,n) not in seen and t.find('skipped') is None
+                      seen.add((c,n));errors=t.findall('failure')+t.findall('error');assert len(errors)<=1
+                      if not errors:print('AI_PILOT_SYNTHETIC_TEST',n,'PASS');continue
+                      e=errors[0];failed[(c,n)]=e;print('AI_PILOT_SYNTHETIC_TEST',n,'FAIL',e.get('type','other'))
+                      for k in re.findall(r'Ai(?:OnlinePilotDeniedDefault|ReservedPilotCommand|OnlinePilotSyntheticContract)Test\.kt:([0-9]{1,5})',e.text or '')[:6]:print('AI_PILOT_SYNTHETIC_SAFE_FRAME',n,k)
+                  output[c]='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          assert seen=={(c,n) for c,ns in expected.items() for n in ns} and len(seen)==13
+          for c,lines in output.items():
+              for l in lines:
+                  if re.fullmatch(r'AI_PILOT_(?:DEFAULT|RESERVED|FAKE)_[A-Z_]+ [A-Za-z0-9_= ]+',l):print(l)
+          assert set(failed)=={(fake,n) for n in red}
+          for n,msg in red.items():
+              e=failed[(fake,n)];assert e.get('type')=='java.lang.AssertionError' and msg in e.get('message','')
+          lines=output[fake]
+          for msg,n in zip(red.values(),(2,4,6,4,2)):assert lines.count(msg+' expected='+str(n))==1
+          assert lines.count('AI_PILOT_FAKE_CONTROL case=denied cases=14 fakeCalls=0 writes=0 callbacks=0')==1
+          assert lines.count('AI_PILOT_FAKE_CONTROL case=ordinary cases=2 fakeCalls=0')==1
+          lines=output[cls]
+          assert lines.count('AI_PILOT_DEFAULT_REQUIRED denied=6 saved=0 changed=0 callbacks=0 total=6')==1
+          for line in ('AI_PILOT_DEFAULT_CONTROL case=disabled entries=2 historyUnchanged=true callbacks=0','AI_PILOT_DEFAULT_CONTROL case=ordinary entries=2 historySaved=true callbacks=0','AI_PILOT_DEFAULT_CONTROL case=localEvidence riskRefusal=true knowledgeSource=true'):
+              assert lines.count(line)==1
+          assert sorted(l for l in output[parser] if l.startswith('AI_PILOT_RESERVED_BOUNDARY_OK'))==['AI_PILOT_RESERVED_BOUNDARY_OK ordinary=14','AI_PILOT_RESERVED_BOUNDARY_OK reserved=9']
+          assert (temp/'ai-pilot-synthetic-original-rc').read_text().strip()=='0' and (temp/'ai-pilot-synthetic-fake-rc').read_text().strip()=='1'
+          print('AI_PILOT_SYNTHETIC_STRICT_RED_EXPECTED exact13 red5 controls8 original6 fakeCalls0 noTransportImplementation=1 noCloudKey=1 noModel=1 packages=0 behaviorUnchanged=1')
+          PY
