@@ -1,0 +1,180 @@
+name: DALVETER combined unchanged Planner Journal native art diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4ab-planner-journal-native-art-diagnostic-20261227']
+    paths: ['.github/workflows/petro-round4ab-planner-journal-native-art-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-round4ab-planner-journal-native-art-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4ab-planner-journal-native-art-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'f65efa6c42b5a571091336bbbefb082cb9c8d482' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4ab-planner-journal-native-art-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE: f65efa6c42b5a571091336bbbefb082cb9c8d482
+      SOURCE_TREE: b5514e4db078256bebca2f47a2ead5a722ffb291
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged combined source and original Planner Journal native art test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE cdc5e87c1c2aacee25c617ee2a46d293e38590c2"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-round4ab-planner-journal-native-art-diagnostic.yml)"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-current.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-round4ab-planner-journal-native-art-diagnostic.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-current.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2NativeArtUiTest.kt)" = 18e3967b8340cc418326f39fea61047f1ea59b57
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2NativeArtUiTest.kt)" = 18e3967b8340cc418326f39fea61047f1ea59b57
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 18470a98b8bf6f11f7c090112f5db0db1e889754
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 18470a98b8bf6f11f7c090112f5db0db1e889754
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt)" = 8f286bfdcb65ecbadfab7eb3afcaaec248975238
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt)" = 8f286bfdcb65ecbadfab7eb3afcaaec248975238
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt)" = 654bff23e9dd7e368a89b54feacfd7febe4fa8db
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt)" = 654bff23e9dd7e368a89b54feacfd7febe4fa8db
+          test "$(git rev-parse HEAD:app/src/main/assets/images/planner_hero.jpg)" = f4ec57ed10ef588e275006e3e2bec59e1a2d0de6
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/main/assets/images/planner_hero.jpg)" = f4ec57ed10ef588e275006e3e2bec59e1a2d0de6
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-current-diag" >> "$GITHUB_ENV"
+          echo 'PLANNER_JOURNAL_NATIVE_ART_DIAG_SCOPE_OK unchanged source/test/asset blobs'
+      - name: Bind exact failed combined full and accepted prior full receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          prefix='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'
+          rows=[
+              (52141591932,161231631980,'4ad3a3b622054f2015299282c599d48368ffdf72','integration/petro-round4ab-r59-neutral-fieldkit-photo-partitioned-full-20261227','.github/workflows/petro-round4ab-r59-neutral-fieldkit-photo-partitioned-full.yml','DALVETER Round4AB R59 neutral field-kit photo partitioned full regression (no visual acceptance)','failure',{'Verify source scope and existing wrapper':'success','Require actual Round4A full and isolated Round4B Weather 61 metadata':'success','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB':'failure','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'}),
+              (52136147459,161214092831,'1e3936783dd5e9d41b38a5493f0178ba5e1b086a','integration/petro-round4ab-r59-neutral-partitioned-full-index-fix-20261227','.github/workflows/petro-round4ab-r59-neutral-partitioned-full-index-fix.yml','DALVETER Round4AB R59 neutral partitioned full regression index fix (no visual acceptance)','success',{'Verify source scope and existing wrapper':'success','Verify full JVM evidence, exact known skip and Lint without packaging':'success'}),
+              (52140095617,161226789281,'766b971af8878db526d2bc230e1ef909aa0c2c87','integration/petro-swiss-fieldkit-photo-oracle-green-20261227','.github/workflows/petro-swiss-fieldkit-photo-oracle-green.yml','DALVETER exact Swiss Tools field-kit photo corrected bilinear oracle and native negatives','success',{'Verify exact numeric diagnostic parent and test-only oracle correction':'success','Require exact four GREEN tests and eight native positive and negative proofs':'success'}),
+          ]
+          allowed={prefix+str(row[0])+suffix for row in rows for suffix in ('','/jobs?filter=latest&per_page=100')}
+          def get(url):
+              assert url in allowed
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          for run,job_id,head,branch,path,name,conclusion,needed in rows:
+              base=prefix+str(run);r=get(base);j=get(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path and r['name']==name
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']==conclusion
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0];assert job['id']==job_id and job['head_sha']==head and job['status']=='completed' and job['conclusion']==conclusion
+              steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+              for step,state in needed.items():assert steps.get(step)==('completed',state)
+              print('PLANNER_JOURNAL_NATIVE_ART_DIAG_PRIOR_METADATA_OK',run,job_id,conclusion)
+          PYMETA
+      - name: Run exact original native art method in one fresh JVM without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.DalveterPlannerJournalV2NativeArtUiTest.bothDecorativeStripsMatchRealBundledPhotoAndMotifsDraw)
+          dry="$RUNNER_TEMP/planner-journal-art-dry.txt"
+          bash gradlew "${args[@]}" --dry-run > "$dry" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$dry"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$dry"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/planner-journal-art.log" 2>&1 || rc=$?
+          test "$rc" = 0 || test "$rc" = 1
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/planner-journal-art.rc"
+          echo "PLANNER_JOURNAL_NATIVE_ART_DIAG_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/planner-journal-art.log" | tail -20 || true
+      - name: Classify exact original native art identity and bounded numeric receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          key=('ru.dikora.app.ui.screens.DalveterPlannerJournalV2NativeArtUiTest','bothDecorativeStripsMatchRealBundledPhotoAndMotifsDraw')
+          temp=Path(os.environ['RUNNER_TEMP'])
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+key[0]+'.xml'}
+          p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+          root=ET.parse(p).getroot();assert root.tag=='testsuite' and root.get('name')==key[0] and root.get('tests')=='1'
+          cases=list(root.iter('testcase'));assert len(cases)==1
+          c=cases[0];assert (c.get('classname'),c.get('name'))==key and c.find('skipped') is None
+          failures=c.findall('failure')+c.findall('error');assert len(failures)<=1
+          rc=(temp/'planner-journal-art.rc').read_text().strip();assert rc==('1' if failures else '0')
+          out=[l for n in root.iter('system-out') for l in (n.text or '').splitlines()]
+          pattern=r'PLANNER_JOURNAL_V2_NATIVE_ART_OK scope=(planner|journal) samples=([0-9]{1,6}) matched=([0-9]{1,6}) bins=([0-9]{1,6}) motifPixels=([0-9]{1,6})'
+          receipts={}
+          for line in out:
+              q=re.fullmatch(pattern,line)
+              if not q:continue
+              scope,*v=q.groups();samples,matched,bins,motif=map(int,v)
+              assert scope not in receipts and samples>=20 and 0<=matched<=samples and matched*100>=samples*80 and bins>=4 and motif>=12
+              receipts[scope]=(samples,matched,bins,motif);print(line)
+          digest=hashlib.sha256(json.dumps([key],separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('PLANNER_JOURNAL_NATIVE_ART_DIAG_EXACT',1,'digest',digest,'pass',int(not failures),'fail',int(bool(failures)))
+          if failures:
+              e=failures[0];typ=e.get('type','')
+              assert re.fullmatch(r'[A-Za-z_][A-Za-z0-9_$.]{0,159}',typ)
+              msg=(e.get('message') or '')+' '+(e.text or '')
+              patterns=(r'(planner|journal) real photo matches crop reference',r'(planner|journal) real photo sample coverage',r'(planner|journal) actual decorative line pixels')
+              for pat in patterns:
+                  for scope in sorted(set(re.findall(pat,msg))):print('PLANNER_JOURNAL_NATIVE_ART_DIAG_SAFE',scope,pat.split(') ',1)[1])
+              frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',e.text or '')
+              for frame in frames[:6]:print('PLANNER_JOURNAL_NATIVE_ART_DIAG_FRAME',frame)
+              print('PLANNER_JOURNAL_NATIVE_ART_DIAG_FRESH_FAILURE',typ,'cause unconfirmed')
+          else:
+              assert set(receipts)=={'planner','journal'}
+              print('PLANNER_JOURNAL_NATIVE_ART_DIAG_FRESH_PASS original failure not reproduced; cause unconfirmed')
+          print('PLANNER_JOURNAL_NATIVE_ART_DIAG_ONLY no full acceptance, no source changes or packages')
+          PY
