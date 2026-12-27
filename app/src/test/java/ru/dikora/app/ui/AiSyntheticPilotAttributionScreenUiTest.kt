@@ -130,8 +130,8 @@ class AiSyntheticPilotAttributionScreenUiTest {
         node.performScrollTo().assertIsDisplayed()
         val full=node.getUnclippedBoundsInRoot()
         val visible=node.getBoundsInRoot()
-        assertEquals(full.width.value,visible.width.value,1f)
-        assertEquals(full.height.value,visible.height.value,1f)
+        assertEquals((full.right-full.left).value,(visible.right-visible.left).value,1f)
+        assertEquals((full.bottom-full.top).value,(visible.bottom-visible.top).value,1f)
         val results=mutableListOf<TextLayoutResult>()
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(results))}
         val l=results.single()
