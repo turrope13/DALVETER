@@ -46,7 +46,7 @@ class WeatherSwissOfflineSixHourExpiryUiTest {
     @Test fun mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather() {
         render()
         await(hasText(WeatherDataStatus.CURRENT.label)).performScrollTo().assertIsDisplayed()
-        assertOfflineAndNoInventedAmounts()
+        assertOfflineAndNoInventedAmounts(nowSection=true)
         assertSource("действует до")
         await(hasText("Ближайший почасовой прогноз")).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Последние сохранённые значения · не текущая погода").assertDoesNotExist()
@@ -67,7 +67,7 @@ class WeatherSwissOfflineSixHourExpiryUiTest {
         compose.onNodeWithTag("weather-swiss-now-hours",useUnmergedTree=true).assertDoesNotExist()
         await(hasText(formatWeatherForecastTime(now))).performScrollTo().assertIsDisplayed()
         await(hasText(full)).performScrollTo().assertIsDisplayed()
-        assertOfflineAndNoInventedAmounts()
+        assertOfflineAndNoInventedAmounts(nowSection=true)
         assertNoEffects()
         println("WEATHER_OFFLINE_EXPIRY_STALE_NOW_OK exactExpiry=true historical=true sameTime=true sixHour=true cache=true expiry=true noCurrent=true provider=NotConfigured writes=0 maps=0")
 
@@ -78,7 +78,7 @@ class WeatherSwissOfflineSixHourExpiryUiTest {
         assertSource("срок действия истёк:")
         await(hasText(formatWeatherForecastTime(now))).performScrollTo().assertIsDisplayed()
         await(hasText(full)).performScrollTo().assertIsDisplayed()
-        assertOfflineAndNoInventedAmounts()
+        assertOfflineAndNoInventedAmounts(nowSection=false)
         assertNoEffects()
         println("WEATHER_OFFLINE_EXPIRY_STALE_HOURLY_OK sameTime=true sixHour=true cache=true expiry=true noCurrent=true provider=NotConfigured writes=0 maps=0")
     }
@@ -124,9 +124,19 @@ class WeatherSwissOfflineSixHourExpiryUiTest {
             and hasText("Фиксированные тестовые данные · без сети",substring=true)).performScrollTo().assertIsDisplayed()
     }
 
-    private fun assertOfflineAndNoInventedAmounts() {
-        compose.onNodeWithText(WeatherDataStatus.NOT_CONFIGURED.label).assertExists()
-        compose.onNodeWithText("Онлайн-прогноз не подключён. Погодный дневник работает без интернета.").assertExists()
+    private fun assertOfflineAndNoInventedAmounts(nowSection:Boolean) {
+        if (nowSection && metCityPilotEnabled()) {
+            // Debug acceptancepilot NOW intentionally replaces the generic offline status with an empty pilot-region prompt.
+            await(hasText("Выбери регион в настройках.")).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText(WeatherDataStatus.NOT_CONFIGURED.label).assertDoesNotExist()
+            compose.onNodeWithText("Онлайн-прогноз не подключён. Погодный дневник работает без интернета.").assertDoesNotExist()
+            compose.onNodeWithText("Источник: MET Norway / CC BY 4.0",substring=true).assertDoesNotExist()
+            for(tag in listOf("weather-swiss-pilot-now-summary","weather-swiss-pilot-now-hours","weather-swiss-pilot-now-days"))
+                compose.onNodeWithTag(tag,useUnmergedTree=true).assertDoesNotExist()
+        } else {
+            compose.onNodeWithText(WeatherDataStatus.NOT_CONFIGURED.label).assertExists()
+            compose.onNodeWithText("Онлайн-прогноз не подключён. Погодный дневник работает без интернета.").assertExists()
+        }
         compose.onNodeWithText("Проверить обновление прогноза").assertDoesNotExist()
         compose.onNodeWithText("Получить прогноз").assertDoesNotExist()
         compose.onNodeWithText("Осадки:",substring=true).assertDoesNotExist()
