@@ -191,10 +191,102 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
 
     /** Diagnostic binding decision only, never a permit or a writer. */
     enum class BindingDecision { DENIED, BOUND, EXACT_REOPEN }
-    @Suppress("UNUSED_PARAMETER")
-    fun pinOperationBindingBeforePrepared(operationId: UUID): BindingDecision = BindingDecision.DENIED
-    @Suppress("UNUSED_PARAMETER")
-    fun inspectOperationBinding(operationId: UUID): BindingDecision = BindingDecision.DENIED
+    @Synchronized
+    fun pinOperationBindingBeforePrepared(operationId: UUID): BindingDecision {
+        if (inspectionOnly || !lease.isHeld() || bindingRootIdentity == null) return BindingDecision.DENIED
+        return bindingDecision {
+            val record = requireNotNull(journal.readForRecovery())
+            check(record.id == operationId && record.state == RestoreJournalPhase.PREPARING)
+            val root = checkedBindingRoot(record)
+            val path = root.resolve("$operationId.primary-operation-binding-v1")
+            check(directoryNames(root).isEmpty())
+            val expected = expectedOperationBinding(record)
+            check(checkedBindingRoot(record) == root && directoryNames(root).isEmpty())
+            FileChannel.open(path, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS).use { output ->
+                val buffer = ByteBuffer.wrap(expected)
+                while (buffer.hasRemaining()) {
+                    checkedBindingRoot(record)
+                    check(output.write(buffer) > 0)
+                }
+                output.force(true)
+            }
+            check(directoryNames(root) == setOf(path.fileName.toString()))
+            check(readBounded(path, 16384).contentEquals(expected))
+            check(expectedOperationBinding(record).contentEquals(expected))
+            check(checkedBindingRoot(record) == root && directoryNames(root) == setOf(path.fileName.toString()))
+            check(readBounded(path, 16384).contentEquals(expected))
+            BindingDecision.BOUND
+        }
+    }
+
+    @Synchronized
+    fun inspectOperationBinding(operationId: UUID): BindingDecision {
+        if (!lease.isHeld() || bindingRootIdentity == null) return BindingDecision.DENIED
+        return bindingDecision {
+            val record = requireNotNull(journal.readForRecovery())
+            check(record.id == operationId && record.state in setOf(RestoreJournalPhase.PREPARING, RestoreJournalPhase.PREPARED))
+            if (inspectionOnly) check(record == inspectionRecord)
+            val root = checkedBindingRoot(record)
+            val path = root.resolve("$operationId.primary-operation-binding-v1")
+            check(directoryNames(root) == setOf(path.fileName.toString()))
+            val observed = readBounded(path, 16384)
+            val expected = expectedOperationBinding(record)
+            check(observed.contentEquals(expected))
+            check(expectedOperationBinding(record).contentEquals(expected))
+            check(checkedBindingRoot(record) == root && directoryNames(root) == setOf(path.fileName.toString()))
+            check(readBounded(path, 16384).contentEquals(expected))
+            BindingDecision.EXACT_REOPEN
+        }
+    }
+
+    private inline fun bindingDecision(block: () -> BindingDecision): BindingDecision = try {
+        block()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        BindingDecision.DENIED
+    }
+
+    private fun checkedBindingRoot(record: RestoreOperationJournal.Record): Path {
+        guard(record)
+        val acquired = requireNotNull(bindingRootIdentity)
+        val root = checkedRestoreRoot(acquired.path.toFile())
+        check(rootIdentity(root) == acquired)
+        requireDisjointRestoreRoots(*(roots() + root).toTypedArray())
+        return root
+    }
+
+    /** Independently re-derive the diagnostic binding; no permit, token, or live writer. */
+    private fun expectedOperationBinding(record: RestoreOperationJournal.Record): ByteArray {
+        val root = checkedBindingRoot(record)
+        check(inspectPinned(record.id) == Decision.EXACT_REOPEN)
+        val descriptor = readBounded(descriptorPath(record.id), 16384)
+        val pair = references.read(record.id) { checkedBindingRoot(record) }
+        check(pair.operationId == record.id)
+        val body = buildString {
+            append("1|${record.id}|${target.ownerId}\n")
+            append("binding-root|${requireNotNull(bindingRootIdentity).digest()}\n")
+            append("descriptor|${descriptor.size}|${sha(descriptor)}\n")
+            for ((role, ref) in listOf(RestoreCheckpointRole.BASELINE to pair.baseline, RestoreCheckpointRole.CANDIDATE to pair.candidate)) {
+                append("${role.name}|${ref.manifestSha256}\n")
+                val entries = manifestEntries(ref)
+                for (module in PrimaryModule.values()) {
+                    val entry = entries.single { it.name == module.logicalName }
+                    val result = readStagedPrimary(StagedReadRequest(record.id, role, module, ref, entry.sha256, entry.size))
+                    check(result is StagedReadResult.Verified && result.operationId == record.id &&
+                        result.role == role && result.module == module && result.selectedReference == ref &&
+                        result.entrySha256 == entry.sha256 && result.entryLength == entry.size)
+                    append("${module.logicalName}|${entry.size}|${entry.sha256}\n")
+                }
+            }
+        }.toByteArray(Charsets.UTF_8)
+        check(checkedBindingRoot(record) == root)
+        check(references.read(record.id) { checkedBindingRoot(record) } == pair)
+        check(inspectPinned(record.id) == Decision.EXACT_REOPEN)
+        check(readBounded(descriptorPath(record.id), 16384).contentEquals(descriptor))
+        check(checkedBindingRoot(record) == root)
+        return (body + "sha256|${sha(body)}\n".toByteArray(Charsets.UTF_8)).also { check(it.size in 1..16384) }
+    }
 
     private inline fun decide(block: () -> Decision): Decision = try {
         block()
