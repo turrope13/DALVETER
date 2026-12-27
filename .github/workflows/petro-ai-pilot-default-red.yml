@@ -1,0 +1,140 @@
+name: DALVETER AI synthetic deny-default original entry strict RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-ai-pilot-default-red-20261227']
+    paths: ['.github/workflows/petro-ai-pilot-default-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ai-pilot-default-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ai-pilot-default-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'cdc5e87c1c2aacee25c617ee2a46d293e38590c2' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ai-pilot-default-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: cdc5e87c1c2aacee25c617ee2a46d293e38590c2
+      SOURCE_TREE: 032ab8aac9de98f77f3e556f54d454ccb131ea1b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact test-only scope and unchanged accepted AI source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          f=app/src/test/java/ru/dikora/app/data/ai/AiOnlinePilotDeniedDefaultTest.kt
+          w=.github/workflows/petro-ai-pilot-default-red.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w" "$f")"
+          test "$(git rev-parse "HEAD:$f")" = 825e61dbef072254bae00f86abdc807670ba7924
+          printf '%s  %s\n' 3630d5ac08b20c3bd09b7ac3926d13382d7697620dad48f9908f0817393886bf "$f" | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = 156c6174639034da99a5ecc0859308f260514d7c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt)" = 8400734544b01a8849ef03d7219a69c18baa19f4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiContext.kt)" = ba06c53e6a9d23fa50c7cb8f0697357ee960c632
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt)" = 91907d5412c009fbfc1bd69e9abfd1981b0af699
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiTextPrivacy.kt)" = fc3d79b822aa698b8fab35399149dfda268a3aa6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/FieldAdvicePolicy.kt)" = 3abee59a6255ac51eb610a84c5a638da33da63a8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiLocalEngine.kt)" = 2772a2549387ebf4f43295c74de9f0c65db71b99
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = b391ef4d906d1a80c75e4932aefcb50c654ad27d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiAssistantDraftUiTest.kt)" = 4eefe26b38db65749efbc5c39bdb0c7c3e40f47f
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ai-pilot-red.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$f"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-ai-pilot-red.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ai-pilot-default-red" >> "$GITHUB_ENV"
+          echo 'AI_PILOT_DEFAULT_SCOPE_OK test-only; production unchanged, no donor transport'
+      - name: Run exact four repository tests once, no packages or model
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.data.ai.AiOnlinePilotDeniedDefaultTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/ai-pilot-red-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/ai-pilot-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/ai-pilot-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/ai-pilot-red.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/ai-pilot-red-rc"
+          echo "AI_PILOT_DEFAULT_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/ai-pilot-red.log" | tail -20 || true
+          test "$rc" = 0 || test "$rc" = 1
+      - name: Classify exact intended denial failure and three original-behavior controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.data.ai.AiOnlinePilotDeniedDefaultTest'
+          red='explicitPilotCommandMustFailClosedBeforeSavingOnAskAndStream'
+          controls={'disabledAssistantStillRejectsBothEntriesWithoutHistoryChanges','ordinaryOfflineQuestionKeepsExistingAskAndStreamBehavior','ordinaryRiskRefusalAndSyntheticKnowledgeSourcesStayLocal'}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'},'Missing exact runtime XML; compile error is not RED'
+          p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+          root=ET.parse(p).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='4'
+          seen=set();failed={}
+          for t in root.iter('testcase'):
+              n=t.get('name');assert t.get('classname')==cls and n in controls|{red} and n not in seen and t.find('skipped') is None
+              seen.add(n);errors=t.findall('failure')+t.findall('error');assert len(errors)<=1
+              if not errors:print('AI_PILOT_DEFAULT_TEST',n,'PASS');continue
+              e=errors[0];failed[n]=e;print('AI_PILOT_DEFAULT_TEST',n,'FAIL',e.get('type','other'))
+              for k in re.findall(r'AiOnlinePilotDeniedDefaultTest\.kt:([0-9]{1,5})',e.text or '')[:6]:print('AI_PILOT_DEFAULT_SAFE_FRAME',n,k)
+          lines='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          cases={}
+          for l in lines:
+              m=re.fullmatch(r'AI_PILOT_DEFAULT_CASE case=(default|noTransport|onlyLocal) stream=(true|false) result=(saved|failure) unchanged=(true|false) updates=(\d+) callbacks=(\d+)',l)
+              if m:
+                  key=m.groups()[:2];assert key not in cases;cases[key]=m.groups()[2:];print(l)
+              elif re.fullmatch(r'AI_PILOT_DEFAULT_(?:CONTROL|REQUIRED) [A-Za-z0-9_= ]+',l):print(l)
+          assert seen==controls|{red} and set(failed)=={red}
+          assert root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0'
+          assert failed[red].get('type')=='java.lang.AssertionError' and 'AI_PILOT_DEFAULT_REQUIRED denied=0 saved=6 changed=6 callbacks=0' in failed[red].get('message','')
+          assert set(cases)=={(c,s) for c in ('default','noTransport','onlyLocal') for s in ('true','false')}
+          assert all(v==('saved','false','1','0') for v in cases.values())
+          assert lines.count('AI_PILOT_DEFAULT_REQUIRED denied=0 saved=6 changed=6 callbacks=0 total=6')==1
+          for line in ('AI_PILOT_DEFAULT_CONTROL case=disabled entries=2 historyUnchanged=true callbacks=0','AI_PILOT_DEFAULT_CONTROL case=ordinary entries=2 historySaved=true callbacks=0','AI_PILOT_DEFAULT_CONTROL case=localEvidence riskRefusal=true knowledgeSource=true'):
+              assert lines.count(line)==1
+          assert (Path(os.environ['RUNNER_TEMP'])/'ai-pilot-red-rc').read_text().strip()=='1'
+          print('AI_PILOT_DEFAULT_STRICT_RED_EXPECTED exact4 terminal1 controls3 commandSaved6 noTransport=1 noCloudKey=1 noModel=1 packages=0 productionChanges=0')
+          PY
