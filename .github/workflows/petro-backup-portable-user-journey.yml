@@ -1,0 +1,150 @@
+name: DALVETER positive synthetic portable backup UI journey (no packages)
+on:
+  push:
+    branches: ['integration/petro-backup-portable-user-journey-20261227']
+    paths: ['.github/workflows/petro-backup-portable-user-journey.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-backup-portable-user-journey
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-backup-portable-user-journey-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '64424a1181a572204a530630011c930ca910a1f0' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[backup-portable-user-journey]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 64424a1181a572204a530630011c930ca910a1f0
+      SOURCE_TREE: df3f092f70ba7996a8cf187ae603d11be623d364
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact Round3 parent, fail-closed source and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-backup-portable-user-journey.yml app/src/test/java/ru/dikora/app/ui/BackupPortableUserJourneyUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/BackupCenterSection.kt)" = f1b1e150a4529c45a1195918dca88aec9630b2f6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/BackupExportDestination.kt)" = dbd167fadc32dd2615167357dd7defc1c7a7db12
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = 9606a2920a30c79e9fc08f71b9cb434efe057ee3
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/BackupPreviewPickerUiTest.kt)" = 2fbeb9d0c0049f55a1c9b0625e71f9dd8100161b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/BackupExportInterruptedUiTest.kt)" = b45ac0a6f2f6db27d0a57101f0b59bb9ffcf1316
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/BackupValidationPreviewUiTest.kt)" = 7757e03654e7f6a35bc6fa07f043eed176311a34
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/BackupPortableUserJourneyUiTest.kt)" = 1156f33eb6119ac417a6a246a675e8b7bea12152
+          printf '%s\n' 'a2ad9c0925f8b9e54fecced8fec259f5f5ae4f786f73aca4a4be690c49dc5b28  app/src/test/java/ru/dikora/app/ui/BackupPortableUserJourneyUiTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/backup-journey-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-backup-portable-user-journey.yml app/src/test/java/ru/dikora/app/ui/BackupPortableUserJourneyUiTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/backup-journey-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-backup-portable-journey" >> "$GITHUB_ENV"
+      - name: Run exact one public synthetic journey and ten retained UI controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+             :app:testDebugUnitTest
+             --tests 'ru.dikora.app.ui.BackupPortableUserJourneyUiTest'
+             --tests 'ru.dikora.app.ui.BackupPreviewPickerUiTest'
+             --tests 'ru.dikora.app.ui.BackupExportInterruptedUiTest'
+             --tests 'ru.dikora.app.ui.BackupValidationPreviewUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/backup-journey-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/backup-journey-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/backup-journey-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/backup-journey-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/backup-journey-test.rc"
+          echo "BACKUP_PORTABLE_GRADLE_RC=$rc"
+          test "$rc" = 0
+      - name: Require 11 exact UI identities and synthetic no-restore journey receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          prefix='ru.dikora.app.ui.'
+          journey=prefix+'BackupPortableUserJourneyUiTest'
+          classes={
+              journey:{'publicExportCanBeReadOnFreshSyntheticInstallationWithoutEnablingRestore'},
+              prefix+'BackupPreviewPickerUiTest':{'missingPickerPreservesAndLabelsPreviousResultAndCanRetry','cancellingPickerDoesNotDiscardPreviousReadOnlyArchiveReport','blockedPickerReportsPolicyRejectionWithoutFabricatingNewReport','restoreUnavailablePublishesNoActionWhileReadOnlyVerificationWorks'},
+              prefix+'BackupExportInterruptedUiTest':{'acceptedDestinationAfterRestorationIsNotLabelledCancelledOrAutomaticallyWritten','actualPickerCancellationKeepsExistingCancellationMessageAndAllowsExplicitRetry','previousReviewedPlanCanBeResumedAndPickerCancelledAgain'},
+              prefix+'BackupValidationPreviewUiTest':{'unsupportedReaderShowsStoppingReasonWithoutClaimingChecksCompletedOrCountsZero','acceptedPartialArchiveStillShowsObservedCountsWarningsAndBlockedRestore','rejectedArchiveShowsReasonAndBlockWithoutUnobservedZeroOrCompletedChecks'}
+          }
+          assert sorted(map(len,classes.values()))==[1,3,3,4] and sum(map(len,classes.values()))==11
+          expected_markers={
+              'BACKUP_PORTABLE_SOURCE_OK create=1 write=1 readback=1 mapRecord=1 bytesVerified=true sourceUnchanged=true',
+              'BACKUP_PORTABLE_TARGET_OK verify=1 totalReads=2 totalWrites=1 sameArchive=true sourceUnchanged=true targetUnchanged=true restoreAction=0',
+              'BACKUP_PORTABLE_JOURNEY_OK syntheticContexts=2 actualPublicExport=true actualReadOnlyVerification=true restoreEnabled=false migrationProved=false'
+          }
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==4
+          seen=set(); suites=set(); passed=failed=0; marker_ok=False
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=8_000_000
+              root=ET.parse(p).getroot(); cls=root.get('name')
+              assert cls in classes and cls not in suites;suites.add(cls)
+              assert root.get('tests')==str(len(classes[cls]))
+              bad=0
+              for t in root.iter('testcase'):
+                  name=t.get('name')
+                  assert t.get('classname')==cls and name in classes[cls] and (cls,name) not in seen;seen.add((cls,name))
+                  fs=t.findall('failure')+t.findall('error')
+                  if fs or t.find('skipped') is not None:
+                      failed+=1;bad+=1
+                      print('BACKUP_PORTABLE_SAFE_FAIL',cls.rsplit('.',1)[1],name)
+                      for f in fs[:1]:
+                          typ=f.get('type','unknown')
+                          if re.fullmatch(r'[A-Za-z0-9_$.]+',typ):print('BACKUP_PORTABLE_SAFE_TYPE',typ)
+                          for n in re.findall(r'Backup(?:PortableUserJourney|PreviewPicker|ExportInterrupted|ValidationPreview)UiTest\.kt:([0-9]{1,5})',f.text or '')[:8]:print('BACKUP_PORTABLE_SAFE_FRAME',n)
+                  else:
+                      passed+=1;print('BACKUP_PORTABLE_PASS',cls.rsplit('.',1)[1],name)
+              if not bad:assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+              if cls==journey:
+                  lines=[l for t in root.iter('system-out') for l in (t.text or '').splitlines() if l.startswith('BACKUP_PORTABLE_')]
+                  marker_ok=set(lines)==expected_markers and len(lines)==len(expected_markers)
+                  for marker in sorted(expected_markers-set(lines)):print('BACKUP_PORTABLE_MISSING_RECEIPT',marker)
+          assert suites==set(classes) and seen=={(c,n) for c,ns in classes.items() for n in ns}
+          assert passed==11 and failed==0 and marker_ok
+          rc=Path(os.environ['RUNNER_TEMP'])/'backup-journey-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='0\n'
+          print('BACKUP_PORTABLE_ACCEPTED exact11 journey1 retained10 skips0 syntheticOnly=true noRestore=true migrationProved=false')
+          PYCODE
