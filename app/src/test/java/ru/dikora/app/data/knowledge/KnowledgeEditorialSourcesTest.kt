@@ -13,17 +13,16 @@ import org.robolectric.annotation.Config
 class KnowledgeEditorialSourcesTest {
     @Test fun limitedSourceReviewNeverClaimsVerification() {
         val catalog = AssetKnowledgeCatalogProvider(ApplicationProvider.getApplicationContext<Context>()).load().getOrThrow()
-        assertTrue(catalog.revision >= 22)
+        assertTrue(catalog.revision >= 57)
         val ids = listOf("guide-first-outing", "guides-group-plan",
             "guides-packing-list", "guide-route-review", "safety-cold-water",
             "safety-autumn-fishing-weather", "gear-bright-forest-clothing")
         for (id in ids) {
             val a = catalog.articles.single { it.id == id }
-            // Revision 32 superseded the snippet-only review for this one entry.
-            // Keep the entire list under test and require explicit evidence of the limited scope.
-            if (id == "safety-cold-water" && catalog.revision >= 32) {
-                assertEquals(KnowledgeSourceStatus.PARTIALLY_VERIFIED, a.sourceStatus)
-                assertEquals(32, a.catalogRevision)
+            assertEquals(id, KnowledgeSourceStatus.PARTIALLY_VERIFIED, a.sourceStatus)
+            if (id == "safety-cold-water") {
+                // R56 retained the limited R32 evidence and its original date.
+                assertEquals(56, a.catalogRevision)
                 assertEquals(1797033600000L, a.verifiedAt)
                 val url = requireNotNull(a.sourceUrl)
                 assertTrue(url.startsWith("https://53.mchs.gov.ru/"))
@@ -33,8 +32,26 @@ class KnowledgeEditorialSourcesTest {
                 assertTrue(a.isOfflineAvailable)
                 continue
             }
-            assertEquals(KnowledgeSourceStatus.NEEDS_VERIFICATION, a.sourceStatus)
-            assertNull(a.verifiedAt)
+            assertEquals(id, 57, a.catalogRevision)
+            assertEquals(id, 1798329600000L, a.verifiedAt)
+            assertTrue(id, a.body.contains("Предел проверки."))
+            val evidenceUrl = when (id) {
+                "gear-bright-forest-clothing" -> null
+                "safety-autumn-fishing-weather" -> "https://69.mchs.gov.ru/deyatelnost/press-centr/novosti/5822983"
+                "guides-packing-list" -> "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+                "guide-first-outing", "guides-group-plan", "guide-route-review" ->
+                    "https://home.nps.gov/articles/hiking-safety.htm"
+                else -> error("Missing evidence expectation for $id")
+            }
+            if (evidenceUrl == null) {
+                assertTrue(id, a.evidence.isEmpty())
+            } else {
+                assertEquals(id, KnowledgeEvidence(KnowledgeEvidenceKind.SAFETY_GUIDANCE,
+                    "2026-12-27", evidenceUrl), a.evidence.single())
+            }
+            if (id == "gear-bright-forest-clothing" || id == "safety-autumn-fishing-weather") {
+                assertTrue(id, a.body.contains("По индексированной выдержке"))
+            }
             assertTrue(a.sourceUrl.orEmpty().startsWith("https://"))
             assertTrue(a.body.contains("Полный текст источника не проверен"))
             assertTrue(a.isOfflineAvailable)
