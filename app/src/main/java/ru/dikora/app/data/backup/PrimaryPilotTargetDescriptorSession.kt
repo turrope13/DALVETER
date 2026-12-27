@@ -215,6 +215,8 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
             check(expectedOperationBinding(record).contentEquals(expected))
             check(checkedBindingRoot(record) == root && directoryNames(root) == setOf(path.fileName.toString()))
             check(readBounded(path, 16384).contentEquals(expected))
+            diagnosticBoundRecord = record
+            diagnosticBindingSha256 = sha(expected)
             BindingDecision.BOUND
         }
     }
@@ -292,12 +294,75 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
     sealed interface DiagnosticHandle
     enum class DiagnosticCheck { DENIED, CONSUMED }
 
-    // Compile-safe deliberate refusal. No handle implementation or issuance exists in RED.
-    @Suppress("UNUSED_PARAMETER")
-    fun issueDiagnosticHandle(operationId: UUID): DiagnosticHandle? = null
+    private class PrivateDiagnosticHandle : DiagnosticHandle
+    private var diagnosticBoundRecord: RestoreOperationJournal.Record? = null
+    private var diagnosticBindingSha256: String? = null
+    private var activeDiagnostic: PrivateDiagnosticHandle? = null
+    private var diagnosticIssuedOrRevoked = false
 
-    @Suppress("UNUSED_PARAMETER")
-    fun consumeDiagnosticHandle(handle: DiagnosticHandle): DiagnosticCheck = DiagnosticCheck.DENIED
+    /** In-memory diagnostic identity only. No permit, callback, store or writer. */
+    @Synchronized
+    fun issueDiagnosticHandle(operationId: UUID): DiagnosticHandle? {
+        if (inspectionOnly || !lease.isHeld() || diagnosticIssuedOrRevoked) return null
+        val bound = diagnosticBoundRecord ?: return null
+        if (bound.id != operationId) return null
+        return try {
+            val current = journal.readForRecovery()
+            // PREPARING is not yet eligible, but a genuinely bound operation may later become PREPARED.
+            if (current == bound) return null
+            check(current == bound.copy(state = RestoreJournalPhase.PREPARED))
+            verifyDiagnosticBinding(requireNotNull(current))
+            val handle = PrivateDiagnosticHandle()
+            diagnosticIssuedOrRevoked = true
+            activeDiagnostic = handle
+            handle
+        } catch (cancelled: CancellationException) {
+            revokeDiagnostic()
+            throw cancelled
+        } catch (_: Exception) {
+            revokeDiagnostic()
+            null
+        }
+    }
+
+    /** Consume one exact session-owned identity once; returns only a diagnostic enum. */
+    @Synchronized
+    fun consumeDiagnosticHandle(handle: DiagnosticHandle): DiagnosticCheck {
+        if (activeDiagnostic !== handle) return DiagnosticCheck.DENIED
+        // Remove the identity before verification; no uncertain/rejected result can be replayed.
+        activeDiagnostic = null
+        return try {
+            val bound = requireNotNull(diagnosticBoundRecord)
+            val record = requireNotNull(journal.readForRecovery())
+            check(!inspectionOnly && lease.isHeld() && record == bound.copy(state = RestoreJournalPhase.PREPARED))
+            verifyDiagnosticBinding(record)
+            DiagnosticCheck.CONSUMED
+        } catch (cancelled: CancellationException) {
+            revokeDiagnostic()
+            throw cancelled
+        } catch (_: Exception) {
+            DiagnosticCheck.DENIED
+        } finally {
+            revokeDiagnostic()
+        }
+    }
+
+    private fun verifyDiagnosticBinding(record: RestoreOperationJournal.Record) {
+        check(record.state == RestoreJournalPhase.PREPARED && !inspectionOnly && lease.isHeld())
+        val root = checkedBindingRoot(record)
+        val file = root.resolve("${record.id}.primary-operation-binding-v1")
+        val expectedHash = requireNotNull(diagnosticBindingSha256)
+        check(inspectOperationBinding(record.id) == BindingDecision.EXACT_REOPEN)
+        check(sha(readBounded(file, 16384)) == expectedHash)
+        check(checkedBindingRoot(record) == root)
+    }
+
+    private fun revokeDiagnostic() {
+        activeDiagnostic = null
+        diagnosticBoundRecord = null
+        diagnosticBindingSha256 = null
+        diagnosticIssuedOrRevoked = true
+    }
 
     private inline fun decide(block: () -> Decision): Decision = try {
         block()
@@ -400,7 +465,10 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
     }
 
     @Synchronized
-    override fun close() = lease.close()
+    override fun close() {
+        revokeDiagnostic()
+        lease.close()
+    }
 
     companion object {
         fun openForPreparation(journal: RestoreOperationJournal, snapshots: RestoreSnapshotStore,
