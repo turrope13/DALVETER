@@ -48,25 +48,98 @@ class SafetyReminderScheduler(private val context: Context) {
     internal fun scheduleFromReceiver(plan: SafetyPlan, admission: SafetyReceiverAdmission): SafetyReminderState =
         SafetyReminderReconciler.scheduleCurrentGuarded(plan,
             { SharedPreferencesSafetyStorage(appContext).load() },
-            { scheduleChecked(it, admission::stillReady) }, admission::stillReady)
+            { scheduleChecked(it, stillReady = admission::stillReady) }, admission::stillReady)
 
     internal fun reconcileFromReceiver(admission: SafetyReceiverAdmission): SafetyReminderState =
         SafetyReminderReconciler.reconcileGuarded(emptyList(),
             { SharedPreferencesSafetyStorage(appContext).load() },
-            { cancelChecked(it, admission::stillReady) },
-            { scheduleChecked(it, admission::stillReady) }, admission::stillReady)
+            { cancelChecked(it, stillReady = admission::stillReady) },
+            { scheduleChecked(it, stillReady = admission::stillReady) }, admission::stillReady)
+
+    /** The outer worker owns normal lease and recovery serialization; this acquires the scheduler
+     * monitor before the actual storage read transaction. No reconciliation result leaves PENDING. */
+    internal fun verifyCurrentRecoveryRequests(scope: SafetyCurrentRecoveryScope): SafetyCurrentReconciliationOutcome =
+        SafetyReminderReconciler.verifyCurrentRecoveryRequests(scope) recovery@{
+            if (!scope.stillReady()) return@recovery SafetyCurrentReconciliationOutcome.UNRESOLVED
+            SharedPreferencesSafetyStorage(appContext).withStableRecoveryRead(scope) { snapshot, sameRaw ->
+                fun currentGuard(): Boolean = scope.stillReady() && sameRaw() && scope.stillReady()
+                verifyFreshCurrentRequests(snapshot.plans, ::currentGuard)
+            }
+        }
+
+    private data class RequestedAlarm(val kind: String, val at: Long, val deadline: Long)
+    private enum class AlarmCancellation { ABSENT, CANCELLED }
+
+    /** In-memory, private per-plan operation evidence; never returned or accepted as authority. */
+    private class CurrentPlanEvidence(private val plan: SafetyPlan) {
+        private val alarmCancellations = linkedMapOf<String, AlarmCancellation>()
+        private val noticeCancellations = linkedSetOf<String>()
+        private val requests = mutableListOf<RequestedAlarm>()
+        private var expectedTimes: SafetyReminderTimes? = null
+
+        fun alarmCancelled(kind: String, absent: Boolean) {
+            check(alarmCancellations.put(kind, if (absent) AlarmCancellation.ABSENT else AlarmCancellation.CANCELLED) == null)
+        }
+        fun noticeCancelled(kind: String) { check(noticeCancellations.add(kind)) }
+        fun expect(times: SafetyReminderTimes) { check(expectedTimes == null); expectedTimes = times }
+        fun requested(kind: String, at: Long, deadline: Long) { requests.add(RequestedAlarm(kind, at, deadline)) }
+
+        fun verified(state: SafetyReminderState): Boolean {
+            if (alarmCancellations.keys != setOf(WARNING, DUE)) return false
+            val deadline = plan.returnAt
+            if (plan.status != SafetyPlanStatus.ACTIVE || deadline == null || deadline <= 0L)
+                return state == SafetyReminderState.NO_ACTIVE_DEADLINE &&
+                    noticeCancellations == setOf(WARNING, DUE) && expectedTimes == null && requests.isEmpty()
+            val times = expectedTimes ?: return false
+            val required = buildList {
+                times.warningAt?.let { add(RequestedAlarm(WARNING, it, deadline)) }
+                add(RequestedAlarm(DUE, times.dueAt, deadline))
+            }
+            return state == SafetyReminderState.SCHEDULED_INEXACTLY &&
+                noticeCancellations.isEmpty() && requests == required
+        }
+    }
+
+    private fun verifyFreshCurrentRequests(
+        plans: List<SafetyPlan>, stillReady: () -> Boolean
+    ): SafetyCurrentReconciliationOutcome {
+        val unresolved = SafetyCurrentReconciliationOutcome.UNRESOLVED
+        if (!stillReady() || !validSafetyReminderIdentities(plans)) return unresolved
+        val hasActiveRequest = plans.any { it.status == SafetyPlanStatus.ACTIVE && (it.returnAt ?: 0L) > 0L }
+        // Verify active notification gates and actual channel before cancelling ANY current plan.
+        // An empty/inactive set has no active notification request to authorize.
+        fun effectGuard(): Boolean = stillReady() &&
+            (!hasActiveRequest || notificationsAllowed()) && stillReady()
+        if (hasActiveRequest) {
+            if (!effectGuard() || !ensureChannel(::effectGuard) || !effectGuard()) return unresolved
+            val manager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return unresolved
+            if (manager.getNotificationChannel(CHANNEL_ID)?.importance.let {
+                    it == null || it == NotificationManager.IMPORTANCE_NONE }) return unresolved
+        }
+        val completed = linkedSetOf<String>()
+        for (plan in plans) {
+            if (!effectGuard()) return unresolved
+            val evidence = CurrentPlanEvidence(plan)
+            val state = scheduleChecked(plan, evidence, ::effectGuard)
+            if (!evidence.verified(state) || !effectGuard() || !completed.add(plan.id)) return unresolved
+        }
+        if (completed != plans.map { it.id }.toSet() || !effectGuard()) return unresolved
+        return SafetyCurrentReconciliationOutcome.CURRENT_REQUESTS_VERIFIED
+    }
 
     private fun scheduleUnsafe(plan: SafetyPlan): SafetyReminderState = scheduleChecked(plan) { true }
 
-    // Only receiver callers supply a persisted-journal guard; ordinary scheduler behavior is unchanged.
-    private fun scheduleChecked(plan: SafetyPlan, stillReady: () -> Boolean): SafetyReminderState {
+    // Receiver/recovery callers supply a persisted-journal guard; ordinary behavior is unchanged.
+    private fun scheduleChecked(
+        plan: SafetyPlan, evidence: CurrentPlanEvidence? = null, stillReady: () -> Boolean
+    ): SafetyReminderState {
         if (plan.id.isBlank() || !stillReady()) return SafetyReminderState.SYSTEM_UNAVAILABLE
         try {
             if (plan.status != SafetyPlanStatus.ACTIVE || plan.returnAt == null || plan.returnAt <= 0L) {
-                if (!cancelChecked(plan.id, stillReady)) return SafetyReminderState.SYSTEM_UNAVAILABLE
+                if (!cancelChecked(plan.id, evidence, stillReady)) return SafetyReminderState.SYSTEM_UNAVAILABLE
                 return SafetyReminderState.NO_ACTIVE_DEADLINE
             }
-            if (!cancelAlarms(plan.id, stillReady)) return SafetyReminderState.SYSTEM_UNAVAILABLE
+            if (!cancelAlarms(plan.id, evidence, stillReady)) return SafetyReminderState.SYSTEM_UNAVAILABLE
         } catch (_: Exception) {
             return SafetyReminderState.SYSTEM_UNAVAILABLE
         }
@@ -76,16 +149,17 @@ class SafetyReminderScheduler(private val context: Context) {
             if (!ensureChannel(stillReady)) return SafetyReminderState.SYSTEM_UNAVAILABLE
             val now = System.currentTimeMillis()
             val times = safetyReminderTimes(plan, now) ?: return SafetyReminderState.SYSTEM_UNAVAILABLE
+            evidence?.expect(times)
             times.warningAt?.let {
-                if (!scheduleAlarm(plan.id, WARNING, it, plan.returnAt, stillReady))
+                if (!scheduleAlarm(plan.id, WARNING, it, plan.returnAt, evidence, stillReady))
                     return SafetyReminderState.SYSTEM_UNAVAILABLE
             }
-            if (!scheduleAlarm(plan.id, DUE, times.dueAt, plan.returnAt, stillReady))
+            if (!scheduleAlarm(plan.id, DUE, times.dueAt, plan.returnAt, evidence, stillReady))
                 return SafetyReminderState.SYSTEM_UNAVAILABLE
             SafetyReminderState.SCHEDULED_INEXACTLY
         } catch (_: Exception) {
             // Existing partial-pair cleanup is safe only while receiver admission is still confirmed.
-            if (stillReady()) runCatching { cancelChecked(plan.id, stillReady) }
+            if (stillReady()) runCatching { cancelChecked(plan.id, stillReady = stillReady) }
             SafetyReminderState.SYSTEM_UNAVAILABLE
         }
     }
@@ -96,10 +170,12 @@ class SafetyReminderScheduler(private val context: Context) {
 
     private fun cancelUnsafe(planId: String) { cancelChecked(planId) { true } }
 
-    private fun cancelChecked(planId: String, stillReady: () -> Boolean): Boolean {
+    private fun cancelChecked(
+        planId: String, evidence: CurrentPlanEvidence? = null, stillReady: () -> Boolean
+    ): Boolean {
         var complete = false
         try {
-            complete = cancelAlarms(planId, stillReady)
+            complete = cancelAlarms(planId, evidence, stillReady)
         } finally {
             if (stillReady()) {
                 val notifications = NotificationManagerCompat.from(appContext)
@@ -109,22 +185,30 @@ class SafetyReminderScheduler(private val context: Context) {
                         break
                     }
                     notifications.cancel("safety:$planId:$kind", 0)
+                    evidence?.noticeCancelled(kind)
                 }
             } else complete = false
         }
         return complete
     }
 
-    private fun cancelAlarms(planId: String, stillReady: () -> Boolean): Boolean {
+    private fun cancelAlarms(
+        planId: String, evidence: CurrentPlanEvidence?, stillReady: () -> Boolean
+    ): Boolean {
         if (!stillReady()) return false
         val manager = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: error("Будильник Android недоступен")
         for (kind in listOf(WARNING, DUE)) {
             if (!stillReady()) return false
-            val pending = reminderPendingIntent(appContext, planId, kind, 0L, PendingIntent.FLAG_NO_CREATE) ?: continue
+            val pending = reminderPendingIntent(appContext, planId, kind, 0L, PendingIntent.FLAG_NO_CREATE)
+            if (pending == null) {
+                evidence?.alarmCancelled(kind, absent = true)
+                continue
+            }
             if (!stillReady()) return false
             manager.cancel(pending)
             if (!stillReady()) return false
             pending.cancel()
+            evidence?.alarmCancelled(kind, absent = false)
         }
         return true
     }
@@ -138,7 +222,10 @@ class SafetyReminderScheduler(private val context: Context) {
         SharedPreferencesSafetyStorage(appContext).load()
     }): SafetyReminderState = SafetyReminderReconciler.reconcile(previous, load, ::cancelUnsafe, ::scheduleUnsafe)
 
-    private fun scheduleAlarm(planId: String, kind: String, at: Long, deadline: Long, stillReady: () -> Boolean): Boolean {
+    private fun scheduleAlarm(
+        planId: String, kind: String, at: Long, deadline: Long,
+        evidence: CurrentPlanEvidence?, stillReady: () -> Boolean
+    ): Boolean {
         if (!stillReady()) return false
         val manager = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: error("Будильник Android недоступен")
         if (!stillReady()) return false
@@ -146,6 +233,7 @@ class SafetyReminderScheduler(private val context: Context) {
             ?: error("Не удалось создать локальное напоминание")
         if (!stillReady()) return false
         manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+        evidence?.requested(kind, at, deadline)
         return true
     }
 

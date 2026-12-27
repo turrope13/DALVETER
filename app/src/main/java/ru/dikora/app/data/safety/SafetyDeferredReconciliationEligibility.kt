@@ -42,13 +42,16 @@ internal class SafetyDeferredReconciliationEligibility(context: Context) {
         }
     }
 
-    private data class TerminalObservation(
+    internal data class TerminalObservation(
         val root: Path,
         val rootKey: String,
         val record: RestoreOperationJournal.Record
-    )
+    ) {
+        override fun toString(): String = "TerminalObservation"
+    }
 
-    private fun observeTerminal(): TerminalObservation? {
+    /** Read observation only; the worker independently holds its own lease. */
+    internal fun observeTerminal(): TerminalObservation? {
         val root = checkedRestoreRoot(app.filesDir)
         val before = restoreAttributes(root)
         check(before.isDirectory)

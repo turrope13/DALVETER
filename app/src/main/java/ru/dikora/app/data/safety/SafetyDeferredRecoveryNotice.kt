@@ -25,7 +25,11 @@ internal class SafetyDeferredRecoveryNotice(
 ) {
     private val appContext = context.applicationContext
 
-    fun request(): SafetyRecoveryNoticeOutcome {
+    fun request(): SafetyRecoveryNoticeOutcome = synchronized(SafetyDeferredRecoverySerialization.lock) {
+        requestSerialized()
+    }
+
+    private fun requestSerialized(): SafetyRecoveryNoticeOutcome {
         try {
             val store = SafetyDeferredMarkerStore(appContext)
             val candidate = store.noticeCandidate() ?: return SafetyRecoveryNoticeOutcome.UNRESOLVED

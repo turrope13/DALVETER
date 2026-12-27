@@ -8,6 +8,14 @@ import java.util.concurrent.CancellationException
 internal object SafetyReminderReconciler {
     private val lock = Any()
 
+    /** The recovery worker owns the outer normal lease and recovery serialization. */
+    internal fun verifyCurrentRecoveryRequests(
+        scope: SafetyCurrentRecoveryScope,
+        block: () -> SafetyCurrentReconciliationOutcome
+    ): SafetyCurrentReconciliationOutcome = synchronized(lock) {
+        if (!scope.stillReady()) SafetyCurrentReconciliationOutcome.UNRESOLVED else block()
+    }
+
     fun <T> mutate(rejected: () -> T, block: () -> T): T =
         withRestoreDocumentWrite(rejected) { synchronized(lock) { block() } }
 
