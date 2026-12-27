@@ -1,0 +1,186 @@
+name: DALVETER R58 unchanged editorial/taxonomy diagnostic (expected RED)
+on:
+  push:
+    branches: ['integration/petro-r58-editorial-taxonomy-diagnostic-20261227']
+    paths: ['.github/workflows/petro-r58-editorial-taxonomy-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: petro-r58-editorial-taxonomy-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-r58-editorial-taxonomy-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '215acaef1c10db232616cfc58e604525bf1ddd1f' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      !github.event.forced && !github.event.deleted && !github.event.created &&
+      startsWith(github.event.head_commit.message, '[r58-editorial-taxonomy-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 215acaef1c10db232616cfc58e604525bf1ddd1f
+      SOURCE_TREE: 32ef3d1c5866dbcced7819fdb17b5b60b58f2246
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Require exact unchanged R58 and original two test files
+        shell: bash
+        run: |
+          set -euo pipefail
+          wf=.github/workflows/petro-r58-editorial-taxonomy-diagnostic.yml
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$wf")"
+          test -z "$(git status --porcelain)"
+          idx="$RUNNER_TEMP/r58-editorial-reconstruct.index"
+          test ! -e "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree "$GITHUB_SHA"
+          GIT_INDEX_FILE="$idx" git update-index --force-remove -- "$wf"
+          test "$(GIT_INDEX_FILE="$idx" git write-tree)" = "$SOURCE_TREE"
+          rm -f "$idx"
+          t=app/src/test/java/ru/dikora/app/data/knowledge
+          d=app/src/main/java/ru/dikora/app/data/knowledge
+          test "$(git rev-parse "HEAD:$t/KnowledgeEditorialSourcesTest.kt")" = 8f4462b8edae0c205675c0a036fa69f05c245c55
+          test "$(git rev-parse "HEAD:$t/KnowledgeTaxonomyReview25Test.kt")" = d23f43cbd3ed35b3b28a7a302b4c51f014c1f871
+          test "$(git rev-parse "HEAD:$d/KnowledgeRepository.kt")" = af488a2d7d88969afdf599ec43c74452b416b8f9
+          test "$(git rev-parse "HEAD:$d/KnowledgeStorage.kt")" = 1433dd08ffa978a186bf305d3c43dd3f36f164bb
+          test "$(git rev-parse "HEAD:$d/KnowledgeModels.kt")" = d4f81097af3c5c77f732fa1809d94c742956fda5
+          test "$(git rev-parse "HEAD:$d/KnowledgeDiscovery.kt")" = a2230042711d196902649877879d64b333b3d890
+          test "$(git rev-parse "HEAD:$d/KnowledgeSearchRanking.kt")" = 20e7bbebfa80fd644b3ceb2270404a63979583fa
+          test "$(git rev-parse "HEAD:$d/KnowledgeCatalogValidation.kt")" = 449f93bf8f4dd2a8326cbac024ff1c7537b7e33a
+          asset=app/src/main/assets/knowledge/catalog-v1.json
+          credit=app/src/main/assets/knowledge/photo-credits.json
+          test "$(git rev-parse "HEAD:$asset")" = af0059c1d4a4d4a3fdd9d5f21730f2f8046cd9e8
+          test "$(git rev-parse "HEAD:$credit")" = c982780d53427132084a41af7e11ff27ce236cb9
+          test "$(wc -c < "$asset")" -eq 2073673
+          test "$(wc -c < "$credit")" -eq 487278
+          printf '%s  %s\n' 54bad6cb2a879648d4d81584fa5c14e499c42fff8e877007900f0c84ee81c19f "$asset" 8187acd6e8207f757b5cdae736fcb1cf50982ebb455fe8b439e6b1345f4e901b "$credit" | sha256sum --check
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('app/src/main/assets/knowledge/catalog-v1.json')
+          doc=json.loads(p.read_bytes())
+          rows={r['id']:r for r in doc['articles']}
+          assert doc['revision']==58 and len(doc['articles'])==len(rows)==1000
+          assert sum(not r['isArchived'] for r in rows.values())==999
+          assert len(json.loads(Path('app/src/main/assets/knowledge/photo-credits.json').read_bytes()))==582
+          expected={
+              'guide-first-outing': (57, 1798329600000, ('SAFETY_GUIDANCE',)),
+              'safety-cold-water': (56, 1797033600000, ('SAFETY_GUIDANCE',)),
+              'bird-great-spotted-woodpecker': (56, 1798329600000, ('TAXONOMY','RUSSIAN_OCCURRENCES')),
+          }
+          for ident,(rev,time,kinds) in expected.items():
+              r=rows[ident]
+              assert r['catalogRevision']==rev and r['sourceStatus']=='PARTIALLY_VERIFIED'
+              assert r['verifiedAt']==time and tuple(e['kind'] for e in r['evidence'])==kinds
+              print(f'R58_STATIC_EXPECTATION_DELTA id={ident} cardRevision={rev} currentStatus=PARTIALLY_VERIFIED evidenceKinds={",".join(kinds)}')
+          assert rows['bird-great-spotted-woodpecker']['scientificName']=='Dendrocopos major'
+          # Confirm exact unchanged assertions and first editorial / named taxonomy targets.
+          t=Path('app/src/test/java/ru/dikora/app/data/knowledge')
+          e=(t/'KnowledgeEditorialSourcesTest.kt').read_text().splitlines()
+          q=(t/'KnowledgeTaxonomyReview25Test.kt').read_text().splitlines()
+          assert '"guide-first-outing"' in e[16]
+          assert 'assertEquals(32, a.catalogRevision)' in e[25]
+          assert 'assertEquals(KnowledgeSourceStatus.NEEDS_VERIFICATION, a.sourceStatus)' in e[35]
+          assert '"bird-great-spotted-woodpecker" to "Dendrocopos major"' in q[29]
+          assert 'assertEquals(KnowledgeSourceStatus.NEEDS_VERIFICATION, a.sourceStatus)' in q[44]
+          PY
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-r58-editorial-taxonomy" >> "$GITHUB_ENV"
+          echo R58_UNCHANGED_EDITORIAL_SOURCE_PIN_OK
+      - name: Execute exactly three unchanged real Android cases without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/r58-editorial-dry.txt" 2>&1 || { tail -30 "$RUNNER_TEMP/r58-editorial-dry.txt"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/r58-editorial-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/r58-editorial-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/r58-editorial-run.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/r58-editorial-rc"
+          echo "R58_EDITORIAL_GRADLE_EXIT=$rc"
+          if ! compgen -G 'app/build/test-results/testDebugUnitTest/TEST-*.xml' > /dev/null; then
+            tail -60 "$RUNNER_TEMP/r58-editorial-run.log"
+            exit 1
+          fi
+      - name: Classify exact observed RED (not a green encyclopedia)
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -f "$RUNNER_TEMP/r58-editorial-rc"
+          python3 - <<'PY'
+          import os, re, xml.etree.ElementTree as ET
+          from pathlib import Path
+          pkg='ru.dikora.app.data.knowledge.'
+          expected={
+              (pkg+'KnowledgeEditorialSourcesTest','limitedSourceReviewNeverClaimsVerification'):
+                  ('guide-first-outing','KnowledgeEditorialSourcesTest.kt:36'),
+              (pkg+'KnowledgeEditorialSourcesTest','newSafetyAndGearCardsAreSearchableOffline'):None,
+              (pkg+'KnowledgeTaxonomyReview25Test','reviewedTaxaKeepStableIdsAndExplicitEvidenceScope'):
+                  ('bird-great-spotted-woodpecker','KnowledgeTaxonomyReview25Test.kt:45'),
+          }
+          seen={}; bad=[]; failures=skips=0
+          msg='expected:<NEEDS_VERIFICATION> but was:<PARTIALLY_VERIFIED>'
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert path.stat().st_size <= 4000000
+              for node in ET.parse(path).getroot().iter('testcase'):
+                  key=(node.get('classname'),node.get('name'))
+                  assert key in expected and key not in seen,key
+                  f=node.find('failure'); err=node.find('error'); skip=node.find('skipped')
+                  fail=f if f is not None else err
+                  failures+=int(fail is not None); skips+=int(skip is not None)
+                  if skip is not None:
+                      bad.append((key,'SKIPPED'))
+                      seen[key]='SKIP'
+                  elif fail is None:
+                      seen[key]='PASS'
+                      if expected[key] is not None: bad.append((key,'UNEXPECTED_PASS'))
+                  else:
+                      got=fail.get('message','')
+                      typ=fail.get('type','')
+                      trace=fail.text or ''
+                      item=expected[key]
+                      if item is not None and typ=='java.lang.AssertionError' and msg in got and item[1] in trace:
+                          seen[key]='EXPECTED_ASSERTION_RED'
+                          print(f'R58_EDITORIAL_EXPECTED_RED test={key[1]} card={item[0]} marker={item[1]} expected=NEEDS_VERIFICATION actual=PARTIALLY_VERIFIED')
+                      else:
+                          seen[key]='UNEXPECTED_FAILURE'
+                          bad.append((key,'UNEXPECTED_FAILURE'))
+                          print(f'R58_EDITORIAL_UNEXPECTED test={key[1]} type={typ[:100]} message={got[:240]}')
+          print(f'R58_EDITORIAL_EXECUTED cases={len(seen)} failures={failures} skips={skips} passes={sum(x=="PASS" for x in seen.values())}')
+          assert set(seen)==set(expected) and not bad and failures==2 and skips==0, bad
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'r58-editorial-rc').read_text())
+          assert rc!=0, 'Expected nonzero real Gradle result, not a bypass'
+          print('R58_EDITORIAL_DIAGNOSTIC_CONFIRMED expectedRed=2 pass=1 skip=0 originalTestsUnchanged=true releaseGreen=false')
+          PY
+          test -z "$(git status --porcelain)"
