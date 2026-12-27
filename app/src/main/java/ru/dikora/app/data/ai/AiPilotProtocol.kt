@@ -114,7 +114,8 @@ internal class AiPilotProtocolClient(
         } catch (_: Exception) {
             null
         } ?: return PilotProtocolOutcome.AuthDenied
-        if (!leaseValid(lease, target, supplier, timer.nowMillis())) return PilotProtocolOutcome.AuthDenied
+        val afterAcquire = timer.nowMillis()
+        if (!leaseValid(lease, target, supplier, afterAcquire)) return PilotProtocolOutcome.AuthDenied
         // The input is never allowed to contain the current ephemeral credential even if unlabeled.
         if (safeQuestion.contains(lease.credential)) return PilotProtocolOutcome.InvalidRequest
         val request = PilotRequest(
@@ -130,7 +131,13 @@ internal class AiPilotProtocolClient(
             allowProxy = false,
         )
         currentCoroutineContext().ensureActive()
-        if (!leaseValid(lease, target, supplier, timer.nowMillis())) return PilotProtocolOutcome.AuthDenied
+        val beforeFactory = timer.nowMillis()
+        if (!leaseValid(lease, target, supplier, beforeFactory)) return PilotProtocolOutcome.AuthDenied
+        // The supplier may consume the total budget, or the clock may roll back, before open.
+        val afterSupplier = timer.nowMillis()
+        if (lease.expiresAtMillis <= afterSupplier) return PilotProtocolOutcome.AuthDenied
+        if (afterAcquire < start || beforeFactory < afterAcquire || afterSupplier < beforeFactory || afterSupplier >= deadline) return PilotProtocolOutcome.TimedOut
+        currentCoroutineContext().ensureActive()
         val exchange = try {
             factory.open()
         } catch (cancelled: CancellationException) {
@@ -218,15 +225,23 @@ private fun leaseValid(lease: PilotCredentialLease, target: PilotTargetApproval,
     }
 }
 
-private fun wellFormed(text: String, multiline: Boolean): Boolean = text.indices.all { i ->
-    val c = text[i]
-    when {
-        c.isHighSurrogate() -> i + 1 < text.length && text[i + 1].isLowSurrogate()
-        c.isLowSurrogate() -> i > 0 && text[i - 1].isHighSurrogate()
-        c.category == CharCategory.FORMAT -> false
-        c.isISOControl() -> multiline && (c == '\n' || c == '\r' || c == '\t')
-        else -> true
+private fun wellFormed(text: String, multiline: Boolean): Boolean {
+    var i = 0
+    while (i < text.length) {
+        val c = text[i]
+        val codePoint = when {
+            c.isHighSurrogate() -> {
+                if (i + 1 >= text.length || !text[i + 1].isLowSurrogate()) return false
+                Character.toCodePoint(c, text[i + 1])
+            }
+            c.isLowSurrogate() -> return false
+            else -> c.code
+        }
+        if (Character.getType(codePoint) == Character.FORMAT.toInt()) return false
+        if (Character.isISOControl(codePoint) && !(multiline && (codePoint == '\n'.code || codePoint == '\r'.code || codePoint == '\t'.code))) return false
+        i += Character.charCount(codePoint)
     }
+    return true
 }
 
 private fun quoteJsonString(text: String): String = buildString {
