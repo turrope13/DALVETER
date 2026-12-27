@@ -129,6 +129,30 @@ class PrimaryPilotTargetDescriptorSessionTest {
         }
     }
 
+    @Test fun genuinePinnedDescriptorCannotBeRepinnedOrPromotedAfterTamper() {
+        Fixture().use { f ->
+            val preparing = f.begin()
+            f.pinActualReferences(preparing)
+            f.assertActualEvidence(preparing)
+            assertEquals(PrimaryPilotTargetDescriptorSession.Decision.PINNED, f.session.pinBeforePrepared(preparing.id))
+            val file = File(f.descriptorRoot, "${preparing.id}.primary-target-v1")
+            val pinned = file.readBytes()
+            assertEquals(PrimaryPilotTargetDescriptorSession.Decision.DENIED, f.session.pinBeforePrepared(preparing.id))
+            assertArrayEquals(pinned, file.readBytes())
+            assertEquals(PrimaryPilotTargetDescriptorSession.Decision.EXACT_REOPEN, f.session.inspectPinned(preparing.id))
+            val prepared = f.journal.transitionForRecovery(preparing, RestoreJournalPhase.PREPARED)
+            f.session.close()
+            // Deliberate corruption of ONLY a genuine test-owned descriptor, no live primary edits.
+            val damaged = pinned.copyOf().also { it[it.lastIndex] = (it.last().toInt() xor 1).toByte() }
+            file.writeBytes(damaged)
+            requireNotNull(f.inspect(preparing.id, f.baseline.target)).use {
+                assertEquals(PrimaryPilotTargetDescriptorSession.Decision.DENIED, it.inspectPinned(preparing.id))
+                assertArrayEquals(damaged, file.readBytes())
+            }
+            assertEquals(prepared, f.journal.readForRecovery())
+        }
+    }
+
     private inner class Fixture : AutoCloseable {
         val journal = RestoreOperationJournal(folder.newFolder())
         val snapshots = RestoreSnapshotStore(folder.newFolder(), 65536L)

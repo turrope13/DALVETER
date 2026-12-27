@@ -1,0 +1,207 @@
+name: DALVETER primary target descriptor bounded immutable GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-primary-descriptor-red-20261227']
+    paths: ['.github/workflows/petro-primary-descriptor-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-primary-descriptor-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-primary-descriptor-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'd79511986bf07cd709f5d240229b7968be35a95d' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[primary-descriptor-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: d79511986bf07cd709f5d240229b7968be35a95d
+      SOURCE_TREE: d9b87d50dc334fc8f7a2d588345ec56d288203a8
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact descriptor RED parent and isolated bounded synthetic descriptor scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\n' .github/workflows/petro-primary-descriptor-green.yml app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotTargetDescriptorSession.kt app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotTargetDescriptorSessionTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = 9606a2920a30c79e9fc08f71b9cb434efe057ee3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreAdmission.kt)" = ce8fab3abd14e8d6abdb38831fc4eea53b7730bf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestorePreparationCoordinator.kt)" = cc7b73fb59f6d5624fa57fc27547d893e0f7d53e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt)" = 7e9242c07048fc0e25b8e26572505eb0b5829f6c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotStore.kt)" = bfd2d209e43133bcf3dfb69ca75c93342b6425c2
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotReferenceStore.kt)" = f5deb14bce352afbaad80bf697eeeefe51cbd6b8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreReferenceEvidenceReader.kt)" = 736a1af9d61eade6e65fe3efec380aa0913acfbc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreLiveReadbackVerifier.kt)" = e23cdc447c36998090e1113fe80f75b901a8a5e6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/gear/GearStorage.kt)" = 400fab1989d69e953c178d1d08f04d4682dfd807
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/planner/PlannerStorage.kt)" = f0a9212c6fb11616164e3fda173468719b6c3b5b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestorePrimaryReadbackSources.kt)" = 887e04300f295e55588a3e311ea715a1e7b16db3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/MainActivity.kt)" = f44a7bceb9af554644053153238e48f9c77c82ad
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestorePrimaryReadbackSourcesTest.kt)" = 08bcd64a51113eecc063ca04724b9a3f2d318c07
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreWriteBarrierPilotTest.kt)" = 145f2d5ef35fbfe78b17cf963b622adc032daadf
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreStartupPolicyTest.kt)" = b6f5f021636a8723e6052d7da0fedb736bf3ca39
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreStartupDiagnosticsTest.kt)" = ad0c079bfd46109c49de33f257aa03e816451c1c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbe.kt)" = d3673fe9ab9d98b08b3f0df1247920df60ae1560
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbeTest.kt)" = bb22f179965ed8717e446a3f5eae2f29c28e1c0c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/BackupArchiveTest.kt)" = 715616a793497ab4d72ae94b4812c19c7d17b031
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/PortableDataContractTest.kt)" = 8751a6b64b5ecf27875c07b06077a293608ee310
+          test "$(git rev-parse HEAD:.github/workflows/petro-primary-admission-probe-red.yml)" = 5a40b624969f57fa1f3403774a227f83b87df47f
+          test "$(git grep -l 'PrimaryPilotAdmissionProbe' -- app/src/main/java)" = app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbe.kt
+          test "$(git rev-parse HEAD:.github/workflows/petro-primary-admission-probe-green.yml)" = 98722b2be936dba4bf22a76632e578c5fd57cf20
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotTargetDescriptorSession.kt)" = f0765ca29c77fa89c4fd4283917891b6e0460b4b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotTargetDescriptorSessionTest.kt)" = 390bcbf8d07036b4ebc1a3b0cc47b3fc6ad82528
+          test "$(git rev-parse HEAD:.github/workflows/petro-primary-descriptor-red.yml)" = b27a16b8a107e1c25597ffde9706a2c92416f7d5
+          test "$(git grep -l 'PrimaryPilotTargetDescriptorSession' -- app/src/main/java)" = app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotTargetDescriptorSession.kt
+          printf '%s\n' 'd675daae22a243f35998039e8e359a3d1051b12bacb21cfba230f80c20942502  app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotTargetDescriptorSession.kt' 'ee69bacffdb0096a0a5268ad0571990eb6087aad53688b4662efdfbd7babdddf  app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotTargetDescriptorSessionTest.kt' | sha256sum --check
+          printf '%s\n' '5c303253df33d1a7afeb6d47d4f84bc99b270c9084f84eaff2bc2702fcacc297  app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbe.kt' 'a8f086bd5e020bde24643ed19afe18be9ac20bffb865c2b3a8eaa7f3c9d4cb50  app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotAdmissionProbeTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/primary-admission-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-primary-descriptor-green.yml
+          git update-index --cacheinfo 100644,2c710df43d7f0214d35861b3510a85b3a45dbd80,app/src/main/java/ru/dikora/app/data/backup/PrimaryPilotTargetDescriptorSession.kt
+          git update-index --cacheinfo 100644,c214967762f17f51a13a5664807a5682492d2f47,app/src/test/java/ru/dikora/app/data/backup/PrimaryPilotTargetDescriptorSessionTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/primary-admission-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+      - name: Bind exact actual strict descriptor behavioral RED and all 29 controls
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER/actions
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' "$api/runs/52114828219" > "$RUNNER_TEMP/descriptor-prior-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' "$api/runs/52114828219/jobs" > "$RUNNER_TEMP/descriptor-prior-jobs.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' "$api/jobs/161145902952/logs" > "$RUNNER_TEMP/descriptor-prior-job.log"
+          python3 - <<'PYPRIOR'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'descriptor-prior-run.json').read_text())
+          assert run['id']==52114828219 and run['head_sha']=='d79511986bf07cd709f5d240229b7968be35a95d'
+          assert run['head_branch']=='integration/petro-primary-descriptor-red-20261227' and run['path']=='.github/workflows/petro-primary-descriptor-red.yml'
+          assert run['run_attempt']==1 and run['event']=='push' and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          jobs=json.loads((temp/'descriptor-prior-jobs.json').read_text());assert jobs['total_count']==1 and len(jobs['jobs'])==1
+          job=jobs['jobs'][0];assert job['id']==161145902952 and job['run_id']==run['id'] and job['name']=='verify' and job['conclusion']=='success'
+          steps={s['name']:s['conclusion'] for s in job['steps']}
+          assert steps['Verify exact A1 GREEN parent and isolated unused deny-default descriptor scope']=='success'
+          assert steps['Bind exact actual A1 decision GREEN and all 25 prior controls']=='success'
+          assert steps['Require only exact descriptor behavioral RED with 29 passing controls and no packages']=='success'
+          raw=(temp/'descriptor-prior-job.log').read_text(errors='strict')
+          lines=[m[1] for l in raw.splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert [l for l in lines if l.startswith('PRIMARY_DESCRIPTOR_GRADLE_RC=')]==['PRIMARY_DESCRIPTOR_GRADLE_RC=1']
+          assert [l for l in lines if l.startswith('PRIMARY_DESCRIPTOR_EXPECTED_RED ')]==['PRIMARY_DESCRIPTOR_EXPECTED_RED PrimaryPilotTargetDescriptorSessionTest validOwnedTargetAndPinnedPairShouldPinAndReopenBeforePrepared']
+          controls=[l for l in lines if l.startswith('PRIMARY_DESCRIPTOR_CONTROL_PASS ')];assert len(controls)==len(set(controls))==29
+          assert [l for l in lines if l.startswith('PRIMARY_DESCRIPTOR_STRICT_RED_ACCEPTED ')]==['PRIMARY_DESCRIPTOR_STRICT_RED_ACCEPTED exact30 expectedBehavioralRed1 negative4 retainedA1_25 skips0 compilePassed=true actualExclusive=true pinnedPair=true ownedXml=true descriptorNotImplemented=true permit=false writer=false publicRestore=false migrationProved=false']
+          print('PRIMARY_DESCRIPTOR_PRIOR_STRICT_RED_BOUND exact30 expected1 controls29')
+          PYPRIOR
+          rm -f "$RUNNER_TEMP/descriptor-prior-job.log"
+      - name: Run six descriptor contracts and exact 25 A1 retained controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.backup.PrimaryPilotTargetDescriptorSessionTest'
+            --tests 'ru.dikora.app.data.backup.PrimaryPilotAdmissionProbeTest'
+            --tests 'ru.dikora.app.data.backup.RestorePrimaryReadbackSourcesTest'
+            --tests 'ru.dikora.app.data.backup.RestoreWriteBarrierPilotTest'
+            --tests 'ru.dikora.app.data.backup.RestoreStartupPolicyTest'
+            --tests 'ru.dikora.app.data.backup.RestoreStartupDiagnosticsTest'
+            --tests 'ru.dikora.app.data.backup.BackupArchiveTest.previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia'
+            --tests 'ru.dikora.app.data.backup.PortableDataContractTest.restoreGateRemainsDisabledWithoutTransactionAndRollbackEvidence')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-descriptor-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-descriptor-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-descriptor-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-descriptor-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-descriptor-test.rc"
+          echo "PRIMARY_DESCRIPTOR_GRADLE_RC=$rc"
+          grep -E '^e: .*PrimaryPilotTargetDescriptorSession(Test)?\.kt:[0-9]+(:[0-9]+)?' "$RUNNER_TEMP/primary-descriptor-test.log" | sed -E 's#^.*(PrimaryPilotTargetDescriptorSession(Test)?\.kt):([0-9]+(:[0-9]+)?).*#PRIMARY_DESCRIPTOR_COMPILER_LINE \1 \3#' || true
+      - name: Require exact 31 descriptor and retained controls GREEN without packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          prefix='ru.dikora.app.data.backup.'
+          descriptor='PrimaryPilotTargetDescriptorSessionTest'
+          probe='PrimaryPilotAdmissionProbeTest'
+          positive='validOwnedTargetAndPinnedPairShouldPinAndReopenBeforePrepared'
+          classes={
+            descriptor:{positive,'missingOrWrongPinnedReferenceAndOperationRemainDenied','wrongTargetNamespaceRootOrOwnerAndExistingPreparedStateRemainDenied','partialPendingAndConflictingDescriptorAreNeverPromotedOrRewritten','closedOrCompetingExclusiveCannotPinAndOrdinaryWriterStillRejected','genuinePinnedDescriptorCannotBeRepinnedOrPromotedAfterTamper'},
+            probe:{'freshActualAdmissionAndPinnedOperationShouldBeEligibleOnlyForProbe','ordinaryPrimaryUpdatesAndSecondAdmissionRemainBlocked','wrongOperationPhaseRoleAndReferenceRemainDenied','foreignTargetAndActualRollingBackRejectCandidateProbe','releasedAdmissionCannotAuthorizeEvenPinnedOperation','exactPrimaryClosureSupportsPlannerAndRejectsMissingOrExtraVerifiedModules','existingApplyingCannotAcquireFreshCandidateProbe'},
+            'RestorePrimaryReadbackSourcesTest':{'adapterReadsExactWriterDocumentsAndMatchesPinnedPrimaryFingerprintsWithoutEdits','partialPrimaryAdapterCannotConfirmAnExpectedSidecar','absentDocumentsDoNotCountAsConfirmedExplicitlyEmptyDocuments','unknownTruncatedNoncanonicalAndDifferentDocumentsAreNotNormalizedIntoEvidence','rejectedOrUncertainWriteCannotBeUpgradedToConfirmedByReadCache','copiedOrForeignReceiptsCannotAuthorizeEvenIdenticalBytes','cancellationAfterReadingPreferencesPropagatesWithoutPublishingAStream'},
+            'RestoreWriteBarrierPilotTest':{'exclusiveLeaseRejectsPilotStoreWritesBeforeTransform'},
+            'RestoreStartupPolicyTest':{'everyStateHasSafeStartupDecision'},
+            'RestoreStartupDiagnosticsTest':{'conflictingRecordsAreReportedWithoutPromotingOrRemovingFiles','orphanedPendingWriteIsDistinctFromCorruptCommittedRecord','terminalBaseDoesNotAuthorizeStartupWhenNextWriteIsPending','pendingWriteAfterInspectionCannotBeOverwrittenByAbort','coordinatorCannotApplyWithPendingJournalWrite','invalidRecordDoesNotExposePrivateBytesOrAllowStartup','committedRecoveryStateStillDoesNotAuthorizeStartupOrPreparationAbort'},
+            'BackupArchiveTest':{'previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia'},
+            'PortableDataContractTest':{'restoreGateRemainsDisabledWithoutTransactionAndRollbackEvidence'}}
+          assert sum(map(len,classes.values()))==31
+          rc=Path(os.environ['RUNNER_TEMP'])/'primary-descriptor-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='0\n'
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths)==len(classes)
+          seen=set();suites=set();passed=0;marker_ok=False;prior_marker=False
+          for path in paths:
+            assert not path.is_symlink() and path.stat().st_size<=8_000_000
+            root=ET.parse(path).getroot();full=root.get('name');assert full.startswith(prefix);name=full[len(prefix):]
+            assert name in classes and name not in suites;suites.add(name)
+            assert root.get('tests')==str(len(classes[name])) and root.get('errors')=='0' and root.get('skipped')=='0'
+            assert root.get('failures')=='0'
+            for t in root.iter('testcase'):
+              method=t.get('name');key=(name,method);assert t.get('classname')==full and method in classes[name] and key not in seen;seen.add(key)
+              assert t.find('skipped') is None and t.find('error') is None
+              failures=t.findall('failure')
+              assert not failures;passed+=1;print('PRIMARY_DESCRIPTOR_GREEN_PASS',name,method)
+            if name==descriptor:
+              lines=[line for out in root.iter('system-out') for line in (out.text or '').splitlines() if line.startswith('PRIMARY_DESCRIPTOR_VALID_OBSERVED ')]
+              marker_ok=lines==['PRIMARY_DESCRIPTOR_VALID_OBSERVED PINNED actualExclusive=true phase=PREPARING pinnedPair=true ownedXml=true syntheticOnly=true noMutation=true']
+            if name==probe:
+              lines=[line for out in root.iter('system-out') for line in (out.text or '').splitlines() if line.startswith('PRIMARY_PROBE_VALID_OBSERVED ')]
+              prior_marker=lines==['PRIMARY_PROBE_VALID_OBSERVED ELIGIBLE_FOR_PROBE actualExclusive=true pinnedPair=true phase=APPLYING syntheticOnly=true noMutation=true']
+          assert seen=={(c,n) for c,ns in classes.items() for n in ns} and suites==set(classes)
+          assert passed==31 and marker_ok and prior_marker
+          print('PRIMARY_DESCRIPTOR_GREEN_ACCEPTED exact31 prior30 plus1 skips0 actualExclusive=true pinnedBeforePrepared=true ownedXml=true exactReopen=true foreignDenied=true repinTamperDenied=true descriptorOnly=true permit=false writer=false publicRestore=false transactionProved=false migrationProved=false physicalCrashProved=false')
+          PYCODE

@@ -1,16 +1,22 @@
 package ru.dikora.app.data.backup
 
+import android.util.Xml
 import java.io.Closeable
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Path
+import java.nio.file.StandardOpenOption
+import java.security.MessageDigest
 import java.util.UUID
 import java.util.concurrent.CancellationException
+import org.xmlpull.v1.XmlPullParser
 
 /**
- * Isolated deny-default contract for an owned synthetic target descriptor.
- * No production caller, descriptor writer, primary writer, permit or restore authority.
- * A target identity here is only a test-fixture scope, not production Context identity.
+ * Isolated owned synthetic target descriptor decision. No production caller,
+ * primary writer, permit, transferable receipt or restore authority.
+ * This scope's immutable descriptor is not an independent authorization of a real target.
  */
 internal class PrimaryPilotTargetDescriptorSession private constructor(
     private val lease: RestoreExclusiveLease,
@@ -19,6 +25,8 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
     private val references: RestoreSnapshotReferenceStore,
     private val descriptorRoot: Path,
     private val target: OwnedTarget,
+    private val acquiredRoots: List<RootIdentity>,
+    private val inspectionRecord: RestoreOperationJournal.Record?,
     private val inspectionOnly: Boolean,
 ) : Closeable {
     enum class Decision { DENIED, PINNED, EXACT_REOPEN }
@@ -31,15 +39,170 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
         fun ownerMarkerBytes(): ByteArray = "1|$ownerId|$prefix\n".toByteArray(Charsets.UTF_8)
     }
 
+    private data class RootIdentity(val path: Path, val fileKey: String) {
+        // No absolute paths are published in the descriptor; identity is re-derived on each read.
+        fun digest(): String {
+            val a = path.toString().toByteArray(Charsets.UTF_8)
+            val b = fileKey.toByteArray(Charsets.UTF_8)
+            check(a.size in 1..4096 && b.size in 1..4096)
+            return sha(ByteBuffer.allocate(8 + a.size + b.size).putInt(a.size).put(a).putInt(b.size).put(b).array())
+        }
+    }
+    private data class Entry(val name: String, val size: Long, val sha256: String)
+
     fun isHeld(): Boolean = lease.isHeld()
 
-    // Compile-safe deliberately deny-default. No file write or successful descriptor can be returned.
-    @Suppress("UNUSED_PARAMETER")
-    fun pinBeforePrepared(operationId: UUID): Decision = Decision.DENIED
+    @Synchronized
+    fun pinBeforePrepared(operationId: UUID): Decision {
+        if (inspectionOnly || !lease.isHeld()) return Decision.DENIED
+        return decide {
+            val record = requireNotNull(journal.readForRecovery())
+            check(record.id == operationId && record.state == RestoreJournalPhase.PREPARING)
+            val path = descriptorPath(operationId)
+            check(directoryNames(descriptorRoot).isEmpty()) // No overwrite, pending or conflicting record.
+            val expected = expectedDescriptor(record)
+            guard(record)
+            check(directoryNames(descriptorRoot).isEmpty())
+            // File-level force and exact reread, not a physical power-loss guarantee. On failure leave
+            // any partial/conflicting record untouched, with the operation still PREPARING.
+            FileChannel.open(path, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS).use { output ->
+                val buffer = ByteBuffer.wrap(expected)
+                while (buffer.hasRemaining()) {
+                    guard(record)
+                    check(output.write(buffer) > 0)
+                }
+                output.force(true)
+            }
+            check(directoryNames(descriptorRoot) == setOf(path.fileName.toString()))
+            check(readBounded(path, 16384).contentEquals(expected))
+            check(expectedDescriptor(record).contentEquals(expected))
+            guard(record)
+            check(directoryNames(descriptorRoot) == setOf(path.fileName.toString()) && readBounded(path, 16384).contentEquals(expected))
+            Decision.PINNED
+        }
+    }
 
-    @Suppress("UNUSED_PARAMETER")
-    fun inspectPinned(operationId: UUID): Decision = Decision.DENIED
+    @Synchronized
+    fun inspectPinned(operationId: UUID): Decision {
+        if (!lease.isHeld()) return Decision.DENIED
+        return decide {
+            val record = requireNotNull(journal.readForRecovery())
+            check(record.id == operationId && record.state in setOf(RestoreJournalPhase.PREPARING, RestoreJournalPhase.PREPARED))
+            if (inspectionOnly) check(record == inspectionRecord)
+            val path = descriptorPath(operationId)
+            guard(record)
+            check(directoryNames(descriptorRoot) == setOf(path.fileName.toString()))
+            val observed = readBounded(path, 16384)
+            val expected = expectedDescriptor(record)
+            check(observed.contentEquals(expected))
+            check(expectedDescriptor(record).contentEquals(expected))
+            guard(record)
+            check(directoryNames(descriptorRoot) == setOf(path.fileName.toString()) && readBounded(path, 16384).contentEquals(expected))
+            Decision.EXACT_REOPEN
+        }
+    }
 
+    private inline fun decide(block: () -> Decision): Decision = try {
+        block()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        Decision.DENIED
+    }
+
+    private fun descriptorPath(id: UUID): Path = descriptorRoot.resolve("$id.primary-target-v1")
+
+    private fun roots() = listOf(journal.storageRoot(), snapshots.storageRoot(), references.storageRoot(),
+        checkedRestoreRoot(descriptorRoot.toFile()), checkedRestoreRoot(target.ownerRoot.toFile()),
+        checkedRestoreRoot(target.preferencesRoot.toFile()))
+
+    private fun guard(record: RestoreOperationJournal.Record) {
+        check(lease.isHeld() && journal.readForRecovery() == record)
+        val paths = roots()
+        requireDisjointRestoreRoots(*paths.toTypedArray())
+        check(paths.map(::rootIdentity) == acquiredRoots)
+        check(targetMarkerMatches(target))
+    }
+
+    /** Independently derive exact expected bytes from the real journal, refs, snapshots and owned target. */
+    private fun expectedDescriptor(record: RestoreOperationJournal.Record): ByteArray {
+        fun verifyGuard() = guard(record)
+        verifyGuard()
+        val pair = references.read(record.id, ::verifyGuard)
+        check(pair.operationId == record.id)
+        check(snapshots.verify(pair.baseline, ::verifyGuard).verified && snapshots.verify(pair.candidate, ::verifyGuard).verified)
+        val baseline = manifestEntries(pair.baseline)
+        val candidate = manifestEntries(pair.candidate)
+        val gear = diskDocument(target.preferencesRoot.resolve(target.gearFile), "snapshot_v1")
+        val planner = diskDocument(target.preferencesRoot.resolve(target.plannerFile), "plans_v1")
+        val gearEntry = baseline.single { it.name == RestorePrimaryReadbackSources.GEAR_PRIMARY_NAME }
+        val plannerEntry = baseline.single { it.name == RestorePrimaryReadbackSources.PLANNER_PRIMARY_NAME }
+        // B0a only accepts the actual owned baseline bytes, never changed/unknown live primary data.
+        check(gear.size.toLong() == gearEntry.size && sha(gear) == gearEntry.sha256)
+        check(planner.size.toLong() == plannerEntry.size && sha(planner) == plannerEntry.sha256)
+        verifyGuard()
+        check(references.read(record.id, ::verifyGuard) == pair)
+        check(snapshots.verify(pair.baseline, ::verifyGuard).verified && snapshots.verify(pair.candidate, ::verifyGuard).verified)
+        verifyGuard()
+        val body = buildString {
+            append("1|${record.id}|${target.ownerId}\n")
+            acquiredRoots.forEachIndexed { index, root -> append("root$index|${root.digest()}\n") }
+            append("owner-marker|${sha(target.ownerMarkerBytes())}\n")
+            append("GEAR|${target.gearFile}|snapshot_v1\n")
+            append("PLANNER|${target.plannerFile}|plans_v1\n")
+            for ((ref, entries) in listOf(pair.baseline to baseline, pair.candidate to candidate)) {
+                append("${ref.kind.name}|${ref.manifestSha256}\n")
+                entries.sortedBy { it.name }.forEach { append("${it.name}|${it.size}|${it.sha256}\n") }
+            }
+        }.toByteArray(Charsets.UTF_8)
+        // Canonical encoding with version, explicit fixed field order, and checksum. Reopen compares
+        // independently re-derived expected bytes; a self-hash is never an authorization.
+        return (body + "sha256|${sha(body)}\n".toByteArray(Charsets.UTF_8)).also { check(it.size in 1..16384) }
+    }
+
+    private fun manifestEntries(reference: RestoreSnapshotReference): List<Entry> {
+        val generation = snapshots.storageRoot().resolve(reference.operationId.toString()).resolve(reference.kind.name)
+        check(restoreAttributes(generation.parent).isDirectory && restoreAttributes(generation).isDirectory)
+        val bytes = readBounded(generation.resolve("manifest.txt"), 16384)
+        check(sha(bytes) == reference.manifestSha256)
+        val lines = bytes.toString(Charsets.UTF_8).split('\n')
+        check(lines.size == 4 && lines.last().isEmpty() && lines.first() == "1|${reference.operationId}|${reference.kind.name}")
+        val entries = lines.drop(1).dropLast(1).map { line ->
+            val fields = line.split('|'); check(fields.size == 3)
+            val size = requireNotNull(fields[1].toLongOrNull())
+            check(size in 1..131072L && size.toString() == fields[1] && fields[2].matches(Regex("[0-9a-f]{64}")))
+            Entry(fields[0], size, fields[2])
+        }
+        check(entries.size == 2 && entries.map { it.name }.toSet() == setOf(
+            RestorePrimaryReadbackSources.GEAR_PRIMARY_NAME, RestorePrimaryReadbackSources.PLANNER_PRIMARY_NAME))
+        return entries
+    }
+
+    private fun diskDocument(path: Path, key: String): ByteArray {
+        val xml = readBounded(path, 131072)
+        check(!xml.toString(Charsets.UTF_8).contains("<!DOCTYPE", ignoreCase = true))
+        var value: String? = null
+        var maps = 0
+        xml.inputStream().use { input ->
+            val parser = Xml.newPullParser(); parser.setInput(input, "UTF-8")
+            while (true) when (parser.next()) {
+                XmlPullParser.END_DOCUMENT -> break
+                XmlPullParser.DOCDECL -> error("Unexpected XML doctype")
+                XmlPullParser.START_TAG -> when (parser.name) {
+                    "map" -> { check(parser.depth == 1); maps++ }
+                    "string" -> {
+                        check(parser.depth == 2 && parser.getAttributeValue(null, "name") == key && value == null)
+                        value = parser.nextText()
+                    }
+                    else -> error("Unexpected primary preference tag")
+                }
+            }
+        }
+        check(maps == 1)
+        return requireNotNull(value).toByteArray(Charsets.UTF_8).also { check(it.size in 1..131072) }
+    }
+
+    @Synchronized
     override fun close() = lease.close()
 
     companion object {
@@ -55,7 +218,6 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
         private fun open(journal: RestoreOperationJournal, snapshots: RestoreSnapshotStore,
             references: RestoreSnapshotReferenceStore, descriptorRoot: Path, target: OwnedTarget,
             inspectionId: UUID?): PrimaryPilotTargetDescriptorSession? {
-            // No injected lease or caller assertion. This scope holds actual exclusive admission itself.
             val lease = LocalRestoreWriteBarrier.instance.tryExclusive() ?: return null
             var transferred = false
             try {
@@ -63,23 +225,10 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
                 val owner = checkedRestoreRoot(target.ownerRoot.toFile())
                 val prefs = checkedRestoreRoot(target.preferencesRoot.toFile())
                 check(descriptor == descriptorRoot && owner == target.ownerRoot && prefs == target.preferencesRoot)
-                requireDisjointRestoreRoots(journal.storageRoot(), snapshots.storageRoot(), references.storageRoot(), descriptor, owner, prefs)
-                val marker = owner.resolve("primary-target-owner-v1")
-                val expected = target.ownerMarkerBytes()
-                val before = restoreAttributes(marker)
-                check(before.isRegularFile && before.size() == expected.size.toLong())
-                val observed = ByteArray(expected.size + 1)
-                var size = 0
-                Files.newInputStream(marker, LinkOption.NOFOLLOW_LINKS).use { input ->
-                    while (size < observed.size) {
-                        val count = input.read(observed, size, observed.size - size)
-                        if (count < 0) break
-                        check(count > 0)
-                        size += count
-                    }
-                }
-                check(size == expected.size && observed.copyOf(size).contentEquals(expected))
-                check(sameRestoreFile(before, restoreAttributes(marker)))
+                val roots = listOf(journal.storageRoot(), snapshots.storageRoot(), references.storageRoot(), descriptor, owner, prefs)
+                requireDisjointRestoreRoots(*roots.toTypedArray())
+                val identity = roots.map(::rootIdentity)
+                check(targetMarkerMatches(target))
                 for (name in listOf(target.gearFile, target.plannerFile)) {
                     val entry = restoreAttributes(prefs.resolve(name))
                     check(entry.isRegularFile && entry.size() in 1..131072L)
@@ -87,9 +236,9 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
                 val record = journal.readForRecovery()
                 if (inspectionId == null) {
                     if (record != null && !record.state.isTerminal) return null
-                } else if (record?.id != inspectionId) return null
+                } else if (record == null || record.id != inspectionId || record.state !in setOf(RestoreJournalPhase.PREPARING, RestoreJournalPhase.PREPARED)) return null
                 return PrimaryPilotTargetDescriptorSession(lease, journal, snapshots, references, descriptor,
-                    target, inspectionId != null).also { transferred = true }
+                    target, identity, record, inspectionId != null).also { transferred = true }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -98,5 +247,35 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
                 if (!transferred) lease.close()
             }
         }
+
+        private fun rootIdentity(path: Path): RootIdentity {
+            val attrs = restoreAttributes(path); check(attrs.isDirectory)
+            return RootIdentity(path, requireNotNull(attrs.fileKey()).toString())
+        }
+        private fun targetMarkerMatches(target: OwnedTarget): Boolean =
+            readBounded(target.ownerRoot.resolve("primary-target-owner-v1"), 256).contentEquals(target.ownerMarkerBytes())
+        private fun directoryNames(path: Path): Set<String> = Files.newDirectoryStream(path).use { children ->
+            val names = mutableSetOf<String>()
+            for (child in children) { check(names.size < 8 && names.add(child.fileName.toString())) }
+            names
+        }
+        private fun readBounded(path: Path, maximum: Int): ByteArray {
+            val before = restoreAttributes(path)
+            check(before.isRegularFile && before.size() in 1..maximum.toLong())
+            val buffer = ByteArray(maximum + 1)
+            var size = 0
+            Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS).use { input ->
+                while (true) {
+                    check(size < buffer.size)
+                    val count = input.read(buffer, size, buffer.size - size)
+                    if (count < 0) break
+                    check(count > 0)
+                    size += count
+                }
+            }
+            check(size in 1..maximum && sameRestoreFile(before, restoreAttributes(path)))
+            return buffer.copyOf(size)
+        }
+        private fun sha(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
     }
 }
