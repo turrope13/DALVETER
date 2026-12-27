@@ -1,0 +1,173 @@
+name: DALVETER heterogeneous synthetic restore coordinator proof (no packages)
+on:
+  push:
+    branches: ['integration/petro-restore-heterogeneous-test-20261227']
+    paths: ['.github/workflows/petro-restore-heterogeneous-test.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-restore-heterogeneous-test
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-restore-heterogeneous-test-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '64424a1181a572204a530630011c930ca910a1f0' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[restore-heterogeneous-test]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 64424a1181a572204a530630011c930ca910a1f0
+      SOURCE_TREE: df3f092f70ba7996a8cf187ae603d11be623d364
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact Round3 parent, unchanged public fail-closed source and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-restore-heterogeneous-test.yml app/src/test/java/ru/dikora/app/data/backup/RestoreHeterogeneousDurableJourneyTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = 9606a2920a30c79e9fc08f71b9cb434efe057ee3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreAdmission.kt)" = ce8fab3abd14e8d6abdb38831fc4eea53b7730bf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestorePreparationCoordinator.kt)" = cc7b73fb59f6d5624fa57fc27547d893e0f7d53e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt)" = 7e9242c07048fc0e25b8e26572505eb0b5829f6c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotStore.kt)" = bfd2d209e43133bcf3dfb69ca75c93342b6425c2
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotReferenceStore.kt)" = f5deb14bce352afbaad80bf697eeeefe51cbd6b8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreReferenceEvidenceReader.kt)" = 736a1af9d61eade6e65fe3efec380aa0913acfbc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreLiveReadbackVerifier.kt)" = e23cdc447c36998090e1113fe80f75b901a8a5e6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreTransactionCoordinatorTest.kt)" = 9899821163088cbab7f0fe0bfab650906e906084
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestorePreparationCoordinatorTest.kt)" = d23065cac5cc463e8f9fae37594431d78c69091d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreRecoveryReadbackMatrixTest.kt)" = b95269e150a5b268a271645ce3c7eda23b5f2f2d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreLiveReadbackVerifierTest.kt)" = 1eb3dae666b55f1be608e80ab24d45682064ceb4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/RestoreHeterogeneousDurableJourneyTest.kt)" = 347303c22177e9e2c2ad2a2320532b711ba0d778
+          printf '%s\n' '484b66d0dec9a02ec255cbde3cd086cbdbeb88f519b4683332a0b46ef3266d8d  app/src/test/java/ru/dikora/app/data/backup/RestoreHeterogeneousDurableJourneyTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/heterogeneous-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-restore-heterogeneous-test.yml app/src/test/java/ru/dikora/app/data/backup/RestoreHeterogeneousDurableJourneyTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/heterogeneous-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-restore-heterogeneous" >> "$GITHUB_ENV"
+      - name: Run two isolated heterogeneous journeys and 33 retained coordinator controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+             :app:testDebugUnitTest
+             --tests 'ru.dikora.app.data.backup.RestoreHeterogeneousDurableJourneyTest'
+             --tests 'ru.dikora.app.data.backup.RestoreTransactionCoordinatorTest'
+             --tests 'ru.dikora.app.data.backup.RestorePreparationCoordinatorTest'
+             --tests 'ru.dikora.app.data.backup.RestoreRecoveryReadbackMatrixTest'
+             --tests 'ru.dikora.app.data.backup.RestoreLiveReadbackVerifierTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/heterogeneous-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/heterogeneous-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/heterogeneous-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/heterogeneous-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/heterogeneous-test.rc"
+          echo "RESTORE_HETERO_GRADLE_RC=$rc"
+          if test "$rc" != 0; then
+            # Only fixed compiler file/line identifiers and recognized failure class, no raw data/logs.
+            python3 - <<'PYDIAG'
+          import os,re
+          from pathlib import Path
+          f=Path(os.environ['RUNNER_TEMP'])/'heterogeneous-test.log'
+          if f.is_file() and f.stat().st_size<=16_000_000:
+              for line in f.read_text(errors='replace').splitlines():
+                  m=re.search(r'RestoreHeterogeneousDurableJourneyTest\.kt:(\d{1,5})(?::(\d{1,5}))?',line)
+                  if m and line.startswith('e: '):print('RESTORE_HETERO_SAFE_COMPILER_LINE',m.group(1),m.group(2) or '0')
+          PYDIAG
+          fi
+          test "$rc" = 0
+      - name: Require 35 exact identities and actual heterogeneous readback receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          prefix='ru.dikora.app.data.backup.'
+          journey=prefix+'RestoreHeterogeneousDurableJourneyTest'
+          classes={
+              journey:{'interruptedApplyingThenFailedRollbackAndReopenedRetryRestoresBaseline','preparedHeterogeneousCandidateCommitsOnlyAfterExactLiveReadback'},
+              prefix+'RestoreTransactionCoordinatorTest':{'participatingWriterBlocksBeforeApplyingEvenWhenSessionClaimsIsolation','participatingWriterIsExcludedAcrossCandidateReadbackAndByteExactRollback','operationIdentityCannotChangeDuringCheckpointVerification','confirmedApplicationCommits','partialApplicationRollsBackBeforeReturning','failedRollbackDoesNotRetryInSameInvocation','existingApplyingRecordNeverReplaysCandidate','cancellationLeavesApplyingForExplicitRecovery','invalidCheckpointBeforePreparationNeverWrites','lostIsolationAfterCandidateNeverCommitsOrRollsBackWithoutIsolation','failedLiveVerificationRollsBackEvenWithoutApplyException','baselineInvalidatedDuringApplicationRequiresRecovery','restartDuringPreparationAbortsWithoutApplying','concurrentCoordinatorCannotRollbackAnActiveApplication','reentrantExecutionCannotMutateDuringVerification','cancellationReleasesAdmissionForAnotherOperation','missingIsolationOrMismatchedOperationNeverWrites'},
+              prefix+'RestorePreparationCoordinatorTest':{'preparationRequiresBothVerifiedReferencesBeforePrepared','mismatchedLogicalFilesOrMissingIsolationDoNotBegin','overlappingRootsFailBeforeJournalBegins','failedCandidateLeavesPreparingWithoutReferencePair','isolationLossDuringCandidatePreventsPrepared','cancellationDuringPreparationRetainsJournalForReview'},
+              prefix+'RestoreRecoveryReadbackMatrixTest':{'reopenedRollingBackRejectsPartialBaselineReadbackAndNeverReplaysCandidate','reopenedRollingBackWithMismatchedBaselineSourcePerformsNoLiveWrite'},
+              prefix+'RestoreLiveReadbackVerifierTest':{'realSyntheticFilesMatchOnlyTheSelectedPinnedRoleWithoutMutatingInputs','missingExtraOrDuplicateModuleFailsBeforeAnySourceIsOpened','sameLengthMismatchShortStreamAndSingleExtraByteAllFail','stagedDamageFailsBeforeReadbackProviderIsCalled','evidenceChangedWhileReadingCannotProduceSuccess','losingIsolationOrCurrentOperationDuringReadClosesStreamAndRejectsEvidence','cancellationPropagatesAndClosesAlreadyOpenedStream','stagedFileChangedDuringAReadIsRecheckedBeforeSuccess'}
+          }
+          assert sorted(map(len,classes.values()))==[2,2,6,8,17] and sum(map(len,classes.values()))==35
+          expected_markers={
+              'RESTORE_HETERO_INTERRUPT_OK durableApplying=true committedStores=2 mediaUnchanged=true reopen=true',
+              'RESTORE_HETERO_PARTIAL_ROLLBACK_OK actualReadback=false recoveryRequired=true noCandidateReplay=true mixedState=true',
+              'RESTORE_HETERO_ROLLBACK_OK baselineStores=3 exactLogicalReadback=true candidateAttempts=1 baselineAttempts=2 terminal=ROLLED_BACK',
+              'RESTORE_HETERO_COMMIT_OK candidateStores=3 exactLogicalReadback=true candidateAttempts=1 terminal=COMMITTED'
+          }
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==5
+          seen=set(); suites=set(); passed=failed=0; marker_ok=False
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=8_000_000
+              root=ET.parse(p).getroot(); cls=root.get('name')
+              assert cls in classes and cls not in suites;suites.add(cls)
+              assert root.get('tests')==str(len(classes[cls]))
+              bad=0
+              for t in root.iter('testcase'):
+                  name=t.get('name')
+                  assert t.get('classname')==cls and name in classes[cls] and (cls,name) not in seen;seen.add((cls,name))
+                  fs=t.findall('failure')+t.findall('error')
+                  if fs or t.find('skipped') is not None:
+                      failed+=1;bad+=1
+                      print('RESTORE_HETERO_SAFE_FAIL',cls.rsplit('.',1)[1],name)
+                      for f in fs[:1]:
+                          typ=f.get('type','unknown')
+                          if re.fullmatch(r'[A-Za-z0-9_$.]+',typ):print('RESTORE_HETERO_SAFE_TYPE',typ)
+                          for n in re.findall(r'Restore(?:HeterogeneousDurableJourney|TransactionCoordinator|PreparationCoordinator|RecoveryReadbackMatrix|LiveReadbackVerifier)Test\.kt:([0-9]{1,5})',f.text or '')[:8]:print('RESTORE_HETERO_SAFE_FRAME',n)
+                  else:
+                      passed+=1;print('RESTORE_HETERO_PASS',cls.rsplit('.',1)[1],name)
+              if not bad:assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+              if cls==journey:
+                  lines=[l for t in root.iter('system-out') for l in (t.text or '').splitlines() if l.startswith('RESTORE_HETERO_')]
+                  marker_ok=set(lines)==expected_markers and len(lines)==len(expected_markers)
+                  for marker in sorted(expected_markers-set(lines)):print('RESTORE_HETERO_MISSING_RECEIPT',marker)
+          assert suites==set(classes) and seen=={(c,n) for c,ns in classes.items() for n in ns}
+          assert passed==35 and failed==0 and marker_ok
+          rc=Path(os.environ['RUNNER_TEMP'])/'heterogeneous-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='0\n'
+          print('RESTORE_HETERO_ACCEPTED exact35 journeys2 retained33 skips0 syntheticOnly=true noPublicRestore=true physicalCrashProved=false migrationProved=false')
+          PYCODE
