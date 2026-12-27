@@ -537,6 +537,7 @@ class SwissToolsFieldKitPhotoRootUiTest {
                             (top+ch*v).toInt().coerceIn(0,original.height-1))
                         if(delta(pixel,expected)<=80)matching++
                     }
+                    println("FIELDKIT_INSET_NATIVE_DIAG route=$key samples=36 matching=$matching colors=${colors.size} width=${pb.width.roundToInt()} height=${pb.height.roundToInt()} sourceWidth=${original.width} sourceHeight=${original.height}")
                     assertTrue("Native opaque original inset art",matching>=29&&colors.size>=12)
                     println("FIELDKIT_INSET_NATIVE_PHOTO route=$key samples=36 matching=$matching colors=${colors.size}")
                 }
