@@ -434,7 +434,7 @@ private fun SwissHubLayout(
 
 /** Passive editorial masthead: there is no menu action on the hub model. */
 @Composable
-private fun SwissHubMasthead(tag: String, swiss: DalveterSwissTokens, widthDp: Float, font: Float) {
+internal fun SwissHubMasthead(tag: String, swiss: DalveterSwissTokens, widthDp: Float, font: Float) {
     val compact = widthDp < 320f || !font.isFinite() || font > 1.15f
     Column(Modifier.fillMaxWidth().dvTestTag("$tag-swiss-masthead")) {
         if (compact) {

@@ -6,15 +6,19 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,6 +26,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import ru.dikora.app.R
@@ -159,10 +165,40 @@ internal fun OfflineAstronomyPanel(
                     }
                 }
             }
-            Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(enabled = shift > -365, onClick = { shift-- }) { Text("−1 день") }
-                TextButton(onClick = { shift = 0 }) { Text("Сегодня") }
-                TextButton(enabled = shift < 365, onClick = { shift++ }) { Text("+1 день") }
+            if (mode == AstronomyPanelMode.BOTH) {
+                // Preserve the existing Weather panel exactly.
+                Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(enabled = shift > -365, onClick = { shift-- }) { Text("−1 день") }
+                    TextButton(onClick = { shift = 0 }) { Text("Сегодня") }
+                    TextButton(enabled = shift < 365, onClick = { shift++ }) { Text("+1 день") }
+                }
+            } else {
+                // Standalone Swiss panels: equal targets; no horizontal scrolling at large text.
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val font = LocalDensity.current.fontScale
+                    val stacked = !font.isFinite() || font >= 1.3f || maxWidth.value < 300f
+                    val action: @Composable (String, Boolean, () -> Unit, Modifier) -> Unit = { label, enabled, click, modifier ->
+                        OutlinedButton(onClick = click, enabled = enabled,
+                            modifier = modifier.heightIn(min = 48.dp), shape = RectangleShape,
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 8.dp)) {
+                            Text(label)
+                        }
+                    }
+                    if (stacked) {
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            action("−1 день", shift > -365, { shift-- }, Modifier.fillMaxWidth())
+                            action("Сегодня", true, { shift = 0 }, Modifier.fillMaxWidth())
+                            action("+1 день", shift < 365, { shift++ }, Modifier.fillMaxWidth())
+                        }
+                    } else {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            action("−1 день", shift > -365, { shift-- }, Modifier.weight(1f))
+                            action("Сегодня", true, { shift = 0 }, Modifier.weight(1f))
+                            action("+1 день", shift < 365, { shift++ }, Modifier.weight(1f))
+                        }
+                    }
+                }
             }
             Text(if (solarDateMode && date != null) "Солнечная дата · $date" else "Дата · $civilDate",
                 style = MaterialTheme.typography.labelMedium)
