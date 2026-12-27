@@ -138,6 +138,9 @@ data class DalveterHubSection(
     val actions: List<DalveterHubAction>,
 )
 
+/** Decoration belongs to a specific real direct-field action, not its filtered index or label. */
+private data class FieldKitArtwork(val key: String, val assetPath: String)
+
 /**
  * Common field hub layout. All text may wrap, the final unpaired action occupies the whole row,
  * and narrow/enlarged layouts use a single column. No data fetching or navigation state lives here.
@@ -163,10 +166,11 @@ private fun DalveterHubScreenLayout(
     centerCardCopy: Boolean = false,
     v2Header: HubV2Header? = null,
     swissTokens: DalveterSwissTokens? = null,
+    fieldKitArtwork: Map<DalveterHubAction, FieldKitArtwork> = emptyMap(),
     headerContent: (@Composable () -> Unit)? = null,
 ) {
     if (swissTokens != null && v2Header != null) {
-        SwissHubLayout(title, subtitle, sections, modifier, primaryAction, v2Header, swissTokens, headerContent)
+        SwissHubLayout(title, subtitle, sections, modifier, primaryAction, v2Header, swissTokens, fieldKitArtwork, headerContent)
         return
     }
     val fontScale = LocalDensity.current.fontScale
@@ -342,6 +346,7 @@ private fun DalveterHubScreenLayout(
 private fun SwissHubLayout(
     title: String, subtitle: String?, sections: List<DalveterHubSection>, modifier: Modifier,
     primaryAction: DalveterHubAction?, header: HubV2Header, swiss: DalveterSwissTokens,
+    fieldKitArtwork: Map<DalveterHubAction, FieldKitArtwork>,
     headerContent: (@Composable () -> Unit)?,
 ) {
     val density = LocalDensity.current
@@ -394,9 +399,38 @@ private fun SwissHubLayout(
                 }
                 sections.filter { it.actions.isNotEmpty() }.forEachIndexed { sectionIndex, section ->
                     Column(Modifier.padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(if (header == HubV2Header.TOOLS) gap else 0.dp)) {
+                        val headingStyle = MaterialTheme.typography.titleMedium.copy(
+                            fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight(780), letterSpacing = 0.8.sp)
+                        val caption = "Иллюстрации · не текущие условия"
+                        val captionStyle = bodyStyle.copy(fontSize = 11.sp, lineHeight = 15.sp)
+                        // This first-fold editorial treatment is only for the complete, canonical
+                        // light direct kit. Filtering, large type, custom colors and other hubs
+                        // keep their original layout rather than squeezing text or unlabelled art.
+                        val kitEligible = header == HubV2Header.TOOLS && columns == 2 &&
+                            appearance.basePalette == AppearanceBasePalette.SWISS &&
+                            appearance.accentHex == null && appearance.navigationAccentHex == null &&
+                            swiss.canvas == Color.White && pageWidth >= 354.dp && config.screenHeightDp >= 844 &&
+                            font.isFinite() && font > 0f && font <= 1.15f &&
+                            section.actions.size == 8 && section.actions.all { fieldKitArtwork.containsKey(it) }
+                        val captionMeasure = if (kitEligible) measurer.measure(AnnotatedString(caption), style = captionStyle,
+                            constraints = Constraints(maxWidth = widthPx)) else null
+                        val captionWidth = (captionMeasure?.size?.width ?: 0) + 2
+                        val headingWidth = widthPx - captionWidth - with(density) { gap.roundToPx() }
+                        val headingMeasure = if (kitEligible && headingWidth > 0) measurer.measure(AnnotatedString(section.title),
+                            style = headingStyle, constraints = Constraints(maxWidth = headingWidth)) else null
+                        val showInsets = kitEligible &&
+                            captionMeasure?.let { it.lineCount == 1 && !it.didOverflowWidth && !it.didOverflowHeight } == true &&
+                            headingMeasure?.let { it.lineCount == 1 && !it.didOverflowWidth && !it.didOverflowHeight } == true
                         if (section.title.isNotBlank()) {
-                            DalveterHubCompleteText(section.title, MaterialTheme.typography.titleMedium.copy(
-                                fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight(780), letterSpacing = 0.8.sp), swiss.accentText,
+                            if (showInsets) {
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(gap)) {
+                                    DalveterHubCompleteText(section.title, headingStyle, swiss.accentText,
+                                        headingWidth, Modifier.weight(1f).semantics { heading() })
+                                    DalveterHubCompleteText(caption, captionStyle, swiss.mutedInk, captionWidth,
+                                        Modifier.width(with(density) { captionWidth.toDp() }).dvTestTag("tools-fieldkit-photo-caption"))
+                                }
+                            } else DalveterHubCompleteText(section.title, headingStyle, swiss.accentText,
                                 widthPx, Modifier.semantics { heading() })
                         }
                         section.actions.chunked(columns).forEachIndexed { rowIndex, row ->
@@ -421,7 +455,8 @@ private fun SwissHubLayout(
                                     SwissHubActionRow(action, "dalveter-hub-section-$sectionIndex-action-${base + index}",
                                         Modifier.weight(1f).fillMaxHeight(), action === primaryAction, false,
                                         textWidthPx, peerTitleHeightPx, itemStyle, bodyStyle.copy(fontSize=11.sp,lineHeight=15.sp), swiss, pageWidth.value, font,
-                                if (header == HubV2Header.OUTING) 66.dp else if (header == HubV2Header.MORE) 61.dp else 119.dp)
+                                        if (header == HubV2Header.OUTING) 66.dp else if (header == HubV2Header.MORE) 61.dp else 119.dp,
+                                        artwork = if (showInsets) fieldKitArtwork[action] else null)
                                 }
                             }
                         }
@@ -471,7 +506,8 @@ internal fun SwissHubMasthead(tag: String, swiss: DalveterSwissTokens, widthDp: 
 private fun SwissHubActionRow(action: DalveterHubAction, tag: String, modifier: Modifier,
     primary: Boolean, horizontal: Boolean, textWidthPx: Int, peerTitleHeightPx: Int,
     itemStyle: TextStyle, bodyStyle: TextStyle, swiss: DalveterSwissTokens,
-    widthDp: Float, font: Float, minFace: androidx.compose.ui.unit.Dp) {
+    widthDp: Float, font: Float, minFace: androidx.compose.ui.unit.Dp,
+    artwork: FieldKitArtwork? = null) {
     val fill = if (primary) swiss.actionFill else swiss.panel
     val ink = if (primary) swiss.actionInk else swiss.ink
     val detail = if (primary) swiss.actionInk else swiss.mutedInk
@@ -506,9 +542,20 @@ private fun SwissHubActionRow(action: DalveterHubAction, tag: String, modifier: 
         if (horizontal) Row(Modifier.fillMaxWidth().padding(start=6.dp, end=14.dp, top=6.dp, bottom=6.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             icon(); copy(Modifier.weight(1f)); direction()
-        } else Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        } else Column(Modifier.fillMaxWidth().then(if (artwork == null) Modifier.padding(6.dp)
+            else Modifier.padding(start = 6.dp, end = 6.dp, top = 2.dp, bottom = 6.dp)),
+            verticalArrangement = Arrangement.spacedBy(if (artwork == null) 4.dp else 2.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically) { icon(); direction() }
+                verticalAlignment = Alignment.CenterVertically) {
+                icon()
+                if (artwork != null) DikoraAssetImage(
+                    assetPath = artwork.assetPath, contentDescription = null,
+                    modifier = Modifier.size(80.dp, 38.dp).background(swiss.panel)
+                        .dvTestTag("tools-fieldkit-photo-${artwork.key}"),
+                    contentScale = ContentScale.Crop, shape = RectangleShape, maxEdge = 384,
+                )
+                direction()
+            }
             copy(Modifier.fillMaxWidth())
         }
     }
@@ -1002,6 +1049,7 @@ private fun SearchableDalveterHubScreen(
     swissTokens: DalveterSwissTokens?,
     searchAliases: Map<String, List<String>> = emptyMap(),
     compactFieldKitFavorites: Boolean = false,
+    fieldKitArtwork: Map<DalveterHubAction, FieldKitArtwork> = emptyMap(),
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
     val colors = MaterialTheme.colorScheme
@@ -1033,6 +1081,7 @@ private fun SearchableDalveterHubScreen(
         centerCardCopy = true,
         v2Header = v2Header,
         swissTokens = swissTokens,
+        fieldKitArtwork = fieldKitArtwork,
         headerContent = {
             Column(verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall)) {
                 OutlinedTextField(
@@ -1280,20 +1329,29 @@ fun ToolsHubScreen(
     }
     // Existing callers without a real direct tool handler retain their complete original screen.
     if (swissTokens != null && onOpenDirectFieldTool != null) {
+        val kit = listOf(
+            DalveterHubAction("Компас", "Направление", Icons.Rounded.Explore) { onOpenDirectFieldTool(DalveterDirectFieldTool.COMPASS) } to
+                FieldKitArtwork("compass", "images/dalveter/themes-v2/taiga.webp"),
+            DalveterHubAction("Высота", "Барометрическая оценка", Icons.Rounded.Terrain) { onOpenDirectFieldTool(DalveterDirectFieldTool.ALTITUDE) } to
+                FieldKitArtwork("altitude", "images/dalveter/themes-v2/stone.webp"),
+            DalveterHubAction("Расстояние", "По прямой и азимут", Icons.Rounded.Straighten) { onOpenDirectFieldTool(DalveterDirectFieldTool.DISTANCE) } to
+                FieldKitArtwork("distance", "images/dalveter/themes-v2/lake.webp"),
+            DalveterHubAction("Солнце", "Восход / закат", Icons.Rounded.WbSunny) { onOpenDirectFieldTool(DalveterDirectFieldTool.SUN) } to
+                FieldKitArtwork("sun", "images/dalveter/themes-v2/lake.webp"),
+            DalveterHubAction("Луна", "Фазы", Icons.Rounded.DarkMode) { onOpenDirectFieldTool(DalveterDirectFieldTool.MOON) } to
+                FieldKitArtwork("moon", "images/dalveter/themes-v2/aurora.webp"),
+            DalveterHubAction("Погода", "Ветер / давление", Icons.Rounded.Cloud, onOpenWeather) to
+                FieldKitArtwork("weather", "images/weather_hero.jpg"),
+            DalveterHubAction("Природа", "Справочник и определитель", Icons.Rounded.Eco, onOpenKnowledge) to
+                FieldKitArtwork("nature", "images/dalveter/swiss/community/forest.webp"),
+            DalveterHubAction("Безопасность", "План и памятки", Icons.Rounded.Security, onOpenSafety) to
+                FieldKitArtwork("safety", "images/dalveter/themes-v2/wood.webp"),
+        )
         SearchableDalveterHubScreen(
             title = "Инструменты",
             subtitle = "Всё необходимое на природе",
             sections = listOf(
-                DalveterHubSection("Полевой набор", listOf(
-                    DalveterHubAction("Компас", "Направление", Icons.Rounded.Explore) { onOpenDirectFieldTool(DalveterDirectFieldTool.COMPASS) },
-                    DalveterHubAction("Высота", "Барометрическая оценка", Icons.Rounded.Terrain) { onOpenDirectFieldTool(DalveterDirectFieldTool.ALTITUDE) },
-                    DalveterHubAction("Расстояние", "По прямой и азимут", Icons.Rounded.Straighten) { onOpenDirectFieldTool(DalveterDirectFieldTool.DISTANCE) },
-                    DalveterHubAction("Солнце", "Восход / закат", Icons.Rounded.WbSunny) { onOpenDirectFieldTool(DalveterDirectFieldTool.SUN) },
-                    DalveterHubAction("Луна", "Фазы", Icons.Rounded.DarkMode) { onOpenDirectFieldTool(DalveterDirectFieldTool.MOON) },
-                    DalveterHubAction("Погода", "Ветер / давление", Icons.Rounded.Cloud, onOpenWeather),
-                    DalveterHubAction("Природа", "Справочник и определитель", Icons.Rounded.Eco, onOpenKnowledge),
-                    DalveterHubAction("Безопасность", "План и памятки", Icons.Rounded.Security, onOpenSafety),
-                )),
+                DalveterHubSection("Полевой набор", kit.map { it.first }),
                 DalveterHubSection("Навигация", navigationActions),
                 DalveterHubSection("Расчёты", calculationActions),
                 DalveterHubSection("Помощник", listOf(
@@ -1314,6 +1372,7 @@ fun ToolsHubScreen(
                 "Безопасность" to listOf("План безопасности", "Контрольное время и памятки"),
             ),
             compactFieldKitFavorites = true,
+            fieldKitArtwork = kit.toMap(),
         )
         return
     }
