@@ -668,6 +668,6 @@ class SwissGearCatalogTabsRootDiagnosticTest {
     }
 
     private companion object {
-        val V2_CASE_BITS=listOf("11000")
+        val V2_CASE_BITS=listOf("11001")
     }
 }
