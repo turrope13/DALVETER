@@ -12,7 +12,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.Modifier as ComposeModifier
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.semantics.getOrNull
 import java.security.MessageDigest
@@ -839,7 +839,7 @@ class SwissToolsFieldKitPhotoFallbackUiTest {
             CompositionLocalProvider(LocalDensity provides Density(1f,2f)) {
                 DikoraAppearanceTheme(darkTheme=false,appearance=settings) {
                     CompositionLocalProvider(LocalDalveterVisualGrammar provides DalveterVisualGrammar.SWISS) {
-                        Box(Modifier.size(320.dp,760.dp)) {
+                        Box(ComposeModifier.size(320.dp,760.dp)) {
                             val never:()->Unit={error("Read-only fallback must not open a route")}
                             ToolsHubScreen(onOpenCatalog=never,onOpenKnowledge=never,onOpenAi=never,onOpenGear=never,
                                 onOpenSafety=never,onOpenWeather=never,onOpenOfflineCenter=never,onOpenFieldMode=never,

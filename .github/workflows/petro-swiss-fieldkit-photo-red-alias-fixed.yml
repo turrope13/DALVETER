@@ -1,0 +1,247 @@
+name: DALVETER exact Swiss Tools field-kit inset photo alias-fixed strict RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-fieldkit-photo-red-alias-fixed-20261227']
+    paths: ['.github/workflows/petro-swiss-fieldkit-photo-red-alias-fixed.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-fieldkit-photo-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-fieldkit-photo-red-alias-fixed-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '59d38b47c449542f9bbf9e73184c4b6a9321b910' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-fieldkit-photo-red-alias-fixed]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 59d38b47c449542f9bbf9e73184c4b6a9321b910
+      SOURCE_TREE: 394260821d61f99e443e03f2aecac378bff5d3a2
+      APPROVED: 5f5dd2abcde1dd1373ac54f8063ac24634772788
+      APPROVED_TREE: 1969fc5ac6f2a975dc3209da8532c0e079d7de5e
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact alias-only fixture correction and unchanged approved production source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-fieldkit-photo-red-alias-fixed.yml
+          f=app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$f")"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $APPROVED"
+          test "$(git rev-parse "$APPROVED^{tree}")" = "$APPROVED_TREE"
+          oldw=.github/workflows/petro-swiss-fieldkit-photo-red.yml
+          test "$(git diff --name-status "$APPROVED" "$SOURCE")" = "$(printf 'A\t%s\nA\t%s\n' "$oldw" "$f")"
+          test "$(git rev-parse "$SOURCE:$f")" = 3280ad413e793650e7c115276af58da4a62f6f06
+          test "$(git rev-parse "$SOURCE:$oldw")" = bf41a56bb0259cf58cf7de0570f6eb42880d0087
+          python3 - <<'PYBYTE'
+          import os,subprocess
+          from pathlib import Path
+          f='app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt'
+          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+f])
+          a=b'import androidx.compose.ui.Modifier\n';b=b'import androidx.compose.ui.Modifier as ComposeModifier\n'
+          c=b'Box(Modifier.size(320.dp,760.dp))';d=b'Box(ComposeModifier.size(320.dp,760.dp))'
+          assert old.count(a)==old.count(c)==1 and old.replace(a,b).replace(c,d)==Path(f).read_bytes()
+          print('FIELDKIT_PHOTO_ALIAS_BYTES_OK exactLines=2 assertionsUnchanged=1')
+          PYBYTE
+          test "$(git rev-parse "HEAD:$f")" = 364b625404787e2a7d11eeca4c57d69fcb9ab26c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = b692ebe497dfb07f245697d956ce3760622cc276
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/DalveterLaunchTest.kt)" = 38374cf193764c82dbf425438e15d3bf7872b7eb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = 82f1fc73f34b39d391ff5556825dbc998dad42ba
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = 0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/weather_hero.jpg)" = 9e4268d27a58d93534b7be5fe50a65cdf29a3895
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = 44c8067a2be0a566a55ebd12e217331d0a7447d4
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = c2ce9c2ac43822fa2cce21af03877723a39f1792
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-photo.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,3280ad413e793650e7c115276af58da4a62f6f06,$f"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          git update-index --force-remove "$oldw" "$f"
+          test "$(git write-tree)" = "$APPROVED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-photo.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-fieldkit-photo-red" >> "$GITHUB_ENV"
+          echo 'FIELDKIT_PHOTO_RED_SCOPE_OK exact alias-only two lines; no production changes; favorites unchanged'
+      - name: Bind actual accepted independent no-Weather full regression
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52122181632'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='2505c39257f512d80dce9115ba0d23beabc384bc'
+          assert r['id']==52122181632 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-round4a-tools-safety-backup-no-weather-fixed-full.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161169359952 and job['run_id']==52122181632 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact A source-only overlay and unchanged Weather Map scope','Bind exact accepted independent A full Tools Safety and Backup receipts','Run all JVM tests and Lint, native disabled, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging'):assert steps.get(n)==('completed','success')
+          print('FIELDKIT_PHOTO_PRIOR_GREEN_METADATA_OK 52122181632 161169359952')
+          checks=[
+              (52133124152,161204407314,'59d38b47c449542f9bbf9e73184c4b6a9321b910','.github/workflows/petro-swiss-fieldkit-photo-red.yml','failure',
+               {'Checkout exact SHA without retained credentials':'success','Verify exact accepted independent source and added photo test-only scope':'success','Bind actual accepted independent no-Weather full regression':'success','Run exact existing controls fallback and root photo RED in separate JVM groups':'failure','Require exact terminal missing-photo RED and three independent unchanged controls':'failure'}),
+              (52134348010,161208310156,'e8c5b243b8dd0b0f4c10e4f03e9a999be034bbc4','.github/workflows/petro-swiss-fieldkit-photo-compile-diag.yml','success',
+               {'Checkout exact SHA without retained credentials':'success','Verify exact failed test fixture unchanged and workflow-only scope':'success','Bind actual previous compile-stage and classifier failure':'success','Compile once without executing any tests or packaging':'success','Classify only exact fixture compiler line and allowlisted category':'success'}),
+          ]
+          for run,job_id,head,path,conclusion,required in checks:
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+str(run)
+              r=get('');j=get('/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']==conclusion
+              assert r['path'].split('@',1)[0]==path
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0];assert job['id']==job_id and job['run_id']==run and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']==conclusion
+              steps={x['name']:(x['status'],x['conclusion']) for x in job['steps']}
+              for n,c in required.items():assert steps.get(n)==('completed',c)
+              print('FIELDKIT_PHOTO_ALIAS_PRIOR_METADATA_OK',run,job_id,conclusion)
+          PYMETA
+      - name: Run exact existing controls fallback and root photo RED in separate JVM groups
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          base=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          controls=(--tests 'ru.dikora.app.ui.screens.SwissToolsReferenceUiTest.swissFieldKitEightRealRowsAndCompactFavorites' --tests 'ru.dikora.app.ui.screens.SwissToolsReferenceUiTest.swissFieldKitDoubleFontExistingControls')
+          fallback=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitPhotoFallbackUiTest.enlargedFieldKitHasNoPhotoAndKeepsExistingRows')
+          root=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitPhotoRootUiTest.actualSwissFieldKitNativeInsetPhotos')
+          for group in controls fallback root; do
+            declare -n filters="$group"
+            bash gradlew "${base[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/fieldkit-photo-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/fieldkit-photo-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/fieldkit-photo-$group-dry.txt"; then exit 1; fi
+            unset -n filters
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          mkdir "$RUNNER_TEMP/fieldkit-photo"
+          for group in controls fallback root; do
+            test ! -e app/build/test-results/testDebugUnitTest
+            declare -n filters="$group"
+            rc=0
+            bash gradlew "${base[@]}" "${filters[@]}" > "$RUNNER_TEMP/fieldkit-photo-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/fieldkit-photo-$group.rc"
+            echo "FIELDKIT_PHOTO_GRADLE_RC group=$group rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/fieldkit-photo-$group.log" | tail -20 || true
+            test -d app/build/test-results/testDebugUnitTest
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/fieldkit-photo/$group"
+            unset -n filters
+          done
+      - name: Require exact terminal missing-photo RED and three independent unchanged controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          expected={
+              'controls':('ru.dikora.app.ui.screens.SwissToolsReferenceUiTest',{'swissFieldKitEightRealRowsAndCompactFavorites','swissFieldKitDoubleFontExistingControls'}),
+              'fallback':('ru.dikora.app.ui.SwissToolsFieldKitPhotoFallbackUiTest',{'enlargedFieldKitHasNoPhotoAndKeepsExistingRows'}),
+              'root':('ru.dikora.app.ui.SwissToolsFieldKitPhotoRootUiTest',{'actualSwissFieldKitNativeInsetPhotos'}),
+          }
+          for group,(cls,methods) in expected.items():
+              files=list((temp/'fieldkit-photo'/group).glob('TEST-*.xml'))
+              assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+              root=ET.parse(f).getroot()
+              assert root.tag=='testsuite' and root.get('name')==cls and int(root.get('tests','0'))==len(methods)
+              tests=list(root.iter('testcase'))
+              assert len(tests)==len(methods) and {x.get('name') for x in tests}==methods and all(x.get('classname')==cls and x.find('skipped') is None for x in tests)
+              failures=[e for x in tests for e in x.findall('failure')+x.findall('error')]
+              rc=(temp/('fieldkit-photo-'+group+'.rc')).read_text().strip()
+              assert root.get('skipped')=='0' and root.get('errors')=='0'
+              out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+              if group=='root':
+                  assert len(failures)==1 and root.get('failures')=='1' and rc=='1'
+                  err=failures[0]
+                  typ=err.get('type','')
+                  assert typ=='java.lang.AssertionError'
+                  assert err.get('message','').startswith('java.lang.AssertionError: FIELDKIT_INSET_PHOTOS_REQUIRED expected=8 caption=1') or err.get('message','').startswith('FIELDKIT_INSET_PHOTOS_REQUIRED expected=8 caption=1')
+                  assert re.search(r'SwissToolsFieldKitPhotoRootUiTest\.render\(SwissToolsFieldKitPhotoRootUiTest\.kt:356\)',err.text or '')
+                  assert 'Suppressed:' not in (err.text or '')
+                  required=['FIELDKIT_PHOTO_BASELINE_GEOMETRY rows=8 peerWidth=173 pitch=127 labels=16 touch=8','FIELDKIT_PHOTO_TERMINAL_READY photos=0 caption=0 originalRoutes=8 noLocationNetwork=1',
+                    'SWISS_TOOLS_ROOT_ORIGINAL_CONTROLS_OK routes=3 favorites=1 noLocationNetwork=1','SWISS_TOOLS_ROOT_SAFETY_APPROVED_OVERVIEW_OK overview=1 plans=1 backOverview=1 local_guest=1','SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1']
+                  required += ['SWISS_TOOLS_ROOT_ORIGINAL_ROUTE_OK route='+r+' local_guest=1 returned=1' for r in ('nature','weather','safety')]
+                  required += ['SWISS_TOOLS_ROOT_DIRECT_ROUTE_OK route='+r+' actual_panel=1 returned=1' for r in ('compass','altitude','distance','sun','moon')]
+                  assert all(out.count(x)==1 for x in required)
+                  assert sum(out.count('SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot='+str(i)+' noRegion=1 noRefresh=1') for i in (0,1))==1
+                  guard=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD caseBits=11001 night=0')]
+                  fixture=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=11001 night=0')]
+                  release=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11001 night=0')]
+                  assert len(guard)==16 and len(fixture)==len(release)==1 and all(x.endswith('accepted=1') for x in guard+fixture+release)
+                  for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',13),('AFTER_CLEANUP','1',1)]:
+                      assert sum(('phase='+phase+' rootWitness='+witness) in x for x in guard)==count
+                  for line in required:print(line)
+                  print('FIELDKIT_PHOTO_ROOT_EXPECTED_RED terminal=356 photos=0 caption=0 originalRoutes=8 privacy=16')
+              else:
+                  assert not failures and root.get('failures')=='0' and rc=='0'
+                  if group=='controls':
+                      for scope in ('normal','large'):
+                          for marker in ('SWISS_FIELD_KIT_ORIGINAL_CONTROLS_OK scope='+scope+' weather=1 nature=1 safety=1 favorites=1 noOther=1','SWISS_FIELD_KIT_GEOMETRY_PASS scope='+scope+' direct=8'):
+                              assert out.count(marker)==1;print(marker)
+                  else:
+                      marker='FIELDKIT_PHOTO_LARGE_FALLBACK_OK rows=8 width=284 font=200 photos=0 caption=0 controls=3'
+                      assert out.count(marker)==1;print(marker)
+                  for method in sorted(methods):print('FIELDKIT_PHOTO_CONTROL_PASS',cls,method)
+          print('FIELDKIT_PHOTO_STRICT_RED_ACCEPTED exact=4 expectedRed=1 independentPass=3 allOriginalRoutes=8 noProductionChange=1 favoritesUnchanged=1 APK=0 AAB=0 screenshots=0')
+          PY
