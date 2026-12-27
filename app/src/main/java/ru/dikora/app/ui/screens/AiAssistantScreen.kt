@@ -497,7 +497,7 @@ fun AiAssistantScreen(
                     }
                 }
             }
-            if(!swissEmpty) actualControls()
+                if(!swissEmpty) actualControls()
                 val greetingContent: @Composable () -> Unit = {
                         if(!swissEmpty) Text("Привет!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                         Text("Задай конкретный вопрос. Я распознаю несколько тематик, ищу локальные записи и показываю источники. При недостатке данных скажу об этом.", style = MaterialTheme.typography.bodyMedium)
