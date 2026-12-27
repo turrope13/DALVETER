@@ -45,7 +45,7 @@
   ],
   "fish-bream": [
     "Abramis brama",
-    "979ee8881550d30417e7186982bb16e6cc0b7adb733b8593ae7080417f932cb2"
+    "9c51c792ae9cc9fce73d605e0037e10c7eff93c09d86a4b2a845ded2efa70a84"
   ],
   "bird-common-crane": [
     "Grus grus",
@@ -53,7 +53,7 @@
   ],
   "bird-great-spotted-woodpecker": [
     "Dendrocopos major",
-    "0b41a1990f6b71745cc4009edd9bf67a781639dada218cf7abc8639cf05a9760"
+    "5b21fa6a5ac3d6f04127382827a991185460002dbbc0971132bbdb90503cdb56"
   ],
   "mammal-eurasian-lynx": [
     "Lynx lynx",
@@ -101,7 +101,7 @@
   ],
   "fish-chub": [
     "Squalius cephalus",
-    "6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7"
+    "ba23d57d64daec2ec366cb603fc8d47882fd76bac34737e24fb3a1f7812a1be8"
   ],
   "fish-rudd": [
     "Scardinius erythrophthalmus",
@@ -453,7 +453,7 @@
   ],
   "fish-herring": [
     "Clupea harengus",
-    "44db5f377fc768b25c4619bc4fcd7937d82dc43abc93ab6abb8eaa8ec136bfbe"
+    "1cca549f086e90c33aed6e953f526a5539cea5b7d2029efe26ee3cbe9f26e616"
   ],
   "fish-sprat": [
     "Sprattus sprattus",
@@ -568,7 +568,7 @@
     "9458b9c8157922fe1a967a6b260df71795de1d42f5f62431ddb8b02e02e512cc"
   ],
   "mammals-mink": [
-    null,
+    "Neovison vison",
     "cccd5c0a72327e8a50b32767d633e3141563f4314f9441d71ad69bf4ee536565"
   ],
   "mammals-polecat": [
@@ -580,7 +580,7 @@
     "2af7fe300d2ef127a7dbab19fefcb29bb6db8724f1c73fa7449b252b31e1afaf"
   ],
   "mammals-bank-vole": [
-    null,
+    "Clethrionomys glareolus",
     "75dc135c466363b56a5994e1ee21c2aa909843bea09a0cd53da591194e22373e"
   ],
   "mammals-wood-mouse": [
@@ -840,7 +840,7 @@
     "25256d48d2a08f9393eea5f60a8adfbfa8c18edbd186be5313c06b12fa7d5b88"
   ],
   "birds-reed-bunting": [
-    null,
+    "Emberiza schoeniclus",
     "5c4720477b3f4b013ddf131ca93cc1aba2ccd99e58df99e13b774e2a90e5981e"
   ],
   "birds-tree-pipit": [
@@ -1012,7 +1012,7 @@
     "708d2eb45fdf3ba3d9c03d5368aaaffba04aa64179dcdd06c5735db00cfb49f2"
   ],
   "birds-little-ringed-plover": [
-    null,
+    "Charadrius dubius",
     "0fd0268e07d6ec48dae57fc54c1d4bee2f5f986835739165167a8be28881d44d"
   ],
   "birds-golden-plover": [
@@ -1112,7 +1112,7 @@
     "d7953b1fe92e6cd7dc91b74aeb8ed4de8b6e92feccbaeec5b418f5a2f71a4012"
   ],
   "mammals-root-vole": [
-    null,
+    "Microtus oeconomus",
     "2695fb1fb3df93f7e05fcbdfa531686fac037ac89ee4697f3580515b836f22b0"
   ],
   "mammals-water-shrew": [
@@ -1285,7 +1285,7 @@
   ],
   "fungi-puffball": [
     "Lycoperdon perlatum",
-    "08f144ab6ae5d3b5bc693084f539d5f4a634c12f65538d5805c972f5e80b4c78"
+    "1e5eef506bf0d4976362514ebf48a8868d55d4b58317cd919c48ac86d1f28e3c"
   ],
   "fungi-earthball": [
     "Scleroderma citrinum",
@@ -1308,7 +1308,7 @@
     "704a9a9dd060b98164c0225a7b926d954063d0aeb06532716b69e76706be3a2a"
   ],
   "fungi-jelly-ear": [
-    null,
+    "Auricularia auricula-judae",
     "e75d3f74a9528ae7c628e1df1dfa0521f6a4d366b3bcca08a4585cb96ecc926a"
   ],
   "fungi-yellow-jelly": [
@@ -1336,7 +1336,7 @@
     "1b596922380db7ed0a58276480b75d0e8e6a3a428592ef3c5446301a133dc566"
   ],
   "fungi-wood-blewit": [
-    null,
+    "Lepista nuda",
     "cc0dd998f94ca6f6558670d5e1a371888a55a87c5f81a5a3b95f0efd6d8e74cc"
   ],
   "fungi-clouded-agaric": [
@@ -1352,163 +1352,163 @@
     "ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34"
   ],
   "insects-brimstone": [
-    null,
+    "Gonepteryx rhamni",
     "ab45b0dc719898b6fbd0217c14974f6f1e93268221cede7f86e36d4bccafa99b"
   ],
   "insects-peacock": [
-    null,
+    "Aglais io",
     "dec2ad12992c9e071804d29bb0c22d069e5943dcc4c532dfaddf36f21f539382"
   ],
   "insects-red-admiral": [
-    null,
+    "Vanessa atalanta",
     "a72c3b822d70cef164d1da32407e6a7fa1d139a0ff61fa818823b0711f81d47f"
   ],
   "insects-painted-lady": [
-    null,
+    "Vanessa cardui",
     "15645b316ac95bd6f521cbfc8942d932bbaf535777eb3a5359e3980225ac1351"
   ],
   "insects-mourning-cloak": [
-    null,
+    "Nymphalis antiopa",
     "bdeff1e586a7d86b2e3251f513b3c2a6ad00f5c474dc0f2cb498fbe507cc8c7f"
   ],
   "insects-comma": [
-    null,
+    "Polygonia c-album",
     "b9c7e7519ea1e46c3f7d6fe8da5755ba52742143e595e010ce24310985564f13"
   ],
   "insects-large-white": [
-    null,
+    "Pieris brassicae",
     "d082eeed99fc3462470d13a9a48563850b6c74110544bb9299e3ade5fbad0fa5"
   ],
   "insects-small-white": [
-    null,
+    "Pieris rapae",
     "2b11339210b9b15e8a191750b4aed18ff65833443ae886572b8dbe50ace83378"
   ],
   "insects-green-veined-white": [
-    null,
+    "Pieris napi",
     "151ea74ef7d51999ab39f57b8683aed885337916d672d31d75a6dd13dd5202a8"
   ],
   "insects-orange-tip": [
-    null,
+    "Anthocharis cardamines",
     "3ada471b136ca88a1254670754ff1e7638d0a2f66bd0e5a8cff8f96b1f353dfe"
   ],
   "insects-swallowtail": [
-    null,
+    "Papilio machaon",
     "ffd441399afc7bc2ec85ca31227fc9e6fcc9866989ef865d1d5ebbb2c09dc3b6"
   ],
   "insects-common-blue": [
-    null,
+    "Polyommatus icarus",
     "04d60e5c69bfe4a1e42184787a71875683a7e2da310714f85a4c96edb4309a88"
   ],
   "insects-holly-blue": [
-    null,
+    "Celastrina argiolus",
     "1469d1590e0f26a2e54e0073695376790d9948850f3432c3d08540826830343d"
   ],
   "insects-small-copper": [
-    null,
+    "Lycaena phlaeas",
     "e745ac31232164ead5337be07976357a7b9cf23d6cc1d2986b60d66c01fd0985"
   ],
   "insects-green-hairstreak": [
-    null,
+    "Callophrys rubi",
     "84345779f113138b1213a7460a4c6d08e7754d987a1d2b47396283553c2fea44"
   ],
   "insects-silver-washed-fritillary": [
-    null,
+    "Argynnis paphia",
     "db4ac2ac314f615caa825a909423ccd57d9555c47ebe5bf6dda4e45ae0ba3e2c"
   ],
   "insects-dark-green-fritillary": [
-    null,
+    "Argynnis aglaja",
     "33aa1e98d02104c44df66080c15fe435f3ca4fa9da768156cfbdab0c4cfc5df9"
   ],
   "insects-speckled-wood": [
-    null,
+    "Pararge aegeria",
     "2fab738b0270d11909161db1bd324a6a8178a0d24f6b5ff74309282d47c1e347"
   ],
   "insects-ringlet": [
-    null,
+    "Aphantopus hyperantus",
     "2dec48789cab3177f5333d1e430fc10f9432195b208da3c8311f46a1886264ab"
   ],
   "insects-meadow-brown": [
-    null,
+    "Maniola jurtina",
     "6c8a589abfcebcc82b58cfb7fdda82add2c9852c2ef81cc091aeed53217da4d4"
   ],
   "insects-small-heath": [
-    null,
+    "Coenonympha pamphilus",
     "5a7dac5dae6cae7f80908b16604479ea907d98294fb96a3b0a9f7b27c7c691a6"
   ],
   "insects-large-skipper": [
-    null,
+    "Ochlodes sylvanus",
     "9f274417f414787986cbe2959759ab6cd06878f33551c362d942cce38ae2b9e2"
   ],
   "insects-small-skipper": [
-    null,
+    "Thymelicus sylvestris",
     "73239d430f5169cf66241beb1603e1d533b9898a2432c6e1743ed4b697b4c805"
   ],
   "insects-elephant-hawk": [
-    null,
+    "Deilephila elpenor",
     "fb8a12cf4e3ae05e3f40560f3ef8fd4e6ee72ef41f418ff210ab9b26ea6698eb"
   ],
   "insects-poplar-hawk": [
-    null,
+    "Laothoe populi",
     "e0a4f81ee69589aabe17b55735b650049317a5eecc7aefb11c4b15d0aa9f187b"
   ],
   "insects-lime-hawk": [
-    null,
+    "Mimas tiliae",
     "2515a0bf7b1be014c564ca1242a7d23b3c83b7da26917501fd337942a22a6d08"
   ],
   "insects-hummingbird-hawk": [
-    null,
+    "Macroglossum stellatarum",
     "cd9f8e159ac7c67107cb8a6a8e5c51fa99fec78a4018f8dbcef4be64a3d0b548"
   ],
   "insects-emperor-moth": [
-    null,
+    "Saturnia pavonia",
     "a5a2542ed2ea71626838d5347fd0bc80befdcf055a0aa93b79aba99bf15773dd"
   ],
   "insects-garden-tiger": [
-    null,
+    "Arctia caja",
     "57ed30994394e82e557f544d1e9dad84429e1e2ad2f4bc5f0ad8692116aad8d4"
   ],
   "insects-seven-spot": [
-    null,
+    "Coccinella septempunctata",
     "ac83e644c04f0b3dc3cb2c07c93f752c5a9c4a2fbd3dc931a263f3e4b95b43f0"
   ],
   "insects-twenty-two-spot": [
-    null,
+    "Psyllobora vigintiduopunctata",
     "2995f661e7dc718d84bea60610faa07c5d37fb62352c054b4139d2dca251ed8a"
   ],
   "insects-rose-chafer": [
-    null,
+    "Cetonia aurata",
     "ee9047cc8d468a85c9f91d3e7312a38b22df7c69e9022d931e3e6e06f393d7f4"
   ],
   "insects-cockchafer": [
-    null,
+    "Melolontha melolontha",
     "e621cc3aa04582fd3183ed06295c44b73e4569b612fdca278867327eacdb4af8"
   ],
   "insects-garden-chafer": [
-    null,
+    "Phyllopertha horticola",
     "e2635910414e80c6bfc959ab3fdff0036ea1ca3fd7d05f15ff28ddd20fc3f5f1"
   ],
   "insects-stag-beetle": [
-    null,
+    "Lucanus cervus",
     "d7ce73bdf1cd5200073f2462b3f589fcefb04dd34b78aab9afa27b4478128087"
   ],
   "insects-lesser-stag": [
-    null,
+    "Dorcus parallelipipedus",
     "c0f26dab107c3b45263152d1a7864d6df952a83f3ee0fac002b9dedd643894a3"
   ],
   "insects-rhinoceros-beetle": [
-    null,
+    "Oryctes nasicornis",
     "a01d3cccbdbca1da84a51decd9fff4e8e4f453c5e3ebfc08da82299c13753e8c"
   ],
   "insects-tiger-beetle": [
-    null,
+    "Cicindela campestris",
     "f521210660e0e1fbdbea99a34ee5b564bd4140c0af9f7401e2f6668f7c39db40"
   ],
   "insects-violet-ground": [
-    null,
+    "Carabus violaceus",
     "560de65eb779cfa095a58e5458dc8b61b3e5ab3ecfb76e71e4b33305cbffb75c"
   ],
   "insects-great-diving": [
-    null,
+    "Dytiscus marginalis",
     "5a623863fd9a8ccbae1e1fb8d6a00cf47d7fcaad240f7f2f8b84b074d946276f"
   ],
   "insects-whirligig": [
@@ -1516,7 +1516,7 @@
     "6dc79a106a01d7524944335e465209d520e73ffa98a208fb41e49807603e0ca6"
   ],
   "insects-burying-beetle": [
-    null,
+    "Nicrophorus vespillo",
     "ac5b344696720a4e8c12d4e449ff95a8dddf821d2d42bfc046a53022e0d9af9b"
   ],
   "insects-bloody-nosed": [
@@ -1524,123 +1524,123 @@
     "f51d8561dab5b16a6889077fe79e9fb50e246a91b2a2dbd937f9c6bedf95aab6"
   ],
   "insects-aspen-leaf": [
-    null,
+    "Chrysomela populi",
     "c812cb080729d69931832f25c80032182433948d191dcf081b6f3ee750a4266b"
   ],
   "insects-lily-beetle": [
-    null,
+    "Lilioceris lilii",
     "93672b5908cc1e21eb6771d4485905304c2c998df96f38675235dfa74ba04cb6"
   ],
   "insects-musk-beetle": [
-    null,
+    "Aromia moschata",
     "79f94113d3211260f0635537dd54855529bc29bce80bc7b1202a891f210b4b9c"
   ],
   "insects-four-spotted": [
-    null,
+    "Libellula quadrimaculata",
     "59bdcb566c14c9685d6b89dcee75c5cda56897ff5cb95fe6a593580cb2a9b9ed"
   ],
   "insects-broad-bodied": [
-    null,
+    "Libellula depressa",
     "d56a5bdcdecfbfaff2f338168e403d34ceb07d0491eb6df8745dae715e3fd912"
   ],
   "insects-black-tailed": [
-    null,
+    "Orthetrum cancellatum",
     "c69814bf0aad0e32edb58575088ac61d5ef114c924b6720a964a7fea7d090edb"
   ],
   "insects-common-darter": [
-    null,
+    "Sympetrum vulgatum",
     "d96b0e77ee887e98b3f04c19364ab4fd6f817dd3c4bb1d793ad4609b0bcd68f0"
   ],
   "insects-ruddy-darter": [
-    null,
+    "Sympetrum sanguineum",
     "9835cc23ae3f1c0db2ed81ec473d4ad06aa422940ec0f33ded2a4264348f501e"
   ],
   "insects-black-darter": [
-    null,
+    "Sympetrum danae",
     "c4b7d74e05d74e5a39076ebb04e5f5e61d768a72dd62a0acca66538baeb19579"
   ],
   "insects-brown-hawker": [
-    null,
+    "Aeshna grandis",
     "17dc887be4c54ff83fdeae30698e6d7e6e67343a345142272b499f90dd7bf3fa"
   ],
   "insects-southern-hawker": [
-    null,
+    "Aeshna cyanea",
     "d8346d05a4eb58f1085bdf54d8ea029bdcdcecc4410227ef6142db02a450de49"
   ],
   "insects-emperor-dragonfly": [
-    null,
+    "Anax imperator",
     "f586b9e228d9a3a23df46eb177d595673f5a2d2e1c60948e1f134a87b61d7cbe"
   ],
   "insects-banded-demoiselle": [
-    null,
+    "Calopteryx splendens",
     "0c01db6fcd56a7887f0cb5e1c407bb71835bfe82b068aa09bc14febf18c4d421"
   ],
   "insects-beautiful-demoiselle": [
-    null,
+    "Calopteryx virgo",
     "7320c773a71605ba036aca4143baf1175b1717b03183626308a9432b7a5b162f"
   ],
   "insects-azure-damselfly": [
-    null,
+    "Coenagrion puella",
     "1abafa85042b6a298baf229c5e0d88627ab7623853b246cd487cab26793b18e8"
   ],
   "insects-blue-tailed": [
-    null,
+    "Coenagrion pulchellum",
     "46f7c43c794939db5956c385533753741d60c415735a4439f4791acaab267383"
   ],
   "insects-large-red": [
-    null,
+    "Pyrrhosoma nymphula",
     "67893086b24fa9e647f5918b81c181fec1132e44ce415bc8c6a93c0f1861ed76"
   ],
   "insects-honeybee": [
-    null,
+    "Apis mellifera",
     "66044e7534d4c682dfa1ef606faf73a72de6d082522b0be83e9b4704baaed1b8"
   ],
   "insects-buff-tailed": [
-    null,
+    "Bombus terrestris",
     "3a0caa3cc47d6f8ffaf542f1b5a2dc8c5a8da94a6c3ab7578611e94f021f3d1a"
   ],
   "insects-red-tailed": [
-    null,
+    "Bombus lapidarius",
     "215366f19bd5cbd9b9ab0fb2668aca7bf59770d38c4752fb71334e0fe70c11c0"
   ],
   "insects-tree-bumblebee": [
-    null,
+    "Bombus hypnorum",
     "f6306bf5ae50746b56adf43d8054c1c89a27d63e33bb5cb8def6ffda53f8b378"
   ],
   "insects-common-wasp": [
-    null,
+    "Vespula vulgaris",
     "c764611931a1a52ee525aa7a13385b3e6e141fda7279d128a468b6fa9d75e132"
   ],
   "insects-hornet": [
-    null,
+    "Vespa crabro",
     "f5b4920984efa973d99d18dff66c7fe3011ae80e2d633e5a3aab994053953a51"
   ],
   "insects-wood-ant": [
-    null,
+    "Formica rufa",
     "90a1e62f446770b82ff218bdc01ba0329ed438dd66c960bdca526364d627141b"
   ],
   "insects-black-ant": [
-    null,
+    "Lasius niger",
     "62c95d2b3de1b94c797544e466e59bab46ea5b112e09130bc7dff16dc85ee308"
   ],
   "insects-red-ant": [
-    null,
+    "Myrmica rubra",
     "5522a94cc9d233dfd72c254afb2f870ebe6f5f42b648bd1c3ee36eb5e9920cf1"
   ],
   "insects-marmalade-hoverfly": [
-    null,
+    "Episyrphus balteatus",
     "340afd4af4025a8f7e16da6d30b4adf87dc35331cfade893da7b1bd3c4238864"
   ],
   "insects-drone-fly": [
-    null,
+    "Eristalis tenax",
     "4eeecda1b593816a7c4e8f1cadc728e9e57f318b0ed134706d6b2d269b5a54c0"
   ],
   "insects-housefly": [
-    null,
+    "Musca domestica",
     "0624b1a029835b82a326464f5a3fb6e1622580b7d4f84c8047fbf4a3d26256e8"
   ],
   "insects-earwig": [
-    null,
+    "Forficula auricularia",
     "ac9702aac7bf4d5fe69d1a6fbef7e137c4b52c53c1549541d27bf642393cec18"
   ],
   "arachnids-cross-spider": [
@@ -1648,27 +1648,27 @@
     "d3864cb70c63f70981983efe866da20b63034fa5931b3a5c696a6d3b3bedeb56"
   ],
   "arachnids-four-spot": [
-    null,
+    "Araneus quadratus",
     "6397fff730c21557d2db16053329778fe82df1e0257f7f0553f366c72ebe7d58"
   ],
   "arachnids-marbled-orb": [
-    null,
+    "Araneus marmoreus",
     "64a169d70c5210eaef371507e244bc30056e0010d78de77b442e5d3813ac420d"
   ],
   "arachnids-wasp-spider": [
-    null,
+    "Argiope bruennichi",
     "fdf7ffeb3acbf235b979760606a9535a2c48f6fcd983fa4068f2d0801ace83ea"
   ],
   "arachnids-bridge-spider": [
-    null,
+    "Larinioides sclopetarius",
     "e0d692874cc2a00a9e4b16c593c0ecc02c58e2121366a235c80b38858265953a"
   ],
   "arachnids-nursery-web": [
-    null,
+    "Pisaura mirabilis",
     "8563e2efa6aeb08d1fda041e3c051c804d5904f6482382dac2c40d3dc06dad79"
   ],
   "arachnids-raft-spider": [
-    null,
+    "Dolomedes fimbriatus",
     "5f8585155212422ce9863470806a3f9b61c24d1fbc52f5b0c5015772501cba3b"
   ],
   "arachnids-wolf-spiders": [
@@ -1676,7 +1676,7 @@
     "61aa5a6d58e0c9954e8a83b50a03f19b577c6e94f1945bc2f25c989f6322ff4e"
   ],
   "arachnids-zebra-jumper": [
-    null,
+    "Salticus scenicus",
     "32847c14e9d53893b7e6337b120935b855a2db7cf5923ad42268eeda3f87629a"
   ],
   "arachnids-jumping-spiders": [
@@ -1684,11 +1684,11 @@
     "0e999db9af8aa72c86d1cc6b0105ef45670487f9c0322308678cb7f219bee6a8"
   ],
   "arachnids-flower-crab": [
-    null,
+    "Misumena vatia",
     "db5f5044da908f9816360a7c07e7e3338596ff275217f1979357c1776b3c2352"
   ],
   "arachnids-cellar-spider": [
-    null,
+    "Pholcus phalangioides",
     "5731a2d81dd647f83401d26266c74ad414fea1d5239ff74a6143c3fa3a67a52d"
   ],
   "arachnids-house-funnel": [
@@ -1696,7 +1696,7 @@
     "533d2c18f4b459f8a825ae0aa6f4b88b96d365ab730e3ce7231c18d0d308f745"
   ],
   "arachnids-water-spider": [
-    null,
+    "Argyroneta aquatica",
     "d112473329e2850f0c21e2eaba550c6c24aae49bb81290747ae277486ef6dbb9"
   ],
   "arachnids-sheet-web": [
@@ -1708,7 +1708,7 @@
     "27f9a81f5601e8bb5bbdaa63ceab5afe16c7128d698de7c548259e5de5343e4d"
   ],
   "arachnids-shepherd-harvestman": [
-    null,
+    "Phalangium opilio",
     "c6babceb6b6e5bbdf841458da0f2a4682e89c0067ddf196ffffecdcb038a6382"
   ],
   "arachnids-castor-tick": [
@@ -1716,11 +1716,11 @@
     "fa5d9108535488db4eb8b034cfa651fd20249de6d217e70c44413aa78eabe328"
   ],
   "arachnids-taiga-tick": [
-    null,
+    "Ixodes persulcatus",
     "cf753d10b1c2966cec6cbaccdb7a760bb77e8a7671f549025d9be4fd4ad04c9e"
   ],
   "arachnids-ornate-tick": [
-    null,
+    "Dermacentor reticulatus",
     "fb0ad81e768294933874c5afa1ce746ee97ff6c679b5ac500305a1b186deb685"
   ],
   "arachnids-velvet-mite": [
@@ -1736,15 +1736,15 @@
     "ced7376d17182f0db4b48b69b4130d537f303e483cb01a678ff17d7bec6d207d"
   ],
   "amphibians-moor-frog": [
-    null,
+    "Rana arvalis",
     "490ae833cfa168c38f1fa753db79565ebdd41f197c0d6d26a65a5e0805a92e03"
   ],
   "amphibians-pool-frog": [
-    null,
+    "Pelophylax lessonae",
     "be427dac126b479ebf8d9fadd8574a0c7193640ec9b383b9af337cd63cb3a5de"
   ],
   "amphibians-marsh-frog": [
-    null,
+    "Pelophylax ridibundus",
     "1388ff351cfe2b39bd36710b56691c0cb115b57b4fa42ba8f9d29de19951c9d1"
   ],
   "amphibians-edible-frog": [
@@ -1752,59 +1752,59 @@
     "96ca66826b9e084383dfbc42e68515ff1c97e82cfdcdc889316795bb0b0e1f6f"
   ],
   "amphibians-common-toad": [
-    null,
+    "Bufo bufo",
     "e6e41cb0d1562712f43642a6918fcd0b79ec80deede042e150610cfaa9aca423"
   ],
   "amphibians-natterjack": [
-    null,
+    "Epidalea calamita",
     "56ce460bfc6fbedfd5e46f00bdd486c68991224e6410229317ee30f2fc6ee8b9"
   ],
   "amphibians-green-toad": [
-    null,
+    "Bufotes viridis",
     "7982fa5aa5719d091a5e4e70e40ff99b4ae66c64a00f1c213da64d54709a1343"
   ],
   "amphibians-spadefoot": [
-    null,
+    "Pelobates fuscus",
     "37bb05e75992de9e7bc091216ca1a3db3674b439282022861241fbb9a614fff7"
   ],
   "amphibians-fire-bellied": [
-    null,
+    "Bombina bombina",
     "6e238a35baf2aad7dd6d502c79375915a7a61ebade62872e979d2dc1721bc7a2"
   ],
   "amphibians-tree-frog": [
-    null,
+    "Hyla arborea",
     "e4aa21d2f974f4eb21d9ca3e29115e1b1ec53209392032d39c69e5b04c7c07b5"
   ],
   "amphibians-smooth-newt": [
-    null,
+    "Lissotriton vulgaris",
     "50774015d71655fd217458dba880c46cc5068f9ce1ee51bfd877af6051a61a5b"
   ],
   "amphibians-great-crested": [
-    null,
+    "Triturus cristatus",
     "ff2d716e17cd1b8472e56245ea6c93f461b5fa0777663611dfe23f92b0b30f76"
   ],
   "reptiles-viviparous-lizard": [
-    null,
+    "Zootoca vivipara",
     "29b22f0fa78900a84d7bd352d985f32718c289948f50bc79c3e3f92cdab7aceb"
   ],
   "reptiles-sand-lizard": [
-    null,
+    "Lacerta agilis",
     "9cfeadd94e0fa02aeab61bc56ab96c59154885249688a70e73c65ef667474a91"
   ],
   "reptiles-slow-worm": [
-    null,
+    "Anguis fragilis",
     "6eb491295a8ee5e29512a34525ba7d6912908379ee6ae6928f4d25fd8d7c3906"
   ],
   "reptiles-eastern-slow-worm": [
-    null,
+    "Anguis colchica",
     "f3944593230d65e4bb50623b0a74ef41a2f1d9c161aec610b21d8888dac229ba"
   ],
   "reptiles-grass-snake": [
-    null,
+    "Natrix natrix",
     "f2ab2d4072e1ee89785a44d1f8b58cc27ae90417f7df60a284ed16eb226e1588"
   ],
   "reptiles-smooth-snake": [
-    null,
+    "Coronella austriaca",
     "118a2f2d65a7c72de5b504064d7846e0c3497f9fcf2b75d5dde1508792aa2b53"
   ],
   "reptiles-adder": [
@@ -1812,11 +1812,11 @@
     "7b3674a9619fb6a8488f4ee91018edbddb5b9c76f1b2513a4581b05a2af9380c"
   ],
   "reptiles-pond-turtle": [
-    null,
+    "Emys orbicularis",
     "79db26242347442aa4879ca0e874179df7258fd2083dd59b83fd9a2919974fd5"
   ],
   "reptiles-red-eared-slider": [
-    null,
+    "Trachemys scripta",
     "69bf948be1c51d55e31df4e3666244e2d89ca136ccca6326a94780d07f289b89"
   ],
   "fish-kaluga": [
@@ -1833,11 +1833,11 @@
   ],
   "amphibians-oriental-fire-bellied": [
     "Bombina orientalis",
-    "b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1"
+    "d76cf82edf6662799844a5bd3383a18b4d96c835a7b09d57ec7cbe155d181cc8"
   ],
   "reptiles-amur-ratsnake": [
     "Elaphe schrenckii",
-    "38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8"
+    "c115914e370c1068e3f353614d692e5bf8016543a1dbf313987ffcc21c96a848"
   ],
   "mammal-baikal-seal": [
     "Pusa sibirica",
@@ -1913,7 +1913,7 @@
   ],
   "fish-greenland-halibut": [
     "Reinhardtius hippoglossoides",
-    "f538d2dc26f40a2ddf293dff409051469ff7db4e4fb2e16d8abf87b83804bc45"
+    "e9bea008e2147668e278a9b6e6aea30325fa2169896cd913be4c3d3e847d2cfb"
   ],
   "fish-arctic-polar-cod": [
     "Boreogadus saida",
@@ -2193,7 +2193,7 @@
   ],
   "bird-snowy-owl": [
     "Bubo scandiacus",
-    "818281e1c009692b691a4bdf81bc24f473e54f9517faa3d2a075d8f92c7797ab"
+    "6cb4206f71622b6045a4160b50d19e8bdeda1b648868c105a817ce0ceaf419d4"
   ],
   "plant-rhodiola-rosea": [
     "Rhodiola rosea",
@@ -2282,5 +2282,41 @@
   "fungi-austrian-cup": [
     "Sarcoscypha austriaca",
     "04c8948f973face53ad343f5a852504ed2c77171a806e3a9c09403d9cf2b777f"
+  ],
+  "bird-harlequin-duck": [
+    "Histrionicus histrionicus",
+    "fb46f90cfff5aa42825b5b55c8174f3f577b36abe831a0decdc956719fb5e19a"
+  ],
+  "bird-king-eider": [
+    "Somateria spectabilis",
+    "629962abd216269bdd659381a7458a30e538c3461533e77a8d3d2cfb7054fd02"
+  ],
+  "bird-little-bustard": [
+    "Tetrax tetrax",
+    "eae4ddd890524161cfaf0881adda0d54eadf7c4159ca469ded8c35c814cd93f2"
+  ],
+  "fish-arctic-char": [
+    "Salvelinus alpinus",
+    "121c4d52f07b5e58df1c3b1ace01b8a14cf5359e52739d88ca79204920728857"
+  ],
+  "plant-dwarf-lily": [
+    "Lilium pumilum",
+    "48f92fdb97dcfc4d09a27a91d04736fe738520becf1227e6eeea9dc5ef902c10"
+  ],
+  "plant-large-slipper": [
+    "Cypripedium macranthos",
+    "8859feb5a9e5fb1f21849a1d5c558d1faad9ccfa2f44f6cec196a1e106782fb2"
+  ],
+  "fungi-red-cage": [
+    "Clathrus ruber",
+    "6a08af873d0b976272a7c5433ff5eb5ff616d6d39d377c885fdcddd35ed3661a"
+  ],
+  "fungi-coral-tooth": [
+    "Hericium coralloides",
+    "c1c4da81fdb0de436f92019affe1d398ab8e4166611deab7eb99039389e52251"
+  ],
+  "fungi-brown-rollrim": [
+    "Paxillus involutus",
+    "0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b"
   ]
 }

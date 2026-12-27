@@ -60,28 +60,28 @@
     "sha256": "2f41ad23a5cb840d66edb720e0fe1ff837deacb08e06161da25efccf21ac5c5d"
   },
   "amphibians-oriental-fire-bellied": {
-    "author": "Jan Ebr",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=116943517",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Bombina_orientalis_100286404.jpg",
+    "author": "Svyatoslav Knyazev",
     "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/657130214",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/657130214/original.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "description": "Дальневосточная жерлянка. Фотография для сравнения внешних признаков.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+    "description": "Дальневосточная жерлянка (Bombina orientalis). iNaturalist, запись GBIF 6273687914.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1.webp",
-    "sha256": "b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1"
+    "assetPath": "knowledge/photos/d76cf82edf6662799844a5bd3383a18b4d96c835a7b09d57ec7cbe155d181cc8.webp",
+    "sha256": "d76cf82edf6662799844a5bd3383a18b4d96c835a7b09d57ec7cbe155d181cc8"
   },
   "reptiles-amur-ratsnake": {
-    "author": "Sonya Nefedova",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=89142383",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B7_%D0%B0%D0%BC%D1%83%D1%80%D1%81%D0%BA%D0%B8%D0%B9.jpg",
+    "author": "Tatyana Petrenko",
     "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/668622084",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/668622084/original.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "description": "Амурский полоз. Фотография для сравнения внешних признаков.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+    "description": "Амурский полоз (Elaphe schrenckii). iNaturalist, запись GBIF 6352312707.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8.webp",
-    "sha256": "38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8"
+    "assetPath": "knowledge/photos/c115914e370c1068e3f353614d692e5bf8016543a1dbf313987ffcc21c96a848.webp",
+    "sha256": "c115914e370c1068e3f353614d692e5bf8016543a1dbf313987ffcc21c96a848"
   },
   "amphibians-common-frog": {
     "author": "Шатилло Г.В.",
@@ -2496,28 +2496,28 @@
     "sha256": "b5e0b65a77d4f2b447569791cda445263c16ed841c48751dc487c231c3288b87"
   },
   "fish-bream": {
-    "author": "Andrzej Wójtowicz",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=52050185",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Leszcz%2C_mostek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Лещ. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+    "author": "Sergey Basalaev",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/760393091",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/760393091/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Лещ (Abramis brama). iNaturalist, запись GBIF 6906825495.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/979ee8881550d30417e7186982bb16e6cc0b7adb733b8593ae7080417f932cb2.webp",
-    "sha256": "979ee8881550d30417e7186982bb16e6cc0b7adb733b8593ae7080417f932cb2"
+    "assetPath": "knowledge/photos/9c51c792ae9cc9fce73d605e0037e10c7eff93c09d86a4b2a845ded2efa70a84.webp",
+    "sha256": "9c51c792ae9cc9fce73d605e0037e10c7eff93c09d86a4b2a845ded2efa70a84"
   },
   "fish-herring": {
-    "author": "Olivier Dugornay",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=159685056",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Larves_de_hareng_%28Clupea_harengus%29_%28Ifremer_00728-83996_-_37122%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "Mikael Nyman",
     "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/653555864",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/653555864/original.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "description": "Атлантическая сельдь. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+    "description": "Атлантическая сельдь (Clupea harengus). iNaturalist, запись GBIF 6320233495.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/44db5f377fc768b25c4619bc4fcd7937d82dc43abc93ab6abb8eaa8ec136bfbe.webp",
-    "sha256": "44db5f377fc768b25c4619bc4fcd7937d82dc43abc93ab6abb8eaa8ec136bfbe"
+    "assetPath": "knowledge/photos/1cca549f086e90c33aed6e953f526a5539cea5b7d2029efe26ee3cbe9f26e616.webp",
+    "sha256": "1cca549f086e90c33aed6e953f526a5539cea5b7d2029efe26ee3cbe9f26e616"
   },
   "fish-trout": {
     "author": "Jürgen Karvak",
@@ -2592,16 +2592,16 @@
     "sha256": "a9edd6ce3c1e8a1ad04469f5d24c28ebf6a7bf88c9964cf1d243213744aee7fb"
   },
   "fungi-puffball": {
-    "author": "Aenet",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=202432055",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Puffball_mushroom_in_Bancroft_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "author": "joqatana",
     "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/605767833",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/605767833/original.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "description": "Дождевик жемчужный. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+    "description": "Дождевик жемчужный (Lycoperdon perlatum). iNaturalist, запись GBIF 6130930681.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/08f144ab6ae5d3b5bc693084f539d5f4a634c12f65538d5805c972f5e80b4c78.webp",
-    "sha256": "08f144ab6ae5d3b5bc693084f539d5f4a634c12f65538d5805c972f5e80b4c78"
+    "assetPath": "knowledge/photos/1e5eef506bf0d4976362514ebf48a8868d55d4b58317cd919c48ac86d1f28e3c.webp",
+    "sha256": "1e5eef506bf0d4976362514ebf48a8868d55d4b58317cd919c48ac86d1f28e3c"
   },
   "fungi-earthball": {
     "author": "Dominicus Johannes Bergsma",
@@ -2664,16 +2664,16 @@
     "assetPath": "knowledge/photos/c64b21135af8061822e607a44fed7aba6a1c3dc27865bb6a7908e366fd6a98b4.webp"
   },
   "fish-greenland-halibut": {
-    "author": "EHRENBERG Kommunikation",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=30944689",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Greenland_Halibut_%2811833730783%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "description": "Чёрный палтус. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+    "author": "Julien Savoie",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/661749398",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/661749398/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Чёрный палтус (Reinhardtius hippoglossoides). iNaturalist, запись GBIF 6320386456.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/f538d2dc26f40a2ddf293dff409051469ff7db4e4fb2e16d8abf87b83804bc45.webp",
-    "sha256": "f538d2dc26f40a2ddf293dff409051469ff7db4e4fb2e16d8abf87b83804bc45"
+    "assetPath": "knowledge/photos/e9bea008e2147668e278a9b6e6aea30325fa2169896cd913be4c3d3e847d2cfb.webp",
+    "sha256": "e9bea008e2147668e278a9b6e6aea30325fa2169896cd913be4c3d3e847d2cfb"
   },
   "animal-kamchatka-marmot": {
     "author": "NadezhdaKhaustova",
@@ -2796,16 +2796,16 @@
     "sha256": "bcdd5460ce85a53e77c4090b91e857a2ad48fb3453d933703c123ae13e537206"
   },
   "bird-great-spotted-woodpecker": {
-    "author": "Yerpo",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=105644655",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Dendrocopos_major_juv_Vrhnika.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Большой пёстрый дятел. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+    "author": "Ирина Хохрякова",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/605104718",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/605104718/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Большой пёстрый дятел (Dendrocopos major). iNaturalist, запись GBIF 5938071012.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/0b41a1990f6b71745cc4009edd9bf67a781639dada218cf7abc8639cf05a9760.webp",
-    "sha256": "0b41a1990f6b71745cc4009edd9bf67a781639dada218cf7abc8639cf05a9760"
+    "assetPath": "knowledge/photos/5b21fa6a5ac3d6f04127382827a991185460002dbbc0971132bbdb90503cdb56.webp",
+    "sha256": "5b21fa6a5ac3d6f04127382827a991185460002dbbc0971132bbdb90503cdb56"
   },
   "bird-whooper-swan": {
     "author": "Rusev Ivan",
@@ -3240,16 +3240,16 @@
     "sha256": "c77f440f8d0551ebbb0e8f3ace486b41ac1a99fdebbce904fe16bea049e84802"
   },
   "fish-chub": {
-    "author": "Alex Sivaev",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=53426739",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Chub_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "description": "Голавль. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+    "author": "Felix Früchtl",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/612910667",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/612910667/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Голавль (Squalius cephalus). iNaturalist, запись GBIF 6147423215.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7.webp",
-    "sha256": "6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7"
+    "assetPath": "knowledge/photos/ba23d57d64daec2ec366cb603fc8d47882fd76bac34737e24fb3a1f7812a1be8.webp",
+    "sha256": "ba23d57d64daec2ec366cb603fc8d47882fd76bac34737e24fb3a1f7812a1be8"
   },
   "plants-horsetail": {
     "author": "Ivar Leidus",
@@ -3576,16 +3576,16 @@
     "sha256": "a2436abd903b3e76cbeb508bfe1c08b878ed66d1bfecce23d427defe978047e1"
   },
   "bird-snowy-owl": {
-    "author": "Chuck Homler d/b/a Focus On Wildlife",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=30465797",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/SnowyOwlAmericanBlackDuck.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Белая сова. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+    "author": "Dan MacNeal",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/605144600",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/605144600/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Белая сова (Bubo scandiacus). iNaturalist, запись GBIF 5938213312.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/818281e1c009692b691a4bdf81bc24f473e54f9517faa3d2a075d8f92c7797ab.webp",
-    "sha256": "818281e1c009692b691a4bdf81bc24f473e54f9517faa3d2a075d8f92c7797ab"
+    "assetPath": "knowledge/photos/6cb4206f71622b6045a4160b50d19e8bdeda1b648868c105a817ce0ceaf419d4.webp",
+    "sha256": "6cb4206f71622b6045a4160b50d19e8bdeda1b648868c105a817ce0ceaf419d4"
   },
   "plant-korean-ginseng": {
     "author": "FloraFarm GmbH / Katharina Lohrie",
@@ -6850,5 +6850,113 @@
     "identityReviewed": true,
     "assetPath": "knowledge/photos/04c8948f973face53ad343f5a852504ed2c77171a806e3a9c09403d9cf2b777f.webp",
     "sha256": "04c8948f973face53ad343f5a852504ed2c77171a806e3a9c09403d9cf2b777f"
+  },
+  "bird-harlequin-duck": {
+    "author": "Michael, Antoni,Saygin and Nihat Hinczewski",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/604706638",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/604706638/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Каменушка (Histrionicus histrionicus). iNaturalist, запись GBIF 5938353691.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/fb46f90cfff5aa42825b5b55c8174f3f577b36abe831a0decdc956719fb5e19a.webp",
+    "sha256": "fb46f90cfff5aa42825b5b55c8174f3f577b36abe831a0decdc956719fb5e19a"
+  },
+  "bird-king-eider": {
+    "author": "Daniel Benák",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/653236277",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/653236277/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Гага-гребенушка (Somateria spectabilis). iNaturalist, запись GBIF 6422275836.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/629962abd216269bdd659381a7458a30e538c3461533e77a8d3d2cfb7054fd02.webp",
+    "sha256": "629962abd216269bdd659381a7458a30e538c3461533e77a8d3d2cfb7054fd02"
+  },
+  "bird-little-bustard": {
+    "author": "MATVEI K",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/655964047",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/655964047/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Стрепет (Tetrax tetrax). iNaturalist, запись GBIF 6400053067.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/eae4ddd890524161cfaf0881adda0d54eadf7c4159ca469ded8c35c814cd93f2.webp",
+    "sha256": "eae4ddd890524161cfaf0881adda0d54eadf7c4159ca469ded8c35c814cd93f2"
+  },
+  "fish-arctic-char": {
+    "author": "Andrea Battisti",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/181327766",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/181327766/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Арктический голец (Salvelinus alpinus). iNaturalist, запись GBIF 3705397122.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/121c4d52f07b5e58df1c3b1ace01b8a14cf5359e52739d88ca79204920728857.webp",
+    "sha256": "121c4d52f07b5e58df1c3b1ace01b8a14cf5359e52739d88ca79204920728857"
+  },
+  "plant-dwarf-lily": {
+    "author": "Анна Васильченко",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/400559223",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/400559223/original.jpeg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Лилия карликовая (Lilium pumilum). iNaturalist, запись GBIF 4903962910.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/48f92fdb97dcfc4d09a27a91d04736fe738520becf1227e6eeea9dc5ef902c10.webp",
+    "sha256": "48f92fdb97dcfc4d09a27a91d04736fe738520becf1227e6eeea9dc5ef902c10"
+  },
+  "plant-large-slipper": {
+    "author": "Алёна Осипова",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/673867123",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/673867123/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Башмачок крупноцветковый (Cypripedium macranthos). iNaturalist, запись GBIF 6398615211.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/8859feb5a9e5fb1f21849a1d5c558d1faad9ccfa2f44f6cec196a1e106782fb2.webp",
+    "sha256": "8859feb5a9e5fb1f21849a1d5c558d1faad9ccfa2f44f6cec196a1e106782fb2"
+  },
+  "fungi-red-cage": {
+    "author": "Annette Herz",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/605588402",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/605588402/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Решёточник красный (Clathrus ruber). iNaturalist, запись GBIF 5938073688.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/6a08af873d0b976272a7c5433ff5eb5ff616d6d39d377c885fdcddd35ed3661a.webp",
+    "sha256": "6a08af873d0b976272a7c5433ff5eb5ff616d6d39d377c885fdcddd35ed3661a"
+  },
+  "fungi-coral-tooth": {
+    "author": "Alex",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/608668729",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/608668729/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Ежовик коралловидный (Hericium coralloides). iNaturalist, запись GBIF 6130528463.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/c1c4da81fdb0de436f92019affe1d398ab8e4166611deab7eb99039389e52251.webp",
+    "sha256": "c1c4da81fdb0de436f92019affe1d398ab8e4166611deab7eb99039389e52251"
+  },
+  "fungi-brown-rollrim": {
+    "author": "Carl Ramirez",
+    "license": "CC-BY-4.0",
+    "sourceUrl": "https://www.inaturalist.org/photos/606463121",
+    "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/606463121/original.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Свинушка тонкая (Paxillus involutus). iNaturalist, запись GBIF 6130380077.",
+    "transformations": "Ориентация по EXIF, длинная сторона до 1200 px, WebP, удалены EXIF и GPS.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b.webp",
+    "sha256": "0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b"
   }
 }
