@@ -102,6 +102,7 @@ import ru.dikora.app.ui.theme.DalveterVisualGrammar
 import ru.dikora.app.ui.theme.LocalDalveterVisualGrammar
 import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 import ru.dikora.app.ui.theme.dalveterSwissActionShape
+import ru.dikora.app.ui.theme.dalveterSwissContrast
 import ru.dikora.app.ui.theme.resolveDalveterV2ThemeArtwork
 import ru.dikora.app.ui.theme.DalveterV2PresentationTokens
 import ru.dikora.app.ui.theme.DalveterV2DecorativeMotif
@@ -403,13 +404,15 @@ private fun SwissHubLayout(
                             fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight(780), letterSpacing = 0.8.sp)
                         val caption = "Иллюстрации · не текущие условия"
                         val captionStyle = bodyStyle.copy(fontSize = 11.sp, lineHeight = 15.sp)
-                        // This first-fold editorial treatment is only for the complete, canonical
-                        // light direct kit. Filtering, large type, custom colors and other hubs
-                        // keep their original layout rather than squeezing text or unlabelled art.
+                        // Light, dark and custom Swiss use the same measured direct-kit geometry.
+                        // Keep art opaque and the shared caption readable on the resolved canvas;
+                        // filtering, large type and other hubs retain their existing layouts.
                         val kitEligible = header == HubV2Header.TOOLS && columns == 2 &&
                             appearance.basePalette == AppearanceBasePalette.SWISS &&
-                            appearance.accentHex == null && appearance.navigationAccentHex == null &&
-                            swiss.canvas == Color.White && pageWidth >= 354.dp && config.screenHeightDp >= 844 &&
+                            swiss.canvas.alpha == 1f && swiss.panel.alpha == 1f && swiss.mutedInk.alpha == 1f &&
+                            dalveterSwissContrast(swiss.mutedInk, swiss.canvas) >= 4.5f &&
+                            dalveterSwissContrast(swiss.mutedInk, swiss.panel) >= 4.5f &&
+                            pageWidth >= 354.dp && config.screenHeightDp >= 844 &&
                             font.isFinite() && font > 0f && font <= 1.15f &&
                             section.actions.size == 8 && section.actions.all { fieldKitArtwork.containsKey(it) }
                         val captionMeasure = if (kitEligible) measurer.measure(AnnotatedString(caption), style = captionStyle,

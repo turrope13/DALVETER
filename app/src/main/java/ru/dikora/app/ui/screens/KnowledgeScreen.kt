@@ -1073,7 +1073,7 @@ fun KnowledgeScreen(
                             if (activeFilter == DomainQuickFilter.ALL) visibleEntries.size
                             else visibleEntries.count { matchesDomainQuickFilter(it, activeFilter) }
                         }
-                        Text("$domainCount материалов", modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(knowledgeResultCountLabel(domainCount), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         if (domainFilters.isNotEmpty()) {
                             Row(
                                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 4.dp),
@@ -1493,6 +1493,18 @@ fun KnowledgeScreen(
         )
     }
     }
+}
+
+/** Russian result-count label; the numeric count and search state remain unchanged. */
+internal fun knowledgeResultCountLabel(count: Int): String {
+    require(count >= 0)
+    val noun = when {
+        count % 100 in 11..14 -> "материалов"
+        count % 10 == 1 -> "материал"
+        count % 10 in 2..4 -> "материала"
+        else -> "материалов"
+    }
+    return "$count $noun"
 }
 
 /** Explicit Swiss root title and functional original back/filter targets. */
