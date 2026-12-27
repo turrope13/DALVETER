@@ -414,8 +414,12 @@ class AiSyntheticPilotAttributionRootUiTest {
                 historyUnchanged()
                 action("provider","dv_ai_provider","Авто (Core 3.0)",open=true)
                 read("provider_dialog","AI · Провайдеры и модели",scroll=false)
-                read("consent_label","Я согласен на передачу текста вопросов в облако после фильтрации. Не вводи личные данные.")
-                val consent=begin("consent_off",SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.Checkbox))
+                val consentCopy="Я согласен на передачу текста вопросов в облако после фильтрации. Не вводи личные данные."
+                read("consent_label",consentCopy)
+                val consentLabel=compose.onNode(hasText(consentCopy) and layout,useUnmergedTree=true).fetchSemanticsNode()
+                val consentParentId=requireNotNull(consentLabel.parent).id
+                val consentScope=hasAnyAncestor(SemanticsMatcher("actual consent text parent") { it.id==consentParentId })
+                val consent=begin("consent_off",SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.Checkbox) and consentScope,tree=true)
                 visible(consent);phase="off";consent.assertIsOff();witnesses++
                 val cancelProvider=begin("provider_cancel",hasText("Отмена") and hasClickAction());visible(cancelProvider,scroll=false);phase="close";cancelProvider.performClick()
                 historyUnchanged()

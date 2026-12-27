@@ -16,15 +16,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-ai-pilot-attribution-compact-controls-20261227' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '298910e2a53f7212cf035b0a4579800e2bcf2575' && github.event.after == github.sha &&
+      github.event.before == 'df0da9e9d0596380006cb0acd0c6eced270c3cc3' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[ai-pilot-attribution-compact-controls]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: 298910e2a53f7212cf035b0a4579800e2bcf2575
-      SOURCE_TREE: 0239776e8f6a80d329a792b558edb1de7a5fa0be
+      SOURCE: df0da9e9d0596380006cb0acd0c6eced270c3cc3
+      SOURCE_TREE: da5042aff7e2eba4687cc51ce7cefcc26a1bf7f9
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -46,14 +46,14 @@ jobs:
           w=.github/workflows/petro-ai-pilot-attribution-compact-controls.yml
           p=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt
           t=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionScreenUiTest.kt
-          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$p")"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'M\t%s\nM\t%s\n' "$w" "$p")"
           test "$(git rev-parse HEAD:$t)" = 233e111d28ed98058909ce8dfb9208f89bea77ae
           printf '%s  %s\n' 244b2706baa59cfcab317081988de78be734c122afe7ab7a9a3134df5c74b163 "$t" | sha256sum --check
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = d9cff3d55c667eba156cbd0436c40250a6494fa2
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiOnlinePilotTransport.kt)" = 4ce3c6a38a922cb0383adb1a32572518fca996cd
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt)" = 91907d5412c009fbfc1bd69e9abfd1981b0af699
-          test "$(git rev-parse HEAD:$p)" = d1755558b9fc1ac25b3345a24a6bb41289c14625
-          printf '%s  %s\n' 14aabd8910db1889c39b99a6043d4428997988b85ae8fbee68f432293b053f16 "$p" | sha256sum --check
+          test "$(git rev-parse HEAD:$p)" = 470b4f8779c22ee547d8aa0b787ee8c17dd61ef6
+          printf '%s  %s\n' 212a3a2800d328421a31115ea0853ab1b1d8e35903ccc4af7cd3fc9c264b234e "$p" | sha256sum --check
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = 0b59638ef1a77169745fd1d902e40306f96f231d
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
@@ -61,24 +61,32 @@ jobs:
           test "$(git rev-parse "$SOURCE:$t")" = 233e111d28ed98058909ce8dfb9208f89bea77ae
           cmp <(git show "$SOURCE:$t") "$t"
           echo 'AI_PILOT_ATTRIBUTION_FIXTURE_UNCHANGED_OK'
-          # Exact original four methods and all helpers are unchanged; one additive compact controls test only.
-          test "$(git rev-parse "$SOURCE:$p")" = 0703a8c137774a5fd87dac2446ab07783407aa15
+          # Exact original compact method except scoped consent selector; prior four remain byte-identical.
+          test "$(git rev-parse "$SOURCE:$p")" = d1755558b9fc1ac25b3345a24a6bb41289c14625
           python3 - <<'PYDIFF'
           import os,subprocess
           from pathlib import Path
           p='app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt'
           old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+p])
-          new=Path(p).read_bytes()
-          a=new.index(b'    @Test @Config(qualifiers="ru-rRU-sw320dp-w320dp-h760dp-mdpi",fontScale=2f)\n    fun actualCompactControlsReachability()')
-          b=new.index(b'    private fun render(case:String,remote:Boolean,widthExpected:Int,heightExpected:Int,fontExpected:Float)',a)
-          assert new[:a]+new[b:]==old
-          assert new[a:b].count(b'    @Test ')==1
-          print('AI_PILOT_COMPACT_PRIOR_FOUR_BYTE_EXACT')
+          a=(
+              '                read("consent_label","Я согласен на передачу текста вопросов в облако после фильтрации. Не вводи личные данные.")\n'
+              '                val consent=begin("consent_off",SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.Checkbox))'
+          ).encode()
+          b=(
+              '                val consentCopy="Я согласен на передачу текста вопросов в облако после фильтрации. Не вводи личные данные."\n'
+              '                read("consent_label",consentCopy)\n'
+              '                val consentLabel=compose.onNode(hasText(consentCopy) and layout,useUnmergedTree=true).fetchSemanticsNode()\n'
+              '                val consentParentId=requireNotNull(consentLabel.parent).id\n'
+              '                val consentScope=hasAnyAncestor(SemanticsMatcher("actual consent text parent") { it.id==consentParentId })\n'
+              '                val consent=begin("consent_off",SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.Checkbox) and consentScope,tree=true)'
+          ).encode()
+          assert old.count(a)==1 and Path(p).read_bytes()==old.replace(a,b)
+          print('AI_PILOT_COMPACT_CONSENT_ONLY_SELECTOR_RETAINED_ALL_ASSERTIONS')
           PYDIFF
           export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ai-attribution-red.index"
           git read-tree HEAD
-          git update-index --force-remove "$w"
-          git update-index --cacheinfo "100644,0703a8c137774a5fd87dac2446ab07783407aa15,$p"
+          git update-index --cacheinfo "100644,35e34c44bc8eb0f5d96b1d6f2795a2eb89d068d4,$w"
+          git update-index --cacheinfo "100644,d1755558b9fc1ac25b3345a24a6bb41289c14625,$p"
           test "$(git write-tree)" = "$SOURCE_TREE"
           unset GIT_INDEX_FILE
           rm -f "$RUNNER_TEMP/exact-ai-attribution-red.index"
@@ -210,15 +218,29 @@ jobs:
           print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_GEOMETRY_DIAG_METADATA_OK')
           base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52180880603'
           r=get('');j=get('/jobs?filter=latest&per_page=100')
-          assert r['id']==52180880603 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['id']==52180880603 and r['head_sha']=='298910e2a53f7212cf035b0a4579800e2bcf2575' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
           assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
           assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
           assert j['total_count']==1 and len(j['jobs'])==1
-          job=j['jobs'][0];assert job['id']==161357795908 and job['run_id']==52180880603 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          job=j['jobs'][0];assert job['id']==161357795908 and job['run_id']==52180880603 and job['head_sha']=='298910e2a53f7212cf035b0a4579800e2bcf2575' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
           steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
           for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large actual root methods independently without packages','Require exact four actual accessibility REDs with privacy and cleanup'):
               assert steps.get(n)==('completed','success')
           print('AI_PILOT_COMPACT_PRIOR_STRICT4_ACCESSIBILITY_RED_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52182113806'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52182113806 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-compact-controls.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161361788276 and job['run_id']==52182113806 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact additive compact controls method without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Classify actual compact control witness and first failure without fabricating acceptance')==('completed','failure')
+          print('AI_PILOT_COMPACT_PRIOR_CONSENT_SELECTOR_FAILURE_METADATA_OK')
+          # Prior inspected safe log receipt: stage=consent_off phase=scroll witnesses=13 count=2; not a new runtime receipt.
+
           PY
       - name: Run exact additive compact controls method without packages
         shell: bash
