@@ -1,0 +1,159 @@
+name: DALVETER exact R58 full WebP native pixel decode
+on:
+  push:
+    branches: ['integration/petro-r58-full-native-webp-decode-20261227']
+    paths: ['.github/workflows/petro-r58-full-native-webp-decode.yml']
+permissions:
+  contents: read
+concurrency:
+  group: petro-r58-full-native-webp-decode
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-r58-full-native-webp-decode-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '215acaef1c10db232616cfc58e604525bf1ddd1f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[r58-full-native-webp-decode]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 215acaef1c10db232616cfc58e604525bf1ddd1f
+      SOURCE_TREE: 32ef3d1c5866dbcced7819fdb17b5b60b58f2246
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source guard and full declared-photo manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          wf=.github/workflows/petro-r58-full-native-webp-decode.yml
+          testfile=app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR58FullPhotoDecodeTest.kt
+          fixture=app/src/test/resources/r58-native-photo-manifest.tsv
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' "$wf" "$testfile" "$fixture" | LC_ALL=C sort)"
+          test "$(git rev-parse "HEAD:$testfile")" = 610543af9621079194b4716e65e9f1a5f6072517
+          test "$(git rev-parse "HEAD:$fixture")" = 9eca6a6cfd23a0a6a4f2487c47de3cc6ba158106
+          printf '%s  %s\n' b05980d6f6af6b9ec9384bd2b73001a1acd95c3a06f905f93519edecaf6f23c0 "$testfile" f108f655570a5858fbd2a33d7a60637477e5c63bf9ae2f84f57f6de23a2348d2 "$fixture" | sha256sum --check
+          test -z "$(git status --porcelain)"
+          idx="$RUNNER_TEMP/r58-full-webp-reconstruct.index"
+          test ! -e "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree "$GITHUB_SHA"
+          GIT_INDEX_FILE="$idx" git update-index --force-remove -- "$wf" "$testfile" "$fixture"
+          test "$(GIT_INDEX_FILE="$idx" git write-tree)" = "$SOURCE_TREE"
+          rm -f "$idx"
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-r58-full-native-webp" >> "$GITHUB_ENV"
+          catalog=app/src/main/assets/knowledge/catalog-v1.json
+          credits=app/src/main/assets/knowledge/photo-credits.json
+          report=research/encyclopedia-58/photos.tsv
+          test "$(git rev-parse "$SOURCE:$catalog")" = af0059c1d4a4d4a3fdd9d5f21730f2f8046cd9e8
+          test "$(git rev-parse "$SOURCE:$credits")" = c982780d53427132084a41af7e11ff27ce236cb9
+          test "$(git rev-parse "$SOURCE:$report")" = b669f26634b20ec74152a7abe96555850dc6a6c5
+          printf '%s  %s\n' 54bad6cb2a879648d4d81584fa5c14e499c42fff8e877007900f0c84ee81c19f "$catalog" 8187acd6e8207f757b5cdae736fcb1cf50982ebb455fe8b439e6b1345f4e901b "$credits" 026e0034f5aff80569de118b9e3878cd45665792bb9b5c34cff15d51823949f9 "$report" | sha256sum --check
+          python3 - <<'PY'
+          import csv,hashlib,json,re
+          from pathlib import Path
+          root=Path('app/src/main/assets/knowledge')
+          catalog=json.loads((root/'catalog-v1.json').read_text(encoding='utf-8'))
+          credits=json.loads((root/'photo-credits.json').read_text(encoding='utf-8'))
+          with open('research/encyclopedia-58/photos.tsv',encoding='utf-8',newline='') as f:
+              rows=list(csv.DictReader(f,delimiter='\t'))
+          assert catalog['revision']==58 and len(catalog['articles'])==1000
+          assert len({a['id'] for a in catalog['articles']})==1000
+          assert sum(not a['isArchived'] for a in catalog['articles'])==999
+          assert len(credits)==582 and len(rows)==582
+          report={x['id']:x for x in rows}
+          assert len(report)==582
+          canonical=('\n'.join('\t'.join([r['id'],r['sha256'],r['bytes'],r['width'],r['height']]) for r in sorted(rows,key=lambda x:x['id']))+'\n').encode('ascii')
+          fixture=Path('app/src/test/resources/r58-native-photo-manifest.tsv').read_bytes()
+          assert fixture==canonical and len(fixture)==57421
+          assert hashlib.sha256(fixture).hexdigest()=='f108f655570a5858fbd2a33d7a60637477e5c63bf9ae2f84f57f6de23a2348d2'
+          expected={}
+          for line in fixture.decode('ascii').splitlines():
+              aid,digest,size,width,height=line.split('\t')
+              assert aid not in expected and re.fullmatch(r'[a-f0-9]{64}',digest)
+              expected[aid]=(digest,int(size),int(width),int(height))
+          assert len(expected)==582 and len({x[0] for x in expected.values()})==582
+          assert sum(x[1] for x in expected.values())==60268086
+          assert max(x[1] for x in expected.values())==434924
+          assert max(x[2] for x in expected.values())==1200 and max(x[3] for x in expected.values())==1200
+          bindings={a['id']:a.get('imageAssetPath') for a in catalog['articles'] if a.get('imageAssetPath')}
+          assert len(bindings)==582 and set(bindings)==set(credits)==set(expected)
+          files=list((root/'photos').iterdir())
+          assert len(files)==582 and all(p.is_file() and not p.is_symlink() for p in files)
+          assert {p.name for p in files}=={x[0]+'.webp' for x in expected.values()}
+          for aid,(digest,size,width,height) in expected.items():
+              r=report[aid]
+              path='knowledge/photos/'+digest+'.webp'
+              assert (r['sha256'],int(r['bytes']),int(r['width']),int(r['height']))==(digest,size,width,height)
+              assert bindings[aid]==credits[aid]['assetPath']==path and credits[aid]['sha256']==digest
+              assert (root/'photos'/(digest+'.webp')).stat().st_size==size
+          print('R58_FULL_NATIVE_WEBP_PIN_OK catalogue=1000 active=999 credits=582 files=582 unique=582 bytes=60268086 manifest_bytes=57421 manifest_sha256=f108f655570a5858fbd2a33d7a60637477e5c63bf9ae2f84f57f6de23a2348d2')
+          PY
+      - name: Run exact full native graphics sequential pixel decode without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.data.knowledge.KnowledgeR58FullPhotoDecodeTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/r58-full-webp-dry.txt" 2>&1 || { tail -30 "$RUNNER_TEMP/r58-full-webp-dry.txt"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/r58-full-webp-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/r58-full-webp-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Require exact executed native pixel test and no packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected=('ru.dikora.app.data.knowledge.KnowledgeR58FullPhotoDecodeTest','allDeclaredR58PhotosDecodeNativePixelsAndMatchPinnedManifest')
+          pattern=re.compile(r'R58_FULL_NATIVE_WEBP_DECODE photos=582 bytes=60268086 pixel_samples=28518 visible_nonzero_photos=582 multicolor_visible_photos=582 opaque_sampled_photos=(\d+) dimensions_match=true manifest_sha256=f108f655570a5858fbd2a33d7a60637477e5c63bf9ae2f84f57f6de23a2348d2 source_provenance=NOT_TESTED')
+          seen=set(); failures=skips=0; receipts=[]
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4000000
+              root=ET.parse(p).getroot()
+              for c in root.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key==expected and key not in seen,key
+                  seen.add(key)
+                  failures+=int(c.find('failure') is not None or c.find('error') is not None)
+                  skips+=int(c.find('skipped') is not None)
+              for out in root.iter('system-out'):
+                  for line in (out.text or '').splitlines():
+                      m=pattern.fullmatch(line)
+                      if m:
+                          assert 0<=int(m.group(1))<=582
+                          receipts.append(line)
+          print(f'R58_FULL_NATIVE_WEBP_TESTS executed={len(seen)} expected=1 failed={failures} skipped={skips} receipts={len(receipts)}')
+          assert seen=={expected} and failures==0 and skips==0 and len(receipts)==1
+          print(receipts[0])
+          PY
