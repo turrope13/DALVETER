@@ -1,0 +1,198 @@
+name: DALVETER Round4B Weather analysis panel chrome strict RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4b-weather-analysis-panel-red-20261227']
+    paths: ['.github/workflows/petro-round4b-weather-analysis-panel-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-round4b-weather-analysis-panel-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4b-weather-analysis-panel-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '01317fb61566c6707c2cdad7ad7f122e38e485bb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4b-weather-analysis-panel-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 01317fb61566c6707c2cdad7ad7f122e38e485bb
+      SOURCE_TREE: 94206a86ce44ef4146aaf23c02c89219c338eb92
+      TARGET: 2cca9401b2eec75b34c27040f813c06ea0d481f6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact source and two test-only additions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          f=app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissAnalysisPanelChromeUiTest.kt
+          w=.github/workflows/petro-round4b-weather-analysis-panel-red.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w" "$f")"
+          test "$(git rev-parse "HEAD:$f")" = 0baf011511cb38b220af0f89ffe87f334798a025
+          printf '%s  %s\n' ab88357dafb30a33250a7d0228d42f398b0454572ea72e9715af20c191f428d8 "$f" | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = e926f5df53351d4b3171e725a0925c6450167091
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt)" = a4ccec4a36aee7c81f2a6346ae8cbf58c7c2ba09
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt)" = 7ee7511e5af130bbe4d93fea6e2ea020dcb3fe95
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = 966c8ce7093e07439ca8f37a48e0fa9df655d336
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = 167f64b0b4b5f88214817429fcd41f1281642e9b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt)" = 4d5cc91a343355ba1fa99924d93ec92f5f1c96c0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourPrecipitationUiTest.kt)" = 8b04cbdb27f178c0f4a6dd34d9e663307e47645c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherVisualPanelsUiTest.kt)" = 745ef1ee1c5e2078061ee126eb368600f92bf223
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissForecastStatusChromeUiTest.kt)" = 2646a0d84158dc2fcddbdf95b6eeb3069b332afe
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt)" = f55cbcbc81aac79359d606cef5c52991385e149c
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-weather-analysis-red.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$f"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-weather-analysis-red.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-weather-analysis-red" >> "$GITHUB_ENV"
+          echo 'WEATHER_ANALYSIS_RED_SCOPE_OK test-only; production unchanged'
+      - name: Bind exact accepted combined Round4B 69 tests receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52113116205'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52113116205 and r['head_sha']==os.environ['TARGET'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-round4b-weather-combined69.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161140461861 and job['run_id']==52113116205 and job['head_sha']==os.environ['TARGET'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact combined source-only overlay and immutable prior fixtures','Run status7, expiry1, retained60 and uncertain1 in independent Gradle invocations','Require exact 69 tests and all status, expiry, native, truth, storage and consent receipts'):
+              assert steps.get(n)==('completed','success')
+          print('WEATHER_ANALYSIS_PRIOR_69_METADATA_OK')
+          PY
+      - name: Run exact new seven and retained four panel tests independently without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          for group in new retained; do
+            if [[ "$group" = new ]]; then cls=ru.dikora.app.ui.screens.WeatherSwissAnalysisPanelChromeUiTest; else cls=ru.dikora.app.ui.screens.WeatherVisualPanelsUiTest; fi
+            bash gradlew "${args[@]}" --tests "$cls" --dry-run > "$RUNNER_TEMP/analysis-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/analysis-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/analysis-$group-dry.txt"; then exit 1; fi
+            if [[ "$group" = new ]]; then bash scripts/ci/cache-robolectric-sdks.sh; fi
+            rc=0
+            bash gradlew "${args[@]}" --tests "$cls" > "$RUNNER_TEMP/analysis-$group.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/analysis-$group-rc"
+            echo "WEATHER_ANALYSIS_RED_GRADLE_RC group=$group rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/analysis-$group.log" | tail -20 || true
+            test "$rc" = 0 || test "$rc" = 1
+            mkdir "$RUNNER_TEMP/analysis-$group-xml"
+            cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/analysis-$group-xml/"
+          done
+      - name: Require only exact canonical analysis visual RED plus six new and four retained controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.screens.WeatherSwissAnalysisPanelChromeUiTest'
+          old='ru.dikora.app.ui.screens.WeatherVisualPanelsUiTest'
+          red='canonicalChartAndEmptyWindUseWhiteHairlineWithoutInventingValues'
+          controls={'largeTextUsesExistingAnalysisPanelsAndCompleteReadings','darkUsesExistingAnalysisPanelsAndCompleteReadings','customAccentUsesExistingAnalysisPanelsAndCompleteReadings','legacyPaletteUsesExistingAnalysisPanelsAndCompleteReadings','actualWindStillHasDirectionSpeedGustAndChartGap','noSourceNeverCreatesChartOrWindReadings'}
+          retained={'realForecastLabelsAndChartRangeRemainReadableAndMissingGapsAreNotFilled','premiumPearlOpaqueForecastRemainsReadableAtDoubleFont','premiumNatureGlassForecastRemainsReadableAtDoubleFont','diaryActionsKeepTheirOwnFullTargetsAndOriginalCallbacksAtDoubleFont'}
+          lines=[]; failed={}
+          for group,klass,methods in [('new',cls,controls|{red}),('retained',old,retained)]:
+              files=list((temp/('analysis-'+group+'-xml')).glob('TEST-*.xml'))
+              assert {p.name for p in files}=={'TEST-'+klass+'.xml'}
+              p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+              root=ET.parse(p).getroot()
+              assert root.tag=='testsuite' and root.get('name')==klass and root.get('tests')==str(len(methods))
+              seen=set()
+              for t in root.iter('testcase'):
+                  n=t.get('name');assert t.get('classname')==klass and n in methods and n not in seen and t.find('skipped') is None
+                  seen.add(n);errors=t.findall('failure')+t.findall('error');assert len(errors)<=1
+                  if not errors:print('WEATHER_ANALYSIS_RED_CASE',group,n,'PASS');continue
+                  e=errors[0];typ=e.get('type','');failed[(group,n)]=e
+                  print('WEATHER_ANALYSIS_RED_CASE',group,n,'FAIL',typ if typ in {'java.lang.AssertionError','androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException','java.lang.IllegalArgumentException'} else 'other')
+                  for k in re.findall(r'Weather(?:SwissAnalysisPanelChrome|VisualPanels)UiTest\.kt:([0-9]{1,5})',e.text or '')[:6]:print('WEATHER_ANALYSIS_SAFE_FRAME',group,n,k)
+              assert seen==methods and root.get('failures')==('1' if group=='new' else '0') and root.get('errors')=='0' and root.get('skipped')=='0'
+              if group=='new':lines='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          native=re.compile(r'WEATHER_ANALYSIS_NATIVE case=(canonical|large|dark|custom|legacy) route=(forecast|hourly) panel=(chart|emptyWind) width=(390|320) font100=(100|200) fill=([0-9]{1,2})/12 rim=([0-9])/6 oldRim=([0-9])/6')
+          gap=re.compile(r'WEATHER_ANALYSIS_GAP_OK case=(canonical|large|dark|custom|legacy|wind) route=(forecast|hourly) left=([0-9]{1,6}) middle=([0-9]{1,6}) right=([0-9]{1,6}) readings=4')
+          samples={};gaps={}
+          for line in lines:
+              m=native.fullmatch(line)
+              if m:
+                  case,route,panel,w,f,a,b,c=m.groups();key=(case,route,panel)
+                  assert key not in samples and (w,f)==(('320','200') if case=='large' else ('390','100')) and int(a)<=12 and int(b)<=6 and int(c)<=6
+                  samples[key]=tuple(map(int,(a,b,c)));print(line)
+              elif (m:=gap.fullmatch(line)):
+                  case,route,a,b,c=m.groups();key=(case,route)
+                  assert key not in gaps and int(a)>=10 and int(b)==0 and int(c)>=10
+                  gaps[key]=True;print(line)
+              elif re.fullmatch(r'WEATHER_ANALYSIS_CONTROL_OK case=(large|dark|custom|legacy|wind|noSource) routes=2 truth=1 gaps=[02] writes=0 requests=0 mapActions=0',line) or re.fullmatch(r'WEATHER_ANALYSIS_CANONICAL_REQUIRED panels=4 white=[0-4] hairline=[0-4] routes=2 truth=2 gaps=2 writes=0 requests=0 mapActions=0',line):print(line)
+          assert set(failed)=={('new',red)}
+          assert failed[('new',red)].get('type')=='java.lang.AssertionError' and 'WEATHER_ANALYSIS_CANONICAL_REQUIRED white=4 hairline=0' in failed[('new',red)].get('message','')
+          assert lines.count('WEATHER_ANALYSIS_CANONICAL_REQUIRED panels=4 white=4 hairline=0 routes=2 truth=2 gaps=2 writes=0 requests=0 mapActions=0')==1
+          routes=('forecast','hourly');cases=('canonical','large','dark','custom','legacy')
+          assert set(samples)=={(case,route,panel) for case in cases for route in routes for panel in ('chart','emptyWind')}
+          assert set(gaps)=={(case,route) for case in cases+('wind',) for route in routes}
+          for (case,route,panel),(a,b,c) in samples.items():
+              assert a>=10 and c>=2
+              if case=='canonical':assert b<5
+              else:assert b>=2
+          for case in ('large','dark','custom','legacy','wind','noSource'):
+              assert lines.count('WEATHER_ANALYSIS_CONTROL_OK case='+case+' routes=2 truth=1 gaps='+('0' if case=='noSource' else '2')+' writes=0 requests=0 mapActions=0')==1
+          assert (temp/'analysis-new-rc').read_text().strip()=='1' and (temp/'analysis-retained-rc').read_text().strip()=='0'
+          print('WEATHER_ANALYSIS_STRICT_RED_EXPECTED canonicalMissingHairline=4 newControls=6 retainedControls=4 tests=11 gapProofs=12 packages=0 screenshots=0 productionChanges=0')
+          PY
