@@ -1,0 +1,210 @@
+name: DALVETER exact legacy selected label fixture diagnostic
+on:
+  push:
+    branches: ['integration/petro-r59-legacy-domain-ink-diagnostic-20261227']
+    paths: ['.github/workflows/petro-r59-legacy-domain-ink-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-r59-legacy-domain-ink-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c33a7f261510f868cc3dec001c966e3ff56617b2' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[r59-legacy-domain-ink-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: c33a7f261510f868cc3dec001c966e3ff56617b2
+      SOURCE_TREE: 95959fadfdbde5e55abc007e0e366890454b23a5
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact combined source and legacy-ink-workflow-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-r59-legacy-domain-ink-diagnostic.yml)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeDomainFilterTextInkUiTest.kt)" = 1e4f2be6e187aa1ade5665374b64f559b126e377
+          test "$(git rev-parse HEAD:.github/workflows/petro-r59-swiss-domain-filter-color-green.yml)" = 5992505b5d81b9c2f6044d5078e55ebf54879f00
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgeDomainFilterSwissRootUiTest.kt)" = 84918ceb2ecd656efad397c56b05001e115c3b2c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeResultCountLabelTest.kt)" = 7511b13460ccb5ca6ee861fb6d2784a756600f87
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgePluralRootUiTest.kt)" = 5e9cdede7116e5fc109e79154eb74764c949cd63
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 9c2880f6feb7601ff902b742781e244663d19202
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = cfa57ca11c428e79157e5b917b49537152d15785
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt)" = 3cf6119174e088fffa99a0be5c7f6bdf65d1ff47
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = b692ebe497dfb07f245697d956ce3760622cc276
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = 0a436b32ed93c1adb1084fd966e91c66c00bc4ec
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-r59-legacy-domain-ink-diagnostic.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-r59-legacy-ink-diagnostic" >> "$GITHUB_ENV"
+          echo 'R59_LEGACY_INK_DIAG_SCOPE_OK workflow-only, exact prior source and tests unchanged'
+      - name: Bind exact prior four-case run and failed legacy test gate
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def metadata(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-legacy-ink-diagnostic'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.status==200 and reply.geturl()==url
+                  raw=reply.read(1_000_001)
+              assert len(raw)<=1_000_000
+              obj=json.loads(raw);assert isinstance(obj,dict)
+              return obj
+          try:
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52148633898'
+              r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==52148633898 and r['head_sha']=='c33a7f261510f868cc3dec001c966e3ff56617b2'
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+              assert r['head_branch']=='integration/petro-r59-swiss-domain-filter-color-green-20261227'
+              assert r['path'].split('@',1)[0]=='.github/workflows/petro-r59-swiss-domain-filter-color-green.yml'
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0]
+              assert job['id']==161254114551 and job['head_sha']==r['head_sha'] and job['conclusion']=='failure'
+              steps={v['name']:(v['status'],v['conclusion']) for v in job['steps']}
+              for step in ('Verify exact combined source and domain-filter-only source and test scope','Bind exact accepted combined R59 full and targeted direct migration'):
+                  assert steps.get(step)==('completed','success')
+              for step in ('Run unchanged Swiss and legacy route tests plus independent selected label ink',
+                           'Require four passing identities and actual selected fill and ink'):
+                  assert steps.get(step)==('completed','failure')
+              artifacts=metadata(base+'/artifacts?per_page=100')
+              assert artifacts['total_count']==0 and not artifacts['artifacts']
+          except Exception:raise SystemExit('R59_LEGACY_INK_PRIOR_METADATA_REJECT') from None
+          print('R59_LEGACY_INK_PRIOR_FAILURE_OK run=52148633898 job=161254114551')
+          PYMETA
+      - name: Run exact unchanged legacy ink identity without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.screens.KnowledgeDomainFilterTextInkUiTest.legacyDomainSelectedLabelsKeepDefaultMaterialInk')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/legacy-ink-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/legacy-ink-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/legacy-ink-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/legacy-ink-test.log" 2>&1 || rc=$?
+          echo "R59_LEGACY_INK_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/legacy-ink-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/legacy-ink-test.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Classify exact legacy fixture result with bounded exception diagnostics
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import os,re,hashlib,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.KnowledgeDomainFilterTextInkUiTest'
+          method='legacyDomainSelectedLabelsKeepDefaultMaterialInk'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].name=='TEST-'+cls+'.xml' and files[0].is_file() and not files[0].is_symlink()
+          assert 0<files[0].stat().st_size<=4_000_000
+          root=ET.parse(files[0]).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls
+          cases=root.findall('testcase');assert len(cases)==len(list(root.iter('testcase')))==1
+          c=cases[0];assert c.get('classname')==cls and c.get('name')==method
+          f=c.find('failure');errs=c.find('error');skip=c.find('skipped')
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'legacy-ink-rc').read_text())
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          assert skip is None
+          if f is None and errs is None:
+              assert rc==0 and all(root.get(k)==v for k,v in {'tests':'1','failures':'0','errors':'0','skipped':'0'}.items())
+              assert out.count('R59_DOMAIN_INK_OK swiss=0 labels=3 contrast=4.5 counts=71_27_71 writes=0')==1
+              print('R59_LEGACY_INK_TARGETED_PASS unchangedFixture=1 priorCauseNotProved=1')
+          else:
+              assert rc!=0 and (f is None)!=(errs is None)
+              x=f if f is not None else errs
+              assert root.get('tests')=='1' and root.get('skipped')=='0'
+              assert int(root.get('failures','0'))+int(root.get('errors','0'))==1
+              typ=x.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException',
+                  'androidx.compose.ui.test.ComposeTimeoutException','java.lang.IndexOutOfBoundsException','java.lang.NullPointerException'}
+              print('R59_LEGACY_INK_DIAG_TYPE',typ if typ in allowed else 'other')
+              msg=x.get('message','');stack=x.text or ''
+              # Do not publish arbitrary exception text, URLs, paths, data, or semantics dumps.
+              # Match only known, categorical framework-message patterns and emit enum values.
+              patterns={
+                  'DUPLICATE_LAZY_KEY':r'(?i)key .{0,180} (?:was|is) already used',
+                  'LAZY_SCROLL_INDEX':r'(?i)(?:index|item index).{0,100}(?:out of bounds|out of range|must be|invalid)',
+                  'SCROLL_ACTION_MISSING':r'(?i)(?:scrolltonode|scrolltoindex|scrollby|scroll action).{0,150}(?:not|missing|requires|failed)',
+                  'SEMANTICS_NODE_COUNT':r'(?i)(?:expected exactly|found) .{0,100} nodes?',
+                  'COLOR_SPACE':r'(?i)(?:color space|color model|rgb color|luminance|color components)',
+                  'COLOR_COMPONENT_RANGE':r'(?i)(?:color|component).{0,150}(?:range|must be|not finite)',
+                  'TEXT_LAYOUT_RANGE':r'(?i)(?:line index|line count|offset|text range).{0,150}(?:out of|must be|invalid|negative)',
+                  'COMPOSITION_LOCAL':r'(?i)(?:compositionlocal|composition local).{0,100}(?:not|missing)',
+                  'CONSTRAINTS_SIZE':r'(?i)(?:constraints|width|height|size).{0,100}(?:must be|out of range|infinity|negative)',
+                  'FOCUS_OR_INPUT':r'(?i)(?:focus requester|focus target|input).{0,100}(?:not|missing|invalid)',
+                  'MAIN_THREAD':r'(?i)(?:main thread|ui thread).{0,120}(?:must|cannot|not)',
+                  'COROUTINE_CANCELLED':r'(?i)(?:coroutine|job).{0,100}cancel',
+                  'NO_SUCH_LAYOUT':r'(?i)(?:layout|node).{0,120}(?:not attached|not measured|not placed|not found)',
+              }
+              categories=[k for k,v in patterns.items() if re.search(v,msg)]
+              print('R59_LEGACY_INK_DIAG_CATEGORY',','.join(categories) if categories else 'UNCLASSIFIED',
+                    'messageLength='+str(len(msg)),'messageSha256='+hashlib.sha256(msg.encode()).hexdigest())
+              # Print only bounded package/class/method and source basename+line; never paths.
+              frame_re=re.compile(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric|kotlinx\.coroutines|kotlin|java\.lang|java\.util)\.[A-Za-z0-9_$.<>-]{1,180})\(([A-Za-z0-9_.-]{1,100}:[0-9]{1,6}|Unknown Source|Native Method)\)')
+              frames=list(dict.fromkeys(frame_re.findall(stack)))
+              prioritized=[v for v in frames if v[0].startswith('ru.dikora.app.')]+[v for v in frames if not v[0].startswith('ru.dikora.app.')]
+              for name,line in prioritized[:30]:print('R59_LEGACY_INK_DIAG_FRAME',name,line)
+              cause_re=re.compile(r'(?m)^\s*(?:Caused by:|Suppressed:) ((?:java\.lang|androidx\.compose|kotlinx\.coroutines|org\.robolectric)\.[A-Za-z0-9_$.]{1,100})(?::|$)')
+              for cause in list(dict.fromkeys(cause_re.findall(stack)))[:8]:print('R59_LEGACY_INK_DIAG_CAUSE_TYPE',cause)
+              print('R59_LEGACY_INK_TARGETED_RED unchangedFixture=1 exactIdentity=1 noAcceptance=1')
+          PYTEST
