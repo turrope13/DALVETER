@@ -1,0 +1,726 @@
+id	title	category	editorial_status	scientific_name	match	GBIF_status	GBIF_key	RU_http	RU_count	months_top3	regions_top3	missing_or_review	change
+fish-perch-eu	Окунь речной	FISH	PARTIALLY_VERIFIED	Perca fluviatilis	EXACT	ACCEPTED	8140485	200	8649	8,9,7	Kursk,Penza,Moskva	-	edited
+fish-pike	Щука	FISH	PARTIALLY_VERIFIED	Esox lucius	EXACT	ACCEPTED	2346633	200	2889	8,9,7	Moskva,Nizhegorod,Bashkortostan	-	edited
+fish-zander	Судак	FISH	PARTIALLY_VERIFIED	Sander lucioperca	EXACT	ACCEPTED	2382155	200	1142	5,6,7	Tatarstan,Volgograd,Bashkortostan	imageAssetPath	same
+bird-mallard	Кряква	BIRDS	PARTIALLY_VERIFIED	Anas platyrhynchos	EXACT	ACCEPTED	9761484	200	196195	5,4,6	Moskovskaya oblast (Rossiya),Moscow City,City of St. Petersburg	-	same
+bird-capercaillie	Глухарь	BIRDS	PARTIALLY_VERIFIED	Tetrao urogallus	EXACT	ACCEPTED	2473577	200	5018	4,5,9	Nizhegorod,Khanty-Mansi Autonomous Okrug-Yugra,Kirov	-	same
+bird-whooper-swan	Лебедь-кликун	BIRDS	PARTIALLY_VERIFIED	Cygnus cygnus	EXACT	ACCEPTED	2498347	200	21312	9,2,4	Yamalo-Nenets Autonomous Okrug,Astrakhan region,Nenets Autonomous Okrug	-	same
+mammal-moose	Лось	MAMMALS	PARTIALLY_VERIFIED	Alces alces	EXACT	ACCEPTED	2440940	200	6658	5,4,6	Moskva,Kirov,Nizhegorod	-	same
+mammal-red-fox	Лисица обыкновенная	MAMMALS	PARTIALLY_VERIFIED	Vulpes vulpes	EXACT	ACCEPTED	5219243	200	7345	5,1,6	Khanty-Mansi Autonomous Okrug-Yugra,Moskva,Nizhegorod	-	same
+mammal-brown-bear	Бурый медведь: наблюдение с дистанции	MAMMALS	PARTIALLY_VERIFIED	Ursus arctos	EXACT	ACCEPTED	2433433	200	3478	8,6,7	Kamchatka,Sakhalin,Altay	-	same
+plant-berries-caution	Ягоды: безопасное определение прежде сбора	PLANTS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence	edited
+plant-conifers	Сосна и ель: первые признаки для наблюдения	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+tracks-hoofprints	Копытные следы: что можно и нельзя заключить	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-fox	Следы лисицы	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-hare	Заячья дорожка на снегу	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-layering	Одежда слоями для переменчивой погоды	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-day-pack	Проверка дневного рюкзака	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guide-first-outing	Первый выход: маршрут и план возврата	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-leave-no-trace	Бережное наблюдение за природой	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+season-finland-overview	Сезоны природы России: как читать местные признаки	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+safety-emergency-plan	Экстренная связь в России	SAFETY	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+safety-cold-water	Холодная вода и риск переохлаждения	SAFETY	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,imageAssetPath	same
+rules-fishing-official-check	Рыбалка в России: как проверить ограничения	REGULATIONS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+rules-hunting-official-check	Охота в России: как проверить документы и территорию	REGULATIONS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+fish-roach	Плотва	FISH	PARTIALLY_VERIFIED	Rutilus rutilus	EXACT	ACCEPTED	2359706	200	3310	8,7,5	Kursk,Moskva,Moscow City	-	same
+fish-bream	Лещ	FISH	PARTIALLY_VERIFIED	Abramis brama	EXACT	ACCEPTED	9809222	200	2261	5,8,7	Moskva,Kursk,Novosibirsk	-	same
+bird-common-crane	Серый журавль	BIRDS	PARTIALLY_VERIFIED	Grus grus	EXACT	ACCEPTED	2474950	200	18218	4,5,3	Moskovskaya oblast (Rossiya),Altay,Novosibirsk	-	same
+bird-great-spotted-woodpecker	Большой пёстрый дятел	BIRDS	NEEDS_VERIFICATION	Dendrocopos major	EXACT	ACCEPTED	2477968	200	121686	1,4,3	Moskovskaya oblast (Rossiya),Sverdlovsk,Moscow	evidence	same
+mammal-eurasian-lynx	Рысь	MAMMALS	PARTIALLY_VERIFIED	Lynx lynx	EXACT	ACCEPTED	2435240	200	630	3,1,2	Karelia,Altay,Kirov	-	same
+mammal-eurasian-beaver	Обыкновенный бобр	MAMMALS	PARTIALLY_VERIFIED	Castor fiber	EXACT	ACCEPTED	4409131	200	7985	5,4,10	Novgorod Region,Moskva,Moscow City	-	same
+plant-birch	Берёзы	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+plant-sphagnum	Сфагновые мхи	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+tracks-beaver-signs	Признаки присутствия бобра	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guide-nature-observation	Дневник наблюдений природы	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-pack-fit	Настройка рюкзака	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-footwear	Обувь для маршрута	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-offline-navigation	Офлайн-навигация	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guide-route-review	Проверка маршрута перед выходом	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-field-notes	Полевые записи	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+guide-water-planning	Планирование запаса воды	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+season-spring-thaw	Весенняя распутица	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+season-autumn-daylight	Осенний световой день	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guide-trip-review	Разбор завершённого похода	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+fish-tench	Линь	FISH	PARTIALLY_VERIFIED	Tinca tinca	EXACT	ACCEPTED	2362524	200	368	7,8,5	Kursk,Bashkortostan,Moskva	-	same
+fish-ruff	Ёрш	FISH	PARTIALLY_VERIFIED	Gymnocephalus cernua	EXACT	ACCEPTED	5209574	200	1471	8,7,9	Kursk,Ul'yanovsk,City of St. Petersburg	-	same
+fish-burbot	Налим	FISH	PARTIALLY_VERIFIED	Lota lota	EXACT	ACCEPTED	2415460	200	569	9,8,10	Bashkortostan,Leningrad,Khanty-Mansiy	-	same
+fish-crucian	Золотой карась	FISH	PARTIALLY_VERIFIED	Carassius carassius	EXACT	ACCEPTED	2366645	200	300	7,6,8	Yaroslavl',Kursk,Chuvash	-	same
+fish-bleak	Уклейка	FISH	PARTIALLY_VERIFIED	Alburnus alburnus	EXACT	ACCEPTED	2362925	200	2421	7,8,6	Bashkortostan,Moskva,Kursk	-	same
+fish-ide	Язь	FISH	PARTIALLY_VERIFIED	Leuciscus idus	EXACT	ACCEPTED	4409643	200	972	5,7,8	Khanty-Mansiy,Tver',Nizhegorod	-	same
+fish-chub	Голавль	FISH	PARTIALLY_VERIFIED	Squalius cephalus	EXACT	ACCEPTED	2365685	200	1564	7,8,6	Moskva,Bashkortostan,Tatarstan	-	same
+fish-rudd	Краснопёрка	FISH	PARTIALLY_VERIFIED	Scardinius erythrophthalmus	EXACT	ACCEPTED	2362635	200	1425	6,7,8	Kursk,Moskva,Orel	-	same
+fish-whitefish	Сиги	FISH	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+fish-grayling	Хариус	FISH	PARTIALLY_VERIFIED	Thymallus thymallus	EXACT	ACCEPTED	5203999	200	494	8,7,9	Bashkortostan,Murmansk,Kostroma Region	-	same
+fish-salmon	Атлантический лосось	FISH	PARTIALLY_VERIFIED	Salmo salar	EXACT	ACCEPTED	7595433	200	3557	6,9,8	Murmansk,Kaliningrad,Leningrad	-	same
+fish-trout	Кумжа	FISH	PARTIALLY_VERIFIED	Salmo trutta	EXACT	ACCEPTED	8215487	200	519	9,8,10	Murmansk,Karelia,Leningrad	-	same
+birds-teal	Чирок-свистунок	BIRDS	PARTIALLY_VERIFIED	Anas crecca	EXACT	ACCEPTED	8214667	200	26317	5,4,9	Moskovskaya oblast (Rossiya),Yamalo-Nenets Autonomous Okrug,Moscow Oblast	-	same
+birds-goldeneye	Обыкновенный гоголь	BIRDS	PARTIALLY_VERIFIED	Bucephala clangula	EXACT	ACCEPTED	2498326	200	37148	4,5,1	Moskovskaya oblast (Rossiya),Leningrad,City of St. Petersburg	-	same
+birds-tufted-duck	Хохлатая чернеть	BIRDS	PARTIALLY_VERIFIED	Aythya fuligula	EXACT	ACCEPTED	2498261	200	41565	5,4,9	Moskovskaya oblast (Rossiya),City of St. Petersburg,Moscow City	-	same
+birds-goosander	Большой крохаль	BIRDS	PARTIALLY_VERIFIED	Mergus merganser	EXACT	ACCEPTED	9537647	200	17178	1,4,3	Moskovskaya oblast (Rossiya),Magadan region,Moscow City	-	same
+birds-black-grouse	Тетерев	BIRDS	PARTIALLY_VERIFIED	Lyrurus tetrix	EXACT	ACCEPTED	2473682	200	9854	4,5,3	Moskovskaya oblast (Rossiya),Nizhegorod,Moskva	-	same
+birds-hazel-grouse	Рябчик	BIRDS	PARTIALLY_VERIFIED	Tetrastes bonasia	EXACT	ACCEPTED	2473663	200	9811	5,9,4	Moskovskaya oblast (Rossiya),YAroslavskaya oblast (Rossiya),Sverdlovsk	-	same
+birds-willow-ptarmigan	Белая куропатка	BIRDS	PARTIALLY_VERIFIED	Lagopus lagopus	EXACT	ACCEPTED	2473421	200	4773	7,6,8	Khanty-Mansi Autonomous Okrug-Yugra,Murmansk,Ненецкий авт. окр.	-	same
+birds-white-tailed-eagle	Орлан-белохвост	BIRDS	PARTIALLY_VERIFIED	Haliaeetus albicilla	EXACT	ACCEPTED	2480449	200	56484	8,7,5	Moskovskaya oblast (Rossiya),Moscow Oblast,Respublika Tatarstan	-	same
+birds-osprey	Скопа	BIRDS	PARTIALLY_VERIFIED	Pandion haliaetus	EXACT	ACCEPTED	2480726	200	8420	8,5,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Leningrad	-	same
+birds-raven	Ворон	BIRDS	PARTIALLY_VERIFIED	Corvus corax	EXACT	ACCEPTED	2482492	200	92113	9,4,5	Moskovskaya oblast (Rossiya),Moscow Oblast,Khanty-Mansi Autonomous Okrug	-	same
+birds-jay	Сойка	BIRDS	PARTIALLY_VERIFIED	Garrulus glandarius	EXACT	ACCEPTED	5229493	200	66517	1,10,9	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	same
+birds-magpie	Сорока	BIRDS	PARTIALLY_VERIFIED	Pica pica	EXACT	ACCEPTED	5229490	200	120211	4,5,3	Moskovskaya oblast (Rossiya),Moscow Oblast,Sverdlovsk	-	same
+birds-great-tit	Большая синица	BIRDS	PARTIALLY_VERIFIED	Parus major	EXACT	ACCEPTED	9705453	200	248287	1,3,2	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	same
+birds-blue-tit	Лазоревка	BIRDS	PARTIALLY_VERIFIED	Cyanistes caeruleus	EXACT	ACCEPTED	2487879	200	120762	3,1,4	Moskovskaya oblast (Rossiya),Moscow,Moscow City	-	same
+birds-bullfinch	Снегирь	BIRDS	PARTIALLY_VERIFIED	Pyrrhula pyrrhula	EXACT	ACCEPTED	2494543	200	104863	1,2,3	Moskovskaya oblast (Rossiya),Sverdlovsk,Moskva	-	same
+birds-blackbird	Чёрный дрозд	BIRDS	PARTIALLY_VERIFIED	Turdus merula	EXACT	ACCEPTED	2490719	200	67295	5,4,6	Moskovskaya oblast (Rossiya),Moscow,City of St. Petersburg	-	same
+birds-fieldfare	Рябинник	BIRDS	PARTIALLY_VERIFIED	Turdus pilaris	EXACT	ACCEPTED	2490737	200	149883	5,4,6	Moskovskaya oblast (Rossiya),Moscow,Sverdlovsk	-	same
+birds-cuckoo	Обыкновенная кукушка	BIRDS	PARTIALLY_VERIFIED	Cuculus canorus	EXACT	ACCEPTED	5231918	200	31090	5,6,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Kursk	-	same
+birds-tawny-owl	Серая неясыть	BIRDS	PARTIALLY_VERIFIED	Strix aluco	EXACT	ACCEPTED	9282206	200	5651	3,4,5	Moskovskaya oblast (Rossiya),Moscow City,Nizhegorod	-	same
+birds-great-grey-owl	Бородатая неясыть	BIRDS	PARTIALLY_VERIFIED	Strix nebulosa	EXACT	ACCEPTED	2497522	200	2459	2,3,1	Novosibirsk,Sverdlovsk,Altay	-	same
+birds-black-woodpecker	Желна	BIRDS	PARTIALLY_VERIFIED	Dryocopus martius	EXACT	ACCEPTED	2477872	200	23895	3,5,1	Moskovskaya oblast (Rossiya),Moskva,Moscow Oblast	-	same
+birds-kingfisher	Обыкновенный зимородок	BIRDS	PARTIALLY_VERIFIED	Alcedo atthis	EXACT	ACCEPTED	2475532	200	6626	8,5,7	Altay,Moskovskaya oblast (Rossiya),Novosibirsk	-	same
+mammals-wolf	Волк	MAMMALS	PARTIALLY_VERIFIED	Canis lupus	EXACT	ACCEPTED	5219173	200	2629	5,4,8	Kursk,Moskva,Tver'	-	same
+mammals-roe-deer	Европейская косуля	MAMMALS	PARTIALLY_VERIFIED	Capreolus capreolus	EXACT	ACCEPTED	5220126	200	1449	5,6,3	Kursk,Moskva,Tula	-	same
+mammals-red-deer	Благородный олень	MAMMALS	PARTIALLY_VERIFIED	Cervus elaphus	EXACT	ACCEPTED	2440958	200	716	5,6,9	Altay,Khabarovsk,Krasnoyarsk	-	same
+mammals-wild-boar	Кабан	MAMMALS	PARTIALLY_VERIFIED	Sus scrofa	EXACT	ACCEPTED	7705930	200	1953	1,2,5	Republic of Karelia,Moskva,Vladimir	-	same
+mammals-mountain-hare	Заяц-беляк	MAMMALS	PARTIALLY_VERIFIED	Lepus timidus	EXACT	ACCEPTED	2436756	200	4253	5,2,1	Kirov,Khanty-Mansi Autonomous Okrug-Yugra,Novosibirsk	-	edited
+mammals-brown-hare	Заяц-русак	MAMMALS	PARTIALLY_VERIFIED	Lepus europaeus	EXACT	ACCEPTED	7952072	200	2235	5,4,6	Kursk,Tatarstan,Volgograd	-	edited
+mammals-squirrel	Обыкновенная белка	MAMMALS	PARTIALLY_VERIFIED	Sciurus vulgaris	EXACT	ACCEPTED	8211070	200	26607	4,11,3	Moscow City,Moskva,City of St. Petersburg	-	same
+mammals-otter	Выдра	MAMMALS	PARTIALLY_VERIFIED	Lutra lutra	EXACT	ACCEPTED	2433753	200	621	1,2,3	Khanty-Mansi Autonomous Okrug-Yugra,Tver',Kirov	-	same
+mammals-badger	Барсук	MAMMALS	PARTIALLY_VERIFIED	Meles meles	EXACT	ACCEPTED	2433875	200	1019	5,9,4	Kirov,Nizhegorod,Tver'	-	same
+mammals-pine-marten	Лесная куница	MAMMALS	PARTIALLY_VERIFIED	Martes martes	EXACT	ACCEPTED	5218878	200	797	9,5,8	Moskva,Kirov,Novosibirsk	-	same
+mammals-stoat	Горностай	MAMMALS	PARTIALLY_VERIFIED	Mustela erminea	EXACT	ACCEPTED	5219019	200	758	1,2,8	Khanty-Mansi Autonomous Okrug-Yugra,Sakha,Kirov	-	same
+mammals-weasel	Ласка	MAMMALS	PARTIALLY_VERIFIED	Mustela nivalis	EXACT	ACCEPTED	5218987	200	900	3,1,4	Moscow City,Moskva,City of St. Petersburg	-	same
+mammals-raccoon-dog	Енотовидная собака	MAMMALS	PARTIALLY_VERIFIED	Nyctereutes procyonoides	EXACT	ACCEPTED	2434552	200	1064	9,8,10	Kirov,Tver',Moskva	-	same
+mammals-hedgehog	Европейский ёж	MAMMALS	PARTIALLY_VERIFIED	Erinaceus europaeus	EXACT	ACCEPTED	5219616	200	623	7,5,8	Moskva,Leningrad,Tver'	-	same
+plants-pine	Сосна обыкновенная	PLANTS	PARTIALLY_VERIFIED	Pinus sylvestris	EXACT	ACCEPTED	5285637	200	60714	5,7,8	Moskva,Irkutsk,Novosibirsk	-	same
+plants-spruce	Ель европейская	PLANTS	PARTIALLY_VERIFIED	Picea abies	EXACT	ACCEPTED	5284884	200	16787	5,7,6	Moskva,Vladimir,Moscow City	-	same
+plants-aspen	Осина	PLANTS	PARTIALLY_VERIFIED	Populus tremula	EXACT	ACCEPTED	3040249	200	32164	7,5,6	Moskva,Moscow City,Samara	-	same
+plants-alder	Ольха	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+plants-rowan	Рябина обыкновенная	PLANTS	PARTIALLY_VERIFIED	Sorbus aucuparia	EXACT	ACCEPTED	3012167	200	37437	7,5,8	Moskva,Moscow City,Mordovia	-	edited
+plants-juniper	Можжевельник обыкновенный	PLANTS	PARTIALLY_VERIFIED	Juniperus communis	EXACT	ACCEPTED	2684709	200	17926	7,8,6	Moskva,Vladimir,Murmansk	-	edited
+plants-willow	Ивы	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+plants-bilberry	Черника	PLANTS	PARTIALLY_VERIFIED	Vaccinium myrtillus	EXACT	ACCEPTED	2882833	200	26130	7,8,6	Moskva,Leningrad,Republic of Buryatiya	imageAssetPath	edited
+plants-lingonberry	Брусника	PLANTS	PARTIALLY_VERIFIED	Vaccinium vitis-idaea	EXACT	ACCEPTED	2882835	200	35542	8,7,6	Moskva,Khanty-Mansiy,Leningrad	-	edited
+plants-cranberry	Клюква	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+plants-cloudberry	Морошка	PLANTS	PARTIALLY_VERIFIED	Rubus chamaemorus	EXACT	ACCEPTED	2998290	200	8050	7,6,8	Murmansk,Yamal-Nenets,Murmansk Oblast	-	edited
+plants-heather	Вереск обыкновенный	PLANTS	PARTIALLY_VERIFIED	Calluna vulgaris	EXACT	ACCEPTED	2882482	200	9147	8,7,9	Leningrad,Karelia,Moskva	-	edited
+plants-horsetail	Хвощи	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+plants-reindeer-lichen	Кустистые лишайники	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+tracks-squirrel-signs	Следы белки	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-boar-signs	Следы кабана	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-deer-signs	Следы оленевых	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-bird-tracks	Следы птиц	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-woodpecker-signs	Признаки активности дятлов	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-animal-trail	Звериные тропы	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+tracks-track-photo	Фотографирование следов	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-track-weather	Влияние погоды на следы	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+birds-chaffinch	Зяблик	BIRDS	PARTIALLY_VERIFIED	Fringilla coelebs	EXACT	ACCEPTED	2494422	200	157011	4,5,6	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	same
+birds-brambling	Вьюрок	BIRDS	PARTIALLY_VERIFIED	Fringilla montifringilla	EXACT	ACCEPTED	2494441	200	19905	4,9,10	Moskovskaya oblast (Rossiya),Sverdlovsk,Moskva	-	same
+birds-greenfinch	Зеленушка	BIRDS	PARTIALLY_VERIFIED	Chloris chloris	EXACT	ACCEPTED	5845582	200	75772	4,3,5	Moskovskaya oblast (Rossiya),Moscow Oblast,Moscow	-	same
+birds-goldfinch	Щегол	BIRDS	PARTIALLY_VERIFIED	Carduelis carduelis	EXACT	ACCEPTED	2494686	200	74169	4,5,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Sverdlovsk	-	same
+birds-siskin	Чиж	BIRDS	PARTIALLY_VERIFIED	Spinus spinus	EXACT	ACCEPTED	6092830	200	39808	4,3,5	Moskovskaya oblast (Rossiya),Moscow Oblast,Sverdlovsk	-	same
+birds-waxwing	Свиристель	BIRDS	PARTIALLY_VERIFIED	Bombycilla garrulus	EXACT	ACCEPTED	2484605	200	39777	3,4,1	Moskovskaya oblast (Rossiya),Sverdlovsk,Altay	-	same
+birds-nuthatch	Поползень	BIRDS	PARTIALLY_VERIFIED	Sitta europaea	EXACT	ACCEPTED	2484916	200	83504	1,3,2	Moskovskaya oblast (Rossiya),Moscow,Sverdlovsk	-	same
+birds-treecreeper	Обыкновенная пищуха	BIRDS	PARTIALLY_VERIFIED	Certhia familiaris	EXACT	ACCEPTED	2487603	200	38277	1,3,10	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	edited
+birds-robin	Зарянка	BIRDS	PARTIALLY_VERIFIED	Erithacus rubecula	EXACT	ACCEPTED	2492462	200	71230	4,5,6	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	same
+birds-redstart	Обыкновенная горихвостка	BIRDS	PARTIALLY_VERIFIED	Phoenicurus phoenicurus	EXACT	ACCEPTED	5739317	200	24409	5,6,7	Sverdlovsk,Moskovskaya oblast (Rossiya),Altai Republic	-	same
+birds-wagtail	Белая трясогузка	BIRDS	PARTIALLY_VERIFIED	Motacilla alba	EXACT	ACCEPTED	9687165	200	131330	5,4,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Moscow	-	same
+birds-starling	Обыкновенный скворец	BIRDS	PARTIALLY_VERIFIED	Sturnus vulgaris	EXACT	ACCEPTED	9809229	200	98815	4,5,6	Moskovskaya oblast (Rossiya),Moscow Oblast,City of St. Petersburg	imageAssetPath	edited
+birds-lapwing	Чибис	BIRDS	PARTIALLY_VERIFIED	Vanellus vanellus	EXACT	ACCEPTED	2480242	200	40422	5,4,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-curlew	Большой кроншнеп	BIRDS	PARTIALLY_VERIFIED	Numenius arquata	EXACT	ACCEPTED	2481792	200	7077	4,5,6	Moskovskaya oblast (Rossiya),Moscow Oblast,City of St. Petersburg	-	edited
+birds-snipe	Бекас	BIRDS	PARTIALLY_VERIFIED	Gallinago gallinago	EXACT	ACCEPTED	2481819	200	13784	5,4,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-woodcock	Вальдшнеп	BIRDS	PARTIALLY_VERIFIED	Scolopax rusticola	EXACT	ACCEPTED	2481700	200	6375	4,5,6	Moskovskaya oblast (Rossiya),YAroslavskaya oblast (Rossiya),Moskva	-	same
+birds-grey-heron	Серая цапля	BIRDS	PARTIALLY_VERIFIED	Ardea cinerea	EXACT	ACCEPTED	9797180	200	64586	5,8,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-cormorant	Большой баклан	BIRDS	PARTIALLY_VERIFIED	Phalacrocorax carbo	EXACT	ACCEPTED	2481890	200	23421	8,9,5	Krasnodar,Moskovskaya oblast (Rossiya),Krasnodarskii krai (Rossiya)	-	same
+birds-common-tern	Речная крачка	BIRDS	PARTIALLY_VERIFIED	Sterna hirundo	EXACT	ACCEPTED	9367409	200	35339	5,6,7	Moskovskaya oblast (Rossiya),Moscow Oblast,City of St. Petersburg	-	same
+birds-black-headed-gull	Озёрная чайка	BIRDS	PARTIALLY_VERIFIED	Chroicocephalus ridibundus	EXACT	ACCEPTED	6065824	200	93620	5,4,6	Moskovskaya oblast (Rossiya),City of St. Petersburg,Moscow Oblast	-	same
+birds-common-gull	Сизая чайка	BIRDS	PARTIALLY_VERIFIED	Larus canus	EXACT	ACCEPTED	7982160	200	60729	9,6,5	Moskovskaya oblast (Rossiya),Khanty-Mansi Autonomous Okrug,Moscow Oblast	-	same
+birds-eider	Обыкновенная гага	BIRDS	PARTIALLY_VERIFIED	Somateria mollissima	EXACT	ACCEPTED	2498352	200	6923	7,6,8	Chukotka Autonomous Okrug,Nenets Autonomous Okrug,Murmansk	-	same
+birds-mute-swan	Лебедь-шипун	BIRDS	PARTIALLY_VERIFIED	Cygnus olor	EXACT	ACCEPTED	2498343	200	29276	5,4,6	Astrakhan region,Chelyabinsk,Bashkortostan	-	same
+birds-greylag	Серый гусь	BIRDS	PARTIALLY_VERIFIED	Anser anser	EXACT	ACCEPTED	2498036	200	4224	5,4,3	Altay,Krasnodarskii krai (Rossiya),Chelyabinsk	-	same
+birds-barnacle-goose	Белощёкая казарка	BIRDS	PARTIALLY_VERIFIED	Branta leucopsis	EXACT	ACCEPTED	5232464	200	7731	9,5,8	Nenets Autonomous Okrug,Moscow City,Moskovskaya oblast (Rossiya)	-	same
+birds-kestrel	Обыкновенная пустельга	BIRDS	PARTIALLY_VERIFIED	Falco tinnunculus	EXACT	ACCEPTED	9616058	200	39476	5,4,6	Moskovskaya oblast (Rossiya),Moskva,Moscow Oblast	-	same
+birds-sparrowhawk	Перепелятник	BIRDS	PARTIALLY_VERIFIED	Accipiter nisus	EXACT	ACCEPTED	2480637	200	32803	9,8,4	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-buzzard	Обыкновенный канюк	BIRDS	PARTIALLY_VERIFIED	Buteo buteo	EXACT	ACCEPTED	2480537	200	55788	5,4,8	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+fish-eel	Европейский угорь	FISH	PARTIALLY_VERIFIED	Anguilla anguilla	EXACT	ACCEPTED	5212973	200	16	8,9,3	Kaliningrad,Yaroslavl Area,Chechnya	-	same
+fish-smelt	Европейская корюшка	FISH	PARTIALLY_VERIFIED	Osmerus eperlanus	EXACT	ACCEPTED	2410854	200	1913	10,8,9	Leningrad,Karelia,Vologda Area	-	same
+fish-vendace	Ряпушка	FISH	PARTIALLY_VERIFIED	Coregonus albula	EXACT	ACCEPTED	2351027	200	3610	9,8,10	Karelia,Yaroslavl Area,Vologda Area	-	same
+fish-stickleback	Трёхиглая колюшка	FISH	PARTIALLY_VERIFIED	Gasterosteus aculeatus	EXACT	ACCEPTED	4286327	200	1423	8,7,2	Sakhalin Oblast,Murmansk,Kamchatka	-	edited
+fish-nine-spined	Девятииглая колюшка	FISH	PARTIALLY_VERIFIED	Pungitius pungitius	EXACT	ACCEPTED	5739510	200	748	8,7,6	Sakhalin Oblast,Kamchatka Krai,Murmansk oblast	-	same
+fish-flounder	Речная камбала	FISH	PARTIALLY_VERIFIED	Platichthys flesus	EXACT	ACCEPTED	2409330	200	8488	3,2,10	Severo-Zapadny Okrug,Arkhangel'sk,Karelia	-	same
+fish-herring	Атлантическая сельдь	FISH	PARTIALLY_VERIFIED	Clupea harengus	EXACT	ACCEPTED	8351946	200	13365	3,2,10	Severo-Zapadny Okrug,Leningrad,Kaliningrad	-	same
+fish-sprat	Европейский шпрот	FISH	PARTIALLY_VERIFIED	Sprattus sprattus	EXACT	ACCEPTED	2413452	200	3146	3,2,4	Rostov	-	same
+fish-gudgeon	Обыкновенный пескарь	FISH	PARTIALLY_VERIFIED	Gobio gobio	EXACT	ACCEPTED	4409628	200	587	7,8,9	Kursk,Bryansk,Leningrad oblast	-	same
+fish-dace	Елец	FISH	PARTIALLY_VERIFIED	Leuciscus leuciscus	EXACT	ACCEPTED	4409641	200	861	8,7,6	Bashkortostan,Nizhegorod,Bryansk	-	same
+fish-silver-bream	Густера	FISH	PARTIALLY_VERIFIED	Blicca bjoerkna	EXACT	ACCEPTED	2359471	200	1379	5,8,7	Kursk,Tatarstan,Bryansk	-	same
+fish-asp	Жерех	FISH	PARTIALLY_VERIFIED	Leuciscus aspius	EXACT	ACCEPTED	5851603	200	490	5,8,7	Penza,Volgograd,Tatarstan	-	same
+plants-oak	Дуб черешчатый	PLANTS	PARTIALLY_VERIFIED	Quercus robur	EXACT	ACCEPTED	2878688	200	39028	5,7,9	Moskva,Samara,Moscow City	-	same
+plants-maple	Клён остролистный	PLANTS	PARTIALLY_VERIFIED	Acer platanoides	EXACT	ACCEPTED	3189846	200	30522	5,7,6	Moskva,Moscow City,Samara	-	same
+plants-lime	Липа мелколистная	PLANTS	PARTIALLY_VERIFIED	Tilia cordata	EXACT	ACCEPTED	3152047	200	24136	5,7,6	Moskva,Moscow City,Samara	-	edited
+plants-ash	Ясень обыкновенный	PLANTS	PARTIALLY_VERIFIED	Fraxinus excelsior	EXACT	ACCEPTED	3172358	200	7540	9,5,7	Tula,Krasnodar,Mordovia	-	same
+plants-bird-cherry	Черёмуха обыкновенная	PLANTS	PARTIALLY_VERIFIED	Prunus padus	EXACT	ACCEPTED	3021037	200	36403	5,7,6	Moskva,Moscow City,Irkutsk	-	edited
+plants-hazel	Лещина обыкновенная	PLANTS	PARTIALLY_VERIFIED	Corylus avellana	EXACT	ACCEPTED	2875979	200	29023	9,7,6	Moscow City,Moskva,Samara	-	edited
+plants-blackcurrant	Смородина чёрная	PLANTS	PARTIALLY_VERIFIED	Ribes nigrum	EXACT	ACCEPTED	2986192	200	11451	5,7,6	Moskva,Irkutsk,Vladimir Oblast	-	edited
+plants-raspberry	Малина обыкновенная	PLANTS	PARTIALLY_VERIFIED	Rubus idaeus	EXACT	ACCEPTED	2993094	200	27295	7,6,8	Moskva,Moscow City,Chelyabinsk	-	edited
+plants-wild-strawberry	Земляника лесная	PLANTS	PARTIALLY_VERIFIED	Fragaria vesca	EXACT	ACCEPTED	3029817	200	24921	6,5,7	Moskva,Sverdlovsk,Moscow City	-	edited
+plants-wood-sorrel	Кислица обыкновенная	PLANTS	PARTIALLY_VERIFIED	Oxalis acetosella	EXACT	ACCEPTED	8211958	200	17904	5,7,6	Moskva,Moscow City,Leningrad	-	edited
+plants-lily-valley	Ландыш майский	PLANTS	PARTIALLY_VERIFIED	Convallaria majalis	EXACT	ACCEPTED	7459480	200	25346	5,6,7	Moskva,Moscow City,Penza	-	edited
+plants-baneberry	Воронец колосистый	PLANTS	PARTIALLY_VERIFIED	Actaea spicata	EXACT	ACCEPTED	5371473	200	6982	7,6,8	Moskva,Samara,Chuvash	-	same
+plants-daphne	Волчеягодник весной — цветки на ветвях	PLANTS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence	edited
+plants-nettle	Крапива двудомная	PLANTS	PARTIALLY_VERIFIED	Urtica dioica	EXACT	ACCEPTED	7960979	200	45956	7,6,5	Moskva,Moscow City,Penza	-	edited
+plants-fireweed	Иван-чай узколистный	PLANTS	PARTIALLY_VERIFIED	Chamaenerion angustifolium	EXACT	ACCEPTED	6428353	200	34454	7,8,6	Moskva,Irkutsk,Moscow City	-	edited
+plants-meadowsweet	Таволга вязолистная	PLANTS	PARTIALLY_VERIFIED	Filipendula ulmaria	EXACT	ACCEPTED	2987999	200	29778	7,6,5	Moskva,Moscow City,Irkutsk	-	edited
+plants-yarrow	Тысячелистник обыкновенный	PLANTS	PARTIALLY_VERIFIED	Achillea millefolium	EXACT	ACCEPTED	3120060	200	34479	7,6,8	Moskva,Moscow City,Bryansk	-	edited
+plants-dandelion	Одуванчики	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+plants-reed	Тростник обыкновенный	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+plants-water-lily	Кувшинки	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+plants-yellow-water-lily	Кубышка жёлтая	PLANTS	PARTIALLY_VERIFIED	Nuphar lutea	EXACT	ACCEPTED	7551339	200	10305	7,6,8	Moscow City,Moskva,Nizhegorod	imageAssetPath	edited
+plants-sundew	Росянки	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+plants-bog-rosemary	Подбел многолистный	PLANTS	PARTIALLY_VERIFIED	Andromeda polifolia	EXACT	ACCEPTED	5333413	200	6991	7,6,8	Murmansk Oblast,Murmansk,Moskva	-	same
+plants-clubmoss	Плауны	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+plants-polytrichum	Кукушкин лён	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+mammals-mink	Американская норка	MAMMALS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+mammals-polecat	Лесной хорёк	MAMMALS	PARTIALLY_VERIFIED	Mustela putorius	EXACT	ACCEPTED	5218911	200	274	11,12,9	Московская область,Moskva,Tver'	-	same
+mammals-water-vole	Водяная полёвка	MAMMALS	PARTIALLY_VERIFIED	Arvicola amphibius	EXACT	ACCEPTED	4265185	200	803	7,6,10	Chelyabinsk,Moscow City,Moskva	-	edited
+mammals-bank-vole	Рыжая полёвка	MAMMALS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+mammals-wood-mouse	Лесная мышь	MAMMALS	PARTIALLY_VERIFIED	Apodemus sylvaticus	EXACT	ACCEPTED	2437760	200	60	9,3,7	Dauria,Volzhskiy District,Moscow Oblast	-	same
+mammals-shrew	Обыкновенная бурозубка	MAMMALS	PARTIALLY_VERIFIED	Sorex araneus	EXACT	ACCEPTED	8316400	200	4954	7,8,6	Chelyabinsk,Republic of Mordovia,Рязанская обл.	-	same
+mammals-mole	Европейский крот	MAMMALS	PARTIALLY_VERIFIED	Talpa europaea	EXACT	ACCEPTED	7872906	200	2370	7,8,6	Moskva,Kursk,Moscow City	-	same
+mammals-bat	Летучие мыши	MAMMALS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+mammals-ringed-seal	Кольчатая нерпа	MAMMALS	PARTIALLY_VERIFIED	Pusa hispida	EXACT	ACCEPTED	5219369	200	682	5,4,6	Karelia,Leningrad,Chukot	-	edited
+mammals-grey-seal	Серый тюлень	MAMMALS	PARTIALLY_VERIFIED	Halichoerus grypus	EXACT	ACCEPTED	2434806	200	208	7,9,6	Murmansk,Kaliningrad,City of St. Petersburg	-	edited
+tracks-snow-track	Следы на снегу	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+tracks-mud-track	Следы на влажном грунте	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-feather-find	Найденные перья	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-pellet-find	Погадки птиц	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-bark-rub	Потёртости коры	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-feeding-sign	Следы кормления	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-headlamp	Налобный фонарь	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+gear-powerbank	Внешний аккумулятор	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+gear-drybag	Гермомешок	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+gear-rainwear	Дождевая одежда	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-gloves	Походные перчатки	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-socks	Походные носки	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-trekking-poles	Треккинговые палки	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+gear-sleeping-pad	Туристический коврик	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-sleeping-bag	Спальный мешок	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-tent	Палатка	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+gear-repair-kit	Ремонтный комплект	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-compass	Компас	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-map-case	Защита бумажной карты	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-binoculars	Бинокль	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-camera	Камера для наблюдений	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-water-container	Ёмкость для питьевой воды	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-first-aid-kit	Походная аптечка	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-whistle	Сигнальный свисток	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-reflective	Светоотражающие элементы	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+gear-gear-check	Проверка снаряжения	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-packing-list	Список вещей	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guides-group-plan	Подготовка группового выхода	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guides-turnaround	Время разворота	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-offline-check	Проверка телефона без сети	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-photo-scale	Масштаб на полевой фотографии	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-photo-light	Свет при наблюдениях	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-birdwatching	Наблюдение за птицами	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-forest-observation	Наблюдение в лесу	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-shore-observation	Наблюдение с берега	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-phenology	Фенологический дневник	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-repeat-observation	Повторные наблюдения	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-uncertain-id	Неуверенное определение вида	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-privacy-nature	Приватность природных наблюдений	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-route-alternatives	Запасные маршруты	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-rest-planning	Планирование остановок	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-waste-pack	Возврат отходов	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-gear-drying	Просушка экипировки	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-trip-budget	Планирование расходов похода	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-field-log-quality	Качество полевых записей	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guides-map-reading	Чтение топографической карты	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-winter-daylight	Зимний световой день	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-summer-heat	Летняя жара	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-autumn-rain	Осенние дожди	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-spring-birds	Весенние наблюдения птиц	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-autumn-migration	Осенние миграции	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-winter-tracks	Зимние следы	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-summer-insects	Летняя активность насекомых	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-spring-flowering	Весеннее цветение	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-autumn-leaves	Осенняя окраска листьев	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+seasonal-freeze-thaw	Замерзание и оттаивание	SEASONAL	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-lynx-sign	Признаки присутствия рыси	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-wolf-sign	Признаки присутствия волка	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-otter-sign	Признаки присутствия выдры	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-marten-sign	Следы куньих	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-badger-sign	Признаки присутствия барсука	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-nest-observation	Найденное птичье гнездо	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-cone-sign	Обработанные шишки	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-track-series	Серия отпечатков	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-track-overlap	Перекрывающиеся следы	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+tracks-track-sketch	Зарисовка следа	TRACKS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+plants-silver-birch	Берёза повислая	PLANTS	PARTIALLY_VERIFIED	Betula pendula	EXACT	ACCEPTED	5331916	200	38936	7,5,8	Moskva,Novosibirsk,Samara	-	same
+plants-downy-birch	Берёза пушистая	PLANTS	PARTIALLY_VERIFIED	Betula pubescens	EXACT	ACCEPTED	9118014	200	14443	7,8,6	Republic of Buryatiya,Murmansk Oblast,Moskva	-	same
+plants-grey-alder	Ольха серая	PLANTS	PARTIALLY_VERIFIED	Alnus incana	EXACT	ACCEPTED	9148577	200	9719	7,8,6	Moskva,Leningrad,Kostroma	-	same
+plants-black-alder	Ольха чёрная	PLANTS	PARTIALLY_VERIFIED	Alnus glutinosa	EXACT	ACCEPTED	2876213	200	11834	7,8,6	Moskva,Vladimir,Kaliningrad	-	same
+plants-goat-willow	Ива козья	PLANTS	PARTIALLY_VERIFIED	Salix caprea	EXACT	ACCEPTED	5372952	200	18335	7,5,4	Moskva,Moscow City,Sverdlovsk	-	same
+plants-buckthorn	Крушина ломкая	PLANTS	PARTIALLY_VERIFIED	Frangula alnus	EXACT	ACCEPTED	3039454	200	13838	7,8,6	Moskva,Vladimir,Bryansk	-	same
+plants-honeysuckle	Жимолость лесная	PLANTS	PARTIALLY_VERIFIED	Lonicera xylosteum	EXACT	ACCEPTED	5334259	200	17109	7,5,8	Moskva,Moscow City,Tula	-	same
+plants-twinflower	Линнея северная	PLANTS	PARTIALLY_VERIFIED	Linnaea borealis	EXACT	ACCEPTED	5334220	200	11011	7,8,6	Republic of Buryatiya,Irkutsk,Khanty-Mansiy	-	edited
+plants-may-lily	Майник двулистный	PLANTS	PARTIALLY_VERIFIED	Maianthemum bifolium	EXACT	ACCEPTED	2769317	200	19500	6,7,5	Moskva,Republic of Buryatiya,Irkutsk	-	edited
+plants-wood-anemone	Ветреница дубравная	PLANTS	PARTIALLY_VERIFIED	Anemone nemorosa	EXACT	ACCEPTED	3033263	200	5334	5,4,6	City of St. Petersburg,Leningrad,Kaliningrad	-	edited
+plants-hepatica	Печёночница благородная	PLANTS	PARTIALLY_VERIFIED	Hepatica nobilis	EXACT	ACCEPTED	5371699	200	3997	4,5,7	Tver',Leningrad,Moskva	-	edited
+plants-marsh-marigold	Калужница болотная	PLANTS	PARTIALLY_VERIFIED	Caltha palustris	EXACT	ACCEPTED	5371685	200	18824	5,6,7	Moskva,Altay,Leningrad	-	edited
+plants-globeflower	Купальница европейская	PLANTS	PARTIALLY_VERIFIED	Trollius europaeus	EXACT	ACCEPTED	3033289	200	9794	5,6,7	Moskva,Sverdlovsk,Chelyabinsk	-	edited
+plants-wood-geranium	Герань лесная	PLANTS	PARTIALLY_VERIFIED	Geranium sylvaticum	EXACT	ACCEPTED	2891147	200	16107	6,5,7	Moskva,Moscow City,Sverdlovsk	-	edited
+plants-red-clover	Клевер луговой	PLANTS	PARTIALLY_VERIFIED	Trifolium pratense	EXACT	ACCEPTED	8324121	200	34563	6,7,8	Moskva,Moscow City,Irkutsk	-	edited
+plants-white-clover	Клевер ползучий	PLANTS	PARTIALLY_VERIFIED	Trifolium repens	EXACT	ACCEPTED	5358748	200	26514	6,7,8	Moskva,Moscow City,Chelyabinsk	-	edited
+plants-plantain	Подорожник большой	PLANTS	PARTIALLY_VERIFIED	Plantago major	EXACT	ACCEPTED	3189767	200	31154	7,6,8	Moskva,Moscow City,Chelyabinsk	-	edited
+plants-coltsfoot	Мать-и-мачеха	PLANTS	PARTIALLY_VERIFIED	Tussilago farfara	EXACT	ACCEPTED	3149879	200	38999	4,5,7	Moskva,Moscow City,Sverdlovsk	-	edited
+plants-tansy	Пижма обыкновенная	PLANTS	PARTIALLY_VERIFIED	Tanacetum vulgare	EXACT	ACCEPTED	3118274	200	36411	7,8,6	Moskva,Moscow City,Penza	-	edited
+plants-mugwort	Полынь обыкновенная	PLANTS	PARTIALLY_VERIFIED	Artemisia vulgaris	EXACT	ACCEPTED	3120946	200	33402	7,8,6	Moskva,Moscow City,Chelyabinsk	-	edited
+plants-angelica	Дягили	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+plants-cow-parsley	Купырь лесной	PLANTS	PARTIALLY_VERIFIED	Anthriscus sylvestris	EXACT	ACCEPTED	5371742	200	25354	6,5,7	Moskva,Moscow City,City of St. Petersburg	-	edited
+plants-water-hemlock	Опасные зонтичные у воды — как избежать отравления	PLANTS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName	edited
+plants-bogbean	Вахта трёхлистная	PLANTS	PARTIALLY_VERIFIED	Menyanthes trifoliata	EXACT	ACCEPTED	5341511	200	6664	6,7,8	Moskva,Leningrad,Kostroma	-	edited
+plants-marsh-cinquefoil	Сабельник болотный	PLANTS	PARTIALLY_VERIFIED	Comarum palustre	EXACT	ACCEPTED	3020532	200	11731	7,8,6	Moskva,Vladimir Oblast,Leningrad	-	edited
+plants-timothy	Тимофеевка луговая	PLANTS	PARTIALLY_VERIFIED	Phleum pratense	EXACT	ACCEPTED	9014945	200	16222	7,6,8	Moskva,Moscow City,Bryansk	-	edited
+plants-orchard-grass	Ежа сборная	PLANTS	PARTIALLY_VERIFIED	Dactylis glomerata	EXACT	ACCEPTED	2705308	200	21763	6,7,8	Moskva,Moscow City,Bryansk	-	edited
+plants-bracken	Орляк обыкновенный	PLANTS	PARTIALLY_VERIFIED	Pteridium aquilinum	EXACT	ACCEPTED	5275012	200	16847	7,6,8	Moskva,Samara,Irkutsk	-	edited
+plants-male-fern	Щитовник мужской	PLANTS	PARTIALLY_VERIFIED	Dryopteris filix-mas	EXACT	ACCEPTED	5275132	200	16220	7,6,8	Moskva,Moscow City,Tula	-	edited
+plants-lady-fern	Кочедыжник женский	PLANTS	PARTIALLY_VERIFIED	Athyrium filix-femina	EXACT	ACCEPTED	5275044	200	16844	7,6,8	Moskva,Moscow City,Sverdlovsk Oblast	-	edited
+plants-field-horsetail	Хвощ полевой	PLANTS	PARTIALLY_VERIFIED	Equisetum arvense	EXACT	ACCEPTED	7924597	200	23762	6,7,5	Moskva,Penza,Bryansk	-	edited
+plants-haircap-moss	Кукушкин лён обыкновенный	PLANTS	PARTIALLY_VERIFIED	Polytrichum commune	EXACT	ACCEPTED	2683084	200	4153	7,8,6	Leningrad,Moskva,Moscow Oblast	-	edited
+plants-feather-moss	Плевроциум Шребера	PLANTS	PARTIALLY_VERIFIED	Pleurozium schreberi	EXACT	ACCEPTED	2679715	200	8313	7,8,6	Moskva,Leningrad,Murmansk	-	edited
+birds-coal-tit	Московка	BIRDS	PARTIALLY_VERIFIED	Periparus ater	EXACT	ACCEPTED	2487871	200	32854	1,4,5	Moskovskaya oblast (Rossiya),Sverdlovsk,Moscow Oblast	-	same
+birds-crested-tit	Хохлатая синица	BIRDS	PARTIALLY_VERIFIED	Lophophanes cristatus	EXACT	ACCEPTED	2487883	200	9242	1,12,10	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-willow-tit	Пухляк	BIRDS	PARTIALLY_VERIFIED	Poecile montanus	EXACT	ACCEPTED	2487866	200	55434	1,2,11	Moskovskaya oblast (Rossiya),Sverdlovsk,Moscow Oblast	-	same
+birds-long-tailed-tit	Ополовник	BIRDS	PARTIALLY_VERIFIED	Aegithalos caudatus	EXACT	DOUBTFUL	2495000	200	41072	10,3,4	Moskovskaya oblast (Rossiya),Moscow Oblast,Sverdlovsk	taxon-review	same
+birds-goldcrest	Желтоголовый королёк	BIRDS	PARTIALLY_VERIFIED	Regulus regulus	EXACT	ACCEPTED	2484596	200	26295	4,10,9	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	same
+birds-wren	Крапивник	BIRDS	PARTIALLY_VERIFIED	Troglodytes troglodytes	EXACT	ACCEPTED	5231438	200	26865	5,4,6	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	edited
+birds-dunnock	Лесная завирушка	BIRDS	PARTIALLY_VERIFIED	Prunella modularis	EXACT	ACCEPTED	5231763	200	8015	4,5,6	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	same
+birds-willow-warbler	Пеночка-весничка	BIRDS	PARTIALLY_VERIFIED	Phylloscopus trochilus	EXACT	ACCEPTED	2493052	200	42650	5,6,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Moscow	-	same
+birds-chiffchaff	Пеночка-теньковка	BIRDS	PARTIALLY_VERIFIED	Phylloscopus collybita	EXACT	ACCEPTED	2493091	200	62487	5,4,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Moscow	-	same
+birds-wood-warbler	Пеночка-трещотка	BIRDS	PARTIALLY_VERIFIED	Phylloscopus sibilatrix	FUZZY	ACCEPTED	8128385	200	19731	5,6,4	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	taxon-review	same
+birds-blackcap	Славка-черноголовка	BIRDS	PARTIALLY_VERIFIED	Sylvia atricapilla	EXACT	ACCEPTED	2492956	200	26212	5,6,7	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	same
+birds-garden-warbler	Садовая славка	BIRDS	PARTIALLY_VERIFIED	Sylvia borin	EXACT	ACCEPTED	2492942	200	11727	6,5,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Arhangelskaya oblast (Rossiya)	-	same
+birds-whitethroat	Серая славка	BIRDS	PARTIALLY_VERIFIED	Curruca communis	EXACT	SYNONYM	2492943	200	35173	5,6,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	taxon-review	same
+birds-pied-flycatcher	Мухоловка-пеструшка	BIRDS	PARTIALLY_VERIFIED	Ficedula hypoleuca	EXACT	ACCEPTED	2492606	200	27177	5,6,4	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	edited
+birds-spotted-flycatcher	Серая мухоловка	BIRDS	PARTIALLY_VERIFIED	Muscicapa striata	EXACT	ACCEPTED	2492576	200	24241	7,6,5	Moskovskaya oblast (Rossiya),Moscow Oblast,Moscow	-	same
+birds-song-thrush	Певчий дрозд	BIRDS	PARTIALLY_VERIFIED	Turdus philomelos	EXACT	ACCEPTED	7901064	200	50557	4,5,6	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	same
+birds-redwing	Белобровик	BIRDS	PARTIALLY_VERIFIED	Turdus iliacus	EXACT	ACCEPTED	2490781	200	26522	4,5,6	Moskovskaya oblast (Rossiya),Sverdlovsk,Moscow	-	same
+birds-mistle-thrush	Дрозд-деряба	BIRDS	PARTIALLY_VERIFIED	Turdus viscivorus	EXACT	ACCEPTED	2490774	200	9374	4,5,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Krasnodarskii krai (Rossiya)	-	same
+birds-yellowhammer	Обыкновенная овсянка	BIRDS	PARTIALLY_VERIFIED	Emberiza citrinella	EXACT	ACCEPTED	2491534	200	41786	4,5,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Altay	-	same
+birds-reed-bunting	Камышовая овсянка	BIRDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+birds-tree-pipit	Лесной конёк	BIRDS	PARTIALLY_VERIFIED	Anthus trivialis	EXACT	ACCEPTED	2490246	200	41684	5,6,4	Moskovskaya oblast (Rossiya),Moscow Oblast,Sverdlovsk	-	same
+birds-meadow-pipit	Луговой конёк	BIRDS	PARTIALLY_VERIFIED	Anthus pratensis	EXACT	ACCEPTED	2490266	200	8353	4,9,10	Moskovskaya oblast (Rossiya),City of St. Petersburg,Moscow Oblast	-	same
+birds-skylark	Полевой жаворонок	BIRDS	PARTIALLY_VERIFIED	Alauda arvensis	EXACT	ACCEPTED	8077224	200	28954	5,4,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-barn-swallow	Деревенская ласточка	BIRDS	PARTIALLY_VERIFIED	Hirundo rustica	EXACT	ACCEPTED	9515886	200	49084	5,7,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-house-martin	Городская ласточка	BIRDS	PARTIALLY_VERIFIED	Delichon urbicum	EXACT	ACCEPTED	2489214	200	13235	6,7,5	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-sand-martin	Береговая ласточка	BIRDS	PARTIALLY_VERIFIED	Riparia riparia	EXACT	ACCEPTED	2489160	200	14019	6,5,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Bashkortostan	-	same
+birds-swift	Чёрный стриж	BIRDS	PARTIALLY_VERIFIED	Apus apus	EXACT	ACCEPTED	5228676	200	36774	6,5,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Moscow	-	same
+birds-wood-pigeon	Вяхирь	BIRDS	PARTIALLY_VERIFIED	Columba palumbus	EXACT	ACCEPTED	2495455	200	43337	4,5,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Kursk	-	same
+birds-stock-dove	Клинтух	BIRDS	PARTIALLY_VERIFIED	Columba oenas	EXACT	ACCEPTED	2495471	200	6929	3,4,5	Moskovskaya oblast (Rossiya),Nizhegorod,Moscow Oblast	-	same
+birds-hooded-crow	Серая ворона	BIRDS	PARTIALLY_VERIFIED	Corvus cornix	EXACT	ACCEPTED	2482515	200	198656	4,3,5	Moskovskaya oblast (Rossiya),Moscow,Saint Petersburg	-	same
+birds-jackdaw	Галка	BIRDS	PARTIALLY_VERIFIED	Coloeus monedula	EXACT	ACCEPTED	6100954	200	67201	5,3,4	Moskovskaya oblast (Rossiya),Moscow Oblast,Moscow	-	same
+birds-rook	Грач	BIRDS	PARTIALLY_VERIFIED	Corvus frugilegus	EXACT	ACCEPTED	2482513	200	48620	3,4,5	Moskovskaya oblast (Rossiya),Moscow Oblast,Altay	-	same
+birds-nutcracker	Кедровка	BIRDS	PARTIALLY_VERIFIED	Nucifraga caryocatactes	EXACT	ACCEPTED	2482613	200	9350	9,8,7	Moskovskaya oblast (Rossiya),Gorno-Altay,Khanty-Mansiy	-	same
+birds-crossbill	Клёст-еловик	BIRDS	PARTIALLY_VERIFIED	Loxia curvirostra	EXACT	ACCEPTED	9629160	200	14686	3,1,2	Moskovskaya oblast (Rossiya),Kirov,Sverdlovsk	-	same
+birds-hawfinch	Дубонос	BIRDS	PARTIALLY_VERIFIED	Coccothraustes coccothraustes	EXACT	ACCEPTED	2494329	200	27421	4,5,1	Moskovskaya oblast (Rossiya),Altay,Moscow	-	same
+birds-house-sparrow	Домовый воробей	BIRDS	PARTIALLY_VERIFIED	Passer domesticus	EXACT	ACCEPTED	5231190	200	78931	5,6,4	Moskovskaya oblast (Rossiya),City of St. Petersburg,Saint Petersburg	-	same
+birds-tree-sparrow	Полевой воробей	BIRDS	PARTIALLY_VERIFIED	Passer montanus	EXACT	ACCEPTED	5231198	200	130899	5,3,4	Moskovskaya oblast (Rossiya),Moscow,Moscow Oblast	-	edited
+birds-little-grebe	Малая поганка	BIRDS	PARTIALLY_VERIFIED	Tachybaptus ruficollis	EXACT	ACCEPTED	2482048	200	3607	1,9,2	Krasnodar,Krasnodarskii krai (Rossiya),Moskovskaya oblast (Rossiya)	-	same
+birds-great-crested-grebe	Большая поганка	BIRDS	PARTIALLY_VERIFIED	Podiceps cristatus	EXACT	ACCEPTED	2482054	200	54524	5,4,6	Moskovskaya oblast (Rossiya),City of St. Petersburg,Sverdlovsk	-	same
+birds-coot	Лысуха	BIRDS	PARTIALLY_VERIFIED	Fulica atra	EXACT	ACCEPTED	2474377	200	47571	5,4,6	Moskovskaya oblast (Rossiya),City of St. Petersburg,Moscow Oblast	-	same
+birds-moorhen	Камышница	BIRDS	PARTIALLY_VERIFIED	Gallinula chloropus	EXACT	ACCEPTED	5228199	200	17797	5,7,8	Moskovskaya oblast (Rossiya),Moscow City,Moskva	-	same
+birds-water-rail	Водяной пастушок	BIRDS	PARTIALLY_VERIFIED	Rallus aquaticus	EXACT	ACCEPTED	2474831	200	2232	5,1,4	Moskovskaya oblast (Rossiya),Krasnodar,Krasnodarskii krai (Rossiya)	-	same
+birds-corncrake	Коростель	BIRDS	PARTIALLY_VERIFIED	Crex crex	EXACT	ACCEPTED	4408498	200	11085	5,6,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Moscow	-	same
+birds-spotted-crake	Погоныш	BIRDS	PARTIALLY_VERIFIED	Porzana porzana	EXACT	ACCEPTED	2474621	200	1602	5,6,7	Moskovskaya oblast (Rossiya),YAroslavskaya oblast (Rossiya),Moscow Oblast	-	same
+birds-red-necked-grebe	Серощекая поганка	BIRDS	PARTIALLY_VERIFIED	Podiceps grisegena	EXACT	ACCEPTED	2482051	200	2679	5,6,4	Altay,Moskovskaya oblast (Rossiya),Chelyabinsk	-	same
+birds-slavonian-grebe	Красношейная поганка	BIRDS	PARTIALLY_VERIFIED	Podiceps auritus	EXACT	ACCEPTED	2482059	200	5889	5,6,7	City of St. Petersburg,Sverdlovsk,Altay	-	same
+birds-red-throated-diver	Краснозобая гагара	BIRDS	PARTIALLY_VERIFIED	Gavia stellata	EXACT	ACCEPTED	2481958	200	2364	6,7,8	Murmansk,Kamchatka Krai,Chukotka Autonomous Okrug	-	same
+birds-black-throated-diver	Чернозобая гагара	BIRDS	PARTIALLY_VERIFIED	Gavia arctica	EXACT	ACCEPTED	2481959	200	5253	6,7,11	Leningrad,Chelyabinsk,Moskovskaya oblast (Rossiya)	-	same
+birds-pintail	Шилохвость	BIRDS	PARTIALLY_VERIFIED	Anas acuta	EXACT	ACCEPTED	2498112	200	15459	9,4,5	Yamalo-Nenets Autonomous Okrug,Nenets Autonomous Okrug,Moskovskaya oblast (Rossiya)	-	same
+birds-shoveler	Широконоска	BIRDS	PARTIALLY_VERIFIED	Spatula clypeata	EXACT	ACCEPTED	8332393	200	20515	5,4,9	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-wigeon	Свиязь	BIRDS	PARTIALLY_VERIFIED	Mareca penelope	EXACT	ACCEPTED	8000602	200	26557	9,4,5	Yamalo-Nenets Autonomous Okrug,Moskovskaya oblast (Rossiya),Moscow Oblast	-	same
+birds-gadwall	Серая утка	BIRDS	PARTIALLY_VERIFIED	Mareca strepera	EXACT	ACCEPTED	9362027	200	19530	5,4,6	City of St. Petersburg,Saint Petersburg,Moskovskaya oblast (Rossiya)	-	same
+birds-pochard	Красноголовый нырок	BIRDS	PARTIALLY_VERIFIED	Aythya ferina	EXACT	ACCEPTED	2498255	200	20877	5,4,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-scaup	Морская чернеть	BIRDS	PARTIALLY_VERIFIED	Aythya marila	EXACT	ACCEPTED	2498265	200	7677	7,9,10	Chukotka Autonomous Okrug,Yamalo-Nenets Autonomous Okrug,Moskovskaya oblast (Rossiya)	-	same
+birds-long-tailed-duck	Морянка	BIRDS	PARTIALLY_VERIFIED	Clangula hyemalis	EXACT	ACCEPTED	2498273	200	9044	7,6,8	Chukotka Autonomous Okrug,Yamalo-Nenets Autonomous Okrug,Sakha Republic	-	same
+birds-common-scoter	Синьга	BIRDS	PARTIALLY_VERIFIED	Melanitta nigra	EXACT	ACCEPTED	2498247	200	3285	7,11,9	Chukotka Autonomous Okrug,Kamchatka region,Yamalo-Nenets Autonomous Okrug	-	same
+birds-velvet-scoter	Турпан	BIRDS	PARTIALLY_VERIFIED	Melanitta fusca	EXACT	ACCEPTED	2498238	200	3528	7,11,10	Moskovskaya oblast (Rossiya),Chukotka Autonomous Okrug,Krasnoyarsk region	-	same
+birds-red-breasted-merganser	Длинноносый крохаль	BIRDS	PARTIALLY_VERIFIED	Mergus serrator	EXACT	ACCEPTED	2498375	200	7976	6,7,5	City of St. Petersburg,Chukotka Autonomous Okrug,Leningrad	-	same
+birds-smew	Луток	BIRDS	PARTIALLY_VERIFIED	Mergellus albellus	EXACT	ACCEPTED	2498285	200	8482	4,9,1	Moskovskaya oblast (Rossiya),Yamalo-Nenets Autonomous Okrug,Moscow City	-	same
+birds-shelduck	Пеганка	BIRDS	PARTIALLY_VERIFIED	Tadorna tadorna	EXACT	ACCEPTED	2498009	200	6532	5,4,6	Altay,Kalmyk,Moscow City	-	same
+birds-oystercatcher	Кулик-сорока	BIRDS	PARTIALLY_VERIFIED	Haematopus ostralegus	EXACT	ACCEPTED	7788295	200	13590	6,5,7	Bashkortostan,Udmurt,Nizhegorod	-	same
+birds-ringed-plover	Галстучник	BIRDS	PARTIALLY_VERIFIED	Charadrius hiaticula	EXACT	ACCEPTED	9566659	200	7921	9,8,5	City of St. Petersburg,Leningrad,Moskovskaya oblast (Rossiya)	-	same
+birds-little-ringed-plover	Малый зуёк	BIRDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+birds-golden-plover	Золотистая ржанка	BIRDS	PARTIALLY_VERIFIED	Pluvialis apricaria	EXACT	ACCEPTED	2480332	200	3240	9,5,10	Moskovskaya oblast (Rossiya),Moskva,Moscow Oblast	-	same
+birds-grey-plover	Тулес	BIRDS	PARTIALLY_VERIFIED	Pluvialis squatarola	EXACT	ACCEPTED	2480327	200	3180	9,5,10	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-dunlin	Чернозобик	BIRDS	PARTIALLY_VERIFIED	Calidris alpina	EXACT	ACCEPTED	2481759	200	8294	9,7,5	Moskovskaya oblast (Rossiya),Leningrad,Moscow Oblast	-	edited
+birds-little-stint	Кулик-воробей	BIRDS	PARTIALLY_VERIFIED	Calidris minuta	EXACT	ACCEPTED	2481749	200	6041	8,9,7	Novosibirsk,Altay,Sverdlovsk	-	edited
+birds-ruff	Турухтан	BIRDS	PARTIALLY_VERIFIED	Calidris pugnax	EXACT	ACCEPTED	8250742	200	17969	5,8,9	Moskovskaya oblast (Rossiya),Moscow Oblast,Moskva	-	same
+birds-common-sandpiper	Перевозчик	BIRDS	PARTIALLY_VERIFIED	Actitis hypoleucos	EXACT	ACCEPTED	2481800	200	23945	5,6,7	Moskovskaya oblast (Rossiya),Sverdlovsk,Novosibirsk	-	same
+birds-green-sandpiper	Черныш	BIRDS	PARTIALLY_VERIFIED	Tringa ochropus	EXACT	ACCEPTED	2481728	200	16990	4,5,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Sverdlovsk	-	same
+birds-wood-sandpiper	Фифи	BIRDS	PARTIALLY_VERIFIED	Tringa glareola	EXACT	ACCEPTED	2481713	200	17545	5,8,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Udmurt	-	same
+birds-redshank	Травник	BIRDS	PARTIALLY_VERIFIED	Tringa totanus	EXACT	ACCEPTED	2481714	200	13863	5,4,6	Moskovskaya oblast (Rossiya),Sverdlovsk,City of St. Petersburg	-	same
+birds-greenshank	Большой улит	BIRDS	PARTIALLY_VERIFIED	Tringa nebularia	EXACT	ACCEPTED	2481726	200	11483	5,8,7	Moskovskaya oblast (Rossiya),Moscow Oblast,Nizhegorod	-	same
+birds-whimbrel	Средний кроншнеп	BIRDS	PARTIALLY_VERIFIED	Numenius phaeopus	EXACT	ACCEPTED	2481784	200	2453	5,6,7	Dagestan,Primor'ye,Murmansk Oblast	-	edited
+birds-bar-tailed-godwit	Малый веретенник	BIRDS	PARTIALLY_VERIFIED	Limosa lapponica	EXACT	ACCEPTED	2481681	200	2058	6,5,7	Murmansk,Murmansk Oblast,Leningrad	-	same
+birds-black-tailed-godwit	Большой веретенник	BIRDS	PARTIALLY_VERIFIED	Limosa limosa	EXACT	ACCEPTED	2481685	200	12119	5,4,6	Moskovskaya oblast (Rossiya),Moscow Oblast,Nizhegorod	-	same
+birds-arctic-tern	Полярная крачка	BIRDS	PARTIALLY_VERIFIED	Sterna paradisaea	EXACT	ACCEPTED	5229230	200	3489	7,6,5	Murmansk Oblast,City of St. Petersburg,Murmansk	-	same
+birds-little-tern	Малая крачка	BIRDS	PARTIALLY_VERIFIED	Sternula albifrons	EXACT	ACCEPTED	5789279	200	3002	5,6,7	City of St. Petersburg,Saint Petersburg,Nizhegorod	-	same
+birds-herring-gull	Серебристая чайка	BIRDS	PARTIALLY_VERIFIED	Larus argentatus	EXACT	ACCEPTED	2481139	200	45779	5,4,6	Moskovskaya oblast (Rossiya),City of St. Petersburg,Saint Petersburg	-	edited
+birds-great-black-backed-gull	Морская чайка	BIRDS	PARTIALLY_VERIFIED	Larus marinus	EXACT	ACCEPTED	2481172	200	3545	7,6,10	Murmansk Oblast,Murmansk,Moscow Oblast	-	edited
+mammals-harvest-mouse	Мышь-малютка	MAMMALS	PARTIALLY_VERIFIED	Micromys minutus	EXACT	ACCEPTED	5219833	200	709	7,10,9	Chelyabinsk,Moskva,Leningrad oblast	-	same
+mammals-yellow-necked-mouse	Желтогорлая мышь	MAMMALS	PARTIALLY_VERIFIED	Apodemus flavicollis	EXACT	ACCEPTED	2437756	200	2891	7,9,8	Republic of Mordovia,Leningrad oblast,Moskva	-	same
+mammals-field-mouse	Полевая мышь	MAMMALS	PARTIALLY_VERIFIED	Apodemus agrarius	EXACT	ACCEPTED	2437761	200	5269	7,9,8	Moscow City,Chelyabinsk,City of St. Petersburg	-	same
+mammals-house-mouse	Домовая мышь	MAMMALS	PARTIALLY_VERIFIED	Mus musculus	EXACT	ACCEPTED	7429082	200	1929	7,9,6	Chelyabinsk,Leningrad oblast,Moskva	-	same
+mammals-brown-rat	Серая крыса	MAMMALS	PARTIALLY_VERIFIED	Rattus norvegicus	EXACT	ACCEPTED	2439261	200	2521	8,10,9	Moscow City,City of St. Petersburg,Moskva	-	same
+mammals-field-vole	Пашенная полёвка	MAMMALS	PARTIALLY_VERIFIED	Microtus agrestis	EXACT	ACCEPTED	2438616	200	594	7,10,6	Chelyabinsk,Republic of Mordovia,Leningrad oblast	-	same
+mammals-common-vole	Обыкновенная полёвка	MAMMALS	PARTIALLY_VERIFIED	Microtus arvalis	EXACT	ACCEPTED	2438606	200	919	7,9,10	Chelyabinsk,Republic of Mordovia,Kaliningradskaya	-	same
+mammals-root-vole	Полёвка-экономка	MAMMALS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+mammals-water-shrew	Обыкновенная кутора	MAMMALS	PARTIALLY_VERIFIED	Neomys fodiens	EXACT	ACCEPTED	2435767	200	700	7,10,6	Chelyabinsk,Moskva,City of St. Petersburg	-	same
+mammals-pygmy-shrew	Малая бурозубка	MAMMALS	PARTIALLY_VERIFIED	Sorex minutus	EXACT	ACCEPTED	7571319	200	1102	7,10,9	Chelyabinsk,Republic of Mordovia,Khanty-Mansi Autonomous Okrug	-	same
+mammals-northern-bat	Северный кожанок	MAMMALS	PARTIALLY_VERIFIED	Eptesicus nilssonii	EXACT	ACCEPTED	7261816	200	389	7,12,11	Samara Region,Sibérie,Leningrad oblast	-	edited
+mammals-daubenton-bat	Водяная ночница	MAMMALS	PARTIALLY_VERIFIED	Myotis daubentonii	EXACT	ACCEPTED	2432439	200	753	7,12,5	Samara Region,Republic of Mordovia,Moskva	-	edited
+mammals-brown-long-eared-bat	Бурый ушан	MAMMALS	PARTIALLY_VERIFIED	Plecotus auritus	EXACT	ACCEPTED	5218507	200	236	7,3,11	Bashkortostan,Samara Region,Chelyabinsk	-	edited
+mammals-common-pipistrelle	Нетопырь-карлик	MAMMALS	PARTIALLY_VERIFIED	Pipistrellus pipistrellus	EXACT	ACCEPTED	5218465	200	32	5,6,8	Krasnodar Krai,Krasnodar,Moskva	-	edited
+mammals-noctule	Рыжая вечерница	MAMMALS	PARTIALLY_VERIFIED	Nyctalus noctula	EXACT	ACCEPTED	5218524	200	3814	7,8,5	Samara Region,Republic of Mordovia,Republic of Daghestan	-	edited
+mammals-harbour-seal	Обыкновенный тюлень	MAMMALS	PARTIALLY_VERIFIED	Phoca vitulina	EXACT	ACCEPTED	2434793	200	187	7,6,8	Sakhalin,Murmansk,Kamchatka	-	edited
+mammals-harbour-porpoise	Морская свинья	MAMMALS	PARTIALLY_VERIFIED	Phocoena phocoena	EXACT	ACCEPTED	2440669	200	250	7,8,4	Krasnodar,Rostov,Murmansk	-	edited
+mammals-wolverine	Росомаха	MAMMALS	PARTIALLY_VERIFIED	Gulo gulo	EXACT	ACCEPTED	5219073	200	544	1,6,3	Chukot,Khanty-Mansi Autonomous Okrug-Yugra,Altay	-	same
+mammals-arctic-fox	Песец	MAMMALS	PARTIALLY_VERIFIED	Vulpes lagopus	EXACT	ACCEPTED	5219303	200	965	7,6,8	Kamchatka,Chukot,Yamal-Nenets	-	same
+mammals-reindeer	Северный олень	MAMMALS	PARTIALLY_VERIFIED	Rangifer tarandus	EXACT	ACCEPTED	5220114	200	1255	8,7,6	Krasnoyarsk,Yamal-Nenets,Karelia	-	edited
+fungi-porcini	Белый гриб	FUNGI	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	edited
+fungi-birch-bolete	Подберёзовик обыкновенный	FUNGI	PARTIALLY_VERIFIED	Leccinum scabrum	EXACT	ACCEPTED	9141390	200	4101	8,9,7	Moskva,Nizhegorod,Vladimir	-	edited
+fungi-orange-bolete	Подосиновик красный	FUNGI	PARTIALLY_VERIFIED	Leccinum aurantiacum	EXACT	ACCEPTED	2524513	200	1496	8,9,7	Moskva,Khanty-Mansiy,Vladimir	-	edited
+fungi-bay-bolete	Польский гриб	FUNGI	PARTIALLY_VERIFIED	Imleria badia	EXACT	ACCEPTED	7832732	200	1153	8,9,10	Moskva,Leningrad,Nizhegorod	-	edited
+fungi-slippery-jack	Маслёнок обыкновенный	FUNGI	PARTIALLY_VERIFIED	Suillus luteus	EXACT	ACCEPTED	7777157	200	976	9,8,10	Moskva,Nizhegorod,Khanty-Mansiy	-	edited
+fungi-granulated-bolete	Маслёнок зернистый	FUNGI	PARTIALLY_VERIFIED	Suillus granulatus	EXACT	ACCEPTED	8146046	200	1272	8,7,6	Moskva,Nizhegorod,Tatarstan	-	edited
+fungi-larch-bolete	Маслёнок лиственничный	FUNGI	PARTIALLY_VERIFIED	Suillus grevillei	EXACT	ACCEPTED	5239864	200	741	8,9,7	Khanty-Mansiy,Khanty-Mansiyskiy Avtonomnyy Okrug,Moskva	-	edited
+fungi-velvet-bolete	Моховик зелёный	FUNGI	PARTIALLY_VERIFIED	Xerocomus subtomentosus	EXACT	ACCEPTED	2519457	200	293	8,9,7	Moskva,Khanty-Mansiyskiy Avtonomnyy Okrug-Yugra,Khanty-Mansi Autonomous Okrug	-	edited
+fungi-bitter-bolete	Жёлчный гриб	FUNGI	PARTIALLY_VERIFIED	Tylopilus felleus	EXACT	ACCEPTED	2524910	200	663	8,7,9	Moskva,Leningrad,Nizhegorod	-	edited
+fungi-chanterelle	Лисичка обыкновенная	FUNGI	PARTIALLY_VERIFIED	Cantharellus cibarius	EXACT	ACCEPTED	5249504	200	2994	8,7,9	Moskva,Leningrad,Nizhegorod	-	edited
+fungi-false-chanterelle	Ложная лисичка	FUNGI	PARTIALLY_VERIFIED	Hygrophoropsis aurantiaca	EXACT	ACCEPTED	2525710	200	553	10,9,8	Moskva,Khanty-Mansiy,Nizhegorod	-	edited
+fungi-funnel-chanterelle	Лисичка трубчатая	FUNGI	PARTIALLY_VERIFIED	Craterellus tubaeformis	EXACT	ACCEPTED	2554536	200	158	9,10,8	Leningrad,City of St. Petersburg,Moskva	-	edited
+fungi-black-trumpet	Вороночник рожковидный	FUNGI	PARTIALLY_VERIFIED	Craterellus cornucopioides	EXACT	ACCEPTED	2554662	200	510	8,9,10	Moskva,Krasnodar,Leningrad	-	edited
+fungi-hedgehog-fungus	Ежовик жёлтый	FUNGI	PARTIALLY_VERIFIED	Hydnum repandum	EXACT	ACCEPTED	2554716	200	402	8,9,7	Moskva,Khanty-Mansiyskiy Avtonomnyy Okrug-Yugra,Khanty-Mansiy	-	edited
+fungi-fly-agaric	Мухомор красный	FUNGI	NEEDS_VERIFICATION	Amanita muscaria	EXACT	ACCEPTED	8168319	200	10155	9,8,10	Moskva,Leningrad,Khanty-Mansiy	-	edited
+fungi-panther-cap	Мухомор пантерный	FUNGI	NEEDS_VERIFICATION	Amanita pantherina	EXACT	ACCEPTED	8961574	200	1139	8,9,7	Moskva,Tomsk,Altay	-	edited
+fungi-death-cap	Бледная поганка	FUNGI	NEEDS_VERIFICATION	Amanita phalloides	EXACT	ACCEPTED	5240325	200	599	8,9,7	Nizhegorod,Kursk,Tatarstan	-	edited
+fungi-destroying-angel	Мухомор вонючий	FUNGI	PARTIALLY_VERIFIED	Amanita virosa	EXACT	ACCEPTED	5240323	200	156	8,9,7	Leningrad,Moskva,Tver'	-	edited
+fungi-blusher	Мухомор серо-розовый	FUNGI	PARTIALLY_VERIFIED	Amanita rubescens	EXACT	ACCEPTED	7496350	200	2138	8,7,9	Moskva,Moscow City,Nizhegorod	-	edited
+fungi-grisette	Поплавок серый	FUNGI	PARTIALLY_VERIFIED	Amanita vaginata	EXACT	ACCEPTED	5240306	200	286	5,8,7	Primorye Krai,Khanty-Mansiyskiy Avtonomnyy Okrug,Khanty-Mansiyskiy Avtonomnyy Okrug-Yugra	-	edited
+fungi-honey-fungus	Опёнок осенний	FUNGI	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	edited
+fungi-sulphur-tuft	Ложноопёнок серно-жёлтый	FUNGI	NEEDS_VERIFICATION	Hypholoma fasciculare	EXACT	ACCEPTED	3293632	200	780	8,9,6	Moskva,Khanty-Mansiyskiy Avtonomnyy Okrug-Yugra,Moscow City	-	edited
+fungi-brick-tuft	Ложноопёнок кирпично-красный	FUNGI	PARTIALLY_VERIFIED	Hypholoma lateritium	EXACT	ACCEPTED	2533424	200	762	9,10,8	Moskva,Moscow City,Nizhegorod	-	edited
+fungi-funeral-bell	Галерина окаймлённая	FUNGI	PARTIALLY_VERIFIED	Galerina marginata	EXACT	ACCEPTED	8118872	200	347	10,9,8	Moskva,Khanty-Mansiyskiy Avtonomnyy Okrug,Khanty-Mansiyskiy Avtonomnyy Okrug-Yugra	-	edited
+fungi-oyster	Вёшенка обыкновенная	FUNGI	PARTIALLY_VERIFIED	Pleurotus ostreatus	EXACT	ACCEPTED	2526530	200	1345	10,11,9	Moscow City,Moskva,Kursk	-	edited
+fungi-birch-polypore	Берёзовый трутовик	FUNGI	PARTIALLY_VERIFIED	Fomitopsis betulina	EXACT	ACCEPTED	9819973	200	4063	9,10,8	Moskva,Moscow City,Kursk	imageAssetPath	edited
+fungi-tinder	Трутовик настоящий	FUNGI	PARTIALLY_VERIFIED	Fomes fomentarius	EXACT	ACCEPTED	8068867	200	10386	4,5,10	Moskva,Samara,Kursk	-	edited
+fungi-red-belted	Трутовик окаймлённый	FUNGI	PARTIALLY_VERIFIED	Fomitopsis pinicola	EXACT	ACCEPTED	2542395	200	11071	5,10,4	Moskva,Moscow City,Leningrad	-	edited
+fungi-turkey-tail	Траметес разноцветный	FUNGI	PARTIALLY_VERIFIED	Trametes versicolor	EXACT	ACCEPTED	2548311	200	2167	8,9,10	Moskva,Sverdlovsk,Bashkortostan	-	edited
+fungi-artist-conk	Трутовик плоский	FUNGI	PARTIALLY_VERIFIED	Ganoderma applanatum	EXACT	ACCEPTED	2549834	200	3006	8,9,7	Moskva,Moscow City,Primorye Krai	-	edited
+fungi-chaga	Чага	FUNGI	PARTIALLY_VERIFIED	Inonotus obliquus	EXACT	ACCEPTED	2521089	200	2550	10,8,5	Moskva,Kirov,Altay	-	edited
+fungi-puffball	Дождевик жемчужный	FUNGI	PARTIALLY_VERIFIED	Lycoperdon perlatum	EXACT	ACCEPTED	5243258	200	2384	9,8,10	Moskva,Moscow City,Khanty-Mansiyskiy Avtonomnyy Okrug-Yugra	-	edited
+fungi-earthball	Ложнодождевик обыкновенный	FUNGI	PARTIALLY_VERIFIED	Scleroderma citrinum	EXACT	ACCEPTED	5239982	200	204	8,9,10	Moskva,Nizhegorod,Kursk	-	same
+fungi-stinkhorn	Весёлка обыкновенная	FUNGI	PARTIALLY_VERIFIED	Phallus impudicus	EXACT	ACCEPTED	3314876	200	1133	7,8,9	Moskva,Altay,Moscow City	-	edited
+fungi-morel	Сморчок настоящий	FUNGI	PARTIALLY_VERIFIED	Morchella esculenta	EXACT	ACCEPTED	2594602	200	105	5,4,6	Moskva,Krasnodar,Novosibirskaya Oblast'	-	edited
+fungi-false-morel	Строчок обыкновенный	FUNGI	NEEDS_VERIFICATION	Gyromitra esculenta	EXACT	ACCEPTED	5258510	200	1109	5,4,6	Moskva,Leningrad,Nizhegorod	imageAssetPath	edited
+fungi-scarlet-cup	Саркосцифа алая	FUNGI	PARTIALLY_VERIFIED	Sarcoscypha coccinea	EXACT	ACCEPTED	8156721	200	147	4,5,3	Krasnodar,Altay,Samara	-	edited
+fungi-orange-peel	Алеврия оранжевая	FUNGI	PARTIALLY_VERIFIED	Aleuria aurantia	EXACT	ACCEPTED	5258678	200	475	9,10,11	Moskva,Leningrad,Moscow City	-	edited
+fungi-jelly-ear	Аурикулярия уховидная	FUNGI	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+fungi-yellow-jelly	Дрожалка оранжевая	FUNGI	PARTIALLY_VERIFIED	Tremella mesenterica	EXACT	ACCEPTED	11945016	200	1906	11,12,1	Moskva,Moscow City,Samara	-	edited
+fungi-inkcap	Навозник белый	FUNGI	PARTIALLY_VERIFIED	Coprinus comatus	EXACT	ACCEPTED	7987658	200	3273	9,10,8	Moskva,Moscow City,City of St. Petersburg	imageAssetPath	edited
+fungi-mica-cap	Навозник мерцающий	FUNGI	PARTIALLY_VERIFIED	Coprinellus micaceus	EXACT	ACCEPTED	2534578	200	743	10,9,5	Moskva,Moscow City,Bashkortostan	-	edited
+fungi-parasol	Зонтик пёстрый	FUNGI	PARTIALLY_VERIFIED	Macrolepiota procera	EXACT	ACCEPTED	8914748	200	1813	8,9,10	Moskva,Nizhegorod,Tatarstan	-	edited
+fungi-shaggy-parasol	Зонтик краснеющий	FUNGI	PARTIALLY_VERIFIED	Chlorophyllum rhacodes	EXACT	ACCEPTED	5955395	200	213	9,10,8	Kursk,Moskva,Moscow City	-	edited
+fungi-field-mushroom	Шампиньон обыкновенный	FUNGI	PARTIALLY_VERIFIED	Agaricus campestris	EXACT	ACCEPTED	5243458	200	154	8,9,10	Kursk,Moscow City,Altay	-	edited
+fungi-yellow-stainer	Шампиньон желтокожий	FUNGI	PARTIALLY_VERIFIED	Agaricus xanthodermus	EXACT	ACCEPTED	5243412	200	54	8,7,10	Tomsk,Kursk,Volgograd	-	edited
+fungi-wood-blewit	Рядовка фиолетовая	FUNGI	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+fungi-clouded-agaric	Говорушка дымчатая	FUNGI	PARTIALLY_VERIFIED	Clitocybe nebularis	EXACT	ACCEPTED	2531072	200	1399	10,9,11	Moskva,Moscow City,Khanty-Mansiy	-	edited
+fungi-woolly-milkcap	Волнушка розовая	FUNGI	PARTIALLY_VERIFIED	Lactarius torminosus	EXACT	ACCEPTED	8122710	200	1472	9,8,10	Moskva,Khanty-Mansiyskiy Avtonomnyy Okrug-Yugra,Khanty-Mansiy	-	edited
+fungi-saffron-milkcap	Рыжик настоящий	FUNGI	PARTIALLY_VERIFIED	Lactarius deliciosus	EXACT	ACCEPTED	5248629	200	739	9,8,10	Khanty-Mansiy,Irkutsk,Khanty-Mansi Autonomous Okrug	-	edited
+insects-brimstone	Лимонница	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-peacock	Павлиний глаз	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-small-tortoiseshell	Крапивница	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+insects-red-admiral	Адмирал	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-painted-lady	Репейница	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-mourning-cloak	Траурница	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-comma	Углокрыльница C-белое	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-large-white	Капустница	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-small-white	Репница	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-green-veined-white	Брюквенница	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-orange-tip	Зорька	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-swallowtail	Махаон	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-common-blue	Голубянка Икар	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-holly-blue	Голубянка крушинная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-small-copper	Червонец пятнистый	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-green-hairstreak	Малинница	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-silver-washed-fritillary	Перламутровка большая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-dark-green-fritillary	Перламутровка Аглая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-speckled-wood	Краеглазка Эгерия	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-ringlet	Глазок цветочный	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-meadow-brown	Бархатница волоокая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-small-heath	Сенница Памфил	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-large-skipper	Толстоголовка фавн	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-small-skipper	Толстоголовка лесная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-elephant-hawk	Бражник средний винный	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-poplar-hawk	Бражник тополёвый	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-lime-hawk	Бражник липовый	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-hummingbird-hawk	Языкан обыкновенный	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-emperor-moth	Малый ночной павлиний глаз	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-garden-tiger	Медведица кайя	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-seven-spot	Семиточечная божья коровка	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-two-spot	Двухточечная божья коровка	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+insects-harlequin	Божья коровка арлекин	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+insects-twenty-two-spot	Двадцатидвухточечная коровка	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-rose-chafer	Бронзовка золотистая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-cockchafer	Майский жук западный	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-garden-chafer	Хрущик садовый	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-stag-beetle	Жук-олень	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-lesser-stag	Малый жук-олень	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-rhinoceros-beetle	Жук-носорог	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-tiger-beetle	Скакун полевой	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-violet-ground	Жужелица фиолетовая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-great-diving	Плавунец окаймлённый	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-whirligig	Вертячки	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-burying-beetle	Могильщик погребальный	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-bloody-nosed	Кровяной листоед	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-aspen-leaf	Листоед тополёвый	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-lily-beetle	Трещалка лилейная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-musk-beetle	Усач мускусный	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-four-spotted	Стрекоза четырёхпятнистая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-broad-bodied	Стрекоза плоская	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-black-tailed	Прямобрюх решётчатый	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-common-darter	Стрекоза обыкновенная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-ruddy-darter	Стрекоза кроваво-красная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-black-darter	Стрекоза чёрная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-brown-hawker	Коромысло большое	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-southern-hawker	Коромысло синее	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-migrant-hawker	Коромысло рыжеватое	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+insects-emperor-dragonfly	Дозорщик-император	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-banded-demoiselle	Красотка блестящая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-beautiful-demoiselle	Красотка-девушка	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-azure-damselfly	Стрелка лазоревая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-blue-tailed	Стрелка изящная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-large-red	Лютка красная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-honeybee	Медоносная пчела	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-buff-tailed	Шмель земляной	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-red-tailed	Шмель каменный	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-tree-bumblebee	Шмель городской	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-common-wasp	Оса обыкновенная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-german-wasp	Оса германская	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+insects-hornet	Шершень обыкновенный	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-wood-ant	Рыжий лесной муравей	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-black-ant	Чёрный садовый муравей	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-red-ant	Мирмика рыжая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-marmalade-hoverfly	Журчалка перевязанная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-drone-fly	Ильница цепкая	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-housefly	Комнатная муха	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+insects-earwig	Уховёртка обыкновенная	INSECTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-cross-spider	Крестовик обыкновенный	ARACHNIDS	NEEDS_VERIFICATION	Araneus diadematus	EXACT	ACCEPTED	2160133	200	5596	8,9,7	Moskva,Kursk,Krasnodar	evidence	same
+arachnids-four-spot	Крестовик четырёхпятнистый	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-marbled-orb	Крестовик мраморный	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-wasp-spider	Аргиопа Брюнниха	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-bridge-spider	Лариниоидес мостовой	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-nursery-web	Пизаура удивительная	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-raft-spider	Доломедес каёмчатый	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-wolf-spiders	Пауки-волки	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-zebra-jumper	Скакун-зебра	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-jumping-spiders	Пауки-скакунчики	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-flower-crab	Паук цветочный	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-cellar-spider	Паук-сенокосец домовый	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-house-funnel	Домовые воронковые пауки	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-water-spider	Паук-серебрянка	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-sheet-web	Пауки-линифииды	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-harvestman	Сенокосцы	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-shepherd-harvestman	Сенокосец обыкновенный	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-castor-tick	Иксодовый клещ	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-taiga-tick	Таёжный клещ	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-ornate-tick	Луговой клещ	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-velvet-mite	Краснотелковые клещи	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+arachnids-pseudoscorpion	Ложноскорпионы	ARACHNIDS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-common-frog	Травяная лягушка	AMPHIBIANS	NEEDS_VERIFICATION	Rana temporaria	EXACT	ACCEPTED	2426805	200	13436	4,8,7	Moskva,Moscow City,Leningrad	evidence	same
+amphibians-moor-frog	Остромордая лягушка	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-pool-frog	Прудовая лягушка	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-marsh-frog	Озёрная лягушка	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-edible-frog	Съедобная лягушка	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-common-toad	Обыкновенная жаба	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-natterjack	Камышовая жаба	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-green-toad	Зелёная жаба	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-spadefoot	Обыкновенная чесночница	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-fire-bellied	Краснобрюхая жерлянка	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-tree-frog	Обыкновенная квакша	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-smooth-newt	Обыкновенный тритон	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-great-crested	Гребенчатый тритон	AMPHIBIANS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+reptiles-viviparous-lizard	Живородящая ящерица	REPTILES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+reptiles-sand-lizard	Прыткая ящерица	REPTILES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+reptiles-slow-worm	Веретеница ломкая	REPTILES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+reptiles-eastern-slow-worm	Восточная веретеница	REPTILES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+reptiles-grass-snake	Обыкновенный уж	REPTILES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+reptiles-smooth-snake	Медянка обыкновенная	REPTILES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+reptiles-adder	Обыкновенная гадюка	REPTILES	NEEDS_VERIFICATION	Vipera berus	EXACT	ACCEPTED	5960862	200	4603	5,6,7	Moskva,Leningrad,Vladimir	evidence	same
+reptiles-pond-turtle	Европейская болотная черепаха	REPTILES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+reptiles-red-eared-slider	Красноухая черепаха	REPTILES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+fish-kaluga	Калуга	FISH	PARTIALLY_VERIFIED	Acipenser dauricus	EXACT	SYNONYM	2402100	200	7	6,8	Khabarovsk,Amurskaya Oblast	seasonalNotes,taxon-review	same
+fish-baikal-golomyanka	Большая голомянка	FISH	PARTIALLY_VERIFIED	Comephorus baikalensis	EXACT	ACCEPTED	2334860	200	74	8,9,4	Russia,Irkutskaya Oblast,Siberian Federal District	seasonalNotes	same
+amphibians-siberian-salamander	Сибирский углозуб	AMPHIBIANS	NEEDS_VERIFICATION	Salamandrella keyserlingii	EXACT	ACCEPTED	5218334	200	3160	5,7,6	Sakha (Yakutia),Sakhalinskaya,Sverdlovskaya	seasonalNotes,evidence	same
+amphibians-oriental-fire-bellied	Дальневосточная жерлянка	AMPHIBIANS	NEEDS_VERIFICATION	Bombina orientalis	EXACT	ACCEPTED	2423441	200	441	5,6,7	Primorskii,Primor'ye,Khabarovskii	seasonalNotes,evidence	same
+reptiles-amur-ratsnake	Амурский полоз	REPTILES	NEEDS_VERIFICATION	Elaphe schrenckii	EXACT	ACCEPTED	2458438	200	318	5,7,8	Primor'ye,Khabarovsk,Yevrey	seasonalNotes,evidence	same
+mammal-baikal-seal	Байкальская нерпа	MAMMALS	PARTIALLY_VERIFIED	Pusa sibirica	EXACT	ACCEPTED	5219368	200	283	5,7,8	Irkutsk,Buryat,Irkutskaya	seasonalNotes	same
+fish-amur-pike	Амурская щука	FISH	PARTIALLY_VERIFIED	Esox reichertii	EXACT	ACCEPTED	2346630	200	49	7,5,6	Primorsky Kray,Khabarovsk,Sakhalin	seasonalNotes	edited
+fish-amur-catfish	Амурский сом	FISH	PARTIALLY_VERIFIED	Silurus asotus	EXACT	ACCEPTED	2337594	200	37	7,9,6	Khabarovsk,Yevrey,Primorsky Kray	seasonalNotes	edited
+fish-sakhalin-taimen	Сахалинский таймень	FISH	PARTIALLY_VERIFIED	Parahucho perryi	EXACT	ACCEPTED	2351406	200	156	8,7,9	Sakhalin,Sakhalin Oblast	seasonalNotes	edited
+fish-siberian-taimen	Обыкновенный таймень	FISH	PARTIALLY_VERIFIED	Hucho taimen	EXACT	ACCEPTED	2351408	200	96	8,9,7	Khabarovsk,Sakha,Amur	seasonalNotes	edited
+fish-baikal-small-golomyanka	Малая голомянка	FISH	PARTIALLY_VERIFIED	Comephorus dybowskii	EXACT	ACCEPTED	2334857	200	67	9,8,7	Russia,Irkutskaya Oblast,Irkutsk Oblast	seasonalNotes,imageAssetPath	edited
+fish-amur-sturgeon	Амурский осётр	FISH	PARTIALLY_VERIFIED	Acipenser schrenckii	EXACT	ACCEPTED	2402124	200	10	5,7,10	Amurskaya Oblast	seasonalNotes	edited
+fish-siberian-sturgeon	Сибирский осётр	FISH	PARTIALLY_VERIFIED	Acipenser baerii	EXACT	ACCEPTED	4287131	200	133	7,6,8	Irkutsk Oblast,Komi Republic,Krasnoyarsk krai	seasonalNotes	edited
+fish-silver-carp	Белый толстолобик	FISH	PARTIALLY_VERIFIED	Hypophthalmichthys molitrix	EXACT	ACCEPTED	2362473	200	77	5,7,10	Khabarovsk,Rostov,Krasnodar	seasonalNotes	edited
+fish-chum	Кета	FISH	PARTIALLY_VERIFIED	Oncorhynchus keta	EXACT	ACCEPTED	5204014	200	311	8,7,10	Sakhalin,Sakhalin Oblast,Kamchatka	seasonalNotes	edited
+fish-sockeye	Нерка	FISH	PARTIALLY_VERIFIED	Oncorhynchus nerka	EXACT	ACCEPTED	5204039	200	317	8,7,6	Kamchatka,Kamchatskiy Kray,Sakhalin Oblast	seasonalNotes	edited
+fish-pink-salmon	Горбуша	FISH	PARTIALLY_VERIFIED	Oncorhynchus gorbuscha	EXACT	ACCEPTED	5204037	200	800	8,7,9	Sakhalin,Kamchatka,Sakhalin Oblast	seasonalNotes	edited
+fish-coho	Кижуч	FISH	PARTIALLY_VERIFIED	Oncorhynchus kisutch	EXACT	ACCEPTED	5204034	200	496	8,7,9	Sakhalin Oblast,Kamchatka Krai,Kamchatka	seasonalNotes	edited
+fish-pollock	Минтай	FISH	PARTIALLY_VERIFIED	Gadus chalcogrammus	EXACT	ACCEPTED	2415769	200	216	9,6,8	Sakhalin Oblast,Kamchatka,Maga Buryatdan	seasonalNotes	edited
+fish-atlantic-cod	Атлантическая треска	FISH	PARTIALLY_VERIFIED	Gadus morhua	EXACT	ACCEPTED	8084280	200	19067	3,2,10	Murmansk,Karelia,Murmansk oblast	seasonalNotes	edited
+fish-pacific-cod	Тихоокеанская треска	FISH	PARTIALLY_VERIFIED	Gadus macrocephalus	EXACT	ACCEPTED	2415853	200	45	8,7,6	Sakhalin,Sakhalin Oblast,Chukot	seasonalNotes	edited
+fish-navaga	Северная навага	FISH	PARTIALLY_VERIFIED	Eleginus nawaga	EXACT	ACCEPTED	5214950	200	38	7,9,2	Murmansk,Karelia,Sakhalin Oblast	seasonalNotes	edited
+fish-far-east-navaga	Дальневосточная навага	FISH	PARTIALLY_VERIFIED	Eleginus gracilis	EXACT	ACCEPTED	5214948	200	201	8,7,9	Sakhalin,Dalnevostochny Okrug,Kamchatka	seasonalNotes	edited
+fish-halibut	Белокорый палтус	FISH	PARTIALLY_VERIFIED	Hippoglossus hippoglossus	EXACT	ACCEPTED	2409218	200	11	2,5,6	Murmansk oblast	seasonalNotes	edited
+fish-greenland-halibut	Чёрный палтус	FISH	PARTIALLY_VERIFIED	Reinhardtius hippoglossoides	EXACT	ACCEPTED	2409383	200	376	2,9,8	Chukotka Autonomous Okrug,Sakhalin	seasonalNotes	edited
+fish-arctic-polar-cod	Сайка	FISH	PARTIALLY_VERIFIED	Boreogadus saida	EXACT	ACCEPTED	2415752	200	2023	9,8,2	Chukotka Autonomous Okrug,Sv,Severo-Zapadny Okrug	seasonalNotes	edited
+animal-stellers-sea-lion	Сивуч	MAMMALS	PARTIALLY_VERIFIED	Eumetopias jubatus	EXACT	ACCEPTED	2433462	200	390	6,7,8	Sakhalin,Kamchatka,Primor'ye	seasonalNotes	edited
+animal-spotted-seal	Ларга	MAMMALS	PARTIALLY_VERIFIED	Phoca largha	EXACT	ACCEPTED	2434791	200	589	8,7,6	Primor'ye,Sakhalin,Kamchatka	seasonalNotes	edited
+animal-sea-otter	Калан	MAMMALS	PARTIALLY_VERIFIED	Enhydra lutris	EXACT	ACCEPTED	2433670	200	192	8,6,7	Sakhalin,Kamchatka,Kamchatka Krai	seasonalNotes	edited
+animal-kamchatka-marmot	Черношапочный сурок	MAMMALS	PARTIALLY_VERIFIED	Marmota camtschatica	EXACT	ACCEPTED	2437376	200	95	8,7,9	Kamchatka,Sakha,Buryat	seasonalNotes	edited
+animal-siberian-musk-deer	Кабарга	MAMMALS	PARTIALLY_VERIFIED	Moschus moschiferus	EXACT	ACCEPTED	2440988	200	104	5,6,12	Irkutsk,Altay,Sakhalin	seasonalNotes	edited
+animal-snow-leopard	Наблюдение за ирбисом	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,seasonalNotes,sourceUrl,evidence,imageAssetPath	edited
+animal-amur-lemming	Амурский лемминг	MAMMALS	PARTIALLY_VERIFIED	Lemmus amurensis	EXACT	ACCEPTED	5219839	200	10	9	Sakha,Amur	seasonalNotes,imageAssetPath	edited
+bird-stellers-sea-eagle	Белоплечий орлан	BIRDS	PARTIALLY_VERIFIED	Haliaeetus pelagicus	EXACT	ACCEPTED	2480445	200	1281	6,7,3	Sakhalin,Kamchatka Krai,Kamchatka	seasonalNotes	edited
+bird-red-crowned-crane	Японский журавль	BIRDS	PARTIALLY_VERIFIED	Grus japonensis	EXACT	ACCEPTED	2474944	200	671	5,4,6	Amur Oblast,Sakhalin,Sahalin (Rossiya)	seasonalNotes	edited
+bird-daurian-crane	Даурский журавль	BIRDS	PARTIALLY_VERIFIED	Grus vipio	EXACT	ACCEPTED	2474942	200	793	5,6,4	Amur Oblast,Amur,Primor'ye	seasonalNotes	edited
+bird-baikal-teal	Клоктун	BIRDS	PARTIALLY_VERIFIED	Sibirionetta formosa	EXACT	ACCEPTED	9235549	200	414	6,5,8	Amur Oblast,Sakha Republic,Chukotka Autonomous Okrug	seasonalNotes	edited
+bird-mandarin	Мандаринка	BIRDS	PARTIALLY_VERIFIED	Aix galericulata	EXACT	ACCEPTED	2498388	200	3225	5,1,11	Moscow City,Moskovskaya oblast (Rossiya),Moskva	seasonalNotes	edited
+plant-korean-pine	Сосна корейская	PLANTS	PARTIALLY_VERIFIED	Pinus koraiensis	EXACT	ACCEPTED	5284979	200	648	9,8,10	Primor'ye,Primorsky Krai,Yevrey	seasonalNotes	edited
+plant-dahurian-larch	Лиственница Гмелина	PLANTS	PARTIALLY_VERIFIED	Larix gmelinii	EXACT	ACCEPTED	2686170	200	5519	8,7,6	Krasnoyarsk,Sakha,Buryat	seasonalNotes	edited
+plant-dwarf-siberian-pine	Кедровый стланик	PLANTS	PARTIALLY_VERIFIED	Pinus pumila	EXACT	ACCEPTED	5285355	200	3689	7,8,6	Kamchatka,Republic of Buryatiya,Sakhalin	seasonalNotes	edited
+plant-rhododendron-dauricum	Рододендрон даурский	PLANTS	PARTIALLY_VERIFIED	Rhododendron dauricum	EXACT	ACCEPTED	7327670	200	3470	5,8,7	Irkutsk,Gorno-Altay,Buryat	seasonalNotes	edited
+plant-siberian-spruce	Ель сибирская	PLANTS	PARTIALLY_VERIFIED	Picea obovata	EXACT	ACCEPTED	5284765	200	9409	7,8,6	Republic of Buryatiya,Khanty-Mansiy,Irkutsk	seasonalNotes	edited
+plant-manchurian-walnut	Орех маньчжурский	PLANTS	PARTIALLY_VERIFIED	Juglans mandshurica	EXACT	ACCEPTED	4205640	200	2313	7,9,8	Moscow City,Primor'ye,Moskva	seasonalNotes	edited
+plant-amur-cork-tree	Бархат амурский	PLANTS	PARTIALLY_VERIFIED	Phellodendron amurense	EXACT	ACCEPTED	3190154	200	1535	8,7,9	Primor'ye,Primorsky Krai,Sakhalin	seasonalNotes	edited
+amphibians-far-eastern-frog	Дальневосточная лягушка	AMPHIBIANS	PARTIALLY_VERIFIED	Rana dybowskii	EXACT	ACCEPTED	2426803	200	1685	5,8,9	Primorskii,Khabarovskii,Primor'ye	seasonalNotes	edited
+amphibians-siberian-frog	Сибирская лягушка	AMPHIBIANS	PARTIALLY_VERIFIED	Rana amurensis	EXACT	ACCEPTED	2426773	200	1815	8,6,7	Khabarovskii,Primorskii,Sakha (Yakutia)	seasonalNotes	edited
+reptiles-pallas-pitviper	Щитомордник Палласа	REPTILES	PARTIALLY_VERIFIED	Gloydius halys	EXACT	ACCEPTED	8544034	200	203	7,8,6	Irkutsk,Krasnoyarsk,Novosibirsk	seasonalNotes	edited
+reptiles-transcaucasian-ratsnake	Закавказский полоз	REPTILES	PARTIALLY_VERIFIED	Zamenis hohenackeri	EXACT	ACCEPTED	2458535	200	11	5,4,6	Dagestan	seasonalNotes	edited
+insects-dybowski-swallowtail	Хвостоносец ксут	INSECTS	PARTIALLY_VERIFIED	Papilio xuthus	EXACT	ACCEPTED	1937819	200	158	7,5,8	Primor'ye,Amur,Altay	seasonalNotes	edited
+insects-maack-swallowtail	Хвостоносец Маака	INSECTS	PARTIALLY_VERIFIED	Papilio maackii	EXACT	ACCEPTED	1938168	200	708	8,7,5	Primor'ye,Sakhalin,Khabarovsk	seasonalNotes	edited
+guide-park-kivach	Заповедник Кивач: подготовка посещения	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-kurshskaya-kosa	Куршская коса: выбор открытой экотропы	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-taganay	Таганай: подготовка маршрута и стоянок	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-zuratkul	Зюраткуль: подъезд и начало маршрута	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-krasnoyarsk-stolby	Красноярские Столбы: посещение по тропам	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-losinyi-ostrov	Лосиный остров: городская прогулка на ООПТ	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-valday	Валдай: подготовка посещения озёр и троп	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-samarskaya-luka	Самарская Лука: маршрут с учётом зонирования	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-kenozero	Кенозерье: визит-центр и разрешение	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-kronotsky	Кроноцкий заповедник: согласование экскурсии	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+safety-mchs-route-notification	МЧС: проверка необходимости уведомления о маршруте	SAFETY	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-weather-warning-bulletin	Гидрометцентр: проверка опасных погодных явлений	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+safety-lost-forest-stop	Потеря ориентировки в лесу	SAFETY	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-rescue-location-report	Как описать своё местоположение спасателям	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+safety-ice-thaw	Лёд во время оттепели и весной	SAFETY	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+safety-ice-current-risk	Лёд у течения и впадения рек	SAFETY	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+gear-tick-protective-clothing	Одежда для мест обитания клещей	GEAR	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+safety-tick-attached	Обнаружен присосавшийся клещ	SAFETY	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,imageAssetPath	same
+guide-mountain-route-weather	Горный маршрут: изменение погоды	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-mchs-return-confirmation	Завершение зарегистрированного маршрута	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-weather-warning-timezone	Часовой пояс погодного предупреждения	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-autumn-forest-visibility	Осенний лес: видимость и раннее возвращение	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+mammal-sable	Соболь	MAMMALS	PARTIALLY_VERIFIED	Martes zibellina	EXACT	ACCEPTED	5218826	200	1238	1,2,3	Khanty-Mansi Autonomous Okrug-Yugra,Magadan,Kamchatka	-	same
+mammal-siberian-chipmunk	Сибирский бурундук	MAMMALS	PARTIALLY_VERIFIED	Eutamias sibiricus	EXACT	SYNONYM	2437450	200	4429	7,8,9	Novosibirsk,Altay,Chelyabinsk	taxon-review	same
+mammal-russian-desman	Русская выхухоль	MAMMALS	PARTIALLY_VERIFIED	Desmana moschata	EXACT	ACCEPTED	2436117	200	68	8,2,5	Nizhegorod,Nizhegorodskaya,Sibérie	-	same
+mammal-bobak	Степной сурок (байбак)	MAMMALS	PARTIALLY_VERIFIED	Marmota bobak	EXACT	ACCEPTED	2437375	200	1661	5,6,4	Voronezh,Nizhegorod,Volgograd	-	same
+mammal-siberian-weasel	Колонок	MAMMALS	PARTIALLY_VERIFIED	Mustela sibirica	EXACT	ACCEPTED	5218972	200	170	1,4,5	Altay,Amur,Primor'ye	-	same
+mammal-gray-marmot	Серый сурок	MAMMALS	PARTIALLY_VERIFIED	Marmota baibacina	EXACT	ACCEPTED	8911743	200	349	6,5,8	Gorno-Altay,Altay,R s f s r	-	same
+mammal-tarbagan	Тарбаган (монгольский сурок)	MAMMALS	PARTIALLY_VERIFIED	Marmota sibirica	EXACT	ACCEPTED	2437372	200	49	6,5,7	Buryat,Zabaykal'ye,R s f s r	-	same
+mammal-common-hamster	Хомяк обыкновенный	MAMMALS	PARTIALLY_VERIFIED	Cricetus cricetus	EXACT	ACCEPTED	2438704	200	442	6,5,8	Bashkortostan,Нижегородская обл.,Tyumen'	-	same
+mammal-roborovski-hamster	Хомячок Роборовского	MAMMALS	PARTIALLY_VERIFIED	Phodopus roborovskii	EXACT	ACCEPTED	2437846	200	9	6,7	Tuva	-	same
+mammal-long-tailed-hamster	Длиннохвостый хомячок	MAMMALS	PARTIALLY_VERIFIED	Cricetulus longicaudatus	EXACT	ACCEPTED	2438769	200	8	8	Buryatiya Republic,Tyva,Tyva Republic	-	same
+mammal-radde-hamster	Хомяк Радде	MAMMALS	PARTIALLY_VERIFIED	Mesocricetus raddei	EXACT	ACCEPTED	2438481	200	6	6,5	Dagestan	imageAssetPath	same
+mammal-rat-like-hamster	Крысовидный хомячок	MAMMALS	PARTIALLY_VERIFIED	Tscherskia triton	EXACT	ACCEPTED	2438828	200	20	6	Primor'ye,Primorskiy Kray,Rakovka	-	same
+safety-thunderstorm-trip	Гроза: перенос выхода	SAFETY	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+safety-autumn-fishing-weather	Осенняя рыбалка: условия отмены выхода	SAFETY	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+gear-bright-forest-clothing	Заметная одежда для лесного выхода	GEAR	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+mammal-tiger	Тигр	MAMMALS	PARTIALLY_VERIFIED	Panthera tigris	EXACT	ACCEPTED	5219416	200	244	2,9,11	Khabarovsk,Primor'ye,Yevrey	-	same
+mammal-leopard	Леопард	MAMMALS	PARTIALLY_VERIFIED	Panthera pardus	EXACT	ACCEPTED	5219436	200	51	2,11,12	Primor'ye,Ussuri Dist.	-	same
+mammal-polar-bear	Белый медведь	MAMMALS	PARTIALLY_VERIFIED	Ursus maritimus	EXACT	ACCEPTED	2433451	200	411	8,9,7	Krasnoyarsk,Chukot,Arkhangel'sk	-	same
+guide-park-pribaikalsky	Прибайкальский национальный парк: проверка маршрута	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-reserve-baikalo-lensky	Байкало-Ленский заповедник: организованное посещение	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-zabaikalsky	Забайкальский национальный парк: план посещения	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-sochi	Сочинский национальный парк: экологические тропы	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-kislovodsky	Кисловодский национальный парк: бережная прогулка	GUIDES	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-bashkiria	Национальный парк Башкирия: оформление посещения	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+guide-park-leopard-land	Земля леопарда: подготовка экскурсии	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+rules-fishing-basin-azov-black-sea	Азово-Черноморский рыбохозяйственный бассейн: поиск правил	REGULATIONS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+rules-fishing-basin-baikal	Байкальский рыбохозяйственный бассейн: поиск правил	REGULATIONS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+rules-fishing-basin-volga-caspian	Волжско-Каспийский рыбохозяйственный бассейн: поиск правил	REGULATIONS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+rules-fishing-basin-west-siberia	Западно-Сибирский рыбохозяйственный бассейн: поиск правил	REGULATIONS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+rules-fishing-basin-northern	Северный рыбохозяйственный бассейн: поиск правил	REGULATIONS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+rules-fishing-basin-east-siberia	Восточно-Сибирский рыбохозяйственный бассейн: поиск правил	REGULATIONS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+rules-fishing-basin-far-east	Дальневосточный рыбохозяйственный бассейн: поиск правил	REGULATIONS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+rules-fishing-basin-western	Западный рыбохозяйственный бассейн: поиск правил	REGULATIONS	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,evidence,imageAssetPath	same
+fish-weatherfish	Вьюн обыкновенный	FISH	PARTIALLY_VERIFIED	Misgurnus fossilis	EXACT	ACCEPTED	2367936	200	83	7,8,6	Bashkortostan,Kursk,Leningrad oblast	-	same
+fish-spined-loach	Щиповка обыкновенная	FISH	PARTIALLY_VERIFIED	Cobitis taenia	EXACT	ACCEPTED	2368185	200	382	8,7,6	Primorsky Kray,Leningrad oblast,Karelia	-	same
+fish-bitterling-eu	Горчак европейский	FISH	PARTIALLY_VERIFIED	Rhodeus amarus	EXACT	ACCEPTED	2360842	200	1157	10,7,8	Kursk,Moscow City,Moskva	-	same
+safety-mushroom-poisoning	Подозрение на отравление грибами	SAFETY	PARTIALLY_VERIFIED	-	-	-	-	-	-	-	-	scientificName,imageAssetPath	edited
+bird-white-throated-dipper	Обыкновенная оляпка	BIRDS	PARTIALLY_VERIFIED	Cinclus cinclus	EXACT	ACCEPTED	2495093	200	4007	1,2,3	Gorno-Altay,Altay,Sverdlovsk	-	same
+bird-eurasian-three-toed-woodpecker	Трёхпалый дятел	BIRDS	PARTIALLY_VERIFIED	Picoides tridactylus	EXACT	ACCEPTED	2477804	200	3596	1,2,6	Moskovskaya oblast (Rossiya),Moskva,Perm'	-	same
+bird-eurasian-wryneck	Вертишейка	BIRDS	PARTIALLY_VERIFIED	Jynx torquilla	EXACT	ACCEPTED	8012314	200	9296	5,6,4	Moskovskaya oblast (Rossiya),Sverdlovsk,Moscow Oblast	-	same
+bird-siberian-jay	Кукша	BIRDS	PARTIALLY_VERIFIED	Perisoreus infaustus	EXACT	ACCEPTED	2482449	200	1729	6,7,8	Bashkortostan,Murmansk,Gorno-Altay	-	same
+fish-common-minnow	Гольян обыкновенный	FISH	PARTIALLY_VERIFIED	Phoxinus phoxinus	EXACT	ACCEPTED	4409653	200	432	8,7,9	Sakhalin Oblast,Leningrad oblast,Altay	-	same
+fish-sunbleak	Верховка	FISH	PARTIALLY_VERIFIED	Leucaspius delineatus	EXACT	ACCEPTED	2362881	200	616	7,8,6	Moskva,Kursk,Moscow City	-	same
+fish-siberian-stone-loach	Сибирский усатый голец	FISH	PARTIALLY_VERIFIED	Barbatula toni	EXACT	ACCEPTED	5204872	200	49	7,8,5	Sakhalin,Primor'ye,Krasnoyarsk	-	same
+bird-horned-puffin	Ипатка	BIRDS	PARTIALLY_VERIFIED	Fratercula corniculata	EXACT	ACCEPTED	2481359	200	965	7,8,6	Kamchatka Krai,Chukotka Autonomous Okrug,Chukot	-	same
+bird-spectacled-guillemot	Очковый чистик	BIRDS	PARTIALLY_VERIFIED	Cepphus carbo	EXACT	ACCEPTED	2481318	200	926	5,6,7	Primor'ye,Sakhalin,Sakhalin Oblast	-	same
+bird-grey-tailed-tattler	Сибирский пепельный улит	BIRDS	PARTIALLY_VERIFIED	Tringa brevipes	EXACT	ACCEPTED	2481722	200	1200	5,8,7	Primor'ye,Sakhalin,Sahalin (Rossiya)	-	same
+bird-brant-goose	Чёрная казарка	BIRDS	PARTIALLY_VERIFIED	Branta bernicla	EXACT	ACCEPTED	5232446	200	2766	9,6,7	Nenets Autonomous Okrug,Yamalo-Nenets Autonomous Okrug,Sakha Republic	-	same
+mammal-snow-leopard-irbis	Снежный барс (ирбис)	MAMMALS	PARTIALLY_VERIFIED	Panthera uncia	EXACT	SYNONYM	2435238	200	13	7,6,12	Gorno-Altay,Krasnoyarsk,Russian SFSR	taxon-review	edited
+mammal-siberian-ibex	Сибирский горный козёл (козерог)	MAMMALS	PARTIALLY_VERIFIED	Capra sibirica	EXACT	ACCEPTED	2441052	200	136	9,8,6	Gorno-Altay,Khakass,Siberia	-	edited
+mammal-muskox	Овцебык	MAMMALS	PARTIALLY_VERIFIED	Ovibos moschatus	EXACT	ACCEPTED	2441108	200	125	7,5,6	Chukot,Krasnoyarsk,Yamal-Nenets	-	edited
+mammal-walrus	Морж	MAMMALS	PARTIALLY_VERIFIED	Odobenus rosmarus	EXACT	ACCEPTED	5218819	200	1697	10,4,5	Chukot,Krasnoyarsk,Arkhangel'sk	-	edited
+mammal-daurian-hedgehog	Даурский ёж	MAMMALS	PARTIALLY_VERIFIED	Mesechinus dauuricus	EXACT	ACCEPTED	2437143	200	15	6,7,8	Buryat,Zabaykal'ye	-	edited
+fish-lenok-sharp-snouted	Ленок острорылый	FISH	PARTIALLY_VERIFIED	Brachymystax lenok	EXACT	ACCEPTED	2351356	200	352	7,9,8	Krasnoyarsk,Irkutsk,Khabarovsk	-	edited
+fish-nelma	Нельма	FISH	NEEDS_VERIFICATION	Stenodus leucichthys nelma	EXACT	SYNONYM	2351351	200	25	7,9,8	Komi Republic,Krasnoyarsk,Krasnoyarskiy Kray	sourceUrl,evidence,taxon-review	same
+fish-muksun	Муксун	FISH	PARTIALLY_VERIFIED	Coregonus muksun	EXACT	ACCEPTED	2351196	200	30	7,8,9	Krasnoyarsk,Tyumen Oblast,Chukot	-	edited
+fish-baikal-omul	Омуль байкальский	FISH	PARTIALLY_VERIFIED	Coregonus migratorius	EXACT	ACCEPTED	2350989	200	20	8,9,10	Buryat,Irkutsk,Krasnoyarsk	-	edited
+fish-sterlet	Стерлядь	FISH	PARTIALLY_VERIFIED	Acipenser ruthenus	EXACT	ACCEPTED	2402168	200	329	5,7,9	Nizhegorod,Khanty-Mansiy,Astrakhan'	-	edited
+fish-amur-snakehead	Змееголов амурский	FISH	PARTIALLY_VERIFIED	Channa argus	EXACT	ACCEPTED	4284921	200	14	5,7,9	Primor'ye,Khabarovsk,Amur	-	edited
+fungi-satans-bolete	Сатанинский гриб	FUNGI	PARTIALLY_VERIFIED	Rubroboletus satanas	EXACT	ACCEPTED	7722553	200	20	8,9,10	Krasnodar,Bashkortostan,Tula	-	edited
+fungi-scarletina-bolete	Дубовик крапчатый	FUNGI	PARTIALLY_VERIFIED	Neoboletus erythropus	EXACT	ACCEPTED	9723190	200	248	7,8,6	Tula,Moskva,Penza	-	edited
+fungi-ugly-milkcap	Груздь чёрный (чернушка)	FUNGI	PARTIALLY_VERIFIED	Lactarius necator	EXACT	ACCEPTED	5248670	200	53	10,8,9	Komi Republic,Khanty-Mansiyskiy Avtonomnyy Okrug,Novosibirsk Oblast	-	edited
+fungi-shaggy-scalycap	Чешуйчатка обыкновенная	FUNGI	PARTIALLY_VERIFIED	Pholiota squarrosa	EXACT	ACCEPTED	2534205	200	845	9,10,8	Moskva,Moscow City,Khanty-Mansiy	-	edited
+fungi-deadly-webcap	Паутинник красноватый	FUNGI	PARTIALLY_VERIFIED	Cortinarius rubellus	EXACT	ACCEPTED	2528663	200	34	8,9,7	Khanty-Mansiyskiy Avtonomnyy Okrug,Khanty-Mansiyskiy Avtonomnyy Okrug-Yugra,Kostroma	-	edited
+fungi-chicken-of-the-woods	Трутовик серно-жёлтый	FUNGI	PARTIALLY_VERIFIED	Laetiporus sulphureus	EXACT	ACCEPTED	9072021	200	4944	6,5,8	Moscow City,Moskva,Nizhegorod	-	edited
+bird-snowy-owl	Белая сова	BIRDS	PARTIALLY_VERIFIED	Bubo scandiacus	EXACT	ACCEPTED	5959143	200	1444	7,2,1	Altay,Krasnoyarsk Krai,Novosibirsk	-	edited
+plant-rhodiola-rosea	Родиола розовая (золотой корень)	PLANTS	PARTIALLY_VERIFIED	Rhodiola rosea	EXACT	ACCEPTED	2985688	200	3903	7,8,6	Murmansk,Murmansk Oblast,Gorno-Altay	-	edited
+plant-korean-ginseng	Женьшень обыкновенный	PLANTS	PARTIALLY_VERIFIED	Panax ginseng	EXACT	ACCEPTED	5372262	200	133	7,6,9	Primorskiy Kray,Primorsky Krai,Primor'ye	-	edited
+fungi-giant-false-morel	Строчок гигантский	FUNGI	PARTIALLY_VERIFIED	Gyromitra gigas	EXACT	ACCEPTED	12197740	200	2550	4,5,6	Moskva,Moscow City,Nizhegorod	-	edited
+fungi-verpa-bohemica	Сморчковая шапочка	FUNGI	PARTIALLY_VERIFIED	Verpa bohemica	EXACT	ACCEPTED	5259057	200	1754	5,4,6	Novosibirsk,Moskva,Altay	-	edited
+fungi-livid-pinkgill	Энтолома ядовитая (оловянная)	FUNGI	PARTIALLY_VERIFIED	Entoloma sinuatum	EXACT	ACCEPTED	2539308	200	20	10,7,8	Volgograd,Adygey,Krasnodar	-	edited
+fungi-velvet-shank	Фламмулина бархатистоножковая (зимний опёнок)	FUNGI	PARTIALLY_VERIFIED	Flammulina velutipes	EXACT	ACCEPTED	3341441	200	307	9,10,11	Khanty-Mansiyskiy Avtonomnyy Okrug,Tomsk,Khanty-Mansi Autonomous Okrug	-	edited
+fungi-hedgehog-sweet-tooth	Ежовик пёстрый	FUNGI	PARTIALLY_VERIFIED	Sarcodon imbricatus	EXACT	ACCEPTED	5238865	200	110	9,8,10	Khanty-Mansi Autonomous Okrug,Khanty-Mansiy,Moskva	-	edited
+fish-chinook-salmon	Чавыча	FISH	PARTIALLY_VERIFIED	Oncorhynchus tshawytscha	EXACT	ACCEPTED	5204024	200	9	7,8,6	Kamchatka,Sakhalin	-	edited
+fish-dolly-varden-malma	Мальма (тихоокеанский голец)	FISH	PARTIALLY_VERIFIED	Salvelinus malma	EXACT	ACCEPTED	4284020	200	828	8,7,1	Sakhalin Oblast,Kamchatka,Kamchatka Krai	-	edited
+fish-masu-salmon-sima	Сима (вишнёвый лосось)	FISH	PARTIALLY_VERIFIED	Oncorhynchus masou	EXACT	ACCEPTED	5711979	200	268	7,9,6	Sakhalin,Sakhalin Oblast,Primor'ye	-	edited
+fish-arctic-grayling	Сибирский хариус	FISH	PARTIALLY_VERIFIED	Thymallus arcticus	EXACT	ACCEPTED	5711974	200	145	7,8,9	Far Eastern District,Komi Republic,Krasnoyarsk	-	edited
+plant-herb-paris	Вороний глаз четырёхлистный	PLANTS	PARTIALLY_VERIFIED	Paris quadrifolia	EXACT	ACCEPTED	5295911	200	13218	5,6,7	Moskva,Moscow City,Sverdlovsk	-	edited
+plant-mezereon-daphne	Волчье лыко (волчеягодник обыкновенный)	PLANTS	PARTIALLY_VERIFIED	Daphne mezereum	EXACT	ACCEPTED	5420852	200	9020	5,7,4	Moskva,Sverdlovsk,Kostroma	-	edited
+plant-water-hemlock-cicuta	Вех ядовитый (цикута)	PLANTS	PARTIALLY_VERIFIED	Cicuta virosa	EXACT	ACCEPTED	5371864	200	6698	7,8,6	Irkutsk,Moskva,Moscow City	-	edited
+plant-red-elderberry	Бузина красная	PLANTS	PARTIALLY_VERIFIED	Sambucus racemosa	EXACT	ACCEPTED	2888723	200	14755	7,5,4	Moskva,Mordovia,Moscow City	-	edited
+plant-marsh-labrador-tea	Багульник болотный	PLANTS	PARTIALLY_VERIFIED	Rhododendron tomentosum	EXACT	ACCEPTED	6400569	200	16558	7,6,8	Khanty-Mansiy,Yamal-Nenets,Murmansk	-	edited
+guide-knots-camp-basics	Базовые походные узлы: булинь, стремя, грейпвайн	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guide-fire-in-rain	Костёр в сырую погоду и под дождём	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guide-navigation-without-gps	Ориентирование без GPS: компас, солнце и линейные ориентиры	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+guide-water-purification-field	Обеззараживание воды в походе	GUIDES	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+safety-hypothermia-field	Переохлаждение (гипотермия): признаки и помощь на маршруте	SAFETY	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence,imageAssetPath	same
+plants-rushes	Ситники	PLANTS	NEEDS_VERIFICATION	-	-	-	-	-	-	-	-	scientificName,sourceUrl,evidence	same
+amphibians-alpine-newt	Альпийский тритон	AMPHIBIANS	NEEDS_VERIFICATION	Ichthyosaura alpestris	EXACT	ACCEPTED	2431783	200	0	-	-	archived,sourceUrl,evidence,imageAssetPath,range-review	same
+mammal-manul	Манул	MAMMALS	PARTIALLY_VERIFIED	Otocolobus manul	EXACT	SYNONYM	2435023	200	394	12,2,3	Zabaykalyskiy kray,Respublika Altay,Respublika Tyva	taxon-review	new
+bird-siberian-crane	Стерх	BIRDS	PARTIALLY_VERIFIED	Grus leucogeranus	EXACT	ACCEPTED	2474961	200	61	6,7,5	Sakha,Amur,Amur Oblast	-	new
+plant-lady-slipper	Башмачок настоящий	PLANTS	PARTIALLY_VERIFIED	Cypripedium calceolus	EXACT	ACCEPTED	2820517	200	5606	6,5,7	Vladimir,Irkutsk,Novosibirsk	-	new
+fish-amur-sleeper	Ротан-головешка	FISH	PARTIALLY_VERIFIED	Perccottus glenii	EXACT	ACCEPTED	2390064	200	1321	8,5,6	Moscow City,Moskva,Mordovia Region	-	new
+fungi-austrian-cup	Саркосцифа австрийская	FUNGI	PARTIALLY_VERIFIED	Sarcoscypha austriaca	EXACT	ACCEPTED	8689016	200	2638	4,5,3	Moskva,Moscow City,Leningrad	-	new
