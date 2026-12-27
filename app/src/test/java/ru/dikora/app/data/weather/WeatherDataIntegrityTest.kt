@@ -379,4 +379,90 @@ class WeatherDataIntegrityTest {
         assertEquals(damaged, prefs.getString("weather_v1", null))
     }
 
+
+    @Test fun delayedResponseCannotReplaceConcurrentCommitWithEarlierReceipt() = runBlocking {
+        val (subject, place) = forecastFixture({ 5000L }) {
+            assertTrue(repository.saveForecast(storedWeather(it)) is WeatherWriteResult.Updated)
+            WeatherForecastResult.Available(storedWeather(it).copy(fetchedAt = 4000, validUntil = 6000))
+        }
+        val fallback = subject.fetchForecast(place) as WeatherForecastResult.Available
+        assertTrue(fallback.fromCache)
+        assertEquals(storedWeather(place), fallback.forecast)
+        assertEquals(fallback.forecast, subject.cachedForecast(place.id))
+    }
+
+    @Test fun selectionRoundTripInvalidatesInFlightResultButKeepsFavoriteAndPhoto() = runBlocking {
+        val (subject, place) = forecastFixture({ 5000L }) {
+            repository.saveNamedPlace("Синтетический регион Б")
+            repository.selectSavedLocation(it)
+            repository.setLocationFavorite(it.id, true)
+            WeatherForecastResult.Available(storedWeather(it))
+        }
+        val photo = photos.file("synthetic.jpg")
+        photo.parentFile!!.mkdirs()
+        photo.writeBytes(byteArrayOf(1, 2, 3))
+        try {
+            val row = WeatherObservation(locationName = "А", temperatureC = 1.0, photoFileName = photo.name)
+            assertTrue(subject.saveObservation(row) is WeatherWriteResult.Updated)
+            assertTrue(subject.fetchForecast(place) is WeatherForecastResult.Failure)
+            val reopened = WeatherRepository(SharedPreferencesWeatherStorage(context), WeatherPhotoStore(context))
+            assertTrue(reopened.findPlaceById(place.id)!!.isFavorite)
+            assertNull(reopened.cachedForecast(place.id))
+            assertFalse(reopened.discardPhoto(photo.name))
+            assertTrue(photo.isFile)
+        } finally {
+            photo.delete()
+        }
+    }
+
+    @Test fun exceptionAfterReopenKeepsStaleCacheAndDoesNotExposeTransportDetails() = runBlocking {
+        val (subject, place) = forecastFixture({ 5000L }) { throw java.io.IOException("private URL") }
+        val failure = subject.fetchForecast(place) as WeatherForecastResult.Failure
+        assertFalse(failure.message.contains("private URL"))
+        assertTrue(subject.saveForecast(storedWeather(place)) is WeatherWriteResult.Updated)
+        val reopened = WeatherRepository(SharedPreferencesWeatherStorage(context), photos, subject.forecastProvider) { 5000L }
+        val result = reopened.fetchForecast(place) as WeatherForecastResult.Available
+        assertEquals(WeatherForecastFallback.ERROR, result.fallback)
+        assertEquals(storedWeather(place), result.forecast)
+        assertEquals(WeatherDataStatus.STALE, result.forecast.status(5000L))
+    }
+
+    @Test fun validatedNetworkRefreshesOnceThenReusesCache() = runBlocking {
+        var calls = 0
+        val (subject, place) = forecastFixture({ 1500L }) {
+            calls++
+            WeatherForecastResult.Available(storedWeather(it))
+        }
+        val events = kotlinx.coroutines.flow.flowOf(false, true, true)
+        val online = subject.refreshWhenOnline(place, events) { true } as WeatherForecastResult.Available
+        assertFalse(online.fromCache)
+        val cached = subject.refreshWhenOnline(place, events) { true } as WeatherForecastResult.Available
+        assertTrue(cached.fromCache)
+        assertEquals(1, calls)
+    }
+
+    @Test fun changedRegionWhileOfflineCancelsPendingRefresh() = runBlocking {
+        var calls = 0
+        val (subject, place) = forecastFixture({ 1500L }) {
+            calls++
+            WeatherForecastResult.Available(storedWeather(it))
+        }
+        val events = kotlinx.coroutines.flow.flow {
+            emit(false)
+            repository.saveNamedPlace("Синтетический регион Б")
+            emit(true)
+        }
+        assertTrue(subject.refreshWhenOnline(place, events) { true } is WeatherForecastResult.Unavailable)
+        assertEquals(0, calls)
+    }
+
+    @Test fun sixHourRainSurvivesReopeningWithoutCreatingHourlyRain() {
+        repository.saveMapPlace("А", "a", 12.125, 179.9999)
+        val place = requireNotNull(repository.locationForMapPlace("a"))
+        val point = WeatherForecastPoint(2000L, precipitationNext6hMm = 1.25)
+        val data = storedWeather(place).copy(current = null, hourly = listOf(point))
+        assertTrue(repository.saveForecast(data) is WeatherWriteResult.Updated)
+        val reopened = WeatherRepository(SharedPreferencesWeatherStorage(context), photos)
+        assertEquals(data, reopened.cachedForecast(place.id))
+    }
 }
