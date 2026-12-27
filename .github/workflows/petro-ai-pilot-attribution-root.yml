@@ -16,15 +16,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-ai-pilot-attribution-root-20261227' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '1dd843c48a18775842a62143da11a5c062544880' && github.event.after == github.sha &&
+      github.event.before == 'd5685eeee53fbd7002ee121f4f0f19ba01f89c2d' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[ai-pilot-attribution-root]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: 1dd843c48a18775842a62143da11a5c062544880
-      SOURCE_TREE: 263529a1013abe218d054f41a6f0af95af641720
+      SOURCE: d5685eeee53fbd7002ee121f4f0f19ba01f89c2d
+      SOURCE_TREE: 8de04749763ad5d127ac455779229596142474df
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -52,8 +52,8 @@ jobs:
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = d9cff3d55c667eba156cbd0436c40250a6494fa2
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiOnlinePilotTransport.kt)" = 4ce3c6a38a922cb0383adb1a32572518fca996cd
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt)" = 91907d5412c009fbfc1bd69e9abfd1981b0af699
-          test "$(git rev-parse HEAD:$p)" = 627978f1b0529ee59aceab1ef8b9baa3c4cb5ba1
-          printf '%s  %s\n' e485b28c27b020b7b615f168e24aba58f06c10865ca5acf45b2510b96751166d "$p" | sha256sum --check
+          test "$(git rev-parse HEAD:$p)" = b17d3d1e1aa9170d42321cb2c85f2b0f396c0ef7
+          printf '%s  %s\n' 0b70be02f8a59fd8cc49c71c8e7b5af0c8fae00fe8e282f1f9f5b1dc37426381 "$p" | sha256sum --check
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = 0b59638ef1a77169745fd1d902e40306f96f231d
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
@@ -61,20 +61,27 @@ jobs:
           test "$(git rev-parse "$SOURCE:$t")" = 233e111d28ed98058909ce8dfb9208f89bea77ae
           cmp <(git show "$SOURCE:$t") "$t"
           echo 'AI_PILOT_ATTRIBUTION_FIXTURE_UNCHANGED_OK'
+          # Exact original diagnostic parent fixture; source and all previous tests pinned by inverse tree.
+          test "$(git rev-parse "$SOURCE:$p")" = 627978f1b0529ee59aceab1ef8b9baa3c4cb5ba1
           python3 - <<'PYDIFF'
-          import os,subprocess
+          import os,re,subprocess
           from pathlib import Path
           p='app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt'
-          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+p])
-          a=b'import ru.dikora.app.data.knowledge.KnowledgeCatalogStorage\n'
-          b=b'import ru.dikora.app.data.knowledge.KnowledgeCatalog\n'+a
-          assert old.count(a)==1 and b not in old and Path(p).read_bytes()==old.replace(a,b)
-          print('AI_PILOT_ATTRIBUTION_ROOT_ONLY_IMPORT_ADDED oldFrames=752,753,758,765 newFrames=753,754,759,766')
+          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+p]).decode()
+          new=Path(p).read_text()
+          # Freeze original assertion/action/deadline call order. Diagnostic-only helper excluded from count.
+          probe_start=new.index('    /** Failure-only bounded probe;')
+          probe_end=new.index('    private fun buildRepository(',probe_start)
+          measured=new[:probe_start]+new[probe_end:]
+          calls=r'\b(assert[A-Z][A-Za-z0-9_]*|perform[A-Z][A-Za-z0-9_]*|routeDeadline|waitUntil|waitForIdle|onBackPressed)\s*\('
+          assert re.findall(calls,old)==re.findall(calls,measured)
+          assert re.findall(r'@Test(?:[^\n]*\n)?\s*fun ([A-Za-z0-9_]+)',old)==re.findall(r'@Test(?:[^\n]*\n)?\s*fun ([A-Za-z0-9_]+)',new)
+          print('AI_PILOT_ATTRIBUTION_ROOT_DIAG_ASSERT_ACTION_ORDER_RETAINED')
           PYDIFF
           export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ai-attribution-red.index"
           git read-tree HEAD
-          git update-index --cacheinfo "100644,4942c98dbeaae54ddc91b9c47bd1a87d316d75f5,$w"
-          git update-index --cacheinfo "100644,bf6f9a8ddf9a55cbac01fa4c66885b53f2b17777,$p"
+          git update-index --cacheinfo "100644,25ac18c3285541e3d386f755ca6e1d16c6c99c5d,$w"
+          git update-index --cacheinfo "100644,627978f1b0529ee59aceab1ef8b9baa3c4cb5ba1,$p"
           test "$(git write-tree)" = "$SOURCE_TREE"
           unset GIT_INDEX_FILE
           rm -f "$RUNNER_TEMP/exact-ai-attribution-red.index"
@@ -169,17 +176,29 @@ jobs:
           print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_STRICT6_GREEN_METADATA_OK')
           base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52176370132'
           r=get('');j=get('/jobs?filter=latest&per_page=100')
-          assert r['id']==52176370132 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['id']==52176370132 and r['head_sha']=='1dd843c48a18775842a62143da11a5c062544880' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
           assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
           assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
           assert j['total_count']==1 and len(j['jobs'])==1
-          job=j['jobs'][0];assert job['id']==161343241543 and job['run_id']==52176370132 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          job=j['jobs'][0];assert job['id']==161343241543 and job['run_id']==52176370132 and job['head_sha']=='1dd843c48a18775842a62143da11a5c062544880' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
           steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
           for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata'):
               assert steps.get(n)==('completed','success')
           assert steps.get('Run exact normal and large actual root methods independently without packages')==('completed','failure')
           assert steps.get('Require four actual root GREENs with all privacy and cleanup receipts')==('completed','failure')
           print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_COMPILE_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52178412491'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52178412491 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161349833414 and job['run_id']==52178412491 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large actual root methods independently without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Require four actual root GREENs with all privacy and cleanup receipts')==('completed','failure')
+          print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_RUNTIME_FAILURE_METADATA_OK')
           PY
       - name: Run exact normal and large actual root methods independently without packages
         shell: bash
@@ -233,6 +252,9 @@ jobs:
                   out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
                   for l in out:
                       if re.fullmatch(r'(?:AI_PILOT_ATTRIBUTION_ROOT_(?:OK|AI_CLEANUP)|STAGE2_JOURNAL_(?:FIXTURE|GUARD|FIXTURE_RELEASE)) [A-Za-z0-9_= ]+',l):print(l)
+                      if re.fullmatch(r'AI_PILOT_ROOT_FAILURE case=(?:remote|fallback)(?:Normal|Large) scope=(?:enter|rating_positive|rating_negative|user|remote|fallback|ordinary|other) phase=(?:target_await|target_scroll|target_display|target_enabled|target_width|target_height|target_click|composer_await|composer_exists|list_await|list_display|index|rating_lookup|rating_scroll|rating_display|rating_role|rating_width|rating_height|label_lookup|label_scroll|label_display|label_bounds|label_layout|label_exact|label_visible_end|label_overflow|label_lines|label_glyphs|label_ink|label_contrast) kind=(?:compose_timeout|app_not_idle|assertion|illegal_argument|illegal_state|other)',l):print(l)
+                      m=re.fullmatch(r'AI_PILOT_ROOT_FAILURE_NODE case=(?:remote|fallback)(?:Normal|Large) scope=(?:list|composer|privacy|header|dock|target) count=(-1|0|1|2) fullW=(-1|[0-9]{1,4}) fullH=(-1|[0-9]{1,4}) visibleW=(-1|[0-9]{1,4}) visibleH=(-1|[0-9]{1,4})',l)
+                      if m and all(-1<=int(x)<=4096 for x in m.groups()) and (m.group(1)=='1' or all(v=='-1' for v in m.groups()[1:])):print(l)
                   good=True
                   for t in rows:
                       n=t.get('name');assert t.get('classname')==cls and t.find('skipped') is None

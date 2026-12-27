@@ -97,6 +97,7 @@ class AiSyntheticPilotAttributionRootUiTest {
     private var ownedJournal: FreshJournalFixture? = null
     private var ownedAi: SharedPreferences? = null
     private var ownedAiContext: Context? = null
+    private var diagnosticCase = "unset"
 
     // The outer rule runs its finally only AFTER the inner Compose/ActivityScenario
     // rule has disposed the actual root. Closing a live root's Room database would
@@ -193,6 +194,7 @@ class AiSyntheticPilotAttributionRootUiTest {
     }
 
     private fun render(case:String,remote:Boolean,widthExpected:Int,heightExpected:Int,fontExpected:Float) {
+        diagnosticCase=case
         val label="Инструменты"; val slug="tools"; val caseBits="11001"
         val dark = false
         // Intentionally OFF: editorial reference photography is not a glass effect.
@@ -342,10 +344,23 @@ class AiSyntheticPilotAttributionRootUiTest {
             search.performTextInput("Локальный помощник")
             val target=button and hasText("Локальный помощник") and hasClickAction() and hasAnyAncestor(hasTestTag(hubTag))
             fun enter() {
-                await(target,routeDeadline()).performScrollTo().assertIsDisplayed().assertIsEnabled()
-                    .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).performTouchInput{click(center)}
-                await(hasTestTag("dv_ai_question"),routeDeadline()).assertExists()
-                await(messageList,routeDeadline()).assertIsDisplayed()
+                var phase="target_await"
+                try {
+                    val entry=await(target,routeDeadline())
+                    phase="target_scroll";entry.performScrollTo()
+                    phase="target_display";entry.assertIsDisplayed()
+                    phase="target_enabled";entry.assertIsEnabled()
+                    phase="target_width";entry.assertWidthIsAtLeast(48.dp)
+                    phase="target_height";entry.assertHeightIsAtLeast(48.dp)
+                    phase="target_click";entry.performTouchInput{click(center)}
+                    phase="composer_await";val composer=await(hasTestTag("dv_ai_question"),routeDeadline())
+                    phase="composer_exists";composer.assertExists()
+                    phase="list_await";val list=await(messageList,routeDeadline())
+                    phase="list_display";list.assertIsDisplayed()
+                } catch(failure:Throwable) {
+                    runCatching { rootFailure("enter",phase,failure) }
+                    throw failure
+                }
             }
             fun scroll(index:Int) {
                 await(messageList,routeDeadline()).performScrollToIndex(index)
@@ -362,8 +377,19 @@ class AiSyntheticPilotAttributionRootUiTest {
             assertEquals(0,compose.onAllNodes(hasText("Локальный ответ DALVETER") and layout,useUnmergedTree=true).fetchSemanticsNodes().size)
             val ratio=completeLabel(expected,colors.surface)
             for(action in listOf("Полезно","Не помогло")) {
-                scroll(1)
-                compose.onNodeWithText(action).performScrollTo().assertIsDisplayed().assertHasClickAction().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+                var phase="index"
+                try {
+                    scroll(1)
+                    phase="rating_lookup";val rating=compose.onNodeWithText(action)
+                    phase="rating_scroll";rating.performScrollTo()
+                    phase="rating_display";rating.assertIsDisplayed()
+                    phase="rating_role";rating.assertHasClickAction()
+                    phase="rating_width";rating.assertWidthIsAtLeast(48.dp)
+                    phase="rating_height";rating.assertHeightIsAtLeast(48.dp)
+                } catch(failure:Throwable) {
+                    runCatching { rootFailure(if(action=="Полезно")"rating_positive" else "rating_negative",phase,failure,hasText(action)) }
+                    throw failure
+                }
             }
             scroll(3)
             val ordinaryRatio=completeLabel("Справка DALVETER · без нейросети",colors.surface)
@@ -710,26 +736,72 @@ class AiSyntheticPilotAttributionRootUiTest {
         println("AI_PILOT_ATTRIBUTION_ROOT_AI_CLEANUP owned=1 empty=1")
     }
     private fun completeLabel(value:String,background:Color):Int {
-        val node=compose.onNode(hasText(value) and layout,useUnmergedTree=true).performScrollTo().assertIsDisplayed()
-        assertUnclipped(node,value)
-        val results=mutableListOf<TextLayoutResult>()
+        var phase="label_lookup"
+        try {
+        val node=compose.onNode(hasText(value) and layout,useUnmergedTree=true)
+        phase="label_scroll";node.performScrollTo()
+        phase="label_display";node.assertIsDisplayed()
+        phase="label_bounds";assertUnclipped(node,value)
+        phase="label_layout";val results=mutableListOf<TextLayoutResult>()
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(results))}
         val l=results.single()
         val bounds=node.fetchSemanticsNode().boundsInWindow
-        assertEquals(value,l.layoutInput.text.text)
-        assertEquals(value.length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
-        assertFalse(l.didOverflowHeight||l.multiParagraph.didExceedMaxLines||(0 until l.lineCount).any(l::isLineEllipsized))
-        for(line in 0 until l.lineCount) assertTrue(l.getLineLeft(line)>=-1f&&l.getLineRight(line)<=bounds.width+1f&&l.getLineTop(line)>=-1f&&l.getLineBottom(line)<=bounds.height+1f)
-        value.forEachIndexed{index,c->if(!c.isWhitespace()){
+        phase="label_exact";assertEquals(value,l.layoutInput.text.text)
+        phase="label_visible_end";assertEquals(value.length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
+        phase="label_overflow";assertFalse(l.didOverflowHeight||l.multiParagraph.didExceedMaxLines||(0 until l.lineCount).any(l::isLineEllipsized))
+        phase="label_lines";for(line in 0 until l.lineCount) assertTrue(l.getLineLeft(line)>=-1f&&l.getLineRight(line)<=bounds.width+1f&&l.getLineTop(line)>=-1f&&l.getLineBottom(line)<=bounds.height+1f)
+        phase="label_glyphs";value.forEachIndexed{index,c->if(!c.isWhitespace()){
             val g=l.getBoundingBox(index)
             assertTrue(g.left>=-1f&&g.right<=bounds.width+1f&&g.top>=-1f&&g.bottom<=bounds.height+1f)
         }}
-        val ink=l.layoutInput.style.color
+        phase="label_ink";val ink=l.layoutInput.style.color
         assertTrue(ink!=Color.Unspecified&&background!=Color.Unspecified&&ink.alpha==1f&&background.alpha==1f)
         val a=ink.luminance();val b=background.luminance()
         val ratio=(maxOf(a,b)+.05f)/(minOf(a,b)+.05f)
-        assertTrue(ratio>=4.5f)
+        phase="label_contrast";assertTrue(ratio>=4.5f)
         return (ratio*1000f).roundToInt()
+        } catch(failure:Throwable) {
+            val labelScope=when(value) {"Ты"->"user";onlineLabel->"remote";offlineLabel->"fallback";"Справка DALVETER · без нейросети"->"ordinary";else->"other"}
+            runCatching { rootFailure(labelScope,phase,failure,hasText(value) and layout,unmerged=true) }
+            throw failure
+        }
+    }
+
+    /** Failure-only bounded probe; no clicks, waits, scrolling, state updates or raw text. */
+    private fun rootFailure(scope:String,phase:String,failure:Throwable,target:SemanticsMatcher?=null,unmerged:Boolean=false) {
+        val kind=when {
+            failure.javaClass.simpleName=="ComposeTimeoutException"->"compose_timeout"
+            failure.javaClass.simpleName=="AppNotIdleException"->"app_not_idle"
+            failure is AssertionError->"assertion"
+            failure is IllegalArgumentException->"illegal_argument"
+            failure is IllegalStateException->"illegal_state"
+            else->"other"
+        }
+        println("AI_PILOT_ROOT_FAILURE case=$diagnosticCase scope=$scope phase=$phase kind=$kind")
+        if(kind=="app_not_idle")return
+        fun probe(nodeScope:String,matcher:SemanticsMatcher,tree:Boolean=false) {
+            var count=-1
+            var fullW=-1;var fullH=-1;var visibleW=-1;var visibleH=-1
+            runCatching {
+                val nodes=compose.onAllNodes(matcher,useUnmergedTree=tree).fetchSemanticsNodes()
+                count=nodes.size.coerceAtMost(2)
+                if(count==1) {
+                    val node=compose.onNode(matcher,useUnmergedTree=tree)
+                    fun bounded(value:Float)=if(value.isFinite()&&value>=0f&&value<=4096f)value.roundToInt() else -1
+                    val full=node.getUnclippedBoundsInRoot()
+                    fullW=bounded((full.right-full.left).value); fullH=bounded((full.bottom-full.top).value)
+                    val visible=node.getBoundsInRoot()
+                    visibleW=bounded((visible.right-visible.left).value);visibleH=bounded((visible.bottom-visible.top).value)
+                }
+            }
+            println("AI_PILOT_ROOT_FAILURE_NODE case=$diagnosticCase scope=$nodeScope count=$count fullW=$fullW fullH=$fullH visibleW=$visibleW visibleH=$visibleH")
+        }
+        probe("list",messageList)
+        probe("composer",hasTestTag("dv_ai_question"))
+        probe("privacy",hasTestTag("dv_ai_privacy_summary"))
+        probe("header",hasText("ИИ-помощник") and layout,true)
+        probe("dock",dock)
+        if(target!=null)probe("target",target,unmerged)
     }
     private fun buildRepository(
         context: Context,
