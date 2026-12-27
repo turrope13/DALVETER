@@ -55,3 +55,12 @@ class Encyclopedia55(unittest.TestCase):
             self.assertEqual({"TAXONOMY", "RUSSIAN_OCCURRENCES"}, {e["kind"] for e in item["evidence"]})
             self.assertEqual(item["imageAssetPath"], self.credits[key]["assetPath"])
             self.assertTrue(item["isOfflineAvailable"])
+
+    def test_android_deeds_match_offline_policy(self):
+        from check_licenses import APP_MATCHER, matcher_drift
+        source = APP_MATCHER.read_text(encoding="utf-8")
+        self.assertEqual([], matcher_drift(source))
+        self.assertEqual(["CC-BY-SA-3.0-NL"], matcher_drift(
+            source.replace("/licenses/by-sa/3.0/nl", "/licenses/by-sa/3.0/de")))
+        self.assertEqual(["CC-BY-2.5"], matcher_drift(
+            source.replace('"CC-BY-2.5"', '"CC-BY-2.6"')))
