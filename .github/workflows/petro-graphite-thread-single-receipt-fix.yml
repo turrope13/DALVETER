@@ -1,0 +1,239 @@
+name: DALVETER Graphite original snapshot thread diagnostic receipt fix (no packages)
+on:
+  push:
+    branches: ['integration/petro-graphite-thread-single-receipt-fix-20261227']
+    paths: ['.github/workflows/petro-graphite-thread-single-receipt-fix.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-graphite-thread-single-receipt-fix
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-graphite-thread-single-receipt-fix-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '4eb42e6877fc7bd6eb877954ab89d656141ecd67' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[graphite-thread-single-receipt-fix]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 4eb42e6877fc7bd6eb877954ab89d656141ecd67
+      SOURCE_TREE: 705e4cee9466b4ea4450d74974c8e19be28bb569
+      BASE: 2c0a96a8b7b94dcbce5e85b6448b9ebc1c3ae5de
+      BASE_TREE: f7bf93fb7eda8fbb6dcb4f628ae6c2c591628c74
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact one test-only diagnostic and unchanged production source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          weather=app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt
+          test "$(git diff --name-status "$BASE" "$SOURCE")" = "$(printf 'M\t%s\n' "$weather")"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-graphite-thread-single-receipt-fix.yml)"
+          test "$(git rev-parse "$BASE:$weather")" = 1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953
+          test "$(git rev-parse "HEAD:$weather")" = f5274dcdd85dfcde823ed854f8ae50c6b0a7414b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-graphite.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-graphite-thread-single-receipt-fix.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          git update-index --cacheinfo 100644,1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953,"$weather"
+          test "$(git write-tree)" = "$BASE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-graphite.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/libs.versions.toml)" = 124a6f9006421e18a88c4bb4376ab76b5e2e9fb1
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-graphite-thread-single-receipt-fix" >> "$GITHUB_ENV"
+          echo 'GRAPHITE_SCOPE_OK exact one test only; production and all other source unchanged'
+      - name: Bind exact focused diagnostic prior gate failure and last accepted full receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          prefix='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'
+          rows=[
+              (52157113009,161281234060,'a0ce300fa2ef784e4849588b27e5f5a05ca25144','integration/petro-graphite-thread-single-20261227','.github/workflows/petro-graphite-thread-single.yml','DALVETER Graphite original snapshot thread diagnostic (no packages)','failure',{'Verify exact one test-only diagnostic and unchanged production source':'success','Bind exact focused diagnostic and last accepted full receipts':'success','Resolve actual Compose runtime metadata and run original Graphite method':'failure','Classify exact single method and bounded thread evidence without packaging':'failure'}),
+              (52155436914,161275909200,'6c49c2bb624c51e26c5bc088296c60c858b8a76b','integration/petro-systemic-compose-focused38-20261227','.github/workflows/petro-systemic-compose-focused38.yml','DALVETER systemic Compose focused original 38 diagnostic (no packages)','success',{'Verify exactly three test-only diagnostics and unchanged production source':'success','Bind exact failed full and last accepted full receipts':'success','Run three original class contexts with original fork policy and observed order':'success','Classify exact original identities observed worker order and safe diagnostic markers':'success'}),
+              (52136147459,161214092831,'1e3936783dd5e9d41b38a5493f0178ba5e1b086a','integration/petro-round4ab-r59-neutral-partitioned-full-index-fix-20261227','.github/workflows/petro-round4ab-r59-neutral-partitioned-full-index-fix.yml','DALVETER Round4AB R59 neutral partitioned full regression index fix (no visual acceptance)','success',{'Verify source scope and existing wrapper':'success','Verify full JVM evidence, exact known skip and Lint without packaging':'success'}),
+          ]
+          allowed={prefix+str(row[0])+suffix for row in rows for suffix in ('','/jobs?filter=latest&per_page=100')}
+          def get(url):
+              assert url in allowed
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          for run,job_id,head,branch,path,name,conclusion,needed in rows:
+              base=prefix+str(run);r=get(base);j=get(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path and r['name']==name
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']==conclusion
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0];assert job['id']==job_id and job['head_sha']==head and job['status']=='completed' and job['conclusion']==conclusion
+              steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+              for step,state in needed.items():assert steps.get(step)==('completed',state)
+              print('GRAPHITE_PRIOR_METADATA_OK',run,job_id,conclusion)
+          PYMETA
+      - name: Resolve actual Compose runtime metadata and run original Graphite method
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/graphite-versions.init.gradle" <<'GROOVY'
+          gradle.projectsEvaluated {
+            def p=gradle.rootProject.project(':app')
+            p.tasks.register('graphiteExactComposeVersions') {
+              doLast {
+                def cfg=p.configurations.getByName('debugUnitTestRuntimeClasspath')
+                def ids=cfg.incoming.resolutionResult.allComponents.collect{ it.id }.findAll{ it instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier }
+                def requested=[
+                  'androidx.compose.runtime:runtime-android',
+                  'androidx.compose.ui:ui-android',
+                  'androidx.compose.ui:ui-test-android',
+                  'androidx.compose.ui:ui-test-junit4-android'
+                ]
+                requested.each{ coordinate ->
+                  def matched=ids.findAll{ it.group+':'+it.module==coordinate }
+                  assert matched.size()==1 : 'Expected exactly one selected Compose Android component'
+                  def selected=matched[0].version
+                  assert selected==~ /[0-9]+\.[0-9]+\.[0-9]+([A-Za-z0-9.-]+)?/
+                  logger.lifecycle('GRAPHITE_SELECTED '+coordinate+' '+selected)
+                  assert selected=='1.7.6' : 'Compose version mismatch; hold primary source mapping; no version forcing'
+                }
+              }
+            }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/graphite-versions.init.gradle")
+          dry="$RUNNER_TEMP/graphite-dry.txt"
+          method=ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest.swissGraphiteEditorialPhoto
+          bash gradlew "${args[@]}" :app:graphiteExactComposeVersions :app:testDebugUnitTest --tests "$method" --dry-run > "$dry" 2>&1
+          grep -q '^:app:graphiteExactComposeVersions SKIPPED$' "$dry"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$dry"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$dry"; then exit 1; fi
+          bash gradlew "${args[@]}" :app:graphiteExactComposeVersions > "$RUNNER_TEMP/graphite-versions.log" 2>&1 || {
+            grep -E '^GRAPHITE_SELECTED androidx\.compose\.(runtime|ui):[a-z0-9-]+ [0-9][A-Za-z0-9.-]*$' "$RUNNER_TEMP/graphite-versions.log" || true
+            echo 'GRAPHITE_VERSION_GATE_HOLD no test run'
+            exit 1
+          }
+          grep -E '^GRAPHITE_SELECTED androidx\.compose\.(runtime|ui):[a-z0-9-]+ 1\.7\.6$' "$RUNNER_TEMP/graphite-versions.log"
+          test "$(grep -Ec '^GRAPHITE_SELECTED androidx\.compose\.(runtime|ui):[a-z0-9-]+ 1\.7\.6$' "$RUNNER_TEMP/graphite-versions.log")" = 4
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" :app:testDebugUnitTest --tests "$method" > "$RUNNER_TEMP/graphite.log" 2>&1 || rc=$?
+          test "$rc" = 0 || test "$rc" = 1
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/graphite.rc"
+          echo "GRAPHITE_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/graphite.log" | tail -20 || true
+      - name: Classify exact single method and bounded thread evidence without packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          versions=temp/'graphite-versions.log'
+          assert versions.is_file() and versions.stat().st_size<=160_000_000
+          selected=[m.groups() for line in versions.open(errors='replace') if (m:=re.fullmatch(r'GRAPHITE_SELECTED (androidx\.compose\.(?:runtime|ui):[a-z0-9-]+) ([0-9][A-Za-z0-9.-]*)\s*',line))]
+          assert len(selected)==4 and dict(selected)=={c:'1.7.6' for c in ('androidx.compose.runtime:runtime-android','androidx.compose.ui:ui-android','androidx.compose.ui:ui-test-android','androidx.compose.ui:ui-test-junit4-android')}
+          cls='ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest'
+          method='swissGraphiteEditorialPhoto'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].name=='TEST-'+cls+'.xml'
+          p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+          root=ET.parse(p).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='1'
+          cases=list(root.iter('testcase'));assert len(cases)==1
+          case=cases[0];assert case.get('classname')==cls and case.get('name')==method and case.find('skipped') is None
+          errors=case.findall('failure')+case.findall('error');assert len(errors)<=1
+          result='FAIL' if errors else 'PASS'
+          assert (temp/'graphite.rc').read_text().strip()==('1' if errors else '0')
+          digest=hashlib.sha256(json.dumps([[cls,method]],separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          assert digest=='a076af9ea59508abf4652a2f5b2785e996681381f0a7ab1ca9cb7f79fe7cc51d'
+          print('GRAPHITE_EXACT',1,'suite',1,'result',result,'digest',digest)
+          lines=[line for node in root.iter('system-out') for line in (node.text or '').splitlines()]
+          pattern=r'GRAPHITE_DRAW phase=(begin|end) kind=(rule|photo) ordinal=([1-4]) tid=([0-9]{1,19}) mainTid=([0-9]{1,19}) sameLooper=(0|1)'
+          draws=[m.groups() for line in lines if (m:=re.fullmatch(pattern,line))]
+          assert len(draws)<=8
+          expected=[(phase,kind,str(i)) for i,kind in enumerate(('rule','photo','rule','photo'),1) for phase in ('begin','end')]
+          assert [x[:3] for x in draws]==expected[:len(draws)]
+          for phase,kind,ordinal,tid,main,looper in draws:
+              assert 0<int(tid)<2**63 and 0<int(main)<2**63
+              print('GRAPHITE_DRAW',phase,kind,ordinal,'tid',tid,'mainTid',main,'sameLooper',looper,'sameThread',int(tid==main))
+          pass_markers=lines.count('GRAPHITE_METHOD_RESULT state=PASS')
+          fail_pattern=r'GRAPHITE_METHOD_RESULT state=FAIL kind=(snapshot_multi_thread|other) stage=(before_draws|between_draws|rule_draw|photo_draw) previousTid=([0-9]{1,19}|na) currentTid=([0-9]{1,19}|na)'
+          failure_markers=[m.groups() for line in lines if (m:=re.fullmatch(fail_pattern,line))]
+          assert pass_markers+len(failure_markers)<=1
+          photo_pattern=r'WEATHER_V2_NATIVE_PHOTO_OK section=(forecast|hourly) samples=([0-9]{1,6}) bins=([0-9]{1,6}) matched=([0-9]{1,6}) bright=([0-9]{1,6})/([0-9]{1,6}) dark=([0-9]{1,6})/([0-9]{1,6})'
+          photos=[m.groups() for line in lines if (m:=re.fullmatch(photo_pattern,line))]
+          assert len(photos)<=2 and [x[0] for x in photos]==['forecast','hourly'][:len(photos)]
+          for section,samples,bins,matched,bright,bm,dark,dm in photos:
+              samples,bins,matched,bright,bm,dark,dm=map(int,(samples,bins,matched,bright,bm,dark,dm))
+              assert samples>=100 and bins>=12 and matched*100>=samples*75 and bright>=10 and bm*100>=bright*60 and dark>=10 and dm*100>=dark*60
+              print('GRAPHITE_NATIVE_PHOTO',section,samples,bins,matched,bright,bm,dark,dm)
+          if result=='PASS':
+              assert pass_markers==1 and len(draws)==8 and len(photos)==2
+              print('GRAPHITE_FRESH_PASS', 'all_draws_main_looper', int(all(x[3]==x[4] and x[5]=='1' for x in draws)), 'prior cause not reproduced')
+          if errors:
+              e=errors[0];typ=e.get('type','')
+              assert re.fullmatch(r'[A-Za-z_][A-Za-z0-9_$.]{0,159}',typ)
+              print('GRAPHITE_EXCEPTION_TYPE',typ)
+              known=r'(?:java\.lang\.IllegalArgumentException: )?Detected multithreaded access to SnapshotStateObserver: previousThreadId=([0-9]{1,19})\), currentThread=\{id=([0-9]{1,19}), name=[^\r\n]*\}\. Note that observation on multiple threads in layout/draw is not supported\. Make sure your measure/layout/draw for each Owner \(AndroidComposeView\) is executed on the same thread\.'
+              witness=re.fullmatch(known,e.get('message','')) if typ=='java.lang.IllegalArgumentException' else None
+              if witness and 0<int(witness[1])<2**63 and 0<int(witness[2])<2**63 and witness[1]!=witness[2]:
+                  print('GRAPHITE_XML_SNAPSHOT_MULTI_THREAD',witness[1],witness[2])
+              frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app\.|androidx\.compose\.|androidx\.test\.espresso\.|org\.robolectric\.)[A-Za-z0-9_$.<>]+\((?:[A-Za-z0-9_$.]+\.(?:kt|java):[0-9]{1,6}|Native Method|Unknown Source)\))',e.text or '')
+              for frame in frames[:20]:print('GRAPHITE_SAFE_FRAME',frame)
+              if failure_markers:
+                  kind,stage,previous,current=failure_markers[0]
+                  if kind=='snapshot_multi_thread':assert previous!='na' and current!='na' and int(previous)!=int(current) and 0<int(previous)<2**63 and 0<int(current)<2**63
+                  else:assert previous==current=='na'
+                  print('GRAPHITE_METHOD_FAILURE',kind,stage,previous,current)
+              else:
+                  print('GRAPHITE_METHOD_FAILURE_MARKER_UNAVAILABLE no body failure witnessed')
+          print('GRAPHITE_DIAGNOSTIC_ONLY no full acceptance; no production fix; no prior failure causality inferred')
+          PY
