@@ -13,7 +13,7 @@ import org.robolectric.annotation.Config
 class KnowledgeTaxonomyReview25Test {
     @Test fun reviewedTaxaKeepStableIdsAndExplicitEvidenceScope() {
         val catalog = AssetKnowledgeCatalogProvider(ApplicationProvider.getApplicationContext<Context>()).load().getOrThrow()
-        assertTrue(catalog.revision >= 25)
+        assertTrue(catalog.revision >= 56)
         val reviewed = mapOf(
             // Revision 36 now supplies explicit taxonomy evidence for pike.
             "fish-pike" to "Esox lucius",
@@ -26,11 +26,11 @@ class KnowledgeTaxonomyReview25Test {
             "mammal-brown-bear" to "Ursus arctos",
             "mammal-eurasian-beaver" to "Castor fiber"
         )
-        val snippetOnly = mapOf(
+        val withOccurrences = mapOf(
             "bird-great-spotted-woodpecker" to "Dendrocopos major"
         )
         val entries = catalog.articles.map { KnowledgeEntry(it, KnowledgePersonalRecord(it.id)) }
-        for ((id, name) in reviewed + snippetOnly) {
+        for ((id, name) in reviewed + withOccurrences) {
             val a = catalog.articles.single { it.id == id }
             assertEquals(name, a.scientificName)
             assertTrue(a.isOfflineAvailable)
@@ -42,9 +42,19 @@ class KnowledgeTaxonomyReview25Test {
                 assertEquals(KnowledgeEvidenceKind.TAXONOMY, a.evidence.single().kind)
                 assertEquals(a.sourceUrl, a.evidence.single().sourceUrl)
             } else {
-                assertEquals(KnowledgeSourceStatus.NEEDS_VERIFICATION, a.sourceStatus)
-                assertNull(a.verifiedAt)
-                assertTrue(a.evidence.isEmpty())
+                // R56 documents taxonomy and Russian records only.
+                assertEquals(KnowledgeSourceStatus.PARTIALLY_VERIFIED, a.sourceStatus)
+                assertEquals(56, a.catalogRevision)
+                assertEquals(1798329600000L, a.verifiedAt)
+                val taxonomy = "https://api.gbif.org/v1/species/2477968"
+                val occurrences = "https://api.gbif.org/v1/occurrence/search?" +
+                    "country=RU&taxon_key=2477968&limit=0&facet=month&facet=stateProvince"
+                assertEquals(taxonomy, a.sourceUrl)
+                assertEquals(2, a.evidence.size)
+                assertEquals(setOf(
+                    KnowledgeEvidence(KnowledgeEvidenceKind.TAXONOMY, "2026-12-27", taxonomy),
+                    KnowledgeEvidence(KnowledgeEvidenceKind.RUSSIAN_OCCURRENCES, "2026-12-27", occurrences)
+                ), a.evidence.toSet())
             }
             assertTrue(searchKnowledge(entries, query = name).any { it.article.id == id })
         }
