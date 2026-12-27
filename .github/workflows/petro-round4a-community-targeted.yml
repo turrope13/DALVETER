@@ -1,0 +1,219 @@
+name: DALVETER Round4A exact Community integration target (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4a-community-20261227']
+    paths: ['.github/workflows/petro-round4a-community-targeted.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-round4a-community-targeted
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4a-community-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '009dde77bc0fbe12d0a016e9a852b56afa368ab5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4a-community-targeted]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 009dde77bc0fbe12d0a016e9a852b56afa368ab5
+      SOURCE_TREE: 0289801fd77b364ac67d4358d6b258f4e7573f34
+      ROUND3: 64424a1181a572204a530630011c930ca910a1f0
+      ROUND3_TREE: df3f092f70ba7996a8cf187ae603d11be623d364
+      ROUND3_FULL_HEAD: 74eda3b515e7bbd6da4ed704e6c0158280d36b6e
+      COMMUNITY_DONOR: 3315063e834b829df10052298a14c448bfe12069
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact Round4A source-only overlay and Round3 parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $ROUND3"
+          test "$(git rev-parse "$ROUND3^{tree}")" = "$ROUND3_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-round4a-community-targeted.yml)"
+          test "$(git diff --name-status "$ROUND3" "$SOURCE")" = "$(printf 'M\t%s\nA\t%s\nA\t%s\n' app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)"
+          test "$(git rev-parse "$ROUND3":app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = 38fccdb4ee33605d4abb21fb47ce9f592f52bb44
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = d9faef3f8adaa5f44ad90021ee598b26295f335a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt)" = 4d2317bedf12f42c7aa55250f3ebea9049348429
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialUiTest.kt)" = fb2332c4d6529cf157bd6ffdebe9956496269ce8
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialRedUiTest.kt)" = 658396b10fe00d52182d73e00e91c76d57e1ab26
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)" = bd6d53d39a8a9228577f6e77cb07a0da16a3af71
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterSwissPhotoAssetTest.kt)" = ef1f3739e552a047abe82af43b1a7a5c92f6bcf1
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = 44c8067a2be0a566a55ebd12e217331d0a7447d4
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/manifest.json)" = 463686cedff4bc74ec1d85bce5dad6ce7da423c7
+          printf '%s\n' 'a4cdd0c2320d3684b7d4fa0022a739f70900b7a48d90a6be5ed7d2603148d494  app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt' '9c6b7e21c23bff7c4732e44431578d880316d7c0a5cc2e309f3ccc8ff14bb5eb  app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/round4a-community-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-round4a-community-targeted.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          git update-index --cacheinfo 100644,38fccdb4ee33605d4abb21fb47ce9f592f52bb44,app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt
+          test "$(git write-tree)" = "$ROUND3_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/round4a-community-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-round4a-community" >> "$GITHUB_ENV"
+      - name: Bind actual Round3 full technical acceptance and exact Community donor 42 GREEN
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          prefix='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'
+          allowed={
+              prefix+str(r)+suffix
+              for r in (52099612393,52094347221)
+              for suffix in ('','/jobs?filter=latest&per_page=100')
+          }
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              assert url in allowed
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          def bind(run_id,job_id,sha,branch,path,name,steps):
+              u=prefix+str(run_id);r=get(u);j=get(u+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run_id and r['head_sha']==sha and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['event']=='push' and r['head_branch']==branch and r['name']==name and r['path'].split('@',1)[0]==path
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0]
+              assert job['id']==job_id and job['run_id']==run_id and job['head_sha']==sha
+              assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='verify'
+              observed={q['name']:(q['status'],q['conclusion']) for q in job['steps']}
+              for n in steps:assert observed.get(n)==('completed','success')
+          bind(52099612393,161097217272,os.environ['ROUND3_FULL_HEAD'],
+              'integration/petro-swiss-round3-fixed-full-20261227','.github/workflows/petro-swiss-round3-fixed-full.yml',
+              'DALVETER Swiss fixed Round3 exact full regression (no visual acceptance)',
+              ('Verify source scope and existing wrapper','Require actual targeted GREEN metadata','Run all JVM tests and Lint, native disabled, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging'))
+          print('ROUND4A_PRIOR_ROUND3_TECHNICAL_GREEN_METADATA_OK')
+          bind(52094347221,161080278963,os.environ['COMMUNITY_DONOR'],
+              'integration/petro-community-swiss-tab-rail-red-20261227','.github/workflows/petro-community-swiss-tab-rail-green.yml',
+              'DALVETER Swiss Community tab rail GREEN and 38 retained (no packages)',
+              ('Verify exact strict RED parent and sole Community source change','Bind exact strict RED runtime and classifier receipt metadata','Run exact four native Community tab and 38 retained tests','Require forty two exact passing native and retained tests'))
+          print('ROUND4A_PRIOR_COMMUNITY_42_GREEN_METADATA_OK')
+          PYMETA
+      - name: Run exact Community 42 on Round4A source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+             :app:testDebugUnitTest
+             --tests 'ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest'
+             --tests 'ru.dikora.app.ui.screens.CommunitySwissReferenceUiTest'
+             --tests 'ru.dikora.app.ui.screens.CommunitySwissEditorialUiTest'
+             --tests 'ru.dikora.app.ui.screens.CommunitySwissEditorialRedUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/community-tab-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/community-tab-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/community-tab-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/community-tab-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/community-tab-test.rc"
+          echo "COMMUNITY_TAB_GRADLE_RC=$rc"
+          test "$rc" = 0
+      - name: Require forty two exact passing native and retained tests on integrated Round4A
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          prefix='ru.dikora.app.ui.screens.'
+          normals={'canonicalSwissOffExactForestAndActualLocalRoutes','canonicalSwissZeroStillShowsExactForest'}
+          themes={t+'UsesOwnPhoto' for t in ('taiga','marble','aurora','graphite','wood','lake','stone')}
+          fallback={'legacyGrammarNoSwissArt','legacyPaletteNoSwissArt','olderV2OffNoSwissArt','olderV2ZeroNoSwissArt','enlargedCanonicalNoArtButControlsRemain','landscapeCanonicalNoArtButControlsRemain'}
+          tabcls=prefix+'CommunitySwissTabRailUiTest'
+          classes={
+              tabcls:{'tabsRemainDuringPendingLocalRead','loadErrorKeepsRealTabsAndRetryRecovers','railHasAccessibleEndpointControlAndUnclippedEndpoints','everyExistingTabReachesItsRealLocalSection'},
+              prefix+'CommunitySwissReferenceUiTest':normals|fallback,
+              prefix+'CommunitySwissEditorialUiTest':normals|themes|fallback,
+              prefix+'CommunitySwissEditorialRedUiTest':normals|themes|fallback
+          }
+          assert sorted(map(len,classes.values()))==[4,8,15,15] and sum(map(len,classes.values()))==42
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==4
+          seen=set(); suites=set(); passed=failed=0
+          markers={'COMMUNITY_TAB_LOADING_ORIGINAL_OK','COMMUNITY_TAB_LOADING_VISIBLE_OK','COMMUNITY_TAB_ERROR_ORIGINAL_OK','COMMUNITY_TAB_ERROR_RETRY_OK','COMMUNITY_TAB_RAIL_ORIGINAL_OK','COMMUNITY_TAB_SCROLL_CONTROL_OK','COMMUNITY_TAB_ALL_LOCAL_ROUTES_OK count=10'}
+          tab_marker_ok=False
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=16_000_000
+              root=ET.parse(p).getroot(); cls=root.get('name')
+              assert cls in classes and cls not in suites;suites.add(cls)
+              expected=classes[cls]
+              assert root.get('tests')==str(len(expected))
+              suite_bad=0
+              for t in root.iter('testcase'):
+                  name=t.get('name')
+                  assert t.get('classname')==cls and name in expected and (cls,name) not in seen;seen.add((cls,name))
+                  fs=t.findall('failure')+t.findall('error')
+                  if fs or t.find('skipped') is not None:
+                      failed+=1;suite_bad+=1
+                      print('COMMUNITY_TAB_GREEN_FAIL',cls.rsplit('.',1)[1],name)
+                      for f in fs[:1]:
+                          typ=f.get('type','unknown')
+                          if re.fullmatch(r'[A-Za-z0-9_$.]+',typ):print('COMMUNITY_TAB_GREEN_FAILURE_TYPE',typ)
+                          for n in re.findall(r'CommunitySwiss(?:TabRail|Reference|Editorial(?:Red)?)UiTest\.kt:([0-9]{1,5})',f.text or '')[:8]:print('COMMUNITY_TAB_GREEN_FAILURE_FRAME',n)
+                  else:
+                      passed+=1
+                      print('COMMUNITY_TAB_GREEN_PASS',cls.rsplit('.',1)[1],name)
+              output=[l for t in root.iter('system-out') for l in (t.text or '').splitlines()]
+              if cls==tabcls:
+                  diags=[l for l in output if l.startswith('COMMUNITY_ERROR_DIAG')]
+                  assert len(diags)<=1
+                  for d in diags:
+                      assert re.fullmatch(r'COMMUNITY_ERROR_DIAG merged=[0-9]{1,3} unmerged=[0-9]{1,3} leaf=[0-9]{1,3} retryMerged=[0-9]{1,3} retryAction=[0-9]{1,3} retryUnmerged=[0-9]{1,3} init=[0-9]{1,3} reads=[0-9]{1,3} failures=[0-9]{1,3}',d)
+                      print(d)
+                  actual=[l for l in output if l.startswith('COMMUNITY_TAB_')]
+                  for marker in sorted(markers-set(actual)):print('COMMUNITY_TAB_GREEN_MISSING_RECEIPT',marker)
+                  tab_marker_ok=set(actual)==markers and len(actual)==len(markers) and not diags
+              if not suite_bad:assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          assert suites==set(classes) and seen=={(c,n) for c,ns in classes.items() for n in ns}
+          assert passed==42 and failed==0 and tab_marker_ok,'Actual native tests or required real UI receipts failed'
+          rc=Path(os.environ['RUNNER_TEMP'])/'community-tab-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='0\n'
+          print('ROUND4A_COMMUNITY_TARGETED_ACCEPTED exact42 native4 retained38 routes10 failures0 skips0; full integration/Lint and visual acceptance pending')
+          PYCODE
