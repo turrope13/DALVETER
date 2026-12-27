@@ -1,0 +1,323 @@
+name: DALVETER native Swiss Journal tabs three captures
+on:
+  push:
+    branches: ['integration/petro-swiss-journal-tabs-layout-capture-20261227']
+    paths: ['.github/workflows/petro-swiss-journal-tabs-layout-capture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-journal-tabs-layout-capture-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '6fa051677a31f326ea5bb27a7de5bab003262797' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-journal-tabs-layout-capture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 6fa051677a31f326ea5bb27a7de5bab003262797
+      SOURCE_TREE: 5f8fef2642a145ca7c9fbb59fc09ce8c6c94d5e2
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify accepted Journal source and two capture-only additions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-journal-tabs-layout-capture.yml
+          f=app/src/test/java/ru/dikora/app/ui/SwissJournalTabsLayoutRootUiTest.kt
+          h=app/src/main/java/ru/dikora/app/ui/screens/JournalDetailAndEditors.kt
+          c=app/src/test/java/ru/dikora/app/ui/SwissJournalTabsLayoutCaptureTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$c")"
+          test "$(git rev-parse "HEAD:$c")" = 7c2b6a09c9daa0d2b48a2714b0558bd95a322fb2
+          test "$(git rev-parse "HEAD:$f")" = 7eb35be8eb1b6fbcdb398ab081c00483e4117595
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissJournalTabsRootDiagnosticTest.kt)" = 5a2dd9663765b9f3b0d8e1d316a01c70bf2f2974
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f395347db9c7c80d2c86383bbd8f84d2043787be
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt)" = 654bff23e9dd7e368a89b54feacfd7febe4fa8db
+          test "$(git rev-parse "$SOURCE:$h")" = 5277033dbb72a22e634bc5846e4b6cd572873fbc
+          test "$(git rev-parse "HEAD:$h")" = 5277033dbb72a22e634bc5846e4b6cd572873fbc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt)" = 69fdcb8015113e598fb901acefd5491dce878d01
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2NativeArtUiTest.kt)" = 18e3967b8340cc418326f39fea61047f1ea59b57
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-capture.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$c"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-capture.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-journal-tabs-layout-capture" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/swiss-journal-tabs-png" >> "$GITHUB_ENV"
+          echo 'JOURNAL_TABS_CAPTURE_SCOPE_OK exact source unchanged, additions only'
+      - name: Bind exact prior two-root Journal tabs layout GREEN receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52187186910'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='6fa051677a31f326ea5bb27a7de5bab003262797'
+          assert r['id']==52187186910 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-journal-tabs-layout-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161378212033 and job['run_id']==52187186910 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact one Journal mode layout production file and immutable tests','Bind exact prior baseline Journal two-root diagnostic pass','Bind exact strict Journal two terminal layout RED receipt','Run exact two unchanged Swiss Journal mode layout root cases without packaging','Require exact two GREEN roots and six full mode layout states'):assert steps.get(n)==('completed','success')
+          print('JOURNAL_TABS_CAPTURE_PRIOR_GREEN_OK 52187186910 161378212033 exact=2 validStates=6 fullModeLabels=12 privacy=18')
+          PYMETA
+      - name: Run exact two unchanged Swiss Journal mode layout root cases without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.SwissJournalTabsLayoutCaptureTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "JOURNAL_TABS_CAPTURE_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/fieldkit-capture-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/capture-test.log" | tail -20 || true
+          test "$rc" -eq 0
+
+
+
+      - name: Require exact two GREEN roots and six full mode layout states
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.SwissJournalTabsLayoutCaptureTest'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          tests=list(root.iter('testcase'))
+          assert len(tests)==2 and {t.get('name') for t in tests}=={'captureJournalTabsNormal390','captureJournalTabsLarge320'} and all(t.get('classname')==cls for t in tests)
+          allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+          for t in tests:
+              for err in t.findall('failure')+t.findall('error'):
+                  typ=err.get('type','')
+                  print('JOURNAL_TABS_LAYOUT_GREEN_TYPE',t.get('name'),typ if typ in allowed else 'other')
+                  for n in re.findall(r'SwissJournalTabsLayoutCaptureTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('JOURNAL_TABS_LAYOUT_GREEN_SAFE_FRAME',t.get('name'),n)
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          geometry={}
+          for line in out:
+              if line.startswith('JOURNAL_TABS_LAYOUT_GEOMETRY '):
+                  m=re.fullmatch(r'JOURNAL_TABS_LAYOUT_GEOMETRY case=(normal|large) state=(history|analytics|history-return) layout=(inline|stacked) laneDp=([0-9]{1,3}) historyLeftDp=([0-9]{1,3}) historyWidthDp=([0-9]{1,3}) historyHeightDp=([0-9]{1,3}) analyticsLeftDp=([0-9]{1,3}) analyticsWidthDp=([0-9]{1,3}) analyticsHeightDp=([0-9]{1,3}) gapDp=(-?[0-9]{1,3}) selectedOne=1 labels=2 fullVisible=1',line)
+                  assert m and (m[1],m[2]) not in geometry
+                  layout=m[3];lane,x1,w1,h1,x2,w2,h2,gap=map(int,m.groups()[3:])
+                  assert 1<=lane<=390 and 0<=x1<=390 and 0<=x2<=390 and 1<=w1<=390 and 1<=w2<=390 and 1<=h1<=844 and 1<=h2<=844 and -1<=gap<=390
+                  assert layout==('inline' if m[1]=='normal' else 'stacked')
+                  if layout=='inline':assert abs((x2-x1-w1)-gap)<=2 and abs(w1+w2+gap-lane)<=2
+                  else:assert abs(x1-x2)<=1 and abs(w1-lane)<=1 and abs(w2-lane)<=1
+                  geometry[m[1],m[2]]=(lane,x1,w1,h1,x2,w2,h2,gap);print(line)
+          assert set(geometry)=={(c,s) for c in ('normal','large') for s in ('history','analytics','history-return')}
+          for (c,state),g in geometry.items():
+              lane,_,w1,h1,_,w2,h2,gap=g
+              assert h1>=48 and h2>=48 and abs(gap-8)<=1
+              if c=='normal':assert lane==358 and abs(w1-w2)<=1 and abs(h1-h2)<=1 and abs(w1+w2+gap-lane)<=2
+              else:assert lane==288 and abs(w1-lane)<=1 and abs(w2-lane)<=1
+              print('JOURNAL_TABS_DIAG_MEASURED',c,state,'widthDifferenceDp='+str(w2-w1),'heightDifferenceDp='+str(h2-h1),'unusedLaneDp='+str(lane-w1-w2-gap if c=='normal' else lane-max(w1,w2)),'historyBoundsAtLeast48='+str(int(w1>=48 and h1>=48)),'analyticsBoundsAtLeast48='+str(int(w2>=48 and h2>=48)))
+          guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD caseBits=11000 night=0')]
+          fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=11000 night=0')]
+          releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11000 night=0')]
+          assert len(guards)==18 and len(fixtures)==len(releases)==2 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',2),('PREPARED_BEFORE_ROOT','0',2),('ROOT_READY','1',12),('AFTER_CLEANUP','1',2)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          for c in ('normal','large'):
+              marker='JOURNAL_TABS_DIAG_ROUTE case='+c+' actualHistory=1 actualAnalytics=1 actualHistoryReturn=1 actualOutingDock=1 truthfulZero=1 noCreate=1 noStart=1 noFinish=1 mapOpened=0 synthetic=1'
+              assert out.count(marker)==1;print(marker)
+          assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          assert all(t.find('failure') is None and t.find('error') is None and t.find('skipped') is None for t in tests)
+          assert (temp/'fieldkit-capture-rc').read_text()=='0\n'
+          for c in ('normal','large'):
+              marker='JOURNAL_TABS_LAYOUT_TERMINAL case='+c+' valid=3 expected=3 actualOutingDock=1 truthfulZero=1'
+              assert out.count(marker)==1;print(marker)
+          import json
+          proof={}
+          for line in out:
+              if not line.startswith('JOURNAL_TABS_CAPTURE_FRAME '):continue
+              m=re.fullmatch(r'JOURNAL_TABS_CAPTURE_FRAME case=(normal|large) state=(history|analytics) width=(390|320) height=844 labels=2 selectedOne=1 fullControls=2 truthMetricsVisible=([02]) colors=([0-9]{1,4}) synthetic=1 physical=0',line)
+              assert m
+              c,state,w,truth,colors=m.groups();key=c+'-'+state
+              assert key not in proof and int(w)==(390 if c=='normal' else 320) and int(truth)==(2 if state=='analytics' else 0) and 8<=int(colors)<=6776
+              proof[key]={'native_screen_sampled_colors':int(colors),'truth_metrics_visible_proven':int(truth),'complete_tabs':2,'selected':state};print(line)
+          assert set(proof)=={'normal-history','normal-analytics','large-history'}
+          (temp/'journal-tabs-native-proof.json').write_text(json.dumps(proof,sort_keys=True))
+          print('JOURNAL_TABS_CAPTURE_PASS exact=2 validStates=6 actualHistoryAnalyticsHistory=2 actualOutingDock=2 truthfulZero=2 modeGeometryStates=6 fullModeLabels=12 privacy=18 frames=3 APK=0 AAB=0 synthetic=1 physical=0')
+          PY
+      - name: Validate exactly three original PNGs and create provenance manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYPREVIEW'
+          import os, hashlib, struct, zlib, json
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          palettes={'normal-history','normal-analytics','large-history'}
+          expected={'journal-tabs-'+p+'-guest.png' for p in palettes}
+          proof_path=Path(os.environ['RUNNER_TEMP'])/'journal-tabs-native-proof.json'
+          assert proof_path.is_file() and not proof_path.is_symlink() and 0<proof_path.stat().st_size<=12000
+          proof=json.loads(proof_path.read_text())
+          assert set(proof)==palettes and all(set(x)=={'native_screen_sampled_colors','truth_metrics_visible_proven','complete_tabs','selected'} and 8<=x['native_screen_sampled_colors']<=6776 and x['complete_tabs']==2 for x in proof.values())
+          records=[]
+          entries=list(d.iterdir())
+          assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          file_hashes=set(); pixel_hashes=set(); sampled_fingerprints=[]
+          def paeth(a,b,c):
+              p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes()
+              assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  # Native Android screenshots previously verified use exactly these
+                  # harmless colour metadata chunks. Reject arbitrary text/EXIF/ICC and trailing bytes.
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390 if file.name.startswith("journal-tabs-normal-") else 320,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              z=zlib.decompressobj()
+              raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256();sample=[]
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  if channels==4: assert all(row[j]==255 for j in range(3,stride,4)), 'nonopaque native screenshot'
+                  # Normalize RGBA/RGB to actual RGB content for duplicate checks.
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):
+                          v=tuple(rgb[x:x+3]);seen_colors.add(v);sample.append(v)
+                  prev=row
+              palette=file.name.removeprefix('journal-tabs-').removesuffix('-guest.png')
+              assert palette in palettes and len(seen_colors)==proof[palette]['native_screen_sampled_colors']
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes
+              file_hashes.add(digest);pixel_hashes.add(pixels)
+              records.append({'name':file.name,'width':w,'height':h,'sha256':digest,'pixel_sha256':pixels,
+                  'opaque':True,'sampled_colors':len(seen_colors),'palette':palette,'same_frame_proof':proof[palette]})
+              print('JOURNAL_TABS_CAPTURE_PNG_OK',file.name,w,h,digest,pixels)
+          assert len(file_hashes)==len(pixel_hashes)==len(records)==3
+          manifest={'kind':'synthetic_robolectric_actual_dikora_root_swiss_journal_tabs','physical_device':False,'full_integration_acceptance_claim':False,'one_to_one_mockup_claim':False,
+              'exact_source_commit':'6fa051677a31f326ea5bb27a7de5bab003262797','exact_source_tree':'5f8fef2642a145ca7c9fbb59fc09ce8c6c94d5e2',
+              'production_blob':'5277033dbb72a22e634bc5846e4b6cd572873fbc','accepted_strict_fixture_blob':'7eb35be8eb1b6fbcdb398ab081c00483e4117595',
+              'capture_commit':os.environ['GITHUB_SHA'],'targeted_green_run':52187186910,'targeted_green_job':161378212033,
+              'locale':'ru-rRU','sdk':34,'density_dpi':160,'font_scale_by_case':{'normal':1.0,'large':2.0},
+              'files':records,'proof':proof,'geometry':{'normal':'equal full lane two tabs','large':'stacked full lane two tabs','full_native_window':True,'no_stitch_or_crop':True},
+              'actual_history_analytics_history':2,'actual_outing_dock':2,'truthful_empty_counts_verified_on_route':True,'history_count_same_frame_not_claimed':True,
+              'privacy_guards':18,'empty_guest':True,'same_verified_native_frames':True,'no_create_start_finish':True,
+              'location_permission_denied_shadow':True,'internet_permission_denied_shadow':True,'map_consent':False,'map_opened':False,'no_new_art_rights_claim':True}
+          with (d/'journal-tabs-native-guest.manifest.json').open('x',encoding='utf-8') as f:json.dump(manifest,f,sort_keys=True,indent=2);f.write('\n')
+          assert {p.name for p in d.iterdir()}==expected|{'journal-tabs-native-guest.manifest.json'}
+          print('JOURNAL_TABS_CAPTURE_MANIFEST_OK native count=3; normal history and analytics; large history; synthetic; no physical or full acceptance claim')
+          PYPREVIEW
+
+
+
+      - name: Upload only three verified synthetic native screenshots and manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-swiss-journal-tabs-native-evidence
+          path: |
+            ${{ runner.temp }}/swiss-journal-tabs-png/journal-tabs-normal-history-guest.png
+            ${{ runner.temp }}/swiss-journal-tabs-png/journal-tabs-normal-analytics-guest.png
+            ${{ runner.temp }}/swiss-journal-tabs-png/journal-tabs-large-history-guest.png
+            ${{ runner.temp }}/swiss-journal-tabs-png/journal-tabs-native-guest.manifest.json
+          if-no-files-found: error
+          retention-days: 7
