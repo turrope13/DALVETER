@@ -56,8 +56,8 @@ import ru.dikora.app.data.journal.JournalDatabase
 import ru.dikora.app.data.planner.PlannerLoadResult
 import ru.dikora.app.data.planner.SharedPreferencesPlannerStorage
 
-/** Capture-only actual verified normal light Swiss root; three scroll windows
- * with two complete section bands on each same-frame native bitmap. Synthetic
+/** Capture-only actual verified normal light Swiss root; two distinct scroll windows
+ * with four then two complete section bands on each same-frame native bitmap. Synthetic
  * guest only, not a physical screenshot or full integration acceptance. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -512,9 +512,9 @@ class SwissMoreSectionPhotoCaptureTest {
         fun card(title:String)=await(button and hasText(title) and hasClickAction() and hasAnyAncestor(hasTestTag(hubTag)),
             System.nanoTime()+TimeUnit.SECONDS.toNanos(60))
         fun band(s:SectionBand)=compose.onNodeWithTag("more-section-photo-${s.key}",useUnmergedTree=true)
-        sections.chunked(2).forEachIndexed { index,pair ->
-            val caseName=listOf("activities-knowledge","community-profile","data-settings")[index]
-            // Anchor to the real preceding action, then reveal both full bands.
+        listOf(sections.take(4),sections.drop(4)).forEachIndexed { index,pair ->
+            val caseName=listOf("activities-knowledge-community-profile","data-settings")[index]
+            // Anchor to the first real preceding action, then reveal the full group.
             card(pair.first().lastTitle).performScrollTo().assertIsDisplayed()
             if(index==0) compose.onNodeWithTag("more-section-photo-caption",useUnmergedTree=true).performScrollTo().assertIsDisplayed()
             band(pair.first()).performScrollTo().assertIsDisplayed()
@@ -586,7 +586,7 @@ class SwissMoreSectionPhotoCaptureTest {
                         } finally {wrongBitmap.recycle()}
                     }
                     val directory=File(requireNotNull(System.getProperty("dalveter.previewDir")))
-                    val allowed=setOf("more-activities-knowledge-guest.png","more-community-profile-guest.png","more-data-settings-guest.png")
+                    val allowed=setOf("more-activities-knowledge-community-profile-guest.png","more-data-settings-guest.png")
                     val filename="more-$caseName-guest.png"
                     assertTrue(filename in allowed&&directory.isDirectory&&!Files.isSymbolicLink(directory.toPath()))
                     val previous=requireNotNull(directory.listFiles())
@@ -600,7 +600,7 @@ class SwissMoreSectionPhotoCaptureTest {
                     Files.newOutputStream(File(directory,filename).toPath(),StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE)
                         .use{check(frame.compress(Bitmap.CompressFormat.PNG,100,it))}
                     assertEquals(previous.map{it.name}.toSet()+filename,directory.listFiles()?.map{it.name}?.toSet())
-                    println("MORE_SECTION_CAPTURE_FRAME frame=$caseName width=390 height=844 photoProofs=2 negatives=4 captionRequired=${if(index==0)1 else 0} dockSelected=1 scrollPair=1 colors=${screenColors.size} synthetic=1 physical=0")
+                    println("MORE_SECTION_CAPTURE_FRAME frame=$caseName width=390 height=844 photoProofs=${pair.size} negatives=${pair.size*2} captionRequired=${if(index==0)1 else 0} dockSelected=1 scrollPair=1 colors=${screenColors.size} synthetic=1 physical=0")
                 } finally {frame.recycle()}
             }
         }
