@@ -503,7 +503,7 @@ class SwissMoreSectionPhotoCaptureTest {
             SectionBand("community","Черновики и публикации","wood","55ee63d5daa167473af3a4ef430747b515569323321aff358409006e6822189a"),
             SectionBand("profile","Личный профиль","marble","de1abb785a1d197b89935d7e86d913cd3d66e2c5cd4ecf1eb6f7d1f9fc20c9e3"),
             SectionBand("data","Резервное копирование","graphite","a0ca4be099d627db259bab5e42acfc29337747c13897c11aac0a1283298736bb"),
-            SectionBand("settings","Центр управления","aurora","f2b6d488f39185143018a19c4fe7fe83f630f4ecbb24cdab572cb42602925"),
+            SectionBand("settings","Центр управления","aurora","f2b6d488f39185143018a19c4fe7fe83f630f4ecbb24cdab572cb42660202925"),
         )
         fun path(s:SectionBand)="images/dalveter/themes-v2/${s.asset}.webp"
         sections.forEach { s ->
