@@ -1,0 +1,252 @@
+name: DALVETER exact R59 result count grammar GREEN
+on:
+  push:
+    branches: ['integration/petro-r59-result-count-grammar-green-20261227']
+    paths: ['.github/workflows/petro-r59-result-count-grammar-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-r59-result-count-grammar-green-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'abc62a138b3651f27ca649ccdb2bf760f482f725' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[r59-result-count-grammar-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: abc62a138b3651f27ca649ccdb2bf760f482f725
+      SOURCE_TREE: 59395dafc56388f9ce15c15ac3ff4436199ea5c7
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact combined source and grammar-only source and test scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-r59-result-count-grammar-green.yml; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt; printf 'A\t%s\n' app/src/test/java/ru/dikora/app/ui/screens/KnowledgeResultCountLabelTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeResultCountLabelTest.kt)" = 7511b13460ccb5ca6ee861fb6d2784a756600f87
+          test "$(git rev-parse HEAD:.github/workflows/petro-r59-result-count-grammar-red.yml)" = c2f1d041f8c4307ad177061fb5e944351c9348fc
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = a4d4bef7ee20c71d2fb5e0c323cf4b2b00dbf82a
+          test "$(git rev-parse 'cdc5e87c1c2aacee25c617ee2a46d293e38590c2^{tree}')" = 032ab8aac9de98f77f3e556f54d454ccb131ea1b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgePluralRootUiTest.kt)" = 5e9cdede7116e5fc109e79154eb74764c949cd63
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 7ffe2c537517adb0dbe1a4987978d04d110c4e46
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = cfa57ca11c428e79157e5b917b49537152d15785
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt)" = 3cf6119174e088fffa99a0be5c7f6bdf65d1ff47
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = b692ebe497dfb07f245697d956ce3760622cc276
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = 0a436b32ed93c1adb1084fd966e91c66c00bc4ec
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-r59-result-count-grammar-green.yml app/src/test/java/ru/dikora/app/ui/screens/KnowledgeResultCountLabelTest.kt
+          git update-index --cacheinfo 100644,a4d4bef7ee20c71d2fb5e0c323cf4b2b00dbf82a,app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-r59-grammar-green" >> "$GITHUB_ENV"
+          echo 'R59_GRAMMAR_GREEN_SCOPE_OK exact one production UI label file + one unit test; prior UI test and assets unchanged'
+      - name: Bind exact accepted combined R59 full and targeted direct migration
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          runs={
+              52136147459:('1e3936783dd5e9d41b38a5493f0178ba5e1b086a',161214092831,
+                  'integration/petro-round4ab-r59-neutral-partitioned-full-index-fix-20261227','.github/workflows/petro-round4ab-r59-neutral-partitioned-full-index-fix.yml',
+                  ('Verify source scope and existing wrapper','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB',
+                   'Verify full JVM evidence, exact known skip and Lint without packaging')),
+              52134540907:('0766f1cb0c73979d66abea03bdb781fd62d1623f',161208923555,
+                  'integration/petro-r59-combined-targeted10-20261227','.github/workflows/petro-r59-combined-targeted10.yml',
+                  ('Verify combined R59 overlay guard and exact R54 fixture','Require actual combined full and donor R59 prior receipts',
+                   'Run exact five donor classes plus direct migration without packaging','Verify exact test evidence and clean fixture'))
+          }
+          def metadata(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-visual-capture'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.status==200 and reply.geturl()==url
+                  raw=reply.read(1_000_001)
+              assert len(raw)<=1_000_000
+              obj=json.loads(raw);assert isinstance(obj,dict)
+              return obj
+          try:
+              for rid,(sha,jid,branch,path,steps) in runs.items():
+                  base=f'https://api.github.com/repos/turrope13/DALVETER/actions/runs/{rid}'
+                  r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+                  assert r['id']==rid and r['head_sha']==sha and r['run_attempt']==1 and r['event']=='push'
+                  assert r['status']=='completed' and r['conclusion']=='success' and r['head_branch']==branch
+                  assert r['path'].split('@',1)[0]==path and r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+                  assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+                  assert j['total_count']==1 and len(j['jobs'])==1
+                  job=j['jobs'][0]
+                  assert job['id']==jid and job['run_id']==rid and job['head_sha']==sha
+                  assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+                  completed={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+                  assert all(completed.get(name)==('completed','success') for name in steps)
+              # Actual accepted screenshot/real query receipt establishes the safe root fixture.
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52141832273'
+              r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==52141832273 and r['head_sha']=='08eb66f2506231dcd48545bf8820b85ab2f34cf0'
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['head_branch']=='integration/petro-r59-native-knowledge-root-capture-search-settle-20261227'
+              assert r['path'].split('@',1)[0]=='.github/workflows/petro-r59-native-knowledge-root-capture-search-settle.yml'
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0]
+              assert job['id']==161234412442 and job['head_sha']==r['head_sha'] and job['conclusion']=='success'
+              steps={v['name']:(v['status'],v['conclusion']) for v in job['steps']}
+              for step in ('Verify exact combined source and capture-test-only scope','Bind exact accepted combined R59 full and targeted direct migration',
+                           'Draw three native R59 window screenshots in isolated synthetic guest','Require exact R59 root test and three bounded native draws',
+                           'Validate exactly three distinct original PNGs and create provenance manifest','Upload only three verified synthetic native screenshots and manifest'):
+                  assert steps.get(step)==('completed','success')
+              artifacts=metadata(base+'/artifacts?per_page=100')
+              assert artifacts['total_count']==1 and len(artifacts['artifacts'])==1
+              art=artifacts['artifacts'][0]
+              assert art['id']==17989911057 and art['size_in_bytes']==543305 and art['digest']=='sha256:18ddf242d468974cc9a0641d66969dcb4cad644cae197797b559000613367c4f'
+              print('R59_GRAMMAR_PRIOR_CAPTURE_OK run=52141832273 job=161234412442 artifact=17989911057')
+              # Strict prior RED: exact terminal mismatch; classifier successful, Gradle expected failure.
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52144020696'
+              r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==52144020696 and r['head_sha']=='abc62a138b3651f27ca649ccdb2bf760f482f725'
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+              assert r['head_branch']=='integration/petro-r59-result-count-grammar-red-20261227'
+              assert r['path'].split('@',1)[0]=='.github/workflows/petro-r59-result-count-grammar-red.yml'
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0]
+              assert job['id']==161239332047 and job['head_sha']==r['head_sha'] and job['conclusion']=='failure'
+              steps={v['name']:(v['status'],v['conclusion']) for v in job['steps']}
+              for step in ('Verify exact combined source and grammar-test-only scope','Bind exact accepted combined R59 full and targeted direct migration',
+                           'Require only exact terminal grammar mismatch and all original controls'):
+                  assert steps.get(step)==('completed','success')
+              assert steps.get('Run actual guest category and search strict grammar test')==('completed','failure')
+              artifacts=metadata(base+'/artifacts?per_page=100')
+              assert artifacts['total_count']==0 and not artifacts['artifacts']
+              print('R59_GRAMMAR_PRIOR_STRICT_RED_OK run=52144020696 job=161239332047')
+          except Exception:raise SystemExit('SWISS_TOOLS_VISUAL_CAPTURE_PRIOR_GREEN_REJECT') from None
+          print('R59_GRAMMAR_PRIOR_OK full2952 targeted10 actual native capture strict red accepted')
+          PYMETA
+      - name: Run unchanged actual root grammar test and pure16 table
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.SwissR59KnowledgePluralRootUiTest.actualR59GuestResultCountsUseRussianGrammar'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeResultCountLabelTest.russianResultCountUsesCorrectNounForSixteenRepresentativeCounts')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/grammar-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/grammar-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/grammar-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/grammar-test.log" 2>&1 || rc=$?
+          echo "R59_GRAMMAR_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/grammar-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/grammar-test.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Require exact two passing tests and all original controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          ui='ru.dikora.app.ui.SwissR59KnowledgePluralRootUiTest'
+          unit='ru.dikora.app.ui.screens.KnowledgeResultCountLabelTest'
+          expected={ui:'actualR59GuestResultCountsUseRussianGrammar',unit:'russianResultCountUsesCorrectNounForSixteenRepresentativeCounts'}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==2 and {f.name for f in files}=={'TEST-'+c+'.xml' for c in expected}
+          outputs={}
+          for file in files:
+              assert file.is_file() and not file.is_symlink() and 0<file.stat().st_size<=4_000_000
+              root=ET.parse(file).getroot()
+              cls=root.get('name')
+              assert root.tag=='testsuite' and cls in expected and file.name=='TEST-'+cls+'.xml' and cls not in outputs
+              cases=root.findall('testcase');assert len(cases)==len(list(root.iter('testcase')))==1
+              c=cases[0];assert c.get('classname')==cls and c.get('name')==expected[cls]
+              f=c.find('failure');errs=c.find('error');skip=c.find('skipped')
+              if f is not None or errs is not None:
+                  x=f if f is not None else errs
+                  typ=x.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','androidx.compose.ui.test.ComposeTimeoutException'}
+                  print('R59_GRAMMAR_GREEN_DIAG',cls,typ if typ in allowed else 'other')
+                  for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]{1,120}\([A-Za-z0-9_]{1,80}\.kt:[0-9]{1,6}\))',x.text or '')[:4]:print('R59_GRAMMAR_GREEN_FRAME',frame)
+              assert f is None and errs is None and skip is None
+              assert all(root.get(k)==v for k,v in {'tests':'1','failures':'0','errors':'0','skipped':'0'}.items())
+              outputs[cls]='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          assert (Path(os.environ['RUNNER_TEMP'])/'grammar-rc').read_text()=='0\n'
+          assert outputs[unit].count('R59_RESULT_COUNT_UNIT_OK cases=16')==1
+          out=outputs[ui]
+          markers=(
+              'R59_KNOWLEDGE_CATALOGUE_OK revision=59 total=1000 active=999 offline=999 actualRoot=1',
+              'R59_KNOWLEDGE_CATEGORY_OK fish=71',
+              'R59_KNOWLEDGE_CATEGORY_HEADINGS_OK total=2 list=1 outer=1',
+              'R59_KNOWLEDGE_SEARCH_STAGE awaitingCurrentCount',
+              'R59_KNOWLEDGE_SEARCH_SETTLED_OK currentCount=1 previousCountAbsent=1 queryExact=1 pending=0 error=0',
+              'R59_KNOWLEDGE_SEARCH_STAGE scrollingFish',
+              'R59_KNOWLEDGE_SEARCH_STAGE fishDisplayed',
+              'R59_KNOWLEDGE_SEARCH_OK querySynthetic=1 fishRoach=1 galleryMetadata=1 imageCacheReady=1 detailNotOpened=1 historyNotSubmitted=1',
+              'R59_PLURAL_CONTROLS_OK actualRoot=1 categoryCount=71 searchCount=1 liveRegion=1 fishCache=1 privateStoresEmpty=1',
+              'R59_PLURAL_OBSERVED categoryForm=0 searchForm=0',
+          )
+          assert all(out.count(marker)==1 for marker in markers)
+          for marker in markers:print('SYNTHETIC_PROOF',marker)
+          group=[l for l in out if 'caseBits=11001 night=0' in l]
+          fixtures=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE caseBits=')]
+          guards=[l for l in group if l.startswith('STAGE2_JOURNAL_GUARD caseBits=')]
+          releases=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=')]
+          assert len(fixtures)==len(releases)==1 and len(guards)==8
+          assert all(l.endswith('accepted=1') for l in fixtures+guards+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',5),('AFTER_CLEANUP','1',1)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          print('R59_GRAMMAR_GREEN_CONFIRMED tests=2 unitCases=16 category=71_material search=1_material allControls=1 cleanup=1')
+          PYTEST
