@@ -129,9 +129,64 @@ internal class PrimaryPilotTargetDescriptorSession private constructor(
         }
     }
 
-    // Deliberate, compile-safe default for the reviewed B0b reader contract. No data published.
-    @Suppress("UNUSED_PARAMETER")
-    fun readStagedPrimary(request: StagedReadRequest): StagedReadResult = StagedReadResult.Unavailable
+    private data class VerifiedDocument(
+        override val operationId: UUID,
+        override val role: RestoreCheckpointRole,
+        override val module: PrimaryModule,
+        override val selectedReference: RestoreSnapshotReference,
+        override val entrySha256: String,
+        override val entryLength: Long,
+        override val canonicalUtf8: String,
+    ) : StagedReadResult.Verified
+
+    /** Verified staged bytes only; the result grants no mutation authority. */
+    @Synchronized
+    fun readStagedPrimary(request: StagedReadRequest): StagedReadResult {
+        if (!lease.isHeld() || request.expectedEntryLength !in 1..131072L ||
+            !request.expectedEntrySha256.matches(Regex("[0-9a-f]{64}"))) return StagedReadResult.Unavailable
+        return try {
+            val record = requireNotNull(journal.readForRecovery())
+            check(record.id == request.operationId &&
+                record.state in setOf(RestoreJournalPhase.PREPARING, RestoreJournalPhase.PREPARED))
+            if (inspectionOnly) check(record == inspectionRecord)
+            check(inspectPinned(record.id) == Decision.EXACT_REOPEN)
+            fun verifyGuard() = guard(record)
+            verifyGuard()
+            val pair = references.read(record.id, ::verifyGuard)
+            val selected = when (request.role) {
+                RestoreCheckpointRole.BASELINE -> pair.baseline
+                RestoreCheckpointRole.CANDIDATE -> pair.candidate
+            }
+            check(pair.operationId == record.id && selected == request.selectedReference)
+            check(snapshots.verify(selected, ::verifyGuard).verified)
+            val entry = manifestEntries(selected).single { it.name == request.module.logicalName }
+            check(entry.size == request.expectedEntryLength && entry.sha256 == request.expectedEntrySha256)
+            val root = snapshots.storageRoot()
+            val operation = root.resolve(record.id.toString())
+            val generation = operation.resolve(selected.kind.name)
+            val data = generation.resolve("data")
+            check(listOf(operation, generation, data).all { restoreAttributes(it).isDirectory })
+            val path = data.resolve(request.module.logicalName)
+            val bytes = readBounded(path, 131072)
+            check(bytes.size.toLong() == entry.size && sha(bytes) == entry.sha256)
+            val text = Charsets.UTF_8.newDecoder()
+                .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+                .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+                .decode(ByteBuffer.wrap(bytes)).toString()
+            check(text.toByteArray(Charsets.UTF_8).contentEquals(bytes))
+            verifyGuard()
+            check(references.read(record.id, ::verifyGuard) == pair)
+            check(snapshots.verify(selected, ::verifyGuard).verified)
+            check(inspectPinned(record.id) == Decision.EXACT_REOPEN)
+            check(readBounded(path, 131072).contentEquals(bytes))
+            verifyGuard()
+            VerifiedDocument(record.id, request.role, request.module, selected, entry.sha256, entry.size, text)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            StagedReadResult.Unavailable
+        }
+    }
 
     private inline fun decide(block: () -> Decision): Decision = try {
         block()
