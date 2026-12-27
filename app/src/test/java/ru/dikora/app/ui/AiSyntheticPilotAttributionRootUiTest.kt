@@ -359,6 +359,21 @@ class AiSyntheticPilotAttributionRootUiTest {
                 if(scroll){
                     phase="scroll"
                     val semantics=node.fetchSemanticsNode()
+                    // Compose performScrollTo reveals only its closest scroll parent.
+                    // For nested mode/prompt rails, first reveal the real horizontal rail in its outer vertical viewport.
+                    if(stage.startsWith("mode_")||stage.startsWith("prompt_")) {
+                        var inner=semantics.parent
+                        while(inner!=null&&!inner.config.contains(SemanticsActions.ScrollBy))inner=inner.parent
+                        val rail=requireNotNull(inner)
+                        check(rail.config.contains(SemanticsProperties.HorizontalScrollAxisRange))
+                        var outer=rail.parent
+                        while(outer!=null&&!outer.config.contains(SemanticsActions.ScrollBy))outer=outer.parent
+                        val vertical=requireNotNull(outer)
+                        check(vertical.config.contains(SemanticsProperties.VerticalScrollAxisRange))
+                        compose.onNode(SemanticsMatcher("actual horizontal rail") { it.id==rail.id },useUnmergedTree=unmerged)
+                            .performScrollTo().assertIsDisplayed()
+                        println("AI_PILOT_COMPACT_NESTED_RAIL_REVEALED stage=$stage")
+                    }
                     // Use real existing ScrollBy ancestor only; a pinned control must already be displayed.
                     var ancestor=semantics.parent
                     var canScroll=false
