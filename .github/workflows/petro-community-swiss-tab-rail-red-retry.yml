@@ -1,0 +1,148 @@
+name: DALVETER Swiss Community tab rail RED fixture retry (no packages)
+on:
+  push:
+    branches: ['integration/petro-community-swiss-tab-rail-red-20261227']
+    paths: ['.github/workflows/petro-community-swiss-tab-rail-red-retry.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-community-swiss-tab-rail-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-community-swiss-tab-rail-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'ec5f177e857af25a97870543bd5ef23cdac4a584' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-community-tab-rail-red-retry]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: d5275d331fd3657bc023db483c2fc3efc1fb3fa0
+      RETRY_PARENT: ec5f177e857af25a97870543bd5ef23cdac4a584
+      RETRY_PARENT_TREE: 0c9b4e125fc4e6bafeb8efe10f13e53c44ddb1cb
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact original RED and accepted Community source scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $RETRY_PARENT"
+          test "$(git rev-list --parents -n1 "$RETRY_PARENT")" = "$RETRY_PARENT $SOURCE"
+          test "$(git rev-parse "$RETRY_PARENT^{tree}")" = "$RETRY_PARENT_TREE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 7bada51189096977348e0f9ab786ddddf5df3bae
+          test "$(git diff --name-status "$RETRY_PARENT" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-community-swiss-tab-rail-red-retry.yml app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = 3ec6d2e3bd9b50ab9167b0f0da73f9aaf8c52281
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt)" = 4d2317bedf12f42c7aa55250f3ebea9049348429
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialUiTest.kt)" = fb2332c4d6529cf157bd6ffdebe9956496269ce8
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialRedUiTest.kt)" = 658396b10fe00d52182d73e00e91c76d57e1ab26
+          test "$(git rev-parse "$RETRY_PARENT":app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)" = 6a069b025edee1792e6d1a609409d7f8720eb7b4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)" = bd6d53d39a8a9228577f6e77cb07a0da16a3af71
+          test "$(git rev-parse HEAD:.github/workflows/petro-community-swiss-tab-rail-red.yml)" = 8c939def8772bcce71d25e4781a04ab4a0553cc2
+          printf '%s\n' '9c6b7e21c23bff7c4732e44431578d880316d7c0a5cc2e309f3ccc8ff14bb5eb  app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/community-tab-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-community-swiss-tab-rail-red-retry.yml
+          git update-index --cacheinfo 100644,6a069b025edee1792e6d1a609409d7f8720eb7b4,app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt
+          test "$(git write-tree)" = "$RETRY_PARENT_TREE"
+          git update-index --force-remove .github/workflows/petro-community-swiss-tab-rail-red.yml
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt
+          test "$(git write-tree)" = "$(git rev-parse "$SOURCE^{tree}")"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/community-tab-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-community-tab-red" >> "$GITHUB_ENV"
+      - name: Run exact four new native Community tab tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+             :app:testDebugUnitTest --tests 'ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/community-tab-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/community-tab-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/community-tab-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/community-tab-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/community-tab-test.rc"
+          echo "COMMUNITY_TAB_GRADLE_RC=$rc"
+          test "$rc" = 1
+      - name: Classify exact expected UI failures after real controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest'
+          expected={'tabsRemainDuringPendingLocalRead':(68,219),'loadErrorKeepsRealTabsAndRetryRecovers':(126,219),'railHasAccessibleEndpointControlAndUnclippedEndpoints':(144,None),'everyExistingTabReachesItsRealLocalSection':None}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].is_file() and not files[0].is_symlink() and files[0].stat().st_size<=4_000_000
+          root=ET.parse(files[0]).getroot()
+          assert root.get('name')==cls
+          seen=set(); accepted=True
+          for c in root.iter('testcase'):
+              name=c.get('name')
+              assert c.get('classname')==cls and name in expected and name not in seen and not c.findall('skipped')
+              seen.add(name); fs=c.findall('failure')+c.findall('error')
+              want=expected[name]
+              if want is None:
+                  ok=not fs
+              else:
+                  def has_frame(fn,line):
+                      return bool(re.search(r'(?m)^\s*at '+re.escape(cls)+r'\.'+re.escape(fn)+r'\(CommunitySwissTabRailUiTest\.kt:'+str(line)+r'\)',fs[0].text or ''))
+                  ok=len(fs)==1 and fs[0].tag=='failure' and fs[0].get('type')=='java.lang.AssertionError' and has_frame(name,want[0]) and (want[1] is None or has_frame('assertAllTenTabs',want[1]))
+              print('COMMUNITY_TAB_CASE',name,'EXPECTED' if ok else 'UNACCEPTED')
+              if not ok:
+                  accepted=False
+                  for f in fs[:1]:
+                      typ=f.get('type','unknown')
+                      if re.fullmatch(r'[A-Za-z0-9_$.]+',typ):print('COMMUNITY_TAB_FAILURE_TYPE',typ)
+                      for frame in re.findall(r'CommunitySwissTabRailUiTest\.kt:([0-9]{1,5})',f.text or '')[:8]:print('COMMUNITY_TAB_FAILURE_FRAME',frame)
+          assert seen==set(expected)
+          output=[l for t in root.iter('system-out') for l in (t.text or '').splitlines()]
+          diags=[l for l in output if l.startswith('COMMUNITY_ERROR_DIAG')]
+          assert len(diags)<=1
+          for d in diags:
+              assert re.fullmatch(r'COMMUNITY_ERROR_DIAG merged=[0-9]{1,3} unmerged=[0-9]{1,3} leaf=[0-9]{1,3} retryMerged=[0-9]{1,3} retryAction=[0-9]{1,3} retryUnmerged=[0-9]{1,3} init=[0-9]{1,3} reads=[0-9]{1,3} failures=[0-9]{1,3}',d)
+              print(d)
+          lines=[l for l in output if l.startswith('COMMUNITY_TAB_')]
+          markers={'COMMUNITY_TAB_LOADING_ORIGINAL_OK','COMMUNITY_TAB_ERROR_ORIGINAL_OK','COMMUNITY_TAB_RAIL_ORIGINAL_OK','COMMUNITY_TAB_ALL_LOCAL_ROUTES_OK count=10'}
+          for marker in sorted(markers-set(lines)):print('COMMUNITY_TAB_MISSING_PREDECESSOR',marker)
+          assert set(lines)==markers and len(lines)==len(markers),'Actual predecessor controls not established'
+          assert accepted and not diags,'Unexpected runtime or fixture outcome'
+          assert all(root.get(k)==v for k,v in {'tests':'4','failures':'3','errors':'0','skipped':'0'}.items())
+          rc=Path(os.environ['RUNNER_TEMP'])/'community-tab-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='1\n'
+          print('COMMUNITY_TAB_RED_ACCEPTED exact4 expected3 retained1 routes10 skips0')
+          PYCODE

@@ -3,13 +3,16 @@ package ru.dikora.app.ui.screens
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.TextLayoutResult
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -74,20 +77,58 @@ class CommunitySwissTabRailUiTest {
 
     @Test fun loadErrorKeepsRealTabsAndRetryRecovers() {
         val message = "Синтетическая ошибка чтения COMMUNITY"
-        render { attempt ->
-            if (attempt == 1) CommunityLoadResult.Failure(message)
-            else CommunityLoadResult.Success(initial)
+        val repaired = AtomicBoolean(false)
+        val failedReads = AtomicInteger()
+        render { _ ->
+            if (!repaired.get()) {
+                failedReads.incrementAndGet()
+                CommunityLoadResult.Failure(message)
+            } else CommunityLoadResult.Success(initial)
         }
-        await(message).assertIsDisplayed()
-        val retry = await("Повторить чтение").assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.waitUntil(20_000) { failedReads.get() >= 1 }
+        // Exactly the real Text leaf and actionable real Retry. Wrapped text is
+        // still exact semantic text; our diagnostic must not use a loose substring.
+        val errorText = hasText(message)
+        val errorLeaf = errorText and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
+        val retryText = hasText("Повторить чтение")
+        val retryAction = retryText and hasClickAction()
+        try {
+            compose.waitUntil(20_000) {
+                compose.onAllNodes(errorLeaf, useUnmergedTree = true).fetchSemanticsNodes().size == 1 &&
+                    compose.onAllNodes(retryAction).fetchSemanticsNodes().size == 1
+            }
+        } catch (failure: Throwable) {
+            // Fixed synthetic counters only. No raw tree, real identity or content.
+            runCatching {
+                val em = compose.onAllNodes(errorText).fetchSemanticsNodes().size
+                val eu = compose.onAllNodes(errorText, useUnmergedTree = true).fetchSemanticsNodes().size
+                val el = compose.onAllNodes(errorLeaf, useUnmergedTree = true).fetchSemanticsNodes().size
+                val rm = compose.onAllNodes(retryText).fetchSemanticsNodes().size
+                val ra = compose.onAllNodes(retryAction).fetchSemanticsNodes().size
+                val ru = compose.onAllNodes(retryText, useUnmergedTree = true).fetchSemanticsNodes().size
+                println("COMMUNITY_ERROR_DIAG merged=$em unmerged=$eu leaf=$el retryMerged=$rm retryAction=$ra retryUnmerged=$ru init=${initializes.get()} reads=${reads.get()} failures=${failedReads.get()}")
+            }
+            throw failure
+        }
+        val error = compose.onNode(errorLeaf, useUnmergedTree = true).assertIsDisplayed()
+        val layouts = mutableListOf<TextLayoutResult>()
+        error.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+        val layout = layouts.single()
+        assertEquals(message, layout.layoutInput.text.text)
+        assertFalse(layout.didOverflowHeight)
+        assertEquals(message.length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))
+        val retry = compose.onNode(retryAction).assertIsDisplayed()
+            .assertHasClickAction().assertHeightIsAtLeast(48.dp)
         assertNoOverviewData()
+        assertNoDomainWrites(1)
+        assertEquals(1, failedReads.get())
         println("COMMUNITY_TAB_ERROR_ORIGINAL_OK")
         assertAllTenTabs()
         tab("OVERVIEW").assertIsDisplayed().assertIsSelected()
-        assertNoDomainWrites(1)
+        repaired.set(true)
         retry.performClick()
         await(routeCaptions.getValue("OVERVIEW")).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText(message).assertDoesNotExist()
+        compose.onNodeWithText(message, useUnmergedTree = true).assertDoesNotExist()
         compose.onNodeWithText("Повторить чтение").assertDoesNotExist()
         assertAllTenTabs()
         assertNoDomainWrites(2)
