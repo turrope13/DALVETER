@@ -149,6 +149,8 @@ import ru.dikora.app.ui.screens.JournalScreen
 import ru.dikora.app.ui.screens.HomeScreen
 import ru.dikora.app.ui.screens.OutingHubScreen
 import ru.dikora.app.ui.screens.ToolsHubScreen
+import ru.dikora.app.ui.screens.DalveterDirectFieldTool
+import ru.dikora.app.ui.screens.DirectFieldToolScreen
 import ru.dikora.app.ui.screens.MoreHubScreen
 import ru.dikora.app.ui.screens.PlacesScreen
 import ru.dikora.app.ui.screens.ProfileScreen
@@ -662,6 +664,8 @@ private fun MainShell(
     var returnToGlobalSearchFromJournal by rememberSaveable { mutableStateOf(false) }
     var returnToGlobalSearchFromPlace by rememberSaveable { mutableStateOf(false) }
     var showFieldMode by rememberSaveable { mutableStateOf(false) }
+    var directFieldTool by rememberSaveable { mutableStateOf<DalveterDirectFieldTool?>(null) }
+    val toolsHubState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     var returnToFieldAfterModule by rememberSaveable { mutableStateOf(false) }
     var fieldModeOrigin by rememberSaveable { mutableStateOf(FieldModeOrigin.SHELL) }
     var parentFieldModeContext by rememberSaveable(stateSaver = FieldModeContextSaver) { mutableStateOf<FieldModeReturnContext?>(null) }
@@ -1122,7 +1126,7 @@ private fun MainShell(
         pendingCommunityProfile = false
         showCommunity = true
     }
-    val hasOverlayOpen = showAppearance || showBackupCenter || showControlCenter || returnToControlCenter || showOfflineCenter || returnToOfflineCenter || showFieldMode || returnToFieldAfterModule || showAi || showGear || showPlanner || showKnowledge || showSafety || showWeather || showCommunity || showFeatureCatalog || showGlobalSearch || returnToGlobalSearchFromJournal || returnToGlobalSearchFromPlace
+    val hasOverlayOpen = directFieldTool != null || showAppearance || showBackupCenter || showControlCenter || returnToControlCenter || showOfflineCenter || returnToOfflineCenter || showFieldMode || returnToFieldAfterModule || showAi || showGear || showPlanner || showKnowledge || showSafety || showWeather || showCommunity || showFeatureCatalog || showGlobalSearch || returnToGlobalSearchFromJournal || returnToGlobalSearchFromPlace
     BackHandler(enabled = hasOverlayOpen || hasTabHistory || selectedTab != AppTab.HOME) {
         if (showAppearance) {
             if (!appearanceSaving) showAppearance = false
@@ -1136,6 +1140,8 @@ private fun MainShell(
             showControlCenter = false
         } else if (returnToControlCenter) {
             returnToControlCenterNow()
+        } else if (directFieldTool != null) {
+            directFieldTool = null
         } else if (showFieldMode) {
             returnFromFieldMode()
         } else if (returnToFieldAfterModule) {
@@ -1245,7 +1251,7 @@ private fun MainShell(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            if (!showAppearance && !showGear && !showPlanner && !showSafety && !showWeather && !showCommunity && !showFeatureCatalog && !showFieldMode && !showGlobalSearch && !showControlCenter && !showOfflineCenter && !showBackupCenter &&
+            if (directFieldTool == null && !showAppearance && !showGear && !showPlanner && !showSafety && !showWeather && !showCommunity && !showFeatureCatalog && !showFieldMode && !showGlobalSearch && !showControlCenter && !showOfflineCenter && !showBackupCenter &&
                 !returnToControlCenter && !returnToOfflineCenter && !returnToFieldAfterModule &&
                 !returnToGlobalSearchFromJournal && !returnToGlobalSearchFromPlace &&
                 (!showKnowledge || !contextualKnowledge)) {
@@ -1325,6 +1331,14 @@ private fun MainShell(
                         showCommunity = true
                     },
                     onBack = { showControlCenter = false }
+                )
+            }
+        } else if (directFieldTool != null) {
+            Box(Modifier.fillMaxSize().padding(padding)) {
+                DirectFieldToolScreen(
+                    tool = checkNotNull(directFieldTool),
+                    placeRepository = placeRepository,
+                    onBack = { directFieldTool = null },
                 )
             }
         } else if (showFieldMode) {
@@ -1885,17 +1899,20 @@ private fun MainShell(
                     onOpenSafety = ::openHubSafety,
                     onOpenWeather = ::openHubWeather
                 )
-                AppTab.TOOLS -> ToolsHubScreen(
-                    onOpenCatalog = { showFeatureCatalog = true },
-                    onOpenKnowledge = ::openHubKnowledge,
-                    onOpenAi = ::launchAiFromCurrentScreen,
-                    onOpenGear = ::openHubGear,
-                    onOpenSafety = ::openHubSafety,
-                    onOpenWeather = ::openHubWeather,
-                    onOpenOfflineCenter = ::openOfflineCenter,
-                    onOpenFieldMode = ::openHubFieldMode,
-                    onOpenPlaces = ::openHubPlaces
-                )
+                AppTab.TOOLS -> toolsHubState.SaveableStateProvider("tools-hub") {
+                    ToolsHubScreen(
+                        onOpenCatalog = { showFeatureCatalog = true },
+                        onOpenKnowledge = ::openHubKnowledge,
+                        onOpenAi = ::launchAiFromCurrentScreen,
+                        onOpenGear = ::openHubGear,
+                        onOpenSafety = ::openHubSafety,
+                        onOpenWeather = ::openHubWeather,
+                        onOpenOfflineCenter = ::openOfflineCenter,
+                        onOpenFieldMode = ::openHubFieldMode,
+                        onOpenPlaces = ::openHubPlaces,
+                        onOpenDirectFieldTool = { directFieldTool = it },
+                    )
+                }
                 AppTab.MORE -> MoreHubScreen(
                     onOpenProfile = { selectTabFromShell(AppTab.PROFILE) },
                     onOpenSearch = { openGlobalSearch() },

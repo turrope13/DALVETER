@@ -1,0 +1,152 @@
+name: DALVETER Swiss Tools actual direct root GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-tools-direct-root-green-20261227']
+    paths: ['.github/workflows/petro-swiss-tools-direct-root-green.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-tools-direct-root-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-tools-direct-root-green-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'e5710fa770d72ab6a0e2611e5f67e76b439b6d01' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-tools-direct-root-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: e5710fa770d72ab6a0e2611e5f67e76b439b6d01
+      SOURCE_TREE: 4185dd4ff267cf3cd737219bd9fbbfee042cc531
+      EXPANDED_TREE: 4185dd4ff267cf3cd737219bd9fbbfee042cc531
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\nM\t%s\nM\t%s\nM\t%s\nM\t%s\n' .github/workflows/petro-swiss-tools-direct-root-green.yml app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt app/src/main/java/ru/dikora/app/DikoraApp.kt app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt | LC_ALL=C sort)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = d3f547c064bb2abf564e265385af871102060c58
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 1326c7375d710d9393a874e3e9bd5d256cb0125d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 88ea3dd394aa660f5dfd92e1aa0613c5d9481198
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = c1bd993b6fc5f1740575291296791216c4b8e3d1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = af58d7c5d013c88076e78334b2a601ff0e9b65a4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt)" = deb113916c091fbcbcfc81b079566096137cf8c8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt)" = 1ac3f3651e0973af8718e777639b73096c8a4335
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt)" = b591e6e8cd61fe79a0a7fa42ce0693e0c9ecffad
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = b7fc08368d44a62564b806312f2a0433fec3ee5e
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = 94c7242643a7567f5c20a11aefde270845452379
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = c96f8c9063659c6fe473b1d50031e1f154f1c986
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt)" = d2e7964d8ce33e1dd1ea4473034872ce6e463adb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/MetCityPilotForecast.kt)" = 95b78ecd02eb38d9ca0fed6bd19e0b7a48d85ead
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = 40581c727f226a9bacdae7e207762d41f25850ce
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-tools-direct-root-green.yml"
+          git update-index --force-remove app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt
+          git update-index --cacheinfo 100644,ed923d8a40be782bf6d6247f63b3b0563e18313f,app/src/main/java/ru/dikora/app/DikoraApp.kt
+          git update-index --cacheinfo 100644,34632e072968ed3592fe3e1255a55bf5f496235e,app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt
+          git update-index --cacheinfo 100644,88a6be23287a67195fbe26e89e458042f5ee8a5a,app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt
+          git update-index --cacheinfo 100644,4dba0b6c7e45f4cf2b9d6cfb4297abef92e5a19d,app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-tools-direct-root-green" >> "$GITHUB_ENV"
+          echo 'SWISS_TOOLS_DIRECT_ROOT_GREEN_SCOPE_OK exact five source paths, unchanged tests, map and weather'
+      - name: Run exact actual Tools root GREEN and retained component tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.SwissToolsDirectRootUiTest --tests ru.dikora.app.ui.screens.SwissToolsReferenceUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-tools-direct-root-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-tools-direct-root-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-tools-direct-root-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-tools-direct-root-green.log" 2>&1 || rc=$?
+          echo "SWISS_TOOLS_DIRECT_ROOT_GREEN_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-tools-direct-root-green.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-tools-direct-root-green.rc"
+          test "$rc" = 0
+      - name: Require all eight actual routes, retained compact and large controls and privacy
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test "$(cat "$RUNNER_TEMP/swiss-tools-direct-root-green.rc")" = 0
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          cls='ru.dikora.app.ui.SwissToolsDirectRootUiTest'
+          comp='ru.dikora.app.ui.screens.SwissToolsReferenceUiTest'
+          expect={cls:{'swissToolsActualRootHasFiveDistinctDirectPanels'},comp:{'swissFieldKitEightRealRowsAndCompactFavorites','swissFieldKitDoubleFontExistingControls'}}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==2
+          roots={}
+          for file in files:
+              assert file.is_file() and not file.is_symlink() and file.stat().st_size<=4_000_000
+              root=ET.parse(file).getroot()
+              suite=root.get('name')
+              assert suite in expect and suite not in roots and root.tag=='testsuite'
+              assert root.get('tests')==str(len(expect[suite])) and all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+              cases=list(root.iter('testcase'))
+              assert len(cases)==len(expect[suite]) and {c.get('name') for c in cases}==expect[suite]
+              for c in cases:
+                  assert c.get('classname')==suite and not(c.findall('failure')+c.findall('error')+c.findall('skipped'))
+              roots[suite]=root
+          assert set(roots)==set(expect)
+          out='\n'.join(x.text or '' for x in roots[cls].iter('system-out')).splitlines()
+          for route in ('weather','nature','safety'):
+              assert out.count('SWISS_TOOLS_ROOT_ORIGINAL_ROUTE_OK route='+route+' local_guest=1 returned=1')==1
+          assert out.count('SWISS_TOOLS_ROOT_ORIGINAL_CONTROLS_OK routes=3 favorites=1 noLocationNetwork=1')==1
+          assert sum(out.count('SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot='+str(pilot)+' noRegion=1 noRefresh=1') for pilot in (0,1))==1
+          for route in ('compass','altitude','distance','sun','moon'):
+              assert out.count('SWISS_TOOLS_ROOT_DIRECT_ROUTE_OK route='+route+' actual_panel=1 returned=1')==1
+          assert out.count('SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1')==1
+          group=[l for l in out if 'caseBits=11001 night=0' in l]
+          fixtures=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE caseBits=')]
+          guards=[l for l in group if l.startswith('STAGE2_JOURNAL_GUARD caseBits=')]
+          releases=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=')]
+          assert len(fixtures)==len(releases)==1 and len(guards)==14
+          assert all(l.endswith('accepted=1') for l in fixtures+guards+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',11),('AFTER_CLEANUP','1',1)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          cout='\n'.join(x.text or '' for x in roots[comp].iter('system-out')).splitlines()
+          for scope in ('normal','large'):
+              assert cout.count('SWISS_FIELD_KIT_ORIGINAL_CONTROLS_OK scope='+scope+' weather=1 nature=1 safety=1 favorites=1 noOther=1')==1
+              assert cout.count('SWISS_FIELD_KIT_GEOMETRY_PASS scope='+scope+' direct=8')==1
+          print('SWISS_TOOLS_DIRECT_ROOT_GREEN_ACCEPTED exact3 pass3 skip0 actual8 privacy14 component2')
+          PY2

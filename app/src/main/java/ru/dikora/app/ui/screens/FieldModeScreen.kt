@@ -953,7 +953,7 @@ private fun compassLabel(degrees: Int): String {
 }
 
 @Composable
-private fun FieldCompassPanel() {
+internal fun FieldCompassPanel() {
     val context = LocalContext.current
     var azimuth by remember { mutableFloatStateOf(Float.NaN) }
     var hasSensor by remember { mutableStateOf<Boolean?>(null) }
