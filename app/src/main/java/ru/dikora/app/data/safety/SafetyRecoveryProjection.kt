@@ -12,4 +12,8 @@ internal class SafetyRecoveryProjection(context: Context) {
     private val markerStore = SafetyDeferredMarkerStore(context)
 
     fun observe(): SafetyRecoveryProjectionState = markerStore.projectRecoveryStatus()
+
+    /** Unused deny-default producer seam; no persisted correlation or extra read yet. */
+    internal fun observeForHolder(): SafetyRecoveryRefreshObservation =
+        SafetyRecoveryRefreshObservation.fromProjection(SafetyRecoveryProjectionState.AMBIGUOUS)
 }
