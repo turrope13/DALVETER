@@ -1,0 +1,281 @@
+name: DALVETER exact More root two-size visual diagnostic
+on:
+  push:
+    branches: ['integration/petro-swiss-more-root-diagnostic-20261227']
+    paths: ['.github/workflows/petro-swiss-more-root-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-more-root-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '20eda66fd514028ff5a69093be1498e766b7807a' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-more-root-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 20eda66fd514028ff5a69093be1498e766b7807a
+      SOURCE_TREE: 61c3d1630e898e1e7ed2252f6afceba28f54d467
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact combined source and capture-test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-more-root-diagnostic.yml
+          f=app/src/test/java/ru/dikora/app/ui/SwissMoreRootVisualDiagnosticTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$f")"
+          test "$(git rev-parse "HEAD:$f")" = 34cae923814b7da9e6db5cdbc6f2d156204ee390
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt)" = 8d3855c863ce7fc130df4ce8592c142845d33d9a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f188852662772228cde209d04d4f4091a53183f4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/LegacyV2ToolsPhotoComponentUiTest.kt)" = fde7866b2af1e81f29c69b440bb153206170d2eb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 9c2880f6feb7601ff902b742781e244663d19202
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogScreen.kt)" = a6a4ae7976f9c08d1504b07d07ee964d662de65b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = 82f1fc73f34b39d391ff5556825dbc998dad42ba
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = 0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/weather_hero.jpg)" = 9e4268d27a58d93534b7be5fe50a65cdf29a3895
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = 44c8067a2be0a566a55ebd12e217331d0a7447d4
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = c2ce9c2ac43822fa2cce21af03877723a39f1792
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/graphite.webp)" = bf3d1a5762412ff57020af7e2375f760bf314dcd
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/marble.webp)" = 76130e30d8d7d80f1ddb675369c23133c487726a
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = 04b343913a88ea80e8e37132950a082d4923518d
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = 980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-capture.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$f"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-capture.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-more-root-diagnostic" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/swiss-more-root-native-png" >> "$GITHUB_ENV"
+          echo 'MORE_ROOT_DIAG_SCOPE_OK exact final combined source; test-only; no full or physical acceptance claim'
+      - name: Run exact two More root cases and capture isolated guest windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.SwissMoreRootVisualDiagnosticTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "MORE_ROOT_DIAG_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/fieldkit-capture-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/capture-test.log" | tail -20 || true
+          test "$rc" -eq 0
+
+      - name: Require exact two real root diagnoses and verify controls without raw output
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.SwissMoreRootVisualDiagnosticTest'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          tests=list(root.iter('testcase'))
+          assert len(tests)==2 and {t.get('name') for t in tests}=={'moreNormal390','moreLarge320'} and all(t.get('classname')==cls for t in tests)
+          allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+          for t in tests:
+              for err in t.findall('failure')+t.findall('error'):
+                  typ=err.get('type','')
+                  print('MORE_ROOT_DIAG_TYPE',t.get('name'),typ if typ in allowed else 'other')
+                  for n in re.findall(r'SwissMoreRootVisualDiagnosticTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('MORE_ROOT_DIAG_SAFE_FRAME',t.get('name'),n)
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          rows={};frames={};hero=[]
+          for line in out:
+              if line.startswith('MORE_ROOT_DIAG_ROW '):
+                  m=re.fullmatch(r'MORE_ROOT_DIAG_ROW case=(normal|large) index=([0-7]) samples=36 colors=([0-9]{1,2}) dominant=([0-9]{1,2}) role=1 labels=2 fullWidth=1 touch=1',line)
+                  assert m and (m[1],int(m[2])) not in rows
+                  c,d=int(m[3]),int(m[4]);assert 1<=c<=36 and 1<=d<=36
+                  rows[m[1],int(m[2])]={'colors':c,'dominant':d};print(line)
+              elif line.startswith('MORE_ROOT_DIAG_HERO '):
+                  m=re.fullmatch(r'MORE_ROOT_DIAG_HERO case=normal samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2}) flat=([0-9]{1,2})',line)
+                  assert m and 29<=int(m[1])<=36 and 12<=int(m[2])<=36 and 0<=int(m[3])<29
+                  hero.append([int(m[i]) for i in (1,2,3)]);print(line)
+              elif line.startswith('MORE_ROOT_DIAG_FRAME '):
+                  m=re.fullmatch(r'MORE_ROOT_DIAG_FRAME case=(normal|large) width=(390|320) height=844 hero=([01]) sameVerifiedFrame=1 colors=([0-9]{1,4}) synthetic=1 physical=0',line)
+                  assert m and m[1] not in frames
+                  assert (m[2],m[3])==('390','1') if m[1]=='normal' else (m[2],m[3])==('320','0')
+                  frames[m[1]]=int(m[4]);assert 8<=frames[m[1]]<=6776;print(line)
+          assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          assert all(t.find('failure') is None and t.find('error') is None and t.find('skipped') is None for t in tests)
+          assert (temp/'fieldkit-capture-rc').read_text()=='0\n'
+          assert set(rows)=={(c,i) for c in ('normal','large') for i in range(8)} and set(frames)=={'normal','large'} and len(hero)==1
+          guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD caseBits=11010 night=0')]
+          fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=11010 night=0')]
+          releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11010 night=0')]
+          assert len(guards)==16 and len(fixtures)==len(releases)==2 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',2),('PREPARED_BEFORE_ROOT','0',2),('ROOT_READY','1',10),('AFTER_CLEANUP','1',2)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          for c in ('normal','large'):
+              marker='MORE_ROOT_DIAG_ROUTE case='+c+' controls=8 actualCatalog=1 returned=1 mapOpened=0 synthetic=1'
+              assert out.count(marker)==1;print(marker)
+          proof={c:{'native_screen_sampled_colors':frames[c],'rows':[rows[c,i] for i in range(8)],'hero':hero[0] if c=='normal' else None} for c in frames}
+          (temp/'more-root-native-proof.json').write_text(json.dumps(proof,sort_keys=True))
+          print('MORE_ROOT_DIAG_TEST_PASS exact=2 controls=16 fullLabels=32 nativeRowSamples=576 heroPositive=1 largeHeroAbsent=1 privacy=16 actualCatalogRoutes=2 APK=0 AAB=0 synthetic=1 noFullClaim=1 noUniversalPhotoDetector=1')
+          PY
+      - name: Validate exactly two original PNGs and create provenance manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYPREVIEW'
+          import os, hashlib, struct, zlib, json
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          palettes={'normal','large'}
+          expected={'more-'+p+'-guest.png' for p in palettes}
+          proof_path=Path(os.environ['RUNNER_TEMP'])/'more-root-native-proof.json'
+          assert proof_path.is_file() and not proof_path.is_symlink() and 0<proof_path.stat().st_size<=12000
+          proof=json.loads(proof_path.read_text())
+          assert set(proof)==palettes and all(set(v)=={'native_screen_sampled_colors','rows','hero'} and 8<=v['native_screen_sampled_colors']<=6776 and len(v['rows'])==8 for v in proof.values())
+          records=[]
+          entries=list(d.iterdir())
+          assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          file_hashes=set(); pixel_hashes=set(); sampled_fingerprints=[]
+          def paeth(a,b,c):
+              p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes()
+              assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  # Native Android screenshots previously verified use exactly these
+                  # harmless colour metadata chunks. Reject arbitrary text/EXIF/ICC and trailing bytes.
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390 if file.name=="more-normal-guest.png" else 320,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              z=zlib.decompressobj()
+              raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256();sample=[]
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  if channels==4: assert all(row[j]==255 for j in range(3,stride,4)), 'nonopaque native screenshot'
+                  # Normalize RGBA/RGB to actual RGB content for duplicate checks.
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):
+                          v=tuple(rgb[x:x+3]);seen_colors.add(v);sample.append(v)
+                  prev=row
+              palette=file.name.removeprefix('more-').removesuffix('-guest.png')
+              assert palette in palettes and len(seen_colors)==proof[palette]['native_screen_sampled_colors']
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes
+              file_hashes.add(digest);pixel_hashes.add(pixels)
+              records.append({'name':file.name,'width':w,'height':h,'sha256':digest,'pixel_sha256':pixels,
+                  'opaque':True,'sampled_colors':len(seen_colors),'palette':palette,'same_frame_hero_proof':proof[palette]['hero']})
+              print('MORE_ROOT_DIAG_PNG_OK',file.name,w,h,digest,pixels)
+          assert len(file_hashes)==len(pixel_hashes)==len(records)==2
+          manifest={'kind':'synthetic_robolectric_actual_dikora_root_swiss_more_diagnostic','physical_device':False,'full_integration_acceptance_claim':False,
+              'exact_source_commit':'20eda66fd514028ff5a69093be1498e766b7807a','exact_source_tree':'61c3d1630e898e1e7ed2252f6afceba28f54d467',
+              'production_blob':'f188852662772228cde209d04d4f4091a53183f4','capture_commit':os.environ['GITHUB_SHA'],
+              'locale':'ru-rRU','sdk':34,'density_dpi':160,'font_scale_by_case':{'normal':1.0,'large':2.0},
+              'files':records,'proof':proof,'geometry':{'normal':'initial hero','large':'first actual row after scroll'},'row_sample_interpretation':'bounded native palette samples, not a universal photo detector',
+              'original_routes_per_case':8,'actual_catalog_routes':2,'privacy_guards':16,'empty_guest':True,
+              'location_permission_denied_shadow':True,'internet_permission_denied_shadow':True,'map_consent':False,'map_opened':False,
+              'art_provenance_manifest_blob':'04b343913a88ea80e8e37132950a082d4923518d','art_provenance_readme_blob':'980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb',
+              'hero_source_sha256':'0b235bbae5ae121d1d3f9fe46384a7b4524a961fc14d6b77c4ab68242c02c965'}
+          with (d/'more-native-guest.manifest.json').open('x',encoding='utf-8') as f:json.dump(manifest,f,sort_keys=True,indent=2);f.write('\n')
+          assert {p.name for p in d.iterdir()}==expected|{'more-native-guest.manifest.json'}
+          print('MORE_ROOT_DIAG_MANIFEST_OK native count=2; synthetic; strict controls; no physical or full acceptance claim')
+          PYPREVIEW
+
+      - name: Upload only two verified synthetic native screenshots and manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-swiss-more-root-native-diagnostic
+          path: |
+            ${{ runner.temp }}/swiss-more-root-native-png/more-normal-guest.png
+            ${{ runner.temp }}/swiss-more-root-native-png/more-large-guest.png
+            ${{ runner.temp }}/swiss-more-root-native-png/more-native-guest.manifest.json
+          if-no-files-found: error
+          retention-days: 7
