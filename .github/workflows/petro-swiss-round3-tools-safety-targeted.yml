@@ -1,0 +1,360 @@
+name: DALVETER Swiss fixed Round3 Tools Safety targeted integration
+on:
+  push:
+    branches: ['integration/petro-swiss-round3-tools-safety-targeted-20261227']
+    paths: ['.github/workflows/petro-swiss-round3-tools-safety-targeted.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-round3-tools-safety-targeted
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-round3-tools-safety-targeted-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '64424a1181a572204a530630011c930ca910a1f0' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-round3-tools-safety-targeted]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 64424a1181a572204a530630011c930ca910a1f0
+      SOURCE_TREE: df3f092f70ba7996a8cf187ae603d11be623d364
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify fixed Round3 exact baseline and nine production five test overlay scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          expected="$({ printf 'A\t%s\n' .github/workflows/petro-swiss-round3-tools-safety-targeted.yml \
+              app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt \
+              app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt \
+              app/src/test/java/ru/dikora/app/ui/SwissSafetyOverviewRootUiTest.kt \
+              app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt \
+              app/src/test/java/ru/dikora/app/ui/screens/DirectAstronomyUtcBoundaryUiTest.kt \
+              app/src/test/java/ru/dikora/app/ui/screens/SwissDirectToolsVisualReferenceUiTest.kt \
+              app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/DikoraApp.kt \
+              app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt \
+              app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt \
+              app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt \
+              app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt \
+              app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt \
+              app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt; } | LC_ALL=C sort)"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$expected"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt)" = c31916bffc294ccc31f7a07a810a1afccc7eeacd
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt)" = 1ac3f3651e0973af8718e777639b73096c8a4335
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt)" = 05f9a253fae4480c2e8106e6bf2d95fc6da6b35f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = f3f7c3a5cfe0e400c46db34fd8e7c20ded25fea5
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt)" = 9e376b0403b5e40a78f593f338ae953d42ad4a16
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt)" = acbad5000d905c88aa3d65271e641e52adf49997
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt)" = 2613032d66cf2bc63155cdcea42c1a3bf8486b30
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyOverviewRootUiTest.kt)" = 920af82bff9c23d268ff41ce196f2c3ff8ce1c1b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = b692ebe497dfb07f245697d956ce3760622cc276
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DirectAstronomyUtcBoundaryUiTest.kt)" = 25c292a70ea0f2421ccc63f710d618b289d89adb
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissDirectToolsVisualReferenceUiTest.kt)" = b0d0fdc7110c1fda03d4b22d149180eb9eb68389
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt)" = 9076aeb518fd803888a8fca6f3dc26ad15d2a0a1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubSwissUiTest.kt)" = 4c5f9f7f9211549d4fbd317ef7e585eceba6ab16
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt)" = 4d2e1bb41cf9e874c63f55b6222ce4f469600fee
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissBottomDockUiTest.kt)" = 33aca58b0c5ace7af358a9192722dd6bd9b6c57e
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldSwissCompassUiTest.kt)" = 973ec80617fbf75eeb3179294e24c88ac547b00d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/OfflineAstronomySwissUiTest.kt)" = eb2867098af1ff53adf66357a2b6e6fa63105006
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt)" = 1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChromeUiTest.kt)" = 25b4993533284171702951b7fa8696eefd2163c8
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt)" = d30f61ceaa01b208285465b416222646791e30f0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyReminderDeniedFlowUiTest.kt)" = f1d67a6bf8ff7dc34eb7887faa64b4ad8cdd3f37
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyReminderForegroundRefreshTest.kt)" = b86214f00d62ee076bff897a8530ceb559035741
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyChannelSettingsTest.kt)" = 8cacc7d37e66145c8e7f45255bda9e82aaaec581
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyTerminalConfirmationUiTest.kt)" = 68c819524831babbbdddfec9dda81ccba026822a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyChecklistEditStateUiTest.kt)" = 54a5b231bf4cf9d9a2fb8a3776b25d6d3f6b5ad5
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyAlarmDecisionTest.kt)" = 0e513a153e1e733673d0b2626d3faa427e47e16b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeadlineClockLabelTest.kt)" = b0d3062740a1aecc964379d7e938ceac1e8a86fc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeadlineStatusTest.kt)" = 2e772861f8c01e36601ebe63bf9e8e0433416174
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyReminderTimesTest.kt)" = f942a60c363b7395c202e9f17599b3bb17166fa7
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = cd9e45b84867943a234c250edeb49fbb0d3e46cf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 2e5d804f4f44a704af487d53b0653875a4c19535
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 18470a98b8bf6f11f7c090112f5db0db1e889754
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt)" = 010eb92c1f50832ec2ecf1e745c61700009f8835
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyHeader.kt)" = 8178304d3bfd6a802ad2e1d2448b4af3b137a7b0
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = 980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = 04b343913a88ea80e8e37132950a082d4923518d
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = 82f1fc73f34b39d391ff5556825dbc998dad42ba
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = 0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-swiss-round3-tools-safety-targeted.yml \
+              app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt \
+              app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt \
+              app/src/test/java/ru/dikora/app/ui/SwissSafetyOverviewRootUiTest.kt \
+              app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt \
+              app/src/test/java/ru/dikora/app/ui/screens/DirectAstronomyUtcBoundaryUiTest.kt \
+              app/src/test/java/ru/dikora/app/ui/screens/SwissDirectToolsVisualReferenceUiTest.kt \
+              app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt
+          git update-index --cacheinfo 100644,ed923d8a40be782bf6d6247f63b3b0563e18313f,app/src/main/java/ru/dikora/app/DikoraApp.kt
+          git update-index --cacheinfo 100644,873b4e8174a091a849ec6c403dc7fee93bd37f83,app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt
+          git update-index --cacheinfo 100644,34632e072968ed3592fe3e1255a55bf5f496235e,app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt
+          git update-index --cacheinfo 100644,7583cefa44e90c86e9e781f17fa663fb81a18096,app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt
+          git update-index --cacheinfo 100644,c7abf2b7c9ced6c4522cfc3e11fd5d9b5afe4de3,app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt
+          git update-index --cacheinfo 100644,d2e7964d8ce33e1dd1ea4473034872ce6e463adb,app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt
+          git update-index --cacheinfo 100644,c5fad4ed14cdd74aca8b875055cfe79482caff92,app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-round3-tools-safety-targeted" >> "$GITHUB_ENV"
+          echo 'ROUND3_TOOLS_SAFETY_SCOPE_OK exact9 production5 tests no community/map/GPS/weather/provider/storage changes'
+      - name: Bind exact accepted Round3 full Tools visual and Safety actual root receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          runs={
+              52099612393:('74eda3b515e7bbd6da4ed704e6c0158280d36b6e',161097217272,
+                  'integration/petro-swiss-round3-fixed-full-20261227','.github/workflows/petro-swiss-round3-fixed-full.yml',
+                  'DALVETER Swiss fixed Round3 exact full regression (no visual acceptance)',
+                  ('Verify source scope and existing wrapper','Require actual targeted GREEN metadata',
+                   'Run all JVM tests and Lint, native disabled, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging')),
+              52095466767:('de9bd3045120fc5f048ffdaefe5a8b02377543c5',161083909550,
+                  'integration/petro-swiss-direct-tools-visual-green-20261227','.github/workflows/petro-swiss-direct-tools-visual-green.yml',
+                  'DALVETER Swiss direct Tools visual reference GREEN (no packages)',
+                  ('Verify exact accepted RED tree and three production files only','Bind prior accepted actual native Tools routes, screenshot capture and exact visual RED',
+                   'Run exact unchanged visual and actual eight-route plus hub control tests','Require all five exact tests and real geometry privacy and native photo proofs')),
+              51992137117:('e2e21d90446c5b5e0a006211cceceec99d4252e4',160752602679,
+                  'integration/petro-swiss-safety-label-green-20261226','.github/workflows/petro-swiss-safety-label-green.yml',
+                  'DALVETER Swiss Safety guest overview label GREEN (no packages)',
+                  ('Verify source scope and existing wrapper','Require actual accepted scoped Safety overview RED metadata',
+                   'Run exact thirty Safety cases and retained controls','Require exact thirty passing tests and real control receipts'))
+          }
+          def read(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-combined-target'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.status==200 and reply.geturl()==url
+                  raw=reply.read(1_000_001)
+              assert len(raw)<=1_000_000
+              obj=json.loads(raw);assert isinstance(obj,dict)
+              return obj
+          try:
+              for rid,(sha,jid,branch,path,name,steps) in runs.items():
+                  base=f'https://api.github.com/repos/turrope13/DALVETER/actions/runs/{rid}'
+                  r=read(base);j=read(base+'/jobs?filter=latest&per_page=100')
+                  assert r['id']==rid and r['head_sha']==sha and r['run_attempt']==1 and r['event']=='push'
+                  assert r['status']=='completed' and r['conclusion']=='success' and r['head_branch']==branch and r['name']==name
+                  assert r['path'].split('@',1)[0]==path and r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+                  assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+                  assert j['total_count']==1 and len(j['jobs'])==1
+                  job=j['jobs'][0]
+                  assert job['id']==jid and job['run_id']==rid and job['head_sha']==sha
+                  assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+                  completed={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+                  assert all(completed.get(step)==('completed','success') for step in steps)
+          except Exception:raise SystemExit('ROUND3_TOOLS_SAFETY_PRIOR_GREEN_REJECT') from None
+          print('ROUND3_TOOLS_SAFETY_PRIOR_GREEN_OK fixed full 2883/531 2882pass known1skip Lint0; Tools visual5; Safety30')
+          PYMETA
+      - name: Run exact combined actual routes visual safety and retained Round3 components
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.data.safety.SafetyAlarmDecisionTest
+            --tests ru.dikora.app.data.safety.SafetyDeadlineClockLabelTest
+            --tests ru.dikora.app.data.safety.SafetyDeadlineStatusTest
+            --tests ru.dikora.app.data.safety.SafetyReminderTimesTest
+            --tests ru.dikora.app.ui.SafetyChannelSettingsTest
+            --tests ru.dikora.app.ui.SafetyChecklistEditStateUiTest
+            --tests ru.dikora.app.ui.SafetyReminderDeniedFlowUiTest
+            --tests ru.dikora.app.ui.SafetyReminderForegroundRefreshTest
+            --tests ru.dikora.app.ui.SafetyTerminalConfirmationUiTest
+            --tests ru.dikora.app.ui.SwissBottomDockUiTest
+            --tests ru.dikora.app.ui.SwissFreshDefaultRootUiTest
+            --tests ru.dikora.app.ui.SwissHubMastheadRootUiTest
+            --tests ru.dikora.app.ui.SwissSafetyOverviewRootUiTest
+            --tests ru.dikora.app.ui.SwissSafetyPresentationUiTest
+            --tests ru.dikora.app.ui.SwissToolsDirectRootUiTest
+            --tests ru.dikora.app.ui.screens.DalveterHubSwissUiTest
+            --tests ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest
+            --tests ru.dikora.app.ui.screens.FieldSwissCompassUiTest
+            --tests ru.dikora.app.ui.screens.OfflineAstronomySwissUiTest
+            --tests ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest
+            --tests ru.dikora.app.ui.screens.SwissToolsReferenceUiTest
+            --tests ru.dikora.app.ui.screens.WeatherSwissCanonicalChromeUiTest
+            --tests ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/tools-safety-targeted-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/tools-safety-targeted-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/tools-safety-targeted-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/tools-safety-targeted.log" 2>&1 || rc=$?
+          echo "ROUND3_TOOLS_SAFETY_TARGETED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/tools-safety-targeted.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/tools-safety-targeted.rc"
+          test "$rc" -eq 0
+      - name: Require 111 exact passing tests with actual integrated route and visual privacy receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import re,os,json,hashlib,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          matrix=json.loads(r'''{"round":{"ru.dikora.app.ui.SwissHubMastheadRootUiTest":["swissMoreHasReferenceMasthead","swissOutingHasReferenceMasthead","swissToolsHasReferenceMasthead"],"ru.dikora.app.ui.screens.DalveterHubSwissUiTest":["legacyMoreStillWorks","legacyOutingStillWorks","legacyToolsStillWorks","swissMoreDoubleFontControls","swissMoreEffectsOffCanonicalPhoto","swissMoreLandscapeControls","swissMoreMediumControls","swissMoreNativeGeometry","swissMoreZeroStrengthCanonicalPhoto","swissOutingDoubleFontControls","swissOutingEffectsOffCanonicalPhoto","swissOutingLandscapeControls","swissOutingMediumControls","swissOutingNativeGeometry","swissOutingZeroStrengthCanonicalPhoto","swissToolsDoubleFontControls","swissToolsLandscapeControls","swissToolsMediumControls","swissToolsNativeGeometry","v2MoreEffectsOffNoPhoto","v2MoreZeroStrengthNoPhoto","v2OutingEffectsOffNoPhoto","v2OutingZeroStrengthNoPhoto"],"ru.dikora.app.ui.SwissFreshDefaultRootUiTest":["freshAbsentAppearanceUsesSwissWithoutWritingDocument","freshSwissKeepsThreeOrderedNamedBlocksAndRealActions"],"ru.dikora.app.ui.SwissBottomDockUiTest":["swissDockKeepsAllFiveRoutesAndMapDockLegacy","swissDockKeepsDoubleFontTargets"],"ru.dikora.app.ui.screens.FieldSwissCompassUiTest":["legacyReadoutSeamKeepsOriginalStatesAndDirection","swiss320DoubleFontHasFullHeadingAndNoFakeLocation","swissActualReadingDialMatchesDirectionAndNativeNeedle","swissUnavailableWaitingAndInvalidNeverShowAReading"],"ru.dikora.app.ui.screens.OfflineAstronomySwissUiTest":["auroraUsesOwnPhoto","canonicalOffExactAuroraAndComputedTimeline","canonicalZeroStillShowsCorePhoto","enlargedCanonicalNoArtButActualControlsRemain","graphiteUsesOwnPhoto","lakeUsesOwnPhoto","landscapeCanonicalNoArtButActualControlsRemain","legacyGrammarNoSwissArt","legacyPaletteNoSwissArt","marbleUsesOwnPhoto","missingCoordinatesDoNotInventSunriseOrArc","olderV2OffNoSwissArt","olderV2ZeroNoSwissArt","polarDayDoesNotInventSunriseOrArc","stoneUsesOwnPhoto","taigaUsesOwnPhoto","woodUsesOwnPhoto"],"ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest":["canonicalSwissEnlargedKeepsSafetyControlsWithoutArt","canonicalSwissOffStillKeepsCorePhoto","canonicalSwissUsesExactBundledEditorialPhoto","canonicalSwissZeroIntensityStillKeepsCorePhoto","configuredProviderDoesNotGainDecorOrReceiveRequestWithoutPlace","enlargedTextKeepsControlsWithoutDecor","glassOffDoesNotGainPhoto","legacyPaletteDoesNotGainPhoto","shortLandscapeKeepsControlsWithoutDecor","swissAuroraEditorialPhoto","swissGraphiteEditorialPhoto","swissLakeEditorialPhoto","swissMissingPointNeverInventsMetrics","swissRealPointUsesOnlyActualFieldsAndLargeTemperature","swissStoneEditorialPhoto","swissWoodEditorialPhoto","v2MarbleLightAddsLabeledRealPhotoToEmptyForecastAndHourly","v2TaigaDarkAddsLabeledRealPhotoToEmptyForecastAndHourly","zeroIntensityDoesNotGainPhoto"],"ru.dikora.app.ui.screens.WeatherSwissCanonicalChromeUiTest":["canonicalCustomAccentRetainsExistingChrome","canonicalDarkRetainsExistingChrome","canonicalLightUsesExactWhiteRedChrome","enlargedCanonicalRetainsExistingChrome","legacyPaletteRetainsExistingChrome"]},"safetyRetained":{"ru.dikora.app.ui.SwissSafetyPresentationUiTest":["swissSafetyDoubleTextKeepsWarningAndControlsWithoutPhoto","swissSafetyKeepsRealControlsAndNativePhoto"],"ru.dikora.app.ui.SafetyReminderDeniedFlowUiTest":["deniedNotificationsDoNotImplyScheduledReminderOrInvalidateActivePlan"],"ru.dikora.app.ui.SafetyReminderForegroundRefreshTest":["externalNotificationToggleIsRecheckedOnResumeWithoutReopeningSafetyScreen"],"ru.dikora.app.ui.SafetyChannelSettingsTest":["appWideBlockTakesPriorityOverMutedChannel","channelOnlyBlockOpensExactSafetyChannel","runtimeDenialGoesToAppSettingsEvenWithMutedChannel"],"ru.dikora.app.ui.SafetyTerminalConfirmationUiTest":["cancellationIsRecordedOnlyAfterConfirmation","dismissingCancellationKeepsPlanActive","returnIsRecordedOnlyAfterConfirmation"],"ru.dikora.app.ui.SafetyChecklistEditStateUiTest":["failedLocalSaveRestoresEditorAndOriginalBaselineWithoutSubmittingAndCancelDropsDraft"],"ru.dikora.app.data.safety.SafetyAlarmDecisionTest":["aggregateFailureIsNotHiddenByLaterSuccess","changedDeadlineStatusAndDeletedPlanInvalidateOldReminder","dueAlarmReschedulesAfterClockRollback","duplicateOrBlankIdentitiesCannotOwnReminders","inactivePlansDoNotHideSuccessfulActiveSchedule","invalidAlarmIdentityOrDeadlineCannotDeliver","permissionFailureIsNotHiddenByInactivePlan","remainingMinutesRoundUpAndNeverGoNegative","staleOrInactiveAlarmIsIgnored","warningIsOnlyDeliveredWithinWindow"],"ru.dikora.app.data.safety.SafetyDeadlineClockLabelTest":["repeatedLocalHourKeepsAnOffsetWithoutRewritingTheInstant"],"ru.dikora.app.data.safety.SafetyDeadlineStatusTest":["deadlineBoundariesAreInclusive","inactiveAndMissingDeadlinesAreNotOverdue","overduePlansAreSortedAndExcludeCancelledPlans"],"ru.dikora.app.data.safety.SafetyReminderTimesTest":["fieldNoticeDoesNotClaimAnEmergency","openWarningWindowStillArmsANearTermAlarmBeforeTheDeadline","pastDeadlineStillRequestsANearTermDueAlarm"]},"added":{"ru.dikora.app.ui.SwissToolsDirectRootUiTest":["swissToolsActualRootHasFiveDistinctDirectPanels"],"ru.dikora.app.ui.screens.SwissToolsReferenceUiTest":["swissFieldKitDoubleFontExistingControls","swissFieldKitEightRealRowsAndCompactFavorites"],"ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest":["swissDirectToolsLargeTextFallback","swissDirectToolsNormalVisualReference"],"ru.dikora.app.ui.SwissSafetyOverviewRootUiTest":["swissGuestOverviewThreeRealRoutesLarge","swissGuestOverviewThreeRealRoutesNormal"],"ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest":["directMoonUsesCivilUtcWithSavedLongitudeWhileSunUsesSolarDate"]}}''')
+          groups={g:{(c,t) for c,ts in v.items() for t in ts} for g,v in matrix.items()}
+          expected=set.union(*groups.values())
+          expect={c:set(ts) for v in matrix.values() for c,ts in v.items()}
+          def digest(ids):return hashlib.sha256(json.dumps(sorted(ids),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          assert len(expected)==111 and len(expect)==23
+          assert len(groups['round'])==75 and digest(groups['round'])=='53a6c7457c10bdb5e79581f60d02e69b90795501fa32f742e037d3db90ef1b20'
+          assert len(groups['safetyRetained'])==28 and digest(groups['safetyRetained'])=='dd663ad5e97c2589d6ca8cd0ec8679b4fd07a6c9a254ed5e378cb2ace8763495'
+          assert len(groups['added'])==8 and digest(groups['added'])=='0d56dcb7170d84b9c2b4927315f6c71d3b0fad36a13ea96207a9db49b0918373'
+          assert digest(expected)=='6b987faa296b3cc68e6b075c4c1bb4c5d816459121a262b0a5b2c630583b0cfb'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==23
+          roots={};seen=set();bad=0;passed=0
+          for file in files:
+              assert file.is_file() and not file.is_symlink() and 0<file.stat().st_size<=16_000_000
+              doc=ET.parse(file).getroot()
+              suite=doc.get('name')
+              assert suite in expect and suite not in roots and doc.tag=='testsuite' and file.name=='TEST-'+suite+'.xml'
+              assert doc.get('tests')==str(len(expect[suite]))
+              cases=list(doc.iter('testcase'))
+              assert len(cases)==len(expect[suite]) and {c.get('name') for c in cases}==expect[suite]
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'));assert key in expected and key not in seen;seen.add(key)
+                  problems=c.findall('failure')+c.findall('error')+c.findall('skipped')
+                  if problems:
+                      bad+=1;print('ROUND3_TOOLS_SAFETY_TARGET_DIAG',key[0],key[1])
+                      for f in problems:
+                          typ=f.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException','androidx.compose.ui.test.junit4.android.ComposeNotIdleException'}
+                          msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+                          if re.fullmatch(r'SWISS_DIRECT_VISUAL_REQUIRED scope=(normal|large) mastheads=[0-5]/5 artwork=[0-5]/[05] captions=[0-5]/[05] controls=[0-5]/5 geometry=[0-5]/5',msg):
+                              print('ROUND3_TOOLS_SAFETY_TARGET_VISUAL_DIAG',msg)
+                          else:print('ROUND3_TOOLS_SAFETY_TARGET_TYPE',typ if typ in allowed else 'other')
+                          for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]{1,120}\([A-Za-z0-9_]{1,80}\.kt:[0-9]{1,6}\))',f.text or '')[:4]:print('ROUND3_TOOLS_SAFETY_TARGET_FRAME',frame)
+                  else:passed+=1
+              roots[suite]=doc
+          assert set(roots)==set(expect) and seen==expected and digest(seen)==digest(expected) and passed==111 and bad==0
+          assert all(all(doc.get(k)=='0' for k in ('failures','errors','skipped')) for doc in roots.values())
+          assert (Path(os.environ['RUNNER_TEMP'])/'tools-safety-targeted.rc').read_text()=='0\n'
+          def stdout(doc):return '\n'.join(x.text or '' for x in doc.iter('system-out')).splitlines()
+          root_cls='ru.dikora.app.ui.SwissToolsDirectRootUiTest'
+          comp='ru.dikora.app.ui.screens.SwissToolsReferenceUiTest'
+          visual='ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest'
+          boundary='ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest'
+          safety_old='ru.dikora.app.ui.SwissSafetyPresentationUiTest'
+          safety_root='ru.dikora.app.ui.SwissSafetyOverviewRootUiTest'
+          routes=('compass','altitude','distance','sun','moon')
+          def guards(out,bits,ready):
+              group=[l for l in out if 'caseBits='+bits+' night=0' in l]
+              fixtures=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE caseBits=')]
+              checks=[l for l in group if l.startswith('STAGE2_JOURNAL_GUARD caseBits=')]
+              releases=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=')]
+              assert len(fixtures)==len(releases)==1 and len(checks)==ready+3
+              assert all(l.endswith('accepted=1') for l in fixtures+checks+releases)
+              for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',ready),('AFTER_CLEANUP','1',1)]:
+                  assert sum(('phase='+phase+' rootWitness='+witness) in l for l in checks)==count
+          out=stdout(roots[root_cls])
+          for route in ('weather','nature','safety'):
+              assert out.count('SWISS_TOOLS_ROOT_ORIGINAL_ROUTE_OK route='+route+' local_guest=1 returned=1')==1
+          assert out.count('SWISS_TOOLS_ROOT_SAFETY_APPROVED_OVERVIEW_OK overview=1 plans=1 backOverview=1 local_guest=1')==1
+          assert out.count('SWISS_TOOLS_ROOT_ORIGINAL_CONTROLS_OK routes=3 favorites=1 noLocationNetwork=1')==1
+          assert sum(out.count('SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot='+str(pilot)+' noRegion=1 noRefresh=1') for pilot in (0,1))==1
+          for route in routes:assert out.count('SWISS_TOOLS_ROOT_DIRECT_ROUTE_OK route='+route+' actual_panel=1 returned=1')==1
+          assert out.count('SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1')==1
+          guards(out,'11001',13)
+          cout=stdout(roots[comp])
+          for scope in ('normal','large'):
+              assert cout.count('SWISS_FIELD_KIT_ORIGINAL_CONTROLS_OK scope='+scope+' weather=1 nature=1 safety=1 favorites=1 noOther=1')==1
+              assert cout.count('SWISS_FIELD_KIT_GEOMETRY_PASS scope='+scope+' direct=8')==1
+          assert cout.count('SWISS_FIELD_KIT_CONTROL_PASS scope=large')==1
+          vout=stdout(roots[visual])
+          for scope in ('normal','large'):
+              photo='1' if scope=='normal' else '0'
+              assert vout.count('SWISS_DIRECT_VISUAL_ASSETS_OK scope='+scope+' original=4 checksums=4 noThirdParty=1')==1
+              assert vout.count('SWISS_DIRECT_VISUAL_CONTROLS_OK scope='+scope+' real=5 empty=1 reads=1 writes=0 denied=4')==1
+              for route in routes:
+                  mark='SWISS_DIRECT_VISUAL_ROUTE scope='+scope+' route='+route+' masthead=1 photo='+photo+' caption='+photo+' controls=1 geometry=1'
+                  assert vout.count(mark)==1
+          proofs={}
+          for line in vout:
+              if not line.startswith('SWISS_DIRECT_VISUAL_NATIVE_PHOTO'):continue
+              m=re.fullmatch(r'SWISS_DIRECT_VISUAL_NATIVE_PHOTO route=(compass|altitude|distance|sun|moon) samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2})',line)
+              assert m is not None
+              route,matched,colors=m.groups();matched=int(matched);colors=int(colors)
+              assert route not in proofs and 29<=matched<=36 and 12<=colors<=36
+              proofs[route]=(matched,colors)
+          assert set(proofs)==set(routes)
+          bout=stdout(roots[boundary])
+          assert bout.count('DIRECT_ASTRONOMY_UTC_BOUNDARY_OK moonUTC=2026-03-20 moonNextUTC=2026-03-21 moonLight=5 nextLight=8 rejectedLegacyLight=11 sunSolar=2026-03-21 actualSunTimes=1 separate=1')==1
+          oldout=stdout(roots[safety_old]);sout=stdout(roots[safety_root])
+          for w,f in ((390,'1.0'),(320,'2.0')):
+              assert oldout.count(f'SWISS_SAFETY_CONTROLS_OK width={w} font={f} sections=4 denied=true writes=0 backs=0 alarms=0 externalLaunch=0')==1
+          for scope,bits in (('normal','11000'),('large','11001')):
+              assert sout.count(f'SWISS_SAFETY_OVERVIEW_CONTROLS_OK scope={scope} routes=3 checklists=true writes=0 launches=0 alarms=0')==1
+              assert sout.count(f'SWISS_SAFETY_OVERVIEW_NATIVE_PASS scope={scope} routes=3')==1
+              guards(sout,bits,5)
+          label_routes={'contacts':19,'reminders':11,'guides':18}
+          label_pattern=re.compile(r'SWISS_SAFETY_LABEL_DIAG scope=(normal|large) route=(contacts|reminders|guides) overflow_h=(true|false) overflow_w=(true|false) exceed=(true|false) lines=([0-9]{1,3}) visible_end=(-?[0-9]{1,3}) expected_end=([0-9]{1,3})')
+          integer=r'-?[0-9]{1,10}'
+          geo_pattern=re.compile(r'SWISS_SAFETY_LABEL_GEOMETRY scope=(normal|large) route=(contacts|reminders|guides) '+ ' '.join(n+'=('+integer+')' for n in ('width_px','height_px','min_w','max_w','min_h','max_h','paragraph_w_mpx','paragraph_h_mpx','node_w_mpx','node_h_mpx','line_right_mpx','line_bottom_mpx','size_msp','weight')))
+          measured=set()
+          for line in sout:
+              if line.startswith('SWISS_SAFETY_LABEL_DIAG'):
+                  m=label_pattern.fullmatch(line);assert m is not None
+                  scope,route,oh,ow,exceed,lines,end,wanted=m.groups()
+                  assert (scope,route,'layout') not in measured and int(wanted)==label_routes[route]
+                  assert oh=='false' and ow=='false' and exceed=='false' and end==wanted and int(lines)>0
+                  measured.add((scope,route,'layout'))
+              elif line.startswith('SWISS_SAFETY_LABEL_GEOMETRY'):
+                  m=geo_pattern.fullmatch(line);assert m is not None
+                  scope,route=m.groups()[:2];v=tuple(map(int,m.groups()[2:]));width,height,minw,maxw,minh,maxh,pw,ph,nw,nh,right,bottom,size,weight=v
+                  assert (scope,route,'geometry') not in measured and width>0 and height>0 and width*1000>=pw and height*1000>=ph and size==16000 and weight==700
+                  measured.add((scope,route,'geometry'))
+          assert measured=={(scope,route,kind) for scope in ('normal','large') for route in label_routes for kind in ('layout','geometry')}
+          for route,(matched,colors) in sorted(proofs.items()):print('ROUND3_TOOLS_SAFETY_NATIVE_PHOTO',route,str(matched)+'/36',str(colors)+' colors')
+          print('ROUND3_TOOLS_SAFETY_TARGETED_CONFIRMED pass111 suites23 identity='+digest(seen)+' actual8 privacy16 safetyRoot6routes privacy16 safetyRetained28 labels12 visualControls10 geometry10 mastheads10 normalNativePhotos5 largeNoArt5 moonUtcBoundary1 noPackages')
+          PYTEST

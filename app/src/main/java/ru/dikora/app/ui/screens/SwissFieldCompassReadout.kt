@@ -26,14 +26,18 @@ import kotlin.math.sin
 /** Native compass screen grammar only. The existing field sensor listener owns
  * lifetime, actual heading and smoothing. No sample angle or location is inferred. */
 @Composable
-internal fun SwissFieldCompassReadout(hasSensor:Boolean?, azimuth:Float) {
+internal fun SwissFieldCompassReadout(hasSensor:Boolean?, azimuth:Float, showHeading:Boolean = true) {
     val tokens=resolveDalveterSwissPresentation(MaterialTheme.colorScheme,LocalDalveterAppearanceSettings.current)
     Column(Modifier.fillMaxWidth().background(tokens.panel).testTag("field-swiss-compass")
         .padding(horizontal=12.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-        Text("Компас", style=MaterialTheme.typography.headlineMedium.copy(fontSize=30.sp,lineHeight=36.sp,
-            fontWeight=FontWeight.Black),color=tokens.ink,modifier=Modifier.semantics { heading() })
-        Text("Навигация / показания датчика",style=MaterialTheme.typography.bodyMedium,color=tokens.mutedInk)
-        Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.hairline))
+        // A direct Tools screen already owns its canonical header and contextual photograph.
+        // Its real readout still owns the unique field-swiss-compass tag and actual dial.
+        if (showHeading) {
+            Text("Компас", style=MaterialTheme.typography.headlineMedium.copy(fontSize=30.sp,lineHeight=36.sp,
+                fontWeight=FontWeight.Black),color=tokens.ink,modifier=Modifier.semantics { heading() })
+            Text("Навигация / показания датчика",style=MaterialTheme.typography.bodyMedium,color=tokens.mutedInk)
+            Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.hairline))
+        }
         Text("НАПРАВЛЕНИЕ",style=MaterialTheme.typography.titleMedium.copy(fontSize=16.sp,lineHeight=22.sp,
             fontWeight=FontWeight.Bold,letterSpacing=.7.sp),color=tokens.accentText)
         val message=when {
