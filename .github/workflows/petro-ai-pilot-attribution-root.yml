@@ -16,15 +16,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-ai-pilot-attribution-root-20261227' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == 'd5685eeee53fbd7002ee121f4f0f19ba01f89c2d' && github.event.after == github.sha &&
+      github.event.before == '56f8036891be2dc37c22e234bc088050bf333d5e' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[ai-pilot-attribution-root]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: d5685eeee53fbd7002ee121f4f0f19ba01f89c2d
-      SOURCE_TREE: 8de04749763ad5d127ac455779229596142474df
+      SOURCE: 56f8036891be2dc37c22e234bc088050bf333d5e
+      SOURCE_TREE: 5f2a5f5cf9a0b680ef9e4337ff4dd9e05a3b427f
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -52,8 +52,8 @@ jobs:
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = d9cff3d55c667eba156cbd0436c40250a6494fa2
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiOnlinePilotTransport.kt)" = 4ce3c6a38a922cb0383adb1a32572518fca996cd
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt)" = 91907d5412c009fbfc1bd69e9abfd1981b0af699
-          test "$(git rev-parse HEAD:$p)" = b17d3d1e1aa9170d42321cb2c85f2b0f396c0ef7
-          printf '%s  %s\n' 0b70be02f8a59fd8cc49c71c8e7b5af0c8fae00fe8e282f1f9f5b1dc37426381 "$p" | sha256sum --check
+          test "$(git rev-parse HEAD:$p)" = 0703a8c137774a5fd87dac2446ab07783407aa15
+          printf '%s  %s\n' f2aecc5f8e5ae96a8ade349b4b362845e8c6edff1522e1e9459d0474dd0f8bcd "$p" | sha256sum --check
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = 0b59638ef1a77169745fd1d902e40306f96f231d
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
@@ -61,27 +61,26 @@ jobs:
           test "$(git rev-parse "$SOURCE:$t")" = 233e111d28ed98058909ce8dfb9208f89bea77ae
           cmp <(git show "$SOURCE:$t") "$t"
           echo 'AI_PILOT_ATTRIBUTION_FIXTURE_UNCHANGED_OK'
-          # Exact original diagnostic parent fixture; source and all previous tests pinned by inverse tree.
-          test "$(git rev-parse "$SOURCE:$p")" = 627978f1b0529ee59aceab1ef8b9baa3c4cb5ba1
+          # Preserve the exact source and prior fixture; only message-card scoping + read-only RED label witnesses.
+          test "$(git rev-parse "$SOURCE:$p")" = b17d3d1e1aa9170d42321cb2c85f2b0f396c0ef7
           python3 - <<'PYDIFF'
           import os,re,subprocess
           from pathlib import Path
           p='app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt'
           old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+p]).decode()
           new=Path(p).read_text()
-          # Freeze original assertion/action/deadline call order. Diagnostic-only helper excluded from count.
-          probe_start=new.index('    /** Failure-only bounded probe;')
-          probe_end=new.index('    private fun buildRepository(',probe_start)
-          measured=new[:probe_start]+new[probe_end:]
+          witness='            assertEquals(fixture.raw,aiPrefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))\n            assertEquals(1,fixture.fake.questions.size)\n'
+          assert new.count(witness)==1
+          measured=new.replace(witness,'')
           calls=r'\b(assert[A-Z][A-Za-z0-9_]*|perform[A-Z][A-Za-z0-9_]*|routeDeadline|waitUntil|waitForIdle|onBackPressed)\s*\('
           assert re.findall(calls,old)==re.findall(calls,measured)
           assert re.findall(r'@Test(?:[^\n]*\n)?\s*fun ([A-Za-z0-9_]+)',old)==re.findall(r'@Test(?:[^\n]*\n)?\s*fun ([A-Za-z0-9_]+)',new)
-          print('AI_PILOT_ATTRIBUTION_ROOT_DIAG_ASSERT_ACTION_ORDER_RETAINED')
+          print('AI_PILOT_ATTRIBUTION_ROOT_SCOPE_ORIGINAL_ASSERT_ACTION_ORDER_RETAINED')
           PYDIFF
           export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ai-attribution-red.index"
           git read-tree HEAD
-          git update-index --cacheinfo "100644,25ac18c3285541e3d386f755ca6e1d16c6c99c5d,$w"
-          git update-index --cacheinfo "100644,627978f1b0529ee59aceab1ef8b9baa3c4cb5ba1,$p"
+          git update-index --cacheinfo "100644,766bf55aeb147db479f5424c31d0b1ae60bea969,$w"
+          git update-index --cacheinfo "100644,b17d3d1e1aa9170d42321cb2c85f2b0f396c0ef7,$p"
           test "$(git write-tree)" = "$SOURCE_TREE"
           unset GIT_INDEX_FILE
           rm -f "$RUNNER_TEMP/exact-ai-attribution-red.index"
@@ -189,16 +188,28 @@ jobs:
           print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_COMPILE_FAILURE_METADATA_OK')
           base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52178412491'
           r=get('');j=get('/jobs?filter=latest&per_page=100')
-          assert r['id']==52178412491 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['id']==52178412491 and r['head_sha']=='d5685eeee53fbd7002ee121f4f0f19ba01f89c2d' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
           assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
           assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
           assert j['total_count']==1 and len(j['jobs'])==1
-          job=j['jobs'][0];assert job['id']==161349833414 and job['run_id']==52178412491 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          job=j['jobs'][0];assert job['id']==161349833414 and job['run_id']==52178412491 and job['head_sha']=='d5685eeee53fbd7002ee121f4f0f19ba01f89c2d' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
           steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
           for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large actual root methods independently without packages'):
               assert steps.get(n)==('completed','success')
           assert steps.get('Require four actual root GREENs with all privacy and cleanup receipts')==('completed','failure')
           print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_RUNTIME_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52179850080'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52179850080 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161354430853 and job['run_id']==52179850080 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large actual root methods independently without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Require four actual root GREENs with all privacy and cleanup receipts')==('completed','failure')
+          print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_GEOMETRY_DIAG_METADATA_OK')
           PY
       - name: Run exact normal and large actual root methods independently without packages
         shell: bash
@@ -225,7 +236,7 @@ jobs:
             mkdir "$RUNNER_TEMP/ai-attr-$scope-xml"
             cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/ai-attr-$scope-xml/"
           done
-      - name: Require four actual root GREENs with all privacy and cleanup receipts
+      - name: Require exact four actual accessibility REDs with privacy and cleanup
         if: always() && !cancelled()
         shell: bash
         run: |
@@ -252,6 +263,7 @@ jobs:
                   out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
                   for l in out:
                       if re.fullmatch(r'(?:AI_PILOT_ATTRIBUTION_ROOT_(?:OK|AI_CLEANUP)|STAGE2_JOURNAL_(?:FIXTURE|GUARD|FIXTURE_RELEASE)) [A-Za-z0-9_= ]+',l):print(l)
+                      if re.fullmatch(r'AI_PILOT_ROOT_RED_LABELS_OK case=(?:remote|fallback)(?:Normal|Large) user=1 text=1 evidence=1 rawUnchanged=1 fakeCalls=1 contrastMilli=[0-9]+',l):print(l)
                       if re.fullmatch(r'AI_PILOT_ROOT_FAILURE case=(?:remote|fallback)(?:Normal|Large) scope=(?:enter|rating_positive|rating_negative|user|remote|fallback|ordinary|other) phase=(?:target_await|target_scroll|target_display|target_enabled|target_width|target_height|target_click|composer_await|composer_exists|list_await|list_display|index|rating_lookup|rating_scroll|rating_display|rating_role|rating_width|rating_height|label_lookup|label_scroll|label_display|label_bounds|label_layout|label_exact|label_visible_end|label_overflow|label_lines|label_glyphs|label_ink|label_contrast) kind=(?:compose_timeout|app_not_idle|assertion|illegal_argument|illegal_state|other)',l):print(l)
                       m=re.fullmatch(r'AI_PILOT_ROOT_FAILURE_NODE case=(?:remote|fallback)(?:Normal|Large) scope=(?:list|composer|privacy|header|dock|target) count=(-1|0|1|2) fullW=(-1|[0-9]{1,4}) fullH=(-1|[0-9]{1,4}) visibleW=(-1|[0-9]{1,4}) visibleH=(-1|[0-9]{1,4})',l)
                       if m and all(-1<=int(x)<=4096 for x in m.groups()) and (m.group(1)=='1' or all(v=='-1' for v in m.groups()[1:])):print(l)
@@ -262,23 +274,35 @@ jobs:
                       if e:
                           for frame in re.findall(r'AiSyntheticPilotAttributionRootUiTest\.kt:([0-9]{1,5})',e[0].text or '')[:6]:print('AI_PILOT_ATTRIBUTION_ROOT_SAFE_FRAME',n,frame)
                       case=('remote' if n.startswith('actualRemote') else 'fallback')+scope
-                      pattern=r'AI_PILOT_ATTRIBUTION_ROOT_OK case='+case+r' codec=1 revoked=1 actualRoute=2 back=1 labels=2 ordinary=1 text=1 evidence=1 actions=2 noWrites=1 fakeCalls=1 contrastMilli=([0-9]+) ordinaryMilli=([0-9]+) reopenedMilli=([0-9]+) synthetic=1 physical=0'
-                      matches=[m for l in out if (m:=re.fullmatch(pattern,l))]
-                      marker=len(matches)==1 and all(int(v)>=4500 for v in matches[0].groups())
-                      print(f'AI_PILOT_ATTRIBUTION_ROOT_COMPARE case={case} success={int(not e)} marker={int(marker)}')
-                      good=good and not e and marker
+                      exact=len(e)==1 and e[0].get('type')=='java.lang.AssertionError'
+                      if scope=='Normal':
+                          expected=f'AI_PILOT_ROOT_FAILURE case={case} scope=rating_positive phase=rating_height kind=assertion'
+                          frame=bool(exact and re.search(r'AiSyntheticPilotAttributionRootUiTest\.render\(AiSyntheticPilotAttributionRootUiTest\.kt:394\)',e[0].text or ''))
+                          label=[m for l in out if (m:=re.fullmatch(r'AI_PILOT_ROOT_RED_LABELS_OK case='+case+r' user=1 text=1 evidence=1 rawUnchanged=1 fakeCalls=1 contrastMilli=([0-9]+)',l))]
+                          ready=len(label)==1 and int(label[0].group(1))>=4500
+                          target=[m for l in out if (m:=re.fullmatch(r'AI_PILOT_ROOT_FAILURE_NODE case='+case+r' scope=target count=1 fullW=([0-9]+) fullH=40 visibleW=([0-9]+) visibleH=40',l))]
+                          geometry=len(target)==1 and int(target[0].group(1))==int(target[0].group(2))>=48
+                      else:
+                          expected=f'AI_PILOT_ROOT_FAILURE case={case} scope=enter phase=list_display kind=assertion'
+                          # Kotlin local-function JVM name is compiler-defined: require exact file/line first own test frame, no raw message.
+                          frame=bool(exact and re.search(r'AiSyntheticPilotAttributionRootUiTest\.kt:359\)',e[0].text or ''))
+                          ready=not any(l.startswith('AI_PILOT_ROOT_RED_LABELS_OK case='+case+' ') for l in out)
+                          geometry=out.count(f'AI_PILOT_ROOT_FAILURE_NODE case={case} scope=list count=1 fullW=296 fullH=0 visibleW=0 visibleH=0')==1
+                      phase=out.count(expected)==1 and sum(l.startswith('AI_PILOT_ROOT_FAILURE case='+case+' ') for l in out)==1
+                      print(f'AI_PILOT_ATTRIBUTION_ACCESSIBILITY_RED_COMPARE case={case} exact={int(exact)} frame={int(frame)} phase={int(phase)} ready={int(ready)} geometry={int(geometry)}')
+                      good=good and exact and frame and phase and ready and geometry
                   cleanup=out.count('AI_PILOT_ATTRIBUTION_ROOT_AI_CLEANUP owned=1 empty=1')==2
                   release=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE ')]
                   journal=len(release)==2 and all(l.endswith('accepted=1') for l in release)
                   fixtures=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE ')]
                   guards=[l for l in out if l.startswith('STAGE2_JOURNAL_GUARD ')]
                   journal=journal and len(fixtures)==2 and all(l.endswith('accepted=1') for l in fixtures) and len(guards)>=8 and all(l.endswith('accepted=1') for l in guards)
-                  rc=(temp/('ai-attr-'+scope+'-rc')).read_text().strip()=='0'
+                  rc=(temp/('ai-attr-'+scope+'-rc')).read_text().strip()=='1'
                   print(f'AI_PILOT_ATTRIBUTION_ROOT_GROUP scope={scope} exact={int(good)} cleanup={int(cleanup)} journal={int(journal)} expectedRc={int(rc)}')
                   all_groups.append(good and cleanup and journal and rc)
               except (AssertionError,OSError,ET.ParseError,ValueError):
                   print(f'AI_PILOT_ATTRIBUTION_ROOT_GROUP scope={scope} exact=0 structural=0')
                   all_groups.append(False)
           assert all_groups==[True,True]
-          print('AI_PILOT_ATTRIBUTION_ROOT_ACCEPTED exact4 pass4 skip0 actualRoutes8 back4 labels8 ordinary4 codec4 revoked4 noWrites4 cleanup4 synthetic1 physical0 model0 packages0')
+          print('AI_PILOT_ATTRIBUTION_ROOT_ACCESSIBILITY_RED_ACCEPTED exact4 expectedRed4 ratingHeight2 zeroHistory2 actualLabels2 cleanup4 rootNotPassed1 packages0')
           PY

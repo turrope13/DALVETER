@@ -369,25 +369,31 @@ class AiSyntheticPilotAttributionRootUiTest {
             enter()
             // The actual default root reader has no injected transport; only writer's fixture used it before mount.
             scroll(0)
-            completeLabel("Ты",colors.primaryContainer)
+            completeLabel("Ты",colors.primaryContainer,messages[0].text)
             compose.onNode(hasText(messages[0].text) and layout,useUnmergedTree=true).assertExists()
             scroll(1)
             compose.onNode(hasText(formatAssistantText(answer.text).text) and layout,useUnmergedTree=true).assertExists()
             compose.onNode(hasText("Основание: "+answer.evidenceSummary) and layout,useUnmergedTree=true).assertExists()
             assertEquals(0,compose.onAllNodes(hasText("Локальный ответ DALVETER") and layout,useUnmergedTree=true).fetchSemanticsNodes().size)
             val ratio=completeLabel(expected,colors.surface)
+            assertEquals(fixture.raw,aiPrefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))
+            assertEquals(1,fixture.fake.questions.size)
+            println("AI_PILOT_ROOT_RED_LABELS_OK case=$case user=1 text=1 evidence=1 rawUnchanged=1 fakeCalls=1 contrastMilli=$ratio")
             for(action in listOf("Полезно","Не помогло")) {
                 var phase="index"
+                var ratingMatcher=hasText(action)
                 try {
                     scroll(1)
-                    phase="rating_lookup";val rating=compose.onNodeWithText(action)
+                    phase="rating_lookup"
+                    ratingMatcher=ratingMatcher and actualMessageCard(formatAssistantText(answer.text).text)
+                    val rating=compose.onNode(ratingMatcher)
                     phase="rating_scroll";rating.performScrollTo()
                     phase="rating_display";rating.assertIsDisplayed()
                     phase="rating_role";rating.assertHasClickAction()
                     phase="rating_width";rating.assertWidthIsAtLeast(48.dp)
                     phase="rating_height";rating.assertHeightIsAtLeast(48.dp)
                 } catch(failure:Throwable) {
-                    runCatching { rootFailure(if(action=="Полезно")"rating_positive" else "rating_negative",phase,failure,hasText(action)) }
+                    runCatching { rootFailure(if(action=="Полезно")"rating_positive" else "rating_negative",phase,failure,ratingMatcher) }
                     throw failure
                 }
             }
@@ -735,10 +741,19 @@ class AiSyntheticPilotAttributionRootUiTest {
         ownedAi=null;ownedAiContext=null
         println("AI_PILOT_ATTRIBUTION_ROOT_AI_CLEANUP owned=1 empty=1")
     }
-    private fun completeLabel(value:String,background:Color):Int {
+    // The full unique actual writer-generated message body identifies its actual card.
+    // The accepted ordinary-control screen test also pairs actual body and title under the same semantic parent.
+    private fun actualMessageCard(body:String):SemanticsMatcher {
+        val bodyNode=compose.onNode(hasText(body) and layout,useUnmergedTree=true).fetchSemanticsNode()
+        val cardId=requireNotNull(bodyNode.parent).id
+        return hasAnyAncestor(SemanticsMatcher("actual message card") { it.id==cardId })
+    }
+    private fun completeLabel(value:String,background:Color,body:String?=null):Int {
         var phase="label_lookup"
+        var matcher=hasText(value) and layout
         try {
-        val node=compose.onNode(hasText(value) and layout,useUnmergedTree=true)
+        if(body!=null)matcher=matcher and actualMessageCard(body)
+        val node=compose.onNode(matcher,useUnmergedTree=true)
         phase="label_scroll";node.performScrollTo()
         phase="label_display";node.assertIsDisplayed()
         phase="label_bounds";assertUnclipped(node,value)
@@ -762,7 +777,7 @@ class AiSyntheticPilotAttributionRootUiTest {
         return (ratio*1000f).roundToInt()
         } catch(failure:Throwable) {
             val labelScope=when(value) {"Ты"->"user";onlineLabel->"remote";offlineLabel->"fallback";"Справка DALVETER · без нейросети"->"ordinary";else->"other"}
-            runCatching { rootFailure(labelScope,phase,failure,hasText(value) and layout,unmerged=true) }
+            runCatching { rootFailure(labelScope,phase,failure,matcher,unmerged=true) }
             throw failure
         }
     }
