@@ -1,0 +1,471 @@
+name: DALVETER AI pilot history actual synthetic AI history native capture (no packages) (no packages)
+on:
+  push:
+    branches: ['integration/petro-ai-pilot-native-capture-20261227']
+    paths: ['.github/workflows/petro-ai-pilot-native-capture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ai-pilot-native-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ai-pilot-native-capture-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'dc365a266152f8b45308f1a26fcce24dd3652f63' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ai-pilot-native-capture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: dc365a266152f8b45308f1a26fcce24dd3652f63
+      SOURCE_TREE: 3b46af02743205d118b1d2996041df6ffcd27127
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact accepted strict11 source and capture-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-ai-pilot-native-capture.yml
+          p=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootCaptureTest.kt
+          v=app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt
+          u=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt
+          t=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionScreenUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$p")"
+          test "$(git rev-parse HEAD:$t)" = 233e111d28ed98058909ce8dfb9208f89bea77ae
+          printf '%s  %s\n' 244b2706baa59cfcab317081988de78be734c122afe7ab7a9a3134df5c74b163 "$t" | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = d9cff3d55c667eba156cbd0436c40250a6494fa2
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiOnlinePilotTransport.kt)" = 4ce3c6a38a922cb0383adb1a32572518fca996cd
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt)" = 91907d5412c009fbfc1bd69e9abfd1981b0af699
+          test "$(git rev-parse HEAD:$p)" = e23c00ec0f8ccf0c3828220a782847c4a06d3ef8
+          printf '%s  %s\n' 7540028f73e165ef39952a258ae1c95e52c7ac50f8eb6602279e558da56878b7 "$p" | sha256sum --check
+          test "$(git rev-parse HEAD:$v)" = a9c7f6dfae28343bcb1fb65335bf5b2be96c2b2a
+          test "$(git rev-parse "$SOURCE:$v")" = a9c7f6dfae28343bcb1fb65335bf5b2be96c2b2a
+          cmp <(git show "$SOURCE:$v") "$v"
+          printf '%s  %s\n' 659cf2c902770c1a96c96038b69f15a5fda54cd5076294f4d0d1498b2858362d "$v" | sha256sum --check
+          test "$(git rev-parse HEAD:$u)" = 7ff87af50e8e6d3ecb2c47344d54e006ef759061
+          test "$(git rev-parse "$SOURCE:$u")" = 7ff87af50e8e6d3ecb2c47344d54e006ef759061
+          cmp <(git show "$SOURCE:$u") "$u"
+          printf '%s  %s\n' ae365fdf7d40dd66bc952ee8d8b4533ea4aab8eef7fbf2e4555d32b1fd204680 "$u" | sha256sum --check
+          git diff --check "$SOURCE" HEAD
+          echo 'AI_PILOT_ACCESSIBILITY_ROOT5_FIXTURE_BYTE_EXACT'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = a682a58683bc731d8f569b7e5ee834f814c3135d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiOnlinePilotSyntheticContractTest.kt)" = fccbedfd3c4398eac52b6f2c8c925c5dfed1b8ca
+          test "$(git rev-parse "$SOURCE:$t")" = 233e111d28ed98058909ce8dfb9208f89bea77ae
+          cmp <(git show "$SOURCE:$t") "$t"
+          echo 'AI_PILOT_ATTRIBUTION_FIXTURE_UNCHANGED_OK'
+          # Exact approved source blob and original source; inverse tree pins all test and app paths.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ai-attribution-red.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$p"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-ai-attribution-red.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ai-native-capture" >> "$GITHUB_ENV"
+          echo 'AI_PILOT_NATIVE_CAPTURE_SCOPE_OK exact accepted source no production change'
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/ai-native-capture-png" >> "$GITHUB_ENV"
+      - name: Bind exact actual durable 21 GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52170676231'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52170676231 and r['head_sha']=='57ae8d1ee1622d5dac1a5b0996268a3670dbfbf1' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-durable-roundtrip.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161324863578 and job['run_id']==52170676231 and job['head_sha']=='57ae8d1ee1622d5dac1a5b0996268a3670dbfbf1' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact accepted synthetic arithmetic parent and only two actual codec tests','Bind exact actual strict19 GREEN metadata','Run original six, retained fake thirteen, and actual durable two independently','Require exact twenty-one passing tests including two actual durable receipts'):
+              assert steps.get(n)==('completed','success')
+          print('AI_PILOT_ATTRIBUTION_PRIOR21_GREEN_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52172052155'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52172052155 and r['head_sha']=='b8de9ab94cc7d82dd5370f979c35e2ebc01d8995' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161329205410 and job['run_id']==52172052155 and job['head_sha']=='b8de9ab94cc7d82dd5370f979c35e2ebc01d8995' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact durable parent and only new native screen fixture','Bind exact actual durable 21 GREEN metadata'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Run exact normal and large screen methods independently without packages')==('completed','failure')
+          assert steps.get('Require only four exact terminal attribution REDs plus two ordinary GREENs')==('completed','failure')
+          print('AI_PILOT_ATTRIBUTION_PRIOR_COMPILE_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52172881645'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52172881645 and r['head_sha']=='fe4f9ea8b48d598f3cf2cb79b05946b8d1c9914a' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161331901246 and job['run_id']==52172881645 and job['head_sha']=='fe4f9ea8b48d598f3cf2cb79b05946b8d1c9914a' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact durable parent and only new native screen fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large screen methods independently without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Require only four exact terminal attribution REDs plus two ordinary GREENs')==('completed','failure')
+          print('AI_PILOT_ATTRIBUTION_PRIOR_CLASSIFIER_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52173839619'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52173839619 and r['head_sha']=='b1116bcab72d4a22781ef755d557b04aa1d40f4b' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161335002574 and job['run_id']==52173839619 and job['head_sha']=='b1116bcab72d4a22781ef755d557b04aa1d40f4b' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact durable parent and only new native screen fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large screen methods independently without packages','Require only four exact terminal attribution REDs plus two ordinary GREENs'):
+              assert steps.get(n)==('completed','success')
+          print('AI_PILOT_ATTRIBUTION_PRIOR_STRICT6_RED_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52174895884'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52174895884 and r['head_sha']=='1c05103131b7d41a5fa561c6c44134834be4f9bb' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161338448497 and job['run_id']==52174895884 and job['head_sha']=='1c05103131b7d41a5fa561c6c44134834be4f9bb' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict RED parent and only two attribution branches','Bind exact actual durable 21 GREEN metadata','Run exact normal and large screen methods independently without packages','Require exact six native screen GREENs and label markers'):
+              assert steps.get(n)==('completed','success')
+          print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_STRICT6_GREEN_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52176370132'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52176370132 and r['head_sha']=='1dd843c48a18775842a62143da11a5c062544880' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161343241543 and job['run_id']==52176370132 and job['head_sha']=='1dd843c48a18775842a62143da11a5c062544880' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Run exact normal and large actual root methods independently without packages')==('completed','failure')
+          assert steps.get('Require four actual root GREENs with all privacy and cleanup receipts')==('completed','failure')
+          print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_COMPILE_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52178412491'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52178412491 and r['head_sha']=='d5685eeee53fbd7002ee121f4f0f19ba01f89c2d' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161349833414 and job['run_id']==52178412491 and job['head_sha']=='d5685eeee53fbd7002ee121f4f0f19ba01f89c2d' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large actual root methods independently without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Require four actual root GREENs with all privacy and cleanup receipts')==('completed','failure')
+          print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_RUNTIME_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52179850080'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52179850080 and r['head_sha']=='56f8036891be2dc37c22e234bc088050bf333d5e' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161354430853 and job['run_id']==52179850080 and job['head_sha']=='56f8036891be2dc37c22e234bc088050bf333d5e' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large actual root methods independently without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Require four actual root GREENs with all privacy and cleanup receipts')==('completed','failure')
+          print('AI_PILOT_ATTRIBUTION_ROOT_PRIOR_GEOMETRY_DIAG_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52180880603'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52180880603 and r['head_sha']=='298910e2a53f7212cf035b0a4579800e2bcf2575' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-root.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161357795908 and job['run_id']==52180880603 and job['head_sha']=='298910e2a53f7212cf035b0a4579800e2bcf2575' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact normal and large actual root methods independently without packages','Require exact four actual accessibility REDs with privacy and cleanup'):
+              assert steps.get(n)==('completed','success')
+          print('AI_PILOT_COMPACT_PRIOR_STRICT4_ACCESSIBILITY_RED_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52182113806'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52182113806 and r['head_sha']=='df0da9e9d0596380006cb0acd0c6eced270c3cc3' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-compact-controls.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161361788276 and job['run_id']==52182113806 and job['head_sha']=='df0da9e9d0596380006cb0acd0c6eced270c3cc3' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact additive compact controls method without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Classify actual compact control witness and first failure without fabricating acceptance')==('completed','failure')
+          print('AI_PILOT_COMPACT_PRIOR_CONSENT_SELECTOR_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52183169306'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52183169306 and r['head_sha']=='1ccc4476cd246cd97483666f693256e6df241798' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-attribution-compact-controls.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161365196823 and job['run_id']==52183169306 and job['head_sha']=='1ccc4476cd246cd97483666f693256e6df241798' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact strict GREEN parent and only root fixture','Bind exact actual durable 21 GREEN metadata','Run exact additive compact controls method without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Classify actual compact control witness and first failure without fabricating acceptance')==('completed','failure')
+          print('AI_PILOT_ACCESSIBILITY_PRIOR_MODE_CLIPPING_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52184265672'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52184265672 and r['head_sha']=='a8538fb3eeaa0f5c943122499f59d4eaa9c8e898' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-accessibility-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161368738091 and job['run_id']==52184265672 and job['head_sha']=='a8538fb3eeaa0f5c943122499f59d4eaa9c8e898' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact root accessibility RED parent and only scoped screen change','Bind exact actual durable 21 GREEN metadata','Run exact root five and retained component six independently without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Require exact explicit root5 and retained component6 actual GREEN receipts')==('completed','failure')
+          print('AI_PILOT_ACCESSIBILITY_CAP_PRIOR_PARTIAL10_GREEN_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52185984203'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52185984203 and r['head_sha']=='fa819345ade56225b7c2be73d9bac2c15bd4a049' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-compact-nested-scroll.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161374305479 and job['run_id']==52185984203 and job['head_sha']=='fa819345ade56225b7c2be73d9bac2c15bd4a049' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact root4 component6 parent and only nested scroll fixture','Bind exact actual durable 21 GREEN metadata','Run exact additive compact controls method without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Require actual compact controls and history PASS after nested rail reveal')==('completed','failure')
+          print('AI_PILOT_ACCESSIBILITY_CAP_PRIOR_NESTED_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52186858990'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52186858990 and r['head_sha']=='cbab19a5e83d39bb4b1abc024228178d987714e3' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-accessibility-cap-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161377146610 and job['run_id']==52186858990 and job['head_sha']=='cbab19a5e83d39bb4b1abc024228178d987714e3' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact nested compact parent and only measured cap change','Bind exact actual durable 21 GREEN metadata','Run exact root five and retained component six independently without packages'):
+              assert steps.get(n)==('completed','success')
+          assert steps.get('Require exact explicit root5 and retained component6 actual GREEN receipts')==('completed','failure')
+          print('AI_PILOT_TOP_RAIL_PRIOR_CAP45_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52188132773'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52188132773 and r['head_sha']=='84268a25e6175a0a3ec7097f98681799d93a75e8' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-top-rail-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161381247502 and job['run_id']==52188132773 and job['head_sha']=='84268a25e6175a0a3ec7097f98681799d93a75e8' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact cap45 parent and only placement witness fixture','Bind exact actual durable 21 GREEN metadata','Run exact additive compact controls method without packages','Require actual fixed toolbar and clipped history after all compact controls'):
+              assert steps.get(n)==('completed','success')
+          print('AI_PILOT_TOP_RAIL_PRIOR_EXACT_RED_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52189038707'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52189038707 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ai-pilot-top-rail-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161384120514 and job['run_id']==52189038707 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact top-rail RED parent and only conditional toolbar relocation','Bind exact actual durable 21 GREEN metadata','Run exact root five and retained component six independently without packages','Require exact explicit root5 and retained component6 actual GREEN receipts'):
+              assert steps.get(n)==('completed','success')
+          print('AI_PILOT_NATIVE_CAPTURE_PRIOR_EXACT11_GREEN_METADATA_OK')
+          # Previously inspected actual unique prompt5 full296x130 visible296x127 after twelve rail reveals and 25 complete controls.
+          # Prior inspected safe log receipt: stage=mode_0 phase=bounds witnesses=14 unique full328x38 visible308x38.
+          # Prior inspected safe log receipt: stage=consent_off phase=scroll witnesses=13 count=2; not a new runtime receipt.
+
+          PY
+      - name: Render exact two actual native guest history frames without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest)
+          cls=ru.dikora.app.ui.AiSyntheticPilotAttributionRootCaptureTest
+          for scope in RemoteNormal FallbackLarge; do
+            filters=(--tests "$cls.capture$scope")
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/ai-native-$scope-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/ai-native-$scope-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/ai-native-$scope-dry.txt"; then exit 1; fi
+            if [[ "$scope" = RemoteNormal ]]; then bash scripts/ci/cache-robolectric-sdks.sh; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/ai-native-$scope.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/ai-native-$scope-rc"
+            echo "AI_PILOT_NATIVE_CAPTURE_GRADLE_RC scope=$scope rc=$rc"
+            sed -nE 's#^e: .*[/](AiSyntheticPilotAttributionRootCaptureTest)\.kt:([0-9]+):([0-9]+).*#AI_PILOT_NATIVE_CAPTURE_COMPILE_FRAME \1 \2 \3#p' "$RUNNER_TEMP/ai-native-$scope.log" | head -20 || true
+            test "$rc" = 0 || test "$rc" = 1
+            mkdir "$RUNNER_TEMP/ai-native-$scope-xml"
+            cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/ai-native-$scope-xml/"
+          done
+      - name: Require actual two native captures and genuine full root route proof
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);cls='ru.dikora.app.ui.AiSyntheticPilotAttributionRootCaptureTest'
+          proof={};good=[]
+          for scope,case,w,h,font,name in [('RemoteNormal','remoteNormal',390,844,100,'ai-history-remote-normal.png'),('FallbackLarge','fallbackLarge',320,844,200,'ai-history-fallback-large.png')]:
+              try:
+                  files=list((temp/('ai-native-'+scope+'-xml')).glob('TEST-*.xml'))
+                  assert [p.name for p in files]==['TEST-'+cls+'.xml']
+                  p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+                  root=ET.parse(p).getroot()
+                  assert root.get('name')==cls and root.get('tests')=='1' and root.get('skipped')=='0' and root.get('errors')=='0'
+                  rows=list(root.iter('testcase'))
+                  assert len(rows)==1 and rows[0].get('name')=='capture'+scope and rows[0].get('classname')==cls and rows[0].find('skipped') is None
+                  e=rows[0].findall('failure')+rows[0].findall('error')
+                  out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+                  for l in out:
+                      if re.fullmatch(r'(?:AI_PILOT_NATIVE_CAPTURE_OK|AI_PILOT_ATTRIBUTION_(?:ROOT_OK|ROOT_AI_CLEANUP)|AI_PILOT_ROOT_RED_LABELS_OK|STAGE2_JOURNAL_(?:FIXTURE|GUARD|FIXTURE_RELEASE)) [A-Za-z0-9_= ]+',l):print(l)
+                      if re.fullmatch(r'AI_PILOT_ROOT_FAILURE case=(?:remoteNormal|fallbackLarge) scope=[a-z_]+ phase=[a-z_]+ kind=(?:compose_timeout|app_not_idle|assertion|illegal_argument|illegal_state|other)',l):print(l)
+                  for failure in e:
+                      for frame in re.findall(r'AiSyntheticPilotAttributionRootCaptureTest\.kt:([0-9]{1,5})',failure.text or '')[:8]:print('AI_PILOT_NATIVE_CAPTURE_SAFE_FRAME',frame)
+                  m=[m for l in out if (m:=re.fullmatch(r'AI_PILOT_NATIVE_CAPTURE_OK case='+case+f' width={w} height={h} font={font} colors=([0-9]+) labelInk=([0-9]+) contrastMilli=([0-9]+) dock=1 actualLabel=1 synthetic=1 physical=0 model=0',l))]
+                  route=[m for l in out if (m:=re.fullmatch(r'AI_PILOT_ATTRIBUTION_ROOT_OK case='+case+r' codec=1 revoked=1 actualRoute=2 back=1 labels=2 ordinary=1 text=1 evidence=1 actions=2 noWrites=1 fakeCalls=1 contrastMilli=([0-9]+) ordinaryMilli=([0-9]+) reopenedMilli=([0-9]+) synthetic=1 physical=0',l))]
+                  cleanup=out.count('AI_PILOT_ATTRIBUTION_ROOT_AI_CLEANUP owned=1 empty=1')==1
+                  release=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE ')]
+                  fixtures=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE ')]
+                  guards=[l for l in out if l.startswith('STAGE2_JOURNAL_GUARD ')]
+                  journal=len(release)==1 and len(fixtures)==1 and len(guards)>=4 and all(l.endswith('accepted=1') for l in release+fixtures+guards)
+                  rc=(temp/('ai-native-'+scope+'-rc')).read_text().strip()=='0'
+                  ok=not e and len(m)==1 and len(route)==1 and cleanup and journal and rc
+                  if ok:
+                      colors,ink,contrast=map(int,m[0].groups())
+                      ok=8<=colors<=10000 and 20<=ink<=w*h and contrast>=4500 and all(int(v)>=4500 for v in route[0].groups())
+                      if ok:proof[name]={'case':case,'width':w,'height':h,'font_scale':font/100,'sampled_colors':colors,'label_ink_pixels':ink,'contrast_milli':contrast}
+                  good.append(ok)
+                  print(f'AI_PILOT_NATIVE_CAPTURE_COMPARE case={case} accepted={int(ok)} cleanup={int(cleanup)} journal={int(journal)}')
+              except (AssertionError,OSError,ET.ParseError,ValueError):
+                  print(f'AI_PILOT_NATIVE_CAPTURE_COMPARE case={case} accepted=0 structural=0')
+                  good.append(False)
+          assert good==[True,True] and len(proof)==2
+          (temp/'ai-native-proof.json').write_text(json.dumps(proof,sort_keys=True))
+          print('AI_PILOT_NATIVE_CAPTURE_ACTUAL2_OK rootRoute4 back2 labels4 synthetic1 physical0 model0 packages0')
+          PY
+      - name: Validate exact two original PNGs and create provenance manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,json,struct,zlib,hashlib
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          expected={'ai-history-remote-normal.png','ai-history-fallback-large.png'}
+          entries=list(d.iterdir());assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          proof=json.loads((Path(os.environ['RUNNER_TEMP'])/'ai-native-proof.json').read_text())
+          assert set(proof)==expected
+          records=[];file_hashes=set();pixel_hashes=set()
+          def paeth(a,b,c):
+              p=a+b-c;pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes();assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8;chunks=[];seen_chunks=set();header=None;ended=False;data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8]);assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n];assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT':assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13;header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(proof[file.name]['width'],proof[file.name]['height'],8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed;chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks;ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB':assert n==1 and c[0] in range(4)
+                      if k==b'sBIT':assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT':data_closed=True
+                  seen_chunks.add(k);pos+=n+12
+                  if ended:break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels;size=(stride+1)*h
+              z=zlib.decompressobj();raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256()
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)];assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  if channels==4:assert all(row[j]==255 for j in range(3,stride,4))
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):seen_colors.add(tuple(rgb[x:x+3]))
+                  prev=row
+              assert len(seen_colors)==proof[file.name]['sampled_colors']>=8
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes
+              file_hashes.add(digest);pixel_hashes.add(pixels)
+              record=dict(proof[file.name],name=file.name,sha256=digest,pixel_sha256=pixels,opaque=True,actual_dock=True)
+              records.append(record)
+              print('AI_PILOT_NATIVE_PNG_OK',file.name,w,h,digest,pixels)
+          assert len(records)==len(file_hashes)==len(pixel_hashes)==2
+          manifest={'kind':'synthetic_robolectric_actual_dikora_root_ai_history','physical_device':False,'real_model_inference':False,'default_remote_transport':False,'actual_user_data':False,
+              'exact_source_commit':os.environ['SOURCE'],'exact_source_tree':os.environ['SOURCE_TREE'],'capture_commit':os.environ['GITHUB_SHA'],
+              'prior_strict11_run':52189038707,'prior_strict11_job':161384120514,'theme':'Swiss','locale':'ru-rRU','sdk':34,'density_dpi':160,
+              'files':records,'note':'Synthetic writer-injected outcomes persisted and reopened in real default root. RemoteNormal test pilot facts unverified; FallbackLarge offline deterministic. Not live inference or physical phone.',
+              'root_routes':4,'back_actions':2,'privacy_cleanup':2,'internet_permission_denied_shadow':True,'full_integration_acceptance_claim':False}
+          with (d/'ai-native-history.manifest.json').open('x',encoding='utf-8') as f:json.dump(manifest,f,sort_keys=True,indent=2);f.write('\n')
+          assert {p.name for p in d.iterdir()}==expected|{'ai-native-history.manifest.json'}
+          print('AI_PILOT_NATIVE_CAPTURE_MANIFEST_OK exact2 synthetic1 physical0 model0')
+          PY
+      - name: Upload only verified synthetic native AI history screenshots and manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-ai-native-history-evidence
+          path: |
+            ${{ runner.temp }}/ai-native-capture-png/ai-history-remote-normal.png
+            ${{ runner.temp }}/ai-native-capture-png/ai-history-fallback-large.png
+            ${{ runner.temp }}/ai-native-capture-png/ai-native-history.manifest.json
+          if-no-files-found: error
+          retention-days: 7
