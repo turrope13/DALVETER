@@ -226,10 +226,16 @@ class AiRepository(
         } else if (hybrid) {
             val card = labCard(question)
             val key = if (preferences.providerMode == AiProviderMode.AUTO && card != null && !structured)
-                labCredential?.invoke()?.takeIf { it.matches(Regex("[a-f0-9]{64}")) } else null
+                (try { labCredential?.invoke() } catch (e: CancellationException) { throw e } catch (_: Exception) { null })?.takeIf { it.matches(Regex("[a-f0-9]{64}")) } else null
             val matched = if (key != null && card != null) labRef(question, key) == card[0] else false
+            val note = if (!matched) "" else when (card?.get(0)) {
+                "fish-perch-eu" -> "Сверено научное название. По нему нельзя подтвердить признаки конкретной рыбы."
+                "gear-layering" -> "Комплект подбирают по условиям выхода."
+                "guide-first-outing" -> "Рекомендация не устанавливает правила для конкретной территории."
+                else -> "Если зверь подходит, дай ему пространство."
+            }
             AiAnswer(text = if (card == null) "Недостаточно проверенных данных R59. Открой поиск по энциклопедии."
-                else (if (matched) "Qwen · " + card[1] + "\n" else "Офлайн · ") + card[2] + "\nИсточник R59 · " + card[3],
+                else (if (matched) "Qwen · " + card[1] + "\n" else "Офлайн · ") + card[2] + " " + note + "\nИсточник R59 · " + card[3],
                 mode = mode, insufficientData = card == null, evidenceSummary = "R59 · проверен только указанный фрагмент")
         } else if (encyclopediaOnly) {
             engine.searchEncyclopedia(question, context.records).let { result ->
