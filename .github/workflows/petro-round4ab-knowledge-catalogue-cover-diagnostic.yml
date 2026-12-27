@@ -1,0 +1,179 @@
+name: DALVETER combined unchanged Knowledge catalogue cover diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4ab-knowledge-catalogue-cover-diagnostic-20261227']
+    paths: ['.github/workflows/petro-round4ab-knowledge-catalogue-cover-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-round4ab-knowledge-catalogue-cover-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4ab-knowledge-catalogue-cover-diagnostic-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '2c0a96a8b7b94dcbce5e85b6448b9ebc1c3ae5de' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4ab-knowledge-catalogue-cover-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE: 2c0a96a8b7b94dcbce5e85b6448b9ebc1c3ae5de
+      SOURCE_TREE: f7bf93fb7eda8fbb6dcb4f628ae6c2c591628c74
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged combined source and original Knowledge catalogue cover test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE f65efa6c42b5a571091336bbbefb082cb9c8d482"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-round4ab-knowledge-catalogue-cover-diagnostic.yml)"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-current.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-round4ab-knowledge-catalogue-cover-diagnostic.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-current.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = 0a436b32ed93c1adb1084fd966e91c66c00bc4ec
+          test "$(git rev-parse f65efa6c42b5a571091336bbbefb082cb9c8d482:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = 0a436b32ed93c1adb1084fd966e91c66c00bc4ec
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = 0a436b32ed93c1adb1084fd966e91c66c00bc4ec
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 18470a98b8bf6f11f7c090112f5db0db1e889754
+          test "$(git rev-parse f65efa6c42b5a571091336bbbefb082cb9c8d482:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 18470a98b8bf6f11f7c090112f5db0db1e889754
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 18470a98b8bf6f11f7c090112f5db0db1e889754
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse f65efa6c42b5a571091336bbbefb082cb9c8d482:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          test "$(git rev-parse f65efa6c42b5a571091336bbbefb082cb9c8d482:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp)" = e5bc3cc173b15205a6e26461a170f8bd99ad847e
+          test "$(git rev-parse f65efa6c42b5a571091336bbbefb082cb9c8d482:app/src/main/assets/knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp)" = e5bc3cc173b15205a6e26461a170f8bd99ad847e
+          test "$(git rev-parse cdc5e87c1c2aacee25c617ee2a46d293e38590c2:app/src/main/assets/knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp)" = e5bc3cc173b15205a6e26461a170f8bd99ad847e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 7ffe2c537517adb0dbe1a4987978d04d110c4e46
+          test "$(git rev-parse f65efa6c42b5a571091336bbbefb082cb9c8d482:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = a4d4bef7ee20c71d2fb5e0c323cf4b2b00dbf82a
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-current-diag" >> "$GITHUB_ENV"
+          echo 'KNOWLEDGE_CATALOGUE_COVER_DIAG_SCOPE_OK exact unchanged fixture and assets; grammar production blob pinned'
+      - name: Bind exact failed combined full and accepted prior full receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          prefix='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'
+          rows=[
+              (52146701438,161247911800,'f4527e0e252c32763177952586c5f80c3ddded50','integration/petro-round4ab-variant-grammar-partitioned-full-20261227','.github/workflows/petro-round4ab-variant-grammar-partitioned-full.yml','DALVETER Round4AB variant grammar partitioned full regression (no visual acceptance)','failure',{'Verify source scope and existing wrapper':'success','Require actual Round4A full and isolated Round4B Weather 61 metadata':'success','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB':'failure','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'}),
+              (52136147459,161214092831,'1e3936783dd5e9d41b38a5493f0178ba5e1b086a','integration/petro-round4ab-r59-neutral-partitioned-full-index-fix-20261227','.github/workflows/petro-round4ab-r59-neutral-partitioned-full-index-fix.yml','DALVETER Round4AB R59 neutral partitioned full regression index fix (no visual acceptance)','success',{'Verify source scope and existing wrapper':'success','Verify full JVM evidence, exact known skip and Lint without packaging':'success'}),
+              (52144960641,161242313983,'15128c7447c480c71953bd2857a32a30ae34ebb6','integration/petro-r59-result-count-grammar-green-20261227','.github/workflows/petro-r59-result-count-grammar-green.yml','DALVETER exact R59 result count grammar GREEN','success',{'Verify exact combined source and grammar-only source and test scope':'success','Require exact two passing tests and all original controls':'success'}),
+          ]
+          allowed={prefix+str(row[0])+suffix for row in rows for suffix in ('','/jobs?filter=latest&per_page=100')}
+          def get(url):
+              assert url in allowed
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          for run,job_id,head,branch,path,name,conclusion,needed in rows:
+              base=prefix+str(run);r=get(base);j=get(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path and r['name']==name
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']==conclusion
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0];assert job['id']==job_id and job['head_sha']==head and job['status']=='completed' and job['conclusion']==conclusion
+              steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+              for step,state in needed.items():assert steps.get(step)==('completed',state)
+              print('KNOWLEDGE_CATALOGUE_COVER_DIAG_PRIOR_METADATA_OK',run,job_id,conclusion)
+          PYMETA
+      - name: Run exact original catalogue cover method in one fresh JVM without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest.pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover)
+          dry="$RUNNER_TEMP/knowledge-cover-dry.txt"
+          bash gradlew "${args[@]}" --dry-run > "$dry" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$dry"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$dry"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/knowledge-cover.log" 2>&1 || rc=$?
+          test "$rc" = 0 || test "$rc" = 1
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/knowledge-cover.rc"
+          echo "KNOWLEDGE_CATALOGUE_COVER_DIAG_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/knowledge-cover.log" | tail -20 || true
+      - name: Classify exact original catalogue cover identity and bounded receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          key=('ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest','pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover')
+          temp=Path(os.environ['RUNNER_TEMP'])
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+key[0]+'.xml'}
+          p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+          root=ET.parse(p).getroot();assert root.tag=='testsuite' and root.get('name')==key[0] and root.get('tests')=='1'
+          cases=list(root.iter('testcase'));assert len(cases)==1
+          c=cases[0];assert (c.get('classname'),c.get('name'))==key and c.find('skipped') is None
+          failures=c.findall('failure')+c.findall('error');assert len(failures)<=1
+          rc=(temp/'knowledge-cover.rc').read_text().strip();assert rc==('1' if failures else '0')
+          out=[l for n in root.iter('system-out') for l in (n.text or '').splitlines()]
+          decoded=out.count('KNOWLEDGE_REAL_COVER_DECODED_OK id=fish-roach')
+          pair=out.count('KNOWLEDGE_PAIR_EQUAL_AFTER_REAL_COVER_OK')
+          assert 0<=decoded<=1 and 0<=pair<=1 and pair<=decoded
+          print('KNOWLEDGE_CATALOGUE_COVER_DIAG_MARKERS decoded',decoded,'paired',pair)
+          digest=hashlib.sha256(json.dumps([key],separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('KNOWLEDGE_CATALOGUE_COVER_DIAG_EXACT',1,'digest',digest,'pass',int(not failures),'fail',int(bool(failures)))
+          if failures:
+              e=failures[0];typ=e.get('type','')
+              assert re.fullmatch(r'[A-Za-z_][A-Za-z0-9_$.]{0,159}',typ)
+              frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',e.text or '')
+              for frame in frames[:6]:print('KNOWLEDGE_CATALOGUE_COVER_DIAG_FRAME',frame)
+              print('KNOWLEDGE_CATALOGUE_COVER_DIAG_FRESH_FAILURE',typ,'cause unconfirmed; original fixture does not distinguish absent credit from absent bitmap at timeout')
+          else:
+              assert decoded==pair==1
+              print('KNOWLEDGE_CATALOGUE_COVER_DIAG_FRESH_PASS original failure not reproduced; cause unconfirmed')
+          print('KNOWLEDGE_CATALOGUE_COVER_DIAG_ONLY no full acceptance, no source changes or packages')
+          PY
