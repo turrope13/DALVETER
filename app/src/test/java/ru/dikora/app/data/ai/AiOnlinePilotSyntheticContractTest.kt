@@ -284,6 +284,126 @@ class AiOnlinePilotSyntheticContractTest {
         assertTrue("AI_PILOT_FAKE_REQUIRED case=cancellation accepted=$cancelled blocked=$blocked calls=$calls",cancelled==2&&blocked==0&&calls==2)
     }
 
+    @Test fun pilotRejectsMalformedAndOversizeCommandsBeforeFakeOrWrite()=runBlocking {
+        val cases=listOf("/онлайн согласен", "/онлайн согласен   ", "/онлайн СОГЛАСЕН $question",
+            "/онлайн согласен /pc $question", "/онлайн согласен /онлайн согласен $question",
+            "/онлайн согласен $question\u0000", "/онлайн согласен $question\uD800",
+            "/онлайн согласен $question\n", "/онлайн согласен $question\u200B",
+            "/онлайн согласен "+"а".repeat(801), "/онлайн согласен "+" ".repeat(900)+question)
+        var passed=0
+        for(text in cases)for(stream in listOf(false,true)){
+            val f=fixture();val (result,callbacks)=call(f,text,stream)
+            assertTrue(result is AiWriteResult.Failure);assertEquals(f.initial,f.store.snapshot)
+            assertTrue(f.fake.questions.isEmpty());assertEquals(0,f.store.updates);assertEquals(0,callbacks);passed++
+        }
+        assertEquals(22,passed)
+        println("AI_PILOT_FAKE_CONTROL case=malformed cases=22 fakeCalls=0 writes=0 callbacks=0")
+    }
+
+    @Test fun syntheticArithmeticAllowlistDoesNotTransferAmbiguousOrPersonalText()=runBlocking {
+        val arithmetic=listOf("Сколько будет 8 минус 3?", "Вычисли 7 * 9", "Посчитай 81 разделить на 9", "сколько будет 123 + 456?")
+        val local=listOf("Расскажи обо мне", "Идентификатор 123456-654321", "123456-654321",
+            "Посчитай 7 + 4 и расскажи о моих записях", "Посчитай 7 + 4 synthetic-private-canary",
+            "Посчитай 7 + 4 и лишний текст пароль: syntheticSecret", "Как купить катушку дешевле?",
+            "Можно ли есть неизвестный гриб?", "Найди статью энциклопедии Подготовка выезда",
+            "Какой прогноз погоды?", "Проверка безопасности", "Как проверить резервную копию?")
+        for(q in arithmetic)for(stream in listOf(false,true)){
+            val f=fixture();val (result,callbacks)=call(f,"/онлайн согласен $q",stream)
+            assertTrue(savedPair(f,result,q)?.evidenceSummary?.startsWith(onlineEvidence)==true)
+            assertEquals(listOf(q),f.fake.questions);assertEquals(1,f.store.updates);assertEquals(0,callbacks)
+        }
+        for(q in local)for(stream in listOf(false,true)){
+            val f=fixture();val (result,callbacks)=call(f,"/онлайн согласен $q",stream)
+            val reply=savedPair(f,result,sanitizeAiText(q))
+            assertTrue(reply!=null&&!reply.evidenceSummary.startsWith(onlineEvidence)&&!reply.evidenceSummary.startsWith(offlineEvidence))
+            when(q) {
+                "Можно ли есть неизвестный гриб?" -> assertTrue(reply!!.text.contains("Я не могу определить съедобность"))
+                "Найди статью энциклопедии Подготовка выезда" -> assertTrue(reply!!.sources.any{it.module==AiModule.KNOWLEDGE&&it.id=="test-trip"})
+                "Как проверить резервную копию?" -> assertTrue(reply!!.text.contains("Помощник не видит содержимое и результаты проверки резервных копий"))
+            }
+            assertTrue(f.fake.questions.isEmpty());assertEquals(1,f.store.updates);assertEquals(0,callbacks)
+        }
+        println("AI_PILOT_FAKE_CONTROL case=arithmetic accepted=8 local=24 fakeCalls=8 callbacks=0")
+    }
+
+    @Test fun invalidRemoteAnswersFallBackAndValidOutputIsSanitized()=runBlocking {
+        val invalid=listOf("", "   ", "x".repeat(1501), "synthetic\u0000", "synthetic\uD800", "synthetic\u200B")
+        for(raw in invalid)for(stream in listOf(false,true)){
+            val f=fixture(outcome=AiOnlinePilotOutcome.Answer(raw));val (result,callbacks)=call(f,stream=stream)
+            val reply=savedPair(f,result,question)
+            assertTrue(reply!=null&&reply.evidenceSummary.startsWith(offlineEvidence)&&reply.actionDraft==null)
+            assertEquals(listOf(question),f.fake.questions);assertEquals(1,f.store.updates);assertEquals(0,callbacks)
+        }
+        for(stream in listOf(false,true)){
+            val raw="$remoteAnswer пароль: syntheticOutputSecret"
+            val f=fixture(outcome=AiOnlinePilotOutcome.Answer(raw));val (result,callbacks)=call(f,stream=stream)
+            val reply=savedPair(f,result,question)
+            assertTrue(reply!=null&&reply.evidenceSummary.startsWith(onlineEvidence)&&reply.text==sanitizeAiText(raw)&&!reply.text.contains("syntheticOutputSecret"))
+            assertEquals(listOf(question),f.fake.questions);assertEquals(1,f.store.updates);assertEquals(0,callbacks)
+        }
+        println("AI_PILOT_FAKE_CONTROL case=output fallback=12 sanitized=2 callbacks=0")
+    }
+
+    @Test fun pilotRejectsOtherProviderAndExplicitModesAndEncyclopediaEntry()=runBlocking {
+        var denied=0
+        for(stream in listOf(false,true)){
+            val cloud=fixture(mode=AiProviderMode.ONLY_CLOUD)
+            val (cloudResult,cloudCallbacks)=call(cloud,stream=stream)
+            assertTrue(cloudResult is AiWriteResult.Failure);assertEquals(cloud.initial,cloud.store.snapshot)
+            assertTrue(cloud.fake.questions.isEmpty());assertEquals(0,cloud.store.updates);assertEquals(0,cloudCallbacks);denied++
+            for(mode in listOf(AiMode.DATA,AiMode.TRIP,AiMode.GEAR,AiMode.SAFETY)){
+                val f=fixture();val (result,callbacks)=call(f,stream=stream,mode=mode)
+                assertTrue(result is AiWriteResult.Failure);assertEquals(f.initial,f.store.snapshot)
+                assertTrue(f.fake.questions.isEmpty());assertEquals(0,f.store.updates);assertEquals(0,callbacks);denied++
+            }
+        }
+        val f=fixture();assertTrue(f.repository.searchEncyclopedia(f.chat.id,command) is AiWriteResult.Failure)
+        assertEquals(f.initial,f.store.snapshot);assertEquals(0,f.store.updates);assertTrue(f.fake.questions.isEmpty());denied++
+        assertEquals(11,denied)
+        println("AI_PILOT_FAKE_CONTROL case=modeDenied cases=11 fakeCalls=0 writes=0 callbacks=0")
+    }
+
+    @Test fun followupAndLaunchContextStayLocalThroughBothEntries()=runBlocking {
+        var passed=0
+        for(stream in listOf(false,true)){
+            for(launch in listOf(AiLaunchContext(module=AiModule.KNOWLEDGE),AiLaunchContext(title="Синтетический контекст"),AiLaunchContext(recordId="synthetic-record"))){
+                val f=fixture(history=true)
+                f.store.external{it.copy(conversations=listOf(f.chat.copy(context=launch)))}
+                val (result,callbacks)=call(f,stream=stream)
+                val reply=savedPair(f,result,question)
+                assertTrue(reply!=null&&!reply.evidenceSummary.startsWith(onlineEvidence)&&!reply.evidenceSummary.startsWith(offlineEvidence))
+                assertTrue(f.fake.questions.isEmpty());assertEquals(1,f.store.updates);assertEquals(0,callbacks);passed++
+            }
+            val f=fixture(history=true);val q="Расскажи об этом подробнее"
+            val (result,callbacks)=call(f,"/онлайн согласен $q",stream)
+            assertTrue(savedPair(f,result,q)?.evidenceSummary?.startsWith(onlineEvidence)==false)
+            assertTrue(f.fake.questions.isEmpty());assertEquals(1,f.store.updates);assertEquals(0,callbacks);passed++
+        }
+        assertEquals(8,passed)
+        println("AI_PILOT_FAKE_CONTROL case=context cases=8 fakeCalls=0 callbacks=0")
+    }
+
+    @Test fun furtherPreferenceAndConversationChangesDoNotCommitStalePilotReply()=runBlocking {
+        val changes=listOf<(AiSnapshot)->AiSnapshot>(
+            {it.copy(preferences=it.preferences.copy(providerMode=AiProviderMode.ONLY_LOCAL))},
+            {it.copy(preferences=it.preferences.copy(usePersonalData=!it.preferences.usePersonalData))},
+            {it.copy(preferences=it.preferences.copy(userProfile=AiUserProfile(customNotes="new-synthetic-profile")))},
+            {it.copy(conversations=emptyList())})
+        var before=0;var during=0
+        for(transform in changes)for(inFlight in listOf(false,true))for(stream in listOf(false,true)){
+            val f=fixture();val expected=transform(f.initial)
+            if(inFlight)f.fake.onRequest={f.store.external(transform)}
+            else f.store.beforeLoad={n->if(n==2)f.store.external(transform)}
+            val (result,callbacks)=call(f,stream=stream)
+            assertTrue(result is AiWriteResult.Failure);assertEquals(expected,f.store.snapshot)
+            assertEquals(1,f.store.externalChanges);assertEquals(0,callbacks)
+            if(inFlight){assertEquals(listOf(question),f.fake.questions);during++}
+            else {assertTrue(f.fake.questions.isEmpty());assertEquals(0,f.store.updates);before++}
+        }
+        assertEquals(8,before);assertEquals(8,during)
+        println("AI_PILOT_FAKE_CONTROL case=changes before=8 during=8 fakeCalls=8 callbacks=0")
+    }
+
     private fun buildRepository(
         context: Context,
         storage: AiStorage,
