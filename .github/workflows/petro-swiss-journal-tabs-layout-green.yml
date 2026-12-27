@@ -1,0 +1,226 @@
+name: DALVETER strict Swiss Journal mode layout root GREEN
+on:
+  push:
+    branches: ['integration/petro-swiss-journal-tabs-layout-green-20261227']
+    paths: ['.github/workflows/petro-swiss-journal-tabs-layout-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-journal-tabs-layout-green-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '31151d2aa0ca6e6bd25feb73c8495ab01727b3a3' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-journal-tabs-layout-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 31151d2aa0ca6e6bd25feb73c8495ab01727b3a3
+      SOURCE_TREE: ac010660eb44350965cf25dbc26b0c6c2fc21397
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact one Journal mode layout production file and immutable tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-journal-tabs-layout-green.yml
+          f=app/src/test/java/ru/dikora/app/ui/SwissJournalTabsLayoutRootUiTest.kt
+          h=app/src/main/java/ru/dikora/app/ui/screens/JournalDetailAndEditors.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$h")"
+          test "$(git rev-parse "HEAD:$f")" = 7eb35be8eb1b6fbcdb398ab081c00483e4117595
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissJournalTabsRootDiagnosticTest.kt)" = 5a2dd9663765b9f3b0d8e1d316a01c70bf2f2974
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f395347db9c7c80d2c86383bbd8f84d2043787be
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt)" = 654bff23e9dd7e368a89b54feacfd7febe4fa8db
+          test "$(git rev-parse "$SOURCE:$h")" = c1e3e3ecc7199854ead89eb1c2caf0f259fac20c
+          test "$(git rev-parse "HEAD:$h")" = 5277033dbb72a22e634bc5846e4b6cd572873fbc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt)" = 69fdcb8015113e598fb901acefd5491dce878d01
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2NativeArtUiTest.kt)" = 18e3967b8340cc418326f39fea61047f1ea59b57
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-capture.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo 100644,c1e3e3ecc7199854ead89eb1c2caf0f259fac20c,"$h"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-capture.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-journal-tabs-layout-green" >> "$GITHUB_ENV"
+          echo 'JOURNAL_TABS_LAYOUT_GREEN_SCOPE_OK exact one Journal mode layout production file; prior tests unchanged; no full or physical acceptance claim'
+      - name: Bind exact prior baseline Journal two-root diagnostic pass
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52184130597'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='e6d528d6b90641d7dfbcdb2772ba415f4c8690f6'
+          assert r['id']==52184130597 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-journal-tabs-root-diagnostic.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161368299994 and job['run_id']==52184130597 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact combined source and Journal tabs diagnostic test-only scope','Run exact two actual Journal history analytics tab diagnostic cases without packaging','Require exact two actual Journal roots and measured mode tab geometry'):assert steps.get(n)==('completed','success')
+          print('JOURNAL_TABS_LAYOUT_PRIOR_DIAG_OK 52184130597 161368299994 exact=2 modeGeometryStates=6 fullModeLabels=12 privacy=18')
+          PYMETA
+      - name: Bind exact strict Journal two terminal layout RED receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52185987635'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='31151d2aa0ca6e6bd25feb73c8495ab01727b3a3'
+          assert r['id']==52185987635 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-journal-tabs-layout-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161374316467 and job['run_id']==52185987635 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact baseline Journal tabs diagnostic parent and additive RED scope','Bind exact prior baseline Journal two-root diagnostic pass','Run exact two strict Swiss Journal mode layout root cases without packaging','Require exact two terminal Swiss mode layout REDs after actual controls'):assert steps.get(n)==('completed','success')
+          print('JOURNAL_TABS_LAYOUT_PRIOR_RED_OK 52185987635 161374316467 exact=2 terminalRed=2 validStates=0 expectedStates=6 privacy=18')
+          PYMETA
+      - name: Run exact two unchanged Swiss Journal mode layout root cases without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.SwissJournalTabsLayoutRootUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "JOURNAL_TABS_LAYOUT_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/fieldkit-capture-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/capture-test.log" | tail -20 || true
+          test "$rc" -eq 0
+
+
+
+      - name: Require exact two GREEN roots and six full mode layout states
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.SwissJournalTabsLayoutRootUiTest'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          tests=list(root.iter('testcase'))
+          assert len(tests)==2 and {t.get('name') for t in tests}=={'journalTabsSwissEqualLaneNormal390','journalTabsSwissStackedLarge320'} and all(t.get('classname')==cls for t in tests)
+          allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+          for t in tests:
+              for err in t.findall('failure')+t.findall('error'):
+                  typ=err.get('type','')
+                  print('JOURNAL_TABS_LAYOUT_GREEN_TYPE',t.get('name'),typ if typ in allowed else 'other')
+                  for n in re.findall(r'SwissJournalTabsLayoutRootUiTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('JOURNAL_TABS_LAYOUT_GREEN_SAFE_FRAME',t.get('name'),n)
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          geometry={}
+          for line in out:
+              if line.startswith('JOURNAL_TABS_LAYOUT_GEOMETRY '):
+                  m=re.fullmatch(r'JOURNAL_TABS_LAYOUT_GEOMETRY case=(normal|large) state=(history|analytics|history-return) layout=(inline|stacked) laneDp=([0-9]{1,3}) historyLeftDp=([0-9]{1,3}) historyWidthDp=([0-9]{1,3}) historyHeightDp=([0-9]{1,3}) analyticsLeftDp=([0-9]{1,3}) analyticsWidthDp=([0-9]{1,3}) analyticsHeightDp=([0-9]{1,3}) gapDp=(-?[0-9]{1,3}) selectedOne=1 labels=2 fullVisible=1',line)
+                  assert m and (m[1],m[2]) not in geometry
+                  layout=m[3];lane,x1,w1,h1,x2,w2,h2,gap=map(int,m.groups()[3:])
+                  assert 1<=lane<=390 and 0<=x1<=390 and 0<=x2<=390 and 1<=w1<=390 and 1<=w2<=390 and 1<=h1<=844 and 1<=h2<=844 and -1<=gap<=390
+                  assert layout==('inline' if m[1]=='normal' else 'stacked')
+                  if layout=='inline':assert abs((x2-x1-w1)-gap)<=2 and abs(w1+w2+gap-lane)<=2
+                  else:assert abs(x1-x2)<=1 and abs(w1-lane)<=1 and abs(w2-lane)<=1
+                  geometry[m[1],m[2]]=(lane,x1,w1,h1,x2,w2,h2,gap);print(line)
+          assert set(geometry)=={(c,s) for c in ('normal','large') for s in ('history','analytics','history-return')}
+          for (c,state),g in geometry.items():
+              lane,_,w1,h1,_,w2,h2,gap=g
+              assert h1>=48 and h2>=48 and abs(gap-8)<=1
+              if c=='normal':assert lane==358 and abs(w1-w2)<=1 and abs(h1-h2)<=1 and abs(w1+w2+gap-lane)<=2
+              else:assert lane==288 and abs(w1-lane)<=1 and abs(w2-lane)<=1
+              print('JOURNAL_TABS_DIAG_MEASURED',c,state,'widthDifferenceDp='+str(w2-w1),'heightDifferenceDp='+str(h2-h1),'unusedLaneDp='+str(lane-w1-w2-gap),'historyBoundsAtLeast48='+str(int(w1>=48 and h1>=48)),'analyticsBoundsAtLeast48='+str(int(w2>=48 and h2>=48)))
+          guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD caseBits=11000 night=0')]
+          fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=11000 night=0')]
+          releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11000 night=0')]
+          assert len(guards)==18 and len(fixtures)==len(releases)==2 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',2),('PREPARED_BEFORE_ROOT','0',2),('ROOT_READY','1',12),('AFTER_CLEANUP','1',2)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          for c in ('normal','large'):
+              marker='JOURNAL_TABS_DIAG_ROUTE case='+c+' actualHistory=1 actualAnalytics=1 actualHistoryReturn=1 actualOutingDock=1 truthfulZero=1 noCreate=1 noStart=1 noFinish=1 mapOpened=0 synthetic=1'
+              assert out.count(marker)==1;print(marker)
+          assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          assert all(t.find('failure') is None and t.find('error') is None and t.find('skipped') is None for t in tests)
+          assert (temp/'fieldkit-capture-rc').read_text()=='0\n'
+          for c in ('normal','large'):
+              marker='JOURNAL_TABS_LAYOUT_TERMINAL case='+c+' valid=3 expected=3 actualOutingDock=1 truthfulZero=1'
+              assert out.count(marker)==1;print(marker)
+          print('JOURNAL_TABS_LAYOUT_STRICT_GREEN exact=2 validStates=6 actualHistoryAnalyticsHistory=2 actualOutingDock=2 truthfulZero=2 modeGeometryStates=6 fullModeLabels=12 privacy=18 APK=0 AAB=0 noUpload=1 semanticBoundsNotPhysicalHitArea=1')
+          PY

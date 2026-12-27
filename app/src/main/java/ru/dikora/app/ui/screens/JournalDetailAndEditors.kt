@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -1300,6 +1301,37 @@ internal fun JournalModeTabs(
     onShowAnalytics: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current ==
+        ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS) {
+        // Keep the real FilterChip style and callbacks. The Swiss mode pair uses
+        // equal full-width cells; enlarged text gets a full-width stacked lane.
+        val font = LocalDensity.current.fontScale
+        val modeChip: @Composable (Boolean, () -> Unit, Modifier, String) -> Unit =
+            { selected, onClick, slot, title ->
+                FilterChip(
+                    selected = selected,
+                    onClick = onClick,
+                    modifier = slot.heightIn(min = DikoraTokens.touchTarget).semantics { role = Role.Tab },
+                    label = { Text(title) }
+                )
+            }
+        BoxWithConstraints(Modifier.fillMaxWidth().then(modifier)) {
+            val inline = font.isFinite() && font > 0f && font < 1.3f && maxWidth >= 280.dp
+            if (inline) {
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min)
+                    .selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    modeChip(!analyticsSelected, onShowHistory, Modifier.weight(1f).fillMaxHeight(), "История")
+                    modeChip(analyticsSelected, onShowAnalytics, Modifier.weight(1f).fillMaxHeight(), "Аналитика")
+                }
+            } else {
+                Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    modeChip(!analyticsSelected, onShowHistory, Modifier.fillMaxWidth(), "История")
+                    modeChip(analyticsSelected, onShowAnalytics, Modifier.fillMaxWidth(), "Аналитика")
+                }
+            }
+        }
+        return
+    }
     Row(
         Modifier.fillMaxWidth().then(modifier).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
