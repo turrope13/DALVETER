@@ -261,14 +261,20 @@ class AiRepository(
                 return AiWriteResult.Failure("Разрешение или контекст изменились; онлайн-запрос отменён.")
             }
             currentCoroutineContext().ensureActive()
+            // Only the composed protocol adapter requires this concrete, request-local storage permit.
+            // The original direct fake seam stays unchanged; the app's normal constructor remains null.
+            val permit = if (pilot is AiProtocolPilotTransport) AiPilotRequestPermit.capture(storage, before, conversation) else null
             val outcome = try {
-                checkNotNull(pilot).ask(question)
+                if (pilot is AiProtocolPilotTransport) pilot.askWithPermit(question, checkNotNull(permit))
+                else checkNotNull(pilot).ask(question)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
                 AiOnlinePilotOutcome.Unavailable
             }
             currentCoroutineContext().ensureActive()
+            // A denied or unreadable permit cannot become an offline fallback saved under a stale request.
+            if (permit != null && !permit.stillCurrent()) return AiWriteResult.Failure("Разрешение или контекст изменились; ответ не сохранён.")
             val remoteText = (outcome as? AiOnlinePilotOutcome.Answer)?.text?.let(::boundedPilotAnswer)
             if (remoteText != null) {
                 AiAnswer(text = remoteText, mode = mode, evidenceSummary =
@@ -602,6 +608,51 @@ internal fun requireAiRequestUnchanged(
     // user profile changes must invalidate an answer generated under the former configuration.
     require(latest.preferences.copy(mode = before.preferences.mode) == before.preferences) {
         "Настройки AI изменились во время генерации. Ответ не сохранён."
+    }
+}
+
+/**
+ * Opaque call-scoped permit based on the actual repository storage and original request snapshot.
+ * Not a caller-supplied Boolean, transport credential, returned result, or exchange descriptor.
+ * Observe changes without holding any storage lock across a suspend/dispatch; no recall guarantee.
+ */
+internal class AiPilotRequestPermit private constructor(
+    private val storage: AiStorage,
+    private val before: AiSnapshot,
+    private val conversation: AiConversation,
+) {
+    private var begun = false
+    private var denied = false
+
+    internal fun begin(): Boolean {
+        if (begun || denied) { denied = true; return false }
+        begun = true
+        return stillCurrent()
+    }
+
+    internal fun stillCurrent(): Boolean {
+        if (!begun || denied) return false
+        val valid = try {
+            val latest = (storage.load() as? AiLoadResult.Success)?.snapshot
+            val current = latest?.conversations?.singleOrNull { it.id == conversation.id }
+            if (latest == null || current == null) false else {
+                requireAiRequestUnchanged(before, conversation, latest, current)
+                latest.preferences.isCloudConsentGranted && latest.preferences.providerMode == AiProviderMode.AUTO
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            false
+        }
+        if (!valid) denied = true // Sticky only for this call, even if a changed setting is later restored.
+        return valid
+    }
+
+    override fun toString(): String = "AiPilotRequestPermit(redacted)"
+
+    companion object {
+        internal fun capture(storage: AiStorage, before: AiSnapshot, conversation: AiConversation): AiPilotRequestPermit =
+            AiPilotRequestPermit(storage, before, conversation)
     }
 }
 

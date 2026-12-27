@@ -90,7 +90,13 @@ internal class AiPilotProtocolClient(
     private val exchangeFactory: PilotExchangeFactory? = null,
     private val clock: PilotMonotonicClock? = null,
 ) {
-    suspend fun ask(question: String): PilotProtocolOutcome {
+    suspend fun ask(question: String): PilotProtocolOutcome = askInternal(question, null)
+
+    internal suspend fun askWithPermit(question: String, permit: AiPilotRequestPermit): PilotProtocolOutcome =
+        askInternal(question, permit)
+
+    private suspend fun askInternal(question: String, permit: AiPilotRequestPermit?): PilotProtocolOutcome {
+        if (permit != null && !permit.begin()) return PilotProtocolOutcome.AuthDenied
         val target = approval ?: return PilotProtocolOutcome.Disabled
         val supplier = credentials ?: return PilotProtocolOutcome.Disabled
         val factory = exchangeFactory ?: return PilotProtocolOutcome.Disabled
@@ -133,7 +139,9 @@ internal class AiPilotProtocolClient(
         currentCoroutineContext().ensureActive()
         val beforeFactory = timer.nowMillis()
         if (!leaseValid(lease, target, supplier, beforeFactory)) return PilotProtocolOutcome.AuthDenied
-        // The supplier may consume the total budget, or the clock may roll back, before open.
+        // Re-read the actual app request permit after credential acquisition/validation and before open.
+        if (permit != null && !permit.stillCurrent()) return PilotProtocolOutcome.AuthDenied
+        // The supplier/permit may consume the total budget, or the clock may roll back, before open.
         val afterSupplier = timer.nowMillis()
         if (lease.expiresAtMillis <= afterSupplier) return PilotProtocolOutcome.AuthDenied
         if (afterAcquire < start || beforeFactory < afterAcquire || afterSupplier < beforeFactory || afterSupplier >= deadline) return PilotProtocolOutcome.TimedOut
@@ -147,7 +155,7 @@ internal class AiPilotProtocolClient(
         }
         var closed = false
         val result = try {
-            executeOnce(exchange, request, lease, target, supplier, timer, start)
+            executeOnce(exchange, request, lease, target, supplier, timer, start, permit)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -163,6 +171,8 @@ internal class AiPilotProtocolClient(
             }
         }
         currentCoroutineContext().ensureActive()
+        // Revalidate after the exchange has closed, including failed/timeout responses.
+        if (permit != null && !permit.stillCurrent()) return PilotProtocolOutcome.AuthDenied
         if (!closed) return PilotProtocolOutcome.Unavailable
         val finished = timer.nowMillis()
         if (!leaseValid(lease, target, supplier, finished)) return PilotProtocolOutcome.AuthDenied
@@ -178,18 +188,37 @@ internal class AiPilotProtocolClient(
         supplier: PilotCredentialSupplier,
         timer: PilotMonotonicClock,
         start: Long,
+        permit: AiPilotRequestPermit?,
     ): PilotProtocolOutcome {
         currentCoroutineContext().ensureActive()
         val before = timer.nowMillis()
         if (!leaseValid(lease, target, supplier, before)) return PilotProtocolOutcome.AuthDenied
-        if (before < start || before >= request.totalDeadlineMillis) return PilotProtocolOutcome.TimedOut
-        // Coroutine bound for a cooperative in-memory exchange; not proof of actual model/process exit.
-        val result = withTimeoutOrNull(request.totalDeadlineMillis - before) { exchange.execute(request) }
-            ?: return PilotProtocolOutcome.TimedOut
+        // Opening an exchange can run code; validate the real app request again before execute.
+        if (permit != null && !permit.stillCurrent()) return PilotProtocolOutcome.AuthDenied
+        val beforeExecute = timer.nowMillis()
+        if (lease.expiresAtMillis <= beforeExecute) return PilotProtocolOutcome.AuthDenied
+        if (before < start || beforeExecute < before || beforeExecute >= request.totalDeadlineMillis) return PilotProtocolOutcome.TimedOut
         currentCoroutineContext().ensureActive()
+        // Coroutine bound for a cooperative in-memory exchange; not proof of actual model/process exit.
+        val result = withTimeoutOrNull(request.totalDeadlineMillis - beforeExecute) {
+            // Recheck inside the cooperative deadline too, directly before the synthetic execute.
+            if (permit != null && !permit.stillCurrent()) return@withTimeoutOrNull PilotExchangeResult.Unavailable
+            val atExecute = timer.nowMillis()
+            if (lease.expiresAtMillis <= atExecute || atExecute < beforeExecute || atExecute >= request.totalDeadlineMillis) {
+                return@withTimeoutOrNull PilotExchangeResult.TimedOut
+            }
+            currentCoroutineContext().ensureActive()
+            exchange.execute(request)
+        }
+        currentCoroutineContext().ensureActive()
+        if (permit != null && !permit.stillCurrent()) return PilotProtocolOutcome.AuthDenied
+        if (result == null) return PilotProtocolOutcome.TimedOut
         val after = timer.nowMillis()
         if (!leaseValid(lease, target, supplier, after)) return PilotProtocolOutcome.AuthDenied
-        if (after < before || after >= request.totalDeadlineMillis) return PilotProtocolOutcome.TimedOut
+        if (permit != null && !permit.stillCurrent()) return PilotProtocolOutcome.AuthDenied
+        val afterPermit = timer.nowMillis()
+        if (lease.expiresAtMillis <= afterPermit) return PilotProtocolOutcome.AuthDenied
+        if (after < beforeExecute || afterPermit < after || afterPermit >= request.totalDeadlineMillis) return PilotProtocolOutcome.TimedOut
         return when (result) {
             PilotExchangeResult.TimedOut -> PilotProtocolOutcome.TimedOut
             PilotExchangeResult.Unavailable -> PilotProtocolOutcome.Unavailable
