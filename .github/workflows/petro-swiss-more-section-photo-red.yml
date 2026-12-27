@@ -1,0 +1,207 @@
+name: DALVETER strict More six section photo root RED
+on:
+  push:
+    branches: ['integration/petro-swiss-more-section-photo-red-20261227']
+    paths: ['.github/workflows/petro-swiss-more-section-photo-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-more-section-photo-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '2e9d36f134f913da954b196a65fd7b5e78cb350f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-more-section-photo-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 2e9d36f134f913da954b196a65fd7b5e78cb350f
+      SOURCE_TREE: 1829e6b14f9c15b98a2ab60911cf3ed52c2f9994
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact More diagnostic parent and additive test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-more-section-photo-red.yml
+          f=app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoRootUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$f")"
+          test "$(git rev-parse "HEAD:$f")" = 8cd4683db31cee18e728ed035107f0bb6dd2660c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissMoreRootVisualDiagnosticTest.kt)" = 34cae923814b7da9e6db5cdbc6f2d156204ee390
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt)" = 8d3855c863ce7fc130df4ce8592c142845d33d9a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f188852662772228cde209d04d4f4091a53183f4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/LegacyV2ToolsPhotoComponentUiTest.kt)" = fde7866b2af1e81f29c69b440bb153206170d2eb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 9c2880f6feb7601ff902b742781e244663d19202
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogScreen.kt)" = a6a4ae7976f9c08d1504b07d07ee964d662de65b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = 82f1fc73f34b39d391ff5556825dbc998dad42ba
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = 0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/weather_hero.jpg)" = 9e4268d27a58d93534b7be5fe50a65cdf29a3895
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = 44c8067a2be0a566a55ebd12e217331d0a7447d4
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = c2ce9c2ac43822fa2cce21af03877723a39f1792
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/graphite.webp)" = bf3d1a5762412ff57020af7e2375f760bf314dcd
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/marble.webp)" = 76130e30d8d7d80f1ddb675369c23133c487726a
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = 04b343913a88ea80e8e37132950a082d4923518d
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = 980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-capture.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$f"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-capture.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-more-section-photo-red" >> "$GITHUB_ENV"
+          echo 'MORE_SECTION_PHOTO_RED_SCOPE_OK exact More diagnostic parent; test-only; no screenshot upload'
+      - name: Bind exact prior actual More two-case GREEN diagnostic
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52164343804'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='2e9d36f134f913da954b196a65fd7b5e78cb350f'
+          assert r['id']==52164343804 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-more-root-diagnostic.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161304370640 and job['run_id']==52164343804 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact combined source and capture-test-only scope','Run exact two More root cases and capture isolated guest windows','Require exact two real root diagnoses and verify controls without raw output','Validate exactly two original PNGs and create provenance manifest','Upload only two verified synthetic native screenshots and manifest'):assert steps.get(n)==('completed','success')
+          print('MORE_SECTION_PHOTO_PRIOR_DIAG_OK 52164343804 161304370640 exact=2 controls=16 labels=32 privacy=16')
+          PYMETA
+      - name: Run exact two strict More section photo root cases without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.SwissMoreSectionPhotoRootUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "MORE_SECTION_PHOTO_RED_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/fieldkit-capture-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/capture-test.log" | tail -20 || true
+          test "$rc" -eq 1
+
+
+      - name: Require exact terminal six-band RED and large fallback PASS without pixel claims
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.SwissMoreSectionPhotoRootUiTest'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          tests=list(root.iter('testcase'))
+          assert len(tests)==2 and {t.get('name') for t in tests}=={'moreNormalSixSectionPhotoBands','moreLargeTextOnlyFallback'} and all(t.get('classname')==cls for t in tests)
+          by={t.get('name'):t for t in tests}
+          allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+          for t in tests:
+              for err in t.findall('failure')+t.findall('error'):
+                  typ=err.get('type','')
+                  print('MORE_SECTION_PHOTO_RED_TYPE',t.get('name'),typ if typ in allowed else 'other')
+                  for n in re.findall(r'SwissMoreSectionPhotoRootUiTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('MORE_SECTION_PHOTO_RED_SAFE_FRAME',t.get('name'),n)
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          rows={};hero=[]
+          for line in out:
+              if line.startswith('MORE_ROOT_DIAG_ROW '):
+                  m=re.fullmatch(r'MORE_ROOT_DIAG_ROW case=(normal|large) index=([0-7]) samples=36 colors=([0-9]{1,2}) dominant=([0-9]{1,2}) role=1 labels=2 fullWidth=1 touch=1',line)
+                  assert m and (m[1],int(m[2])) not in rows
+                  c,d=int(m[3]),int(m[4]);assert 1<=c<=36 and 1<=d<=36
+                  rows[m[1],int(m[2])]=(c,d);print(line)
+              elif line.startswith('MORE_ROOT_DIAG_HERO '):
+                  m=re.fullmatch(r'MORE_ROOT_DIAG_HERO case=normal samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2}) flat=([0-9]{1,2})',line)
+                  assert m and 29<=int(m[1])<=36 and 12<=int(m[2])<=36 and 0<=int(m[3])<29
+                  hero.append([int(m[i]) for i in (1,2,3)]);print(line)
+          assert set(rows)=={(c,i) for c in ('normal','large') for i in range(8)} and len(hero)==1
+          guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD caseBits=11010 night=0')]
+          fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=11010 night=0')]
+          releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11010 night=0')]
+          assert len(guards)==16 and len(fixtures)==len(releases)==2 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',2),('PREPARED_BEFORE_ROOT','0',2),('ROOT_READY','1',10),('AFTER_CLEANUP','1',2)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          for c in ('normal','large'):
+              marker='MORE_ROOT_DIAG_ROUTE case='+c+' controls=8 actualCatalog=1 returned=1 mapOpened=0 synthetic=1'
+              assert out.count(marker)==1;print(marker)
+          terminal='MORE_SECTION_PHOTO_TERMINAL case=normal present=0 expected=6 caption=0'
+          fallback='MORE_SECTION_PHOTO_FALLBACK case=large bands=0 caption=0 controls=8 labels=16 actualCatalogBack=1'
+          assert out.count(terminal)==out.count(fallback)==1
+          assert not any(x.startswith('MORE_SECTION_PHOTO_NATIVE ') or x.startswith('MORE_SECTION_PHOTO_GREEN ') for x in out)
+          print(terminal);print(fallback)
+          assert root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0'
+          normal=by['moreNormalSixSectionPhotoBands'];large=by['moreLargeTextOnlyFallback']
+          assert all(large.find(k) is None for k in ('failure','error','skipped'))
+          err=normal.find('failure')
+          assert err is not None and normal.find('error') is None and normal.find('skipped') is None
+          assert err.get('type')=='java.lang.AssertionError'
+          assert 'MORE_SECTION_PHOTO_REQUIRED present=0 expected=6' in (err.get('message') or '')
+          assert 'SwissMoreSectionPhotoRootUiTest.kt:426' in (err.text or '')
+          assert (temp/'fieldkit-capture-rc').read_text()=='1\n'
+          print('MORE_SECTION_PHOTO_STRICT_RED exact=2 normalTerminalRed=1 largeFallbackPass=1 present=0 requested=6 controls=16 labels=32 privacy=16 actualCatalogRoutes=2 nativeNewPhotoProofs=0 APK=0 AAB=0 noUpload=1')
+          PY
