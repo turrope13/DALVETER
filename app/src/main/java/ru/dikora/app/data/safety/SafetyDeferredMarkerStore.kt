@@ -210,6 +210,128 @@ internal class SafetyDeferredMarkerStore(context: Context) {
         }
     }
 
+    /**
+     * Independent product observation, not historical status(), admission or a receipt. Two
+     * complete canonical reads use fresh Context roots; absence is neutral only when both agree.
+     * Same-process marker writers are serialized by lock; arbitrary raw/cross-process writers
+     * are not excluded. No dedicated marker creation, repair, deletion or service access.
+     */
+    internal fun projectRecoveryStatus(): SafetyRecoveryProjectionState = synchronized(lock) {
+        try {
+            val first = projectionObservation()
+            val second = projectionObservation()
+            if (first != second) return@synchronized SafetyRecoveryProjectionState.AMBIGUOUS
+            val journal = second.journal
+            if (journal.decision == RestoreStartupDecision.JOURNAL_UNREADABLE)
+                return@synchronized SafetyRecoveryProjectionState.AMBIGUOUS
+            val record = second.marker
+            if (record == null && second.markerRoot != null)
+                return@synchronized SafetyRecoveryProjectionState.AMBIGUOUS // prior attempted root, no record
+            if (record != null) {
+                val anchor = record.anchor
+                if (anchor == null) return@synchronized SafetyRecoveryProjectionState.PENDING
+                val terminal = journal.record
+                return@synchronized if (journal.decision == RestoreStartupDecision.NO_PENDING_OPERATION &&
+                    terminal != null && terminal.state.isTerminal && terminal.id == anchor.id &&
+                    terminal.state == anchor.phase) SafetyRecoveryProjectionState.RESOLVED_RECORD
+                else SafetyRecoveryProjectionState.AMBIGUOUS
+            }
+            if (journal.decision != RestoreStartupDecision.NO_PENDING_OPERATION)
+                SafetyRecoveryProjectionState.PENDING
+            else SafetyRecoveryProjectionState.NO_RECORDED_INCIDENT // NOT verified recovery
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            SafetyRecoveryProjectionState.AMBIGUOUS
+        }
+    }
+
+    private data class ProjectionFile(val key: String, val modified: java.nio.file.attribute.FileTime, val bytes: List<Byte>)
+    private data class ProjectionObservation(
+        val app: DirectoryIdentity,
+        val parent: DirectoryIdentity,
+        val journalRoot: DirectoryIdentity,
+        val journal: RestoreStartupAssessment,
+        val journalFiles: Map<String, ProjectionFile>,
+        val markerRoot: DirectoryIdentity?,
+        val markerFile: ProjectionFile?,
+        val marker: Record?
+    )
+
+    /** Canonical full bounded file observation; absence is only NoSuchFileException. */
+    private fun projectionFile(path: Path): ProjectionFile? {
+        val before = try { restoreAttributes(path) } catch (_: NoSuchFileException) { return null }
+        val key = requireNotNull(before.fileKey()).toString()
+        val bytes = readBounded(path)
+        check(sameRestoreFile(before, restoreAttributes(path)))
+        return ProjectionFile(key, before.lastModifiedTime(), bytes.toList())
+    }
+
+    /** Exact journal namespace, with actual readForRecovery parser remaining authoritative. */
+    private fun projectionJournalFiles(root: Path): Map<String, ProjectionFile> {
+        val paths = inspectRestoreJournalPaths(root)
+        val evidence = linkedMapOf<String, ProjectionFile>()
+        val expected = listOf("restore-operation.state" to paths.base,
+            "restore-operation.state.bak" to paths.backup, "restore-operation.state.new" to paths.pending)
+        for ((name, present) in expected) {
+            val file = projectionFile(root.resolve(name))
+            check((file != null) == present)
+            if (file != null) {
+                check(file.bytes.size <= 256)
+                evidence[name] = file
+            }
+        }
+        check(inspectRestoreJournalPaths(root) == paths)
+        return evidence
+    }
+
+    /** Each invocation acquires the two actual Context roots exactly once, then completes its
+     * own canonical journal and marker reads before the next independent invocation begins. */
+    private fun projectionObservation(): ProjectionObservation {
+        val app = checkedRestoreRoot(File(appContext.applicationInfo.dataDir))
+        val journalRoot = checkedRestoreRoot(appContext.filesDir)
+        val parent = checkedRestoreRoot(appContext.noBackupFilesDir)
+        check(parent.parent == app && journalRoot.parent == app)
+        requireDisjointRestoreRoots(parent, journalRoot)
+        val appIdentity = identity(app)
+        val journalIdentity = identity(journalRoot)
+        val parentIdentity = identity(parent)
+        val journalFiles = projectionJournalFiles(journalRoot)
+        val journal = RestoreStartupPolicy.inspect(RestoreOperationJournal(journalRoot.toFile()))
+        check(projectionJournalFiles(journalRoot) == journalFiles)
+        val child = parent.resolve(ROOT_NAME)
+        fun childIdentity(): DirectoryIdentity? {
+            val observed = try { restoreAttributes(child) } catch (_: NoSuchFileException) { return null }
+            check(observed.isDirectory && observed.fileKey() != null)
+            val root = checkedRestoreRoot(child.toFile())
+            check(root == child && root.parent == parent)
+            requireDisjointRestoreRoots(root, journalRoot)
+            val actual = identity(root)
+            check(actual.key == observed.fileKey().toString())
+            return actual
+        }
+        val markerRoot = childIdentity()
+        var markerFile: ProjectionFile? = null
+        var record: Record? = null
+        if (markerRoot != null) {
+            val entries = names(markerRoot.path)
+            check(entries.isEmpty() || entries == setOf(FILE_NAME))
+            if (entries.isNotEmpty()) {
+                val observed = requireNotNull(projectionFile(markerRoot.path.resolve(FILE_NAME)))
+                markerFile = observed
+                record = decode(observed.bytes.toByteArray())
+                check(projectionFile(markerRoot.path.resolve(FILE_NAME)) == observed)
+            }
+            check(names(markerRoot.path) == entries)
+        }
+        check(childIdentity() == markerRoot)
+        check(identity(app) == appIdentity && identity(parent) == parentIdentity &&
+            identity(journalRoot) == journalIdentity)
+        check(projectionJournalFiles(journalRoot) == journalFiles)
+        return ProjectionObservation(appIdentity, parentIdentity, journalIdentity, journal,
+            journalFiles, markerRoot, markerFile, record)
+    }
+
     /** Read-only same-generation eligibility. No reconciliation evidence or clearing capability. */
     fun eligibleForFreshReconciliation(generation: UUID): Boolean = synchronized(lock) {
         try {
