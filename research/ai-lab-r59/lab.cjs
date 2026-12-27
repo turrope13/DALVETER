@@ -7,11 +7,11 @@ function lookup(q){
  return hits.length===1?hits[0]:-1
 }
 async function select(q){
- const r=await fetch('http://127.0.0.1:11449/api/generate',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,format:{type:'string',enum:[cards[lookup(q)][2],'Нет данных']},prompt:'Выбери фактический ответ из двух вариантов. Вопрос: '+q+'\n1. '+cards[lookup(q)][2]+'\n2. Нет данных',options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:100}})})
+ const r=await fetch('http://127.0.0.1:11449/api/generate',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,format:{type:'boolean'},prompt:'Ответь true если факт соответствует теме вопроса, иначе false. Вопрос: '+q+'\n1. '+cards[lookup(q)][2],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:8}})})
  if(!r.ok)throw Error()
  const b=await r.json()
  if(!b.done)throw Error()
- return [JSON.parse(b.response)===cards[lookup(q)][2]?lookup(q):-1,b.eval_count,b.eval_duration]
+ return [b.response.trim()==='true'?lookup(q):-1,b.eval_count,b.eval_duration]
 }
 function gateway(keys,pick=select,ms=27000){
  if(!keys.length||keys.some(k=>!/^[a-f0-9]{64}$/.test(k)))throw Error('Missing local credentials')
