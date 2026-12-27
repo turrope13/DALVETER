@@ -384,6 +384,18 @@ fun AiAssistantScreen(
                     }
                 }
     }
+    val compactHistoryControls = (messageCount > 0 || processing) &&
+        (LocalConfiguration.current.screenWidthDp < 360 || LocalDensity.current.fontScale >= 1.3f)
+    val topActions: @Composable () -> Unit = {
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            TextButton(onClick = { showGuide = true }, modifier = Modifier.dvTestTag("dv_ai_guide")) {
+                Text("Офлайн-справка")
+            }
+            TextButton(onClick = { newConversation() }, enabled = !mutationLoading && !processing, modifier = Modifier.dvTestTag("dv_ai_new")) { Text("Новый диалог") }
+            TextButton(onClick = { showHistory = true }, enabled = !processing && !mutationLoading, modifier = Modifier.dvTestTag("dv_ai_history")) { Text("История (${current?.conversations?.size ?: 0})") }
+            moreMenu()
+        }
+    }
     Scaffold(
         bottomBar = {
             // Measure the composer before optional content so Send stays tappable on short screens.
@@ -422,14 +434,7 @@ fun AiAssistantScreen(
         Column(Modifier.fillMaxSize().padding(padding)) {
             if(swiss!=null) AiSwissHeader(swiss,onBack)
             else DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
-            if(!swissEmpty) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                TextButton(onClick = { showGuide = true }, modifier = Modifier.dvTestTag("dv_ai_guide")) {
-                    Text("Офлайн-справка")
-                }
-                TextButton(onClick = { newConversation() }, enabled = !mutationLoading && !processing, modifier = Modifier.dvTestTag("dv_ai_new")) { Text("Новый диалог") }
-                TextButton(onClick = { showHistory = true }, enabled = !processing && !mutationLoading, modifier = Modifier.dvTestTag("dv_ai_history")) { Text("История (${current?.conversations?.size ?: 0})") }
-                moreMenu()
-            }
+            if (!swissEmpty && !compactHistoryControls) topActions()
             error?.let { AiNotice(it, isError = true) }
             if (!showComposer) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -461,8 +466,6 @@ fun AiAssistantScreen(
                     ) { Text("Настроить локальную модель Qwen") }
                 }
             }
-            val compactHistoryControls = (messageCount > 0 || processing) &&
-                (LocalConfiguration.current.screenWidthDp < 360 || LocalDensity.current.fontScale >= 1.3f)
             val actualControls: @Composable (Dp?) -> Unit = { railMax ->
             val railActionModifier = if (railMax != null) Modifier.widthIn(max = railMax).heightIn(min = 48.dp) else Modifier
             if (swissEmpty && swiss != null) AiSwissPrivacyStatus(swiss,privacySummary,modeLabel,onProvider={showAiSettings=true})
@@ -509,15 +512,19 @@ fun AiAssistantScreen(
             }
                 if (!swissEmpty) {
                     if (compactHistoryControls) {
-                        // This non-weighted child is measured after the header/toolbar.
-                        // Bound controls by the real remaining body, reserving room for history.
+                        // Compact history keeps the toolbar inside the same bounded controls viewport.
+                        // The fixed header and composer retain their existing placement; history gets the remaining body.
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             if (maxHeight.value.isFinite()) {
                                 val railMax = (maxWidth - 24.dp).coerceAtLeast(48.dp)
                                 Column(Modifier.fillMaxWidth().heightIn(max = maxHeight * 0.45f).verticalScroll(rememberScrollState())) {
+                                    topActions()
                                     actualControls(railMax)
                                 }
-                            } else actualControls(null)
+                            } else {
+                                topActions()
+                                actualControls(null)
+                            }
                         }
                     } else actualControls(null)
                 }
