@@ -1,0 +1,435 @@
+name: DALVETER exact seven native legacy V2 Tools root screenshot delivery
+on:
+  push:
+    branches: ['integration/petro-legacy-v2-tools-native-delivery-20261227']
+    paths: ['.github/workflows/petro-legacy-v2-tools-native-delivery.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-legacy-v2-tools-native-delivery-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '8c54b3baaee278471d962fc8e1dc9f08b3d6f6e7' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[legacy-v2-tools-native-delivery]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 8c54b3baaee278471d962fc8e1dc9f08b3d6f6e7
+      SOURCE_TREE: 1be3346e9fb36769ace6892b1cf9bf5ff024b9e2
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact unchanged diagnostic parent and delivery-workflow-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-legacy-v2-tools-native-delivery.yml
+          f=app/src/test/java/ru/dikora/app/ui/LegacyV2ToolsRootCaptureTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          test "$(git rev-parse "HEAD:$f")" = 32459cf44b42fbd7c83c52a484ec8cdb026285ff
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt)" = 8d3855c863ce7fc130df4ce8592c142845d33d9a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f188852662772228cde209d04d4f4091a53183f4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/LegacyV2ToolsPhotoComponentUiTest.kt)" = fde7866b2af1e81f29c69b440bb153206170d2eb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 9c2880f6feb7601ff902b742781e244663d19202
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = 82f1fc73f34b39d391ff5556825dbc998dad42ba
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = 0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/weather_hero.jpg)" = 9e4268d27a58d93534b7be5fe50a65cdf29a3895
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = 44c8067a2be0a566a55ebd12e217331d0a7447d4
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = c2ce9c2ac43822fa2cce21af03877723a39f1792
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/graphite.webp)" = bf3d1a5762412ff57020af7e2375f760bf314dcd
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/marble.webp)" = 76130e30d8d7d80f1ddb675369c23133c487726a
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = 04b343913a88ea80e8e37132950a082d4923518d
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = 980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-capture.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-capture.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-legacy-v2-tools-native-capture" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/legacy-v2-tools-native-png" >> "$GITHUB_ENV"
+          echo 'LEGACY_V2_ROOT_DELIVERY_SCOPE_OK unchanged capture source and exact diagnostic parent; workflow only'
+      - name: Bind exact independent legacy component photo GREEN receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52150104087'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='01751a908b61e9bb5eb8325ea196dfa845bb3d0c'
+          assert r['id']==52150104087 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-legacy-v2-tools-photo-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161258799203 and job['run_id']==52150104087 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact one-file legacy artwork and unchanged strict test','Bind actual prior full and light targeted GREEN and native screenshot receipts','Bind exact compile runtime diagnostics and actual strict legacy RED','Run exact nine legacy component methods without packaging','Require exact nine GREEN tests and 49 native positive and negative photo proofs'):assert steps.get(n)==('completed','success')
+          print('LEGACY_V2_ROOT_CAPTURE_PRIOR_COMPONENT_GREEN_OK 52150104087 161258799203 exact9 native49 negatives98 noRootClaim=1')
+          PYMETA
+      - name: Bind exact previous failed Back capture receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52152214700'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='11f3dc2118b4c12d231281307bbd2245869d2707'
+          assert r['id']==52152214700 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-legacy-v2-tools-native-capture.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161266763474 and job['run_id']==52152214700 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact combined source and capture-test-only scope','Bind exact independent legacy component photo GREEN receipt'):assert steps.get(n)==('completed','success')
+          for n in ('Draw seven verified native actual root windows in isolated synthetic guests','Require seven exact root captures with same-frame positive negative and privacy proofs'):assert steps.get(n)==('completed','failure')
+          for n in ('Validate exactly seven original PNGs and create provenance manifest','Upload only the seven verified synthetic native screenshots and manifest'):assert steps.get(n)==('completed','skipped')
+          print('LEGACY_V2_ROOT_BACK_DIAG_PRIOR_OK 52152214700 161266763474 strictFailed=1 uploadSkipped=1')
+          PYMETA
+      - name: Bind exact unchanged all-seven Back diagnostic pass
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52153876303'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='8c54b3baaee278471d962fc8e1dc9f08b3d6f6e7'
+          assert r['id']==52153876303 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-legacy-v2-tools-native-back-diag.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161270915061 and job['run_id']==52153876303 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact unchanged failed capture parent and diagnostic-only scope','Bind exact independent legacy component photo GREEN receipt','Bind exact previous failed Back capture receipt','Draw seven verified native actual root windows in isolated synthetic guests','Classify exact seven unchanged runtime cases without raw output','Require seven exact root captures with same-frame positive negative and privacy proofs','Validate exactly seven original PNGs and create provenance manifest'):assert steps.get(n)==('completed','success')
+          assert not any('Upload' in n for n in steps)
+          print('LEGACY_V2_ROOT_DELIVERY_PRIOR_DIAG_OK 52153876303 161270915061 exact=7 privacy=63 native=7 uploadAbsent=1 originalCauseUnknown=1')
+          PYMETA
+      - name: Draw seven verified native actual root windows in isolated synthetic guests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.LegacyV2ToolsRootCaptureTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "LEGACY_V2_ROOT_CAPTURE_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/fieldkit-capture-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/capture-test.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Classify exact seven unchanged runtime cases without raw output
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.LegacyV2ToolsRootCaptureTest'
+          palettes=('taiga','marble','aurora','graphite','wood','lake','stone')
+          methods={'capture'+p.capitalize()+'LegacyTools':p for p in palettes}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='7'
+          tests=list(root.iter('testcase'))
+          assert len(tests)==7 and {x.get('name') for x in tests}==set(methods) and all(x.get('classname')==cls for x in tests)
+          rc=(temp/'fieldkit-capture-rc').read_text().strip()
+          assert rc in ('0','1')
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          counts=dict.fromkeys(('pass','failure','error','skipped'),0)
+          allowed={'java.lang.AssertionError':'assertion','java.lang.IllegalArgumentException':'argument','java.lang.IllegalStateException':'state','androidx.compose.ui.test.ComposeTimeoutException':'compose_timeout','androidx.test.espresso.AppNotIdleException':'espresso_not_idle'}
+          for t in tests:
+              p=methods[t.get('name')]
+              state=[k for k in ('failure','error','skipped') if t.find(k) is not None]
+              assert len(state)<=1
+              state=state[0] if state else 'pass';counts[state]+=1
+              photos=sum(bool(re.fullmatch(r'LEGACY_V2_ROOT_CAPTURE_PHOTO palette='+p+r' route=(field|gear) samples=36 matching=[0-9]{1,2} colors=[0-9]{1,2} flat=[0-9]{1,2} wrongAsset=[0-9]{1,2}',line)) for line in out)
+              frame=sum(bool(re.fullmatch(r'LEGACY_V2_ROOT_CAPTURE_FRAME palette='+p+r' width=390 height=844 sameVerifiedFrame=1 photoProofs=2 rejectedNegatives=4 captionChecked=1 dockSelected=1 scrollPair=1 colors=[0-9]{1,4} synthetic=1 physical=0',line)) for line in out)
+              returned=out.count('LEGACY_V2_ROOT_CAPTURE_ROUTE palette='+p+' originalRoutes=9 actualKnowledge=1 returned=1 mapOpened=0 weatherRequests=0 noLocationNetwork=1')
+              assert photos<=2 and frame<=1 and returned<=1
+              png=Path(os.environ['DALVETER_PREVIEW_DIR'])/('legacy-v2-tools-'+p+'-guest.png')
+              png_present=int(png.is_file() and not png.is_symlink() and 0<png.stat().st_size<=8_000_000)
+              print('LEGACY_V2_BACK_CASE',p,'status='+state,'photoMarkers='+str(photos),'frameMarker='+str(frame),'routeMarker='+str(returned),'pngPresentUnvalidated='+str(png_present))
+              if state in ('failure','error'):
+                  err=t.find(state)
+                  category=allowed.get(err.get('type',''),'other')
+                  frames=[int(n) for n in re.findall(r'LegacyV2ToolsRootCaptureTest\.kt:([0-9]{1,4})',err.text or '')[:12]]
+                  if 265 in frames and category=='compose_timeout':phase='post_back_hub_wait'
+                  elif 264 in frames:phase='post_back_dock'
+                  elif 260 in frames:phase='knowledge_destination_wait'
+                  elif 259 in frames:phase='knowledge_touch'
+                  else:phase='other'
+                  print('LEGACY_V2_BACK_ERROR',p,'category='+category,'phase='+phase,'frames='+','.join(map(str,frames)))
+          assert counts['failure']==int(root.get('failures','-1')) and counts['error']==int(root.get('errors','-1')) and counts['skipped']==int(root.get('skipped','-1'))
+          assert (rc=='0')== (counts['failure']==counts['error']==0)
+          print('LEGACY_V2_BACK_DIAGNOSTIC_SUMMARY exact=7 rc='+rc,*(k+'='+str(v) for k,v in counts.items()),'classifierOnly=1 noScreenshotAcceptance=1')
+          for prefix,label in [('STAGE2_JOURNAL_GUARD caseBits=11001 night=0','guards'),('STAGE2_JOURNAL_FIXTURE caseBits=11001 night=0','fixtures'),('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11001 night=0','releases')]:
+              rows=[x for x in out if x.startswith(prefix)]
+              assert len(rows)<=63
+              print('LEGACY_V2_BACK_PRIVACY',label,'count='+str(len(rows)),'accepted='+str(sum(x.endswith('accepted=1') for x in rows)))
+          PY
+      - name: Require seven exact root captures with same-frame positive negative and privacy proofs
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.LegacyV2ToolsRootCaptureTest'
+          palettes={'taiga','marble','aurora','graphite','wood','lake','stone'}
+          methods={'capture'+p.capitalize()+'LegacyTools' for p in palettes}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='7'
+          tests=list(root.iter('testcase'))
+          assert len(tests)==7 and {x.get('name') for x in tests}==methods and all(x.get('classname')==cls for x in tests)
+          for t in tests:
+              for err in t.findall('failure')+t.findall('error'):
+                  typ=err.get('type','')
+                  allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+                  print('LEGACY_V2_ROOT_CAPTURE_DIAG_TYPE',t.get('name'),typ if typ in allowed else 'other')
+                  for n in re.findall(r'LegacyV2ToolsRootCaptureTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('LEGACY_V2_ROOT_CAPTURE_SAFE_FRAME',t.get('name'),n)
+          assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          assert all(x.find('failure') is None and x.find('error') is None and x.find('skipped') is None for x in tests)
+          assert (temp/'fieldkit-capture-rc').read_text()=='0\n'
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD caseBits=11001 night=0')]
+          fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=11001 night=0')]
+          releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11001 night=0')]
+          assert len(guards)==63 and len(fixtures)==len(releases)==7 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+          for phase,witness,count in [('BEFORE_ROOT','0',7),('PREPARED_BEFORE_ROOT','0',7),('ROOT_READY','1',42),('AFTER_CLEANUP','1',7)]:
+              assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          route_pat='(taiga|marble|aurora|graphite|wood|lake|stone)'
+          photos={};frames={}
+          for line in out:
+              if line.startswith('LEGACY_V2_ROOT_CAPTURE_PHOTO '):
+                  m=re.fullmatch(r'LEGACY_V2_ROOT_CAPTURE_PHOTO palette='+route_pat+r' route=(field|gear) samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2}) flat=([0-9]{1,2}) wrongAsset=([0-9]{1,2})',line)
+                  assert m
+                  p,key,*counts=m.groups();matched,colors,flat,wrong=map(int,counts)
+                  assert (p,key) not in photos and 29<=matched<=36 and 12<=colors<=36 and 0<=flat<29 and 0<=wrong<29
+                  photos[p,key]={'matches':matched,'colors':colors,'flat':flat,'wrong_asset':wrong}
+                  print(line)
+              elif line.startswith('LEGACY_V2_ROOT_CAPTURE_FRAME '):
+                  m=re.fullmatch(r'LEGACY_V2_ROOT_CAPTURE_FRAME palette='+route_pat+r' width=390 height=844 sameVerifiedFrame=1 photoProofs=2 rejectedNegatives=4 captionChecked=1 dockSelected=1 scrollPair=1 colors=([0-9]{1,4}) synthetic=1 physical=0',line)
+                  assert m and m[1] not in frames and 8<=int(m[2])<=6776
+                  frames[m[1]]=int(m[2]);print(line)
+          assert set(photos)=={(p,k) for p in palettes for k in ('field','gear')} and set(frames)==palettes
+          for p in palettes:
+              marker='LEGACY_V2_ROOT_CAPTURE_ROUTE palette='+p+' originalRoutes=9 actualKnowledge=1 returned=1 mapOpened=0 weatherRequests=0 noLocationNetwork=1'
+              assert out.count(marker)==1;print(marker)
+          proof={p:{'native_screen_sampled_colors':frames[p],'photos':{k:photos[p,k] for k in ('field','gear')}} for p in sorted(palettes)}
+          (temp/'legacy-v2-root-native-proof.json').write_text(json.dumps(proof,sort_keys=True))
+          print('LEGACY_V2_ROOT_CAPTURE_TEST_PASS exact=7 photoPositive=14 negatives=28 privacy=63 actualKnowledgeRoutes=7 sameFrame=7 APK=0 AAB=0 synthetic=1 physical=0 noFullClaim=1')
+          PY
+      - name: Validate exactly seven original PNGs and create provenance manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYPREVIEW'
+          import os, hashlib, struct, zlib, json
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          palettes={'taiga','marble','aurora','graphite','wood','lake','stone'}
+          expected={'legacy-v2-tools-'+p+'-guest.png' for p in palettes}
+          proof_path=Path(os.environ['RUNNER_TEMP'])/'legacy-v2-root-native-proof.json'
+          assert proof_path.is_file() and not proof_path.is_symlink() and 0<proof_path.stat().st_size<=12000
+          proof=json.loads(proof_path.read_text())
+          assert set(proof)==palettes and all(set(v)=={'native_screen_sampled_colors','photos'} and 8<=v['native_screen_sampled_colors']<=6776 and set(v['photos'])=={'field','gear'} for v in proof.values())
+          records=[]
+          entries=list(d.iterdir())
+          assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          file_hashes=set(); pixel_hashes=set(); sampled_fingerprints=[]
+          def paeth(a,b,c):
+              p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes()
+              assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  # Native Android screenshots previously verified use exactly these
+                  # harmless colour metadata chunks. Reject arbitrary text/EXIF/ICC and trailing bytes.
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              z=zlib.decompressobj()
+              raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256();sample=[]
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  if channels==4: assert all(row[j]==255 for j in range(3,stride,4)), 'nonopaque native screenshot'
+                  # Normalize RGBA/RGB to actual RGB content for duplicate checks.
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):
+                          v=tuple(rgb[x:x+3]);seen_colors.add(v);sample.append(v)
+                  prev=row
+              palette=file.name.removeprefix('legacy-v2-tools-').removesuffix('-guest.png')
+              assert palette in palettes and len(seen_colors)==proof[palette]['native_screen_sampled_colors']
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes
+              file_hashes.add(digest);pixel_hashes.add(pixels)
+              records.append({'name':file.name,'width':w,'height':h,'sha256':digest,'pixel_sha256':pixels,
+                  'opaque':True,'sampled_colors':len(seen_colors),'palette':palette,'same_frame_photo_proof':proof[palette]['photos']})
+              print('LEGACY_V2_ROOT_CAPTURE_PNG_OK',file.name,w,h,digest,pixels)
+          assert len(file_hashes)==len(pixel_hashes)==len(records)==7
+          manifest={'kind':'synthetic_robolectric_actual_dikora_root_legacy_v2_tools_scroll_pair','physical_device':False,'full_integration_acceptance_claim':False,
+              'exact_source_commit':'20eda66fd514028ff5a69093be1498e766b7807a','exact_source_tree':'61c3d1630e898e1e7ed2252f6afceba28f54d467',
+              'production_blob':'f188852662772228cde209d04d4f4091a53183f4','accepted_component_fixture_blob':'fde7866b2af1e81f29c69b440bb153206170d2eb',
+              'capture_commit':os.environ['GITHUB_SHA'],'targeted_component_green_run':52150104087,'targeted_component_green_job':161258799203,
+              'prior_failed_capture_run':52152214700,'prior_failed_capture_job':161266763474,'unchanged_diagnostic_pass_run':52153876303,'unchanged_diagnostic_pass_job':161270915061,'original_back_timeout_cause':'unknown',
+              'themes':sorted(palettes),'locale':'ru-rRU','sdk':34,'density_dpi':160,'font_scale':1.0,
+              'files':records,'proof':proof,'geometry':{'scroll_anchor':'field_and_gear_pair','first_fold':False,'photo_band_height_dp':72,'actual_legacy_tools_dock':True},
+              'original_routes_per_palette':9,'actual_knowledge_routes':7,'privacy_guards':63,'empty_guest':True,'same_verified_native_frame':True,'caption_checked_before_scroll':True,
+              'location_permission_denied_shadow':True,'internet_permission_denied_shadow':True,'map_consent':False,'map_opened':False,'weather_requests':0,
+              'art_provenance_manifest_blob':'04b343913a88ea80e8e37132950a082d4923518d','art_provenance_readme_blob':'980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb',
+              'artwork_source_sha256':{'lake.webp':'0b235bbae5ae121d1d3f9fe46384a7b4524a961fc14d6b77c4ab68242c02c965','graphite.webp':'a0ca4be099d627db259bab5e42acfc29337747c13897c11aac0a1283298736bb','wood.webp':'55ee63d5daa167473af3a4ef430747b515569323321aff358409006e6822189a','taiga.webp':'6fd18749cdd1153ca7a4ed63e51b6602bcacd222db904a4e9f22c90b39beac17','aurora.webp':'f2b6d488f39185143018a19c4fe7fe83f630f4ecbb24cdab572cb42660202925','stone.webp':'a0c3298529584aa557602aad968bd24826fb745604a7b88420ea7a8a2804afe4','marble.webp':'de1abb785a1d197b89935d7e86d913cd3d66e2c5cd4ecf1eb6f7d1f9fc20c9e3'}}
+          with (d/'legacy-v2-tools-native-guest.manifest.json').open('x',encoding='utf-8') as f:json.dump(manifest,f,sort_keys=True,indent=2);f.write('\n')
+          assert {p.name for p in d.iterdir()}==expected|{'legacy-v2-tools-native-guest.manifest.json'}
+          print('LEGACY_V2_ROOT_CAPTURE_MANIFEST_OK native count=7; synthetic; same verified frames; no physical or full acceptance claim')
+          PYPREVIEW
+      - name: Upload only the seven verified synthetic native screenshots and manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-legacy-v2-tools-native-evidence
+          path: |
+            ${{ runner.temp }}/legacy-v2-tools-native-png/legacy-v2-tools-taiga-guest.png
+            ${{ runner.temp }}/legacy-v2-tools-native-png/legacy-v2-tools-marble-guest.png
+            ${{ runner.temp }}/legacy-v2-tools-native-png/legacy-v2-tools-aurora-guest.png
+            ${{ runner.temp }}/legacy-v2-tools-native-png/legacy-v2-tools-graphite-guest.png
+            ${{ runner.temp }}/legacy-v2-tools-native-png/legacy-v2-tools-wood-guest.png
+            ${{ runner.temp }}/legacy-v2-tools-native-png/legacy-v2-tools-lake-guest.png
+            ${{ runner.temp }}/legacy-v2-tools-native-png/legacy-v2-tools-stone-guest.png
+            ${{ runner.temp }}/legacy-v2-tools-native-png/legacy-v2-tools-native-guest.manifest.json
+          if-no-files-found: error
+          retention-days: 7
