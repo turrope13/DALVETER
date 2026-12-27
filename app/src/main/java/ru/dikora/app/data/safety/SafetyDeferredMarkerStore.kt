@@ -10,6 +10,7 @@ import java.nio.file.LinkOption
 import java.nio.file.NoSuchFileException
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
+import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.util.UUID
 import java.util.concurrent.CancellationException
@@ -22,7 +23,7 @@ internal enum class SafetyDeferredMarkOutcome { CREATED, COALESCED, UNRESOLVED }
 
 /**
  * Independent deferred metadata only. Unused until notice + actual receiver/reconciliation gates.
- * No plan access, notification, restore permit, or callable marker resolution.
+ * No plan access, direct OS notification, restore permit, or callable marker resolution.
  */
 internal class SafetyDeferredMarkerStore(context: Context) {
     private val appContext = context.applicationContext
@@ -65,6 +66,78 @@ internal class SafetyDeferredMarkerStore(context: Context) {
             throw cancelled
         } catch (_: Exception) {
             SafetyDeferredMarkOutcome.UNRESOLVED
+        }
+    }
+
+    /** A coarse generation-scoped notice request state, never delivery or reconciliation proof. */
+    internal data class NoticeCandidate(val generation: UUID, val requested: Boolean)
+    internal enum class NoticeClaim { CLAIMED, COALESCED, UNRESOLVED }
+
+    fun noticeCandidate(): NoticeCandidate? = synchronized(lock) {
+        try {
+            val scope = scope(create = false) ?: return@synchronized null
+            guard(scope)
+            val record = readRecord(scope) ?: return@synchronized null
+            guard(scope)
+            check(readRecord(scope) == record)
+            guard(scope)
+            NoticeCandidate(record.generation, record.notice == NoticeState.NOTICE_REQUESTED)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /**
+     * Durable attempt BEFORE the OS request. Never retries or clears an uncertain claim.
+     * Same-process serialization only; no unsupported atomic move fallback.
+     */
+    fun claimNoticeRequest(generation: UUID): NoticeClaim = synchronized(lock) {
+        try {
+            val scope = requireNotNull(scope(create = false))
+            guard(scope)
+            val original = requireNotNull(readRecord(scope))
+            check(original.generation == generation)
+            val path = scope.root.path.resolve(FILE_NAME)
+            val before = restoreAttributes(path)
+            val oldBytes = encode(original)
+            check(readBounded(path).contentEquals(oldBytes))
+            guard(scope)
+            if (original.notice == NoticeState.NOTICE_REQUESTED) {
+                check(readRecord(scope) == original)
+                guard(scope)
+                return@synchronized NoticeClaim.COALESCED
+            }
+            val requested = original.copy(notice = NoticeState.NOTICE_REQUESTED)
+            val expected = encode(requested)
+            val staged = scope.root.path.resolve(NOTICE_STAGE)
+            check(names(scope.root.path) == setOf(FILE_NAME))
+            FileChannel.open(staged, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS).use { output ->
+                val buffer = ByteBuffer.wrap(expected)
+                while (buffer.hasRemaining()) check(output.write(buffer) > 0)
+                output.force(true)
+            }
+            guard(scope)
+            check(names(scope.root.path) == setOf(FILE_NAME, NOTICE_STAGE))
+            check(readBounded(staged).contentEquals(expected))
+            val stagedIdentity = restoreAttributes(staged)
+            check(sameRestoreFile(before, restoreAttributes(path)) && readBounded(path).contentEquals(oldBytes))
+            guard(scope)
+            check(sameRestoreFile(stagedIdentity, restoreAttributes(staged)))
+            check(sameRestoreFile(before, restoreAttributes(path)))
+            Files.move(staged, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+            // Unsupported move or interrupted/uncertain state remains unresolved; no repair/delete.
+            guard(scope)
+            check(names(scope.root.path) == setOf(FILE_NAME))
+            check(sameRestoreFile(stagedIdentity, restoreAttributes(path)))
+            check(readBounded(path).contentEquals(expected) && readRecord(scope) == requested)
+            guard(scope)
+            NoticeClaim.CLAIMED
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            NoticeClaim.UNRESOLVED
         }
     }
 
@@ -197,6 +270,7 @@ internal class SafetyDeferredMarkerStore(context: Context) {
     private companion object {
         const val ROOT_NAME = "safety-deferred-v1"
         const val FILE_NAME = "safety-deferred.state"
+        const val NOTICE_STAGE = "safety-deferred.notice-pending"
         val lock = Any()
     }
 }

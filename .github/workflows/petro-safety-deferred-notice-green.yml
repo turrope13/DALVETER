@@ -1,0 +1,178 @@
+name: DALVETER Safety generic recovery notice GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-safety-deferred-marker-red-20261227']
+    paths: ['.github/workflows/petro-safety-deferred-notice-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-safety-deferred-marker-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-safety-deferred-marker-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '6be7e85b45803cd2199fc8cdb053c97624d84ab5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[safety-deferred-notice-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 6be7e85b45803cd2199fc8cdb053c97624d84ab5
+      SOURCE_TREE: 425704325c3f91a58c19cc30e1adbcf0088f0b6a
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact dual guard RED parent and unused marker contract scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\nA\t%s\n' .github/workflows/petro-safety-deferred-notice-green.yml app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNoticeFailureTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt)" = 968e64e73a198ce64591b03916bd078bb2442e79
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNoticeTest.kt)" = 630be69a8926146e31c6e4ddbe93dcba68392cce
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNoticeFailureTest.kt)" = 7ad0070df32c3a2e36d014148a14eaef36f6b90a
+          test "$(git grep -l 'SafetyDeferredRecoveryNotice' -- app/src/main/java)" = app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-deferred-marker-green.yml)" = 944383f3e7fc0086c9189640023818bf2bbaefaa
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-deferred-notice-red.yml)" = bb1cf305df5b7c6844f5af03ad57a60b78418d0d
+          test "$(git rev-parse HEAD:app/src/main/AndroidManifest.xml)" = 0b8c8f077e1223adf51bf48f69fa4cae69140c85
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/MainActivity.kt)" = f44a7bceb9af554644053153238e48f9c77c82ad
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyReminderScheduler.kt)" = a27f4de9a8cda7d1e0d211c9093d953aa0e141d5
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyStorage.kt)" = 81a5aea48665dc0718525b9ff1e709f40dd82998
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeadlineStatus.kt)" = 8d4ca017437df84ccd3fcde85df59a9c4a8dd523
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyReminderReconciler.kt)" = 4bbdb9ebb747193ce0f7ae7cd6897ea5f7564f2a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyBootStartupGuardTest.kt)" = 4067809849ae919e229c1a10000a78c4b2d26397
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt)" = 84a59d4cdbfccac2313aecf7e98ce89ac5d4dbbf
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStoreTest.kt)" = 555c64f8f17b86678bfc0e45417231db56894c96
+          test "$(git grep -l 'SafetyDeferredMarkerStore' -- app/src/main/java)" = "$(printf '%s\n%s\n' app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt)"
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-startup-guard-red.yml)" = fbe59722d86a031a01f58f787c04e47340459e2a
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-deferred-marker-red.yml)" = 0c0f2af9e8a800d36fb446b16c226d2d642a5c4f
+          printf '%s\n' '461ba1a4e0e64e369cfcc083b435af88a2407ca822dc25bf7fe7af1fa94afd68  app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt' 'eb89c328131d959190bc8b44e0791fc53f6a2cc4307c783752cd9b1ac36291ae  app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStoreTest.kt' | sha256sum --check
+
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyReminderStartupGuardTest.kt)" = 5154e97dafa7ee7cb8168ad07c464ef129ca1e05
+          printf '%s\n' '62bce45afd00d30db25199228543d16ccc53e87267ac3cbe6110bb78a4f47dd5  app/src/test/java/ru/dikora/app/data/safety/SafetyReminderStartupGuardTest.kt' | sha256sum --check
+
+          printf '%s\n' 'b9496b6aa91a8fc7895ff60fb3f11421965aa38ad86b5acd020a0fb097f0fbce  app/src/test/java/ru/dikora/app/data/safety/SafetyBootStartupGuardTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/primary-admission-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-safety-deferred-notice-green.yml
+          git update-index --cacheinfo 100644,262356b77ea2ca1255cfc3ac7d42cd4b61678449,app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt
+          git update-index --cacheinfo 100644,57464c5c594faef5a3b20f0e14114961fafc3024,app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNoticeFailureTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/primary-admission-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+      - name: Bind prior exact notice strict RED14
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52160863422" > "$RUNNER_TEMP/guard-run.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161293218024/logs" > "$RUNNER_TEMP/guard-job.log"
+          python3 - <<'PYPRIOR'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'guard-run.json').read_text())
+          assert run['id']==52160863422 and run['head_sha']=='6be7e85b45803cd2199fc8cdb053c97624d84ab5'
+          assert run['head_branch']=='integration/petro-safety-deferred-marker-red-20261227' and run['path']=='.github/workflows/petro-safety-deferred-notice-red.yml'
+          assert run['event']=='push' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          lines=[m[1] for l in (temp/'guard-job.log').read_text(errors='strict').splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert lines.count('SAFETY_NOTICE_PRIOR_MARKER_BOUND red4 green8')==1
+          assert lines.count('SAFETY_NOTICE_GRADLE_RC=1')==1
+          assert lines.count('SAFETY_NOTICE_EXPECTED_RED genuinePendingMarkerRequestsGenericNoticeOnceAcrossDismissalAndReopen')==1
+          assert len([l for l in lines if l.startswith('SAFETY_NOTICE_CONTROL_PASS ')])==13
+          assert lines.count('SAFETY_NOTICE_STRICT_RED_ACCEPTED exact14 expectedBehavioralRed1 retainedMarker8 controls5 skips0 actualMarker=true shadowOnly=true genericNoticeImplemented=false receiverWired=false noPlanReads=true publicRestore=false')==1
+          print('SAFETY_NOTICE_PRIOR_STRICT_RED_BOUND exact14 expected1 controls13')
+          PYPRIOR
+          rm -f "$RUNNER_TEMP/guard-job.log"
+      - name: Run retained14 and five independent notice failure contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.safety.SafetyDeferredMarkerStoreTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredRecoveryNoticeTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredRecoveryNoticeFailureTest' )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-staged-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-staged-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-staged-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-staged-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-staged-test.rc"
+          echo "SAFETY_NOTICE_GRADLE_RC=$rc"
+          grep -E '^e: .*SafetyDeferredRecoveryNotice(Test)?\.kt:[0-9]+(:[0-9]+)?' "$RUNNER_TEMP/primary-staged-test.log" | sed -E 's#^.*(SafetyDeferredRecoveryNotice(Test)?\.kt):([0-9]+(:[0-9]+)?).*#SAFETY_NOTICE_COMPILER_LINE \1 \3#' || true
+
+
+
+      - name: Require exact19 notice GREEN without packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          marker='ru.dikora.app.data.safety.SafetyDeferredMarkerStoreTest'
+          notice='ru.dikora.app.data.safety.SafetyDeferredRecoveryNoticeTest'
+          fault='ru.dikora.app.data.safety.SafetyDeferredRecoveryNoticeFailureTest'
+          positive='genuinePendingMarkerRequestsGenericNoticeOnceAcrossDismissalAndReopen'
+          names={
+            marker:{'genuineUnsafeJournalShouldCreateCanonicalPendingAndCoalesceAcrossReopen','unusableIndependentRootCannotCommitOrClaimClear','partialCorruptAndConflictingMarkerBytesAreNeverOverwrittenOrCleared','unsafeOrIndeterminateJournalWithoutMarkerNeverClaimsClearOrEligible','concurrentSameProcessMarksCreateOneGenerationAndCoalesceAcrossReopen','postWriteRootChangeCannotConfirmCommitAndOriginalMarkerRemainsPending','cleanNoPendingJournalDoesNotCreateMarkerOrClaimReconciled','symlinkRootOrMarkerIsNotFollowedOrOverwritten'},
+            notice:{positive,'deniedRuntimePermissionLeavesGenuineMarkerUnchangedAndPending','globalNotificationsDisabledLeavesGenuineMarkerUnchangedAndPending','dedicatedChannelDisabledLeavesGenuineMarkerUnchangedAndPending','noDurableMarkerCannotRequestNoticeEvenWithUnsafeJournal','corruptDurableMarkerCannotRequestNoticeOrBeOverwritten'},
+            fault:{'postMoveRootChangeCannotRequestNoticeAndFreshReadCoalescesAttempt','platformRequestThrowAfterDurableAttemptNeverReplays','permissionRevokedAfterDurableAttemptCannotPostOrReplay','conflictingStagingEvidenceCannotBeOverwrittenOrRequestNotice','concurrentSameGenerationMakesExactlyOnePlatformRequest'}}
+          rc=Path(os.environ['RUNNER_TEMP'])/'primary-staged-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='0\n'
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(paths)==3
+          seen=set();red=passed=0;markers=[]
+          for path in paths:
+            assert not path.is_symlink() and path.stat().st_size<=8_000_000
+            root=ET.parse(path).getroot();cls=root.get('name');assert cls in names
+            assert root.get('tests')==str(len(names[cls])) and root.get('failures')=='0' and all(root.get(k)=='0' for k in ('errors','skipped'))
+            for t in root.iter('testcase'):
+              method=t.get('name');assert t.get('classname')==cls and method in names[cls] and (cls,method) not in seen;seen.add((cls,method))
+              assert t.find('error') is None and t.find('skipped') is None
+              assert not t.findall('failure');passed+=1;print('SAFETY_NOTICE_GREEN_PASS',cls,method)
+            if cls in (notice,fault): markers += [line for out in root.iter('system-out') for line in (out.text or '').splitlines() if line.startswith('SAFETY_NOTICE_')]
+          expected={'SAFETY_NOTICE_POSITIVE_OBSERVED REQUESTED actualMarker=true shadowOnly=true noPlanReads=true','SAFETY_NOTICE_REQUESTED_DISMISS_COALESCED sameGeneration=true shadowOnly=true pending=true noReplay=true','SAFETY_NOTICE_CONTROL permissionDenied=true markerUnchanged=true','SAFETY_NOTICE_CONTROL globalDisabled=true markerUnchanged=true','SAFETY_NOTICE_CONTROL channelDisabled=true markerUnchanged=true','SAFETY_NOTICE_CONTROL markerAbsent=true noPost=true','SAFETY_NOTICE_CONTROL markerCorrupt=true markerUnchanged=true','SAFETY_NOTICE_FAULT rootChanged=true durableRequested=true noPost=true noReplay=true','SAFETY_NOTICE_FAULT platformThrow=true durableRequestedBeforeAttempt=true noReplay=true','SAFETY_NOTICE_FAULT permissionChanged=true durableRequested=true noPost=true noReplay=true','SAFETY_NOTICE_FAULT conflictingStage=true unchanged=true noPost=true','SAFETY_NOTICE_FAULT concurrent=true onePlatformRequest=true noReplay=true'}
+          assert len(markers)==12 and set(markers)==expected
+          assert seen=={(c,n) for c,ns in names.items() for n in ns} and passed==19
+          print('SAFETY_NOTICE_GREEN_ACCEPTED exact19 retained14 fault5 skips0 actualMarker=true shadowOnly=true requestedNotDelivered=true dismissalCoalesced=true uncertaintyNoPost=true noReplay=true receiverWired=false noPlanReads=true publicRestore=false')
+          PYCODE
