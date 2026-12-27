@@ -364,12 +364,50 @@ class WeatherRound4BCaptureTest {
         assertNoEffects()
         println("WEATHER_NOW_CAPTURE_SIX_HOUR_OK section=$section fullLabel=true noInventedHourly=true visible=true")
     }
-    private fun verifyCanonicalMasthead() {
+    private fun verifyCanonicalMasthead(name:String) {
         val node=compose.onNodeWithText("DALVETER",useUnmergedTree=true).assertIsDisplayed().assertHasNoClickAction()
+        println("WEATHER_CAPTURE_DIAG_STAGE name=$name stage=brandNode")
         assertUnclipped(node)
+        println("WEATHER_CAPTURE_DIAG_STAGE name=$name stage=unclipped")
         val layouts=mutableListOf<TextLayoutResult>()
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(layouts))}
         val layout=layouts.single()
+        val bounds=node.fetchSemanticsNode().boundsInWindow
+        val visibleEnd=layout.getLineEnd(layout.lineCount-1,visibleEnd=true)
+        val glyphWidth100=((layout.getLineRight(0)-layout.getLineLeft(0))*100f).roundToInt()
+        println("WEATHER_CAPTURE_DIAG_LAYOUT name=$name font100=${(layout.layoutInput.style.fontSize.value*100).roundToInt()} weight=${layout.layoutInput.style.fontWeight?.weight ?: -1} lines=${layout.lineCount} visibleEnd=$visibleEnd layoutW=${layout.size.width} glyphWidth100=$glyphWidth100 nodeW100=${(bounds.width*100f).roundToInt()} overflowW=${layout.didOverflowWidth} overflowH=${layout.didOverflowHeight}")
+        val ink=compose.runOnIdle {
+            val view=compose.activity.window.decorView
+            val origin=IntArray(2);view.getLocationInWindow(origin)
+            val x=(bounds.left-origin[0]).roundToInt();val y=(bounds.top-origin[1]).roundToInt()
+            val w=bounds.width.roundToInt();val h=bounds.height.roundToInt()
+            if(view.width!=390||view.height!=844||x<0||y<0||w<80||h<20||x+w+58>390||y+h+8>844) {
+                listOf(-1,-1,-1,-1,-1,-1)
+            } else {
+                val frame=Bitmap.createBitmap(390,844,Bitmap.Config.ARGB_8888)
+                try {
+                    view.draw(Canvas(frame))
+                    fun measure(left:Int,top:Int,right:Int,bottom:Int,hit:(Int)->Boolean):List<Int>{
+                        var n=0;var minX=right;var minY=bottom;var maxX=left-1;var maxY=top-1
+                        for(yy in top until bottom)for(xx in left until right)
+                            if(hit(frame.getPixel(xx,yy))){
+                                n++;minX=minOf(minX,xx);minY=minOf(minY,yy);maxX=maxOf(maxX,xx);maxY=maxOf(maxY,yy)
+                            }
+                        return listOf(n,if(n>0)maxX-minX+1 else 0,if(n>0)maxY-minY+1 else 0)
+                    }
+                    val black=measure(x,y,x+w,y+h){
+                        android.graphics.Color.alpha(it)==255&&maxOf(android.graphics.Color.red(it),
+                            android.graphics.Color.green(it),android.graphics.Color.blue(it))<65
+                    }
+                    val mark=measure(x+w,maxOf(0,y-8),x+w+58,y+h+8){
+                        android.graphics.Color.alpha(it)==255&&android.graphics.Color.red(it)>175&&
+                            android.graphics.Color.green(it)<75&&android.graphics.Color.blue(it)<80
+                    }
+                    black+mark
+                } finally{frame.recycle()}
+            }
+        }
+        println("WEATHER_CAPTURE_DIAG_INK name=$name black=${ink[0]} blackW=${ink[1]} blackH=${ink[2]} red=${ink[3]} redW=${ink[4]} redH=${ink[5]}")
         assertEquals(37.sp,layout.layoutInput.style.fontSize)
         assertEquals(FontWeight.Black,layout.layoutInput.style.fontWeight)
         assertFalse(layout.didOverflowHeight)
@@ -378,7 +416,7 @@ class WeatherRound4BCaptureTest {
     }
     private fun capture(name:String) {
         check(name in setOf("round4b-weather-empty","round4b-weather-synthetic-source","round4b-weather-synthetic-now-sixhour","round4b-weather-synthetic-hourly-sixhour"))
-        verifyCanonicalMasthead()
+        verifyCanonicalMasthead(name)
         assertNoEffects()
         if(name.contains("synthetic")) compose.onNodeWithText(banner).assertIsDisplayed()
         else compose.onNodeWithText(banner).assertDoesNotExist()
