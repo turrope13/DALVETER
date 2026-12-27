@@ -134,7 +134,8 @@ class LegacyV2ToolsPhotoComponentUiTest {
         // Existing map/offline tiles are checked but never clicked or decorated by this change.
         for(tile in mapTiles) {
             val card=card(tile).performScrollTo().assertIsDisplayed().assertHasClickAction()
-            assertTrue(card.getUnclippedBoundsInRoot().width.value>=48f)
+            val mapBounds=card.getUnclippedBoundsInRoot()
+            assertTrue((mapBounds.right-mapBounds.left).value>=48f)
             completeTile(tile)
             compose.onNodeWithTag(photoTag(tile.key),useUnmergedTree=true).assertDoesNotExist()
         }
@@ -150,10 +151,10 @@ class LegacyV2ToolsPhotoComponentUiTest {
             assertUnclipped(icon,"icon");assertUnclipped(arrow,"arrow")
             val label=label(tile,tile.title);val detail=label(tile,tile.subtitle)
             completeText(label,tile.title);completeText(detail,tile.subtitle)
-            if(tile.key=="field") {pairFieldWidth=cb.width.value;pairFieldHeight=cb.height.value}
-            if(tile.key=="gear") {assertEquals(requireNotNull(pairFieldWidth),cb.width.value,1f);assertEquals(requireNotNull(pairFieldHeight),cb.height.value,1f)}
-            if(tile.key=="knowledge") {pairKnowledgeWidth=cb.width.value;pairKnowledgeHeight=cb.height.value}
-            if(tile.key=="ai") {assertEquals(requireNotNull(pairKnowledgeWidth),cb.width.value,1f);assertEquals(requireNotNull(pairKnowledgeHeight),cb.height.value,1f)}
+            if(tile.key=="field") {pairFieldWidth=(cb.right-cb.left).value;pairFieldHeight=(cb.bottom-cb.top).value}
+            if(tile.key=="gear") {assertEquals(requireNotNull(pairFieldWidth),(cb.right-cb.left).value,1f);assertEquals(requireNotNull(pairFieldHeight),(cb.bottom-cb.top).value,1f)}
+            if(tile.key=="knowledge") {pairKnowledgeWidth=(cb.right-cb.left).value;pairKnowledgeHeight=(cb.bottom-cb.top).value}
+            if(tile.key=="ai") {assertEquals(requireNotNull(pairKnowledgeWidth),(cb.right-cb.left).value,1f);assertEquals(requireNotNull(pairKnowledgeHeight),(cb.bottom-cb.top).value,1f)}
             // Baseline ZERO is allowed to reach only the final expected RED assertion.
             val matches=compose.onAllNodesWithTag(photoTag(tile.key),useUnmergedTree=true).fetchSemanticsNodes()
             assertTrue(matches.size<=1)
@@ -164,8 +165,8 @@ class LegacyV2ToolsPhotoComponentUiTest {
                 photo.assert(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick).not())
                 photo.assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription).not())
                 val pb=photo.getBoundsInRoot()
-                assertTrue("opaque band spans existing content width",pb.width.value in (cb.width.value-30f)..(cb.width.value-22f))
-                assertTrue(pb.height.value<=80f)
+                assertTrue("opaque band spans existing content width",(pb.right-pb.left).value in ((cb.right-cb.left).value-30f)..((cb.right-cb.left).value-22f))
+                assertTrue((pb.bottom-pb.top).value<=80f)
                 assertTrue(pb.top.value>=maxOf(icon.getBoundsInRoot().bottom.value,arrow.getBoundsInRoot().bottom.value)-1f)
                 assertTrue(pb.bottom.value<=label.getBoundsInRoot().top.value+1f)
                 assertTrue(pb.left.value>=cb.left.value&&pb.right.value<=cb.right.value)
@@ -188,7 +189,7 @@ class LegacyV2ToolsPhotoComponentUiTest {
         for(tile in mapTiles+tiles) {
             val c=card(tile).performScrollTo().assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
             completeTile(tile)
-            if(large)assertTrue(c.getUnclippedBoundsInRoot().width.value>=280f)
+            if(large){val bounds=c.getUnclippedBoundsInRoot();assertTrue((bounds.right-bounds.left).value>=280f)}
             compose.onNodeWithTag(photoTag(tile.key),useUnmergedTree=true).assertDoesNotExist()
         }
         compose.onNodeWithTag(captionTag,useUnmergedTree=true).assertDoesNotExist()
@@ -207,8 +208,8 @@ class LegacyV2ToolsPhotoComponentUiTest {
     private fun completeTile(tile:Tile) { completeText(label(tile,tile.title),tile.title);completeText(label(tile,tile.subtitle),tile.subtitle) }
     private fun assertUnclipped(node:SemanticsNodeInteraction,label:String) {
         val visible=node.getBoundsInRoot(); val full=node.getUnclippedBoundsInRoot()
-        assertEquals("$label width",full.width.value,visible.width.value,1f)
-        assertEquals("$label height",full.height.value,visible.height.value,1f)
+        assertEquals("$label width",(full.right-full.left).value,(visible.right-visible.left).value,1f)
+        assertEquals("$label height",(full.bottom-full.top).value,(visible.bottom-visible.top).value,1f)
     }
     private fun completeText(node:SemanticsNodeInteraction,value:String) {
         assertUnclipped(node,value)
