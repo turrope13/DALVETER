@@ -1,0 +1,179 @@
+name: DALVETER Round4AB exact three UI methods isolated (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4ab-ui-three-isolated-20261227']
+    paths: ['.github/workflows/petro-round4ab-ui-three-isolated.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-round4ab-ui-three-isolated
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4ab-ui-three-isolated-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'bf2c8228b2346ec15b606da28f8fff7b6e551426' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4ab-ui-three-isolated]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: bf2c8228b2346ec15b606da28f8fff7b6e551426
+      SOURCE_TREE: 07c9ee1a9cda2d3e5b6fc602c300c36b295ee5e1
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged Round4AB source and exact three existing fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-round4ab-ui-three-isolated.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-ab-ui-three.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-ab-ui-three.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiAssistantDraftUiTest.kt)" = 4eefe26b38db65749efbc5c39bdb0c7c3e40f47f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterGlassHomeCaptureTest.kt)" = 066ecc2181f626c6a6af3ed702627c18fa75bc7d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)" = bd6d53d39a8a9228577f6e77cb07a0da16a3af71
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = b391ef4d906d1a80c75e4932aefcb50c654ad27d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 18470a98b8bf6f11f7c090112f5db0db1e889754
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 2e5d804f4f44a704af487d53b0653875a4c19535
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = 01a64730ad53b996cf7f4d4804e3a0f9111394b7
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = d9faef3f8adaa5f44ad90021ee598b26295f335a
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ab-ui-three" >> "$GITHUB_ENV"
+          echo 'AB_UI_THREE_SCOPE_OK exact unchanged source and fixtures'
+      - name: Run three exact methods once in separate Gradle JVM invocations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          base=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          ai=(--tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.restoresSeparateDraftsAndClearsOnlyTheSentDraft')
+          glass=(--tests 'ru.dikora.app.ui.DalveterGlassHomeCaptureTest.clearRoundedCompactLightHome')
+          community=(--tests 'ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest.loadErrorKeepsRealTabsAndRetryRecovers')
+          for group in ai glass community; do
+            declare -n filters="$group"
+            bash gradlew "${base[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/ui-three-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/ui-three-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/ui-three-$group-dry.txt"; then exit 1; fi
+            unset -n filters
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          mkdir "$RUNNER_TEMP/ab-ui-three"
+          for group in ai glass community; do
+            test ! -e app/build/test-results/testDebugUnitTest
+            declare -n filters="$group"
+            rc=0
+            bash gradlew "${base[@]}" "${filters[@]}" > "$RUNNER_TEMP/ui-three-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/ui-three-$group.rc"
+            echo "AB_UI_THREE_GRADLE_RC group=$group rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/ui-three-$group.log" | tail -20 || true
+            test -d app/build/test-results/testDebugUnitTest
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/ab-ui-three/$group"
+            unset -n filters
+          done
+      - name: Classify exact isolated XML and allowlisted framework diagnostics
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cases={
+              'ai':('ru.dikora.app.ui.AiAssistantDraftUiTest','restoresSeparateDraftsAndClearsOnlyTheSentDraft'),
+              'glass':('ru.dikora.app.ui.DalveterGlassHomeCaptureTest','clearRoundedCompactLightHome'),
+              'community':('ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest','loadErrorKeepsRealTabsAndRetryRecovers'),
+          }
+          community_pattern=re.compile(r'COMMUNITY_ERROR_DIAG merged=[0-9]{1,3} unmerged=[0-9]{1,3} leaf=[0-9]{1,3} retryMerged=[0-9]{1,3} retryAction=[0-9]{1,3} retryUnmerged=[0-9]{1,3} init=[0-9]{1,3} reads=[0-9]{1,3} failures=[0-9]{1,3}')
+          # Only exact framework strings/known grammar, never the raw failure text.
+          busy=re.compile(r'ComposeIdlingResource is busy due to ((?:pending recompositions|pending setContent|pending measure/layout)(?:, (?:pending recompositions|pending setContent|pending measure/layout)){0,2})\.')
+          wait=re.compile(r'Compose did not get idle after [0-9]{1,9} attempts in [0-9]{1,9} (?:NANOSECONDS|MICROSECONDS|MILLISECONDS|SECONDS|MINUTES|HOURS|DAYS)\.')
+          root_preconditions={
+              'performMeasureAndLayout called with unattached root':'root_detached',
+              'performMeasureAndLayout called with unplaced root':'root_unplaced',
+              'performMeasureAndLayout called during measure layout':'during_measure_layout',
+          }
+          typ_allow={'androidx.test.espresso.AppNotIdleException','java.lang.IllegalArgumentException','androidx.compose.ui.test.ComposeTimeoutException','java.lang.AssertionError','java.lang.IllegalStateException'}
+          temp=Path(os.environ['RUNNER_TEMP'])
+          failures=0
+          for mode,(cls,method) in cases.items():
+              files=list((temp/'ab-ui-three'/mode).glob('TEST-*.xml'))
+              assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+              root=ET.parse(f).getroot()
+              assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='1'
+              t=list(root.iter('testcase'));assert len(t)==1;t=t[0]
+              assert t.get('classname')==cls and t.get('name')==method and t.find('skipped') is None
+              errs=t.findall('failure')+t.findall('error');assert len(errs)<=1
+              assert sum(int(root.get(k,'0')) for k in ('failures','errors'))==len(errs) and root.get('skipped','0')=='0'
+              rc=(temp/('ui-three-'+mode+'.rc')).read_text().strip()
+              assert rc==('1' if errs else '0')
+              if not errs:
+                  print('AB_UI_THREE_CASE',mode,cls,method,'PASS')
+                  continue
+              failures+=1
+              err=errs[0];typ=err.get('type','')
+              print('AB_UI_THREE_CASE',mode,cls,method,'FAIL',typ if typ in typ_allow else 'other')
+              stack=err.text or ''
+              for n in re.findall(re.escape(cls.split('.')[-1])+r'\.kt:([0-9]{1,5})',stack)[:8]:
+                  print('AB_UI_THREE_SAFE_FRAME',mode,n)
+              category=set()
+              for raw in (err.get('message','')+'\n'+stack).splitlines():
+                  line=raw.strip()
+                  for prefix in ('androidx.test.espresso.AppNotIdleException: ','java.lang.IllegalArgumentException: '):
+                      if line.startswith(prefix):line=line[len(prefix):]
+                  if mode=='ai' and typ=='androidx.test.espresso.AppNotIdleException':
+                      if wait.fullmatch(line):category.add('idle_deadline')
+                      m=busy.fullmatch(line)
+                      if m:
+                          category.update({'pending recompositions':'pending_recomposition','pending setContent':'pending_set_content','pending measure/layout':'pending_measure_layout'}[x] for x in m[1].split(', '))
+                  if mode=='glass' and typ=='java.lang.IllegalArgumentException' and line in root_preconditions:
+                      category.add(root_preconditions[line])
+              print('AB_UI_THREE_FRAMEWORK_CATEGORY',mode,','.join(sorted(category)) if category else 'unknown')
+              if mode=='community':
+                  stdout='\n'.join(x.text or '' for x in root.iter('system-out'))
+                  marks=[line for line in stdout.splitlines() if community_pattern.fullmatch(line)]
+                  assert len(marks)<=1
+                  if marks:print(marks[0])
+                  else:print('COMMUNITY_ERROR_DIAG_ABSENT')
+          print(f'AB_UI_THREE_RESULT exact=3 passed={3-failures} failed={failures} skips=0 APK=0 AAB=0 targetedOnly=1 separateInvocations=3')
+          if failures:raise SystemExit(1)
+          PY
