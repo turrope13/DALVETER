@@ -13,7 +13,7 @@ internal class SafetyRecoveryProjection(context: Context) {
 
     fun observe(): SafetyRecoveryProjectionState = markerStore.projectRecoveryStatus()
 
-    /** Unused deny-default producer seam; no persisted correlation or extra read yet. */
+    /** Internal coherent presentation producer; correlation never authorizes a worker/action. */
     internal fun observeForHolder(): SafetyRecoveryRefreshObservation =
-        SafetyRecoveryRefreshObservation.fromProjection(SafetyRecoveryProjectionState.AMBIGUOUS)
+        markerStore.projectRecoveryObservation()
 }

@@ -216,33 +216,42 @@ internal class SafetyDeferredMarkerStore(context: Context) {
      * Same-process marker writers are serialized by lock; arbitrary raw/cross-process writers
      * are not excluded. No dedicated marker creation, repair, deletion or service access.
      */
-    internal fun projectRecoveryStatus(): SafetyRecoveryProjectionState = synchronized(lock) {
+    internal fun projectRecoveryStatus(): SafetyRecoveryProjectionState = projectRecoveryObservation().state
+
+    /** Same single pair of complete read observations for the internal presentation producer.
+     * Correlation is created only after both observations agree and classification succeeds. */
+    internal fun projectRecoveryObservation(): SafetyRecoveryRefreshObservation = synchronized(lock) {
+        fun plain(state: SafetyRecoveryProjectionState) =
+            SafetyRecoveryRefreshObservation.fromProjection(state)
+        fun correlated(state: SafetyRecoveryProjectionState, record: Record) =
+            SafetyRecoveryRefreshObservation.fromProjection(state,
+                SafetyRecoveryCorrelation.fromProjectionGeneration(record.generation))
         try {
             val first = projectionObservation()
             val second = projectionObservation()
-            if (first != second) return@synchronized SafetyRecoveryProjectionState.AMBIGUOUS
+            if (first != second) return@synchronized plain(SafetyRecoveryProjectionState.AMBIGUOUS)
             val journal = second.journal
             if (journal.decision == RestoreStartupDecision.JOURNAL_UNREADABLE)
-                return@synchronized SafetyRecoveryProjectionState.AMBIGUOUS
+                return@synchronized plain(SafetyRecoveryProjectionState.AMBIGUOUS)
             val record = second.marker
             if (record == null && second.markerRoot != null)
-                return@synchronized SafetyRecoveryProjectionState.AMBIGUOUS // prior attempted root, no record
+                return@synchronized plain(SafetyRecoveryProjectionState.AMBIGUOUS) // prior attempted root, no record
             if (record != null) {
                 val anchor = record.anchor
-                if (anchor == null) return@synchronized SafetyRecoveryProjectionState.PENDING
+                if (anchor == null) return@synchronized correlated(SafetyRecoveryProjectionState.PENDING, record)
                 val terminal = journal.record
                 return@synchronized if (journal.decision == RestoreStartupDecision.NO_PENDING_OPERATION &&
                     terminal != null && terminal.state.isTerminal && terminal.id == anchor.id &&
-                    terminal.state == anchor.phase) SafetyRecoveryProjectionState.RESOLVED_RECORD
-                else SafetyRecoveryProjectionState.AMBIGUOUS
+                    terminal.state == anchor.phase) correlated(SafetyRecoveryProjectionState.RESOLVED_RECORD, record)
+                else plain(SafetyRecoveryProjectionState.AMBIGUOUS)
             }
             if (journal.decision != RestoreStartupDecision.NO_PENDING_OPERATION)
-                SafetyRecoveryProjectionState.PENDING
-            else SafetyRecoveryProjectionState.NO_RECORDED_INCIDENT // NOT verified recovery
+                plain(SafetyRecoveryProjectionState.PENDING) // Known unsafe, but no coherent generation.
+            else plain(SafetyRecoveryProjectionState.NO_RECORDED_INCIDENT) // NOT verified recovery
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            SafetyRecoveryProjectionState.AMBIGUOUS
+            plain(SafetyRecoveryProjectionState.AMBIGUOUS)
         }
     }
 

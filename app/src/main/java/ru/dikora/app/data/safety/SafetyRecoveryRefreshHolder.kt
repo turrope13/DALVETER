@@ -4,7 +4,7 @@ import java.util.UUID
 
 /**
  * Read-only presentation correlation, not authority or delivery proof. No raw UUID getter,
- * logging payload, path, plan data or mutation capability. Actual coherent producer is deferred.
+ * logging payload, path, plan data or mutation capability. Actual producer uses one coherent read pair.
  */
 internal class SafetyRecoveryCorrelation private constructor(private val generation: UUID) {
     override fun equals(other: Any?): Boolean =
@@ -12,7 +12,7 @@ internal class SafetyRecoveryCorrelation private constructor(private val generat
     override fun hashCode(): Int = generation.hashCode()
     override fun toString(): String = "SafetyRecoveryCorrelation"
     companion object {
-        // Currently used only by synthetic reducer tests. Actual coherent producer is separate.
+        // Internal coherent producer and synthetic reducer tests only, never a UI input.
         internal fun fromProjectionGeneration(generation: UUID) = SafetyRecoveryCorrelation(generation)
     }
 }
@@ -25,7 +25,7 @@ internal class SafetyRecoveryRefreshObservation private constructor(
 ) {
     override fun toString(): String = "SafetyRecoveryRefreshObservation"
     companion object {
-        // Synthetic model inputs only until the separate actual producer integration.
+        // Internal coherent producer and synthetic model tests only, never a UI input.
         internal fun fromProjection(state: SafetyRecoveryProjectionState,
                                     correlation: SafetyRecoveryCorrelation? = null): SafetyRecoveryRefreshObservation {
             require(state != SafetyRecoveryProjectionState.RESOLVED_RECORD || correlation != null)
