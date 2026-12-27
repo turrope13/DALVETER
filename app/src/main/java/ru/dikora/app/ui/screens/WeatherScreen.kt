@@ -216,7 +216,7 @@ internal fun WeatherSectionRail(selectedSection: WeatherSection, onSelect: (Weat
     }
 
     val trackColor = canonicalChrome?.rule ?: MaterialTheme.colorScheme.outlineVariant
-    val thumbColor = canonicalChrome?.red ?: MaterialTheme.colorScheme.primary
+    val thumbColor = canonicalChrome?.muted ?: MaterialTheme.colorScheme.primary
     Canvas(Modifier.fillMaxWidth().height(5.dp).dvTestTag("dv_weather_scroll_indicator")) {
         val thumb = weatherSectionScrollThumb(
             size.width, railScroll.maxValue, railScroll.value,
