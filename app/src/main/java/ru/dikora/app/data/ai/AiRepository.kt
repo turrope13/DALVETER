@@ -154,6 +154,7 @@ class AiRepository(
         mode: AiMode,
         encyclopediaOnly: Boolean,
     ): AiWriteResult {
+        if (isReservedAiPilotCommand(prompt)) return AiWriteResult.Failure(AI_PILOT_DISABLED_MESSAGE)
         val question = sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot ?: return AiWriteResult.Failure((storage.load() as? AiLoadResult.Failure)?.message ?: "Не удалось прочитать историю AI.")
@@ -320,6 +321,7 @@ class AiRepository(
         mode: AiMode,
         onToken: suspend (String) -> Unit
     ): AiWriteResult {
+        if (isReservedAiPilotCommand(prompt)) return AiWriteResult.Failure(AI_PILOT_DISABLED_MESSAGE)
         val question = sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot
@@ -479,6 +481,15 @@ internal data class AiInsightBatch(
     val answers: List<AiAnswer>,
     val warnings: List<String>,
 )
+
+private const val AI_PILOT_DISABLED_MESSAGE =
+    "Онлайн-помощник не подключён. Команды /онлайн и /pc пока отключены; задай вопрос без команды."
+
+/** Only a reserved first token; ordinary questions mentioning a command stay on the existing path. */
+internal fun isReservedAiPilotCommand(prompt: String): Boolean {
+    val token = prompt.trimStart().takeWhile { !it.isWhitespace() }
+    return token.equals("/онлайн", ignoreCase = true) || token.equals("/pc", ignoreCase = true)
+}
 
 /** Reject results produced from a previous conversation or privacy/provider configuration. */
 internal fun requireAiRequestUnchanged(
