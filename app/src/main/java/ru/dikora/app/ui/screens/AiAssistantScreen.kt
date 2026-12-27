@@ -1203,6 +1203,10 @@ private fun AiMessageCard(
         Column(Modifier.padding(12.dp)) {
             val headerTitle = when {
                 user -> "Ты"
+                message.role == AiMessageRole.ASSISTANT && message.evidenceSummary.startsWith("Онлайн-пилот DALVETER · ответ удалённой модели; факты не проверены.") ->
+                    "Тестовый онлайн-пилот · факты не проверены"
+                message.role == AiMessageRole.ASSISTANT && message.evidenceSummary.startsWith("Онлайн-пилот недоступен · офлайн-ответ DALVETER. ") ->
+                    "Офлайн-ответ DALVETER · пилот недоступен"
                 message.evidenceSummary.startsWith("Офлайн-справка DALVETER.") -> "Справка DALVETER · без нейросети"
                 message.evidenceSummary.startsWith("Офлайн-поиск по энциклопедии") -> "Энциклопедия · офлайн-поиск"
                 isQwenAnswerEvidence(message.evidenceSummary) -> "Модель Qwen2.5 · на телефоне"
