@@ -63,8 +63,56 @@ class WeatherSwissEditorialUiTest {
         verify(AppearanceBasePalette.MARBLE_V2, false, AppearanceGlassMode.FROST, 65,390,844,1f,true)
     @Test fun swissAuroraEditorialPhoto() =
         verify(AppearanceBasePalette.AURORA_V2,true,AppearanceGlassMode.FROST,65,390,844,1f,true)
-    @Test fun swissGraphiteEditorialPhoto() =
-        verify(AppearanceBasePalette.GRAPHITE_V2,true,AppearanceGlassMode.FROST,65,390,844,1f,true)
+    private var graphiteDiagnostic = false
+    private var graphiteOrdinal = 0
+    private var graphiteStage = "before_draws"
+
+    @Test fun swissGraphiteEditorialPhoto() {
+        graphiteDiagnostic = true
+        try {
+            verify(AppearanceBasePalette.GRAPHITE_V2,true,AppearanceGlassMode.FROST,65,390,844,1f,true)
+            runCatching { println("GRAPHITE_METHOD_RESULT state=PASS") }
+        } catch (original: Throwable) {
+            runCatching { graphiteFailure(original) }
+            throw original
+        } finally {
+            graphiteDiagnostic = false
+        }
+    }
+
+    private fun graphiteDrawMarker(kind: String, phase: String) {
+        if (!graphiteDiagnostic) return
+        if (phase == "begin") {
+            graphiteOrdinal++
+            graphiteStage = kind + "_draw"
+        } else {
+            graphiteStage = "between_draws"
+        }
+        runCatching {
+            val main = android.os.Looper.getMainLooper()
+            val tid = Thread.currentThread().id
+            val mainTid = main.thread.id
+            val sameLooper = if (android.os.Looper.myLooper() === main) 1 else 0
+            println("GRAPHITE_DRAW phase=$phase kind=$kind ordinal=$graphiteOrdinal tid=$tid mainTid=$mainTid sameLooper=$sameLooper")
+        }
+    }
+
+    private fun graphiteFailure(original: Throwable) {
+        val known = Regex("""Detected multithreaded access to SnapshotStateObserver: previousThreadId=([0-9]{1,19})\), currentThread=\{id=([0-9]{1,19}), name=[^\r\n]*\}\. Note that observation on multiple threads in layout/draw is not supported\. Make sure your measure/layout/draw for each Owner \(AndroidComposeView\) is executed on the same thread\.""")
+        var cursor: Throwable? = original
+        repeat(8) {
+            val cause = cursor ?: return@repeat
+            val match = if (cause is IllegalArgumentException) known.matchEntire(cause.message.orEmpty()) else null
+            val previous = match?.groupValues?.get(1)?.toLongOrNull()
+            val current = match?.groupValues?.get(2)?.toLongOrNull()
+            if (previous != null && current != null && previous != current) {
+                println("GRAPHITE_METHOD_RESULT state=FAIL kind=snapshot_multi_thread stage=$graphiteStage previousTid=$previous currentTid=$current")
+                return
+            }
+            cursor = cause.cause
+        }
+        println("GRAPHITE_METHOD_RESULT state=FAIL kind=other stage=$graphiteStage previousTid=na currentTid=na")
+    }
     @Test fun swissWoodEditorialPhoto() =
         verify(AppearanceBasePalette.WOOD_V2,true,AppearanceGlassMode.FROST,65,390,844,1f,true)
     @Test fun swissLakeEditorialPhoto() =
@@ -307,7 +355,9 @@ class WeatherSwissEditorialUiTest {
             assertTrue(left>=0 && top>=0 && left+bounds.width.roundToInt()<=view.width && top+1<=view.height)
             val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
             try {
+                graphiteDrawMarker("rule", "begin")
                 view.draw(Canvas(frame));var match=0
+                graphiteDrawMarker("rule", "end")
                 for(x in 2 until bounds.width.roundToInt()-2) {
                     val q=frame.getPixel(left+x,top)
                     if(Color.alpha(q)==255 && maxOf(abs(Color.red(q)-Color.red(expected)),abs(Color.green(q)-Color.green(expected)),abs(Color.blue(q)-Color.blue(expected)))<=2)match++
@@ -360,7 +410,9 @@ class WeatherSwissEditorialUiTest {
             val brightCount=samples.count{bright(it.third)};val darkCount=samples.count{dark(it.third)}
             val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
             try {
+                graphiteDrawMarker("photo", "begin")
                 view.draw(Canvas(frame))
+                graphiteDrawMarker("photo", "end")
                 var best=0;var bm=0;var dm=0;var score=-1
                 for(dy in -1..1) for(dx in -1..1) {
                     val matches=samples.filter{(x,y,p)->
