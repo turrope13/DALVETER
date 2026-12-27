@@ -393,17 +393,24 @@
       "title": "Проверка дневного рюкзака",
       "category": "GEAR",
       "summary": "Перед коротким выходом проверь воду, подходящую одежду, связь, навигацию и базовую аптечку.",
-      "body": "Состав рюкзака зависит от маршрута и погоды. Перед выходом проверь: достаточно ли воды и еды, есть ли защита от осадков, тёплый резервный слой, заряженный телефон, офлайн-карта или другой надёжный способ ориентирования, фонарь и базовые средства первой помощи.\n\nСообщи близкому человеку маршрут и ожидаемое время возвращения. Для удалённой местности добавь запас связи и план действий при задержке. Не полагайся только на телефон: аккумулятор, покрытие и спутниковая навигация могут быть недоступны.\n\nСписок нужно адаптировать к расстоянию, сезону, людям в группе и местным условиям.",
+      "body": "Состав рюкзака зависит от маршрута и погоды. Перед выходом проверь: достаточно ли воды и еды, есть ли защита от осадков, тёплый резервный слой, заряженный телефон, офлайн-карта или другой надёжный способ ориентирования, фонарь и базовые средства первой помощи.\n\nСообщи близкому человеку маршрут и ожидаемое время возвращения. Для удалённой местности добавь запас связи и план действий при задержке. Не полагайся только на телефон: аккумулятор, покрытие и спутниковая навигация могут быть недоступны.\n\nСписок нужно адаптировать к расстоянию, сезону, людям в группе и местным условиям.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Проверь покрытие сети и доступность укрытий на конкретном маршруте; близость населённого пункта не гарантирует связь.",
       "seasonalNotes": "В холод добавляй сухую одежду и запас питания; в жару отдельно планируй питьевой режим и защиту от солнца.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "guide-first-outing",
@@ -430,17 +437,24 @@
       "title": "Бережное наблюдение за природой",
       "category": "GUIDES",
       "summary": "Сохраняй дистанцию, не оставляй мусор и не раскрывай точное расположение уязвимых видов.",
-      "body": "Оставайся на разрешённых маршрутах и не повреждай растения, гнёзда, норы и другие места обитания. Не корми диких животных, забирай упаковку и остатки еды с собой. Если нужно сделать фотографию, не преследуй объект и не используй приманку, которая меняет его поведение.\n\nТочное местоположение редкого растения или гнезда может подвергнуть его риску. Не публикуй координаты без понимания последствий. Уважай частную собственность и местные ограничения доступа.\n\nПравила поведения на конкретной территории могут быть строже; проверь их у управляющей организации.",
+      "body": "Оставайся на разрешённых маршрутах и не повреждай растения, гнёзда, норы и другие места обитания. Не корми диких животных, забирай упаковку и остатки еды с собой. Если нужно сделать фотографию, не преследуй объект и не используй приманку, которая меняет его поведение.\n\nТочное местоположение редкого растения или гнезда может подвергнуть его риску. Не публикуй координаты без понимания последствий. Уважай частную собственность и местные ограничения доступа.\n\nПравила поведения на конкретной территории могут быть строже; проверь их у управляющей организации.\n\nДля крупного плана используй оптику. Не приманивай животных кормом. Если зверь подходит, дай ему пространство. На охраняемых территориях уточни местные правила наблюдения.",
       "imageAssetPath": null,
       "regionalNotes": "В национальных парках, заповедниках и частных угодьях действуют разные ограничения; проверяй таблички и официальные условия территории.",
       "seasonalNotes": "В период размножения избегай беспокойства животных; конкретные чувствительные периоды и запреты зависят от вида и места.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · наблюдение за животными с расстояния",
+      "sourceUrl": "https://home.nps.gov/articles/000/wildlifewatching.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://home.nps.gov/articles/000/wildlifewatching.htm"
+        }
+      ]
     },
     {
       "id": "season-finland-overview",
@@ -794,17 +808,24 @@
       "title": "Дневник наблюдений природы",
       "category": "GUIDES",
       "summary": "Как документировать наблюдения без беспокойства животных.",
-      "body": "Запиши дату, место, условия и признаки. Сделай общий снимок и детали с безопасного расстояния. Отдельно укажи предполагаемый вид и степень уверенности. Не публикуй точные координаты чувствительных мест обитания.",
+      "body": "Запиши дату, место, условия и признаки. Сделай общий снимок и детали с безопасного расстояния. Отдельно укажи предполагаемый вид и степень уверенности. Не публикуй точные координаты чувствительных мест обитания.\n\nДля крупного плана используй оптику. Не приманивай животных кормом. Если зверь подходит, дай ему пространство. На охраняемых территориях уточни местные правила наблюдения.",
       "imageAssetPath": null,
       "regionalNotes": "Применимость к конкретному региону и виду уточняй по местному определителю.",
       "seasonalNotes": "Признаки и наблюдаемость могут меняться в течение года.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · наблюдение за животными с расстояния",
+      "sourceUrl": "https://home.nps.gov/articles/000/wildlifewatching.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://home.nps.gov/articles/000/wildlifewatching.htm"
+        }
+      ]
     },
     {
       "id": "gear-pack-fit",
@@ -828,17 +849,24 @@
       "title": "Обувь для маршрута",
       "category": "GEAR",
       "summary": "Выбор обуви по рельефу и погоде.",
-      "body": "Учитывай сцепление подошвы, посадку, влажность и продолжительность маршрута. Проверь обувь заранее с походными носками. Возьми запас сухих носков. Не рассчитывай на водостойкость как на гарантию сухих ног.",
+      "body": "Учитывай сцепление подошвы, посадку, влажность и продолжительность маршрута. Проверь обувь заранее с походными носками. Возьми запас сухих носков. Не рассчитывай на водостойкость как на гарантию сухих ног.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия, доступность маршрутов и официальные предупреждения.",
       "seasonalNotes": "Адаптируй подготовку к погоде и времени года.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-offline-navigation",
@@ -901,17 +929,24 @@
       "title": "Планирование запаса воды",
       "category": "GUIDES",
       "summary": "Подготовка питьевой воды и оценка источников.",
-      "body": "Учитывай длительность, температуру и нагрузку. Возьми запас питьевой воды и проверь доступность пополнения заранее. Прозрачность природной воды не подтверждает её безопасность; используй подходящий проверенный способ обработки.",
+      "body": "Учитывай длительность, температуру и нагрузку. Возьми запас питьевой воды и проверь доступность пополнения заранее. Прозрачность природной воды не подтверждает её безопасность; используй подходящий проверенный способ обработки. При подозрении на химическое загрязнение подбери другой источник. Кипячение не решает эту проблему.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия, доступность маршрутов и официальные предупреждения.",
       "seasonalNotes": "Адаптируй подготовку к погоде и времени года.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "CDC · обращение с водой в походе",
+      "sourceUrl": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html"
+        }
+      ]
     },
     {
       "id": "season-spring-thaw",
@@ -4790,17 +4825,24 @@
       "title": "Налобный фонарь",
       "category": "GEAR",
       "summary": "Проверь переключатели, крепление и запас питания до выхода.",
-      "body": "## Подготовка\nПроверь переключатели, крепление и запас питания до выхода.",
+      "body": "## Подготовка\nПроверь переключатели, крепление и запас питания до выхода.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": "knowledge/photos/926df4a8656406f08d5120ea1ecdce479dce227a697aefc2ba6152a318c22b6f.webp",
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-powerbank",
@@ -4841,152 +4883,215 @@
       "title": "Дождевая одежда",
       "category": "GEAR",
       "summary": "Учитывай вентиляцию, посадку поверх слоёв и защиту швов.",
-      "body": "## Подготовка\nУчитывай вентиляцию, посадку поверх слоёв и защиту швов.",
+      "body": "## Подготовка\nУчитывай вентиляцию, посадку поверх слоёв и защиту швов.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-gloves",
       "title": "Походные перчатки",
       "category": "GEAR",
       "summary": "Подбирай по погоде и задачам, сохраняй возможность управлять снаряжением.",
-      "body": "## Подготовка\nПодбирай по погоде и задачам, сохраняй возможность управлять снаряжением.",
+      "body": "## Подготовка\nПодбирай по погоде и задачам, сохраняй возможность управлять снаряжением.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-socks",
       "title": "Походные носки",
       "category": "GEAR",
       "summary": "Проверяй посадку с обувью и бери сухую смену.",
-      "body": "## Подготовка\nПроверяй посадку с обувью и бери сухую смену.",
+      "body": "## Подготовка\nПроверяй посадку с обувью и бери сухую смену.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-trekking-poles",
       "title": "Треккинговые палки",
       "category": "GEAR",
       "summary": "Проверь фиксаторы и длину; палки не гарантируют устойчивость.",
-      "body": "## Подготовка\nПроверь фиксаторы и длину; палки не гарантируют устойчивость.",
+      "body": "## Подготовка\nПроверь фиксаторы и длину; палки не гарантируют устойчивость.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": "knowledge/photos/9e68f8a53c2f2ba6d8c38f7de7028e1c98d73c6d13908f80c02f54cc2088f3da.webp",
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-sleeping-pad",
       "title": "Туристический коврик",
       "category": "GEAR",
       "summary": "Учитывай теплоизоляцию, поверхность и совместимость со спальником.",
-      "body": "## Подготовка\nУчитывай теплоизоляцию, поверхность и совместимость со спальником.",
+      "body": "## Подготовка\nУчитывай теплоизоляцию, поверхность и совместимость со спальником.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 53,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-sleeping-bag",
       "title": "Спальный мешок",
       "category": "GEAR",
       "summary": "Сравни температурные характеристики и условия испытаний, учитывай индивидуальную чувствительность.",
-      "body": "## Подготовка\nСравни температурные характеристики и условия испытаний, учитывай индивидуальную чувствительность.",
+      "body": "## Подготовка\nСравни температурные характеристики и условия испытаний, учитывай индивидуальную чувствительность.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-tent",
       "title": "Палатка",
       "category": "GEAR",
       "summary": "Проверь комплектность и установку заранее, выбирай место по местным правилам.",
-      "body": "## Подготовка\nПроверь комплектность и установку заранее, выбирай место по местным правилам.",
+      "body": "## Подготовка\nПроверь комплектность и установку заранее, выбирай место по местным правилам.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": "knowledge/photos/78c49693b2724b344f9e444913746c38c1c24afcaa16c5fb1d780e755e9ad621.webp",
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-repair-kit",
       "title": "Ремонтный комплект",
       "category": "GEAR",
       "summary": "Подбирай расходники под конкретное снаряжение и проверь совместимость.",
-      "body": "## Подготовка\nПодбирай расходники под конкретное снаряжение и проверь совместимость.",
+      "body": "## Подготовка\nПодбирай расходники под конкретное снаряжение и проверь совместимость.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-compass",
       "title": "Компас",
       "category": "GEAR",
       "summary": "Потренируйся пользоваться картой и компасом заранее, учитывай магнитные помехи.",
-      "body": "## Подготовка\nПотренируйся пользоваться картой и компасом заранее, учитывай магнитные помехи.",
+      "body": "## Подготовка\nПотренируйся пользоваться картой и компасом заранее, учитывай магнитные помехи.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-map-case",
@@ -5010,34 +5115,48 @@
       "title": "Бинокль",
       "category": "GEAR",
       "summary": "Настрой межзрачковое расстояние и фокус; не направляй на солнце.",
-      "body": "## Подготовка\nНастрой межзрачковое расстояние и фокус; не направляй на солнце.",
+      "body": "## Подготовка\nНастрой межзрачковое расстояние и фокус; не направляй на солнце.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-camera",
       "title": "Камера для наблюдений",
       "category": "GEAR",
       "summary": "Проверь заряд, память и возможность съёмки с дистанции.",
-      "body": "## Подготовка\nПроверь заряд, память и возможность съёмки с дистанции.",
+      "body": "## Подготовка\nПроверь заряд, память и возможность съёмки с дистанции.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-water-container",
@@ -5061,34 +5180,48 @@
       "title": "Походная аптечка",
       "category": "GEAR",
       "summary": "Согласуй состав с потребностями участников и обучением первой помощи.",
-      "body": "## Подготовка\nСогласуй состав с потребностями участников и обучением первой помощи.",
+      "body": "## Подготовка\nСогласуй состав с потребностями участников и обучением первой помощи.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-whistle",
       "title": "Сигнальный свисток",
       "category": "GEAR",
       "summary": "Храни в доступном месте; не считай его заменой связи.",
-      "body": "## Подготовка\nХрани в доступном месте; не считай его заменой связи.",
+      "body": "## Подготовка\nХрани в доступном месте; не считай его заменой связи.\n\nИсточник подтверждает включение предмета в походный список. Подбор модели и проверка её состояния зависят от маршрута и инструкций изготовителя.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · Alaska Public Lands · перечень снаряжения для выхода",
+      "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/anch/planyourvisit/outdoor-gear-checklist.htm"
+        }
+      ]
     },
     {
       "id": "gear-reflective",
@@ -5241,34 +5374,48 @@
       "title": "Наблюдение за птицами",
       "category": "GUIDES",
       "summary": "Используй бинокль, сохраняй дистанцию от гнёзд и не привлекай птиц звуками.",
-      "body": "## Подготовка\nИспользуй бинокль, сохраняй дистанцию от гнёзд и не привлекай птиц звуками.",
+      "body": "## Подготовка\nИспользуй бинокль, сохраняй дистанцию от гнёзд и не привлекай птиц звуками.\n\nДля крупного плана используй оптику. Не приманивай животных кормом. Если зверь подходит, дай ему пространство. На охраняемых территориях уточни местные правила наблюдения.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · наблюдение за животными с расстояния",
+      "sourceUrl": "https://home.nps.gov/articles/000/wildlifewatching.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://home.nps.gov/articles/000/wildlifewatching.htm"
+        }
+      ]
     },
     {
       "id": "guides-forest-observation",
       "title": "Наблюдение в лесу",
       "category": "GUIDES",
       "summary": "Отмечай ярусы растительности, влажность и характер грунта.",
-      "body": "## Подготовка\nОтмечай ярусы растительности, влажность и характер грунта.",
+      "body": "## Подготовка\nОтмечай ярусы растительности, влажность и характер грунта.\n\nДля крупного плана используй оптику. Не приманивай животных кормом. Если зверь подходит, дай ему пространство. На охраняемых территориях уточни местные правила наблюдения.",
       "imageAssetPath": null,
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "NPS · наблюдение за животными с расстояния",
+      "sourceUrl": "https://home.nps.gov/articles/000/wildlifewatching.htm",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
-      "isArchived": false
+      "catalogRevision": 56,
+      "isArchived": false,
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://home.nps.gov/articles/000/wildlifewatching.htm"
+        }
+      ]
     },
     {
       "id": "guides-shore-observation",
@@ -18852,17 +18999,17 @@
       "id": "guide-knots-camp-basics",
       "title": "Базовые походные узлы: булинь, стремя, грейпвайн",
       "category": "GUIDES",
-      "summary": "Три надёжных узла для палатки, тента, переправы и связывания верёвок, которые легко развязать после нагрузки.",
-      "body": "Для большинства задач в походе достаточно уверенно владеть тремя базовыми узлами:\n\n1. Булинь (беседочный узел) — незатягивающаяся петля для обвязки опоры или крепления оттяжки. Обязательно добавляй контрольный узел на свободном конце.\n2. Стремя (выбленочный узел) — быстрая фиксация верёвки на дереве или колышке с удобной регулировкой натяжения.\n3. Грейпвайн (двойной рыбацкий) — один из самых надёжных узлов для связывания двух верёвок одинакового диаметра.",
+      "summary": "Названия трёх узлов для изучения на ненагруженной верёвке в лагере.",
+      "body": "Булинь образует петлю, стремя используют для крепления к опоре, а грейпвайн — для соединения концов. Область применения зависит от материала и нагрузки.\n\nЭто справка о названиях. Она не обучает страховке, организации переправы, подъёму людей или спасательным работам. Такие задачи требуют специального обучения и проверки снаряжения.",
       "imageAssetPath": null,
-      "regionalNotes": "Применимо на всех пеших, горных и водных маршрутах.",
+      "regionalNotes": "Ограничь тренировку бытовыми задачами без нагрузки на человека.",
       "seasonalNotes": "Актуально круглый год; зимой тренируйся вязать узлы в перчатках.",
       "sourceTitle": "Редакционная карточка DALVETER (требует сверки источников)",
       "sourceUrl": null,
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 42,
+      "catalogRevision": 56,
       "isArchived": false,
       "regions": [],
       "scientificName": null,
@@ -18872,61 +19019,79 @@
       "id": "guide-fire-in-rain",
       "title": "Костёр в сырую погоду и под дождём",
       "category": "GUIDES",
-      "summary": "Где найти сухую растопку в мокром лесу, как защитить очаг и безопасно потушить костёр перед уходом.",
-      "body": "После дождя сухую растопку ищи не на земле, а на весу: нижние отмершие ветки ели и сосны (под кроной), тонкая береста с поваленных берёз, смолистые щепки из сердцевины сухостойного пня.\n\nУкладывай костёр на подстилку из толстых сырых поленьев (чтобы изолировать от мокрой земли или снега), разжигай снизу вверх и всегда соблюдай противопожарный режим региона. Перед уходом пролей угли водой и проверь рукой отсутствие жара.",
+      "summary": "Дождь не отменяет запреты на огонь. Заранее предусмотрите вариант стоянки без костра.",
+      "body": "Перед выходом проверь местные ограничения и правила конкретной территории. Если огонь запрещён или условия неясны, обойдись без костра. Для холодной стоянки заранее подготовь сухую тёплую одежду, укрытие и еду, которую не нужно готовить. Не разводи костёр в палатке или под тентом.",
       "imageAssetPath": null,
       "regionalNotes": "Сверяй действующий класс пожарной опасности и запреты на разведение огня в регионе.",
       "seasonalNotes": "Особенно важно весной, осенью и в дождливое лето.",
-      "sourceTitle": "Редакционная карточка DALVETER (требует сверки источников)",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "МЧС по Томской области · профилактика лесных пожаров",
+      "sourceUrl": "https://70.mchs.gov.ru/deyatelnost/pozharoopasnyy-period/pamyatka",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 42,
+      "catalogRevision": 56,
       "isArchived": false,
       "regions": [],
       "scientificName": null,
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://70.mchs.gov.ru/deyatelnost/pozharoopasnyy-period/pamyatka"
+        }
+      ]
     },
     {
       "id": "guide-navigation-without-gps",
-      "title": "Ориентирование без GPS: компас, солнце и линейные ориентиры",
+      "title": "Если пропал GPS и потеряны ориентиры",
       "category": "GUIDES",
-      "summary": "Базовые приёмы выхода к дороге или реке при потере сигнала спутников или разряде смартфона.",
-      "body": "Если смартфон разрядился или сигнал GPS пропал, не паникуй и не ускоряй шаг:\n\n1. Остановись и оцени линейные ориентиры (река, ЛЭП, просека, тропа, железная дорога), которые ты пересекал ранее.\n2. При наличии магнитного компаса держи заранее известный аварийный азимут выхода к ближайшей дороге или реке.\n3. Помни, что без компаса человек в лесу часто уходит по кругу — привязывай направление к положению солнца с поправкой на время и проверяй путь по дальним стволам.",
+      "summary": "Остановись в безопасном месте. Не пытайся наугад выйти к дороге или реке.",
+      "body": "Определи последнее место, где уверенно знал маршрут. Сверь карту, компас и видимые ориентиры. Если не можешь подтвердить своё положение, не продолжай путь наугад.\n\nЕсли заблудился, позвони 112. Назови район, точку старта, последние известные координаты и время их получения. Сообщи о травмах и числе участников. Следуй указаниям спасателей, береги заряд телефона.",
       "imageAssetPath": null,
       "regionalNotes": "Применимо во всех лесных и горных регионах России.",
       "seasonalNotes": "Зимой учитывай короткий световой день и быструю потерю тепла при остановке.",
-      "sourceTitle": "Редакционная карточка DALVETER (требует сверки источников)",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "sourceTitle": "МЧС по Тверской области · если заблудились в лесу",
+      "sourceUrl": "https://69.mchs.gov.ru/deyatelnost/poleznaya-informaciya/obshchie-rekomendacii/zabludilis-v-lesu",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 42,
+      "catalogRevision": 56,
       "isArchived": false,
       "regions": [],
       "scientificName": null,
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://69.mchs.gov.ru/deyatelnost/poleznaya-informaciya/obshchie-rekomendacii/zabludilis-v-lesu"
+        }
+      ]
     },
     {
       "id": "guide-water-purification-field",
       "title": "Обеззараживание воды в походе",
       "category": "GUIDES",
-      "summary": "Как сделать воду из ручья или озера безопасной: фильтрация, кипячение и химические таблетки.",
-      "body": "Даже прозрачная горная или таёжная вода может содержать лямблии, криптоспоридии и бактерии.\n\n1. Механическая очистка: профильтруй мутную воду через ткань или походный фильтр (0,1–0,2 мкм задерживает бактерии и простейшие, но не вирусы).\n2. Кипячение: надёжный универсальный способ — доведи воду до активного кипения (в высокогорье кипяти 2–3 минуты).\n3. Химическое обеззараживание: таблетки на основе диоксида хлора или хлора применяй строго по инструкции с выдержкой времени контакта.",
+      "summary": "Кипячение снижает микробный риск. Воду с возможным химическим загрязнением не используй.",
+      "body": "Прозрачная вода может содержать возбудителей инфекций. Если есть подозрение на токсичные вещества или химическое загрязнение, выбери другой источник. Кипячение и дезинфекция не сделают такую воду безопасной.\n\nЧтобы уничтожить возбудителей инфекций, доведи прозрачную воду до бурного кипения и поддерживай его 1 минуту. На высоте более 1 980 м — 3 минуты. Дай воде остыть и храни в чистой закрытой ёмкости.\n\nТкань задерживает взвесь, но не обеззараживает воду. Походные фильтры различаются по возможностям. Проверь в инструкции, от каких возбудителей защищает конкретная модель.",
       "imageAssetPath": null,
-      "regionalNotes": "Особенно важно ниже пастбищ, населённых пунктов и в стоячих водоёмах.",
-      "seasonalNotes": "Летом риск кишечных инфекций выше; зимой топи чистый снег в котелке с небольшим количеством воды на дне.",
-      "sourceTitle": "Редакционная карточка DALVETER (требует сверки источников)",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
+      "regionalNotes": "Проверь предупреждения о загрязнении водоёмов до выхода.",
+      "seasonalNotes": "Микробное загрязнение возможно круглый год.",
+      "sourceTitle": "CDC · обработка воды в походе",
+      "sourceUrl": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1798329600000,
       "isOfflineAvailable": true,
-      "catalogRevision": 42,
+      "catalogRevision": 56,
       "isArchived": false,
       "regions": [],
       "scientificName": null,
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html"
+        }
+      ]
     },
     {
       "id": "safety-hypothermia-field",

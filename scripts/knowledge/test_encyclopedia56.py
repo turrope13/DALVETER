@@ -75,3 +75,13 @@ class Encyclopedia56(unittest.TestCase):
         self.assertIn("Не растирай", urgent["body"])
         self.assertIn("safety-cold-water", urgent["relatedIds"])
         self.assertNotIn("+2…+10", urgent["body"])
+
+    def test_safety_advice_is_scoped(self):
+        water = self.rows["guide-water-purification-field"]
+        self.assertIn("химическ", water["summary"])
+        self.assertNotIn("универсальный", water["body"])
+        self.assertIn("112", self.rows["guide-navigation-without-gps"]["body"])
+        self.assertNotIn("переправы", self.rows["guide-knots-camp-basics"]["summary"])
+        for key in ["guide-water-purification-field", "guide-navigation-without-gps",
+                    "guide-fire-in-rain", "gear-first-aid-kit"]:
+            self.assertEqual(["SAFETY_GUIDANCE"], [e["kind"] for e in self.rows[key]["evidence"]])
