@@ -690,7 +690,7 @@ fun WeatherScreen(
                     } else when (val result = forecast) {
                         is WeatherForecastResult.Available -> {
                             val status = result.forecast.status(forecastClock)
-                            StatusCard(status, forecastStatusDetail(result, status, forecastClock))
+                            StatusCard(status, forecastStatusDetail(result, status, forecastClock), canonicalCurrent=canonicalChrome!=null)
                             val points = if (selectedSection == WeatherSection.HOURLY) result.forecast.hourly else result.forecast.daily
                             WeatherTemperatureChart(points)
                             WindIndicatorCard(points)
