@@ -168,10 +168,11 @@ private fun DalveterHubScreenLayout(
     v2Header: HubV2Header? = null,
     swissTokens: DalveterSwissTokens? = null,
     fieldKitArtwork: Map<DalveterHubAction, FieldKitArtwork> = emptyMap(),
+    moreSectionArtUnfiltered: Boolean = false,
     headerContent: (@Composable () -> Unit)? = null,
 ) {
     if (swissTokens != null && v2Header != null) {
-        SwissHubLayout(title, subtitle, sections, modifier, primaryAction, v2Header, swissTokens, fieldKitArtwork, headerContent)
+        SwissHubLayout(title, subtitle, sections, modifier, primaryAction, v2Header, swissTokens, fieldKitArtwork, moreSectionArtUnfiltered, headerContent)
         return
     }
     val fontScale = LocalDensity.current.fontScale
@@ -368,6 +369,7 @@ private fun SwissHubLayout(
     title: String, subtitle: String?, sections: List<DalveterHubSection>, modifier: Modifier,
     primaryAction: DalveterHubAction?, header: HubV2Header, swiss: DalveterSwissTokens,
     fieldKitArtwork: Map<DalveterHubAction, FieldKitArtwork>,
+    moreSectionArtUnfiltered: Boolean,
     headerContent: (@Composable () -> Unit)?,
 ) {
     val density = LocalDensity.current
@@ -389,6 +391,29 @@ private fun SwissHubLayout(
                 lineHeight = if (font >= 1.3f) 28.sp else 36.sp, fontWeight = FontWeight(780), letterSpacing = if (font >= 1.3f) 0.sp else (-1.2).sp)
             val bodyStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp, lineHeight = 16.sp,
                 letterSpacing = 0.sp)
+            // Six original authored atlas textures, one passive band per complete More
+            // section. Never depict current conditions or personal data. Other grammar,
+            // filtered results, compact and enlarged layouts retain their exact prior rows.
+            val moreArtEligible = header == HubV2Header.MORE && moreSectionArtUnfiltered &&
+                appearance.basePalette == AppearanceBasePalette.SWISS &&
+                appearance.accentHex == null && appearance.navigationAccentHex == null &&
+                appearance.density == AppearanceDensity.COMFORTABLE &&
+                swiss.canvas == Color.White && swiss.panel.alpha == 1f && swiss.mutedInk.alpha == 1f &&
+                dalveterSwissContrast(swiss.mutedInk, swiss.canvas) >= 4.5f &&
+                dalveterSwissContrast(swiss.mutedInk, swiss.panel) >= 4.5f &&
+                pageWidth >= 354.dp && config.screenWidthDp >= 390 && config.screenHeightDp >= 844 &&
+                font.isFinite() && font > 0f && font <= 1.15f &&
+                sections.map { it.title to it.actions.size } == listOf(
+                    "Виды активности" to 1, "Знания и поиск" to 2, "Сообщество" to 1,
+                    "Профиль" to 1, "Данные и офлайн" to 2, "Настройки" to 1)
+            val moreArt = if (moreArtEligible) mapOf(
+                "Виды активности" to FieldKitArtwork("activities", "images/dalveter/themes-v2/stone.webp"),
+                "Знания и поиск" to FieldKitArtwork("knowledge", "images/dalveter/themes-v2/taiga.webp"),
+                "Сообщество" to FieldKitArtwork("community", "images/dalveter/themes-v2/wood.webp"),
+                "Профиль" to FieldKitArtwork("profile", "images/dalveter/themes-v2/marble.webp"),
+                "Данные и офлайн" to FieldKitArtwork("data", "images/dalveter/themes-v2/graphite.webp"),
+                "Настройки" to FieldKitArtwork("settings", "images/dalveter/themes-v2/aurora.webp"),
+            ) else emptyMap()
             Column(Modifier.fillMaxWidth().dvTestTag("${header.rootTag}-swiss"),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -482,6 +507,16 @@ private fun SwissHubLayout(
                                         artwork = if (showInsets) fieldKitArtwork[action] else null)
                                 }
                             }
+                        }
+                        moreArt[section.title]?.let { artwork ->
+                            // Sibling of the original action rows: no click or image overlay.
+                            if (sectionIndex == 0) DalveterHubCompleteText(
+                                "Иллюстрации · не текущие условия", captionStyle, swiss.mutedInk,
+                                widthPx, Modifier.dvTestTag("more-section-photo-caption"))
+                            DikoraAssetImage(assetPath = artwork.assetPath, contentDescription = null,
+                                modifier = Modifier.fillMaxWidth().height(72.dp).background(swiss.panel)
+                                    .dvTestTag("more-section-photo-${artwork.key}"),
+                                contentScale = ContentScale.Crop, shape = RectangleShape, maxEdge = 384)
                         }
                     }
                 }
@@ -1116,6 +1151,7 @@ private fun SearchableDalveterHubScreen(
         v2Header = v2Header,
         swissTokens = swissTokens,
         fieldKitArtwork = fieldKitArtwork,
+        moreSectionArtUnfiltered = v2Header == HubV2Header.MORE && query.isBlank(),
         headerContent = {
             Column(verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall)) {
                 OutlinedTextField(
