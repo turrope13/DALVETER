@@ -24,6 +24,9 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.RuleChain
+import org.junit.rules.TestRule
+import org.junit.runners.model.Statement
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -49,7 +52,101 @@ import ru.dikora.app.data.appearance.AppearanceSettings
 @Config(sdk = [34], qualifiers = "ru-rRU-sw390dp-w390dp-h844dp-mdpi", fontScale = 1f)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DalveterGlassHomeCaptureTest {
-    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    private val compose = createAndroidComposeRule<ComponentActivity>()
+
+    // Diagnostic-only outer rule: Compose/ActivityScenario remains the same inner rule.
+    // No new UI actions, idle probes, frame-clock calls, waits or store mutations.
+    private var diagnosticCase = 0
+    private var diagnosticPhase = 0
+    private var diagnosticBodyFailurePhase = 0
+    // Pure scalar checkpoint: print only a bounded result/failure/cleanup receipt.
+    private fun phase(value: Int) {
+        diagnosticPhase = value
+    }
+    private fun phaseName(value: Int): String = when (value) {
+        0 -> "rule_setup"
+        1 -> "context_before_try"
+        2 -> "save_fixture_preferences"
+        3 -> "enable_edge_to_edge"
+        4 -> "set_content"
+        5 -> "await_home"
+        6 -> "home_dimensions_idle"
+        7 -> "open_more"
+        8 -> "scroll_profile"
+        9 -> "open_profile"
+        10 -> "open_appearance"
+        11 -> "appearance_selected_controls"
+        12 -> "appearance_slider"
+        13 -> "appearance_apply_and_back"
+        14 -> "return_home"
+        15 -> "await_empty_home"
+        16 -> "wait_idle"
+        17 -> "first_viewport"
+        18 -> "final_preferences_idle"
+        19 -> "capture_enter"
+        20 -> "body_complete"
+        30 -> "viewport_dock_and_count"
+        31 -> "viewport_cards"
+        32 -> "viewport_dock_roles"
+        33 -> "viewport_dock_targets"
+        34 -> "viewport_dock_text"
+        35 -> "viewport_final_geometry"
+        40 -> "capture_preconditions"
+        41 -> "capture_wait_idle"
+        42 -> "capture_draw_idle"
+        90 -> "cleanup_raw_preferences"
+        91 -> "cleanup_dark_theme"
+        92 -> "cleanup_welcome"
+        93 -> "rule_teardown"
+        else -> "unknown"
+    }
+    private fun systemicResult(passed: Boolean) {
+        // Only target method case4 participates in the shared aggregate. No raw JVM
+        // text/paths/state. Loader id is an opaque process-local numeric identity.
+        if (diagnosticCase != 4) return
+        val runtime = Runtime.getRuntime()
+        val loader = System.identityHashCode(javaClass.classLoader).toUInt().toLong()
+        val used = (runtime.totalMemory() - runtime.freeMemory()).coerceAtLeast(0L)
+        val stage = if (passed) "rule_complete"
+            else phaseName(if (diagnosticBodyFailurePhase != 0) diagnosticBodyFailurePhase else diagnosticPhase)
+        println("SYSTEMIC_COMPOSE_METHOD_RESULT scope=glass state=${if(passed)"PASS" else "FAIL"} stage=$stage loader=$loader heapUsed=$used heapMax=${runtime.maxMemory()} threads=${Thread.activeCount()}")
+    }
+    private fun failureKind(error: Throwable): String = when (error) {
+        is IllegalArgumentException -> "illegal_argument"
+        is IllegalStateException -> "illegal_state"
+        is AssertionError -> "assertion"
+        else -> when (error.javaClass.name) {
+            "androidx.compose.ui.test.ComposeTimeoutException" -> "compose_timeout"
+            "androidx.test.espresso.AppNotIdleException" -> "app_not_idle"
+            else -> "other"
+        }
+    }
+
+    @get:Rule val diagnosticRule: RuleChain = RuleChain.outerRule(TestRule { statement, description ->
+        object : Statement() {
+            override fun evaluate() {
+                diagnosticCase = when (description.methodName) {
+                    "frostComfortableLightHome" -> 1
+                    "frostComfortableDarkHome" -> 2
+                    "clearRoundedCompactLightHome" -> 3
+                    "clearRoundedCompactDarkHome" -> 4
+                    else -> 0
+                }
+                diagnosticPhase = 0
+                diagnosticBodyFailurePhase = 0
+                println("GLASS_HOME_DIAG_RULE_BEGIN case=$diagnosticCase phase=0")
+                try {
+                    statement.evaluate()
+                    println("GLASS_HOME_DIAG_RULE_RESULT case=$diagnosticCase phase=$diagnosticPhase bodyPhase=$diagnosticBodyFailurePhase result=pass kind=none")
+                    runCatching { systemicResult(true) }
+                } catch (failure: Throwable) {
+                    println("GLASS_HOME_DIAG_RULE_RESULT case=$diagnosticCase phase=$diagnosticPhase bodyPhase=$diagnosticBodyFailurePhase result=fail kind=${failureKind(failure)}")
+                    runCatching { systemicResult(false) }
+                    throw failure
+                }
+            }
+        }
+    }).around(compose)
 
     private val frost = AppearanceSettings(glassMode = AppearanceGlassMode.FROST,
         glassIntensity = 75, motion = AppearanceMotion.OFF)
@@ -64,6 +161,7 @@ class DalveterGlassHomeCaptureTest {
     @Test fun clearRoundedCompactDarkHome() = render(true, clear, CLEAR_RAW, "redesign-home-glass-clear-dark")
 
     private fun render(dark: Boolean, desired: AppearanceSettings, raw: String, name: String) {
+        phase(1)
         val context = compose.activity.applicationContext
         val store = LocalStore(context)
         val prefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
@@ -72,17 +170,20 @@ class DalveterGlassHomeCaptureTest {
         val oldWelcome = store.hasCompletedWelcome
         val oldDark = store.isDarkTheme
         try {
+            phase(2)
             // No content fixture is loaded. Synthetic sandbox preferences are the only changes.
             assertEquals(PreferenceWriteResult.CONFIRMED, store.saveWelcome(true))
             assertEquals(PreferenceWriteResult.CONFIRMED, store.saveDarkTheme(dark))
             assertEquals(PreferenceWriteResult.CONFIRMED, AppearancePreferences.save(context, desired))
             assertEquals(raw, prefs.getString(key, null))
             assertEquals(desired, AppearancePreferences.read(context))
+            phase(3)
             compose.activityRule.scenario.onActivity { it.enableEdgeToEdge() }
             var width = 0
             var height = 0
             var density = 0f
             var font = 0f
+            phase(4)
             compose.setContent {
                 val configuration = LocalConfiguration.current
                 val localDensity = LocalDensity.current
@@ -94,7 +195,9 @@ class DalveterGlassHomeCaptureTest {
                 }
                 DikoraApp()
             }
+            phase(5)
             await(tab("Главная")).assertIsDisplayed().assertIsSelected()
+            phase(6)
             compose.runOnIdle {
                 assertEquals(390, width)
                 assertEquals(844, height)
@@ -104,13 +207,18 @@ class DalveterGlassHomeCaptureTest {
             }
             // Read the persisted settings through the actual user's appearance route, not a
             // testing CompositionLocal or mock preview. Nothing is selected/saved by the test UI.
+            phase(7)
             await(tab("Ещё")).assertIsDisplayed().performClick()
             val moreHub = hasTestTag("dalveter-hub-more")
             val profile = hasText("Личный профиль") and hasClickAction() and hasAnyAncestor(moreHub)
+            phase(8)
             await(moreHub).performScrollToNode(profile)
+            phase(9)
             await(profile).performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
+            phase(10)
             await(hasText("Оформление") and hasClickAction()).performScrollTo()
                 .assertIsDisplayed().assertIsEnabled().performClick()
+            phase(11)
             await(hasTestTag("dalveter-appearance")).assertExists()
             listOf("appearance-base-${desired.basePalette.name}", "appearance-accent-default",
                 "appearance-pack-${desired.iconStyle.name}", "appearance-glass-${desired.glassMode.name}",
@@ -118,45 +226,64 @@ class DalveterGlassHomeCaptureTest {
                 "appearance-nav-accent-inherit", "appearance-motion-OFF").forEach { tag ->
                 compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertIsSelected()
             }
+            phase(12)
             val slider = compose.onNodeWithTag("appearance-glass-intensity").performScrollTo().assertIsEnabled()
             val progress = slider.fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo]
             assertEquals(75f, progress.current, 0f)
             assertEquals(0f, progress.range.start, 0f)
             assertEquals(100f, progress.range.endInclusive, 0f)
             slider.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "75%"))
+            phase(13)
             compose.onNodeWithTag("appearance-apply").performScrollTo().assertIsNotEnabled()
             compose.onNodeWithTag("appearance-back").performScrollTo().assertIsDisplayed().performClick()
+            phase(14)
             await(tab("Ещё")).assertIsSelected()
             await(tab("Главная")).assertIsDisplayed().performClick()
             await(tab("Главная")).assertIsSelected()
             // Await genuine empty-store load states. No scrolling the Home list is allowed:
             // all three cards and their actions must fit in the captured first viewport.
+            phase(15)
             compose.waitUntil(20_000) {
                 compose.onAllNodesWithTag("home-journal-CREATE").fetchSemanticsNodes().size == 1 &&
                     compose.onAllNodesWithText("Нет сохранённых данных").fetchSemanticsNodes().size == 1 &&
                     compose.onAllNodesWithText("Нет локальных черновиков").fetchSemanticsNodes().size == 1 &&
                     compose.onAllNodesWithTag("home-cta-outing").fetchSemanticsNodes().size == 1
             }
+            phase(16)
             compose.waitForIdle()
+            phase(17)
             assertFirstViewport()
+            phase(18)
             compose.runOnIdle {
                 assertEquals(dark, store.isDarkTheme)
                 assertEquals(raw, prefs.getString(key, null))
                 assertEquals(desired, AppearancePreferences.read(context))
             }
+            phase(19)
             capture(name)
+            phase(20)
+        } catch (failure: Throwable) {
+            diagnosticBodyFailurePhase = diagnosticPhase
+            println("GLASS_HOME_DIAG_BODY_FAIL case=$diagnosticCase phase=$diagnosticPhase kind=${failureKind(failure)}")
+            throw failure
         } finally {
+            phase(90)
             // Restore exact prior raw state (including absent/v2) rather than re-encoding it.
             val editor = prefs.edit()
             if (oldRaw == null) editor.remove(key) else editor.putString(key, oldRaw)
             assertTrue(editor.commit())
             assertEquals(oldRaw, prefs.getString(key, null))
+            phase(91)
             assertEquals(PreferenceWriteResult.CONFIRMED, store.saveDarkTheme(oldDark))
+            phase(92)
             assertEquals(PreferenceWriteResult.CONFIRMED, store.saveWelcome(oldWelcome))
+            phase(93)
+            println("GLASS_HOME_DIAG_CLEANUP_COMPLETE case=$diagnosticCase phase=93")
         }
     }
 
     private fun assertFirstViewport() {
+        phase(30)
         val nav = hasTestTag("dv_nav_glass_surface")
         val navNode = compose.onNode(nav, useUnmergedTree = true).assertIsDisplayed()
         val navBounds = navNode.fetchSemanticsNode().boundsInRoot
@@ -166,6 +293,7 @@ class DalveterGlassHomeCaptureTest {
         compose.onAllNodes(knownBlocks, useUnmergedTree = true).assertCountEquals(3)
         val blocks = listOf(Triple("weather", "Погода", "Подробнее о погоде"),
             Triple("outing", "Выезд", "Начать выезд"), Triple("community", "Сообщество", "Открыть сообщество"))
+        phase(31)
         val boxes = blocks.map { (key, title, action) ->
             val block = hasTestTag("home-block-$key")
             val card = compose.onNode(block, useUnmergedTree = true).assertIsDisplayed()
@@ -196,9 +324,11 @@ class DalveterGlassHomeCaptureTest {
         // Scope interaction geometry to the actual glass dock, not off-screen drawer roles.
         // Accessible names locate targets; the independent text layout gate below still
         // requires all five visible, full labels and rejects icon-only fallback at 390dp.
+        phase(32)
         val dockRole = role and hasAnyAncestor(nav)
         val dockCount = compose.onAllNodes(dockRole).fetchSemanticsNodes().size
         assertEquals("NAV_DOCK_ROLE_COUNT count=${dockCount.coerceIn(0, 20)}", 5, dockCount)
+        phase(33)
         val targets = labels.mapIndexed { index, label ->
             val matcher = dockRole and (hasText(label) or hasContentDescription(label))
             val count = compose.onAllNodes(matcher).fetchSemanticsNodes().size
@@ -214,6 +344,7 @@ class DalveterGlassHomeCaptureTest {
         }
         assertTrue("Five targets must be disjoint", targets.zipWithNext().all { (a,b) -> a.right <= b.left + 1f })
         targets.forEach { assertEquals("Equal navigation cells", targets.first().width, it.width, 1f) }
+        phase(34)
         val textGeometry = labels.mapIndexed { index, label ->
             val text = hasText(label) and hasAnyAncestor(nav) and
                 SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
@@ -231,6 +362,7 @@ class DalveterGlassHomeCaptureTest {
             val position = node.fetchSemanticsNode().positionInRoot
             Triple(position.x + layout.getLineLeft(0), position.x + layout.getLineRight(0), position.y + layout.firstBaseline)
         }
+        phase(35)
         textGeometry.forEachIndexed { index, (left,right,baseline) ->
             assertEquals("Shared label baseline", textGeometry.first().third, baseline, 1f)
             assertEquals("Label centered in its cell", targets[index].center.x, (left + right) / 2f, 1.5f)
@@ -260,11 +392,14 @@ class DalveterGlassHomeCaptureTest {
     }
 
     private fun capture(name: String) {
+        phase(40)
         check(name in CAPTURE_NAMES)
         val output = System.getProperty("dalveter.previewDir") ?: return
         val directory = File(output)
         check(directory.isDirectory)
+        phase(41)
         compose.waitForIdle()
+        phase(42)
         compose.runOnIdle {
             val view = compose.activity.window.decorView
             check(view.width == 390 && view.height == 844) { "Expected exact 390x844 host" }

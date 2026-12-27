@@ -48,8 +48,29 @@ import ru.dikora.app.ui.theme.DikoraAssetBitmapCache
 class WeatherSwissEditorialUiTest {
     @get:Rule val compose=createAndroidComposeRule<ComponentActivity>()
 
-    @Test fun canonicalSwissUsesExactBundledEditorialPhoto() =
-        verify(AppearanceBasePalette.SWISS,false,AppearanceGlassMode.FROST,65,390,844,1f,true)
+    private var systemicCapture=false
+    private var systemicStage="start"
+
+    @Test fun canonicalSwissUsesExactBundledEditorialPhoto() {
+        systemicCapture=true
+        systemicStage="verify_start"
+        try {
+            verify(AppearanceBasePalette.SWISS,false,AppearanceGlassMode.FROST,65,390,844,1f,true)
+            systemicStage="complete"
+            runCatching { systemicResult("PASS") }
+        } catch (original:Throwable) {
+            runCatching { systemicResult("FAIL") }
+            throw original
+        } finally {
+            systemicCapture=false
+        }
+    }
+
+    private fun systemicResult(state:String) {
+        val runtime=Runtime.getRuntime()
+        val loader=System.identityHashCode(javaClass.classLoader).toUInt().toLong()
+        println("SYSTEMIC_COMPOSE_METHOD_RESULT scope=weather state=$state stage=$systemicStage loader=$loader heapUsed=${runtime.totalMemory()-runtime.freeMemory()} heapMax=${runtime.maxMemory()} threads=${Thread.activeCount()}")
+    }
     @Test fun canonicalSwissOffStillKeepsCorePhoto() =
         verify(AppearanceBasePalette.SWISS,false,AppearanceGlassMode.OFF,0,390,844,1f,true)
     @Test fun canonicalSwissZeroIntensityStillKeepsCorePhoto() =
@@ -249,6 +270,7 @@ class WeatherSwissEditorialUiTest {
                 continue
             }
             println("WEATHER_V2_DECOR_ORIGINAL_CONTROLS_OK section=$section")
+            if(systemicCapture)systemicStage="verify_${section}_photo"
             assertEquals("WEATHER_V2_DECOR_REQUIRED section=$section",1,
                 compose.onAllNodesWithTag("dv_weather_v2_forecast_decor",useUnmergedTree=true).fetchSemanticsNodes().size)
             compose.onNodeWithTag("weather-swiss-photo-panel",useUnmergedTree=true).assertExists().assertHasNoClickAction()
@@ -386,8 +408,33 @@ class WeatherSwissEditorialUiTest {
     }
 
     private fun select(section:String) {
-        compose.onNodeWithTag("dv_weather_$section").performScrollTo().assertIsDisplayed()
-            .assertIsEnabled().assertHeightIsAtLeast(48.dp).performClick().assertIsSelected()
+        if(!systemicCapture) {
+            compose.onNodeWithTag("dv_weather_$section").performScrollTo().assertIsDisplayed()
+                .assertIsEnabled().assertHeightIsAtLeast(48.dp).performClick().assertIsSelected()
+            return
+        }
+        // Diagnostic labels are fixed, not UI content. No extra action, wait, retry, or state change.
+        var stage="lookup"
+        fun phase(value:String) { stage=value;systemicStage="select_${section}_$value" }
+        phase("lookup")
+        try {
+            val node=compose.onNodeWithTag("dv_weather_$section")
+            phase("scroll");node.performScrollTo()
+            phase("display");node.assertIsDisplayed()
+            phase("enabled");node.assertIsEnabled()
+            phase("height");node.assertHeightIsAtLeast(48.dp)
+            phase("click");node.performClick()
+            phase("selected");node.assertIsSelected()
+            runCatching { println("WEATHER_EDITORIAL_SELECT_OK section=$section click=returned selected=passed") }
+            systemicStage="verify_${section}_content"
+        } catch (original:Throwable) {
+            // Preserve original failure and deadline; do not query Compose after failure.
+            runCatching {
+                println("WEATHER_EDITORIAL_SELECT_FAIL section=$section stage=$stage clickReturned=${stage=="selected"}")
+                println("WEATHER_EDITORIAL_SELECT_POSTFAIL section=$section unavailable")
+            }
+            throw original
+        }
     }
 
     private fun assertDecorAbsent() {

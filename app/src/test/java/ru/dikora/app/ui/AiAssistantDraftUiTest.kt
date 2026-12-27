@@ -282,34 +282,66 @@ class AiAssistantDraftUiTest {
 
     @Test
     fun restoresSeparateDraftsAndClearsOnlyTheSentDraft() {
-        val restoration = showAssistant(
-            AiConversation(title = "Первый диалог", createdAt = 2L),
-            AiConversation(title = "Второй диалог", createdAt = 1L)
-        )
-        val firstDraft = "Составь чеклист для выезда"
-        val secondDraft = "Что взять в дождь?"
+        var stage = "SHOW_ASSISTANT"
+        fun diagnostic(state: String) {
+            // Fixed stage and numeric process-local witnesses only; never inspect a stuck Compose tree.
+            runCatching {
+                val runtime = Runtime.getRuntime()
+                println("SYSTEMIC_COMPOSE_METHOD_RESULT scope=ai state=$state stage=$stage " +
+                    "loader=${System.identityHashCode(javaClass.classLoader).toUInt().toLong()} " +
+                    "heapUsed=${runtime.totalMemory() - runtime.freeMemory()} heapMax=${runtime.maxMemory()} threads=${Thread.activeCount()}")
+            }
+        }
+        try {
+            val restoration = showAssistant(
+                AiConversation(title = "Первый диалог", createdAt = 2L),
+                AiConversation(title = "Второй диалог", createdAt = 1L)
+            )
+            val firstDraft = "Составь чеклист для выезда"
+            val secondDraft = "Что взять в дождь?"
 
-        waitFor(hasText("История (2)"))
-        compose.onNode(hasSetTextAction()).performTextInput(firstDraft)
-        openConversation("Второй диалог")
-        compose.onNode(hasSetTextAction()).performTextInput(secondDraft)
+            stage = "WAIT_HISTORY_INITIAL"
+            waitFor(hasText("История (2)"))
+            stage = "INPUT_FIRST"
+            compose.onNode(hasSetTextAction()).performTextInput(firstDraft)
+            stage = "OPEN_SECOND"
+            openConversation("Второй диалог")
+            stage = "INPUT_SECOND"
+            compose.onNode(hasSetTextAction()).performTextInput(secondDraft)
 
-        restoration.emulateSavedInstanceStateRestore()
+            stage = "RESTORE_STATE"
+            restoration.emulateSavedInstanceStateRestore()
 
-        waitFor(hasText("История (2)"))
-        compose.onNode(hasSetTextAction()).assertTextContains(secondDraft)
-        openConversation("Первый диалог")
-        compose.onNode(hasSetTextAction()).assertTextContains(firstDraft)
-        compose.onNodeWithContentDescription("Отправить")
-            .assertIsEnabled().assertIsDisplayed().performClick()
-        waitFor(hasSetTextAction() and editableText(""))
-        val persisted = (SharedPreferencesAiStorage(ApplicationProvider.getApplicationContext<Context>()).load()
-            as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot
-        val sent = persisted.conversations.single { it.messages.any { message -> message.text == firstDraft } }
-        assertTrue(sent.messages.any { it.role == AiMessageRole.ASSISTANT })
-        assertTrue(persisted.conversations.single { it.title == "Второй диалог" }.messages.isEmpty())
-        openConversation("Второй диалог")
-        compose.onNode(hasSetTextAction()).assertTextContains(secondDraft)
+            stage = "WAIT_HISTORY_RESTORED"
+            waitFor(hasText("История (2)"))
+            stage = "ASSERT_SECOND_RESTORED"
+            compose.onNode(hasSetTextAction()).assertTextContains(secondDraft)
+            stage = "REOPEN_FIRST"
+            openConversation("Первый диалог")
+            stage = "ASSERT_FIRST_RESTORED"
+            compose.onNode(hasSetTextAction()).assertTextContains(firstDraft)
+            stage = "SEND_FIRST"
+            compose.onNodeWithContentDescription("Отправить")
+                .assertIsEnabled().assertIsDisplayed().performClick()
+            stage = "WAIT_SENT_DRAFT_CLEARED"
+            waitFor(hasSetTextAction() and editableText(""))
+            stage = "READ_PERSISTED"
+            val persisted = (SharedPreferencesAiStorage(ApplicationProvider.getApplicationContext<Context>()).load()
+                as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot
+            stage = "CHECK_PERSISTED"
+            val sent = persisted.conversations.single { it.messages.any { message -> message.text == firstDraft } }
+            assertTrue(sent.messages.any { it.role == AiMessageRole.ASSISTANT })
+            assertTrue(persisted.conversations.single { it.title == "Второй диалог" }.messages.isEmpty())
+            stage = "REOPEN_SECOND"
+            openConversation("Второй диалог")
+            stage = "ASSERT_SECOND_RETAINED"
+            compose.onNode(hasSetTextAction()).assertTextContains(secondDraft)
+            stage = "COMPLETE"
+            diagnostic("PASS")
+        } catch (failure: Throwable) {
+            diagnostic("FAIL")
+            throw failure
+        }
     }
 
     @Test
