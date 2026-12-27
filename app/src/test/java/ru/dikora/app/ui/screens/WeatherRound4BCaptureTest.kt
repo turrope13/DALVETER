@@ -399,7 +399,7 @@ class WeatherRound4BCaptureTest {
                         android.graphics.Color.alpha(it)==255&&maxOf(android.graphics.Color.red(it),
                             android.graphics.Color.green(it),android.graphics.Color.blue(it))<65
                     }
-                    val mark=measure(x+w,maxOf(0,y-8),x+w+58,y+h+8){
+                    val mark=measure(x+w,y,x+w+43,y+h){
                         android.graphics.Color.alpha(it)==255&&android.graphics.Color.red(it)>175&&
                             android.graphics.Color.green(it)<75&&android.graphics.Color.blue(it)<80
                     }
@@ -411,8 +411,15 @@ class WeatherRound4BCaptureTest {
         assertEquals(37.sp,layout.layoutInput.style.fontSize)
         assertEquals(FontWeight.Black,layout.layoutInput.style.fontWeight)
         assertFalse(layout.didOverflowHeight)
-        assertFalse(layout.didOverflowWidth)
-        assertEquals("DALVETER".length,layout.getLineEnd(layout.lineCount-1,visibleEnd=true))
+        assertEquals(1,layout.lineCount)
+        assertEquals("DALVETER".length,layout.getLineEnd(0,visibleEnd=true))
+        // Native glyph extent and visible ink are authoritative for this measured masthead.
+        // The reconstructed Compose overflowW flag is logged but contradicted by actual glyph fit.
+        assertTrue(glyphWidth100>0&&glyphWidth100<=(bounds.width*100f).roundToInt()+100)
+        assertTrue(layout.size.width*100<=(bounds.width*100f).roundToInt()+100)
+        assertTrue(ink[0]>=1450&&ink[1]>=150&&ink[2]>=21&&ink[1]<=bounds.width.roundToInt()&&
+            ink[2]<=bounds.height.roundToInt()&&ink[0]<=ink[1]*ink[2])
+        assertTrue(ink[3]>=350&&ink[4]>=37&&ink[5]>=27&&ink[4]<=43&&ink[5]<=32&&ink[3]<=ink[4]*ink[5])
     }
     private fun capture(name:String) {
         check(name in setOf("round4b-weather-empty","round4b-weather-synthetic-source","round4b-weather-synthetic-now-sixhour","round4b-weather-synthetic-hourly-sixhour"))

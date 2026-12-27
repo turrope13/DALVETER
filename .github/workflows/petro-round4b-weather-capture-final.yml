@@ -1,0 +1,405 @@
+name: DALVETER Round4B Weather exact native captures after measured masthead diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-round4b-weather-capture-final-20261227']
+    paths: ['.github/workflows/petro-round4b-weather-capture-final.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-round4b-weather-capture-final
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-round4b-weather-capture-final-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '4e9d7bcf8210182f92d4e205e4369354714fd2a8' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[round4b-weather-capture-final]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 4e9d7bcf8210182f92d4e205e4369354714fd2a8
+      SOURCE_TREE: 570bcd16f93024c1662f12b332d26184af0df30c
+      FAILED_CAPTURE: e50e38a006ef11d50d599fb872749713269930cf
+      FAILED_CAPTURE_TREE: 2845b40eb8a6a5ac507dd484b14a8fc24c4dc970
+      TARGET: 403d23e89650ab347af5a9228efbf6052bae2618
+      TARGET_TREE: 459d56471b6dfe00ddfbe4fe5107bf82c5570140
+      ACCEPTED_CODE: c6d8349a75dc79da598e263696938644cc2b4df8
+      ACCEPTED_CODE_TREE: e46533c39ce700a8ff4e2cb3f612f0b7439eb3fb
+      WEATHER_GREEN_HEAD: 403d23e89650ab347af5a9228efbf6052bae2618
+      WEATHER_GREEN_RUN: '52103234471'
+      WEATHER_GREEN_JOB: '161108838538'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 5
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact diagnostic ancestry, fixture-only scope and unchanged production
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $FAILED_CAPTURE"
+          test "$(git rev-list --parents -n1 "$FAILED_CAPTURE")" = "$FAILED_CAPTURE $TARGET"
+          test "$(git rev-list --parents -n1 "$TARGET")" = "$TARGET $ACCEPTED_CODE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-parse "$FAILED_CAPTURE^{tree}")" = "$FAILED_CAPTURE_TREE"
+          test "$(git rev-parse "$TARGET^{tree}")" = "$TARGET_TREE"
+          test "$(git rev-parse "$ACCEPTED_CODE^{tree}")" = "$ACCEPTED_CODE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-round4b-weather-capture-final.yml app/src/test/java/ru/dikora/app/ui/screens/WeatherRound4BCaptureTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherRound4BCaptureTest.kt)" = 2f7df4efc78cbc3011b4a8d969ab0b31467842e9
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = fcdae3816505f4e2c904e535d18cf8c3c22bd67b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt)" = a4ccec4a36aee7c81f2a6346ae8cbf58c7c2ba09
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt)" = 7ee7511e5af130bbe4d93fea6e2ea020dcb3fe95
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 18470a98b8bf6f11f7c090112f5db0db1e889754
+          test "$(git rev-parse HEAD:app/src/main/assets/images/weather_hero.jpg)" = 9e4268d27a58d93534b7be5fe50a65cdf29a3895
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = 966c8ce7093e07439ca8f37a48e0fa9df655d336
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = 167f64b0b4b5f88214817429fcd41f1281642e9b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt)" = 4d5cc91a343355ba1fa99924d93ec92f5f1c96c0
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt)" = 0da364f83d8f56c714641f0c4469e31e1d04452f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/MetCityPilotForecast.kt)" = 95b78ecd02eb38d9ca0fed6bd19e0b7a48d85ead
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt)" = 010eb92c1f50832ec2ecf1e745c61700009f8835
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt)" = 6f535ca9be68ec899b496d8a40e48a3b3c464f62
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissMastheadConsistencyUiTest.kt)" = 1543af0bb99be9b3772b25246932e93e4ae08338
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourPrecipitationUiTest.kt)" = 8b04cbdb27f178c0f4a6dd34d9e663307e47645c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourBoundedAmountTest.kt)" = 2e0bfd331900084d76fb5aa33fce231f85e01542
+          test "$(git rev-parse HEAD:.github/workflows/petro-round4b-weather-targeted.yml)" = 88ad006559cc2a33c66d8031e717e6b246706249
+          test "$(git rev-parse HEAD:.github/workflows/petro-round4b-weather-capture.yml)" = b87e910e452e54068433b8ea5ce7eecc82d0dc36
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-capture-final-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-round4b-weather-capture-final.yml
+          git update-index --cacheinfo 100644,7c9329e6895da138da3b2c31947a8706841b972f,app/src/test/java/ru/dikora/app/ui/screens/WeatherRound4BCaptureTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          git update-index --force-remove .github/workflows/petro-round4b-weather-capture-diagnostic.yml
+          git update-index --cacheinfo 100644,24635eee0c0f2fedccdc5e5b55a3d9f3b4734daf,app/src/test/java/ru/dikora/app/ui/screens/WeatherRound4BCaptureTest.kt
+          test "$(git write-tree)" = "$FAILED_CAPTURE_TREE"
+          git update-index --force-remove .github/workflows/petro-round4b-weather-capture.yml
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherRound4BCaptureTest.kt
+          test "$(git write-tree)" = "$TARGET_TREE"
+          git update-index --force-remove .github/workflows/petro-round4b-weather-targeted.yml
+          test "$(git write-tree)" = "$ACCEPTED_CODE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-capture-final-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' '1faa5c3a8e099059758e543d2a46e125293009296fea32b5ab092577045677de  gradle/preview-screenshots.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-round4b-weather-capture-final" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/round4b-weather-final-native-png" >> "$GITHUB_ENV"
+          echo 'ROUND4B_WEATHER_CAPTURE_FINAL_SCOPE_OK fixture-only measured masthead gate; actual accepted source unchanged'
+      - name: Bind exact actual Round4B targeted61 GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              assert url in ('https://api.github.com/repos/turrope13/DALVETER/actions/runs/52103234471',
+                             'https://api.github.com/repos/turrope13/DALVETER/actions/runs/52103234471/jobs?filter=latest&per_page=100')
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52103234471'
+          r=get(url);j=get(url+'/jobs?filter=latest&per_page=100')
+          assert r['id']==52103234471 and r['head_sha']==os.environ['WEATHER_GREEN_HEAD'] and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-round4b-weather-20261227' and r['name']=='DALVETER Round4B isolated weather targeted union 61 (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-round4b-weather-targeted.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==161108838538 and job['run_id']==52103234471 and job['head_sha']==os.environ['WEATHER_GREEN_HEAD']
+          assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='verify'
+          observed={q['name']:(q['status'],q['conclusion']) for q in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact Round4B weather overlay and unchanged accepted baseline',
+                    'Run 60 weather controls and one uncertain-write test in independent Gradle invocations',
+                    'Require exact 61 tests and all prior native, truth, storage and consent receipts'):
+              assert observed.get(n)==('completed','success')
+          print('ROUND4B_WEATHER_CAPTURE_PRIOR61_METADATA_OK')
+          PYCODE
+      - name: Bind exact actual masthead diagnostic metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              assert url in ('https://api.github.com/repos/turrope13/DALVETER/actions/runs/52107696423',
+                             'https://api.github.com/repos/turrope13/DALVETER/actions/runs/52107696423/jobs?filter=latest&per_page=100')
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52107696423'
+          r=get(url);j=get(url+'/jobs?filter=latest&per_page=100')
+          assert r['id']==52107696423 and r['head_sha']==os.environ['SOURCE'] and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-round4b-weather-capture-diagnostic-20261227' and r['name']=='DALVETER Round4B Weather capture failure bounded diagnostic (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-round4b-weather-capture-diagnostic.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==161123198488 and job['run_id']==52107696423 and job['head_sha']==os.environ['SOURCE']
+          assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='verify'
+          observed={q['name']:(q['status'],q['conclusion']) for q in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify unchanged production, exact failed capture parent and diagnostic-only test scope',
+                    'Bind exact actual Round4B targeted61 GREEN metadata','Run unchanged capture assertions with bounded masthead diagnostics',
+                    'Report bounded native diagnostic and retain original photo proof without artifact upload'):
+              assert observed.get(n)==('completed','success')
+          print('ROUND4B_WEATHER_CAPTURE_DIAGNOSTIC_METADATA_OK')
+          PYCODE
+      - name: Capture actual Weather empty guest and clearly labeled synthetic NOW and hourly fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.WeatherRound4BCaptureTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "ROUND4B_WEATHER_CAPTURE_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/context-capture-rc"
+          test "$rc" -eq 0
+      - name: Require exact successful geometry/privacy guarded native test
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.WeatherRound4BCaptureTest'
+          expected={(cls,'emptyGuestHasPassiveHeroButNeverFabricatesWeather'),(cls,'syntheticStoredCurrentUsesActualEditorialGeometryAndFields')}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if not files: print('CAPTURE_DIAG no XML; compilation or initialization not verified')
+          assert len(files)==1, 'expected single native capture class'
+          assert files[0].stat().st_size <= 4_000_000
+          root=ET.parse(files[0]).getroot()
+          seen=set(); failures=skips=0
+          for c in root.iter('testcase'):
+              key=(c.get('classname'),c.get('name'))
+              assert key in expected and key not in seen,'unexpected or duplicate capture test'
+              seen.add(key)
+              if c.find('failure') is not None or c.find('error') is not None: failures+=1
+              if c.find('skipped') is not None: skips+=1
+          print(f'SWISS_WEATHER_CAPTURE_TESTS executed={len(seen)} failed={failures} skipped={skips}')
+          for c in root.iter('testcase'):
+              failed=c.find('failure')
+              if failed is None: failed=c.find('error')
+              if failed is not None:
+                  typ=failed.get('type','')
+                  allowed={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','androidx.compose.ui.test.ComposeTimeoutException'}
+                  print('CAPTURE_DIAG case='+str(c.get('name'))+' type='+ (typ if typ in allowed else 'other'))
+                  frames=re.findall(r'(?m)^\s*at '+re.escape(cls)+r'\.([A-Za-z0-9_$]+)\(WeatherRound4BCaptureTest\.kt:(\d{1,4})\)',failed.text or '')
+                  for method,line in [(m,l) for m,l in frames if m in {'emptyGuestHasPassiveHeroButNeverFabricatesWeather','syntheticStoredCurrentUsesActualEditorialGeometryAndFields','await','render','capture','assertNoEffects','assertUnclipped'}][:4]:
+                      print('CAPTURE_DIAG_FRAME',c.get('name'),method,line)
+          stdout='\n'.join(t.text or '' for t in root.iter('system-out'))
+          assert (Path(os.environ['RUNNER_TEMP'])/'context-capture-rc').read_text().strip()=='0'
+          assert seen==expected and failures==skips==0
+          from collections import Counter
+          lines=stdout.splitlines()
+          actual=[l for l in lines if l.startswith('WEATHER_NOW_')]
+          prefix=('WEATHER_NOW_HERO_NATIVE_OK ','WEATHER_NOW_OLD_METRICS_MEASURE ')
+          expected_marks={
+              'WEATHER_NOW_ORIGINAL_OK case=empty truth=true locationControls=true noValues=true writes=0 requests=0 mapActions=0',
+              'WEATHER_NOW_ORIGINAL_OK case=seeded truth=true locationControls=true source=true values=5 banner=true writes=0 requests=0 mapActions=0',
+              'WEATHER_NOW_OLD_TEMP_MEASURE sp100=5400 weight=900',
+              'WEATHER_NOW_SUMMARY_OK temp=actual54sp cloud=actual60percent',
+              'WEATHER_NOW_METRICS_OK equal=3 actualUnits=true',
+              'WEATHER_NOW_HOURS_OK count=5 actualTimes=true actualValues=true equalColumns=true',
+              'WEATHER_NOW_DAYS_OK count=1 actualTime=true actualValue=true',
+              'WEATHER_NOW_ACCEPTED_CAPTURE_EMPTY_OK',
+              'WEATHER_NOW_ACCEPTED_CAPTURE_SEEDED_OK',
+              'WEATHER_NOW_CAPTURE_SIX_HOUR_OK section=now fullLabel=true noInventedHourly=true visible=true',
+              'WEATHER_NOW_CAPTURE_SIX_HOUR_OK section=hourly fullLabel=true noInventedHourly=true visible=true'}
+          assert Counter(l for l in actual if not l.startswith(prefix))==Counter(expected_marks)
+          metrics=[re.fullmatch(r'WEATHER_NOW_OLD_METRICS_MEASURE ySpread=(\d{1,3})',l) for l in actual if l.startswith(prefix[1])]
+          assert len(metrics)==1 and metrics[0] and 0<=int(metrics[0][1])<=24
+          photos=[l for l in actual if l.startswith(prefix[0])]
+          assert len(photos)==2
+          for l in photos:
+              m=re.fullmatch(r'WEATHER_NOW_HERO_NATIVE_OK width=390 height=155 samples=(\d{1,4}) bins=(\d{1,3}) matched=(\d{1,4}) bright=(\d{1,4})/(\d{1,4}) dark=(\d{1,4})/(\d{1,4})',l)
+              assert m is not None
+              n,b,hit,bright,bh,dark,dh=map(int,m.groups())
+              assert 100<=n<=1800 and 12<=b<=min(n,512) and 0<=hit<=n and hit*100>=n*75 and 10<=bright<=n and 10<=dark<=n and bright+dark<=n and 0<=bh<=bright and bh*100>=bright*60 and 0<=dh<=dark and dh*100>=dark*60 and bh+dh<=hit
+              print('SWISS_WEATHER_NOW_ACCEPTED_NATIVE_PHOTO',n,b,hit,bright,bh,dark,dh)
+          frames=[l for l in lines if l.startswith('WEATHER_ROUND4B_CAPTURE_FRAME ')]
+          names=['round4b-weather-empty','round4b-weather-synthetic-source','round4b-weather-synthetic-now-sixhour','round4b-weather-synthetic-hourly-sixhour']
+          expected_frames=['WEATHER_ROUND4B_CAPTURE_FRAME name='+name+' masthead=true syntheticBanner='+('true' if 'synthetic' in name else 'false')+' writes=0 requests=0 mapActions=0' for name in names]
+          assert Counter(frames)==Counter(expected_frames)
+          for frame in expected_frames:print(frame)
+          stages=[l for l in lines if l.startswith('WEATHER_CAPTURE_DIAG_STAGE ')]
+          layouts=[l for l in lines if l.startswith('WEATHER_CAPTURE_DIAG_LAYOUT ')]
+          inks=[l for l in lines if l.startswith('WEATHER_CAPTURE_DIAG_INK ')]
+          expected_names=set(names)
+          expected_stages={(name,stage) for name in names for stage in ('brandNode','unclipped')}
+          found=set()
+          for l in stages:
+              m=re.fullmatch(r'WEATHER_CAPTURE_DIAG_STAGE name=([a-z0-9-]+) stage=(brandNode|unclipped)',l)
+              assert m and (m[1],m[2]) in expected_stages and (m[1],m[2]) not in found
+              found.add((m[1],m[2]))
+          assert found==expected_stages
+          seen_layout=set();seen_ink=set();layout_bounds={}
+          for l in layouts:
+              m=re.fullmatch(r'WEATHER_CAPTURE_DIAG_LAYOUT name=([a-z0-9-]+) font100=(\d{1,5}) weight=(-?\d{1,4}) lines=(\d{1,3}) visibleEnd=(\d{1,3}) layoutW=(\d{1,4}) glyphWidth100=(-?\d{1,8}) nodeW100=(\d{1,8}) overflowW=(true|false) overflowH=(true|false)',l)
+              assert m and m[1] in expected_names and m[1] not in seen_layout
+              seen_layout.add(m[1]);f,weight,lines_count,visible,layoutW,glyphW,nodeW=map(int,m.groups()[1:8])
+              assert f==3700 and weight==900 and lines_count==1 and visible==8 and m[10]=='false'
+              assert 150<=layoutW<=240 and 0<glyphW<=nodeW+100 and layoutW*100<=nodeW+100
+              layout_bounds[m[1]]=nodeW
+              print('ROUND4B_WEATHER_CAPTURE_MASTHEAD_LAYOUT_OK',m[1],f,weight,visible,layoutW,glyphW,nodeW,m[9])
+          for l in inks:
+              m=re.fullmatch(r'WEATHER_CAPTURE_DIAG_INK name=([a-z0-9-]+) black=(-?\d{1,6}) blackW=(-?\d{1,3}) blackH=(-?\d{1,3}) red=(-?\d{1,6}) redW=(-?\d{1,3}) redH=(-?\d{1,3})',l)
+              assert m and m[1] in expected_names and m[1] not in seen_ink
+              seen_ink.add(m[1]);black,bw,bh,red,rw,rh=map(int,m.groups()[1:])
+              assert black>=1450 and bw>=150 and bh>=21 and bw*100<=layout_bounds[m[1]]+100 and black<=bw*bh
+              assert red>=350 and 37<=rw<=43 and 27<=rh<=32 and red<=rw*rh
+              print('ROUND4B_WEATHER_CAPTURE_MASTHEAD_INK_OK',m[1],black,bw,bh,red,rw,rh)
+          assert seen_layout==seen_ink==expected_names
+          print('ROUND4B_WEATHER_CAPTURE_NATIVE_TEST_PASS exact empty guest plus clearly labeled synthetic NOW and hourly cache; no network or real location')
+          PYCODE
+      - name: Verify only four original screenshot PNGs, CRC, metadata, pixels and dimensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import os, hashlib, struct, zlib
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          expected={'round4b-weather-empty.png','round4b-weather-synthetic-source.png','round4b-weather-synthetic-now-sixhour.png','round4b-weather-synthetic-hourly-sixhour.png'}
+          entries=list(d.iterdir())
+          assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          file_hashes=set(); pixel_hashes=set(); sampled_fingerprints=[]; manifest=[]
+          def paeth(a,b,c):
+              p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes()
+              assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  # Native Android screenshots previously verified use exactly these
+                  # harmless colour metadata chunks. Reject arbitrary text/EXIF/ICC and trailing bytes.
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              z=zlib.decompressobj()
+              raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256();sample=[]
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  if channels==4: assert all(row[j]==255 for j in range(3,stride,4)), 'nonopaque native screenshot'
+                  # Normalize RGBA/RGB to actual RGB content for duplicate checks.
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):
+                          v=tuple(rgb[x:x+3]);seen_colors.add(v);sample.append(v)
+                  prev=row
+              assert len(seen_colors)>=24,'blank or near-blank native screenshot'
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes,'duplicate screenshot'
+              file_hashes.add(digest);pixel_hashes.add(pixels);sampled_fingerprints.append(sample)
+              manifest.append({'filename':file.name,'width':w,'height':h,'sha256':digest,'pixel_sha256':pixels,'kind':'Robolectric native synthetic cache' if 'synthetic' in file.name else 'Robolectric native empty guest','synthetic_banner':'synthetic' in file.name,'six_hour_label_verified':'sixhour' in file.name})
+              print('SWISS_WEATHER_PNG_OK',file.name,w,h,digest,pixels)
+          # More than encoded byte differences: every pair must render distinct colour content.
+          for i,a in enumerate(sampled_fingerprints):
+              for b in sampled_fingerprints[i+1:]:
+                  assert len(a)==len(b) and sum(x!=y for x,y in zip(a,b))>=24,'near-duplicate visual rendering'
+          assert len(file_hashes)==len(pixel_hashes)==4
+          import json
+          (d/'manifest.json').write_text(json.dumps({'source':'c6d8349a75dc79da598e263696938644cc2b4df8','source_tree':'e46533c39ce700a8ff4e2cb3f612f0b7439eb3fb','accepted_target':'403d23e89650ab347af5a9228efbf6052bae2618','accepted_target_tree':'459d56471b6dfe00ddfbe4fe5107bf82c5570140','accepted_target_run':52103234471,'accepted_target_job':161108838538,'diagnostic_commit':'4e9d7bcf8210182f92d4e205e4369354714fd2a8','diagnostic_run':52107696423,'diagnostic_job':161123198488,'actual_masthead_glyph_fit_verified':True,'capture_commit':os.environ['GITHUB_SHA'],'capture_run':os.environ['GITHUB_RUN_ID'],'renderer':'Robolectric native API34','palette':'SWISS','font_scale':1.0,'real_weather':False,'physical_device':False,'storage_writes':False,'provider_requests':False,'map_actions':False,'files':manifest},sort_keys=True,indent=2)+'\n')
+          print('ROUND4B_WEATHER_NATIVE_CAPTURE_COUNT=4 synthetic Robolectric; no physical-device claim')
+          PYCODE
+      - name: Upload only four verified native fixture screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-round4b-weather-native-screenshots
+          path: |
+            ${{ runner.temp }}/round4b-weather-final-native-png/round4b-weather-empty.png
+            ${{ runner.temp }}/round4b-weather-final-native-png/round4b-weather-synthetic-source.png
+            ${{ runner.temp }}/round4b-weather-final-native-png/round4b-weather-synthetic-now-sixhour.png
+            ${{ runner.temp }}/round4b-weather-final-native-png/round4b-weather-synthetic-hourly-sixhour.png
+            ${{ runner.temp }}/round4b-weather-final-native-png/manifest.json
+          if-no-files-found: error
+          retention-days: 7
