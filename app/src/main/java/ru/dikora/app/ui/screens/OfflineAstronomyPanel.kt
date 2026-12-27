@@ -419,9 +419,9 @@ internal fun OfflineAstronomyPanel(
     val date = if (showsSun) lon?.let { if (solarDateMode) localMeanSolarDate(now, it)?.plusDays(shift.toLong())
         else solarDateForCivilDay(civilDate, it, zone) } else null
     val twilight = remember(date, lat, lon) {
-        if (date != null && lat != null) estimateCivilTwilight(date, lat, lon) else null
+        if (date != null && lat != null && lon != null) estimateCivilTwilight(date, lat, lon) else null
     }
-    val estimate = remember(date, lat, lon) { if (date != null && lat != null) estimateSolarDay(date, lat, lon) else null }
+    val estimate = remember(date, lat, lon) { if (date != null && lat != null && lon != null) estimateSolarDay(date, lat, lon) else null }
     val moonInstant = remember(civilDate, zone, shift, now, solarDateMode) {
         when {
             shift == 0 -> now
