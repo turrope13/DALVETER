@@ -514,7 +514,7 @@ fun AiAssistantScreen(
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             if (maxHeight.value.isFinite()) {
                                 val railMax = (maxWidth - 24.dp).coerceAtLeast(48.dp)
-                                Column(Modifier.fillMaxWidth().heightIn(max = maxHeight * 0.40f).verticalScroll(rememberScrollState())) {
+                                Column(Modifier.fillMaxWidth().heightIn(max = maxHeight * 0.45f).verticalScroll(rememberScrollState())) {
                                     actualControls(railMax)
                                 }
                             } else actualControls(null)
