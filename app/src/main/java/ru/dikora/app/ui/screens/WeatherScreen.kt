@@ -1758,7 +1758,8 @@ private fun formatNumber(number: Double?): String = number?.let { String.format(
 
 /** A separate six-hour accumulation. Do not round a small amount into a false zero. */
 internal fun weatherSixHourPrecipitationAmount(value: Double): String =
-    java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString().replace('.', ',')
+    if (value > 0.0 && value < 0.001) "< 0,001"
+    else java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString().replace('.', ',')
 
 internal fun weatherSixHourPrecipitationLabel(value: Double): String =
     "Осадки за следующие 6 часов: ${weatherSixHourPrecipitationAmount(value)} мм"
