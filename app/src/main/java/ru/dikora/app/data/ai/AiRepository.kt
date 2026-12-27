@@ -154,7 +154,12 @@ class AiRepository(
         mode: AiMode,
         encyclopediaOnly: Boolean,
     ): AiWriteResult {
-        val question = sanitizeAiText(prompt).trim()
+        val usb = if (isPcCommand(prompt)) {
+            if (encyclopediaOnly || !ru.dikora.app.BuildConfig.DEBUG || mode != AiMode.LOCAL)
+                return AiWriteResult.Failure("Режим ПК доступен только в локальном чате тестовой версии.")
+            parseUsbPrompt(prompt) ?: return AiWriteResult.Failure("Введи /pc, 8 цифр с экрана ПК и вопрос до 800 символов.")
+        } else null
+        val question = usb?.second ?: sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot ?: return AiWriteResult.Failure((storage.load() as? AiLoadResult.Failure)?.message ?: "Не удалось прочитать историю AI.")
         val conversation = before.conversations.singleOrNull { it.id == conversationId }
@@ -171,7 +176,7 @@ class AiRepository(
         } ?: findFishingMethodsGuide(question, mode, conversation.context)
         val fixedAppHelp = AiTopicRouting.isFixedAppHelp(question)
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
-        val context = if (fieldGuide != null) {
+        val context = if (usb != null || fieldGuide != null) {
             AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false)
         } else if (encyclopediaOnly) try {
             gateway.read(preferences.copy(usePersonalData = false), AiLaunchContext(), AiModule.KNOWLEDGE)
@@ -189,7 +194,7 @@ class AiRepository(
         val isGearPriceSearch = listOf("найди", "купить", "цена", "цены", "дешевле", "эхолот", "катушк", "палатк", "комплект").any { question.contains(it, true) } &&
             (question.contains("руб", true) || question.contains("купить", true) || question.contains("дешев", true) || question.contains("эхолот", true) || question.contains("катушк", true))
         val structured = useLocalEvidence(requested, mode, conversation.context)
-        val productReport = if (fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
+        val productReport = if (usb == null && fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
             internetSearchEngine.searchProducts(question, isOnline = true, context.records)
         } else null
 
@@ -223,6 +228,13 @@ class AiRepository(
         } else if (fixedAppHelp) {
             // Fixed application guidance must not be sent to a model or read personal stores.
             engine.answer(question, mode, conversation.context, context).copy(providerAttribution = AiProviderType.DETERMINISTIC_CORE)
+        } else if (usb != null) {
+            if (preferences.providerMode != AiProviderMode.AUTO || structured)
+                return AiWriteResult.Failure("Для обычного вопроса к ПК выбери автоматический режим без анализа личных данных.")
+            val reply = askUsbQwen(usb.first, question)
+                ?: return AiWriteResult.Failure("ПК не ответил. Проверь USB и код или задай вопрос без /pc.")
+            AiAnswer(text = "Qwen на ПК · ответ модели, возможны ошибки\n\n$reply", mode = mode,
+                evidenceSummary = "Qwen 2.5 1.5B на ПК через USB. Без истории и записей приложения.")
         } else if (structured) {
             engine.answer(question, mode, conversation.context, context, previous,
                 preferences.userProfile, preferences.feedbackProfile)
@@ -320,6 +332,7 @@ class AiRepository(
         mode: AiMode,
         onToken: suspend (String) -> Unit
     ): AiWriteResult {
+        if (isPcCommand(prompt)) return ask(conversationId, prompt, mode)
         val question = sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot
@@ -537,4 +550,46 @@ internal fun deleteConfirmedLocalAiConversation(storage: AiStorage, expected: Ai
         val current = snapshot.conversations.singleOrNull { it.id == expected.id }
         require(current == expected) { "Диалог изменился или уже удалён. Проверь историю и подтверди удаление заново." }
         snapshot.copy(conversations = snapshot.conversations.filterNot { it.id == expected.id })
+    }
+
+private fun isPcCommand(prompt: String): Boolean =
+    prompt.trimStart().startsWith("/pc", ignoreCase = true)
+
+internal fun parseUsbPrompt(prompt: String): Pair<String, String>? {
+    val match = Regex("""(?i)/pc +([0-9]{8}) +([^\r\n]{1,800})""").matchEntire(prompt.trim()) ?: return null
+    val question = sanitizeAiText(match.groupValues[2]).trim()
+    if (question.isEmpty() || question.any { it.isISOControl() }) return null
+    return match.groupValues[1] to question
+}
+
+private suspend fun askUsbQwen(pin: String, question: String): String? =
+    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        try {
+            android.net.LocalSocket().use { socket ->
+                socket.connect(android.net.LocalSocketAddress("dalveter_qwen_v1"))
+                // Only accept the shell-owned adbd reverse socket on production Android devices.
+                if (socket.peerCredentials.uid != 2000) return@withContext null
+                socket.soTimeout = 95000
+                currentCoroutineContext().ensureActive()
+                socket.outputStream.write("$pin $question\n".toByteArray(Charsets.UTF_8))
+                val bytes = socket.inputStream.buffered()
+                val line = java.io.ByteArrayOutputStream()
+                while (line.size() < 20000) {
+                    val b = bytes.read()
+                    if (b == -1) return@withContext null
+                    if (b == 10) break
+                    line.write(b)
+                }
+                if (line.size() >= 20000) return@withContext null
+                org.json.JSONObject(line.toString("UTF-8")).getString("text").trim().ifEmpty { null }
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: java.io.IOException) {
+            null
+        } catch (_: org.json.JSONException) {
+            null
+        } catch (_: SecurityException) {
+            null
+        }
     }
