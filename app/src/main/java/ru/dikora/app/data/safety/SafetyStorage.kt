@@ -50,6 +50,28 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
         }
     }
 
+    /** Keep the actual storage lock through private completion and durable acknowledgment. */
+    internal fun withStableResolutionRead(
+        scope: SafetyCurrentRecoveryScope,
+        resolveRequests: (SafetySnapshot, () -> Boolean) -> SafetyCurrentResolutionOutcome
+    ): SafetyCurrentResolutionOutcome = synchronized(LOCK) {
+        try {
+            if (!scope.stillReady()) return@synchronized SafetyCurrentResolutionOutcome.UNRESOLVED
+            val raw = preferences.getString(SNAPSHOT_KEY, null)
+            if (!scope.stillReady()) return@synchronized SafetyCurrentResolutionOutcome.UNRESOLVED
+            val snapshot = if (raw == null) SafetySnapshot() else decode(raw, forMutation = true)
+            validate(snapshot)
+            fun sameRaw(): Boolean = preferences.getString(SNAPSHOT_KEY, null) == raw
+            if (!scope.stillReady() || !sameRaw() || !scope.stillReady())
+                return@synchronized SafetyCurrentResolutionOutcome.UNRESOLVED
+            resolveRequests(snapshot, ::sameRaw)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            scope.failureOutcome()
+        }
+    }
+
     override fun update(transform: (SafetySnapshot) -> SafetySnapshot): SafetyWriteResult {
         val lease = LocalRestoreWriteBarrier.instance.tryWriter()
             ?: return SafetyWriteResult.Failure("Запись временно заблокирована операцией восстановления.")

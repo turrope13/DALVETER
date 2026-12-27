@@ -16,6 +16,13 @@ internal object SafetyReminderReconciler {
         if (!scope.stillReady()) SafetyCurrentReconciliationOutcome.UNRESOLVED else block()
     }
 
+    internal fun resolveCurrentRecoveryRequests(
+        scope: SafetyCurrentRecoveryScope,
+        block: () -> SafetyCurrentResolutionOutcome
+    ): SafetyCurrentResolutionOutcome = synchronized(lock) {
+        if (!scope.stillReady()) SafetyCurrentResolutionOutcome.UNRESOLVED else block()
+    }
+
     fun <T> mutate(rejected: () -> T, block: () -> T): T =
         withRestoreDocumentWrite(rejected) { synchronized(lock) { block() } }
 

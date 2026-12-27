@@ -29,11 +29,16 @@ internal class SafetyDeferredMarkerStore(context: Context) {
     private val appContext = context.applicationContext
 
     private enum class NoticeState { NOTICE_NOT_REQUESTED, NOTICE_REQUESTED }
-    private data class Record(val generation: UUID, val reason: SafetyDeferredReason, val notice: NoticeState)
+    private data class Anchor(val id: UUID, val phase: RestoreJournalPhase)
+    private data class Record(val generation: UUID, val reason: SafetyDeferredReason, val notice: NoticeState,
+        val anchor: Anchor? = null)
     private data class DirectoryIdentity(val path: Path, val key: String)
     private data class Scope(val parent: DirectoryIdentity, val root: DirectoryIdentity, val journal: DirectoryIdentity)
 
-    fun mark(reason: SafetyDeferredReason): SafetyDeferredMarkOutcome = synchronized(lock) {
+    fun mark(reason: SafetyDeferredReason): SafetyDeferredMarkOutcome =
+        synchronized(SafetyDeferredRecoverySerialization.lock) { markSerialized(reason) }
+
+    private fun markSerialized(reason: SafetyDeferredReason): SafetyDeferredMarkOutcome = synchronized(lock) {
         try {
             val scope = requireNotNull(scope(create = true))
             guard(scope)
@@ -42,7 +47,11 @@ internal class SafetyDeferredMarkerStore(context: Context) {
                 guard(scope)
                 check(readRecord(scope) == existing)
                 guard(scope)
-                return@synchronized SafetyDeferredMarkOutcome.COALESCED
+                if (existing.anchor == null) return@synchronized SafetyDeferredMarkOutcome.COALESCED
+                // A genuinely new deferred event never reuses a completed generation.
+                val fresh = Record(UUID.randomUUID(), reason, NoticeState.NOTICE_NOT_REQUESTED)
+                replaceGeneration(scope, existing, fresh)
+                return@synchronized SafetyDeferredMarkOutcome.CREATED
             }
             val record = Record(UUID.randomUUID(), reason, NoticeState.NOTICE_NOT_REQUESTED)
             val expected = encode(record)
@@ -92,11 +101,8 @@ internal class SafetyDeferredMarkerStore(context: Context) {
             guard(scope)
             check(readRecord(scope) == record)
             guard(scope)
-            PendingEligibilityObservation(
-                record.generation, record.reason, record.notice == NoticeState.NOTICE_REQUESTED,
-                listOf(scope.parent.path to scope.parent.key, scope.root.path to scope.root.key,
-                    scope.journal.path to scope.journal.key)
-            )
+            if (record.anchor != null) return@synchronized null
+            pendingObservation(scope, record)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -112,6 +118,7 @@ internal class SafetyDeferredMarkerStore(context: Context) {
             guard(scope)
             check(readRecord(scope) == record)
             guard(scope)
+            if (record.anchor != null) return@synchronized null
             NoticeCandidate(record.generation, record.notice == NoticeState.NOTICE_REQUESTED)
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -129,7 +136,7 @@ internal class SafetyDeferredMarkerStore(context: Context) {
             val scope = requireNotNull(scope(create = false))
             guard(scope)
             val original = requireNotNull(readRecord(scope))
-            check(original.generation == generation)
+            check(original.generation == generation && original.anchor == null)
             val path = scope.root.path.resolve(FILE_NAME)
             val before = restoreAttributes(path)
             val oldBytes = encode(original)
@@ -183,7 +190,19 @@ internal class SafetyDeferredMarkerStore(context: Context) {
             val record = readRecord(scope)
             guard(scope)
             check(actualJournalAssessment() == journal)
-            if (record != null) SafetyRecoveryStatus.PENDING else SafetyRecoveryStatus.CHECKING
+            if (record == null) return@synchronized SafetyRecoveryStatus.CHECKING
+            val anchor = record.anchor ?: return@synchronized SafetyRecoveryStatus.PENDING
+            val terminal = SafetyDeferredReconciliationEligibility(appContext).observeTerminal()
+                ?: return@synchronized SafetyRecoveryStatus.CHECKING
+            if (terminal.record.id != anchor.id || terminal.record.state != anchor.phase ||
+                terminal.record != journal.record) return@synchronized SafetyRecoveryStatus.CHECKING
+            guard(scope)
+            check(readRecord(scope) == record && actualJournalAssessment() == journal)
+            check(SafetyDeferredReconciliationEligibility(appContext).observeTerminal() == terminal)
+            guard(scope)
+            check(readRecord(scope) == record &&
+                SafetyDeferredReconciliationEligibility(appContext).observeTerminal() == terminal)
+            SafetyRecoveryStatus.CLEAR
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -199,7 +218,7 @@ internal class SafetyDeferredMarkerStore(context: Context) {
             val scope = scope(create = false) ?: return@synchronized false
             guard(scope)
             val record = readRecord(scope) ?: return@synchronized false
-            if (record.generation != generation) return@synchronized false
+            if (record.generation != generation || record.anchor != null) return@synchronized false
             guard(scope)
             check(actualJournalAssessment() == assessment && readRecord(scope) == record)
             guard(scope)
@@ -208,6 +227,109 @@ internal class SafetyDeferredMarkerStore(context: Context) {
             throw cancelled
         } catch (_: Exception) {
             false
+        }
+    }
+
+    private fun pendingObservation(scope: Scope, record: Record): PendingEligibilityObservation =
+        PendingEligibilityObservation(record.generation, record.reason,
+            record.notice == NoticeState.NOTICE_REQUESTED,
+            listOf(scope.parent.path to scope.parent.key, scope.root.path to scope.root.key,
+                scope.journal.path to scope.journal.key))
+
+    /**
+     * No standalone clearing API. The actual nonreturned worker scope owns a single completion
+     * after private per-plan evidence, while normal lease, serial, scheduler and storage locks
+     * remain held. The live guard checks raw current data and active platform admission.
+     */
+    internal fun publishCurrentResolution(
+        worker: SafetyCurrentRecoveryScope,
+        pending: PendingEligibilityObservation,
+        terminal: SafetyDeferredReconciliationEligibility.TerminalObservation,
+        sameCurrentAndPermission: () -> Boolean
+    ): SafetyCurrentResolutionOutcome = synchronized(lock) {
+        try {
+            check(worker.matchesCompletion(pending, terminal))
+            check(worker.terminalUnchanged() && sameCurrentAndPermission())
+            val scope = requireNotNull(scope(create = false))
+            guard(scope)
+            val original = requireNotNull(readRecord(scope))
+            check(original.anchor == null && pendingObservation(scope, original) == pending)
+            val resolved = original.copy(anchor = Anchor(terminal.record.id, terminal.record.state))
+            val path = scope.root.path.resolve(FILE_NAME)
+            val staged = scope.root.path.resolve(RESOLUTION_STAGE)
+            val before = restoreAttributes(path)
+            val oldBytes = encode(original)
+            val expected = encode(resolved)
+            fun originalUnchanged() {
+                guard(scope)
+                check(sameRestoreFile(before, restoreAttributes(path)))
+                check(readBounded(path).contentEquals(oldBytes))
+                check(worker.matchesCompletion(pending, terminal))
+                check(worker.terminalUnchanged() && sameCurrentAndPermission() && worker.terminalUnchanged())
+                guard(scope)
+                check(sameRestoreFile(before, restoreAttributes(path)) && readBounded(path).contentEquals(oldBytes))
+            }
+            originalUnchanged()
+            check(names(scope.root.path) == setOf(FILE_NAME))
+            writeNew(staged, expected)
+            // While OUR exact stage exists, validate it and original independently instead of
+            // treating it as a valid ordinary marker observation. No adoption of foreign stages.
+            val stagedIdentity = restoreAttributes(staged)
+            originalUnchanged()
+            check(names(scope.root.path) == setOf(FILE_NAME, RESOLUTION_STAGE))
+            check(sameRestoreFile(stagedIdentity, restoreAttributes(staged)) && readBounded(staged).contentEquals(expected))
+            originalUnchanged()
+            check(names(scope.root.path) == setOf(FILE_NAME, RESOLUTION_STAGE))
+            check(sameRestoreFile(stagedIdentity, restoreAttributes(staged)) && readBounded(staged).contentEquals(expected))
+            // Mark possible publication before the atomic syscall. If it throws, do not claim
+            // acknowledgment or attempt to repair either record.
+            worker.notePublicationPossible()
+            Files.move(staged, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+            guard(scope)
+            check(names(scope.root.path) == setOf(FILE_NAME))
+            check(sameRestoreFile(stagedIdentity, restoreAttributes(path)))
+            check(readBounded(path).contentEquals(expected) && readRecord(scope) == resolved)
+            check(worker.terminalUnchanged() && sameCurrentAndPermission() && worker.terminalUnchanged())
+            guard(scope)
+            check(readRecord(scope) == resolved && sameRestoreFile(stagedIdentity, restoreAttributes(path)))
+            check(worker.terminalUnchanged() && sameCurrentAndPermission() && worker.terminalUnchanged())
+            guard(scope)
+            SafetyCurrentResolutionOutcome.RESOLUTION_CONFIRMED
+        } catch (cancelled: CancellationException) {
+            if (worker.failureOutcome() == SafetyCurrentResolutionOutcome.UNCONFIRMED)
+                SafetyCurrentResolutionOutcome.UNCONFIRMED else throw cancelled
+        } catch (_: Exception) {
+            worker.failureOutcome()
+        }
+    }
+
+    private fun replaceGeneration(scope: Scope, original: Record, fresh: Record) {
+        val path = scope.root.path.resolve(FILE_NAME)
+        val stage = scope.root.path.resolve(GENERATION_STAGE)
+        val before = restoreAttributes(path)
+        val old = encode(original)
+        val expected = encode(fresh)
+        guard(scope)
+        check(names(scope.root.path) == setOf(FILE_NAME) && readBounded(path).contentEquals(old))
+        writeNew(stage, expected)
+        val identity = restoreAttributes(stage)
+        guard(scope)
+        check(names(scope.root.path) == setOf(FILE_NAME, GENERATION_STAGE))
+        check(sameRestoreFile(before, restoreAttributes(path)) && readBounded(path).contentEquals(old))
+        check(sameRestoreFile(identity, restoreAttributes(stage)) && readBounded(stage).contentEquals(expected))
+        guard(scope)
+        check(sameRestoreFile(before, restoreAttributes(path)) && sameRestoreFile(identity, restoreAttributes(stage)))
+        Files.move(stage, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+        guard(scope)
+        check(sameRestoreFile(identity, restoreAttributes(path)) && readRecord(scope) == fresh)
+        guard(scope)
+    }
+
+    private fun writeNew(path: Path, bytes: ByteArray) {
+        FileChannel.open(path, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS).use { output ->
+            val buffer = ByteBuffer.wrap(bytes)
+            while (buffer.hasRemaining()) check(output.write(buffer) > 0)
+            output.force(true)
         }
     }
 
@@ -251,7 +373,10 @@ internal class SafetyDeferredMarkerStore(context: Context) {
     }
 
     private fun encode(record: Record): ByteArray {
-        val body = "1|PENDING|${record.generation}|${record.reason.name}|${record.notice.name}\n".toByteArray(Charsets.UTF_8)
+        val anchor = record.anchor
+        val body = (if (anchor == null) "1|PENDING|${record.generation}|${record.reason.name}|${record.notice.name}\n"
+            else "2|RESOLVED|${record.generation}|${record.reason.name}|${record.notice.name}|${anchor.id}|${anchor.phase.name}\n")
+            .toByteArray(Charsets.UTF_8)
         return (body + "sha256|${sha(body)}\n".toByteArray(Charsets.UTF_8)).also { check(it.size in 1..512) }
     }
 
@@ -261,9 +386,17 @@ internal class SafetyDeferredMarkerStore(context: Context) {
         val lines = text.split('\n')
         check(lines.size == 3 && lines.last().isEmpty())
         val fields = lines[0].split('|')
-        check(fields.size == 5 && fields[0] == "1" && fields[1] == "PENDING")
+        val anchor = when {
+            fields.size == 5 && fields[0] == "1" && fields[1] == "PENDING" -> null
+            fields.size == 7 && fields[0] == "2" && fields[1] == "RESOLVED" -> {
+                val id = UUID.fromString(fields[5]); check(id.toString() == fields[5])
+                val phase = RestoreJournalPhase.valueOf(fields[6]); check(phase.isTerminal)
+                Anchor(id, phase)
+            }
+            else -> error("Unrecognized deferred record")
+        }
         val id = UUID.fromString(fields[2]); check(id.toString() == fields[2])
-        val record = Record(id, SafetyDeferredReason.valueOf(fields[3]), NoticeState.valueOf(fields[4]))
+        val record = Record(id, SafetyDeferredReason.valueOf(fields[3]), NoticeState.valueOf(fields[4]), anchor)
         check(encode(record).contentEquals(bytes))
         return record
     }
@@ -302,6 +435,8 @@ internal class SafetyDeferredMarkerStore(context: Context) {
         const val ROOT_NAME = "safety-deferred-v1"
         const val FILE_NAME = "safety-deferred.state"
         const val NOTICE_STAGE = "safety-deferred.notice-pending"
+        const val RESOLUTION_STAGE = "safety-deferred.resolution-pending"
+        const val GENERATION_STAGE = "safety-deferred.generation-pending"
         val lock = Any()
     }
 }

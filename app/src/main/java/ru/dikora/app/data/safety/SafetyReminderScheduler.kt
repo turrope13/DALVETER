@@ -67,6 +67,46 @@ class SafetyReminderScheduler(private val context: Context) {
             }
         }
 
+    internal fun resolveCurrentRecoveryRequests(
+        scope: SafetyCurrentRecoveryScope,
+        complete: (() -> Boolean) -> SafetyCurrentResolutionOutcome
+    ): SafetyCurrentResolutionOutcome =
+        SafetyReminderReconciler.resolveCurrentRecoveryRequests(scope) recovery@{
+            if (!scope.stillReady()) return@recovery SafetyCurrentResolutionOutcome.UNRESOLVED
+            SharedPreferencesSafetyStorage(appContext).withStableResolutionRead(scope) { snapshot, sameRaw ->
+                fun currentGuard(): Boolean = scope.stillReady() && sameRaw() && scope.stillReady()
+                resolveFreshCurrentRequests(snapshot.plans, ::currentGuard, sameRaw, complete)
+            }
+        }
+
+    private fun resolveFreshCurrentRequests(
+        plans: List<SafetyPlan>,
+        currentGuard: () -> Boolean, sameRaw: () -> Boolean,
+        complete: (() -> Boolean) -> SafetyCurrentResolutionOutcome
+    ): SafetyCurrentResolutionOutcome {
+        val unresolved = SafetyCurrentResolutionOutcome.UNRESOLVED
+        // This call is private and constructs/verifies all per-plan evidence itself.
+        if (verifyFreshCurrentRequests(plans, currentGuard) !=
+            SafetyCurrentReconciliationOutcome.CURRENT_REQUESTS_VERIFIED) return unresolved
+        val active = plans.any { it.status == SafetyPlanStatus.ACTIVE && (it.returnAt ?: 0L) > 0L }
+        fun sameCurrentAndPermission(): Boolean = sameRaw() && (!active || (
+            notificationsAllowed() &&
+            (appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager)
+                ?.getNotificationChannel(CHANNEL_ID)?.importance?.let { it != NotificationManager.IMPORTANCE_NONE } == true
+        )) && sameRaw()
+        if (!currentGuard() || !sameCurrentAndPermission() || !currentGuard()) return unresolved
+        if (!cancelGenericRecoveryNotice { currentGuard() && sameCurrentAndPermission() && currentGuard() } || !currentGuard() || !sameCurrentAndPermission() || !currentGuard())
+            return unresolved
+        return complete(::sameCurrentAndPermission)
+    }
+
+    private fun cancelGenericRecoveryNotice(stillReady: () -> Boolean): Boolean {
+        val manager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
+        if (!stillReady()) return false
+        manager.cancel(SafetyDeferredRecoveryNotice.TAG, SafetyDeferredRecoveryNotice.ID)
+        return true
+    }
+
     private data class RequestedAlarm(val kind: String, val at: Long, val deadline: Long)
     private enum class AlarmCancellation { ABSENT, CANCELLED }
 

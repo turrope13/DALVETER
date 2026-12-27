@@ -82,10 +82,12 @@ internal class SafetyReceiverAdmission private constructor(
 
         private fun defer(context: Context, reason: SafetyDeferredReason) {
             try {
-                when (SafetyDeferredMarkerStore(context).mark(reason)) {
-                    SafetyDeferredMarkOutcome.CREATED, SafetyDeferredMarkOutcome.COALESCED ->
-                        SafetyDeferredRecoveryNotice(context).request()
-                    SafetyDeferredMarkOutcome.UNRESOLVED -> Unit
+                synchronized(SafetyDeferredRecoverySerialization.lock) {
+                    when (SafetyDeferredMarkerStore(context).mark(reason)) {
+                        SafetyDeferredMarkOutcome.CREATED, SafetyDeferredMarkOutcome.COALESCED ->
+                            SafetyDeferredRecoveryNotice(context).request()
+                        SafetyDeferredMarkOutcome.UNRESOLVED -> Unit
+                    }
                 }
             } catch (_: Exception) {
                 // The ordinary receiver path remains blocked even if the independent marker or
