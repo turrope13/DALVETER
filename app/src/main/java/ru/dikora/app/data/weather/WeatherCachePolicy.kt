@@ -12,6 +12,7 @@ internal fun forecastPayloadUsable(f: WeatherForecast): Boolean {
         if (!(p.time > 0L &&
             valid(p.temperatureC, -100.0..70.0) && valid(p.feelsLikeC, -100.0..70.0) &&
             valid(p.windSpeedMps, 0.0..150.0) && valid(p.windGustMps, 0.0..150.0) &&
+            valid(p.precipitationNext6hMm, 0.0..1000.0) &&
             valid(p.precipitationMm, 0.0..1000.0) && valid(p.pressureHpa, 100.0..1200.0) &&
             valid(p.visibilityKm, 0.0..1000.0) &&
             percent(p.precipitationProbabilityPercent) && percent(p.humidityPercent) && percent(p.cloudCoverPercent) &&
