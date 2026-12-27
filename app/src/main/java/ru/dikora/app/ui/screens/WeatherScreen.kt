@@ -690,7 +690,7 @@ fun WeatherScreen(
                     } else when (val result = forecast) {
                         is WeatherForecastResult.Available -> {
                             val status = result.forecast.status(forecastClock)
-                            StatusCard(status, forecastStatusDetail(result, status, forecastClock))
+                            StatusCard(status, forecastStatusDetail(result, status, forecastClock), canonicalCurrent=canonicalChrome!=null)
                             val points = if (selectedSection == WeatherSection.HOURLY) result.forecast.hourly else result.forecast.daily
                             WeatherTemperatureChart(points)
                             WindIndicatorCard(points)
@@ -1108,6 +1108,7 @@ private fun WeatherPresentationCard(
     modifier: Modifier,
     allowGlass: Boolean = true,
     swissForecastPanel: Boolean = false,
+    canonicalAnalysisPanel: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
@@ -1122,7 +1123,16 @@ private fun WeatherPresentationCard(
         AppearanceGlassMode.CLEAR -> DalveterGlassFinish.CLEAR
     }
     val swiss = if (allowGlass && swissForecastPanel) weatherSwissEditorialTokensOrNull() else null
-    if (swiss != null) {
+    val canonicalAnalysis = if (allowGlass && canonicalAnalysisPanel) weatherSwissCanonicalChromeOrNull() else null
+    if (canonicalAnalysis != null) {
+        Card(
+            modifier = modifier,
+            shape = RoundedCornerShape(0.dp),
+            colors = CardDefaults.cardColors(containerColor = canonicalAnalysis.canvas, contentColor = canonicalAnalysis.ink),
+            border = BorderStroke(1.dp, canonicalAnalysis.rule),
+            content = content,
+        )
+    } else if (swiss != null) {
         Card(
             modifier = modifier.testTag("weather-swiss-real-point"),
             shape = RoundedCornerShape(0.dp),
@@ -1328,7 +1338,7 @@ internal fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.Wea
     val color = MaterialTheme.colorScheme.primary
     val background = MaterialTheme.colorScheme.surfaceVariant
     val grid = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.30f)
-    WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+    WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), canonicalAnalysisPanel = true) {
         Column(Modifier.padding(weatherPanelPadding(12.dp))) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 WeatherMetricBadge(R.drawable.dv_weather_metric_temperature)
@@ -1399,7 +1409,7 @@ private fun WindIndicatorCard(points: List<ru.dikora.app.data.weather.WeatherFor
         points.firstOrNull { it.windSpeedMps != null }
     }
     if (current == null) {
-        WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), canonicalAnalysisPanel = true) {
             Column(Modifier.padding(weatherPanelPadding(12.dp))) {
                 Text("Ветер", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
