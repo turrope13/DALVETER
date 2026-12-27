@@ -193,6 +193,323 @@ class AiSyntheticPilotAttributionRootUiTest {
         History(raw,snapshot,fake)
     }
 
+    @Test @Config(qualifiers="ru-rRU-sw320dp-w320dp-h760dp-mdpi",fontScale=2f)
+    fun actualCompactControlsReachability()=renderCompactControls()
+
+    private fun renderCompactControls() {
+        val case="controlsLarge";val remote=false;val widthExpected=320;val heightExpected=760;val fontExpected=2f
+        diagnosticCase=case
+        val label="Инструменты"; val slug="tools"; val caseBits="11001"
+        val dark = false
+        // Intentionally OFF: editorial reference photography is not a glass effect.
+        val expectedRaw = "4|swiss|default|outline|off|50|normal|comfortable|inherit|system|flat"
+        val appearance = AppearanceCodec.decode(expectedRaw)
+        assertEquals(AppearanceBasePalette.SWISS, appearance.basePalette)
+        assertEquals(expectedRaw, AppearanceCodec.encode(appearance))
+        val colors = resolveDalveterAppearanceScheme(appearance, dark)
+        val swiss = resolveDalveterSwissPresentation(colors, appearance)
+        assertEquals(Color.White, swiss.canvas)
+        assertEquals(Color(0xFFE9111C), swiss.actionFill)
+        fun contrast(a: Color, b: Color): Float {
+            val x=a.luminance(); val y=b.luminance()
+            return (maxOf(x,y)+.05f)/(minOf(x,y)+.05f)
+        }
+        assertTrue(contrast(swiss.ink,swiss.panel)>=4.5f)
+        assertTrue(contrast(swiss.accentText,swiss.panel)>=4.5f)
+        assertTrue(contrast(swiss.actionInk,swiss.actionFill)>=4.5f)
+        val context = compose.activity.applicationContext
+        val permissions=arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION,
+            Manifest.permission.INTERNET,Manifest.permission.POST_NOTIFICATIONS)
+        shadowOf(RuntimeEnvironment.getApplication()).denyPermissions(*permissions)
+        // The acceptance-pilot test variant can enable the feature flag; no region means
+        // MetCityPilotForecast returns before center/cache/transport. Denied INTERNET and
+        // explicit no-click checks below are kept for either actual build variant.
+        val pilotEnabled=ru.dikora.app.ui.screens.metCityPilotEnabled()
+        val store = LocalStore(context)
+        val prefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        val key = AppearancePreferences.DOCUMENT_KEY
+        val oldRaw = prefs.getString(key, null)
+        val oldAppearancePresent = prefs.contains(key)
+        val local = context.getSharedPreferences("dikora_local", Context.MODE_PRIVATE)
+        val oldWelcome = if (local.contains("welcome_complete")) local.getBoolean("welcome_complete", false) else null
+        val oldDark = if (local.contains("dark_theme")) local.getBoolean("dark_theme", false) else null
+        val mapNetwork = context.getSharedPreferences("map_network", Context.MODE_PRIVATE)
+        val mapConsentPresent = mapNetwork.contains("enabled")
+        val legacy = local.getString("journal_entries", null)
+        val legacyPresent = local.contains("journal_entries")
+        val places = local.getString("saved_places", null)
+        val placesPresent = local.contains("saved_places")
+        assertTrue("Only absent or empty synthetic legacy data", legacy == null || legacy == "[]")
+        assertTrue("Only absent or empty synthetic places", places == null || places == "[]")
+        // These data namespaces must be empty before and after the screenshots; no
+        // private values or IDs are returned in a failure message. The Room schema
+        // may initialize in a test sandbox, but its actual rows must stay empty.
+        val emptyNamespaces = listOf("dikora_planner", "dikora_planner_favorites", "dikora_planner_gear_prep",
+            "dikora_planner_trip_links", "dikora_journal_preferences", "dikora_journal_gear", "dikora_gear", "dikora_place_visits",
+            "dikora_weather", "dalveter_met_city_pilot", "dikora_safety", "dikora_knowledge_personal", "dikora_knowledge_search", "dikora_knowledge_collections")
+        fun assertRawUnchanged() {
+            for(permission in permissions) assertEquals(PackageManager.PERMISSION_DENIED,context.checkSelfPermission(permission))
+            assertFalse("No synthetic pilot retry files",Files.exists(context.filesDir.resolve("met-city-pilot").toPath(),LinkOption.NOFOLLOW_LINKS))
+            assertTrue("Only synthetic guest with no region", store.homeRegionId == null &&
+                !local.contains("home_region_id_v1") && local.getString("home_region_id_v1", null) == null)
+            assertFalse("No map consent", mapNetwork.getBoolean("enabled", false))
+            assertEquals(mapConsentPresent, mapNetwork.contains("enabled"))
+            assertTrue("Legacy journal unchanged", local.getString("journal_entries", null) == legacy &&
+                local.contains("journal_entries") == legacyPresent)
+            assertTrue("Saved places unchanged", local.getString("saved_places", null) == places &&
+                local.contains("saved_places") == placesPresent)
+            for (name in emptyNamespaces) assertTrue("Only empty synthetic domain namespaces",
+                context.getSharedPreferences(name, Context.MODE_PRIVATE).all.isEmpty())
+        }
+        assertRawUnchanged()
+        assertEmptyPlanner(context)
+        // All stronger raw/privacy guards must pass before any fresh synthetic schema is created.
+        val journal = prepareFreshJournal(context, caseBits, dark)
+        assertEmptyJournal(context, journal, JournalGuardPhase.BEFORE_ROOT, rootReadWitness = false)
+        var rootReadWitness = false
+        fun assertReadyGuest(phase: JournalGuardPhase = JournalGuardPhase.ROOT_READY) {
+            assertRawUnchanged()
+            assertEmptyPlanner(context)
+            assertEmptyJournal(context, journal, phase, rootReadWitness)
+            assertEquals(expectedRaw, prefs.getString(key, null))
+            assertEquals(appearance, AppearancePreferences.read(context))
+            assertEquals(dark, store.isDarkTheme)
+        }
+        var primaryFailure: Throwable? = null
+        try {
+            assertEquals(PreferenceWriteResult.CONFIRMED, store.saveWelcome(true))
+            assertEquals(PreferenceWriteResult.CONFIRMED, store.saveDarkTheme(dark))
+            assertEquals(PreferenceWriteResult.CONFIRMED, AppearancePreferences.save(context, appearance))
+            val appRoot=context.dataDir.canonicalFile
+            val sandbox=RuntimeEnvironment.getTempDirectory().basePath.toFile().canonicalFile
+            val aiFile=File(appRoot,"shared_prefs/"+SharedPreferencesAiStorage.PREFERENCES_NAME+".xml")
+            assertTrue(contained(sandbox,appRoot)&&ordinaryCanonicalPath(aiFile)&&contained(appRoot,aiFile.canonicalFile))
+            assertTrue(Files.notExists(aiFile.toPath(),LinkOption.NOFOLLOW_LINKS)&&Files.notExists(File(aiFile.path+".bak").toPath(),LinkOption.NOFOLLOW_LINKS))
+            val aiPrefs=context.getSharedPreferences(SharedPreferencesAiStorage.PREFERENCES_NAME,Context.MODE_PRIVATE)
+            assertTrue(aiPrefs.all.isEmpty())
+            ownedAi=aiPrefs
+            ownedAiContext=context
+            val fixture=createHistory(context,aiPrefs,remote)
+            assertReadyGuest(JournalGuardPhase.PREPARED_BEFORE_ROOT)
+            compose.activityRule.scenario.onActivity { it.enableEdgeToEdge() }
+            var width = 0
+            var height = 0
+            var density = 0f
+            var font = 0f
+            var rootContextMatches = false
+            compose.setContent {
+                val configuration = LocalConfiguration.current
+                val localDensity = LocalDensity.current
+                val rootContext = LocalContext.current.applicationContext
+                SideEffect {
+                    width = configuration.screenWidthDp; height = configuration.screenHeightDp
+                    density = localDensity.density; font = localDensity.fontScale
+                    rootContextMatches = rootContext === context
+                }
+                DikoraApp()
+            }
+            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(60)
+            await(bottomTab("Главная"), deadline).assertIsDisplayed().assertIsSelected()
+            compose.runOnIdle {
+                assertEquals(widthExpected, width); assertEquals(heightExpected, height)
+                assertEquals(1f, density, 0f); assertEquals(fontExpected, font, 0f)
+                assertTrue("Actual root uses the isolated Application", rootContextMatches)
+            }
+            await(hasTestTag("home-swiss-masthead"), deadline).assertIsDisplayed()
+            val home = await(hasTestTag("home-journal-CREATE"), deadline).assertIsDisplayed()
+            // Swiss has large editorial photos: its LazyColumn may virtualize lower blocks.
+            // Scroll only that synthetic Home list, never a data/module/map action.
+            home.performScrollToNode(hasText("Нет сохранённых данных"))
+            await(hasText("Нет сохранённых данных"), deadline).assertIsDisplayed()
+            home.performScrollToNode(hasTestTag("home-cta-outing"))
+            await(hasTestTag("home-cta-outing") and hasClickAction(), deadline)
+                .performScrollTo().assertIsDisplayed().assertIsEnabled()
+            home.performScrollToNode(hasText("Нет локальных черновиков"))
+            await(hasText("Нет локальных черновиков"), deadline).assertIsDisplayed()
+            rootReadWitness = true
+            assertReadyGuest()
+
+
+            val hubTag="dalveter-hub-tools"
+            fun routeDeadline()=System.nanoTime()+TimeUnit.SECONDS.toNanos(60)
+            fun historyUnchanged() {
+                assertEquals(fixture.raw,aiPrefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))
+                assertEquals(fixture.snapshot,(SharedPreferencesAiStorage(context).load() as AiLoadResult.Success).snapshot)
+                assertFalse(fixture.snapshot.preferences.isCloudConsentGranted)
+                assertFalse(fixture.snapshot.preferences.usePersonalData)
+                assertEquals(1,fixture.fake.questions.size)
+                assertReadyGuest()
+            }
+            await(bottomTab(label),routeDeadline()).assertIsDisplayed().assertHasClickAction().performTouchInput{click(center)}
+            await(bottomTab(label),routeDeadline()).assertIsSelected()
+            await(hasTestTag(hubTag),routeDeadline()).assertIsDisplayed()
+            await(hasTestTag("$hubTag-search") and hasSetTextAction(),routeDeadline()).performScrollTo().assertIsDisplayed().performTextInput("Локальный помощник")
+            await(button and hasText("Локальный помощник") and hasClickAction() and hasAnyAncestor(hasTestTag(hubTag)),routeDeadline())
+                .performScrollTo().assertIsDisplayed().assertIsEnabled().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).performTouchInput{click(center)}
+            await(hasTestTag("dv_ai_question"),routeDeadline()).assertExists()
+            historyUnchanged()
+            println("AI_PILOT_COMPACT_CONTROLS_READY root=1 width=320 font=200 codec=1 revoked=1 noWrites=1")
+            var stage="header";var target:SemanticsMatcher?=null;var unmerged=false;var phase="lookup"
+            var witnesses=0
+            fun begin(scope:String,matcher:SemanticsMatcher,tree:Boolean=false):SemanticsNodeInteraction {
+                stage=scope;target=matcher;unmerged=tree;phase="lookup"
+                return compose.onNode(matcher,useUnmergedTree=tree)
+            }
+            fun visible(node:SemanticsNodeInteraction,scroll:Boolean=true) {
+                if(scroll){
+                    phase="scroll"
+                    val semantics=node.fetchSemanticsNode()
+                    // Use real existing ScrollBy ancestor only; a pinned control must already be displayed.
+                    var ancestor=semantics.parent
+                    var canScroll=false
+                    while(ancestor!=null) {
+                        if(ancestor.config.contains(SemanticsActions.ScrollBy)){canScroll=true;break}
+                        ancestor=ancestor.parent
+                    }
+                    if(canScroll)node.performScrollTo()
+                }
+                phase="display";node.assertIsDisplayed()
+                phase="bounds";assertUnclipped(node,stage)
+            }
+            fun hit(node:SemanticsNodeInteraction) {
+                phase="role";node.assertHasClickAction()
+                phase="width";node.assertWidthIsAtLeast(48.dp)
+                phase="height";node.assertHeightIsAtLeast(48.dp)
+            }
+            fun read(scope:String,value:String,scroll:Boolean=true) {
+                val n=begin(scope,hasText(value) and layout,true)
+                visible(n,scroll=scroll)
+                phase="layout";val r=mutableListOf<TextLayoutResult>()
+                n.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(r))}
+                val l=r.single();val bounds=n.fetchSemanticsNode().boundsInWindow
+                phase="text";assertEquals(value,l.layoutInput.text.text)
+                assertEquals(value.length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
+                assertFalse(l.didOverflowHeight||l.multiParagraph.didExceedMaxLines||(0 until l.lineCount).any(l::isLineEllipsized))
+                for(line in 0 until l.lineCount) assertTrue(l.getLineLeft(line)>=-1f&&l.getLineRight(line)<=bounds.width+1f&&l.getLineTop(line)>=-1f&&l.getLineBottom(line)<=bounds.height+1f)
+                phase="glyph";value.forEachIndexed{index,c->if(!c.isWhitespace()){
+                    val g=l.getBoundingBox(index);assertTrue(g.left>=-1f&&g.right<=bounds.width+1f&&g.top>=-1f&&g.bottom<=bounds.height+1f)
+                }}
+                witnesses++
+            }
+            fun action(scope:String,tag:String,caption:String,open:Boolean=false) {
+                val n=begin(scope,hasTestTag(tag) and hasText(caption))
+                visible(n);hit(n);phase="enabled";n.assertIsEnabled();witnesses++
+                if(open){phase="open";n.performClick()}
+            }
+            try {
+                read("header","ИИ-помощник",scroll=false)
+                val back=begin("back",hasContentDescription("Назад"));visible(back,scroll=false);hit(back);witnesses++
+                action("guide","dv_ai_guide","Офлайн-справка")
+                action("new","dv_ai_new","Новый диалог")
+                action("history","dv_ai_history","История (1)",open=true)
+                read("history_dialog","История диалогов · только устройство",scroll=false)
+                val closeHistory=begin("history_close",hasText("Готово") and hasClickAction());visible(closeHistory,scroll=false);phase="close";closeHistory.performClick()
+                historyUnchanged()
+                read("privacy","Личные данные выключены · доступен справочник")
+                action("access","dv_ai_access","Доступ",open=true)
+                read("access_dialog","AI · приватность и доступ",scroll=false)
+                val master=begin("personal_access",hasText("Разрешить анализ личных данных") and SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.Switch))
+                visible(master);hit(master);phase="off";master.assertIsOff();witnesses++
+                val cancelAccess=begin("access_cancel",hasText("Отмена") and hasClickAction());visible(cancelAccess,scroll=false);phase="close";cancelAccess.performClick()
+                historyUnchanged()
+                action("provider","dv_ai_provider","Авто (Core 3.0)",open=true)
+                read("provider_dialog","AI · Провайдеры и модели",scroll=false)
+                read("consent_label","Я согласен на передачу текста вопросов в облако после фильтрации. Не вводи личные данные.")
+                val consent=begin("consent_off",SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.Checkbox))
+                visible(consent);phase="off";consent.assertIsOff();witnesses++
+                val cancelProvider=begin("provider_cancel",hasText("Отмена") and hasClickAction());visible(cancelProvider,scroll=false);phase="close";cancelProvider.performClick()
+                historyUnchanged()
+                for((index,mode) in AiMode.entries.withIndex()) {
+                    val n=begin("mode_$index",hasText(mode.label) and hasClickAction())
+                    visible(n);hit(n);phase="enabled";n.assertIsEnabled();witnesses++
+                }
+                val prompts=listOf(
+                    "fishing" to "Как ловить щуку на спиннинг?",
+                    "reel" to "Найди катушку до 3000 рублей",
+                    "checklist" to "Собрать чеклист снаряжения",
+                    "recent_trips" to "Покажи мои последние выезды",
+                    "sonar" to "Подбери бюджетный эхолот",
+                    "bear" to "Что делать при встрече с медведем?",
+                    "fishing_gear" to "Проверь снаряжение к рыбалке")
+                for((index,prompt) in prompts.withIndex()) {
+                    val n=begin("prompt_$index",hasTestTag("dv_ai_prompt_"+prompt.first) and hasText(prompt.second))
+                    visible(n);hit(n);phase="enabled";n.assertIsEnabled();witnesses++
+                }
+                val composer=begin("composer",hasTestTag("dv_ai_question") and hasSetTextAction())
+                visible(composer,scroll=false);phase="enabled";composer.assertIsEnabled()
+                phase="editable";assertEquals("",composer.fetchSemanticsNode().config[SemanticsProperties.EditableText].text);witnesses++
+                val send=begin("send",hasTestTag("dv_ai_send"))
+                visible(send,scroll=false);phase="disabled";send.assertIsNotEnabled();witnesses++
+                listOf("Главная","Карта","Выезд","Инструменты","Ещё").forEachIndexed{index,name->
+                    val n=begin("dock_$index",bottomTab(name));visible(n,scroll=false);hit(n);witnesses++
+                }
+                historyUnchanged()
+                println("AI_PILOT_COMPACT_CONTROLS_PASS witnesses=$witnesses noWrites=1 fakeCalls=1")
+                // Root history must be a genuine nonzero scrollable area, not replaced by a controls-only screen.
+                val history=begin("history_list",messageList);visible(history,scroll=false)
+                phase="scroll";history.performScrollToIndex(1);compose.waitForIdle()
+                completeLabel(offlineLabel,colors.surface)
+                historyUnchanged()
+                println("AI_PILOT_COMPACT_HISTORY_PASS history=1 labels=1 noWrites=1")
+            } catch(failure:Throwable) {
+                runCatching {
+                    val kind=when {
+                        failure.javaClass.simpleName=="ComposeTimeoutException"->"compose_timeout"
+                        failure.javaClass.simpleName=="AppNotIdleException"->"app_not_idle"
+                        failure is AssertionError->"assertion"
+                        failure is IllegalArgumentException->"illegal_argument"
+                        failure is IllegalStateException->"illegal_state"
+                        else->"other"
+                    }
+                    println("AI_PILOT_COMPACT_CONTROL_FAILURE stage=$stage phase=$phase kind=$kind witnesses=$witnesses")
+                    if(kind!="app_not_idle"&&target!=null){
+                        val nodes=compose.onAllNodes(requireNotNull(target),useUnmergedTree=unmerged).fetchSemanticsNodes()
+                        val count=nodes.size.coerceAtMost(2)
+                        var fw=-1;var fh=-1;var vw=-1;var vh=-1
+                        if(count==1){
+                            val n=compose.onNode(requireNotNull(target),useUnmergedTree=unmerged)
+                            fun bounded(v:Float)=if(v.isFinite()&&v>=0&&v<=4096)v.roundToInt()else -1
+                            val f=n.getUnclippedBoundsInRoot();val v=n.getBoundsInRoot()
+                            fw=bounded((f.right-f.left).value);fh=bounded((f.bottom-f.top).value)
+                            vw=bounded((v.right-v.left).value);vh=bounded((v.bottom-v.top).value)
+                        }
+                        println("AI_PILOT_COMPACT_CONTROL_BOUNDS stage=$stage count=$count fullW=$fw fullH=$fh visibleW=$vw visibleH=$vh")
+                    }
+                }
+                throw failure
+            }
+        } catch (failure: Throwable) {
+            primaryFailure = failure
+            throw failure
+        } finally {
+            try {
+                val editor = prefs.edit()
+                if (oldRaw == null) editor.remove(key) else editor.putString(key, oldRaw)
+                assertTrue(editor.commit())
+                assertTrue("Appearance fixture restored exactly", prefs.getString(key, null) == oldRaw && prefs.contains(key) == oldAppearancePresent)
+                val localEditor = local.edit()
+                if (oldDark == null) localEditor.remove("dark_theme") else localEditor.putBoolean("dark_theme", oldDark)
+                if (oldWelcome == null) localEditor.remove("welcome_complete") else localEditor.putBoolean("welcome_complete", oldWelcome)
+                assertTrue(localEditor.commit())
+                assertEquals(oldDark != null, local.contains("dark_theme")); assertEquals(oldWelcome != null, local.contains("welcome_complete"))
+                if (oldDark != null) assertEquals(oldDark, local.getBoolean("dark_theme", false))
+                if (oldWelcome != null) assertEquals(oldWelcome, local.getBoolean("welcome_complete", false))
+                assertRawUnchanged()
+                assertEmptyPlanner(context)
+                assertEmptyJournal(context, journal, JournalGuardPhase.AFTER_CLEANUP, rootReadWitness)
+            } catch (cleanupFailure: Throwable) {
+                val primary = primaryFailure
+                if (primary == null) {
+                    throw cleanupFailure
+                } else if (primary !== cleanupFailure) {
+                    // Keep the first cause. A cleanup failure is still retained
+                    // as suppressed evidence, never reported as a successful test.
+                    primary.addSuppressed(cleanupFailure)
+                }
+            }
+        }
+    }
+
     private fun render(case:String,remote:Boolean,widthExpected:Int,heightExpected:Int,fontExpected:Float) {
         diagnosticCase=case
         val label="Инструменты"; val slug="tools"; val caseBits="11001"
