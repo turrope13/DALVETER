@@ -1,0 +1,260 @@
+name: DALVETER exact dark and custom Swiss Tools field-kit native photo strict RED
+on:
+  push:
+    branches: ['integration/petro-swiss-fieldkit-photo-variant-red-20261227']
+    paths: ['.github/workflows/petro-swiss-fieldkit-photo-variant-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-fieldkit-photo-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-fieldkit-photo-variant-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'f65efa6c42b5a571091336bbbefb082cb9c8d482' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-fieldkit-photo-variant-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: f65efa6c42b5a571091336bbbefb082cb9c8d482
+      SOURCE_TREE: b5514e4db078256bebca2f47a2ead5a722ffb291
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact photo overlay source and added variant test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-swiss-fieldkit-photo-variant-red.yml
+          f=app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitVariantPhotoRootUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$f")"
+          test "$(git rev-parse "HEAD:$f")" = 0a3508990e55251134845d5b3e7ec9f115a18ccb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 711473b629e9a043313a4293f262c7d95240a75b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt)" = 8d3855c863ce7fc130df4ce8592c142845d33d9a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt)" = 010eb92c1f50832ec2ecf1e745c61700009f8835
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt)" = dacac5928af6a58a0e841f2c38515b251a1e8a5f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = b692ebe497dfb07f245697d956ce3760622cc276
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/DalveterLaunchTest.kt)" = 38374cf193764c82dbf425438e15d3bf7872b7eb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = 0df8124803cdeabdc4296052dc50212962293bf7
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = 87d2378b8d215bdcb2f1a5239c3ee751295de618
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = 82f1fc73f34b39d391ff5556825dbc998dad42ba
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = 0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb
+          test "$(git rev-parse HEAD:app/src/main/assets/images/weather_hero.jpg)" = 9e4268d27a58d93534b7be5fe50a65cdf29a3895
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = 44c8067a2be0a566a55ebd12e217331d0a7447d4
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = c2ce9c2ac43822fa2cce21af03877723a39f1792
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-fieldkit-variant-red.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$f"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-fieldkit-variant-red.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-fieldkit-photo-variant-red" >> "$GITHUB_ENV"
+          echo 'FIELDKIT_PHOTO_VARIANT_RED_SCOPE_OK test-only; production and light photos unchanged; no combined full claim'
+      - name: Bind actual light targeted GREEN and same-frame native screenshot receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          checks=[
+              (52140095617,161226789281,'766b971af8878db526d2bc230e1ef909aa0c2c87','.github/workflows/petro-swiss-fieldkit-photo-oracle-green.yml',
+               ('Verify exact numeric diagnostic parent and test-only oracle correction','Bind actual independent full strict RED and both reproduced pixel diagnostics','Run exact existing controls fallback and corrected root oracle in separate JVM groups','Require exact four GREEN tests and eight native positive and negative proofs')),
+              (52141581918,161231603975,'bd755805afa98337194e6c5aeb4bb7058216250c','.github/workflows/petro-swiss-fieldkit-photo-native-capture.yml',
+               ('Verify exact accepted targeted source and capture-test-only scope','Bind exact actual native targeted photo GREEN receipt','Draw the single verified native root window screenshot in isolated synthetic guest','Require exact one native capture test with all eight positive and 24 negative proofs','Validate exactly one original PNG and create provenance manifest','Upload only the verified synthetic native screenshot and manifest')),
+          ]
+          for run,job_id,head,path,names in checks:
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+str(run)
+              def get(suffix):
+                  assert suffix in ('','/jobs?filter=latest&per_page=100')
+                  url=base+suffix
+                  req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+                  with opener.open(req,timeout=30) as reply:
+                      assert reply.geturl()==url and reply.status==200
+                      data=reply.read(2000001);assert len(data)<=2000000
+                      return json.loads(data)
+              r=get('');j=get('/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['path'].split('@',1)[0]==path
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0];assert job['id']==job_id and job['run_id']==run and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+              steps={x['name']:(x['status'],x['conclusion']) for x in job['steps']}
+              for n in ('Checkout exact SHA without retained credentials',)+names:assert steps.get(n)==('completed','success')
+              print('FIELDKIT_VARIANT_PRIOR_LIGHT_GREEN_METADATA_OK',run,job_id)
+          PYMETA
+      - name: Run six variant controls retained light and three exact root RED methods separately
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          base=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          controls=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitVariantControlsUiTest')
+          light=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitPhotoRootUiTest.actualSwissFieldKitNativeInsetPhotos')
+          dark=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoRootUiTest.actualDarkSwissFieldKitNativeInsetPhotos')
+          customLight=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoRootUiTest.actualCustomLightSwissFieldKitNativeInsetPhotos')
+          customDark=(--tests 'ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoRootUiTest.actualCustomDarkSwissFieldKitNativeInsetPhotos')
+          for group in controls light dark customLight customDark; do
+            declare -n filters="$group"
+            bash gradlew "${base[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/fieldkit-variant-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/fieldkit-variant-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/fieldkit-variant-$group-dry.txt"; then exit 1; fi
+            unset -n filters
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          mkdir "$RUNNER_TEMP/fieldkit-variant"
+          for group in controls light dark customLight customDark; do
+            test ! -e app/build/test-results/testDebugUnitTest
+            declare -n filters="$group"
+            rc=0
+            bash gradlew "${base[@]}" "${filters[@]}" > "$RUNNER_TEMP/fieldkit-variant-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/fieldkit-variant-$group.rc"
+            echo "FIELDKIT_VARIANT_GRADLE_RC group=$group rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/fieldkit-variant-$group.log" | tail -20 || true
+            test -d app/build/test-results/testDebugUnitTest
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/fieldkit-variant/$group"
+            unset -n filters
+          done
+      - name: Require exactly three missing photo terminal REDs and seven controls passing
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoRootUiTest'
+          scopes={'dark':(1,0),'customLight':(0,1),'customDark':(1,1)}
+          groups={
+              'controls':('ru.dikora.app.ui.SwissToolsFieldKitVariantControlsUiTest',{'darkNormalControls','customLightNormalControls','customDarkNormalControls','darkLargeControlsNoPhotos','customLightLargeControlsNoPhotos','customDarkLargeControlsNoPhotos'}),
+              'light':('ru.dikora.app.ui.SwissToolsFieldKitPhotoRootUiTest',{'actualSwissFieldKitNativeInsetPhotos'}),
+              'dark':(cls,{'actualDarkSwissFieldKitNativeInsetPhotos'}),
+              'customLight':(cls,{'actualCustomLightSwissFieldKitNativeInsetPhotos'}),
+              'customDark':(cls,{'actualCustomDarkSwissFieldKitNativeInsetPhotos'}),
+          }
+          def privacy(out,night):
+              prefix=' caseBits=11001 night='+str(night)
+              guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD'+prefix)]
+              fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE'+prefix)]
+              releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE'+prefix)]
+              assert len(guards)==16 and len(fixtures)==len(releases)==1 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+              for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',13),('AFTER_CLEANUP','1',1)]:
+                  assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+          def routes(out):
+              required=['SWISS_TOOLS_ROOT_ORIGINAL_CONTROLS_OK routes=3 favorites=1 noLocationNetwork=1','SWISS_TOOLS_ROOT_SAFETY_APPROVED_OVERVIEW_OK overview=1 plans=1 backOverview=1 local_guest=1','SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1']
+              required += ['SWISS_TOOLS_ROOT_ORIGINAL_ROUTE_OK route='+r+' local_guest=1 returned=1' for r in ('nature','weather','safety')]
+              required += ['SWISS_TOOLS_ROOT_DIRECT_ROUTE_OK route='+r+' actual_panel=1 returned=1' for r in ('compass','altitude','distance','sun','moon')]
+              assert all(out.count(x)==1 for x in required)
+              assert sum(out.count('SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot='+str(i)+' noRegion=1 noRefresh=1') for i in (0,1))==1
+          for group,(klass,methods) in groups.items():
+              files=list((temp/'fieldkit-variant'/group).glob('TEST-*.xml'))
+              assert {p.name for p in files}=={'TEST-'+klass+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+              root=ET.parse(f).getroot()
+              assert root.tag=='testsuite' and root.get('name')==klass and int(root.get('tests','0'))==len(methods)
+              tests=list(root.iter('testcase'))
+              assert len(tests)==len(methods) and {x.get('name') for x in tests}==methods and all(x.get('classname')==klass and x.find('skipped') is None for x in tests)
+              failures=[e for x in tests for e in x.findall('failure')+x.findall('error')]
+              rc=(temp/('fieldkit-variant-'+group+'.rc')).read_text().strip()
+              assert root.get('skipped')=='0' and root.get('errors')=='0'
+              out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+              if failures:
+                  for err in failures:
+                      typ=err.get('type','')
+                      allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+                      print('FIELDKIT_VARIANT_SAFE_FAILURE_TYPE',group,typ if typ in allowed else 'other')
+                      for n in re.findall(r'SwissToolsFieldKit(?:VariantPhotoRootUiTest|PhotoRootUiTest)\.kt:([0-9]{1,5})',err.text or '')[:12]:print('FIELDKIT_VARIANT_SAFE_FRAME',group,n)
+              if group=='controls':
+                  assert not failures and root.get('failures')=='0' and rc=='0'
+                  for scope in scopes:
+                      for size in ('normal','large'):
+                          label=scope+'-'+size
+                          for marker in ('SWISS_FIELD_KIT_ORIGINAL_CONTROLS_OK scope='+label+' weather=1 nature=1 safety=1 favorites=1 noOther=1','SWISS_FIELD_KIT_GEOMETRY_PASS scope='+label+' direct=8'):
+                              assert out.count(marker)==1;print(marker)
+                      marker='FIELDKIT_VARIANT_LARGE_FALLBACK scope='+scope+' rows=8 width=284 font=200 photos=0 caption=0'
+                      assert out.count(marker)==1;print(marker)
+                  print('FIELDKIT_VARIANT_CONTROLS_PASS exact=6')
+              elif group=='light':
+                  assert not failures and root.get('failures')=='0' and rc=='0'
+                  routes(out);privacy(out,0)
+                  assert out.count('FIELDKIT_PHOTO_BASELINE_GEOMETRY rows=8 peerWidth=173 pitch=127 labels=16 touch=8')==1
+                  assert out.count('FIELDKIT_PHOTO_TERMINAL_READY photos=8 caption=1 originalRoutes=8 noLocationNetwork=1')==1
+                  keys={'compass','altitude','distance','sun','moon','weather','nature','safety'}
+                  positives={};negatives={}
+                  for line in out:
+                      m=re.fullmatch(r'FIELDKIT_INSET_NATIVE_PHOTO route=(compass|altitude|distance|sun|moon|weather|nature|safety) samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2})',line)
+                      if m:
+                          key,a,b=m.groups();assert key not in positives and 29<=int(a)<=36 and 12<=int(b)<=36
+                          positives[key]=(int(a),int(b))
+                      m=re.fullmatch(r'FIELDKIT_INSET_NEGATIVES route=(compass|altitude|distance|sun|moon|weather|nature|safety) samples=36 wrongCrop=([0-9]{1,2}) flat=([0-9]{1,2}) wrongAsset=([0-9]{1,2})',line)
+                      if m:
+                          key,*counts=m.groups();assert key not in negatives and all(0<=int(x)<29 for x in counts)
+                          negatives[key]=counts
+                  assert set(positives)==set(negatives)==keys
+                  print('FIELDKIT_VARIANT_RETAINED_LIGHT_PASS exact=1 positive=8 negatives=24 privacy=16 routes=8')
+              else:
+                  assert group in scopes
+                  night,custom=scopes[group]
+                  pal=re.compile(r'FIELDKIT_VARIANT_PALETTE scope='+group+r' dark='+str(night)+r' custom='+str(custom)+r' canvasMilli=([0-9]{1,5}) panelMilli=([0-9]{1,5}) opaque=1')
+                  matches=[m for line in out if (m:=pal.fullmatch(line))]
+                  assert len(matches)==1 and all(4500<=int(x)<=21000 for x in matches[0].groups())
+                  print(matches[0][0])
+                  assert len(failures)==1 and root.get('failures')=='1' and rc=='1'
+                  err=failures[0];assert err.get('type')=='java.lang.AssertionError'
+                  msg=err.get('message','');prefix='FIELDKIT_VARIANT_INSET_PHOTOS_REQUIRED expected=8 caption=1 scope='+group
+                  assert msg.startswith(prefix) or msg.startswith('java.lang.AssertionError: '+prefix)
+                  assert re.search(r'SwissToolsFieldKitVariantPhotoRootUiTest\.render\(SwissToolsFieldKitVariantPhotoRootUiTest\.kt:368\)',err.text or '')
+                  assert 'Suppressed:' not in (err.text or '')
+                  geometry='FIELDKIT_VARIANT_BASELINE_GEOMETRY scope='+group+' rows=8 peerWidth=173 pitch=127 labels=16 touch=8 nativeSubtitleColors=8'
+                  terminal='FIELDKIT_VARIANT_PHOTO_TERMINAL_READY scope='+group+' photos=0 caption=0 originalRoutes=8 noLocationNetwork=1'
+                  assert out.count(geometry)==out.count(terminal)==1
+                  assert not any(line.startswith(('FIELDKIT_INSET_NATIVE_DIAG','FIELDKIT_INSET_NATIVE_PHOTO','FIELDKIT_INSET_NEGATIVES','FIELDKIT_VARIANT_CAPTION_NATIVE')) for line in out)
+                  routes(out);privacy(out,night)
+                  print(geometry);print(terminal)
+                  print('FIELDKIT_VARIANT_EXPECTED_RED scope='+group+' terminal=368 photos=0 caption=0 actualRoutes=8 privacy=16')
+          print('FIELDKIT_VARIANT_STRICT_RED_ACCEPTED exact=10 expectedRed=3 pass=7 variants=3 noProductionChange=1 retainedLight=1 APK=0 AAB=0 screenshots=0 noCombinedFullClaim=1')
+          PY
