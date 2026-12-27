@@ -43,6 +43,11 @@ jobs:
               for t in s.findall('testcase'):
                   if t.find('failure') is not None or t.find('error') is not None:
                       print('FAILED',s.get('name'),t.get('name'))
+          for s in suites:
+              if any(key in s.get('name') for key in ('KnowledgeR59BundledPhotosTest', 'KnowledgeTaxonomyReview25Test', 'KnowledgeEditorialSourcesTest')):
+                  print('R59', s.get('name'), s.get('tests'), s.get('failures'), s.get('errors'), s.get('skipped'))
+                  assert int(s.get('tests')) > 0 and int(s.get('skipped')) == 0
+          assert any('KnowledgeR59BundledPhotosTest' in s.get('name') for s in suites)
           assert any('KnowledgeEditorialSourcesTest' in s.get('name') for s in suites)
           assert any('KnowledgeTaxonomyReview25Test' in s.get('name') for s in suites)
           PY
