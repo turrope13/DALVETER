@@ -1,0 +1,48 @@
+name: R59 full Android unit tests without packaging
+on:
+  push:
+    branches: [encyclopedia/r59-audit]
+    paths: ['.github/workflows/encyclopedia-r59-robolectric.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run full debug JVM suite including Robolectric
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          echo '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/graph" || exit 1
+          grep -Fx ':app:testDebugUnitTest SKIPPED' "$RUNNER_TEMP/graph"
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Report all failures and knowledge totals
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          suites = [ET.parse(p).getroot() for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml')]
+          for label, group in [('all', suites), ('knowledge', [s for s in suites if 'knowledge' in s.get('name').lower()])]:
+              print(label, {k:sum(int(s.get(k,0)) for s in group) for k in ('tests','failures','errors','skipped')})
+          for s in suites:
+              for t in s.findall('testcase'):
+                  if t.find('failure') is not None or t.find('error') is not None:
+                      print('FAILED',s.get('name'),t.get('name'))
+          assert any('KnowledgeEditorialSourcesTest' in s.get('name') for s in suites)
+          assert any('KnowledgeTaxonomyReview25Test' in s.get('name') for s in suites)
+          PY
