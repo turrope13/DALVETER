@@ -1,0 +1,165 @@
+name: DALVETER Weather legacy schema-v1 zero migration GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-weather-legacy-zero-green-20261227']
+    paths: ['.github/workflows/petro-weather-legacy-zero-green.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-weather-legacy-zero-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-weather-legacy-zero-green-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '607d3b31cf1ff8794711be1d749e6dd052fa56e3' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[weather-legacy-zero-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 607d3b31cf1ff8794711be1d749e6dd052fa56e3
+      SOURCE_TREE: 2d41d361867a1423082c94d1618ab3d8a201666e
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact legacy RED parent, storage-only production change and unchanged tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf '%s\n' 'A	.github/workflows/petro-weather-legacy-zero-green.yml' 'M	app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt')"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = 167f64b0b4b5f88214817429fcd41f1281642e9b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherLegacyCacheZeroMigrationTest.kt)" = 21aa6dbf83d952b06ccfa884b2b5536bde9cf2db
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherStorageSignedZeroTest.kt)" = 174147d1ca3f9403b3d718a1f03afc70c1ebaba9
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt)" = fa5b5b57097ebd32fcf33313db8b6dde029e5f10
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt)" = c9d64419e7f033bba9ec0585873b5b38ad4ef315
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherUncertainWriteTest.kt)" = 4f429cf98ef4a601bcaae2369de8566c54f0d99b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/MetCacheWarning.kt)" = 0dcecad597546961aca43755ff3b3cdf23152ee5
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/MetForecastAdapter.kt)" = 3829de983a026a705a28558015e54b4e5f6f512f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/MetRefreshPipeline.kt)" = de27bda24767f1ddc114356d26fbdece272d98de
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt)" = 0da364f83d8f56c714641f0c4469e31e1d04452f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt)" = 4d5cc91a343355ba1fa99924d93ec92f5f1c96c0
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherOutlook.kt)" = a1f4d0f68e38181b1c4c5aeece2cebf5d825990c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherReconnect.kt)" = d9bff4f7c4173b908da8ce4ef7b7b3e803a73e9a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = 966c8ce7093e07439ca8f37a48e0fa9df655d336
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = fcdae3816505f4e2c904e535d18cf8c3c22bd67b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt)" = a4ccec4a36aee7c81f2a6346ae8cbf58c7c2ba09
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt)" = 7ee7511e5af130bbe4d93fea6e2ea020dcb3fe95
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-weather-legacy-zero-green-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-weather-legacy-zero-green.yml
+          git update-index --cacheinfo 100644,71bc4a9457a4f96f3d8c04c1ecbebe05c1d82a66,app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-weather-legacy-zero-green-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-weather-legacy-zero-green" >> "$GITHUB_ENV"
+      - name: Run 34 legacy/consent/integrity controls and one uncertain-write test in independent Gradle invocations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          base=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+             :app:testDebugUnitTest)
+          retained=(--tests 'ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest' --tests 'ru.dikora.app.ui.WeatherStorageSignedZeroTest' --tests 'ru.dikora.app.data.weather.WeatherDataIntegrityTest' --tests 'ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest')
+          uncertain=(--tests 'ru.dikora.app.data.weather.WeatherUncertainWriteTest')
+          for group in retained uncertain; do
+            declare -n filters="$group"
+            bash gradlew "${base[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/weather-legacy-zero-green-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/weather-legacy-zero-green-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/weather-legacy-zero-green-$group-dry.txt"; then exit 1; fi
+            unset -n filters
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          mkdir "$RUNNER_TEMP/weather-legacy-zero-green35"
+          for group in retained uncertain; do
+            test ! -e app/build/test-results/testDebugUnitTest
+            declare -n filters="$group"
+            rc=0
+            bash gradlew "${base[@]}" "${filters[@]}" > "$RUNNER_TEMP/weather-legacy-zero-green-$group-test.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/weather-legacy-zero-green-$group-test.rc"
+            echo "WEATHER_LEGACY_ZERO_GREEN_GRADLE_RC group=$group rc=$rc"
+            if test -d app/build/test-results/testDebugUnitTest; then
+              mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/weather-legacy-zero-green35/$group"
+            fi
+            test "$rc" = 0
+            unset -n filters
+          done
+      - name: Require exact 35 passing real storage tests across independent invocations
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          suites={"ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest":["signedZeroLegacyCacheAllowsUnrelatedFavoriteWriteWithoutLoss","positiveZeroLegacyCacheKeepsOrdinaryFieldsAndFavoriteWrite"],"ru.dikora.app.ui.WeatherStorageSignedZeroTest":["observationZeroWriteIsConfirmed","unchangedPositiveZeroIsConfirmed"],"ru.dikora.app.data.weather.WeatherDataIntegrityTest":["malformedForecastArrayAndSchemaArePreserved","ambiguousMapLocationsCannotBeSaved","exhaustedWeatherVersionsNeverWrapOrDecrease","weatherPhotoDeletionRejectsDirectoriesAndInvalidNames","sharedPhotoSurvivesReplacementAndLastReferenceControlsDeletion","discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto","newObservationCannotClaimAbsentPhoto","newObservationCannotClaimDirectoryAsPhoto","legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved","corruptedMetadataNeverAuthorizesPhotoDeletion","forecastForAnotherLocationIsRejectedAndCacheIsIdentified","freshCacheIsReusedUntilExactExpiryThenOfflineFallbackPreservesTimestamps","noCacheReturnsOriginalFailureAndDoesNotCreateForecast","rejectedSaveReturnsExplicitErrorWithUnchangedLastGoodForecast","cancellationDoesNotBecomeAnErrorFallbackOrSaveLateProviderData","unchangedObservationKeepsRevisionAcrossRepositoryReopen","staleObservationCannotOverwriteOrRecreateDeletedRecord","renamedMapPlaceWithoutCoordinatesInvalidatesOnlyItsOwnForecast","delayedForecastCannotOverwriteNewerCacheOrChangedLocation","conflictingAndStaleForecastCannotReplaceCurrentCache","metValidatorPersistsWithForecastAndIsRemovedWithPlace","corruptedMetMetadataDoesNotOverwriteSnapshot","delayedResponseCannotReplaceConcurrentCommitWithEarlierReceipt","selectionRoundTripInvalidatesInFlightResultButKeepsFavoriteAndPhoto","exceptionAfterReopenKeepsStaleCacheAndDoesNotExposeTransportDetails","validatedNetworkRefreshesOnceThenReusesCache","changedRegionWhileOfflineCancelsPendingRefresh","sixHourRainSurvivesReopeningWithoutCreatingHourlyRain"],"ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest":["revocationInsideStorageTransactionCannotPersistNewForecast","unchangedConsentAllowsOtherwiseIdenticalNewForecast"],"ru.dikora.app.data.weather.WeatherUncertainWriteTest":["failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter"]}
+          uncertain='ru.dikora.app.data.weather.WeatherUncertainWriteTest'
+          expected={(c,n) for c,names in suites.items() for n in names}
+          assert len(expected)==35
+          temp=Path(os.environ['RUNNER_TEMP'])
+          root_dir=temp/'weather-legacy-zero-green35'
+          seen=set()
+          logs=[]
+          for group,expected_classes in [('retained',set(suites)-{uncertain}),('uncertain',{uncertain})]:
+              rc=temp/('weather-legacy-zero-green-'+group+'-test.rc')
+              assert rc.is_file() and rc.stat().st_size<=8 and rc.read_text()=='0\n'
+              files=list((root_dir/group).glob('TEST-*.xml'))
+              assert len(files)==len(expected_classes) and all(f.stat().st_size<=4_000_000 for f in files)
+              for file in files:
+                  root=ET.parse(file).getroot()
+                  cls=root.get('name')
+                  assert cls in expected_classes and file.name=='TEST-'+cls+'.xml'
+                  assert root.get('tests')==str(len(suites[cls]))
+                  assert all(root.get(k)=='0' for k in ('skipped','failures','errors'))
+                  cases=set()
+                  for case in root.iter('testcase'):
+                      key=(case.get('classname'),case.get('name'))
+                      assert key[0]==cls and key in expected and key not in seen
+                      assert not (case.findall('failure')+case.findall('error')+case.findall('skipped'))
+                      seen.add(key)
+                      cases.add(key[1])
+                  assert cases==set(suites[cls])
+                  logs.extend(l for t in root.iter('system-out') for l in (t.text or '').splitlines())
+                  print('WEATHER_LEGACY_ZERO_GREEN_SUITE',cls,'PASS',len(cases),'group='+group)
+          assert seen==expected
+          legacy=[l for l in logs if l.startswith('WEATHER_LEGACY_ZERO_MIGRATION ')]
+          legacy_expected=['WEATHER_LEGACY_ZERO_MIGRATION case=signed signedCount=3 confirmed=true favorite=true logicalPreserved=true rawUnchanged=false preflightDenied=false',
+                           'WEATHER_LEGACY_ZERO_MIGRATION case=positive signedCount=0 confirmed=true favorite=true logicalPreserved=true rawUnchanged=false preflightDenied=false']
+          assert sorted(legacy)==sorted(legacy_expected)
+          consent=[l for l in logs if l.startswith('WEATHER_CONSENT_BOUNDARY_')]
+          consent_expected=['WEATHER_CONSENT_BOUNDARY_CONTROL_OK provider=1 transaction=1 authorized=true persistedNew=true',
+                            'WEATHER_CONSENT_BOUNDARY_REVOKED provider=1 transaction=1 denied=true snapshotUnchanged=true bytesUnchanged=true reopenedOld=true']
+          assert sorted(consent)==sorted(consent_expected)
+          for m in legacy_expected+consent_expected:print(m)
+          print('WEATHER_LEGACY_ZERO_GREEN_ACCEPTED exact35 legacy2 observation2 integrity28 consent2 uncertain1 skip0; no provider activation or integration claim')
+          PYCODE

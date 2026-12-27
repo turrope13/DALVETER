@@ -31,9 +31,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
                     is WeatherLoadResult.Failure -> return@synchronized WeatherWriteResult.Failure(result.message)
                 }
                 val updated = try {
-                    transform(before).let { snapshot ->
-                        snapshot.copy(observations = snapshot.observations.map(::normalizeWeatherObservationZeros))
-                    }.also(::validate)
+                    normalizeWeatherSnapshotZeros(transform(before)).also(::validate)
                 } catch (error: Exception) {
                     return@synchronized WeatherWriteResult.Failure(error.message ?: "Изменение WEATHER отклонено.")
                 }
@@ -277,6 +275,35 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
         private const val MAX_TOTAL_FORECAST_POINTS = 5_000
         private val STORE_LOCK = Any()
     }
+}
+
+/** Canonicalize only JSON-equivalent signed zeros before strict durable receipt comparison.
+ * Leave loaded data and all nonzero/absent values, timestamps and metadata unchanged. */
+private fun normalizeWeatherSnapshotZeros(snapshot: WeatherSnapshot): WeatherSnapshot {
+    fun Double?.zeroNormalized(): Double? = if (this == 0.0) 0.0 else this
+    fun WeatherForecastPoint.zeroNormalized(): WeatherForecastPoint = copy(
+        temperatureC = temperatureC.zeroNormalized(),
+        feelsLikeC = feelsLikeC.zeroNormalized(),
+        precipitationMm = precipitationMm.zeroNormalized(),
+        windSpeedMps = windSpeedMps.zeroNormalized(),
+        windGustMps = windGustMps.zeroNormalized(),
+        pressureHpa = pressureHpa.zeroNormalized(),
+        visibilityKm = visibilityKm.zeroNormalized(),
+        precipitationNext6hMm = precipitationNext6hMm.zeroNormalized()
+    )
+    return snapshot.copy(
+        locations = snapshot.locations.map {
+            it.copy(latitude = it.latitude.zeroNormalized(), longitude = it.longitude.zeroNormalized())
+        },
+        observations = snapshot.observations.map(::normalizeWeatherObservationZeros),
+        forecasts = snapshot.forecasts.map { forecast ->
+            forecast.copy(
+                current = forecast.current?.zeroNormalized(),
+                hourly = forecast.hourly.map { it.zeroNormalized() },
+                daily = forecast.daily.map { it.zeroNormalized() }
+            )
+        }
+    )
 }
 
 // Android JSONObject emits -0 as an integer literal; read-back restores it as +0.0.
