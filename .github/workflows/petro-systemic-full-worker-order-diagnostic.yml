@@ -1,0 +1,1450 @@
+name: DALVETER exact prior full worker-order causal diagnostic (no acceptance)
+on:
+  push:
+    branches: ['integration/petro-systemic-full-worker-order-diagnostic-20261228']
+    paths: ['.github/workflows/petro-systemic-full-worker-order-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-systemic-full-worker-order-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-systemic-full-worker-order-diagnostic-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '2c0a96a8b7b94dcbce5e85b6448b9ebc1c3ae5de' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[systemic-full-worker-order-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 2c0a96a8b7b94dcbce5e85b6448b9ebc1c3ae5de
+      SOURCE_TREE: f7bf93fb7eda8fbb6dcb4f628ae6c2c591628c74
+      EXPANDED_TREE: f7bf93fb7eda8fbb6dcb4f628ae6c2c591628c74
+      FIELDKIT_PHOTO_BASE: f65efa6c42b5a571091336bbbefb082cb9c8d482
+      R59_NEUTRAL_BASE: cdc5e87c1c2aacee25c617ee2a46d293e38590c2
+      R59_BASE: 7a98fb43b02523a34599397b40baa3d286cd6721
+      COMBINED_BASE: 8d6c4d4e7218d7d8646dbe8607ffd4bb5a6b3d07
+      WEATHER80_BASE: 86398479f1fd69c58799146bfc218cc9094431a8
+      NO_WEATHER_DONOR: 5f5dd2abcde1dd1373ac54f8063ac24634772788
+      AB_BASE: bf2c8228b2346ec15b606da28f8fff7b6e551426
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 38
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $FIELDKIT_PHOTO_BASE"
+          test "$(git rev-parse "$FIELDKIT_PHOTO_BASE^{tree}")" = b5514e4db078256bebca2f47a2ead5a722ffb291
+          test "$(git rev-list --parents -n1 "$FIELDKIT_PHOTO_BASE")" = "$FIELDKIT_PHOTO_BASE $R59_NEUTRAL_BASE"
+          test "$(git diff --name-status "$FIELDKIT_PHOTO_BASE" "$SOURCE" | LC_ALL=C sort)" = "$(printf 'M\tapp/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt\nA\tapp/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitVariantPhotoRootUiTest.kt\nM\tapp/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt\nA\tapp/src/test/java/ru/dikora/app/ui/SwissR59KnowledgePluralRootUiTest.kt\nA\tapp/src/test/java/ru/dikora/app/ui/screens/KnowledgeResultCountLabelTest.kt\n' | LC_ALL=C sort)"
+          test "$(git rev-parse "$FIELDKIT_PHOTO_BASE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = 711473b629e9a043313a4293f262c7d95240a75b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 4bb7f41aec78b76f16d7a332c7321af232007ee2
+          if git cat-file -e "$FIELDKIT_PHOTO_BASE:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitVariantPhotoRootUiTest.kt" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitVariantPhotoRootUiTest.kt)" = 0a3508990e55251134845d5b3e7ec9f115a18ccb
+          test "$(git rev-parse "$FIELDKIT_PHOTO_BASE:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt")" = a4d4bef7ee20c71d2fb5e0c323cf4b2b00dbf82a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 7ffe2c537517adb0dbe1a4987978d04d110c4e46
+          if git cat-file -e "$FIELDKIT_PHOTO_BASE:app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgePluralRootUiTest.kt" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgePluralRootUiTest.kt)" = 5e9cdede7116e5fc109e79154eb74764c949cd63
+          if git cat-file -e "$FIELDKIT_PHOTO_BASE:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeResultCountLabelTest.kt" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeResultCountLabelTest.kt)" = 7511b13460ccb5ca6ee861fb6d2784a756600f87
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2NativeArtUiTest.kt)" = 18e3967b8340cc418326f39fea61047f1ea59b57
+          test "$(git rev-parse "$R59_NEUTRAL_BASE^{tree}")" = 032ab8aac9de98f77f3e556f54d454ccb131ea1b
+          test "$(git rev-list --parents -n1 "$R59_NEUTRAL_BASE")" = "$R59_NEUTRAL_BASE $R59_BASE"
+          test "$(git diff --name-status "$R59_NEUTRAL_BASE" "$FIELDKIT_PHOTO_BASE" | LC_ALL=C sort)" = "$(printf 'M\tapp/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt\nA\tapp/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt\n' | LC_ALL=C sort)"
+          test "$(git rev-parse "$R59_NEUTRAL_BASE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = a682a58683bc731d8f569b7e5ee834f814c3135d
+          test "$(git rev-parse "$FIELDKIT_PHOTO_BASE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = 711473b629e9a043313a4293f262c7d95240a75b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt)" = 8d3855c863ce7fc130df4ce8592c142845d33d9a
+          if git cat-file -e "$R59_NEUTRAL_BASE:app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse "$R59_BASE^{tree}")" = 48f062dcbf7042b200f2414529bce91b39c8d5fd
+          test "$(git rev-list --parents -n1 "$R59_BASE")" = "$R59_BASE $COMBINED_BASE"
+          test "$(git rev-parse "$COMBINED_BASE^{tree}")" = 45f0a27bce931643534b31dc9b86fa33b4e07c6c
+          test "$(git rev-list --parents -n1 "$COMBINED_BASE")" = "$COMBINED_BASE $WEATHER80_BASE"
+          test "$(git diff --name-status "$R59_BASE" "$R59_NEUTRAL_BASE" | LC_ALL=C sort)" = "$(printf 'M\tapp/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt\nA\tapp/src/test/java/ru/dikora/app/ui/screens/WeatherSwissRailScrollNeutralUiTest.kt\n' | LC_ALL=C sort)"
+          test "$(git rev-parse "$R59_BASE:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt")" = e5d058bf920a6afc2ff873179c5c4a4c176ba8dc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = c9071ffca010f986dbaac07b1e29f497d84728cb
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissRailScrollNeutralUiTest.kt)" = 2040bcb43cad9897790a5e0a42d07433f550d4ec
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionRailUiTest.kt)" = 40df851ac773fff612b6e33a5f359dd697b35dd6
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionScrollThumbTest.kt)" = 414ec5ca03b24009b2a317773f7bcb3360066ee5
+          test ! -e app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR54ToR59SharedPreferencesMigrationTest.kt
+          test "$(git diff --name-status "$COMBINED_BASE" "$R59_BASE" | LC_ALL=C sort)" = "$(printf 'M\tapp/src/main/assets/knowledge/catalog-v1.json\nM\tapp/src/main/assets/knowledge/photo-credits.json\nA\tapp/src/main/assets/knowledge/photos/04c8948f973face53ad343f5a852504ed2c77171a806e3a9c09403d9cf2b777f.webp\nA\tapp/src/main/assets/knowledge/photos/04f0f16198d94187eae151054f4b078598a08d3f873530843f31fac90130e435.webp\nD\tapp/src/main/assets/knowledge/photos/08f144ab6ae5d3b5bc693084f539d5f4a634c12f65538d5805c972f5e80b4c78.webp\nA\tapp/src/main/assets/knowledge/photos/0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b.webp\nD\tapp/src/main/assets/knowledge/photos/0b41a1990f6b71745cc4009edd9bf67a781639dada218cf7abc8639cf05a9760.webp\nA\tapp/src/main/assets/knowledge/photos/121c4d52f07b5e58df1c3b1ace01b8a14cf5359e52739d88ca79204920728857.webp\nA\tapp/src/main/assets/knowledge/photos/1395d68c5722cd9042a8e90ac78c3bb3b4dd9ce90aa9b979c36b450182b1e10e.webp\nA\tapp/src/main/assets/knowledge/photos/1cca549f086e90c33aed6e953f526a5539cea5b7d2029efe26ee3cbe9f26e616.webp\nA\tapp/src/main/assets/knowledge/photos/1e5eef506bf0d4976362514ebf48a8868d55d4b58317cd919c48ac86d1f28e3c.webp\nA\tapp/src/main/assets/knowledge/photos/251d4491cb0cd1078e9b303212c22aaf98f909a369cbe0f95b708f14009aa070.webp\nD\tapp/src/main/assets/knowledge/photos/31528e3fd4f9c31ee88142fa4ddd4e0da005f834ab4dc452a6cab7e5b27b1cb9.webp\nA\tapp/src/main/assets/knowledge/photos/35cc571be2d62e7c2a187dab0886813d8a79ac153e93a0cc1e6b1886d3974bfd.webp\nD\tapp/src/main/assets/knowledge/photos/38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8.webp\nD\tapp/src/main/assets/knowledge/photos/44db5f377fc768b25c4619bc4fcd7937d82dc43abc93ab6abb8eaa8ec136bfbe.webp\nA\tapp/src/main/assets/knowledge/photos/48f92fdb97dcfc4d09a27a91d04736fe738520becf1227e6eeea9dc5ef902c10.webp\nA\tapp/src/main/assets/knowledge/photos/5b21fa6a5ac3d6f04127382827a991185460002dbbc0971132bbdb90503cdb56.webp\nA\tapp/src/main/assets/knowledge/photos/61e39aa9de577a840feb4c505cffdfe4c19749518bd0c46171270656cd313693.webp\nA\tapp/src/main/assets/knowledge/photos/629962abd216269bdd659381a7458a30e538c3461533e77a8d3d2cfb7054fd02.webp\nA\tapp/src/main/assets/knowledge/photos/6a08af873d0b976272a7c5433ff5eb5ff616d6d39d377c885fdcddd35ed3661a.webp\nD\tapp/src/main/assets/knowledge/photos/6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7.webp\nA\tapp/src/main/assets/knowledge/photos/6cb4206f71622b6045a4160b50d19e8bdeda1b648868c105a817ce0ceaf419d4.webp\nD\tapp/src/main/assets/knowledge/photos/7310ff7d381af3a087f403cc5d2e4489b777a47182b57fc28112276e3160fc21.webp\nD\tapp/src/main/assets/knowledge/photos/818281e1c009692b691a4bdf81bc24f473e54f9517faa3d2a075d8f92c7797ab.webp\nA\tapp/src/main/assets/knowledge/photos/8859feb5a9e5fb1f21849a1d5c558d1faad9ccfa2f44f6cec196a1e106782fb2.webp\nA\tapp/src/main/assets/knowledge/photos/90f52a6672cdec1d023266f1c3ecf3b9e155abd16e28f92f13a1e7326f1e03fb.webp\nD\tapp/src/main/assets/knowledge/photos/979ee8881550d30417e7186982bb16e6cc0b7adb733b8593ae7080417f932cb2.webp\nD\tapp/src/main/assets/knowledge/photos/b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1.webp\nA\tapp/src/main/assets/knowledge/photos/b878ea8a736c65bc86e912590c29dd7f6293403a2731c70ccad9312c67723d1f.webp\nA\tapp/src/main/assets/knowledge/photos/ba23d57d64daec2ec366cb603fc8d47882fd76bac34737e24fb3a1f7812a1be8.webp\nA\tapp/src/main/assets/knowledge/photos/bbc8dc181f942481018192633fb5c8c03ab62864792c512cdfa73afcb80aa667.webp\nA\tapp/src/main/assets/knowledge/photos/c115914e370c1068e3f353614d692e5bf8016543a1dbf313987ffcc21c96a848.webp\nA\tapp/src/main/assets/knowledge/photos/c1c4da81fdb0de436f92019affe1d398ab8e4166611deab7eb99039389e52251.webp\nA\tapp/src/main/assets/knowledge/photos/d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31.webp\nA\tapp/src/main/assets/knowledge/photos/d76cf82edf6662799844a5bd3383a18b4d96c835a7b09d57ec7cbe155d181cc8.webp\nA\tapp/src/main/assets/knowledge/photos/e9bea008e2147668e278a9b6e6aea30325fa2169896cd913be4c3d3e847d2cfb.webp\nA\tapp/src/main/assets/knowledge/photos/eae4ddd890524161cfaf0881adda0d54eadf7c4159ca469ded8c35c814cd93f2.webp\nD\tapp/src/main/assets/knowledge/photos/f538d2dc26f40a2ddf293dff409051469ff7db4e4fb2e16d8abf87b83804bc45.webp\nA\tapp/src/main/assets/knowledge/photos/fb46f90cfff5aa42825b5b55c8174f3f577b36abe831a0decdc956719fb5e19a.webp\nM\tapp/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCatalogValidation.kt\nM\tapp/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDiscovery.kt\nM\tapp/src/main/java/ru/dikora/app/data/knowledge/KnowledgeModels.kt\nM\tapp/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt\nM\tapp/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt\nM\tapp/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchRanking.kt\nM\tapp/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt\nM\tapp/src/test/java/ru/dikora/app/data/knowledge/KnowledgeEditorialSourcesTest.kt\nA\tapp/src/test/java/ru/dikora/app/data/knowledge/KnowledgeLab55Test.kt\nM\tapp/src/test/java/ru/dikora/app/data/knowledge/KnowledgeProtectedAreasExpansionTest.kt\nA\tapp/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt\nM\tapp/src/test/java/ru/dikora/app/data/knowledge/KnowledgeTaxonomyReview25Test.kt\n' | LC_ALL=C sort)"
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/catalog-v1.json")" = 907b429a92f0935c759f4781c43ccba235065b7d
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photo-credits.json")" = e02bcb741b42de0bfcd0a951dae9a8a9c895778a
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/04c8948f973face53ad343f5a852504ed2c77171a806e3a9c09403d9cf2b777f.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/04c8948f973face53ad343f5a852504ed2c77171a806e3a9c09403d9cf2b777f.webp)" = daea2385d9ccfcb0f559d21e36302c16579e8312
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/04f0f16198d94187eae151054f4b078598a08d3f873530843f31fac90130e435.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/04f0f16198d94187eae151054f4b078598a08d3f873530843f31fac90130e435.webp)" = 54045b41c1b7611266aee8ba6d87789bb1ee2be6
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/08f144ab6ae5d3b5bc693084f539d5f4a634c12f65538d5805c972f5e80b4c78.webp")" = 858235b91a46dff00929f989c801e9941523a262
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/08f144ab6ae5d3b5bc693084f539d5f4a634c12f65538d5805c972f5e80b4c78.webp" 2>/dev/null; then exit 1; fi
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b.webp)" = 67eaeb2b37155b571d2ebf6f755b5251a5137945
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/0b41a1990f6b71745cc4009edd9bf67a781639dada218cf7abc8639cf05a9760.webp")" = 686d79f798d57dc7ba7f59a1cd785797878ea087
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/0b41a1990f6b71745cc4009edd9bf67a781639dada218cf7abc8639cf05a9760.webp" 2>/dev/null; then exit 1; fi
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/121c4d52f07b5e58df1c3b1ace01b8a14cf5359e52739d88ca79204920728857.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/121c4d52f07b5e58df1c3b1ace01b8a14cf5359e52739d88ca79204920728857.webp)" = a168e73d26cd4e4a8363c4c8ef4dd413aeb62f56
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/1395d68c5722cd9042a8e90ac78c3bb3b4dd9ce90aa9b979c36b450182b1e10e.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/1395d68c5722cd9042a8e90ac78c3bb3b4dd9ce90aa9b979c36b450182b1e10e.webp)" = 3cabec26e60a5d450f237a82907f0040667bef77
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/1cca549f086e90c33aed6e953f526a5539cea5b7d2029efe26ee3cbe9f26e616.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/1cca549f086e90c33aed6e953f526a5539cea5b7d2029efe26ee3cbe9f26e616.webp)" = 624ef552d6971b9a5060484118e9890be13a5b02
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/1e5eef506bf0d4976362514ebf48a8868d55d4b58317cd919c48ac86d1f28e3c.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/1e5eef506bf0d4976362514ebf48a8868d55d4b58317cd919c48ac86d1f28e3c.webp)" = a3bf8d053448447397b51d468bfb7f23db3ca870
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/251d4491cb0cd1078e9b303212c22aaf98f909a369cbe0f95b708f14009aa070.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/251d4491cb0cd1078e9b303212c22aaf98f909a369cbe0f95b708f14009aa070.webp)" = 05a42195632cae41d1b502e66e4c050b112b0201
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/31528e3fd4f9c31ee88142fa4ddd4e0da005f834ab4dc452a6cab7e5b27b1cb9.webp")" = d6c0e9ee699fdfd6248f3183f2b3ee71b89b0dab
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/31528e3fd4f9c31ee88142fa4ddd4e0da005f834ab4dc452a6cab7e5b27b1cb9.webp" 2>/dev/null; then exit 1; fi
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/35cc571be2d62e7c2a187dab0886813d8a79ac153e93a0cc1e6b1886d3974bfd.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/35cc571be2d62e7c2a187dab0886813d8a79ac153e93a0cc1e6b1886d3974bfd.webp)" = 9ebd3c725af27d7d9480113ba5ef2cd4a4626482
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8.webp")" = 1d3c82f3d716c71d5ea6c23cabc8e82092deae0c
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/44db5f377fc768b25c4619bc4fcd7937d82dc43abc93ab6abb8eaa8ec136bfbe.webp")" = 6d1c30e537a8573bd6f256a8dd54fd46c91d6693
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/44db5f377fc768b25c4619bc4fcd7937d82dc43abc93ab6abb8eaa8ec136bfbe.webp" 2>/dev/null; then exit 1; fi
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/48f92fdb97dcfc4d09a27a91d04736fe738520becf1227e6eeea9dc5ef902c10.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/48f92fdb97dcfc4d09a27a91d04736fe738520becf1227e6eeea9dc5ef902c10.webp)" = 9a391cc7a59f5bd6fce2080d36c1b0a8d11927c0
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/5b21fa6a5ac3d6f04127382827a991185460002dbbc0971132bbdb90503cdb56.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/5b21fa6a5ac3d6f04127382827a991185460002dbbc0971132bbdb90503cdb56.webp)" = fcfa85fb5103d37db0de9d2d61160f26949e670f
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/61e39aa9de577a840feb4c505cffdfe4c19749518bd0c46171270656cd313693.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/61e39aa9de577a840feb4c505cffdfe4c19749518bd0c46171270656cd313693.webp)" = 89a6363fe5943ef4694263070ac6c1cee66ba958
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/629962abd216269bdd659381a7458a30e538c3461533e77a8d3d2cfb7054fd02.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/629962abd216269bdd659381a7458a30e538c3461533e77a8d3d2cfb7054fd02.webp)" = 48ebae445277d8779a0d0ced6b09f7466116aa71
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/6a08af873d0b976272a7c5433ff5eb5ff616d6d39d377c885fdcddd35ed3661a.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/6a08af873d0b976272a7c5433ff5eb5ff616d6d39d377c885fdcddd35ed3661a.webp)" = 3c548899ee9b7e48f6356859210cfca006ea481d
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7.webp")" = 1495e4d70dc5296035098387318e7c5c60abef3b
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7.webp" 2>/dev/null; then exit 1; fi
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/6cb4206f71622b6045a4160b50d19e8bdeda1b648868c105a817ce0ceaf419d4.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/6cb4206f71622b6045a4160b50d19e8bdeda1b648868c105a817ce0ceaf419d4.webp)" = cff330632b90e79f41fd8cd1a205133d03b5f730
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/7310ff7d381af3a087f403cc5d2e4489b777a47182b57fc28112276e3160fc21.webp")" = 185ae23fd19a4d45848fdd451fcfcedc5622a57a
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/7310ff7d381af3a087f403cc5d2e4489b777a47182b57fc28112276e3160fc21.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/818281e1c009692b691a4bdf81bc24f473e54f9517faa3d2a075d8f92c7797ab.webp")" = 574f9357a1163f351146a7626818eb77bd58ddd0
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/818281e1c009692b691a4bdf81bc24f473e54f9517faa3d2a075d8f92c7797ab.webp" 2>/dev/null; then exit 1; fi
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/8859feb5a9e5fb1f21849a1d5c558d1faad9ccfa2f44f6cec196a1e106782fb2.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/8859feb5a9e5fb1f21849a1d5c558d1faad9ccfa2f44f6cec196a1e106782fb2.webp)" = e551c16d3bae0abe16d652e2534d767c27b2f960
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/90f52a6672cdec1d023266f1c3ecf3b9e155abd16e28f92f13a1e7326f1e03fb.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/90f52a6672cdec1d023266f1c3ecf3b9e155abd16e28f92f13a1e7326f1e03fb.webp)" = a70554f56ef621501e1edb54a8122f1022e46b81
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/979ee8881550d30417e7186982bb16e6cc0b7adb733b8593ae7080417f932cb2.webp")" = 2c1cebbeae9b296394f2219dbb10bbd7a1699482
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/979ee8881550d30417e7186982bb16e6cc0b7adb733b8593ae7080417f932cb2.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1.webp")" = a6d363d8c7ec3efea070d0b654a6c12e7a40e599
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1.webp" 2>/dev/null; then exit 1; fi
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/b878ea8a736c65bc86e912590c29dd7f6293403a2731c70ccad9312c67723d1f.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/b878ea8a736c65bc86e912590c29dd7f6293403a2731c70ccad9312c67723d1f.webp)" = 0d5d3ea76fe90282483fb3f530d666b90f5b9b9c
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/ba23d57d64daec2ec366cb603fc8d47882fd76bac34737e24fb3a1f7812a1be8.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/ba23d57d64daec2ec366cb603fc8d47882fd76bac34737e24fb3a1f7812a1be8.webp)" = 974698b4fcdd42dad4c0d6d12181ed8cc98ddba8
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/bbc8dc181f942481018192633fb5c8c03ab62864792c512cdfa73afcb80aa667.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/bbc8dc181f942481018192633fb5c8c03ab62864792c512cdfa73afcb80aa667.webp)" = 471a5a9aa473f363f8117474ab17ccbade31a476
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/c115914e370c1068e3f353614d692e5bf8016543a1dbf313987ffcc21c96a848.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/c115914e370c1068e3f353614d692e5bf8016543a1dbf313987ffcc21c96a848.webp)" = 9ae8f79d48f596bcec6b7a62c7940b2531d46158
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/c1c4da81fdb0de436f92019affe1d398ab8e4166611deab7eb99039389e52251.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/c1c4da81fdb0de436f92019affe1d398ab8e4166611deab7eb99039389e52251.webp)" = d3c3c57351d945967ab952f7bdc4059d5a458390
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31.webp)" = a3990e9f5b0939ac9d6c173e9c4c81dfbdce92ff
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/d76cf82edf6662799844a5bd3383a18b4d96c835a7b09d57ec7cbe155d181cc8.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/d76cf82edf6662799844a5bd3383a18b4d96c835a7b09d57ec7cbe155d181cc8.webp)" = da7d2ff64cff16a097f23f0095d89dc706eff28c
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/e9bea008e2147668e278a9b6e6aea30325fa2169896cd913be4c3d3e847d2cfb.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/e9bea008e2147668e278a9b6e6aea30325fa2169896cd913be4c3d3e847d2cfb.webp)" = 80f726c9be9b6e148c3efc1a00bbb2a309ca2101
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/eae4ddd890524161cfaf0881adda0d54eadf7c4159ca469ded8c35c814cd93f2.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/eae4ddd890524161cfaf0881adda0d54eadf7c4159ca469ded8c35c814cd93f2.webp)" = a225bfe57fee5e777d3277f26aa7e2ba07789360
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/assets/knowledge/photos/f538d2dc26f40a2ddf293dff409051469ff7db4e4fb2e16d8abf87b83804bc45.webp")" = 8b67af3f5ba29911440af40d41cae4122eff8918
+          if git cat-file -e "HEAD:app/src/main/assets/knowledge/photos/f538d2dc26f40a2ddf293dff409051469ff7db4e4fb2e16d8abf87b83804bc45.webp" 2>/dev/null; then exit 1; fi
+          if git cat-file -e "$COMBINED_BASE:app/src/main/assets/knowledge/photos/fb46f90cfff5aa42825b5b55c8174f3f577b36abe831a0decdc956719fb5e19a.webp" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/fb46f90cfff5aa42825b5b55c8174f3f577b36abe831a0decdc956719fb5e19a.webp)" = dd569ac6f915e4345293b3023428063b6810fc15
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCatalogValidation.kt")" = 1e5d50ca3a4ae62f22bcb24900deb74b72351956
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCatalogValidation.kt)" = 449f93bf8f4dd2a8326cbac024ff1c7537b7e33a
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDiscovery.kt")" = 90b65ddb92ea839a7db500e5a6ce359fd1d8249c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDiscovery.kt)" = a2230042711d196902649877879d64b333b3d890
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeModels.kt")" = cc3f2f6353cfbd67c080776ab0420c325f9fb4a4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeModels.kt)" = d4f81097af3c5c77f732fa1809d94c742956fda5
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt")" = d2c7f36657f7f9870fb464d55ec7c78646bfdfb0
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt)" = 3cf6119174e088fffa99a0be5c7f6bdf65d1ff47
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt")" = ecc1ab497a5e366a4f493d11273c50f4b3cd6e96
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt)" = af488a2d7d88969afdf599ec43c74452b416b8f9
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchRanking.kt")" = 03fbf5d40d214c470e230e23b5d5c9f874c7c9a6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchRanking.kt)" = 20e7bbebfa80fd644b3ceb2270404a63979583fa
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt")" = e6cae85f806676cfeed75bf841aa88e852992f42
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt)" = 1433dd08ffa978a186bf305d3c43dd3f36f164bb
+          test "$(git rev-parse "$COMBINED_BASE:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeEditorialSourcesTest.kt")" = 8f4462b8edae0c205675c0a036fa69f05c245c55
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeEditorialSourcesTest.kt)" = 2e277016430e5710ea5dd9dd274f7cb9ec0bd92d
+          if git cat-file -e "$COMBINED_BASE:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeLab55Test.kt" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeLab55Test.kt)" = 1d97beb477c45c3715a636ce349681ec94be4286
+          test "$(git rev-parse "$COMBINED_BASE:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeProtectedAreasExpansionTest.kt")" = 73ad268c98b11f65b133321f5c42f8b6c007b5f5
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeProtectedAreasExpansionTest.kt)" = 148eb7677fed2e1c1018359cac5616c7e6cd5c89
+          if git cat-file -e "$COMBINED_BASE:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt)" = c82d8c31bdd93610d42488fc24176bd44e2e0636
+          test "$(git rev-parse "$COMBINED_BASE:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeTaxonomyReview25Test.kt")" = d23f43cbd3ed35b3b28a7a302b4c51f014c1f871
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeTaxonomyReview25Test.kt)" = 3c473b58002dd3bfb607681fb7c1cbedda4558a7
+          test "$(git rev-parse "$WEATHER80_BASE^{tree}")" = bc9b7b0000da7e9b1928ed06ba6cf9636b40e597
+          test "$(git rev-list --parents -n1 "$WEATHER80_BASE")" = "$WEATHER80_BASE $AB_BASE"
+          test "$(git diff --name-status "$WEATHER80_BASE" "$COMBINED_BASE" | LC_ALL=C sort)" = "$(printf 'M\tapp/src/main/java/ru/dikora/app/DikoraApp.kt\nM\tapp/src/main/java/ru/dikora/app/ui/screens/BackupCenterSection.kt\nM\tapp/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt\nA\tapp/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt\nM\tapp/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt\nM\tapp/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt\nM\tapp/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt\nM\tapp/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt\nM\tapp/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt\nA\tapp/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt\nM\tapp/src/test/java/ru/dikora/app/DalveterLaunchTest.kt\nA\tapp/src/test/java/ru/dikora/app/ui/BackupPortableUserJourneyUiTest.kt\nA\tapp/src/test/java/ru/dikora/app/ui/SwissBackupGuestUiTest.kt\nM\tapp/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt\nA\tapp/src/test/java/ru/dikora/app/ui/SwissSafetyOverviewRootUiTest.kt\nA\tapp/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt\nA\tapp/src/test/java/ru/dikora/app/ui/screens/DirectAstronomyUtcBoundaryUiTest.kt\nA\tapp/src/test/java/ru/dikora/app/ui/screens/SwissDirectToolsVisualReferenceUiTest.kt\nA\tapp/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt\n' | LC_ALL=C sort)"
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/DikoraApp.kt")" = ed923d8a40be782bf6d6247f63b3b0563e18313f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/BackupCenterSection.kt")" = f1b1e150a4529c45a1195918dca88aec9630b2f6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/BackupCenterSection.kt)" = 46c75498a6bc928300155c5b53c774c95fb8e16d
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = 873b4e8174a091a849ec6c403dc7fee93bd37f83
+          test "$(git rev-parse "$R59_NEUTRAL_BASE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = a682a58683bc731d8f569b7e5ee834f814c3135d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt)" = c31916bffc294ccc31f7a07a810a1afccc7eeacd
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt")" = 34632e072968ed3592fe3e1255a55bf5f496235e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt)" = 1ac3f3651e0973af8718e777639b73096c8a4335
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt")" = 7583cefa44e90c86e9e781f17fa663fb81a18096
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt)" = 05f9a253fae4480c2e8106e6bf2d95fc6da6b35f
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt")" = c7abf2b7c9ced6c4522cfc3e11fd5d9b5afe4de3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = 9535ab4b05357510af0c162d24e8c345389c9294
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt")" = d2e7964d8ce33e1dd1ea4473034872ce6e463adb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt)" = 9e376b0403b5e40a78f593f338ae953d42ad4a16
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt")" = c5fad4ed14cdd74aca8b875055cfe79482caff92
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt)" = acbad5000d905c88aa3d65271e641e52adf49997
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt)" = 2613032d66cf2bc63155cdcea42c1a3bf8486b30
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/test/java/ru/dikora/app/DalveterLaunchTest.kt")" = 0e476972e964ad1ec0553fddeb72efbc4f1ff463
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/DalveterLaunchTest.kt)" = 38374cf193764c82dbf425438e15d3bf7872b7eb
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/BackupPortableUserJourneyUiTest.kt)" = 1156f33eb6119ac417a6a246a675e8b7bea12152
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissBackupGuestUiTest.kt)" = c982283276a4779c5f49521fa846356efe56ecd3
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt")" = 9076aeb518fd803888a8fca6f3dc26ad15d2a0a1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt)" = 69fdcb8015113e598fb901acefd5491dce878d01
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyOverviewRootUiTest.kt)" = cb25391f2d0081982efbaea07d73c59ebfcf5761
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = b692ebe497dfb07f245697d956ce3760622cc276
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DirectAstronomyUtcBoundaryUiTest.kt)" = 25c292a70ea0f2421ccc63f710d618b289d89adb
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissDirectToolsVisualReferenceUiTest.kt)" = b0d0fdc7110c1fda03d4b22d149180eb9eb68389
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse "$AB_BASE^{tree}")" = 07c9ee1a9cda2d3e5b6fc602c300c36b295ee5e1
+          test "$(git rev-list --parents -n1 "$AB_BASE")" = "$AB_BASE 009dde77bc0fbe12d0a016e9a852b56afa368ab5"
+          test "$(git diff --name-status "$AB_BASE" "$WEATHER80_BASE" | LC_ALL=C sort)" = "$(printf 'M\t%s\nA\t%s\nA\t%s\nA\t%s\n' app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissForecastStatusChromeUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissAnalysisPanelChromeUiTest.kt | LC_ALL=C sort)"
+          test "$(git rev-parse "$COMBINED_BASE:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt")" = e5d058bf920a6afc2ff873179c5c4a4c176ba8dc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissForecastStatusChromeUiTest.kt)" = 2646a0d84158dc2fcddbdf95b6eeb3069b332afe
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt)" = f55cbcbc81aac79359d606cef5c52991385e149c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissAnalysisPanelChromeUiTest.kt)" = 0baf011511cb38b220af0f89ffe87f334798a025
+          test "$(git rev-parse 009dde77bc0fbe12d0a016e9a852b56afa368ab5^{tree})" = 0289801fd77b364ac67d4358d6b258f4e7573f34
+          test "$(git rev-list --parents -n1 009dde77bc0fbe12d0a016e9a852b56afa368ab5)" = "009dde77bc0fbe12d0a016e9a852b56afa368ab5 64424a1181a572204a530630011c930ca910a1f0"
+          test "$(git rev-parse 64424a1181a572204a530630011c930ca910a1f0^{tree})" = df3f092f70ba7996a8cf187ae603d11be623d364
+          test "$(git rev-list --parents -n1 64424a1181a572204a530630011c930ca910a1f0)" = "64424a1181a572204a530630011c930ca910a1f0 d0321deba469225603204b3f0f20f29881ed9ef9"
+          test "$(git diff --name-status 64424a1181a572204a530630011c930ca910a1f0 009dde77bc0fbe12d0a016e9a852b56afa368ab5)" = "$(printf 'M\t%s\nA\t%s\nA\t%s\n' app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)"
+          test "$(git rev-parse d0321deba469225603204b3f0f20f29881ed9ef9^{tree})" = afff9b46083081ec5f813b177a83b6bdf97ae8bc
+          test "$(git diff --name-status d0321deba469225603204b3f0f20f29881ed9ef9 64424a1181a572204a530630011c930ca910a1f0 | LC_ALL=C sort)" = "$(printf 'M\t%s\nM\t%s\n' app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt app/src/test/java/ru/dikora/app/ui/theme/DalveterSwissPhotoAssetTest.kt | LC_ALL=C sort)"
+          git diff -w --exit-code d0321deba469225603204b3f0f20f29881ed9ef9 64424a1181a572204a530630011c930ca910a1f0 -- app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt
+          test "$(git diff --name-status 009dde77bc0fbe12d0a016e9a852b56afa368ab5 "$AB_BASE" | LC_ALL=C sort)" = "$({ printf 'M\t%s\n' app/src/main/java/ru/dikora/app/data/weather/MetCacheWarning.kt; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/data/weather/MetForecastAdapter.kt; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/data/weather/MetRefreshPipeline.kt; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt; printf 'A\t%s\n' app/src/main/java/ru/dikora/app/data/weather/WeatherOutlook.kt; printf 'A\t%s\n' app/src/main/java/ru/dikora/app/data/weather/WeatherReconnect.kt; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt; printf 'M\t%s\n' app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt; printf 'A\t%s\n' app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt; printf 'A\t%s\n' app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt; printf 'M\t%s\n' app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt; printf 'A\t%s\n' app/src/test/java/ru/dikora/app/data/weather/WeatherLegacyCacheZeroMigrationTest.kt; printf 'A\t%s\n' app/src/test/java/ru/dikora/app/data/weather/WeatherOutlookTest.kt; printf 'A\t%s\n' app/src/test/java/ru/dikora/app/data/weather/WeatherUncertainWriteTest.kt; printf 'A\t%s\n' app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourBoundedAmountTest.kt; printf 'A\t%s\n' app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourPrecipitationUiTest.kt; printf 'A\t%s\n' app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissMastheadConsistencyUiTest.kt; printf 'A\t%s\n' app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt; } | LC_ALL=C sort)"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-systemic-full-worker-order-diagnostic.yml)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = 'ae5c5079d6085f122448c8444d88ab28d3466266'
+          test "$(git diff --name-only 0f63b21adb07accfe33b96507d8803c569a7bd95 32490fee48f3896394596699cd169775e2ce8165 | LC_ALL=C sort)" = "$(printf '%s\n' app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt app/src/main/java/ru/dikora/app/ui/screens/Screens.kt app/src/main/java/ru/dikora/app/ui/screens/SwissHomeMasthead.kt app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt app/src/test/java/ru/dikora/app/ui/DalveterSwissAppearanceUiTest.kt app/src/test/java/ru/dikora/app/ui/HomeSwissPresentationUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissBottomDockUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissHomeMastheadUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/DalveterHubSwissUiTest.kt | LC_ALL=C sort)"
+          test "$(git diff --name-only 65fe211733368d178229bb32d95099edad4d4b2c 0f63b21adb07accfe33b96507d8803c569a7bd95 | LC_ALL=C sort)" = "$(printf '%s\n' .github/workflows/petro-swiss-theme-green.yml app/src/main/assets/images/dalveter/swiss/community_hikers.webp app/src/main/assets/images/dalveter/swiss/manifest.json app/src/main/assets/images/dalveter/swiss/weather_panorama.webp app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt app/src/test/java/ru/dikora/app/data/appearance/AppearanceCodecTest.kt app/src/test/java/ru/dikora/app/data/appearance/SwissAppearanceCodecTest.kt app/src/test/java/ru/dikora/app/ui/theme/DalveterSwissPhotoAssetTest.kt app/src/test/java/ru/dikora/app/ui/theme/DalveterSwissPresentationTest.kt | LC_ALL=C sort)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '01a64730ad53b996cf7f4d4804e3a0f9111394b7'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt)" = '2a234129b3ed0d8c9dd048c9772ac7fad047bdd4'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = '2e5d804f4f44a704af487d53b0653875a4c19535'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissHomeMasthead.kt)" = '5e926b1e45976089f9ce075b286f9ab0fedd9926'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = '18470a98b8bf6f11f7c090112f5db0db1e889754'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeSwissPresentationUiTest.kt)" = '16cf91fa55475dee0db70be6e2a9be5c033126d8'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissBottomDockUiTest.kt)" = '33aca58b0c5ace7af358a9192722dd6bd9b6c57e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHomeMastheadUiTest.kt)" = '10822da0b183e26468f330e139dde11c428553bb'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = 'ae5c5079d6085f122448c8444d88ab28d3466266'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterSwissAppearanceUiTest.kt)" = 'c75ac022fb688f53c69b14d0cd15d0618d26b04f'
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = '873b4e8174a091a849ec6c403dc7fee93bd37f83'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubSwissUiTest.kt)" = '4c5f9f7f9211549d4fbd317ef7e585eceba6ab16'
+          test "$(git diff --name-only 32490fee48f3896394596699cd169775e2ce8165 c3d39ef8846e5d4256906600c1e30e6fffaaff53 | LC_ALL=C sort)" = "$(printf '%s\n' app/src/main/java/ru/dikora/app/DikoraApp.kt app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyHeader.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissEditorial.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecoration.kt app/src/test/java/ru/dikora/app/data/appearance/SwissFreshAppearanceStoreTest.kt app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissHomeFirstViewportUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt | LC_ALL=C sort)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '01a64730ad53b996cf7f4d4804e3a0f9111394b7'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt)" = '2a234129b3ed0d8c9dd048c9772ac7fad047bdd4'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHomeFirstViewportUiTest.kt)" = '86d5625cd2df5601b355c1cb5f58d6731bccee7e'
+          test "$(git rev-parse "$AB_BASE:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt")" = 'fcdae3816505f4e2c904e535d18cf8c3c22bd67b'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissEditorial.kt)" = 'ceec8e2a0864b0b64f46f75e5d085c893aadb1db'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecoration.kt)" = 'a6e185ac3aa1e68340d40c1bd2c322e22553a89e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt)" = '1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953'
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt")" = 'd2e7964d8ce33e1dd1ea4473034872ce6e463adb'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyHeader.kt)" = '8178304d3bfd6a802ad2e1d2448b4af3b137a7b0'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt)" = 'd30f61ceaa01b208285465b416222646791e30f0'
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/DikoraApp.kt")" = 'ed923d8a40be782bf6d6247f63b3b0563e18313f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt)" = '5c63aef509c85d61df36f7975d51932c6f24a5fb'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/SwissFreshAppearanceStoreTest.kt)" = '28459d30903c8c6b37a40b90e78c118dc3100b66'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt)" = '4d2e1bb41cf9e874c63f55b6222ce4f469600fee'
+          test "$(git diff --name-only c3d39ef8846e5d4256906600c1e30e6fffaaff53 cfdcfcbefe503855f5432801b906a76dc0a58986 | LC_ALL=C sort)" = "$(printf '%s\n' app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt app/src/main/java/ru/dikora/app/ui/screens/Screens.kt app/src/main/java/ru/dikora/app/ui/screens/SwissHomeMasthead.kt app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt app/src/test/java/ru/dikora/app/ui/HomeExpressiveBadgeUiTest.kt app/src/test/java/ru/dikora/app/ui/HomeSymmetricCardGeometryTest.kt app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissHomeReferenceGeometryUiTest.kt | LC_ALL=C sort)"
+          test "$(git diff --name-only 4ae7f969c70f05422e44a6679457f2b75f6ba9ad cfdcfcbefe503855f5432801b906a76dc0a58986)" = app/src/main/java/ru/dikora/app/ui/screens/Screens.kt
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeExpressiveBadgeUiTest.kt)" = '342e3780c2144e6cf81e5ee1b5d504b7d6b552a7'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeSymmetricCardGeometryTest.kt)" = 'f382b01a582771834e38f5a4440a2aaf4e81f495'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt)" = '9ee365f465c11b6aa8beda7c194cda44efba5443'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHomeReferenceGeometryUiTest.kt)" = 'cf1f5bee7e998d09da7edc189cee8955b26b23c1'
+          test "$(git diff --name-only cfdcfcbefe503855f5432801b906a76dc0a58986 d0321deba469225603204b3f0f20f29881ed9ef9 | LC_ALL=C sort)" = "$(printf '%s\n' app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialRedUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialUiTest.kt app/src/main/assets/images/dalveter/swiss/community/forest.webp app/src/main/assets/images/dalveter/swiss/community/manifest.json app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt app/src/test/java/ru/dikora/app/ui/screens/FieldSwissCompassUiTest.kt app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt app/src/test/java/ru/dikora/app/ui/screens/KnowledgeSwissCatalogueUiTest.kt app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt app/src/test/java/ru/dikora/app/ui/PlannerBaselineTitleWidthUiTest.kt app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt app/src/test/java/ru/dikora/app/ui/SwissProfileActualUiTest.kt app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt app/src/test/java/ru/dikora/app/ui/screens/OfflineAstronomySwissUiTest.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChromeUiTest.kt app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt app/src/test/java/ru/dikora/app/ui/AiSwissWorkspaceUiTest.kt | LC_ALL=C sort)"
+          test "$(git rev-parse 64424a1181a572204a530630011c930ca910a1f0:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = '38fccdb4ee33605d4abb21fb47ce9f592f52bb44'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = 'd9faef3f8adaa5f44ad90021ee598b26295f335a'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt)" = '4d2317bedf12f42c7aa55250f3ebea9049348429'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)" = 'bd6d53d39a8a9228577f6e77cb07a0da16a3af71'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialRedUiTest.kt)" = '658396b10fe00d52182d73e00e91c76d57e1ab26'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialUiTest.kt)" = 'fb2332c4d6529cf157bd6ffdebe9956496269ce8'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = '44c8067a2be0a566a55ebd12e217331d0a7447d4'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/manifest.json)" = '463686cedff4bc74ec1d85bce5dad6ce7da423c7'
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt")" = '7583cefa44e90c86e9e781f17fa663fb81a18096'
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt")" = 'c5fad4ed14cdd74aca8b875055cfe79482caff92'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldSwissCompassUiTest.kt)" = '973ec80617fbf75eeb3179294e24c88ac547b00d'
+          test "$(git rev-parse "$FIELDKIT_PHOTO_BASE:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt")" = 'a4d4bef7ee20c71d2fb5e0c323cf4b2b00dbf82a'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeSwissCatalogueUiTest.kt)" = '87288e62e5dcd5a233d8c5ac3c8820721f399bb4'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt)" = '8f286bfdcb65ecbadfab7eb3afcaaec248975238'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = '18470a98b8bf6f11f7c090112f5db0db1e889754'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/PlannerBaselineTitleWidthUiTest.kt)" = '4dde5151acf017c9dba2b0465d957741dfd72e60'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt)" = '5d9719b6c10e9236ca1e44b1d71cffb34643d9d3'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissProfileActualUiTest.kt)" = '5a2d48ae24943f796857c8b09bde872452f1f9b1'
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = '873b4e8174a091a849ec6c403dc7fee93bd37f83'
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt")" = '9076aeb518fd803888a8fca6f3dc26ad15d2a0a1'
+          test "$(git rev-parse "$WEATHER80_BASE:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt")" = 'c7abf2b7c9ced6c4522cfc3e11fd5d9b5afe4de3'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/OfflineAstronomySwissUiTest.kt)" = 'eb2867098af1ff53adf66357a2b6e6fa63105006'
+          test "$(git rev-parse "$AB_BASE:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt")" = 'fcdae3816505f4e2c904e535d18cf8c3c22bd67b'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt)" = 'a4ccec4a36aee7c81f2a6346ae8cbf58c7c2ba09'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChromeUiTest.kt)" = '25b4993533284171702951b7fa8696eefd2163c8'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = 'b391ef4d906d1a80c75e4932aefcb50c654ad27d'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterSwissPhotoAssetTest.kt)" = 'ef1f3739e552a047abe82af43b1a7a5c92f6bcf1'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/weather_panorama.webp)" = '0b9d7622b9f05ff2cfe9a618c2ffa68d22c32d09'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community_hikers.webp)" = 'c4879ad56e81d455226f5f0f61a9a76304c0ffb9'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiSwissWorkspaceUiTest.kt)" = '3d054b9c24356de2136af7216d2202b7776f29be'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/MetCacheWarning.kt)" = '0dcecad597546961aca43755ff3b3cdf23152ee5'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/MetForecastAdapter.kt)" = '3829de983a026a705a28558015e54b4e5f6f512f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/MetRefreshPipeline.kt)" = 'de27bda24767f1ddc114356d26fbdece272d98de'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt)" = '0da364f83d8f56c714641f0c4469e31e1d04452f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt)" = '4d5cc91a343355ba1fa99924d93ec92f5f1c96c0'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherOutlook.kt)" = 'a1f4d0f68e38181b1c4c5aeece2cebf5d825990c'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherReconnect.kt)" = 'd9bff4f7c4173b908da8ce4ef7b7b3e803a73e9a'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = '966c8ce7093e07439ca8f37a48e0fa9df655d336'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = '167f64b0b4b5f88214817429fcd41f1281642e9b'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt)" = '7ee7511e5af130bbe4d93fea6e2ea020dcb3fe95'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt)" = 'c9d64419e7f033bba9ec0585873b5b38ad4ef315'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt)" = 'fa5b5b57097ebd32fcf33313db8b6dde029e5f10'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherLegacyCacheZeroMigrationTest.kt)" = '21aa6dbf83d952b06ccfa884b2b5536bde9cf2db'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherOutlookTest.kt)" = 'cad88a9e79efd57ef9c4d1bd3f6738c3193a1bb7'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherUncertainWriteTest.kt)" = '4f429cf98ef4a601bcaae2369de8566c54f0d99b'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourBoundedAmountTest.kt)" = '2e0bfd331900084d76fb5aa33fce231f85e01542'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourPrecipitationUiTest.kt)" = '8b04cbdb27f178c0f4a6dd34d9e663307e47645c'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissMastheadConsistencyUiTest.kt)" = '1543af0bb99be9b3772b25246932e93e4ae08338'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt)" = '6f535ca9be68ec899b496d8a40e48a3b3c464f62'
+          # Exclude only the new gate; all remaining app/source/assets/tests must equal the exact reviewed tree.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-systemic-full-worker-order-diagnostic.yml
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          git update-index --cacheinfo 100644,711473b629e9a043313a4293f262c7d95240a75b,app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitVariantPhotoRootUiTest.kt
+          git update-index --cacheinfo 100644,a4d4bef7ee20c71d2fb5e0c323cf4b2b00dbf82a,app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/SwissR59KnowledgePluralRootUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/KnowledgeResultCountLabelTest.kt
+          test "$(git write-tree)" = b5514e4db078256bebca2f47a2ead5a722ffb291
+          git update-index --cacheinfo 100644,a682a58683bc731d8f569b7e5ee834f814c3135d,app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/SwissToolsFieldKitPhotoRootUiTest.kt
+          test "$(git write-tree)" = 032ab8aac9de98f77f3e556f54d454ccb131ea1b
+          git update-index --cacheinfo 100644,e5d058bf920a6afc2ff873179c5c4a4c176ba8dc,app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissRailScrollNeutralUiTest.kt
+          test "$(git write-tree)" = 48f062dcbf7042b200f2414529bce91b39c8d5fd
+          git update-index --cacheinfo 100644,907b429a92f0935c759f4781c43ccba235065b7d,app/src/main/assets/knowledge/catalog-v1.json
+          git update-index --cacheinfo 100644,e02bcb741b42de0bfcd0a951dae9a8a9c895778a,app/src/main/assets/knowledge/photo-credits.json
+          git update-index --force-remove app/src/main/assets/knowledge/photos/04c8948f973face53ad343f5a852504ed2c77171a806e3a9c09403d9cf2b777f.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/04f0f16198d94187eae151054f4b078598a08d3f873530843f31fac90130e435.webp
+          git update-index --add --cacheinfo 100644,858235b91a46dff00929f989c801e9941523a262,app/src/main/assets/knowledge/photos/08f144ab6ae5d3b5bc693084f539d5f4a634c12f65538d5805c972f5e80b4c78.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/0ab3598baca4f17517b40428f80e3f41ae9947479f31adc57e657940afbd390b.webp
+          git update-index --add --cacheinfo 100644,686d79f798d57dc7ba7f59a1cd785797878ea087,app/src/main/assets/knowledge/photos/0b41a1990f6b71745cc4009edd9bf67a781639dada218cf7abc8639cf05a9760.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/121c4d52f07b5e58df1c3b1ace01b8a14cf5359e52739d88ca79204920728857.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/1395d68c5722cd9042a8e90ac78c3bb3b4dd9ce90aa9b979c36b450182b1e10e.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/1cca549f086e90c33aed6e953f526a5539cea5b7d2029efe26ee3cbe9f26e616.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/1e5eef506bf0d4976362514ebf48a8868d55d4b58317cd919c48ac86d1f28e3c.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/251d4491cb0cd1078e9b303212c22aaf98f909a369cbe0f95b708f14009aa070.webp
+          git update-index --add --cacheinfo 100644,d6c0e9ee699fdfd6248f3183f2b3ee71b89b0dab,app/src/main/assets/knowledge/photos/31528e3fd4f9c31ee88142fa4ddd4e0da005f834ab4dc452a6cab7e5b27b1cb9.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/35cc571be2d62e7c2a187dab0886813d8a79ac153e93a0cc1e6b1886d3974bfd.webp
+          git update-index --add --cacheinfo 100644,1d3c82f3d716c71d5ea6c23cabc8e82092deae0c,app/src/main/assets/knowledge/photos/38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8.webp
+          git update-index --add --cacheinfo 100644,6d1c30e537a8573bd6f256a8dd54fd46c91d6693,app/src/main/assets/knowledge/photos/44db5f377fc768b25c4619bc4fcd7937d82dc43abc93ab6abb8eaa8ec136bfbe.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/48f92fdb97dcfc4d09a27a91d04736fe738520becf1227e6eeea9dc5ef902c10.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/5b21fa6a5ac3d6f04127382827a991185460002dbbc0971132bbdb90503cdb56.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/61e39aa9de577a840feb4c505cffdfe4c19749518bd0c46171270656cd313693.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/629962abd216269bdd659381a7458a30e538c3461533e77a8d3d2cfb7054fd02.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/6a08af873d0b976272a7c5433ff5eb5ff616d6d39d377c885fdcddd35ed3661a.webp
+          git update-index --add --cacheinfo 100644,1495e4d70dc5296035098387318e7c5c60abef3b,app/src/main/assets/knowledge/photos/6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/6cb4206f71622b6045a4160b50d19e8bdeda1b648868c105a817ce0ceaf419d4.webp
+          git update-index --add --cacheinfo 100644,185ae23fd19a4d45848fdd451fcfcedc5622a57a,app/src/main/assets/knowledge/photos/7310ff7d381af3a087f403cc5d2e4489b777a47182b57fc28112276e3160fc21.webp
+          git update-index --add --cacheinfo 100644,574f9357a1163f351146a7626818eb77bd58ddd0,app/src/main/assets/knowledge/photos/818281e1c009692b691a4bdf81bc24f473e54f9517faa3d2a075d8f92c7797ab.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/8859feb5a9e5fb1f21849a1d5c558d1faad9ccfa2f44f6cec196a1e106782fb2.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/90f52a6672cdec1d023266f1c3ecf3b9e155abd16e28f92f13a1e7326f1e03fb.webp
+          git update-index --add --cacheinfo 100644,2c1cebbeae9b296394f2219dbb10bbd7a1699482,app/src/main/assets/knowledge/photos/979ee8881550d30417e7186982bb16e6cc0b7adb733b8593ae7080417f932cb2.webp
+          git update-index --add --cacheinfo 100644,a6d363d8c7ec3efea070d0b654a6c12e7a40e599,app/src/main/assets/knowledge/photos/b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/b878ea8a736c65bc86e912590c29dd7f6293403a2731c70ccad9312c67723d1f.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/ba23d57d64daec2ec366cb603fc8d47882fd76bac34737e24fb3a1f7812a1be8.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/bbc8dc181f942481018192633fb5c8c03ab62864792c512cdfa73afcb80aa667.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/c115914e370c1068e3f353614d692e5bf8016543a1dbf313987ffcc21c96a848.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/c1c4da81fdb0de436f92019affe1d398ab8e4166611deab7eb99039389e52251.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/d76cf82edf6662799844a5bd3383a18b4d96c835a7b09d57ec7cbe155d181cc8.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/e9bea008e2147668e278a9b6e6aea30325fa2169896cd913be4c3d3e847d2cfb.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/eae4ddd890524161cfaf0881adda0d54eadf7c4159ca469ded8c35c814cd93f2.webp
+          git update-index --add --cacheinfo 100644,8b67af3f5ba29911440af40d41cae4122eff8918,app/src/main/assets/knowledge/photos/f538d2dc26f40a2ddf293dff409051469ff7db4e4fb2e16d8abf87b83804bc45.webp
+          git update-index --force-remove app/src/main/assets/knowledge/photos/fb46f90cfff5aa42825b5b55c8174f3f577b36abe831a0decdc956719fb5e19a.webp
+          git update-index --cacheinfo 100644,1e5d50ca3a4ae62f22bcb24900deb74b72351956,app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCatalogValidation.kt
+          git update-index --cacheinfo 100644,90b65ddb92ea839a7db500e5a6ce359fd1d8249c,app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDiscovery.kt
+          git update-index --cacheinfo 100644,cc3f2f6353cfbd67c080776ab0420c325f9fb4a4,app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeModels.kt
+          git update-index --cacheinfo 100644,d2c7f36657f7f9870fb464d55ec7c78646bfdfb0,app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt
+          git update-index --cacheinfo 100644,ecc1ab497a5e366a4f493d11273c50f4b3cd6e96,app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt
+          git update-index --cacheinfo 100644,03fbf5d40d214c470e230e23b5d5c9f874c7c9a6,app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchRanking.kt
+          git update-index --cacheinfo 100644,e6cae85f806676cfeed75bf841aa88e852992f42,app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt
+          git update-index --cacheinfo 100644,8f4462b8edae0c205675c0a036fa69f05c245c55,app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeEditorialSourcesTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeLab55Test.kt
+          git update-index --cacheinfo 100644,73ad268c98b11f65b133321f5c42f8b6c007b5f5,app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeProtectedAreasExpansionTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt
+          git update-index --cacheinfo 100644,d23f43cbd3ed35b3b28a7a302b4c51f014c1f871,app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeTaxonomyReview25Test.kt
+          test "$(git write-tree)" = 45f0a27bce931643534b31dc9b86fa33b4e07c6c
+          git update-index --cacheinfo 100644,ed923d8a40be782bf6d6247f63b3b0563e18313f,app/src/main/java/ru/dikora/app/DikoraApp.kt
+          git update-index --cacheinfo 100644,f1b1e150a4529c45a1195918dca88aec9630b2f6,app/src/main/java/ru/dikora/app/ui/screens/BackupCenterSection.kt
+          git update-index --cacheinfo 100644,873b4e8174a091a849ec6c403dc7fee93bd37f83,app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt
+          git update-index --force-remove app/src/main/java/ru/dikora/app/ui/screens/DirectFieldToolScreen.kt
+          git update-index --cacheinfo 100644,34632e072968ed3592fe3e1255a55bf5f496235e,app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt
+          git update-index --cacheinfo 100644,7583cefa44e90c86e9e781f17fa663fb81a18096,app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt
+          git update-index --cacheinfo 100644,c7abf2b7c9ced6c4522cfc3e11fd5d9b5afe4de3,app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt
+          git update-index --cacheinfo 100644,d2e7964d8ce33e1dd1ea4473034872ce6e463adb,app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt
+          git update-index --cacheinfo 100644,c5fad4ed14cdd74aca8b875055cfe79482caff92,app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt
+          git update-index --force-remove app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt
+          git update-index --cacheinfo 100644,0e476972e964ad1ec0553fddeb72efbc4f1ff463,app/src/test/java/ru/dikora/app/DalveterLaunchTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/BackupPortableUserJourneyUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/SwissBackupGuestUiTest.kt
+          git update-index --cacheinfo 100644,9076aeb518fd803888a8fca6f3dc26ad15d2a0a1,app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/SwissSafetyOverviewRootUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/DirectAstronomyUtcBoundaryUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/SwissDirectToolsVisualReferenceUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt
+          test "$(git write-tree)" = bc9b7b0000da7e9b1928ed06ba6cf9636b40e597
+          git update-index --cacheinfo 100644,fcdae3816505f4e2c904e535d18cf8c3c22bd67b,app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissForecastStatusChromeUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissAnalysisPanelChromeUiTest.kt
+          test "$(git write-tree)" = 07c9ee1a9cda2d3e5b6fc602c300c36b295ee5e1
+          git update-index --cacheinfo 100644,65414bbf814051806ee83a4c169514cb978ba3c6,app/src/main/java/ru/dikora/app/data/weather/MetCacheWarning.kt
+          git update-index --cacheinfo 100644,bcaae67998315fa1700bc91fe0afc0e418bbbfea,app/src/main/java/ru/dikora/app/data/weather/MetForecastAdapter.kt
+          git update-index --cacheinfo 100644,80c3a7605f314f44a7f3455471c56f94b15058fa,app/src/main/java/ru/dikora/app/data/weather/MetRefreshPipeline.kt
+          git update-index --cacheinfo 100644,c060774aaed2f8fd4de8241b36534b48e587eee6,app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt
+          git update-index --cacheinfo 100644,210eda622d2edadaa763b489367724155199c34d,app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt
+          git update-index --force-remove app/src/main/java/ru/dikora/app/data/weather/WeatherOutlook.kt
+          git update-index --force-remove app/src/main/java/ru/dikora/app/data/weather/WeatherReconnect.kt
+          git update-index --cacheinfo 100644,40581c727f226a9bacdae7e207762d41f25850ce,app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt
+          git update-index --cacheinfo 100644,dafcb952730066c09096dd96dc5c4c47d2525adc,app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt
+          git update-index --cacheinfo 100644,cd9e45b84867943a234c250edeb49fbb0d3e46cf,app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt
+          git update-index --cacheinfo 100644,2d52baabadde8c341bfb70df7b37d06d2d509353,app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt
+          git update-index --force-remove app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt
+          git update-index --cacheinfo 100644,8d3b6915421f32a29f96d38004cd05a0a409ca29,app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/weather/WeatherLegacyCacheZeroMigrationTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/weather/WeatherOutlookTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/weather/WeatherUncertainWriteTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourBoundedAmountTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSixHourPrecipitationUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissMastheadConsistencyUiTest.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt
+          test "$(git write-tree)" = 0289801fd77b364ac67d4358d6b258f4e7573f34
+          git update-index --cacheinfo 100644,38fccdb4ee33605d4abb21fb47ce9f592f52bb44,app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt
+          test "$(git write-tree)" = df3f092f70ba7996a8cf187ae603d11be623d364
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-round4ab-variant-grammar-partitioned-full-reviewed-retry" >> "$GITHUB_ENV"
+          echo 'V2_UNIFIED_SCOPE_OK exact unified source tree and own workflow only; no map/data changes'
+      - name: Require actual targeted GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52097715521'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52097715521 and r['head_sha']=='8b7c0d708325f37425256b89b19cced303f05eed' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['head_branch']=='integration/petro-round3-photo-lint-green-20261227' and r['path'].split('@',1)[0]=='.github/workflows/petro-round3-photo-lint-green.yml' and r['name']=='DALVETER Round3 exact photo and AI lint GREEN (no packages)'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161091156421 and job['head_sha']==r['head_sha'] and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Verify exact two-path Round3 fix and all photo inputs','Run exact photo and nine AI workspace tests plus Lint without packaging','Require strict ten passing tests, original and nested forest markers, and Lint zero errors'):
+              assert steps.get(step)==('completed','success')
+          print('ROUND3_TARGETED_GREEN_METADATA_OK')
+          PYMETA
+      - name: Require actual Round3 full and Round4A targeted GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA2'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          prefix='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'
+          allowed={
+              prefix+str(r)+suffix
+              for r in (52099612393,52102270564)
+              for suffix in ('','/jobs?filter=latest&per_page=100')
+          }
+          def get(url):
+              assert url in allowed
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          def verify(run_id,head,branch,path,name,job_id,needed):
+              base=prefix+str(run_id);r=get(base);j=get(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run_id and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path and r['name']==name
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0];assert job['id']==job_id and job['head_sha']==head and job['status']=='completed' and job['conclusion']=='success'
+              steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+              for step in needed:assert steps.get(step)==('completed','success')
+          verify(52099612393,'74eda3b515e7bbd6da4ed704e6c0158280d36b6e','integration/petro-swiss-round3-fixed-full-20261227','.github/workflows/petro-swiss-round3-fixed-full.yml','DALVETER Swiss fixed Round3 exact full regression (no visual acceptance)',161097217272,('Verify source scope and existing wrapper','Require actual targeted GREEN metadata','Run all JVM tests and Lint, native disabled, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging'))
+          verify(52102270564,'9f350fdbd2f3ff1c4a27b001c5e0fc16fe2728c5','integration/petro-round4a-community-20261227','.github/workflows/petro-round4a-community-targeted.yml','DALVETER Round4A exact Community integration target (no packages)',161105757566,('Verify exact Round4A source-only overlay and Round3 parent','Bind actual Round3 full technical acceptance and exact Community donor 42 GREEN','Run exact Community 42 on Round4A source','Require forty two exact passing native and retained tests on integrated Round4A'))
+          print('ROUND4A_PRIOR_FULL_AND_TARGETED_METADATA_OK')
+          PYMETA2
+      - name: Require actual Round4A full and isolated Round4B Weather 61 metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA3'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          prefix='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'
+          allowed={
+              prefix+str(r)+suffix
+              for r in (52103102065,52103234471,52108635723,52113393100,52114764714,52115694457,52121256267,52122181632,52125540184,52128448898,52129412825,52130574735,52134540907,52126303296,52135911583,52136147459,52140095617,52141591932,52145355398,52144612116,52144960641,52146701438,52149677693)
+              for suffix in ('','/jobs?filter=latest&per_page=100')
+          }
+          def get(url):
+              assert url in allowed
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          def verify(run_id,head,branch,path,name,job_id,needed,conclusion="success"):
+              base=prefix+str(run_id);r=get(base);j=get(base+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run_id and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path and r['name']==name
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']==conclusion
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0];assert job['id']==job_id and job['head_sha']==head and job['status']=='completed' and job['conclusion']==conclusion
+              steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+              for step,state in (needed.items() if isinstance(needed,dict) else ((step,'success') for step in needed)):assert steps.get(step)==('completed',state)
+          verify(52103102065,'8722b6d765e42b7f30c364cc3b820f175378041f','integration/petro-round4a-community-full-20261227','.github/workflows/petro-round4a-community-full.yml','DALVETER Round4A Community exact full regression (no visual acceptance)',161108424635,('Verify source scope and existing wrapper','Require actual Round3 full and Round4A targeted GREEN metadata','Run all JVM tests and Lint, native disabled, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging'))
+          verify(52103234471,'403d23e89650ab347af5a9228efbf6052bae2618','integration/petro-round4b-weather-20261227','.github/workflows/petro-round4b-weather-targeted.yml','DALVETER Round4B isolated weather targeted union 61 (no packages)',161108838538,('Verify exact Round4B weather overlay and unchanged accepted baseline','Run 60 weather controls and one uncertain-write test in independent Gradle invocations','Require exact 61 tests and all prior native, truth, storage and consent receipts'))
+          verify(52108635723,'880e0880788a785dbc02795e9becb2f47b41a05a','integration/petro-round4ab-backup-quarantine-diagnostic-20261227','.github/workflows/petro-round4ab-backup-quarantine-diagnostic.yml','DALVETER Round4AB unchanged backup quarantine diagnostic (no packages)',161126229980,('Verify unchanged Round4AB source and exact backup weather tests','Run exact backup controls fresh then with uncertain-write test in a new single-worker invocation','Classify exact unchanged test identities and sanitized quarantine evidence'))
+          verify(52113393100,'edacafb8ce8064fa873ff5e38d3f3028afbe0ecf','integration/petro-round4ab-backup-matrix-quarantine-diagnostic-20261227','.github/workflows/petro-round4ab-backup-matrix-quarantine-diagnostic.yml','DALVETER Round4AB unchanged backup matrix quarantine diagnostic (no packages)',161141333980,('Verify unchanged Round4AB source and exact backup weather tests','Run exact backup controls fresh then with unconfirmed-commit matrix test in a new single-worker invocation','Classify exact unchanged test identities and sanitized quarantine evidence'))
+          verify(52114764714,'9016975c4f234a87d27dbd6d3094869a9f1ac418','integration/petro-round4ab-community-weather-triple-full-20261227','.github/workflows/petro-round4ab-community-weather-triple-full.yml','DALVETER Round4AB Community Weather triple full regression (no visual acceptance)',161145703407,('Verify source scope and existing wrapper','Require actual Round4A full and isolated Round4B Weather 61 metadata','Run both original quarantine tests in independent JVM invocations then remaining JVM tests and Lint, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging'))
+          verify(52115694457,'0cab2ee2ce9a608c93a1b5f0b180e8f6f3cfe875','integration/petro-round4b-weather-analysis-panel-green-20261227','.github/workflows/petro-round4b-weather-analysis-panel-green.yml','DALVETER Round4B Weather analysis panel chrome exact GREEN (no packages)',161148672457,('Verify exact strict RED parent and only canonical analysis shell','Bind actual strict analysis RED and accepted exact combined69 metadata','Run status7, expiry1, retained60 and uncertain1 in independent Gradle invocations','Require exact 69 tests and all status, expiry, native, truth, storage and consent receipts','Run exact analysis seven and older four panel tests independently without packaging','Require exact analysis GREEN 11 and deduplicated full targeted80'))
+          verify(52121256267,'89644541084ad72e3ab10e068a4745009199c64f','integration/petro-round4ab-weather80-triple-full-20261227','.github/workflows/petro-round4ab-weather80-triple-full.yml','DALVETER Round4AB Weather80 triple full regression (no visual acceptance)',161166424174,('Verify source scope and existing wrapper','Require actual Round4A full and isolated Round4B Weather 61 metadata','Run both original quarantine tests in independent JVM invocations then remaining JVM tests and Lint, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging'))
+          verify(52122181632,'2505c39257f512d80dce9115ba0d23beabc384bc','integration/petro-round4a-tools-safety-backup-no-weather-fixed-full-20261227','.github/workflows/petro-round4a-tools-safety-backup-no-weather-fixed-full.yml','DALVETER A plus Tools Safety Backup full regression no Weather (no visual acceptance)',161169359952,('Verify exact A source-only overlay and unchanged Weather Map scope','Bind exact accepted independent A full Tools Safety and Backup receipts','Run all JVM tests and Lint, native disabled, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging'))
+          verify(52125540184,'b5c512aa748ec9aee2f528f9c93d1886d3b8427f','integration/petro-round4ab-weather80-tools-safety-backup-triple-full-20261227','.github/workflows/petro-round4ab-weather80-tools-safety-backup-triple-full.yml','DALVETER Round4AB Weather80 Tools Safety Backup triple full regression (no visual acceptance)',161180106456,{'Verify source scope and existing wrapper':'success','Require actual Round4A full and isolated Round4B Weather 61 metadata':'success','Run both original quarantine tests in independent JVM invocations then remaining JVM tests and Lint, no APK/AAB':'failure','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'},conclusion='failure')
+          verify(52128448898,'ba6d44d5eb9cd772a601b537616d5fc13a8ab90b','integration/petro-round4ab-weather-current-diagnostic-20261227','.github/workflows/petro-round4ab-weather-current-diagnostic.yml','DALVETER combined unchanged Weather CURRENT diagnostic (no packages)',161189399670,('Verify unchanged combined source and both original Weather tests','Bind exact failed combined full and accepted prior full receipts','Run exact two original failing methods independently in fresh JVMs','Classify exact unchanged test identities and sanitized CURRENT evidence'))
+          verify(52129412825,'fae621587c910e43b2bcc9f4ba0554019d82acc5','integration/petro-round4ab-weather-current-class-context-diagnostic-20261227','.github/workflows/petro-round4ab-weather-current-class-context-diagnostic.yml','DALVETER combined unchanged Weather CURRENT class context diagnostic (no packages)',161192470441,('Verify unchanged combined source and both original Weather tests','Bind exact failed combined full and accepted prior full receipts','Run original eight-method Weather matrix and original expiry method in one Gradle worker','Classify exact unchanged test identities and sanitized CURRENT evidence'))
+          verify(52130574735,'d8a6c401dce2893d9b4753ee001880a8bf99de0c','integration/petro-round4ab-all-partitioned-full-20261227','.github/workflows/petro-round4ab-all-partitioned-full.yml','DALVETER Round4AB all partitioned full regression (no visual acceptance)',161196224279,('Verify source scope and existing wrapper','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging'))
+          verify(52134540907,'0766f1cb0c73979d66abea03bdb781fd62d1623f','integration/petro-r59-combined-targeted10-20261227','.github/workflows/petro-r59-combined-targeted10.yml','DALVETER combined exact R59 targeted 9 plus direct R54 migration',161208923555,('Verify combined R59 overlay guard and exact R54 fixture','Require actual combined full and donor R59 prior receipts','Run exact five donor classes plus direct migration without packaging','Verify exact test evidence and clean fixture'))
+          verify(52126303296,'0297c4d56ba886d07c9f58173064f4f07ae12596','integration/petro-round4b-weather-neutral-rail-green-20261227','.github/workflows/petro-round4b-weather-neutral-rail-green.yml','DALVETER Round4B Weather canonical rail neutral scroll thumb exact GREEN (no packages)',161182550111,('Verify exact strict RED parent and only one canonical thumb color line','Bind exact accepted AB+Weather80 full technical receipt','Bind exact actual strict terminal RED metadata','Run one new canonical and four existing rail controls independently without packaging','Require exact neutral thumb GREEN and four original controls'))
+          verify(52135911583,'5bbd9f474f93fdac49e941c3af109c5acfe810bb','integration/petro-round4ab-r59-neutral-partitioned-full-20261227','.github/workflows/petro-round4ab-r59-neutral-partitioned-full.yml','DALVETER Round4AB R59 neutral partitioned full regression (no visual acceptance)',161213346262,{'Verify source scope and existing wrapper':'failure','Require actual targeted GREEN metadata':'skipped','Require actual Round3 full and Round4A targeted GREEN metadata':'skipped','Require actual Round4A full and isolated Round4B Weather 61 metadata':'skipped','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB':'skipped','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'},conclusion='failure')
+          verify(52136147459,'1e3936783dd5e9d41b38a5493f0178ba5e1b086a','integration/petro-round4ab-r59-neutral-partitioned-full-index-fix-20261227','.github/workflows/petro-round4ab-r59-neutral-partitioned-full-index-fix.yml','DALVETER Round4AB R59 neutral partitioned full regression index fix (no visual acceptance)',161214092831,('Verify source scope and existing wrapper','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging'))
+          verify(52140095617,'766b971af8878db526d2bc230e1ef909aa0c2c87','integration/petro-swiss-fieldkit-photo-oracle-green-20261227','.github/workflows/petro-swiss-fieldkit-photo-oracle-green.yml','DALVETER exact Swiss Tools field-kit photo corrected bilinear oracle and native negatives',161226789281,('Verify exact numeric diagnostic parent and test-only oracle correction','Bind actual independent full strict RED and both reproduced pixel diagnostics','Run exact existing controls fallback and corrected root oracle in separate JVM groups','Require exact four GREEN tests and eight native positive and negative proofs'))
+          verify(52141591932,'4ad3a3b622054f2015299282c599d48368ffdf72','integration/petro-round4ab-r59-neutral-fieldkit-photo-partitioned-full-20261227','.github/workflows/petro-round4ab-r59-neutral-fieldkit-photo-partitioned-full.yml','DALVETER Round4AB R59 neutral field-kit photo partitioned full regression (no visual acceptance)',161231631980,{'Verify source scope and existing wrapper':'success','Require actual Round4A full and isolated Round4B Weather 61 metadata':'success','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB':'failure','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'},conclusion='failure')
+          verify(52145355398,'80de06bbcc9c9d4c630213d700ae40012239f79d','integration/petro-round4ab-planner-journal-native-art-diagnostic-20261227','.github/workflows/petro-round4ab-planner-journal-native-art-diagnostic.yml','DALVETER combined unchanged Planner Journal native art diagnostic (no packages)',161243596560,('Verify unchanged combined source and original Planner Journal native art test','Bind exact failed combined full and accepted prior full receipts','Run exact original native art method in one fresh JVM without packaging','Classify exact original native art identity and bounded numeric receipts'))
+          verify(52144612116,'d7567d179390bea2f99ca2c6e185f61a999f24cc','integration/petro-swiss-fieldkit-photo-variant-green-20261227','.github/workflows/petro-swiss-fieldkit-photo-variant-green.yml','DALVETER exact dark and custom Swiss Tools field-kit native photo strict GREEN',161242569165,('Verify exact variant RED tree and one production gate change only','Bind actual strict variant RED and prior light targeted native receipts','Run unchanged six variant controls retained light and three root GREEN methods separately','Require exact ten GREEN tests actual 24 positive and 72 rejected negatives'))
+          verify(52144960641,'15128c7447c480c71953bd2857a32a30ae34ebb6','integration/petro-r59-result-count-grammar-green-20261227','.github/workflows/petro-r59-result-count-grammar-green.yml','DALVETER exact R59 result count grammar GREEN',161242313983,('Verify exact combined source and grammar-only source and test scope','Bind exact accepted combined R59 full and targeted direct migration','Run unchanged actual root grammar test and pure16 table','Require exact two passing tests and all original controls'))
+          verify(52146701438,'f4527e0e252c32763177952586c5f80c3ddded50','integration/petro-round4ab-variant-grammar-partitioned-full-20261227','.github/workflows/petro-round4ab-variant-grammar-partitioned-full.yml','DALVETER Round4AB variant grammar partitioned full regression (no visual acceptance)',161247911800,{'Verify source scope and existing wrapper':'success','Require actual Round4A full and isolated Round4B Weather 61 metadata':'success','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB':'failure','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'},conclusion='failure')
+          verify(52149677693,'e8b05e98dc2294c6c3260531dee587056df72bc1','integration/petro-round4ab-knowledge-catalogue-cover-diagnostic-20261227','.github/workflows/petro-round4ab-knowledge-catalogue-cover-diagnostic.yml','DALVETER combined unchanged Knowledge catalogue cover diagnostic (no packages)',161257421690,('Verify unchanged combined source and original Knowledge catalogue cover test','Bind exact failed combined full and accepted prior full receipts','Run exact original catalogue cover method in one fresh JVM without packaging','Classify exact original catalogue cover identity and bounded receipts'))
+          verify(52150879324,'5b6f324a3adba56f40e3b353ea6234ad07ddab12','integration/petro-round4ab-variant-grammar-partitioned-full-reviewed-retry-20261227','.github/workflows/petro-round4ab-variant-grammar-partitioned-full-reviewed-retry.yml','DALVETER Round4AB variant grammar partitioned full reviewed retry (no visual acceptance)',161261270353,{'Verify source scope and existing wrapper':'success','Require actual Round4A full and isolated Round4B Weather 61 metadata':'success','Run four original methods independently then remaining JVM tests and Lint, no APK/AAB':'failure','Verify full JVM evidence, exact known skip and Lint without packaging':'failure'},conclusion='failure')
+          print('BOUND_PRIOR_FAILED_FULL_OK run=52150879324 job=161261270353 exact_source=1')
+          PYMETA3
+      - name: Run four original methods independently then remaining JVM tests and Lint, no APK/AAB
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/full-order.init.gradle" <<'GROOVY'
+          gradle.projectsEvaluated {
+            gradle.rootProject.allprojects { p ->
+              p.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { t ->
+                if (t.path == ':app:testDebugUnitTest') {
+                  t.doFirst {
+                    assert t.forkEvery == 16L
+                    assert t.maxParallelForks == 1
+                    t.logger.lifecycle('BOUND_POLICY fork=16 parallel=1')
+                  }
+                  def worker = { d ->
+                    def found=[]
+                    int depth=0
+                    for (def q=d; q!=null; q=q.parent) {
+                      if (++depth>16) return null
+                      if (q.name ==~ /Gradle Test Executor [0-9]{1,9}/) {
+                        if (!q.composite || q.parent==null || !q.parent.composite || q.parent.parent!=null) return null
+                        found.add(q.name.tokenize(' ').last())
+                      }
+                    }
+                    return found.size()==1 ? found[0] : null
+                  }
+                  def key = { d ->
+                    if (d.className==null || d.name==null || d.className.length()>512 || d.name.length()>512) return null
+                    java.security.MessageDigest.getInstance('SHA-256').digest((d.className+'\u0000'+d.name).getBytes('UTF-8')).encodeHex().toString()
+                  }
+                  def marker = { String event, d, r=null ->
+                    try {
+                      def w=worker(d)
+                      if (event=='OPEN' || event=='CLOSE') {
+                        if (!(d.name ==~ /Gradle Test Executor [0-9]{1,9}/)) return
+                        t.logger.lifecycle(w==null ? 'BOUND_INVALID' : "BOUND_WORKER_${event} ${w}")
+                      } else {
+                        def k=key(d)
+                        if (w==null || k==null) { t.logger.lifecycle('BOUND_INVALID'); return }
+                        if (event=='START') { t.logger.lifecycle("BOUND_TEST_START ${w} ${k}"); return }
+                        def state=r.resultType.name()
+                        if (!(state in ['SUCCESS','FAILURE','SKIPPED'])) { t.logger.lifecycle('BOUND_INVALID'); return }
+                        t.logger.lifecycle("BOUND_TEST_END ${w} ${k} ${state}")
+                      }
+                    } catch (Exception ignored) { t.logger.lifecycle('BOUND_INVALID') }
+                  }
+                  t.beforeSuite { d -> marker('OPEN',d) }
+                  t.afterSuite { d,r -> marker('CLOSE',d,r) }
+                  t.beforeTest { d -> marker('START',d) }
+                  t.afterTest { d,r -> marker('END',d,r) }
+                }
+              }
+            }
+          }
+          GROOVY
+          cat > "$RUNNER_TEMP/only-four-exact-tests-excluded.init.gradle" <<'GROOVY'
+          gradle.projectsEvaluated {
+            gradle.rootProject.allprojects { p ->
+              p.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { t ->
+                if (t.path == ':app:testDebugUnitTest') {
+                  t.filter.excludeTestsMatching('ru.dikora.app.data.weather.WeatherUncertainWriteTest')
+                  t.filter.excludeTestsMatching('ru.dikora.app.data.backup.BackupArchiveTest.remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits')
+                  t.filter.excludeTestsMatching('ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest.freshDark200')
+                  t.filter.excludeTestsMatching('ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest.mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather')
+                }
+              }
+            }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle)
+          single=("${args[@]}" :app:testDebugUnitTest --tests ru.dikora.app.data.weather.WeatherUncertainWriteTest)
+          matrix=("${args[@]}" :app:testDebugUnitTest --tests ru.dikora.app.data.backup.BackupArchiveTest.remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits)
+          current_matrix=("${args[@]}" :app:testDebugUnitTest --tests ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest.freshDark200)
+          current_expiry=("${args[@]}" :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest.mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather)
+          main=("${args[@]}" -I "$RUNNER_TEMP/full-order.init.gradle" -I "$RUNNER_TEMP/only-four-exact-tests-excluded.init.gradle" :app:testDebugUnitTest :app:lintDebug)
+          for mode in uncertain matrix current_matrix current_expiry main; do
+            if [ "$mode" = uncertain ]; then cmd=("${single[@]}"); elif [ "$mode" = matrix ]; then cmd=("${matrix[@]}"); elif [ "$mode" = current_matrix ]; then cmd=("${current_matrix[@]}"); elif [ "$mode" = current_expiry ]; then cmd=("${current_expiry[@]}"); else cmd=("${main[@]}"); fi
+            dry="$RUNNER_TEMP/reconcile-$mode-dry.txt"
+            bash gradlew "${cmd[@]}" --dry-run > "$dry" 2>&1 || { echo "FULL_DIAG_DRY_RUN_FAILED mode=$mode"; exit 1; }
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$dry"
+            if [ "$mode" = main ]; then grep -q '^:app:lintDebug SKIPPED$' "$dry"; fi
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$dry"; then exit 1; fi
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          mkdir "$RUNNER_TEMP/round4ab-uncertain-xml"
+          single_rc=0
+          bash gradlew "${single[@]}" > "$RUNNER_TEMP/reconcile-uncertain.log" 2>&1 || single_rc=$?
+          echo "RECONCILE_UNCERTAIN_GRADLE_RC=$single_rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/reconcile-uncertain.log" | tail -20 || true
+          test -d app/build/test-results/testDebugUnitTest
+          mv app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/round4ab-uncertain-xml/"
+          test -z "$(find app/build/test-results/testDebugUnitTest -maxdepth 1 -name 'TEST-*.xml' -print)"
+          mkdir "$RUNNER_TEMP/round4ab-matrix-xml"
+          matrix_rc=0
+          bash gradlew "${matrix[@]}" > "$RUNNER_TEMP/reconcile-matrix.log" 2>&1 || matrix_rc=$?
+          echo "RECONCILE_MATRIX_GRADLE_RC=$matrix_rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/reconcile-matrix.log" | tail -20 || true
+          test -d app/build/test-results/testDebugUnitTest
+          mv app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/round4ab-matrix-xml/"
+          test -z "$(find app/build/test-results/testDebugUnitTest -maxdepth 1 -name 'TEST-*.xml' -print)"
+          mkdir "$RUNNER_TEMP/round4ab-current-matrix-xml"
+          current_matrix_rc=0
+          bash gradlew "${current_matrix[@]}" > "$RUNNER_TEMP/reconcile-current-matrix.log" 2>&1 || current_matrix_rc=$?
+          echo "RECONCILE_CURRENT_MATRIX_GRADLE_RC=$current_matrix_rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/reconcile-current-matrix.log" | tail -20 || true
+          test -d app/build/test-results/testDebugUnitTest
+          mv app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/round4ab-current-matrix-xml/"
+          test -z "$(find app/build/test-results/testDebugUnitTest -maxdepth 1 -name 'TEST-*.xml' -print)"
+          mkdir "$RUNNER_TEMP/round4ab-current-expiry-xml"
+          current_expiry_rc=0
+          bash gradlew "${current_expiry[@]}" > "$RUNNER_TEMP/reconcile-current-expiry.log" 2>&1 || current_expiry_rc=$?
+          echo "RECONCILE_CURRENT_EXPIRY_GRADLE_RC=$current_expiry_rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/reconcile-current-expiry.log" | tail -20 || true
+          test -d app/build/test-results/testDebugUnitTest
+          mv app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/round4ab-current-expiry-xml/"
+          test -z "$(find app/build/test-results/testDebugUnitTest -maxdepth 1 -name 'TEST-*.xml' -print)"
+          main_rc=0
+          bash gradlew "${main[@]}" > "$RUNNER_TEMP/reconcile-full.log" 2>&1 || main_rc=$?
+          echo "RECONCILE_FULL_GRADLE_RC=$main_rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/reconcile-full.log" | tail -20 || true
+          test "$single_rc" = 0 && test "$matrix_rc" = 0 && test "$current_matrix_rc" = 0 && test "$current_expiry_rc" = 0 && test "$main_rc" = 0
+      - name: Verify full JVM evidence, exact known skip and Lint without packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import sys,json,hashlib,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from collections import Counter
+          expected=2965
+          new_expected=set([('ru.dikora.app.data.appearance.SwissAppearanceCodecTest', 'malformedSwissVariantsRemainRejectedAndLegacyDocumentsStayByteExact'), ('ru.dikora.app.data.appearance.SwissAppearanceCodecTest', 'swissCanonicalV4IsSelectableWithoutChangingDefaults'), ('ru.dikora.app.data.appearance.SwissAppearanceCodecTest', 'swissV4PreservesAllCustomOptions'), ('ru.dikora.app.ui.DalveterSwissAppearanceUiTest', 'allFeaturedAndOldRecipesRemainAccessible320DoubleFont'), ('ru.dikora.app.ui.DalveterSwissAppearanceUiTest', 'allFeaturedAndOldRecipesRemainAccessible390'), ('ru.dikora.app.ui.DalveterSwissAppearanceUiTest', 'swissSelectionKeepsDraftAndRequiresActualConfirmation'), ('ru.dikora.app.ui.HomeSwissPresentationUiTest', 'canonicalSwissRetainsExactOriginalControlsAndRealArt'), ('ru.dikora.app.ui.HomeSwissPresentationUiTest', 'swiss320AndDoubleFontKeepsActualControlsWithoutDecorativeArt'), ('ru.dikora.app.ui.HomeSwissPresentationUiTest', 'swissAuroraRetainsExactOriginalControlsAndRealArt'), ('ru.dikora.app.ui.HomeSwissPresentationUiTest', 'swissGraphiteRetainsExactOriginalControlsAndRealArt'), ('ru.dikora.app.ui.HomeSwissPresentationUiTest', 'swissLakeRetainsExactOriginalControlsAndRealArt'), ('ru.dikora.app.ui.HomeSwissPresentationUiTest', 'swissMarbleRetainsExactOriginalControlsAndRealArt'), ('ru.dikora.app.ui.HomeSwissPresentationUiTest', 'swissStoneRetainsExactOriginalControlsAndRealArt'), ('ru.dikora.app.ui.HomeSwissPresentationUiTest', 'swissTaigaRetainsExactOriginalControlsAndRealArt'), ('ru.dikora.app.ui.HomeSwissPresentationUiTest', 'swissWoodRetainsExactOriginalControlsAndRealArt'), ('ru.dikora.app.ui.SwissBottomDockUiTest', 'swissDockKeepsAllFiveRoutesAndMapDockLegacy'), ('ru.dikora.app.ui.SwissBottomDockUiTest', 'swissDockKeepsDoubleFontTargets'), ('ru.dikora.app.ui.SwissHomeMastheadUiTest', 'swissDarkHeaderKeepsFullTargetsAndExistingRoutesAtDoubleFont'), ('ru.dikora.app.ui.SwissHomeMastheadUiTest', 'swissHeaderKeepsFullTargetsAndExistingRoutes'), ('ru.dikora.app.ui.SwissHomeMastheadUiTest', 'swissLightHeaderKeepsFullTargetsAndExistingRoutesAtDoubleFont'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'legacyMoreStillWorks'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'legacyOutingStillWorks'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'legacyToolsStillWorks'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissMoreDoubleFontControls'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissMoreEffectsOffCanonicalPhoto'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissMoreLandscapeControls'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissMoreMediumControls'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissMoreNativeGeometry'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissMoreZeroStrengthCanonicalPhoto'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissOutingDoubleFontControls'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissOutingEffectsOffCanonicalPhoto'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissOutingLandscapeControls'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissOutingMediumControls'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissOutingNativeGeometry'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissOutingZeroStrengthCanonicalPhoto'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissToolsDoubleFontControls'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissToolsLandscapeControls'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissToolsMediumControls'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'swissToolsNativeGeometry'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'v2MoreEffectsOffNoPhoto'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'v2MoreZeroStrengthNoPhoto'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'v2OutingEffectsOffNoPhoto'), ('ru.dikora.app.ui.screens.DalveterHubSwissUiTest', 'v2OutingZeroStrengthNoPhoto'), ('ru.dikora.app.ui.theme.DalveterSwissPhotoAssetTest', 'exactOriginalReferencePhotosDecodeWithCorrectDimensionsAndTransparency'), ('ru.dikora.app.ui.theme.DalveterSwissPresentationTest', 'allExistingPalettesAndUserColoursStayAuthoritative'), ('ru.dikora.app.ui.theme.DalveterSwissPresentationTest', 'diagonalIsExplicitAndLargeTextFallsBackToRectangle'), ('ru.dikora.app.ui.theme.DalveterSwissPresentationTest', 'genericSwissControlsRemainReadableOnActualTintedSurfaces'), ('ru.dikora.app.ui.theme.DalveterSwissPresentationTest', 'referenceWhiteRedAndDarkHaveReadableFunctionalColours')])
+          added_expected=set([('ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest', 'cancellationPropagatesAtBothPresenceAndReadStages'), ('ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest', 'everyPresentSupportedVersionRetainsExactOriginalRawAndCustomFields'), ('ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest', 'explicitResetRemainsLegacyNeutralAndNeverReappliesFreshDefault'), ('ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest', 'failedContainsDoesNotInferAbsenceOrReadDocument'), ('ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest', 'positivelyAbsentDocumentAloneSelectsSwissAndNeverWrites'), ('ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest', 'presentMalformedUnknownAndWrongTypeRetainNeutralFallbackAndRawType'), ('ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest', 'presentUnreadableDocumentDoesNotBecomeSwissOrWrite'), ('ru.dikora.app.ui.SwissFreshDefaultRootUiTest', 'freshAbsentAppearanceUsesSwissWithoutWritingDocument'), ('ru.dikora.app.ui.SwissHomeFirstViewportUiTest', 'canonicalDoubleFontControlsRemainReachable'), ('ru.dikora.app.ui.SwissHomeFirstViewportUiTest', 'canonicalFrostFirstViewport'), ('ru.dikora.app.ui.SwissHomeFirstViewportUiTest', 'canonicalGlassOffFirstViewport'), ('ru.dikora.app.ui.SwissHomeFirstViewportUiTest', 'canonicalZeroStrengthFirstViewport'), ('ru.dikora.app.ui.SwissHomeFirstViewportUiTest', 'legacyPaletteOriginalControlsRemainReachable'), ('ru.dikora.app.ui.SwissSafetyPresentationUiTest', 'swissSafetyDoubleTextKeepsWarningAndControlsWithoutPhoto'), ('ru.dikora.app.ui.SwissSafetyPresentationUiTest', 'swissSafetyKeepsRealControlsAndNativePhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'canonicalSwissEnlargedKeepsSafetyControlsWithoutArt'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'canonicalSwissOffStillKeepsCorePhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'canonicalSwissUsesExactBundledEditorialPhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'canonicalSwissZeroIntensityStillKeepsCorePhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'configuredProviderDoesNotGainDecorOrReceiveRequestWithoutPlace'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'enlargedTextKeepsControlsWithoutDecor'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'glassOffDoesNotGainPhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'legacyPaletteDoesNotGainPhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'shortLandscapeKeepsControlsWithoutDecor'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'swissAuroraEditorialPhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'swissGraphiteEditorialPhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'swissLakeEditorialPhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'swissMissingPointNeverInventsMetrics'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'swissRealPointUsesOnlyActualFieldsAndLargeTemperature'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'swissStoneEditorialPhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'swissWoodEditorialPhoto'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'v2MarbleLightAddsLabeledRealPhotoToEmptyForecastAndHourly'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'v2TaigaDarkAddsLabeledRealPhotoToEmptyForecastAndHourly'), ('ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest', 'zeroIntensityDoesNotGainPhoto')])
+          reference_expected={('ru.dikora.app.ui.SwissFreshDefaultRootUiTest','freshSwissKeepsThreeOrderedNamedBlocksAndRealActions'),('ru.dikora.app.ui.SwissHomeReferenceGeometryUiTest','exactReferenceGuestGeometry'),('ru.dikora.app.ui.SwissHomeReferenceGeometryUiTest','referenceDoubleFontRetainsControls')}
+          p='ru.dikora.app.ui.'
+          q=p+'screens.'
+          community='canonicalSwissOffExactForestAndActualLocalRoutes canonicalSwissZeroStillShowsExactForest taigaUsesOwnPhoto marbleUsesOwnPhoto auroraUsesOwnPhoto graphiteUsesOwnPhoto woodUsesOwnPhoto lakeUsesOwnPhoto stoneUsesOwnPhoto legacyGrammarNoSwissArt legacyPaletteNoSwissArt olderV2OffNoSwissArt olderV2ZeroNoSwissArt enlargedCanonicalNoArtButControlsRemain landscapeCanonicalNoArtButControlsRemain'
+          matrix={
+              q+'CommunitySwissEditorialRedUiTest':community,
+              q+'CommunitySwissEditorialUiTest':community,
+              q+'FieldSwissCompassUiTest':'legacyReadoutSeamKeepsOriginalStatesAndDirection swissUnavailableWaitingAndInvalidNeverShowAReading swissActualReadingDialMatchesDirectionAndNativeNeedle swiss320DoubleFontHasFullHeadingAndNoFakeLocation',
+              q+'KnowledgeSwissCatalogueUiTest':'swissCanonicalCatalogueNativeIllustrations swissCanonicalEffectsOffNativeIllustrations swissCanonicalZeroStrengthNativeIllustrations swissLargeCatalogueControlsNoIllustration swissMediumCatalogueControlsNoIllustration swissLandscapeCatalogueControlsNoIllustration v2SwissEffectsOffCatalogueControls v2SwissZeroStrengthCatalogueControls legacyCatalogueRetainsRealControls',
+              p+'PlannerBaselineTitleWidthUiTest':'legacyPlanner200TitleUsesMeasuredAllocatedWidth',
+              p+'SwissProfileActualUiTest':'swissCanonicalLightUsesReferenceFlatProfile swissCanonicalDarkRetainsReferenceLayout swissV2RetainsSelectedPaletteWithReferenceLayout enlargedSwissKeepsAllOriginalControls explicitLegacyKeepsAllOriginalControls',
+              q+'WeatherSwissCanonicalChromeUiTest':'canonicalLightUsesExactWhiteRedChrome canonicalCustomAccentRetainsExistingChrome canonicalDarkRetainsExistingChrome legacyPaletteRetainsExistingChrome enlargedCanonicalRetainsExistingChrome',
+              p+'SwissHubMastheadRootUiTest':'swissOutingHasReferenceMasthead swissToolsHasReferenceMasthead swissMoreHasReferenceMasthead',
+              q+'OfflineAstronomySwissUiTest':'canonicalOffExactAuroraAndComputedTimeline canonicalZeroStillShowsCorePhoto taigaUsesOwnPhoto marbleUsesOwnPhoto auroraUsesOwnPhoto graphiteUsesOwnPhoto woodUsesOwnPhoto lakeUsesOwnPhoto stoneUsesOwnPhoto missingCoordinatesDoNotInventSunriseOrArc polarDayDoesNotInventSunriseOrArc legacyGrammarNoSwissArt legacyPaletteNoSwissArt olderV2OffNoSwissArt olderV2ZeroNoSwissArt enlargedCanonicalNoArtButActualControlsRemain landscapeCanonicalNoArtButActualControlsRemain',
+              p+'AiSwissWorkspaceUiTest':'swissCanonicalInitialNativeWorkspace swissCanonicalEffectsOffNativePhoto swissCanonicalZeroStrengthNativePhoto swissLargeInitialControlsNoPhoto swissMediumInitialControlsNoPhoto swissLandscapeInitialControlsNoPhoto v2SwissEffectsOffInitialNoPhoto v2SwissZeroStrengthInitialNoPhoto legacyInitialControlsStillWork'
+          }
+          round3_expected={(cls,m) for cls,methods in matrix.items() for m in methods.split()}
+          assert len(round3_expected)==83 and len(matrix)==10
+          all_new=new_expected|added_expected|reference_expected|round3_expected
+          assert len(new_expected)==48 and len(added_expected)==34 and len(reference_expected)==3 and len(round3_expected)==83 and len(all_new)==168
+          community4a={
+              (q+'CommunitySwissReferenceUiTest',m) for m in 'canonicalSwissOffExactForestAndActualLocalRoutes canonicalSwissZeroStillShowsExactForest legacyGrammarNoSwissArt legacyPaletteNoSwissArt olderV2OffNoSwissArt olderV2ZeroNoSwissArt enlargedCanonicalNoArtButControlsRemain landscapeCanonicalNoArtButControlsRemain'.split()
+          }|{
+              (q+'CommunitySwissTabRailUiTest',m) for m in 'tabsRemainDuringPendingLocalRead loadErrorKeepsRealTabsAndRetryRecovers railHasAccessibleEndpointControlAndUnclippedEndpoints everyExistingTabReachesItsRealLocalSection'.split()
+          }
+          assert len(community4a)==12 and len({x[0] for x in community4a})==2 and not (all_new&community4a)
+          weather4b=set((cls,m) for cls,methods in {
+              'ru.dikora.app.ui.screens.WeatherSwissNowEditorialUiTest':'emptyGuestHasPassiveHeroButNeverFabricatesWeather syntheticStoredCurrentUsesActualEditorialGeometryAndFields',
+              'ru.dikora.app.data.weather.WeatherDataIntegrityTest':'delayedResponseCannotReplaceConcurrentCommitWithEarlierReceipt selectionRoundTripInvalidatesInFlightResultButKeepsFavoriteAndPhoto exceptionAfterReopenKeepsStaleCacheAndDoesNotExposeTransportDetails validatedNetworkRefreshesOnceThenReusesCache changedRegionWhileOfflineCancelsPendingRefresh sixHourRainSurvivesReopeningWithoutCreatingHourlyRain',
+              'ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest':'revocationInsideStorageTransactionCannotPersistNewForecast unchangedConsentAllowsOtherwiseIdenticalNewForecast',
+              'ru.dikora.app.ui.screens.WeatherSixHourPrecipitationUiTest':'sixHourOnlyKeepsItsOwnIntervalInNowPreviewAndHourlyCards legacyOneHourRainKeepsExistingValueAndNoSixHourValueAppears',
+              'ru.dikora.app.ui.screens.WeatherSwissMastheadConsistencyUiTest':'currentCanonicalMastheadMatchesHomeBrandInkAndFilledSymbol canonicalBackActionAndTruthfulGuestControlsRemainReal',
+              'ru.dikora.app.ui.screens.WeatherSixHourBoundedAmountTest':'tinyPositiveAmountsUseExplicitBoundWithoutZeroOrUnboundedText zeroThresholdAndOrdinaryAmountsKeepTheirExactLegacyLabels',
+              'ru.dikora.app.data.weather.WeatherUncertainWriteTest':'failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter',
+              'ru.dikora.app.data.weather.WeatherOutlookTest':'changingZoneRegroupsSamplesAcrossMidnightWithoutInventingCoverage staleIsHistoryAndFutureReceiptOrOtherRegionIsRejected solarEventsRespectCivilDateAcrossAntimeridianAndMissingPolarSupport invalidMetricOrWrongRegionCannotEnterMetCache',
+              'ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest':'signedZeroLegacyCacheAllowsUnrelatedFavoriteWriteWithoutLoss positiveZeroLegacyCacheKeepsOrdinaryFieldsAndFavoriteWrite',
+          }.items() for m in methods.split())
+          assert len(weather4b)==23 and not(community4a&weather4b) and not(all_new&weather4b)
+          weather80_delta=set((cls,m) for cls,methods in {
+              'ru.dikora.app.ui.screens.WeatherSwissForecastStatusChromeUiTest':'canonicalCurrentForecastAndHourlyMatchNowWhiteHairline largeTextUsesExistingFallbackAndCompleteReadings darkUsesExistingStatusColorAndReadings customAccentUsesExistingStatusColorAndReadings legacyPaletteUsesExistingStatusColorAndReadings staleRetainsExistingWarningAndNotCurrent readErrorRemainsTruthfulOnBothRoutes',
+              'ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest':'mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather',
+              'ru.dikora.app.ui.screens.WeatherSwissAnalysisPanelChromeUiTest':'canonicalChartAndEmptyWindUseWhiteHairlineWithoutInventingValues largeTextUsesExistingAnalysisPanelsAndCompleteReadings darkUsesExistingAnalysisPanelsAndCompleteReadings customAccentUsesExistingAnalysisPanelsAndCompleteReadings legacyPaletteUsesExistingAnalysisPanelsAndCompleteReadings actualWindStillHasDirectionSpeedGustAndChartGap noSourceNeverCreatesChartOrWindReadings',
+          }.items() for m in methods.split())
+          assert len(weather80_delta)==15 and len({x[0] for x in weather80_delta})==3 and not(weather80_delta&(all_new|community4a|weather4b))
+          overlay13=set([('ru.dikora.app.ui.BackupPortableUserJourneyUiTest', 'publicExportCanBeReadOnFreshSyntheticInstallationWithoutEnablingRestore'), ('ru.dikora.app.ui.SwissBackupGuestUiTest', 'enlargedBackupPreservesAllReadOnlyGuestControls'), ('ru.dikora.app.ui.SwissBackupGuestUiTest', 'legacyBackupPreservesOriginalTitleAndGuestControls'), ('ru.dikora.app.ui.SwissBackupGuestUiTest', 'swissBackupTitleIsIndependentOfGlassEffects'), ('ru.dikora.app.ui.SwissBackupGuestUiTest', 'swissBackupUsesApprovedTitleWithoutStartingArchiveOperation'), ('ru.dikora.app.ui.SwissSafetyOverviewRootUiTest', 'swissGuestOverviewThreeRealRoutesLarge'), ('ru.dikora.app.ui.SwissSafetyOverviewRootUiTest', 'swissGuestOverviewThreeRealRoutesNormal'), ('ru.dikora.app.ui.SwissToolsDirectRootUiTest', 'swissToolsActualRootHasFiveDistinctDirectPanels'), ('ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest', 'directMoonUsesCivilUtcWithSavedLongitudeWhileSunUsesSolarDate'), ('ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest', 'swissDirectToolsLargeTextFallback'), ('ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest', 'swissDirectToolsNormalVisualReference'), ('ru.dikora.app.ui.screens.SwissToolsReferenceUiTest', 'swissFieldKitDoubleFontExistingControls'), ('ru.dikora.app.ui.screens.SwissToolsReferenceUiTest', 'swissFieldKitEightRealRowsAndCompactFavorites')])
+          assert len(overlay13)==13 and len({x[0] for x in overlay13})==7 and not(overlay13&(all_new|community4a|weather4b|weather80_delta))
+          overlay13_sha=hashlib.sha256(json.dumps(sorted(overlay13),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          union_delta=community4a|weather4b
+          assert len(union_delta)==35
+          knowledge_pkg='ru.dikora.app.data.knowledge.'
+          r59_new={(knowledge_pkg+'KnowledgeLab55Test',m) for m in 'normalizedAliasParticipatesInSearchAndSpellingSuggestions personalTieBreakAndSubjectOrderPreserveFilters curatedComparisonBeatsIncidentalCategoryAndRejectsBrokenReferences upgradeAndStaleFavoriteDoNotOverwriteNotesOrRetiredIds'.split()}|{(knowledge_pkg+'KnowledgeR59BundledPhotosTest','everyR59CoverResolvesOfflineThroughProductionGallery')}
+          r59_retained={(knowledge_pkg+'KnowledgeEditorialSourcesTest','limitedSourceReviewNeverClaimsVerification'),(knowledge_pkg+'KnowledgeEditorialSourcesTest','newSafetyAndGearCardsAreSearchableOffline'),(knowledge_pkg+'KnowledgeProtectedAreasExpansionTest','newProtectedAreaCardsAreOfflineAndReflectSourceReviewLimits'),(knowledge_pkg+'KnowledgeTaxonomyReview25Test','reviewedTaxaKeepStableIdsAndExplicitEvidenceScope')}
+          neutral_class='ru.dikora.app.ui.screens.WeatherSwissRailScrollNeutralUiTest'
+          neutral_new={(neutral_class,'canonicalScrollThumbIsNeutralAndSelectedTabKeepsRedUnderline')}
+          neutral_retained={('ru.dikora.app.ui.screens.WeatherSectionRailUiTest','allSevenSectionsRemainAccessibleAtDoubleFontAndThumbTracksRealSwipe')}|{('ru.dikora.app.ui.screens.WeatherSectionScrollThumbTest',m) for m in 'noThumbForUnmeasuredOrNonOverflowingRail thumbMirrorsDirectionAndClampsScrollToMeasuredRange thumbRepresentsTrueVisibleFractionAndScrollPosition'.split()}
+          new6=r59_new|neutral_new
+          assert len(r59_new)==5 and len(neutral_new)==1 and len(new6)==6 and len({x[0] for x in new6})==3 and not(new6&(all_new|community4a|weather4b|weather80_delta|overlay13))
+          fieldkit_photo_new=set([('ru.dikora.app.ui.SwissToolsFieldKitPhotoFallbackUiTest', 'enlargedFieldKitHasNoPhotoAndKeepsExistingRows'), ('ru.dikora.app.ui.SwissToolsFieldKitPhotoRootUiTest', 'actualSwissFieldKitNativeInsetPhotos')])
+          fieldkit_photo_retained=set([('ru.dikora.app.ui.screens.SwissToolsReferenceUiTest', 'swissFieldKitDoubleFontExistingControls'), ('ru.dikora.app.ui.screens.SwissToolsReferenceUiTest', 'swissFieldKitEightRealRowsAndCompactFavorites')])
+          assert len(fieldkit_photo_new)==2 and len({x[0] for x in fieldkit_photo_new})==2 and not(fieldkit_photo_new&(all_new|community4a|weather4b|weather80_delta|overlay13|new6))
+          variant_new=set([('ru.dikora.app.ui.SwissToolsFieldKitVariantControlsUiTest', 'customDarkLargeControlsNoPhotos'), ('ru.dikora.app.ui.SwissToolsFieldKitVariantControlsUiTest', 'customDarkNormalControls'), ('ru.dikora.app.ui.SwissToolsFieldKitVariantControlsUiTest', 'customLightLargeControlsNoPhotos'), ('ru.dikora.app.ui.SwissToolsFieldKitVariantControlsUiTest', 'customLightNormalControls'), ('ru.dikora.app.ui.SwissToolsFieldKitVariantControlsUiTest', 'darkLargeControlsNoPhotos'), ('ru.dikora.app.ui.SwissToolsFieldKitVariantControlsUiTest', 'darkNormalControls'), ('ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoRootUiTest', 'actualCustomDarkSwissFieldKitNativeInsetPhotos'), ('ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoRootUiTest', 'actualCustomLightSwissFieldKitNativeInsetPhotos'), ('ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoRootUiTest', 'actualDarkSwissFieldKitNativeInsetPhotos')])
+          grammar_new=set([('ru.dikora.app.ui.SwissR59KnowledgePluralRootUiTest', 'actualR59GuestResultCountsUseRussianGrammar'), ('ru.dikora.app.ui.screens.KnowledgeResultCountLabelTest', 'russianResultCountUsesCorrectNounForSixteenRepresentativeCounts')])
+          new11=variant_new|grammar_new
+          assert len(variant_new)==9 and len(grammar_new)==2 and len(new11)==11 and len({x[0] for x in new11})==4 and not(new11&(all_new|community4a|weather4b|weather80_delta|overlay13|new6|fieldkit_photo_new))
+          planner_art_class='ru.dikora.app.ui.screens.DalveterPlannerJournalV2NativeArtUiTest'
+          planner_art_key=(planner_art_class,'bothDecorativeStripsMatchRealBundledPhotoAndMotifsDraw')
+          donor_classes={x[0] for x in overlay13}|{'ru.dikora.app.ui.SwissHubMastheadRootUiTest','ru.dikora.app.ui.SwissSafetyPresentationUiTest'}
+          donor_classes.add(neutral_class)
+          donor_classes.update(x[0] for x in fieldkit_photo_new|fieldkit_photo_retained)
+          donor_classes.update(x[0] for x in new11)
+          donor_classes.add(planner_art_class)
+          roots={}
+          passed=set();photo_markers=[];photo_marker_consistent=True
+          skip_allowed={('ru.dikora.app.data.ai.RealQwenInferenceTest','testRealQwenInferenceExecutionOrBlocked')}
+          counts=Counter();seen=set();skips=set();suites=set();duplicates=0
+          import os
+          uncertain_class='ru.dikora.app.data.weather.WeatherUncertainWriteTest'
+          uncertain_key=(uncertain_class,'failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter')
+          matrix_class='ru.dikora.app.data.backup.BackupArchiveTest'
+          matrix_key=(matrix_class,'remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits')
+          current_matrix_class='ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest'
+          current_matrix_key=(current_matrix_class,'freshDark200')
+          current_expiry_class='ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest'
+          current_expiry_key=(current_expiry_class,'mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather')
+          main_paths=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          isolated_keys=[uncertain_key,matrix_key,current_matrix_key,current_expiry_key]
+          isolated_paths=[sorted((Path(os.environ['RUNNER_TEMP'])/('round4ab-'+name+'-xml')).glob('TEST-*.xml')) for name in ('uncertain','matrix','current-matrix','current-expiry')]
+          assert len(main_paths)==558 and all(len(paths)==1 for paths in isolated_paths)
+          assert len({paths[0].name for paths in isolated_paths})==4
+          assert {p.name for p in main_paths}&{paths[0].name for paths in isolated_paths}=={'TEST-'+matrix_class+'.xml','TEST-'+current_matrix_class+'.xml'}
+          def partition(paths):
+              keys=[];names=set()
+              for p in paths:
+                  assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+                  root=ET.parse(p).getroot();cls=root.get('name')
+                  assert root.tag=='testsuite' and cls not in names
+                  names.add(cls)
+                  rows=list(root.iter('testcase'))
+                  assert int(root.get('tests','-1'))==len(rows)
+                  keys.extend((c.get('classname'),c.get('name')) for c in rows)
+              return keys,names
+          main_keys,main_suites=partition(main_paths)
+          all_keys=set(main_keys);all_suites=set(main_suites)
+          assert len(main_keys)==len(all_keys)==2961 and len(main_suites)==558 and len({k[0] for k in main_keys})==558
+          assert uncertain_class not in main_suites and current_expiry_class not in main_suites
+          assert matrix_class in main_suites and current_matrix_class in main_suites
+          assert any(k[0]==matrix_class for k in main_keys)
+          assert {k[1] for k in main_keys if k[0]==current_matrix_class}==set('freshLight100 freshLight200 freshDark100 missingLight100 missingLight200 missingDark100 missingDark200'.split())
+          for key,paths in zip(isolated_keys,isolated_paths):
+              keys,suite=partition(paths)
+              assert keys==[key] and suite=={key[0]} and key not in all_keys
+              all_keys.update(keys);all_suites.update(suite)
+          assert len(all_keys)==2965 and len(all_suites)==560
+          print('ROUND4AB_VARIANT_GRAMMAR_PARTITION_OK main2961 suites558 isolated1+1+1+1 exact methods disjoint; shared BackupArchive and Weather matrix suites counted once')
+          for p in main_paths+[p for paths in isolated_paths for p in paths]:
+              assert p.stat().st_size <= 16_000_000
+              root=ET.parse(p).getroot();suites.add(root.get('name'))
+              if root.get('name') in donor_classes:roots[root.get('name')]=root
+              if root.get('name')=='ru.dikora.app.ui.theme.DalveterSwissPhotoAssetTest':
+                  def markers(nodes):return [l for n in nodes for l in (n.text or '').splitlines() if l.startswith(('SWISS_REFERENCE_ASSETS_OK','SWISS_NESTED_FOREST_OK'))]
+                  suite=markers(root.findall('system-out'));case=markers([n for t in root.iter('testcase') for n in t.findall('system-out')])
+                  photo_marker_consistent=not(suite and case) or sorted(suite)==sorted(case)
+                  photo_markers=suite if suite else case
+              for c in root.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  if key in seen: duplicates+=1
+                  seen.add(key)
+                  state=next((x for x in ('failure','error','skipped') if c.find(x) is not None),'pass')
+                  counts[state]+=1
+                  if state=='pass':passed.add(key)
+                  if state=='skipped':skips.add(key)
+                  elif state in ('failure','error'):
+                      f=c.find(state)
+                      typ=f.get('type','unknown')
+                      if not re.fullmatch(r'[A-Za-z0-9_.$]+',typ): typ='unknown'
+                      print('FULL_TEST_FAIL',key,typ)
+                      msg=(f.get('message') or '')+' '+(f.text or '')
+                      if key==('ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest','pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover'):
+                          # Suite-level stdout can include other methods; do not attribute shared cover markers to this case.
+                          own=[n.text or '' for n in c.findall('system-out')]
+                          print('FULL_UI_SAFE',key,'await_real_cover_frame',int('KnowledgeCatalogueExpressiveUiTest.awaitRealCover(' in msg),
+                                'reveal_frame',int('KnowledgeCatalogueExpressiveUiTest.reveal(' in msg),
+                                'case_stdout_present',int(bool(own)),
+                                'case_decoded_marker',int(any('KNOWLEDGE_REAL_COVER_DECODED_OK id=fish-roach'==l for x in own for l in x.splitlines())),
+                                'case_pair_marker',int(any('KNOWLEDGE_PAIR_EQUAL_AFTER_REAL_COVER_OK'==l for x in own for l in x.splitlines())))
+                      if key==('ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest','loadErrorKeepsRealTabsAndRetryRecovers'):
+                          allowed=r'COMMUNITY_ERROR_DIAG merged=[0-9]{1,6} unmerged=[0-9]{1,6} leaf=[0-9]{1,6} retryMerged=[0-9]{1,6} retryAction=[0-9]{1,6} retryUnmerged=[0-9]{1,6} init=[0-9]{1,6} reads=[0-9]{1,6} failures=[0-9]{1,6}'
+                          logs=[n.text or '' for n in root.findall('system-out')+c.findall('system-out')]
+                          found={line for output in logs for line in output.splitlines() if re.fullmatch(allowed,line)}
+                          for line in sorted(found):print('FULL_UI_SAFE',key,line)
+                          if not found:print('FULL_UI_SAFE',key,'community_numeric_marker_unavailable')
+                      if key[0]=='ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest':
+                          allowed=(r'WEATHER-MATRIX-DIAG timeoutMs=20000 fresh=(?:true|false) dark=(?:true|false) fontScale=(?:1\.0|2\.0) '
+                              r'expectedRegional=(?:true|false) pilotEnabled=(?:true|false) regionNullBefore=(?:true|false) regionNullAfterTimeout=(?:true|false|unavailable) '
+                              r'loadEntered=[0-9]{1,6} loadReturned=[0-9]{1,6} writes=[0-9]{1,6} treeAfterTimeout=(?:unavailable|available nodes=[0-9]{1,6} '
+                              r'nowSelected=[0-9]{1,6} hero=[0-9]{1,6} nowHeading=[0-9]{1,6} loading=[0-9]{1,6} error=[0-9]{1,6} location=[0-9]{1,6} '
+                              r'choosePlace=[0-9]{1,6} expected=[0-9]{1,6} current=[0-9]{1,6} ordinaryStatus=[0-9]{1,6} ordinaryHint=[0-9]{1,6} '
+                              r'pilotHint=[0-9]{1,6} otherRegionHint=[0-9]{1,6} pilotFetch=[0-9]{1,6})(?![A-Za-z0-9_])')
+                          found=set(re.findall(allowed,msg))
+                          for line in sorted(found):print('FULL_UI_SAFE',key,line)
+                          if not found:print('FULL_UI_SAFE',key,'weather_numeric_marker_unavailable')
+                      if key==('ru.dikora.app.ui.AiAssistantDraftUiTest','restoresSeparateDraftsAndClearsOnlyTheSentDraft'):
+                          print('FULL_UI_SAFE',key,'app_not_idle',int(typ=='androidx.test.espresso.AppNotIdleException'),
+                                'state_restore_frame',int('StateRestorationTester.emulateSavedInstanceStateRestore(' in msg),
+                                'idle_strategy_frame',int('RobolectricIdlingStrategy' in msg))
+                      if key==('ru.dikora.app.ui.DalveterGlassHomeCaptureTest','clearRoundedCompactLightHome'):
+                          print('FULL_UI_SAFE',key,'illegal_argument',int(typ=='java.lang.IllegalArgumentException'),
+                                'measure_layout_frame',int('MeasureAndLayoutDelegate.measureAndLayout(' in msg),
+                                'frame_clock',int('TestMonotonicFrameClock' in msg))
+                      if key[0].startswith('ru.dikora.app.data.backup.') or key[0]=='ru.dikora.app.ui.AppProductFlowsUiTest':
+                          print('FULL_BACKUP_SAFE',key,'weather_unreadable',int('WEATHER store is unreadable' in msg),
+                                'weather_unconfirmed',int('Запись WEATHER не подтверждена' in msg),
+                                'weather_restart_required',int('Перезапусти приложение для повторного чтения с диска' in msg))
+                      categories=[label for magic,label in (
+                          ('assertIsDisplayed','display'),('assertIsSelected','selected'),
+                          ('assertIsNotEnabled','disabled'),('assertIsEnabled','enabled'),
+                          ('assertTextContains','text'),('assertHasClickAction','click-action'),
+                          ('assertExists','exists'),('assertEquals','equals'),
+                          ('AssertionError','assertion'),('ComposeTimeoutException','timeout'),
+                          ('waitUntil','wait'),('performClick','click'),
+                          ('Expecting','expectation'),('multiple nodes','multiple-nodes'),
+                          ('No nodes','no-nodes')) if magic.lower() in msg.lower()]
+                      print('FULL_DIAG_CATEGORY',key,','.join(categories))
+                      frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',f.text or '')
+                      for frame in frames[:6]: print('FULL_DIAG_FRAME',key,frame)
+                      framework=re.findall(r'(?m)^\s*at ((?:androidx\.|android\.|org\.robolectric\.|ru\.dikora\.app\.|java\.|kotlin\.|kotlinx\.)[A-Za-z0-9_$.<>]+\((?:[A-Za-z0-9_$.]+\.(?:kt|java):[0-9]{1,6}|Native Method|Unknown Source)\))',f.text or '')
+                      nested=re.findall(r'(?m)^\s*(?:Caused by|Suppressed):\s*([A-Za-z_][A-Za-z0-9_$.]{0,159})(?=[:\s]|$)',f.text or '')
+                      for frame in framework[:30]:print('FULL_DIAG_FRAMEWORK',key,frame)
+                      for typ in nested[:8]:print('FULL_DIAG_NESTED_TYPE',key,typ)
+          photo_ok=photo_marker_consistent and Counter(photo_markers)==Counter(['SWISS_REFERENCE_ASSETS_OK exact=2','SWISS_NESTED_FOREST_OK exact=1'])
+          print('ROUND3_FULL_PHOTO_MARKERS',int(photo_ok),'total',len(photo_markers))
+          print('RECONCILE_FULL_TESTS',dict(counts),'expected',expected,'suites',len(suites),'duplicates',duplicates)
+          print('RECONCILE_FULL_SKIPS',sorted(skips))
+          identity_sha=hashlib.sha256(json.dumps(sorted(seen),separators=(',',':'),ensure_ascii=False).encode('utf-8')).hexdigest()
+          print('RECONCILE_FULL_IDENTITY_SHA256',identity_sha)
+          fieldkit_photo_seen=seen-new11
+          fieldkit_photo_seen_sha=hashlib.sha256(json.dumps(sorted(fieldkit_photo_seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          variant_sha=hashlib.sha256(json.dumps(sorted(variant_new),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          grammar_sha=hashlib.sha256(json.dumps(sorted(grammar_new),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('ROUND4AB_VARIANT_GRAMMAR_PRIOR_PHOTO_INVENTORY',len(fieldkit_photo_seen),len({x[0] for x in fieldkit_photo_seen}),fieldkit_photo_seen_sha,'new9',len(passed&variant_new),variant_sha,'new2',len(passed&grammar_new),grammar_sha)
+          r59_neutral_seen=fieldkit_photo_seen-fieldkit_photo_new
+          r59_neutral_sha=hashlib.sha256(json.dumps(sorted(r59_neutral_seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          fieldkit_photo_sha=hashlib.sha256(json.dumps(sorted(fieldkit_photo_new),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('ROUND4AB_FIELDKIT_PHOTO_PRIOR_R59_NEUTRAL',len(r59_neutral_seen),len({x[0] for x in r59_neutral_seen}),r59_neutral_sha,'new2',len(passed&fieldkit_photo_new),fieldkit_photo_sha,'retained2',len(passed&fieldkit_photo_retained))
+          combined_base_seen=r59_neutral_seen-new6
+          combined_base_sha=hashlib.sha256(json.dumps(sorted(combined_base_seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          r59_sha=hashlib.sha256(json.dumps(sorted(r59_new),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          neutral_sha=hashlib.sha256(json.dumps(sorted(neutral_new),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          new6_sha=hashlib.sha256(json.dumps(sorted(new6),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('ROUND4AB_R59_NEUTRAL_PRIOR_COMBINED',len(combined_base_seen),len({x[0] for x in combined_base_seen}),combined_base_sha,'new6',len(passed&new6),new6_sha)
+          print('ROUND4AB_R59_NEUTRAL_METRICS','R59',len(passed&r59_new),r59_sha,'neutral',len(passed&neutral_new),neutral_sha,'retainedR59',len(passed&r59_retained),'retainedNeutral',len(passed&neutral_retained))
+          weather80_seen=combined_base_seen-overlay13
+          weather80_seen_sha=hashlib.sha256(json.dumps(sorted(weather80_seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          no_weather_seen=combined_base_seen-weather4b-weather80_delta
+          no_weather_seen_sha=hashlib.sha256(json.dumps(sorted(no_weather_seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('ROUND4AB_ALL_PRIOR_WEATHER80',len(weather80_seen),len({x[0] for x in weather80_seen}),weather80_seen_sha,'new13',len(passed&overlay13),overlay13_sha)
+          print('ROUND4AB_ALL_PRIOR_NOWEATHER',len(no_weather_seen),len({x[0] for x in no_weather_seen}),no_weather_seen_sha)
+          ab_seen=weather80_seen-weather80_delta
+          ab_sha=hashlib.sha256(json.dumps(sorted(ab_seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          weather80_sha=hashlib.sha256(json.dumps(sorted(weather80_delta),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('ROUND4AB_WEATHER80_PRIOR_AB',len(ab_seen),len({x[0] for x in ab_seen}),ab_sha,'new15',len(passed&weather80_delta),weather80_sha)
+          combined50=union_delta|weather80_delta
+          combined50_sha=hashlib.sha256(json.dumps(sorted(combined50),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('ROUND4AB_WEATHER80_CUMULATIVE50',len(combined50),len(passed&combined50),combined50_sha)
+          round4a_seen=ab_seen-weather4b
+          round4a_base_sha=hashlib.sha256(json.dumps(sorted(round4a_seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          weather4b_sha=hashlib.sha256(json.dumps(sorted(weather4b),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          union_delta_sha=hashlib.sha256(json.dumps(sorted(union_delta),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('ROUND4AB_PRIOR_A',len(round4a_seen),len({x[0] for x in round4a_seen}),round4a_base_sha,'new23',len(passed&weather4b),weather4b_sha,'new35',len(passed&union_delta),union_delta_sha)
+          round3_seen=ab_seen-union_delta
+          round3_base_sha=hashlib.sha256(json.dumps(sorted(round3_seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          community4a_sha=hashlib.sha256(json.dumps(sorted(community4a),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('ROUND4A_PRIOR',len(round3_seen),len({x[0] for x in round3_seen}),round3_base_sha,'new12',len(passed&community4a),community4a_sha)
+          baseline_v3=round3_seen-all_new
+          baseline_interim=round3_seen-added_expected-reference_expected-round3_expected
+          baseline_round2=round3_seen-reference_expected-round3_expected
+          baseline_home=round3_seen-round3_expected
+          home_sha=hashlib.sha256(json.dumps(sorted(baseline_home),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          round3_sha=hashlib.sha256(json.dumps(sorted(round3_expected),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('SWISS_ROUND3_PRIOR',len(baseline_home),len({x[0] for x in baseline_home}),home_sha,'new83',len(passed&round3_expected),round3_sha)
+          round2_sha=hashlib.sha256(json.dumps(sorted(baseline_round2),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          reference_sha=hashlib.sha256(json.dumps(sorted(reference_expected),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('SWISS_HOME_REFERENCE_PRIOR',len(baseline_round2),len({x[0] for x in baseline_round2}),round2_sha,'new3',len(passed&reference_expected),reference_sha)
+          prior_sha=hashlib.sha256(json.dumps(sorted(baseline_v3),separators=(',',':'),ensure_ascii=False).encode('utf-8')).hexdigest()
+          interim_sha=hashlib.sha256(json.dumps(sorted(baseline_interim),separators=(',',':'),ensure_ascii=False).encode('utf-8')).hexdigest()
+          added_sha=hashlib.sha256(json.dumps(sorted(added_expected),separators=(',',':'),ensure_ascii=False).encode('utf-8')).hexdigest()
+          all_new_sha=hashlib.sha256(json.dumps(sorted(all_new),separators=(',',':'),ensure_ascii=False).encode('utf-8')).hexdigest()
+          new_sha=hashlib.sha256(json.dumps(sorted(new_expected),separators=(',',':'),ensure_ascii=False).encode('utf-8')).hexdigest()
+          print('SWISS_FULL_PRIOR',len(baseline_v3),len({x[0] for x in baseline_v3}),prior_sha,'interim',len(baseline_interim),len({x[0] for x in baseline_interim}),interim_sha,'old_new_pass',len(passed&new_expected),new_sha,'added_pass',len(passed&added_expected),added_sha,'all_new',all_new_sha)
+          # No raw Gradle stdout, test text, exception content, or arbitrary descriptor names in this witness.
+          def bounded_order():
+              log=Path(os.environ['RUNNER_TEMP'])/'reconcile-full.log'
+              assert log.is_file() and not log.is_symlink() and 0<log.stat().st_size<=160_000_000
+              assert identity_sha=='6f7aa26ba8195a5a370ff00effe966f2d249b38f6fd172c6ee5ec70fb200312a' and len(seen)==2965 and len(main_keys)==2961
+              ident={};state_map={}
+              for f in main_paths:
+                  root=ET.parse(f).getroot()
+                  for c in root.iter('testcase'):
+                      k=(c.get('classname'),c.get('name'))
+                      assert all(isinstance(z,str) and 0<len(z)<=512 and '\0' not in z for z in k)
+                      h=hashlib.sha256(('\0'.join(k)).encode('utf-8')).hexdigest()
+                      assert h not in ident
+                      ident[h]=k
+                      state_map[h]='SKIPPED' if c.find('skipped') is not None else 'FAILURE' if any(c.find(x) is not None for x in ('failure','error')) else 'SUCCESS'
+              assert set(ident.values())==set(main_keys) and len(ident)==2961
+              opened=set();closed=set();current_worker=None;current_test=None;starts={};ends={};seq=[];policy=0
+              for line in log.open(errors='replace'):
+                  x=line.rstrip('\r\n')
+                  if not x.startswith('BOUND_'):continue
+                  if x=='BOUND_POLICY fork=16 parallel=1':
+                      policy+=1;assert not opened
+                      continue
+                  m=re.fullmatch(r'BOUND_WORKER_(OPEN|CLOSE) ([0-9]{1,9})',x)
+                  if m:
+                      event,w=m.groups()
+                      if event=='OPEN':
+                          assert policy==1 and w not in opened and current_worker is None and current_test is None
+                          opened.add(w);current_worker=w
+                      else:
+                          assert current_worker==w and w not in closed and current_test is None
+                          closed.add(w);current_worker=None
+                      continue
+                  m=re.fullmatch(r'BOUND_TEST_START ([0-9]{1,9}) ([a-f0-9]{64})',x)
+                  if m:
+                      w,h=m.groups()
+                      assert current_worker==w and current_test is None and h in ident and h not in starts
+                      starts[h]=w;seq.append(h);current_test=h
+                      continue
+                  m=re.fullmatch(r'BOUND_TEST_END ([0-9]{1,9}) ([a-f0-9]{64}) (SUCCESS|FAILURE|SKIPPED)',x)
+                  assert m
+                  w,h,state=m.groups()
+                  assert current_worker==w and current_test==h and starts.get(h)==w and h not in ends and state_map[h]==state
+                  ends[h]=(w,state);current_test=None
+              assert policy==1 and opened==closed and len(opened)>1 and current_worker is None and current_test is None
+              assert len(seq)==len(starts)==len(ends)==2961 and set(starts)==set(ends)==set(ident)
+              for w in opened:
+                  cohort=[h for h in seq if starts[h]==w]
+                  assert cohort and len({ident[h][0] for h in cohort})<=16
+              failures=[h for h in seq if state_map[h]=='FAILURE']
+              print('BOUND_COMPLETE main=2961 opens='+str(len(opened))+' closes='+str(len(closed))+' failures='+str(len(failures))+' starts=2961 ends=2961 unique=2961 identity_match=1 outcomes_match=1 policy=16x1')
+              if len(failures)>8:
+                  print('BOUND_NO_CAUSAL_WINDOW failure_cap_exceeded=1')
+                  return False
+              safe=lambda h: '#'.join(ident[h]) if all(re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',z) for z in ident[h]) else 'sha256:'+h
+              for h in failures:
+                  w=starts[h];cohort=[q for q in seq if starts[q]==w];i=cohort.index(h)
+                  if i>256:
+                      print('BOUND_NO_CAUSAL_WINDOW predecessor_cap_exceeded=1')
+                      return False
+                  print('BOUND_WINDOW worker='+w+' failure='+safe(h)+' preceding='+str(i)+' following='+str(min(2,len(cohort)-i-1)))
+                  for j,q in enumerate(cohort[:i+3]):
+                      print('BOUND_WINDOW_CASE worker='+w+' index='+str(j)+' id='+safe(q)+' outcome='+state_map[q])
+              print('BOUND_ORDER_ONLY no_causal_claim=1 no_full_acceptance=1 no_private_output=1')
+              return True
+          try: order_ok=bounded_order()
+          except (AssertionError,ValueError,OSError,ET.ParseError,TypeError,KeyError):
+              print('BOUND_NO_CAUSAL_WINDOW incomplete_or_mismatched=1')
+              order_ok=False
+          lintfile=Path('app/build/reports/lint-results-debug.xml')
+          if not lintfile.is_file():
+              print('RECONCILE_LINT_MISSING');sys.exit(1)
+          assert lintfile.stat().st_size <= 16_000_000
+          lint=Counter();base=Path.cwd().resolve()
+          for issue in ET.parse(lintfile).getroot().iter('issue'):
+              severity=issue.get('severity','Unknown').lower()
+              lint[severity if severity in ('information','warning','error','fatal','ignore') else 'unknown']+=1
+              if severity not in ('error','fatal'):continue
+              issue_id=issue.get('id','')
+              assert re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,100}',issue_id)
+              for loc in list(issue.iter('location'))[:12]:
+                  raw=loc.get('file','');p=Path(raw)
+                  try:rel=p.resolve().relative_to(base).as_posix()
+                  except (ValueError,OSError):rel='OUTSIDE_REPOSITORY'
+                  if not re.fullmatch(r'app/[A-Za-z0-9_./-]{1,250}',rel) or '..' in rel.split('/'):
+                      rel='OUTSIDE_APP_SCOPE'
+                  line=loc.get('line','');col=loc.get('column','')
+                  print('ROUND3_FULL_LINT_ISSUE',issue_id,severity,rel,int(line) if line.isdigit() else 0,int(col) if col.isdigit() else 0)
+          print('RECONCILE_LINT',dict(lint))
+          donor_markers_ok=True
+          try:
+              def stdout(doc):return '\n'.join(x.text or '' for x in doc.iter('system-out')).splitlines()
+              root_cls='ru.dikora.app.ui.SwissToolsDirectRootUiTest'
+              comp='ru.dikora.app.ui.screens.SwissToolsReferenceUiTest'
+              visual='ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest'
+              boundary='ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest'
+              safety_old='ru.dikora.app.ui.SwissSafetyPresentationUiTest'
+              safety_root='ru.dikora.app.ui.SwissSafetyOverviewRootUiTest'
+              routes=('compass','altitude','distance','sun','moon')
+              def guards(out,bits,ready):
+                  group=[l for l in out if 'caseBits='+bits+' night=0' in l]
+                  fixtures=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE caseBits=')]
+                  checks=[l for l in group if l.startswith('STAGE2_JOURNAL_GUARD caseBits=')]
+                  releases=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=')]
+                  assert len(fixtures)==len(releases)==1 and len(checks)==ready+3
+                  assert all(l.endswith('accepted=1') for l in fixtures+checks+releases)
+                  for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',ready),('AFTER_CLEANUP','1',1)]:
+                      assert sum(('phase='+phase+' rootWitness='+witness) in l for l in checks)==count
+              out=stdout(roots[root_cls])
+              for route in ('weather','nature','safety'):
+                  assert out.count('SWISS_TOOLS_ROOT_ORIGINAL_ROUTE_OK route='+route+' local_guest=1 returned=1')==1
+              assert out.count('SWISS_TOOLS_ROOT_SAFETY_APPROVED_OVERVIEW_OK overview=1 plans=1 backOverview=1 local_guest=1')==1
+              assert out.count('SWISS_TOOLS_ROOT_ORIGINAL_CONTROLS_OK routes=3 favorites=1 noLocationNetwork=1')==1
+              assert sum(out.count('SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot='+str(pilot)+' noRegion=1 noRefresh=1') for pilot in (0,1))==1
+              for route in routes:assert out.count('SWISS_TOOLS_ROOT_DIRECT_ROUTE_OK route='+route+' actual_panel=1 returned=1')==1
+              assert out.count('SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1')==1
+              guards(out,'11001',13)
+              cout=stdout(roots[comp])
+              for scope in ('normal','large'):
+                  assert cout.count('SWISS_FIELD_KIT_ORIGINAL_CONTROLS_OK scope='+scope+' weather=1 nature=1 safety=1 favorites=1 noOther=1')==1
+                  assert cout.count('SWISS_FIELD_KIT_GEOMETRY_PASS scope='+scope+' direct=8')==1
+              assert cout.count('SWISS_FIELD_KIT_CONTROL_PASS scope=large')==1
+              vout=stdout(roots[visual])
+              for scope in ('normal','large'):
+                  photo='1' if scope=='normal' else '0'
+                  assert vout.count('SWISS_DIRECT_VISUAL_ASSETS_OK scope='+scope+' original=4 checksums=4 noThirdParty=1')==1
+                  assert vout.count('SWISS_DIRECT_VISUAL_CONTROLS_OK scope='+scope+' real=5 empty=1 reads=1 writes=0 denied=4')==1
+                  for route in routes:
+                      mark='SWISS_DIRECT_VISUAL_ROUTE scope='+scope+' route='+route+' masthead=1 photo='+photo+' caption='+photo+' controls=1 geometry=1'
+                      assert vout.count(mark)==1
+              proofs={}
+              for line in vout:
+                  if not line.startswith('SWISS_DIRECT_VISUAL_NATIVE_PHOTO'):continue
+                  m=re.fullmatch(r'SWISS_DIRECT_VISUAL_NATIVE_PHOTO route=(compass|altitude|distance|sun|moon) samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2})',line)
+                  assert m is not None
+                  route,matched,colors=m.groups();matched=int(matched);colors=int(colors)
+                  assert route not in proofs and 29<=matched<=36 and 12<=colors<=36
+                  proofs[route]=(matched,colors)
+              assert set(proofs)==set(routes)
+              mastout=stdout(roots['ru.dikora.app.ui.SwissHubMastheadRootUiTest'])
+              assert mastout.count('SWISS_TOOLS_MASTHEAD_FIELD_KIT_AND_NAVIGATION_OK visibleDirect=2 scrollNavigation=2 noMapAction=1')==1
+              assert mastout.count('SWISS_HUB_MASTHEAD_NATIVE_OK hub=tools passive=1 rule=1 reference=1')==1
+              assert mastout.index('SWISS_HUB_MASTHEAD_NATIVE_OK hub=tools passive=1 rule=1 reference=1') < mastout.index('SWISS_TOOLS_MASTHEAD_FIELD_KIT_AND_NAVIGATION_OK visibleDirect=2 scrollNavigation=2 noMapAction=1')
+              bout=stdout(roots[boundary])
+              assert bout.count('DIRECT_ASTRONOMY_UTC_BOUNDARY_OK moonUTC=2026-03-20 moonNextUTC=2026-03-21 moonLight=5 nextLight=8 rejectedLegacyLight=11 sunSolar=2026-03-21 actualSunTimes=1 separate=1')==1
+              oldout=stdout(roots[safety_old]);sout=stdout(roots[safety_root])
+              for w,f in ((390,'1.0'),(320,'2.0')):
+                  assert oldout.count(f'SWISS_SAFETY_CONTROLS_OK width={w} font={f} sections=4 denied=true writes=0 backs=0 alarms=0 externalLaunch=0')==1
+              for scope,bits in (('normal','11000'),('large','11001')):
+                  assert sout.count(f'SWISS_SAFETY_OVERVIEW_CONTROLS_OK scope={scope} routes=3 checklists=true writes=0 launches=0 alarms=0')==1
+                  assert sout.count(f'SWISS_SAFETY_OVERVIEW_NATIVE_PASS scope={scope} routes=3')==1
+                  guards(sout,bits,5)
+              label_routes={'contacts':19,'reminders':11,'guides':18}
+              label_pattern=re.compile(r'SWISS_SAFETY_LABEL_DIAG scope=(normal|large) route=(contacts|reminders|guides) overflow_h=(true|false) overflow_w=(true|false) exceed=(true|false) lines=([0-9]{1,3}) visible_end=(-?[0-9]{1,3}) expected_end=([0-9]{1,3})')
+              integer=r'-?[0-9]{1,10}'
+              geo_pattern=re.compile(r'SWISS_SAFETY_LABEL_GEOMETRY scope=(normal|large) route=(contacts|reminders|guides) '+ ' '.join(n+'=('+integer+')' for n in ('width_px','height_px','min_w','max_w','min_h','max_h','paragraph_w_mpx','paragraph_h_mpx','node_w_mpx','node_h_mpx','line_right_mpx','line_bottom_mpx','size_msp','weight')))
+              measured=set()
+              for line in sout:
+                  if line.startswith('SWISS_SAFETY_LABEL_DIAG'):
+                      m=label_pattern.fullmatch(line);assert m is not None
+                      scope,route,oh,ow,exceed,lines,end,wanted=m.groups()
+                      assert (scope,route,'layout') not in measured and int(wanted)==label_routes[route]
+                      assert oh=='false' and ow=='false' and exceed=='false' and end==wanted and int(lines)>0
+                      measured.add((scope,route,'layout'))
+                  elif line.startswith('SWISS_SAFETY_LABEL_GEOMETRY'):
+                      m=geo_pattern.fullmatch(line);assert m is not None
+                      scope,route=m.groups()[:2];v=tuple(map(int,m.groups()[2:]));width,height,minw,maxw,minh,maxh,pw,ph,nw,nh,right,bottom,size,weight=v
+                      assert (scope,route,'geometry') not in measured and width>0 and height>0 and width*1000>=pw and height*1000>=ph and size==16000 and weight==700
+                      measured.add((scope,route,'geometry'))
+              assert measured=={(scope,route,kind) for scope in ('normal','large') for route in label_routes for kind in ('layout','geometry')}
+              for route,(matched,colors) in sorted(proofs.items()):print('ROUND3_TOOLS_SAFETY_NATIVE_PHOTO',route,str(matched)+'/36',str(colors)+' colors')
+              print('A_TOOLS_SAFETY_FULL_NATIVE_RECEIPTS_OK')
+          except (AssertionError,KeyError,ValueError,TypeError):
+              donor_markers_ok=False
+              print('A_TOOLS_SAFETY_FULL_NATIVE_RECEIPTS_MISSING')
+          try:
+              journey='ru.dikora.app.ui.BackupPortableUserJourneyUiTest'
+              style='ru.dikora.app.ui.SwissBackupGuestUiTest'
+              style_cases={'swissBackupUsesApprovedTitleWithoutStartingArchiveOperation':'normal','swissBackupTitleIsIndependentOfGlassEffects':'off','enlargedBackupPreservesAllReadOnlyGuestControls':'large','legacyBackupPreservesOriginalTitleAndGuestControls':'legacy'}
+              expected_markers={
+                  'BACKUP_PORTABLE_SOURCE_OK create=1 write=1 readback=1 mapRecord=1 bytesVerified=true sourceUnchanged=true',
+                  'BACKUP_PORTABLE_TARGET_OK verify=1 totalReads=2 totalWrites=1 sameArchive=true sourceUnchanged=true targetUnchanged=true restoreAction=0',
+                  'BACKUP_PORTABLE_JOURNEY_OK syntheticContexts=2 actualPublicExport=true actualReadOnlyVerification=true restoreEnabled=false migrationProved=false'}
+              lines=[l for t in roots[journey].iter('system-out') for l in (t.text or '').splitlines() if l.startswith('BACKUP_PORTABLE_')]
+              assert set(lines)==expected_markers and len(lines)==len(expected_markers)
+              for line in sorted(expected_markers):print(line)
+              root=roots[style]
+              def ctl(scope):return f'SWISS_BACKUP_CONTROLS_OK scope={scope} create=observed verify=observed restore=disabled picker=0 back=1 externalLaunch=0'
+              def markers(scope):return [ctl(scope)]+([f'SWISS_BACKUP_FALLBACK_OK scope={scope}'] if scope in {'large','legacy'} else [])
+              def collect(nodes):return [l for z in nodes for l in (z.text or '').splitlines() if l.startswith(('SWISS_BACKUP_CONTROLS_OK','SWISS_BACKUP_FALLBACK_OK'))]
+              expected_style=Counter(l for scope in style_cases.values() for l in markers(scope))
+              tests=list(root.findall('testcase'))
+              suite=collect(root.findall('system-out'));per=collect(z for t in tests for z in t.findall('system-out'))
+              assert suite or per
+              if suite:assert Counter(suite)==expected_style
+              if per:
+                  assert Counter(per)==expected_style
+                  for t in tests:assert Counter(collect(t.findall('system-out')))==Counter(markers(style_cases[t.get('name')]))
+              lines=[l for z in root.iter('system-out') for l in (z.text or '').splitlines()]
+              for kind in ('TITLE','SUBTITLE'):
+                  diagnostic=re.compile(r'SWISS_BACKUP_'+kind+r'_DIAG scope=(normal|off|large|legacy) width=([0-9]{1,6}) height=([0-9]{1,6}) maxWidth=([0-9]{1,10}) maxHeight=([0-9]{1,10}) lines=([0-9]{1,4}) end=([0-9]{1,4}) expected=([0-9]{1,4}) overflowW=(true|false) overflowH=(true|false) complete=(true|false)')
+                  observed={}
+                  for line in lines:
+                      if not line.startswith('SWISS_BACKUP_'+kind+'_DIAG '):continue
+                      m=diagnostic.fullmatch(line)
+                      assert m and int(m[7])==int(m[8]) and m.group(9,10,11)==('false','false','true')
+                      assert m[1] not in observed or observed[m[1]]==line
+                      if m[1] not in observed:print(line)
+                      observed[m[1]]=line
+                  assert set(observed)=={'normal','off','large','legacy'}
+              print('A_BACKUP_FULL_SYNTHETIC_NO_RESTORE_RECEIPTS_OK')
+          except (AssertionError,KeyError,ValueError,TypeError):
+              donor_markers_ok=False
+              print('A_BACKUP_FULL_SYNTHETIC_NO_RESTORE_RECEIPTS_MISSING')
+          launch2={('ru.dikora.app.DalveterLaunchTest','allDestinationsAndBackStack'),('ru.dikora.app.DalveterLaunchTest','screenshotEncyclopedia')}
+          print('A_TOOLS_LAUNCH_FULL_CASES_PASS',len(launch2&passed))
+          neutral_markers_ok=True
+          try:
+              lines=[line for node in roots[neutral_class].iter('system-out') for line in (node.text or '').splitlines()]
+              guards=[l for l in lines if l.startswith('WEATHER_NEUTRAL_RAIL_DIAG_GUARD')]
+              assert guards and set(guards)=={'WEATHER_NEUTRAL_RAIL_DIAG_GUARD case=corrected width=390 height=844 font100=100 canonical=true'}
+              observed={};selected=[]
+              for l in lines:
+                  m=re.fullmatch(r'WEATHER_NEUTRAL_RAIL_NATIVE stage=(before|after|end) start=(\d+) end=(\d+) neutral=true red=false',l)
+                  if m:
+                      stage,a,b=m.groups();assert stage not in observed and 0<=int(a)<int(b)<390;observed[stage]=(int(a),int(b));print(l)
+                  elif (m:=re.fullmatch(r'WEATHER_NEUTRAL_RAIL_SELECTED section=(NOW|FORECAST|HOURLY|DIARY|OUTINGS|PLACES|HISTORY) red=(\d+)',l)):
+                      assert int(m[2])>=30;selected.append(m[1]);print(l)
+                  elif l=='WEATHER_NEUTRAL_RAIL_REQUIRED neutral=3 red=0 selected=8 allTabs=7 swipe=true clicks=7':print(l)
+              assert set(observed)=={'before','after','end'} and observed=={'before':(16,212),'after':(177,373),'end':(169,365)}
+              assert selected==['NOW','NOW','FORECAST','HOURLY','DIARY','OUTINGS','PLACES','HISTORY']
+              actual_ink=[int(re.fullmatch(r'WEATHER_NEUTRAL_RAIL_SELECTED section=[A-Z]+ red=(\d+)',l)[1]) for l in lines if re.fullmatch(r'WEATHER_NEUTRAL_RAIL_SELECTED section=[A-Z]+ red=(\d+)',l)]
+              assert actual_ink==[71,71,80,96,83,103,63,80]
+              assert lines.count('WEATHER_NEUTRAL_RAIL_REQUIRED neutral=3 red=0 selected=8 allTabs=7 swipe=true clicks=7')==1
+              print('ROUND4AB_NEUTRAL_NATIVE_RECEIPTS_OK')
+          except (AssertionError,KeyError,ValueError,TypeError):
+              neutral_markers_ok=False
+              print('ROUND4AB_NEUTRAL_NATIVE_RECEIPTS_MISSING')
+          fieldkit_photo_markers_ok=True
+          try:
+              photo_expected={
+                  'controls':('ru.dikora.app.ui.screens.SwissToolsReferenceUiTest',{'swissFieldKitEightRealRowsAndCompactFavorites','swissFieldKitDoubleFontExistingControls'}),
+                  'fallback':('ru.dikora.app.ui.SwissToolsFieldKitPhotoFallbackUiTest',{'enlargedFieldKitHasNoPhotoAndKeepsExistingRows'}),
+                  'root':('ru.dikora.app.ui.SwissToolsFieldKitPhotoRootUiTest',{'actualSwissFieldKitNativeInsetPhotos'}),
+              }
+              for group,(cls,methods) in photo_expected.items():
+                  root=roots[cls]
+                  assert root.tag=='testsuite' and root.get('name')==cls and int(root.get('tests','0'))==len(methods)
+                  tests=list(root.iter('testcase'))
+                  assert len(tests)==len(methods) and {x.get('name') for x in tests}==methods and all(x.get('classname')==cls and x.find('skipped') is None for x in tests)
+                  failures=[e for x in tests for e in x.findall('failure')+x.findall('error')]
+                  assert root.get('skipped')=='0' and root.get('errors')=='0'
+                  out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+                  if group=='root':
+                      # Safe bounded receipt also on failure: actual dimensions and counts only.
+                      numeric={};negatives={}
+                      route_pat='(compass|altitude|distance|sun|moon|weather|nature|safety)'
+                      for line in out:
+                          if line.startswith('FIELDKIT_INSET_NATIVE_DIAG'):
+                              m=re.fullmatch(r'FIELDKIT_INSET_NATIVE_DIAG route='+route_pat+r' samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2}) width=([0-9]{1,4}) height=([0-9]{1,4}) sourceWidth=([0-9]{1,4}) sourceHeight=([0-9]{1,4})',line)
+                              assert m
+                              key,*counts=m.groups();matched,colors,w,h,sw,sh=map(int,counts)
+                              assert key not in numeric and 0<=matched<=36 and 1<=colors<=36 and (w,h)==(80,38) and 1<=sw<=8192 and 1<=sh<=8192
+                              numeric[key]=(matched,colors);print(line)
+                          elif line.startswith('FIELDKIT_INSET_NEGATIVES'):
+                              m=re.fullmatch(r'FIELDKIT_INSET_NEGATIVES route='+route_pat+r' samples=36 wrongCrop=([0-9]{1,2}) flat=([0-9]{1,2}) wrongAsset=([0-9]{1,2})',line)
+                              assert m
+                              key,*counts=m.groups();counts=tuple(map(int,counts))
+                              assert key not in negatives and all(0<=n<=36 for n in counts)
+                              negatives[key]=counts;print(line)
+                      if failures:
+                          for err in failures:
+                              typ=err.get('type','')
+                              allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+                              print('FIELDKIT_PHOTO_ORACLE_FAILURE_TYPE',typ if typ in allowed else 'other')
+                              for n in re.findall(r'SwissToolsFieldKitPhotoRootUiTest\.kt:([0-9]{1,5})',err.text or '')[:12]:print('FIELDKIT_PHOTO_ORACLE_SAFE_FRAME',n)
+                      assert not failures and root.get('failures')=='0'
+                      expected_routes={'compass','altitude','distance','sun','moon','weather','nature','safety'}
+                      assert set(numeric)==set(negatives)==expected_routes
+                      assert all(m>=29 and c>=12 for m,c in numeric.values())
+                      assert all(all(n<29 for n in counts) for counts in negatives.values())
+                      required=['FIELDKIT_PHOTO_BASELINE_GEOMETRY rows=8 peerWidth=173 pitch=127 labels=16 touch=8','FIELDKIT_PHOTO_TERMINAL_READY photos=8 caption=1 originalRoutes=8 noLocationNetwork=1',
+                        'SWISS_TOOLS_ROOT_ORIGINAL_CONTROLS_OK routes=3 favorites=1 noLocationNetwork=1','SWISS_TOOLS_ROOT_SAFETY_APPROVED_OVERVIEW_OK overview=1 plans=1 backOverview=1 local_guest=1','SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1']
+                      required += ['SWISS_TOOLS_ROOT_ORIGINAL_ROUTE_OK route='+r+' local_guest=1 returned=1' for r in ('nature','weather','safety')]
+                      required += ['SWISS_TOOLS_ROOT_DIRECT_ROUTE_OK route='+r+' actual_panel=1 returned=1' for r in ('compass','altitude','distance','sun','moon')]
+                      assert all(out.count(x)==1 for x in required)
+                      assert sum(out.count('SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot='+str(i)+' noRegion=1 noRefresh=1') for i in (0,1))==1
+                      guard=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD caseBits=11001 night=0')]
+                      fixture=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=11001 night=0')]
+                      release=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=11001 night=0')]
+                      assert len(guard)==16 and len(fixture)==len(release)==1 and all(x.endswith('accepted=1') for x in guard+fixture+release)
+                      for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',13),('AFTER_CLEANUP','1',1)]:
+                          assert sum(('phase='+phase+' rootWitness='+witness) in x for x in guard)==count
+                      for line in required:print(line)
+                      photos={}
+                      for line in out:
+                          if not line.startswith('FIELDKIT_INSET_NATIVE_PHOTO'):continue
+                          m=re.fullmatch(r'FIELDKIT_INSET_NATIVE_PHOTO route=(compass|altitude|distance|sun|moon|weather|nature|safety) samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2})',line)
+                          assert m
+                          key,matched,colors=m.groups();matched=int(matched);colors=int(colors)
+                          assert key not in photos and 29<=matched<=36 and 12<=colors<=36
+                          photos[key]=(matched,colors)
+                          print(line)
+                      assert set(photos)==expected_routes and photos==numeric
+                      print('FIELDKIT_PHOTO_ROOT_GREEN photos=8 negatives=24 caption=1 originalRoutes=8 privacy=16')
+                  else:
+                      assert not failures and root.get('failures')=='0'
+                      if group=='controls':
+                          for scope in ('normal','large'):
+                              for marker in ('SWISS_FIELD_KIT_ORIGINAL_CONTROLS_OK scope='+scope+' weather=1 nature=1 safety=1 favorites=1 noOther=1','SWISS_FIELD_KIT_GEOMETRY_PASS scope='+scope+' direct=8'):
+                                  assert out.count(marker)==1;print(marker)
+                      else:
+                          marker='FIELDKIT_PHOTO_LARGE_FALLBACK_OK rows=8 width=284 font=200 photos=0 caption=0 controls=3'
+                          assert out.count(marker)==1;print(marker)
+                      for method in sorted(methods):print('FIELDKIT_PHOTO_CONTROL_PASS',cls,method)
+              print('ROUND4AB_FIELDKIT_PHOTO_NATIVE_RECEIPTS_OK')
+          except (AssertionError,KeyError,ValueError,TypeError):
+              fieldkit_photo_markers_ok=False
+              print('ROUND4AB_FIELDKIT_PHOTO_NATIVE_RECEIPTS_MISSING')
+          planner_art_markers_ok=True
+          try:
+              art_out=[l for n in roots[planner_art_class].iter('system-out') for l in (n.text or '').splitlines()]
+              art_receipts={}
+              for l in art_out:
+                  q=re.fullmatch(r'PLANNER_JOURNAL_V2_NATIVE_ART_OK scope=(planner|journal) samples=([0-9]{1,6}) matched=([0-9]{1,6}) bins=([0-9]{1,6}) motifPixels=([0-9]{1,6})',l)
+                  if not q:continue
+                  scope,*v=q.groups();samples,matched,bins,motif=map(int,v)
+                  assert scope not in art_receipts and samples>=20 and 0<=matched<=samples and matched*100>=samples*80 and bins>=4 and motif>=12
+                  art_receipts[scope]=(samples,matched,bins,motif);print(l)
+              assert set(art_receipts)=={'planner','journal'} and planner_art_key in main_keys
+              print('ROUND4AB_PLANNER_JOURNAL_NATIVE_ART_RECEIPTS_OK original main worker method both scopes')
+          except (AssertionError,KeyError,ValueError,TypeError):
+              planner_art_markers_ok=False
+              print('ROUND4AB_PLANNER_JOURNAL_NATIVE_ART_RECEIPTS_MISSING')
+          grammar_markers_ok=True
+          try:
+              unit='ru.dikora.app.ui.screens.KnowledgeResultCountLabelTest'
+              ui='ru.dikora.app.ui.SwissR59KnowledgePluralRootUiTest'
+              outputs={c:[l for node in roots[c].iter('system-out') for l in (node.text or '').splitlines()] for c in (unit,ui)}
+              assert outputs[unit].count('R59_RESULT_COUNT_UNIT_OK cases=16')==1
+              out=outputs[ui]
+              markers=(
+                  'R59_KNOWLEDGE_CATALOGUE_OK revision=59 total=1000 active=999 offline=999 actualRoot=1',
+                  'R59_KNOWLEDGE_CATEGORY_OK fish=71',
+                  'R59_KNOWLEDGE_CATEGORY_HEADINGS_OK total=2 list=1 outer=1',
+                  'R59_KNOWLEDGE_SEARCH_STAGE awaitingCurrentCount',
+                  'R59_KNOWLEDGE_SEARCH_SETTLED_OK currentCount=1 previousCountAbsent=1 queryExact=1 pending=0 error=0',
+                  'R59_KNOWLEDGE_SEARCH_STAGE scrollingFish',
+                  'R59_KNOWLEDGE_SEARCH_STAGE fishDisplayed',
+                  'R59_KNOWLEDGE_SEARCH_OK querySynthetic=1 fishRoach=1 galleryMetadata=1 imageCacheReady=1 detailNotOpened=1 historyNotSubmitted=1',
+                  'R59_PLURAL_CONTROLS_OK actualRoot=1 categoryCount=71 searchCount=1 liveRegion=1 fishCache=1 privateStoresEmpty=1',
+                  'R59_PLURAL_OBSERVED categoryForm=0 searchForm=0',
+              )
+              assert all(out.count(marker)==1 for marker in markers)
+              for marker in markers:print('SYNTHETIC_PROOF',marker)
+              group=[l for l in out if 'caseBits=11001 night=0' in l]
+              fixtures=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE caseBits=')]
+              guards=[l for l in group if l.startswith('STAGE2_JOURNAL_GUARD caseBits=')]
+              releases=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=')]
+              assert len(fixtures)==len(releases)==1 and len(guards)==8
+              assert all(l.endswith('accepted=1') for l in fixtures+guards+releases)
+              for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',5),('AFTER_CLEANUP','1',1)]:
+                  assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+              print('ROUND4AB_R59_GRAMMAR_NATIVE_RECEIPTS_OK')
+          except (AssertionError,KeyError,ValueError,TypeError):
+              grammar_markers_ok=False
+              print('ROUND4AB_R59_GRAMMAR_NATIVE_RECEIPTS_MISSING')
+          variant_markers_ok=True
+          try:
+              scopes={'dark':(1,0),'customLight':(0,1),'customDark':(1,1)}
+              cls='ru.dikora.app.ui.SwissToolsFieldKitVariantPhotoRootUiTest'
+              controls='ru.dikora.app.ui.SwissToolsFieldKitVariantControlsUiTest'
+              light='ru.dikora.app.ui.SwissToolsFieldKitPhotoRootUiTest'
+              variants_out=[l for node in roots[cls].iter('system-out') for l in (node.text or '').splitlines()]
+              palette_pattern=r'FIELDKIT_VARIANT_PALETTE scope=(dark|customLight|customDark) dark=[01] custom=[01] canvasMilli=[0-9]{1,5} panelMilli=[0-9]{1,5} opaque=1'
+              boundaries=[(i,q[1]) for i,l in enumerate(variants_out) if (q:=re.fullmatch(palette_pattern,l))]
+              assert len(boundaries)==3 and {scope for _,scope in boundaries}==set(scopes)
+              # All variant root proof messages occur after the first palette marker.
+              assert not any(l.startswith(('FIELDKIT_INSET_','FIELDKIT_VARIANT_','SWISS_TOOLS_ROOT_','STAGE2_JOURNAL_')) for l in variants_out[:boundaries[0][0]])
+              scoped_outputs={scope:variants_out[i:(boundaries[n+1][0] if n+1<len(boundaries) else len(variants_out))] for n,(i,scope) in enumerate(boundaries)}
+              assert set(scoped_outputs)==set(scopes)
+              group_rows=[('controls',controls,[l for node in roots[controls].iter('system-out') for l in (node.text or '').splitlines()]),('light',light,[l for node in roots[light].iter('system-out') for l in (node.text or '').splitlines()])]+[(scope,cls,scoped_outputs[scope]) for scope in scopes]
+              def privacy(out,night):
+                  prefix=' caseBits=11001 night='+str(night)
+                  guards=[x for x in out if x.startswith('STAGE2_JOURNAL_GUARD'+prefix)]
+                  fixtures=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE'+prefix)]
+                  releases=[x for x in out if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE'+prefix)]
+                  assert len(guards)==16 and len(fixtures)==len(releases)==1 and all(x.endswith('accepted=1') for x in guards+fixtures+releases)
+                  for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',13),('AFTER_CLEANUP','1',1)]:
+                      assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+              def routes(out):
+                  required=['SWISS_TOOLS_ROOT_ORIGINAL_CONTROLS_OK routes=3 favorites=1 noLocationNetwork=1','SWISS_TOOLS_ROOT_SAFETY_APPROVED_OVERVIEW_OK overview=1 plans=1 backOverview=1 local_guest=1','SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1']
+                  required += ['SWISS_TOOLS_ROOT_ORIGINAL_ROUTE_OK route='+r+' local_guest=1 returned=1' for r in ('nature','weather','safety')]
+                  required += ['SWISS_TOOLS_ROOT_DIRECT_ROUTE_OK route='+r+' actual_panel=1 returned=1' for r in ('compass','altitude','distance','sun','moon')]
+                  assert all(out.count(x)==1 for x in required)
+                  assert sum(out.count('SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot='+str(i)+' noRegion=1 noRefresh=1') for i in (0,1))==1
+              for group,klass,out in group_rows:
+                  root=roots[klass]
+                  failures=[e for x in root.iter('testcase') for e in x.findall('failure')+x.findall('error')]
+                  if group=='controls':
+                      assert not failures and root.get('failures')=='0'
+                      for scope in scopes:
+                          for size in ('normal','large'):
+                              label=scope+'-'+size
+                              for marker in ('SWISS_FIELD_KIT_ORIGINAL_CONTROLS_OK scope='+label+' weather=1 nature=1 safety=1 favorites=1 noOther=1','SWISS_FIELD_KIT_GEOMETRY_PASS scope='+label+' direct=8'):
+                                  assert out.count(marker)==1;print(marker)
+                          marker='FIELDKIT_VARIANT_LARGE_FALLBACK scope='+scope+' rows=8 width=284 font=200 photos=0 caption=0'
+                          assert out.count(marker)==1;print(marker)
+                      print('FIELDKIT_VARIANT_CONTROLS_PASS exact=6')
+                  elif group=='light':
+                      assert not failures and root.get('failures')=='0'
+                      routes(out);privacy(out,0)
+                      assert out.count('FIELDKIT_PHOTO_BASELINE_GEOMETRY rows=8 peerWidth=173 pitch=127 labels=16 touch=8')==1
+                      assert out.count('FIELDKIT_PHOTO_TERMINAL_READY photos=8 caption=1 originalRoutes=8 noLocationNetwork=1')==1
+                      keys={'compass','altitude','distance','sun','moon','weather','nature','safety'}
+                      positives={};negatives={}
+                      for line in out:
+                          m=re.fullmatch(r'FIELDKIT_INSET_NATIVE_PHOTO route=(compass|altitude|distance|sun|moon|weather|nature|safety) samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2})',line)
+                          if m:
+                              key,a,b=m.groups();assert key not in positives and 29<=int(a)<=36 and 12<=int(b)<=36
+                              positives[key]=(int(a),int(b))
+                          m=re.fullmatch(r'FIELDKIT_INSET_NEGATIVES route=(compass|altitude|distance|sun|moon|weather|nature|safety) samples=36 wrongCrop=([0-9]{1,2}) flat=([0-9]{1,2}) wrongAsset=([0-9]{1,2})',line)
+                          if m:
+                              key,*counts=m.groups();assert key not in negatives and all(0<=int(x)<29 for x in counts)
+                              negatives[key]=counts
+                      assert set(positives)==set(negatives)==keys
+                      print('FIELDKIT_VARIANT_RETAINED_LIGHT_PASS exact=1 positive=8 negatives=24 privacy=16 routes=8')
+                  else:
+                      assert group in scopes
+                      night,custom=scopes[group]
+                      pal=re.compile(r'FIELDKIT_VARIANT_PALETTE scope='+group+r' dark='+str(night)+r' custom='+str(custom)+r' canvasMilli=([0-9]{1,5}) panelMilli=([0-9]{1,5}) opaque=1')
+                      matches=[m for line in out if (m:=pal.fullmatch(line))]
+                      assert len(matches)==1 and all(4500<=int(x)<=21000 for x in matches[0].groups())
+                      print(matches[0][0])
+                      geometry='FIELDKIT_VARIANT_BASELINE_GEOMETRY scope='+group+' rows=8 peerWidth=173 pitch=127 labels=16 touch=8 nativeSubtitleColors=8'
+                      terminal='FIELDKIT_VARIANT_PHOTO_TERMINAL_READY scope='+group+' photos=8 caption=1 originalRoutes=8 noLocationNetwork=1'
+                      if geometry in out:print(geometry)
+                      if terminal in out:print(terminal)
+                      caption=[];numeric={};positives={};negatives={}
+                      route_pat='(compass|altitude|distance|sun|moon|weather|nature|safety)'
+                      for line in out:
+                          if line.startswith('FIELDKIT_VARIANT_CAPTION_NATIVE'):
+                              m=re.fullmatch(r'FIELDKIT_VARIANT_CAPTION_NATIVE scope='+group+r' contrastMilli=([0-9]{1,5}) canvasOpaque=1 resolvedInk=1',line)
+                              assert m and 4500<=int(m[1])<=21000
+                              caption.append(int(m[1]));print(line)
+                          elif line.startswith('FIELDKIT_INSET_NATIVE_DIAG'):
+                              m=re.fullmatch(r'FIELDKIT_INSET_NATIVE_DIAG route='+route_pat+r' samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2}) width=([0-9]{1,4}) height=([0-9]{1,4}) sourceWidth=([0-9]{1,4}) sourceHeight=([0-9]{1,4})',line)
+                              assert m
+                              key,*counts=m.groups();matched,colors,w,h,sw,sh=map(int,counts)
+                              assert key not in numeric and 0<=matched<=36 and 1<=colors<=36 and (w,h)==(80,38) and 1<=sw<=8192 and 1<=sh<=8192
+                              numeric[key]=(matched,colors);print(group,line)
+                          elif line.startswith('FIELDKIT_INSET_NEGATIVES'):
+                              m=re.fullmatch(r'FIELDKIT_INSET_NEGATIVES route='+route_pat+r' samples=36 wrongCrop=([0-9]{1,2}) flat=([0-9]{1,2}) wrongAsset=([0-9]{1,2})',line)
+                              assert m
+                              key,*counts=m.groups();counts=tuple(map(int,counts))
+                              assert key not in negatives and all(0<=n<=36 for n in counts)
+                              negatives[key]=counts;print(group,line)
+                          elif line.startswith('FIELDKIT_INSET_NATIVE_PHOTO'):
+                              m=re.fullmatch(r'FIELDKIT_INSET_NATIVE_PHOTO route='+route_pat+r' samples=36 matching=([0-9]{1,2}) colors=([0-9]{1,2})',line)
+                              assert m
+                              key,matches_,colors=m.groups();assert key not in positives
+                              positives[key]=(int(matches_),int(colors))
+                      assert not failures and root.get('failures')=='0'
+                      assert out.count(geometry)==out.count(terminal)==1
+                      assert caption==[int(matches[0][1])]
+                      keys={'compass','altitude','distance','sun','moon','weather','nature','safety'}
+                      assert set(numeric)==set(positives)==set(negatives)==keys and numeric==positives
+                      assert all(m>=29 and c>=12 for m,c in numeric.values())
+                      assert all(all(n<29 for n in counts) for counts in negatives.values())
+                      routes(out);privacy(out,night)
+                      print('FIELDKIT_VARIANT_NATIVE_GREEN scope='+group+' photos=8 rejectedNegatives=24 caption=1 actualRoutes=8 privacy=16')
+              print('ROUND4AB_FIELDKIT_VARIANT_NATIVE_RECEIPTS_OK variants=3 positives=24 rejectedNegatives=72 retainedLight=1')
+          except (AssertionError,KeyError,ValueError,TypeError):
+              variant_markers_ok=False
+              print('ROUND4AB_FIELDKIT_VARIANT_NATIVE_RECEIPTS_MISSING')
+          ok=identity_sha=='6f7aa26ba8195a5a370ff00effe966f2d249b38f6fd172c6ee5ec70fb200312a' and variant_markers_ok and grammar_markers_ok and planner_art_markers_ok and planner_art_key in passed and len(fieldkit_photo_seen)==2954 and len({x[0] for x in fieldkit_photo_seen})==556 and fieldkit_photo_seen_sha=='817961bba8829740104d8a5bfac5a9f692ccede1a75bc4416d904d8adf415098' and new11<=passed and variant_sha=='78519f63ca334b4141c3c1643e2c896d46e3bad2b8d9fb631bd80907d780974b' and grammar_sha=='7f0545ac27e4c08bdcc289713f357a7cb984bb9acfe90c5a6e8fb0b379148c35' and fieldkit_photo_markers_ok and len(r59_neutral_seen)==2952 and len({x[0] for x in r59_neutral_seen})==554 and r59_neutral_sha=='27b9da255a4f2bda0d4fd44c7c294cd5756bc74c9015c498fb8db9e6f56f8026' and fieldkit_photo_new<=passed and fieldkit_photo_retained<=passed and fieldkit_photo_sha=='c83002d686db6aff54b7cf4b9f3a853b310dfdd83c10e2b2bbc400151a29274d' and neutral_markers_ok and len(combined_base_seen)==2946 and len({x[0] for x in combined_base_seen})==551 and combined_base_sha=='b67c01471f5c7f7fa5a4170b9b71fcd861ce7f295e81617670fc0e7bd54fe257' and new6<=passed and r59_retained<=passed and neutral_retained<=passed and r59_sha=='3322ca68fe66527acf84e5128090735a9795b41e7c9263e2ed5852926bcf03d0' and neutral_sha=='4730cad1c12c46955564b0d603e62c657694cc510dda5cbf8686160b63c193d3' and new6_sha=='b652365a0494e3729c0e1138c4590e4150899eb964b039c6dac6b6b54d281616' and launch2<=passed and donor_markers_ok and photo_ok and len(weather80_seen)==2933 and len({x[0] for x in weather80_seen})==544 and weather80_seen_sha=='0cae4285bc615a5f91a62704aee5ff473081bc54dd3bfdf880dbd6db46f953e6' and len(no_weather_seen)==2908 and len({x[0] for x in no_weather_seen})==540 and no_weather_seen_sha=='8ea6f9d7c6f1ddb6ce70c06abd8269e14540f1d0deb2804c822fdb6e87bed116' and overlay13<=passed and overlay13_sha=='a2b6fa5733e8bcf208cbb3bc7f00f277b0396efb6c19ab1bb292d8950ada63ee' and len(ab_seen)==2918 and len({x[0] for x in ab_seen})==541 and ab_sha=='e96038a4339bf08201852f15982118c8a46b7623ba24af4cba16b91cb3d3665d' and len(combined50)==50 and combined50<=passed and combined50_sha=='6d6b41e458ab0d6084b7afe875b3e747d87bbcd5842c5e9fa3aff790c088c0d5' and weather80_delta<=passed and weather80_sha=='b3f2fb2d9dcf29549a4ed7ff3521180ed862ee4a67629b9aa49cbf6aacc22d90' and set(isolated_keys)<=passed and sum(counts.values())==expected and len(suites)==560 and duplicates==0 and len(round4a_seen)==2895 and len({x[0] for x in round4a_seen})==533 and round4a_base_sha=='4615e3377e27e7fca689094aba05c4b06d3206a28e5eeeff3aa910e7ca808237' and weather4b_sha=='cfdebb226d56428e91c9fcb3a024dfa6a10941ff5dcd81e58bdb35aebc86258c' and union_delta_sha=='71e42f79deb31992557ce38dc2b586d7e356a92d13fa2b5cfbbeccf82f9d983f' and union_delta<=passed and len(round3_seen)==2883 and len({x[0] for x in round3_seen})==531 and round3_base_sha=='495559447df274a3d5ad7c84e722bd7a32c846d15b72fde5123d095f41dc1ce6' and community4a_sha=='2dbba7dfa4139efd5c299c3a26b6bdcd3d8aad8c40cc74f76331d6038b80fc44' and community4a<=passed and len(baseline_home)==2800 and len({x[0] for x in baseline_home})==521 and home_sha=='93b9f39614f01d08f449ac5516c3dbe17b0afaade2cd2d86e9b5b137599cafca' and round3_sha=='63c61000630ab99dc0c068bfd31fc6f1727c03460fb75ef2ee7b6863fed7e4cd' and len(baseline_round2)==2797 and len({x[0] for x in baseline_round2})==520 and round2_sha=='b8064cef7f5bd052b7bfd0c12ce01c80b5546cb5e5aa95584259f1da756595f6' and reference_sha=='b700c02b43786af918a17fb62345a14b83ec848cec2d58268c264d6a7994339b' and len(baseline_v3)==2715 and len({x[0] for x in baseline_v3})==507 and prior_sha=='99276bfd57ae832729982f8e9e7d085b990d4be60bb31467b3d8934bd43d11ea' and len(baseline_interim)==2763 and len({x[0] for x in baseline_interim})==515 and interim_sha=='921726a3ef7b5f1d126729a5499531fe3b0a1cf60068db6d591f541e6c9826ef' and new_sha=='47ffc47991dad9779b6e2464c41f45d4d88b134cfe8e4110d4aa47363452bf3d' and added_sha=='dc3df616761f2f4fd3c13ae8ab6bd0182bb7d78a62ca8ba03402651fc044eaf0' and all_new_sha=='ca178d6a2c5be1ad8d7ab31bcde04d655518327fe5934851333b448fc8a08e8b' and all_new<=passed and counts['pass']==2964 and counts['failure']==0 and counts['error']==0 and counts['skipped']==1 and skips==skip_allowed and not any(lint[x] for x in ('error','fatal','unknown'))
+          if ok and order_ok:print('BOUND_ORIGINAL_THRESHOLDS_PASS no_full_acceptance=1 no_causal_claim=1')
+          sys.exit(0 if ok and order_ok else 1)
+          PY
