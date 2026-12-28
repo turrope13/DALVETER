@@ -1,0 +1,78 @@
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+import org.gradle.api.tasks.testing.Test
+import org.gradle.api.file.FileTreeElement
+import org.gradle.api.specs.Spec
+
+def count=6
+int index=Integer.parseInt(System.getenv('DV_SHARD_INDEX') ?: '-1')
+assert index>=0 && index<count
+String dest=System.getenv('DV_SHARD_INVENTORY')
+assert dest != null && !dest.isEmpty()
+def sha={String x -> MessageDigest.getInstance('SHA-256').digest(x.getBytes('UTF-8')).encodeHex().toString()}
+def bucket={String path ->
+    assert path.endsWith('.class')
+    String owner=path.substring(0,path.length()-6).split('[$]',2)[0]
+    return (Long.parseLong(sha(owner).substring(0,8),16) % count).intValue()
+}
+gradle.projectsEvaluated {
+  gradle.rootProject.allprojects { p ->
+    p.tasks.withType(Test).configureEach { t ->
+      if(t.path==':app:testDebugUnitTest') {
+        assert t.includes.isEmpty()
+        assert t.excludes.isEmpty()
+        t.include({ FileTreeElement e -> e.directory || (e.path.endsWith('.class') && bucket(e.path)==index) } as Spec<FileTreeElement>)
+        t.filter.excludeTestsMatching('ru.dikora.app.data.weather.WeatherUncertainWriteTest')
+        t.filter.excludeTestsMatching('ru.dikora.app.data.backup.BackupArchiveTest.remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits')
+        t.filter.excludeTestsMatching('ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest.freshDark200')
+        t.filter.excludeTestsMatching('ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest.mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather')
+        def trace = new File(System.getenv('DV_SHARD_TRACE') ?: '')
+        assert System.getenv('DV_SHARD_TRACE') && trace.isAbsolute()
+        def traceLock = new Object(); long seq=0L
+        def appendTrace = { String event, d, result ->
+          synchronized(traceLock) {
+            def chain=[]; def p=d
+            while(p!=null) {
+              assert chain.size()<12
+              chain.add([name:p.name, className:p.className])
+              p=p.parent
+            }
+            assert trace.length() < 4_000_000L
+            trace.append(JsonOutput.toJson([schema:1,seq:++seq,event:event,chain:chain,result:result==null?null:result.resultType.toString()])+'\n','UTF-8')
+          }
+        }
+        t.beforeSuite { d -> appendTrace('suiteStart',d,null) }
+        t.afterSuite { d,r -> appendTrace('suiteEnd',d,r) }
+        t.beforeTest { d -> appendTrace('testStart',d,null) }
+        t.afterTest { d,r -> appendTrace('testEnd',d,r) }
+        t.doFirst {
+          assert !trace.exists() && trace.parentFile.isDirectory(); assert trace.createNewFile()
+          assert t.forkEvery==16L && t.maxParallelForks==1 && t.scanForTestClasses
+          def all=[:]
+          t.testClassesDirs.files.each { root ->
+            if(root.exists()) {
+              assert root.isDirectory()
+              root.eachFileRecurse { f ->
+                if(f.isFile() && f.name.endsWith('.class')) {
+                  String rel=root.toPath().relativize(f.toPath()).toString().replace('\\','/')
+                  assert !all.containsKey(rel)
+                  all[rel]=f.canonicalFile
+                }
+              }
+            }
+          }
+          assert !all.isEmpty()
+          def selected=all.findAll{k,v -> bucket(k)==index}
+          assert selected.size()>0
+          def actual=t.candidateClassFiles.files.collect{it.canonicalFile}.toSet()
+          assert actual==selected.values().toSet() // no extra, omitted or overlapping discovery class files
+          def lines=all.keySet().sort()
+          def digest=sha(lines.join('\n')+'\n')
+          def selectedDigest=sha(selected.keySet().sort().join('\n')+'\n')
+          new File(dest).text=JsonOutput.toJson([schema:1,index:index,shards:count,classes:all.size(),classDigest:digest,selectedClasses:selected.size(),selectedDigest:selectedDigest])+'\n'
+          t.logger.lifecycle("SHARD_CLASS_INVENTORY index=${index} classes=${all.size()} selected=${selected.size()} digest=${digest} policy=16x1")
+        }
+      }
+    }
+  }
+}
