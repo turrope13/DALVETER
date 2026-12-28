@@ -1,6 +1,7 @@
 package ru.dikora.app.data.ai
 
 import ru.dikora.app.data.journal.OutingKind
+import ru.dikora.app.data.knowledge.KnowledgeCategory
 import ru.dikora.app.data.knowledge.KnowledgeSourceStatus
 import java.time.Instant
 import java.time.LocalDate
@@ -120,8 +121,33 @@ class AiLocalEngine(
                 "Анализ личных данных включён, но доступ к разделу ${chosen.label} выключен в настройках приватности.\n\nЧтобы помощник мог анализировать эти записи, разреши доступ к ${chosen.label} в настройках приватности."
             }
             val knowledgeText = if (relevantKnowledge.isNotEmpty()) {
+                val fieldRisk = fieldAdviceLimit(clean, previousUserTurns) != null
                 "\n\nПо теме запроса найдены материалы из библиотеки KNOWLEDGE:\n" +
-                    relevantKnowledge.joinToString("\n") { "• «${it.title}» — ${it.fields["category"].orEmpty()}: ${sanitizeAiText(it.body, 160)}" }
+                    relevantKnowledge.joinToString("\n") { row ->
+                        val status = row.fields["status"].orEmpty().ifBlank { "неизвестен" }
+                        val category = KnowledgeCategory.entries.firstOrNull { it.label == row.fields["category"] }
+                        val scope = row.fields["evidenceScope"]?.let { sanitizeAiText(it, 400) }?.takeIf { it.isNotBlank() }
+                        val risk = AiKnowledgeEvidence.riskNotice(row)
+                        val fullyChecked = AiKnowledgeEvidence.hasVerificationMetadata(row)
+                        val scopedMetadata = scope != null && !row.sourceTitle.isNullOrBlank() &&
+                            ru.dikora.app.data.knowledge.isSafeKnowledgeSource(row.sourceUrl) &&
+                            row.verifiedAt?.let { it in 1..System.currentTimeMillis() } == true
+                        // A denied personal request is not a request for field instructions.
+                        // Only a scoped, non-risky local excerpt may be shown, never as independent fact.
+                        val excerpt = if (!fieldRisk && risk == null && category != null && scopedMetadata &&
+                            (fullyChecked || status == KnowledgeSourceStatus.PARTIALLY_VERIFIED.label)) {
+                            sanitizeAiText(row.body, 160)
+                        } else ""
+                        buildString {
+                            append("• «${row.title}» — ${row.fields["category"].orEmpty()}. Статус: $status.")
+                            append(if (scope != null) " По источникам отмечено: $scope." else " Область проверки не указана.")
+                            if (excerpt.isNotBlank()) append(" Выдержка: $excerpt")
+                            else append(" Выдержка не показана; открой сам материал для сверки.")
+                            if (!fullyChecked) append(" Это не подтверждённый факт.")
+                            append(" Другие утверждения требуют отдельной сверки.")
+                            risk?.let { append(' ').append(it) }
+                        }
+                    }
             } else ""
             return AiAnswer(
                 text = why + knowledgeText,
