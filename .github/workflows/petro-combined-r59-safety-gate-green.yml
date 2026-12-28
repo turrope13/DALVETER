@@ -1,0 +1,252 @@
+name: DALVETER Safety combined R59 startup gate strict GREEN3 (no packages)
+on:
+  push:
+    branches: ['integration/petro-combined-r59-safety-gate-red-20261228']
+    paths: ['.github/workflows/petro-combined-r59-safety-gate-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-combined-r59-safety-gate-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-combined-r59-safety-gate-red-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '69b380af8442e4d2dec59558726282f969da5384' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[combined-r59-safety-gate-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 69b380af8442e4d2dec59558726282f969da5384
+      SOURCE_TREE: 634d25bb8391aee492e2bbf5d63b6c8392fc894c
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+
+      - name: Verify exact gate RED3 parent and narrow gate-only GREEN scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-combined-r59-safety-gate-green.yml
+          t=app/src/test/java/ru/dikora/app/ui/SafetyRecoveryStartupGateUiTest.kt
+          m=app/src/main/java/ru/dikora/app/MainActivity.kt
+          h=app/src/main/java/ru/dikora/app/ui/screens/SafetyRecoveryReadOnlyHost.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\n' "$w" "$m" "$h")"
+          test "$(git rev-parse HEAD:.github/workflows/petro-combined-r59-safety-gate-red.yml)" = be85192dd5f6ff9a6f216227d008b255d82f8951
+          test "$(git rev-parse "$SOURCE:$t")" = fd47c04245058dddad08d97cff546f7f03351d36
+          test "$(git rev-parse "$SOURCE:$m")" = 666b897997158ed5db3ce07ad321b2acd2c8da49
+          test "$(git rev-parse "$SOURCE:$h")" = 1a85405626e6ab3d632020374b0af688d86d5942
+          test "$(git rev-parse HEAD:$t)" = fd47c04245058dddad08d97cff546f7f03351d36
+          test "$(git rev-parse HEAD:$m)" = 699edbcf4e66569ce4e1c48c65d5a3c1cd79df3b
+          test "$(git rev-parse HEAD:$h)" = 8d24487ceaff7abd85fb738c34a6f613c79bb34c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyRecoveryRootUiTest.kt)" = 9c0500cff5e91b401b666f2401223900ed820bfe
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyRecoveryHostDeadlineTest.kt)" = 422bc921d848fcd4f8d9aa0d3248ac1283be9b65
+          export GIT_INDEX_FILE="$RUNNER_TEMP/gate-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,666b897997158ed5db3ce07ad321b2acd2c8da49,$m"
+          git update-index --cacheinfo "100644,1a85405626e6ab3d632020374b0af688d86d5942,$h"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/gate-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+
+
+
+
+
+      - name: Bind exact integrated Safety152 receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52206139632" > "$RUNNER_TEMP/prior-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161439005512" > "$RUNNER_TEMP/prior-job.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161439005512/logs" > "$RUNNER_TEMP/prior.log"
+          python3 - <<'PYBIND'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'prior-run.json').read_text())
+          job=json.loads((temp/'prior-job.json').read_text())
+          assert run['id']==52206139632 and run['head_sha']=='982b11e182215703497d6c52feae48fd7f83bb3b'
+          assert run['head_branch']=='integration/petro-combined-r59-safety152-targeted-20261228' and run['path'].split('@',1)[0]=='.github/workflows/petro-combined-r59-safety152-targeted.yml'
+          assert run['event']=='push' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          assert job['id']==161439005512 and job['run_id']==run['id'] and job['head_sha']==run['head_sha'] and job['conclusion']=='success'
+          steps={s['name']:s['conclusion'] for s in job['steps']}
+          for n in ('Verify exact combined source and immutable35-path Safety overlay','Bind exact accepted Safety152 Profile4 and factual AI14 receipts','Run exact141 retained139 plus 2 actual native root contracts','Require exact141 actual Safety root strict GREEN without packages','Run fresh exact11 distinct deadline cases','Require exact11 distinct deadline strict GREEN without packages','Require exact aggregate unique152 without packages'):
+              assert steps[n]=='success'
+          lines=[m[1] for l in (temp/'prior.log').read_text(errors='strict').splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert lines.count('COMBINED_SAFETY_TARGETED_ACCEPTED exact152 new142 retained10 suites22 original141=true distinctDeadline11=true skips0 zeroFailures=true actualRoot=true actualHost=true noPackages=true priorProfile4=true priorAI14=true fullRegression=false noGateClaim=true publicRestore=false productRelease=false digest=9145d0225c0e5af46223f59730a9a6e2c2f6de1ad4ec112ca680f5202e42ede8')==1
+          print('SAFETY_GATE_PRIOR_BOUND integrated152=true noPriorGateClaim=true')
+          PYBIND
+          rm -f "$RUNNER_TEMP/prior.log"
+
+      - name: Bind exact actual gate3 strict RED receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52268389690" > "$RUNNER_TEMP/red-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161638952561" > "$RUNNER_TEMP/red-job.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161638952561/logs" > "$RUNNER_TEMP/red.log"
+          python3 - <<'PYBIND'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'red-run.json').read_text())
+          job=json.loads((temp/'red-job.json').read_text())
+          assert run['id']==52268389690 and run['head_sha']=='69b380af8442e4d2dec59558726282f969da5384'
+          assert run['head_branch']=='integration/petro-combined-r59-safety-gate-red-20261228' and run['path'].split('@',1)[0]=='.github/workflows/petro-combined-r59-safety-gate-red.yml'
+          assert run['event']=='push' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          assert job['id']==161638952561 and job['run_id']==run['id'] and job['head_sha']==run['head_sha'] and job['conclusion']=='success'
+          steps={s['name']:s['conclusion'] for s in job['steps']}
+          for n in ('Verify exact integrated source and test-only gate3 scope','Bind exact integrated Safety152 receipt','Run exact three actual blocked startup gate cases','Require exact three genuine missing-warning REDs without packages'):
+              assert steps[n]=='success'
+          lines=[m[1] for l in (temp/'red.log').read_text(errors='strict').splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert lines.count('SAFETY_GATE_GRADLE_RC=1')==1
+          assert lines.count('SAFETY_GATE_DIAG_COMPILER_COUNT total=0')==1
+          assert lines.count('SAFETY_GATE_DIAG_RESULT suites=1 tests=3 failures=3 skips=0')==1
+          for scope in ('prepared','applying','corrupt'):
+              assert lines.count(f'SAFETY_GATE_OBSERVED {scope} blocked=true retry=true abort={str(scope=="prepared").lower()} statusCount=0 zeroEffects=true')==1
+          assert sum(l.startswith('SAFETY_GATE_EXPECTED_RED ') for l in lines)==3
+          assert lines.count('SAFETY_GATE_STRICT_RED_ACCEPTED exact3 intendedRed3 skips0 realMainActivity=true actualOwnedJournal=true originalGateControls=true blockedRoot=true missingWarningOnly=true zeroEffects=true testOnly=true publicRestore=false physical=false deliveryClaim=false productRelease=false')==1
+          print('SAFETY_GATE_GREEN_PRIOR_BOUND exact3 intendedRed3 actualBlocked=true')
+          PYBIND
+          rm -f "$RUNNER_TEMP/red.log"
+      - name: Run exact three actual blocked startup gate cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.SafetyRecoveryStartupGateUiTest' )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-staged-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-staged-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-staged-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-staged-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-staged-test.rc"
+          echo "SAFETY_GATE_GREEN_GRADLE_RC=$rc"
+          # Print bounded source locations and test identities only, never raw XML/messages/stacks.
+          python3 - <<'PYDIAG'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          log=temp/'primary-staged-test.log'
+          assert log.is_file() and not log.is_symlink() and log.stat().st_size<=40_000_000
+          lines=log.read_text(errors='replace').splitlines()
+          compiler=[]; tasks=set()
+          categories=('Unresolved reference','Type mismatch','Argument type mismatch','Cannot infer a type','Cannot infer type','Overload resolution ambiguity','None of the following','Unresolved symbol','Expecting','Conflicting overloads','No value passed','Too many arguments','Cannot access','Public function exposes','This declaration is opt-in','Not enough information')
+          for line in lines:
+            m=re.match(r'^e:\s+.*?([A-Za-z_][A-Za-z_0-9]*\.kt):(?:(\d+)(?::(\d+))?|\s*\((\d+),\s*(\d+)\))[: ]*(.*)$',line)
+            if m:
+              file=m[1];row=m[2] or m[4];col=m[3] or m[5] or '0'
+              kind=next((x for x in categories if m[6].startswith(x)),'Other Kotlin diagnostic')
+              compiler.append((file,row,col,kind))
+            m=re.fullmatch(r'> Task (:[A-Za-z_0-9:]+) FAILED',line)
+            if m: tasks.add(m[1])
+          for file,row,col,kind in compiler[:30]:
+            print(f'SAFETY_GATE_DIAG_COMPILER file={file} line={row} col={col} kind={kind}')
+          for task in sorted(tasks)[:12]: print('SAFETY_GATE_DIAG_TASK',task)
+          print(f'SAFETY_GATE_DIAG_COMPILER_COUNT total={len(compiler)}')
+          results=Path('app/build/test-results/testDebugUnitTest')
+          paths=sorted(results.glob('TEST-*.xml'))
+          assert len(paths)<=30
+          failures=0; total=0; skips=0
+          def safe(value): return value if re.fullmatch(r'[A-Za-z_0-9.$]+',value or '') else 'unclassified'
+          for path in paths:
+            assert path.is_file() and not path.is_symlink() and path.stat().st_size<=8_000_000
+            root=ET.parse(path).getroot()
+            for testcase in root.iter('testcase'):
+              total+=1;skips+=testcase.find('skipped') is not None
+              for failure in list(testcase.findall('failure'))+list(testcase.findall('error')):
+                failures+=1
+                if failures>20: continue
+                cls=safe(testcase.get('classname'));method=safe(testcase.get('name'));kind=safe(failure.get('type'))
+                print(f'SAFETY_GATE_DIAG_TEST_FAILURE class={cls} method={method} type={kind}')
+                frames=[]
+                for line in (failure.text or '').splitlines():
+                  m=re.search(r'\bat (ru\.dikora\.[A-Za-z_0-9.$]+)\(([A-Za-z_0-9.]+\.kt):(\d+)\)',line)
+                  if m and m.groups() not in frames: frames.append(m.groups())
+                for method_frame,file,row in frames[:6]:
+                  print(f'SAFETY_GATE_DIAG_FRAME method={method_frame} file={file} line={row}')
+          print(f'SAFETY_GATE_DIAG_RESULT suites={len(paths)} tests={total} failures={failures} skips={skips}')
+          PYDIAG
+
+
+
+
+      - name: Require exact three genuine gate warning GREENs without packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test "$(cat "$RUNNER_TEMP/primary-staged-test.rc")" = 0
+          python3 - <<'PYGATE'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          cls='ru.dikora.app.ui.SafetyRecoveryStartupGateUiTest'
+          expected={'preparedGateShowsReminderWarningAndRetryReinspects':'prepared','applyingGateShowsReminderWarningWithoutAbort':'applying','corruptGateShowsReminderWarningWithoutAbort':'corrupt'}
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths)==1 and paths[0].name=='TEST-'+cls+'.xml'
+          p=paths[0];assert p.is_file() and not p.is_symlink() and p.stat().st_size<=4_000_000
+          root=ET.parse(p).getroot()
+          assert root.get('name')==cls and root.get('tests')=='3' and root.get('failures')=='0' and root.get('errors')=='0' and root.get('skipped')=='0'
+          markers=[l for l in (root.findtext('system-out') or '').splitlines() if l.startswith('SAFETY_GATE_')]
+          wanted={f'SAFETY_GATE_OBSERVED {scope} blocked=true retry=true abort={str(scope=="prepared").lower()} statusCount=1 zeroEffects=true' for scope in expected.values()}
+          wanted|={f'SAFETY_GATE_EFFECT {scope} actualGate=true warning=true glyphs=true contrast=true polite=true noninteractive=true controls48=true retryBlocked=true zeroEffects=true fixtureTransition={str(scope=="prepared").lower()}' for scope in expected.values()}
+          assert len(markers)==6 and set(markers)==wanted
+          for line in markers:print(line)
+          seen=set()
+          for t in root.iter('testcase'):
+              method=t.get('name');assert t.get('classname')==cls and method in expected and method not in seen;seen.add(method)
+              assert t.find('error') is None and t.find('skipped') is None
+              assert not t.findall('failure')
+              print('SAFETY_GATE_GREEN_PASS',method,expected[method])
+          assert seen==set(expected)
+          print('SAFETY_GATE_GREEN_ACCEPTED exact3 retained3 skips0 realMainActivity=true actualOwnedJournal=true originalGateControls=true blockedRoot=true warning=true glyphs=true contrast=true polite=true noninteractive=true controls48=true retryReinspects=true zeroEffects=true publicRestore=false physical=false deliveryClaim=false productRelease=false')
+          PYGATE
