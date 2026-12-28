@@ -1,0 +1,170 @@
+name: DALVETER More root and masthead adaptation exact10
+on:
+  push:
+    branches: ['integration/petro-more-root-masthead-adaptation-20261228']
+    paths: ['.github/workflows/petro-more-root-masthead-adaptation.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-more-root-masthead-adaptation
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-more-root-masthead-adaptation-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '6c85a9ca9b1575c9ba66f751f7960370e4420ece' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[more-root-masthead-adaptation]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 6c85a9ca9b1575c9ba66f751f7960370e4420ece
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact three test-only adaptations and unchanged app
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          w=.github/workflows/petro-more-root-masthead-adaptation.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\nM\t%s\n' "$w" app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoFallbackComponentUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoRootUiTest.kt)"
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt")" = 69fdcb8015113e598fb901acefd5491dce878d01
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt)" = 53c6f6e22c8e5b3f261b5a91cb5f27286311a555
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoFallbackComponentUiTest.kt")" = 4ff3621e4baeb475e232eecc9cf8a31461cfa049
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoFallbackComponentUiTest.kt)" = 247dc6a7a09e2ac4e5d79ed5645431f93129591c
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoRootUiTest.kt")" = 8cd4683db31cee18e728ed035107f0bb6dd2660c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoRootUiTest.kt)" = 2feea42d100980ac1f11327f059036038053f5f6
+          test "$(git rev-parse "$SOURCE^{tree}")" = 7452bbe7e0bb2ccb91e256a589a7e6e3b2a289c1
+          export GIT_INDEX_FILE="$RUNNER_TEMP/more-root-masthead-adaptation.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,69fdcb8015113e598fb901acefd5491dce878d01,app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt"
+          git update-index --cacheinfo "100644,4ff3621e4baeb475e232eecc9cf8a31461cfa049,app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoFallbackComponentUiTest.kt"
+          git update-index --cacheinfo "100644,8cd4683db31cee18e728ed035107f0bb6dd2660c,app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoRootUiTest.kt"
+          test "$(git write-tree)" = "$(git rev-parse "$SOURCE^{tree}")"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/ai-privacy-width-green.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ai-privacy-width-green" >> "$GITHUB_ENV"
+          echo 'MORE_ROOT_MASTHEAD_SCOPE testOnly1 unchangedApp1'
+      - name: Run exact original component root and masthead groups
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          bash scripts/ci/cache-robolectric-sdks.sh
+          c=ru.dikora.app.ui.screens.DalveterHubSwissUiTest
+          for group in component root compact outing; do
+            case "$group" in
+              component) filters=(--tests "ru.dikora.app.ui.SwissMoreSectionPhotoFallbackComponentUiTest") ;;
+              root) filters=(--tests "ru.dikora.app.ui.SwissMoreSectionPhotoRootUiTest") ;;
+              compact) filters=(--tests "ru.dikora.app.ui.SwissHubMastheadRootUiTest.swissToolsHasReferenceMasthead" --tests "ru.dikora.app.ui.SwissHubMastheadRootUiTest.swissMoreHasReferenceMasthead") ;;
+              outing) filters=(--tests "ru.dikora.app.ui.SwissHubMastheadRootUiTest.swissOutingHasReferenceMasthead") ;;
+            esac
+            test ! -e app/build/test-results/testDebugUnitTest
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/ai-workspace-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/ai-workspace-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/ai-workspace-$group-dry.txt"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/ai-workspace-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/ai-workspace-$group.rc"
+            echo "MORE_ROOT_MASTHEAD_GROUP=$group RC=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/ai-workspace-$group.log" | tail -15 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/ai-workspace-$group-xml"
+          done
+      - name: Verify ten exact identities and actual native and safety markers
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          comp='ru.dikora.app.ui.SwissMoreSectionPhotoFallbackComponentUiTest'
+          rt='ru.dikora.app.ui.SwissMoreSectionPhotoRootUiTest'
+          mast='ru.dikora.app.ui.SwissHubMastheadRootUiTest'
+          expected={'component':(comp,{'darkPreservesActualMoreRowsWithoutNewBands','customPreservesActualMoreRowsWithoutNewBands','compactPreservesActualMoreRowsWithoutNewBands','legacyPreservesActualMoreRowsWithoutNewBands','filteredMoreHidesBandsAndClearRestoresThem'}),'root':(rt,{'moreNormalSixSectionPhotoBands','moreLargeTextOnlyFallback'}),'compact':(mast,{'swissToolsHasReferenceMasthead','swissMoreHasReferenceMasthead'}),'outing':(mast,{'swissOutingHasReferenceMasthead'})}
+          temp=Path(os.environ['RUNNER_TEMP']);seen=set();ok=True
+          for group,(cls,methods) in expected.items():
+              files=list((temp/('ai-workspace-'+group+'-xml')).glob('TEST-*.xml'))
+              assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=16_000_000
+              data=f.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+              root=ET.fromstring(data);assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')==str(len(methods))
+              cases=list(root.iter('testcase'));assert len(cases)==len(methods) and {c.get('name') for c in cases}==methods
+              failures=0;skips=0
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'));assert key[0]==cls and key not in seen;seen.add(key)
+                  errors=c.findall('failure')+c.findall('error');assert len(errors)<=1
+                  if errors:
+                      failures+=1;e=errors[0];typ=e.get('type','');print('MORE_ROOT_MASTHEAD_FAIL',group,key[1],typ if re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',typ) else 'other')
+                      for frame in re.findall(r'(?:SwissMoreSectionPhotoFallbackComponentUiTest|SwissMoreSectionPhotoRootUiTest|SwissHubMastheadRootUiTest)\.kt:([0-9]{1,6})',e.text or '')[:8]:print('SAFE_FRAME',key[1],frame)
+                      if group=='outing':
+                          hit=re.search(r'Reference photo/search starts y≈149 actual=(-?[0-9]{1,6}(?:\.[0-9]{1,6})?)',e.get('message',''))
+                          if hit:print('OUTING_REFERENCE_Y actual='+hit[1])
+                  if c.find('skipped') is not None:skips+=1
+              assert int(root.get('failures','-1'))+int(root.get('errors','-1'))==failures and int(root.get('skipped','-1'))==skips
+              rc=(temp/('ai-workspace-'+group+'.rc')).read_text().strip();assert rc==('1' if failures else '0')
+              good=not failures and not skips and rc=='0'
+              want=[]
+              if group=='component':
+                  for case in ('dark','custom','compact','legacy','filtered'):
+                      want.append(f'MORE_SECTION_PHOTO_COMPONENT_FALLBACK case={case} bands=0 restored=0 controls=8 actualComponent=1 root=0 callback=1'+(' metadataSearch=1' if case=='filtered' else ''))
+              if group=='root':
+                  for slug in ('normal','large'):
+                      want.extend([f'MORE_ROOT_CONCISE_HERO_ABSENT case={slug} assetHash=1',f'MORE_ROOT_DIAG_ROUTE case={slug} controls=9 actualCatalog=1 returned=1 mapOpened=0 synthetic=1',f'MORE_SECTION_CONCISE_ROOT_GREEN case={slug} bands=0 caption=0 controls=9 assetHashes=6 actualCatalogBack=1'])
+              if group=='compact':
+                  for slug in ('more','tools'):want.extend([f'SWISS_HUB_MASTHEAD_CONTROLS_OK hub={slug}',f'SWISS_HUB_COMPACT_HEADER_NATIVE_OK hub={slug} title=1 masthead=0 photo=0 directControls=2'])
+                  want.append('SWISS_TOOLS_MASTHEAD_FIELD_KIT_AND_NAVIGATION_OK visibleDirect=2 scrollNavigation=2 noMapAction=1')
+              if group=='outing':
+                  want.extend(['SWISS_HUB_MASTHEAD_CONTROLS_OK hub=outing','SWISS_HUB_MASTHEAD_NATIVE_OK hub=outing passive=1 rule=1 reference=1'])
+              out=[l.strip() for n in root.iter('system-out') for l in (n.text or '').splitlines()]
+              counts=Counter(out); required=Counter(want)
+              for marker,count in required.items(): print('MORE_ROOT_MASTHEAD_MARKER',group,marker,'count='+str(counts[marker]),'expected='+str(count))
+              row_ok=True
+              if group=='root':
+                  for slug in ('normal','large'):
+                      matches=[x for x in out if re.fullmatch(r'MORE_ROOT_DIAG_ROW case='+slug+r' index=[0-8] samples=36 colors=[0-9]{1,2} dominant=[0-9]{1,2} role=1 labels=1 fullWidth=1 touch=1',x)]
+                      ids=[int(re.search(r' index=([0-8]) ',x)[1]) for x in matches]
+                      row_ok=row_ok and sorted(ids)==list(range(9))
+                      for x in matches:print(x)
+              accepted=good and row_ok and all(counts[marker]==count for marker,count in required.items())
+              ok=ok and accepted
+              print('MORE_ROOT_MASTHEAD_SCOPE',group,'exact',len(methods),'accepted',int(accepted),'failures',failures,'skips',skips)
+          assert len(seen)==10 and ok
+          print('MORE_ROOT_MASTHEAD_GREEN exact10 component5 root2 compact2 outing1 noPackages1 noFullAcceptance1')
+          PY
