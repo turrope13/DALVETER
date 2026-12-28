@@ -66,4 +66,34 @@ class PcServerReleaseAdmissionTest {
         assertNull(createPcServerPilotTransport("ru.dikora.app",false))
         assertNull(createPcServerPilotTransport("ru.dikora.app",true))
     }
+
+    @Test fun canonicalPathDnsKeyAndProofBoundaries() {
+        for (u in listOf("https://directory.example/a/../route",
+            "https://directory.example/./route",
+            "https://directory.example/route%2Fchild",
+            "https://directory.example/%2e%2e/route",
+            "https://directory.example/" + "a".repeat(2048))) assertNull(admit(envelope(directory=u)))
+        assertNull(admit(envelope(suffix="a".repeat(64)+".example")))
+        assertNull(admit(envelope(suffix=listOf("a".repeat(63), "b".repeat(63), "c".repeat(63), "d".repeat(63)).joinToString("."))))
+        assertNull(admit(envelope(suffix="gateway.123")))
+        assertNull(admit(envelope(serverKey=key(server)+"\n")))
+        val p384 = KeyPairGenerator.getInstance("EC").apply {
+            initialize(ECGenParameterSpec("secp384r1"))
+        }.generateKeyPair()
+        assertNull(admit(envelope(serverKey=key(p384))))
+        val e = envelope()
+        assertNull(admit(PcReleaseEnvelope(e.revision,e.notBefore,e.expires,e.directory,e.authority,
+            e.suffix,e.serverPublicKey,e.proof+"\n")))
+    }
+
+    @Test fun ttlExactBoundaryAndOverflowSafe() {
+        val max = 7_776_000L
+        val start = Long.MAX_VALUE - max
+        val e = envelope(start=start,end=Long.MAX_VALUE)
+        assertNotNull(admit(e,now=start))
+        assertNotNull(admit(e,now=Long.MAX_VALUE-1))
+        assertNull(admit(e,now=Long.MAX_VALUE))
+        assertNull(admit(envelope(start=start-1,end=Long.MAX_VALUE),now=start))
+        assertNull(admit(envelope(start=Long.MIN_VALUE,end=Long.MAX_VALUE),now=150))
+    }
 }
