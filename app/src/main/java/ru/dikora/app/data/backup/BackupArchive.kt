@@ -902,6 +902,26 @@ class BackupArchiveManager(private val context: Context) {
         mode: BackupRestoreMode,
         safetyBackupPath: String?
     ): BackupRestoreOutcome {
+        // The current restore implementation cannot restore offline-map catalog and bytes atomically.
+        // Refuse the entire payload before any media or domain write, even if only one half is present.
+        val hasOfflineMapMedia = mediaFiles.any { (path, _) -> path.startsWith("media/offline-maps/") }
+        val hasOfflineMapCatalog = listOf("data/map.json", "data/places.json").any { path ->
+            val raw = jsonEntries[path] ?: return@any false
+            try {
+                val root = JSONObject(raw)
+                root.has("offlineMaps") && (root.optJSONArray("offlineMaps")?.length() ?: -1) != 0
+            } catch (_: JSONException) {
+                true // Unreadable MAP cannot prove this unsupported content is absent.
+            }
+        }
+        if (hasOfflineMapMedia || hasOfflineMapCatalog) {
+            return BackupRestoreOutcome(
+                status = BackupRestoreExecutionStatus.FAILED,
+                mode = mode,
+                preRestoreBackupPath = safetyBackupPath,
+                errorMessage = "OFFLINE_MAP_RESTORE_UNSUPPORTED: Восстановление офлайн-карт пока не поддерживается. Данные не изменены."
+            )
+        }
         var placesCount = 0
         var gearItemsCount = 0
         var gearKitsCount = 0
