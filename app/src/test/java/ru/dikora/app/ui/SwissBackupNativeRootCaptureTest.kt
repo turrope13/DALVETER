@@ -59,6 +59,10 @@ import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 import ru.dikora.app.ui.theme.DikoraAssetBitmapCache
 import ru.dikora.app.data.journal.JournalDatabase
+import ru.dikora.app.data.knowledge.AssetKnowledgeCatalogProvider
+import ru.dikora.app.data.knowledge.KnowledgeCatalog
+import ru.dikora.app.data.knowledge.KnowledgeCatalogLoadResult
+import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgeCatalogStorage
 import ru.dikora.app.data.planner.PlannerLoadResult
 import ru.dikora.app.data.planner.SharedPreferencesPlannerStorage
 
@@ -160,6 +164,10 @@ class SwissBackupNativeRootCaptureTest {
             "dikora_planner_trip_links", "dikora_journal_preferences", "dikora_journal_gear", "dikora_gear", "dikora_place_visits",
             "dikora_weather", "dalveter_met_city_pilot", "dikora_safety", "dikora_knowledge_personal", "dikora_knowledge_search", "dikora_knowledge_collections", "dikora_ai", "dikora_community", "dikora_knowledge_catalog")
         var privacyCheckOrdinal=0
+        var publicCatalogRaw:String?=null
+        var publicCatalogSnapshot:KnowledgeCatalog?=null
+        val readOnlyCatalogStorage by lazy { SharedPreferencesKnowledgeCatalogStorage(context) }
+        val bundledCatalogProvider by lazy { AssetKnowledgeCatalogProvider(context) }
         fun assertRawUnchanged() {
             privacyCheckOrdinal++
             for(permission in permissions) assertEquals(PackageManager.PERMISSION_DENIED,context.checkSelfPermission(permission))
@@ -175,7 +183,30 @@ class SwissBackupNativeRootCaptureTest {
             for ((ordinal,name) in emptyNamespaces.withIndex()) {
                 val entries=context.getSharedPreferences(name, Context.MODE_PRIVATE).all
                 println("BACKUP_NATIVE_NAMESPACE_DIAG case=$case check=$privacyCheckOrdinal ordinal=$ordinal keys=${entries.size.coerceAtMost(10000)} capped=${if(entries.size>10000)1 else 0}")
-                assertTrue("Only empty synthetic domain namespaces",entries.isEmpty())
+                if(ordinal!=16 || privacyCheckOrdinal<=2) {
+                    assertTrue("Only empty synthetic domain namespaces",entries.isEmpty())
+                } else if(entries.isEmpty()) {
+                    assertTrue("Previously observed public bundled catalogue cannot disappear",publicCatalogRaw==null)
+                } else {
+                    // Only the already-observed synthetic public cache initialization is permitted.
+                    // No repository.load/replace/clear: these two readers cannot change persisted data.
+                    assertTrue("Only the known public catalogue key",entries.keys==setOf("catalog_v1"))
+                    val raw=entries["catalog_v1"] as? String
+                    assertTrue("Public catalogue must be a nonempty document",!raw.isNullOrEmpty())
+                    val stored=readOnlyCatalogStorage.load() as? KnowledgeCatalogLoadResult.Success
+                    val snapshot=stored?.catalog
+                    val bundled=bundledCatalogProvider.load().getOrNull()
+                    assertTrue("Exact immutable bundled public catalogue",snapshot!=null&&bundled!=null&&snapshot==bundled)
+                    if(publicCatalogRaw==null) {
+                        publicCatalogRaw=requireNotNull(raw)
+                        publicCatalogSnapshot=requireNotNull(snapshot)
+                    } else {
+                        assertTrue("Public catalogue raw and parsed snapshot unchanged",raw==publicCatalogRaw&&snapshot==publicCatalogSnapshot)
+                    }
+                    assertTrue("Public cache was stable during read-only verification",
+                        context.getSharedPreferences(name,Context.MODE_PRIVATE).getString("catalog_v1",null)==publicCatalogRaw)
+                    println("BACKUP_NATIVE_PUBLIC_CATALOG_OK case=$case check=$privacyCheckOrdinal exact=1 frozen=1")
+                }
             }
             assertSame(externalActivityBefore,shadowOf(RuntimeEnvironment.getApplication()).peekNextStartedActivity())
             assertSame(activityLaunchBefore,shadowOf(compose.activity).peekNextStartedActivity())
@@ -338,7 +369,7 @@ class SwissBackupNativeRootCaptureTest {
             compose.onNode(dock).assertIsDisplayed()
             compose.onNodeWithText("Создать копию").assertDoesNotExist()
             assertReadyGuest()
-            println("BACKUP_NATIVE_ROOT_OK case=$case route=1 back=1 dockRestored=1 labels=${witnesses.size} minContrastMilli=$minimumContrast controls48=3 restoreDisabled=1 picker=0 archiveActions=0 noWrites=1 synthetic=1 physical=0")
+            println("BACKUP_NATIVE_ROOT_OK case=$case route=1 back=1 dockRestored=1 labels=${witnesses.size} minContrastMilli=$minimumContrast controls48=3 restoreDisabled=1 picker=0 archiveActions=0 privateWrites=0 publicCatalogExact=${if(publicCatalogRaw!=null)1 else 0} synthetic=1 physical=0")
         } catch (failure: Throwable) {
             primaryFailure = failure
             throw failure
