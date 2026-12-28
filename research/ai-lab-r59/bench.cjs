@@ -21,9 +21,11 @@ app.close();console.log('queue PASS')
 if(!process.argv.includes('--live'))return
 for(let n of [1,2,5]){
  await start(select)
- const result=await Promise.all(keys.slice(0,n).map((_,i)=>ask(i,qs[i]||'Латинское название окуня?')))
+ const result=await Promise.all(keys.slice(0,n).map((_,i)=>ask(i,qs[i]||'Как наблюдать за дикими животными?')))
  const mem=(await (await fetch('http://127.0.0.1:11449/api/ps')).json()).models[0]
  console.log(JSON.stringify({n,result,modelMiB:Math.round(mem.size/1048576),nodeMiB:Math.round(process.memoryUsage().rss/1048576)}))
+ const expected=['fish-perch-eu','gear-layering','guide-first-outing','guide-leave-no-trace','guide-leave-no-trace']
+ result.forEach(([status,,ref],i)=>{assert.equal(status,200);assert.equal(ref,expected[i])})
  app.close()
 }
 for(let i=0;i<4;i++){const [j,t,d]=await select(qs[i]);console.log('topic',i,j,'tok/s',Math.round(t*1e9/d))}
