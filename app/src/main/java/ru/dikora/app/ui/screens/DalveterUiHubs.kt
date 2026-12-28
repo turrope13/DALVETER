@@ -168,11 +168,10 @@ private fun DalveterHubScreenLayout(
     v2Header: HubV2Header? = null,
     swissTokens: DalveterSwissTokens? = null,
     fieldKitArtwork: Map<DalveterHubAction, FieldKitArtwork> = emptyMap(),
-    moreSectionArtUnfiltered: Boolean = false,
     headerContent: (@Composable () -> Unit)? = null,
 ) {
     if (swissTokens != null && v2Header != null) {
-        SwissHubLayout(title, subtitle, sections, modifier, primaryAction, v2Header, swissTokens, fieldKitArtwork, moreSectionArtUnfiltered, headerContent)
+        SwissHubLayout(title, subtitle, sections, modifier, primaryAction, v2Header, swissTokens, fieldKitArtwork, headerContent)
         return
     }
     val fontScale = LocalDensity.current.fontScale
@@ -369,7 +368,6 @@ private fun SwissHubLayout(
     title: String, subtitle: String?, sections: List<DalveterHubSection>, modifier: Modifier,
     primaryAction: DalveterHubAction?, header: HubV2Header, swiss: DalveterSwissTokens,
     fieldKitArtwork: Map<DalveterHubAction, FieldKitArtwork>,
-    moreSectionArtUnfiltered: Boolean,
     headerContent: (@Composable () -> Unit)?,
 ) {
     val density = LocalDensity.current
@@ -391,36 +389,15 @@ private fun SwissHubLayout(
                 lineHeight = if (font >= 1.3f) 28.sp else 36.sp, fontWeight = FontWeight(780), letterSpacing = if (font >= 1.3f) 0.sp else (-1.2).sp)
             val bodyStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp, lineHeight = 16.sp,
                 letterSpacing = 0.sp)
-            // Six original authored atlas textures, one passive band per complete More
-            // section. Never depict current conditions or personal data. Other grammar,
-            // filtered results, compact and enlarged layouts retain their exact prior rows.
-            val moreArtEligible = header == HubV2Header.MORE && moreSectionArtUnfiltered &&
-                appearance.basePalette == AppearanceBasePalette.SWISS &&
-                appearance.accentHex == null && appearance.navigationAccentHex == null &&
-                appearance.density == AppearanceDensity.COMFORTABLE &&
-                swiss.canvas == Color.White && swiss.panel.alpha == 1f && swiss.mutedInk.alpha == 1f &&
-                dalveterSwissContrast(swiss.mutedInk, swiss.canvas) >= 4.5f &&
-                dalveterSwissContrast(swiss.mutedInk, swiss.panel) >= 4.5f &&
-                pageWidth >= 354.dp && config.screenWidthDp >= 390 && config.screenHeightDp >= 844 &&
-                font.isFinite() && font > 0f && font <= 1.15f &&
-                sections.map { it.title to it.actions.size } == listOf(
-                    "Виды активности" to 1, "Знания и поиск" to 2, "Сообщество" to 1,
-                    "Профиль" to 1, "Данные и офлайн" to 2, "Настройки" to 1)
-            val moreArt = if (moreArtEligible) mapOf(
-                "Виды активности" to FieldKitArtwork("activities", "images/dalveter/themes-v2/stone.webp"),
-                "Знания и поиск" to FieldKitArtwork("knowledge", "images/dalveter/themes-v2/taiga.webp"),
-                "Сообщество" to FieldKitArtwork("community", "images/dalveter/themes-v2/wood.webp"),
-                "Профиль" to FieldKitArtwork("profile", "images/dalveter/themes-v2/marble.webp"),
-                "Данные и офлайн" to FieldKitArtwork("data", "images/dalveter/themes-v2/graphite.webp"),
-                "Настройки" to FieldKitArtwork("settings", "images/dalveter/themes-v2/aurora.webp"),
-            ) else emptyMap()
+            // The More index prioritizes direct actions; detailed search metadata remains in the action model.
+            val conciseMore = header == HubV2Header.MORE
             Column(Modifier.fillMaxWidth().dvTestTag("${header.rootTag}-swiss"),
-                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                verticalArrangement = Arrangement.spacedBy(if (conciseMore) 0.dp else 12.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Column(Modifier.padding(horizontal = 18.dp)) {
-                        SwissHubMasthead(header.rootTag, swiss, pageWidth.value, font)
+                        if (!conciseMore) SwissHubMasthead(header.rootTag, swiss, pageWidth.value, font)
                         DalveterHubCompleteText(title, titleStyle, swiss.ink, widthPx, Modifier.semantics { heading() })
-                        subtitle?.takeIf { it.isNotBlank() }?.let {
+                        subtitle?.takeIf { !conciseMore && it.isNotBlank() }?.let {
                             DalveterHubCompleteText(it, bodyStyle, swiss.mutedInk, widthPx)
                         }
                     }
@@ -431,7 +408,7 @@ private fun SwissHubLayout(
                     // Older seven V2 palette decorations still honor the existing OFF/zero policy.
                     val artAllowed = (canonical || (appearance.glassMode != AppearanceGlassMode.OFF && appearance.glassIntensity > 0)) &&
                         config.screenWidthDp >= 360 && config.screenHeightDp >= 640 && font.isFinite() && font > 0f && font <= 1.15f
-                    val artPath = if (!artAllowed || header == HubV2Header.TOOLS) null else if (canonical) {
+                    val artPath = if (!artAllowed || header == HubV2Header.TOOLS || conciseMore) null else if (canonical) {
                         if (header == HubV2Header.OUTING) "images/planner_hero.jpg" else "images/dalveter/themes-v2/lake.webp"
                     } else resolveDalveterV2ThemeArtwork(appearance,config.screenWidthDp,config.screenHeightDp,font)
                     if (artPath != null) {
@@ -443,6 +420,7 @@ private fun SwissHubLayout(
                     }
                     headerContent?.let { Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp)) { it() } }
                 }
+                if (conciseMore) Spacer(Modifier.height(8.dp))
                 sections.filter { it.actions.isNotEmpty() }.forEachIndexed { sectionIndex, section ->
                     Column(Modifier.padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(if (header == HubV2Header.TOOLS) gap else 0.dp)) {
                         val headingStyle = MaterialTheme.typography.titleMedium.copy(
@@ -469,7 +447,7 @@ private fun SwissHubLayout(
                         val showInsets = kitEligible &&
                             captionMeasure?.let { it.lineCount == 1 && !it.didOverflowWidth && !it.didOverflowHeight } == true &&
                             headingMeasure?.let { it.lineCount == 1 && !it.didOverflowWidth && !it.didOverflowHeight } == true
-                        if (section.title.isNotBlank()) {
+                        if (!conciseMore && section.title.isNotBlank()) {
                             if (showInsets) {
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(gap)) {
@@ -493,30 +471,20 @@ private fun SwissHubLayout(
                             val peerTitleHeightPx = if (row.size == 1) 0 else row.maxOf {
                                 hubMeasuredTextHeightPx(measurer, it.label, itemStyle, textWidthPx)
                             }
-                            if (row.size == 1) SwissHubActionRow(row.single(), "dalveter-hub-section-$sectionIndex-action-$base",
+                            if (row.size == 1) SwissHubActionRow(if (conciseMore) row.single().copy(subtitle = null) else row.single(), "dalveter-hub-section-$sectionIndex-action-$base",
                                 Modifier.fillMaxWidth(), row.single() === primaryAction, horizontal, textWidthPx,
                                 peerTitleHeightPx, itemStyle, bodyStyle.copy(fontSize=11.sp,lineHeight=15.sp), swiss, pageWidth.value, font,
-                                if (header == HubV2Header.OUTING) 66.dp else if (header == HubV2Header.MORE) 61.dp else 119.dp)
+                                if (header == HubV2Header.OUTING) 66.dp else if (conciseMore) 52.dp else 119.dp)
                             else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                                 horizontalArrangement = Arrangement.spacedBy(gap)) {
                                 row.forEachIndexed { index, action ->
                                     SwissHubActionRow(action, "dalveter-hub-section-$sectionIndex-action-${base + index}",
                                         Modifier.weight(1f).fillMaxHeight(), action === primaryAction, false,
                                         textWidthPx, peerTitleHeightPx, itemStyle, bodyStyle.copy(fontSize=11.sp,lineHeight=15.sp), swiss, pageWidth.value, font,
-                                        if (header == HubV2Header.OUTING) 66.dp else if (header == HubV2Header.MORE) 61.dp else 119.dp,
+                                        if (header == HubV2Header.OUTING) 66.dp else if (conciseMore) 52.dp else 119.dp,
                                         artwork = if (showInsets) fieldKitArtwork[action] else null)
                                 }
                             }
-                        }
-                        moreArt[section.title]?.let { artwork ->
-                            // Sibling of the original action rows: no click or image overlay.
-                            if (sectionIndex == 0) DalveterHubCompleteText(
-                                "Иллюстрации · не текущие условия", captionStyle, swiss.mutedInk,
-                                widthPx, Modifier.dvTestTag("more-section-photo-caption"))
-                            DikoraAssetImage(assetPath = artwork.assetPath, contentDescription = null,
-                                modifier = Modifier.fillMaxWidth().height(72.dp).background(swiss.panel)
-                                    .dvTestTag("more-section-photo-${artwork.key}"),
-                                contentScale = ContentScale.Crop, shape = RectangleShape, maxEdge = 384)
                         }
                     }
                 }
@@ -1070,6 +1038,8 @@ fun OutingHubScreen(
         DalveterOutingSegment.PLANNED -> listOf(
             DalveterHubAction("Мои планы", "Планировщик и чек-листы", Icons.Rounded.CalendarMonth, onOpenPlanner),
             DalveterHubAction("Создать план", "Подготовка следующей поездки", Icons.Rounded.Add, onCreatePlan),
+            // Start the existing outing flow directly from the default segment.
+            DalveterHubAction("Начать выезд", null, Icons.Rounded.Explore, onCreateOuting),
         )
         DalveterOutingSegment.ACTIVE -> listOf(
             DalveterHubAction("Начать выезд", "Открыть оформление выезда", Icons.Rounded.Explore, onCreateOuting),
@@ -1085,8 +1055,9 @@ fun OutingHubScreen(
     }
     DalveterHubScreenLayout(
         title = "Выезд",
-        subtitle = "Подготовка, работа в поле и история поездок",
-        sections = listOf(DalveterHubSection(if (swissTokens != null) selected.label else "", actions)),
+        subtitle = null,
+        // The selected tab already names this section; do not repeat it below the selector.
+        sections = listOf(DalveterHubSection("", actions)),
         modifier = Modifier.dvTestTag("dalveter-hub-outing"),
         // Presentation only; emphasize the already-wired creation action, never
         // claim a plan exists or change the callback or the selected segment.
@@ -1151,7 +1122,6 @@ private fun SearchableDalveterHubScreen(
         v2Header = v2Header,
         swissTokens = swissTokens,
         fieldKitArtwork = fieldKitArtwork,
-        moreSectionArtUnfiltered = v2Header == HubV2Header.MORE && query.isBlank(),
         headerContent = {
             Column(verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall)) {
                 OutlinedTextField(
