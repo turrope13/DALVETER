@@ -265,9 +265,27 @@ fun AiAssistantScreen(
             showHistory = false
         }
     }
+    // Consent expires when leaving this assistant or changing provider.
+    var guestChoice by remember(launchContext, repository, snapshot?.preferences?.providerMode) {
+        mutableStateOf<Boolean?>(null)
+    }
+    var pendingGuest by remember(launchContext, selectedConversationId, selectedMode, snapshot?.preferences?.providerMode) {
+        mutableStateOf<String?>(null)
+    }
+
     fun send(text: String = question, fromComposer: Boolean = false, encyclopediaOnly: Boolean = false) {
         val value = text.trim()
         if (processing || mutationLoading || value.isBlank()) return
+        val eligible = fromComposer && !encyclopediaOnly && selectedMode == AiMode.LOCAL &&
+            launchContext.module == null && launchContext.recordId == null &&
+            snapshot?.preferences?.providerMode == ru.dikora.app.data.ai.AiProviderMode.AUTO &&
+            repository.guestAvailable(value)
+        if (eligible && guestChoice == null) {
+            pendingGuest = value
+            return
+        }
+        val useGuest = eligible && guestChoice == true
+        val guestOffline = eligible && guestChoice == false
         val submittedDraft = question.takeIf { fromComposer }
         if (fromComposer) focusManager.clearFocus()
         val mode = selectedMode
@@ -297,7 +315,8 @@ fun AiAssistantScreen(
                 }
                 val id = owner.conversationId ?: return@launch
                 val result = deliverAiReply(perform = {
-                    if (encyclopediaOnly) withContext(Dispatchers.IO) { repository.searchEncyclopedia(id, value) }
+                    if (encyclopediaOnly || guestOffline) withContext(Dispatchers.IO) { repository.searchEncyclopedia(id, value) }
+                    else if (useGuest) withContext(Dispatchers.IO) { repository.askGuest(id, value) }
                     else repository.askStream(id, value, mode) { token ->
                         withContext(Dispatchers.Main) {
                             if (activeJob === responseJob && processing &&
@@ -545,6 +564,32 @@ fun AiAssistantScreen(
     }
 
     if (showGuide) OfflineGuideDialog { showGuide = false }
+    pendingGuest?.let { pending ->
+        AlertDialog(
+            onDismissRequest = { pendingGuest = null },
+            title = { Text("Подключить Qwen?") },
+            text = { Text("Пока помощник открыт, подходящие вопросы и открытый ключ устройства будут отправляться через интернет на сервер DALVETER через Tuna. История и GPS не добавляются. Не вводите личные данные. Для этих вопросов можно выбрать офлайн-энциклопедию.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingGuest = null
+                    if (question.trim() == pending) {
+                        guestChoice = true
+                        send(pending, fromComposer = true)
+                    }
+                }) { Text("Подключить") }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    pendingGuest = null
+                    if (question.trim() == pending) {
+                        guestChoice = false
+                        send(pending, fromComposer = true, encyclopediaOnly = true)
+                    }
+                }) { Text("Искать в энциклопедии") }
+            }
+        )
+    }
+
     if (showHistory) AlertDialog(onDismissRequest = { showHistory = false }, title = { Text("История диалогов · только устройство") },
         text = { Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
             Text("Не более ${current?.preferences?.maxConversations ?: 30} диалогов; удаление — только по твоему действию.", style = MaterialTheme.typography.bodySmall)
