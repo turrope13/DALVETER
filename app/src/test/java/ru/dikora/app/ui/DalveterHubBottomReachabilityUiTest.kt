@@ -78,7 +78,7 @@ class DalveterHubBottomReachabilityUiTest {
 
     @Test fun moreLastControlCenterActionFullyReachableAboveDockAtDoubleFont() = verify(
         dark = false, tabLabel = "Ещё", hubTag = "dalveter-hub-more",
-        labels = listOf("Все разделы", "Справочник", "Поиск по приложению", "Черновики и публикации",
+        labels = listOf("Все разделы", "Помощник", "Справочник", "Поиск по приложению", "Черновики и публикации",
             "Личный профиль", "Офлайн-центр", "Резервное копирование", "Центр управления"),
         finalTag = "dalveter-hub-section-5-action-0", finalSubtitle = "Настройки и состояние модулей",
         destinationHeading = "Центр управления",

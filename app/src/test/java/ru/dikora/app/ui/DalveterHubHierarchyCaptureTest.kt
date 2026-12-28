@@ -154,18 +154,38 @@ class DalveterHubHierarchyCaptureTest {
                     }
                     "more" -> {
                         await(hasTestTag("dalveter-hub-more-search"), deadline).assertIsDisplayed()
-                        actualTile(hubTag, "Все разделы", deadline)
-                        val tag = "dalveter-hub-section-0-action-0"
-                        val icon = compose.onNodeWithTag("$tag-icon", useUnmergedTree = true).assertIsDisplayed()
-                            .assertWidthIsEqualTo(44.dp).assertHeightIsEqualTo(44.dp).assertHasNoClickAction()
-                            .fetchSemanticsNode().boundsInRoot
-                        val arrow = compose.onNodeWithTag("$tag-arrow", useUnmergedTree = true).assertIsDisplayed()
-                            .assertWidthIsEqualTo(44.dp).assertHeightIsEqualTo(44.dp).assertHasNoClickAction()
-                            .fetchSemanticsNode().boundsInRoot
-                        val title = compose.onNodeWithText("Все разделы", useUnmergedTree = true).assertIsDisplayed()
-                            .fetchSemanticsNode().boundsInRoot
-                        assertEquals(icon.center.y, arrow.center.y, 1f)
-                        assertTrue("Full-width row puts title between the real anchors", icon.right <= title.left && title.right <= arrow.left)
+                        val catalog = actualTile(hubTag, "Все разделы", deadline)
+                        val assistant = actualTile(hubTag, "Помощник", deadline)
+                        assertSamePeerGeometry(catalog, assistant)
+                        listOf("Все разделы" to catalog, "Помощник" to assistant).forEachIndexed { index, (actionLabel, tile) ->
+                            val tag = "dalveter-hub-section-0-action-${index}"
+                            val tileBounds = tile.fetchSemanticsNode().boundsInRoot
+                            val icon = compose.onNodeWithTag("$tag-icon", useUnmergedTree = true).assertIsDisplayed()
+                                .assertWidthIsEqualTo(44.dp).assertHeightIsEqualTo(44.dp).assertHasNoClickAction()
+                                .fetchSemanticsNode().boundsInRoot
+                            val arrow = compose.onNodeWithTag("$tag-arrow", useUnmergedTree = true).assertIsDisplayed()
+                                .assertWidthIsEqualTo(44.dp).assertHeightIsEqualTo(44.dp).assertHasNoClickAction()
+                                .fetchSemanticsNode().boundsInRoot
+                            val text = compose.onNode(hasText(actionLabel) and hasAnyAncestor(hasTestTag(tag)) and
+                                SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult),
+                                useUnmergedTree = true).assertIsDisplayed()
+                            assertUnclipped(text, actionLabel)
+                            val title = text.fetchSemanticsNode().boundsInRoot
+                            val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+                            text.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) {
+                                assertTrue(it(layouts))
+                            }
+                            val layout = layouts.single()
+                            assertEquals(actionLabel, layout.layoutInput.text.text)
+                            assertFalse("Actual title has no visual overflow", layout.hasVisualOverflow)
+                            assertEquals(icon.center.y, arrow.center.y, 1f)
+                            assertTrue("Paired tile reserves separate anchors", icon.right <= arrow.left &&
+                                icon.left >= tileBounds.left && arrow.right <= tileBounds.right)
+                            assertTrue("Paired tile title below real anchors", title.top >= maxOf(icon.bottom, arrow.bottom) - 1f)
+                            assertTrue("Paired tile title contained", title.left >= tileBounds.left &&
+                                title.right <= tileBounds.right && title.bottom <= tileBounds.bottom)
+                        }
+                        println("MORE_CAPTURE_PAIRED_CONTROLS catalog=1 assistant=1 passiveAnchors=4 completeTitles=2 alignedPeers=1")
                         assertSamePeerGeometry(actualTile(hubTag, "Справочник", deadline), actualTile(hubTag, "Поиск по приложению", deadline))
                         null
                     }
