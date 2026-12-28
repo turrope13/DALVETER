@@ -162,6 +162,24 @@ class AiRepository(
 
     private fun article(q: String) = articleIndex?.get(r59Key(q)) ?: labCard(q)
 
+    private val connectivity = R59Connectivity()
+
+    private suspend fun confirmed(prompt: String, id: String, endpoint: java.net.URL): Boolean {
+        val key = (if (prompt.startsWith("Обзор R59: ")) "overview/" else "fact/") + id
+        when (connectivity.begin(key)) {
+            R59Connectivity.Decision.CACHED -> return true
+            R59Connectivity.Decision.OFFLINE -> return false
+            R59Connectivity.Decision.REQUEST -> Unit
+        }
+        var result: String? = null
+        try {
+            result = labRef(prompt, endpoint)
+            return result == id
+        } finally {
+            connectivity.finish(key, result == id, result == null)
+        }
+    }
+
     internal fun guestAvailable(question: String): Boolean =
         labEndpoint?.protocol == "https" && labEndpoint.file == "/v1/ask" &&
             labEndpoint.userInfo == null && question.length in 1..500 &&
@@ -267,7 +285,7 @@ class AiRepository(
             val card = article(question)
             val overview = card != null && card.size >= 6 && wantsR59Overview(question)
             val matched = preferences.providerMode == AiProviderMode.AUTO && card != null && !structured &&
-                labEndpoint != null && labRef(if (overview) "Обзор R59: " + card[1] else r59PublicPrompt(card), labEndpoint) == card[0]
+                labEndpoint != null && confirmed(if (overview) "Обзор R59: " + card[1] else r59PublicPrompt(card), card[0], labEndpoint)
             val note = if (!matched) "" else when (card?.get(0)) {
                 "fish-perch-eu" -> "Поиск по латинскому названию ведёт к карточке вида. По нему нельзя подтвердить признаки конкретной рыбы."
                 "gear-layering" -> "Комплект подбирают по условиям выхода."
@@ -630,8 +648,8 @@ private suspend fun labRef(question: String, endpoint: java.net.URL): String? =
         try {
             connection.instanceFollowRedirects = false
             connection.useCaches = false
-            connection.connectTimeout = 7000
-            connection.readTimeout = 30000
+            connection.connectTimeout = 4000
+            connection.readTimeout = 12000
             connection.requestMethod = "POST"
             connection.doOutput = true
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
@@ -653,7 +671,9 @@ private suspend fun labRef(question: String, endpoint: java.net.URL): String? =
                     bytes.write(buffer, 0, n)
                 }
             }
-            org.json.JSONObject(bytes.toString("UTF-8")).takeIf { it.optBoolean("confirmed", false) }?.getString("ref")
+            val reply = org.json.JSONObject(bytes.toString("UTF-8"))
+            if (!reply.optBoolean("confirmed", false)) return@withContext ""
+            reply.getString("ref")
                 ?.trim()?.takeIf { it.isNotBlank() && it.length <= 2400 }
         } catch (_: java.io.IOException) {
             null
