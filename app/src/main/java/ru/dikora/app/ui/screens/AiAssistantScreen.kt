@@ -128,10 +128,26 @@ import ru.dikora.app.data.ai.AiPreferences
 import ru.dikora.app.data.ai.AiModule
 import ru.dikora.app.data.ai.AiRepository
 import ru.dikora.app.data.ai.PcServerSessionGrant
+import ru.dikora.app.data.ai.PcV2Codec
+import ru.dikora.app.data.ai.AiProviderMode
+import ru.dikora.app.data.ai.isReservedAiPilotCommand
 import ru.dikora.app.data.ai.AiSource
 import ru.dikora.app.data.ai.AiWriteResult
 import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraTokens
+
+internal enum class AiComposerRoute { EXPLICIT_PROVIDER, OFFLINE, PC_SESSION }
+
+/** UI preflight only. Repository remains the authority for actual remote eligibility and data policy. */
+internal fun selectAiComposerRoute(provider: AiProviderMode?, mode: AiMode, raw: String, plainContext: Boolean): AiComposerRoute =
+    when {
+        provider == AiProviderMode.ONLY_LOCAL || provider == AiProviderMode.ONLY_CLOUD || provider == AiProviderMode.DISABLED ->
+            AiComposerRoute.EXPLICIT_PROVIDER
+        provider != AiProviderMode.AUTO || mode != AiMode.LOCAL || !plainContext ||
+            !PcV2Codec.validQuestion(raw) || !PcV2Codec.validQuestion(raw.trim()) || isReservedAiPilotCommand(raw) ->
+            AiComposerRoute.OFFLINE
+        else -> AiComposerRoute.PC_SESSION
+    }
 
 private data class PcPendingQuestion(val text: String, val fromComposer: Boolean, val composerDraft: String?, val owner: AiReplyOwner)
 
@@ -389,11 +405,25 @@ fun AiAssistantScreen(
             }
         }
     }
-    fun requestSwissSend(text: String = question, fromComposer: Boolean = false) {
+    fun requestComposerSend(text: String = question, fromComposer: Boolean = false) {
         val value = text.trim()
         if (value.isBlank() || processing || mutationLoading || pcChecking || pcPending != null) return
         val owner = AiReplyOwner(launchContext, selectedConversationId)
         val submittedDraft = question.takeIf { fromComposer }
+        val requestMode = selectedMode
+        val plainContext = launchContext == AiLaunchContext() && (conversation == null || conversation.context == AiLaunchContext())
+        when(selectAiComposerRoute(snapshot?.preferences?.providerMode,requestMode,text,plainContext)) {
+            AiComposerRoute.EXPLICIT_PROVIDER -> {
+                revokePcSession()
+                send(value,fromComposer,submittedComposerDraft=submittedDraft)
+                return
+            }
+            AiComposerRoute.OFFLINE -> {
+                send(value,fromComposer,pcOnly=true,submittedComposerDraft=submittedDraft)
+                return
+            }
+            AiComposerRoute.PC_SESSION -> Unit
+        }
         if (pcDeclined) {
             send(value, fromComposer, pcOnly=true, submittedComposerDraft=submittedDraft)
             return
@@ -411,7 +441,8 @@ fun AiAssistantScreen(
             } finally {
                 pcChecking = false
             }
-            if (epoch != pcEpoch || !owner.matches(visibleLaunchContext, selectedConversationId)) return@launch
+            if (epoch != pcEpoch || !owner.matches(visibleLaunchContext, selectedConversationId) ||
+                selectedMode != requestMode || snapshot?.preferences?.providerMode != AiProviderMode.AUTO) return@launch
             if (!offer) {
                 revokePcSession()
                 send(value, fromComposer, pcOnly=true, submittedComposerDraft=submittedDraft)
@@ -426,6 +457,7 @@ fun AiAssistantScreen(
     fun acceptPcDisclosure(pending: PcPendingQuestion) {
         if (pcPending !== pending || pcChecking || processing || mutationLoading) return
         pcPending = null
+        if (selectedMode != AiMode.LOCAL || snapshot?.preferences?.providerMode != AiProviderMode.AUTO) return
         val epoch = pcEpoch
         pcChecking = true
         scope.launch {
@@ -433,7 +465,8 @@ fun AiAssistantScreen(
             try {
                 // Capture before the cancellable dispatcher handoff, so cancellation can revoke it.
                 withContext(Dispatchers.IO) { obtained = repository.grantPcServerSessionAfterDisclosure() }
-                if (epoch != pcEpoch || !pending.owner.matches(visibleLaunchContext, selectedConversationId)) {
+                if (epoch != pcEpoch || !pending.owner.matches(visibleLaunchContext, selectedConversationId) ||
+                    selectedMode != AiMode.LOCAL || snapshot?.preferences?.providerMode != AiProviderMode.AUTO) {
                     obtained?.revoke()
                     return@launch
                 }
@@ -446,7 +479,8 @@ fun AiAssistantScreen(
                 throw cancelled
             } catch (_: Exception) {
                 obtained?.revoke()
-                if (epoch == pcEpoch && pending.owner.matches(visibleLaunchContext, selectedConversationId)) {
+                if (epoch == pcEpoch && pending.owner.matches(visibleLaunchContext, selectedConversationId) &&
+                    selectedMode == AiMode.LOCAL && snapshot?.preferences?.providerMode == AiProviderMode.AUTO) {
                     revokePcSession()
                     send(pending.text, pending.fromComposer, pcOnly=true, submittedComposerDraft=pending.composerDraft)
                 }
@@ -475,6 +509,12 @@ fun AiAssistantScreen(
                     TextButton(onClick = { menuExpanded = true }) { Text("Ещё") }
                     androidx.compose.material3.DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                         androidx.compose.material3.DropdownMenuItem(text = { Text("Приватность") }, onClick = { menuExpanded = false; showPrivacy = true })
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text(if(pcDeclined) "Сервер ПК: спросить разрешение снова"
+                                else if(pcGrant!=null) "Сервер ПК: отключить" else "Сервер ПК: не предлагать") },
+                            enabled = !processing && !mutationLoading && !pcChecking,
+                            onClick = { menuExpanded = false; revokePcSession(); pcDeclined = !pcDeclined }
+                        )
                         androidx.compose.material3.DropdownMenuItem(text = { Text("Сводка и связи") }, onClick = { menuExpanded = false; showInsights = true; loadInsights() })
                         androidx.compose.material3.DropdownMenuItem(
                             text = { Text("Сбросить контекст") },
@@ -516,8 +556,7 @@ fun AiAssistantScreen(
                     IconButton(
                         onClick = {
                             if (processing) activeJob?.cancel()
-                            else if (swiss != null) requestSwissSend(fromComposer=true)
-                            else send(fromComposer=true)
+                            else requestComposerSend(fromComposer=true)
                         },
                         modifier = Modifier.dvTestTag("dv_ai_send"),
                         enabled = processing || (!mutationLoading && !pcChecking && pcPending == null && question.isNotBlank())
@@ -537,7 +576,7 @@ fun AiAssistantScreen(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             if(swiss!=null) AiSwissHeader(swiss,onBack={revokePcSession();onBack()},onMore={showSwissChatMenu=true})
-            else DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
+            else DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, {revokePcSession();onBack()})
             if (swiss == null && !compactHistoryControls) topActions()
             error?.let { AiNotice(it, isError = true) }
             if (swiss != null && current?.preferences?.usePersonalData == true) {
@@ -607,7 +646,7 @@ fun AiAssistantScreen(
                         Triple("bear", "Что делать при встрече с медведем?", AiMode.SAFETY),
                         Triple("fishing_gear", "Проверь снаряжение к рыбалке", AiMode.GEAR)
                     ).forEach { (id, prompt, mode) ->
-                        TextButton(onClick = { selectedMode = mode; send(prompt) }, enabled = !processing && !mutationLoading, modifier = railActionModifier.dvTestTag("dv_ai_prompt_$id")) {
+                        TextButton(onClick = { selectedMode = mode; requestComposerSend(prompt) }, enabled = !processing && !mutationLoading, modifier = railActionModifier.dvTestTag("dv_ai_prompt_$id")) {
                             if (railMax == null) Text(prompt, maxLines = 1, overflow = TextOverflow.Ellipsis) else Text(prompt)
                         }
                     }
@@ -698,7 +737,7 @@ fun AiAssistantScreen(
                                     Triple("bear", "Что делать при встрече с медведем?", AiMode.SAFETY),
                                     Triple("fishing_gear", "Проверь снаряжение к рыбалке", AiMode.GEAR)
                                 ).forEach { (id,prompt,mode) ->
-                                    TextButton(onClick={showSwissChatMenu=false;selectedMode=mode;requestSwissSend(prompt)},enabled=ready,
+                                    TextButton(onClick={showSwissChatMenu=false;selectedMode=mode;requestComposerSend(prompt)},enabled=ready,
                                         modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_prompt_$id")) { Text(prompt) }
                                 }
                             }
