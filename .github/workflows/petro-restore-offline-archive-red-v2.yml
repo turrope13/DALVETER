@@ -1,0 +1,151 @@
+name: DALVETER synthetic offline archive restore strict RED
+on:
+  push:
+    branches: ['integration/petro-restore-offline-archive-red-v2-20261228']
+    paths: ['.github/workflows/petro-restore-offline-archive-red-v2.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-restore-offline-archive-red-v2
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-restore-offline-archive-red-v2-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'dc554bc4f270b8cbc81f9dd12b4a013b5465dcf7' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[restore-offline-archive-red-v2]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: dc554bc4f270b8cbc81f9dd12b4a013b5465dcf7
+      SOURCE_TREE: ea5fa5aa509fefc72f23131578103e6375a2d994
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact archive test-only extension and unchanged app
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-restore-offline-archive-red-v2.yml
+          t=app/src/test/java/ru/dikora/app/ui/BackupPortableUserJourneyUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$t")"
+          test "$(git rev-parse "$SOURCE:$t")" = 1156f33eb6119ac417a6a246a675e8b7bea12152
+          test "$(git rev-parse "HEAD:$t")" = 819e4339811bfcf5d57f91bad663bc8f117c014d
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-current.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,1156f33eb6119ac417a6a246a675e8b7bea12152,$t"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-current.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = 9606a2920a30c79e9fc08f71b9cb434efe057ee3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/journal/JournalDatabase.kt)" = a187cf3a7e81ea6d0fe00cf3e2100923f2fe4df7
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-current-diag" >> "$GITHUB_ENV"
+          echo 'BACKUP_SUBSET_SCOPE_OK testOnly1 noAppChanges1 restoreEnabled0'
+      - name: Run exact synthetic offline archive merge scenario
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for scope in gated; do
+            case "$scope" in
+              gated) filter=ru.dikora.app.ui.BackupPortableUserJourneyUiTest.archivedOfflineMapBytesAndCatalogMustMergeTogether ;;
+            esac
+            test ! -e app/build/test-results/testDebugUnitTest
+            bash gradlew "${args[@]}" --tests "$filter" --dry-run > "$RUNNER_TEMP/shard3-$scope-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/shard3-$scope-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/shard3-$scope-dry.txt"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" --tests "$filter" > "$RUNNER_TEMP/shard3-$scope.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/shard3-$scope.rc"
+            echo "BACKUP_SUBSET_RC scope=$scope rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/shard3-$scope.log" | tail -15 || true
+            grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/shard3-$scope.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -8 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/shard3-$scope-xml"
+          done
+      - name: Classify exact original identities with bounded safe frames
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.BackupPortableUserJourneyUiTest'
+          expected={'gated':(cls,{'archivedOfflineMapBytesAndCatalogMustMergeTogether'})}
+          outcomes={};unique=set()
+          for scope,(cls,names) in expected.items():
+              files=list((temp/('shard3-'+scope+'-xml')).glob('TEST-*.xml'))
+              assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=16_000_000
+              data=f.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+              root=ET.fromstring(data);assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')==str(len(names)) and root.get('skipped')=='0'
+              cases=list(root.iter('testcase'));assert len(cases)==len(names) and {c.get('name') for c in cases}==names
+              lines=[line.strip() for n in root.iter('system-out') for line in (n.text or '').splitlines()]
+              markers=['BACKUP_OFFLINE_ARCHIVE_CONTROL zip=2 hash=2 media=2 publicDenied=2','BACKUP_OFFLINE_ARCHIVE_MERGE success=true fileRestored=false catalogRestored=false targetRetained=true sourceUnchanged=true']
+              for m in markers:print('BACKUP_SUBSET_WITNESS',m,'count='+str(lines.count(m)))
+              assert all(lines.count(m)==1 for m in markers)
+              failed=0
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'));assert key[0]==cls and c.find('skipped') is None
+                  unique.add(key);errors=c.findall('failure')+c.findall('error');assert len(errors)<=1
+                  if errors:
+                      failed+=1;e=errors[0];typ=e.get('type','');assert e.tag=='failure' and typ=='java.lang.AssertionError' and 'OFFLINE_ARCHIVE_MERGE_MISSING' in e.get('message','')
+                      print('BACKUP_SUBSET_CASE',scope,'FAIL',key[1],typ)
+                      frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',e.text or '')
+                      for frame in list(dict.fromkeys(frames[:6]+[x for x in frames if x.startswith('ru.dikora.app.')][:8])):print('BACKUP_SUBSET_FRAME',scope,frame)
+                      outcomes[(scope,key[1])]=typ
+                  else:
+                      print('BACKUP_SUBSET_CASE',scope,'PASS',key[1])
+                      outcomes[(scope,key[1])]='PASS'
+              assert int(root.get('failures','-1'))+int(root.get('errors','-1'))==failed
+              assert (temp/('shard3-'+scope+'.rc')).read_text().strip()==('1' if failed else '0')
+              print('BACKUP_SUBSET_SCOPE',scope,'exact='+str(len(names)),'failed='+str(failed))
+          assert len(unique)==1 and len(outcomes)==1 and set(outcomes.values())=={'java.lang.AssertionError'}
+          digest=hashlib.sha256(json.dumps(sorted(unique),separators=(',',':')).encode()).hexdigest()
+          print('BACKUP_OFFLINE_STRICT_RED exact1 expectedRed1 digest='+digest+' no_full_acceptance=1 no_causal_claim=1 worker_order_unproven=1')
+          PY
+      - name: Require observed strict RED
+        shell: bash
+        run: |
+          set -euo pipefail
+          for scope in gated; do test "$(cat "$RUNNER_TEMP/shard3-$scope.rc")" = 1; done
