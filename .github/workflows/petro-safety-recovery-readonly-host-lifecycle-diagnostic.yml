@@ -1,0 +1,312 @@
+name: DALVETER Safety Phase4F1 actual read-only host lifecycle diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-safety-deferred-marker-red-20261227']
+    paths: ['.github/workflows/petro-safety-recovery-readonly-host-lifecycle-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-safety-deferred-marker-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-safety-deferred-marker-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0b28e9de0d5c7f0e725f57fe1f4a1f4fbd017b01' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[safety-recovery-readonly-host-lifecycle-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 0b28e9de0d5c7f0e725f57fe1f4a1f4fbd017b01
+      SOURCE_TREE: 442cd11aacff6dfa8387c5f10471895d3f1102c0
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact C1 parent and additive host-only diagnostic scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' .github/workflows/petro-safety-recovery-readonly-host-lifecycle-diagnostic.yml app/src/test/java/ru/dikora/app/ui/SafetyRecoveryReadOnlyHostLifecycleDiagnosticTest.kt)"
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-projection-drift-red.yml)" = b2c40cafdd44c2420f3c842475299b4891d8095c
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-refresh-holder-red.yml)" = f23388f88281d8a28f1676bc3dc323f55615d589
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryProducerCorrelationTest.kt)" = ef8e932188db81469544d380cb08afe2e625a309
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-refresh-holder-green.yml)" = 861e9c0df1d31fd393c680af8eb10f8aeef4794f
+          test "$(git grep -l 'observeForHolder' -- app/src/main/java)" = "$(printf '%s\n%s\n' app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryProjection.kt app/src/main/java/ru/dikora/app/ui/screens/SafetyRecoveryReadOnlyHost.kt)"
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-producer-correlation-red.yml)" = 3b514d63634269e8972d9e541183957306788be4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyRecoveryRootUiTest.kt)" = 9c0500cff5e91b401b666f2401223900ed820bfe
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-producer-correlation-green.yml)" = 8ae3bbefa663545a53f275b326f7f5d8083d3986
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-root-warning-green.yml)" = 32d1b32dd531dab75771ffa41b0bc9513a29466c
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-root-warning-green-diagnostic.yml)" = 63d42de02cc91c42fad792689c68d373cca41256
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-root-warning-measurement-m1.yml)" = 5baacb8ad51475de2bdaece571c2ccbc1e6c6fda
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-root-warning-width-green.yml)" = 06c0a273f5e5d89483bf744282dc6233e6192880
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyRecoveryReadOnlyHostLifecycleDiagnosticTest.kt)" = 850b43b7fb052e27ec7e716ba38cdc99fcbd810a
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-root-warning-count-diagnostic.yml)" = 3514c02b718bd0492a420e2c12a3a50ee35c11f9
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyRecoveryReadOnlyHost.kt)" = 4713e9c42f3582734577a2d68c8761660516a8dc
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-root-warning-red.yml)" = bd1389205f729991e044f4a9d9414d3d714160fe
+          test "$(git grep -l 'SafetyRecoveryReadOnlyHost' -- app/src/main/java)" = "$(printf '%s\n%s\n' app/src/main/java/ru/dikora/app/MainActivity.kt app/src/main/java/ru/dikora/app/ui/screens/SafetyRecoveryReadOnlyHost.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt)" = d1fb5e2122882bef0375c4bb37c99787804d6327
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyOverviewRootUiTest.kt)" = cb25391f2d0081982efbaea07d73c59ebfcf5761
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolder.kt)" = 22e4759898751317b5c4b1d6b73a4c9bbb159093
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolderTest.kt)" = 39771426b36d02ffe7610b2114f837d37708e977
+          test "$(git grep -l 'SafetyRecoveryRefreshHolder' -- app/src/main/java)" = "$(printf '%s\n%s\n' app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolder.kt app/src/main/java/ru/dikora/app/ui/screens/SafetyRecoveryReadOnlyHost.kt)"
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-projection-green.yml)" = 84fa95ab120c7f259056fb53f557afbc5ebb62fa
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryProjectionDriftTest.kt)" = 19e7c5edcce642d01f51c732781a2ae149252e51
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-projection-red.yml)" = 5b57ba3c3119f09cf71d9f26b550a8ada6ade514
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryProjection.kt)" = b2ef9f5a083cbce628aafa8a341a49e634269817
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryProjectionTest.kt)" = 590be24384b5ba51d4d3469b7edb4e2ab54ea062
+          test "$(git grep -l 'SafetyRecoveryProjection' -- app/src/main/java)" = "$(printf '%s\n%s\n%s\n%s\n' app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryProjection.kt app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolder.kt app/src/main/java/ru/dikora/app/ui/screens/SafetyRecoveryReadOnlyHost.kt)"
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-current-plan-resolution-green.yml)" = 500e2dcd2035ae3415d329f084bd262a701adeb1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanResolutionFaultTest.kt)" = 60f410c21d14b4bfa7741c2f1e5593dce4165e0b
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-current-plan-resolution-fault-red.yml)" = 6c29e327a2bf5a53c4a6f0677d1e96bf26d9b19f
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-current-plan-resolution-red.yml)" = c07f05812bd3fad51cdde67888995447fd2e3840
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanResolution.kt)" = a23bc0c38f3abffa51280226da087490a38a8822
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanResolutionTest.kt)" = 9fc6cb3fdfd96ba3896b9c7606acdd8489240958
+          test "$(git grep -l 'SafetyDeferredCurrentPlanResolution' -- app/src/main/java)" = app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanResolution.kt
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-current-plan-worker-green.yml)" = 5f9a42ab8ee32ed8192660242551f285f63d5aef
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-current-plan-worker-fault-red.yml)" = 070039a15b7ccd6d648807a29aa85d28f088a955
+          test "$(git grep -l 'SafetyCurrentRecoveryScope' -- app/src/main/java)" = "$(printf '%s\n%s\n%s\n%s\n%s\n%s\n' app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconciler.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanResolution.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt app/src/main/java/ru/dikora/app/data/safety/SafetyReminderReconciler.kt app/src/main/java/ru/dikora/app/data/safety/SafetyReminderScheduler.kt app/src/main/java/ru/dikora/app/data/safety/SafetyStorage.kt)"
+          test "$(git grep -l 'SafetyDeferredRecoverySerialization' -- app/src/main/java)" = "$(printf '%s\n%s\n%s\n%s\n' app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconciler.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt app/src/main/java/ru/dikora/app/data/safety/SafetyReceiverAdmission.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconcilerFaultTest.kt)" = 7f1a54ecc45a5f6907dbc04e45192a96bc9e2348
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-current-plan-worker-red.yml)" = 6d40b894142f9fe4bc0a76eb1367e7307d4a37e3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconciler.kt)" = b5f2930c69bb21753ac168a2c0dbff252c22fa66
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconcilerTest.kt)" = 5d45055cdfe535eae075db5411e2efe160c3c10f
+          test "$(git grep -l 'SafetyDeferredCurrentPlanReconciler' -- app/src/main/java)" = app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconciler.kt
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-reconciliation-eligibility-green.yml)" = fe632083e66e68214266e6b577e9c1eae1d50122
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredReconciliationEligibility.kt)" = 4f49eaec5e3d9b1e7b2f8ac71c7d836f47216230
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredReconciliationEligibilityTest.kt)" = 21aa555b8019831ee1fb641fc8cf7af9dca35426
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredReconciliationEligibilityDriftTest.kt)" = e82ebc843b52c5c425003776a328af61fc6ad6b6
+          test "$(git grep -l 'SafetyDeferredReconciliationEligibility' -- app/src/main/java)" = "$(printf '%s\n%s\n%s\n' app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconciler.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredReconciliationEligibility.kt)"
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-dual-receiver-phase3-green.yml)" = 30f00f2ca4e4b8c7558b040ff0cc652312e63a55
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-reconciliation-eligibility-red.yml)" = b529a4ae7bd23fce2bb98ed599f3d39e710aea77
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyReceiverAdmission.kt)" = bd3c39aefcec9b5f60d8a6c902f1ec685133218b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyReceiverNormalBehaviorTest.kt)" = c12339e3fcb684912ee80372bb00cfe56c383764
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyAlarmDecisionTest.kt)" = 0e513a153e1e733673d0b2626d3faa427e47e16b
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-dual-receiver-phase3b-red-retry.yml)" = 680c3fd612fe882bab1669cf00a6b4cf1c22d347
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDualReceiverDeferredIntegrationTest.kt)" = 7c107d105b93c9d188ceea9d861d47342e1917bd
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDualReceiverInterleavingTest.kt)" = 78c8a11ee4f486dffa6eb60368f8f4d77cecbff1
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-dual-receiver-phase3a-red.yml)" = 648e00293e2423bf8a780a1baa459b83efd494d9
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-dual-receiver-phase3b-red.yml)" = 4ff12ebd3dd8b222c2ca05ca2d5b9c6b3257312c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt)" = bf8adc4d27d5c81db4adbc76b449c8792f0a0ed4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNoticeTest.kt)" = 630be69a8926146e31c6e4ddbe93dcba68392cce
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNoticeFailureTest.kt)" = 7ad0070df32c3a2e36d014148a14eaef36f6b90a
+          test "$(git grep -l 'SafetyDeferredRecoveryNotice' -- app/src/main/java)" = "$(printf '%s\n%s\n%s\n' app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt app/src/main/java/ru/dikora/app/data/safety/SafetyReceiverAdmission.kt app/src/main/java/ru/dikora/app/data/safety/SafetyReminderScheduler.kt)"
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-deferred-marker-green.yml)" = 944383f3e7fc0086c9189640023818bf2bbaefaa
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-deferred-notice-red.yml)" = bb1cf305df5b7c6844f5af03ad57a60b78418d0d
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-deferred-notice-green.yml)" = 1518f963d667520dbc34456f6774772ccb507e30
+          test "$(git rev-parse HEAD:app/src/main/AndroidManifest.xml)" = 0b8c8f077e1223adf51bf48f69fa4cae69140c85
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/MainActivity.kt)" = 666b897997158ed5db3ce07ad321b2acd2c8da49
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyReminderScheduler.kt)" = 4c9055da951893215cf0583d8e9bf9e3c0e0dbd7
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyStorage.kt)" = a90adda000f3d0746e86df71e2176c1e8c54d90a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeadlineStatus.kt)" = 8d4ca017437df84ccd3fcde85df59a9c4a8dd523
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyReminderReconciler.kt)" = 4b58edcb72b85befd835facc03eae8000b0dbab6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyBootStartupGuardTest.kt)" = 4067809849ae919e229c1a10000a78c4b2d26397
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt)" = 1412617f1204f7bf160fedfdde8d8da308826e7d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStoreTest.kt)" = 555c64f8f17b86678bfc0e45417231db56894c96
+          test "$(git grep -l 'SafetyDeferredMarkerStore' -- app/src/main/java)" = "$(printf '%s\n%s\n%s\n%s\n%s\n%s\n' app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconciler.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredReconciliationEligibility.kt app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt app/src/main/java/ru/dikora/app/data/safety/SafetyReceiverAdmission.kt app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryProjection.kt)"
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-startup-guard-red.yml)" = fbe59722d86a031a01f58f787c04e47340459e2a
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-deferred-marker-red.yml)" = 0c0f2af9e8a800d36fb446b16c226d2d642a5c4f
+          printf '%s\n' 'f21a48ed4b0df5fc6cfa1ef3fa318d16d2436e3f380ee4e53c50183f9fb2f487  app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt' 'eb89c328131d959190bc8b44e0791fc53f6a2cc4307c783752cd9b1ac36291ae  app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStoreTest.kt' | sha256sum --check
+
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyReminderStartupGuardTest.kt)" = 5154e97dafa7ee7cb8168ad07c464ef129ca1e05
+          printf '%s\n' '62bce45afd00d30db25199228543d16ccc53e87267ac3cbe6110bb78a4f47dd5  app/src/test/java/ru/dikora/app/data/safety/SafetyReminderStartupGuardTest.kt' | sha256sum --check
+
+          printf '%s\n' 'b9496b6aa91a8fc7895ff60fb3f11421965aa38ad86b5acd020a0fb097f0fbce  app/src/test/java/ru/dikora/app/data/safety/SafetyBootStartupGuardTest.kt' | sha256sum --check
+          export GIT_INDEX_FILE="$RUNNER_TEMP/primary-admission-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-safety-recovery-readonly-host-lifecycle-diagnostic.yml
+          git update-index --force-remove app/src/test/java/ru/dikora/app/ui/SafetyRecoveryReadOnlyHostLifecycleDiagnosticTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/primary-admission-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+      - name: Bind exact C1 isolated normal receipt without claiming full GREEN
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52194830313" > "$RUNNER_TEMP/c1-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161402731312" > "$RUNNER_TEMP/c1-job.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161402731312/logs" > "$RUNNER_TEMP/c1-job.log"
+          python3 - <<'PYC1'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'c1-run.json').read_text())
+          job=json.loads((temp/'c1-job.json').read_text())
+          assert run['id']==52194830313 and run['head_sha']=='0b28e9de0d5c7f0e725f57fe1f4a1f4fbd017b01'
+          assert run['head_branch']=='integration/petro-safety-deferred-marker-red-20261227' and run['path']=='.github/workflows/petro-safety-recovery-root-warning-count-diagnostic.yml'
+          assert run['event']=='push' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          assert job['id']==161402731312 and job['run_id']==run['id'] and job['head_sha']==run['head_sha'] and job['conclusion']=='success'
+          steps={step['name']:step['conclusion'] for step in job['steps']}
+          assert steps['Verify exact failed width parent and workflow-only count diagnostic']=='success'
+          assert steps['Bind exact failed width replay and normal count assertion']=='success'
+          assert steps['Run exact one normal native status count diagnostic']=='success'
+          assert steps['Require one actual normal count diagnostic receipt without packages']=='success'
+          lines=[m[1] for l in (temp/'c1-job.log').read_text(errors='strict').splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert lines.count('SAFETY_PHASE4F1_C1_PRIOR_BOUND exact141 prior140Pass=true largePassed=true normalCountAssertion=true unchangedSourceAndTest=true')==1
+          assert lines.count('SAFETY_PHASE4F1_C1_GRADLE_RC=0')==1
+          assert lines.count('SAFETY_PHASE4F1_DIAG_RESULT suites=1 tests=1 failures=0 skips=0')==1
+          assert lines.count('SAFETY_PHASE4F1_OBSERVED scope=normal actualMainActivity=true actualToolsSafety=true genuinePending=true originalControls=true statusCount=1 writes=0 alarms=0 notices=0 launches=0')==1
+          assert lines.count('SAFETY_PHASE4F1_EFFECT scope=normal glyphs=true contrast=true polite=true noninteractive=true tabs=true emergencyReachable=true backAndReentry=true writes=0 alarms=0 notices=0 launches=0')==1
+          assert lines.count('SAFETY_PHASE4F1_C1_DIAGNOSTIC_ACCEPTED exactNormal1 prior140Pass=true statusCount=1 isolatedNormalPassOnly=true originalTail=true unchangedSourceAndTest=true noPackage=true')==1
+          assert not any(l.startswith('SAFETY_PHASE4F1_GREEN_ACCEPTED ') for l in lines)
+          print('SAFETY_PHASE4F1_HOST_DIAG_PRIOR_BOUND prior140Pass=true isolatedNormalPass=true originalCountCauseUnknown=true')
+          PYC1
+          rm -f "$RUNNER_TEMP/c1-job.log"
+      - name: Run exact one actual host lifecycle diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.SafetyRecoveryReadOnlyHostLifecycleDiagnosticTest.actualHostPublishesPendingBeforeQueuedReadAndPreservesWarningAfterMissingEvidence' )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-staged-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-staged-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-staged-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-staged-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-staged-test.rc"
+          echo "SAFETY_PHASE4F1_HOST_DIAG_GRADLE_RC=$rc"
+          # Print bounded source locations and test identities only, never raw XML/messages/stacks.
+          python3 - <<'PYDIAG'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          log=temp/'primary-staged-test.log'
+          assert log.is_file() and not log.is_symlink() and log.stat().st_size<=40_000_000
+          lines=log.read_text(errors='replace').splitlines()
+          compiler=[]; tasks=set()
+          categories=('Unresolved reference','Type mismatch','Argument type mismatch','Cannot infer a type','Cannot infer type','Overload resolution ambiguity','None of the following','Unresolved symbol','Expecting','Conflicting overloads','No value passed','Too many arguments','Cannot access','Public function exposes','This declaration is opt-in','Not enough information')
+          for line in lines:
+            m=re.match(r'^e:\s+.*?([A-Za-z_][A-Za-z_0-9]*\.kt):(?:(\d+)(?::(\d+))?|\s*\((\d+),\s*(\d+)\))[: ]*(.*)$',line)
+            if m:
+              file=m[1];row=m[2] or m[4];col=m[3] or m[5] or '0'
+              kind=next((x for x in categories if m[6].startswith(x)),'Other Kotlin diagnostic')
+              compiler.append((file,row,col,kind))
+            m=re.fullmatch(r'> Task (:[A-Za-z_0-9:]+) FAILED',line)
+            if m: tasks.add(m[1])
+          for file,row,col,kind in compiler[:30]:
+            print(f'SAFETY_PHASE4F1_DIAG_COMPILER file={file} line={row} col={col} kind={kind}')
+          for task in sorted(tasks)[:12]: print('SAFETY_PHASE4F1_DIAG_TASK',task)
+          print(f'SAFETY_PHASE4F1_DIAG_COMPILER_COUNT total={len(compiler)}')
+          results=Path('app/build/test-results/testDebugUnitTest')
+          paths=sorted(results.glob('TEST-*.xml'))
+          assert len(paths)<=30
+          failures=0; total=0; skips=0
+          def safe(value): return value if re.fullmatch(r'[A-Za-z_0-9.$]+',value or '') else 'unclassified'
+          for path in paths:
+            assert path.is_file() and not path.is_symlink() and path.stat().st_size<=8_000_000
+            root=ET.parse(path).getroot()
+            for testcase in root.iter('testcase'):
+              total+=1;skips+=testcase.find('skipped') is not None
+              for failure in list(testcase.findall('failure'))+list(testcase.findall('error')):
+                failures+=1
+                if failures>20: continue
+                cls=safe(testcase.get('classname'));method=safe(testcase.get('name'));kind=safe(failure.get('type'))
+                print(f'SAFETY_PHASE4F1_DIAG_TEST_FAILURE class={cls} method={method} type={kind}')
+                frames=[]
+                for line in (failure.text or '').splitlines():
+                  m=re.search(r'\bat (ru\.dikora\.[A-Za-z_0-9.$]+)\(([A-Za-z_0-9.]+\.kt):(\d+)\)',line)
+                  if m and m.groups() not in frames: frames.append(m.groups())
+                for method_frame,file,row in frames[:6]:
+                  print(f'SAFETY_PHASE4F1_DIAG_FRAME method={method_frame} file={file} line={row}')
+          print(f'SAFETY_PHASE4F1_DIAG_RESULT suites={len(paths)} tests={total} failures={failures} skips={skips}')
+          PYDIAG
+
+
+
+      - name: Require one actual host-only lifecycle diagnostic receipt without packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          rc=Path(os.environ['RUNNER_TEMP'])/'primary-staged-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text() in ('0\n','1\n')
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths)==1
+          path=paths[0];assert not path.is_symlink() and path.stat().st_size<=8_000_000
+          cls='ru.dikora.app.ui.SafetyRecoveryReadOnlyHostLifecycleDiagnosticTest'
+          method='actualHostPublishesPendingBeforeQueuedReadAndPreservesWarningAfterMissingEvidence'
+          root=ET.parse(path).getroot()
+          assert root.get('name')==cls and root.get('tests')=='1' and all(root.get(k)=='0' for k in ('errors','skipped'))
+          tests=list(root.iter('testcase'));assert len(tests)==1
+          t=tests[0];assert t.get('classname')==cls and t.get('name')==method and t.find('error') is None and t.find('skipped') is None
+          lines=[line for out in root.iter('system-out') for line in (out.text or '').splitlines()]
+          phase_re=r'SAFETY_PHASE4F1_HOST_DIAG phase=(initial|firstBlocked|queuedBlocked|completed) state=(CHECKING|PENDING|AMBIGUOUS|NO_RECORDED_INCIDENT|RESOLVED_RECORD) status=(\d+) checking=(\d+) files=(\d+) roots=(\d+) firstBlocked=(true|false) queuedBlocked=(true|false)'
+          requests='SAFETY_PHASE4F1_HOST_DIAG requestedWhileBlocked=true actualPauseResume=true rootCalls=1'
+          effect_re=r'SAFETY_PHASE4F1_HOST_DIAG_EFFECT actualHost=true firstPendingBeforeQueuedFinish=true absenceStayedWarning=true observedFiles=(\d+) observedRoots=(\d+) extraReads=(true|false) zeroPrefs=true zeroServices=true zeroWrites=true zeroOsEffects=true hostOnly=true'
+          sequence_re=r'SAFETY_PHASE4F1_HOST_DIAG_SEQUENCE ((?:[FR]\d+:(?:beforeFirstRelease|beforeQueuedRelease|afterQueuedRelease)(?:,[FR]\d+:(?:beforeFirstRelease|beforeQueuedRelease|afterQueuedRelease))*)?) files=(\d+) roots=(\d+)'
+          phases={};effect=None;sequence=None;requests_seen=0
+          markers=[l for l in lines if l.startswith('SAFETY_PHASE4F1_HOST_DIAG')]
+          assert len(markers)<=12
+          for line in markers:
+            if line==requests:requests_seen+=1;print(line);continue
+            m=re.fullmatch(phase_re,line)
+            if m:
+              assert m[1] not in phases;phases[m[1]]=m.groups()[1:];print(line);continue
+            m=re.fullmatch(effect_re,line)
+            if m:
+              assert effect is None;effect=m.groups();print(line);continue
+            m=re.fullmatch(sequence_re,line)
+            assert m and sequence is None;sequence=m.groups();print(line)
+          failures=t.findall('failure')
+          if rc.read_text()!='0\n':
+            assert root.get('failures')=='1' and len(failures)==1
+            print('SAFETY_PHASE4F1_HOST_DIAG_DIFFERENT_FAILURE actualHostContractNotAccepted=true priorRootCauseUnknown=true')
+            raise AssertionError('Host diagnostic failed; review actual measured state and bounded failure frames')
+          assert root.get('failures')=='0' and not failures and requests_seen==1
+          assert phases['initial']==('CHECKING','0','1','0','0','false','false')
+          assert phases['firstBlocked']==('CHECKING','0','1','1','1','true','false')
+          assert phases['queuedBlocked']==('PENDING','1','0','3','3','false','true')
+          p=phases['completed'];assert p[:3]==('AMBIGUOUS','1','0') and int(p[3])>=4 and int(p[4])>=4 and p[5:]==('false','false')
+          assert effect and int(effect[0])>=int(p[3]) and int(effect[1])>=int(p[4])
+          assert effect[2]==str(effect[0]!='4' or effect[1]!='4').lower()
+          assert sequence and int(sequence[1])>=int(effect[0]) and int(sequence[2])>=int(effect[1])
+          prefix='F1:beforeFirstRelease,R1:beforeFirstRelease,F2:beforeQueuedRelease,R2:beforeQueuedRelease,F3:beforeQueuedRelease,R3:beforeQueuedRelease,F4:afterQueuedRelease,R4:afterQueuedRelease'
+          assert sequence[0]==prefix or sequence[0].startswith(prefix+',')
+          exact=effect[2]=='false' and sequence[1:]==('4','4')
+          print(f'SAFETY_PHASE4F1_HOST_DIAGNOSTIC_ACCEPTED exactHost1 actualLifecycle=true actualProducer=true firstPendingWhileQueued=true absenceSticky=true observedExactTwoPairs={str(exact).lower()} hostOnly=true priorRootCountCauseUnknown=true noFullGreen=true noSourceChange=true noPackage=true')
+          PYCODE
