@@ -79,11 +79,29 @@ class CommunitySwissTabRailUiTest {
         val message = "Синтетическая ошибка чтения COMMUNITY"
         val repaired = AtomicBoolean(false)
         val failedReads = AtomicInteger()
-        render { _ ->
-            if (!repaired.get()) {
-                failedReads.incrementAndGet()
-                CommunityLoadResult.Failure(message)
-            } else CommunityLoadResult.Success(initial)
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        try {
+            render { _ ->
+                if (!repaired.get()) {
+                    entered.countDown()
+                    check(release.await(60, TimeUnit.SECONDS)) { "synthetic failure read was not released" }
+                    failedReads.incrementAndGet()
+                    CommunityLoadResult.Failure(message)
+                } else CommunityLoadResult.Success(initial)
+            }
+            compose.waitUntil(20_000) { entered.count == 0L }
+            assertEquals(1, initializes.get())
+            assertEquals(1, reads.get())
+            assertEquals(0, failedReads.get())
+            assertNoOverviewData()
+            compose.onNodeWithText(message, useUnmergedTree = true).assertDoesNotExist()
+            compose.onNodeWithText("Повторить чтение").assertDoesNotExist()
+            assertAllTenTabs()
+            tab("OVERVIEW").assertIsDisplayed().assertIsSelected()
+            println("COMMUNITY_TAB_ERROR_PENDING_GATE_OK init=1 reads=1 failures=0 tabs=10 activeOverview=1")
+        } finally {
+            release.countDown()
         }
         compose.waitUntil(20_000) { failedReads.get() >= 1 }
         // Exactly the real Text leaf and actionable real Retry. Wrapped text is
