@@ -15,7 +15,8 @@ class AiRepository(
     val internetSearchEngine: InternetSearchEngine = InternetSearchEngine(),
     val cloudProvider: CloudAiProvider = CloudAiProvider(),
     val localLlmProvider: LocalLlmProvider? = null,
-    private val labEndpoint: java.net.URL? = null
+    private val labEndpoint: java.net.URL? = null,
+    private val catalogAsset: (() -> java.io.InputStream)? = null
 ) {
     fun load(): AiLoadResult = storage.load()
 
@@ -146,11 +147,26 @@ class AiRepository(
     suspend fun ask(conversationId: String, prompt: String, mode: AiMode): AiWriteResult =
         askAndSave(conversationId, prompt, mode, encyclopediaOnly = false)
 
+    @Volatile private var articleIndex: Map<String, List<String>?>? = null
+
+    internal suspend fun prepareGuestCatalog() {
+        val open = catalogAsset ?: return
+        if (articleIndex != null) return
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                articleIndex = open().bufferedReader().use { readR59(it.readText()) }
+            } catch (e: CancellationException) { throw e }
+            catch (_: Exception) { /* Keep the curated fallback if assets are missing. */ }
+        }
+    }
+
+    private fun article(q: String) = articleIndex?.get(r59Key(q)) ?: labCard(q)
+
     internal fun guestAvailable(question: String): Boolean =
         labEndpoint?.protocol == "https" && labEndpoint.file == "/v1/ask" &&
             labEndpoint.userInfo == null && question.length in 1..500 &&
             !question.startsWith("/") && '\n' !in question && '\r' !in question &&
-            labCard(question) != null
+            article(question) != null
 
     internal suspend fun askGuest(id: String, question: String): AiWriteResult {
         if (!guestAvailable(question)) return AiWriteResult.Failure("Онлайн-помощник недоступен.")
@@ -192,7 +208,7 @@ class AiRepository(
         } ?: findFishingMethodsGuide(question, mode, conversation.context)
         val fixedAppHelp = AiTopicRouting.isFixedAppHelp(question)
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
-        val taxon = if (!encyclopediaOnly && mode == AiMode.LOCAL) taxonQuery(question) else null
+        val taxon = if (!hybrid && !encyclopediaOnly && mode == AiMode.LOCAL) taxonQuery(question) else null
         val context = if (enroll || taxon != null || hybrid || fieldGuide != null) {
             AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false)
         } else if (encyclopediaOnly) try {
@@ -247,17 +263,19 @@ class AiRepository(
             val fact = try { gateway.publicTaxon(taxon) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
             AiAnswer(text = fact ?: "Однозначного подтверждения нет. После /вид укажи точное русское или латинское название.", mode = mode, insufficientData = fact == null, evidenceSummary = "Офлайн · таксономия")
         } else if (hybrid) {
-            val card = labCard(question)
+            prepareGuestCatalog()
+            val card = article(question)
             val matched = preferences.providerMode == AiProviderMode.AUTO && card != null && !structured &&
-                labEndpoint != null && labRef(question, labEndpoint) == card[0]
+                labEndpoint != null && labRef(if (articleIndex?.get(r59Key(question)) != null) card[1] else question, labEndpoint) == card[0]
             val note = if (!matched) "" else when (card?.get(0)) {
                 "fish-perch-eu" -> "Поиск по латинскому названию ведёт к карточке вида. По нему нельзя подтвердить признаки конкретной рыбы."
                 "gear-layering" -> "Комплект подбирают по условиям выхода."
                 "guide-first-outing" -> "Рекомендация не устанавливает правила для конкретной территории."
-                else -> "Если зверь подходит, дай ему пространство."
+                "guide-leave-no-trace" -> "Если зверь подходит, дай ему пространство."
+                else -> ""
             }
             AiAnswer(text = if (card == null) "Недостаточно проверенных данных R59. Открой поиск по энциклопедии."
-                else (if (matched) "Qwen · " + card[1] + "\n" else "Офлайн · ") + card[2] + " " + note + "\nИсточник R59 · " + card[3],
+                else (if (matched) "Qwen · " + card[1] + "\n" else "Офлайн · " + card[1] + "\n") + card[2] + " " + note + "\nИсточник R59 · " + card[3],
                 mode = mode, insufficientData = card == null, evidenceSummary = "R59 · проверен только указанный фрагмент")
         } else if (encyclopediaOnly) {
             engine.searchEncyclopedia(question, context.records).let { result ->
