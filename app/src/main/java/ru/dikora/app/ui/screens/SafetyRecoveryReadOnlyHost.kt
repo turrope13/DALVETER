@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -54,7 +55,11 @@ internal val LocalSafetyRecoveryUi = staticCompositionLocalOf<SafetyRecoveryUiOb
 /** Activity-composition lifetime; neither saved nor persisted. Does not start reconciliation,
  * request notifications/permissions, open Safety data or change the startup gate. */
 @Composable
-internal fun SafetyRecoveryReadOnlyHost(content: @Composable () -> Unit) {
+internal fun SafetyRecoveryReadOnlyHost(
+    // Unused scheduling seam; actual host deadline behavior awaits strict RED acceptance.
+    awaitPresentationDeadline: suspend () -> Unit = { delay(5_000L) },
+    content: @Composable () -> Unit
+) {
     val context = LocalContext.current.applicationContext
     val producer = remember(context) { SafetyRecoveryProjection(context) }
     val holder = remember(context) { SafetyRecoveryRefreshHolder() }
