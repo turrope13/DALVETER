@@ -1,0 +1,210 @@
+name: DALVETER private ARM64 native pilot 28 Dec
+on:
+  push:
+    branches: [integration/petro-today-native-arm64-20261228]
+    paths: ['.github/workflows/petro-today-private-native.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-today-private-native
+  cancel-in-progress: false
+jobs:
+  native-arm64-pilot:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact candidate and provision isolated pinned toolkit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f0a09b3541bd97165bc117a2caa0d0ec6d89205f
+          test "$(git rev-parse 'HEAD^^{tree}')" = ff14b9474d141f4d2b76cbfc039ab7f90ee6831a
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-today-private-native.yml
+          printf 'SOURCE=%s\nTREE=%s\n' "$(git rev-parse HEAD^)" "$(git rev-parse 'HEAD^^{tree}')"
+          test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+          grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          root="$RUNNER_TEMP/pilot-toolkit"
+          mkdir -p "$root"/{jdk,sdk/platforms,sdk/build-tools}
+          original_sdk="${ANDROID_HOME:?}"
+          echo "ORIGINAL_ANDROID_HOME=$original_sdk" >> "$GITHUB_ENV"
+          cd "$root"
+          curl -fsSL --retry 2 --max-time 180 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz' -o jdk.tar.gz
+          echo '0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  jdk.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/platform-35_r02.zip' -o platform.zip
+          echo '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform.zip' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/build-tools_r34-linux.zip' -o build-tools.zip
+          echo 'e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  build-tools.zip' | sha256sum -c -
+          echo 'd6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9  build-tools.zip' | sha1sum -c -
+          test "$(git hash-object build-tools.zip)" = e534f1d50e9ad6d40bd43896bcdcaf054c5089ea
+          tar -xzf jdk.tar.gz -C jdk --strip-components=1
+          unzip -q platform.zip -d sdk/platforms
+          unzip -q build-tools.zip -d sdk/build-tools
+          mv sdk/build-tools/android-14 sdk/build-tools/34.0.0
+          test "$(sha256sum sdk/platforms/android-35/android.jar | cut -d' ' -f1)" = 4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b
+          grep -Fx 'Pkg.Revision=34.0.0' sdk/build-tools/34.0.0/source.properties
+          cp -a "$original_sdk/licenses" sdk/licenses
+          echo "JAVA_HOME=$root/jdk" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$root/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$root/sdk" >> "$GITHUB_ENV"
+          echo "$root/jdk/bin" >> "$GITHUB_PATH"
+          echo "BUILD_TOOLS_EVIDENCE=Google original ZIP, exact official AOSP Git blob, independently corroborated SHA256; F-Droid signature expired, NOT release-grade authentication"
+      - name: Restore dependency cache (provisional; not independently verified)
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Provision exact NDK CMake and native source
+        shell: bash
+        timeout-minutes: 18
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/pilot-toolkit"
+          cd "$root"
+          curl -fsSL --retry 2 --max-time 300 https://dl.google.com/android/repository/android-ndk-r26d-linux.zip -o ndk.zip
+          test "$(stat -c '%s' ndk.zip)" = 668556491
+          echo 'fcdad75a765a46a9cf6560353f480db251d14765  ndk.zip' | sha1sum -c -
+          echo 'eefeafe7ccf177de7cc57158da585e7af119bb7504a63604ad719e4b2a328b54  ndk.zip' | sha256sum -c -
+          mkdir -p sdk/ndk
+          unzip -q ndk.zip -d sdk/ndk
+          mv sdk/ndk/android-ndk-r26d sdk/ndk/26.3.11579264
+          grep -Eq '^Pkg[.]Revision[[:space:]]*=[[:space:]]*26[.]3[.]11579264[[:space:]]*$' sdk/ndk/26.3.11579264/source.properties
+          curl -fsSL --retry 2 --max-time 180 https://dl.google.com/android/repository/cmake-3.22.1-linux.zip -o cmake.zip
+          test "$(stat -c '%s' cmake.zip)" = 22308647
+          echo 'fd0a48b4a758310df8c7aa51f59840ed48fe7ed8  cmake.zip' | sha1sum -c -
+          echo '9196644852a978012caf7a4067ba1898debf6cc204c3341562771e31080d6869  cmake.zip' | sha256sum -c -
+          test "$(git hash-object cmake.zip)" = c67c93cad5dbd780f8ddd333341b1ff95c5efc4f
+          mkdir -p sdk/cmake/3.22.1
+          unzip -q cmake.zip -d sdk/cmake/3.22.1
+          sdk/cmake/3.22.1/bin/cmake --version | head -2
+          sdk/cmake/3.22.1/bin/ninja --version
+          curl -fsSL --retry 2 --max-time 180 https://dl.google.com/android/repository/build-tools_r35.0.1-linux.zip -o tools35.zip
+          echo '5993499f3229a021b89f87088c57242aeefaa62316bf3d69da7de40bfd5350f1  tools35.zip' | sha256sum -c -
+          echo 'e009a9b188cfeb1d2b4c318ab5cb4f1ddc368861  tools35.zip' | sha1sum -c -
+          mkdir -p tools35-unpacked
+          unzip -q tools35.zip -d tools35-unpacked
+          mapfile -t roots < <(find tools35-unpacked -mindepth 1 -maxdepth 1 -type d)
+          test "${#roots[@]}" = 1
+          mv "${roots[0]}" sdk/build-tools/35.0.1
+          cd "$GITHUB_WORKSPACE"
+          bash scripts/ci/provision-llama-source.sh
+          bash scripts/ci/test-native-verification.sh
+          g++ -std=c++17 -Wall -Wextra -Werror -Iapp/src/main/cpp app/src/test/cpp/inference_policy_test.cpp -o "$RUNNER_TEMP/inference-policy-test"
+          "$RUNNER_TEMP/inference-policy-test"
+          echo "Native NDK r26d legacy toolchain exact official SHA1; independent SHA256 corroboration but expired signature; pilot only"
+      - name: Actual ARM64 native build of independent application ID
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          bash gradlew --version
+          bash gradlew --no-daemon --no-parallel --max-workers=2 -PdalveterNativeAi=true -PdalveterNativeAbi=arm64-v8a :app:assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p "$RUNNER_TEMP/pilot-evidence"
+          sha256sum app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-sha256.txt"
+          stat -c '%s' app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-bytes.txt"
+          find "$HOME/.gradle/caches/modules-2/files-2.1" -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/pilot-evidence/resolved-cache-sha256.txt"
+          echo "DEPENDENCY_RECEIPT=observed cache hashes, not verified upstream"
+      - name: Verify actual pilot manifest and developer signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          ev="$RUNNER_TEMP/pilot-evidence"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          analyzer="$ORIGINAL_ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          if ! test -x "$analyzer"; then analyzer=$(find "$ORIGINAL_ANDROID_HOME/cmdline-tools" -type f -path '*/bin/apkanalyzer' | head -1); fi
+          test -x "$analyzer"
+          "$analyzer" manifest print "$apk" > "$ev/packaged-manifest.xml"
+          "$bt/aapt2" dump xmltree --file AndroidManifest.xml "$apk" > "$ev/packaged-manifest-raw.txt"
+          "$bt/aapt2" dump badging "$apk" > "$ev/badging.txt"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" | tee "$ev/debug-signature.txt"
+          "$ANDROID_HOME/build-tools/35.0.1/zipalign" -c -P 16 -v 4 "$apk" > "$ev/zipalign.txt"
+          mkdir -p "$ev/native-libs"
+          unzip -q "$apk" 'lib/arm64-v8a/*.so' -d "$ev/native-libs"
+          test "$(unzip -Z1 "$apk" | grep -E '^lib/.+\.so$' | sed -E 's#lib/([^/]+)/.*#\1#' | sort -u)" = arm64-v8a
+          bash scripts/check-native-jni.sh "$ev/native-libs" | tee "$ev/native-verification.txt"
+          bash scripts/check-native-16k.sh "$ev/native-libs" | tee "$ev/native-16k.txt"
+          python3 -m unittest discover -s research -p test_packaged_manifest_policy.py -v
+          python3 - "$ev" <<'PY'
+          import json,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          sys.path.insert(0,'research')
+          from packaged_manifest_policy import A, inspect, reconcile_affinities
+          ev=Path(sys.argv[1])
+          root=ET.parse(ev/'packaged-manifest.xml').getroot()
+          assert root.get('package')=='ru.dikora.app.acceptancepilot', 'not isolated pilot'
+          assert root.get(A+'versionCode')=='2' and root.get(A+'versionName')=='1.1.0'
+          app=root.find('application')
+          assert app is not None and app.get(A+'debuggable')=='true'
+          for node in app:
+              if node.tag in ('activity','activity-alias','service','receiver','provider'):
+                  assert '.' in node.get(A+'name','') and not node.get(A+'name','').startswith('.'), 'unqualified component'
+          assert any(n.get(A+'name')=='ru.dikora.app.MainActivity' for n in app.findall('activity'))
+          normalized=reconcile_affinities(root,(ev/'packaged-manifest-raw.txt').read_text())
+          normalized.set('package','ru.dikora.app')
+          report=inspect(normalized)
+          report.update(actualPackage=root.get('package'),debuggable=True,scope='isolated pilot manifest; no release approval')
+          (ev/'manifest-policy.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          assert not report['findings'],report['findings']
+          PY
+          touch "$RUNNER_TEMP/pilot-evidence/manifest-pass"
+      - name: Encrypt private pilot candidate before any artifact upload
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/pilot-evidence/manifest-pass"
+          cert="$RUNNER_TEMP/recipient-cert.pem"
+          cat > "$cert" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIENTCCAp2gAwIBAgIUfrJn4SPg7lFoNfyxosFb5auE44gwDQYJKoZIhvcNAQEL
+          BQAwKjEoMCYGA1UEAwwfREFMVkVURVIgcHJpdmF0ZSB0ZXN0IGNhbmRpZGF0ZTAe
+          Fw0yNjEyMjgxMDQ0MjBaFw0yNjEyMzAxMDQ0MjBaMCoxKDAmBgNVBAMMH0RBTFZF
+          VEVSIHByaXZhdGUgdGVzdCBjYW5kaWRhdGUwggGiMA0GCSqGSIb3DQEBAQUAA4IB
+          jwAwggGKAoIBgQC0gKw+PJckKOjHbeXBgyaLVurzCw/TgbDlD5iA4oRWgRNKPJlI
+          48vyiaRJD4Z5T8ZHDEi8wyHCJbdpu+hyFgIXGPeq9H/2dZA1pruhrjUwFjFY7HSF
+          udBmyOu0wguEQ7nnp2vaNgDYhmkrrCL3KmpKAyYV5gFcInjlLMT/ZK7bmGngy2sb
+          14MVOkiRjAdTeXTlcfxkfZkHsvOUsodF1dGgSOm6r/vaXQBjjsm+4O+W5Uj0mxWw
+          F3pngtSpBXh6te3Zjm/i8GgcivjZ7I/waB+DMrRtNLvpqNpgew8QfJvX6DCRcEl4
+          7nvYPH+kZFo97cUXFOq2jRxPG0esmCXmv9/0ozV1eK8cOPcBR7chn1G/0GBE025P
+          S9fKdjp0zoY7rc0atG/wDdbFPwAC/L0nwEwjHRmz6arxettfpENYOb8/djWHJV1r
+          3c62Avlb+PW19YYFZ/SNvh2h/cDJQZfkwPyXfRuQ85UDKSERzcqi1olk3HxBC/bR
+          xewG/ll0AHXay9kCAwEAAaNTMFEwHQYDVR0OBBYEFNYioez2E1mtf8DxijFGiz1c
+          KTwrMB8GA1UdIwQYMBaAFNYioez2E1mtf8DxijFGiz1cKTwrMA8GA1UdEwEB/wQF
+          MAMBAf8wDQYJKoZIhvcNAQELBQADggGBAJePq1HMC83EVlzUCmMtJvSFGGzGUPMf
+          rcDRMEK0zjA99DbNjew6CRD1YSjoLWlZR9JdZtnj0hd/hmpR4zP167cJaYUJbZeF
+          oKVIjO9UkFJgLISQmEP2diYI1QtIPMNim0spgLaZs6IRQRrGXuxgkGgqxbD3uvNJ
+          namD2dJhQ9bR+tgEGxvklOjvQVsBjf2iTGjVDANocEHo7joI98sjeyRwqC10a/SS
+          31dFlXi4BG5+IOhfg5R2uENIvr4/WxCcq5wUZvlSbqYsc2P/gfypaQ7DSDbYFlhv
+          NYxVCa26xrsA4U+fzgo1Rc9SHT1puNoJ7lGE6uvcWKYGKz+x4bWto/ANm/xpTndc
+          Ag7siEe7z5AKOohyq5kdZQ08iTRiZE8vyso84CvijC9wh3mfR/pWsMgSgTECsLci
+          YxULJ0DzL4S039VdY29NmbouwV51jLPoic5uRPvGr0a2yfynSwuBTUS2dpIpbid0
+          8MydEnvpZt96/5/XeEiXgYQCIR6EpPpw9g==
+          -----END CERTIFICATE-----
+          CERT
+          openssl x509 -in "$cert" -noout -fingerprint -sha256
+          test "$(openssl x509 -in "$cert" -noout -fingerprint -sha256 | cut -d= -f2)" = '3A:36:3D:D9:2C:CD:1F:6C:94:BB:1A:A6:8F:65:49:F0:57:51:99:6A:F6:44:A6:72:63:C9:42:97:1B:49:DD:57'
+          mkdir -p "$RUNNER_TEMP/private-pilot-upload"
+          openssl cms -encrypt -aes-256-gcm -binary -in app/build/outputs/apk/debug/app-debug.apk -outform DER -out "$RUNNER_TEMP/private-pilot-upload/pilot.apk.cms" "$cert"
+          sha256sum "$RUNNER_TEMP/private-pilot-upload/pilot.apk.cms"
+          cp "$RUNNER_TEMP/pilot-evidence/"{apk-sha256.txt,apk-bytes.txt,debug-signature.txt,manifest-policy.json,badging.txt,resolved-cache-sha256.txt,native-verification.txt,native-16k.txt,zipalign.txt} "$RUNNER_TEMP/private-pilot-upload/"
+      - name: Upload encrypted candidate ONLY
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-private-arm64-native-pilot-cms
+          path: ${{ runner.temp }}/private-pilot-upload/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup raw package
+        if: always()
+        shell: bash
+        run: rm -f app/build/outputs/apk/debug/app-debug.apk
