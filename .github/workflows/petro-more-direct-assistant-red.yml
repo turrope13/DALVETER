@@ -1,0 +1,131 @@
+name: DALVETER More direct assistant strict root2 RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-more-direct-assistant-red-20261228']
+    paths: ['.github/workflows/petro-more-direct-assistant-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-more-direct-assistant-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-more-direct-assistant-red-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c00d0def00293dcc62f2c62ce3204bfaaa4e6a3f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[more-direct-assistant-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: c00d0def00293dcc62f2c62ce3204bfaaa4e6a3f
+      SOURCE_TREE: e3ed2e85c262176268cf7625174abf14c15dde01
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact source and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-more-direct-assistant-red.yml
+          p=app/src/test/java/ru/dikora/app/ui/MoreDirectAssistantRootUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$p")"
+          test "$(git rev-parse HEAD:$p)" = cecb3439a88bb407495cdc047fd6fc279c0a240d
+          printf '%s  %s\n' cf6a8be9a3b6fd37bd45c3da1ae4178088cd0c511cccc415425148d823306450 "$p" | sha256sum --check
+          git diff --check "$SOURCE" HEAD
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-more-direct.index"
+          git read-tree HEAD
+          git update-index --force-remove -- "$w" "$p"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-more-direct.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-more-direct-red" >> "$GITHUB_ENV"
+          echo 'MORE_DIRECT_SCOPE_OK exact source unchanged test-only'
+      - name: Run exact normal and large More direct assistant root tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest)
+          cls=ru.dikora.app.ui.MoreDirectAssistantRootUiTest
+          for scope in Normal Large; do
+            filters=(--tests "$cls.assistantDirect$scope")
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/more-direct-$scope-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/more-direct-$scope-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/more-direct-$scope-dry.txt"; then exit 1; fi
+            if [[ "$scope" = Normal ]]; then bash scripts/ci/cache-robolectric-sdks.sh; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/more-direct-$scope.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/more-direct-$scope-rc"
+            echo "MORE_DIRECT_GRADLE_RC scope=$scope rc=$rc"
+            sed -nE 's#^e: .*[/](MoreDirectAssistantRootUiTest)\.kt:([0-9]+):([0-9]+).*#MORE_DIRECT_COMPILE_FRAME \1 \2 \3#p' "$RUNNER_TEMP/more-direct-$scope.log" | head -20 || true
+            test "$rc" = 0 || test "$rc" = 1
+            mkdir "$RUNNER_TEMP/more-direct-$scope-xml"
+            cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/more-direct-$scope-xml/"
+          done
+      - name: Require exact two causal absence REDs
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);cls='ru.dikora.app.ui.MoreDirectAssistantRootUiTest'
+          for scope,case in [('Normal','normal'),('Large','large')]:
+              assert (temp/('more-direct-'+scope+'-rc')).read_text().strip()=='1',case+' not actual RED rc1'
+              files=list((temp/('more-direct-'+scope+'-xml')).glob('TEST-*.xml'))
+              assert [p.name for p in files]==['TEST-'+cls+'.xml']
+              p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+              root=ET.parse(p).getroot()
+              assert root.get('name')==cls and root.get('tests')=='1' and root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0'
+              rows=list(root.iter('testcase'))
+              assert len(rows)==1 and rows[0].get('name')=='assistantDirect'+scope and rows[0].get('classname')==cls and rows[0].find('skipped') is None
+              failure=rows[0].findall('failure')
+              assert len(failure)==1 and failure[0].get('type')=='java.lang.AssertionError'
+              assert (failure[0].get('message') or '').startswith('java.lang.AssertionError: MORE_DIRECT_ASSISTANT_REQUIRED case='+case+' direct=0'),case+' unintended failure class or message'
+              body=failure[0].text or ''
+              assert 'Suppressed:' not in body,case+' cleanup failure'
+              out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+              expected='MORE_DIRECT_ASSISTANT_OBSERVED case='+case+' direct=0 old8=1 noScroll=1 noSearch=1 privacy=1'
+              assert out.count(expected)==1 and not any(l.startswith('MORE_DIRECT_ASSISTANT_GREEN ') for l in out),case+' causal witness absent'
+              print(expected)
+              release=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE ')]
+              fixtures=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE ')]
+              guards=[l for l in out if l.startswith('STAGE2_JOURNAL_GUARD ')]
+              assert len(release)==1 and len(fixtures)==1 and len(guards)>=4 and all(l.endswith('accepted=1') for l in release+fixtures+guards),case+' journal fixture/control failure'
+              print('MORE_DIRECT_STRICT_RED_CASE case='+case+' expectedMissing=1 old8=1 privacy=1 journal=1')
+          print('MORE_DIRECT_STRICT_RED_ACCEPTED exact2 intendedRed2 skips0 oldActions8=true directVisibleMissing=true actualSyntheticRoot=true noNetwork=true noDomainWrites=true noPackages=true productRelease=false')
+          PY
