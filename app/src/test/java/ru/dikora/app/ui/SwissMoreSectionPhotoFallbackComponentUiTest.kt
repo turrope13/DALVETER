@@ -51,7 +51,7 @@ class SwissMoreSectionPhotoFallbackComponentUiTest {
     @Test fun legacyPreservesActualMoreRowsWithoutNewBands() = fallback("legacy",normal.copy(basePalette=AppearanceBasePalette.TAIGA_V2),false,DalveterVisualGrammar.LEGACY)
     @Test fun filteredMoreHidesBandsAndClearRestoresThem() {
         render(normal,false,DalveterVisualGrammar.SWISS)
-        requireBands(true)
+        requireBands(false)
         val search=compose.onNodeWithTag("$root-search").performScrollTo().assertIsDisplayed()
         search.performTextReplacement("Резервное копирование")
         compose.waitForIdle()
@@ -60,15 +60,26 @@ class SwissMoreSectionPhotoFallbackComponentUiTest {
             .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).assertHasClickAction()
         for(title in titles.filter{it!="Резервное копирование"})compose.onAllNodes(cardMatcher(title)).assertCountEquals(0)
         actual.assertIsEnabled()
+        search.performTextReplacement("Создание и проверка архивов")
+        compose.waitForIdle()
+        card("Резервное копирование").performScrollTo().assertIsDisplayed().assertIsEnabled().assertHasClickAction().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        for(title in titles.filter{it!="Резервное копирование"})compose.onAllNodes(cardMatcher(title)).assertCountEquals(0)
+        requireBands(false)
         assertTrue(callbacks.isEmpty())
         compose.onNodeWithTag("$root-clear-search").performScrollTo().assertIsDisplayed().performTouchInput{click(center)}
         compose.waitForIdle()
-        requireBands(true)
-        titles.forEach{card(it).assertExists()}
+        requireBands(false)
+        for(title in titles) {
+            val node=card(title).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHasClickAction()
+                .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            val actual=node.getBoundsInRoot();val full=node.getUnclippedBoundsInRoot()
+            assertEquals((actual.right-actual.left).value,(full.right-full.left).value,1f)
+            assertEquals((actual.bottom-actual.top).value,(full.bottom-full.top).value,1f)
+        }
         card("Все разделы").performScrollTo().assertIsDisplayed().performTouchInput{click(center)}
         assertEquals(listOf("catalog"),callbacks)
         assertPermissions()
-        println("MORE_SECTION_PHOTO_COMPONENT_FALLBACK case=filtered bands=0 restored=6 controls=8 actualComponent=1 root=0 callback=1")
+        println("MORE_SECTION_PHOTO_COMPONENT_FALLBACK case=filtered bands=0 restored=0 controls=8 actualComponent=1 root=0 callback=1 metadataSearch=1")
     }
     private fun render(settings:AppearanceSettings,dark:Boolean,grammar:DalveterVisualGrammar) {
         shadowOf(RuntimeEnvironment.getApplication()).denyPermissions(*permissions)

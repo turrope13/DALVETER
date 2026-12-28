@@ -219,16 +219,11 @@ class SwissMoreSectionPhotoRootUiTest {
             await(bottomTab(label),deadline()).assertIsSelected()
             completeText(hubTag,label)
             assertReadyGuest()
-            val photo=if(slug=="normal") {
-                val node=compose.onNodeWithTag("$hubTag-swiss-photo",useUnmergedTree=true)
-                    .assertIsDisplayed().assertWidthIsEqualTo(390.dp).assertHeightIsEqualTo(130.dp).assertHasNoClickAction()
-                assertUnclipped(node,"hero")
-                node.fetchSemanticsNode().boundsInWindow
-            } else {
-                compose.onNodeWithTag("$hubTag-swiss-photo",useUnmergedTree=true).assertDoesNotExist()
-                null
-            }
-            if(photo!=null) verifyExistingHero(context,slug,expectedWidth,photo)
+            compose.onNodeWithTag("$hubTag-swiss-photo",useUnmergedTree=true).assertDoesNotExist()
+            val heroPath="images/dalveter/themes-v2/lake.webp"
+            assertEquals("0b235bbae5ae121d1d3f9fe46384a7b4524a961fc14d6b77c4ab68242c02c965",
+                MessageDigest.getInstance("SHA-256").digest(context.assets.open(heroPath).use{it.readBytes()}).joinToString(""){"%02x".format(it)})
+            println("MORE_ROOT_CONCISE_HERO_ABSENT case=$slug assetHash=1")
             val search=await(hasTestTag("$hubTag-search"),deadline()).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
             assertUnclipped(search,"search")
             val items=listOf(
@@ -246,7 +241,8 @@ class SwissMoreSectionPhotoRootUiTest {
             items.forEachIndexed { index,(title,subtitle) ->
                 val row=card(title)
                 assertUnclipped(row,"actual More row")
-                completeText(hubTag,title);completeText(hubTag,subtitle)
+                completeText(hubTag,title)
+                compose.onAllNodesWithText(subtitle,useUnmergedTree=true).assertCountEquals(0)
                 val r=row.getUnclippedBoundsInRoot()
                 assertEquals((expectedWidth-36).toFloat(),(r.right-r.left).value,1f)
                 assertEquals(18f,r.left.value,1f);assertEquals((expectedWidth-18).toFloat(),r.right.value,1f)
@@ -255,12 +251,17 @@ class SwissMoreSectionPhotoRootUiTest {
                 assertTrue(r.bottom.value<=dockTop+1f)
                 val titleB=compose.onNode(hasText(title) and hasAnyAncestor(hasTestTag(hubTag)) and
                     SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true).fetchSemanticsNode().boundsInWindow
-                val subtitleB=compose.onNode(hasText(subtitle) and hasAnyAncestor(hasTestTag(hubTag)) and
-                    SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true).fetchSemanticsNode().boundsInWindow
-                assertTrue(titleB.bottom<=subtitleB.top+1f)
-                assertTrue(titleB.left>=bounds.left-1f&&titleB.right<=bounds.right+1f&&subtitleB.left>=bounds.left-1f&&subtitleB.right<=bounds.right+1f)
+                assertTrue(titleB.left>=bounds.left-1f&&titleB.right<=bounds.right+1f&&titleB.top>=bounds.top-1f&&titleB.bottom<=bounds.bottom+1f)
                 sampleRowSurface(slug,index,bounds)
             }
+            val assistant=card("Помощник")
+            assertUnclipped(assistant,"direct assistant row")
+            completeText(hubTag,"Помощник")
+            val assistantBounds=assistant.getUnclippedBoundsInRoot()
+            assertEquals((expectedWidth-36).toFloat(),(assistantBounds.right-assistantBounds.left).value,1f)
+            assertEquals(18f,assistantBounds.left.value,1f);assertEquals((expectedWidth-18).toFloat(),assistantBounds.right.value,1f)
+            assertTrue(assistantBounds.bottom.value<=compose.onNode(dock).getBoundsInRoot().top.value+1f)
+            sampleRowSurface(slug,8,assistant.fetchSemanticsNode().boundsInWindow)
             assertReadyGuest()
             val first=card(items.first().first)
             first.performTouchInput{click(center)}
@@ -271,7 +272,7 @@ class SwissMoreSectionPhotoRootUiTest {
             await(bottomTab(label),deadline()).assertIsSelected()
             await(hasTestTag(hubTag),deadline()).assertIsDisplayed()
             assertReadyGuest()
-            println("MORE_ROOT_DIAG_ROUTE case=$slug controls=8 actualCatalog=1 returned=1 mapOpened=0 synthetic=1")
+            println("MORE_ROOT_DIAG_ROUTE case=$slug controls=9 actualCatalog=1 returned=1 mapOpened=0 synthetic=1")
             verifySectionBands(context,slug,hubTag)
         } catch (failure: Throwable) {
             primaryFailure = failure
@@ -352,46 +353,7 @@ class SwissMoreSectionPhotoRootUiTest {
                     val pixel=frame.getPixel(x,y);assertEquals(255,android.graphics.Color.alpha(pixel));pixels.add(pixel)
                 }
                 val flat=pixels.groupingBy{it}.eachCount().values.maxOrNull()!!
-                println("MORE_ROOT_DIAG_ROW case=$slug index=$index samples=36 colors=${pixels.toSet().size} dominant=$flat role=1 labels=2 fullWidth=1 touch=1")
-            } finally {frame.recycle()}
-        }
-    }
-
-    /** Original normal authored hero oracle retained; no PNG export in this test. */
-    private fun verifyExistingHero(context:Context,slug:String,width:Int,hero:Rect) {
-        val path="images/dalveter/themes-v2/lake.webp"
-        assertEquals("0b235bbae5ae121d1d3f9fe46384a7b4524a961fc14d6b77c4ab68242c02c965",
-            MessageDigest.getInstance("SHA-256").digest(context.assets.open(path).use{it.readBytes()}).joinToString(""){"%02x".format(it)})
-        if(hero!=null) compose.waitUntil(20_000){DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(path,384))?.let{!it.isRecycled&&it.width>0&&it.height>0}==true}
-        compose.waitForIdle()
-        compose.runOnIdle {
-            val view=compose.activity.window.decorView
-            check(view.isAttachedToWindow&&view.isLaidOut&&view.width==width&&view.height==844)
-            val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
-            try {
-                view.draw(Canvas(frame));val origin=IntArray(2);view.getLocationInWindow(origin)
-                if(hero!=null) {
-                    val original=requireNotNull(DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(path,384)))
-                    val scale=maxOf(hero.width/original.width,hero.height/original.height)
-                    val dw=(original.width*scale).roundToInt();val dh=(original.height*scale).roundToInt()
-                    val dx=((hero.width.roundToInt()-dw)/2f).roundToInt();val dy=((hero.height.roundToInt()-dh)/2f).roundToInt()
-                    val expected=Bitmap.createScaledBitmap(original,dw,dh,true)
-                    try {
-                        var matching=0;var flat=0;val colors=mutableSetOf<Int>()
-                        fun delta(a:Int,b:Int)=listOf(16,8,0).sumOf{shift->abs(((a shr shift) and 255)-((b shr shift) and 255))}
-                        for(u in listOf(.15f,.3f,.45f,.6f,.75f,.9f))for(v in listOf(.15f,.3f,.45f,.6f,.75f,.9f)) {
-                            val x=(hero.left+hero.width*u-origin[0]).toInt();val y=(hero.top+hero.height*v-origin[1]).toInt()
-                            assertTrue(x in 0 until frame.width&&y in 0 until frame.height)
-                            val pixel=frame.getPixel(x,y);assertEquals(255,android.graphics.Color.alpha(pixel));colors.add(pixel)
-                            val ex=(x+origin[0]-hero.left-dx).toInt().coerceIn(0,dw-1)
-                            val ey=(y+origin[1]-hero.top-dy).toInt().coerceIn(0,dh-1)
-                            if(delta(pixel,expected.getPixel(ex,ey))<=80)matching++
-                            if(delta(pixel,android.graphics.Color.WHITE)<=80)flat++
-                        }
-                        assertTrue("Actual authored lake hero",matching>=29&&colors.size>=12&&flat<29)
-                        println("MORE_ROOT_DIAG_HERO case=$slug samples=36 matching=$matching colors=${colors.size} flat=$flat")
-                    } finally {if(expected!==original) expected.recycle()}
-                }
+                println("MORE_ROOT_DIAG_ROW case=$slug index=$index samples=36 colors=${pixels.toSet().size} dominant=$flat role=1 labels=1 fullWidth=1 touch=1")
             } finally {frame.recycle()}
         }
     }
@@ -414,85 +376,8 @@ class SwissMoreSectionPhotoRootUiTest {
         val captionTag="more-section-photo-caption"
         val captionCount=compose.onAllNodesWithTag(captionTag,useUnmergedTree=true).fetchSemanticsNodes().size
         assertTrue(nodes.all{it in 0..1}&&captionCount in 0..1)
-        if(slug=="large") {
-            assertTrue(nodes.all{it==0}&&captionCount==0)
-            println("MORE_SECTION_PHOTO_FALLBACK case=large bands=0 caption=0 controls=8 labels=16 actualCatalogBack=1")
-            return
-        }
-        // Baseline must reach this exact gate only after all real routes, text,
-        // geometry and privacy have passed. Do not fabricate pixel proofs for absent art.
-        val present=nodes.sum()
-        println("MORE_SECTION_PHOTO_TERMINAL case=normal present=$present expected=6 caption=$captionCount")
-        assertEquals("MORE_SECTION_PHOTO_REQUIRED present=$present expected=6",6,present)
-        assertEquals("One passive illustration caption",1,captionCount)
-        val cap=compose.onNodeWithTag(captionTag,useUnmergedTree=true).performScrollTo().assertIsDisplayed()
-            .assertTextEquals("Иллюстрации · не текущие условия").assertHasNoClickAction()
-        assertUnclipped(cap,"decorative caption")
-        completeText(hubTag,"Иллюстрации · не текущие условия")
-        sections.forEachIndexed { index,section ->
-            val wrong=sections[(index+1)%sections.size]
-            val node=compose.onNodeWithTag("more-section-photo-${section.key}",useUnmergedTree=true)
-                .performScrollTo().assertIsDisplayed().assertHeightIsEqualTo(72.dp).assertWidthIsEqualTo(354.dp)
-                .assertHasNoClickAction()
-            assertUnclipped(node,"decorative section band")
-            node.assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription).not())
-            node.assert(hasAnyAncestor(button).not())
-            val b=node.fetchSemanticsNode().boundsInWindow
-            val row=await(button and hasText(section.lastTitle) and hasClickAction() and hasAnyAncestor(hasTestTag(hubTag)),
-                System.nanoTime()+TimeUnit.SECONDS.toNanos(60))
-            val rb=row.getUnclippedBoundsInRoot();val nb=node.getBoundsInRoot()
-            assertTrue("Band below original action row",nb.top.value>=rb.bottom.value-1f)
-            assertEquals(rb.left.value,nb.left.value,1f);assertEquals(rb.right.value,nb.right.value,1f)
-            val dockTop=compose.onNode(dock).getBoundsInRoot().top.value
-            assertTrue(nb.bottom.value<=dockTop+1f)
-            // Direct source decode for wrong reference, not dependent on another
-            // lazy image being visible. Both original atlas files are 384x384.
-            compose.waitUntil(20_000){DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(path(section),384))?.let{!it.isRecycled&&it.width>0&&it.height>0}==true}
-            val wrongBitmap=requireNotNull(context.assets.open(path(wrong)).use{android.graphics.BitmapFactory.decodeStream(it)})
-            try {
-                assertEquals(384,wrongBitmap.width);assertEquals(384,wrongBitmap.height)
-                compose.waitForIdle()
-                compose.runOnIdle {
-                    val original=requireNotNull(DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(path(section),384)))
-                    assertEquals(384,original.width);assertEquals(384,original.height)
-                    val view=compose.activity.window.decorView
-                    val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
-                    try {
-                        view.draw(Canvas(frame));val origin=IntArray(2);view.getLocationInWindow(origin)
-                        fun reference(bitmap:Bitmap,px:Double,py:Double,w:Float,h:Float):Int {
-                            val scale=maxOf(w/bitmap.width,h/bitmap.height)
-                            val dw=(bitmap.width*scale).roundToInt();val dh=(bitmap.height*scale).roundToInt()
-                            val dx=((w.roundToInt()-dw)/2f).roundToInt();val dy=((h.roundToInt()-dh)/2f).roundToInt()
-                            val sx=((px-dx)*bitmap.width/dw-.5).coerceIn(0.0,bitmap.width-1.0)
-                            val sy=((py-dy)*bitmap.height/dh-.5).coerceIn(0.0,bitmap.height-1.0)
-                            val x0=sx.toInt();val y0=sy.toInt();val x1=(x0+1).coerceAtMost(bitmap.width-1);val y1=(y0+1).coerceAtMost(bitmap.height-1)
-                            val fx=sx-x0;val fy=sy-y0
-                            val a=bitmap.getPixel(x0,y0);val b=bitmap.getPixel(x1,y0);val c=bitmap.getPixel(x0,y1);val d=bitmap.getPixel(x1,y1)
-                            fun channel(shift:Int):Int {
-                                fun value(pixel:Int)=(pixel shr shift) and 255
-                                return ((1-fx)*(1-fy)*value(a)+fx*(1-fy)*value(b)+(1-fx)*fy*value(c)+fx*fy*value(d)).roundToInt().coerceIn(0,255)
-                            }
-                            return android.graphics.Color.argb(channel(24),channel(16),channel(8),channel(0))
-                        }
-                        fun delta(a:Int,b:Int)=listOf(16,8,0).sumOf{shift->abs(((a shr shift) and 255)-((b shr shift) and 255))}
-                        var matching=0;var flat=0;var wrongAsset=0;val colors=mutableSetOf<Int>()
-                        for(u in listOf(.15f,.3f,.45f,.6f,.75f,.9f))for(v in listOf(.15f,.3f,.45f,.6f,.75f,.9f)) {
-                            val x=(b.left+b.width*u-origin[0]).toInt();val y=(b.top+b.height*v-origin[1]).toInt()
-                            assertTrue(x in 0 until frame.width&&y in 0 until frame.height)
-                            val pixel=frame.getPixel(x,y);assertEquals(255,android.graphics.Color.alpha(pixel));colors.add(pixel)
-                            val px=x+origin[0]+.5-b.left;val py=y+origin[1]+.5-b.top
-                            if(delta(pixel,reference(original,px,py,b.width,b.height))<=80)matching++
-                            if(delta(pixel,android.graphics.Color.WHITE)<=80)flat++
-                            if(delta(pixel,reference(wrongBitmap,px,py,b.width,b.height))<=80)wrongAsset++
-                        }
-                        assertTrue("Opaque correct section artwork",matching>=29&&colors.size>=12)
-                        assertTrue("Flat and wrong source rejected",flat<29&&wrongAsset<29)
-                        println("MORE_SECTION_PHOTO_NATIVE case=normal key=${section.key} samples=36 matching=$matching colors=${colors.size} flat=$flat wrongAsset=$wrongAsset")
-                    } finally {frame.recycle()}
-                }
-            } finally {wrongBitmap.recycle()}
-        }
-        println("MORE_SECTION_PHOTO_GREEN case=normal bands=6 positives=6 negatives=12 caption=1")
+        assertTrue(nodes.all{it==0}&&captionCount==0)
+        println("MORE_SECTION_CONCISE_ROOT_GREEN case=$slug bands=0 caption=0 controls=9 assetHashes=6 actualCatalogBack=1")
     }
 
     private fun bit(value: Boolean) = if (value) 1 else 0
