@@ -302,4 +302,183 @@ class PcV2RepositoryContractTest {
             else AiRepository(storage,gateway,pcServerTransport=transport)
     }
 
+
+    private enum class CommitRevocation { NEVER, BEFORE_TRANSFORM, AFTER_TRANSFORM }
+
+    @Test fun explicitPcGrantControlPersistsSignedSyntheticPair()=runBlocking {
+        exercisePcCommitBoundary(CommitRevocation.NEVER)
+    }
+    @Test fun explicitPcGrantRevokedBeforeTransformCannotPersist()=runBlocking {
+        exercisePcCommitBoundary(CommitRevocation.BEFORE_TRANSFORM)
+    }
+    @Test fun explicitPcGrantRevokedAfterTransformCannotPersist()=runBlocking {
+        exercisePcCommitBoundary(CommitRevocation.AFTER_TRANSFORM)
+    }
+
+    private suspend fun exercisePcCommitBoundary(phase:CommitRevocation) {
+        val context=RuntimeEnvironment.getApplication()
+        val name="pc-commit-boundary-"+UUID.randomUUID().toString()
+        val prefs=context.getSharedPreferences(name,Context.MODE_PRIVATE)
+        val backing=SharedPreferencesAiStorage(prefs)
+        val wire=Wire()
+        var armed=false
+        var grant:PcServerSessionGrant?=null
+        var entries=0
+        var transformed=false
+        val storage=object:AiStorage by backing {
+            override fun update(transform:(AiSnapshot)->AiSnapshot):AiWriteResult =
+                backing.update(intercept(transform))
+            override fun updateGuarded(beforeCommit:()->Boolean, transform:(AiSnapshot)->AiSnapshot):AiWriteResult =
+                backing.updateGuarded(beforeCommit,intercept(transform))
+            private fun intercept(transform:(AiSnapshot)->AiSnapshot):(AiSnapshot)->AiSnapshot = { snapshot ->
+                if (!armed) transform(snapshot) else {
+                    entries++
+                    if (phase==CommitRevocation.BEFORE_TRANSFORM) requireNotNull(grant).revoke()
+                    val candidate=transform(snapshot)
+                    transformed=true
+                    if (phase==CommitRevocation.AFTER_TRANSFORM) requireNotNull(grant).revoke()
+                    candidate
+                }
+            }
+        }
+        try {
+            val repo=buildRepository(context,storage,wire.client())
+            assertTrue(repo.updateProviderMode(AiProviderMode.AUTO) is AiWriteResult.Saved)
+            val state=(repo.createConversation() as AiWriteResult.Saved).snapshot
+            val id=state.conversations.single().id
+            assertFalse((backing.load() as AiLoadResult.Success).snapshot.preferences.isCloudConsentGranted)
+            grant=requireNotNull(repo.grantPcServerSessionAfterDisclosure())
+            val before=(backing.load() as AiLoadResult.Success).snapshot
+            val beforeRaw=requireNotNull(prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))
+            assertTrue(before.conversations.single().messages.isEmpty())
+            armed=true
+            val result=repo.askPcServer(id,question,AiMode.LOCAL,requireNotNull(grant))
+            assertEquals(1,entries)
+            assertEquals(listOf(1,1,1,1),listOf(wire.opens,wire.challenges,wire.asks,wire.closes))
+            val after=(SharedPreferencesAiStorage(prefs).load() as AiLoadResult.Success).snapshot
+            val afterRaw=requireNotNull(prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))
+            val unchanged=before==after && beforeRaw==afterRaw
+            val saved=result is AiWriteResult.Saved
+            println("PC_AI_COMMIT_BOUNDARY phase=$phase opens=${wire.opens} asks=${wire.asks} entries=$entries transformed=$transformed unchanged=$unchanged saved=$saved noNetwork1")
+            assertEquals(phase!=CommitRevocation.BEFORE_TRANSFORM,transformed)
+            if (phase==CommitRevocation.NEVER) {
+                assertTrue(saved); assertNotEquals(beforeRaw,afterRaw)
+                assertEquals(before.preferences,after.preferences)
+                val rows=after.conversations.single().messages
+                assertEquals(2,rows.size); assertEquals(question,rows[0].text); assertEquals(answer,rows[1].text)
+                assertEquals(remote,rows[1].evidenceSummary)
+            } else {
+                assertTrue("PC_AI_REVOKED_GRANT_PERSISTED phase=$phase",unchanged)
+                assertTrue(result is AiWriteResult.Failure)
+            }
+        } finally {
+            grant?.revoke()
+            assertTrue(prefs.edit().clear().commit()); context.deleteSharedPreferences(name)
+        }
+    }
+
+    private enum class ReleaseCommitMutation { NEVER, EXPIRE, REVOKE, EPOCH, OWNER_REVISION, CALLBACK_UNSAFE }
+
+    @Test fun releaseCommitControlPersistsAuthenticatedSyntheticPair()=runBlocking { exerciseReleaseCommit(ReleaseCommitMutation.NEVER) }
+    @Test fun releaseExpiredAfterTransformCannotPersist()=runBlocking { exerciseReleaseCommit(ReleaseCommitMutation.EXPIRE) }
+    @Test fun releaseRevokedAfterTransformCannotPersist()=runBlocking { exerciseReleaseCommit(ReleaseCommitMutation.REVOKE) }
+    @Test fun releaseEpochChangedAfterTransformCannotPersist()=runBlocking { exerciseReleaseCommit(ReleaseCommitMutation.EPOCH) }
+    @Test fun releaseOwnerRevisionChangedAfterTransformCannotPersist()=runBlocking { exerciseReleaseCommit(ReleaseCommitMutation.OWNER_REVISION) }
+    @Test fun releaseCallbackOnlyPolicyCannotCommitDurably()=runBlocking { exerciseReleaseCommit(ReleaseCommitMutation.CALLBACK_UNSAFE) }
+
+    private suspend fun exerciseReleaseCommit(phase:ReleaseCommitMutation) {
+        val context=RuntimeEnvironment.getApplication()
+        val name="pc-release-commit-"+UUID.randomUUID().toString()
+        val prefs=context.getSharedPreferences(name,Context.MODE_PRIVATE)
+        val backing=SharedPreferencesAiStorage(prefs)
+        val wire=Wire()
+        val directory="https://directory.example.invalid/signed"
+        val origin="https://unit.preview.invalid"
+        val probe="ef".repeat(16)
+        val end=now+100
+        fun freshPolicy(revision:Long, signer:KeyPair):PcReleaseRequestPolicy {
+            val serverKey=encoded(wire.server); val start=now-10
+            val canonical="DALVETER-PC-RELEASE/v1|ru.dikora.app|$revision|$start|$end|$directory|directory.example.invalid|preview.invalid|$serverKey"
+            return PcReleaseRequestPolicy(PcReleaseTrust(revision,encoded(signer)),PcReleaseEnvelope(revision,start,end,directory,
+                "directory.example.invalid","preview.invalid",serverKey,sign(signer,canonical.toByteArray())),true,1)
+        }
+        val initial=freshPolicy(7,keys())
+        val policy=java.util.concurrent.atomic.AtomicReference<PcReleaseRequestPolicy?>(initial)
+        val clock=java.util.concurrent.atomic.AtomicLong(now)
+        val calls=mutableListOf<String>()
+        val io=PcHttpsIo { call ->
+            calls.add(call.url)
+            when(call.url) {
+                directory -> {
+                    check(call.method=="GET" && call.body==null && call.authorization==null)
+                    val expires=now+1200
+                    val proof=sign(wire.server,"$origin|$expires".toByteArray())
+                    PcV2WireResponse(200,"{\"message\":\"$origin|$expires|$proof\"}".toByteArray())
+                }
+                "$origin/v1/probe/$probe" -> {
+                    check(call.method=="GET" && call.body==null && call.authorization==null)
+                    val proof=sign(wire.server,"$origin|/v1/probe/$probe".toByteArray())
+                    PcV2WireResponse(200,"{\"proof\":\"$proof\"}".toByteArray())
+                }
+                "$origin/v2/challenge" -> { check(call.method=="POST" && call.authorization==null); wire.challenge(requireNotNull(call.body)) }
+                "$origin/v2/ask" -> { check(call.method=="POST"); wire.ask(requireNotNull(call.body),requireNotNull(call.authorization)) }
+                else -> error("unexpected synthetic release route")
+            }
+        }
+        val gate=PcReleaseRequestGate("ru.dikora.app",false,policy::get,clock::get)
+        val transport=AiPcReleaseTransport(gate,io,wire,clock::get,{nonce},{probe})
+        var armed=false; var transformed=false; var entries=0
+        val storage=object:AiStorage by backing {
+            override fun update(transform:(AiSnapshot)->AiSnapshot):AiWriteResult = backing.update(intercept(transform))
+            override fun updateGuarded(beforeCommit:()->Boolean, transform:(AiSnapshot)->AiSnapshot):AiWriteResult =
+                backing.updateGuarded(beforeCommit,intercept(transform))
+            private fun intercept(transform:(AiSnapshot)->AiSnapshot):(AiSnapshot)->AiSnapshot = { snapshot ->
+                if (!armed) transform(snapshot) else {
+                    entries++
+                    val candidate=transform(snapshot)
+                    transformed=true
+                    when(phase) {
+                        ReleaseCommitMutation.NEVER, ReleaseCommitMutation.CALLBACK_UNSAFE -> Unit
+                        ReleaseCommitMutation.EXPIRE -> clock.set(end)
+                        ReleaseCommitMutation.REVOKE -> policy.set(PcReleaseRequestPolicy(initial.trust,initial.envelope,false,2))
+                        ReleaseCommitMutation.EPOCH -> policy.set(PcReleaseRequestPolicy(initial.trust,initial.envelope,true,2))
+                        ReleaseCommitMutation.OWNER_REVISION -> policy.set(freshPolicy(8,keys()))
+                    }
+                    candidate
+                }
+            }
+        }
+        var grant:PcServerSessionGrant?=null
+        try {
+            val repo=buildRepository(context,storage,transport)
+            assertTrue(repo.updateProviderMode(AiProviderMode.AUTO) is AiWriteResult.Saved)
+            val id=(repo.createConversation() as AiWriteResult.Saved).snapshot.conversations.single().id
+            grant=requireNotNull(repo.grantPcServerSessionAfterDisclosure())
+            val before=(backing.load() as AiLoadResult.Success).snapshot
+            val beforeRaw=requireNotNull(prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))
+            assertFalse(before.preferences.isCloudConsentGranted)
+            assertTrue(before.conversations.single().messages.isEmpty())
+            armed=true
+            val result=repo.askPcServer(id,question,AiMode.LOCAL,requireNotNull(grant))
+            assertEquals(1,entries); assertTrue(transformed)
+            assertEquals(listOf(directory,"$origin/v1/probe/$probe","$origin/v2/challenge","$origin/v2/ask"),calls)
+            assertEquals(1,wire.challenges); assertEquals(1,wire.asks)
+            val after=(SharedPreferencesAiStorage(prefs).load() as AiLoadResult.Success).snapshot
+            val raw=requireNotNull(prefs.getString(SharedPreferencesAiStorage.SNAPSHOT_KEY,null))
+            val unchanged=before==after && beforeRaw==raw
+            val saved=result is AiWriteResult.Saved
+            println("PC_RELEASE_DURABLE_BOUNDARY phase=$phase calls=${calls.size} entries=$entries transformed=$transformed unchanged=$unchanged saved=$saved noNetwork1")
+            if(phase==ReleaseCommitMutation.NEVER) {
+                assertTrue(saved); assertNotEquals(beforeRaw,raw); assertEquals(before.preferences,after.preferences)
+                val rows=after.conversations.single().messages
+                assertEquals(2,rows.size); assertEquals(question,rows[0].text); assertEquals(answer,rows[1].text)
+                assertEquals(remote,rows[1].evidenceSummary)
+            } else {
+                assertTrue("PC_RELEASE_POLICY_PERSISTED phase=$phase",unchanged)
+                assertTrue(result is AiWriteResult.Failure)
+            }
+        } finally {
+            grant?.revoke(); assertTrue(prefs.edit().clear().commit()); context.deleteSharedPreferences(name)
+        }
+    }
 }

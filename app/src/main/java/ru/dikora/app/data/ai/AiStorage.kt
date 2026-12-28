@@ -10,6 +10,9 @@ import org.json.JSONObject
 interface AiStorage {
     fun load(): AiLoadResult
     fun update(transform: (AiSnapshot) -> AiSnapshot): AiWriteResult
+    /** Fail closed unless the storage can run a live guard immediately before commit. */
+    fun updateGuarded(beforeCommit: () -> Boolean, transform: (AiSnapshot) -> AiSnapshot): AiWriteResult =
+        AiWriteResult.Failure("Хранилище не поддерживает проверку разрешения перед записью.")
     fun clearHistory(): AiWriteResult
 
     companion object {
@@ -102,7 +105,10 @@ class SharedPreferencesAiStorage internal constructor(private val prefs: SharedP
 
     override fun load(): AiLoadResult = synchronized(STORE_LOCK) { readUnsafe() }
 
-    override fun update(transform: (AiSnapshot) -> AiSnapshot): AiWriteResult {
+    override fun update(transform: (AiSnapshot) -> AiSnapshot): AiWriteResult =
+        updateGuarded({ true }, transform)
+
+    override fun updateGuarded(beforeCommit: () -> Boolean, transform: (AiSnapshot) -> AiSnapshot): AiWriteResult {
         val lease = LocalRestoreWriteBarrier.instance.tryWriter()
             ?: return AiWriteResult.Failure("Запись временно заблокирована операцией восстановления.")
         return lease.use {
@@ -124,6 +130,10 @@ class SharedPreferencesAiStorage internal constructor(private val prefs: SharedP
                 } catch (_: Exception) {
                     return@synchronized AiWriteResult.Failure("Не удалось защитить API-ключ в Android Keystore. Настройки не изменены; повтори попытку или отключи облачный режим.")
                 }
+                val admitted = try { beforeCommit() }
+                catch (cancelled: java.util.concurrent.CancellationException) { throw cancelled }
+                catch (_: Exception) { false }
+                if (!admitted) return@synchronized AiWriteResult.Failure("Передача вопроса на сервер ПК не разрешена.")
                 val committed = runCatching { prefs.edit().putString(SNAPSHOT_KEY, encoded).commit() }.getOrDefault(false)
                 val observed = readUnsafe()
                 if (committed && observed is AiLoadResult.Success && observed.snapshot == next) AiWriteResult.Saved(next)
