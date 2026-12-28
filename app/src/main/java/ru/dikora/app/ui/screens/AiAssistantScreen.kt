@@ -431,7 +431,7 @@ fun AiAssistantScreen(
         val existingGrant = pcGrant
         val epoch = pcEpoch
         pcChecking = true
-        scope.launch {
+        scope.launch(Dispatchers.Main.immediate) {
             val offer = try {
                 withContext(Dispatchers.IO) { repository.canOfferPcServerSession() }
             } catch (cancelled: CancellationException) {
@@ -460,7 +460,7 @@ fun AiAssistantScreen(
         if (selectedMode != AiMode.LOCAL || snapshot?.preferences?.providerMode != AiProviderMode.AUTO) return
         val epoch = pcEpoch
         pcChecking = true
-        scope.launch {
+        scope.launch(Dispatchers.Main.immediate) {
             var obtained: PcServerSessionGrant? = null
             try {
                 // Capture before the cancellable dispatcher handoff, so cancellation can revoke it.
