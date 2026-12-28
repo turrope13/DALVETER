@@ -146,6 +146,17 @@ class AiRepository(
     suspend fun ask(conversationId: String, prompt: String, mode: AiMode): AiWriteResult =
         askAndSave(conversationId, prompt, mode, encyclopediaOnly = false)
 
+    internal fun guestAvailable(question: String): Boolean =
+        labEndpoint?.protocol == "https" && labEndpoint.file == "/v1/ask" &&
+            labEndpoint.userInfo == null && question.length in 1..500 &&
+            !question.startsWith("/") && '\n' !in question && '\r' !in question &&
+            labCard(question) != null
+
+    internal suspend fun askGuest(id: String, question: String): AiWriteResult {
+        if (!guestAvailable(question)) return AiWriteResult.Failure("Онлайн-помощник недоступен.")
+        return askAndSave(id, question, AiMode.LOCAL, encyclopediaOnly = false, guestConsent = true)
+    }
+
     suspend fun searchEncyclopedia(conversationId: String, query: String): AiWriteResult =
         askAndSave(conversationId, query, AiMode.KNOWLEDGE, encyclopediaOnly = true)
 
@@ -154,10 +165,11 @@ class AiRepository(
         prompt: String,
         mode: AiMode,
         encyclopediaOnly: Boolean,
+        guestConsent: Boolean = false,
     ): AiWriteResult {
         val enroll = prompt.trim().equals("/доступ", true) && mode == AiMode.LOCAL && !encyclopediaOnly
-        val hybrid = prompt.trimStart().startsWith("/онлайн", true)
-        val question = if (hybrid) {
+        val hybrid = guestConsent || prompt.trimStart().startsWith("/онлайн", true)
+        val question = if (hybrid && !guestConsent) {
             if (encyclopediaOnly || mode != AiMode.LOCAL)
                 return AiWriteResult.Failure("Выбери локального помощника.")
             val raw = Regex("""/онлайн +согласен +([^\r\n]{1,500})""", RegexOption.IGNORE_CASE).matchEntire(prompt.trim())
@@ -588,7 +600,7 @@ private suspend fun labRef(question: String, endpoint: java.net.URL): String? =
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         if (endpoint.protocol != "https" || endpoint.file != "/v1/ask" || endpoint.userInfo != null) return@withContext null
         val payload = org.json.JSONObject().put("question", question).toString().toByteArray(Charsets.UTF_8)
-        val auth = try { LabDevice.authorization(payload) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+        val auth = try { LabDevice.enroll(); LabDevice.authorization(payload) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
             ?: return@withContext null
         val connection = try { endpoint.openConnection() as javax.net.ssl.HttpsURLConnection } catch (_: java.io.IOException) { return@withContext null }
         try {
