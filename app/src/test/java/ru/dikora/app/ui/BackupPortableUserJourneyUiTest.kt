@@ -50,13 +50,25 @@ import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceEntry
 import ru.dikora.app.data.PlaceLoadResult
 import ru.dikora.app.data.PlaceUpdateResult
+import ru.dikora.app.data.backup.BackupArchiveManager
+import ru.dikora.app.data.backup.BackupRestoreMode
+import ru.dikora.app.data.backup.BackupRestoreExecutionStatus
+import ru.dikora.app.data.backup.BackupValidationStatus
+import ru.dikora.app.data.backup.BackupVerificationStatus
+import ru.dikora.app.data.journal.JournalDatabase
+import ru.dikora.app.data.journal.JournalEventEntity
+import ru.dikora.app.data.journal.JournalEventType
+import ru.dikora.app.data.journal.OutingEntity
+import ru.dikora.app.data.journal.OutingKind
+import ru.dikora.app.data.journal.OutingStatus
 import ru.dikora.app.ui.screens.BackupCenterScreen
 import ru.dikora.app.ui.theme.DikoraTheme
 
 /**
  * Actual public export and read-only validation through simulated Android SAF results.
  * Two fresh, distinct synthetic storage contexts, one real scratch ZIP. No external
- * providers, user records, real device, public restore or payload application.
+ * providers, user records, real device or public restore. The separate journal-only
+ * diagnostic uses explicit independent synthetic Room handles and internal payload application.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "w480dp-h1100dp")
@@ -181,6 +193,160 @@ class BackupPortableUserJourneyUiTest {
         }
     }
 
+    @Test fun journalArchiveSubsetUsesExplicitIndependentRoomDatabases() = runBlocking {
+        withContext(Dispatchers.IO) {
+            val app = RuntimeEnvironment.getApplication()
+            assertTrue(app.javaClass == Application::class.java)
+            val sandbox = RuntimeEnvironment.getTempDirectory().basePath.toFile().canonicalFile
+            val cache = app.cacheDir.canonicalFile
+            assertTrue(cache.toPath().startsWith(sandbox.toPath()) && cache != sandbox)
+            assertTrue(Files.isDirectory(cache.toPath(), LinkOption.NOFOLLOW_LINKS))
+            val root = Files.createTempDirectory(cache.toPath(), "dalveter-journal-portable-").toFile().canonicalFile
+            assertTrue(root.parentFile == cache && Files.isDirectory(root.toPath(), LinkOption.NOFOLLOW_LINKS))
+            val token = UUID.randomUUID().toString().replace("-", "")
+            val prefix = "backup_portable_${token}_"
+            val sourceName = "journal-portable-${token}-source.db"
+            val targetName = "journal-portable-${token}-target.db"
+            val sourcePath = app.getDatabasePath(sourceName).canonicalFile
+            val targetPath = app.getDatabasePath(targetName).canonicalFile
+            assertNotEquals(sourcePath, targetPath)
+            assertEquals(sourceName, sourcePath.name)
+            assertEquals(targetName, targetPath.name)
+            for (file in listOf(sourcePath, targetPath)) {
+                assertTrue(file.toPath().startsWith(sandbox.toPath()))
+                for (suffix in listOf("", "-wal", "-shm", "-journal")) {
+                    assertTrue(Files.notExists(File(file.path + suffix).toPath(), LinkOption.NOFOLLOW_LINKS))
+                }
+            }
+            val source = IsolatedContext(app, childDir(root, "source"), prefix + "source_", sourcePath)
+            val target = IsolatedContext(app, childDir(root, "target"), prefix + "target_", targetPath)
+            assertEquals(sourcePath, source.getDatabasePath("dikora_journal.db"))
+            assertEquals(targetPath, target.getDatabasePath("dikora_journal.db"))
+            assertNotEquals(source.filesDir.canonicalFile, target.filesDir.canonicalFile)
+            val legacy = app.getSharedPreferences("dikora_local", Context.MODE_PRIVATE)
+            assertFalse(legacy.contains("journal_entries"))
+            var sourceDb: JournalDatabase? = null
+            var targetDb: JournalDatabase? = null
+            try {
+                val a = JournalDatabase.create(app, sourceName).also { sourceDb = it }
+                val b = JournalDatabase.create(app, targetName).also { targetDb = it }
+                val outingA = OutingEntity(id = UUID.randomUUID().toString(), kind = OutingKind.FISHING,
+                    title = "Синтетический источник", startedAt = 1767000000000L,
+                    status = OutingStatus.COMPLETED, completedAt = 1767000001000L,
+                    updatedAt = 1767000001000L, openSlot = null)
+                val outingB = OutingEntity(id = UUID.randomUUID().toString(), kind = OutingKind.REST,
+                    title = "Синтетический приёмник", startedAt = 1767000010000L,
+                    status = OutingStatus.COMPLETED, completedAt = 1767000011000L,
+                    updatedAt = 1767000011000L, openSlot = null)
+                val eventA = JournalEventEntity(id = UUID.randomUUID().toString(), outingId = outingA.id,
+                    type = JournalEventType.NOTE, title = "Синтетическая заметка A", occurredAt = 1767000000500L)
+                val eventB = JournalEventEntity(id = UUID.randomUUID().toString(), outingId = outingB.id,
+                    type = JournalEventType.NOTE, title = "Синтетическая заметка B", occurredAt = 1767000010500L)
+                a.journalDao().insertOuting(outingA)
+                a.journalDao().insertEvent(eventA)
+                b.journalDao().insertOuting(outingB)
+                b.journalDao().insertEvent(eventB)
+                assertTrue(sourcePath.isFile && targetPath.isFile)
+                suspend fun assertRows(db: JournalDatabase, outings: Set<OutingEntity>, events: Set<JournalEventEntity>) {
+                    val dao = db.journalDao()
+                    val actualOutings = dao.getAllOutingsForBackup()
+                    val actualEvents = dao.getAllEventsForBackup()
+                    assertEquals(outings.size, actualOutings.size)
+                    assertEquals(events.size, actualEvents.size)
+                    assertEquals(outings, actualOutings.toSet())
+                    assertEquals(events, actualEvents.toSet())
+                    assertTrue(dao.getAllPhotosForBackup().isEmpty())
+                }
+                assertRows(a, setOf(outingA), setOf(eventA))
+                assertRows(b, setOf(outingB), setOf(eventB))
+                val aCalls = AtomicInteger()
+                val bCalls = AtomicInteger()
+                val ma = BackupArchiveManager(source) { aCalls.incrementAndGet(); a }
+                val mb = BackupArchiveManager(target) { bCalls.incrementAndGet(); b }
+                val archiveA = File(root, "source.zip")
+                val archiveB = File(root, "target.zip")
+                val planA = ma.prepare()
+                archiveA.outputStream().use { ma.write(it, planA) }
+                val planB = mb.prepare()
+                archiveB.outputStream().use { mb.write(it, planB) }
+                assertEquals(1, aCalls.get())
+                assertEquals(1, bCalls.get())
+                assertTrue(archiveA.length() in 1..8_000_000L && archiveB.length() in 1..8_000_000L)
+                val hashA = digest(archiveA.readBytes())
+                val hashB = digest(archiveB.readBytes())
+                fun checkedArchive(file: File, manager: BackupArchiveManager, outing: OutingEntity, event: JournalEventEntity): Map<String, String> {
+                    val report = file.inputStream().use { manager.validate(it) }
+                    assertEquals(BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+                    assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+                    val (data, media) = file.inputStream().use { manager.extractArchiveEntries(it) }
+                    assertTrue(media.isEmpty())
+                    val text = requireNotNull(data["data/journal.json"])
+                    val json = JSONObject(text)
+                    assertEquals(1, json.getJSONArray("outings").length())
+                    assertEquals(outing.id, json.getJSONArray("outings").getJSONObject(0).getString("id"))
+                    assertEquals(1, json.getJSONArray("events").length())
+                    val row = json.getJSONArray("events").getJSONObject(0)
+                    assertEquals(event.id, row.getString("id"))
+                    assertEquals(outing.id, row.getString("outingId"))
+                    assertEquals(0, json.getJSONArray("photos").length())
+                    return mapOf("data/journal.json" to text)
+                }
+                val incoming = checkedArchive(archiveA, ma, outingA, eventA)
+                val preimage = checkedArchive(archiveB, mb, outingB, eventB)
+                val aPrefs = source.nonEmptySnapshot()
+                val bPrefs = target.nonEmptySnapshot()
+                suspend fun assertUnchangedOutsideTargetRows() {
+                    assertRows(a, setOf(outingA), setOf(eventA))
+                    assertEquals(aPrefs, source.nonEmptySnapshot())
+                    assertEquals(bPrefs, target.nonEmptySnapshot())
+                    assertTrue(source.filesDir.list().orEmpty().isEmpty())
+                    assertTrue(target.filesDir.list().orEmpty().isEmpty())
+                    assertEquals(hashA, digest(archiveA.readBytes()))
+                    assertEquals(hashB, digest(archiveB.readBytes()))
+                    assertFalse(legacy.contains("journal_entries"))
+                }
+                for (mode in BackupRestoreMode.values()) {
+                    val denied = archiveA.inputStream().use { mb.restore(it, mode) }
+                    assertTrue(denied.isFailure)
+                    assertTrue(denied.exceptionOrNull()?.message.orEmpty().contains("заблокировано"))
+                    assertRows(b, setOf(outingB), setOf(eventB))
+                    assertUnchangedOutsideTargetRows()
+                }
+                assertEquals(1, bCalls.get())
+                println("BACKUP_JOURNAL_GATE_DENIED modes=2 explicitSource=1 explicitTarget=1 unchanged=1")
+                val merged = mb.applyPayload(incoming, emptyList(), BackupRestoreMode.MERGE_ADD_NEW, null)
+                assertEquals(BackupRestoreExecutionStatus.SUCCESS, merged.status)
+                assertRows(b, setOf(outingA, outingB), setOf(eventA, eventB))
+                assertUnchangedOutsideTargetRows()
+                val replay = mb.applyPayload(incoming, emptyList(), BackupRestoreMode.MERGE_ADD_NEW, null)
+                assertEquals(BackupRestoreExecutionStatus.SUCCESS, replay.status)
+                assertRows(b, setOf(outingA, outingB), setOf(eventA, eventB))
+                assertUnchangedOutsideTargetRows()
+                val reverted = mb.applyPayload(preimage, emptyList(), BackupRestoreMode.FULL_REPLACE, null)
+                assertEquals(BackupRestoreExecutionStatus.SUCCESS, reverted.status)
+                assertRows(b, setOf(outingB), setOf(eventB))
+                assertUnchangedOutsideTargetRows()
+                assertEquals(1, aCalls.get())
+                assertEquals(4, bCalls.get())
+                println("BACKUP_JOURNAL_SUBSET_ARCHIVE_RECEIPT merge=1 replay=1 preimage=1 roomRowsVerified=1 sourceUnchanged=1 targetRestored=1 fullMigration=0 restoreEnabled=0")
+            } finally {
+                targetDb?.close()
+                sourceDb?.close()
+                for ((name, file) in listOf(sourceName to sourcePath, targetName to targetPath)) {
+                    assertEquals(file, app.getDatabasePath(name).canonicalFile)
+                    if (file.isFile) assertTrue(app.deleteDatabase(name))
+                    for (suffix in listOf("", "-wal", "-shm", "-journal")) {
+                        assertTrue(Files.notExists(File(file.path + suffix).toPath(), LinkOption.NOFOLLOW_LINKS))
+                    }
+                }
+                source.clearOwnPrefs()
+                target.clearOwnPrefs()
+                assertTrue(root.canonicalFile.parentFile == cache && !Files.isSymbolicLink(root.toPath()))
+                assertTrue(root.deleteRecursively())
+            }
+        }
+    }
+
     private fun restoreBlocked() {
         compose.onNodeWithText("Восстановить из архива (временно отключено)")
             .performScrollTo().assertIsDisplayed().assertIsNotEnabled().assertHasNoClickAction()
@@ -264,7 +430,7 @@ class BackupPortableUserJourneyUiTest {
 
     /** All mutable storage paths/names are owned by this test; the real backing
      * Application is generic and already proven inside this Robolectric sandbox. */
-    private class IsolatedContext(base: Application, private val root: File, private val prefix: String) : ContextWrapper(base) {
+    private class IsolatedContext(base: Application, private val root: File, private val prefix: String, private val explicitJournalFile: File? = null) : ContextWrapper(base) {
         private val names = ConcurrentHashMap.newKeySet<String>()
         private fun own(name: String): File {
             require(name.matches(Regex("[a-z_]+")))
@@ -287,7 +453,7 @@ class BackupPortableUserJourneyUiTest {
         override fun getNoBackupFilesDir(): File = n
         override fun getDatabasePath(name: String): File {
             require(name.matches(Regex("[A-Za-z0-9_.-]+")) && name != "." && name != "..")
-            return File(d, name)
+            return if (name == "dikora_journal.db" && explicitJournalFile != null) explicitJournalFile else File(d, name)
         }
         override fun openOrCreateDatabase(name: String, mode: Int, factory: SQLiteDatabase.CursorFactory?): SQLiteDatabase =
             error("Synthetic portable preview must not open a database")

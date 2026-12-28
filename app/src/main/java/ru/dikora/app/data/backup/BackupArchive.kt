@@ -322,7 +322,12 @@ class BackupPlan internal constructor(
  * Local, read-only data collection and streaming archive writer/validator.
  * This does not apply a restore or merge: the current stores have no common generation/rollback layer.
  */
-class BackupArchiveManager(private val context: Context) {
+class BackupArchiveManager internal constructor(
+    private val context: Context,
+    private val journalDatabase: () -> JournalDatabase
+) {
+    constructor(context: Context) : this(context, { JournalDatabase.get(context) })
+
     suspend fun prepare(): BackupPlan = withContext(Dispatchers.IO) {
         globalOperationLock.withLock {
             prepareInternal()
@@ -377,7 +382,7 @@ class BackupArchiveManager(private val context: Context) {
                 .put("dikora_journal_preferences", takePrefs(journalFavorites, exact = setOf("favorite_outing_ids_v1"))))
         // Never call JournalDatabase.get() for a missing DB: its onCreate callback imports live legacy preferences.
         val journalSnapshot = if (context.getDatabasePath("dikora_journal.db").isFile) {
-            val db = JournalDatabase.get(context)
+            val db = journalDatabase()
             val dao = db.journalDao()
             db.withTransaction {
                 Triple(dao.getAllOutingsForBackup(), dao.getAllEventsForBackup(), dao.getAllPhotosForBackup())
@@ -1337,7 +1342,7 @@ class BackupArchiveManager(private val context: Context) {
                     incomingPhotos.add(JournalPhotoEntity(id, outingId, eventId, fileName, mimeType, addedAt))
                 }
 
-                val jDb = JournalDatabase.get(context)
+                val jDb = journalDatabase()
                 val jRepo = JournalRepository(jDb, InternalJournalPhotoStore(context), PlaceVisitStore(context))
                 jRepo.restoreJournal(incomingOutings, incomingEvents, incomingPhotos, replaceAll = (mode == BackupRestoreMode.FULL_REPLACE))
                 outingsCount = incomingOutings.size
