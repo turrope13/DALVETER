@@ -266,12 +266,14 @@ class SwissHubMastheadRootUiTest {
                     await(hasTestTag("dalveter-hub-more-search"),deadline).assertIsDisplayed()
                     actualTile(hubTag,"Все разделы",deadline)
                     completeText(hubTag,"Все разделы")
+                    actualTile(hubTag,"Помощник",deadline)
+                    completeText(hubTag,"Помощник")
                     null
                 }
                 else -> error("Unknown synthetic hub")
             }
             val artTag="$hubTag-swiss-photo"
-            val art=if(reference!=null) {
+            val art=if(reference!=null && slug=="outing") {
                 val remaining=deadline-System.nanoTime()
                 check(remaining>0) { "Fixed Swiss photo readiness deadline exceeded" }
                 compose.waitUntil(minOf(20_000L,TimeUnit.NANOSECONDS.toMillis(remaining).coerceAtLeast(1L))) {
@@ -287,42 +289,68 @@ class SwissHubMastheadRootUiTest {
             }
             assertReadyGuest()
             println("SWISS_HUB_MASTHEAD_CONTROLS_OK hub=$slug")
-            val tag="$hubTag-swiss-masthead"
-            val count=compose.onAllNodesWithTag(tag,useUnmergedTree=true).fetchSemanticsNodes().size
-            assertTrue("SWISS_HUB_MASTHEAD_REQUIRED hub=$slug actual=$count",count==1)
-            val masthead=compose.onNodeWithTag(tag,useUnmergedTree=true).assertIsDisplayed().assertHasNoClickAction()
-            val brand=compose.onNodeWithTag("$hubTag-swiss-wordmark",useUnmergedTree=true)
-                .assertIsDisplayed().assertHasNoClickAction()
-            val mark=compose.onNodeWithTag("$hubTag-swiss-mark",useUnmergedTree=true)
-                .assertIsDisplayed().assertHasNoClickAction().assertWidthIsEqualTo(37.dp).assertHeightIsEqualTo(27.dp)
-            val dash=compose.onNodeWithTag("$hubTag-swiss-dash",useUnmergedTree=true)
-                .assertIsDisplayed().assertHasNoClickAction().assertWidthIsEqualTo(27.dp).assertHeightIsEqualTo(4.dp)
-            val rule=compose.onNodeWithTag("$hubTag-swiss-masthead-rule",useUnmergedTree=true)
-                .assertIsDisplayed().assertHasNoClickAction().assertHeightIsEqualTo(1.dp)
-            val subtitle=compose.onNodeWithText("АУТДОР / ПУТЕШЕСТВИЯ",useUnmergedTree=true).assertIsDisplayed()
-            listOf(masthead,brand,mark,dash,rule,subtitle).forEach { assertUnclipped(it,"reference masthead") }
-            val layouts=mutableListOf<TextLayoutResult>()
-            brand.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(layouts))}
-            val l=layouts.single()
-            assertEquals("DALVETER",l.layoutInput.text.text)
-            assertEquals(31.sp,l.layoutInput.style.fontSize)
-            assertEquals(FontWeight.Black,l.layoutInput.style.fontWeight)
-            assertEquals("DALVETER".length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
-            assertFalse(l.didOverflowHeight || l.multiParagraph.didExceedMaxLines || l.isLineEllipsized(0))
-            val brandB=brand.fetchSemanticsNode().boundsInWindow
-            val markB=mark.fetchSemanticsNode().boundsInWindow
-            val dashB=dash.fetchSemanticsNode().boundsInWindow
-            val ruleB=rule.fetchSemanticsNode().boundsInWindow
-            val subB=subtitle.fetchSemanticsNode().boundsInWindow
-            assertTrue(brandB.right<=markB.left && markB.right<=dashB.left)
-            assertTrue(abs(markB.center.y-dashB.center.y)<=5f)
-            assertTrue(subB.top>=brandB.bottom-1f && ruleB.top>=subB.bottom-1f)
-            assertTrue("Reference masthead rule y≈76",ruleB.bottom in 70f..82f)
-            val following=if(art!=null)art else compose.onNodeWithTag("$hubTag-search").fetchSemanticsNode().boundsInWindow
-            assertTrue("Reference photo/search starts y≈149",following.top in 141f..157f)
-            verifyNativeBrand(markB,dashB,swiss.accent.toArgb())
-            assertReadyGuest()
-            println("SWISS_HUB_MASTHEAD_NATIVE_OK hub=$slug passive=1 rule=1 reference=1")
+            if(slug=="outing") {
+                val tag="$hubTag-swiss-masthead"
+                val count=compose.onAllNodesWithTag(tag,useUnmergedTree=true).fetchSemanticsNodes().size
+                assertTrue("SWISS_HUB_MASTHEAD_REQUIRED hub=$slug actual=$count",count==1)
+                val masthead=compose.onNodeWithTag(tag,useUnmergedTree=true).assertIsDisplayed().assertHasNoClickAction()
+                val brand=compose.onNodeWithTag("$hubTag-swiss-wordmark",useUnmergedTree=true)
+                    .assertIsDisplayed().assertHasNoClickAction()
+                val mark=compose.onNodeWithTag("$hubTag-swiss-mark",useUnmergedTree=true)
+                    .assertIsDisplayed().assertHasNoClickAction().assertWidthIsEqualTo(37.dp).assertHeightIsEqualTo(27.dp)
+                val dash=compose.onNodeWithTag("$hubTag-swiss-dash",useUnmergedTree=true)
+                    .assertIsDisplayed().assertHasNoClickAction().assertWidthIsEqualTo(27.dp).assertHeightIsEqualTo(4.dp)
+                val rule=compose.onNodeWithTag("$hubTag-swiss-masthead-rule",useUnmergedTree=true)
+                    .assertIsDisplayed().assertHasNoClickAction().assertHeightIsEqualTo(1.dp)
+                val subtitle=compose.onNodeWithText("АУТДОР / ПУТЕШЕСТВИЯ",useUnmergedTree=true).assertIsDisplayed()
+                listOf(masthead,brand,mark,dash,rule,subtitle).forEach { assertUnclipped(it,"reference masthead") }
+                val layouts=mutableListOf<TextLayoutResult>()
+                brand.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(layouts))}
+                val l=layouts.single()
+                assertEquals("DALVETER",l.layoutInput.text.text)
+                assertEquals(31.sp,l.layoutInput.style.fontSize)
+                assertEquals(FontWeight.Black,l.layoutInput.style.fontWeight)
+                assertEquals("DALVETER".length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
+                assertFalse(l.didOverflowHeight || l.multiParagraph.didExceedMaxLines || l.isLineEllipsized(0))
+                val brandB=brand.fetchSemanticsNode().boundsInWindow
+                val markB=mark.fetchSemanticsNode().boundsInWindow
+                val dashB=dash.fetchSemanticsNode().boundsInWindow
+                val ruleB=rule.fetchSemanticsNode().boundsInWindow
+                val subB=subtitle.fetchSemanticsNode().boundsInWindow
+                assertTrue(brandB.right<=markB.left && markB.right<=dashB.left)
+                assertTrue(abs(markB.center.y-dashB.center.y)<=5f)
+                assertTrue(subB.top>=brandB.bottom-1f && ruleB.top>=subB.bottom-1f)
+                assertTrue("Reference masthead rule y≈76",ruleB.bottom in 70f..82f)
+                val following=if(art!=null)art else compose.onNodeWithTag("$hubTag-search").fetchSemanticsNode().boundsInWindow
+                // Outing's redundant explanatory subtitle was intentionally removed by the
+                // accepted concise direct-action contract. Keep exact masthead and photo grammar.
+                compose.onAllNodesWithText("Подготовка, работа в поле и история поездок",useUnmergedTree=true).assertCountEquals(0)
+                val outingTitle=compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(hubTag)) and
+                    SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true).assertIsDisplayed()
+                val outingTitleBounds=outingTitle.fetchSemanticsNode().boundsInWindow
+                val photoGap=following.top-outingTitleBounds.bottom
+                assertTrue("Concise outing photo starts y≈128 actual=${following.top}",following.top in 122f..134f)
+                assertTrue("Actual title to photo gap 8dp actual=$photoGap",photoGap in 7f..9f)
+                println("SWISS_OUTING_CONCISE_PHOTO_GEOMETRY_OK subtitle=0 titleGap=$photoGap photoY=${following.top}")
+                verifyNativeBrand(markB,dashB,swiss.accent.toArgb())
+                assertReadyGuest()
+                println("SWISS_HUB_MASTHEAD_NATIVE_OK hub=$slug passive=1 rule=1 reference=1")
+            } else {
+                listOf("masthead","wordmark","mark","dash","masthead-rule").forEach { suffix ->
+                    compose.onNodeWithTag("$hubTag-swiss-$suffix",useUnmergedTree=true).assertDoesNotExist()
+                }
+                compose.onAllNodesWithText("АУТДОР / ПУТЕШЕСТВИЯ",useUnmergedTree=true).assertCountEquals(0)
+                val title=compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(hubTag)) and
+                    SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true).assertIsDisplayed()
+                val layouts=mutableListOf<TextLayoutResult>()
+                title.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(layouts))}
+                val layout=layouts.single()
+                assertEquals(31.sp,layout.layoutInput.style.fontSize)
+                assertEquals(FontWeight(780),layout.layoutInput.style.fontWeight)
+                verifyNativeCompactTitle(title.fetchSemanticsNode().boundsInWindow,swiss.ink.toArgb(),swiss.canvas.toArgb())
+                assertReadyGuest()
+                println("SWISS_HUB_COMPACT_HEADER_NATIVE_OK hub=$slug title=1 masthead=0 photo=0 directControls=2")
+            }
             if (slug == "tools") {
                 // The same real Map/Places and offline controls follow the field kit; reveal them by actual scrolling.
                 // Never invoke either callback, preserve their original peer geometry and complete text checks.
@@ -682,6 +710,31 @@ class SwissHubMastheadRootUiTest {
             val g=l.getBoundingBox(index)
             assertTrue(g.left>=-1f && g.right<=bounds.width+1f && g.top>=-1f && g.bottom<=bounds.height+1f)
         } }
+    }
+
+    /** Actual compact title native ink and canvas, not an absent old brand. */
+    private fun verifyNativeCompactTitle(bounds:Rect,ink:Int,canvas:Int) {
+        compose.runOnIdle {
+            val view=compose.activity.window.decorView
+            assertTrue(view.isAttachedToWindow && view.width==390 && view.height==844)
+            val origin=IntArray(2);view.getLocationInWindow(origin)
+            val bitmap=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(bitmap))
+                val left=(bounds.left-origin[0]).roundToInt();val right=(bounds.right-origin[0]).roundToInt()
+                val top=(bounds.top-origin[1]).roundToInt();val bottom=(bounds.bottom-origin[1]).roundToInt()
+                assertTrue(left>=0&&right<=bitmap.width&&top>=0&&bottom<=bitmap.height)
+                var inkCount=0;var canvasCount=0
+                fun delta(a:Int,b:Int)=listOf(16,8,0).sumOf{shift->abs(((a shr shift) and 255)-((b shr shift) and 255))}
+                for(y in top until bottom)for(x in left until right) {
+                    val pixel=bitmap.getPixel(x,y)
+                    assertEquals(255,android.graphics.Color.alpha(pixel))
+                    if(delta(pixel,ink)<=18)inkCount++
+                    if(delta(pixel,canvas)<=18)canvasCount++
+                }
+                assertTrue("Actual compact title has native foreground and canvas",inkCount>=20&&canvasCount>=20)
+            } finally {bitmap.recycle()}
+        }
     }
 
     /** Native in-memory pixel proof only: no previewDir, PNG, artifact or export. */
