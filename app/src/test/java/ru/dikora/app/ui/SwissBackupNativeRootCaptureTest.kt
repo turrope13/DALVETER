@@ -159,7 +159,9 @@ class SwissBackupNativeRootCaptureTest {
         val emptyNamespaces = listOf("dikora_planner", "dikora_planner_favorites", "dikora_planner_gear_prep",
             "dikora_planner_trip_links", "dikora_journal_preferences", "dikora_journal_gear", "dikora_gear", "dikora_place_visits",
             "dikora_weather", "dalveter_met_city_pilot", "dikora_safety", "dikora_knowledge_personal", "dikora_knowledge_search", "dikora_knowledge_collections", "dikora_ai", "dikora_community", "dikora_knowledge_catalog")
+        var privacyCheckOrdinal=0
         fun assertRawUnchanged() {
+            privacyCheckOrdinal++
             for(permission in permissions) assertEquals(PackageManager.PERMISSION_DENIED,context.checkSelfPermission(permission))
             assertFalse("No synthetic pilot retry files",Files.exists(context.filesDir.resolve("met-city-pilot").toPath(),LinkOption.NOFOLLOW_LINKS))
             assertTrue("Only synthetic guest with no region", store.homeRegionId == null &&
@@ -170,8 +172,11 @@ class SwissBackupNativeRootCaptureTest {
                 local.contains("journal_entries") == legacyPresent)
             assertTrue("Saved places unchanged", local.getString("saved_places", null) == places &&
                 local.contains("saved_places") == placesPresent)
-            for (name in emptyNamespaces) assertTrue("Only empty synthetic domain namespaces",
-                context.getSharedPreferences(name, Context.MODE_PRIVATE).all.isEmpty())
+            for ((ordinal,name) in emptyNamespaces.withIndex()) {
+                val entries=context.getSharedPreferences(name, Context.MODE_PRIVATE).all
+                println("BACKUP_NATIVE_NAMESPACE_DIAG case=$case check=$privacyCheckOrdinal ordinal=$ordinal keys=${entries.size.coerceAtMost(10000)} capped=${if(entries.size>10000)1 else 0}")
+                assertTrue("Only empty synthetic domain namespaces",entries.isEmpty())
+            }
             assertSame(externalActivityBefore,shadowOf(RuntimeEnvironment.getApplication()).peekNextStartedActivity())
             assertSame(activityLaunchBefore,shadowOf(compose.activity).peekNextStartedActivity())
             val archiveLike=listOf(context.filesDir,context.cacheDir).flatMap { it.listFiles().orEmpty().toList() }
