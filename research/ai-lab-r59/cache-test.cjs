@@ -1,0 +1,20 @@
+const {cachedTaxonomy,lookup}=require('./lab.cjs')
+const assert=require('node:assert/strict')
+async function run(){
+ let calls=0
+ const pick=cachedTaxonomy(async q=>[++calls===1?-1:lookup(q)])
+ assert.equal((await pick('Лещ'))[0],-1)
+ assert.equal((await pick('Лещ'))[0],lookup('Лещ'))
+ assert.equal((await pick('Покажи лещ'))[0],lookup('Лещ'))
+ assert.equal(calls,2)
+ await pick('Как планировать маршрут?')
+ await pick('Как планировать маршрут?')
+ assert.equal(calls,4)
+ const ctrl=new AbortController()
+ ctrl.abort()
+ await pick('Рысь',ctrl.signal)
+ await pick('Рысь')
+ assert.equal(calls,6)
+ console.log('Taxonomy cache PASS')
+}
+run().catch(e=>{console.error(e.name);process.exitCode=1})
