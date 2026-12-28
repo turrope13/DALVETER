@@ -265,8 +265,9 @@ class AiRepository(
         } else if (hybrid) {
             prepareGuestCatalog()
             val card = article(question)
+            val overview = card != null && card.size >= 6 && wantsR59Overview(question)
             val matched = preferences.providerMode == AiProviderMode.AUTO && card != null && !structured &&
-                labEndpoint != null && labRef(r59PublicPrompt(card), labEndpoint) == card[0]
+                labEndpoint != null && labRef(if (overview) "Обзор R59: " + card[1] else r59PublicPrompt(card), labEndpoint) == card[0]
             val note = if (!matched) "" else when (card?.get(0)) {
                 "fish-perch-eu" -> "Поиск по латинскому названию ведёт к карточке вида. По нему нельзя подтвердить признаки конкретной рыбы."
                 "gear-layering" -> "Комплект подбирают по условиям выхода."
@@ -275,8 +276,8 @@ class AiRepository(
                 else -> ""
             }
             AiAnswer(text = if (card == null) "Недостаточно проверенных данных R59. Открой поиск по энциклопедии."
-                else (if (matched) "Qwen + R59 · " else "Офлайн · ") + card[1] + "\n" + r59Details(question, card) + if (note.isBlank()) "" else "\n$note",
-                mode = mode, insufficientData = card == null || (taxonKey(question).startsWith("где ") && card.size != 6), evidenceSummary = "R59 · источники указаны отдельно для каждого фрагмента")
+                else (if (matched) "Qwen + R59 · " else "Офлайн · ") + card[1] + "\n" + r59Details(question, card) + (if (overview) r59Overview(card) else "") + if (note.isBlank()) "" else "\n$note",
+                mode = mode, insufficientData = card == null || (taxonKey(question).startsWith("где ") && card.size != 8), evidenceSummary = "R59 · источники указаны отдельно для каждого фрагмента")
         } else if (encyclopediaOnly) {
             engine.searchEncyclopedia(question, context.records).let { result ->
                 if (context.warnings.isEmpty()) result
