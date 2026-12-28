@@ -1,0 +1,606 @@
+name: DALVETER Safety combined R59 Safety targeted152 (141 plus 11) (no packages)
+on:
+  push:
+    branches: ['integration/petro-combined-r59-safety152-targeted-20261228']
+    paths: ['.github/workflows/petro-combined-r59-safety152-targeted.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-combined-r59-safety152-targeted
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-combined-r59-safety152-targeted-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '9f1ffe72d4055d8f9397ba785bc7a5c42ae318cf' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[combined-r59-safety152-targeted]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SOURCE: 9f1ffe72d4055d8f9397ba785bc7a5c42ae318cf
+      SOURCE_TREE: a9b000ab4097d9731d140a52301f6650bbaa1885
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+
+      - name: Verify exact combined source and immutable35-path Safety overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          prior=a9f67738b0264790fbf82efa097590c9e132e90d
+          prior_tree=315c54a5f9b5ccaa808895f0658fd29da68e69c8
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $prior"
+          test "$(git rev-parse "$prior^{tree}")" = "$prior_tree"
+          w=.github/workflows/petro-combined-r59-safety152-targeted.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          cat > "$RUNNER_TEMP/safety-overlay-pins.txt" <<'PINS'
+          M 666b897997158ed5db3ce07ad321b2acd2c8da49 f44a7bceb9af554644053153238e48f9c77c82ad app/src/main/java/ru/dikora/app/MainActivity.kt
+          A b5f2930c69bb21753ac168a2c0dbff252c22fa66 - app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconciler.kt
+          A a23bc0c38f3abffa51280226da087490a38a8822 - app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanResolution.kt
+          A 1412617f1204f7bf160fedfdde8d8da308826e7d - app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStore.kt
+          A 4f49eaec5e3d9b1e7b2f8ac71c7d836f47216230 - app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredReconciliationEligibility.kt
+          A bf8adc4d27d5c81db4adbc76b449c8792f0a0ed4 - app/src/main/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNotice.kt
+          A bd3c39aefcec9b5f60d8a6c902f1ec685133218b - app/src/main/java/ru/dikora/app/data/safety/SafetyReceiverAdmission.kt
+          A b2ef9f5a083cbce628aafa8a341a49e634269817 - app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryProjection.kt
+          A e159bb04e8ca6eb7b76aca1932c0968307b82307 - app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolder.kt
+          M 4b58edcb72b85befd835facc03eae8000b0dbab6 4bbdb9ebb747193ce0f7ae7cd6897ea5f7564f2a app/src/main/java/ru/dikora/app/data/safety/SafetyReminderReconciler.kt
+          M 4c9055da951893215cf0583d8e9bf9e3c0e0dbd7 a27f4de9a8cda7d1e0d211c9093d953aa0e141d5 app/src/main/java/ru/dikora/app/data/safety/SafetyReminderScheduler.kt
+          M a90adda000f3d0746e86df71e2176c1e8c54d90a 81a5aea48665dc0718525b9ff1e709f40dd82998 app/src/main/java/ru/dikora/app/data/safety/SafetyStorage.kt
+          A 1a85405626e6ab3d632020374b0af688d86d5942 - app/src/main/java/ru/dikora/app/ui/screens/SafetyRecoveryReadOnlyHost.kt
+          M d1fb5e2122882bef0375c4bb37c99787804d6327 9e376b0403b5e40a78f593f338ae953d42ad4a16 app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt
+          A 4067809849ae919e229c1a10000a78c4b2d26397 - app/src/test/java/ru/dikora/app/data/safety/SafetyBootStartupGuardTest.kt
+          A 7f1a54ecc45a5f6907dbc04e45192a96bc9e2348 - app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconcilerFaultTest.kt
+          A 5d45055cdfe535eae075db5411e2efe160c3c10f - app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanReconcilerTest.kt
+          A 60f410c21d14b4bfa7741c2f1e5593dce4165e0b - app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanResolutionFaultTest.kt
+          A 9fc6cb3fdfd96ba3896b9c7606acdd8489240958 - app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredCurrentPlanResolutionTest.kt
+          A 555c64f8f17b86678bfc0e45417231db56894c96 - app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredMarkerStoreTest.kt
+          A e82ebc843b52c5c425003776a328af61fc6ad6b6 - app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredReconciliationEligibilityDriftTest.kt
+          A 21aa555b8019831ee1fb641fc8cf7af9dca35426 - app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredReconciliationEligibilityTest.kt
+          A 7ad0070df32c3a2e36d014148a14eaef36f6b90a - app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNoticeFailureTest.kt
+          A 630be69a8926146e31c6e4ddbe93dcba68392cce - app/src/test/java/ru/dikora/app/data/safety/SafetyDeferredRecoveryNoticeTest.kt
+          A 7c107d105b93c9d188ceea9d861d47342e1917bd - app/src/test/java/ru/dikora/app/data/safety/SafetyDualReceiverDeferredIntegrationTest.kt
+          A 78c8a11ee4f486dffa6eb60368f8f4d77cecbff1 - app/src/test/java/ru/dikora/app/data/safety/SafetyDualReceiverInterleavingTest.kt
+          A c12339e3fcb684912ee80372bb00cfe56c383764 - app/src/test/java/ru/dikora/app/data/safety/SafetyReceiverNormalBehaviorTest.kt
+          A ef8e932188db81469544d380cb08afe2e625a309 - app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryProducerCorrelationTest.kt
+          A 19e7c5edcce642d01f51c732781a2ae149252e51 - app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryProjectionDriftTest.kt
+          A 590be24384b5ba51d4d3469b7edb4e2ab54ea062 - app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryProjectionTest.kt
+          A 6752c9ac057c6a1bd57a4b442604b0770b42098d - app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshDeadlineTest.kt
+          A 39771426b36d02ffe7610b2114f837d37708e977 - app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolderTest.kt
+          A 5154e97dafa7ee7cb8168ad07c464ef129ca1e05 - app/src/test/java/ru/dikora/app/data/safety/SafetyReminderStartupGuardTest.kt
+          A 422bc921d848fcd4f8d9aa0d3248ac1283be9b65 - app/src/test/java/ru/dikora/app/ui/SafetyRecoveryHostDeadlineTest.kt
+          A 9c0500cff5e91b401b666f2401223900ed820bfe - app/src/test/java/ru/dikora/app/ui/SafetyRecoveryRootUiTest.kt
+          PINS
+          test "$(wc -l < "$RUNNER_TEMP/safety-overlay-pins.txt")" = 35
+          test "$(grep -c '^A ' "$RUNNER_TEMP/safety-overlay-pins.txt")" = 30
+          test "$(grep -c '^M ' "$RUNNER_TEMP/safety-overlay-pins.txt")" = 5
+          test "$(git diff --name-status "$prior" "$SOURCE")" = "$(awk '{print $1 "\t" $4}' "$RUNNER_TEMP/safety-overlay-pins.txt")"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/combined-safety-source.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          while read -r status new old path; do
+            test "$(git rev-parse "HEAD:$path")" = "$new"
+            test "$(git rev-parse "$SOURCE:$path")" = "$new"
+            if [[ "$status" = A ]]; then
+              test "$old" = -
+              if git cat-file -e "$prior:$path" 2>/dev/null; then exit 1; fi
+              git update-index --force-remove "$path"
+            else
+              test "$status" = M
+              test "$(git rev-parse "$prior:$path")" = "$old"
+              git update-index --cacheinfo "100644,$old,$path"
+            fi
+          done < "$RUNNER_TEMP/safety-overlay-pins.txt"
+          test "$(git write-tree)" = "$prior_tree"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/combined-safety-source.index"
+          test -z "$(git status --porcelain)"
+          git diff --check "$SOURCE" HEAD
+          test ! -e app/src/test/java/ru/dikora/app/ui/SafetyRecoveryReadOnlyHostLifecycleDiagnosticTest.kt
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f395347db9c7c80d2c86383bbd8f84d2043787be
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/AndroidManifest.xml)" = 0b8c8f077e1223adf51bf48f69fa4cae69140c85
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyDeadlineStatus.kt)" = 8d4ca017437df84ccd3fcde85df59a9c4a8dd523
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyAlarmDecisionTest.kt)" = 0e513a153e1e733673d0b2626d3faa427e47e16b
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+
+
+
+
+
+      - name: Bind exact accepted Safety152 Profile4 and factual AI14 receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          for pair in 52204502696:161433745605 52204365184:161433320048 52203444204:161430326641; do
+            run="${pair%:*}"; job="${pair#*:}"
+            curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/$run" > "$RUNNER_TEMP/prior-$run.json"
+            curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/$job" > "$RUNNER_TEMP/prior-$job.json"
+            curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/$job/logs" > "$RUNNER_TEMP/prior-$job.log"
+          done
+          python3 - <<'PYBIND'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          prior=[
+              (52204502696,161433745605,'daecf431abfefb441da865ce5cdc883331c4203c','integration/petro-safety-deferred-marker-red-20261227','.github/workflows/petro-safety-recovery-aggregate152.yml',
+               ('Verify exact host GREEN17 parent and workflow-only aggregate scope','Bind actual RESUMED host GREEN17','Run exact141 retained139 plus 2 actual native root contracts','Require exact141 actual Safety root strict GREEN without packages','Run fresh exact11 distinct deadline cases','Require exact11 distinct deadline strict GREEN without packages','Require exact aggregate unique152 without packages'),
+               'SAFETY_AGGREGATE152_ACCEPTED exact152 suites22 original141=true distinctDeadline11=true skips0 zeroFailures=true actualRoot=true actualHost=true noPackages=true originalCauseUnknown=true noGateClaim=true publicRestore=false productRelease=false'),
+              (52204365184,161433320048,'4880b6c4aaf7a08687e83539f70133b6f0214d95','integration/petro-combined-r59-profile-heading-targeted-20261228','.github/workflows/petro-combined-r59-profile-heading-targeted.yml',
+               ('Verify exact combined source and workflow-only scope','Bind exact prior Profile11 and heading2 GREEN receipts','Run exact normal and large Profile heading root tests','Require exact two normal and compact heading GREENs','Run exact two unchanged strict Profile card role roots without packaging','Require exact two GREEN roots and fourteen correct Profile button roles','Require exact four disjoint passing XML identities'),
+               'COMBINED_PROFILE_HEADING_TARGETED_ACCEPTED exact=4 pass=4 new=2 retained=2 classes=2 digest=d9e987ddfbdaf321ecd914727d5ee515dc3b7e5a27663626f9b06e2df17f7ed9 packages=0 factual14=not_assessed'),
+              (52203444204,161430326641,'a2a41e2bd7cbebfbbfc8a342c4b2612cbf75df8f','integration/petro-combined-r59-ai-factual-profile-source-20261228','.github/workflows/petro-combined-r59-ai-factual-profile-targeted.yml',
+               ('Verify exact factual AI source-only overlay and immutable prior integration','Bind prior exact combined104 Gear10 Profile11 and AI7 GREEN receipts','Run exact new two and full unchanged twelve pure JVM controls','Require all fourteen distinct pure JVM passes and actual scoped or omitted content'),
+               'COMBINED_FACTUAL_TARGETED_ACCEPTED exact14 new2 old12 priorFiveSubset=5 suites4 skips0 duplicate0 body=1 status=1 scope=1 caveat=1 omissionCases=4 selectedControl=1 noModel=1 noExternalCall=1')]
+          for r,j,head,branch,path,steps,marker in prior:
+              run=json.loads((temp/f'prior-{r}.json').read_text())
+              job=json.loads((temp/f'prior-{j}.json').read_text())
+              assert run['id']==r and run['head_sha']==head and run['head_branch']==branch and run['path'].split('@',1)[0]==path
+              assert run['event']=='push' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
+              assert run['repository']['full_name']==run['head_repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+              assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+              assert job['id']==j and job['run_id']==r and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+              actual={step['name']:(step['status'],step['conclusion']) for step in job['steps']}
+              for n in ('Checkout exact SHA without retained credentials',)+steps:assert actual.get(n)==('completed','success')
+              lines=[m[1] for l in (temp/f'prior-{j}.log').read_text(errors='strict').splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+              assert lines.count(marker)==1
+              if r==52204502696:
+                  assert sum(l.startswith('SAFETY_PHASE4F1_GREEN_PASS ') for l in lines)==141
+                  assert sum(l.startswith('SAFETY_HOST_DEADLINE_GREEN_PASS ') for l in lines)==11
+              print('COMBINED_SAFETY_PRIOR_BOUND',r,j)
+          PYBIND
+          rm -f "$RUNNER_TEMP"/prior-*.log
+      - name: Run exact141 retained139 plus 2 actual native root contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.safety.SafetyDeferredMarkerStoreTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredRecoveryNoticeTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredRecoveryNoticeFailureTest' --tests 'ru.dikora.app.data.safety.SafetyBootStartupGuardTest' --tests 'ru.dikora.app.data.safety.SafetyReminderStartupGuardTest' --tests 'ru.dikora.app.data.safety.SafetyDualReceiverDeferredIntegrationTest' --tests 'ru.dikora.app.data.safety.SafetyDualReceiverInterleavingTest' --tests 'ru.dikora.app.data.safety.SafetyReceiverNormalBehaviorTest' --tests 'ru.dikora.app.data.safety.SafetyAlarmDecisionTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredReconciliationEligibilityTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredReconciliationEligibilityDriftTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredCurrentPlanReconcilerTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredCurrentPlanReconcilerFaultTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredCurrentPlanResolutionTest' --tests 'ru.dikora.app.data.safety.SafetyDeferredCurrentPlanResolutionFaultTest' --tests 'ru.dikora.app.data.safety.SafetyRecoveryProjectionTest' --tests 'ru.dikora.app.data.safety.SafetyRecoveryProjectionDriftTest' --tests 'ru.dikora.app.data.safety.SafetyRecoveryRefreshHolderTest' --tests 'ru.dikora.app.data.safety.SafetyRecoveryProducerCorrelationTest' --tests 'ru.dikora.app.ui.SafetyRecoveryRootUiTest' )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-staged-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-staged-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-staged-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-staged-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-staged-test.rc"
+          echo "SAFETY_PHASE4F1_GREEN_GRADLE_RC=$rc"
+          # Print bounded source locations and test identities only, never raw XML/messages/stacks.
+          python3 - <<'PYDIAG'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          log=temp/'primary-staged-test.log'
+          assert log.is_file() and not log.is_symlink() and log.stat().st_size<=40_000_000
+          lines=log.read_text(errors='replace').splitlines()
+          compiler=[]; tasks=set()
+          categories=('Unresolved reference','Type mismatch','Argument type mismatch','Cannot infer a type','Cannot infer type','Overload resolution ambiguity','None of the following','Unresolved symbol','Expecting','Conflicting overloads','No value passed','Too many arguments','Cannot access','Public function exposes','This declaration is opt-in','Not enough information')
+          for line in lines:
+            m=re.match(r'^e:\s+.*?([A-Za-z_][A-Za-z_0-9]*\.kt):(?:(\d+)(?::(\d+))?|\s*\((\d+),\s*(\d+)\))[: ]*(.*)$',line)
+            if m:
+              file=m[1];row=m[2] or m[4];col=m[3] or m[5] or '0'
+              kind=next((x for x in categories if m[6].startswith(x)),'Other Kotlin diagnostic')
+              compiler.append((file,row,col,kind))
+            m=re.fullmatch(r'> Task (:[A-Za-z_0-9:]+) FAILED',line)
+            if m: tasks.add(m[1])
+          for file,row,col,kind in compiler[:30]:
+            print(f'SAFETY_PHASE4F1_DIAG_COMPILER file={file} line={row} col={col} kind={kind}')
+          for task in sorted(tasks)[:12]: print('SAFETY_PHASE4F1_DIAG_TASK',task)
+          print(f'SAFETY_PHASE4F1_DIAG_COMPILER_COUNT total={len(compiler)}')
+          results=Path('app/build/test-results/testDebugUnitTest')
+          paths=sorted(results.glob('TEST-*.xml'))
+          assert len(paths)<=30
+          failures=0; total=0; skips=0
+          def safe(value): return value if re.fullmatch(r'[A-Za-z_0-9.$]+',value or '') else 'unclassified'
+          for path in paths:
+            assert path.is_file() and not path.is_symlink() and path.stat().st_size<=8_000_000
+            root=ET.parse(path).getroot()
+            for testcase in root.iter('testcase'):
+              total+=1;skips+=testcase.find('skipped') is not None
+              for failure in list(testcase.findall('failure'))+list(testcase.findall('error')):
+                failures+=1
+                if failures>20: continue
+                cls=safe(testcase.get('classname'));method=safe(testcase.get('name'));kind=safe(failure.get('type'))
+                print(f'SAFETY_PHASE4F1_DIAG_TEST_FAILURE class={cls} method={method} type={kind}')
+                frames=[]
+                for line in (failure.text or '').splitlines():
+                  m=re.search(r'\bat (ru\.dikora\.[A-Za-z_0-9.$]+)\(([A-Za-z_0-9.]+\.kt):(\d+)\)',line)
+                  if m and m.groups() not in frames: frames.append(m.groups())
+                for method_frame,file,row in frames[:6]:
+                  print(f'SAFETY_PHASE4F1_DIAG_FRAME method={method_frame} file={file} line={row}')
+          print(f'SAFETY_PHASE4F1_DIAG_RESULT suites={len(paths)} tests={total} failures={failures} skips={skips}')
+          PYDIAG
+
+
+
+      - name: Require exact141 actual Safety root strict GREEN without packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          marker='ru.dikora.app.data.safety.SafetyDeferredMarkerStoreTest'
+          notice='ru.dikora.app.data.safety.SafetyDeferredRecoveryNoticeTest'
+          fault='ru.dikora.app.data.safety.SafetyDeferredRecoveryNoticeFailureTest'
+          positive='genuinePendingMarkerRequestsGenericNoticeOnceAcrossDismissalAndReopen'
+          names={
+            marker:{'genuineUnsafeJournalShouldCreateCanonicalPendingAndCoalesceAcrossReopen','unusableIndependentRootCannotCommitOrClaimClear','partialCorruptAndConflictingMarkerBytesAreNeverOverwrittenOrCleared','unsafeOrIndeterminateJournalWithoutMarkerNeverClaimsClearOrEligible','concurrentSameProcessMarksCreateOneGenerationAndCoalesceAcrossReopen','postWriteRootChangeCannotConfirmCommitAndOriginalMarkerRemainsPending','cleanNoPendingJournalDoesNotCreateMarkerOrClaimReconciled','symlinkRootOrMarkerIsNotFollowedOrOverwritten'},
+            notice:{positive,'deniedRuntimePermissionLeavesGenuineMarkerUnchangedAndPending','globalNotificationsDisabledLeavesGenuineMarkerUnchangedAndPending','dedicatedChannelDisabledLeavesGenuineMarkerUnchangedAndPending','noDurableMarkerCannotRequestNoticeEvenWithUnsafeJournal','corruptDurableMarkerCannotRequestNoticeOrBeOverwritten'},
+            fault:{'postMoveRootChangeCannotRequestNoticeAndFreshReadCoalescesAttempt','platformRequestThrowAfterDurableAttemptNeverReplays','permissionRevokedAfterDurableAttemptCannotPostOrReplay','conflictingStagingEvidenceCannotBeOverwrittenOrRequestNotice','concurrentSameGenerationMakesExactlyOnePlatformRequest'}}
+          boot='ru.dikora.app.data.safety.SafetyBootStartupGuardTest'
+          reminder='ru.dikora.app.data.safety.SafetyReminderStartupGuardTest'
+          integration='ru.dikora.app.data.safety.SafetyDualReceiverDeferredIntegrationTest'
+          old_red={
+            boot:{'preparedJournalActualBootMustNotReadOrRescheduleStalePlan':'bootPrepared','applyingJournalActualBootMustNotReadOrRescheduleStalePlan':'bootApplying','corruptJournalActualBootMustNotReadOrRescheduleStalePlan':'bootCorrupt'},
+            reminder:{'pendingApplyingJournalActualDueReceiverMustNotReadOrDeliverStalePlan':'reminderApplying','corruptJournalActualDueReceiverMustNotReadOrDeliverStalePlan':'reminderCorrupt','pendingPreparedJournalActualEarlyDueReceiverMustNotReadOrRescheduleStalePlan':'reminderPrepared'}}
+          new_red={'preparedBootPreservesExistingPlanEffectsAndCreatesGenericDeferredNotice':'bootPrepared','applyingReminderPreservesExistingPlanEffectsAndCreatesGenericDeferredNotice':'reminderApplying','deniedNotificationPermissionStillDefersReminderWithoutPlanAccess':'reminderDenied','obstructedMarkerRootStillBlocksCorruptBootWithoutChangingEvidence':'bootMarkerFault','heldExclusiveLeaseBlocksCleanBootAndRecordsDeferredReason':'bootExclusive','heldExclusiveLeaseBlocksCleanReminderAndRecordsDeferredReason':'reminderExclusive'}
+          names.update({boot:set(old_red[boot])|{'cleanJournalActualBootReconcilesCurrentSyntheticPlan'},reminder:set(old_red[reminder])|{'cleanJournalActualDueReceiverDeliversValidSyntheticReminder'},integration:set(new_red)|{'invalidReminderKindCleanDoesNotTouchPlansOrCreateMarker','invalidBootActionCleanDoesNotTouchPlansOrCreateMarker'}})
+          interleave='ru.dikora.app.data.safety.SafetyDualReceiverInterleavingTest'
+          lease_red={'cleanReminderFirstReadMustHoldOrdinaryLeaseAndReleaseAfterFinish':'reminderLeaseFirst','cleanReminderFinalReadMustHoldOrdinaryLeaseAndReleaseAfterFinish':'reminderLeaseFinal'}
+          raw_red={'rawJournalChangeDuringBootReadMustPreventSubsequentAlarmReplacement':'bootRawFirst','rawJournalChangeDuringReminderFirstReadMustPreventSubsequentDelivery':'reminderRawFirst','rawJournalChangeDuringReminderFinalReadMustPreventSubsequentDelivery':'reminderRawFinal'}
+          names[interleave]=set(lease_red)|set(raw_red)|{'cleanBootReadHoldsOrdinaryLeaseAndReleasesAfterFinish'}
+          normal='ru.dikora.app.data.safety.SafetyReceiverNormalBehaviorTest'
+          decision='ru.dikora.app.data.safety.SafetyAlarmDecisionTest'
+          names[normal]={'cleanEarlyDueReschedulesCurrentWarningAndDuePair','cleanWarningWithinWindowDeliversOnlyWarning','cleanMismatchedPositiveDeadlineIgnoresStaleIntentWithoutRecovery','cleanPackageReplacementReconcilesCurrentWarningAndDuePair'}
+          names[decision]={'aggregateFailureIsNotHiddenByLaterSuccess','permissionFailureIsNotHiddenByInactivePlan','inactivePlansDoNotHideSuccessfulActiveSchedule','warningIsOnlyDeliveredWithinWindow','dueAlarmReschedulesAfterClockRollback','staleOrInactiveAlarmIsIgnored','invalidAlarmIdentityOrDeadlineCannotDeliver','duplicateOrBlankIdentitiesCannotOwnReminders','changedDeadlineStatusAndDeletedPlanInvalidateOldReminder','remainingMinutesRoundUpAndNeverGoNegative'}
+          eligibility='ru.dikora.app.data.safety.SafetyDeferredReconciliationEligibilityTest'
+          positive_elig='genuinePendingSameGenerationAndExplicitAbortedTerminalShouldBeEligibleReadOnly'
+          names[eligibility]={positive_elig,'genuineUnavailableAdmissionMarkerWithoutJournalIsNotEligible','explicitTerminalWithoutDurableMarkerIsNotEligible','genuinePendingPreparedJournalIsNotEligible','genuinePendingCorruptJournalIsNotEligibleAndEvidenceIsPreserved','wrongGenerationCannotBeEligibleEvenWithActualTerminal','heldExclusiveCannotBeEligibleEvenWithActualTerminalAndPendingMarker','conflictingMarkerStageCannotBeEligibleOrNormalized'}
+          drift='ru.dikora.app.data.safety.SafetyDeferredReconciliationEligibilityDriftTest'
+          names[drift]={'genuineCommittedTerminalRecordIsReadOnlyEligibleWithoutDataRestore','genuineRolledBackTerminalRecordIsReadOnlyEligibleWithoutDataRollback','rawJournalChangesAfterInitialTerminalObservationDenyEligibility','rawMarkerCorruptionBetweenCanonicalObservationsDeniesWithoutRepair','markerRootChangesBetweenCanonicalObservationsDenyWithoutCreatingAlternateMarker'}
+          worker='ru.dikora.app.data.safety.SafetyDeferredCurrentPlanReconcilerTest'
+          worker_positive={'freshChangedCurrentPlansAfterActualBlockedReminderRequestOnlyCurrentAlarms':'freshChanged','explicitTerminalAndGenuineEmptyCurrentSetVerifiesNoActiveRequests':'emptyCurrent','inactiveKnownCurrentPlanCancelsOnlyItsOwnWarningAndDueRequests':'inactiveKnown','overdueCurrentPlanRequestsNearTermDueWithoutExpiredWarning':'overdueCurrent'}
+          worker_permission='deniedActiveNotificationPermissionIsCheckedBeforeAnyCurrentCancellation'
+          worker_negative={'pendingMarkerWithAbsentJournalDoesNotOpenSafety':'absentJournal','pendingMarkerWithNonterminalJournalDoesNotOpenSafety':'nonterminal','pendingMarkerWithCorruptJournalDoesNotOpenSafety':'corruptJournal','terminalWithoutMarkerDoesNotOpenSafety':'absentMarker','wrongGenerationDoesNotOpenSafetyWithActualTerminal':'wrongGeneration','heldExclusiveDoesNotOpenSafetyWithActualTerminal':'heldExclusive','conflictingMarkerStageDoesNotOpenSafetyOrRepairEvidence':'conflictingStage'}
+          names[worker]=set(worker_positive)|set(worker_negative)|{worker_permission}
+          worker_fault='ru.dikora.app.data.safety.SafetyDeferredCurrentPlanReconcilerFaultTest'
+          worker_faults={'globalNotificationsDisabledBeforeActiveCancellationPreservesKnownEffects':('READ','globalDisabled'),'disabledSafetyChannelBeforeActiveCancellationPreservesKnownEffects':('READ','channelBlocked'),'firstRegistrationServiceFailureLeavesPendingAndNoConfirmedReceipt':('HOOK','firstRegistration'),'laterPlanPartialRegistrationFailureCannotBeHiddenByEarlierSuccessfulPlan':('HOOK','laterPartial'),'knownCurrentCancellationServiceFailureLeavesPendingAndPreservesAlarm':('HOOK','cancelFailure'),'strictUnreadableCurrentSnapshotLeavesPendingWithoutOsActions':('READ','unknownSchema'),'rawJournalTransitionDuringActualCurrentReadDeniesSubsequentEffects':('HOOK','journalDrift'),'rawMarkerDriftDuringActualCurrentReadDeniesSubsequentEffects':('HOOK','markerDrift'),'actualConcurrentSafetyUpdateCannotEnterTransformBeforeRecoveryEffectsUnderStorageLock':('HOOK','stableStorageLock')}
+          names[worker_fault]=set(worker_faults)
+          resolution='ru.dikora.app.data.safety.SafetyDeferredCurrentPlanResolutionTest'
+          resolution_positive={'genuineTerminalCurrentRequestsPersistSameGenerationAnchoredResolvedAndReopen':'activeCurrent','verifiedEmptyCurrentSetCanResolveSameGenerationWithoutBlanketCancellation':'emptyCurrent','resolvedAnchorCannotClaimClearAfterNewOrMissingActualJournal':'terminalDrift','newUnsafeActualReceiverAfterResolvedCreatesFreshGenerationNotOldClear':'newGeneration'}
+          resolution_permission='activePermissionDeniedBeforeAnyCancellationLeavesPending'
+          resolution_negative={'unavailableAdmissionMarkerWithAbsentJournalCannotResolveOrReadSafety':'absentJournal','nonterminalJournalCannotResolveOrReadSafety':'nonterminal','corruptJournalCannotResolveOrReadSafety':'corruptJournal','explicitTerminalWithoutMarkerCannotResolveOrReadSafety':'absentMarker','wrongGenerationCannotResolveOrReadSafety':'wrongGeneration','heldExclusiveCannotResolveOrReadSafety':'heldExclusive','conflictingMarkerStageCannotResolveReadSafetyOrRepairEvidence':'conflictingStage'}
+          names[resolution]=set(resolution_positive)|set(resolution_negative)|{resolution_permission}
+          resolution_fault='ru.dikora.app.data.safety.SafetyDeferredCurrentPlanResolutionFaultTest'
+          resolution_faults={'genericCancellationServiceFailureAfterActualCurrentRequestsLeavesPending':'genericCancel','prepublicationConflictingStageAfterActualRequestsCannotOverwritePendingOrRepairEvidence':'stageConflict','prepublicationRootDriftAfterCompleteStagePreservesOriginalPendingAndStage':'stageRootDrift','actualTerminalDriftAfterCurrentRequestsCannotPublishResolved':'terminalDrift','actualMarkerCorruptionAfterCurrentRequestsCannotPublishResolvedOrRepair':'markerDrift','actualCurrentRawDriftAfterRequestsCannotPublishResolved':'rawDrift','activePermissionRevocationAfterActualRequestsCannotPublishResolved':'permissionDrift','postpublicationLostAcknowledgmentIsUnconfirmedButExactStableReopenCanVerifyLogicalRecord':'lostAck','actualCompetingStorageWriterCannotEnterTransformBeforeSameGenerationResolutionCommit':'stableResolutionLock','actualInFlightGenericRequestSerializesBeforeResolutionAndCannotReplayAfterIt':'noticeSerial','actualNewUnsafeReceiverAfterPublicationWaitsSerialAndOldAttemptCannotCancelFreshGeneration':'receiverSerial'}
+          names[resolution_fault]=set(resolution_faults)
+          projection='ru.dikora.app.data.safety.SafetyRecoveryProjectionTest'
+          projection_red={
+            'coherentAbsentJournalAndMarkerRootHasNoRecordedIncident':('ordinaryAbsent','NO_RECORDED_INCIDENT'),
+            'coherentExplicitTerminalWithoutMarkerRootHasNoRecordedIncident':('terminalAbsent','NO_RECORDED_INCIDENT'),
+            'actualNonterminalJournalWithoutMarkerIsPending':('unsafeNoMarker','PENDING'),
+            'genuinePendingNoticeDismissalPermissionDenialRemainsPending':('pendingDismissedDenied','PENDING'),
+            'genuineAdmissionUnavailableMarkerWithAbsentJournalRemainsPending':('absentJournalPending','PENDING'),
+            'actualCurrentWorkerResolvedSameAnchorShowsLogicalRecordOnly':('logicalResolved','RESOLVED_RECORD')}
+          projection_controls={'emptyDedicatedMarkerRootIsAmbiguousNotOrdinaryAbsence','corruptMarkerAndConflictingStageRemainAmbiguousUnchanged','actualCorruptJournalWithoutMarkerIsAmbiguous','actualResolvedRecordWithChangedOrAbsentTerminalIsAmbiguous','actualPrepublicationFaultAfterGenericCancellationRemainsAmbiguousAndVisible'}
+          names[projection]=set(projection_red)|projection_controls
+          projection_drift='ru.dikora.app.data.safety.SafetyRecoveryProjectionDriftTest'
+          projection_drifts={'absentMarkerRootChangesDuringObservationCannotReturnNeutral':'rootIdentity','actualJournalChangesBetweenObservationsCannotReturnNeutral':'journalRecord','actualMarkerAppearsBetweenAbsenceReadsCannotReturnNeutral':'markerAppeared'}
+          names[projection_drift]=set(projection_drifts)
+          holder='ru.dikora.app.data.safety.SafetyRecoveryRefreshHolderTest'
+          holder_red={
+            'coalescesRepeatedRefreshRequestsAndRunsOnlyOneQueuedObservation':('COALESCE','expected null, but was:<SafetyRecoveryRefreshTicket>'),
+            'knownPendingThenMissingEvidenceRemainsUnresolvedUntilOwnResolution':('MISSING_EVIDENCE','expected:<AMBIGUOUS> but was:<PENDING>'),
+            'unknownAmbiguityCannotClearWithMissingOrUncorrelatedResolution':('AMBIGUITY_RESOLUTION','expected:<RESOLVED_RECORD> but was:<PENDING>'),
+            'newerPendingSurvivesOlderResolutionUntilOwnVerifiedReread':('SAME_GEN_RESOLUTION','expected:<RESOLVED_RECORD> but was:<PENDING>'),
+            'freshHolderStartsCheckingAndNeutralOrResolvedMustBeFresh':('NEUTRAL','expected:<NO_RECORDED_INCIDENT> but was:<CHECKING>')}
+          names[holder]=set(holder_red)|{'staleNeutralAndResolvedCompletionsCannotOverrideNewerPending'}
+          producer='ru.dikora.app.data.safety.SafetyRecoveryProducerCorrelationTest'
+          producer_red={
+            'genuinePendingThenActualSameGenerationResolutionClearsOnlyHolderWarning':('PENDING_UNAVAILABLE sameGen','expected:<PENDING> but was:<AMBIGUOUS>'),
+            'actualNewerPendingRejectsCapturedOlderResolvedUntilItsOwnActualResolution':('PENDING_UNAVAILABLE newerGen','expected:<PENDING> but was:<AMBIGUOUS>'),
+            'actualAbsentObservationCannotClearKnownPendingAndOwnResolutionStillWorks':('PENDING_UNAVAILABLE missingEvidence','expected:<PENDING> but was:<AMBIGUOUS>'),
+            'actualUnknownAmbiguityCannotClearWithUncorrelatedResolvedObservation':('FRESH_RESOLVED_UNAVAILABLE','expected:<RESOLVED_RECORD> but was:<AMBIGUOUS>'),
+            'actualUnsafeNoMarkerHasNoCorrelationAndCannotAcceptEarlierResolvedRecord':('PENDING_UNAVAILABLE unsafeNoMarker','expected:<PENDING> but was:<AMBIGUOUS>'),
+            'actualProducerUsesExactlyTwoCoherentReadsWithoutExtraEffects':('COHERENT_READ_UNAVAILABLE','expected:<2> but was:<0>'),
+            'actualDriftAfterPendingObservationCannotExposeCorrelation':('DRIFT_HOOK_UNAVAILABLE','expected:<2> but was:<0>')}
+          names[producer]=set(producer_red)
+          safety_root='ru.dikora.app.ui.SafetyRecoveryRootUiTest'
+          root_red={'pendingRecoveryStatusAcrossActualRootNormal':'normal','pendingRecoveryStatusAcrossActualRootLarge':'large'}
+          names[safety_root]=set(root_red)
+          rc=Path(os.environ['RUNNER_TEMP'])/'primary-staged-test.rc'
+          assert rc.is_file() and not rc.is_symlink() and rc.read_text()=='0\n'
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(paths)==20
+          seen=set();suites=set();passed=red=0;observed_old=set();observed_new=set();observed_raw=set();observed_lease=set()
+          for path in paths:
+            assert not path.is_symlink() and path.stat().st_size<=8_000_000
+            root=ET.parse(path).getroot();cls=root.get('name');assert cls in names and cls not in suites;suites.add(cls)
+            assert root.get('tests')==str(len(names[cls])) and root.get('failures')=='0' and all(root.get(k)=='0' for k in ('errors','skipped'))
+            lines=[line for out in root.iter('system-out') for line in (out.text or '').splitlines()]
+            if cls in old_red:
+              for line in [l for l in lines if l.startswith('SAFETY_GUARD_OBSERVED ')]:
+                m=re.fullmatch(r'SAFETY_GUARD_OBSERVED (\w+) opens=0 reads=0 alarms=0 notices=0 pendingFinished=true noEdits=true',line);assert m
+                case=m[1];assert case in old_red[cls].values() and case not in observed_old
+                observed_old.add(case);print(line)
+              assert len([l for l in lines if l.startswith('SAFETY_GUARD_CLEAN ')])==1
+            if cls==integration:
+              for line in [l for l in lines if l.startswith('SAFETY_PHASE3A_OBSERVED ')]:
+                m=re.fullmatch(r'SAFETY_PHASE3A_OBSERVED (\w+) opens=0 reads=0 alarmsUnchanged=true planNoticesUnchanged=true marker=true notice=true unresolved=true pendingFinished=true noEdits=true journalUnchanged=true',line);assert m
+                case=m[1];assert case in new_red.values() and case not in observed_new;observed_new.add(case);print(line)
+              controls=[l for l in lines if l.startswith('SAFETY_PHASE3A_INVALID ')]
+              assert set(controls)=={'SAFETY_PHASE3A_INVALID reminderInvalid noPlanAccess=true sentinelUnchanged=true noMarker=true','SAFETY_PHASE3A_INVALID bootInvalid noPlanAccess=true sentinelUnchanged=true noMarker=true'} and len(controls)==2
+            if cls==interleave:
+              for line in [l for l in lines if l.startswith('SAFETY_PHASE3B_LEASE ')]:
+                m=re.fullmatch(r'SAFETY_PHASE3B_LEASE (\w+) target=(\d+) denied=true afterFinishAvailable=true legitimateEffect=true noEdits=true pendingFinished=true',line);assert m
+                case=m[1];assert case not in observed_lease and (case,int(m[2])) in {('bootLeaseFirst',1),('reminderLeaseFirst',1),('reminderLeaseFinal',2)}
+                observed_lease.add(case);print(line)
+              for line in [l for l in lines if l.startswith('SAFETY_PHASE3B_RAW ')]:
+                m=re.fullmatch(r'SAFETY_PHASE3B_RAW (\w+) target=(\d+) reads=(\d+) alarmsUnchanged=true noticesUnchanged=true marker=true generic=true unresolved=true pendingFinished=true noEdits=true rawBypass=true',line);assert m
+                case=m[1];assert case not in observed_raw and (case,int(m[2]),int(m[3])) in {('bootRawFirst',1,1),('reminderRawFirst',1,1),('reminderRawFinal',2,2)}
+                observed_raw.add(case);print(line)
+            if cls==normal:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE3_NORMAL ')]
+              assert len(markers)==4 and set(markers)=={'SAFETY_PHASE3_NORMAL earlyDue exactPair=true noRecovery=true','SAFETY_PHASE3_NORMAL warningWindow warningOnly=true noRecovery=true','SAFETY_PHASE3_NORMAL staleDeadline noEffect=true noRecovery=true','SAFETY_PHASE3_NORMAL packageReplacement exactPair=true noRecovery=true'}
+              for line in markers: print(line)
+            if cls==eligibility:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4A_')]
+              valid='SAFETY_PHASE4A_VALID_OBSERVED ELIGIBLE_FOR_FRESH_RECONCILIATION actualAbortedTerminal=true genuinePending=true exactGeneration=true evidenceUnchanged=true noPlanAccess=true noEffects=true'
+              expected={valid}|{f'SAFETY_PHASE4A_CONTROL {case} unresolved=true evidenceUnchanged=true noPlanAccess=true noEffects=true' for case in ('absentJournal','absentMarker','preparedJournal','corruptJournal','wrongGeneration','heldExclusive','conflictingStage')}
+              assert len(markers)==8 and set(markers)==expected
+              for line in markers: print(line)
+            if cls==drift:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4A_GREEN_CONTROL ')]
+              expected={'SAFETY_PHASE4A_GREEN_CONTROL committedRecord=true sameGenEligible=true noRestore=true evidenceUnchanged=true','SAFETY_PHASE4A_GREEN_CONTROL rolledBackRecord=true sameGenEligible=true noRestore=true evidenceUnchanged=true','SAFETY_PHASE4A_GREEN_CONTROL journalDrift=true denied=true onlyFixtureMutation=true noEffects=true','SAFETY_PHASE4A_GREEN_CONTROL markerDrift=true denied=true noRepair=true noEffects=true','SAFETY_PHASE4A_GREEN_CONTROL rootDrift=true denied=true alternateUnchanged=true noEffects=true'}
+              assert len(markers)==5 and set(markers)==expected
+              for line in markers: print(line)
+            if cls==worker:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4B1_')]
+              permission=[l for l in markers if l.startswith('SAFETY_PHASE4B1_PERMISSION_OBSERVED ')]
+              assert len(permission)==1
+              m=re.fullmatch(r'SAFETY_PHASE4B1_PERMISSION_OBSERVED opens=(\d+) reads=(\d+) actualDenied=true priorEffectsUnchanged=true evidenceUnchanged=true markerPending=true',permission[0]);assert m and int(m[1])>0 and int(m[2])>0
+              expected={'SAFETY_PHASE4B1_BLOCKED_FIXTURE actualReceiver=true pendingFinished=true noStalePlanActions=true genuineGeneric=true',permission[0]}
+              expected|={f'SAFETY_PHASE4B1_VALID_OBSERVED {case} CURRENT_REQUESTS_VERIFIED actualTerminal=true genuinePending=true evidenceUnchanged=true sentinelPreserved=true' for case in worker_positive.values()}
+              expected|={f'SAFETY_PHASE4B1_CONTROL {case} unresolved=true noPlanAccess=true evidenceUnchanged=true noEffects=true' for case in worker_negative.values()}
+              expected|={'SAFETY_PHASE4B1_EFFECT freshChanged actualCurrentPair=true actualCurrentDue=true noOldReplay=true markerPending=true','SAFETY_PHASE4B1_EFFECT emptyCurrent verifiedEmpty=true unrelatedPreserved=true markerPending=true','SAFETY_PHASE4B1_EFFECT inactiveKnown exactKnownCancellation=true unrelatedPreserved=true markerPending=true','SAFETY_PHASE4B1_EFFECT overdueCurrent dueOnly=true noExpiredWarning=true markerPending=true'}
+              assert len(markers)==17 and set(markers)==expected
+              for line in markers: print(line)
+            if cls==worker_fault:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4B2_')]
+              seen_fault=set()
+              for line in markers:
+                m=re.fullmatch(r'SAFETY_PHASE4B2_PERMISSION_OBSERVED (globalDisabled|channelBlocked) opens=(\d+) reads=(\d+) priorEffectsUnchanged=true markerPending=true',line)
+                if m:
+                  assert int(m[2])>0 and int(m[3])>0;case=m[1]
+                else:
+                  m=re.fullmatch(r'SAFETY_PHASE4B2_FAULT_OBSERVED (firstRegistration|cancelFailure) hookHits=(\d+) reads=(\d+) markerPending=true noWorkerEdits=true',line)
+                  if m:
+                    assert int(m[2])>0 and int(m[3])>0;case=m[1]
+                    if case=='firstRegistration':assert int(m[2])==1
+                  else:
+                    m=re.fullmatch(r'SAFETY_PHASE4B2_FAULT_OBSERVED laterPartial hookHits=(\d+) reads=(\d+) realPartial=true markerPending=true noWorkerEdits=true',line)
+                    if m:
+                      assert int(m[1])>0 and int(m[2])>0;case='laterPartial'
+                    else:
+                      m=re.fullmatch(r'SAFETY_PHASE4B2_STORAGE_OBSERVED (unknownSchema|malformedStorage) opens=(\d+) reads=(\d+) noEffects=true markerPending=true',line)
+                      if m:
+                        assert int(m[2])>0 and int(m[3])>0;case=m[1]
+                      elif line=='SAFETY_PHASE4B2_DRIFT_OBSERVED journalDrift hookReached=true reads=1 noEffects=true markerPending=true':case='journalDrift'
+                      elif line=='SAFETY_PHASE4B2_DRIFT_OBSERVED markerDrift hookReached=true reads=1 noEffects=true unresolved=true':case='markerDrift'
+                      elif line=='SAFETY_PHASE4B2_LOCK_OBSERVED actualRead=true workerEdits=0 markerPending=true':case='lockObserved'
+                      elif line=='SAFETY_PHASE4B2_LOCK_VERIFIED competingWriterWaited=true actualEffectsBeforeTransform=true laterEdit=true markerPending=true':case='lockVerified'
+                      else:raise AssertionError(line)
+                assert case not in seen_fault;seen_fault.add(case);print(line)
+              assert len(markers)==11 and seen_fault=={'globalDisabled','channelBlocked','firstRegistration','laterPartial','cancelFailure','unknownSchema','malformedStorage','journalDrift','markerDrift','lockObserved','lockVerified'}
+            if cls==resolution:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4C1_')]
+              permission=[l for l in markers if l.startswith('SAFETY_PHASE4C1_PERMISSION_OBSERVED ')]
+              assert len(permission)==1
+              m=re.fullmatch(r'SAFETY_PHASE4C1_PERMISSION_OBSERVED opens=(\d+) reads=(\d+) actualDenied=true priorEffectsUnchanged=true markerPending=true',permission[0]);assert m and int(m[1])>0 and int(m[2])>0
+              expected={permission[0]}
+              expected|={f'SAFETY_PHASE4C1_VALID_OBSERVED {case} RESOLUTION_CONFIRMED actualTerminal=true genuinePending=true genuineGeneric=true storageUnchanged=true sentinelPreserved=true' for case in resolution_positive.values()}
+              expected|={f'SAFETY_PHASE4C1_CONTROL {case} unresolved=true noPlanAccess=true evidenceUnchanged=true noEffects=true' for case in resolution_negative.values()}
+              expected|={'SAFETY_PHASE4C1_EFFECT activeCurrent actualPair=true sameGenResolved=true stableReopen=true genericCancelled=true','SAFETY_PHASE4C1_EFFECT emptyCurrent verifiedEmpty=true unrelatedPreserved=true sameGenResolved=true','SAFETY_PHASE4C1_EFFECT terminalDrift differentTerminalNotClear=true absentTerminalNotClear=true resolvedBytesPreserved=true','SAFETY_PHASE4C1_EFFECT newGeneration actualReceiver=true noStalePlanActions=true distinctPending=true oneGeneric=true'}
+              assert len(markers)==16 and set(markers)==expected
+              for line in markers: print(line)
+            if cls==resolution_fault:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4C2_')]
+              seen_fault=set()
+              fixed={'SAFETY_PHASE4C2_LOCK_OBSERVED actualRead=true workerEdits=0','SAFETY_PHASE4C2_LOCK_VERIFIED competingWriterWaited=true resolvedBeforeTransform=true laterEdit=true','SAFETY_PHASE4C2_NOTICE_RACE_OBSERVED waited=true actualClaim=true noPlanReadWhileNotice=true','SAFETY_PHASE4C2_NOTICE_RACE_VERIFIED actualNoticeThenResolution=true noLateReplay=true','SAFETY_PHASE4C2_RECEIVER_RACE_OBSERVED publishedHook=true','SAFETY_PHASE4C2_RECEIVER_RACE_VERIFIED actualReceiverWaited=true oldUnconfirmed=true freshGeneration=true freshGenericPreserved=true','SAFETY_PHASE4C2_LOST_ACK_VERIFIED immediateUnconfirmed=true independentLogicalReopen=true physicalClaim=false'}
+              assert fixed <= set(markers)
+              for line in markers:
+                if line in fixed: print(line);continue
+                m=re.fullmatch(r'SAFETY_PHASE4C2_FAULT_OBSERVED (genericCancel|stageConflict|stageRootDrift|terminalDrift|markerDrift|rawDrift|permissionDrift|lostAck) hook=true reads=(\d+) (pending=true|unresolved=true|outcome=UNCONFIRMED)',line);assert m and int(m[2])>0
+                case=m[1];assert case not in seen_fault
+                assert m[3]==('outcome=UNCONFIRMED' if case=='lostAck' else 'unresolved=true' if case=='markerDrift' else 'pending=true')
+                seen_fault.add(case);print(line)
+              assert len(markers)==15 and seen_fault=={'genericCancel','stageConflict','stageRootDrift','terminalDrift','markerDrift','rawDrift','permissionDrift','lostAck'}
+            if cls==projection:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4D1_')]
+              cases={'ordinaryAbsent','terminalAbsent','emptyDedicatedRoot','unsafeNoMarker','pendingDismissedDenied','absentJournalPending','conflictingStage','corruptMarker','corruptJournal','logicalResolved','resolvedDifferentTerminal','resolvedAbsentTerminal','canceledGenericFault'}
+              states={case:state for case,state in projection_red.values()}
+              states={case:states.get(case,'AMBIGUOUS') for case in cases}
+              expected={f'SAFETY_PHASE4D1_OBSERVED {case} {states[case]} evidenceUnchanged=true zeroPrefs=true zeroServices=true zeroPlanAccess=true effectsUnchanged=true' for case in cases}
+              actual=[l for l in markers if l.startswith('SAFETY_PHASE4D1_OBSERVED ')]
+              assert len(actual)==13 and set(actual)==expected
+              assert markers.count('SAFETY_PHASE4D1_REAL_RESOLUTION currentPair=true canonicalSameGen=true noDeliveryClaim=true')==2
+              assert markers.count('SAFETY_PHASE4D1_REAL_FAULT currentPair=true stagePresent=true pendingBytesPreserved=true genericAbsent=true')==1
+              assert len(markers)==16
+              for line in markers: print(line)
+            if cls==projection_drift:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4D2_')]
+              cases=set()
+              for line in markers:
+                m=re.fullmatch(r'SAFETY_PHASE4D2_DRIFT_OBSERVED (rootIdentity|journalRecord|markerAppeared) hook=true rootCalls=(\d+) actual=(AMBIGUOUS|PENDING) zeroPrefs=true zeroServices=true zeroPlanAccess=true effectsUnchanged=true evidenceOnlyFixture=true',line);assert m and int(m[2])>=2
+                assert m[1] not in cases and (m[1]!='rootIdentity' or m[3]=='AMBIGUOUS')
+                cases.add(m[1]);print(line)
+              assert len(markers)==3 and cases==set(projection_drifts.values())
+            if cls==holder:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4E1_')]
+              expected={'SAFETY_PHASE4E1_OBSERVED coalesce secondDeferred=true state=CHECKING syntheticOnly=true','SAFETY_PHASE4E1_OBSERVED missingEvidence state=AMBIGUOUS syntheticOnly=true','SAFETY_PHASE4E1_OBSERVED ambiguity state=RESOLVED_RECORD syntheticOnly=true','SAFETY_PHASE4E1_OBSERVED sameGeneration state=RESOLVED_RECORD syntheticOnly=true','SAFETY_PHASE4E1_OBSERVED freshNeutral state=NO_RECORDED_INCIDENT syntheticOnly=true','SAFETY_PHASE4E1_CONTROL staleOptimisticIgnored=true latestPending=true syntheticOnly=true','SAFETY_PHASE4E1_EFFECT coalesce oneQueued=true staleOptimisticIgnored=true latestPending=true','SAFETY_PHASE4E1_EFFECT missingEvidence unresolvedUntilSameGen=true','SAFETY_PHASE4E1_EFFECT ambiguity uncorrelatedDenied=true correlatedResolution=true','SAFETY_PHASE4E1_EFFECT sameGeneration wrongGenDenied=true ownGenResolved=true stalePendingIgnored=true','SAFETY_PHASE4E1_EFFECT freshNeutral noPersistedClear=true independentResolved=true'}
+              assert len(markers)==11 and set(markers)==expected
+              for line in markers: print(line)
+            if cls==producer:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4E2_')]
+              expected={'SAFETY_PHASE4E2_OBSERVED sameGen holder=PENDING before=PENDING after=RESOLVED_RECORD genuineResolved=true noProjectionEffects=true','SAFETY_PHASE4E2_OBSERVED newerGen holder=PENDING oldResolved=RESOLVED_RECORD newPending=PENDING newResolved=RESOLVED_RECORD genuineDistinct=true genuineResolved=true noProjectionEffects=true','SAFETY_PHASE4E2_OBSERVED missingEvidence holder=PENDING before=PENDING absent=NO_RECORDED_INCIDENT after=RESOLVED_RECORD genuineResolved=true noProjectionEffects=true','SAFETY_PHASE4E2_OBSERVED unknown holder=AMBIGUOUS fresh=RESOLVED_RECORD actualResolved=RESOLVED_RECORD genuineResolved=true noProjectionEffects=true','SAFETY_PHASE4E2_OBSERVED unsafeNoMarker holder=PENDING unsafe=PENDING oldResolved=RESOLVED_RECORD actualUnsafe=true noCorrelation=true noProjectionEffects=true','SAFETY_PHASE4E2_OBSERVED twoReads beforeFiles=2 beforeRoots=2 afterFiles=2 afterRoots=2 genuineResolved=true noProjectionEffects=true','SAFETY_PHASE4E2_OBSERVED drift files=2 roots=2 state=AMBIGUOUS noCorrelation=true genuinePending=true noProjectionEffects=true','SAFETY_PHASE4E2_EFFECT sameGen actualPendingThenOwnResolved=true noCallerGen=true','SAFETY_PHASE4E2_EFFECT newerGen actualOlderDenied=true actualOwnResolved=true noCallerGen=true','SAFETY_PHASE4E2_EFFECT missingEvidence actualAbsenceNotClear=true actualSameGenResolved=true','SAFETY_PHASE4E2_EFFECT unknown noManufacturedCorrelation=true freshResolvedRecord=true','SAFETY_PHASE4E2_EFFECT unsafeNoMarker actualUnknownPending=true earlierResolvedDenied=true','SAFETY_PHASE4E2_EFFECT twoReads actualBothCoherent=true identicalOpaqueCorrelation=true noExtraRead=true','SAFETY_PHASE4E2_EFFECT drift actualSecondRootChanged=true firstCorrelationSuppressed=true'}
+              assert len(markers)==14 and set(markers)==expected
+              for line in markers: print(line)
+            if cls==safety_root:
+              markers=[l for l in lines if l.startswith('SAFETY_PHASE4F1_')]
+              expected={f'SAFETY_PHASE4F1_OBSERVED scope={scope} actualMainActivity=true actualToolsSafety=true genuinePending=true originalControls=true statusCount=1 writes=0 alarms=0 notices=0 launches=0' for scope in root_red.values()}
+              expected|={f'SAFETY_PHASE4F1_EFFECT scope={scope} glyphs=true contrast=true polite=true noninteractive=true tabs=true emergencyReachable=true backAndReentry=true writes=0 alarms=0 notices=0 launches=0' for scope in root_red.values()}
+              assert len(markers)==4 and set(markers)==expected
+              for line in markers: print(line)
+            for t in root.iter('testcase'):
+              method=t.get('name');assert t.get('classname')==cls and method in names[cls] and (cls,method) not in seen;seen.add((cls,method))
+              assert t.find('error') is None and t.find('skipped') is None
+              assert not t.findall('failure');passed+=1;print('SAFETY_PHASE4F1_GREEN_PASS',cls,method)
+          assert seen=={(c,n) for c,ns in names.items() for n in ns} and suites==set(names)
+          assert passed==141 and red==0 and len(observed_old)==len(observed_new)==6 and len(observed_lease)==len(observed_raw)==3
+          print('SAFETY_PHASE4F1_GREEN_ACCEPTED exact141 retained141 skips0 actualMainActivity=true actualToolsSafety=true genuinePending=true nativeGlyphs=true contrast=true polite=true noClick=true original112TabsBack=true zeroNewEffects=true nativeSynthetic=true noGateClaim=true noWorkerWiring=true publicRestore=false productRelease=false')
+          PYCODE
+      - name: Run fresh exact11 distinct deadline cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e "$RUNNER_TEMP/safety-aggregate141"
+          mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/safety-aggregate141"
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.safety.SafetyRecoveryRefreshDeadlineTest' --tests 'ru.dikora.app.ui.SafetyRecoveryHostDeadlineTest' )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/deadline-second-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/deadline-second-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/deadline-second-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/deadline-second-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/deadline-second-test.rc"
+          echo "SAFETY_AGGREGATE11_GRADLE_RC=$rc"
+
+      - name: Require exact11 distinct deadline strict GREEN without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test "$(cat "$RUNNER_TEMP/deadline-second-test.rc")" = 0
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          pkg='ru.dikora.app.data.safety.'
+          old=pkg+'SafetyRecoveryRefreshHolderTest'
+          new=pkg+'SafetyRecoveryRefreshDeadlineTest'
+          retained={'coalescesRepeatedRefreshRequestsAndRunsOnlyOneQueuedObservation','staleNeutralAndResolvedCompletionsCannotOverrideNewerPending','knownPendingThenMissingEvidenceRemainsUnresolvedUntilOwnResolution','unknownAmbiguityCannotClearWithMissingOrUncorrelatedResolution','newerPendingSurvivesOlderResolutionUntilOwnVerifiedReread','freshHolderStartsCheckingAndNeutralOrResolvedMustBeFresh'}
+          red={
+              'activeExpiryWarnsWithoutReleasingTicketOrStartingQueuedIo':('activeExpiry','CHECKING'),
+              'lateNeutralCannotReplaceTimeoutWarning':('lateNeutral','NO_RECORDED_INCIDENT'),
+              'lateResolvedCannotReplaceWarningWhileQueuedFreshReadOwed':('lateResolvedQueued','CHECKING'),
+              'knownPendingSurvivesExpiryAndLateMatchingResolved':('knownPending','RESOLVED_RECORD'),
+              'freshIndependentNeutralCanReplaceOnlyTimeoutUncertainty':('freshNeutral','NO_RECORDED_INCIDENT'),
+          }
+          controls={'latePendingStrengthensWarningAndRequiresMatchingResolution','staleForeignAndDuplicateExpiryCannotChangeCurrentOrCompletedState','actualModelAmbiguityRemainsStickyAfterExpiryAndFreshNeutral','priorResolvedEvidenceDisappearanceCannotBecomeNeutralAfterExpiry'}
+          host='ru.dikora.app.ui.SafetyRecoveryHostDeadlineTest'
+          host_red={'genuinePendingSurvivesDeadlineAndLateNeutralUntilFreshObservation':'pending','cleanHostWarnsWhileActualReadBlockedAndFreshNeutralReplacesTimeoutOnly':'clean'}
+          expected={new:set(red)|controls,host:set(host_red)}
+          paths=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths)==2
+          seen=set();suites=set();passed=0
+          for p in paths:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=2_000_000
+              root=ET.parse(p).getroot()
+              cls=root.get('name')
+              assert cls in expected and cls not in suites;suites.add(cls)
+              assert int(root.get('tests'))==len(expected[cls]) and int(root.get('errors'))==int(root.get('skipped'))==0
+              assert int(root.get('failures'))==0
+              if cls==new:
+                  actual=[l for l in (root.findtext('system-out') or '').splitlines() if l.startswith('SAFETY_DEADLINE_')]
+                  markers={f'SAFETY_DEADLINE_OBSERVED {case} state={state} syntheticOnly=true' for case,state in ((case,'PENDING' if case=='knownPending' else 'AMBIGUOUS') for case,_ in red.values())}
+                  markers|={f'SAFETY_DEADLINE_CONTROL {case}' for case in ('latePending','staleForeign','observedAmbiguous','vanishedResolved')}
+                  assert len(actual)==9 and set(actual)==markers
+                  for line in actual:print(line)
+              if cls==host:
+                  markers=[l for l in (root.findtext('system-out') or '').splitlines() if l.startswith('SAFETY_HOST_DEADLINE_')]
+                  expected_markers={'SAFETY_HOST_DEADLINE_OBSERVED pending initial=PENDING current=PENDING files=3 roots=3 callbackCalls=2 held=true zeroEffects=true','SAFETY_HOST_DEADLINE_OBSERVED clean initial=NO_RECORDED_INCIDENT current=CHECKING files=3 roots=3 callbackCalls=2 held=true zeroEffects=true'}
+                  expected_markers|={'SAFETY_HOST_DEADLINE_EFFECT pending actualResumed=true independentDeadline=true blockedReads=3 finalReads=6 callbacks=3 noLateOptimism=true fresh=AMBIGUOUS zeroEffects=true','SAFETY_HOST_DEADLINE_EFFECT clean actualResumed=true independentDeadline=true blockedReads=3 finalReads=6 callbacks=3 noLateOptimism=true fresh=NO_RECORDED_INCIDENT zeroEffects=true'}
+                  assert len(markers)==4 and set(markers)==expected_markers
+                  for line in markers:print(line)
+              for t in root.iter('testcase'):
+                  method=t.get('name')
+                  assert t.get('classname')==cls and method in expected[cls] and (cls,method) not in seen;seen.add((cls,method))
+                  assert t.find('error') is None and t.find('skipped') is None
+                  failures=t.findall('failure')
+                  assert not failures;passed+=1;print('SAFETY_HOST_DEADLINE_GREEN_PASS',cls,method)
+          assert seen=={(c,n) for c,ns in expected.items() for n in ns} and suites==set(expected)
+          assert passed==11
+          print('SAFETY_AGGREGATE11_ACCEPTED exact11 pureDeadline9 actualHost2 skips0 actualResumed=true independentDeadline=true noConcurrentRead=true lateOptimismDenied=true freshCurrent=true noEffects=true')
+          PYCODE
+
+      - name: Require exact aggregate unique152 without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYUNION'
+          import os,hashlib,xml.etree.ElementTree as ET
+          from pathlib import Path
+          all_seen=set();all_suites=set()
+          for folder,cases,suites in ((Path(os.environ['RUNNER_TEMP'])/'safety-aggregate141',141,20),(Path('app/build/test-results/testDebugUnitTest'),11,2)):
+              paths=sorted(folder.glob('TEST-*.xml'));assert len(paths)==suites
+              seen=set()
+              for p in paths:
+                  assert p.is_file() and not p.is_symlink() and p.stat().st_size<=8_000_000
+                  root=ET.parse(p).getroot()
+                  cls=root.get('name')
+                  assert cls not in all_suites
+                  all_suites.add(cls)
+                  assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+                  for t in root.iter('testcase'):
+                      key=(t.get('classname'),t.get('name'))
+                      assert key[0]==cls and key not in seen and key not in all_seen
+                      assert all(t.find(k) is None for k in ('failure','error','skipped'))
+                      seen.add(key)
+              assert len(seen)==cases
+              all_seen.update(seen)
+          assert len(all_seen)==152 and len(all_suites)==22
+          assert not any('SafetyRecoveryReadOnlyHostLifecycleDiagnosticTest' in c for c in all_suites)
+          ids=sorted(c+'#'+n for c,n in all_seen)
+          added=sorted(c+'#'+n for c,n in all_seen if c!='ru.dikora.app.data.safety.SafetyAlarmDecisionTest')
+          digest=lambda rows:hashlib.sha256(('\n'.join(rows)+'\n').encode()).hexdigest()
+          assert len(added)==142 and digest(ids)=='9145d0225c0e5af46223f59730a9a6e2c2f6de1ad4ec112ca680f5202e42ede8'
+          assert digest(added)=='ac0fa2a325e5bafbb8107e7ffe7684b4343ef1ccba5bb2e90b50f361c7199c03'
+          print('COMBINED_SAFETY_TARGETED_ACCEPTED exact152 new142 retained10 suites22 original141=true distinctDeadline11=true skips0 zeroFailures=true actualRoot=true actualHost=true noPackages=true priorProfile4=true priorAI14=true fullRegression=false noGateClaim=true publicRestore=false productRelease=false digest='+digest(ids))
+          PYUNION
