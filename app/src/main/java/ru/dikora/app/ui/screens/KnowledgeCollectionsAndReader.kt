@@ -1227,6 +1227,8 @@ private fun KnowledgeVerificationNotice(article: KnowledgeArticle) {
         KnowledgeSourceStatus.OUTDATED -> "Материал помечен как устаревший. Не используй его для текущих решений без новой проверки."
         KnowledgeSourceStatus.WITHDRAWN -> "Материал снят с публикации. Он оставлен для объяснения статуса, но не должен служить практической рекомендацией."
     }
+    val alwaysShowExplanation = article.sourceStatus == KnowledgeSourceStatus.PARTIALLY_VERIFIED ||
+        article.sourceStatus == KnowledgeSourceStatus.NEEDS_VERIFICATION
     var expanded by remember(article.id) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
@@ -1246,14 +1248,16 @@ private fun KnowledgeVerificationNotice(article: KnowledgeArticle) {
                     color = foreground,
                     fontWeight = FontWeight.Bold
                 )
-                TextButton(
-                    onClick = { expanded = !expanded },
-                    modifier = Modifier.heightIn(min = 48.dp)
-                ) {
-                    Text(if (expanded) "Свернуть" else "Подробнее", color = foreground)
+                if (!alwaysShowExplanation) {
+                    TextButton(
+                        onClick = { expanded = !expanded },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text(if (expanded) "Свернуть" else "Подробнее", color = foreground)
+                    }
                 }
             }
-            if (expanded) {
+            if (alwaysShowExplanation || expanded) {
                 Text(statusExplanation, modifier = Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall, color = foreground)
             }
             article.category.riskNotice()?.let { notice ->
