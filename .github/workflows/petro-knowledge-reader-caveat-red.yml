@@ -1,0 +1,142 @@
+name: DALVETER mandatory reader caveat strict RED
+on:
+  push:
+    branches: ['integration/petro-knowledge-reader-caveat-red-20261228']
+    paths: ['.github/workflows/petro-knowledge-reader-caveat-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-direct-tools-visual-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-knowledge-reader-caveat-red-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'f0a09b3541bd97165bc117a2caa0d0ec6d89205f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[knowledge-reader-caveat-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: f0a09b3541bd97165bc117a2caa0d0ec6d89205f
+      SOURCE_TREE: ff14b9474d141f4d2b76cbfc039ab7f90ee6831a
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact combined source and caveat-test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-knowledge-reader-caveat-red.yml app/src/test/java/ru/dikora/app/ui/screens/KnowledgeReaderMandatoryCaveatUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeReaderMandatoryCaveatUiTest.kt)" = 0462c4edee8fe0b3ec3ebbb3233a4f8998511439
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 9c2880f6feb7601ff902b742781e244663d19202
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = cfa57ca11c428e79157e5b917b49537152d15785
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f395347db9c7c80d2c86383bbd8f84d2043787be
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt)" = 3cf6119174e088fffa99a0be5c7f6bdf65d1ff47
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = b692ebe497dfb07f245697d956ce3760622cc276
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = 0a436b32ed93c1adb1084fd966e91c66c00bc4ec
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-knowledge-reader-caveat-red.yml app/src/test/java/ru/dikora/app/ui/screens/KnowledgeReaderMandatoryCaveatUiTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-knowledge-reader-caveat-red" >> "$GITHUB_ENV"
+          echo 'KNOWLEDGE_CAVEAT_RED_SCOPE_OK test-only exact source original app and assets unchanged'
+      - name: Run exact three reader caveat component tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.screens.KnowledgeReaderMandatoryCaveatUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/caveat-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/caveat-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/caveat-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/caveat-test.log" 2>&1 || rc=$?
+          echo "KNOWLEDGE_CAVEAT_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/caveat-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/caveat-test.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Require exact two intended REDs and retained VERIFIED control
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.KnowledgeReaderMandatoryCaveatUiTest'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].name=='TEST-'+cls+'.xml' and files[0].is_file() and not files[0].is_symlink()
+          assert 0<files[0].stat().st_size<=4_000_000
+          root=ET.parse(files[0]).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls
+          cases=root.findall('testcase')
+          expected={'partialExplanationIsVisibleWithoutExpanding':'PARTIALLY_VERIFIED','needsExplanationIsVisibleWithoutExpanding':'NEEDS_VERIFICATION','verifiedRetainsExpandableExplanation':'VERIFIED'}
+          assert len(cases)==len(list(root.iter('testcase')))==3
+          assert {c.get('name') for c in cases}==set(expected)
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          for c in cases:
+              name=c.get('name');status=expected[name]
+              assert c.get('classname')==cls
+              assert c.find('error') is None and c.find('skipped') is None
+              f=c.find('failure')
+              marker='KNOWLEDGE_CAVEAT_CONTROLS_OK status='+status+' scope=1 risk=1 body=1'
+              if out.count(marker)==1: print('SYNTHETIC_PROOF',marker)
+              if f is not None:
+                  typ=f.get('type','')
+                  print('KNOWLEDGE_CAVEAT_DIAG',name,typ if typ in {'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','androidx.compose.ui.test.ComposeTimeoutException'} else 'other')
+                  for n in re.findall(r'KnowledgeReaderMandatoryCaveatUiTest\.kt:([0-9]{1,5})',f.text or '')[:6]: print('SAFE_FRAME',name,n)
+              assert out.count(marker)==1
+              if status=='VERIFIED':
+                  assert f is None and out.count('KNOWLEDGE_CAVEAT_VERIFIED_CONTROL_OK')==1
+              else:
+                  assert f is not None and f.get('type')=='java.lang.AssertionError'
+                  assert f.get('message')=='java.lang.AssertionError: KNOWLEDGE_CAVEAT_ONLY_'+status+' expected:<1> but was:<0>'
+                  assert out.count('KNOWLEDGE_CAVEAT_MANDATORY_OBSERVED status='+status+' count=0')==1
+              print('KNOWLEDGE_CAVEAT_RED_EXPECTED',name)
+          assert all(root.get(k)==v for k,v in {'tests':'3','failures':'2','errors':'0','skipped':'0'}.items())
+          assert (Path(os.environ['RUNNER_TEMP'])/'caveat-rc').read_text()=='1\n'
+          print('KNOWLEDGE_CAVEAT_RED_CLASSIFIED exact3 intendedRed2 control1 skips0 packages0')
+          PYTEST
