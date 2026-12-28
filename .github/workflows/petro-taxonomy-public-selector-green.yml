@@ -1,0 +1,204 @@
+name: DALVETER strict public taxonomy catalog selector GREEN (pure JVM)
+on:
+  push:
+    branches: ['integration/petro-taxonomy-public-selector-green-20261228']
+    paths: ['.github/workflows/petro-taxonomy-public-selector-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-taxonomy-public-selector-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-taxonomy-public-selector-green-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'a48239390264698d4f18207e6296a5cd05e2f356' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[taxonomy-public-selector-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: a48239390264698d4f18207e6296a5cd05e2f356
+      SOURCE_TREE: fcc3537c0dae498850e47af1aa10a2f81c7a9867
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact selector-only production change and immutable RED tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-taxonomy-public-selector-green.yml
+          p=app/src/main/java/ru/dikora/app/data/ai/TaxonomyPublicCatalogSelector.kt
+          t=app/src/test/java/ru/dikora/app/data/ai/TaxonomyPublicCatalogSelectorTest.kt
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE f0a09b3541bd97165bc117a2caa0d0ec6d89205f"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$p")"
+          test "$(git rev-parse "$SOURCE:$p")" = 9121f45cd2d7bcfb5306383f4e1ec7b684fbb0e8
+          test "$(git rev-parse "HEAD:$p")" = a0eaf9532a8d120a1e00fb168b6c9099bff0f8e4
+          test "$(git rev-parse "$SOURCE:$t")" = acdf10035044ab23bdc07559eb71e1a83b0d2b7f
+          test "$(git rev-parse HEAD:.github/workflows/petro-taxonomy-public-selector-red.yml)" = 05b19e03162a935ef067eb56c5c730bdaf19d598
+          test "$(git rev-parse "HEAD:$t")" = acdf10035044ab23bdc07559eb71e1a83b0d2b7f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = 0a0957664f947b3e80f5ed80833a1bba91cd3edf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiPilotProtocol.kt)" = 134854493c42ae3207c5a89e700bf64555b34849
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiProtocolPilotTransport.kt)" = 0277cbf9e65c0ebd55ca6e06f7c72f8afa4e6f76
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiLocalEngine.kt)" = 60f8d66b7b65831356865ff8a5c62dff21134ac4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/TaxonomyConfirmationProtocol.kt)" = 89bc235b15bd9bb9d659e2ec78103dec07107334
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/TaxonomyConfirmationProtocolTest.kt)" = 6db88c47b8de85fa93cc8d0f69c098561a2de793
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt)" = af488a2d7d88969afdf599ec43c74452b416b8f9
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeModels.kt)" = d4f81097af3c5c77f732fa1809d94c742956fda5
+          export GIT_INDEX_FILE="$RUNNER_TEMP/taxonomy-selector-green.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,9121f45cd2d7bcfb5306383f4e1ec7b684fbb0e8,$p"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/taxonomy-selector-green.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-taxonomy-selector-green" >> "$GITHUB_ENV"
+          echo 'TAXONOMY_SELECTOR_GREEN_SCOPE_OK M1A1 exactREDTestUnchanged=1 noRootWiring=1 noTransport=1'
+      - name: Bind exact prior taxonomy codec GREEN receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52270291471'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='0fa9726bf1a0173f0383ce879c091b4e1868ce4c'
+          assert r['id']==52270291471 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-taxonomy-confirmation-codec-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161645319439 and job['run_id']==52270291471 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact codec-only production change and immutable RED tests','Bind exact prior integrated factual AI14 receipt','Bind exact actual strict taxonomy codec RED receipt','Run exact seven unchanged pure JVM taxonomy codec tests','Require exact seven passing taxonomy codec tests'):
+              assert steps.get(n)==('completed','success')
+          print('TAXONOMY_SELECTOR_PRIOR_OK codec7=1 factual14=1 run=52270291471 job=161645319439')
+          PYMETA
+      - name: Bind exact actual strict public taxonomy selector RED receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52273174016'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='a48239390264698d4f18207e6296a5cd05e2f356'
+          assert r['id']==52273174016 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-taxonomy-public-selector-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161654914937 and job['run_id']==52273174016 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact three additive selector stub test and workflow paths','Bind exact prior taxonomy codec GREEN receipt','Run exact seven pure JVM public taxonomy selector tests with intentional RED','Require only exact two terminal selector REDs and five passes'):
+              assert steps.get(n)==('completed','success')
+          print('TAXONOMY_SELECTOR_PRIOR_RED_OK exact7 intendedRed2 controlsPass5 run=52273174016 job=161654914937')
+          PYMETA
+      - name: Run exact seven unchanged pure JVM public taxonomy selector tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/taxonomy-selector-green-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/taxonomy-selector-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/taxonomy-selector-green-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/taxonomy-selector-green.log" 2>&1 || rc=$?
+          echo "TAXONOMY_SELECTOR_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/taxonomy-selector-green-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/taxonomy-selector-green.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Require exact seven passing public taxonomy selector tests
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest'
+          red={'exactPublicPartialTaxonomyPreservesSourceAndOlderCardRevision':63,'verifiedStatusIsPreservedOnlyWithOriginalVerifiedSource':79}
+          controls={'nonExactOrInvalidIdsDoNotSelect','inactiveOrNonSpeciesOrUnsupportedStatusCannotSelect','unsafeOrAbsentOrAmbiguousTaxonomyEvidenceCannotSelect','revisionMismatchOrOutOfRangeArticleCannotSelect','catalogWarningOrDuplicateIdsCannotSelectEvenWithReadableFallback'}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+          root=ET.parse(f).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='7'
+          cases=list(root.iter('testcase'))
+          assert len(cases)==7 and {t.get('name') for t in cases}==set(red)|controls and all(t.get('classname')==cls for t in cases)
+          for t in cases:
+              name=t.get('name')
+              f=t.find('failure')
+              assert t.find('error') is None and t.find('skipped') is None
+              if f is not None:
+                  typ=f.get('type','')
+                  print('TAXONOMY_SELECTOR_GREEN_FAIL',name,typ if typ in ('java.lang.AssertionError','org.junit.ComparisonFailure','java.lang.IllegalArgumentException','java.lang.IllegalStateException') else 'other')
+                  for n in re.findall(r'TaxonomyPublicCatalogSelectorTest\.kt:([0-9]{1,5})',f.text or '')[:6]:print('TAXONOMY_SELECTOR_GREEN_SAFE_FRAME',name,n)
+              assert f is None
+              print('TAXONOMY_SELECTOR_GREEN_PASS',name)
+          assert root.get('failures')=='0' and root.get('errors')==root.get('skipped')=='0'
+          assert (temp/'taxonomy-selector-green-rc').read_text()=='0\n'
+          print('TAXONOMY_SELECTOR_STRICT_GREEN exact7 retained7 skips0 compileFailure0 actualPublicRepository1 noTransport1 noModel1 packages0')
+          PYTEST
