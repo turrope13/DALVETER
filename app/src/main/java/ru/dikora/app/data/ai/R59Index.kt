@@ -3,7 +3,7 @@ package ru.dikora.app.data.ai
 import org.json.JSONObject
 
 internal fun r59Key(q: String): String = taxonKey(q).trimEnd('?', '.', '!').replaceFirst(
-    Regex("^(?:расскажи про|что такое|кто такой|кто такая|научное название|латинское название|найди|покажи|вид) "), ""
+    Regex("^(?:где встречается|где обитает|где наблюдали|где отмечен|расскажи про|что такое|кто такой|кто такая|научное название|латинское название|найди|покажи|вид) "), ""
 )
 
 internal fun readR59(raw: String): Map<String, List<String>?> {
@@ -28,7 +28,14 @@ internal fun readR59(raw: String): Map<String, List<String>?> {
         if (!url.startsWith("https://")) continue
         val fact = latin?.let { "Научное название: $it. Подтверждено только название." }
             ?: "Карточка найдена. Для подробностей откройте статью и проверьте источник."
-        val card = listOf(id, title, fact, url)
+        val regional = a.optString("regionalNotes")
+        val occurrence = (0 until (evidence?.length() ?: 0)).mapNotNull { evidence?.optJSONObject(it) }
+            .firstOrNull { it.optString("kind") == "RUSSIAN_OCCURRENCES" &&
+                it.optString("sourceUrl").startsWith("https://api.gbif.org/v1/occurrence/search?") }
+            ?.optString("sourceUrl")
+        val card = if (latin != null && occurrence != null && regional.startsWith("Пример") && regional.contains("GBIF"))
+            listOf(id, title, fact, url, regional, occurrence)
+        else listOf(id, title, fact, url)
         val names = mutableListOf(title, latin.orEmpty())
         a.optJSONArray("synonyms")?.let { synonyms ->
             for (j in 0 until synonyms.length()) names.add(synonyms.getString(j))
@@ -39,4 +46,23 @@ internal fun readR59(raw: String): Map<String, List<String>?> {
         }
     }
     return index
+}
+
+internal fun r59Details(question: String, card: List<String>): String {
+    val q = taxonKey(question)
+    val where = q.startsWith("где ")
+    val details = if (where || q.startsWith("расскажи про ") || q == taxonKey(card[1])) {
+        if (card.size == 6) "\n\n" + card[4] + "\nИсточник наблюдений · " + card[5]
+        else if (where) "\n\nНет подтверждённых примеров регионов в R59." else ""
+    } else ""
+    return card[2] + "\nИсточник R59 · " + card[3] + details
+}
+
+// Only built-in public text crosses the network. The original user question stays on the device.
+internal fun r59PublicPrompt(card: List<String>): String = when (card.first()) {
+    "fish-perch-eu" -> "Какое научное название у окуня?"
+    "gear-layering" -> "Зачем слои одежды?"
+    "guide-first-outing" -> "Как планировать маршрут?"
+    "guide-leave-no-trace" -> "Как наблюдать за животными?"
+    else -> card[1]
 }
