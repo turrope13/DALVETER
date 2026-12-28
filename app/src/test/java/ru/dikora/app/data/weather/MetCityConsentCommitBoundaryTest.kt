@@ -17,12 +17,13 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class MetCityConsentCommitBoundaryTest {
-    private enum class Revoke { NEVER, BEFORE_TRANSFORM, AFTER_TRANSFORM }
+    private enum class Revoke { NEVER, BEFORE_TRANSFORM, AFTER_TRANSFORM, OFFLINE_AFTER_TRANSFORM }
     private val now = Instant.parse("2026-12-11T12:00:00Z").toEpochMilli()
 
     @Test fun noRevocationCommitsValidSyntheticMet() = exercise(Revoke.NEVER)
     @Test fun revokeBeforeTransformCannotPersist() = exercise(Revoke.BEFORE_TRANSFORM)
     @Test fun revokeAfterTransformCannotPersist() = exercise(Revoke.AFTER_TRANSFORM)
+    @Test fun networkLossAfterTransformCannotPersist() = exercise(Revoke.OFFLINE_AFTER_TRANSFORM)
 
     private fun exercise(revoke: Revoke) {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
@@ -35,6 +36,7 @@ class MetCityConsentCommitBoundaryTest {
         val beforeBytes = requireNotNull(prefs.getString("weather_v1", null))
         assertTrue(before.forecasts.isEmpty())
         val allowed = AtomicBoolean(true)
+        val online = AtomicBoolean(true)
         var opens = 0
         var entries = 0
         var transformed = false
@@ -56,13 +58,12 @@ class MetCityConsentCommitBoundaryTest {
                     val candidate = transform(snapshot)
                     transformed = true
                     if (revoke == Revoke.AFTER_TRANSFORM) allowed.set(false)
+                    if (revoke == Revoke.OFFLINE_AFTER_TRANSFORM) online.set(false)
                     candidate
                 }
             })
             val result = pipeline.refresh(location, { now }, { true }, { allowed.get() },
-                "fixture@example.invalid", access = {
-                    MetForegroundAccess(inUse = true, online = true, publicCityConsent = allowed.get())
-                })
+                "fixture@example.invalid", access = ru.dikora.app.ui.screens.metCityLiveAccess({ true }, allowed::get, online::get))
             assertEquals(1, opens)
             assertEquals(1, entries)
             val after = backing.load() as WeatherLoadResult.Success
@@ -79,7 +80,7 @@ class MetCityConsentCommitBoundaryTest {
                 val unchanged = beforeBytes == afterBytes && before == after && before == reopened
                 println("MET_CITY_BOUNDARY_REVOKED phase=$revoke opens=$opens entries=$entries transformed=$transformed unchanged=$unchanged available=${result is WeatherForecastResult.Available}")
                 assertFalse(result is WeatherForecastResult.Available)
-                assertEquals(revoke == Revoke.AFTER_TRANSFORM, transformed)
+                assertEquals(revoke == Revoke.AFTER_TRANSFORM || revoke == Revoke.OFFLINE_AFTER_TRANSFORM, transformed)
                 assertTrue("MET_REVOKED_BEFORE_COMMIT_PERSISTED", unchanged)
             }
         } finally {
