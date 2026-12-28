@@ -718,7 +718,7 @@ fun AiAssistantScreen(
                                     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) { Text("Сводка и связи") }
                                 TextButton(onClick={showSwissChatMenu=false;if(conversation!=null)runWrite({repository.clearConversationContext(conversation.id)})},
                                     enabled=conversation!=null&&ready,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) { Text("Сбросить контекст") }
-                                Text(privacySummary,style=MaterialTheme.typography.bodySmall)
+                                Text(privacySummary,modifier=Modifier.fillMaxWidth(),style=MaterialTheme.typography.bodySmall)
                                 if (launchContext.module != null) Text("Контекст: ${launchContext.module.label}. Доступ требует разрешения.",style=MaterialTheme.typography.bodySmall)
                                 Text("Режим: $modeLabel",style=MaterialTheme.typography.bodySmall)
                                 AiMode.entries.forEach { mode ->
@@ -771,7 +771,7 @@ fun AiAssistantScreen(
                             verticalArrangement=Arrangement.spacedBy(8.dp)) {
                             Text("Задай вопрос", style=MaterialTheme.typography.headlineSmall, fontWeight=FontWeight.Bold, color=swiss.ink)
                             Text("Ответы могут содержать ошибки. Без сети доступна офлайн-справка.",
-                                style=MaterialTheme.typography.bodyMedium, color=swiss.mutedInk)
+                                modifier=Modifier.fillMaxWidth(), style=MaterialTheme.typography.bodyMedium, color=swiss.mutedInk)
                         }
                     } else Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(DikoraTokens.pageGutter)) { greetingContent() }
                 } else {
