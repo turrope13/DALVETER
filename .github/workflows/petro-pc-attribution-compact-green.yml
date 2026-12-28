@@ -1,0 +1,205 @@
+name: DALVETER retained AI attribution roots and compact actual menu exact5
+on:
+  push:
+    branches: ['integration/petro-pc-attribution-compact-green-20261228']
+    paths: ['.github/workflows/petro-pc-attribution-compact-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-pc-attribution-compact-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-pc-attribution-compact-green-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '68aac4fe832aacacc87eddd704497925fc240c1a' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[pc-attribution-compact-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 68aac4fe832aacacc87eddd704497925fc240c1a
+      SOURCE_TREE: 9590c79628adfdb407937f3f21bff6586fd0a412
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact compact test-only source and immutable workflow scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-pc-attribution-compact-green.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          parent=c00d0def00293dcc62f2c62ce3204bfaaa4e6a3f
+          v=app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $parent"
+          test "$(git rev-parse "$parent^{tree}")" = e3ed2e85c262176268cf7625174abf14c15dde01
+          test "$(git diff --name-status "$parent" "$SOURCE")" = "$(printf 'M\t%s\n' "$v")"
+          test "$(git rev-parse "$parent:$v")" = 7ff87af50e8e6d3ecb2c47344d54e006ef759061
+          test "$(git rev-parse HEAD:$v)" = e6db095be97aaf22d5115265f04c9c17806bcd74
+          python3 - <<'PYDIFF'
+          import subprocess,re
+          from pathlib import Path
+          v='app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt'
+          old=subprocess.check_output(['git','show','c00d0def00293dcc62f2c62ce3204bfaaa4e6a3f:'+v])
+          new=Path(v).read_bytes()
+          a=b'    private fun renderCompactControls()';b=b'    private fun '
+          x=old.index(a);y=old.index(b,x+10);u=new.index(a);w=new.index(b,u+10)
+          assert old[:x]==new[:u] and old[y:]==new[w:] and old[x:y]!=new[u:w]
+          assert re.findall(rb'@Test\b[\s\S]{0,180}?fun\s+(\w+)\s*\(',old)==re.findall(rb'@Test\b[\s\S]{0,180}?fun\s+(\w+)\s*\(',new)
+          print('PC_ATTRIBUTION_COMPACT_ONLY unchangedOther4=1')
+          PYDIFF
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = c6aa26f2085f2f8fe9e3e8ba59aa84e055754f54
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/AiComposerRouteTest.kt)" = 5e359a28f37ad822fb28b738e3c2da478710e1e1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/PcServerDisclosureUiTest.kt)" = 2b76d0a71edd667bc00a158df339f83189b6c745
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiSwissChatFirstUiTest.kt)" = f6d7a35e99803f1d5667d31cce280a7d1041ad54
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = 6d16c78ddc7f478e8067383809e09a7d213fc0b7
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiPcHttpsTransport.kt)" = de99637381e6d2da6728bd12a11f475ee346f740
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiPcServerProtocol.kt)" = c165a905612d3a2ce25d7e0ac402aab05ffb325c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = bdb4df5bcfa3e596959e6bf78bd9b4a944f49c2b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/PcServerPilotConfig.kt)" = 9159494df8ff2dfd14684fb4a089b3be8b01e34a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/PcHttpsAdmissionTest.kt)" = dc8592ddfdb7495423546ea713845cf23a1b87ba
+          export GIT_INDEX_FILE="$RUNNER_TEMP/pc-composer-final-green.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/pc-composer-final-green.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-pc-composer-final-green" >> "$GITHUB_ENV"
+          echo 'PC_ATTRIBUTION_SCOPE_OK workflowA1 testOnlyM1 unchangedProduction1'
+      - name: Bind prior exact attribution roots and actual old header failure
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/'
+          def get(s):
+              url=base+s
+              q=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(q,timeout=30) as f:
+                  assert f.status==200 and f.geturl()==url
+                  b=f.read(2000001);assert len(b)<=2000000
+                  return json.loads(b)
+          r=get('runs/52190500712');j=get('jobs/161388839604')
+          assert r['id']==52190500712 and r['head_sha']=='0a6e91228c07d898cdf65fae2d2fc37c55dd95af' and r['run_attempt']==1 and r['event']=='push' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-combined-r59-ai-journal-targeted.yml'
+          assert j['id']==161388839604 and j['run_id']==52190500712 and j['head_sha']==r['head_sha'] and j['status']=='completed' and j['conclusion']=='success'
+          steps={x['name']:(x['status'],x['conclusion']) for x in j['steps']}
+          for n in ('Run 20 exact targeted groups without packages or real model','Require retained strict native UI11 markers','Require exact 61 new and 43 old distinct XML identities'):assert steps[n]==('completed','success')
+          r=get('runs/52296812506');j=get('jobs/161733567842')
+          assert r['id']==52296812506 and r['head_sha']=='80d80a42989d385f4057835e6699db1ed107bba6' and r['run_attempt']==1 and r['event']=='push'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-today-final-sharded.yml'
+          assert j['id']==161733567842 and j['run_id']==52296812506 and j['head_sha']==r['head_sha'] and j['name']=='main (5)' and j['status']=='completed' and j['conclusion']=='failure'
+          steps={x['name']:(x['status'],x['conclusion']) for x in j['steps']}
+          assert steps['Verify exact source and helper blobs']==('completed','success')
+          assert steps['Actual disjoint class shard, no packaging']==('completed','failure')
+          print('PC_ATTRIBUTION_PRIOR_METADATA_OK prior104=52190500712 failed_shard5=52296812506')
+          PYMETA
+      - name: Run exact all five attribution root methods independently by scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          bash scripts/ci/cache-robolectric-sdks.sh
+          c=ru.dikora.app.ui.AiSyntheticPilotAttributionRootUiTest
+          for group in normal large compact; do
+            case "$group" in
+              normal) filters=(--tests "$c.actualRemoteRootNormal" --tests "$c.actualFallbackRootNormal") ;;
+              large) filters=(--tests "$c.actualRemoteRootLarge" --tests "$c.actualFallbackRootLarge") ;;
+              compact) filters=(--tests "$c.actualCompactControlsReachability") ;;
+            esac
+            test ! -e app/build/test-results/testDebugUnitTest
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/pc-attribution-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/pc-attribution-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/pc-attribution-$group-dry.txt"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/pc-attribution-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/pc-attribution-$group.rc"
+            echo "PC_ATTRIBUTION_GROUP=$group RC=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/pc-attribution-$group.log" | tail -15 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/pc-attribution-$group-xml"
+          done
+      - name: Require exact five identities and retained attribution privacy and real menu markers
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.AiSyntheticPilotAttributionRootUiTest'
+          expected={'normal':{'actualRemoteRootNormal','actualFallbackRootNormal'},'large':{'actualRemoteRootLarge','actualFallbackRootLarge'},'compact':{'actualCompactControlsReachability'}}
+          temp=Path(os.environ['RUNNER_TEMP']);seen=set();ok=True
+          for group,names in expected.items():
+              files=list((temp/('pc-attribution-'+group+'-xml')).glob('TEST-*.xml'))
+              assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+              root=ET.parse(f).getroot();assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')==str(len(names))
+              cases=list(root.iter('testcase'));assert len(cases)==len(names) and {c.get('name') for c in cases}==names
+              good=all(root.get(k)=='0' for k in ('failures','errors','skipped')) and (temp/('pc-attribution-'+group+'.rc')).read_text()=='0\n'
+              out=[l.strip() for n in root.iter('system-out') for l in (n.text or '').splitlines()]
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'));assert key[0]==cls and key not in seen;seen.add(key)
+                  errors=c.findall('failure')+c.findall('error')
+                  if errors:
+                      e=errors[0];typ=e.get('type','');print('PC_ATTRIBUTION_FAIL',key[1],typ if re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',typ) else 'other')
+                      for frame in re.findall(r'AiSyntheticPilotAttributionRootUiTest\.kt:([0-9]{1,6})',e.text or '')[:8]:print('SAFE_FRAME',key[1],frame)
+                  good=good and not errors and c.find('skipped') is None
+              if group=='compact':
+                  assert len([l for l in out if l=='AI_PILOT_COMPACT_CONTROLS_READY root=1 width=320 font=200 codec=1 revoked=1 noWrites=1'])==1
+                  menu=[m for l in out if (m:=re.fullmatch(r'AI_PILOT_COMPACT_MENU_RELOCATED opens=4 controls=20 menuVisibleH=([0-9]{1,5})',l))]
+                  markers=len(menu)==1 and int(menu[0][1])>0 and out.count('AI_PILOT_COMPACT_CONTROLS_PASS witnesses=39 noWrites=1 fakeCalls=1')==1 and out.count('AI_PILOT_COMPACT_HISTORY_PASS history=1 labels=1 noWrites=1')==1
+                  for l in out:
+                      if re.fullmatch(r'AI_PILOT_COMPACT_(?:MENU_RELOCATED|CONTROLS_PASS|HISTORY_PASS|CONTROL_FAILURE|CONTROL_BOUNDS|LAYOUT_BOUNDS|LAYOUT_LABEL) [A-Za-z0-9_= -]+',l):print(l)
+              else:
+                  pattern=r'AI_PILOT_ATTRIBUTION_ROOT_OK case=(remoteNormal|fallbackNormal|remoteLarge|fallbackLarge) codec=1 revoked=1 actualRoute=2 back=1 labels=2 ordinary=1 text=1 evidence=1 actions=2 noWrites=1 fakeCalls=1 contrastMilli=([0-9]+) ordinaryMilli=([0-9]+) reopenedMilli=([0-9]+) synthetic=1 physical=0'
+                  rows=[m for l in out if (m:=re.fullmatch(pattern,l))]
+                  expected_cases={'remoteNormal','fallbackNormal'} if group=='normal' else {'remoteLarge','fallbackLarge'}
+                  markers=len(rows)==2 and {m[1] for m in rows}==expected_cases and all(min(map(int,m.groups()[1:]))>=4500 for m in rows)
+                  for m in rows:print(m[0])
+              clean=out.count('AI_PILOT_ATTRIBUTION_ROOT_AI_CLEANUP owned=1 empty=1')==len(names)
+              accepted=good and markers and clean;ok=ok and accepted
+              print('PC_ATTRIBUTION_SCOPE',group,'exact',len(names),'accepted',int(accepted),'marker',int(markers),'cleanup',int(clean))
+          assert len(seen)==5 and ok
+          print('PC_ATTRIBUTION_COMPACT_GREEN exact5 original4 compact1 menu4 privacyRetained1 fakeCallsOnly1 noWrites1 packages0 physical0 noFullAcceptance1')
+          PY
