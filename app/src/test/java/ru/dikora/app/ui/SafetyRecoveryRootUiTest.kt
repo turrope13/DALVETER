@@ -338,6 +338,23 @@ class SafetyRecoveryRootUiTest {
             node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(result)) }
             val layout=result.single()
             assertEquals(label,layout.layoutInput.text.text)
+            // Diagnostic-only: measure the actual native TextLayoutResult before the unchanged
+            // combined overflow assertion. Label identity is ordinal; never print text.
+            val labelIndex=if(label==title)0 else 1
+            val actualNode=node.fetchSemanticsNode()
+            val clipped=actualNode.boundsInRoot
+            val full=node.getUnclippedBoundsInRoot()
+            val density=actualNode.layoutInfo.density
+            val constraints=layout.layoutInput.constraints
+            val visibleEnd=if(layout.lineCount>0)layout.getLineEnd(layout.lineCount-1,visibleEnd=true) else -1
+            val logicalEnd=if(layout.lineCount>0)layout.getLineEnd(layout.lineCount-1,visibleEnd=false) else -1
+            val lineLeft=if(layout.lineCount>0)(0 until layout.lineCount).minOf(layout::getLineLeft) else 0f
+            val lineRight=if(layout.lineCount>0)(0 until layout.lineCount).maxOf(layout::getLineRight) else 0f
+            val lineBottom=if(layout.lineCount>0)layout.getLineBottom(layout.lineCount-1) else 0f
+            fun milli(value:Float):Int=if(value.isFinite()&&value in -100000f..100000f)
+                kotlin.math.round(value*1000f).toInt() else -100000001
+            println("SAFETY_PHASE4F1_M1_TEXT scope=$scope label=$labelIndex overflowH=${layout.didOverflowHeight} overflowW=${layout.didOverflowWidth} exceed=${layout.multiParagraph.didExceedMaxLines} lines=${layout.lineCount} visibleEnd=$visibleEnd logicalEnd=$logicalEnd expectedEnd=${label.length}")
+            println("SAFETY_PHASE4F1_M1_GEOMETRY scope=$scope label=$labelIndex layoutW=${layout.size.width} layoutH=${layout.size.height} minW=${constraints.minWidth} maxW=${constraints.maxWidth} minH=${constraints.minHeight} maxH=${constraints.maxHeight} paragraphW=${milli(layout.multiParagraph.width)} paragraphH=${milli(layout.multiParagraph.height)} lineLeft=${milli(lineLeft)} lineRight=${milli(lineRight)} lineBottom=${milli(lineBottom)} clippedL=${milli(clipped.left)} clippedT=${milli(clipped.top)} clippedR=${milli(clipped.right)} clippedB=${milli(clipped.bottom)} fullL=${milli(with(density){full.left.toPx()})} fullT=${milli(with(density){full.top.toPx()})} fullR=${milli(with(density){full.right.toPx()})} fullB=${milli(with(density){full.bottom.toPx()})}")
             assertFalse(layout.didOverflowHeight||layout.didOverflowWidth||layout.multiParagraph.didExceedMaxLines)
             assertEquals(label.length,layout.getLineEnd(layout.lineCount-1,visibleEnd=true))
             if(node.fetchSemanticsNode().boundsInRoot.height<layout.size.height-1f)node.performScrollTo()
@@ -359,6 +376,7 @@ class SafetyRecoveryRootUiTest {
             }
             assertEquals(1f,background.alpha,0f)
             val ratio=(maxOf(ink.luminance(),background.luminance())+.05f)/(minOf(ink.luminance(),background.luminance())+.05f)
+            println("SAFETY_PHASE4F1_M1_CONTRAST scope=$scope label=$labelIndex ratio=${milli(ratio)} inkAlpha=${milli(ink.alpha)} panelAlpha=${milli(background.alpha)}")
             assertTrue("Actual opaque status contrast $scope",ratio>=4.5f)
         }
     }
