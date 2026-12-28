@@ -33,9 +33,10 @@ internal fun readR59(raw: String): Map<String, List<String>?> {
             .firstOrNull { it.optString("kind") == "RUSSIAN_OCCURRENCES" &&
                 it.optString("sourceUrl").startsWith("https://api.gbif.org/v1/occurrence/search?") }
             ?.optString("sourceUrl")
-        val card = if (latin != null && occurrence != null && regional.startsWith("Пример") && regional.contains("GBIF"))
+        val base = if (latin != null && occurrence != null && regional.startsWith("Пример") && regional.contains("GBIF"))
             listOf(id, title, fact, url, regional, occurrence)
         else listOf(id, title, fact, url)
+        val card = base + listOf(a.optString("category"), a.optString("summary"))
         val names = mutableListOf(title, latin.orEmpty())
         a.optJSONArray("synonyms")?.let { synonyms ->
             for (j in 0 until synonyms.length()) names.add(synonyms.getString(j))
@@ -52,7 +53,7 @@ internal fun r59Details(question: String, card: List<String>): String {
     val q = taxonKey(question)
     val where = q.startsWith("где ")
     val details = if (where || q.startsWith("расскажи про ") || q == taxonKey(card[1])) {
-        if (card.size == 6) "\n\n" + card[4] + "\nИсточник наблюдений · " + card[5]
+        if (card.size == 8) "\n\n" + card[4] + "\nИсточник наблюдений · " + card[5]
         else if (where) "\n\nНет подтверждённых примеров регионов в R59." else ""
     } else ""
     return card[2] + "\nИсточник R59 · " + card[3] + details
@@ -65,4 +66,17 @@ internal fun r59PublicPrompt(card: List<String>): String = when (card.first()) {
     "guide-first-outing" -> "Как планировать маршрут?"
     "guide-leave-no-trace" -> "Как наблюдать за животными?"
     else -> card[1]
+}
+
+internal fun wantsR59Overview(q: String): Boolean =
+    listOf("расскажи про ", "что такое ", "кто такой ", "кто такая ").any { taxonKey(q).startsWith(it) }
+
+internal fun r59Overview(card: List<String>): String {
+    if (card.size < 6) return ""
+    val category = card[card.lastIndex - 1]
+    if (category !in setOf("FISH", "BIRDS", "MAMMALS", "INSECTS", "AMPHIBIANS", "REPTILES", "PLANTS", "TRACKS", "GEAR"))
+        return "\nОткройте полную статью R59 и проверьте ограничения в первоисточнике."
+    val summary = card.last()
+    if (summary.isBlank() || Regex("съедоб|ядовит|лечени|дозиров|патрон|оружи|первая помощь", RegexOption.IGNORE_CASE).containsMatchIn(summary)) return ""
+    return "\nАннотация R59 (частичная проверка) · " + summary
 }
