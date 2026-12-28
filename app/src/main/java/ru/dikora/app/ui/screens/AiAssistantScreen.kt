@@ -79,6 +79,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -126,10 +127,13 @@ import ru.dikora.app.data.ai.AiMode
 import ru.dikora.app.data.ai.AiPreferences
 import ru.dikora.app.data.ai.AiModule
 import ru.dikora.app.data.ai.AiRepository
+import ru.dikora.app.data.ai.PcServerSessionGrant
 import ru.dikora.app.data.ai.AiSource
 import ru.dikora.app.data.ai.AiWriteResult
 import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraTokens
+
+private data class PcPendingQuestion(val text: String, val fromComposer: Boolean, val composerDraft: String?, val owner: AiReplyOwner)
 
 private val AiDraftsSaver = mapSaver<Map<String, String>>(
     save = { it },
@@ -167,6 +171,19 @@ fun AiAssistantScreen(
     val visibleStream = streamingOutput.takeIf { activeReplyOwner?.matches(launchContext, selectedConversationId) == true }
     var showAiSettings by remember { mutableStateOf(false) }
     var showSwissChatMenu by remember { mutableStateOf(false) }
+    var pcGrant by remember(repository, launchContext) { mutableStateOf<PcServerSessionGrant?>(null) }
+    var pcDeclined by remember(repository, launchContext) { mutableStateOf(false) }
+    var pcPending by remember(repository, launchContext, selectedConversationId) { mutableStateOf<PcPendingQuestion?>(null) }
+    var pcChecking by remember(repository, launchContext) { mutableStateOf(false) }
+    var pcEpoch by remember(repository, launchContext) { mutableLongStateOf(0L) }
+    fun revokePcSession() {
+        pcEpoch++
+        pcGrant?.revoke()
+        pcGrant = null
+    }
+    DisposableEffect(repository, launchContext) {
+        onDispose { pcGrant?.revoke() }
+    }
     var showGuide by rememberSaveable { mutableStateOf(false) }
     var showSwissVisionReport by remember { mutableStateOf(false) }
     var showQwenSetup by remember { mutableStateOf(false) }
@@ -295,10 +312,17 @@ fun AiAssistantScreen(
             showHistory = false
         }
     }
-    fun send(text: String = question, fromComposer: Boolean = false, encyclopediaOnly: Boolean = false) {
+    fun send(
+        text: String = question,
+        fromComposer: Boolean = false,
+        encyclopediaOnly: Boolean = false,
+        pcOnly: Boolean = false,
+        remoteGrant: PcServerSessionGrant? = null,
+        submittedComposerDraft: String? = null,
+    ) {
         val value = text.trim()
         if (processing || mutationLoading || value.isBlank()) return
-        val submittedDraft = question.takeIf { fromComposer }
+        val submittedDraft = if (fromComposer) submittedComposerDraft ?: question else null
         if (fromComposer) focusManager.clearFocus()
         val mode = selectedMode
         var owner = AiReplyOwner(launchContext, selectedConversationId)
@@ -328,7 +352,10 @@ fun AiAssistantScreen(
                 val id = owner.conversationId ?: return@launch
                 val result = deliverAiReply(perform = {
                     if (encyclopediaOnly) withContext(Dispatchers.IO) { repository.searchEncyclopedia(id, value) }
-                    else repository.askStream(id, value, mode) { token ->
+                    else if (pcOnly) {
+                        if (remoteGrant != null) repository.askPcServer(id, value, mode, remoteGrant)
+                        else repository.askPcServerOffline(id, value, mode)
+                    } else repository.askStream(id, value, mode) { token ->
                         withContext(Dispatchers.Main) {
                             if (activeJob === responseJob && processing &&
                                 owner.matches(visibleLaunchContext, selectedConversationId)) {
@@ -362,6 +389,78 @@ fun AiAssistantScreen(
             }
         }
     }
+    fun requestSwissSend(text: String = question, fromComposer: Boolean = false) {
+        val value = text.trim()
+        if (value.isBlank() || processing || mutationLoading || pcChecking || pcPending != null) return
+        val owner = AiReplyOwner(launchContext, selectedConversationId)
+        val submittedDraft = question.takeIf { fromComposer }
+        if (pcDeclined) {
+            send(value, fromComposer, pcOnly=true, submittedComposerDraft=submittedDraft)
+            return
+        }
+        val existingGrant = pcGrant
+        val epoch = pcEpoch
+        pcChecking = true
+        scope.launch {
+            val offer = try {
+                withContext(Dispatchers.IO) { repository.canOfferPcServerSession() }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                false
+            } finally {
+                pcChecking = false
+            }
+            if (epoch != pcEpoch || !owner.matches(visibleLaunchContext, selectedConversationId)) return@launch
+            if (!offer) {
+                revokePcSession()
+                send(value, fromComposer, pcOnly=true, submittedComposerDraft=submittedDraft)
+            } else if (existingGrant != null && pcGrant === existingGrant) {
+                send(value, fromComposer, pcOnly=true, remoteGrant=existingGrant, submittedComposerDraft=submittedDraft)
+            } else {
+                pcPending = PcPendingQuestion(value, fromComposer, submittedDraft, owner)
+            }
+        }
+    }
+
+    fun acceptPcDisclosure(pending: PcPendingQuestion) {
+        if (pcPending !== pending || pcChecking || processing || mutationLoading) return
+        pcPending = null
+        val epoch = pcEpoch
+        pcChecking = true
+        scope.launch {
+            var obtained: PcServerSessionGrant? = null
+            try {
+                // Capture before the cancellable dispatcher handoff, so cancellation can revoke it.
+                withContext(Dispatchers.IO) { obtained = repository.grantPcServerSessionAfterDisclosure() }
+                if (epoch != pcEpoch || !pending.owner.matches(visibleLaunchContext, selectedConversationId)) {
+                    obtained?.revoke()
+                    return@launch
+                }
+                revokePcSession()
+                pcGrant = obtained
+                pcDeclined = false
+                send(pending.text, pending.fromComposer, pcOnly=true, remoteGrant=obtained, submittedComposerDraft=pending.composerDraft)
+            } catch (cancelled: CancellationException) {
+                obtained?.revoke()
+                throw cancelled
+            } catch (_: Exception) {
+                obtained?.revoke()
+                if (epoch == pcEpoch && pending.owner.matches(visibleLaunchContext, selectedConversationId)) {
+                    revokePcSession()
+                    send(pending.text, pending.fromComposer, pcOnly=true, submittedComposerDraft=pending.composerDraft)
+                }
+            } finally {
+                pcChecking = false
+            }
+        }
+    }
+
+    LaunchedEffect(current?.preferences?.providerMode) {
+        val providerMode = current?.preferences?.providerMode
+        if (providerMode != null && providerMode != ru.dikora.app.data.ai.AiProviderMode.AUTO) revokePcSession()
+    }
+
     fun loadInsights() {
         if (!insightLoading) insightRefresh++
     }
@@ -415,12 +514,16 @@ fun AiAssistantScreen(
                             focusedTextColor=swiss.ink,unfocusedTextColor=swiss.ink,focusedBorderColor=swiss.accentText,
                             unfocusedBorderColor=swiss.hairline,focusedLabelColor=swiss.accentText,unfocusedLabelColor=swiss.mutedInk))
                     IconButton(
-                        onClick = { if (processing) activeJob?.cancel() else send(fromComposer = true) },
+                        onClick = {
+                            if (processing) activeJob?.cancel()
+                            else if (swiss != null) requestSwissSend(fromComposer=true)
+                            else send(fromComposer=true)
+                        },
                         modifier = Modifier.dvTestTag("dv_ai_send"),
-                        enabled = processing || (!mutationLoading && question.isNotBlank())
+                        enabled = processing || (!mutationLoading && !pcChecking && pcPending == null && question.isNotBlank())
                     ) {
                         if(swiss!=null) {
-                            val canSend=processing||(!mutationLoading&&question.isNotBlank())
+                            val canSend=processing||(!mutationLoading&&!pcChecking&&pcPending==null&&question.isNotBlank())
                             Box(Modifier.size(40.dp).background(if(canSend)swiss.actionFill else swiss.selectionFill,CircleShape),contentAlignment=Alignment.Center) {
                                 if(processing)DalveterAssetIcon(R.drawable.dv_action_stop,contentDescription="Остановить ответ",tint=swiss.actionInk)
                                 else Icon(Icons.AutoMirrored.Rounded.ArrowForward,"Отправить",tint=if(canSend)swiss.actionInk else swiss.selectionInk)
@@ -433,7 +536,7 @@ fun AiAssistantScreen(
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            if(swiss!=null) AiSwissHeader(swiss,onBack,onMore={showSwissChatMenu=true})
+            if(swiss!=null) AiSwissHeader(swiss,onBack={revokePcSession();onBack()},onMore={showSwissChatMenu=true})
             else DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
             if (swiss == null && !compactHistoryControls) topActions()
             error?.let { AiNotice(it, isError = true) }
@@ -547,15 +650,23 @@ fun AiAssistantScreen(
                         text = {
                             Column(Modifier.fillMaxWidth().heightIn(max=520.dp).verticalScroll(rememberScrollState()),
                                 verticalArrangement=Arrangement.spacedBy(4.dp)) {
-                                val ready = !processing && !mutationLoading
+                                val ready = !processing && !mutationLoading && !pcChecking
                                 TextButton(onClick={showSwissChatMenu=false;newConversation()}, enabled=ready,
                                     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_new")) { Text("Новый диалог") }
                                 TextButton(onClick={showSwissChatMenu=false;showHistory=true},enabled=ready,
                                     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_history")) { Text("История (${current?.conversations?.size ?: 0})") }
                                 TextButton(onClick={showSwissChatMenu=false;showPrivacy=true},
                                     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_access")) { Text("Приватность") }
+                                TextButton(onClick={
+                                    revokePcSession()
+                                    pcDeclined = !pcDeclined
+                                },enabled=ready,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_pc_session")) {
+                                    Text(if(pcDeclined) "Сервер ПК: спросить разрешение снова"
+                                        else if(pcGrant!=null) "Сервер ПК: отключить"
+                                        else "Сервер ПК: не предлагать")
+                                }
                                 TextButton(onClick={showSwissChatMenu=false;showAiSettings=true},
-                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_provider")) { Text("Подключение и согласие") }
+                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_provider")) { Text("Дополнительно: другие подключения") }
                                 TextButton(onClick={showSwissChatMenu=false;showGuide=true},
                                     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_guide")) { Text("Офлайн-справка") }
                                 TextButton(onClick={showSwissChatMenu=false;send(fromComposer=true,encyclopediaOnly=true)},
@@ -587,7 +698,7 @@ fun AiAssistantScreen(
                                     Triple("bear", "Что делать при встрече с медведем?", AiMode.SAFETY),
                                     Triple("fishing_gear", "Проверь снаряжение к рыбалке", AiMode.GEAR)
                                 ).forEach { (id,prompt,mode) ->
-                                    TextButton(onClick={showSwissChatMenu=false;selectedMode=mode;send(prompt)},enabled=ready,
+                                    TextButton(onClick={showSwissChatMenu=false;selectedMode=mode;requestSwissSend(prompt)},enabled=ready,
                                         modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_prompt_$id")) { Text(prompt) }
                                 }
                             }
@@ -703,6 +814,20 @@ fun AiAssistantScreen(
         }
     }
 
+    pcPending?.let { pending ->
+        PcServerDisclosureDialog(
+            onDismiss = { if (pcPending === pending) pcPending = null },
+            onAccept = { acceptPcDisclosure(pending) },
+            onOffline = {
+                if (pcPending === pending && pending.owner.matches(visibleLaunchContext,selectedConversationId)) {
+                    pcPending = null
+                    revokePcSession()
+                    pcDeclined = true
+                    send(pending.text,pending.fromComposer,pcOnly=true,submittedComposerDraft=pending.composerDraft)
+                }
+            }
+        )
+    }
     if (showGuide) OfflineGuideDialog { showGuide = false }
     if (showSwissVisionReport) AiVisionStatusDialog { showSwissVisionReport = false }
     if (showHistory) AlertDialog(onDismissRequest = { showHistory = false }, title = { Text("История диалогов · только устройство") },
@@ -760,6 +885,26 @@ fun AiAssistantScreen(
             insightWarnings.forEach { AiNotice(it, isError = true) }
         } }, confirmButton = { TextButton(onClick = { showInsights = false }) { Text("Закрыть") } },
         dismissButton = { TextButton(onClick = { loadInsights() }) { Text("Обновить") } })
+}
+
+/** Explicit PC-only consent. The user's current text is not submitted until affirmative choice. */
+@Composable
+internal fun PcServerDisclosureDialog(onDismiss:()->Unit,onAccept:()->Unit,onOffline:()->Unit) {
+    AlertDialog(
+        onDismissRequest=onDismiss,
+        title={Text("Ответ через сервер ПК")},
+        text={
+            Column(Modifier.fillMaxWidth().heightIn(max=300.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text("Текущий вопрос будет отправлен на сервер DALVETER (ПК) через интернет. Сервис туннеля также может видеть текст запроса.")
+                Text("История, записи модулей и данные профиля не отправляются. Не вводи личные или чувствительные данные.")
+                Text("Разрешение действует до выхода из помощника или отключения в его настройках. Можно ответить офлайн.")
+                TextButton(onClick=onOffline,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_pc_offline")) {Text("Ответить офлайн")}
+            }
+        },
+        confirmButton={TextButton(onClick=onAccept,modifier=Modifier.heightIn(min=48.dp).dvTestTag("dv_ai_pc_allow")){Text("Разрешить")}},
+        dismissButton={TextButton(onClick=onDismiss,modifier=Modifier.heightIn(min=48.dp)){Text("Отмена")}}
+    )
 }
 
 // Called with fresh persisted preferences inside the repository's synchronized update.
@@ -1290,6 +1435,10 @@ private fun AiMessageCard(
         Column(Modifier.padding(12.dp)) {
             val headerTitle = when {
                 user -> "Ты"
+                message.role == AiMessageRole.ASSISTANT && message.evidenceSummary.startsWith("Сервер ПК DALVETER · ответ удалённой модели; факты не проверены.") ->
+                    "Сервер ПК · факты не проверены"
+                message.role == AiMessageRole.ASSISTANT && message.evidenceSummary.startsWith("Сервер ПК недоступен · офлайн-ответ DALVETER.") ->
+                    "Офлайн-ответ · сервер ПК недоступен"
                 message.role == AiMessageRole.ASSISTANT && message.evidenceSummary.startsWith("Онлайн-пилот DALVETER · ответ удалённой модели; факты не проверены.") ->
                     "Тестовый онлайн-пилот · факты не проверены"
                 message.role == AiMessageRole.ASSISTANT && message.evidenceSummary.startsWith("Онлайн-пилот недоступен · офлайн-ответ DALVETER. ") ->
