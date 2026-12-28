@@ -50,13 +50,20 @@ import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceEntry
 import ru.dikora.app.data.PlaceLoadResult
 import ru.dikora.app.data.PlaceUpdateResult
+import ru.dikora.app.data.backup.BackupArchiveManager
+import ru.dikora.app.data.backup.BackupRestoreMode
+import ru.dikora.app.data.backup.BackupRestoreExecutionStatus
+import ru.dikora.app.data.backup.BackupValidationStatus
+import ru.dikora.app.data.backup.BackupVerificationStatus
+import ru.dikora.app.data.backup.MapPhotoRestorePlan
 import ru.dikora.app.ui.screens.BackupCenterScreen
 import ru.dikora.app.ui.theme.DikoraTheme
 
 /**
  * Actual public export and read-only validation through simulated Android SAF results.
  * Two fresh, distinct synthetic storage contexts, one real scratch ZIP. No external
- * providers, user records, real device, public restore or payload application.
+ * providers, user records, real device or public restore. The separate photo diagnostic
+ * verifies a read-only synthetic MAP media plan, with no restore execution.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "w480dp-h1100dp")
@@ -178,6 +185,170 @@ class BackupPortableUserJourneyUiTest {
             target.clearOwnPrefs()
             assertTrue(root.canonicalFile.parentFile == cache && !Files.isSymbolicLink(root.toPath()))
             assertTrue(root.deleteRecursively())
+        }
+    }
+
+    @Test fun verifiedMapPhotoPlanBindsArchiveOwnerPositionAndTarget() = runBlocking {
+        withContext(Dispatchers.IO) {
+            val app = RuntimeEnvironment.getApplication()
+            assertTrue(app.javaClass == Application::class.java)
+            val sandbox = RuntimeEnvironment.getTempDirectory().basePath.toFile().canonicalFile
+            val cache = app.cacheDir.canonicalFile
+            assertTrue(cache.toPath().startsWith(sandbox.toPath()) && cache != sandbox)
+            assertTrue(Files.isDirectory(cache.toPath(), LinkOption.NOFOLLOW_LINKS))
+            val root = Files.createTempDirectory(cache.toPath(), "dalveter-photo-archive-").toFile().canonicalFile
+            assertTrue(root.parentFile == cache && Files.isDirectory(root.toPath(), LinkOption.NOFOLLOW_LINKS))
+            val prefix = "backup_portable_" + UUID.randomUUID().toString().replace("-", "") + "_"
+            val source = IsolatedContext(app, childDir(root, "source"), prefix + "source_")
+            val target = IsolatedContext(app, childDir(root, "target"), prefix + "target_")
+            val sourceName = "synthetic-source.jpg"
+            val targetName = "synthetic-target.jpg"
+            // Same minimal JPEG signature fixture as BackupArchiveTest; not a decoder test.
+            val sourceBytes = byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte(), 0x00)
+            val targetBytes = byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte(), 0x01)
+            val sourcePlace = PlaceEntry("synthetic-src-place", "Источник", "Синтетическая запись", 1767000000000L, photoFileNames = listOf(sourceName))
+            val targetPlace = PlaceEntry("synthetic-dst-place", "Приёмник", "Синтетическая запись", 1767000001000L, photoFileNames = listOf(targetName))
+            fun seedPhoto(ctx: IsolatedContext, name: String, data: ByteArray) {
+                val dir = childDir(childDir(ctx.filesDir, "places"), "photos")
+                File(dir, name).writeBytes(data)
+            }
+            fun snapshot(ctx: IsolatedContext): Map<String, String> = ctx.filesDir.walkTopDown().filter { it.isFile }
+                .associate { it.relativeTo(ctx.filesDir).invariantSeparatorsPath to digest(it.readBytes()) }
+            fun segment(value: String): String = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(value.toByteArray(Charsets.UTF_8))
+            try {
+                seedPhoto(source, sourceName, sourceBytes)
+                seedPhoto(target, targetName, targetBytes)
+                assertTrue(LocalStore(source).updatePlaces { listOf(sourcePlace) } is PlaceUpdateResult.Updated)
+                assertTrue(LocalStore(target).updatePlaces { listOf(targetPlace) } is PlaceUpdateResult.Updated)
+                val a = BackupArchiveManager(source)
+                val b = BackupArchiveManager(target)
+                val sourceZip = File(root, "source.zip")
+                val targetZip = File(root, "target.zip")
+                val planA = a.prepare()
+                val planB = b.prepare()
+                assertEquals(1, planA.preview.photoCount)
+                assertEquals(1, planB.preview.photoCount)
+                sourceZip.outputStream().use { a.write(it, planA) }
+                targetZip.outputStream().use { b.write(it, planB) }
+                fun checkedArchive(file: File, manager: BackupArchiveManager, place: PlaceEntry, name: String, bytes: ByteArray): Pair<Map<String, String>, List<Pair<String, ByteArray>>> {
+                    val report = file.inputStream().use { manager.validate(it) }
+                    assertEquals(report.errors.joinToString(), BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+                    assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+                    assertEquals(1, report.photoCount)
+                    val (data, media) = file.inputStream().use { manager.extractArchiveEntries(it) }
+                    val map = requireNotNull(data["data/map.json"])
+                    val rows = JSONArray(JSONObject(map).getJSONObject("stores").getJSONObject("dikora_local").getJSONObject("saved_places").getString("value"))
+                    assertEquals(1, rows.length())
+                    assertEquals(place.id, rows.getJSONObject(0).getString("id"))
+                    assertEquals(name, rows.getJSONObject(0).getJSONArray("photoFileNames").getString(0))
+                    val mediaId = "${place.id}#photo-0"
+                    val path = "media/photos/map/${segment(place.id)}/${segment(mediaId)}.jpg"
+                    assertEquals(1, media.size)
+                    assertEquals(path, media.single().first)
+                    assertNotEquals(name, path.substringAfterLast('/'))
+                    assertArrayEquals(bytes, media.single().second)
+                    ZipFile(file).use { zip ->
+                        val manifest = JSONObject(zip.getInputStream(requireNotNull(zip.getEntry("manifest.json"))).use { it.readBytes() }.toString(Charsets.UTF_8))
+                        val entries = manifest.getJSONArray("files")
+                        val item = (0 until entries.length()).map(entries::getJSONObject).single { it.getString("path") == path }
+                        assertEquals(place.id, item.getString("ownerRecordId"))
+                        assertEquals(mediaId, item.getString("mediaId"))
+                        assertEquals("MAP", item.getString("module"))
+                        assertEquals("image/jpeg", item.getString("mimeType"))
+                        assertEquals(digest(bytes), item.getString("sha256"))
+                        val portable = JSONObject(zip.getInputStream(requireNotNull(zip.getEntry("contract/portable-data.json"))).use { it.readBytes() }.toString(Charsets.UTF_8))
+                        val records = portable.getJSONArray("records")
+                        val record = (0 until records.length()).map(records::getJSONObject).single {
+                            it.getString("entityType") == "MAP_PLACE" && it.getString("stableId") == place.id
+                        }
+                        val reference = record.getJSONArray("mediaReferences").getJSONObject(0)
+                        assertEquals(0, reference.getInt("position"))
+                        val portableMedia = portable.getJSONArray("mediaManifest")
+                        val p = (0 until portableMedia.length()).map(portableMedia::getJSONObject).single { it.getString("mediaId") == reference.getString("mediaId") }
+                        assertEquals(path, p.getString("archivePath"))
+                        assertEquals(place.id, p.getJSONObject("owner").getString("stableId"))
+                        assertEquals("MAP_PLACE", p.getJSONObject("owner").getString("entityType"))
+                        assertEquals(digest(bytes), p.getString("sha256"))
+                    }
+                    return mapOf("data/map.json" to map) to media
+                }
+                val (incoming, media) = checkedArchive(sourceZip, a, sourcePlace, sourceName, sourceBytes)
+                checkedArchive(targetZip, b, targetPlace, targetName, targetBytes)
+                val sourceHash = digest(sourceZip.readBytes()); val targetHash = digest(targetZip.readBytes())
+                val sourceFiles = snapshot(source); val targetFiles = snapshot(target)
+                val sourcePrefs = source.nonEmptySnapshot(); val targetPrefs = target.nonEmptySnapshot()
+                for (mode in BackupRestoreMode.values()) {
+                    val denied = sourceZip.inputStream().use { b.restore(it, mode) }
+                    assertTrue(denied.isFailure)
+                    assertTrue(denied.exceptionOrNull()?.message.orEmpty().contains("заблокировано"))
+                    assertEquals(targetFiles, snapshot(target)); assertEquals(targetPrefs, target.nonEmptySnapshot())
+                }
+                println("BACKUP_MAP_PHOTO_ARCHIVE_CONTROL zip=2 hash=2 ownerPosition=2 realMedia=2 publicDenied=2")
+                val (manifestBytes, mapBytes, contractBytes) = ZipFile(sourceZip).use { zip ->
+                    fun bytes(path: String) = zip.getInputStream(requireNotNull(zip.getEntry(path))).use { it.readBytes() }
+                    Triple(bytes("manifest.json"), bytes("data/map.json"), bytes("contract/portable-data.json"))
+                }
+                val inventory = mapOf(targetName to digest(targetBytes))
+                fun plan(m: ByteArray = manifestBytes, c: ByteArray = contractBytes,
+                         files: List<Pair<String, ByteArray>> = media,
+                         target: Map<String, String> = inventory,
+                         raw: ByteArray = mapBytes) = MapPhotoRestorePlan.prepare(m, raw, c, files, target)
+                val intent = plan().single()
+                assertEquals(sourceName, intent.localName)
+                assertEquals(sourcePlace.id, intent.ownerId)
+                assertEquals(0, intent.position)
+                assertEquals(media.single().first, intent.archivePath)
+                assertEquals(digest(sourceBytes), intent.sha256)
+                assertEquals(sourceBytes.size, intent.byteCount)
+                assertFalse(intent.targetAlreadyMatches)
+                assertTrue(plan(target = inventory + (sourceName to digest(sourceBytes))).single().targetAlreadyMatches)
+                fun reject(label: String, block: () -> Unit) {
+                    var rejected = false
+                    try { block() } catch (_: IllegalArgumentException) { rejected = true }
+                    catch (_: org.json.JSONException) { rejected = true }
+                    catch (_: NoSuchElementException) { rejected = true }
+                    assertTrue("MAP_PHOTO_PLAN_ACCEPTED_$label", rejected)
+                    println("BACKUP_MAP_PHOTO_PLAN_REJECT case=$label")
+                }
+                reject("changed-bytes") { plan(files = listOf(media.single().first to targetBytes)) }
+                reject("duplicate-path") { plan(files = media + media) }
+                reject("existing-collision") { plan(target = inventory + (sourceName to digest(targetBytes))) }
+                reject("case-collision") { plan(target = inventory + (sourceName.uppercase(java.util.Locale.ROOT) to digest(sourceBytes))) }
+                val badOwner = JSONObject(manifestBytes.toString(Charsets.UTF_8))
+                val entries = badOwner.getJSONArray("files")
+                (0 until entries.length()).map(entries::getJSONObject).single { it.getString("path") == media.single().first }
+                    .put("ownerRecordId", targetPlace.id)
+                reject("wrong-owner") { plan(m = badOwner.toString().toByteArray(Charsets.UTF_8)) }
+                val badPosition = JSONObject(contractBytes.toString(Charsets.UTF_8))
+                val records = badPosition.getJSONArray("records")
+                (0 until records.length()).map(records::getJSONObject).single { it.getString("stableId") == sourcePlace.id }
+                    .getJSONArray("mediaReferences").getJSONObject(0).put("position", 1)
+                val changedContract = badPosition.toString().toByteArray(Charsets.UTF_8)
+                fun rebind(path: String, raw: ByteArray): ByteArray {
+                    val m = JSONObject(manifestBytes.toString(Charsets.UTF_8))
+                    val rows = m.getJSONArray("files")
+                    (0 until rows.length()).map(rows::getJSONObject).single { it.getString("path") == path }
+                        .put("sha256", digest(raw)).put("size", raw.size)
+                    return m.toString().toByteArray(Charsets.UTF_8)
+                }
+                // Modified in-memory documents are adversarial plan inputs, not validated archives.
+                reject("wrong-position") { plan(m = rebind("contract/portable-data.json", changedContract), c = changedContract) }
+                val unsafeMap = JSONObject(mapBytes.toString(Charsets.UTF_8))
+                val wrapper = unsafeMap.getJSONObject("stores").getJSONObject("dikora_local").getJSONObject("saved_places")
+                val rows = JSONArray(wrapper.getString("value"))
+                rows.getJSONObject(0).put("photoFileNames", JSONArray().put("../unsafe.jpg"))
+                wrapper.put("value", rows.toString())
+                val badMap = unsafeMap.toString().toByteArray(Charsets.UTF_8)
+                reject("unsafe-name") { plan(m = rebind("data/map.json", badMap), raw = badMap) }
+                assertEquals(sourceFiles, snapshot(source)); assertEquals(sourcePrefs, source.nonEmptySnapshot())
+                assertEquals(targetFiles, snapshot(target)); assertEquals(targetPrefs, target.nonEmptySnapshot())
+                assertEquals(sourceHash, digest(sourceZip.readBytes())); assertEquals(targetHash, digest(targetZip.readBytes()))
+                println("BACKUP_MAP_PHOTO_PLAN_OK actualZip=2 positive=2 rejects=7 sourceUnchanged=true targetUnchanged=true restoreEnabled=false")
+            } finally {
+                source.clearOwnPrefs(); target.clearOwnPrefs()
+                assertTrue(root.canonicalFile.parentFile == cache && !Files.isSymbolicLink(root.toPath()))
+                assertTrue(root.deleteRecursively())
+            }
         }
     }
 
