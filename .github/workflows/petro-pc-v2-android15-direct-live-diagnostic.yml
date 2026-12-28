@@ -1,0 +1,337 @@
+name: DALVETER PC v2 Android15 direct disclosure bounded diagnostic 28 Dec
+on:
+  push:
+    branches: [integration/petro-pc-v2-android15-direct-live-diagnostic-20261228]
+    paths: ['.github/workflows/petro-pc-v2-android15-direct-live-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-pc-v2-android15-direct-live-diagnostic
+  cancel-in-progress: false
+jobs:
+  no-native-pilot:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact candidate and provision isolated pinned toolkit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a82614163909f7cc9223c7247fe618d7f74a0ae2
+          test "$(git rev-parse 'HEAD^^{tree}')" = 98ee4bf1e56a8f5219b4a73edf2065791b5e257c
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-pc-v2-android15-direct-live-diagnostic.yml
+          printf 'SOURCE=%s\nTREE=%s\n' "$(git rev-parse HEAD^)" "$(git rev-parse 'HEAD^^{tree}')"
+          test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+          grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          root="$RUNNER_TEMP/pilot-toolkit"
+          mkdir -p "$root"/{jdk,sdk/platforms,sdk/build-tools}
+          original_sdk="${ANDROID_HOME:?}"
+          echo "ORIGINAL_ANDROID_HOME=$original_sdk" >> "$GITHUB_ENV"
+          cd "$root"
+          curl -fsSL --retry 2 --max-time 180 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz' -o jdk.tar.gz
+          echo '0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  jdk.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/platform-35_r02.zip' -o platform.zip
+          echo '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform.zip' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/build-tools_r34-linux.zip' -o build-tools.zip
+          echo 'e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  build-tools.zip' | sha256sum -c -
+          echo 'd6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9  build-tools.zip' | sha1sum -c -
+          test "$(git hash-object build-tools.zip)" = e534f1d50e9ad6d40bd43896bcdcaf054c5089ea
+          tar -xzf jdk.tar.gz -C jdk --strip-components=1
+          unzip -q platform.zip -d sdk/platforms
+          unzip -q build-tools.zip -d sdk/build-tools
+          mv sdk/build-tools/android-14 sdk/build-tools/34.0.0
+          test "$(sha256sum sdk/platforms/android-35/android.jar | cut -d' ' -f1)" = 4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b
+          grep -Fx 'Pkg.Revision=34.0.0' sdk/build-tools/34.0.0/source.properties
+          cp -a "$original_sdk/licenses" sdk/licenses
+          echo "JAVA_HOME=$root/jdk" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$root/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$root/sdk" >> "$GITHUB_ENV"
+          echo "$root/jdk/bin" >> "$GITHUB_PATH"
+          echo "BUILD_TOOLS_EVIDENCE=Google original ZIP, exact official AOSP Git blob, independently corroborated SHA256; F-Droid signature expired, NOT release-grade authentication"
+      - name: Restore dependency cache (provisional; not independently verified)
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Actual build of independent application ID (no native AI)
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          bash gradlew --version
+          bash gradlew --no-daemon --no-parallel --max-workers=2 -PdalveterNativeAi=false :app:assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p "$RUNNER_TEMP/pilot-evidence"
+          sha256sum app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-sha256.txt"
+          stat -c '%s' app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-bytes.txt"
+          find "$HOME/.gradle/caches/modules-2/files-2.1" -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/pilot-evidence/resolved-cache-sha256.txt"
+          echo "DEPENDENCY_RECEIPT=observed cache hashes, not verified upstream"
+      - name: Verify actual pilot manifest and developer signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          ev="$RUNNER_TEMP/pilot-evidence"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          analyzer="$ORIGINAL_ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          if ! test -x "$analyzer"; then analyzer=$(find "$ORIGINAL_ANDROID_HOME/cmdline-tools" -type f -path '*/bin/apkanalyzer' | head -1); fi
+          test -x "$analyzer"
+          "$analyzer" manifest print "$apk" > "$ev/packaged-manifest.xml"
+          "$bt/aapt2" dump xmltree --file AndroidManifest.xml "$apk" > "$ev/packaged-manifest-raw.txt"
+          "$bt/aapt2" dump badging "$apk" > "$ev/badging.txt"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" | tee "$ev/debug-signature.txt"
+          "$bt/zipalign" -c -v 4 "$apk" > "$ev/zipalign.txt"
+          python3 -m unittest discover -s research -p test_packaged_manifest_policy.py -v
+          python3 - "$ev" <<'PY'
+          import json,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          sys.path.insert(0,'research')
+          from packaged_manifest_policy import A, inspect, reconcile_affinities
+          ev=Path(sys.argv[1])
+          root=ET.parse(ev/'packaged-manifest.xml').getroot()
+          assert root.get('package')=='ru.dikora.app.acceptancepilot', 'not isolated pilot'
+          assert root.get(A+'versionCode')=='2' and root.get(A+'versionName')=='1.1.0'
+          app=root.find('application')
+          assert app is not None and app.get(A+'debuggable')=='true'
+          for node in app:
+              if node.tag in ('activity','activity-alias','service','receiver','provider'):
+                  assert '.' in node.get(A+'name','') and not node.get(A+'name','').startswith('.'), 'unqualified component'
+          assert any(n.get(A+'name')=='ru.dikora.app.MainActivity' for n in app.findall('activity'))
+          normalized=reconcile_affinities(root,(ev/'packaged-manifest-raw.txt').read_text())
+          normalized.set('package','ru.dikora.app')
+          report=inspect(normalized)
+          report.update(actualPackage=root.get('package'),debuggable=True,scope='isolated pilot manifest; no release approval')
+          (ev/'manifest-policy.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          assert not report['findings'],report['findings']
+          PY
+          touch "$RUNNER_TEMP/pilot-evidence/manifest-pass"
+      - name: Bounded synthetic guest PC disclosure diagnostic on disposable API35 emulator
+        timeout-minutes: 32
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$ORIGINAL_ANDROID_HOME"
+          export ANDROID_HOME="$sdk" ANDROID_SDK_ROOT="$sdk" ANDROID_AVD_HOME="$RUNNER_TEMP/pilot-avd"
+          export PATH="$sdk/emulator:$sdk/platform-tools:$sdk/cmdline-tools/latest/bin:$PATH"
+          test -c /dev/kvm
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+          sdkmanager --sdk_root="$sdk" --install 'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-today --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-today -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/pilot-emulator.log" 2>&1 < /dev/null &
+          trap 'timeout 20 adb emu kill || true' EXIT
+          adb start-server
+          deadline=$((SECONDS+360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell input keyevent 82
+          adb shell wm size 1080x2400
+          adb shell wm density 440
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell am start -W -n ru.dikora.app.acceptancepilot/ru.dikora.app.MainActivity
+          sleep 5
+          adb shell pidof ru.dikora.app.acceptancepilot
+          adb shell uiautomator dump /data/local/tmp/dv-smoke.xml >/dev/null
+          adb exec-out cat /data/local/tmp/dv-smoke.xml > "$RUNNER_TEMP/pilot-guest.xml"
+          python3 - "$RUNNER_TEMP/pilot-guest.xml" <<'PYCODE'
+          import sys,xml.etree.ElementTree as ET
+          r=ET.parse(sys.argv[1]).getroot()
+          nodes=[n for n in r.iter('node') if n.get('package')=='ru.dikora.app.acceptancepilot']
+          assert nodes, 'No visible pilot nodes'
+          labels={n.get('text','') for n in nodes}|{n.get('content-desc','') for n in nodes}
+          assert any('гост' in t.lower() for t in labels) or {'Главная','Карта','Выезд','Инструменты','Ещё'}<=labels, 'Neither guest onboarding nor dock visible'
+          print('PILOT_DEVICE_LAUNCH_VISIBLE_PASS api35 synthetic no-network; no physical phone')
+          PYCODE
+          adb shell rm -f /data/local/tmp/dv-smoke.xml
+          python3 - <<'PCUI'
+          import re, subprocess, time, xml.etree.ElementTree as ET
+          PKG="ru.dikora.app.acceptancepilot"
+          DUMP="/data/local/tmp/dv-live-proof.xml"
+          REMOTE="Сервер ПК · факты не проверены"
+          OFFLINE="Офлайн-ответ · сервер ПК недоступен"
+          Q1="What is 7+8? Reply with only the number."
+          def adb(*args, deadline=25):
+              try:
+                  p=subprocess.run(["adb",*args],capture_output=True,timeout=deadline)
+              except subprocess.TimeoutExpired:
+                  raise AssertionError("bounded adb timeout") from None
+              assert p.returncode==0, "adb operation failed"
+              return p.stdout
+          def await_network(wanted):
+              end=time.monotonic()+60
+              while time.monotonic()<end:
+                  state=adb("shell","dumpsys","connectivity").decode("utf-8","replace")
+                  match=re.search(r"(?m)^\s*Active default network:\s*(\S+)",state)
+                  if match and ((match[1].isdigit() and wanted) or (match[1].lower() in ("none","null") and not wanted)):
+                      return
+                  time.sleep(1)
+              raise AssertionError("bounded default network state mismatch")
+          def read_nodes():
+              adb("shell","uiautomator","dump",DUMP,deadline=25)
+              xml=adb("exec-out","cat",DUMP)
+              assert len(xml)<2_000_000, "unexpected UI dump size"
+              return [n for n in ET.fromstring(xml).iter("node") if n.get("package")==PKG]
+          def labels(nodes):
+              return {n.get(k,"") for n in nodes for k in ("text","content-desc")}
+          def wait_for(predicate, phase, seconds=100):
+              end=time.monotonic()+seconds
+              while time.monotonic()<end:
+                  ns=read_nodes()
+                  if predicate(ns):
+                      return ns
+                  time.sleep(1)
+              raise AssertionError("UI predicate failed: "+phase)
+          def bounds(n):
+              v=[int(x) for x in re.findall(r"\d+",n.get("bounds",""))]
+              assert len(v)==4 and v[2]>v[0] and v[3]>v[1], "invalid node bounds"
+              return tuple(v)
+          def tap(n):
+              a,b,c,d=bounds(n)
+              adb("shell","input","tap",str((a+c)//2),str((b+d)//2))
+          def matches(ns,t):
+              return [n for n in ns if t in (n.get("text"),n.get("content-desc")) and n.get("enabled")=="true"]
+          def click(t,phase,seconds=100):
+              ns=wait_for(lambda ns: bool(matches(ns,t)),phase,seconds)
+              cand=matches(ns,t)
+              # Never repeat an action or guess between distinct visible bounds.
+              coords={bounds(n):n for n in cand}
+              assert len(coords)==1, "ambiguous target: "+phase
+              tap(next(iter(coords.values())))
+          def ime_state():
+              status=adb("shell","dumpsys","input_method").decode("utf-8","replace")
+              found=re.findall(r"\b(?:mInputShown|mIsInputViewShown)=(true|false)\b",status)
+              if "true" in found: return 1
+              if "false" in found: return 0
+              return -1
+          def flag(ns,needle):
+              return int(any(needle in n.get(k,"") for n in ns for k in ("text","content-desc")))
+          def exact(ns,needle):
+              return int(needle in labels(ns))
+          def counts(ns):
+              edits=[n for n in ns if n.get("class")=="android.widget.EditText"]
+              return dict(edit=len(edits),qExact=int(any(n.get("text")==Q1 for n in edits)),
+                  qContains=int(any(Q1 in n.get("text","") for n in edits)),
+                  sendEnabled=len(matches(ns,"Отправить")),
+                  sendClickable=sum(n.get("clickable")=="true" for n in matches(ns,"Отправить")),
+                  auto=flag(ns,"Авто (Core 3.0)"),phone=exact(ns,"На телефоне"),
+                  cloud=exact(ns,"Облако"),disabled=exact(ns,"Выключен"),
+                  title=exact(ns,"Ответ через сервер ПК"),allow=len(matches(ns,"Разрешить")),
+                  cancel=len(matches(ns,"Отмена")),offlineBtn=len(matches(ns,"Ответить офлайн")),
+                  tunnel=flag(ns,"Сервис туннеля также может видеть текст запроса"),
+                  private=flag(ns,"История, записи модулей и данные профиля не отправляются"),
+                  localPrivacy=flag(ns,"Личные данные выключены"),
+                  fallback=exact(ns,OFFLINE), noModel=exact(ns,"Справка DALVETER · без нейросети"),
+                  remote=exact(ns,REMOTE),processing=flag(ns,"Остановить ответ") or flag(ns,"Готовлю ответ"),
+                  error=flag(ns,"Не удалось") or flag(ns,"Ошибка") or flag(ns,"Локальный анализ не выполнен"),
+                  scroll=sum(n.get("scrollable")=="true" for n in ns),ime=ime_state())
+          def witness(phase,ns):
+              data=counts(ns)
+              print("PC_DISCLOSURE_DIAG phase="+phase+" "+" ".join(str(k)+"="+str(v) for k,v in data.items()),flush=True)
+              return data
+          def enter(q,phase):
+              ns=wait_for(lambda ns:any(n.get("class")=="android.widget.EditText" and n.get("enabled")=="true" for n in ns),phase)
+              edits=[n for n in ns if n.get("class")=="android.widget.EditText" and n.get("enabled")=="true"]
+              assert len(edits)==1, "composer ambiguous"
+              tap(edits[0])
+              import shlex
+              adb("shell","input text "+shlex.quote(q.replace(" ","%s")))
+              ns=wait_for(lambda ns:any(n.get("class")=="android.widget.EditText" and q in n.get("text","") for n in ns),phase+" typed")
+              data=witness("beforeSend",ns)
+              assert data["qExact"]==1 and data["sendEnabled"]==1, "exact synthetic composer or Send target missing"
+              # Preserve the prior keyboard state for causal observation; never send twice.
+              target=matches(ns,"Отправить")
+              assert len(target)==1
+              tap(target[0])
+              print("PC_DISCLOSURE_DIAG_SEND syntheticExact=1 sendTaps=1",flush=True)
+          def scroll_disclosure(ns):
+              # Actual modal title and fixed buttons remain present; only scroll its bounded body.
+              assert exact(ns,"Ответ через сервер ПК") and len(matches(ns,"Разрешить"))==1
+              title=[n for n in ns if n.get("text")=="Ответ через сервер ПК"]
+              allow=matches(ns,"Разрешить")
+              assert len(title)==1
+              top=bounds(title[0])[3];bottom=bounds(allow[0])[1]
+              scroll=[n for n in ns if n.get("scrollable")=="true" and bounds(n)[1]>=top-3 and bounds(n)[3]<=bottom+3]
+              assert len(scroll)==1, "unambiguous modal scroll body not witnessed"
+              a,b,c,d=bounds(scroll[0])
+              assert d-b>=100
+              x=(a+c)//2
+              adb("shell","input","swipe",str(x),str(b+(d-b)*4//5),str(x),str(b+(d-b)//5),"450")
+          # First boot was offline; ensure guest is genuine and direct More action is visible.
+          ns=wait_for(lambda ns: "Продолжить как гость" in labels(ns) or {"Главная","Карта","Выезд","Инструменты","Ещё"}<=labels(ns),"guest")
+          if "Продолжить как гость" in labels(ns):
+              click("Продолжить как гость","guest entry")
+          wait_for(lambda ns: {"Главная","Карта","Выезд","Инструменты","Ещё"}<=labels(ns),"actual dock")
+          click("Ещё","More route")
+          click("Помощник","direct assistant route")
+          wait_for(lambda ns:any(n.get("class")=="android.widget.EditText" for n in ns),"real assistant")
+          ns=read_nodes()
+          assert REMOTE not in labels(ns) and OFFLINE not in labels(ns), "fresh conversation expected"
+          print("PC_UI_GUEST_ASSISTANT actualDock=true actualMoreRoute=true directNoScroll=true directNoSearch=true fresh=true",flush=True)
+          adb("shell","cmd","connectivity","airplane-mode","disable")
+          adb("shell","svc","wifi","enable")
+          adb("shell","svc","data","enable")
+          await_network(True)
+          # Do not call tunnel / health / model directly, only through one UI question.
+          enter(Q1,"remote synthetic question")
+          # Observe each disclosure control independently, without a second Send.
+          seen={"title":0,"allow":0,"cancel":0,"offlineBtn":0,"tunnel":0,"private":0}
+          end=time.monotonic()+80
+          ordinal=0
+          last=None
+          while time.monotonic()<end:
+              ns=read_nodes()
+              data=witness("afterSend"+str(ordinal),ns)
+              ordinal+=1
+              for k in seen: seen[k]=max(seen[k],data[k])
+              assert not data["remote"], "remote label appeared before explicit disclosure"
+              if data["title"] or data["fallback"] or data["noModel"] or data["error"]:
+                  last=data
+                  break
+              last=data
+              time.sleep(2)
+          assert last is not None, "no actual post-send UI observation"
+          assert last["title"]==1, "no consent title observed; inspect safe diagnostic flags"
+          for attempt in range(3):
+              if all(seen.values()): break
+              scroll_disclosure(ns)
+              ns=read_nodes()
+              data=witness("dialogScroll"+str(attempt),ns)
+              assert data["title"]==1 and not data["remote"], "modal lost or premature remote label"
+              for k in seen: seen[k]=max(seen[k],data[k])
+          print("PC_DISCLOSURE_DIAG_CUMULATIVE "+" ".join(str(k)+"="+str(v) for k,v in seen.items()),flush=True)
+          assert all(seen.values()), "not all actual consent controls and disclosure text observed"
+          # Only after all disclosure witnesses, accept the original Q1 once.
+          assert exact(ns,"Ответ через сервер ПК") and len(matches(ns,"Разрешить"))==1 and len(matches(ns,"Отмена"))==1
+          click("Разрешить","affirmative consent")
+          ns=wait_for(lambda ns:REMOTE in labels(ns) and any(re.fullmatch(r"\s*15[.!]?\s*",n.get("text","")) for n in ns),"remote label and arithmetic",240)
+          assert OFFLINE not in labels(ns) and "Модель Qwen2.5 · на телефоне" not in labels(ns)
+          assert len([n for n in ns if n.get("text")==REMOTE])==1
+          adb("shell","rm","-f",DUMP)
+          print("PC_UI_REMOTE_ANSWER actualLabel=true arithmetic15=true userSubmissions=1 nativeModel=false personalData=false",flush=True)
+          print("PC_ANDROID15_DIRECT_DISCLOSURE_DIAGNOSTIC_REMOTE_PASS syntheticGuest=true actualMoreDirect=true allDisclosureWitnessed=true actualPcLabel=true correctArithmetic=true oneSend=true offlineSecondQuestionNotRun=true noModelDownload=true noPersonalData=true physicalPhone=false serverRequestCountNotAssessed=true productRelease=false",flush=True)
+          PCUI
+          adb logcat -d -b crash -t 300 > "$RUNNER_TEMP/pilot-crash.log"
+          ! grep -qF 'ru.dikora.app.acceptancepilot' "$RUNNER_TEMP/pilot-crash.log"
+          echo "PILOT_SYNTHETIC_LAUNCH_PASS"
+      - name: Cleanup raw package
+        if: always()
+        shell: bash
+        run: rm -f app/build/outputs/apk/debug/app-debug.apk
