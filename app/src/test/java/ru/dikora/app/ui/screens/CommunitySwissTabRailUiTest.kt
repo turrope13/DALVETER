@@ -37,6 +37,8 @@ class CommunitySwissTabRailUiTest {
     private val initializes = AtomicInteger()
     private val reads = AtomicInteger()
     private val otherWrites = AtomicInteger()
+    private val compositionApplies = AtomicInteger()
+    private val activeCompositions = AtomicInteger()
     private val initial = CommunitySnapshot()
     private val routeCaptions = linkedMapOf(
         "OVERVIEW" to "Локальные материалы и подготовка · публикация в интернете не подключена",
@@ -76,6 +78,7 @@ class CommunitySwissTabRailUiTest {
     }
 
     @Test fun loadErrorKeepsRealTabsAndRetryRecovers() {
+        println("COMMUNITY_CONTEXT_BEGIN retry")
         val message = "Синтетическая ошибка чтения COMMUNITY"
         val repaired = AtomicBoolean(false)
         val failedReads = AtomicInteger()
@@ -107,6 +110,19 @@ class CommunitySwissTabRailUiTest {
                 val ra = compose.onAllNodes(retryAction).fetchSemanticsNodes().size
                 val ru = compose.onAllNodes(retryText, useUnmergedTree = true).fetchSemanticsNodes().size
                 println("COMMUNITY_ERROR_DIAG merged=$em unmerged=$eu leaf=$el retryMerged=$rm retryAction=$ra retryUnmerged=$ru init=${initializes.get()} reads=${reads.get()} failures=${failedReads.get()}")
+                val all = compose.onAllNodes(SemanticsMatcher("all nodes") { true }, useUnmergedTree = true).fetchSemanticsNodes().size
+                val tabs = routeCaptions.keys.count { key ->
+                    compose.onAllNodes(hasTestTag("community-section-$key"), useUnmergedTree = true).fetchSemanticsNodes().size == 1
+                }
+                val overview = compose.onAllNodes(hasTestTag("community-section-OVERVIEW") and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).fetchSemanticsNodes().size
+                val privacy = compose.onAllNodes(hasTestTag("community-section-PRIVACY") and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).fetchSemanticsNodes().size
+                val previous = compose.onAllNodes(hasText(routeCaptions.getValue("PRIVACY"))).fetchSemanticsNodes().size
+                val ready = compose.onAllNodes(hasText(routeCaptions.getValue("OVERVIEW"))).fetchSemanticsNodes().size
+                println("COMMUNITY_CONTEXT_DIAG nodes=$all tabs=$tabs overview=$overview privacy=$privacy previous=$previous ready=$ready applies=${compositionApplies.get()} active=${activeCompositions.get()}")
+                compose.runOnIdle {
+                    val activity = compose.activity
+                    println("COMMUNITY_CONTEXT_LIFECYCLE state=${activity.lifecycle.currentState.ordinal} finishing=${if (activity.isFinishing) 1 else 0} destroyed=${if (activity.isDestroyed) 1 else 0}")
+                }
             }
             throw failure
         }
@@ -158,6 +174,7 @@ class CommunitySwissTabRailUiTest {
     }
 
     @Test fun everyExistingTabReachesItsRealLocalSection() {
+        println("COMMUNITY_CONTEXT_BEGIN routes")
         render { CommunityLoadResult.Success(initial) }
         await(routeCaptions.getValue("OVERVIEW")).assertExists()
         assertAllTenTabs()
@@ -197,6 +214,11 @@ class CommunitySwissTabRailUiTest {
             motion = AppearanceMotion.OFF
         )
         compose.setContent {
+            androidx.compose.runtime.DisposableEffect(Unit) {
+                activeCompositions.incrementAndGet()
+                onDispose { activeCompositions.decrementAndGet() }
+            }
+            androidx.compose.runtime.SideEffect { compositionApplies.incrementAndGet() }
             DikoraAppearanceTheme(darkTheme = false, appearance = appearance) {
                 CompositionLocalProvider(LocalDalveterVisualGrammar provides DalveterVisualGrammar.SWISS) {
                     CommunityScreen(repository, emptyList(), emptyList(), onBack = {})

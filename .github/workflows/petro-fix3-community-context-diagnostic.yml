@@ -1,0 +1,165 @@
+name: DALVETER Community active composition and observed predecessor diagnostic
+on:
+  push:
+    branches: ['integration/petro-fix3-community-context-diagnostic-20261228']
+    paths: ['.github/workflows/petro-fix3-community-context-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-fix3-community-context-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-fix3-community-context-diagnostic-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c40656ee4e91497ac6f333fc928376e3a9702ae1' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[fix3-community-context-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: c40656ee4e91497ac6f333fc928376e3a9702ae1
+      SOURCE_TREE: 9043e78669b94c4ed9a4902198ee3adf3f6fb587
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact test-only context diagnostics and unchanged app
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-fix3-community-context-diagnostic.yml
+          t=app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$t")"
+          test "$(git rev-parse "$SOURCE:$t")" = bd6d53d39a8a9228577f6e77cb07a0da16a3af71
+          test "$(git rev-parse "HEAD:$t")" = dc905cbf4e38e36d4a49565da132d3b5a1fb2e71
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-current.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,bd6d53d39a8a9228577f6e77cb07a0da16a3af71,$t"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-current.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissTabRailUiTest.kt)" = dc905cbf4e38e36d4a49565da132d3b5a1fb2e71
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = d9faef3f8adaa5f44ad90021ee598b26295f335a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/community/CommunityRepository.kt)" = b5b3d3379f71a0f38c5d0ced07ad549e6519f6e5
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-current-diag" >> "$GITHUB_ENV"
+          echo 'COMMUNITY_RETRY_SCOPE_OK unchanged exact source no_map_edits=1'
+      - name: Run exact preceding pair and original full class
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for scope in pair klass; do
+            case "$scope" in
+              pair) filters=(--tests "ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest.everyExistingTabReachesItsRealLocalSection" --tests "ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest.loadErrorKeepsRealTabsAndRetryRecovers") ;;
+              klass) filters=(--tests "ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest") ;;
+            esac
+            test ! -e app/build/test-results/testDebugUnitTest
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/shard3-$scope-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/shard3-$scope-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/shard3-$scope-dry.txt"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/shard3-$scope.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/shard3-$scope.rc"
+            echo "COMMUNITY_RETRY_RC scope=$scope rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/shard3-$scope.log" | tail -15 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/shard3-$scope-xml"
+          done
+      - name: Classify exact original identities with bounded safe frames
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest'
+          retry='loadErrorKeepsRealTabsAndRetryRecovers'
+          expected={'pair':(cls,{retry,'everyExistingTabReachesItsRealLocalSection'}),'klass':(cls,{retry,'tabsRemainDuringPendingLocalRead','railHasAccessibleEndpointControlAndUnclippedEndpoints','everyExistingTabReachesItsRealLocalSection'})}
+          outcomes={};unique=set()
+          for scope,(cls,names) in expected.items():
+              files=list((temp/('shard3-'+scope+'-xml')).glob('TEST-*.xml'))
+              assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=16_000_000
+              data=f.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+              root=ET.fromstring(data);assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')==str(len(names)) and root.get('skipped')=='0'
+              cases=list(root.iter('testcase'));assert len(cases)==len(names) and {c.get('name') for c in cases}==names
+              lines=[line.strip() for n in root.iter('system-out') for line in (n.text or '').splitlines()]
+              order=[l.split()[-1] for l in lines if l in ('COMMUNITY_CONTEXT_BEGIN routes','COMMUNITY_CONTEXT_BEGIN retry')]
+              assert sorted(order)==['retry','routes']
+              print('COMMUNITY_CONTEXT_ORDER',scope,','.join(order))
+              for pattern,label in [(r'COMMUNITY_CONTEXT_DIAG nodes=[0-9]{1,6} tabs=[0-9]{1,2} overview=[0-9]{1,6} privacy=[0-9]{1,6} previous=[0-9]{1,6} ready=[0-9]{1,6} applies=[0-9]{1,6} active=[0-9]{1,6}','SEMANTICS'),(r'COMMUNITY_CONTEXT_LIFECYCLE state=[0-9]{1,2} finishing=[01] destroyed=[01]','LIFECYCLE')]:
+                  hits=[l for l in lines if re.fullmatch(pattern,l)]
+                  assert len(hits)<=1
+                  print('COMMUNITY_CONTEXT_'+label,scope,hits[0] if hits else 'absent=1')
+              retry_case=next(c for c in cases if c.get('name')==retry)
+              retry_failed=retry_case.find('failure') is not None or retry_case.find('error') is not None
+              diag=[l for l in lines if re.fullmatch(r'COMMUNITY_ERROR_DIAG merged=[0-9]{1,3} unmerged=[0-9]{1,3} leaf=[0-9]{1,3} retryMerged=[0-9]{1,3} retryAction=[0-9]{1,3} retryUnmerged=[0-9]{1,3} init=[0-9]{1,3} reads=[0-9]{1,3} failures=[0-9]{1,3}',l)]
+              assert len(diag)<=1
+              if diag:print('COMMUNITY_RETRY_COUNTERS',scope,diag[0])
+              else:print('COMMUNITY_RETRY_COUNTERS',scope,'absent=1')
+              if not retry_failed:
+                  assert lines.count('COMMUNITY_TAB_ERROR_ORIGINAL_OK')==1 and lines.count('COMMUNITY_TAB_ERROR_RETRY_OK')==1
+                  print('COMMUNITY_RETRY_REAL_SUCCESS',scope,'bothMarkers=1')
+              failed=0
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'));assert key[0]==cls and c.find('skipped') is None
+                  unique.add(key);errors=c.findall('failure')+c.findall('error');assert len(errors)<=1
+                  if errors:
+                      failed+=1;e=errors[0];typ=e.get('type','');assert re.fullmatch(r'[A-Za-z_][A-Za-z0-9_$.]{0,159}',typ)
+                      print('COMMUNITY_RETRY_CASE',scope,'FAIL',key[1],typ)
+                      frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',e.text or '')
+                      for frame in list(dict.fromkeys(frames[:6]+[x for x in frames if x.startswith('ru.dikora.app.')][:8])):print('COMMUNITY_RETRY_FRAME',scope,frame)
+                      outcomes[(scope,key[1])]=typ
+                  else:
+                      print('COMMUNITY_RETRY_CASE',scope,'PASS',key[1])
+                      outcomes[(scope,key[1])]='PASS'
+              assert int(root.get('failures','-1'))+int(root.get('errors','-1'))==failed
+              assert (temp/('shard3-'+scope+'.rc')).read_text().strip()==('1' if failed else '0')
+              print('COMMUNITY_RETRY_SCOPE',scope,'exact='+str(len(names)),'failed='+str(failed))
+          assert len(unique)==4 and len(outcomes)==6
+          digest=hashlib.sha256(json.dumps(sorted(unique),separators=(',',':')).encode()).hexdigest()
+          print('COMMUNITY_RETRY_EXACT unique=4 executions=6 digest='+digest+' no_full_acceptance=1 no_causal_claim=1 worker_order_unproven=1')
+          PY
+      - name: Preserve actual original test outcomes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for scope in pair klass; do test "$(cat "$RUNNER_TEMP/shard3-$scope.rc")" = 0; done
