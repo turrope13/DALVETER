@@ -111,7 +111,11 @@ internal fun SafetyRecoveryReadOnlyHost(
 
 /** Noninteractive status; actual reminder state and 112 are independent. */
 @Composable
-internal fun SafetyRecoveryStatusPanel(state: SafetyRecoveryProjectionState, swiss: DalveterSwissTokens?) {
+internal fun SafetyRecoveryStatusPanel(
+    state: SafetyRecoveryProjectionState,
+    swiss: DalveterSwissTokens?,
+    scrollWithinPanel: Boolean = true
+) {
     val (title, body) = when (state) {
         SafetyRecoveryProjectionState.PENDING, SafetyRecoveryProjectionState.AMBIGUOUS ->
             "Напоминания не подтверждены" to "Не рассчитывайте на уведомление, пока проверка не завершена."
@@ -125,9 +129,12 @@ internal fun SafetyRecoveryStatusPanel(state: SafetyRecoveryProjectionState, swi
     val ink = (swiss?.ink ?: MaterialTheme.colorScheme.onSurface).copy(alpha = 1f)
     val height = (LocalConfiguration.current.screenHeightDp * 0.29f).dp
     val tag = if (state == SafetyRecoveryProjectionState.CHECKING) "safety-recovery-checking" else "safety-recovery-status"
+    // Startup protection already owns a vertical scroll container; avoid nested scrolling.
+    val frame = Modifier.fillMaxWidth().padding(horizontal = if (scrollWithinPanel) 18.dp else 0.dp)
+    val surface = if (scrollWithinPanel) frame.heightIn(max = height).background(panel)
+        .verticalScroll(rememberScrollState()) else frame.background(panel)
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = 18.dp)
-            .heightIn(max = height).background(panel).verticalScroll(rememberScrollState())
+        surface
             .semantics { liveRegion = LiveRegionMode.Polite }.dvTestTag(tag).padding(12.dp)
     ) {
         Text(title, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleSmall,
