@@ -340,9 +340,18 @@ class AiSwissWorkspaceUiTest {
                 SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),unmerged=true)
             val warningLayouts=mutableListOf<TextLayoutResult>()
             warningNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(warningLayouts))}
-            val w=warningLayouts.single();assertEquals(warning,w.layoutInput.text.text)
-            assertFalse(w.didOverflowHeight||w.didOverflowWidth||w.multiParagraph.didExceedMaxLines)
-            assertEquals(warning.length,w.getLineEnd(w.lineCount-1,visibleEnd=true))
+            val w=warningLayouts.single()
+            val wn=w.lineCount
+            val we=w.getLineEnd(wn-1,visibleEnd=true)
+            val wb=warningNode.fetchSemanticsNode().boundsInRoot
+            val wh=w.didOverflowHeight;val ww=w.didOverflowWidth;val wm=w.multiParagraph.didExceedMaxLines
+            println("AI_WARNING_LAYOUT scope=$scope textEqual=${if(warning==w.layoutInput.text.text)1 else 0} height=${if(wh)1 else 0} width=${if(ww)1 else 0} maxLines=${if(wm)1 else 0} n=$wn visibleEnd=$we expectedEnd=${warning.length}")
+            println("AI_WARNING_GEOMETRY scope=$scope sizeW=${w.size.width} sizeH=${w.size.height} paraW=${w.multiParagraph.width} paraH=${w.multiParagraph.height} maxW=${w.layoutInput.constraints.maxWidth} maxH=${w.layoutInput.constraints.maxHeight} lastBottom=${w.getLineBottom(wn-1)} maxRight=${(0 until wn).maxOf{w.getLineRight(it)}} minLeft=${(0 until wn).minOf{w.getLineLeft(it)}} boundsW=${wb.width} boundsH=${wb.height} fontScale=$fontScale")
+            assertEquals("AI_WARNING_TEXT_EQUAL",warning,w.layoutInput.text.text)
+            assertFalse("AI_WARNING_HEIGHT_OVERFLOW",wh)
+            assertFalse("AI_WARNING_WIDTH_OVERFLOW",ww)
+            assertFalse("AI_WARNING_MAXLINES_OVERFLOW",wm)
+            assertEquals("AI_WARNING_VISIBLE_END",warning.length,we)
             compose.onNode(question).performTextReplacement("")
             compose.onNode(send).assertIsNotEnabled()
             compose.runOnIdle{

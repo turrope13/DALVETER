@@ -1,0 +1,180 @@
+name: DALVETER compact AI warning landscape diagnostic exact3
+on:
+  push:
+    branches: ['integration/petro-ai-compact-warning-diagnostic-20261228']
+    paths: ['.github/workflows/petro-ai-compact-warning-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ai-compact-warning-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ai-compact-warning-diagnostic-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '361554ef10ef7aa904a1aaca4f6c15fba2ebaabe' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ai-compact-warning-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 361554ef10ef7aa904a1aaca4f6c15fba2ebaabe
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact test-only warning diagnostic on verified privacy layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          w=.github/workflows/petro-ai-compact-warning-diagnostic.yml
+          v=app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt
+          t=app/src/test/java/ru/dikora/app/ui/AiSwissWorkspaceUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$t")"
+          test "$(git rev-parse "$SOURCE:$v")" = 14db87e9296a1a5124159e5c0ac8c44191b75705
+          test "$(git rev-parse HEAD:$v)" = 14db87e9296a1a5124159e5c0ac8c44191b75705
+          test "$(git rev-parse "$SOURCE:$t")" = 47141dc9157ee147ac11eaf7b5a84761298d4c7b
+          test "$(git rev-parse HEAD:$t)" = 0ca1497464df6ae694735f08c87ddb582bc2722d
+          test "$(git rev-parse HEAD:.github/workflows/petro-ai-compact-privacy-diagnostic.yml)" = 147fe82f51d85e888d8c50f369b50dda1b237c3f
+          test "$(git rev-parse HEAD:.github/workflows/petro-ai-compact-workspace-green.yml)" = 823a1925f1a1235e07d0b7dad41cf7f9de027cdb
+          export GIT_INDEX_FILE="$RUNNER_TEMP/ai-privacy-width-green.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,47141dc9157ee147ac11eaf7b5a84761298d4c7b,$t"
+          test "$(git write-tree)" = "$(git rev-parse "$SOURCE^{tree}")"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/ai-privacy-width-green.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ai-privacy-width-green" >> "$GITHUB_ENV"
+          echo 'AI_WARNING_LAYOUT_DIAG_SCOPE testOnly1 unchangedApp1'
+      - name: Run exact original landscape and two compact controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          bash scripts/ci/cache-robolectric-sdks.sh
+          c=ru.dikora.app.ui.AiSwissWorkspaceUiTest
+          for group in sizes; do
+            case "$group" in
+              canonical) filters=(--tests "$c.swissCanonicalInitialNativeWorkspace" --tests "$c.swissCanonicalEffectsOffNativePhoto" --tests "$c.swissCanonicalZeroStrengthNativePhoto") ;;
+              sizes) filters=(--tests "$c.swissLargeInitialControlsNoPhoto" --tests "$c.swissMediumInitialControlsNoPhoto" --tests "$c.swissLandscapeInitialControlsNoPhoto") ;;
+              v2) filters=(--tests "$c.v2SwissEffectsOffInitialNoPhoto" --tests "$c.v2SwissZeroStrengthInitialNoPhoto") ;;
+              legacy) filters=(--tests "$c.legacyInitialControlsStillWork") ;;
+            esac
+            test ! -e app/build/test-results/testDebugUnitTest
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/ai-workspace-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/ai-workspace-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/ai-workspace-$group-dry.txt"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/ai-workspace-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/ai-workspace-$group.rc"
+            echo "AI_WORKSPACE_GROUP=$group RC=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/ai-workspace-$group.log" | tail -15 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/ai-workspace-$group-xml"
+          done
+      - name: Require three exact identities and warning metrics
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.AiSwissWorkspaceUiTest'
+          expected={'sizes':{'swissLargeInitialControlsNoPhoto':'large','swissMediumInitialControlsNoPhoto':'medium','swissLandscapeInitialControlsNoPhoto':'landscape'}}
+          temp=Path(os.environ['RUNNER_TEMP']);seen=set();ok=True
+          for group,methods in expected.items():
+              files=list((temp/('ai-workspace-'+group+'-xml')).glob('TEST-*.xml'))
+              assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=16_000_000
+              data=f.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+              root=ET.fromstring(data);assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')==str(len(methods))
+              cases=list(root.iter('testcase'));assert len(cases)==len(methods) and {c.get('name') for c in cases}==set(methods)
+              failures=0;skips=0
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'));assert key[0]==cls and key not in seen;seen.add(key)
+                  errors=c.findall('failure')+c.findall('error');assert len(errors)<=1
+                  if errors:
+                      failures+=1;e=errors[0];typ=e.get('type','');print('AI_WORKSPACE_FAIL',group,key[1],typ if re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',typ) else 'other')
+                      msg=e.get('message','')
+                      for label in ('AI_PRIVACY_TEXT_EQUAL','AI_PRIVACY_HEIGHT_OVERFLOW','AI_PRIVACY_WIDTH_OVERFLOW','AI_PRIVACY_MAXLINES_OVERFLOW','AI_PRIVACY_VISIBLE_END','AI_WARNING_TEXT_EQUAL','AI_WARNING_HEIGHT_OVERFLOW','AI_WARNING_WIDTH_OVERFLOW','AI_WARNING_MAXLINES_OVERFLOW','AI_WARNING_VISIBLE_END'):
+                          if msg.startswith(label) or msg.startswith('java.lang.AssertionError: '+label):print('AI_LAYOUT_EXACT_ASSERTION',key[1],label)
+                      for frame in re.findall(r'AiSwissWorkspaceUiTest\.kt:([0-9]{1,6})',e.text or '')[:8]:print('SAFE_FRAME',key[1],frame)
+                  if c.find('skipped') is not None:skips+=1
+              assert int(root.get('failures','-1'))+int(root.get('errors','-1'))==failures and int(root.get('skipped','-1'))==skips
+              rc=(temp/('ai-workspace-'+group+'.rc')).read_text().strip();assert rc==('1' if failures else '0')
+              good=not failures and not skips and rc=='0'
+              out=[l.strip() for n in root.iter('system-out') for l in (n.text or '').splitlines()]
+              # Only fixed fixture scope names and numeric metrics may pass to public logs.
+              metrics={}
+              def bit(x):return x in ('0','1')
+              fnum=r'-?(?:[0-9]+(?:\.[0-9]+)?(?:[Ee][+-]?[0-9]+)?|Infinity|NaN)'
+              for scope in methods.values():
+                  if scope=='legacy':continue
+                  lp=r'AI_PRIVACY_LAYOUT scope='+re.escape(scope)+r' textEqual=[01] height=[01] width=[01] maxLines=[01] n=[0-9]+ visibleEnd=[0-9]+ expectedEnd=[0-9]+'
+                  gp=r'AI_PRIVACY_GEOMETRY scope='+re.escape(scope)+r' sizeW=[0-9]+ sizeH=[0-9]+ paraW='+fnum+r' paraH='+fnum+r' maxW=[0-9]+ maxH=[0-9]+ lastBottom='+fnum+r' maxRight='+fnum+r' minLeft='+fnum+r' boundsW='+fnum+r' boundsH='+fnum+r' fontScale='+fnum
+                  ml=[x for x in out if re.fullmatch(lp,x)]
+                  mg=[x for x in out if re.fullmatch(gp,x)]
+                  if len(ml)==1 and len(mg)==1:
+                      print(ml[0]);print(mg[0])
+                      l=dict(x.split('=',1) for x in ml[0].split()[1:])
+                      g=dict(x.split('=',1) for x in mg[0].split()[1:])
+                      import math
+                      geometry=all(math.isfinite(float(g[k])) for k in ('paraW','paraH','lastBottom','maxRight','minLeft','boundsW','boundsH','fontScale'))
+                      geometry=geometry and abs(float(g['sizeW'])-float(g['paraW']))<=0.01 and int(g['sizeW'])==int(g['maxW']) and float(g['maxRight'])<=float(g['boundsW'])+0.01 and float(g['minLeft'])>=-0.01 and float(g['lastBottom'])<=float(g['boundsH'])+0.01
+                      metrics[scope]=geometry and l['textEqual']=='1' and l['height']==l['width']==l['maxLines']=='0' and l['visibleEnd']==l['expectedEnd']=='45'
+                      print('AI_PRIVACY_WIDTH_GEOMETRY_GREEN scope='+scope+' accepted='+str(int(metrics[scope])))
+                  else:
+                      print('AI_PRIVACY_METRICS_MISSING scope='+scope);metrics[scope]=False
+                  wl=[x for x in out if re.fullmatch(lp.replace('AI_PRIVACY','AI_WARNING'),x)]
+                  wg=[x for x in out if re.fullmatch(gp.replace('AI_PRIVACY','AI_WARNING'),x)]
+                  assert len(wl)==1 and len(wg)==1, 'warning metrics absent'
+                  print(wl[0]); print(wg[0])
+              ok=ok and all(metrics.values())
+              required=[]
+              for scope in methods.values():
+                  required.append('AI_SWISS_CONTROLS_OK scope='+scope)
+                  if scope=='legacy':required.append('AI_SWISS_CONTROL_PASS scope=legacy')
+                  else:
+                      required.append('AI_SWISS_VISION_STATUS_OK scope='+scope)
+                      required.append('AI_SWISS_COMPACT_REBASE_OK scope='+scope+' menus=5 guide=1 history=1 privacy=1 controls=2 vision=1 warning=1 noPhoto=1 assetHash=1 nativeCanvas='+('1' if group=='canonical' else '0')+' noWrites=1')
+              markers=all(out.count(m)==1 for m in required)
+              for m in required:
+                  if out.count(m)==1:print(m)
+              accepted=good and markers;ok=ok and accepted
+              print('AI_WORKSPACE_SCOPE',group,'exact',len(methods),'accepted',int(accepted),'marker',int(markers),'failures',failures)
+          assert len(seen)==3 and ok
+          print('AI_WARNING_DIAG_GREEN exact3 geometry3 strictAssertions1 noWrites1 packages0 physical0 noFullAcceptance1')
+          PY
