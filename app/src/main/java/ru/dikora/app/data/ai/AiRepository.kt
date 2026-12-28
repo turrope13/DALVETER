@@ -15,7 +15,7 @@ class AiRepository(
     val internetSearchEngine: InternetSearchEngine = InternetSearchEngine(),
     val cloudProvider: CloudAiProvider = CloudAiProvider(),
     val localLlmProvider: LocalLlmProvider? = null,
-    private val labEndpoint: java.net.URL? = null,
+    private val enableR59Route: Boolean = false,
     private val catalogAsset: (() -> java.io.InputStream)? = null
 ) {
     fun load(): AiLoadResult = storage.load()
@@ -164,7 +164,7 @@ class AiRepository(
 
     private val connectivity = R59Connectivity()
 
-    private suspend fun confirmed(prompt: String, id: String, endpoint: java.net.URL): Boolean {
+    private suspend fun confirmed(prompt: String, id: String): Boolean {
         val key = (if (prompt.startsWith("Обзор R59: ")) "overview/" else "fact/") + id
         when (connectivity.begin(key)) {
             R59Connectivity.Decision.CACHED -> return true
@@ -173,7 +173,7 @@ class AiRepository(
         }
         var result: String? = null
         try {
-            result = labRef(prompt, endpoint)
+            result = labRef(prompt)
             return result == id
         } finally {
             connectivity.finish(key, result == id, result == null)
@@ -181,8 +181,7 @@ class AiRepository(
     }
 
     internal fun guestAvailable(question: String): Boolean =
-        labEndpoint?.protocol == "https" && labEndpoint.file == "/v1/ask" &&
-            labEndpoint.userInfo == null && question.length in 1..500 &&
+        enableR59Route && question.length in 1..500 &&
             !question.startsWith("/") && '\n' !in question && '\r' !in question &&
             article(question) != null
 
@@ -207,7 +206,7 @@ class AiRepository(
             if (encyclopediaOnly || mode != AiMode.LOCAL)
                 return AiWriteResult.Failure("Выбери локального помощника.")
             val raw = Regex("""/онлайн +согласен +([^\r\n]{1,500})""", RegexOption.IGNORE_CASE).matchEntire(prompt.trim())
-                ?: return AiWriteResult.Failure("Через Tuna будут переданы название статьи или готовый вопрос по теме и открытый ключ устройства. Для одного запроса введи /онлайн согласен и вопрос до 500 символов.")
+                ?: return AiWriteResult.Failure("Адрес запрашивается у ntfy. Через localhost.run будут переданы название статьи или готовый вопрос по теме и открытый ключ устройства. Для одного запроса введи /онлайн согласен и вопрос до 500 символов.")
             sanitizeAiText(raw.groupValues[1]).trim()
         } else sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
@@ -285,7 +284,7 @@ class AiRepository(
             val card = article(question)
             val overview = card != null && card.size >= 6 && wantsR59Overview(question)
             val matched = preferences.providerMode == AiProviderMode.AUTO && card != null && !structured &&
-                labEndpoint != null && confirmed(if (overview) "Обзор R59: " + card[1] else r59PublicPrompt(card), card[0], labEndpoint)
+                enableR59Route && confirmed(if (overview) "Обзор R59: " + card[1] else r59PublicPrompt(card), card[0])
             val note = if (!matched) "" else when (card?.get(0)) {
                 "fish-perch-eu" -> "Поиск по латинскому названию ведёт к карточке вида. По нему нельзя подтвердить признаки конкретной рыбы."
                 "gear-layering" -> "Комплект подбирают по условиям выхода."
@@ -638,8 +637,9 @@ internal fun labCard(q: String): List<String>? {
     )[index]
 }
 
-private suspend fun labRef(question: String, endpoint: java.net.URL): String? =
+private suspend fun labRef(question: String): String? =
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val endpoint = R59Route.resolve() ?: return@withContext null
         if (endpoint.protocol != "https" || endpoint.file != "/v1/ask" || endpoint.userInfo != null) return@withContext null
         val payload = org.json.JSONObject().put("question", question).toString().toByteArray(Charsets.UTF_8)
         val auth = try { LabDevice.enroll(); LabDevice.authorization(payload) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
@@ -672,8 +672,11 @@ private suspend fun labRef(question: String, endpoint: java.net.URL): String? =
                 }
             }
             val reply = org.json.JSONObject(bytes.toString("UTF-8"))
-            if (!reply.optBoolean("confirmed", false)) return@withContext ""
-            reply.getString("ref")
+            val ref = reply.getString("ref")
+            val ok = reply.getBoolean("confirmed")
+            if (!R59Route.verify("$auth|$ref|$ok", reply.getString("proof"))) return@withContext null
+            if (!ok) return@withContext ""
+            ref
                 ?.trim()?.takeIf { it.isNotBlank() && it.length <= 2400 }
         } catch (_: java.io.IOException) {
             null
