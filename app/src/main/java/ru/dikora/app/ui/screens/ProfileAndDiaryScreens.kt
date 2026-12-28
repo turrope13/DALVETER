@@ -151,6 +151,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
@@ -605,7 +606,7 @@ private fun SwissProfilePresentation(
             // Original entry opens actual personal settings. Generic profile icon
             // deliberately cannot imply an avatar is present.
             Card(onClick=onOpenCommunity,
-                modifier=Modifier.fillMaxWidth().heightIn(min=if(large)80.dp else 120.dp).testTag("profile-row-account"),
+                modifier=Modifier.fillMaxWidth().heightIn(min=if(large)80.dp else 120.dp).testTag("profile-row-account").semantics { role = Role.Button },
                 shape=androidx.compose.ui.graphics.RectangleShape,
                 colors=CardDefaults.cardColors(containerColor=colors.surfaceContainerHigh,contentColor=tokens.ink),
                 elevation=CardDefaults.cardElevation(defaultElevation=0.dp)) {
@@ -681,7 +682,7 @@ private fun SwissProfileRow(tag:String,title:String,subtitle:String,icon:android
     key:DalveterIconKey?,tokens:ru.dikora.app.ui.theme.DalveterSwissTokens,
     titleStyle:androidx.compose.ui.text.TextStyle,bodyStyle:androidx.compose.ui.text.TextStyle,
     large:Boolean,onClick:()->Unit) {
-    Card(onClick=onClick,modifier=Modifier.fillMaxWidth().heightIn(min=if(large)80.dp else 74.dp).testTag("profile-row-$tag"),
+    Card(onClick=onClick,modifier=Modifier.fillMaxWidth().heightIn(min=if(large)80.dp else 74.dp).testTag("profile-row-$tag").semantics { role = Role.Button },
         shape=androidx.compose.ui.graphics.RectangleShape,
         colors=CardDefaults.cardColors(containerColor=tokens.panel,contentColor=tokens.ink),
         elevation=CardDefaults.cardElevation(defaultElevation=0.dp)) {
