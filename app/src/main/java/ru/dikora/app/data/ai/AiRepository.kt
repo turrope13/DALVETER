@@ -27,6 +27,19 @@ class AiRepository(
         this.onlinePilotTransport = onlinePilotTransport
     }
 
+    internal constructor(storage: AiStorage, gateway: AiContextGateway, pcServerTransport: AiPcServerTransport) : this(storage, gateway) {
+        this.pcServerTransport = pcServerTransport
+    }
+
+    private var pcServerTransport: AiPcServerTransport? = null
+    private val pcServerOwner = Any()
+
+    // Closed until the request-scoped contract has passed its synthetic checks.
+    internal fun grantPcServerSession(): PcServerSessionGrant? = null
+
+    internal suspend fun askPcServer(conversationId: String, prompt: String, mode: AiMode, grant: PcServerSessionGrant): AiWriteResult =
+        AiWriteResult.Failure("Сервер ПК DALVETER недоступен.")
+
     fun load(): AiLoadResult = storage.load()
 
     fun updatePreferences(transform: (AiPreferences) -> AiPreferences): AiWriteResult = storage.update { snapshot ->
