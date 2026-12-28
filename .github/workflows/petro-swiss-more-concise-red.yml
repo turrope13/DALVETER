@@ -1,0 +1,91 @@
+name: DALVETER More concise actual root RED
+'on':
+  push:
+    branches:
+    - integration/petro-swiss-more-concise-red-20261228
+    paths:
+    - .github/workflows/petro-swiss-more-concise-red.yml
+permissions:
+  contents: read
+env:
+  DALVETER_CI_MAVEN_MIRROR: '1'
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        fetch-depth: 2
+        persist-credentials: false
+    - name: Verify exact test-only scope
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = e0890797cde7fda77388b8912eb9e0ac644c7384
+        test "$(git rev-parse 'HEAD^^{tree}')" = 5892318dc692855d8f3125698829e59c13516046
+        test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s
+        ' .github/workflows/petro-swiss-more-concise-red.yml app/src/test/java/ru/dikora/app/ui/SwissMoreConciseRootUiTest.kt | sort)"
+        test "$(git hash-object app/src/test/java/ru/dikora/app/ui/SwissMoreConciseRootUiTest.kt)" = 91b6b0172ac2b40461482aeb86258a56be9c6842
+        test "$(git hash-object app/src/test/java/ru/dikora/app/ui/SwissMoreSectionPhotoRootUiTest.kt)" = 8cd4683db31cee18e728ed035107f0bb6dd2660c
+        test "$(git hash-object app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f395347db9c7c80d2c86383bbd8f84d2043787be
+        echo '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+        grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        test -x "$JAVA_HOME_17_X64/bin/java"
+        echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+        echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: |-
+          ~/.gradle/caches/modules-2
+          ~/.gradle/wrapper/dists
+        key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties')
+          }}
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: ~/.m2/repository/org/robolectric/android-all-instrumented
+        key: dalveter-robolectric-v1-${{ hashFiles('scripts/ci/cache-robolectric-sdks.sh', 'scripts/diagnostic/robolectric-lock.json')
+          }}
+    - name: Require expected user feedback RED
+      env:
+        LANE: more
+        TEST_CLASS: ru.dikora.app.ui.SwissMoreConciseRootUiTest
+      run: |
+        set -euo pipefail
+        args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest --tests "$TEST_CLASS")
+        bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/laconic-dry.log" 2>&1 || { echo LACONIC_DRY_FAILED; exit 1; }
+        grep -Fxq ':app:testDebugUnitTest SKIPPED' "$RUNNER_TEMP/laconic-dry.log"
+        bash scripts/ci/cache-robolectric-sdks.sh
+        rc=0
+        bash gradlew "${args[@]}" > "$RUNNER_TEMP/laconic.log" 2>&1 || rc=$?
+        echo "LACONIC_GRADLE_RC=$rc"
+        grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/laconic.log" | tail -10 || true
+        test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
+        test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+        python3 - "$rc" <<'PYTEST'
+        import os,sys,xml.etree.ElementTree as ET,re
+        from pathlib import Path
+        cls=os.environ['TEST_CLASS'];mode=os.environ['LANE'];rc=int(sys.argv[1])
+        expected={'moreNormalAllActionsWithoutScroll','moreLargeActionsWithoutDecorativeCopy'}
+        wanted='MORE_CONCISE_REQUIRED'
+        paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+        if len(paths)!=1:
+         print('LACONIC_RED_NO_EXACT_XML',mode);raise SystemExit(1)
+        root=ET.parse(paths[0]).getroot();cases=list(root.iter('testcase'))
+        assert len(cases)==len(expected) and {c.get('name') for c in cases}==expected
+        seen=0
+        for c in cases:
+         assert c.get('classname')==cls and c.find('error') is None and c.find('skipped') is None
+         f=c.find('failure')
+         if f is not None:
+          is_expected=f.get('type')=='java.lang.AssertionError' and wanted in ((f.get('message') or '')+' '+(f.text or ''))
+          print('LACONIC_RED_CASE',mode,c.get('name'),'EXPECTED' if is_expected else 'OTHER',f.get('type','unknown'))
+          seen+=int(is_expected)
+         else: print('LACONIC_RED_CASE',mode,c.get('name'),'PASS')
+         for line in (c.findtext('system-out') or '').splitlines():
+          if re.fullmatch(r'MORE_CONCISE_TERMINAL case=(normal|large) firstFold=[0-9]+ decorative=[0-9]+ secondary=[0-9]+ headings=[0-9]+ singleLine=[0-9]+ compactRows=[0-9]+ controls=8 actualCatalogBack=1 hiddenSubtitleSearch=1 privacy=true|MORE_ROOT_DIAG_ROUTE case=(normal|large) controls=8 actualCatalog=1 returned=1 mapOpened=0 synthetic=1',line.strip()):print(line.strip())
+        for line in (root.findtext('system-out') or '').splitlines():
+         if re.fullmatch(r'MORE_CONCISE_TERMINAL case=(normal|large) firstFold=[0-9]+ decorative=[0-9]+ secondary=[0-9]+ headings=[0-9]+ singleLine=[0-9]+ compactRows=[0-9]+ controls=8 actualCatalogBack=1 hiddenSubtitleSearch=1 privacy=true|MORE_ROOT_DIAG_ROUTE case=(normal|large) controls=8 actualCatalog=1 returned=1 mapOpened=0 synthetic=1',line.strip()):print(line.strip())
+        assert rc==1 and seen==len(expected)
+        print('LACONIC_STRICT_RED_ACCEPTED lane='+mode+' exact='+str(seen)+' noPackages=1')
+        PYTEST
