@@ -32,6 +32,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -106,6 +107,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -755,25 +758,29 @@ private fun GearCatalogControls(
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val fontScale = LocalDensity.current.fontScale
+        val swiss = ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current ==
+            ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS
+        val modeRole = if (swiss) Modifier.semantics { role = Role.Tab } else Modifier
+        val modeGroup = if (swiss) Modifier.selectableGroup() else Modifier
         val sideBySide = dikoraTileColumns(maxWidth.value, fontScale, 2, 145f, 8f) == 2 && fontScale < 1.3f
         val inventoryTab: @Composable (Modifier) -> Unit = { tabModifier ->
             FilterChip(selected = !showKits, onClick = onInventory,
-                modifier = tabModifier.heightIn(min = DikoraTokens.touchTarget).dvTestTag("dv_gear_inventory"),
+                modifier = tabModifier.heightIn(min = DikoraTokens.touchTarget).dvTestTag("dv_gear_inventory").then(modeRole),
                 label = { Text("Инвентарь · $itemsCount") })
         }
         val kitsTab: @Composable (Modifier) -> Unit = { tabModifier ->
             FilterChip(selected = showKits, onClick = onKits,
-                modifier = tabModifier.heightIn(min = DikoraTokens.touchTarget).dvTestTag("dv_gear_kits"),
+                modifier = tabModifier.heightIn(min = DikoraTokens.touchTarget).dvTestTag("dv_gear_kits").then(modeRole),
                 label = { Text("Комплекты · $kitsCount") })
         }
         Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
             if (sideBySide) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                Row(Modifier.fillMaxWidth().then(modeGroup), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
                     inventoryTab(Modifier.weight(1f))
                     kitsTab(Modifier.weight(1f))
                 }
             } else {
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
+                Column(Modifier.fillMaxWidth().then(modeGroup), verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
                     inventoryTab(Modifier.fillMaxWidth())
                     kitsTab(Modifier.fillMaxWidth())
                 }
