@@ -1,0 +1,165 @@
+name: DALVETER PC HTTPS worker admission and retained mock tests
+on:
+  push:
+    branches: ['integration/petro-pc-https-admission-green-20261228']
+    paths: ['.github/workflows/petro-pc-https-admission-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-pc-https-admission-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-pc-https-admission-green-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '37418bf5fb606b81d4f6c22d46dd98f9798572a5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[pc-https-admission-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 37418bf5fb606b81d4f6c22d46dd98f9798572a5
+      SOURCE_TREE: 2cad672b18c044d36e754329c6b6369dc74d72ae
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact worker admission source and workflow-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-pc-https-admission-green.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiPcHttpsTransport.kt)" = de99637381e6d2da6728bd12a11f475ee346f740
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiPcServerProtocol.kt)" = c165a905612d3a2ce25d7e0ac402aab05ffb325c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = 6d16c78ddc7f478e8067383809e09a7d213fc0b7
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = cae0ace895ab423b02b04f85915131a60f790bcc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiPcHttpsTransportTest.kt)" = 007b7472db4f985572ca6ab6f78298e463b1f3c3
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/PcStandaloneDisclosureTest.kt)" = 681dfe89bc2ee3a7f19382815b8058b82d2f480d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/PcV2RepositoryContractTest.kt)" = 930380613d09a14f4438c2592361cb1d58c0e756
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/PcServerDisclosureUiTest.kt)" = 2b76d0a71edd667bc00a158df339f83189b6c745
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = bdb4df5bcfa3e596959e6bf78bd9b4a944f49c2b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/PcServerPilotConfig.kt)" = 9159494df8ff2dfd14684fb4a089b3be8b01e34a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/PcServerPilotConfigTest.kt)" = 4f61be96366c6db131eb05b4b83dbff91590ae77
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/PcHttpsAdmissionTest.kt)" = dc8592ddfdb7495423546ea713845cf23a1b87ba
+          export GIT_INDEX_FILE="$RUNNER_TEMP/pc-https-admission-green.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/pc-https-admission-green.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-pc-https-admission-green" >> "$GITHUB_ENV"
+          echo 'PC_ADMISSION_SCOPE_OK workflowA1 pilotOnly=1 noSocket=1 retainedHttps6=1'
+      - name: Bind exact actual prior HTTPS strict RED receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52292714767'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          head='2f293a4fa66603bea0e91e74c723336a634af675'
+          assert r['id']==52292714767 and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-pc-https-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==161719946722 and job['run_id']==52292714767 and job['head_sha']==head and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact HTTPS deny stub test and workflow paths','Bind exact prior taxonomy public selector GREEN receipt','Run exact six HTTPS mock tests with intentional RED','Require only exact five terminal HTTPS mock REDs and one control'):
+              assert steps.get(n)==('completed','success')
+          print('PC_ADMISSION_PRIOR_OK httpsStrict6Red=1 run=52292714767 job=161719946722')
+          PYMETA
+      - name: Run exact six retained HTTPS and one worker admission test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.data.ai.AiPcHttpsTransportTest --tests ru.dikora.app.data.ai.PcHttpsAdmissionTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/pc-admission-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/pc-admission-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/pc-admission-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/pc-admission.log" 2>&1 || rc=$?
+          echo "PC_ADMISSION_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/pc-admission.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Require exact seven passing HTTPS admission tests
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={
+            'ru.dikora.app.data.ai.AiPcHttpsTransportTest':{
+              'signedDirectoryProbeAndExactV2RequestsOnly','malformedForeignExpiredAndRedirectDiscoveryNeverPosts',
+              'revokeDuringDirectoryOrProbeNeverTransmitsDeviceOrQuestion','rateLimitAndCancellationDoNotRetry',
+              'platformHttpsDescriptorNoRedirectAndBoundedClose','disconnectedDefaultAndUnsafeUrlsNeverOpen'},
+            'ru.dikora.app.data.ai.PcHttpsAdmissionTest':{'revokeWhileOpeningConnectionBlocksOutputAndClosesExactlyOnce'}}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+cls+'.xml' for cls in expected}
+          count=0
+          for f in files:
+              assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+              root=ET.parse(f).getroot()
+              cls=root.get('name')
+              assert root.tag=='testsuite' and cls in expected
+              cases=list(root.iter('testcase'))
+              assert root.get('tests')==str(len(expected[cls])) and len(cases)==len(expected[cls])
+              assert root.get('failures')==root.get('errors')==root.get('skipped')=='0'
+              assert {t.get('name') for t in cases}==expected[cls] and all(t.get('classname')==cls for t in cases)
+              assert all(t.find('failure') is None and t.find('error') is None and t.find('skipped') is None for t in cases)
+              for name in sorted(expected[cls]): print('PC_ADMISSION_PASS',cls+'.'+name)
+              count+=len(cases)
+          assert count==7
+          print('PC_ADMISSION_GREEN exact7 retainedHttps6 workerAdmission1 noSocket1 noModel1 packages0')
+          PYTEST
