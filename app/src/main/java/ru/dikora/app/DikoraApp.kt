@@ -412,12 +412,12 @@ fun DikoraApp() {
                 val aiRepository = remember {
                     val modelMgr = ru.dikora.app.data.ai.AiModelManager(context.applicationContext)
                     val localLlm = ru.dikora.app.data.ai.LocalLlmProvider(modelMgr)
-                    AiRepository(
-                        SharedPreferencesAiStorage(context.applicationContext),
-                        AiContextGateway(journalRepository, placeRepository, placeVisitStore, gearRepository, gearMaintenanceStore, journalGearRepository,
-                            plannerRepository, plannerGearPreparationStore, plannerTripLinksStore, knowledgeRepository, weatherRepository, safetyRepository, communityRepository),
-                        localLlmProvider = localLlm
-                    )
+                    val storage = SharedPreferencesAiStorage(context.applicationContext)
+                    val gateway = AiContextGateway(journalRepository, placeRepository, placeVisitStore, gearRepository, gearMaintenanceStore, journalGearRepository,
+                        plannerRepository, plannerGearPreparationStore, plannerTripLinksStore, knowledgeRepository, weatherRepository, safetyRepository, communityRepository)
+                    val pcServer = ru.dikora.app.data.ai.createPcServerPilotTransport(BuildConfig.APPLICATION_ID, BuildConfig.DEBUG)
+                    if (pcServer == null) AiRepository(storage, gateway, localLlmProvider = localLlm)
+                    else AiRepository(storage, gateway, pcServerTransport = pcServer, localLlmProvider = localLlm)
                 }
                 MainShell(
                 selectedTab = selectedTab,
