@@ -1,0 +1,7 @@
+# DALVETER Swiss Design 2 atlas — 28 December 2026
+
+Design reference from f0a09b3541bd97165bc117a2caa0d0ec6d89205f. 57 distinct screen/state concepts realized in SVG and exported in Inkscape 1.4 at 780×1688, 16 light/dark palette examples, 3 compact 320dp / 200% text concepts, and five textured devices actually rendered in Blender 4.3.2. 87-page PDF. All sources and packed .blend are stored in the owner's private Drive, archive size 48,590,788 bytes, SHA-256 `79a39956f30eaf20c13f359d2085c2be7e1c7e44358e920ba6dd0fddf60b4a42`.
+
+Five root destinations: Главная / Карта / Выезд / Инструменты / Ещё. Home contains three blocks: Погода / Начать выезд / Сообщество. Treat Swiss white/black/red typography, photos, consistent cards, diagonal actions and thin separators as the base system. Additional styles: Taiga, Marble, Aurora, Graphite, Wood, Lake and Stone. Map shown as placeholder intentionally; do not modify map/GPS/geodata or invent readings. Empty states, permission checks, unconfirmed notifications and unavailable live values must remain truthful. Do not copy concept art as proof of implemented functionality.
+
+This is a design document only. Design screenshots are not native Android or physical-device evidence. Accessibility concept examples are not full verification; validate actual Compose implementation at 320/390 dp, 200% font scale, light/dark, 48dp targets. No changes to application source, main, release, providers, or APK in this branch.
