@@ -52,7 +52,13 @@ class PlannerChecklistCreationRestoreUiTest {
         val restoration = StateRestorationTester(compose)
         openNewPlan(storage, restoration)
         compose.onNodeWithText("Сохранить").performClick()
-        compose.waitUntil(10_000) { storage.load().plans.size == 1 }
+        // Persistence precedes the asynchronous refresh that opens the saved plan.
+        compose.waitUntil(10_000) {
+            storage.load().plans.size == 1 &&
+                compose.onAllNodesWithText("Задача").fetchSemanticsNodes().size == 1
+        }
+        compose.onNodeWithText("Задача").assertIsEnabled()
+        println("PLANNER_RESTORE_READY savedPlan=1 task=1 enabled=1")
         val task = "Синтетическая задача"
         compose.onNodeWithText("Задача").performScrollTo().performClick()
         compose.onNode(hasSetTextAction() and hasText("Название")).performTextReplacement(task)
