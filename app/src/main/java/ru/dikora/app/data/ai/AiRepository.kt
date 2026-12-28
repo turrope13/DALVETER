@@ -456,7 +456,7 @@ class AiRepository(
         requestJob?.ensureActive()
         if (pcPermit?.stillCurrent() == false || pcSession != null && !pcSession.isCurrent(pcServerOwner))
             return AiWriteResult.Failure("Разрешение или контекст изменились; ответ не сохранён.")
-        return storage.update { latest ->
+        val transform: (AiSnapshot) -> AiSnapshot = { latest ->
             requestJob?.ensureActive()
             val current = latest.conversations.singleOrNull { it.id == conversationId } ?: error("Диалог удалён до сохранения ответа.")
             requireAiRequestUnchanged(before, conversation, latest, current)
@@ -467,6 +467,13 @@ class AiRepository(
             val updated = current.copy(title = title, updatedAt = maxOf(now + 1, current.updatedAt + 1L), context = current.context, messages = current.messages + user + response)
             latest.copy(preferences = if (encyclopediaOnly) latest.preferences else latest.preferences.copy(mode = mode), conversations = (latest.conversations.map { if (it.id == conversationId) updated else it }).sortedByDescending { it.updatedAt })
         }
+        // Do not call the storage-reading PcServerPermit while holding the storage writer lock.
+        // Session liveness is atomic; snapshot/context/consent checks remain inside the transform.
+        return if (pcSession == null) storage.update(transform)
+        else storage.updateGuarded({
+            requestJob?.ensureActive()
+            pcSession.isCurrent(pcServerOwner)
+        }, transform)
     }
 
     suspend fun askStream(
