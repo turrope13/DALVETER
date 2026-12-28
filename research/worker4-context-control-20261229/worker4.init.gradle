@@ -1,0 +1,56 @@
+import groovy.json.JsonOutput
+import org.gradle.api.tasks.testing.Test
+import org.gradle.api.file.FileTreeElement
+import org.gradle.api.specs.Spec
+String mode=System.getenv('DV_TRACE_MODE')
+assert mode in ['shared','isolated']
+def exact=["ru.dikora.app.data.weather.WeatherPilotTimeLabelsTest","ru.dikora.app.ui.AiPrivacyStatusCardUiTest","ru.dikora.app.ui.AiSyntheticPilotAttributionRootUiTest","ru.dikora.app.ui.AppearanceRootMotionUiTest","ru.dikora.app.ui.AppearanceV3RestorationUiTest","ru.dikora.app.ui.BackupExportInterruptedUiTest","ru.dikora.app.ui.BackupPreviewPickerUiTest","ru.dikora.app.ui.CommunityExpressiveUiTest","ru.dikora.app.ui.DalveterPremiumNavigationUiTest","ru.dikora.app.ui.DalveterSafetyPremiumRootCaptureTest","ru.dikora.app.ui.DalveterWelcomePremiumRootCaptureTest","ru.dikora.app.ui.GearComparisonIssuesUiTest","ru.dikora.app.ui.GearKitDraftRetentionUiTest","ru.dikora.app.ui.GearPhase2CompactUiTest","ru.dikora.app.ui.HomeMeasuredGeometryTest","ru.dikora.app.ui.PlannerCreationRetryUiTest"]
+def trace=new File(System.getenv('DV_SHARD_TRACE') ?: '')
+assert System.getenv('DV_SHARD_TRACE') && trace.isAbsolute()
+gradle.projectsEvaluated {
+  gradle.rootProject.allprojects { project ->
+    project.tasks.withType(Test).configureEach { t ->
+      if(t.path==':app:testDebugUnitTest') {
+        assert t.includes.isEmpty() && t.excludes.isEmpty()
+        assert t.forkEvery==16L && t.maxParallelForks==1 && t.scanForTestClasses
+        t.forkEvery=mode=='shared'?16L:1L
+        def owners=exact.collect{it.replace('.','/')}.toSet()
+        def included={String path -> path.endsWith('.class') && owners.contains(path.substring(0,path.length()-6).split('[$]',2)[0])}
+        t.include({ FileTreeElement e -> e.directory || included(e.path) } as Spec<FileTreeElement>)
+        exact.each{c -> t.filter.includeTestsMatching(c)}
+        def lock=new Object();long seq=0L
+        def appendTrace={String event,d,result ->
+          synchronized(lock) {
+            def chain=[];def cursor=d
+            while(cursor!=null) {
+              assert chain.size()<12
+              chain.add([name:cursor.name,className:cursor.className]);cursor=cursor.parent
+            }
+            assert trace.length()<2_000_000L
+            trace.append(JsonOutput.toJson([schema:1,seq:++seq,event:event,chain:chain,result:(result==null?null:result.resultType.toString())])+'\n','UTF-8')
+          }
+        }
+        t.beforeSuite { d -> appendTrace('suiteStart',d,null) }
+        t.afterSuite { d,r -> appendTrace('suiteEnd',d,r) }
+        t.beforeTest { d -> appendTrace('testStart',d,null) }
+        t.afterTest { d,r -> appendTrace('testEnd',d,r) }
+        t.doFirst {
+          assert t.forkEvery==(mode=='shared'?16L:1L) && t.maxParallelForks==1
+          def all=[:]
+          t.testClassesDirs.files.each { root ->
+            if(root.exists()) root.eachFileRecurse { f ->
+              if(f.isFile() && f.name.endsWith('.class')) {
+                String rel=root.toPath().relativize(f.toPath()).toString().replace('\\','/')
+                assert !all.containsKey(rel);all[rel]=f.canonicalFile
+              }
+            }
+          }
+          assert owners.every{all.containsKey(it+'.class')}
+          assert t.candidateClassFiles.files.collect{it.canonicalFile}.toSet()==all.findAll{k,v -> included(k)}.values().toSet()
+          assert !trace.exists() && trace.parentFile.isDirectory(); assert trace.createNewFile()
+          t.logger.lifecycle("WORKER4_SCOPE mode=${mode} classes=16 fork=${t.forkEvery}")
+        }
+      }
+    }
+  }
+}
