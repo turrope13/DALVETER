@@ -7,14 +7,20 @@ function lookup(q){
  return hits.length===1?hits[0]:-1
 }
 async function select(q,signal){
- const r=await fetch('http://127.0.0.1:11449/api/generate',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:signal||AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,format:{type:'boolean'},prompt:'Ответь true если факт соответствует теме вопроса, иначе false. Вопрос: '+q+'\n1. '+cards[lookup(q)][2],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:8}})})
+ const r=await fetch('http://127.0.0.1:11449/api/chat',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:signal||AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,messages:[{role:'system',content:'Есть ли в справке полезная информация по теме вопроса? Ответь только ДА или НЕТ. Если данных нет, ответь НЕТ.'},{role:'user',content:'Вопрос: '+JSON.stringify(q)+'\nСправка: '+(cards[lookup(q)]?.slice(1,3).join('. ')||'Нет данных')}],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:32}})})
  if(!r.ok)throw Error()
  const b=await r.json()
  if(!b.done)throw Error()
- return [b.response.trim()==='true'?lookup(q):-1,b.eval_count,b.eval_duration]
+ return [/^да[.!]?$/i.test(b.message.content.trim())?lookup(q):-1,b.eval_count,b.eval_duration]
 }
 function gateway(keys,pick=select,ms=27000){
- if(!keys.length||keys.some(k=>!/^[a-f0-9]{64}$/.test(k)))throw Error('Missing local credentials')
+ const allowed=new Map(),seen=new Map()
+ for(const id of keys){
+   const key=crypto.createPublicKey({key:Buffer.from(id,'base64'),type:'spki',format:'der'})
+   if(key.asymmetricKeyType!=='ec'||key.asymmetricKeyDetails.namedCurve!=='prime256v1'||key.export({type:'spki',format:'der'}).toString('base64')!==id)throw Error('Invalid public key')
+   allowed.set(id,key)
+ }
+ if(!allowed.size)throw Error('No approved devices')
  let counts=new Map(),until=0,active=false
  const queue=[]
  function pump(){
@@ -30,12 +36,19 @@ function gateway(keys,pick=select,ms=27000){
  const send=(code,body={})=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store','Connection':'close'});res.end(JSON.stringify(body))}
  if(req.method!=='POST'||req.url!='/v1/ask')return send(404)
  const h=req.headers
- const id=keys.findIndex(k=>crypto.timingSafeEqual(crypto.createHash('sha256').update(h.authorization||'').digest(),crypto.createHash('sha256').update('Bearer '+k).digest()))
- if(id<0)return send(401)
+ const auth=/^Dalveter ([A-Za-z0-9+/=]+)\.(\d{10})\.([a-f0-9]{32})\.([A-Za-z0-9+/=]+)$/.exec(h.authorization||'')
+ if(!auth||!allowed.has(auth[1]))return send(401)
+ const [,id,time,nonce,sig]=auth
  if(h.origin||h.cookie||h['transfer-encoding']||!/^application\/json(; charset=utf-8)?$/i.test(h['content-type']||''))return send(400)
  if(!(Number(h['content-length'])<=4096))return send(413)
  let q
- try{let s='';req.setEncoding('utf8');for await(const p of req)s+=p
+ try{const chunks=[];for await(const p of req)chunks.push(p)
+ const body=Buffer.concat(chunks),now=Math.floor(Date.now()/1000),tag=id+nonce
+ for(const [k,end] of seen)if(end<now)seen.delete(k)
+ if(Math.abs(now-Number(time))>60||seen.has(tag)||!crypto.verify('sha256',Buffer.concat([Buffer.from('DALVETER/v1/ask\n'+time+'\n'+nonce+'\n'),body]),allowed.get(id),Buffer.from(sig,'base64')))return send(401)
+ if(seen.size>=4096)return send(429)
+ seen.set(tag,Number(time)+60)
+ const s=new TextDecoder('utf-8',{fatal:true}).decode(body)
  const b=JSON.parse(s);q=b.question
  if(Object.keys(b).length!==1||typeof q!=='string'||!q.trim()||q.length>500||/[\x00-\x1f]/.test(q))return send(400)
  }catch{return send(400)}
@@ -69,4 +82,4 @@ function gateway(keys,pick=select,ms=27000){
  return app
 }
 module.exports={gateway,lookup,select}
-if(require.main===module)gateway([process.env.DALVETER_KEY]).listen(11451,'127.0.0.1')
+if(require.main===module)gateway((process.env.DALVETER_DEVICES||'').split(',').filter(Boolean)).listen(11451,'127.0.0.1')
