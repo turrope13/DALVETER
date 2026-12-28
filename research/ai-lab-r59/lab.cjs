@@ -14,14 +14,26 @@ async function select(q,signal){
  if(index<0)return [-1,0,0]
  const card=cards[index]
  const prompt=index<4?q:card[4]?'Какое научное название у вида «'+card[1]+'»?':'Есть ли в справочнике статья «'+card[1]+'»?'
- const r=await fetch('http://127.0.0.1:11449/api/chat',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:signal||AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,messages:[{role:'system',content:card[4]?'Извлеки из справки только латинское название вида. Верни два латинских слова без пояснений.':'Есть ли в справке полезная информация по теме вопроса? Ответь только ДА или НЕТ. Если данных нет, ответь НЕТ.'},{role:'user',content:'Вопрос: '+JSON.stringify(prompt)+'\nСправка: '+(cards[lookup(q)]?.slice(1,3).join('. ')||'Нет данных')}],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:32}})})
+ const r=await fetch('http://127.0.0.1:11449/api/chat',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:signal||AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,messages:[{role:'system',content:card[4]?'Copy the scientific name exactly as written after «Научное название:» and before the period. Return only the Latin name. Preserve spelling and case.':'Есть ли в справке полезная информация по теме вопроса? Ответь только ДА или НЕТ. Если данных нет, ответь НЕТ.'},{role:'user',content:card[4]?card[1]+'\n'+card[2]:'Вопрос: '+JSON.stringify(prompt)+'\nСправка: '+card.slice(1,3).join('. ')}],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:32}})})
  if(!r.ok)throw Error()
  const b=await r.json()
  if(!b.done)throw Error()
  const match=card[4]?b.message.content.trim()===card[4]:/^да[.!]?$/i.test(b.message.content.trim())
  return [match?index:-1,b.eval_count,b.eval_duration]
 }
-function gateway(keys,pick=select,ms=27000,guests=false,replay=null){
+function cachedTaxonomy(pick){
+ // Only fixed R59 taxonomy prompts are independent of wording. No user text retained.
+ const confirmed=new Set()
+ return async (question,signal)=>{
+   const i=lookup(question)
+   if(i<4||!cards[i][4])return pick(question,signal)
+   if(confirmed.has(i))return [i,0,0]
+   const result=await pick(question,signal)
+   if(result[0]===i&&!signal?.aborted)confirmed.add(i)
+   return result
+ }
+}
+function gateway(keys,pick=cachedTaxonomy(select),ms=27000,guests=false,replay=null){
  // Guest signatures prove key possession only. No account or app attestation.
  let reset=0,attempts=0,accepted=0
  function verifyKey(id){
@@ -111,5 +123,5 @@ function gateway(keys,pick=select,ms=27000,guests=false,replay=null){
  app.maxConnections=16
  return app
 }
-module.exports={gateway,lookup,select,cards}
-if(require.main===module)gateway((process.env.DALVETER_DEVICES||'').split(',').filter(Boolean),select,27000,process.env.DALVETER_GUESTS==='1',require('./replay.cjs')(process.env.DALVETER_REPLAY_DB)).listen(11451,'127.0.0.1')
+module.exports={gateway,lookup,select,cards,cachedTaxonomy}
+if(require.main===module)gateway((process.env.DALVETER_DEVICES||'').split(',').filter(Boolean),cachedTaxonomy(select),27000,process.env.DALVETER_GUESTS==='1',require('./replay.cjs')(process.env.DALVETER_REPLAY_DB)).listen(11451,'127.0.0.1')
