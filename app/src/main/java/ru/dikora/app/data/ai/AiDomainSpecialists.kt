@@ -373,9 +373,8 @@ object AiDomainSpecialists {
 
         val epistemicBreakdown = listOf(
             EpistemicStatement(
-                EpistemicCategory.VERIFIED_KNOWLEDGE,
-                "Технический регламент: хранение катушек с ослабленным фрикционом продлевает срок службы фрикционных шайб.",
-                "Регламент обслуживания"
+                EpistemicCategory.PRACTICAL_HEURISTIC,
+                "Общая рекомендация по уходу: хранение рыболовной катушки с ослабленным фрикционом следует сверить с инструкцией производителя."
             ),
             EpistemicStatement(
                 EpistemicCategory.PRACTICAL_HEURISTIC,
