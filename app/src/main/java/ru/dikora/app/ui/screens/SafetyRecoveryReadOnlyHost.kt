@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -30,11 +31,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import ru.dikora.app.data.safety.SafetyRecoveryProjection
 import ru.dikora.app.data.safety.SafetyRecoveryProjectionState
 import ru.dikora.app.data.safety.SafetyRecoveryRefreshHolder
@@ -56,7 +57,7 @@ internal val LocalSafetyRecoveryUi = staticCompositionLocalOf<SafetyRecoveryUiOb
  * request notifications/permissions, open Safety data or change the startup gate. */
 @Composable
 internal fun SafetyRecoveryReadOnlyHost(
-    // Unused scheduling seam; actual host deadline behavior awaits strict RED acceptance.
+    // A suspend-only presentation scheduler; it does not own or replace the producer.
     awaitPresentationDeadline: suspend () -> Unit = { delay(5_000L) },
     content: @Composable () -> Unit
 ) {
@@ -64,6 +65,7 @@ internal fun SafetyRecoveryReadOnlyHost(
     val producer = remember(context) { SafetyRecoveryProjection(context) }
     val holder = remember(context) { SafetyRecoveryRefreshHolder() }
     val scope = rememberCoroutineScope()
+    val awaitDeadline = rememberUpdatedState(awaitPresentationDeadline)
     var state by remember(holder) { mutableStateOf(holder.state()) }
     val request: () -> Unit = remember(holder, producer, scope) {
         {
@@ -73,14 +75,23 @@ internal fun SafetyRecoveryReadOnlyHost(
                 var ticket: SafetyRecoveryRefreshTicket? = first
                 while (ticket != null) {
                     val active = requireNotNull(ticket)
+                    // Independent main-scope presentation deadline. Start it before dispatching
+                    // IO; even a blocked synchronous producer cannot postpone the warning.
+                    // Expiry retains the holder's active ticket and never launches another read.
+                    val deadline = launch(start = CoroutineStart.UNDISPATCHED) {
+                        awaitDeadline.value.invoke()
+                        holder.expirePresentation(active)
+                        state = holder.state()
+                    }
                     val observation = try {
-                        // Bounded logical timeout, not a claim that arbitrary device IO is interruptible.
-                        withTimeoutOrNull(5_000L) { withContext(Dispatchers.IO) { producer.observeForHolder() } }
-                            ?: SafetyRecoveryRefreshObservation.fromProjection(SafetyRecoveryProjectionState.AMBIGUOUS)
+                        withContext(Dispatchers.IO) { producer.observeForHolder() }
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (_: Exception) {
+                        // An actual observation failure is distinct from a presentation deadline.
                         SafetyRecoveryRefreshObservation.fromProjection(SafetyRecoveryProjectionState.AMBIGUOUS)
+                    } finally {
+                        deadline.cancel()
                     }
                     ticket = holder.complete(active, observation)
                     state = holder.state()

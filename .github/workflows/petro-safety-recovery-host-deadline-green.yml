@@ -1,0 +1,203 @@
+name: DALVETER Safety actual RESUMED host deadline strict GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-safety-deferred-marker-red-20261227']
+    paths: ['.github/workflows/petro-safety-recovery-host-deadline-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-safety-deferred-marker-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-safety-deferred-marker-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0acb98f861040884e2e9f44ec33da2225cf3b363' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[safety-recovery-host-deadline-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 0acb98f861040884e2e9f44ec33da2225cf3b363
+      SOURCE_TREE: 45b13c61183229e0c92d2353a91b225716bc4510
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+      - name: Verify exact strict host RED17 parent and host-only GREEN scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          holder=app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolder.kt
+          fixture=app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshDeadlineTest.kt
+          workflow=.github/workflows/petro-safety-recovery-host-deadline-green.yml
+          host=app/src/main/java/ru/dikora/app/ui/screens/SafetyRecoveryReadOnlyHost.kt
+          hostfixture=app/src/test/java/ru/dikora/app/ui/SafetyRecoveryHostDeadlineTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$workflow" "$host")"
+          test "$(git rev-parse "$SOURCE:$holder")" = e159bb04e8ca6eb7b76aca1932c0968307b82307
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-refresh-deadline-green.yml)" = c13b7405ab4f1448a3a6aa0b4e845be69e839344
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-refresh-deadline-red.yml)" = cab223217bd2ee983e46b3aaa499af7de36cd4c6
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-refresh-deadline-red-a1.yml)" = 3c8e4d108ed22c010e58866230fd3ec41b92406f
+          test "$(git rev-parse "HEAD:$holder")" = e159bb04e8ca6eb7b76aca1932c0968307b82307
+          test "$(git rev-parse "HEAD:$fixture")" = 6752c9ac057c6a1bd57a4b442604b0770b42098d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolderTest.kt)" = 39771426b36d02ffe7610b2114f837d37708e977
+          test "$(git rev-parse "$SOURCE:$host")" = e9ac7ec29480693048fae4553b39f9f359b878a0
+          test "$(git rev-parse HEAD:.github/workflows/petro-safety-recovery-host-deadline-red.yml)" = a8cd5f718648da480462c79287bc46b4e0542118
+          test "$(git rev-parse "HEAD:$host")" = 1a85405626e6ab3d632020374b0af688d86d5942
+          test "$(git rev-parse "HEAD:$hostfixture")" = 422bc921d848fcd4f8d9aa0d3248ac1283be9b65
+          test "$(git grep -l 'awaitPresentationDeadline' -- app/src/main/java)" = "$host"
+          test "$(git grep -n 'awaitPresentationDeadline' -- "$host" | wc -l)" = 2
+          test "$(git grep -l 'expirePresentation' -- app/src/main/java)" = "$(printf '%s\n%s\n' "$holder" "$host")"
+          if git grep -q 'withTimeoutOrNull' -- "$host"; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyRecoveryRootUiTest.kt)" = 9c0500cff5e91b401b666f2401223900ed820bfe
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyRecoveryReadOnlyHostLifecycleDiagnosticTest.kt)" = 850b43b7fb052e27ec7e716ba38cdc99fcbd810a
+          export GIT_INDEX_FILE="$RUNNER_TEMP/deadline-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove "$workflow"
+          git update-index --cacheinfo "100644,e9ac7ec29480693048fae4553b39f9f359b878a0,$host"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/deadline-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+
+
+
+      - name: Bind actual strict RESUMED host RED17
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52201852640" > "$RUNNER_TEMP/red-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161425245485" > "$RUNNER_TEMP/red-job.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161425245485/logs" > "$RUNNER_TEMP/red.log"
+          python3 - <<'PYBIND'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'red-run.json').read_text())
+          job=json.loads((temp/'red-job.json').read_text())
+          assert run['id']==52201852640 and run['head_sha']=='0acb98f861040884e2e9f44ec33da2225cf3b363'
+          assert run['head_branch']=='integration/petro-safety-deferred-marker-red-20261227' and run['path']=='.github/workflows/petro-safety-recovery-host-deadline-red.yml'
+          assert run['event']=='push' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          assert job['id']==161425245485 and job['run_id']==run['id'] and job['head_sha']==run['head_sha'] and job['conclusion']=='success'
+          steps={step['name']:step['conclusion'] for step in job['steps']}
+          for n in ('Verify exact pure GREEN15 parent and unused host deadline seam','Bind actual pure deadline GREEN15','Run exact17 pure and actual RESUMED host cases','Require exact17 real host strict RED without packages'):
+              assert steps[n]=='success'
+          lines=[m[1] for l in (temp/'red.log').read_text(errors='strict').splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert lines.count('SAFETY_HOST_DEADLINE_PRIOR_BOUND pure15=true hostUnchanged=true fullUiNotAccepted=true')==1
+          assert lines.count('SAFETY_HOST_DEADLINE_GRADLE_RC=1')==1
+          assert lines.count('SAFETY_HOST_DEADLINE_OBSERVED clean initial=NO_RECORDED_INCIDENT current=CHECKING files=3 roots=3 callbackCalls=0 held=true zeroEffects=true')==1
+          assert lines.count('SAFETY_HOST_DEADLINE_OBSERVED pending initial=PENDING current=PENDING files=3 roots=3 callbackCalls=0 held=true zeroEffects=true')==1
+          assert lines.count('SAFETY_HOST_DEADLINE_EXPECTED_RED cleanHostWarnsWhileActualReadBlockedAndFreshNeutralReplacesTimeoutOnly clean')==1
+          assert lines.count('SAFETY_HOST_DEADLINE_EXPECTED_RED genuinePendingSurvivesDeadlineAndLateNeutralUntilFreshObservation pending')==1
+          assert sum(l.startswith('SAFETY_HOST_DEADLINE_CONTROL_PASS ') for l in lines)==15
+          assert lines.count('SAFETY_HOST_DEADLINE_STRICT_RED_ACCEPTED exact17 retainedPure15 intendedRed2 skips0 actualResumed=true genuineBaseline=true realBlockedRead=true missingDeadlineCallbackOnly=true noEffects=true noImplementation=true fullUiNotAccepted=true originalCauseUnknown=true publicRestore=false productRelease=false')==1
+          print('SAFETY_HOST_DEADLINE_GREEN_PRIOR_BOUND exact17 intendedRed2 retainedPure15 realHeldReads=true')
+          PYBIND
+          rm -f "$RUNNER_TEMP/red.log"
+      - name: Run exact17 pure and actual RESUMED host cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.safety.SafetyRecoveryRefreshHolderTest' --tests 'ru.dikora.app.data.safety.SafetyRecoveryRefreshDeadlineTest' --tests 'ru.dikora.app.ui.SafetyRecoveryHostDeadlineTest' )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-staged-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-staged-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-staged-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-staged-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-staged-test.rc"
+          echo "SAFETY_HOST_DEADLINE_GREEN_GRADLE_RC=$rc"
+
+      - name: Require exact17 real host strict GREEN without packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test "$(cat "$RUNNER_TEMP/primary-staged-test.rc")" = 0
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          pkg='ru.dikora.app.data.safety.'
+          old=pkg+'SafetyRecoveryRefreshHolderTest'
+          new=pkg+'SafetyRecoveryRefreshDeadlineTest'
+          retained={'coalescesRepeatedRefreshRequestsAndRunsOnlyOneQueuedObservation','staleNeutralAndResolvedCompletionsCannotOverrideNewerPending','knownPendingThenMissingEvidenceRemainsUnresolvedUntilOwnResolution','unknownAmbiguityCannotClearWithMissingOrUncorrelatedResolution','newerPendingSurvivesOlderResolutionUntilOwnVerifiedReread','freshHolderStartsCheckingAndNeutralOrResolvedMustBeFresh'}
+          red={
+              'activeExpiryWarnsWithoutReleasingTicketOrStartingQueuedIo':('activeExpiry','CHECKING'),
+              'lateNeutralCannotReplaceTimeoutWarning':('lateNeutral','NO_RECORDED_INCIDENT'),
+              'lateResolvedCannotReplaceWarningWhileQueuedFreshReadOwed':('lateResolvedQueued','CHECKING'),
+              'knownPendingSurvivesExpiryAndLateMatchingResolved':('knownPending','RESOLVED_RECORD'),
+              'freshIndependentNeutralCanReplaceOnlyTimeoutUncertainty':('freshNeutral','NO_RECORDED_INCIDENT'),
+          }
+          controls={'latePendingStrengthensWarningAndRequiresMatchingResolution','staleForeignAndDuplicateExpiryCannotChangeCurrentOrCompletedState','actualModelAmbiguityRemainsStickyAfterExpiryAndFreshNeutral','priorResolvedEvidenceDisappearanceCannotBecomeNeutralAfterExpiry'}
+          host='ru.dikora.app.ui.SafetyRecoveryHostDeadlineTest'
+          host_red={'genuinePendingSurvivesDeadlineAndLateNeutralUntilFreshObservation':'pending','cleanHostWarnsWhileActualReadBlockedAndFreshNeutralReplacesTimeoutOnly':'clean'}
+          expected={old:retained,new:set(red)|controls,host:set(host_red)}
+          paths=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths)==3
+          seen=set();suites=set();passed=0
+          for p in paths:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=2_000_000
+              root=ET.parse(p).getroot()
+              cls=root.get('name')
+              assert cls in expected and cls not in suites;suites.add(cls)
+              assert int(root.get('tests'))==len(expected[cls]) and int(root.get('errors'))==int(root.get('skipped'))==0
+              assert int(root.get('failures'))==0
+              if cls==new:
+                  actual=[l for l in (root.findtext('system-out') or '').splitlines() if l.startswith('SAFETY_DEADLINE_')]
+                  markers={f'SAFETY_DEADLINE_OBSERVED {case} state={state} syntheticOnly=true' for case,state in ((case,'PENDING' if case=='knownPending' else 'AMBIGUOUS') for case,_ in red.values())}
+                  markers|={f'SAFETY_DEADLINE_CONTROL {case}' for case in ('latePending','staleForeign','observedAmbiguous','vanishedResolved')}
+                  assert len(actual)==9 and set(actual)==markers
+                  for line in actual:print(line)
+              if cls==host:
+                  markers=[l for l in (root.findtext('system-out') or '').splitlines() if l.startswith('SAFETY_HOST_DEADLINE_')]
+                  expected_markers={'SAFETY_HOST_DEADLINE_OBSERVED pending initial=PENDING current=PENDING files=3 roots=3 callbackCalls=2 held=true zeroEffects=true','SAFETY_HOST_DEADLINE_OBSERVED clean initial=NO_RECORDED_INCIDENT current=CHECKING files=3 roots=3 callbackCalls=2 held=true zeroEffects=true'}
+                  expected_markers|={'SAFETY_HOST_DEADLINE_EFFECT pending actualResumed=true independentDeadline=true blockedReads=3 finalReads=6 callbacks=3 noLateOptimism=true fresh=AMBIGUOUS zeroEffects=true','SAFETY_HOST_DEADLINE_EFFECT clean actualResumed=true independentDeadline=true blockedReads=3 finalReads=6 callbacks=3 noLateOptimism=true fresh=NO_RECORDED_INCIDENT zeroEffects=true'}
+                  assert len(markers)==4 and set(markers)==expected_markers
+                  for line in markers:print(line)
+              for t in root.iter('testcase'):
+                  method=t.get('name')
+                  assert t.get('classname')==cls and method in expected[cls] and (cls,method) not in seen;seen.add((cls,method))
+                  assert t.find('error') is None and t.find('skipped') is None
+                  failures=t.findall('failure')
+                  assert not failures;passed+=1;print('SAFETY_HOST_DEADLINE_GREEN_PASS',cls,method)
+          assert seen=={(c,n) for c,ns in expected.items() for n in ns} and suites==set(expected)
+          assert passed==17
+          print('SAFETY_HOST_DEADLINE_GREEN_ACCEPTED exact17 retainedPure15 actualHost2 skips0 actualResumed=true independentDeadline=true noConcurrentRead=true lateOptimismDenied=true freshCurrent=true noEffects=true hostOnly=true fullUiNotAccepted=true originalCauseUnknown=true publicRestore=false productRelease=false')
+          PYCODE
