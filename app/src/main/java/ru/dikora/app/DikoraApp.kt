@@ -415,7 +415,7 @@ fun DikoraApp() {
                         AiContextGateway(journalRepository, placeRepository, placeVisitStore, gearRepository, gearMaintenanceStore, journalGearRepository,
                             plannerRepository, plannerGearPreparationStore, plannerTripLinksStore, knowledgeRepository, weatherRepository, safetyRepository, communityRepository),
                         localLlmProvider = localLlm,
-                        labEndpoint = java.net.URL("https://nimble-hedgehog-2471.a.tuna.free/v1/ask"),
+                        enableR59Route = true,
                         catalogAsset = { context.applicationContext.assets.open("knowledge/catalog-v1.json") }
                     )
                 }
