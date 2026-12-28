@@ -83,6 +83,22 @@ class AiContextGateway(
     private val safety: SafetyRepository,
     private val community: CommunityRepository
 ) {
+    internal suspend fun publicTaxon(name: String): String? =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val result = knowledge.loadPublicCatalog() as? KnowledgeLoadResult.Success ?: return@withContext null
+            val entries = ru.dikora.app.data.knowledge.unambiguousKnowledgeEntries(result.entries)
+            val a = entries.map { it.article }.singleOrNull {
+                !it.isArchived && it.sourceStatus in setOf(KnowledgeSourceStatus.PARTIALLY_VERIFIED, KnowledgeSourceStatus.VERIFIED) &&
+                    (taxonKey(it.title) == name || taxonKey(it.scientificName.orEmpty()) == name)
+            } ?: return@withContext null
+            val scientific = a.scientificName?.takeIf { it.isNotBlank() } ?: return@withContext null
+            val evidence = a.evidence.firstOrNull {
+                it.kind == ru.dikora.app.data.knowledge.KnowledgeEvidenceKind.TAXONOMY &&
+                    it.sourceUrl.startsWith("https://")
+            } ?: return@withContext null
+            "${a.title} — $scientific\nПодтверждено только название.\nИсточник · ${evidence.sourceUrl}"
+        }
+
     fun createActionEngine(): AiActionEngine = AiActionEngine(
         gearRepository = gear,
         plannerRepository = planner,
