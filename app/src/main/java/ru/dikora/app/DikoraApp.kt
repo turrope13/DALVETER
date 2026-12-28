@@ -414,7 +414,9 @@ fun DikoraApp() {
                         SharedPreferencesAiStorage(context.applicationContext),
                         AiContextGateway(journalRepository, placeRepository, placeVisitStore, gearRepository, gearMaintenanceStore, journalGearRepository,
                             plannerRepository, plannerGearPreparationStore, plannerTripLinksStore, knowledgeRepository, weatherRepository, safetyRepository, communityRepository),
-                        localLlmProvider = localLlm
+                        localLlmProvider = localLlm,
+                        labEndpoint = java.net.URL("https://nimble-hedgehog-2471.a.tuna.free/v1/ask"),
+                        catalogAsset = { context.applicationContext.assets.open("knowledge/catalog-v1.json") }
                     )
                 }
                 MainShell(
