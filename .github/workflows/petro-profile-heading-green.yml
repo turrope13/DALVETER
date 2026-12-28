@@ -1,0 +1,255 @@
+name: DALVETER Profile heading actual normal and compact strict GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-profile-heading-red-20261227']
+    paths: ['.github/workflows/petro-profile-heading-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-profile-heading-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-profile-heading-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'f1452ba4cfd688a99199646ccd1316836dd32124' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[profile-heading-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: f1452ba4cfd688a99199646ccd1316836dd32124
+      SOURCE_TREE: eaf8ac2c3b7e1d53780e158edd173ca95d15af36
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact RED parent and only compact heading literal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-profile-heading-green.yml
+          v=app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt
+          p=app/src/test/java/ru/dikora/app/ui/SwissProfileHeadingRootUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$v")"
+          test "$(git rev-parse HEAD:$p)" = 46db3ea0346d61da6cd16824418771db95c2aded
+          printf '%s  %s\n' 8764ddbc530d99c113c5020c70e4a67103c70833a3e00a29e2e70088f5c0c6e1 "$p" | sha256sum --check
+          test "$(git rev-parse "$SOURCE:$p")" = 46db3ea0346d61da6cd16824418771db95c2aded
+          cmp <(git show "$SOURCE:$p") "$p"
+          test "$(git rev-parse "$SOURCE:$v")" = 9b55d412b198ebb61de57a0d5cd1696c6fea7a73
+          test "$(git rev-parse HEAD:$v)" = a3f3a02c3820fe1bf0dac556cf6996f5af81db01
+          printf '%s  %s\n' 8166913cd3e406cdcd7d4aba34a74642d6d1907ef6962fd79ffec9975d21c1a3 "$v" | sha256sum --check
+          python3 - <<'PYDIFF'
+          import os,subprocess
+          from pathlib import Path
+          v='app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt'
+          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+v])
+          a=b'            SwissProfileSectionHeading("\xd0\x9a\xd0\xbe\xd0\xbd\xd1\x84\xd0\xb8\xd0\xb4\xd0\xb5\xd0\xbd\xd1\x86\xd0\xb8\xd0\xb0\xd0\xbb\xd1\x8c\xd0\xbd\xd0\xbe\xd1\x81\xd1\x82\xd1\x8c",tokens)\n'
+          b=b'            SwissProfileSectionHeading(if(large)"\xd0\x9f\xd1\x80\xd0\xb8\xd0\xb2\xd0\xb0\xd1\x82\xd0\xbd\xd0\xbe\xd1\x81\xd1\x82\xd1\x8c" else "\xd0\x9a\xd0\xbe\xd0\xbd\xd1\x84\xd0\xb8\xd0\xb4\xd0\xb5\xd0\xbd\xd1\x86\xd0\xb8\xd0\xb0\xd0\xbb\xd1\x8c\xd0\xbd\xd0\xbe\xd1\x81\xd1\x82\xd1\x8c",tokens)\n'
+          assert old.count(a)==1 and Path(v).read_bytes()==old.replace(a,b)
+          print('PROFILE_HEADING_EXACT_ONE_LITERAL_CHANGE')
+          PYDIFF
+          git diff --check "$SOURCE" HEAD
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-profile-native.index"
+          git read-tree HEAD
+          git update-index --force-remove -- "$w"
+          git update-index --cacheinfo "100644,9b55d412b198ebb61de57a0d5cd1696c6fea7a73,$v"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-profile-native.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissProfileCardsRoleRootUiTest.kt)" = cf3d9d774ad8f805ad6dbd3e0ab9b6ae9be0624f
+          cmp <(git show "$SOURCE:app/src/test/java/ru/dikora/app/ui/SwissProfileCardsRoleRootUiTest.kt") "app/src/test/java/ru/dikora/app/ui/SwissProfileCardsRoleRootUiTest.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/DikoraApp.kt") "app/src/main/java/ru/dikora/app/DikoraApp.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f395347db9c7c80d2c86383bbd8f84d2043787be
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt") "app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt)" = dde697814c35ac2c69e4567afde144bd9104c712
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt") "app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt)" = af488a2d7d88969afdf599ec43c74452b416b8f9
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt") "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt)" = 1433dd08ffa978a186bf305d3c43dd3f36f164bb
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt") "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 2e5d804f4f44a704af487d53b0653875a4c19535
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt") "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          cmp <(git show "$SOURCE:app/src/main/assets/knowledge/catalog-v1.json") "app/src/main/assets/knowledge/catalog-v1.json"
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          cmp <(git show "$SOURCE:app/build.gradle.kts") "app/build.gradle.kts"
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          cmp <(git show "$SOURCE:gradle/verify-no-packaging.init.gradle") "gradle/verify-no-packaging.init.gradle"
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          cmp <(git show "$SOURCE:gradle/preview-screenshots.init.gradle") "gradle/preview-screenshots.init.gradle"
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-profile-heading-green" >> "$GITHUB_ENV"
+          echo 'PROFILE_HEADING_SCOPE_OK exact one production literal immutable tests'
+      - name: Bind exact prior Profile and actual strict heading RED receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          records=[
+              (52198058106,161413150696,'abd54edb57757beb6fb7631293e07e2668fb0bde','.github/workflows/petro-swiss-profile-cards-role-green.yml',
+               ('Verify exact one Profile semantic-only production file and immutable tests','Bind exact successful strict two terminal Profile card role RED receipt','Run exact two unchanged strict Profile card role roots without packaging','Require exact two GREEN roots and fourteen correct Profile button roles')),
+              (52200071593,161419590529,'b765dca7d292f6465f54f8d8f1fa82c773822c0e','.github/workflows/petro-profile-native-root.yml',
+               ('Verify exact source and capture-only scope','Bind exact prior strict Profile2 and Backup public catalogue receipts','Render exact normal and large actual Profile root captures','Require two real routes and exact read-only capture proofs','Validate exact two original PNGs and create provenance manifest','Upload only verified synthetic Profile root screenshots and manifest'))]
+          for run,job,head,path,names in records:
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+str(run)
+              def get(suffix):
+                  assert suffix in ('','/jobs?filter=latest&per_page=100')
+                  url=base+suffix
+                  req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+                  with opener.open(req,timeout=30) as reply:
+                      assert reply.geturl()==url and reply.status==200
+                      data=reply.read(2000001);assert len(data)<=2000000
+                      return json.loads(data)
+              r=get('');j=get('/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['path'].split('@',1)[0]==path
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              x=j['jobs'][0];assert x['id']==job and x['run_id']==run and x['head_sha']==head and x['name']=='verify' and x['status']=='completed' and x['conclusion']=='success'
+              steps={a['name']:(a['status'],a['conclusion']) for a in x['steps']}
+              for n in ('Checkout exact SHA without retained credentials',)+names:assert steps.get(n)==('completed','success')
+          print('PROFILE_HEADING_PRIOR_STRICT2_NATIVE_CAPTURE_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52201378239'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52201378239 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-profile-heading-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          x=j['jobs'][0];assert x['id']==161423720081 and x['run_id']==52201378239 and x['head_sha']==os.environ['SOURCE'] and x['name']=='verify' and x['status']=='completed' and x['conclusion']=='success'
+          steps={a['name']:(a['status'],a['conclusion']) for a in x['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact source and heading test-only scope','Bind exact prior Profile2 and native root capture receipts','Run exact normal and large Profile heading root tests','Require exact normal heading PASS and only large terminal RED'):
+              assert steps.get(n)==('completed','success')
+          print('PROFILE_HEADING_PRIOR_STRICT_RED_METADATA_OK')
+          PY
+      - name: Run exact normal and large Profile heading root tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest)
+          cls=ru.dikora.app.ui.SwissProfileHeadingRootUiTest
+          for scope in Normal Large; do
+            filters=(--tests "$cls.profileHeading$scope")
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/profile-heading-$scope-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/profile-heading-$scope-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/profile-heading-$scope-dry.txt"; then exit 1; fi
+            if [[ "$scope" = Normal ]]; then bash scripts/ci/cache-robolectric-sdks.sh; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/profile-heading-$scope.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/profile-heading-$scope-rc"
+            echo "PROFILE_HEADING_GRADLE_RC scope=$scope rc=$rc"
+            sed -nE 's#^e: .*[/](SwissProfileHeadingRootUiTest)\.kt:([0-9]+):([0-9]+).*#PROFILE_HEADING_COMPILE_FRAME \1 \2 \3#p' "$RUNNER_TEMP/profile-heading-$scope.log" | head -20 || true
+            test "$rc" = 0 || test "$rc" = 1
+            mkdir "$RUNNER_TEMP/profile-heading-$scope-xml"
+            cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/profile-heading-$scope-xml/"
+          done
+      - name: Require exact two normal and compact heading GREENs
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);cls='ru.dikora.app.ui.SwissProfileHeadingRootUiTest'
+          good=[]
+          for scope,case in [('Normal','normal'),('Large','large')]:
+              try:
+                  files=list((temp/('profile-heading-'+scope+'-xml')).glob('TEST-*.xml'))
+                  assert [p.name for p in files]==['TEST-'+cls+'.xml']
+                  p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+                  root=ET.parse(p).getroot()
+                  assert root.get('name')==cls and root.get('tests')=='1' and root.get('skipped')=='0' and root.get('errors')=='0'
+                  rows=list(root.iter('testcase'))
+                  assert len(rows)==1 and rows[0].get('name')=='profileHeading'+scope and rows[0].get('classname')==cls and rows[0].find('skipped') is None
+                  e=rows[0].findall('failure')+rows[0].findall('error')
+                  out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+                  for l in out:
+                      if re.fullmatch(r'(?:PROFILE_HEADING_(?:LAYOUT|ROOT_OK|TERMINAL)|STAGE2_JOURNAL_(?:FIXTURE|GUARD|FIXTURE_RELEASE)) [A-Za-z0-9_= ]+',l):print(l)
+                  frames=[]
+                  for failure in e:
+                      for frame in re.findall(r'SwissProfileHeadingRootUiTest\.kt:([0-9]{1,5})',failure.text or '')[:8]:frames.append(int(frame));print('PROFILE_HEADING_SAFE_FRAME',frame)
+                  expected_old=int(case=='normal');expected_compact=1-expected_old
+                  expected_length=18 if case=='normal' else 11
+                  expected_width=354 if case=='normal' else 284
+                  layout_matches=[layout_m for l in out if (layout_m:=re.fullmatch(r'PROFILE_HEADING_LAYOUT case='+case+f' old={expected_old} compact={expected_compact} lines=1 firstEnd={expected_length} finalEnd={expected_length} expected={expected_length} widthDp=([0-9]+) visibleWidthDp=([0-9]+) heightDp=([0-9]+) visibleHeightDp=([0-9]+) font=14 lineHeight=19 trackingMilliSp=600 bold=1 heading=1 complete=1 contrastMilli=([0-9]+)',l))]
+                  route_matches=[route_m for l in out if (route_m:=re.fullmatch(r'PROFILE_HEADING_ROOT_OK case='+case+r' route=1 back=1 dock=1 rows=7 labels=22 minContrastMilli=([0-9]+) controls48=8 switchOff=1 settingsActions=0 picker=0 archiveActions=0 privateWrites=0 publicCatalogExact=([01]) synthetic=1 physical=0',l))]
+                  release=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE ')]
+                  fixtures=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE ')]
+                  guards=[l for l in out if l.startswith('STAGE2_JOURNAL_GUARD ')]
+                  journal=len(release)==1 and len(fixtures)==1 and len(guards)>=4 and all(l.endswith('accepted=1') for l in release+fixtures+guards)
+                  probes=[];public_checks=[]
+                  for l in out:
+                      m=re.fullmatch(r'PROFILE_HEADING_NAMESPACE_DIAG case='+case+r' check=([1-9][0-9]?) ordinal=([0-9]|1[0-7]) keys=([0-9]{1,5}) capped=([01])',l)
+                      if m:
+                          check,ordinal,keys,capped=map(int,m.groups())
+                          assert check<=32 and keys<=10000 and capped==0
+                          print(l);probes.append((check,ordinal,keys))
+                      m=re.fullmatch(r'PROFILE_HEADING_PUBLIC_CATALOG_OK case='+case+r' check=([1-9][0-9]?) exact=1 frozen=1',l)
+                      if m:print(l);public_checks.append(int(m.group(1)))
+                  maxcheck=max((c for c,_,_ in probes),default=0)
+                  privacy=maxcheck>=6 and [(c,o) for c,o,_ in probes]==[(c,o) for c in range(1,maxcheck+1) for o in range(18)]
+                  privacy=privacy and all(k==0 or (c>=3 and o==17 and k==1) for c,o,k in probes)
+                  nonempty=[c for c,o,k in probes if o==17 and k==1]
+                  privacy=privacy and public_checks==nonempty and (not nonempty or nonempty==list(range(nonempty[0],maxcheck+1)))
+                  roles=[]
+                  for l in out:
+                      m=re.fullmatch(r'PROFILE_CARDS_DIAG_ROW case='+case+r' index=([0-6]) role=button leftDp=([0-9]+) widthDp=([0-9]+) heightDp=([0-9]+) labels=2 click=1 fullVisible=1',l)
+                      if m:print(l);roles.append(tuple(map(int,m.groups())))
+                  role_ok=[a[0] for a in roles]==list(range(7)) and all(a[2]>=48 and a[3]>=48 for a in roles)
+                  role_ok=role_ok and out.count('PROFILE_CARDS_DIAG_SWITCH case='+case+' role=switch off=1 observedOnly=1 labels=2 click=1')==1
+                  role_ok=role_ok and out.count('PROFILE_CARDS_ROLE_TERMINAL case='+case+' valid=7 expected=7 actualBack=1 switchUntouched=1')==1
+                  rc=(temp/('profile-heading-'+scope+'-rc')).read_text().strip()
+                  terminal=out.count(f'PROFILE_HEADING_TERMINAL case={case} old={expected_old} compact={expected_compact} lines=1 terminal=1')==1
+                  ok=len(layout_matches)==1 and len(route_matches)==1 and journal and privacy and role_ok and terminal
+                  if ok:
+                      width,visible_width,height,visible_height,contrast=map(int,layout_matches[0].groups())
+                      ok=(width,visible_width)==(expected_width,expected_width) and height>0 and abs(height-visible_height)<=1 and contrast>=4500
+                      ok=ok and int(route_matches[0].group(1))>=4500 and int(route_matches[0].group(2))==int(bool(nonempty))
+                  ok=ok and rc=='0' and not e and root.get('failures')=='0'
+                  good.append(ok)
+                  print(f'PROFILE_HEADING_CLASSIFIED case={case} accepted={int(ok)} journal={int(journal)} role={int(role_ok)} privacy={int(privacy)}')
+              except (AssertionError,OSError,ET.ParseError,ValueError):
+                  print(f'PROFILE_HEADING_CLASSIFIED case={case} accepted=0 structural=0')
+                  good.append(False)
+          assert good==[True,True]
+          print('PROFILE_HEADING_STRICT_GREEN_ACCEPTED exact2 pass2 normalOriginal1 largeCompact1 fullOneLine2 roles14 labels44 controls48=16 switchOff2 settingsActions0 picker0 archiveActions0 synthetic1 physical0 packages0')
+          PY
