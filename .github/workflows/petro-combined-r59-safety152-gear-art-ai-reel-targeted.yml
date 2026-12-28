@@ -1,0 +1,217 @@
+name: DALVETER combined Safety152 Gear4 AI reel targeted4 (pure JVM)
+on:
+  push:
+    branches: ['integration/petro-combined-r59-safety152-gear-art-ai-reel-targeted-20261228']
+    paths: ['.github/workflows/petro-combined-r59-safety152-gear-art-ai-reel-targeted.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-combined-ai-reel-targeted
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-combined-r59-safety152-gear-art-ai-reel-targeted-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '95a08c5a6dbff6cda532463f4f9686b5aa9c37fa' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[combined-r59-safety152-gear-art-ai-reel-targeted]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 95a08c5a6dbff6cda532463f4f9686b5aa9c37fa
+      SOURCE_TREE: a01288e347799d71ed571e9a8ce079bf9704a3cd
+      BASE: a2c0c699eeae8722ddb86d3fa3a0603f1c66f1aa
+      BASE_TREE: efc52d3a2b395a816534d8432694b9a1a0b70ad5
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact source-only reel overlay and immutable prior integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-combined-r59-safety152-gear-art-ai-reel-targeted.yml
+          v=app/src/main/java/ru/dikora/app/data/ai/AiDomainSpecialists.kt
+          t=app/src/test/java/ru/dikora/app/data/ai/AiGearFallbackEvidenceTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          test "$(git diff --name-status "$BASE" "$SOURCE")" = "$(printf 'M\t%s\nA\t%s\n' "$v" "$t")"
+          if git cat-file -e "$BASE:$t" 2>/dev/null; then exit 1; fi
+          test "$(git rev-parse HEAD:$t)" = 022bae284ffd993220ddf93c53a5a7098525e6fe
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiLocalEngine.kt)" = 60f8d66b7b65831356865ff8a5c62dff21134ac4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiContext.kt)" = ba06c53e6a9d23fa50c7cb8f0697357ee960c632
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiTopicRouting.kt)" = 8109ecfbf26df66ffaa75083a503322f6b6e3440
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiKnowledgeEvidence.kt)" = d7f59d4a74456511cb4c1cf7d46ec50519705da6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiSourceSelection.kt)" = 620d84aa391ced522ce162ca38200095cfca2eec
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiDialogueEngine.kt)" = cc51e03fd1b2b40f97de5e428309e753563d2231
+          test "$(git rev-parse "$SOURCE:$t")" = 022bae284ffd993220ddf93c53a5a7098525e6fe
+          cmp <(git show "$SOURCE:$t") "$t"
+          test "$(git rev-parse "$BASE:$v")" = 9e525248fd584bd7a413ba438aeb3585d9d4ea42
+          test "$(git rev-parse "$SOURCE:$v")" = 2e8fe0d0d059e9660a5be7e20b9bfb8932e7f043
+          cmp <(git show "$SOURCE:$v") "$v"
+          test "$(git rev-parse HEAD:$v)" = 2e8fe0d0d059e9660a5be7e20b9bfb8932e7f043
+          printf '%s  %s\n' 07de4ea5956b0c781eddbde0bc4618de160a7b118a07168c93897ace64ffff6b "$v" | sha256sum --check
+          python3 - <<'PYDIFF'
+          import os,subprocess
+          from pathlib import Path
+          v='app/src/main/java/ru/dikora/app/data/ai/AiDomainSpecialists.kt'
+          old=subprocess.check_output(['git','show',os.environ['BASE']+':'+v])
+          a=b'                EpistemicCategory.VERIFIED_KNOWLEDGE,\n                "\xd0\xa2\xd0\xb5\xd1\x85\xd0\xbd\xd0\xb8\xd1\x87\xd0\xb5\xd1\x81\xd0\xba\xd0\xb8\xd0\xb9 \xd1\x80\xd0\xb5\xd0\xb3\xd0\xbb\xd0\xb0\xd0\xbc\xd0\xb5\xd0\xbd\xd1\x82: \xd1\x85\xd1\x80\xd0\xb0\xd0\xbd\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5 \xd0\xba\xd0\xb0\xd1\x82\xd1\x83\xd1\x88\xd0\xb5\xd0\xba \xd1\x81 \xd0\xbe\xd1\x81\xd0\xbb\xd0\xb0\xd0\xb1\xd0\xbb\xd0\xb5\xd0\xbd\xd0\xbd\xd1\x8b\xd0\xbc \xd1\x84\xd1\x80\xd0\xb8\xd0\xba\xd1\x86\xd0\xb8\xd0\xbe\xd0\xbd\xd0\xbe\xd0\xbc \xd0\xbf\xd1\x80\xd0\xbe\xd0\xb4\xd0\xbb\xd0\xb5\xd0\xb2\xd0\xb0\xd0\xb5\xd1\x82 \xd1\x81\xd1\x80\xd0\xbe\xd0\xba \xd1\x81\xd0\xbb\xd1\x83\xd0\xb6\xd0\xb1\xd1\x8b \xd1\x84\xd1\x80\xd0\xb8\xd0\xba\xd1\x86\xd0\xb8\xd0\xbe\xd0\xbd\xd0\xbd\xd1\x8b\xd1\x85 \xd1\x88\xd0\xb0\xd0\xb9\xd0\xb1.",\n                "\xd0\xa0\xd0\xb5\xd0\xb3\xd0\xbb\xd0\xb0\xd0\xbc\xd0\xb5\xd0\xbd\xd1\x82 \xd0\xbe\xd0\xb1\xd1\x81\xd0\xbb\xd1\x83\xd0\xb6\xd0\xb8\xd0\xb2\xd0\xb0\xd0\xbd\xd0\xb8\xd1\x8f"\n'
+          b=b'                EpistemicCategory.PRACTICAL_HEURISTIC,\n                "\xd0\x9e\xd0\xb1\xd1\x89\xd0\xb0\xd1\x8f \xd1\x80\xd0\xb5\xd0\xba\xd0\xbe\xd0\xbc\xd0\xb5\xd0\xbd\xd0\xb4\xd0\xb0\xd1\x86\xd0\xb8\xd1\x8f \xd0\xbf\xd0\xbe \xd1\x83\xd1\x85\xd0\xbe\xd0\xb4\xd1\x83: \xd1\x85\xd1\x80\xd0\xb0\xd0\xbd\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5 \xd1\x80\xd1\x8b\xd0\xb1\xd0\xbe\xd0\xbb\xd0\xbe\xd0\xb2\xd0\xbd\xd0\xbe\xd0\xb9 \xd0\xba\xd0\xb0\xd1\x82\xd1\x83\xd1\x88\xd0\xba\xd0\xb8 \xd1\x81 \xd0\xbe\xd1\x81\xd0\xbb\xd0\xb0\xd0\xb1\xd0\xbb\xd0\xb5\xd0\xbd\xd0\xbd\xd1\x8b\xd0\xbc \xd1\x84\xd1\x80\xd0\xb8\xd0\xba\xd1\x86\xd0\xb8\xd0\xbe\xd0\xbd\xd0\xbe\xd0\xbc \xd1\x81\xd0\xbb\xd0\xb5\xd0\xb4\xd1\x83\xd0\xb5\xd1\x82 \xd1\x81\xd0\xb2\xd0\xb5\xd1\x80\xd0\xb8\xd1\x82\xd1\x8c \xd1\x81 \xd0\xb8\xd0\xbd\xd1\x81\xd1\x82\xd1\x80\xd1\x83\xd0\xba\xd1\x86\xd0\xb8\xd0\xb5\xd0\xb9 \xd0\xbf\xd1\x80\xd0\xbe\xd0\xb8\xd0\xb7\xd0\xb2\xd0\xbe\xd0\xb4\xd0\xb8\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8f."\n'
+          assert old.count(a)==1 and Path(v).read_bytes()==old.replace(a,b)
+          print('R59_GEAR_FALLBACK_EXACT_ONE_STATEMENT_CHANGE')
+          PYDIFF
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiDeniedPublicKnowledgeEvidenceTest.kt)" = 0c482f05fd259d1468fd4e88cb0869d82dd3c327
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiDeniedPublicKnowledgeOmissionTest.kt)" = 48f29c50a85415615c3cfc58fb964cbae0d390e8
+          printf '%s  %s\n' 90a17b5d4fed90014dae66560b5506b2e6f0eb804fb7c05017e9dfec104c12af "$t" | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/FieldAdvicePolicy.kt)" = 3abee59a6255ac51eb610a84c5a638da33da63a8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiModels.kt)" = d9b992700106608c89000398131d3b7754ba85fa
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = 0a0957664f947b3e80f5ed80833a1bba91cd3edf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt)" = 8400734544b01a8849ef03d7219a69c18baa19f4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiLocalEngineTest.kt)" = 4f73eb1d65acaf3c25a6a1a8c9b1544d8f9561c2
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiSearchAndAnalyticsIntegrityTest.kt)" = 71d8c150276ba0ee80eccb2a304ae8a6c5bde830
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-combined-reel.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          git update-index --force-remove "$t"
+          git update-index --cacheinfo "100644,9e525248fd584bd7a413ba438aeb3585d9d4ea42,$v"
+          test "$(git write-tree)" = "$BASE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-combined-reel.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-combined-reel-targeted" >> "$GITHUB_ENV"
+          echo 'COMBINED_REEL_SCOPE_OK exact source-only M1+A1 and workflow-only; prior integration/catalogue unchanged'
+      - name: Bind exact accepted Safety152 Gear4 AI14 and reel4 receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          records=[
+              (52206139632,161439005512,'982b11e182215703497d6c52feae48fd7f83bb3b','.github/workflows/petro-combined-r59-safety152-targeted.yml',
+               ('Verify exact combined source and immutable35-path Safety overlay','Bind exact accepted Safety152 Profile4 and factual AI14 receipts','Run exact141 retained139 plus 2 actual native root contracts','Require exact141 actual Safety root strict GREEN without packages','Run fresh exact11 distinct deadline cases','Require exact11 distinct deadline strict GREEN without packages','Require exact aggregate unique152 without packages')),
+              (52267946582,161637484825,'9778c6507c8333ed3c6115095d7601fb377e7f1a','.github/workflows/petro-combined-r59-safety152-gear-art-targeted.yml',
+               ('Verify exact source-only Gear artwork overlay and unchanged Safety152 base','Bind exact accepted Safety152 Gear art2 and prior Gear10 receipts','Run exact four strict Gear artwork and retained roles roots without packaging','Require exact two GREEN roots and native wood positive plus negative proofs','Require exact two GREEN roots and six correct roles/groups with unchanged geometry','Require exact aggregate four distinct passing identities')),
+              (52203444204,161430326641,'a2a41e2bd7cbebfbbfc8a342c4b2612cbf75df8f','.github/workflows/petro-combined-r59-ai-factual-profile-targeted.yml',
+               ('Verify exact factual AI source-only overlay and immutable prior integration','Bind prior exact combined104 Gear10 Profile11 and AI7 GREEN receipts','Run exact new two and full unchanged twelve pure JVM controls','Require all fourteen distinct pure JVM passes and actual scoped or omitted content')),
+              (52269312093,161642044209,'813675b5c0ed70c188f4a78d4229cc7039d712ef','.github/workflows/petro-ai-gear-fallback-evidence-green.yml',
+               ('Verify exact RED parent and only unsupported reel attribution','Bind exact factual AI14 and strict reel fallback RED receipts','Run exact new pure JVM regression and three unchanged controls','Require exact four GREENs and zero unsupported provenance'))]
+          for run,job,head,path,names in records:
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+str(run)
+              def get(suffix):
+                  assert suffix in ('','/jobs?filter=latest&per_page=100')
+                  url=base+suffix
+                  req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+                  with opener.open(req,timeout=30) as reply:
+                      assert reply.geturl()==url and reply.status==200
+                      data=reply.read(2000001);assert len(data)<=2000000
+                      return json.loads(data)
+              r=get('');j=get('/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['path'].split('@',1)[0]==path
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              x=j['jobs'][0];assert x['id']==job and x['run_id']==run and x['head_sha']==head and x['name']=='verify' and x['status']=='completed' and x['conclusion']=='success'
+              steps={a['name']:(a['status'],a['conclusion']) for a in x['steps']}
+              for n in ('Checkout exact SHA without retained credentials',)+names:assert steps.get(n)==('completed','success')
+          print('COMBINED_REEL_PRIOR_OK safety152=52206139632 gear4=52267946582 ai14=52203444204 reel4=52269312093')
+          PYMETA
+      - name: Run exact new pure JVM regression and three unchanged controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.ai.AiGearFallbackEvidenceTest.gearFallbackWithoutVerifiedEvidenceDoesNotDeclareVerifiedKnowledge'
+            --tests 'ru.dikora.app.data.ai.AiLocalEngineTest.moduleRefusalExplainsDisabledPermissionAndPointsToSettings'
+            --tests 'ru.dikora.app.data.ai.AiDeniedPublicKnowledgeEvidenceTest.privacyDeniedPublicKnowledgeExcerptKeepsPartialStatusAndScope'
+            --tests 'ru.dikora.app.data.ai.AiDeniedPublicKnowledgeOmissionTest.unsupportedOrRiskyDeniedKnowledgeKeepsSourceButOmitsBody')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/gear-evidence-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/gear-evidence-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/gear-evidence-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/gear-evidence-test.log" 2>&1 || rc=$?
+          echo "R59_GEAR_FALLBACK_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/gear-evidence-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/gear-evidence-test.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Require exact four GREENs and zero unsupported provenance
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          pkg='ru.dikora.app.data.ai.'
+          red=pkg+'AiGearFallbackEvidenceTest'
+          expected={red:'gearFallbackWithoutVerifiedEvidenceDoesNotDeclareVerifiedKnowledge',
+              pkg+'AiLocalEngineTest':'moduleRefusalExplainsDisabledPermissionAndPointsToSettings',
+              pkg+'AiDeniedPublicKnowledgeEvidenceTest':'privacyDeniedPublicKnowledgeExcerptKeepsPartialStatusAndScope',
+              pkg+'AiDeniedPublicKnowledgeOmissionTest':'unsupportedOrRiskyDeniedKnowledgeKeepsSourceButOmitsBody'}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==4 and {p.name for p in files}=={'TEST-'+c+'.xml' for c in expected}
+          outputs={}; passed=0
+          for file in files:
+              assert file.is_file() and not file.is_symlink() and 0<file.stat().st_size<=4_000_000
+              root=ET.parse(file).getroot();cls=root.get('name')
+              assert root.tag=='testsuite' and cls in expected and file.name=='TEST-'+cls+'.xml' and cls not in outputs
+              cases=root.findall('testcase')
+              assert len(cases)==len(list(root.iter('testcase')))==1
+              c=cases[0];assert c.get('name')==expected[cls] and c.get('classname')==cls
+              outputs[cls]='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+              assert all(root.get(k)==v for k,v in {'tests':'1','failures':'0','errors':'0','skipped':'0'}.items())
+              assert c.find('skipped') is None and c.find('error') is None
+              assert not c.findall('failure')
+              passed+=1
+              print('R59_GEAR_FALLBACK_TEST_PASS',cls,c.get('name'))
+          markers=(
+              'R59_GEAR_FALLBACK_CONTROLS_OK allowedEmpty=1 allowedPartial=1 partialCaveat=1 sources=1 privateExcluded=1 draftPending=2 heuristics=2 deniedControl=1 deterministic=1',
+              'R59_GEAR_FALLBACK_EVIDENCE_OBSERVED emptyVerified=0 partialVerified=0 emptyBadge=0 partialBadge=0 emptyGenericRef=0 partialGenericRef=0')
+          assert passed==4
+          assert (Path(os.environ['RUNNER_TEMP'])/'gear-evidence-rc').read_text()=='0\n'
+          assert all(outputs[red].count(marker)==1 for marker in markers)
+          for marker in markers:print('SYNTHETIC_PROOF',marker)
+          print('R59_GEAR_FALLBACK_STRICT_GREEN_CONFIRMED tests4 pass4 controls3 new1 unsupportedVerified0 noModel1 noExternalCall1')
+          print('COMBINED_REEL_TARGETED_ACCEPTED exact=4 new=1 retained=3 unsupportedVerified=0 noModel=true noExternalCall=true noPackages=true fullRegression=false productRelease=false')
+          PYTEST
