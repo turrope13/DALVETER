@@ -6,8 +6,8 @@ function lookup(q){
  const hits=[/окун.*(латин|науч)|(?:латин|науч).*окун/i,/сло[яеиёв].*одеж|одеж.*сло/i,/перв.*поход|план.*маршрут/i,/наблюд.*животн/i].flatMap((r,i)=>r.test(q)?[i]:[])
  return hits.length===1?hits[0]:-1
 }
-async function select(q){
- const r=await fetch('http://127.0.0.1:11449/api/generate',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,format:{type:'boolean'},prompt:'Ответь true если факт соответствует теме вопроса, иначе false. Вопрос: '+q+'\n1. '+cards[lookup(q)][2],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:8}})})
+async function select(q,signal){
+ const r=await fetch('http://127.0.0.1:11449/api/generate',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:signal||AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,format:{type:'boolean'},prompt:'Ответь true если факт соответствует теме вопроса, иначе false. Вопрос: '+q+'\n1. '+cards[lookup(q)][2],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:8}})})
  if(!r.ok)throw Error()
  const b=await r.json()
  if(!b.done)throw Error()
@@ -15,7 +15,17 @@ async function select(q){
 }
 function gateway(keys,pick=select,ms=27000){
  if(!keys.length||keys.some(k=>!/^[a-f0-9]{64}$/.test(k)))throw Error('Missing local credentials')
- let busy=false,counts=new Map(),until=0
+ let counts=new Map(),until=0,active=false
+ const queue=[]
+ function pump(){
+   if(active||!queue.length)return
+   const job=queue.shift()
+   active=true
+   job.started=true
+   Promise.resolve().then(()=>pick(job.q,job.ctrl.signal))
+     .then(([j])=>job.finish(j),()=>job.finish(-1))
+     .finally(()=>{active=false;pump()})
+ }
  const app=http.createServer({maxHeaderSize:4096,requestTimeout:8000,headersTimeout:5000,connectionsCheckingInterval:1000},async(req,res)=>{
  const send=(code,body={})=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store','Connection':'close'});res.end(JSON.stringify(body))}
  if(req.method!=='POST'||req.url!='/v1/ask')return send(404)
@@ -30,17 +40,30 @@ function gateway(keys,pick=select,ms=27000){
  if(Object.keys(b).length!==1||typeof q!=='string'||!q.trim()||q.length>500||/[\x00-\x1f]/.test(q))return send(400)
  }catch{return send(400)}
  if(Date.now()>until){counts.clear();until=Date.now()+60000}
- if(busy||(counts.get(id)||0)>=4)return send(429)
+ if((counts.get(id)||0)>=4)return send(429)
  counts.set(id,(counts.get(id)||0)+1)
  const i=lookup(q)
  if(i<0)return send(200,{answer:no})
- busy=true
- let timer
- try{
- const [j]=await Promise.race([pick(q),new Promise((_,reject)=>{timer=setTimeout(reject,ms)})])
+ if(active && queue.length>=4)return send(429)
  const [ref,title,fact,url]=cards[i]
- send(200,{answer:fact+'\nR59 · '+title+' · '+url,ref,confirmed:j===i})
- }catch{send(503)}finally{clearTimeout(timer);busy=false}
+ const job={q,ctrl:new AbortController(),started:false}
+ let done=false
+ function settle(j,closed=false){
+   if(done)return
+   done=true
+   clearTimeout(timer)
+   const pos=queue.indexOf(job)
+   if(pos>=0)queue.splice(pos,1)
+   if(j===null)job.ctrl.abort()
+   if(closed)return
+   if(j===null)return send(503)
+   send(200,{answer:fact+'\nR59 · '+title+' · '+url,ref,confirmed:j===i})
+ }
+ job.finish=settle
+ const timer=setTimeout(()=>settle(null),ms)
+ res.once('close',()=>settle(null,true))
+ queue.push(job)
+ pump()
  })
  app.maxConnections=16
  return app
