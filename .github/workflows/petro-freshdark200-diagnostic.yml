@@ -1,0 +1,180 @@
+name: DALVETER exact freshDark200 diagnostic (no packages or acceptance)
+on:
+  push:
+    branches: ['integration/petro-freshdark200-diagnostic-20261228']
+    paths: ['.github/workflows/petro-freshdark200-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-freshdark200-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-freshdark200-diagnostic-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'f0a09b3541bd97165bc117a2caa0d0ec6d89205f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[freshdark200-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE: f0a09b3541bd97165bc117a2caa0d0ec6d89205f
+      SOURCE_TREE: ff14b9474d141f4d2b76cbfc039ab7f90ee6831a
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact current source and unchanged Weather matrix fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-freshdark200-diagnostic.yml)"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-current.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-freshdark200-diagnostic.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-current.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = c9071ffca010f986dbaac07b1e29f497d84728cb
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = 966c8ce7093e07439ca8f37a48e0fa9df655d336
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherHeadlessScreenMatrixTest.kt)" = 0843390b50762e381221a8db303c5e9052f5948b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissOfflineSixHourExpiryUiTest.kt)" = f55cbcbc81aac79359d606cef5c52991385e149c
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-current-diag" >> "$GITHUB_ENV"
+          echo 'FRESHDARK200_DIAG_SCOPE_OK unchanged exact source'
+      - name: Bind exact failed isolated job and earlier fresh two diagnostic
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/'
+          def get(s):
+              url=base+s
+              q=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(q,timeout=30) as f:
+                  assert f.status==200 and f.geturl()==url
+                  b=f.read(2000001);assert len(b)<=2000000
+                  return json.loads(b)
+          r=get('runs/52280112987');j=get('jobs/161678041477')
+          assert r['id']==52280112987 and r['head_sha']=='66d1f000fe8f0fe5c77349018487b28c2fa03b54' and r['run_attempt']==1 and r['event']=='push'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-today-sharded-f0a09b.yml'
+          assert r['head_branch']=='integration/petro-today-sharded-f0a09b-20261228' and r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['id']==161678041477 and j['run_id']==52280112987 and j['head_sha']==r['head_sha'] and j['name']=='isolated' and j['status']=='completed' and j['conclusion']=='failure'
+          steps={x['name']:(x['status'],x['conclusion']) for x in j['steps']}
+          assert steps['Verify exact source and helper blobs']==('completed','success')
+          assert steps['Four exact isolated tests and independent lint']==('completed','failure')
+          old=get('runs/52128448898');job=get('jobs/161189399670')
+          assert old['id']==52128448898 and old['head_sha']=='ba6d44d5eb9cd772a601b537616d5fc13a8ab90b' and old['run_attempt']==1 and old['event']=='push' and old['conclusion']=='success'
+          assert old['path'].split('@',1)[0]=='.github/workflows/petro-round4ab-weather-current-diagnostic.yml'
+          assert job['id']==161189399670 and job['run_id']==52128448898 and job['head_sha']==old['head_sha'] and job['status']=='completed' and job['conclusion']=='success'
+          prior={x['name']:(x['status'],x['conclusion']) for x in job['steps']}
+          assert prior['Run exact two original failing methods independently in fresh JVMs']==('completed','success')
+          assert prior['Classify exact unchanged test identities and sanitized CURRENT evidence']==('completed','success')
+          print('FRESHDARK200_DIAG_PRIOR_METADATA_OK failed_isolated=52280112987 earlier_fresh=52128448898')
+          PYMETA
+      - name: Run only original freshDark200 independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest.freshDark200)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/current-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/current-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/current-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/current.log" 2>&1 || rc=$?
+          test "$rc" = 0 || test "$rc" = 1
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/current.rc"
+          echo "FRESHDARK200_DIAG_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/current.log" | tail -20 || true
+      - name: Classify exact original method and safe failure frames
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          key=('ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest','freshDark200')
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {p.name for p in files}=={'TEST-'+key[0]+'.xml'}
+          p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+          data=p.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+          root=ET.fromstring(data)
+          assert root.tag=='testsuite' and root.get('name')==key[0] and root.get('tests')=='1' and root.get('skipped')=='0'
+          cases=list(root.iter('testcase'));assert len(cases)==1
+          c=cases[0];assert (c.get('classname'),c.get('name'))==key and c.find('skipped') is None
+          errors=c.findall('failure')+c.findall('error');assert len(errors)<=1
+          assert int(root.get('failures','-1'))+int(root.get('errors','-1'))==len(errors)
+          rc=(temp/'current.rc').read_text().strip();assert rc==('1' if errors else '0')
+          if errors:
+              e=errors[0];typ=e.get('type','')
+              assert re.fullmatch(r'[A-Za-z_][A-Za-z0-9_$.]{0,159}',typ)
+              print('FRESHDARK200_DIAG_CASE FAIL',key[0],key[1],typ)
+              msg=(e.get('message') or '')+' '+(e.text or '')
+              frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',e.text or '')
+              selected=list(dict.fromkeys(frames[:8]+[f for f in frames if f.startswith('ru.dikora.app.')][:8]))
+              for frame in selected:print('FRESHDARK200_DIAG_FRAME',frame)
+              allowed=(r'WEATHER-MATRIX-DIAG timeoutMs=20000 fresh=(?:true|false) dark=(?:true|false) fontScale=(?:1\.0|2\.0) '
+                  r'expectedRegional=(?:true|false) pilotEnabled=(?:true|false) regionNullBefore=(?:true|false) regionNullAfterTimeout=(?:true|false|unavailable) '
+                  r'loadEntered=[0-9]{1,6} loadReturned=[0-9]{1,6} writes=[0-9]{1,6} treeAfterTimeout=(?:unavailable|available nodes=[0-9]{1,6} '
+                  r'nowSelected=[0-9]{1,6} hero=[0-9]{1,6} nowHeading=[0-9]{1,6} loading=[0-9]{1,6} error=[0-9]{1,6} location=[0-9]{1,6} '
+                  r'choosePlace=[0-9]{1,6} expected=[0-9]{1,6} current=[0-9]{1,6} ordinaryStatus=[0-9]{1,6} ordinaryHint=[0-9]{1,6} '
+                  r'pilotHint=[0-9]{1,6} otherRegionHint=[0-9]{1,6} pilotFetch=[0-9]{1,6})(?![A-Za-z0-9_])')
+              safe=sorted(set(re.findall(allowed,msg)))
+              assert len(safe)<=4
+              for line in safe:print('FRESHDARK200_DIAG_SAFE',line)
+              print('FRESHDARK200_DIAG_CURRENT_MARKERS',len(safe),'frames',len(selected))
+          else:
+              print('FRESHDARK200_DIAG_CASE PASS',key[0],key[1])
+          digest=hashlib.sha256(json.dumps([key],separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('FRESHDARK200_DIAG_EXACT exact=1 rc='+rc+' digest='+digest+' no_full_acceptance=1 no_causal_claim=1')
+          if errors:print('FRESHDARK200_DIAG_OBSERVED_FAILURE prior_phase_unknown=1')
+          else:print('FRESHDARK200_DIAG_FRESH_PASS prior_phase_unknown=1')
+          PY
+      - name: Preserve actual original method test outcome
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat "$RUNNER_TEMP/current.rc")" = 0
