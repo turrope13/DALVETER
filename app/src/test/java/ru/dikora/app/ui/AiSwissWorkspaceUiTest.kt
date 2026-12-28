@@ -317,8 +317,21 @@ class AiSwissWorkspaceUiTest {
                 SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true)
                 .performScrollTo().assertIsDisplayed()
             val ls=mutableListOf<TextLayoutResult>();privacyNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(ls))}
-            val l=ls.single();assertEquals(privacy,l.layoutInput.text.text);assertFalse(l.didOverflowHeight||l.didOverflowWidth||l.multiParagraph.didExceedMaxLines)
-            assertEquals(privacy.length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
+            val l=ls.single()
+            val n=l.lineCount
+            val visibleEnd=l.getLineEnd(n-1,visibleEnd=true)
+            val bounds=privacyNode.fetchSemanticsNode().boundsInRoot
+            val overflowHeight=l.didOverflowHeight
+            val overflowWidth=l.didOverflowWidth
+            val overflowLines=l.multiParagraph.didExceedMaxLines
+            // Only fixed fixture geometry/boolean metrics. Never print answer text, user data or bitmap.
+            println("AI_PRIVACY_LAYOUT scope=$scope textEqual=${if(privacy==l.layoutInput.text.text)1 else 0} height=${if(overflowHeight)1 else 0} width=${if(overflowWidth)1 else 0} maxLines=${if(overflowLines)1 else 0} n=$n visibleEnd=$visibleEnd expectedEnd=${privacy.length}")
+            println("AI_PRIVACY_GEOMETRY scope=$scope sizeW=${l.size.width} sizeH=${l.size.height} paraW=${l.multiParagraph.width} paraH=${l.multiParagraph.height} maxW=${l.layoutInput.constraints.maxWidth} maxH=${l.layoutInput.constraints.maxHeight} lastBottom=${l.getLineBottom(n-1)} maxRight=${(0 until n).maxOf{l.getLineRight(it)}} minLeft=${(0 until n).minOf{l.getLineLeft(it)}} boundsW=${bounds.width} boundsH=${bounds.height} fontScale=$fontScale")
+            assertEquals("AI_PRIVACY_TEXT_EQUAL",privacy,l.layoutInput.text.text)
+            assertFalse("AI_PRIVACY_HEIGHT_OVERFLOW",overflowHeight)
+            assertFalse("AI_PRIVACY_WIDTH_OVERFLOW",overflowWidth)
+            assertFalse("AI_PRIVACY_MAXLINES_OVERFLOW",overflowLines)
+            assertEquals("AI_PRIVACY_VISIBLE_END",privacy.length,visibleEnd)
             closeMenu()
             compose.onNode(question).assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("Синтетический черновик")))
             // Actual offline/model limitations are visible in the compact empty-chat body.
