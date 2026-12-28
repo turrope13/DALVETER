@@ -1927,7 +1927,8 @@ private fun MainShell(
                     onOpenOfflineCenter = ::openOfflineCenter,
                     onOpenBackupCenter = { showBackupCenter = true },
                     onOpenCatalog = { showFeatureCatalog = true },
-                    onOpenKnowledge = ::openHubKnowledge
+                    onOpenKnowledge = ::openHubKnowledge,
+                    onOpenAi = ::launchAiFromCurrentScreen
                 )
                 AppTab.DIARY -> JournalScreen(
                     repository = journalRepository,

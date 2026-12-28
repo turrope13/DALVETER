@@ -1464,6 +1464,7 @@ fun MoreHubScreen(
     onOpenBackupCenter: () -> Unit,
     onOpenCatalog: () -> Unit,
     onOpenKnowledge: (() -> Unit)? = null,
+    onOpenAi: (() -> Unit)? = null,
 ) {
     val swissTokens = if (LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS)
         resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current) else null
@@ -1477,9 +1478,12 @@ fun MoreHubScreen(
         title = "Ещё",
         subtitle = "Личные разделы, знания и управление приложением",
         sections = listOf(
-            DalveterHubSection("Виды активности", listOf(
-                DalveterHubAction("Все разделы", "Рыбалка, охота, туризм и другие возможности", Icons.Rounded.Explore, onOpenCatalog),
-            )),
+            DalveterHubSection("Виды активности", buildList {
+                add(DalveterHubAction("Все разделы", "Рыбалка, охота, туризм и другие возможности", Icons.Rounded.Explore, onOpenCatalog))
+                onOpenAi?.let { open ->
+                    add(DalveterHubAction("Помощник", "Ответы через ПК и офлайн-справка", Icons.Rounded.AutoAwesome, open))
+                }
+            }),
             DalveterHubSection("Знания и поиск", knowledgeActions),
             DalveterHubSection("Сообщество", listOf(
                 DalveterHubAction("Черновики и публикации", "Локальные материалы и отчёты", Icons.Rounded.Work, onOpenCommunity),
@@ -1500,5 +1504,6 @@ fun MoreHubScreen(
         fullWidthRows = true,
         v2Header = HubV2Header.MORE,
         swissTokens = swissTokens,
+        searchAliases = mapOf("Помощник" to listOf("Локальный помощник", "ИИ", "AI", "чат")),
     )
 }
