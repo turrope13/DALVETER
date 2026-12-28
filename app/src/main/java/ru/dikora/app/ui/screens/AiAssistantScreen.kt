@@ -186,6 +186,7 @@ fun AiAssistantScreen(
             onInitialQuestionConsumed()
         }
     }
+    LaunchedEffect(repository) { repository.prepareGuestCatalog() }
     LaunchedEffect(repository, launchContext) {
         when (val result = withContext(Dispatchers.IO) { repository.load() }) {
             is AiLoadResult.Success -> {
