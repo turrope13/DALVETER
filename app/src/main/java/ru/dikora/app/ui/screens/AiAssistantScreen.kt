@@ -166,6 +166,7 @@ fun AiAssistantScreen(
     var streamingOutput by remember { mutableStateOf<String?>(null) }
     val visibleStream = streamingOutput.takeIf { activeReplyOwner?.matches(launchContext, selectedConversationId) == true }
     var showAiSettings by remember { mutableStateOf(false) }
+    var showSwissChatMenu by remember { mutableStateOf(false) }
     var showGuide by rememberSaveable { mutableStateOf(false) }
     var showSwissVisionReport by remember { mutableStateOf(false) }
     var showQwenSetup by remember { mutableStateOf(false) }
@@ -407,7 +408,7 @@ fun AiAssistantScreen(
                 ) {
                     if(swiss==null) OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) }, modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") }, maxLines = 4, enabled = !processing)
                     else OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) },
-                        modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") },
+                        modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос") },
                         maxLines = 4, enabled = !processing,shape=RectangleShape,
                         colors=OutlinedTextFieldDefaults.colors(focusedContainerColor=swiss.panel,
                             unfocusedContainerColor=swiss.ink.copy(alpha=0.055f).compositeOver(swiss.panel),
@@ -432,10 +433,21 @@ fun AiAssistantScreen(
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            if(swiss!=null) AiSwissHeader(swiss,onBack)
+            if(swiss!=null) AiSwissHeader(swiss,onBack,onMore={showSwissChatMenu=true})
             else DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
-            if (!swissEmpty && !compactHistoryControls) topActions()
+            if (swiss == null && !compactHistoryControls) topActions()
             error?.let { AiNotice(it, isError = true) }
+            if (swiss != null && current?.preferences?.usePersonalData == true) {
+                TextButton(onClick={showPrivacy=true},modifier=Modifier.padding(horizontal=12.dp).heightIn(min=48.dp)) {
+                    Text("Личные данные включены")
+                }
+            }
+            if (swiss != null) actionNotice?.let { notice ->
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(notice, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = { actionNotice = null }) { Text("Закрыть") }
+                }
+            }
             if (!showComposer) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             } else {
@@ -497,7 +509,7 @@ fun AiAssistantScreen(
                         }
                     }
                 }
-                actionNotice?.let { notice ->
+                if (swiss == null) actionNotice?.let { notice ->
                     Surface(
                         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
                         shape = DikoraTokens.cardRadius,
@@ -510,7 +522,7 @@ fun AiAssistantScreen(
                     }
                 }
             }
-                if (!swissEmpty) {
+                if (swiss == null) {
                     if (compactHistoryControls) {
                         // Compact history keeps the toolbar inside the same bounded controls viewport.
                         // The fixed header and composer retain their existing placement; history gets the remaining body.
@@ -527,6 +539,61 @@ fun AiAssistantScreen(
                             }
                         }
                     } else actualControls(null)
+                }
+                if (swiss != null && showSwissChatMenu) {
+                    AlertDialog(
+                        onDismissRequest = { showSwissChatMenu = false },
+                        title = { Text("Настройки помощника") },
+                        text = {
+                            Column(Modifier.fillMaxWidth().heightIn(max=520.dp).verticalScroll(rememberScrollState()),
+                                verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                                val ready = !processing && !mutationLoading
+                                TextButton(onClick={showSwissChatMenu=false;newConversation()}, enabled=ready,
+                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_new")) { Text("Новый диалог") }
+                                TextButton(onClick={showSwissChatMenu=false;showHistory=true},enabled=ready,
+                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_history")) { Text("История (${current?.conversations?.size ?: 0})") }
+                                TextButton(onClick={showSwissChatMenu=false;showPrivacy=true},
+                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_access")) { Text("Приватность") }
+                                TextButton(onClick={showSwissChatMenu=false;showAiSettings=true},
+                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_provider")) { Text("Подключение и согласие") }
+                                TextButton(onClick={showSwissChatMenu=false;showGuide=true},
+                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_guide")) { Text("Офлайн-справка") }
+                                TextButton(onClick={showSwissChatMenu=false;send(fromComposer=true,encyclopediaOnly=true)},
+                                    enabled=ready&&question.isNotBlank(),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_search_encyclopedia")) { Text("Найти офлайн в энциклопедии") }
+                                TextButton(onClick={showSwissChatMenu=false;showQwenSetup=true},enabled=ready,
+                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_qwen_setup")) { Text("Дополнительно: модель на телефоне") }
+                                TextButton(onClick={showSwissChatMenu=false;showSwissVisionReport=true},
+                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_vision_status")) { Text("Распознавание · статус функции") }
+                                TextButton(onClick={showSwissChatMenu=false;showInsights=true;loadInsights()},
+                                    modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) { Text("Сводка и связи") }
+                                TextButton(onClick={showSwissChatMenu=false;if(conversation!=null)runWrite({repository.clearConversationContext(conversation.id)})},
+                                    enabled=conversation!=null&&ready,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) { Text("Сбросить контекст") }
+                                Text(privacySummary,style=MaterialTheme.typography.bodySmall)
+                                if (launchContext.module != null) Text("Контекст: ${launchContext.module.label}. Доступ требует разрешения.",style=MaterialTheme.typography.bodySmall)
+                                Text("Режим: $modeLabel",style=MaterialTheme.typography.bodySmall)
+                                AiMode.entries.forEach { mode ->
+                                    FilterChip(selected=selectedMode==mode,enabled=ready, onClick={
+                                        selectedMode=mode
+                                        scope.launch { withContext(Dispatchers.IO) { repository.updatePreferences { it.copy(mode=mode) } }.also { if(it is AiWriteResult.Saved) snapshot=it.snapshot } }
+                                    },modifier=Modifier.fillMaxWidth().heightIn(min=48.dp),label={Text(mode.label)})
+                                }
+                                Text("Примеры вопросов",style=MaterialTheme.typography.titleSmall)
+                                listOf(
+                                    Triple("fishing", "Как ловить щуку на спиннинг?", AiMode.LOCAL),
+                                    Triple("reel", "Найди катушку до 3000 рублей", AiMode.GEAR),
+                                    Triple("checklist", "Собрать чеклист снаряжения", AiMode.TRIP),
+                                    Triple("recent_trips", "Покажи мои последние выезды", AiMode.DATA),
+                                    Triple("sonar", "Подбери бюджетный эхолот", AiMode.GEAR),
+                                    Triple("bear", "Что делать при встрече с медведем?", AiMode.SAFETY),
+                                    Triple("fishing_gear", "Проверь снаряжение к рыбалке", AiMode.GEAR)
+                                ).forEach { (id,prompt,mode) ->
+                                    TextButton(onClick={showSwissChatMenu=false;selectedMode=mode;send(prompt)},enabled=ready,
+                                        modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dv_ai_prompt_$id")) { Text(prompt) }
+                                }
+                            }
+                        },
+                        confirmButton={TextButton(onClick={showSwissChatMenu=false}){Text("Готово")}}
+                    )
                 }
                 val greetingContent: @Composable () -> Unit = {
                         if(!swissEmpty) Text("Привет!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
@@ -550,21 +617,11 @@ fun AiAssistantScreen(
                 if (!processing && messageCount == 0) {
                     if (swissEmpty && swiss != null) {
                         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).background(swiss.canvas)
-                            .testTag("ai-swiss-workspace"),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                            AiSwissIntro(swiss)
-                            Column(Modifier.fillMaxWidth().padding(horizontal=18.dp)) {
-                                AiSwissActionRow("Новый диалог","Задать вопрос",Icons.Rounded.ChatBubbleOutline,swiss,"dv_ai_new",
-                                    enabled=!mutationLoading&&!processing,onClick={newConversation()})
-                                AiSwissActionRow("Распознавание","Статус функции · фото пока недоступно",Icons.Rounded.PhotoCamera,swiss,"dv_ai_vision_status",onClick={showSwissVisionReport=true})
-                                AiSwissActionRow("История (${current?.conversations?.size ?: 0})","Сохранённые диалоги",Icons.Rounded.History,swiss,"dv_ai_history",
-                                    enabled=!processing&&!mutationLoading,onClick={showHistory=true})
-                                AiSwissActionRow("Конфиденциальность","Настройки доступа к данным",Icons.Rounded.Lock,swiss,"dv_ai_access",onClick={showPrivacy=true})
-                                AiSwissActionRow("Офлайн-справка","Материалы без сети и модели",Icons.AutoMirrored.Rounded.MenuBook,swiss,"dv_ai_guide",onClick={showGuide=true})
-                                moreMenu()
-                            }
-                            actualControls(null)
-                            Column(Modifier.fillMaxWidth().padding(horizontal=18.dp)){greetingContent()}
-                            auxiliaryActions()
+                            .padding(horizontal=18.dp, vertical=20.dp).testTag("ai-swiss-chat-empty"),
+                            verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                            Text("Задай вопрос", style=MaterialTheme.typography.headlineSmall, fontWeight=FontWeight.Bold, color=swiss.ink)
+                            Text("Ответы могут содержать ошибки. Без сети доступна офлайн-справка.",
+                                style=MaterialTheme.typography.bodyMedium, color=swiss.mutedInk)
                         }
                     } else Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(DikoraTokens.pageGutter)) { greetingContent() }
                 } else {
@@ -618,7 +675,7 @@ fun AiAssistantScreen(
                                             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                                             Spacer(Modifier.width(8.dp))
                                             Text(
-                                                if (visibleStream.isNullOrBlank()) "DALVETER AI · Локальный анализ…" else "DALVETER AI · Генерация ответа",
+                                                if (swiss != null) "Готовлю ответ…" else if (visibleStream.isNullOrBlank()) "DALVETER AI · Локальный анализ…" else "DALVETER AI · Генерация ответа",
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold
                                             )
@@ -637,11 +694,11 @@ fun AiAssistantScreen(
                         item { Spacer(Modifier.height(16.dp)) }
                     }
                 }
-                if (processing) {
+                if (processing && swiss == null) {
                     Text("Готовлю ответ…", modifier = Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
-                if(!swissEmpty) auxiliaryActions()
+                if(swiss == null) auxiliaryActions()
             }
         }
     }
@@ -1453,18 +1510,22 @@ private fun AiVisionStatusDialog(onDismiss: () -> Unit) {
 
 /** Explicit Swiss visual grammar; real local/cloud provider status remains separate below. */
 @Composable
-private fun AiSwissHeader(swiss:DalveterSwissTokens,onBack:()->Unit) {
+private fun AiSwissHeader(swiss:DalveterSwissTokens,onBack:()->Unit,onMore:()->Unit) {
     val font=LocalDensity.current.fontScale
-    Column(Modifier.fillMaxWidth().background(swiss.canvas).padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.fillMaxWidth().background(swiss.canvas).padding(horizontal=12.dp)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
-        // The approved editorial title gets the full width; the original Back action stays on the subtitle row.
-        Text("ИИ-помощник",modifier=Modifier.fillMaxWidth().semantics{heading()},style=MaterialTheme.typography.titleLarge.copy(
-            fontSize=if(font>=1.3f)22.sp else 31.sp,lineHeight=if(font>=1.3f)28.sp else 36.sp,
-            letterSpacing=if(font>=1.3f)0.sp else (-1.2).sp,fontWeight=FontWeight(780)),color=swiss.ink)
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-            Text("Локальный интеллект DALVETER",modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodyMedium.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
-            IconButton(onClick=onBack,modifier=Modifier.size(48.dp)) {Icon(Icons.AutoMirrored.Rounded.ArrowBack,"Назад",tint=swiss.iconInk)}
+            IconButton(onClick=onBack,modifier=Modifier.size(48.dp)) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack,"Назад",tint=swiss.iconInk)
+            }
+            Text("Помощник",modifier=Modifier.weight(1f).semantics{heading()},style=MaterialTheme.typography.titleLarge.copy(
+                fontSize=if(font>=1.3f)18.sp else 27.sp,lineHeight=if(font>=1.3f)23.sp else 32.sp,
+                letterSpacing=0.sp,fontWeight=FontWeight(780)),color=swiss.ink)
+            IconButton(onClick=onMore,modifier=Modifier.size(48.dp).dvTestTag("dv_ai_chat_menu")) {
+                Icon(Icons.Rounded.Tune,"Настройки помощника",tint=swiss.iconInk)
+            }
         }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
     }
 }
 

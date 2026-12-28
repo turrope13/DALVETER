@@ -1070,6 +1070,8 @@ fun OutingHubScreen(
         DalveterOutingSegment.PLANNED -> listOf(
             DalveterHubAction("Мои планы", "Планировщик и чек-листы", Icons.Rounded.CalendarMonth, onOpenPlanner),
             DalveterHubAction("Создать план", "Подготовка следующей поездки", Icons.Rounded.Add, onCreatePlan),
+            // Start the existing outing flow directly from the default segment.
+            DalveterHubAction("Начать выезд", null, Icons.Rounded.Explore, onCreateOuting),
         )
         DalveterOutingSegment.ACTIVE -> listOf(
             DalveterHubAction("Начать выезд", "Открыть оформление выезда", Icons.Rounded.Explore, onCreateOuting),
@@ -1085,8 +1087,9 @@ fun OutingHubScreen(
     }
     DalveterHubScreenLayout(
         title = "Выезд",
-        subtitle = "Подготовка, работа в поле и история поездок",
-        sections = listOf(DalveterHubSection(if (swissTokens != null) selected.label else "", actions)),
+        subtitle = null,
+        // The selected tab already names this section; do not repeat it below the selector.
+        sections = listOf(DalveterHubSection("", actions)),
         modifier = Modifier.dvTestTag("dalveter-hub-outing"),
         // Presentation only; emphasize the already-wired creation action, never
         // claim a plan exists or change the callback or the selected segment.
