@@ -1,0 +1,115 @@
+name: DALVETER exact combined shard5 order diagnostic
+'on':
+  push:
+    branches:
+    - integration/petro-combined-shard5-trace-v2-20261229
+    paths:
+    - .github/workflows/petro-combined-shard5-trace-v2.yml
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-combined-shard5-trace-v2-20261229
+  cancel-in-progress: false
+env:
+  DALVETER_CI_MAVEN_MIRROR: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  SOURCE: 1e4feac08bb63e5515a0d6d63623c1870d2cc754
+  SOURCE_TREE: 9c4f18faf2c430eb97b44e5178ec59f734e3429e
+  HELPERS: research/shard5-trace-v2-20261229
+jobs:
+  main:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-combined-shard5-trace-v2-20261229' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '1e4feac08bb63e5515a0d6d63623c1870d2cc754' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[combined-shard5-trace-v2]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        index:
+        - 5
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 2
+        persist-credentials: false
+    - name: Verify exact source and helper blobs
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = "$SOURCE"
+        test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' .github/workflows/petro-combined-shard5-trace-v2.yml "$HELPERS/new-identities.json" "$HELPERS/final-identities.json" "$HELPERS/shard.init.gradle" "$HELPERS/shard_receipts.py" "$HELPERS/trace_validator.py" | LC_ALL=C sort)"
+        export GIT_INDEX_FILE="$RUNNER_TEMP/exact-final-shard.index"
+        git read-tree HEAD
+        git update-index --force-remove .github/workflows/petro-combined-shard5-trace-v2.yml "$HELPERS/new-identities.json" "$HELPERS/final-identities.json" "$HELPERS/shard.init.gradle" "$HELPERS/shard_receipts.py" "$HELPERS/trace_validator.py"
+        test "$(git write-tree)" = "$SOURCE_TREE"
+        unset GIT_INDEX_FILE
+        rm -f "$RUNNER_TEMP/exact-final-shard.index"
+        test -z "$(git status --porcelain)"
+        if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+        test "$(git hash-object "$HELPERS/final-identities.json")" = 3ffd13e9023a2daba6ffa17280fc6e943c4593cf
+        echo '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+        grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        test "$(git hash-object "$HELPERS/new-identities.json")" = 599adea76041a893ee794e12ff74fbd87f35864c
+        test "$(git hash-object "$HELPERS/shard.init.gradle")" = e3b9913934177bb60ed2a1825e080f4f1dac3694
+        test "$(git hash-object "$HELPERS/shard_receipts.py")" = 0b44c832997d2f0dc9eeeb4e3fd15c95c850f4bd
+        test "$(git hash-object "$HELPERS/trace_validator.py")" = 84a3a783f6d87c9674a52e8f2a3c18a60985e4f9
+        test -x "$JAVA_HOME_17_X64/bin/java"
+        test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+        echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+        echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: |-
+          ~/.gradle/caches/modules-2
+          ~/.gradle/wrapper/dists
+        key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties')
+          }}
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: ~/.m2/repository/org/robolectric/android-all-instrumented
+        key: dalveter-robolectric-v1-${{ hashFiles('scripts/ci/cache-robolectric-sdks.sh', 'scripts/diagnostic/robolectric-lock.json')
+          }}
+    - name: Actual disjoint class shard, no packaging
+      shell: bash
+      run: |
+        set -euo pipefail
+        export DV_SHARD_INVENTORY="$RUNNER_TEMP/compiled-inventory.json"
+        export DV_SHARD_TRACE="$RUNNER_TEMP/exact-shard5-trace.jsonl"
+        args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I "$HELPERS/shard.init.gradle" :app:testDebugUnitTest)
+        bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/shard-dry.log" 2>&1 || { echo SHARD_DRY_RUN_FAILED; grep -E '(^startup failed:|^.*current scope already contains a variable|^.*Unexpected input:|^.*Could not compile initialization script|^.*[0-9]+ error[s]?$|^.*Script compilation error)' "$RUNNER_TEMP/shard-dry.log" | cut -c1-240 | head -10 || true; exit 1; }
+        grep -Fxq ':app:testDebugUnitTest SKIPPED' "$RUNNER_TEMP/shard-dry.log"
+        if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/shard-dry.log"; then exit 1; fi
+        bash scripts/ci/cache-robolectric-sdks.sh
+        rc=0
+        bash gradlew "${args[@]}" > "$RUNNER_TEMP/shard.log" 2>&1 || rc=$?
+        echo "SHARD_GRADLE_RC=$rc"
+        grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/shard.log" | tail -15 || true
+        test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
+        test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+        prc=0
+        python3 "$HELPERS/shard_receipts.py" main --index "$DV_SHARD_INDEX" --inventory "$DV_SHARD_INVENTORY" --xml app/build/test-results/testDebugUnitTest --rc "$rc" --output "$RUNNER_TEMP/receipt.json" || prc=$?
+        test "$rc" = 0 || test "$rc" = 1
+        test "$prc" = "$rc"
+        python3 "$HELPERS/trace_validator.py" "$DV_SHARD_TRACE" "$RUNNER_TEMP/receipt.json"
+      env:
+        DV_SHARD_INDEX: ${{ matrix.index }}
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always() && !cancelled()
+      with:
+        name: shard5-order-diagnostic
+        path: |-
+          ${{ runner.temp }}/receipt.json
+          ${{ runner.temp }}/exact-shard5-trace.jsonl
+        retention-days: 1
+        if-no-files-found: error
