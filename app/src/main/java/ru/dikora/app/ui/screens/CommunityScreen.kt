@@ -146,6 +146,9 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+// Diagnostic branch only. Default false; enabled exclusively by synthetic UI fixture.
+internal val LocalCommunityContinuationWitness = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 private enum class CommunitySection(val title: String) {
     OVERVIEW("Обзор"), PUBLICATIONS("Мои публикации"), DRAFTS("Черновики"), READY("Готово к публикации"),
     PERSONAL("Личные материалы"), PROFILE("Мой профиль"), COMPOSE("Подготовить публикацию"),
@@ -206,6 +209,15 @@ fun CommunityScreen(
     var reportDialog by remember { mutableStateOf(false) }
     var pendingBlockedTopic by remember { mutableStateOf("") }
     var screenError by remember { mutableStateOf<String?>(null) }
+    val witness = LocalCommunityContinuationWitness.current
+    if (witness) {
+        val hasSnapshot = if (snapshot != null) 1 else 0
+        val hasError = if (loadError != null) 1 else 0
+        val observedRetry = retry
+        androidx.compose.runtime.SideEffect {
+            println("COMMUNITY_CONTINUATION phase=8 retry=$observedRetry snapshot=$hasSnapshot error=$hasError")
+        }
+    }
 
     LaunchedEffect(initialOutingId, snapshot) {
         if (initialOutingId != null && snapshot != null) {
@@ -246,20 +258,47 @@ fun CommunityScreen(
         }
     }
     LaunchedEffect(repository, retry) {
-        when (val initialized = withContext(Dispatchers.IO) { repository.initialize() }) {
-            is CommunityWriteResult.Failure -> loadError = initialized.message
-            is CommunityWriteResult.Saved -> when (val result = withContext(Dispatchers.IO) { repository.load() }) {
-                is CommunityLoadResult.Success -> {
-                    snapshot = result.snapshot
-                    loadError = null
-                    name = result.snapshot.profile.visibleName
-                    bio = result.snapshot.profile.bio
-                    region = result.snapshot.profile.region
-                    interests = result.snapshot.profile.interests.toSet()
-                    profileVisibility = result.snapshot.profile.visibility
-                }
-                is CommunityLoadResult.Failure -> loadError = result.message
+        val attempt = retry
+        fun mark(phase: Int, failure: Int = 0) {
+            if (witness) println("COMMUNITY_CONTINUATION phase=$phase retry=$attempt failure=$failure")
+        }
+        try {
+            mark(1)
+            val initialized = withContext(Dispatchers.IO) {
+                repository.initialize().also { mark(2, if (it is CommunityWriteResult.Failure) 1 else 0) }
             }
+            mark(3, if (initialized is CommunityWriteResult.Failure) 1 else 0)
+            when (initialized) {
+                is CommunityWriteResult.Failure -> {
+                    loadError = initialized.message
+                    mark(6, 1)
+                }
+                is CommunityWriteResult.Saved -> {
+                    val result = withContext(Dispatchers.IO) {
+                        repository.load().also { mark(4, if (it is CommunityLoadResult.Failure) 1 else 0) }
+                    }
+                    mark(5, if (result is CommunityLoadResult.Failure) 1 else 0)
+                    when (result) {
+                        is CommunityLoadResult.Success -> {
+                            snapshot = result.snapshot
+                            loadError = null
+                            name = result.snapshot.profile.visibleName
+                            bio = result.snapshot.profile.bio
+                            region = result.snapshot.profile.region
+                            interests = result.snapshot.profile.interests.toSet()
+                            profileVisibility = result.snapshot.profile.visibility
+                            mark(6, 0)
+                        }
+                        is CommunityLoadResult.Failure -> {
+                            loadError = result.message
+                            mark(6, 1)
+                        }
+                    }
+                }
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            mark(7)
+            throw cancelled
         }
     }
 
