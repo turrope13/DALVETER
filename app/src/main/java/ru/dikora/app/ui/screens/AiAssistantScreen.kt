@@ -718,7 +718,7 @@ fun AiAssistantScreen(
                                     modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) { Text("Сводка и связи") }
                                 TextButton(onClick={showSwissChatMenu=false;if(conversation!=null)runWrite({repository.clearConversationContext(conversation.id)})},
                                     enabled=conversation!=null&&ready,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) { Text("Сбросить контекст") }
-                                Text(privacySummary,style=MaterialTheme.typography.bodySmall)
+                                Text(privacySummary,modifier=Modifier.fillMaxWidth(),style=MaterialTheme.typography.bodySmall)
                                 if (launchContext.module != null) Text("Контекст: ${launchContext.module.label}. Доступ требует разрешения.",style=MaterialTheme.typography.bodySmall)
                                 Text("Режим: $modeLabel",style=MaterialTheme.typography.bodySmall)
                                 AiMode.entries.forEach { mode ->
