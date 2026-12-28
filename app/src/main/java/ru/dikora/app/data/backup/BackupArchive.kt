@@ -902,6 +902,49 @@ class BackupArchiveManager(private val context: Context) {
         mode: BackupRestoreMode,
         safetyBackupPath: String?
     ): BackupRestoreOutcome {
+        // MAP photo restoration has no validated media/reference transaction yet. Refuse before any writes.
+        val hasMapPhotoMedia = mediaFiles.any { (path, _) -> path.startsWith("media/photos/map/", ignoreCase = true) }
+        val hasMapPhotoReferences = listOf("data/map.json", "data/places.json").any { path ->
+            val raw = jsonEntries[path] ?: return@any false
+            try {
+                val root = JSONObject(raw)
+                val stores = if (root.has("stores")) root.getJSONObject("stores") else null
+                val local = stores?.takeIf { it.has("dikora_local") }?.get("dikora_local")
+                val storedPlaces = when (local) {
+                    null -> null
+                    is JSONObject -> if (local.has("saved_places")) {
+                        val wrapper = local.getJSONObject("saved_places")
+                        require(wrapper.getString("type") == "string")
+                        val value = wrapper.get("value")
+                        require(value is String && value.isNotBlank())
+                        JSONArray(value)
+                    } else null
+                    is String -> {
+                        val legacy = JSONObject(local)
+                        if (legacy.has("saved_places")) {
+                            val value = legacy.get("saved_places")
+                            require(value is String && value.isNotBlank())
+                            JSONArray(value)
+                        } else null
+                    }
+                    else -> throw IllegalArgumentException("Unrecognized MAP local store")
+                }
+                val directPlaces = if (root.has("places")) root.getJSONArray("places") else null
+                require(storedPlaces == null || directPlaces == null)
+                val rows = storedPlaces ?: directPlaces ?: JSONArray()
+                (0 until rows.length()).any { index ->
+                    val row = rows.getJSONObject(index)
+                    row.has("photoFileNames") && row.getJSONArray("photoFileNames").length() != 0
+                }
+            } catch (_: JSONException) { true }
+              catch (_: IllegalArgumentException) { true }
+        }
+        if (hasMapPhotoMedia || hasMapPhotoReferences) {
+            return BackupRestoreOutcome(
+                status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
+                errorMessage = "MAP_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий мест пока не поддерживается. Данные не изменены."
+            )
+        }
         var placesCount = 0
         var gearItemsCount = 0
         var gearKitsCount = 0
