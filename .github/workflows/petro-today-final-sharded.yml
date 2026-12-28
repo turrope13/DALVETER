@@ -1,0 +1,238 @@
+name: DALVETER exact final source sharded full regression and Lint
+'on':
+  push:
+    branches:
+    - integration/petro-today-final-sharded-20261228
+    paths:
+    - .github/workflows/petro-today-final-sharded.yml
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-today-final-sharded-20261228
+  cancel-in-progress: false
+env:
+  DALVETER_CI_MAVEN_MIRROR: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  SOURCE: 903ff28332e04e2e1c604ec6d0ca7df66a6b7ebb
+  SOURCE_TREE: 9e1f9570d221dd3fe9f4e413a4158a2fc095fc14
+  HELPERS: research/final-verification-shards-20261228
+jobs:
+  main:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-today-final-sharded-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '903ff28332e04e2e1c604ec6d0ca7df66a6b7ebb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[today-final-sharded]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        index:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 2
+        persist-credentials: false
+    - name: Verify exact source and helper blobs
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = "$SOURCE"
+        test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' .github/workflows/petro-today-final-sharded.yml "$HELPERS/new-identities.json" "$HELPERS/final-identities.json" "$HELPERS/shard.init.gradle" "$HELPERS/shard_receipts.py" | LC_ALL=C sort)"
+        export GIT_INDEX_FILE="$RUNNER_TEMP/exact-final-shard.index"
+        git read-tree HEAD
+        git update-index --force-remove .github/workflows/petro-today-final-sharded.yml "$HELPERS/new-identities.json" "$HELPERS/final-identities.json" "$HELPERS/shard.init.gradle" "$HELPERS/shard_receipts.py"
+        test "$(git write-tree)" = "$SOURCE_TREE"
+        unset GIT_INDEX_FILE
+        rm -f "$RUNNER_TEMP/exact-final-shard.index"
+        test -z "$(git status --porcelain)"
+        if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+        test "$(git hash-object "$HELPERS/final-identities.json")" = 3ffd13e9023a2daba6ffa17280fc6e943c4593cf
+        echo '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+        grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        test "$(git hash-object "$HELPERS/new-identities.json")" = 599adea76041a893ee794e12ff74fbd87f35864c
+        test "$(git hash-object "$HELPERS/shard.init.gradle")" = 8ee2d85486fe27349dd3166714002d3cee760848
+        test "$(git hash-object "$HELPERS/shard_receipts.py")" = 5bbb31dd7fc71529c35e68790c489342f518694d
+        test -x "$JAVA_HOME_17_X64/bin/java"
+        test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+        echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+        echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: |-
+          ~/.gradle/caches/modules-2
+          ~/.gradle/wrapper/dists
+        key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties')
+          }}
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: ~/.m2/repository/org/robolectric/android-all-instrumented
+        key: dalveter-robolectric-v1-${{ hashFiles('scripts/ci/cache-robolectric-sdks.sh', 'scripts/diagnostic/robolectric-lock.json')
+          }}
+    - name: Actual disjoint class shard, no packaging
+      shell: bash
+      run: |
+        set -euo pipefail
+        export DV_SHARD_INVENTORY="$RUNNER_TEMP/compiled-inventory.json"
+        args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I "$HELPERS/shard.init.gradle" :app:testDebugUnitTest)
+        bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/shard-dry.log" 2>&1 || { echo SHARD_DRY_RUN_FAILED; exit 1; }
+        grep -Fxq ':app:testDebugUnitTest SKIPPED' "$RUNNER_TEMP/shard-dry.log"
+        if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/shard-dry.log"; then exit 1; fi
+        bash scripts/ci/cache-robolectric-sdks.sh
+        rc=0
+        bash gradlew "${args[@]}" > "$RUNNER_TEMP/shard.log" 2>&1 || rc=$?
+        echo "SHARD_GRADLE_RC=$rc"
+        grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/shard.log" | tail -15 || true
+        test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
+        test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+        python3 "$HELPERS/shard_receipts.py" main --index "$DV_SHARD_INDEX" --inventory "$DV_SHARD_INVENTORY" --xml app/build/test-results/testDebugUnitTest --rc "$rc" --output "$RUNNER_TEMP/receipt.json"
+      env:
+        DV_SHARD_INDEX: ${{ matrix.index }}
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always() && !cancelled()
+      with:
+        name: shard-${{ matrix.index }}
+        path: ${{ runner.temp }}/receipt.json
+        retention-days: 1
+        if-no-files-found: error
+  isolated:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-today-final-sharded-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '903ff28332e04e2e1c604ec6d0ca7df66a6b7ebb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[today-final-sharded]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 2
+        persist-credentials: false
+    - name: Verify exact source and helper blobs
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = "$SOURCE"
+        test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' .github/workflows/petro-today-final-sharded.yml "$HELPERS/new-identities.json" "$HELPERS/final-identities.json" "$HELPERS/shard.init.gradle" "$HELPERS/shard_receipts.py" | LC_ALL=C sort)"
+        export GIT_INDEX_FILE="$RUNNER_TEMP/exact-final-shard.index"
+        git read-tree HEAD
+        git update-index --force-remove .github/workflows/petro-today-final-sharded.yml "$HELPERS/new-identities.json" "$HELPERS/final-identities.json" "$HELPERS/shard.init.gradle" "$HELPERS/shard_receipts.py"
+        test "$(git write-tree)" = "$SOURCE_TREE"
+        unset GIT_INDEX_FILE
+        rm -f "$RUNNER_TEMP/exact-final-shard.index"
+        test -z "$(git status --porcelain)"
+        if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+        test "$(git hash-object "$HELPERS/final-identities.json")" = 3ffd13e9023a2daba6ffa17280fc6e943c4593cf
+        echo '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+        grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        test "$(git hash-object "$HELPERS/new-identities.json")" = 599adea76041a893ee794e12ff74fbd87f35864c
+        test "$(git hash-object "$HELPERS/shard.init.gradle")" = 8ee2d85486fe27349dd3166714002d3cee760848
+        test "$(git hash-object "$HELPERS/shard_receipts.py")" = 5bbb31dd7fc71529c35e68790c489342f518694d
+        test -x "$JAVA_HOME_17_X64/bin/java"
+        test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+        echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+        echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: |-
+          ~/.gradle/caches/modules-2
+          ~/.gradle/wrapper/dists
+        key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties')
+          }}
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: ~/.m2/repository/org/robolectric/android-all-instrumented
+        key: dalveter-robolectric-v1-${{ hashFiles('scripts/ci/cache-robolectric-sdks.sh', 'scripts/diagnostic/robolectric-lock.json')
+          }}
+    - name: Four exact isolated tests and independent lint
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle)
+        classes=('ru.dikora.app.data.weather.WeatherUncertainWriteTest.failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter' 'ru.dikora.app.data.backup.BackupArchiveTest.remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits' 'ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest.freshDark200' 'ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest.mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather')
+        bash scripts/ci/cache-robolectric-sdks.sh
+        rcs=()
+        xmls=()
+        for n in 0 1 2 3; do
+          bash gradlew "${args[@]}" :app:testDebugUnitTest --tests "${classes[n]}" --dry-run > "$RUNNER_TEMP/isolated-$n-dry.log" 2>&1 || { echo ISOLATED_DRY_RUN_FAILED; exit 1; }
+          grep -Fxq ':app:testDebugUnitTest SKIPPED' "$RUNNER_TEMP/isolated-$n-dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/isolated-$n-dry.log"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" :app:testDebugUnitTest --tests "${classes[n]}" > "$RUNNER_TEMP/isolated-$n.log" 2>&1 || rc=$?
+          echo "ISOLATED_${n}_GRADLE_RC=$rc"
+          rcs+=("$rc")
+          mkdir -p "$RUNNER_TEMP/isolated-$n"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/isolated-$n/"
+          xmls+=("$RUNNER_TEMP/isolated-$n")
+          rm -rf app/build/test-results/testDebugUnitTest
+        done
+        bash gradlew "${args[@]}" :app:lintDebug --dry-run > "$RUNNER_TEMP/lint-dry.log" 2>&1
+        grep -Fxq ':app:lintDebug SKIPPED' "$RUNNER_TEMP/lint-dry.log"
+        if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/lint-dry.log"; then exit 1; fi
+        lr=0
+        bash gradlew "${args[@]}" :app:lintDebug > "$RUNNER_TEMP/lint.log" 2>&1 || lr=$?
+        echo "LINT_GRADLE_RC=$lr"
+        test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
+        test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+        python3 "$HELPERS/shard_receipts.py" isolated --xml "${xmls[@]}" --rc "${rcs[@]}" --lint app/build/reports/lint-results-debug.xml --lint-rc "$lr" --output "$RUNNER_TEMP/receipt.json"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always() && !cancelled()
+      with:
+        name: isolated
+        path: ${{ runner.temp }}/receipt.json
+        retention-days: 1
+        if-no-files-found: error
+  aggregate:
+    needs:
+    - main
+    - isolated
+    if: >-
+      always() && !cancelled() && github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-today-final-sharded-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '903ff28332e04e2e1c604ec6d0ca7df66a6b7ebb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[today-final-sharded]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 2
+        persist-credentials: false
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        path: ${{ runner.temp }}/receipts
+    - name: Verify exact union and Lint
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git hash-object "$HELPERS/shard_receipts.py")" = 5bbb31dd7fc71529c35e68790c489342f518694d
+        test "$(git hash-object "$HELPERS/new-identities.json")" = 599adea76041a893ee794e12ff74fbd87f35864c
+        test "$(git hash-object "$HELPERS/final-identities.json")" = 3ffd13e9023a2daba6ffa17280fc6e943c4593cf
+        python3 "$HELPERS/shard_receipts.py" aggregate --manifests "$RUNNER_TEMP/receipts" --delta "$HELPERS/new-identities.json" --final-delta "$HELPERS/final-identities.json"
