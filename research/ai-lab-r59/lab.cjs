@@ -13,14 +13,23 @@ async function select(q,signal){
  if(!b.done)throw Error()
  return [/^да[.!]?$/i.test(b.message.content.trim())?lookup(q):-1,b.eval_count,b.eval_duration]
 }
-function gateway(keys,pick=select,ms=27000){
+function gateway(keys,pick=select,ms=27000,guests=false){
+ // Guest signatures prove key possession only. No account or app attestation.
+ let reset=0,attempts=0,accepted=0
+ function verifyKey(id){
+   if(id.length!==124)return null
+   try{
+     const key=crypto.createPublicKey({key:Buffer.from(id,'base64'),type:'spki',format:'der'})
+     return key.asymmetricKeyType==='ec'&&key.asymmetricKeyDetails.namedCurve==='prime256v1'&&key.export({type:'spki',format:'der'}).toString('base64')===id?key:null
+   }catch{return null}
+ }
  const allowed=new Map(),seen=new Map()
  for(const id of keys){
    const key=crypto.createPublicKey({key:Buffer.from(id,'base64'),type:'spki',format:'der'})
    if(key.asymmetricKeyType!=='ec'||key.asymmetricKeyDetails.namedCurve!=='prime256v1'||key.export({type:'spki',format:'der'}).toString('base64')!==id)throw Error('Invalid public key')
    allowed.set(id,key)
  }
- if(!allowed.size)throw Error('No approved devices')
+ if(!guests&&!allowed.size)throw Error('No approved devices')
  let counts=new Map(),until=0,active=false
  const queue=[]
  function pump(){
@@ -37,7 +46,13 @@ function gateway(keys,pick=select,ms=27000){
  if(req.method!=='POST'||req.url!='/v1/ask')return send(404)
  const h=req.headers
  const auth=/^Dalveter ([A-Za-z0-9+/=]+)\.(\d{10})\.([a-f0-9]{32})\.([A-Za-z0-9+/=]+)$/.exec(h.authorization||'')
- if(!auth||!allowed.has(auth[1]))return send(401)
+ if(!auth)return send(401)
+ const guest=!allowed.has(auth[1])
+ if(guest&&!guests)return send(401)
+ if(Date.now()>=reset){reset=Date.now()+60000;attempts=accepted=0}
+ if(guest&&++attempts>120)return send(429)
+ const verifier=guest?verifyKey(auth[1]):allowed.get(auth[1])
+ if(!verifier)return send(401)
  const [,id,time,nonce,sig]=auth
  if(h.origin||h.cookie||h['transfer-encoding']||!/^application\/json(; charset=utf-8)?$/i.test(h['content-type']||''))return send(400)
  if(!(Number(h['content-length'])<=4096))return send(413)
@@ -45,7 +60,7 @@ function gateway(keys,pick=select,ms=27000){
  try{const chunks=[];for await(const p of req)chunks.push(p)
  const body=Buffer.concat(chunks),now=Math.floor(Date.now()/1000),tag=id+nonce
  for(const [k,end] of seen)if(end<now)seen.delete(k)
- if(Math.abs(now-Number(time))>60||seen.has(tag)||!crypto.verify('sha256',Buffer.concat([Buffer.from('DALVETER/v1/ask\n'+time+'\n'+nonce+'\n'),body]),allowed.get(id),Buffer.from(sig,'base64')))return send(401)
+ if(Math.abs(now-Number(time))>60||seen.has(tag)||!crypto.verify('sha256',Buffer.concat([Buffer.from('DALVETER/v1/ask\n'+time+'\n'+nonce+'\n'),body]),verifier,Buffer.from(sig,'base64')))return send(401)
  if(seen.size>=4096)return send(429)
  seen.set(tag,Number(time)+60)
  const s=new TextDecoder('utf-8',{fatal:true}).decode(body)
@@ -57,6 +72,7 @@ function gateway(keys,pick=select,ms=27000){
  counts.set(id,(counts.get(id)||0)+1)
  const i=lookup(q)
  if(i<0)return send(200,{answer:no})
+ if(guest&&++accepted>20)return send(429)
  if(active && queue.length>=4)return send(429)
  const [ref,title,fact,url]=cards[i]
  const job={q,ctrl:new AbortController(),started:false}
@@ -82,4 +98,4 @@ function gateway(keys,pick=select,ms=27000){
  return app
 }
 module.exports={gateway,lookup,select}
-if(require.main===module)gateway((process.env.DALVETER_DEVICES||'').split(',').filter(Boolean)).listen(11451,'127.0.0.1')
+if(require.main===module)gateway((process.env.DALVETER_DEVICES||'').split(',').filter(Boolean),select,27000,process.env.DALVETER_GUESTS==='1').listen(11451,'127.0.0.1')
