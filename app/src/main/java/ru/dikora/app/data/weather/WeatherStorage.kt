@@ -11,6 +11,9 @@ import java.util.Locale
 interface WeatherStorage {
     fun load(): WeatherLoadResult
     fun update(transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult
+    /** Fail closed unless the store implements a live check immediately before durable commit. */
+    fun updateGuarded(beforeCommit: () -> Boolean, transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult =
+        WeatherWriteResult.Failure("Хранилище не поддерживает проверку разрешения перед записью.")
 }
 
 /** New, isolated local store. A corrupt snapshot is never replaced with an empty one. */
@@ -21,7 +24,10 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
 
     override fun load(): WeatherLoadResult = synchronized(STORE_LOCK) { loadUnsafe() }
 
-    override fun update(transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult {
+    override fun update(transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult =
+        updateGuarded({ true }, transform)
+
+    override fun updateGuarded(beforeCommit: () -> Boolean, transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult {
         val lease = LocalRestoreWriteBarrier.instance.tryWriter()
             ?: return WeatherWriteResult.Failure("Запись временно заблокирована операцией восстановления.")
         return lease.use {
@@ -43,6 +49,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
                 if (decoded != updated) return@synchronized WeatherWriteResult.Failure(
                     "Не удалось проверить данные WEATHER до записи. Исходные данные сохранены."
                 )
+                if (!beforeCommit()) return@synchronized WeatherWriteResult.Failure("Нет разрешения на обновление MET")
                 val committed = runCatching { preferences.edit().putString(SNAPSHOT_KEY, encoded).commit() }.getOrDefault(false)
                 val after = loadUnsafe()
                 if (committed && after is WeatherLoadResult.Success && after.locations == updated.locations && after.observations == updated.observations && after.forecasts == updated.forecasts) {

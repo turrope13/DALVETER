@@ -8,7 +8,7 @@ import java.util.concurrent.CancellationException
 internal class MetRefreshPipeline(
     private val session: MetRequestSession,
     private val load: () -> WeatherLoadResult,
-    private val update: ((WeatherSnapshot) -> WeatherSnapshot) -> WeatherWriteResult
+    private val update: (() -> Boolean, (WeatherSnapshot) -> WeatherSnapshot) -> WeatherWriteResult
 ) {
     fun refresh(requested: WeatherLocation, clock: () -> Long, terms: () -> Boolean,
                 consent: () -> Boolean, contact: String?, checkCancellation: () -> Unit = {},
@@ -50,7 +50,7 @@ internal class MetRefreshPipeline(
                     checkCancellation()
                     if (!authorized()) return unavailable("Нет разрешения на обновление MET")
                     val document = response.document(checkCancellation)
-                    val saved = update { snapshot ->
+                    val saved = update({ checkCancellation(); authorized() }) { snapshot ->
                         checkCancellation()
                         require(authorized()) { "Нет разрешения на обновление MET" }
                         require(initial.sameSelection(snapshot.locations, location.id)) { "Выбор места изменился" }

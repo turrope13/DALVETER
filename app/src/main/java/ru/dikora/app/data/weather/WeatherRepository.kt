@@ -279,7 +279,7 @@ class WeatherRepository(
         terms: () -> Boolean, consent: () -> Boolean, contact: String?,
         location: WeatherLocation, checkCancellation: () -> Unit = {},
         access: () -> MetForegroundAccess = { MetForegroundAccess() }): WeatherForecastResult =
-        MetRefreshPipeline(session, storage::load, storage::update)
+        MetRefreshPipeline(session, storage::load, storage::updateGuarded)
             .refresh(location, clock, terms, consent, contact, checkCancellation, access)
 
     /** Offline integration seam. Not called by the disabled network provider. */
