@@ -1,0 +1,91 @@
+name: DALVETER Tools compact direct actions actual root GREEN integrated
+'on':
+  push:
+    branches:
+    - integration/petro-swiss-tools-concise-accessible-green-20261228
+    paths:
+    - .github/workflows/petro-swiss-tools-concise-accessible-green.yml
+permissions:
+  contents: read
+env:
+  DALVETER_CI_MAVEN_MIRROR: '1'
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        fetch-depth: 2
+        persist-credentials: false
+    - name: Verify exact integrated source scope
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = d848ff74c89ac05cfe8a9d80a175a1b82ea9288c
+        test "$(git rev-parse 'HEAD^^{tree}')" = 749ce3c310e8d88a3986b2244d444561d8a1bbe8
+        test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s
+        ' .github/workflows/petro-swiss-tools-concise-accessible-green.yml app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt | sort)"
+        test "$(git hash-object app/src/test/java/ru/dikora/app/ui/SwissToolsConciseRootUiTest.kt)" = 2eec7ee94851e7298a6ad0f31cb3dba5f8ff2988
+        test "$(git hash-object app/src/test/java/ru/dikora/app/ui/SwissToolsDirectRootUiTest.kt)" = b692ebe497dfb07f245697d956ce3760622cc276
+        test "$(git hash-object app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 0bfa5e67ba19d49e976e16d42eaf184fa5a0ef9e
+        echo '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+        grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        test -x "$JAVA_HOME_17_X64/bin/java"
+        echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+        echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: |-
+          ~/.gradle/caches/modules-2
+          ~/.gradle/wrapper/dists
+        key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties')
+          }}
+    - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+      with:
+        path: ~/.m2/repository/org/robolectric/android-all-instrumented
+        key: dalveter-robolectric-v1-${{ hashFiles('scripts/ci/cache-robolectric-sdks.sh', 'scripts/diagnostic/robolectric-lock.json')
+          }}
+    - name: Require actual compact Tools GREEN
+      env:
+        LANE: tools
+        TEST_CLASS: ru.dikora.app.ui.SwissToolsConciseRootUiTest
+      run: |
+        set -euo pipefail
+        args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest --tests "$TEST_CLASS")
+        bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/laconic-dry.log" 2>&1 || { echo LACONIC_DRY_FAILED; exit 1; }
+        grep -Fxq ':app:testDebugUnitTest SKIPPED' "$RUNNER_TEMP/laconic-dry.log"
+        bash scripts/ci/cache-robolectric-sdks.sh
+        rc=0
+        bash gradlew "${args[@]}" > "$RUNNER_TEMP/laconic.log" 2>&1 || rc=$?
+        echo "LACONIC_GRADLE_RC=$rc"
+        grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/laconic.log" | tail -10 || true
+        test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
+        test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+        python3 - "$rc" <<'PYTEST'
+        import os,sys,xml.etree.ElementTree as ET,re
+        from pathlib import Path
+        cls=os.environ['TEST_CLASS'];mode=os.environ['LANE'];rc=int(sys.argv[1])
+        expected={'toolsNormalCompactDirectKit','toolsLargeCompactDirectKit'}
+        wanted='TOOLS_CONCISE_REQUIRED'
+        paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+        if len(paths)!=1:
+         print('LACONIC_RED_NO_EXACT_XML',mode);raise SystemExit(1)
+        root=ET.parse(paths[0]).getroot();cases=list(root.iter('testcase'))
+        assert len(cases)==len(expected) and {c.get('name') for c in cases}==expected
+        seen=0
+        for c in cases:
+         assert c.get('classname')==cls and c.find('error') is None and c.find('skipped') is None
+         f=c.find('failure')
+         if f is not None:
+          is_expected=f.get('type')=='java.lang.AssertionError' and wanted in ((f.get('message') or '')+' '+(f.text or ''))
+          print('LACONIC_RED_CASE',mode,c.get('name'),'EXPECTED' if is_expected else 'OTHER',f.get('type','unknown'))
+          seen+=int(is_expected)
+         else: print('LACONIC_RED_CASE',mode,c.get('name'),'PASS')
+         for line in (c.findtext('system-out') or '').splitlines():
+          if re.fullmatch(r'TOOLS_CONCISE_TERMINAL case=(normal|large) firstFold=[0-9]+ decorative=[0-9]+ secondary=[0-9]+ extra=[0-9]+ geometry=[0-9]+ oneLine=[0-9]+ compact=[0-9]+ controls=14 actualRoutes=8 hiddenSubtitleSearch=1 privacy=true|SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1',line.strip()):print(line.strip())
+        for line in (root.findtext('system-out') or '').splitlines():
+         if re.fullmatch(r'TOOLS_CONCISE_TERMINAL case=(normal|large) firstFold=[0-9]+ decorative=[0-9]+ secondary=[0-9]+ extra=[0-9]+ geometry=[0-9]+ oneLine=[0-9]+ compact=[0-9]+ controls=14 actualRoutes=8 hiddenSubtitleSearch=1 privacy=true|SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1',line.strip()):print(line.strip())
+        assert rc==0 and seen==0 and all(c.find("failure") is None for c in cases)
+        print('LACONIC_STRICT_GREEN_ACCEPTED lane='+mode+' exact='+str(len(cases))+' noPackages=1')
+        PYTEST
