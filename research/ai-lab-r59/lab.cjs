@@ -22,7 +22,7 @@ async function select(q,signal){
  const match=card[4]?b.message.content.trim()===card[4]:/^да[.!]?$/i.test(b.message.content.trim())
  return [match?index:-1,b.eval_count,b.eval_duration]
 }
-function gateway(keys,pick=select,ms=27000,guests=false){
+function gateway(keys,pick=select,ms=27000,guests=false,replay=null){
  // Guest signatures prove key possession only. No account or app attestation.
  let reset=0,attempts=0,accepted=0
  function verifyKey(id){
@@ -71,6 +71,11 @@ function gateway(keys,pick=select,ms=27000,guests=false){
  for(const [k,end] of seen)if(end<now)seen.delete(k)
  if(Math.abs(now-Number(time))>60||seen.has(tag)||!crypto.verify('sha256',Buffer.concat([Buffer.from('DALVETER/v1/ask\n'+time+'\n'+nonce+'\n'),body]),verifier,Buffer.from(sig,'base64')))return send(401)
  if(seen.size>=4096)return send(429)
+ if(replay){
+   let status
+   try{status=replay.claim(tag,Number(time)+60,now)}catch{return send(503)}
+   if(status!==200)return send(status)
+ }
  seen.set(tag,Number(time)+60)
  const s=new TextDecoder('utf-8',{fatal:true}).decode(body)
  const b=JSON.parse(s);q=b.question
@@ -103,8 +108,9 @@ function gateway(keys,pick=select,ms=27000,guests=false){
  queue.push(job)
  pump()
  })
+ if(replay)app.once('close',()=>replay.close())
  app.maxConnections=16
  return app
 }
 module.exports={gateway,lookup,select,cards}
-if(require.main===module)gateway((process.env.DALVETER_DEVICES||'').split(',').filter(Boolean),select,27000,process.env.DALVETER_GUESTS==='1').listen(11451,'127.0.0.1')
+if(require.main===module)gateway((process.env.DALVETER_DEVICES||'').split(',').filter(Boolean),select,27000,process.env.DALVETER_GUESTS==='1',require('./replay.cjs')(process.env.DALVETER_REPLAY_DB)).listen(11451,'127.0.0.1')
