@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs')
+const key=crypto.createPublicKey({key:Buffer.from('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMh/6VMAWGeWqW1GO6A88chSzqd07s3OZfoBSsJ5xJTgJKgQfiThJO6BJ60+4I74HSh9/bdSJxl9TRwoua43wNA==','base64'),type:'spki',format:'der'})
+function verify(s,v){assert(crypto.verify('sha256',Buffer.from(s),key,Buffer.from(v,'base64')))}
+async function test(){
+ const get=async (url,options={})=>fetch(url,{redirect:'error',signal:AbortSignal.timeout(20000),...options})
+ const r=await get('https://ntfy.sh/dv59-3ca3572ab038ee2bb331ebbdc2d32a98da1ced84/json?poll=1&since=latest')
+ assert(r.ok)
+ const [url,time,sig]=JSON.parse((await r.text()).trim()).message.split('|')
+ verify(url+'|'+time,sig);assert(time>Date.now()/1000)
+ assert.equal(url,JSON.parse(fs.readFileSync('route-status.json')).url)
+ const path='/v1/probe/'+crypto.randomBytes(16).toString('hex')
+ verify(url+'|'+path,(await (await get(url+path)).json()).proof)
+ const body=JSON.stringify({question:'Лещ'}),auth=require('./device.cjs')().sign(body)
+ const ask=()=>get(url+'/v1/ask',{method:'POST',body,headers:{'Content-Type':'application/json',Authorization:auth}})
+ const b=await (await ask()).json()
+ assert.equal(b.ref,'fish-bream');assert.equal(b.confirmed,true)
+ verify(auth+'|'+b.ref+'|true',b.proof)
+ assert.equal((await ask()).status,401)
+ console.log('PASS discovery, proof, Qwen and replay',url)
+}
+test().catch(e=>{console.log('FAIL',e.name,e.stack.split('\n').filter(l=>l.includes('route-test')).slice(-1));process.exitCode=1})
