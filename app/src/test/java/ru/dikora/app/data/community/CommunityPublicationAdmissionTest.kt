@@ -50,4 +50,62 @@ class CommunityPublicationAdmissionTest {
         assertFalse(CommunityPublicationAdmission.confirm(draft, consent(), 9L, valid(), "account-1", receipt, pair.public, 1000L))
         assertFalse(CommunityPublicationAdmission.confirm(draft.copy(body = "Изменено"), consent(), 8L, valid(), "account-1", receipt, pair.public, 1000L))
     }
+
+    @Test fun receiptTimeRequiresExclusiveExpiryAndBoundedLifetime() {
+        val pair = keyPair()
+        fun confirm(expires: Long, now: Long) = CommunityPublicationAdmission.confirm(
+            draft, consent(), 8L, valid(), "account-1", signed(pair.private, expires = expires), pair.public, now)
+        assertTrue(confirm(1001L, 1000L))
+        assertTrue(confirm(1300L, 1000L))
+        assertFalse(confirm(1000L, 1000L))
+        assertFalse(confirm(1301L, 1000L))
+        assertFalse(confirm(100L, -1L))
+        assertFalse(confirm(Long.MAX_VALUE, 1000L))
+    }
+
+    @Test fun nonP256KeysMalformedAndTamperedReceiptsNeverConfirm() {
+        val pair = keyPair()
+        val p384 = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp384r1")) }.generateKeyPair()
+        val receipt = signed(pair.private)
+        assertFalse(CommunityPublicationAdmission.confirm(draft, consent(), 8L, valid(), "account-1", signed(p384.private), p384.public, 1000L))
+        assertFalse(CommunityPublicationAdmission.confirm(draft, consent(), 8L, valid(), "account-1", receipt, p384.public, 1000L))
+        listOf(receipt.copy(signature = byteArrayOf()), receipt.copy(signature = ByteArray(72) { 0x7f }),
+            receipt.copy(signature = ByteArray(81)), receipt.copy(postId = "post-2")).forEach {
+            assertFalse(CommunityPublicationAdmission.confirm(draft, consent(), 8L, valid(), "account-1", it, pair.public, 1000L))
+        }
+    }
+
+    @Test fun onlyCanonicalUuidV4DistinctFromLocalDraftAccepted() {
+        val invalid = listOf(requestId.uppercase(java.util.Locale.ROOT), "1ab6504e-d0c1-1cb0-9518-3df99e531f35",
+            "1ab6504e-d0c1-4cb0-7518-3df99e531f35", "1ab6504e-d0c1-4cb0-9518-3df99e531f3", " " + requestId)
+        invalid.forEach { assertNull(CommunityPublicationAdmission.prepare(draft, consent(), 8L, it)) }
+        val sameId = draft.copy(id = requestId)
+        assertNull(CommunityPublicationAdmission.prepare(sameId, consent(sameId), 8L, requestId))
+        assertNotNull(CommunityPublicationAdmission.prepare(draft, consent(), 8L, requestId))
+    }
+
+    @Test fun photoOnlyLegacyServerIdAndZeroEpochOrRevisionCannotSubmit() {
+        val rows = listOf(draft.copy(type = CommunityPostType.PHOTO_STORY), draft.copy(serverPostId = "legacy-post"),
+            draft.copy(updatedAt = 0L))
+        rows.forEach { assertNull(CommunityPublicationAdmission.prepare(it, consent(it), 8L, requestId)) }
+        assertNull(CommunityPublicationAdmission.prepare(draft, consent().copy(epoch = 0L), 0L, requestId))
+        assertNull(CommunityPublicationAdmission.prepare(draft, consent().copy(epoch = -1L), -1L, requestId))
+    }
+
+    @Test fun invalidUnicodeControlsAndFormatCannotSubmit() {
+        val invalid = listOf("Text\uD800", "Text\uDC00", "Text\u0000", "Text\u001B", "Text\u202E", "Text\u200B")
+        invalid.forEach { text ->
+            val bad = draft.copy(body = text)
+            assertNull(CommunityPublicationAdmission.prepare(bad, consent(bad), 8L, requestId))
+        }
+        val allowed = draft.copy(body = "First line\nSecond line\t\uD83C\uDF33")
+        assertNotNull(CommunityPublicationAdmission.prepare(allowed, consent(allowed), 8L, requestId))
+    }
+
+    @Test fun publicationPayloadAndReceiptToStringAreRedacted() {
+        val row = valid()
+        val receipt = signed(keyPair().private)
+        assertEquals("CommunityTextSubmission(redacted)", row.toString())
+        assertEquals("CommunityPublicationReceipt(redacted)", receipt.toString())
+    }
 }
