@@ -1,0 +1,148 @@
+name: DALVETER PC release request lease strict GREEN mock only
+on:
+  push:
+    branches: ['integration/petro-pc-release-request-gate-green-20261228']
+    paths: ['.github/workflows/petro-pc-release-request-gate-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-pc-release-request-gate-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-pc-release-request-gate-green-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'ee551860522abcd2863bd785afa96e833db7824b' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[pc-release-request-gate-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: ee551860522abcd2863bd785afa96e833db7824b
+      SOURCE_TREE: 9cf6c48b62f83b644caae8192f6e488a6cc022a6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact mock-only lease implementation and test additions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-pc-release-request-gate-green.yml
+          s=app/src/main/java/ru/dikora/app/data/ai/PcReleaseRequestGate.kt
+          t=app/src/test/java/ru/dikora/app/data/ai/PcReleaseRequestGateTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\nA\t%s\n' "$w" "$s" "$t")"
+          test "$(git rev-parse "HEAD:$s")" = 0028d211c4a6f1ab5f62f738cd2da5d4abecaa47
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/PcServerReleaseAdmission.kt)" = 3c146e7f0c3636f5a87fbbcc5da9b5068adf4046
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/PcServerReleaseAdmissionTest.kt)" = afa4d5ceeb23180cd2494b604bbe98e550b6fa1b
+          test "$(git rev-parse "HEAD:$t")" = 5992ac312f311ec5cf1aed20c295ab7b3e9bc7f4
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-current.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$s" "$t"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-current.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/PcServerPilotConfig.kt)" = 9159494df8ff2dfd14684fb4a089b3be8b01e34a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiPcHttpsTransport.kt)" = de99637381e6d2da6728bd12a11f475ee346f740
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiPcServerProtocol.kt)" = c165a905612d3a2ce25d7e0ac402aab05ffb325c
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-current-diag" >> "$GITHUB_ENV"
+          echo 'PC_RELEASE_SCOPE_OK mockImplementation1 noGraphWiring1 noPackage1'
+      - name: Run exact admission and retained pilot JVM tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for scope in gate admission pilot; do
+            case "$scope" in
+              gate) filter=ru.dikora.app.data.ai.PcReleaseRequestGateTest ;;
+              admission) filter=ru.dikora.app.data.ai.PcServerReleaseAdmissionTest ;;
+              pilot) filter=ru.dikora.app.data.ai.PcServerPilotConfigTest ;;
+            esac
+            test ! -e app/build/test-results/testDebugUnitTest
+            bash gradlew "${args[@]}" --tests "$filter" --dry-run > "$RUNNER_TEMP/shard3-$scope-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/shard3-$scope-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/shard3-$scope-dry.txt"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" --tests "$filter" > "$RUNNER_TEMP/shard3-$scope.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/shard3-$scope.rc"
+            echo "PLANNER_READY_RC scope=$scope rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/shard3-$scope.log" | tail -15 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/shard3-$scope-xml"
+          done
+      - name: Classify exact original identities with bounded safe frames
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          admission='ru.dikora.app.data.ai.PcServerReleaseAdmissionTest'
+          pilot='ru.dikora.app.data.ai.PcServerPilotConfigTest'
+          expected={'gate':('ru.dikora.app.data.ai.PcReleaseRequestGateTest',{'currentRouteAndCommitAreSingleUseWithMultipleNetworkChecks','expiryAndClockRollbackBlockFurtherNetworkAndCommit','consentEpochChangeAndRegrantCannotResurrectOldLease','ownerRevisionReplacementAndNewEnvelopeRequireNewLease','initialDenialsRemainFailClosed'}),'admission':(admission,{'independentlyPinnedOwnerAndExactReleasePackageRequired','versionValidityAndRollbackRejected','signedUnsafeRouteAndWrongSignatureStillRejected','noWiringOrOwnerPinIsImplicit','canonicalPathDnsKeyAndProofBoundaries','ttlExactBoundaryAndOverflowSafe'}),'pilot':(pilot,{'ordinaryAndReleasePackagesRemainDisconnected','acceptancePilotPinsPublicDirectoryAndExactP256Key','acceptancePilotFactoryIsLazyAndHasNoMandatoryLocalModel'})}
+          bad_expected={}
+          seen=set()
+          for scope,(cls,names) in expected.items():
+              files=list((temp/('shard3-'+scope+'-xml')).glob('TEST-*.xml'))
+              assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=16_000_000
+              data=f.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+              root=ET.fromstring(data);assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')==str(len(names)) and root.get('skipped')=='0'
+              cases=list(root.iter('testcase'));assert len(cases)==len(names) and {c.get('name') for c in cases}==names
+              bad={}
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'));assert key[0]==cls and key not in seen and c.find('skipped') is None;seen.add(key)
+                  errs=c.findall('failure')+c.findall('error');assert len(errs)<=1
+                  if errs:
+                      e=errs[0];typ=e.get('type','');assert e.tag=='failure'
+                      bad[key[1]]=typ; print('PC_RELEASE_CASE',scope,'RED',key[1],typ)
+                  else:print('PC_RELEASE_CASE',scope,'PASS',key[1])
+              assert int(root.get('failures','-1'))==len(bad) and root.get('errors')=='0'
+              assert bad==(bad_expected if scope=='gate' else {})
+              assert (temp/('shard3-'+scope+'.rc')).read_text().strip()==('1' if bad else '0')
+          assert len(seen)==14
+          print('PC_RELEASE_REQUEST_GATE_STRICT_GREEN exact14 pass14 noNetwork1 noWiring1 priorRed52400356808')
+          PY
+      - name: Require exact gate and retained admission/pilot PASS
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat "$RUNNER_TEMP/shard3-gate.rc")" = 0
+          test "$(cat "$RUNNER_TEMP/shard3-admission.rc")" = 0
+          test "$(cat "$RUNNER_TEMP/shard3-pilot.rc")" = 0
