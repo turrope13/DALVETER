@@ -16,15 +16,17 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-backup-native-root-20261227' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == 'b6b0fa35bb6c99288a0e98113cd86af1986810cb' && github.event.after == github.sha &&
+      github.event.before == '84d72cf13e22244f54bb7e0f8ff1038bde5cfa5d' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[backup-native-root]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: b6b0fa35bb6c99288a0e98113cd86af1986810cb
-      SOURCE_TREE: 98fc181ba7e01118b15870ecc0b3c8948e7dc3da
+      SOURCE: 84d72cf13e22244f54bb7e0f8ff1038bde5cfa5d
+      SOURCE_TREE: ee91acad3b48588b4d9304433448ab67eba58188
+      DIAGNOSTIC_SOURCE: b6b0fa35bb6c99288a0e98113cd86af1986810cb
+      DIAGNOSTIC_TREE: 98fc181ba7e01118b15870ecc0b3c8948e7dc3da
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -32,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
           submodules: false
           lfs: false
@@ -43,21 +45,23 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $DIAGNOSTIC_SOURCE"
+          test "$(git rev-parse "$DIAGNOSTIC_SOURCE^{tree}")" = "$DIAGNOSTIC_TREE"
           w=.github/workflows/petro-backup-native-root.yml
           p=app/src/test/java/ru/dikora/app/ui/SwissBackupNativeRootCaptureTest.kt
-          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'M\t%s\nM\t%s\n' "$w" "$p")"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'M\t%s\n' "$w")"
           test "$(git rev-parse HEAD:$p)" = a29ea06f27bccf16abb52de9e30a8b558d096906
           printf '%s  %s\n' 0d9a92b4cf6e1a4ca69dfc5a903a58d397edcff839ec9713702c8e2539f2454b "$p" | sha256sum --check
           python3 - <<'PYDIFF'
           import os,subprocess
           from pathlib import Path
           p='app/src/test/java/ru/dikora/app/ui/SwissBackupNativeRootCaptureTest.kt'
-          old=subprocess.check_output(['git','show',os.environ['SOURCE']+':'+p])
+          old=subprocess.check_output(['git','show',os.environ['DIAGNOSTIC_SOURCE']+':'+p])
           pairs=[
               (b'import ru.dikora.app.data.journal.JournalDatabase\n',b'import ru.dikora.app.data.journal.JournalDatabase\nimport ru.dikora.app.data.knowledge.AssetKnowledgeCatalogProvider\nimport ru.dikora.app.data.knowledge.KnowledgeCatalog\nimport ru.dikora.app.data.knowledge.KnowledgeCatalogLoadResult\nimport ru.dikora.app.data.knowledge.SharedPreferencesKnowledgeCatalogStorage\n'),
               (b'        var privacyCheckOrdinal=0\n',b'        var privacyCheckOrdinal=0\n        var publicCatalogRaw:String?=null\n        var publicCatalogSnapshot:KnowledgeCatalog?=null\n        val readOnlyCatalogStorage by lazy { SharedPreferencesKnowledgeCatalogStorage(context) }\n        val bundledCatalogProvider by lazy { AssetKnowledgeCatalogProvider(context) }\n'),
               (b'                assertTrue("Only empty synthetic domain namespaces",entries.isEmpty())\n',b'                if(ordinal!=16 || privacyCheckOrdinal<=2) {\n                    assertTrue("Only empty synthetic domain namespaces",entries.isEmpty())\n                } else if(entries.isEmpty()) {\n                    assertTrue("Previously observed public bundled catalogue cannot disappear",publicCatalogRaw==null)\n                } else {\n                    // Only the already-observed synthetic public cache initialization is permitted.\n                    // No repository.load/replace/clear: these two readers cannot change persisted data.\n                    assertTrue("Only the known public catalogue key",entries.keys==setOf("catalog_v1"))\n                    val raw=entries["catalog_v1"] as? String\n                    assertTrue("Public catalogue must be a nonempty document",!raw.isNullOrEmpty())\n                    val stored=readOnlyCatalogStorage.load() as? KnowledgeCatalogLoadResult.Success\n                    val snapshot=stored?.catalog\n                    val bundled=bundledCatalogProvider.load().getOrNull()\n                    assertTrue("Exact immutable bundled public catalogue",snapshot!=null&&bundled!=null&&snapshot==bundled)\n                    if(publicCatalogRaw==null) {\n                        publicCatalogRaw=requireNotNull(raw)\n                        publicCatalogSnapshot=requireNotNull(snapshot)\n                    } else {\n                        assertTrue("Public catalogue raw and parsed snapshot unchanged",raw==publicCatalogRaw&&snapshot==publicCatalogSnapshot)\n                    }\n                    assertTrue("Public cache was stable during read-only verification",\n                        context.getSharedPreferences(name,Context.MODE_PRIVATE).getString("catalog_v1",null)==publicCatalogRaw)\n                    println("BACKUP_NATIVE_PUBLIC_CATALOG_OK case=$case check=$privacyCheckOrdinal exact=1 frozen=1")\n                }\n'),
-              (b'restoreDisabled=1 picker=0 archiveActions=0 privateWrites=0 publicCatalogExact=([01]) synthetic=1 physical=0")',b'restoreDisabled=1 picker=0 archiveActions=0 privateWrites=0 publicCatalogExact=${if(publicCatalogRaw!=null)1 else 0} synthetic=1 physical=0")'),
+              (b'restoreDisabled=1 picker=0 archiveActions=0 noWrites=1 synthetic=1 physical=0")',b'restoreDisabled=1 picker=0 archiveActions=0 privateWrites=0 publicCatalogExact=${if(publicCatalogRaw!=null)1 else 0} synthetic=1 physical=0")'),
           ]
           for a,b in pairs:
               assert old.count(a)==1
@@ -68,9 +72,10 @@ jobs:
           git diff --check "$SOURCE" HEAD
           export GIT_INDEX_FILE="$RUNNER_TEMP/exact-backup-native.index"
           git read-tree HEAD
-          test "$(git rev-parse "$SOURCE:$p")" = 17ed747034d7be6d8cb7b44561958a58456e1e6c
-          git update-index --cacheinfo "100644,b08646fb4ba7e06c6dbe59a1da7e69776e7d6c8b,$w"
-          git update-index --cacheinfo "100644,17ed747034d7be6d8cb7b44561958a58456e1e6c,$p"
+          test "$(git rev-parse "$DIAGNOSTIC_SOURCE:$p")" = 17ed747034d7be6d8cb7b44561958a58456e1e6c
+          test "$(git rev-parse "$SOURCE:$p")" = a29ea06f27bccf16abb52de9e30a8b558d096906
+          cmp <(git show "$SOURCE:$p") "$p"
+          git update-index --cacheinfo "100644,4ed2280604ff541debb33140742415e8e54a4be4,$w"
           test "$(git write-tree)" = "$SOURCE_TREE"
           unset GIT_INDEX_FILE
           rm -f "$RUNNER_TEMP/exact-backup-native.index"
@@ -157,15 +162,31 @@ jobs:
           print('BACKUP_NATIVE_PRIOR_NAMESPACE_FAILURE_METADATA_OK')
           base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52196190692'
           r=get('');j=get('/jobs?filter=latest&per_page=100')
-          assert r['id']==52196190692 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['id']==52196190692 and r['head_sha']==os.environ['DIAGNOSTIC_SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
           assert r['path'].split('@',1)[0]=='.github/workflows/petro-backup-native-root.yml'
           assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
           assert j['total_count']==1 and len(j['jobs'])==1
-          x=j['jobs'][0];assert x['id']==161407108077 and x['run_id']==52196190692 and x['head_sha']==os.environ['SOURCE'] and x['name']=='verify' and x['status']=='completed' and x['conclusion']=='success'
+          x=j['jobs'][0];assert x['id']==161407108077 and x['run_id']==52196190692 and x['head_sha']==os.environ['DIAGNOSTIC_SOURCE'] and x['name']=='verify' and x['status']=='completed' and x['conclusion']=='success'
           steps={a['name']:(a['status'],a['conclusion']) for a in x['steps']}
           for n in ('Checkout exact SHA without retained credentials','Verify exact source and capture-only scope','Bind exact prior Backup style4 and donor15 receipts','Render exact normal and large actual Backup root captures','Classify original namespace guard failure without capture acceptance'):
               assert steps.get(n)==('completed','success')
           print('BACKUP_NATIVE_PRIOR_PUBLIC_CATALOG_ORDINAL16_DIAGNOSTIC_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/52197483025'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==52197483025 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-backup-native-root.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          x=j['jobs'][0];assert x['id']==161411252973 and x['run_id']==52197483025 and x['head_sha']==os.environ['SOURCE'] and x['name']=='verify' and x['status']=='completed' and x['conclusion']=='failure'
+          steps={a['name']:(a['status'],a['conclusion']) for a in x['steps']}
+          assert steps.get('Checkout exact SHA without retained credentials')==('completed','success')
+          assert steps.get('Verify exact source and capture-only scope')==('completed','failure')
+          assert steps.get('Bind exact prior Backup style4 and donor15 receipts')==('completed','skipped')
+          assert steps.get('Render exact normal and large actual Backup root captures')==('completed','skipped')
+          assert steps.get('Require two real routes and exact read-only capture proofs')==('completed','failure')
+          assert steps.get('Validate exact two original PNGs and create provenance manifest')==('completed','skipped')
+          assert steps.get('Upload only verified synthetic Backup root screenshots and manifest')==('completed','skipped')
+          print('BACKUP_NATIVE_PRIOR_BYTE_GUARD_FAILURE_METADATA_OK')
           PY
       - name: Render exact normal and large actual Backup root captures
         shell: bash
