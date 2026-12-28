@@ -1,0 +1,314 @@
+name: DALVETER Profile compact heading native root capture (no packages)
+on:
+  push:
+    branches: ['integration/petro-profile-heading-capture-20261227']
+    paths: ['.github/workflows/petro-profile-heading-capture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-profile-heading-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-profile-heading-capture-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0fdb5da855df6477e490696d8a164e5f49f9ac3e' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[profile-heading-capture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 0fdb5da855df6477e490696d8a164e5f49f9ac3e
+      SOURCE_TREE: 9d38ada8226a5e7da491958471fb2d5bb2890d96
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact source and capture-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-profile-heading-capture.yml
+          p=app/src/test/java/ru/dikora/app/ui/SwissProfileNativeRootCaptureTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$p")"
+          test "$(git rev-parse HEAD:$p)" = 017f41726bbe37df601099aaf9c5d71da65825da
+          printf '%s  %s\n' cef7e262bb2dd0fbd7f03b48ccb5ecab98e1acc1413ac4f4d178aa08d5eba646 "$p" | sha256sum --check
+          git diff --check "$SOURCE" HEAD
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-profile-native.index"
+          git read-tree HEAD
+          git update-index --force-remove -- "$w" "$p"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-profile-native.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt)" = a3f3a02c3820fe1bf0dac556cf6996f5af81db01
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt") "app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissProfileHeadingRootUiTest.kt)" = 46db3ea0346d61da6cd16824418771db95c2aded
+          cmp <(git show "$SOURCE:app/src/test/java/ru/dikora/app/ui/SwissProfileHeadingRootUiTest.kt") "app/src/test/java/ru/dikora/app/ui/SwissProfileHeadingRootUiTest.kt"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissProfileCardsRoleRootUiTest.kt)" = cf3d9d774ad8f805ad6dbd3e0ab9b6ae9be0624f
+          cmp <(git show "$SOURCE:app/src/test/java/ru/dikora/app/ui/SwissProfileCardsRoleRootUiTest.kt") "app/src/test/java/ru/dikora/app/ui/SwissProfileCardsRoleRootUiTest.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 238bfe62e8e8531cccefe78510b5c7091ad04abc
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/DikoraApp.kt") "app/src/main/java/ru/dikora/app/DikoraApp.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = f395347db9c7c80d2c86383bbd8f84d2043787be
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt") "app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt)" = dde697814c35ac2c69e4567afde144bd9104c712
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt") "app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt)" = af488a2d7d88969afdf599ec43c74452b416b8f9
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt") "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt)" = 1433dd08ffa978a186bf305d3c43dd3f36f164bb
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt") "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 2e5d804f4f44a704af487d53b0653875a4c19535
+          cmp <(git show "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt") "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          cmp <(git show "$SOURCE:app/src/main/assets/knowledge/catalog-v1.json") "app/src/main/assets/knowledge/catalog-v1.json"
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          cmp <(git show "$SOURCE:app/build.gradle.kts") "app/build.gradle.kts"
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          cmp <(git show "$SOURCE:gradle/verify-no-packaging.init.gradle") "gradle/verify-no-packaging.init.gradle"
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          cmp <(git show "$SOURCE:gradle/preview-screenshots.init.gradle") "gradle/preview-screenshots.init.gradle"
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-profile-native-root" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/profile-native-root-png" >> "$GITHUB_ENV"
+          echo 'PROFILE_NATIVE_ROOT_SCOPE_OK exact capture-only no production changes'
+      - name: Bind exact prior native Profile capture and strict heading GREEN receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          records=[
+              (52200071593,161419590529,'b765dca7d292f6465f54f8d8f1fa82c773822c0e','.github/workflows/petro-profile-native-root.yml',
+               ('Verify exact source and capture-only scope','Bind exact prior strict Profile2 and Backup public catalogue receipts','Render exact normal and large actual Profile root captures','Require two real routes and exact read-only capture proofs','Validate exact two original PNGs and create provenance manifest','Upload only verified synthetic Profile root screenshots and manifest')),
+              (52202433220,161427113210,'0fdb5da855df6477e490696d8a164e5f49f9ac3e','.github/workflows/petro-profile-heading-green.yml',
+               ('Verify exact RED parent and only compact heading literal','Bind exact prior Profile and actual strict heading RED receipts','Run exact normal and large Profile heading root tests','Require exact two normal and compact heading GREENs'))]
+          for run,job,head,path,names in records:
+              base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+str(run)
+              def get(suffix):
+                  assert suffix in ('','/jobs?filter=latest&per_page=100')
+                  url=base+suffix
+                  req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+                  with opener.open(req,timeout=30) as reply:
+                      assert reply.geturl()==url and reply.status==200
+                      data=reply.read(2000001);assert len(data)<=2000000
+                      return json.loads(data)
+              r=get('');j=get('/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['path'].split('@',1)[0]==path
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              x=j['jobs'][0];assert x['id']==job and x['run_id']==run and x['head_sha']==head and x['name']=='verify' and x['status']=='completed' and x['conclusion']=='success'
+              steps={a['name']:(a['status'],a['conclusion']) for a in x['steps']}
+              for n in ('Checkout exact SHA without retained credentials',)+names:assert steps.get(n)==('completed','success')
+          print('PROFILE_NATIVE_PRIOR_COMPACT_GREEN_CAPTURE_OK')
+          PY
+      - name: Render exact large actual Profile compact heading capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest)
+          cls=ru.dikora.app.ui.SwissProfileNativeRootCaptureTest
+          for scope in Large; do
+            filters=(--tests "$cls.captureProfile$scope")
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/profile-native-$scope-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/profile-native-$scope-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/profile-native-$scope-dry.txt"; then exit 1; fi
+            bash scripts/ci/cache-robolectric-sdks.sh
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/profile-native-$scope.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/profile-native-$scope-rc"
+            echo "PROFILE_NATIVE_CAPTURE_GRADLE_RC scope=$scope rc=$rc"
+            sed -nE 's#^e: .*[/](SwissProfileNativeRootCaptureTest)\.kt:([0-9]+):([0-9]+).*#PROFILE_NATIVE_CAPTURE_COMPILE_FRAME \1 \2 \3#p' "$RUNNER_TEMP/profile-native-$scope.log" | head -20 || true
+            test "$rc" = 0 || test "$rc" = 1
+            mkdir "$RUNNER_TEMP/profile-native-$scope-xml"
+            cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/profile-native-$scope-xml/"
+          done
+      - name: Require exact large heading and actual read-only route proof
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP']);cls='ru.dikora.app.ui.SwissProfileNativeRootCaptureTest'
+          proof={};good=[]
+          for scope,case,w,h,font,name in [('Large','large',320,844,200,'profile-root-large.png')]:
+              try:
+                  files=list((temp/('profile-native-'+scope+'-xml')).glob('TEST-*.xml'))
+                  assert [p.name for p in files]==['TEST-'+cls+'.xml']
+                  p=files[0];assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+                  root=ET.parse(p).getroot()
+                  assert root.get('name')==cls and root.get('tests')=='1' and root.get('skipped')=='0' and root.get('errors')=='0'
+                  rows=list(root.iter('testcase'))
+                  assert len(rows)==1 and rows[0].get('name')=='captureProfile'+scope and rows[0].get('classname')==cls and rows[0].find('skipped') is None
+                  e=rows[0].findall('failure')+rows[0].findall('error')
+                  out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+                  for l in out:
+                      if re.fullmatch(r'(?:PROFILE_NATIVE_(?:CAPTURE|ROOT)_OK|STAGE2_JOURNAL_(?:FIXTURE|GUARD|FIXTURE_RELEASE)) [A-Za-z0-9_= ]+',l):print(l)
+                  for failure in e:
+                      for frame in re.findall(r'SwissProfileNativeRootCaptureTest\.kt:([0-9]{1,5})',failure.text or '')[:8]:print('PROFILE_NATIVE_SAFE_FRAME',frame)
+                  native_matches=[native_m for l in out if (native_m:=re.fullmatch(r'PROFILE_NATIVE_CAPTURE_OK case='+case+f' width={w} height={h} font={font} colors=([0-9]+) ink=([0-9]+) bg=([0-9]+) contrastMilli=([0-9]+) dock=1 synthetic=1 physical=0',l))]
+                  headings=[hm for l in out if (hm:=re.fullmatch(r'PROFILE_NATIVE_COMPACT_HEADING_OK case=large old=0 compact=1 lines=1 firstEnd=11 finalEnd=11 widthDp=284 visibleWidthDp=284 heightDp=38 visibleHeightDp=38 font=14 lineHeight=19 trackingMilliSp=600 bold=1 heading=1 complete=1 contrastMilli=([0-9]+) actualCard=1',l))]
+                  for hm in headings:print(hm.group(0))
+                  route_matches=[route_m for l in out if (route_m:=re.fullmatch(r'PROFILE_NATIVE_ROOT_OK case='+case+r' route=1 back=1 dock=1 rows=7 labels=19 minContrastMilli=([0-9]+) controls48=8 switchOff=1 settingsActions=0 picker=0 archiveActions=0 privateWrites=0 publicCatalogExact=([01]) synthetic=1 physical=0',l))]
+                  release=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE ')]
+                  fixtures=[l for l in out if l.startswith('STAGE2_JOURNAL_FIXTURE ')]
+                  guards=[l for l in out if l.startswith('STAGE2_JOURNAL_GUARD ')]
+                  journal=len(release)==1 and len(fixtures)==1 and len(guards)>=4 and all(l.endswith('accepted=1') for l in release+fixtures+guards)
+                  probes=[];public_checks=[]
+                  for l in out:
+                      m=re.fullmatch(r'PROFILE_NATIVE_NAMESPACE_DIAG case='+case+r' check=([1-9][0-9]?) ordinal=([0-9]|1[0-7]) keys=([0-9]{1,5}) capped=([01])',l)
+                      if m:
+                          check,ordinal,keys,capped=map(int,m.groups())
+                          assert check<=32 and keys<=10000 and capped==0
+                          print(l);probes.append((check,ordinal,keys))
+                      m=re.fullmatch(r'PROFILE_NATIVE_PUBLIC_CATALOG_OK case='+case+r' check=([1-9][0-9]?) exact=1 frozen=1',l)
+                      if m:print(l);public_checks.append(int(m.group(1)))
+                  maxcheck=max((c for c,_,_ in probes),default=0)
+                  privacy=maxcheck>=6 and [(c,o) for c,o,_ in probes]==[(c,o) for c in range(1,maxcheck+1) for o in range(18)]
+                  privacy=privacy and all(k==0 or (c>=3 and o==17 and k==1) for c,o,k in probes)
+                  nonempty=[c for c,o,k in probes if o==17 and k==1]
+                  privacy=privacy and public_checks==nonempty and (not nonempty or nonempty==list(range(nonempty[0],maxcheck+1)))
+                  roles=[]
+                  for l in out:
+                      m=re.fullmatch(r'PROFILE_CARDS_DIAG_ROW case='+case+r' index=([0-6]) role=button leftDp=([0-9]+) widthDp=([0-9]+) heightDp=([0-9]+) labels=2 click=1 fullVisible=1',l)
+                      if m:print(l);roles.append(tuple(map(int,m.groups())))
+                  role_ok=[a[0] for a in roles]==list(range(7)) and all(a[2]>=48 and a[3]>=48 for a in roles)
+                  role_ok=role_ok and out.count('PROFILE_CARDS_DIAG_SWITCH case='+case+' role=switch off=1 observedOnly=1 labels=2 click=1')==1
+                  role_ok=role_ok and out.count('PROFILE_CARDS_ROLE_TERMINAL case='+case+' valid=7 expected=7 actualBack=1 switchUntouched=1')==1
+                  rc=(temp/('profile-native-'+scope+'-rc')).read_text().strip()=='0'
+                  ok=not e and len(native_matches)==1 and len(route_matches)==1 and journal and rc and privacy and role_ok and len(headings)==1 and int(headings[0].group(1))>=4500
+                  if ok:
+                      colors,ink,bg,contrast=map(int,native_matches[0].groups())
+                      ok=8<=colors<=10000 and 20<=ink<=w*h and 20<=bg<=w*h and contrast>=4500 and int(route_matches[0].group(1))>=4500 and int(route_matches[0].group(2))==int(bool(nonempty))
+                      if ok:proof[name]={'case':case,'width':w,'height':h,'font_scale':font/100,'sampled_colors':colors,'label_ink_pixels':ink,'contrast_milli':contrast,'bg_pixels':bg,'public_catalog_exact':bool(nonempty)}
+                  good.append(ok)
+                  print(f'PROFILE_NATIVE_CAPTURE_COMPARE case={case} accepted={int(ok)} journal={int(journal)}')
+              except (AssertionError,OSError,ET.ParseError,ValueError):
+                  print(f'PROFILE_NATIVE_CAPTURE_COMPARE case={case} accepted=0 structural=0')
+                  good.append(False)
+          assert good==[True] and len(proof)==1
+          (temp/'profile-native-proof.json').write_text(json.dumps(proof,sort_keys=True))
+          print('PROFILE_NATIVE_COMPACT_ACTUAL1_OK route1 back1 roles7 labels19 controls48=8 switchOff1 settingsActions0 picker0 archiveActions0 heading1 fullOneLine1 synthetic1 physical0 packages0')
+          PY
+      - name: Validate exact one original PNG and create provenance manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,json,struct,zlib,hashlib
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          expected={'profile-root-large.png'}
+          entries=list(d.iterdir());assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          proof=json.loads((Path(os.environ['RUNNER_TEMP'])/'profile-native-proof.json').read_text())
+          assert set(proof)==expected
+          records=[];file_hashes=set();pixel_hashes=set()
+          def paeth(a,b,c):
+              p=a+b-c;pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes();assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8;chunks=[];seen_chunks=set();header=None;ended=False;data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8]);assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n];assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT':assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13;header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(proof[file.name]['width'],proof[file.name]['height'],8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed;chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks;ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB':assert n==1 and c[0] in range(4)
+                      if k==b'sBIT':assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT':data_closed=True
+                  seen_chunks.add(k);pos+=n+12
+                  if ended:break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels;size=(stride+1)*h
+              z=zlib.decompressobj();raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256()
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)];assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  if channels==4:assert all(row[j]==255 for j in range(3,stride,4))
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):seen_colors.add(tuple(rgb[x:x+3]))
+                  prev=row
+              assert len(seen_colors)==proof[file.name]['sampled_colors']>=8
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes
+              file_hashes.add(digest);pixel_hashes.add(pixels)
+              record=dict(proof[file.name],name=file.name,sha256=digest,pixel_sha256=pixels,opaque=True,actual_dock=True)
+              records.append(record)
+              print('PROFILE_NATIVE_PNG_OK',file.name,w,h,digest,pixels)
+          assert len(records)==len(file_hashes)==len(pixel_hashes)==1
+          manifest={'kind':'synthetic_robolectric_actual_dikora_root_profile','physical_device':False,'actual_user_data':False,'settings_actions':0,'archive_actions':0,'picker_launches':0,'private_record_writes':0,'only_allowed_initialization':'exact bundled public catalogue if materialized',
+              'exact_source_commit':os.environ['SOURCE'],'exact_source_tree':os.environ['SOURCE_TREE'],'capture_commit':os.environ['GITHUB_SHA'],
+              'prior_heading_green_run':52202433220,'prior_native_profile_capture_run':52200071593,'theme':'Swiss','locale':'ru-rRU','sdk':34,'density_dpi':160,
+              'files':records,'note':'Empty owned guest native Profile root. Updated large scrolled compact privacy heading and actual data-access card. No entire-page or physical-phone claim. No settings/data/permission/archive operations.',
+              'root_routes':1,'back_actions':1,'actual_dock':True,'observed_switch_off':True,'internet_permission_denied_shadow':True,'full_integration_acceptance_claim':False}
+          with (d/'profile-native-root.manifest.json').open('x',encoding='utf-8') as f:json.dump(manifest,f,sort_keys=True,indent=2);f.write('\n')
+          assert {p.name for p in d.iterdir()}==expected|{'profile-native-root.manifest.json'}
+          print('PROFILE_NATIVE_CAPTURE_MANIFEST_OK exact1 synthetic1 physical0 archiveActions0')
+          PY
+      - name: Upload only verified compact Profile screenshot and manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-profile-heading-capture-evidence
+          path: |
+            ${{ runner.temp }}/profile-native-root-png/profile-root-large.png
+            ${{ runner.temp }}/profile-native-root-png/profile-native-root.manifest.json
+          if-no-files-found: error
+          retention-days: 7
