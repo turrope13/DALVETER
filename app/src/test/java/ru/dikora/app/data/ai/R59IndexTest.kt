@@ -13,6 +13,8 @@ class R59IndexTest {
         val raw = java.io.File("src/main/assets/knowledge/catalog-v1.json").readText()
         val cards = readR59(raw)
         val rows = JSONObject(raw).getJSONArray("articles")
+        check(wantsR59Overview("Расскажи про удод"))
+        check(r59Overview(checkNotNull(cards["удод"])).contains("Аннотация"))
         var count = 0
         var tax = 0
         var regional = 0
@@ -25,7 +27,7 @@ class R59IndexTest {
             check(cards[r59Key(q)] == card)
             check(r59PublicPrompt(card) != q)
             val answer = r59Details(q, card)
-            if (card.size == 6) {
+            if (card.size == 8) {
                 regional++
                 check(answer.contains(a.getString("regionalNotes")))
                 check(answer.contains("https://api.gbif.org/v1/occurrence/search?"))
