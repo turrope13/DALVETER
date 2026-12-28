@@ -465,7 +465,8 @@ private fun SwissHubLayout(
                             val base = rowIndex * columns
                             val peerWidthPx = if (row.size == 1) widthPx else
                                 (widthPx - with(density) { gap.roundToPx() }) / 2
-                            val horizontal = row.size == 1 && font < 1.3f && pageWidth.value >= 280f
+                            val horizontal = row.size == 1 && pageWidth.value >= 280f &&
+                                (font < 1.3f || (conciseKit && font in 1.3f..2f))
                             val textWidthPx = (peerWidthPx - with(density) {
                                 (if (horizontal) 100.dp else 12.dp).roundToPx() }).coerceAtLeast(1)
                             val itemStyle = MaterialTheme.typography.titleMedium.copy(fontSize = if (header == HubV2Header.TOOLS) 15.sp else 16.sp,
