@@ -391,13 +391,14 @@ private fun SwissHubLayout(
                 letterSpacing = 0.sp)
             // The More index prioritizes direct actions; detailed search metadata remains in the action model.
             val conciseMore = header == HubV2Header.MORE
+            val conciseTools = header == HubV2Header.TOOLS && fieldKitArtwork.isNotEmpty()
             Column(Modifier.fillMaxWidth().dvTestTag("${header.rootTag}-swiss"),
                 verticalArrangement = Arrangement.spacedBy(if (conciseMore) 0.dp else 12.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Column(Modifier.padding(horizontal = 18.dp)) {
-                        if (!conciseMore) SwissHubMasthead(header.rootTag, swiss, pageWidth.value, font)
+                        if (!conciseMore && !conciseTools) SwissHubMasthead(header.rootTag, swiss, pageWidth.value, font)
                         DalveterHubCompleteText(title, titleStyle, swiss.ink, widthPx, Modifier.semantics { heading() })
-                        subtitle?.takeIf { !conciseMore && it.isNotBlank() }?.let {
+                        subtitle?.takeIf { !conciseMore && !conciseTools && it.isNotBlank() }?.let {
                             DalveterHubCompleteText(it, bodyStyle, swiss.mutedInk, widthPx)
                         }
                     }
@@ -430,7 +431,8 @@ private fun SwissHubLayout(
                         // Light, dark and custom Swiss use the same measured direct-kit geometry.
                         // Keep art opaque and the shared caption readable on the resolved canvas;
                         // filtering, large type and other hubs retain their existing layouts.
-                        val kitEligible = header == HubV2Header.TOOLS && columns == 2 &&
+                        val conciseKit = conciseTools && section.actions.all { fieldKitArtwork.containsKey(it) }
+                        val kitEligible = !conciseKit && header == HubV2Header.TOOLS && columns == 2 &&
                             appearance.basePalette == AppearanceBasePalette.SWISS &&
                             swiss.canvas.alpha == 1f && swiss.panel.alpha == 1f && swiss.mutedInk.alpha == 1f &&
                             dalveterSwissContrast(swiss.mutedInk, swiss.canvas) >= 4.5f &&
@@ -447,7 +449,7 @@ private fun SwissHubLayout(
                         val showInsets = kitEligible &&
                             captionMeasure?.let { it.lineCount == 1 && !it.didOverflowWidth && !it.didOverflowHeight } == true &&
                             headingMeasure?.let { it.lineCount == 1 && !it.didOverflowWidth && !it.didOverflowHeight } == true
-                        if (!conciseMore && section.title.isNotBlank()) {
+                        if (!conciseMore && !conciseKit && section.title.isNotBlank()) {
                             if (showInsets) {
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(gap)) {
@@ -471,17 +473,17 @@ private fun SwissHubLayout(
                             val peerTitleHeightPx = if (row.size == 1) 0 else row.maxOf {
                                 hubMeasuredTextHeightPx(measurer, it.label, itemStyle, textWidthPx)
                             }
-                            if (row.size == 1) SwissHubActionRow(if (conciseMore) row.single().copy(subtitle = null) else row.single(), "dalveter-hub-section-$sectionIndex-action-$base",
+                            if (row.size == 1) SwissHubActionRow(if (conciseMore || conciseKit) row.single().copy(subtitle = null) else row.single(), "dalveter-hub-section-$sectionIndex-action-$base",
                                 Modifier.fillMaxWidth(), row.single() === primaryAction, horizontal, textWidthPx,
                                 peerTitleHeightPx, itemStyle, bodyStyle.copy(fontSize=11.sp,lineHeight=15.sp), swiss, pageWidth.value, font,
-                                if (header == HubV2Header.OUTING) 66.dp else if (conciseMore) 52.dp else 119.dp)
+                                if (header == HubV2Header.OUTING) 66.dp else if (conciseMore) 52.dp else if (conciseKit) 60.dp else 119.dp)
                             else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                                 horizontalArrangement = Arrangement.spacedBy(gap)) {
                                 row.forEachIndexed { index, action ->
-                                    SwissHubActionRow(action, "dalveter-hub-section-$sectionIndex-action-${base + index}",
+                                    SwissHubActionRow(if (conciseKit) action.copy(subtitle = null) else action, "dalveter-hub-section-$sectionIndex-action-${base + index}",
                                         Modifier.weight(1f).fillMaxHeight(), action === primaryAction, false,
                                         textWidthPx, peerTitleHeightPx, itemStyle, bodyStyle.copy(fontSize=11.sp,lineHeight=15.sp), swiss, pageWidth.value, font,
-                                        if (header == HubV2Header.OUTING) 66.dp else if (conciseMore) 52.dp else 119.dp,
+                                        if (header == HubV2Header.OUTING) 66.dp else if (conciseMore) 52.dp else if (conciseKit) 60.dp else 119.dp,
                                         artwork = if (showInsets) fieldKitArtwork[action] else null)
                                 }
                             }
