@@ -1,17 +1,26 @@
 const http=require('node:http'),crypto=require('node:crypto')
 const cards=[["fish-perch-eu","Окунь речной","Perca fluviatilis","https://www.gbif.org/taxon/6V3PB"],["gear-layering","Одежда слоями для переменчивой погоды","Базовый слой отводит влагу, утепляющий удерживает тепло, наружный защищает от ветра и осадков.","https://www.rei.com/learn/expert-advice/layering-basics.html?related-style-id=203404"],["guide-first-outing","Первый выход: маршрут и план возврата","Оцени условия заранее, учти время возврата и держи группу вместе.","https://home.nps.gov/articles/hiking-safety.htm"],["guide-leave-no-trace","Бережное наблюдение за природой","Наблюдай через оптику, не приманивай животных кормом.","https://home.nps.gov/articles/000/wildlifewatching.htm"]]
+const catalog=require('./catalog.cjs')
+const findArticle=catalog.attach(cards,catalog.load())
 const no='Недостаточно проверенных данных R59.'
 function lookup(q){
+ const article=findArticle(q)
+ if(article>=0)return article
  if(/съе|гриб|доз|яд|бол|лекар|руж|патрон|уби|травм|леч|опас|можно ли есть/i.test(q))return -1
  const hits=[/окун.*(латин|науч)|(?:латин|науч).*окун/i,/сло[яеиёв].*одеж|одеж.*сло/i,/перв.*поход|план.*маршрут/i,/наблюд.*животн/i].flatMap((r,i)=>r.test(q)?[i]:[])
  return hits.length===1?hits[0]:-1
 }
 async function select(q,signal){
- const r=await fetch('http://127.0.0.1:11449/api/chat',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:signal||AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,messages:[{role:'system',content:'Есть ли в справке полезная информация по теме вопроса? Ответь только ДА или НЕТ. Если данных нет, ответь НЕТ.'},{role:'user',content:'Вопрос: '+JSON.stringify(q)+'\nСправка: '+(cards[lookup(q)]?.slice(1,3).join('. ')||'Нет данных')}],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:32}})})
+ const index=lookup(q)
+ if(index<0)return [-1,0,0]
+ const card=cards[index]
+ const prompt=index<4?q:card[4]?'Какое научное название у вида «'+card[1]+'»?':'Есть ли в справочнике статья «'+card[1]+'»?'
+ const r=await fetch('http://127.0.0.1:11449/api/chat',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:signal||AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,messages:[{role:'system',content:card[4]?'Извлеки из справки только латинское название вида. Верни два латинских слова без пояснений.':'Есть ли в справке полезная информация по теме вопроса? Ответь только ДА или НЕТ. Если данных нет, ответь НЕТ.'},{role:'user',content:'Вопрос: '+JSON.stringify(prompt)+'\nСправка: '+(cards[lookup(q)]?.slice(1,3).join('. ')||'Нет данных')}],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:32}})})
  if(!r.ok)throw Error()
  const b=await r.json()
  if(!b.done)throw Error()
- return [/^да[.!]?$/i.test(b.message.content.trim())?lookup(q):-1,b.eval_count,b.eval_duration]
+ const match=card[4]?b.message.content.trim()===card[4]:/^да[.!]?$/i.test(b.message.content.trim())
+ return [match?index:-1,b.eval_count,b.eval_duration]
 }
 function gateway(keys,pick=select,ms=27000,guests=false){
  // Guest signatures prove key possession only. No account or app attestation.
@@ -97,5 +106,5 @@ function gateway(keys,pick=select,ms=27000,guests=false){
  app.maxConnections=16
  return app
 }
-module.exports={gateway,lookup,select}
+module.exports={gateway,lookup,select,cards}
 if(require.main===module)gateway((process.env.DALVETER_DEVICES||'').split(',').filter(Boolean),select,27000,process.env.DALVETER_GUESTS==='1').listen(11451,'127.0.0.1')
