@@ -15,7 +15,7 @@ class AiRepository(
     val internetSearchEngine: InternetSearchEngine = InternetSearchEngine(),
     val cloudProvider: CloudAiProvider = CloudAiProvider(),
     val localLlmProvider: LocalLlmProvider? = null,
-    private val labCredential: (() -> String?)? = null
+    private val labEndpoint: java.net.URL? = null
 ) {
     fun load(): AiLoadResult = storage.load()
 
@@ -155,6 +155,7 @@ class AiRepository(
         mode: AiMode,
         encyclopediaOnly: Boolean,
     ): AiWriteResult {
+        val enroll = prompt.trim().equals("/доступ", true) && mode == AiMode.LOCAL && !encyclopediaOnly
         val hybrid = prompt.trimStart().startsWith("/онлайн", true)
         val question = if (hybrid) {
             if (encyclopediaOnly || mode != AiMode.LOCAL)
@@ -180,7 +181,7 @@ class AiRepository(
         val fixedAppHelp = AiTopicRouting.isFixedAppHelp(question)
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
         val taxon = if (!encyclopediaOnly && mode == AiMode.LOCAL) taxonQuery(question) else null
-        val context = if (taxon != null || hybrid || fieldGuide != null) {
+        val context = if (enroll || taxon != null || hybrid || fieldGuide != null) {
             AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false)
         } else if (encyclopediaOnly) try {
             gateway.read(preferences.copy(usePersonalData = false), AiLaunchContext(), AiModule.KNOWLEDGE)
@@ -198,7 +199,7 @@ class AiRepository(
         val isGearPriceSearch = listOf("найди", "купить", "цена", "цены", "дешевле", "эхолот", "катушк", "палатк", "комплект").any { question.contains(it, true) } &&
             (question.contains("руб", true) || question.contains("купить", true) || question.contains("дешев", true) || question.contains("эхолот", true) || question.contains("катушк", true))
         val structured = useLocalEvidence(requested, mode, conversation.context)
-        val productReport = if (taxon == null && !hybrid && fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
+        val productReport = if (!enroll && taxon == null && !hybrid && fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
             internetSearchEngine.searchProducts(question, isOnline = true, context.records)
         } else null
 
@@ -222,18 +223,23 @@ class AiRepository(
         } else ""
 
         // 2. Provider resolution: Local Neural (Qwen) -> Cloud (BYOK) -> Local Core 3.0 Fallback
-        var answer = if (fieldGuide != null) {
+        var answer = if (enroll) {
+            val publicId = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                try { LabDevice.enroll() } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+            }
+            AiAnswer(text = publicId?.let { "Открытый ключ для регистрации устройства у администратора DALVETER. Доступ требует одобрения.\n$it" }
+                ?: "Не удалось создать ключ. Офлайн-справка доступна.", mode = mode, insufficientData = publicId == null, evidenceSummary = "Локально")
+        } else if (fieldGuide != null) {
             fieldGuide
         } else if (taxon != null) {
             val fact = try { gateway.publicTaxon(taxon) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
             AiAnswer(text = fact ?: "Однозначного подтверждения нет. После /вид укажи точное русское или латинское название.", mode = mode, insufficientData = fact == null, evidenceSummary = "Офлайн · таксономия")
         } else if (hybrid) {
             val card = labCard(question)
-            val key = if (preferences.providerMode == AiProviderMode.AUTO && card != null && !structured)
-                (try { labCredential?.invoke() } catch (e: CancellationException) { throw e } catch (_: Exception) { null })?.takeIf { it.matches(Regex("[a-f0-9]{64}")) } else null
-            val matched = if (key != null && card != null) labRef(question, key) == card[0] else false
+            val matched = preferences.providerMode == AiProviderMode.AUTO && card != null && !structured &&
+                labEndpoint != null && labRef(question, labEndpoint) == card[0]
             val note = if (!matched) "" else when (card?.get(0)) {
-                "fish-perch-eu" -> "Сверено научное название. По нему нельзя подтвердить признаки конкретной рыбы."
+                "fish-perch-eu" -> "Поиск по латинскому названию ведёт к карточке вида. По нему нельзя подтвердить признаки конкретной рыбы."
                 "gear-layering" -> "Комплект подбирают по условиям выхода."
                 "guide-first-outing" -> "Рекомендация не устанавливает правила для конкретной территории."
                 else -> "Если зверь подходит, дай ему пространство."
@@ -346,7 +352,7 @@ class AiRepository(
         mode: AiMode,
         onToken: suspend (String) -> Unit
     ): AiWriteResult {
-        if (prompt.trimStart().startsWith("/онлайн", true) || taxonQuery(prompt) != null) return ask(conversationId, prompt, mode)
+        if (prompt.trim().equals("/доступ", true) || prompt.trimStart().startsWith("/онлайн", true) || taxonQuery(prompt) != null) return ask(conversationId, prompt, mode)
         val question = sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot
@@ -578,9 +584,13 @@ internal fun labCard(q: String): List<String>? {
     )[index]
 }
 
-private suspend fun labRef(question: String, key: String): String? =
+private suspend fun labRef(question: String, endpoint: java.net.URL): String? =
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        val connection = java.net.URL("https://nimble-hedgehog-2471.a.tuna.free/v1/ask").openConnection() as javax.net.ssl.HttpsURLConnection
+        if (endpoint.protocol != "https" || endpoint.file != "/v1/ask" || endpoint.userInfo != null) return@withContext null
+        val payload = org.json.JSONObject().put("question", question).toString().toByteArray(Charsets.UTF_8)
+        val auth = try { LabDevice.authorization(payload) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+            ?: return@withContext null
+        val connection = try { endpoint.openConnection() as javax.net.ssl.HttpsURLConnection } catch (_: java.io.IOException) { return@withContext null }
         try {
             connection.instanceFollowRedirects = false
             connection.useCaches = false
@@ -589,8 +599,7 @@ private suspend fun labRef(question: String, key: String): String? =
             connection.requestMethod = "POST"
             connection.doOutput = true
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-            connection.setRequestProperty("Authorization", "Bearer $key")
-            val payload = org.json.JSONObject().put("question", question).toString().toByteArray(Charsets.UTF_8)
+            connection.setRequestProperty("Authorization", auth)
             connection.setFixedLengthStreamingMode(payload.size)
             currentCoroutineContext().ensureActive()
             connection.outputStream.use { it.write(payload) }
