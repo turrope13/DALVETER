@@ -50,6 +50,9 @@ internal class SafetyRecoveryRefreshHolder {
     private var displayed = SafetyRecoveryProjectionState.CHECKING
     private var active: SafetyRecoveryRefreshTicket? = null
     private var queued = false
+    private var activeExpired = false
+    // A presentation deadline is not a recorded incident and has no correlation.
+    private var deadlineWarning = false
     private var unresolved = false
     private var pendingCorrelation: SafetyRecoveryCorrelation? = null
     private var previouslyResolved = false
@@ -62,13 +65,19 @@ internal class SafetyRecoveryRefreshHolder {
             return null
         }
         // Never hide an existing warning during IO or cache a prior optimistic state.
-        if (!unresolved) displayed = SafetyRecoveryProjectionState.CHECKING
+        if (!unresolved && !deadlineWarning) displayed = SafetyRecoveryProjectionState.CHECKING
         return SafetyRecoveryRefreshTicket().also { active = it }
     }
 
     /** Presentation deadline only; never completes IO or starts a queued refresh. */
     @Synchronized fun expirePresentation(ticket: SafetyRecoveryRefreshTicket) {
-        // Deny-default stub: deliberate behavioral RED, not wired to the host.
+        if (active !== ticket || activeExpired) return
+        activeExpired = true
+        // Do not turn a missed deadline into an observed incident or erase a known one.
+        if (!unresolved) {
+            deadlineWarning = true
+            displayed = SafetyRecoveryProjectionState.AMBIGUOUS
+        }
     }
 
     @Synchronized fun complete(
@@ -76,16 +85,28 @@ internal class SafetyRecoveryRefreshHolder {
         observation: SafetyRecoveryRefreshObservation
     ): SafetyRecoveryRefreshTicket? {
         if (active !== ticket) return null // Stale, duplicate or another holder's ticket.
+        val expired = activeExpired
+        activeExpired = false
+        // Timeout is presentation-only. Only actual completion advances the active ticket.
+        // Late optimistic observations cannot dismiss any warning, even without queued IO.
+        val warning = observation.state == SafetyRecoveryProjectionState.PENDING ||
+            observation.state == SafetyRecoveryProjectionState.AMBIGUOUS ||
+            observation.state == SafetyRecoveryProjectionState.CHECKING
         if (queued) {
             queued = false
             // A newer refresh is already owed. An older warning can remain visible, but
             // an optimistic outcome is not published while that newer observation is pending.
-            if (observation.state == SafetyRecoveryProjectionState.PENDING ||
-                observation.state == SafetyRecoveryProjectionState.AMBIGUOUS) applyObservation(observation)
+            if (warning && (expired || observation.state != SafetyRecoveryProjectionState.CHECKING)) {
+                deadlineWarning = false
+                applyObservation(observation)
+            }
             return SafetyRecoveryRefreshTicket().also { active = it }
         }
         active = null
-        applyObservation(observation)
+        if (!expired || warning) {
+            deadlineWarning = false
+            applyObservation(observation)
+        }
         return null
     }
 
