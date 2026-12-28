@@ -56,7 +56,11 @@ internal class PcHttpsCall(
 
 internal fun interface PcHttpsIo {
     suspend fun execute(call: PcHttpsCall): PcV2WireResponse
+    suspend fun executeAuthorized(call: PcHttpsCall, permit: PcServerPermit): PcV2WireResponse =
+        if (permit.stillCurrent()) execute(call) else PcV2WireResponse(403,byteArrayOf())
 }
+
+private class PcHttpsAdmissionDenied : Exception()
 
 private fun httpsUri(value: String): URI? = try {
     URI(value).takeIf { it.scheme == "https" && it.host != null && it.rawUserInfo == null &&
@@ -68,7 +72,12 @@ private fun httpsUri(value: String): URI? = try {
 internal class AndroidPcHttpsIo(
     private val open: (URL) -> HttpsURLConnection = { it.openConnection(Proxy.NO_PROXY) as HttpsURLConnection },
 ) : PcHttpsIo {
-    override suspend fun execute(call: PcHttpsCall): PcV2WireResponse {
+    override suspend fun execute(call: PcHttpsCall): PcV2WireResponse = executeInternal(call,null)
+    override suspend fun executeAuthorized(call: PcHttpsCall, permit: PcServerPermit): PcV2WireResponse =
+        executeInternal(call,permit)
+
+    private suspend fun executeInternal(call: PcHttpsCall, permit: PcServerPermit?): PcV2WireResponse {
+        if (permit?.stillCurrent()==false) return PcV2WireResponse(403,byteArrayOf())
         val uri = httpsUri(call.url) ?: return PcV2WireResponse(400,byteArrayOf())
         if (call.method !in setOf("GET","POST") || call.responseLimit !in 1..16384 ||
             call.timeoutMillis !in 1000..35000 || (call.body?.size ?: 0) > 4096 ||
@@ -80,15 +89,20 @@ internal class AndroidPcHttpsIo(
                 fun disconnectOnce() {
                     try { active.getAndSet(null)?.disconnect() } catch (_: Exception) {}
                 }
+                fun admit() {
+                    if (permit?.stillCurrent()==false) throw PcHttpsAdmissionDenied()
+                }
                 val worker = Thread({
                     val result = try {
                         if (!continuation.isActive) return@Thread
+                        admit()
                         // A global cookie handler may add unrelated credentials; fail closed instead.
                         if (CookieHandler.getDefault() != null) PcV2WireResponse(503,byteArrayOf())
                         else {
                             val conn = open(uri.toURL())
                             active.set(conn)
                             if (!continuation.isActive) return@Thread
+                            admit()
                             conn.instanceFollowRedirects = false
                             conn.useCaches = false
                             conn.allowUserInteraction = false
@@ -105,10 +119,16 @@ internal class AndroidPcHttpsIo(
                                 call.authorization?.let { conn.setRequestProperty("Authorization",it) }
                                 conn.setFixedLengthStreamingMode(call.body.size)
                                 if (!continuation.isActive) return@Thread
-                                conn.outputStream.use { it.write(call.body) }
+                                admit()
+                                conn.outputStream.use {
+                                    admit()
+                                    if (continuation.isActive) it.write(call.body)
+                                }
                             }
                             if (!continuation.isActive) return@Thread
+                            admit()
                             val status = conn.responseCode
+                            admit()
                             if (conn.url.toURI() != uri) PcV2WireResponse(503,byteArrayOf())
                             else if (status != 200) PcV2WireResponse(status,byteArrayOf())
                             else {
@@ -122,6 +142,7 @@ internal class AndroidPcHttpsIo(
                                     val buffer = ByteArray(1024)
                                     var tooLarge = false
                                     while (continuation.isActive) {
+                                        admit()
                                         val n=stream.read(buffer)
                                         if (n<0) break
                                         if (out.size()+n>call.responseLimit) { tooLarge=true; break }
@@ -132,7 +153,8 @@ internal class AndroidPcHttpsIo(
                                 }
                             }
                         }
-                    } catch (_: SocketTimeoutException) { PcV2WireResponse(504,byteArrayOf()) }
+                    } catch (_: PcHttpsAdmissionDenied) { PcV2WireResponse(403,byteArrayOf()) }
+                    catch (_: SocketTimeoutException) { PcV2WireResponse(504,byteArrayOf()) }
                     catch (_: Exception) { PcV2WireResponse(503,byteArrayOf()) }
                     finally { disconnectOnce() }
                     if (continuation.isActive) continuation.resume(result)
@@ -207,7 +229,7 @@ internal class PcHttpsRouteResolver(
         val key = PcV2Codec.publicKey(config.serverPublicKey) ?: return null
         if (directory.host != config.directoryAuthority || !suffix.matches(config.allowedRouteSuffix) ||
             !permit.stillCurrent()) return null
-        val obj = strictObject(io.execute(PcHttpsCall(config.directory,"GET"))) ?: return null
+        val obj = strictObject(io.executeAuthorized(PcHttpsCall(config.directory,"GET"),permit)) ?: return null
         currentCoroutineContext().ensureActive()
         if (!permit.stillCurrent()) return null
         val message = obj.opt("message") as? String ?: return null
@@ -226,7 +248,7 @@ internal class PcHttpsRouteResolver(
         if (!noncePattern.matches(n)) return null
         val path="/v1/probe/$n"
         if (!permit.stillCurrent()) return null
-        val probe = strictObject(io.execute(PcHttpsCall(origin+path,"GET"))) ?: return null
+        val probe = strictObject(io.executeAuthorized(PcHttpsCall(origin+path,"GET"),permit)) ?: return null
         currentCoroutineContext().ensureActive()
         val after=now()
         if (!permit.stillCurrent() || after<current || after>=expires || probe.length()!=1) return null
@@ -260,10 +282,10 @@ internal class AiPcHttpsTransport(
                     object : PcV2Exchange {
                         override suspend fun challenge(body: ByteArray): PcV2WireResponse =
                             if (!permit.stillCurrent()) PcV2WireResponse(403,byteArrayOf())
-                            else io.execute(PcHttpsCall(origin+"/v2/challenge","POST",body,responseLimit=16384))
+                            else io.executeAuthorized(PcHttpsCall(origin+"/v2/challenge","POST",body,responseLimit=16384),permit)
                         override suspend fun ask(body: ByteArray, authorization: String): PcV2WireResponse =
                             if (!permit.stillCurrent()) PcV2WireResponse(403,byteArrayOf())
-                            else io.execute(PcHttpsCall(origin+"/v2/ask","POST",body,authorization,16384,35000))
+                            else io.executeAuthorized(PcHttpsCall(origin+"/v2/ask","POST",body,authorization,16384,35000),permit)
                         override fun close() { /* each HTTP call closes its own bounded connection */ }
                     }
                 }
