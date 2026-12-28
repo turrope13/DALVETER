@@ -1,0 +1,240 @@
+name: DALVETER integrated laconic UX and primary writer targeted23 plus functional7
+on:
+  push:
+    branches: ['integration/petro-integrated-laconic-targeted-20261228']
+    paths: ['.github/workflows/petro-integrated-laconic-targeted.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-integrated-laconic-targeted
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-integrated-laconic-targeted-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '3a67c4c1f117d73ec459a84fa6120753ff87b906' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[integrated-laconic-targeted]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 3a67c4c1f117d73ec459a84fa6120753ff87b906
+      SOURCE_TREE: c8dfdde4c0c91a5c3dc595d835cf9f2e3553ae58
+      PARENT: e0890797cde7fda77388b8912eb9e0ac644c7384
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact combined source and immutable workflow-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $PARENT"
+          test "$(git rev-parse "$PARENT^{tree}")" = 5892318dc692855d8f3125698829e59c13516046
+          w=.github/workflows/petro-integrated-laconic-targeted.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          test "$(git diff --name-status "$PARENT" "$SOURCE" | LC_ALL=C sort)" = "$({ 
+          printf 'M\t%s\n' 'app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt'
+          printf 'M\t%s\n' 'app/src/main/java/ru/dikora/app/data/gear/GearStorage.kt'
+          printf 'M\t%s\n' 'app/src/main/java/ru/dikora/app/data/planner/PlannerStorage.kt'
+          printf 'M\t%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt'
+          printf 'M\t%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt'
+          printf 'A\t%s\n' 'app/src/test/java/ru/dikora/app/data/backup/PersistedPrimaryWriterAdmissionControlsTest.kt'
+          printf 'A\t%s\n' 'app/src/test/java/ru/dikora/app/data/backup/PersistedPrimaryWriterAdmissionTest.kt'
+          printf 'A\t%s\n' 'app/src/test/java/ru/dikora/app/ui/AiSwissChatFirstUiTest.kt'
+          printf 'A\t%s\n' 'app/src/test/java/ru/dikora/app/ui/screens/OutingHubLaconicDirectActionUiTest.kt'
+          printf 'A\t%s\n' 'app/src/test/java/ru/dikora/app/ui/SwissMoreConciseRootUiTest.kt'
+          } | LC_ALL=C sort)"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-laconic.index"
+          git read-tree HEAD
+          git update-index --force-remove -- "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-laconic.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 3cc9a895b53e95ed499d39358ebcf3dcb4b6874b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/gear/GearStorage.kt)" = 5aca7353d76d2213c7c8adbf4c5ec6b9c419546f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/planner/PlannerStorage.kt)" = 9ffd0bbdc5a620a89bc26c18de1eb91dbdc287d9
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = ae5b0c8564527c603515b461529e4ba4605e2590
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 7aecc1350a7e4c7f669338e1b0de02f11b60f4f7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/PersistedPrimaryWriterAdmissionControlsTest.kt)" = 4f1037f54bccca060acd866a36c5aab4a9024b28
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/PersistedPrimaryWriterAdmissionTest.kt)" = b1450df39b7e7a712f7aa707ad0727db9b5ba5c8
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiSwissChatFirstUiTest.kt)" = f6d7a35e99803f1d5667d31cce280a7d1041ad54
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissMoreConciseRootUiTest.kt)" = 91b6b0172ac2b40461482aeb86258a56be9c6842
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/OutingHubLaconicDirectActionUiTest.kt)" = 96696e20c128022227f7d4ddba3f76467f6db3fc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/TaxonomyPublicCatalogSelector.kt)" = a0eaf9532a8d120a1e00fb168b6c9099bff0f8e4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = 646a252f85d0852b1774766844b72376375e2fdf
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/TaxonomyPublicCatalogSelectorTest.kt)" = acdf10035044ab23bdc07559eb71e1a83b0d2b7f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeReaderMandatoryCaveatUiTest.kt)" = 0462c4edee8fe0b3ec3ebbb3233a4f8998511439
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/OutingSegmentCompactUiTest.kt)" = e95aa4eb16459c337e3b4433e515f1d371c425dc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeCurrentOutingNavigationTest.kt)" = 66be05d906e47f762985ac360dd0f22e1634ce1c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/PlannerJournalLaunchSaverTest.kt)" = d68c0756d4fa4133be6e628f783b77998e4dc014
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/planner/PlannerWorkspaceInventoryScenarioTest.kt)" = ee4b066a5562342d96287d35086c25e88cfb62b6
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiAssistantDraftUiTest.kt)" = 4eefe26b38db65749efbc5c39bdb0c7c3e40f47f
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = 5cb0868acafa58d43fd2e84f3b1a51a1e20d87d0
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-integrated-laconic" >> "$GITHUB_ENV"
+          echo 'INTEGRATED_LACONIC_SCOPE_OK exactM5A5 workflowA1 priorCaveatSelectorUnchanged noMap1'
+      - name: Bind exact four actual prior donor GREEN receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'
+          records=json.loads("[{\"run\":52287077376,\"head\":\"bfd5a3ea987f667e813ce97c581e86f6e32c8e0d\",\"path\":\".github/workflows/petro-chat-outing-laconic-green.yml\",\"branch\":\"integration/petro-chat-outing-laconic-green-20261228\",\"jobs\":[{\"id\":161701121725,\"name\":\"verify (chat, ru.dikora.app.ui.AiSwissChatFirstUiTest)\",\"steps\":[\"Verify exact test-only scope\",\"Require exact chat-first and direct outing GREEN\"]},{\"id\":161701122297,\"name\":\"verify (outing, ru.dikora.app.ui.screens.OutingHubLaconicDirectActionUiTest)\",\"steps\":[\"Verify exact test-only scope\",\"Require exact chat-first and direct outing GREEN\"]}]},{\"run\":52287570646,\"head\":\"c25b6ea566f25c5e579a78746f359d02c7b348bb\",\"path\":\".github/workflows/petro-swiss-more-concise-green.yml\",\"branch\":\"integration/petro-swiss-more-concise-green-20261228\",\"jobs\":[{\"id\":161702795119,\"name\":\"verify\",\"steps\":[\"Verify exact test-only scope\",\"Actual concise More GREEN\"]}]},{\"run\":52286431244,\"head\":\"ab09f6704a01bd0e263cde4732db93b5aee139ef\",\"path\":\".github/workflows/petro-primary-persisted-writer-admission-green.yml\",\"branch\":\"integration/petro-primary-persisted-writer-admission-red-20261228\",\"jobs\":[{\"id\":161698954358,\"name\":\"verify\",\"steps\":[\"Verify exact RED parent and narrow three-source writer admission scope\",\"Bind exact actual integrated Safety155 receipt\",\"Bind exact actual persisted primary writer RED1\",\"Run exact five synthetic persisted primary writer cases\",\"Require exact five primary writer guard GREENs without packages\"]}]},{\"run\":52283644601,\"head\":\"c7d44f4823f36be352947f5176fe5260c4a2424a\",\"path\":\".github/workflows/petro-today-caveat-selector-targeted.yml\",\"branch\":\"integration/petro-today-caveat-selector-targeted-20261228\",\"jobs\":[{\"id\":161689692755,\"name\":\"verify\",\"steps\":[\"Verify exact combined source-only overlay and workflow-only target\",\"Bind exact two actual donor GREEN receipts\",\"Run exact three caveat and seven public selector tests\",\"Require exact ten passing unchanged donor tests\"]}]}]")
+          def get(url):
+              q=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(q,timeout=30) as f:
+                  assert f.status==200 and f.geturl()==url
+                  b=f.read(2000001);assert len(b)<=2000000
+                  return json.loads(b)
+          for rec in records:
+              url=base+str(rec['run']);r=get(url);jobs=get(url+'/jobs?filter=latest&per_page=100')
+              assert r['id']==rec['run'] and r['head_sha']==rec['head'] and r['head_branch']==rec['branch'] and r['path'].split('@',1)[0]==rec['path']
+              assert r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert jobs['total_count']==len(rec['jobs']) and len(jobs['jobs'])==len(rec['jobs'])
+              byid={j['id']:j for j in jobs['jobs']}
+              for prior in rec['jobs']:
+                  j=byid[prior['id']];assert j['run_id']==rec['run'] and j['head_sha']==rec['head'] and j['name']==prior['name'] and j['status']=='completed' and j['conclusion']=='success'
+                  steps={s['name']:(s['status'],s['conclusion']) for s in j['steps']}
+                  for n in prior['steps']:assert steps[n]==('completed','success')
+                  print('INTEGRATED_LACONIC_PRIOR_OK',rec['run'],prior['id'])
+          PYMETA
+      - name: Run exact donor groups23 and retained functional controls7 independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          for group in chat outing more guard knowledge old; do
+            case "$group" in
+              chat) filters=(--tests 'ru.dikora.app.ui.AiSwissChatFirstUiTest.normalEmptyChatFirst' --tests 'ru.dikora.app.ui.AiSwissChatFirstUiTest.enlargedEmptyChatFirst' --tests 'ru.dikora.app.ui.AiSwissChatFirstUiTest.normalSavedChatFirst' --tests 'ru.dikora.app.ui.AiSwissChatFirstUiTest.enlargedSavedChatFirst') ;;
+              outing) filters=(--tests 'ru.dikora.app.ui.screens.OutingHubLaconicDirectActionUiTest.plannedDirectStartNormal390' --tests 'ru.dikora.app.ui.screens.OutingHubLaconicDirectActionUiTest.plannedDirectStartLarge320') ;;
+              more) filters=(--tests 'ru.dikora.app.ui.SwissMoreConciseRootUiTest.moreNormalAllActionsWithoutScroll' --tests 'ru.dikora.app.ui.SwissMoreConciseRootUiTest.moreLargeActionsWithoutDecorativeCopy') ;;
+              guard) filters=(--tests 'ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionControlsTest.pristineAndExplicitTerminalPermitOrdinaryPrimaryWrites' --tests 'ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionControlsTest.corruptPersistedJournalDeniesBothBeforeTransformWithoutRepair' --tests 'ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionControlsTest.pendingJournalStageDeniesBothBeforeTransformWithoutNormalization' --tests 'ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionControlsTest.reentrantJournalBeginCannotInterruptAdmittedOrdinaryPrimaryWrite' --tests 'ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionTest.persistedApplyingWithoutProcessLeaseMustRejectBothOrdinaryWritersBeforeTransform') ;;
+              knowledge) filters=(--tests 'ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest.exactPublicPartialTaxonomyPreservesSourceAndOlderCardRevision' --tests 'ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest.verifiedStatusIsPreservedOnlyWithOriginalVerifiedSource' --tests 'ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest.nonExactOrInvalidIdsDoNotSelect' --tests 'ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest.inactiveOrNonSpeciesOrUnsupportedStatusCannotSelect' --tests 'ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest.unsafeOrAbsentOrAmbiguousTaxonomyEvidenceCannotSelect' --tests 'ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest.revisionMismatchOrOutOfRangeArticleCannotSelect' --tests 'ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest.catalogWarningOrDuplicateIdsCannotSelectEvenWithReadableFallback' --tests 'ru.dikora.app.ui.screens.KnowledgeReaderMandatoryCaveatUiTest.partialExplanationIsVisibleWithoutExpanding' --tests 'ru.dikora.app.ui.screens.KnowledgeReaderMandatoryCaveatUiTest.needsExplanationIsVisibleWithoutExpanding' --tests 'ru.dikora.app.ui.screens.KnowledgeReaderMandatoryCaveatUiTest.verifiedRetainsExpandableExplanation') ;;
+              old) filters=(--tests 'ru.dikora.app.ui.screens.OutingSegmentCompactUiTest.plannedSegmentUsesEnoughWidthToStayOnOneLineAt390dp' --tests 'ru.dikora.app.ui.screens.OutingSegmentCompactUiTest.allExactLabelsRemainFullAndStackAt320dpDoubleFont' --tests 'ru.dikora.app.ui.HomeCurrentOutingNavigationTest.currentOutingCardOpensItsDetailNotTheJournalList' --tests 'ru.dikora.app.ui.PlannerJournalLaunchSaverTest.roundTripPreservesContext' --tests 'ru.dikora.app.ui.PlannerJournalLaunchSaverTest.invalidStateIsRejected' --tests 'ru.dikora.app.data.planner.PlannerWorkspaceInventoryScenarioTest.everyWorkspaceSectionKeepsUnresolvedKitsOutOfPercent' --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.offlineGuideRejectsUnsupportedAdviceAndPersistsBothReplies') ;;
+            esac
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/$group-dry.txt"; then exit 1; fi
+            if test "$group" = chat; then bash scripts/ci/cache-robolectric-sdks.sh; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/$group.rc"
+            echo "INTEGRATED_LACONIC_GRADLE_RC group=$group rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/$group.log" | tail -15 || true
+            mkdir "$RUNNER_TEMP/$group-xml"
+            mv app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/$group-xml/"
+            test -z "$(find app/build/test-results/testDebugUnitTest -maxdepth 1 -name 'TEST-*.xml' -print)"
+          done
+      - name: Require strict donor23 and independent functional7 identities and markers
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,json,hashlib,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          expected=json.loads("{\"chat\":[[\"ru.dikora.app.ui.AiSwissChatFirstUiTest\",\"normalEmptyChatFirst\"],[\"ru.dikora.app.ui.AiSwissChatFirstUiTest\",\"enlargedEmptyChatFirst\"],[\"ru.dikora.app.ui.AiSwissChatFirstUiTest\",\"normalSavedChatFirst\"],[\"ru.dikora.app.ui.AiSwissChatFirstUiTest\",\"enlargedSavedChatFirst\"]],\"outing\":[[\"ru.dikora.app.ui.screens.OutingHubLaconicDirectActionUiTest\",\"plannedDirectStartNormal390\"],[\"ru.dikora.app.ui.screens.OutingHubLaconicDirectActionUiTest\",\"plannedDirectStartLarge320\"]],\"more\":[[\"ru.dikora.app.ui.SwissMoreConciseRootUiTest\",\"moreNormalAllActionsWithoutScroll\"],[\"ru.dikora.app.ui.SwissMoreConciseRootUiTest\",\"moreLargeActionsWithoutDecorativeCopy\"]],\"guard\":[[\"ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionControlsTest\",\"pristineAndExplicitTerminalPermitOrdinaryPrimaryWrites\"],[\"ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionControlsTest\",\"corruptPersistedJournalDeniesBothBeforeTransformWithoutRepair\"],[\"ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionControlsTest\",\"pendingJournalStageDeniesBothBeforeTransformWithoutNormalization\"],[\"ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionControlsTest\",\"reentrantJournalBeginCannotInterruptAdmittedOrdinaryPrimaryWrite\"],[\"ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionTest\",\"persistedApplyingWithoutProcessLeaseMustRejectBothOrdinaryWritersBeforeTransform\"]],\"knowledge\":[[\"ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest\",\"exactPublicPartialTaxonomyPreservesSourceAndOlderCardRevision\"],[\"ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest\",\"verifiedStatusIsPreservedOnlyWithOriginalVerifiedSource\"],[\"ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest\",\"nonExactOrInvalidIdsDoNotSelect\"],[\"ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest\",\"inactiveOrNonSpeciesOrUnsupportedStatusCannotSelect\"],[\"ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest\",\"unsafeOrAbsentOrAmbiguousTaxonomyEvidenceCannotSelect\"],[\"ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest\",\"revisionMismatchOrOutOfRangeArticleCannotSelect\"],[\"ru.dikora.app.data.ai.TaxonomyPublicCatalogSelectorTest\",\"catalogWarningOrDuplicateIdsCannotSelectEvenWithReadableFallback\"],[\"ru.dikora.app.ui.screens.KnowledgeReaderMandatoryCaveatUiTest\",\"partialExplanationIsVisibleWithoutExpanding\"],[\"ru.dikora.app.ui.screens.KnowledgeReaderMandatoryCaveatUiTest\",\"needsExplanationIsVisibleWithoutExpanding\"],[\"ru.dikora.app.ui.screens.KnowledgeReaderMandatoryCaveatUiTest\",\"verifiedRetainsExpandableExplanation\"]],\"old\":[[\"ru.dikora.app.ui.screens.OutingSegmentCompactUiTest\",\"plannedSegmentUsesEnoughWidthToStayOnOneLineAt390dp\"],[\"ru.dikora.app.ui.screens.OutingSegmentCompactUiTest\",\"allExactLabelsRemainFullAndStackAt320dpDoubleFont\"],[\"ru.dikora.app.ui.HomeCurrentOutingNavigationTest\",\"currentOutingCardOpensItsDetailNotTheJournalList\"],[\"ru.dikora.app.ui.PlannerJournalLaunchSaverTest\",\"roundTripPreservesContext\"],[\"ru.dikora.app.ui.PlannerJournalLaunchSaverTest\",\"invalidStateIsRejected\"],[\"ru.dikora.app.data.planner.PlannerWorkspaceInventoryScenarioTest\",\"everyWorkspaceSectionKeepsUnresolvedKitsOutOfPercent\"],[\"ru.dikora.app.ui.AiAssistantDraftUiTest\",\"offlineGuideRejectsUnsupportedAdviceAndPersistsBothReplies\"]]}")
+          seen=set();allok=True
+          for group,ids in expected.items():
+              expected_ids={tuple(x) for x in ids};classes={x[0] for x in expected_ids};actual=set();out=[];passed=True
+              paths=list((temp/(group+'-xml')).glob('TEST-*.xml'))
+              assert {p.name for p in paths}=={'TEST-'+c+'.xml' for c in classes}
+              for p in paths:
+                  assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4_000_000
+                  data=p.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+                  root=ET.fromstring(data);cls=root.get('name')
+                  assert root.tag=='testsuite' and cls in classes and root.get('tests')==str(sum(x[0]==cls for x in expected_ids))
+                  rows=list(root.iter('testcase'))
+                  assert len(rows)==int(root.get('tests'))
+                  out.extend(l.strip() for x in root.iter('system-out') for l in (x.text or '').splitlines())
+                  for c in rows:
+                      key=(c.get('classname'),c.get('name'))
+                      assert key[0]==cls and key in expected_ids and key not in actual and key not in seen
+                      actual.add(key);seen.add(key)
+                      failures=c.findall('failure')+c.findall('error')
+                      if c.find('skipped') is not None:passed=False
+                      if failures:
+                          passed=False
+                          for f in failures[:1]:
+                              typ=f.get('type','');print('INTEGRATED_LACONIC_FAIL',group,key,typ if re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',typ) else 'other')
+                              for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_.$]+\([A-Za-z0-9_.$]+\.(?:kt|java):[0-9]{1,6}\))',f.text or '')[:6]:print('SAFE_FRAME',frame)
+                      elif c.find('skipped') is None:print('INTEGRATED_LACONIC_PASS',group,key)
+                  passed=passed and all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+              assert actual==expected_ids
+              rc=(temp/(group+'.rc')).read_text().strip();passed=passed and rc=='0'
+              markers=True
+              if group=='chat':
+                  pattern=r'AI_CHAT_FIRST_PASS scope=(normal-empty|large-empty|normal-saved|large-saved) privateWrites0 model0 historyAndPrivacy1'
+                  names=[m[1] for l in out if (m:=re.fullmatch(pattern,l))]
+                  markers=len(names)==4 and set(names)=={'normal-empty','large-empty','normal-saved','large-saved'}
+              elif group=='outing':
+                  pattern=r'OUTING_LACONIC_DIRECT_OK font=(100|200) start=1 plans=1 createPlan=1 active6=1 history1=1 noDuplicate=1 controls48=1 synthetic=1'
+                  names=[m[1] for l in out if (m:=re.fullmatch(pattern,l))]
+                  markers=len(names)==2 and set(names)=={'100','200'}
+              elif group=='more':
+                  pattern=r'MORE_CONCISE_TERMINAL case=(normal|large) firstFold=([0-9]+) decorative=0 secondary=0 headings=0 singleLine=([0-9]+) compactRows=([0-9]+) controls=8 actualCatalogBack=1 hiddenSubtitleSearch=1 privacy=true'
+                  rows=[m for l in out if (m:=re.fullmatch(pattern,l))]
+                  markers=len(rows)==2 and {m[1] for m in rows}=={'normal','large'} and all(int(m[2]) >= (8 if m[1]=='normal' else 3) and (m[1]!='normal' or m[3]==m[4]=='8') for m in rows)
+                  for m in rows:print(m[0])
+              elif group=='guard':
+                  required={'PRIMARY_PERSISTED_ADMISSION_OBSERVED seeded=2 exclusiveControl=true persistedApplying=true transforms=0 extraEdits=0 changed=0 gear=Rejected planner=Rejected journalUnchanged=true syntheticOnly=true','PRIMARY_PERSISTED_CONTROL terminal pristineSeed=2 terminalWrites=2 journalUnchanged=true syntheticOnly=true','PRIMARY_PERSISTED_CONTROL corrupt transforms=0 edits=0 bytesUnchanged=true syntheticOnly=true','PRIMARY_PERSISTED_CONTROL pending transforms=0 edits=0 bytesUnchanged=true syntheticOnly=true','PRIMARY_PERSISTED_CONTROL reentrant attemptsDenied=2 ordinaryWrites=2 laterBegin=true syntheticOnly=true'}
+                  found=[l for l in out if l.startswith('PRIMARY_PERSISTED_')]
+                  markers=len(found)==5 and set(found)==required
+                  for l in found:
+                      if l in required:print(l)
+              elif group=='knowledge':
+                  for status in ('PARTIALLY_VERIFIED','NEEDS_VERIFICATION','VERIFIED'):
+                      m='KNOWLEDGE_CAVEAT_CONTROLS_OK status='+status+' scope=1 risk=1 body=1'
+                      markers=markers and out.count(m)==1
+                      if status=='VERIFIED':markers=markers and out.count('KNOWLEDGE_CAVEAT_VERIFIED_CONTROL_OK')==1
+                      else:markers=markers and out.count('KNOWLEDGE_CAVEAT_MANDATORY_OBSERVED status='+status+' count=1')==1 and out.count('KNOWLEDGE_CAVEAT_MANDATORY_VISIBLE status='+status)==1
+              ok=passed and markers
+              print('INTEGRATED_LACONIC_GROUP',group,'exact',len(actual),'rc',rc,'markers',int(markers),'accepted',int(ok))
+              allok=allok and ok
+          donor={tuple(x) for k,v in expected.items() if k!='old' for x in v};old={tuple(x) for x in expected['old']}
+          assert len(donor)==23 and len(old)==7 and not donor&old and seen==donor|old and len(seen)==30
+          assert allok
+          digest=lambda ids:hashlib.sha256(json.dumps(sorted(ids),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('INTEGRATED_LACONIC_TARGETED_ACCEPTED exact23 pass23 chat4 outing2 more2 writer5 caveat3 selector7 oldFunctional7 pass7 donorDigest='+digest(donor)+' oldDigest='+digest(old)+' packages0 fullRegression0 physical0 noModel1 noTransport1')
+          PY
