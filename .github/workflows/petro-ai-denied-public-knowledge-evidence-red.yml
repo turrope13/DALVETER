@@ -1,0 +1,170 @@
+name: DALVETER strict RED denied-personal public partial Knowledge provenance (pure JVM)
+on:
+  push:
+    branches: ['integration/petro-ai-denied-public-knowledge-evidence-red-20261228']
+    paths: ['.github/workflows/petro-ai-denied-public-knowledge-evidence-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ai-denied-public-knowledge-evidence
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ai-denied-public-knowledge-evidence-red-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '12b2328b830078b63ef1348619e55a8f6b320a23' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ai-denied-public-knowledge-evidence-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 12b2328b830078b63ef1348619e55a8f6b320a23
+      SOURCE_TREE: 1ed253c71f2bb08410847743281aeb99d0a79abe
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact combined source and new synthetic test only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE c2c9a0a3f7f3d09dc25430729ca0b82007364a37"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-ai-denied-public-knowledge-evidence-red.yml
+          t=app/src/test/java/ru/dikora/app/data/ai/AiDeniedPublicKnowledgeEvidenceTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w" "$t")"
+          test "$(git rev-parse HEAD:$t)" = 0c482f05fd259d1468fd4e88cb0869d82dd3c327
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiLocalEngine.kt)" = 2772a2549387ebf4f43295c74de9f0c65db71b99
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiContext.kt)" = ba06c53e6a9d23fa50c7cb8f0697357ee960c632
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiTopicRouting.kt)" = 8109ecfbf26df66ffaa75083a503322f6b6e3440
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiKnowledgeEvidence.kt)" = d7f59d4a74456511cb4c1cf7d46ec50519705da6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiSourceSelection.kt)" = 620d84aa391ced522ce162ca38200095cfca2eec
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiDialogueEngine.kt)" = cc51e03fd1b2b40f97de5e428309e753563d2231
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/FieldAdvicePolicy.kt)" = 3abee59a6255ac51eb610a84c5a638da33da63a8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiModels.kt)" = d9b992700106608c89000398131d3b7754ba85fa
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = 0a0957664f947b3e80f5ed80833a1bba91cd3edf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt)" = 8400734544b01a8849ef03d7219a69c18baa19f4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiLocalEngineTest.kt)" = 4f73eb1d65acaf3c25a6a1a8c9b1544d8f9561c2
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiSearchAndAnalyticsIntegrityTest.kt)" = 71d8c150276ba0ee80eccb2a304ae8a6c5bde830
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 4d00adb4a556507c99cd64bc83fd0e5dac93f590
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 27648f90fe5490ef1b6eacac8f266667ab21d974
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-denied-knowledge-red.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$t"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-denied-knowledge-red.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ai-denied-public-knowledge-evidence-red" >> "$GITHUB_ENV"
+          echo 'R59_DENIED_PUBLIC_PARTIAL_SCOPE_OK exact test-only scope; original source, controls and catalogue unchanged'
+      - name: Run exact new pure JVM regression and five unchanged controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.ai.AiDeniedPublicKnowledgeEvidenceTest.privacyDeniedPublicKnowledgeExcerptKeepsPartialStatusAndScope'
+            --tests 'ru.dikora.app.data.ai.AiLocalEngineTest.fishingPreparationReturnsKnowledgeAndGearRecommendationsWhenEnabled'
+            --tests 'ru.dikora.app.data.ai.AiLocalEngineTest.fishingPreparationExplainsPrivacyWhenPersonalDataIsDisabled'
+            --tests 'ru.dikora.app.data.ai.AiLocalEngineTest.moduleRefusalExplainsDisabledPermissionAndPointsToSettings'
+            --tests 'ru.dikora.app.data.ai.AiSearchAndAnalyticsIntegrityTest.archivedAndWithdrawnKnowledgeAreNotSearchResults'
+            --tests 'ru.dikora.app.data.ai.AiSearchAndAnalyticsIntegrityTest.missingExplicitKindDoesNotBypassEvidenceOrEligibilityChecks')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/denied-knowledge-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/denied-knowledge-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/denied-knowledge-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/denied-knowledge-test.log" 2>&1 || rc=$?
+          echo "R59_DENIED_PUBLIC_PARTIAL_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/denied-knowledge-rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/denied-knowledge-test.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Require only exact terminal provenance RED and all five controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          pkg='ru.dikora.app.data.ai.'
+          red=pkg+'AiDeniedPublicKnowledgeEvidenceTest'
+          expected={red:{'privacyDeniedPublicKnowledgeExcerptKeepsPartialStatusAndScope'},
+              pkg+'AiLocalEngineTest':{'fishingPreparationReturnsKnowledgeAndGearRecommendationsWhenEnabled',
+                  'fishingPreparationExplainsPrivacyWhenPersonalDataIsDisabled','moduleRefusalExplainsDisabledPermissionAndPointsToSettings'},
+              pkg+'AiSearchAndAnalyticsIntegrityTest':{'archivedAndWithdrawnKnowledgeAreNotSearchResults','missingExplicitKindDoesNotBypassEvidenceOrEligibilityChecks'}}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==3 and {p.name for p in files}=={'TEST-'+c+'.xml' for c in expected}
+          outputs={}; good=True; exact_red=False; passed=failed=skipped=0
+          for file in files:
+              assert file.is_file() and not file.is_symlink() and 0<file.stat().st_size<=4_000_000
+              root=ET.parse(file).getroot()
+              cls=root.get('name')
+              assert root.tag=='testsuite' and cls in expected and file.name=='TEST-'+cls+'.xml' and cls not in outputs
+              cases=root.findall('testcase')
+              assert len(cases)==len(list(root.iter('testcase')))==len(expected[cls])
+              assert {c.get('name') for c in cases}==expected[cls] and all(c.get('classname')==cls for c in cases)
+              outputs[cls]='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+              for c in cases:
+                  f=c.find('failure');errs=c.find('error');skip=c.find('skipped')
+                  if skip is not None:skipped+=1;good=False
+                  elif f is not None or errs is not None:
+                      failed+=1
+                      x=f if f is not None else errs
+                      typ=x.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException',
+                          'java.lang.NullPointerException','java.lang.IndexOutOfBoundsException'}
+                      print('R59_DENIED_PUBLIC_PARTIAL_DIAG',cls,c.get('name'),typ if typ in allowed else 'other')
+                      trace=x.text or ''
+                      for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]{1,120}\([A-Za-z0-9_]{1,80}\.kt:[0-9]{1,6}\))',trace)[:6]:print('R59_DENIED_PUBLIC_PARTIAL_FRAME',frame)
+                      if cls==red and f is not None and errs is None and len(c.findall('failure'))==1:
+                          exact_red=(typ=='java.lang.AssertionError' and
+                              x.get('message')=='java.lang.AssertionError: R59_DENIED_PUBLIC_PARTIAL_PROVENANCE_ONLY' and
+                              re.search(r'AiDeniedPublicKnowledgeEvidenceTest\.privacyDeniedPublicKnowledgeExcerptKeepsPartialStatusAndScope\(AiDeniedPublicKnowledgeEvidenceTest\.kt:9[45]\)',trace) is not None and
+                              'Suppressed:' not in trace and 'Caused by:' not in trace)
+                      else:good=False
+                  else:
+                      passed+=1
+                      if cls==red:good=False
+                      else:print('R59_DENIED_PUBLIC_PARTIAL_CONTROL_PASS',cls,c.get('name'))
+              if not all(root.get(k)==v for k,v in {'tests':str(len(expected[cls])),'failures':'1' if cls==red else '0','errors':'0','skipped':'0'}.items()):good=False
+          out=outputs[red]
+          markers=(
+              'R59_DENIED_PUBLIC_PARTIAL_CONTROLS_OK privacy=1 source=1 selectedControl=1 privateExcluded=1 archivedExcluded=1 withdrawnExcluded=1 deterministic=1',
+              'R59_DENIED_PUBLIC_PARTIAL_OBSERVED body=1 status=0 scope=0 caveat=0',
+          )
+          for marker in markers:
+              if out.count(marker)==1:print('SYNTHETIC_PROOF',marker)
+          assert good and exact_red and (passed,failed,skipped)==(5,1,0)
+          assert (Path(os.environ['RUNNER_TEMP'])/'denied-knowledge-rc').read_text()=='1\n'
+          assert all(out.count(marker)==1 for marker in markers)
+          print('R59_DENIED_PUBLIC_PARTIAL_STRICT_RED_CONFIRMED tests=6 controlsPass=5 red=1 body=1 status=0 scope=0 caveat=0 selectedControl=1 noModel=1 noExternalCall=1')
+          PYTEST
