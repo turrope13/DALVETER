@@ -644,7 +644,7 @@ private fun SwissProfilePresentation(
             onOpenAppearance?.let { SwissProfileRow("appearance","Оформление",
                 "Цвета, стекло, формы, значки, плотность и анимации",Icons.Rounded.Settings,DalveterIconKey.SETTINGS,
                 tokens,titleStyle,bodyStyle,large,it) }
-            SwissProfileSectionHeading("Конфиденциальность",tokens)
+            SwissProfileSectionHeading(if(large)"Приватность" else "Конфиденциальность",tokens)
             SwissProfileRow("data-access","Данные и доступ","Хранение, разрешения и сетевые запросы",Icons.Rounded.Security,
                 DalveterIconKey.SAFETY,tokens,titleStyle,bodyStyle,large,onDataNotice)
             SwissProfileRow("control","Центр управления","Приватность и диагностика хранилищ",Icons.Rounded.Settings,
