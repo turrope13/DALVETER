@@ -131,6 +131,8 @@ fun SafetyScreen(
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
+    val recovery = LocalSafetyRecoveryUi.current
+    LaunchedEffect(recovery?.refresh) { recovery?.refresh?.invoke() }
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var snapshot by remember { mutableStateOf<SafetySnapshot?>(null) }
@@ -329,6 +331,7 @@ fun SafetyScreen(
             icon = Icons.Rounded.Security,
             onBack = onBack
         )
+        recovery?.let { SafetyRecoveryStatusPanel(it.state, swiss) }
         if (showOverview && swiss != null) {
             SwissSafetyOverview(
                 tokens = swiss,
@@ -353,7 +356,8 @@ fun SafetyScreen(
             }
             if (section == SafetySection.PLANS) {
                 val warningModifier = if (swiss != null) Modifier.heightIn(
-                    max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.40f).dp)
+                    max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp *
+                        (if (recovery != null) 0.30f else 0.40f)).dp)
                     .verticalScroll(rememberScrollState()).dvTestTag("swiss-safety-warning-scroll") else Modifier
                 planWarning(warningModifier)
             }

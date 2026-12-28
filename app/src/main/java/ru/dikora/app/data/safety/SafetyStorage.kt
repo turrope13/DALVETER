@@ -14,6 +14,64 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
 
     override fun load(): SafetyLoadResult = synchronized(LOCK) { readUnsafe() }
 
+    /**
+     * Restricted recovery read transaction, not a document transform. The caller already owns
+     * the normal lease, recovery serialization and scheduler monitor. Keep the actual storage
+     * monitor through the current-plan requests and final exact raw comparison.
+     */
+    internal fun withStableRecoveryRead(
+        scope: SafetyCurrentRecoveryScope,
+        verifyRequests: (SafetySnapshot, () -> Boolean) -> SafetyCurrentReconciliationOutcome
+    ): SafetyCurrentReconciliationOutcome = synchronized(LOCK) {
+        try {
+            if (!scope.stillReady()) return@synchronized SafetyCurrentReconciliationOutcome.UNRESOLVED
+            val raw = preferences.getString(SNAPSHOT_KEY, null)
+            if (!scope.stillReady()) return@synchronized SafetyCurrentReconciliationOutcome.UNRESOLVED
+            // Strict complete schema for any recovery effect; never rewrite unknown fields.
+            val snapshot = if (raw == null) SafetySnapshot() else decode(raw, forMutation = true)
+            validate(snapshot)
+            fun sameRaw(): Boolean = try {
+                preferences.getString(SNAPSHOT_KEY, null) == raw
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                false
+            }
+            if (!scope.stillReady() || !sameRaw() || !scope.stillReady())
+                return@synchronized SafetyCurrentReconciliationOutcome.UNRESOLVED
+            val outcome = verifyRequests(snapshot, ::sameRaw)
+            if (outcome != SafetyCurrentReconciliationOutcome.CURRENT_REQUESTS_VERIFIED ||
+                !scope.stillReady() || !sameRaw() || !scope.stillReady())
+                SafetyCurrentReconciliationOutcome.UNRESOLVED else outcome
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            SafetyCurrentReconciliationOutcome.UNRESOLVED
+        }
+    }
+
+    /** Keep the actual storage lock through private completion and durable acknowledgment. */
+    internal fun withStableResolutionRead(
+        scope: SafetyCurrentRecoveryScope,
+        resolveRequests: (SafetySnapshot, () -> Boolean) -> SafetyCurrentResolutionOutcome
+    ): SafetyCurrentResolutionOutcome = synchronized(LOCK) {
+        try {
+            if (!scope.stillReady()) return@synchronized SafetyCurrentResolutionOutcome.UNRESOLVED
+            val raw = preferences.getString(SNAPSHOT_KEY, null)
+            if (!scope.stillReady()) return@synchronized SafetyCurrentResolutionOutcome.UNRESOLVED
+            val snapshot = if (raw == null) SafetySnapshot() else decode(raw, forMutation = true)
+            validate(snapshot)
+            fun sameRaw(): Boolean = preferences.getString(SNAPSHOT_KEY, null) == raw
+            if (!scope.stillReady() || !sameRaw() || !scope.stillReady())
+                return@synchronized SafetyCurrentResolutionOutcome.UNRESOLVED
+            resolveRequests(snapshot, ::sameRaw)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            scope.failureOutcome()
+        }
+    }
+
     override fun update(transform: (SafetySnapshot) -> SafetySnapshot): SafetyWriteResult {
         val lease = LocalRestoreWriteBarrier.instance.tryWriter()
             ?: return SafetyWriteResult.Failure("Запись временно заблокирована операцией восстановления.")

@@ -19,12 +19,16 @@ import ru.dikora.app.data.backup.RestoreStartupDecision
 import ru.dikora.app.data.backup.RestoreStartupAssessment
 import ru.dikora.app.data.backup.RestoreStartupPolicy
 import ru.dikora.app.ui.theme.DikoraTheme
+import ru.dikora.app.ui.screens.LocalSafetyRecoveryUi
+import ru.dikora.app.ui.screens.SafetyRecoveryReadOnlyHost
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            SafetyRecoveryReadOnlyHost {
+            val recovery = LocalSafetyRecoveryUi.current
             val scope = rememberCoroutineScope()
             var assessment by remember { mutableStateOf<RestoreStartupAssessment?>(null) }
             val decision = assessment?.decision
@@ -36,6 +40,7 @@ class MainActivity : ComponentActivity() {
                 assessment = withContext(Dispatchers.IO) {
                     RestoreStartupPolicy.inspect(RestoreOperationJournal(applicationContext.filesDir))
                 }
+                recovery?.refresh?.invoke()
             }
             if (decision == RestoreStartupDecision.NO_PENDING_OPERATION) {
                 DikoraApp()
@@ -97,6 +102,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
+            }
             }
         }
     }
