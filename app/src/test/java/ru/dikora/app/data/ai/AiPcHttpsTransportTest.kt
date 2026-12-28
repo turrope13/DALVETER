@@ -55,7 +55,7 @@ class AiPcHttpsTransportTest {
         return PcServerPermit(PcServerSessionGrant.create(owner),owner,p)
     }
 
-    private inner class Wire:PcHttpsIo,PcV2Identity {
+    private inner class Wire(private val routeDirectory:String=directory):PcHttpsIo,PcV2Identity {
         val device=keys()
         val server=keys()
         val calls=mutableListOf<PcHttpsCall>()
@@ -70,13 +70,13 @@ class AiPcHttpsTransportTest {
         var afterAsk:()->Unit={}
         override fun publicKey()=encoded(device)
         override fun sign(message:ByteArray)=sign(device,message)
-        fun cfg()=PcHttpsRouteConfig(directory,"directory.example.invalid","preview.invalid",encoded(server))
+        fun cfg()=PcHttpsRouteConfig(routeDirectory,"directory.example.invalid","preview.invalid",encoded(server))
         fun transport()=AiPcHttpsTransport(cfg(),this,this,{now},{nonce},{probe})
         override suspend fun execute(call:PcHttpsCall):PcV2WireResponse {
             calls.add(call)
             fun response(status:Int,body:String)=PcV2WireResponse(status,body.toByteArray())
             return when(call.url) {
-                directory->{
+                routeDirectory->{
                     check(call.method=="GET"&&call.body==null&&call.authorization==null)
                     val proof=sign(server,"$route|$expires".toByteArray())
                     afterDirectory()
@@ -194,5 +194,69 @@ class AiPcHttpsTransportTest {
         io.execute(PcHttpsCall("http://unit.preview.invalid","GET"))
         io.execute(PcHttpsCall("https://a@unit.preview.invalid","GET"))
         assertEquals(0,opens)
+    }
+
+    private val releaseDirectory="https://directory.example.invalid/signed"
+    private fun releasePolicy(wire:Wire):PcReleaseRequestPolicy {
+        val owner=keys(); val serverKey=encoded(wire.server)
+        val start=now-10; val end=now+100
+        val canonical="DALVETER-PC-RELEASE/v1|ru.dikora.app|7|$start|$end|$releaseDirectory|directory.example.invalid|preview.invalid|$serverKey"
+        return PcReleaseRequestPolicy(PcReleaseTrust(7,encoded(owner)),
+            PcReleaseEnvelope(7,start,end,releaseDirectory,"directory.example.invalid","preview.invalid",serverKey,sign(owner,canonical.toByteArray())),true,1)
+    }
+    private fun releaseTransport(wire:Wire, current:()->PcReleaseRequestPolicy?, clock:()->Long):AiPcReleaseTransport =
+        AiPcReleaseTransport(PcReleaseRequestGate("ru.dikora.app",false,current,clock),wire,wire,clock,{nonce},{probe})
+
+    @Test fun releaseUsesExistingSignedWireAndPermitTracksPolicyAfterAnswer()=runBlocking {
+        val wire=Wire(releaseDirectory)
+        var live=releasePolicy(wire)
+        val request=permit(Storage())
+        val transport=releaseTransport(wire,{live},{now})
+        val result=transport.ask(question,request)
+        assertTrue("actual signed v2 mock answer",result is PcServerOutcome.Answer)
+        assertEquals(answer,(result as PcServerOutcome.Answer).text)
+        assertEquals(listOf(releaseDirectory,origin+"/v1/probe/"+probe,origin+"/v2/challenge",origin+"/v2/ask"),wire.calls.map{it.url})
+        assertTrue(request.stillCurrent())
+        val old=live
+        live=PcReleaseRequestPolicy(old.trust,old.envelope,true,2)
+        assertFalse("old request cannot pass repository precommit check",request.stillCurrent())
+        live=old
+        assertFalse(request.stillCurrent())
+    }
+
+    @Test fun releaseRevokedDuringDirectoryOrProbeNeverPosts()=runBlocking {
+        for (probePhase in listOf(false,true)) {
+            val wire=Wire(releaseDirectory)
+            var live=releasePolicy(wire)
+            val revoke={live=PcReleaseRequestPolicy(live.trust,live.envelope,false,2); Unit}
+            if(probePhase)wire.afterProbe=revoke else wire.afterDirectory=revoke
+            val request=permit(Storage())
+            val result=releaseTransport(wire,{live},{now}).ask(question,request)
+            assertFalse(result is PcServerOutcome.Answer)
+            assertEquals(if(probePhase)2 else 1,wire.calls.size)
+            assertTrue(wire.calls.all{it.method=="GET"})
+            assertFalse(request.stillCurrent())
+        }
+    }
+
+    @Test fun releaseExpiryAfterAskReadRejectsEvenSignedAnswer()=runBlocking {
+        val wire=Wire(releaseDirectory)
+        val live=releasePolicy(wire)
+        var time=now
+        wire.afterAsk={time=now+100}
+        val request=permit(Storage())
+        val result=releaseTransport(wire,{live},{time}).ask(question,request)
+        assertEquals(4,wire.calls.size)
+        assertFalse(result is PcServerOutcome.Answer)
+        assertFalse(request.stillCurrent())
+        time=now
+        assertFalse(request.stillCurrent())
+    }
+
+    @Test fun releaseInvalidInitialPolicyMakesNoWireCall()=runBlocking {
+        val wire=Wire(releaseDirectory)
+        val result=releaseTransport(wire,{null},{now}).ask(question,permit(Storage()))
+        assertFalse(result is PcServerOutcome.Answer)
+        assertTrue(wire.calls.isEmpty())
     }
 }

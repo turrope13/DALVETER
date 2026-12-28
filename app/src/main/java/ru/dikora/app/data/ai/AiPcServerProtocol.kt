@@ -40,11 +40,18 @@ internal class PcServerPermit private constructor(
     internal constructor(session: PcServerSessionGrant, owner: Any, request: AiPilotRequestPermit) :
         this(session,owner,request::stillCurrent)
     private var denied = false
+    private var releaseLease: PcReleaseRequestLease? = null
     @Synchronized internal fun stillCurrent(): Boolean {
         if (denied) return false
-        if (!session.isCurrent(owner) || !requestCurrent()) denied = true
+        if (!session.isCurrent(owner) || !requestCurrent() || releaseLease?.checkCurrent() == false) denied = true
         return !denied
     }
+    @Synchronized internal fun bindReleaseLease(lease: PcReleaseRequestLease): Boolean {
+        if (releaseLease != null || !stillCurrent()) { denied = true; return false }
+        releaseLease = lease
+        return stillCurrent()
+    }
+    @Synchronized internal fun denyRelease() { denied = true }
     override fun toString() = "PcServerPermit(redacted)"
     companion object {
         internal fun capture(storage: AiStorage, before: AiSnapshot, conversation: AiConversation,

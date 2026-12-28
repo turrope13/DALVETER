@@ -32,6 +32,8 @@ internal class PcReleaseRequestLease private constructor(
         return route
     }
 
+    @Synchronized fun checkCurrent(): Boolean = !consumed && stillCurrent() && issued
+
     @Synchronized fun beforeNetwork(): Boolean {
         if (consumed || !stillCurrent() || !issued) return false
         networkAdmitted = true
