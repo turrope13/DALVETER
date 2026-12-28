@@ -771,7 +771,7 @@ fun AiAssistantScreen(
                             verticalArrangement=Arrangement.spacedBy(8.dp)) {
                             Text("Задай вопрос", style=MaterialTheme.typography.headlineSmall, fontWeight=FontWeight.Bold, color=swiss.ink)
                             Text("Ответы могут содержать ошибки. Без сети доступна офлайн-справка.",
-                                style=MaterialTheme.typography.bodyMedium, color=swiss.mutedInk)
+                                modifier=Modifier.fillMaxWidth(), style=MaterialTheme.typography.bodyMedium, color=swiss.mutedInk)
                         }
                     } else Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(DikoraTokens.pageGutter)) { greetingContent() }
                 } else {
