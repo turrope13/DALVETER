@@ -1,0 +1,123 @@
+name: Hosted Linux clock witness read-only
+on:
+  push:
+    branches: ['integration/petro-hosted-clock-witness-20261228']
+    paths: ['.github/workflows/petro-hosted-clock-witness.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: petro-hosted-clock-witness
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-hosted-clock-witness-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '903ff28332e04e2e1c604ec6d0ca7df66a6b7ebb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[pc-clock-witness]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      NODE_OPTIONS: ''
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact workflow-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA 903ff28332e04e2e1c604ec6d0ca7df66a6b7ebb"
+          test "$(git rev-parse 'HEAD^^{tree}')" = 9e1f9570d221dd3fe9f4e413a4158a2fc095fc14
+          w='.github/workflows/petro-hosted-clock-witness.yml'
+          test "$(git diff --name-status HEAD^ HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          test -z "$(git status --porcelain)"
+          echo 'PC_CLOCK_SCOPE_OK A1 unchangedApp1 noMutation1'
+      - name: Read UTC offsets against same official HTTPS Date witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          'use strict';
+          const https=require('node:https');
+          const crypto=require('node:crypto');
+          const cp=require('node:child_process');
+          const os=require('node:os');
+          // Only two well-known public HTTPS health/time witnesses, not the signed directory or gateway.
+          const targets=[
+            ['github','api.github.com','/'],
+            ['ntfy','ntfy.sh','/v1/health']
+          ];
+          const platform=os.platform()==='win32'?'pc_windows':os.platform()==='linux'?'hosted_linux':'unsupported';
+          if(platform==='unsupported')process.exit(1);
+          function bucket(n){return n>120?'ahead_gt120':n>60?'ahead_gt60':n>5?'ahead_gt5':n< -120?'behind_gt120':n< -60?'behind_gt60':n< -5?'behind_gt5':'within5';}
+          function measure([label,host,path]){
+            return new Promise(resolve=>{
+              let settled=false,req;
+              const finish=result=>{if(settled)return;settled=true;clearTimeout(timer);if(req)req.destroy();resolve(result);};
+              const t0=Date.now(),m0=process.hrtime.bigint();
+              const timer=setTimeout(()=>finish({ok:false,why:'deadline'}),10000);
+              try{
+                const agent=new https.Agent({keepAlive:false, maxSockets:1});
+                req=https.request({hostname:host,port:443,method:'GET',path:path+'?dalveter_clock_nonce='+crypto.randomBytes(12).toString('hex'),
+                  agent,rejectUnauthorized:true,headers:{'User-Agent':'DALVETER-ReadOnly-ClockWitness/1','Accept-Encoding':'identity','Cache-Control':'no-cache, no-store','Pragma':'no-cache','Connection':'close'}},res=>{
+                  // Date from fresh TLS-validated official server, no redirects and no response body needed.
+                  const t1=Date.now(),elapsed=Number(process.hrtime.bigint()-m0)/1e6;
+                  const status=res.statusCode,headers=res.headers;
+                  const date=headers.date,age=headers.age;
+                  const direct=typeof status==='number'&&status>=200&&status<300;
+                  if(!direct) return finish({ok:false,why:'status_other'});
+                  if(typeof date!=='string'||!Number.isFinite(Date.parse(date)))return finish({ok:false,why:'missing_invalid_date'});
+                  if(age!==undefined&&(!/^\d+$/.test(String(age))||Number(age)>1))return finish({ok:false,why:'cached'});
+                  if(elapsed>5000||elapsed<0||Math.abs((t1-t0)-elapsed)>2000)return finish({ok:false,why:'rtt_or_clock_step'});
+                  const delta=Math.round(((t0+t1)/2-Date.parse(date))/1000);
+                  const limit=Math.min(86400,Math.max(-86400,delta));
+                  finish({ok:true,offset:limit,clamped:limit!==delta?1:0,rttClass:elapsed<=500?'le500ms':elapsed<=2000?'le2s':'le5s',
+                    ageClass:age===undefined?'absent':'le1s',bucket:bucket(delta)});
+                });
+                req.on('error',()=>finish({ok:false,why:'tls_or_transport'}));
+                req.end();
+              }catch{finish({ok:false,why:'request_setup'});}
+            });
+          }
+          function windowsTimeStatus(){
+            if(platform!=='pc_windows')return;
+            let status='unavailable',source='unavailable';
+            try{
+              cp.execFileSync('w32tm.exe',['/query','/status'],{encoding:'utf8',timeout:8000,maxBuffer:16384,windowsHide:true,stdio:['ignore','pipe','pipe']});
+              status='query_ok';
+            }catch{status='query_failed';}
+            try{
+              const str=cp.execFileSync('w32tm.exe',['/query','/source'],{encoding:'utf8',timeout:8000,maxBuffer:4096,windowsHide:true,stdio:['ignore','pipe','pipe']}).trim();
+              // Never print hostname, output or system timestamp. Unknown/localized values are only classified.
+              source=/^(Local CMOS Clock|Free-running System Clock)$/i.test(str)?'local_clock':
+                /^(VM IC Time Synchronization Provider)$/i.test(str)?'vm_time':
+                /^time\.windows\.com(?:,0x[0-9a-f]+)?$/i.test(str)?'windows_public_time':
+                str.length?'other_nonempty':'empty';
+            }catch{source='query_failed';}
+            console.log('PC_CLOCK_W32TM status='+status+' source='+source+' mutation0');
+          }
+          (async()=>{
+            windowsTimeStatus();
+            const results=[];
+            for(const target of targets){
+              const r=await measure(target);results.push(r);
+              console.log(r.ok?'PC_CLOCK_WITNESS platform='+platform+' source='+target[0]+' ok1 localMinusServerSec='+r.offset+' clamped='+r.clamped+' bucket='+r.bucket+' rtt='+r.rttClass+' age='+r.ageClass:
+                'PC_CLOCK_WITNESS platform='+platform+' source='+target[0]+' ok0 reason='+r.why);
+            }
+            const valid=results.filter(x=>x.ok),agreement=valid.length===2&&!valid.some(x=>x.clamped)&&Math.abs(valid[0].offset-valid[1].offset)<=5;
+            console.log('PC_CLOCK_DIAGNOSTIC platform='+platform+' valid='+valid.length+' agreement='+Number(agreement)+' requests2 mutation0 model0');
+            if(!valid.length)process.exitCode=1;
+          })().catch(()=>{console.log('PC_CLOCK_DIAGNOSTIC internal_failure no_details');process.exitCode=1});
+          NODE
