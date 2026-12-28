@@ -179,7 +179,8 @@ class AiRepository(
         } ?: findFishingMethodsGuide(question, mode, conversation.context)
         val fixedAppHelp = AiTopicRouting.isFixedAppHelp(question)
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
-        val context = if (hybrid || fieldGuide != null) {
+        val taxon = if (!encyclopediaOnly && mode == AiMode.LOCAL) taxonQuery(question) else null
+        val context = if (taxon != null || hybrid || fieldGuide != null) {
             AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false)
         } else if (encyclopediaOnly) try {
             gateway.read(preferences.copy(usePersonalData = false), AiLaunchContext(), AiModule.KNOWLEDGE)
@@ -197,7 +198,7 @@ class AiRepository(
         val isGearPriceSearch = listOf("найди", "купить", "цена", "цены", "дешевле", "эхолот", "катушк", "палатк", "комплект").any { question.contains(it, true) } &&
             (question.contains("руб", true) || question.contains("купить", true) || question.contains("дешев", true) || question.contains("эхолот", true) || question.contains("катушк", true))
         val structured = useLocalEvidence(requested, mode, conversation.context)
-        val productReport = if (!hybrid && fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
+        val productReport = if (taxon == null && !hybrid && fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
             internetSearchEngine.searchProducts(question, isOnline = true, context.records)
         } else null
 
@@ -223,6 +224,9 @@ class AiRepository(
         // 2. Provider resolution: Local Neural (Qwen) -> Cloud (BYOK) -> Local Core 3.0 Fallback
         var answer = if (fieldGuide != null) {
             fieldGuide
+        } else if (taxon != null) {
+            val fact = try { gateway.publicTaxon(taxon) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+            AiAnswer(text = fact ?: "Однозначного подтверждения нет. После /вид укажи точное русское или латинское название.", mode = mode, insufficientData = fact == null, evidenceSummary = "Офлайн · таксономия")
         } else if (hybrid) {
             val card = labCard(question)
             val key = if (preferences.providerMode == AiProviderMode.AUTO && card != null && !structured)
@@ -342,7 +346,7 @@ class AiRepository(
         mode: AiMode,
         onToken: suspend (String) -> Unit
     ): AiWriteResult {
-        if (prompt.trimStart().startsWith("/онлайн", true)) return ask(conversationId, prompt, mode)
+        if (prompt.trimStart().startsWith("/онлайн", true) || taxonQuery(prompt) != null) return ask(conversationId, prompt, mode)
         val question = sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot
@@ -616,3 +620,18 @@ private suspend fun labRef(question: String, key: String): String? =
             connection.disconnect()
         }
     }
+
+internal fun taxonKey(s: String) = s.trim().lowercase().replace('ё', 'е').replace(Regex("\\s+"), " ")
+
+internal fun taxonQuery(raw: String): String? {
+    val s = taxonKey(raw).trimEnd('?', '.', ' ')
+    if (s == "/вид") return ""
+    val term = listOf("/вид ", "научное название ", "латинское название ", "как по латыни ")
+        .firstOrNull { s.startsWith(it) }?.let { s.removePrefix(it).removePrefix("вида ").trim() }
+    return when (term) {
+        "окуня", "окунь", "речного окуня" -> "окунь речной"
+        "щуки" -> "щука"
+        "судака" -> "судак"
+        else -> term
+    }
+}
