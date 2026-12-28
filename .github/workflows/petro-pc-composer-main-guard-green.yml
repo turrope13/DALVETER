@@ -1,0 +1,199 @@
+name: DALVETER PC composer main-thread guard exact old draft2 plus retained11
+on:
+  push:
+    branches: ['integration/petro-pc-composer-main-guard-green-20261228']
+    paths: ['.github/workflows/petro-pc-composer-main-guard-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-pc-composer-main-guard-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-pc-composer-main-guard-green-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c00d0def00293dcc62f2c62ce3204bfaaa4e6a3f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[pc-composer-main-guard-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: c00d0def00293dcc62f2c62ce3204bfaaa4e6a3f
+      SOURCE_TREE: e3ed2e85c262176268cf7625174abf14c15dde01
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact two-line main-thread source and workflow-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-pc-composer-main-guard-green.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          parent=903ff28332e04e2e1c604ec6d0ca7df66a6b7ebb
+          v=app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $parent"
+          test "$(git rev-parse "$parent^{tree}")" = 9e1f9570d221dd3fe9f4e413a4158a2fc095fc14
+          test "$(git diff --name-status "$parent" "$SOURCE")" = "$(printf 'M\t%s\n' "$v")"
+          test "$(git rev-parse "$parent:$v")" = f687bb6113382139e373f22e0c021fa7ed98434a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiAssistantDraftUiTest.kt)" = 4eefe26b38db65749efbc5c39bdb0c7c3e40f47f
+          python3 - <<'PYDIFF'
+          import subprocess
+          from pathlib import Path
+          v='app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt'
+          old=subprocess.check_output(['git','show','903ff28332e04e2e1c604ec6d0ca7df66a6b7ebb:'+v])
+          a=b'        pcChecking = true\n        scope.launch {\n            val offer = try {'
+          b=b'        pcChecking = true\n        scope.launch(Dispatchers.Main.immediate) {\n            val offer = try {'
+          c=b'        pcChecking = true\n        scope.launch {\n            var obtained: PcServerSessionGrant? = null'
+          d=b'        pcChecking = true\n        scope.launch(Dispatchers.Main.immediate) {\n            var obtained: PcServerSessionGrant? = null'
+          assert old.count(a)==old.count(c)==1 and old.replace(a,b).replace(c,d)==Path(v).read_bytes()
+          print('PC_MAIN_GUARD_EXACT_TWO_LINES')
+          PYDIFF
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = c6aa26f2085f2f8fe9e3e8ba59aa84e055754f54
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/AiComposerRouteTest.kt)" = 5e359a28f37ad822fb28b738e3c2da478710e1e1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/PcServerDisclosureUiTest.kt)" = 2b76d0a71edd667bc00a158df339f83189b6c745
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiSwissChatFirstUiTest.kt)" = f6d7a35e99803f1d5667d31cce280a7d1041ad54
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = 6d16c78ddc7f478e8067383809e09a7d213fc0b7
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiPcHttpsTransport.kt)" = de99637381e6d2da6728bd12a11f475ee346f740
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiPcServerProtocol.kt)" = c165a905612d3a2ce25d7e0ac402aab05ffb325c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = bdb4df5bcfa3e596959e6bf78bd9b4a944f49c2b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/PcServerPilotConfig.kt)" = 9159494df8ff2dfd14684fb4a089b3be8b01e34a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/PcHttpsAdmissionTest.kt)" = dc8592ddfdb7495423546ea713845cf23a1b87ba
+          export GIT_INDEX_FILE="$RUNNER_TEMP/pc-composer-final-green.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/pc-composer-final-green.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-pc-composer-final-green" >> "$GITHUB_ENV"
+          echo 'PC_COMPOSER_MAIN_GUARD_SCOPE_OK workflowA1 exactM1 unchangedTests1'
+      - name: Bind exact prior composer11 and two actual draft failures in final shard0
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/'
+          def get(s):
+              url=base+s
+              q=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(q,timeout=30) as f:
+                  assert f.status==200 and f.geturl()==url
+                  b=f.read(2000001);assert len(b)<=2000000
+                  return json.loads(b)
+          r=get('runs/52295535047');j=get('jobs/161729292664')
+          assert r['id']==52295535047 and r['head_sha']=='7313002b2f45aac2cf0afdb119ee1fff50e6c309' and r['run_attempt']==1 and r['event']=='push' and r['conclusion']=='success'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-pc-composer-final-green.yml'
+          assert j['id']==161729292664 and j['run_id']==52295535047 and j['head_sha']==r['head_sha'] and j['status']=='completed' and j['conclusion']=='success'
+          steps={x['name']:(x['status'],x['conclusion']) for x in j['steps']}
+          for n in ('Verify exact final composer source and workflow-only scope','Bind exact prior combined19 and wiring3 GREEN receipts','Run final route four and separate retained disclosure and chat-first tests','Require exact eleven unique passing final route and retained UI tests'):assert steps[n]==('completed','success')
+          r=get('runs/52296812506');j=get('jobs/161733567733')
+          assert r['id']==52296812506 and r['head_sha']=='80d80a42989d385f4057835e6699db1ed107bba6' and r['run_attempt']==1 and r['event']=='push'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-today-final-sharded.yml'
+          assert j['id']==161733567733 and j['run_id']==52296812506 and j['head_sha']==r['head_sha'] and j['name']=='main (0)' and j['status']=='completed' and j['conclusion']=='failure'
+          steps={x['name']:(x['status'],x['conclusion']) for x in j['steps']}
+          assert steps['Verify exact source and helper blobs']==('completed','success')
+          assert steps['Actual disjoint class shard, no packaging']==('completed','failure')
+          print('PC_MAIN_GUARD_PRIOR_METADATA_OK composer11=52295535047 failed_shard0=52296812506')
+          PYMETA
+      - name: Run exact original draft2 and retained composer11 independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for group in draft route disclosure chat; do
+            case "$group" in
+              draft) filters=(--tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.keepsDraftWhenConversationHasReachedItsLimit' --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.sendsDraftFromShortScreenAtDoubleFontScale') ;;
+              route) filters=(--tests 'ru.dikora.app.ui.screens.AiComposerRouteTest') ;;
+              disclosure) filters=(--tests 'ru.dikora.app.ui.screens.PcServerDisclosureUiTest') ;;
+              chat) filters=(--tests 'ru.dikora.app.ui.AiSwissChatFirstUiTest') ;;
+            esac
+            test ! -e app/build/test-results/testDebugUnitTest
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/pc-composer-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/pc-composer-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/pc-composer-$group-dry.txt"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/pc-composer-$group.log" 2>&1 || rc=$?
+            echo "PC_COMPOSER_GROUP=$group RC=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/pc-composer-$group.log" | tail -20 || true
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/pc-composer-$group.rc"
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/pc-composer-$group-xml"
+          done
+      - name: Require exact thirteen unique passing unchanged original tests
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYTEST'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={
+            'draft':('ru.dikora.app.ui.AiAssistantDraftUiTest',{'keepsDraftWhenConversationHasReachedItsLimit','sendsDraftFromShortScreenAtDoubleFontScale'}),
+            'route':('ru.dikora.app.ui.screens.AiComposerRouteTest',{'explicitOptionalProvidersRemainExplicitForAllModes','defaultAutoLocalEligibleOnly','structuredModesStayOfflineWithoutPcDisclosure','rawOversizeControlAndReservedCommandsStayOffline'}),
+            'disclosure':('ru.dikora.app.ui.screens.PcServerDisclosureUiTest',{'normalExplicitApprovalOnly','enlargedOfflineDoesNotApprove','enlargedCancelDoesNotApprove'}),
+            'chat':('ru.dikora.app.ui.AiSwissChatFirstUiTest',{'normalEmptyChatFirst','enlargedEmptyChatFirst','normalSavedChatFirst','enlargedSavedChatFirst'})}
+          count=0;ok=True
+          for group,(cls,methods) in expected.items():
+              files=list((Path(os.environ['RUNNER_TEMP'])/f'pc-composer-{group}-xml').glob('TEST-*.xml'))
+              assert {p.name for p in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=4_000_000
+              root=ET.parse(f).getroot()
+              assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')==str(len(methods))
+              good=root.get('failures')==root.get('errors')==root.get('skipped')=='0'
+              cases=list(root.iter('testcase'))
+              assert len(cases)==len(methods) and {t.get('name') for t in cases}==methods and all(t.get('classname')==cls for t in cases)
+              for t in cases:
+                  failures=t.findall('failure')+t.findall('error')
+                  if failures:
+                      for e in failures[:1]:
+                          typ=e.get('type','');print('PC_MAIN_GUARD_FAIL',group,t.get('name'),typ if re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',typ) else 'other')
+                          for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_.$]+\([A-Za-z0-9_.$]+\.(?:kt|java):[0-9]{1,6}\))',e.text or '')[:8]:print('SAFE_FRAME',frame)
+                  elif t.find('skipped') is None:print('PC_MAIN_GUARD_PASS',group,cls+'.'+t.get('name'))
+                  good=good and not failures and t.find('skipped') is None
+              good=good and (Path(os.environ['RUNNER_TEMP'])/f'pc-composer-{group}.rc').read_text()=='0\n'
+              ok=ok and good
+              count+=len(cases)
+          assert count==13 and ok
+          print('PC_COMPOSER_MAIN_GUARD_GREEN exact13 draft2 route4 disclosure3 chat4 skips0 noLiveNetwork1 noModel1 packages0 fullRegression0')
+          PYTEST
