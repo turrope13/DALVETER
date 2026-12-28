@@ -48,11 +48,20 @@ class PlannerChecklistCreationRestoreUiTest {
     private val name = hasSetTextAction() and hasText("Название *")
 
     @Test fun unsavedChecklistTaskReturnsAfterSavedStateRestoreWithoutDuplicates() {
-        val storage = MemoryStorage()
+        val storage = MemoryStorage(gateFirstRefresh = true)
         val restoration = StateRestorationTester(compose)
         openNewPlan(storage, restoration)
         compose.onNodeWithText("Сохранить").performClick()
-        compose.waitUntil(10_000) { storage.load().plans.size == 1 }
+        try {
+            compose.waitUntil(10_000) { storage.snapshot().size == 1 && storage.refreshEntered.count == 0L }
+            compose.onAllNodesWithText("Задача").assertCountEquals(0)
+            compose.onNodeWithText("Сохранить").assertIsNotEnabled()
+            println("PLANNER_RESTORE_GATED_GAP storage=1 refreshPending=1 task=0 saveDisabled=1")
+        } finally {
+            storage.releaseRefresh.countDown()
+        }
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Задача").fetchSemanticsNodes().size == 1 }
+        compose.onNodeWithText("Задача").assertIsEnabled()
         val task = "Синтетическая задача"
         compose.onNodeWithText("Задача").performScrollTo().performClick()
         compose.onNode(hasSetTextAction() and hasText("Название")).performTextReplacement(task)
@@ -79,9 +88,19 @@ class PlannerChecklistCreationRestoreUiTest {
         assertEquals(plan, storage.load().plans.single())
     }
 
-    private class MemoryStorage : PlannerStorage {
+    private class MemoryStorage(gateFirstRefresh: Boolean = false) : PlannerStorage {
         @Volatile private var rows: List<PlannerPlan> = emptyList()
-        override fun load(): PlannerLoadResult.Success = PlannerLoadResult.Success(rows)
+        private val gate = java.util.concurrent.atomic.AtomicBoolean(gateFirstRefresh)
+        val refreshEntered = java.util.concurrent.CountDownLatch(1)
+        val releaseRefresh = java.util.concurrent.CountDownLatch(1)
+        fun snapshot(): List<PlannerPlan> = rows
+        override fun load(): PlannerLoadResult.Success {
+            if (rows.size == 1 && gate.compareAndSet(true, false)) {
+                refreshEntered.countDown()
+                check(releaseRefresh.await(15, java.util.concurrent.TimeUnit.SECONDS)) { "Synthetic planner refresh gate timed out" }
+            }
+            return PlannerLoadResult.Success(rows)
+        }
         override fun update(transform: (List<PlannerPlan>) -> List<PlannerPlan>): PlannerUpdateResult {
             rows = try { transform(rows) } catch (error: IllegalArgumentException) {
                 return PlannerUpdateResult.Rejected(error.message.orEmpty())
