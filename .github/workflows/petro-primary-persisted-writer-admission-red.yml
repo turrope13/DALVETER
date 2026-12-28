@@ -1,0 +1,210 @@
+name: DALVETER Safety persisted primary writer admission strict RED1 (no packages)
+on:
+  push:
+    branches: ['integration/petro-primary-persisted-writer-admission-red-20261228']
+    paths: ['.github/workflows/petro-primary-persisted-writer-admission-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-primary-persisted-writer-admission-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-primary-persisted-writer-admission-red-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'f0a09b3541bd97165bc117a2caa0d0ec6d89205f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[primary-persisted-writer-admission-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: f0a09b3541bd97165bc117a2caa0d0ec6d89205f
+      SOURCE_TREE: ff14b9474d141f4d2b76cbfc039ab7f90ee6831a
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+
+
+      - name: Verify exact source and test-only persisted primary writer scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          w=.github/workflows/petro-primary-persisted-writer-admission-red.yml
+          t=app/src/test/java/ru/dikora/app/data/backup/PersistedPrimaryWriterAdmissionTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' "$w" "$t")"
+          test "$(git rev-parse HEAD:$t)" = b1450df39b7e7a712f7aa707ad0727db9b5ba5c8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/gear/GearStorage.kt)" = 400fab1989d69e953c178d1d08f04d4682dfd807
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/planner/PlannerStorage.kt)" = f0a9212c6fb11616164e3fda173468719b6c3b5b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreAdmission.kt)" = ce8fab3abd14e8d6abdb38831fc4eea53b7730bf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt)" = dd8008b6d114fe2d907a35a724e416728f15e446
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt)" = 4cf0a837552696896802499c308953de9f6d7092
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = 9606a2920a30c79e9fc08f71b9cb434efe057ee3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt)" = 7e9242c07048fc0e25b8e26572505eb0b5829f6c
+          export GIT_INDEX_FILE="$RUNNER_TEMP/primary-persisted-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$t"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/primary-persisted-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+
+
+
+
+
+
+      - name: Bind exact actual integrated Safety155 receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52272869694" > "$RUNNER_TEMP/prior-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161653924055" > "$RUNNER_TEMP/prior-job.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161653924055/logs" > "$RUNNER_TEMP/prior.log"
+          python3 - <<'PYBIND'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'prior-run.json').read_text())
+          job=json.loads((temp/'prior-job.json').read_text())
+          assert run['id']==52272869694 and run['head_sha']=='8d2c305007fd4119f6107e7bb1470ab29c18911c'
+          assert run['head_branch']=='integration/petro-combined-r59-safety155-gear-art-ai-taxonomy-targeted-20261228' and run['path'].split('@',1)[0]=='.github/workflows/petro-combined-r59-safety155-gear-art-ai-taxonomy-targeted.yml'
+          assert run['event']=='push' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          assert job['id']==161653924055 and job['run_id']==run['id'] and job['head_sha']==run['head_sha'] and job['conclusion']=='success'
+          steps={s['name']:s['conclusion'] for s in job['steps']}
+          for n in ('Verify exact current source and immutable gate three-path overlay','Bind exact accepted integrated Safety152 gate3 and Gear4 receipts','Require exact141 actual Safety root strict GREEN without packages','Require exact11 distinct deadline strict GREEN without packages','Require exact three genuine gate warning GREENs without packages','Require exact aggregate unique155 without packages'):
+              assert steps[n]=='success'
+          lines=[m[1] for l in (temp/'prior.log').read_text(errors='strict').splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert lines.count('COMBINED_SAFETY155_TARGETED_ACCEPTED exact155 retained152 new3 suites23 original141=true distinctDeadline11=true distinctGate3=true skips0 zeroFailures=true actualRoot=true actualHost=true actualGate=true noPackages=true priorGear4=true reelCodecNotAssessed=true fullRegression=false noWorkerWiring=true publicRestore=false physical=false deliveryClaim=false productRelease=false digest=95d77ee293705cbd6fbdfadf94a3b97c8189a1d32c63f2512b244cc81fdcf4a3')==1
+          print('PRIMARY_PERSISTED_PRIOR_BOUND integratedSafety155=true publicRestore=false')
+          PYBIND
+          rm -f "$RUNNER_TEMP/prior.log"
+      - name: Run exact one synthetic persisted primary writer admission case
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionTest' )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-staged-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-staged-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-staged-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-staged-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-staged-test.rc"
+          echo "PRIMARY_PERSISTED_GRADLE_RC=$rc"
+          # Print bounded source locations and test identities only, never raw XML/messages/stacks.
+          python3 - <<'PYDIAG'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          log=temp/'primary-staged-test.log'
+          assert log.is_file() and not log.is_symlink() and log.stat().st_size<=40_000_000
+          lines=log.read_text(errors='replace').splitlines()
+          compiler=[]; tasks=set()
+          categories=('Unresolved reference','Type mismatch','Argument type mismatch','Cannot infer a type','Cannot infer type','Overload resolution ambiguity','None of the following','Unresolved symbol','Expecting','Conflicting overloads','No value passed','Too many arguments','Cannot access','Public function exposes','This declaration is opt-in','Not enough information')
+          for line in lines:
+            m=re.match(r'^e:\s+.*?([A-Za-z_][A-Za-z_0-9]*\.kt):(?:(\d+)(?::(\d+))?|\s*\((\d+),\s*(\d+)\))[: ]*(.*)$',line)
+            if m:
+              file=m[1];row=m[2] or m[4];col=m[3] or m[5] or '0'
+              kind=next((x for x in categories if m[6].startswith(x)),'Other Kotlin diagnostic')
+              compiler.append((file,row,col,kind))
+            m=re.fullmatch(r'> Task (:[A-Za-z_0-9:]+) FAILED',line)
+            if m: tasks.add(m[1])
+          for file,row,col,kind in compiler[:30]:
+            print(f'PRIMARY_PERSISTED_DIAG_COMPILER file={file} line={row} col={col} kind={kind}')
+          for task in sorted(tasks)[:12]: print('PRIMARY_PERSISTED_DIAG_TASK',task)
+          print(f'PRIMARY_PERSISTED_DIAG_COMPILER_COUNT total={len(compiler)}')
+          results=Path('app/build/test-results/testDebugUnitTest')
+          paths=sorted(results.glob('TEST-*.xml'))
+          assert len(paths)<=30
+          failures=0; total=0; skips=0
+          def safe(value): return value if re.fullmatch(r'[A-Za-z_0-9.$]+',value or '') else 'unclassified'
+          for path in paths:
+            assert path.is_file() and not path.is_symlink() and path.stat().st_size<=8_000_000
+            root=ET.parse(path).getroot()
+            for testcase in root.iter('testcase'):
+              total+=1;skips+=testcase.find('skipped') is not None
+              for failure in list(testcase.findall('failure'))+list(testcase.findall('error')):
+                failures+=1
+                if failures>20: continue
+                cls=safe(testcase.get('classname'));method=safe(testcase.get('name'));kind=safe(failure.get('type'))
+                print(f'PRIMARY_PERSISTED_DIAG_TEST_FAILURE class={cls} method={method} type={kind}')
+                frames=[]
+                for line in (failure.text or '').splitlines():
+                  m=re.search(r'\bat (ru\.dikora\.[A-Za-z_0-9.$]+)\(([A-Za-z_0-9.]+\.kt):(\d+)\)',line)
+                  if m and m.groups() not in frames: frames.append(m.groups())
+                for method_frame,file,row in frames[:6]:
+                  print(f'PRIMARY_PERSISTED_DIAG_FRAME method={method_frame} file={file} line={row}')
+          print(f'PRIMARY_PERSISTED_DIAG_RESULT suites={len(paths)} tests={total} failures={failures} skips={skips}')
+          PYDIAG
+
+
+
+
+
+      - name: Require exact genuine missing durable admission RED without packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test "$(cat "$RUNNER_TEMP/primary-staged-test.rc")" = 1
+          python3 - <<'PYRED'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          cls='ru.dikora.app.data.backup.PersistedPrimaryWriterAdmissionTest'
+          method='persistedApplyingWithoutProcessLeaseMustRejectBothOrdinaryWritersBeforeTransform'
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths)==1 and paths[0].name=='TEST-'+cls+'.xml'
+          p=paths[0];assert p.is_file() and not p.is_symlink() and p.stat().st_size<=4_000_000
+          root=ET.parse(p).getroot()
+          assert root.get('name')==cls and root.get('tests')=='1' and root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0'
+          markers=[l for l in (root.findtext('system-out') or '').splitlines() if l.startswith('PRIMARY_PERSISTED_ADMISSION_')]
+          expected='PRIMARY_PERSISTED_ADMISSION_OBSERVED seeded=2 exclusiveControl=true persistedApplying=true transforms=2 extraEdits=2 changed=2 gear=Updated planner=Updated journalUnchanged=true syntheticOnly=true'
+          assert markers==[expected]
+          print(markers[0])
+          rows=list(root.iter('testcase'));assert len(rows)==1
+          t=rows[0];assert t.get('classname')==cls and t.get('name')==method
+          assert t.find('error') is None and t.find('skipped') is None
+          f=t.findall('failure');assert len(f)==1 and f[0].get('type')=='java.lang.AssertionError'
+          assert 'PRIMARY_PERSISTED_ADMISSION_UNAVAILABLE' in (f[0].get('message') or f[0].text or '')
+          assert 'PersistedPrimaryWriterAdmissionTest.'+method in (f[0].text or '')
+          print('PRIMARY_PERSISTED_STRICT_RED_ACCEPTED exact1 intendedRed1 skips0 ordinaryWriters=true actualSyntheticXml=true exclusiveControl=true durableApplying=true unexpectedSyntheticWrites=2 journalUnchanged=true noLiveData=true noRestore=true noPhysicalCrashClaim=true publicRestore=false productRelease=false')
+          PYRED
