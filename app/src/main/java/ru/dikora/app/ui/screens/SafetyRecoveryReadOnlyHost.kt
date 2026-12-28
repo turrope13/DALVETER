@@ -114,8 +114,9 @@ internal fun SafetyRecoveryStatusPanel(state: SafetyRecoveryProjectionState, swi
             .heightIn(max = height).background(panel).verticalScroll(rememberScrollState())
             .semantics { liveRegion = LiveRegionMode.Polite }.dvTestTag(tag).padding(12.dp)
     ) {
-        Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = ink)
+        Text(title, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold, color = ink)
         if (body != null) Text(body, style = MaterialTheme.typography.bodySmall, color = ink,
-            modifier = Modifier.padding(top = 4.dp))
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
     }
 }
