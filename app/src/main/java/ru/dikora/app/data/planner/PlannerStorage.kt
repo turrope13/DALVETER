@@ -2,6 +2,7 @@ package ru.dikora.app.data.planner
 
 import android.content.Context
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
+import ru.dikora.app.data.backup.withOrdinaryPrimaryWriterAdmission
 import ru.dikora.app.data.backup.guardBackupJson
 import ru.dikora.app.data.backup.readConfirmedRestorePrimaryDocument
 import java.util.concurrent.CancellationException
@@ -17,7 +18,8 @@ interface PlannerStorage {
 
 /** Isolated offline document. It has no reads or writes to MAP, JOURNAL, GEAR, or Room. */
 class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
-    private val preferences = context.applicationContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+    private val appContext = context.applicationContext
+    private val preferences = appContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
 
     // Bound to the current store instance without retaining an entire planning snapshot.
     private var restoreReceipt: WeakReference<PlannerUpdateResult.Updated>? = null
@@ -38,40 +40,43 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
         val lease = LocalRestoreWriteBarrier.instance.tryWriter()
             ?: return PlannerUpdateResult.Rejected("Локальная запись временно заблокирована операцией восстановления.")
         return lease.use {
-            synchronized(STORAGE_LOCK) {
-                restoreReceipt = null
-                val before = when (val loaded = loadUnsafe(forMutation = true)) {
-                    is PlannerLoadResult.Success -> loaded.plans
-                    is PlannerLoadResult.Failure -> return@synchronized PlannerUpdateResult.Rejected(loaded.message)
-                }
-                val updated = try {
-                    transform(before).also(::validate)
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (error: Exception) {
-                    return@synchronized PlannerUpdateResult.Rejected(error.message ?: "Изменение плана отклонено.")
-                }
-                try {
-                    val json = encodePlans(updated)
-                    require(decode(json, forMutation = true) == updated) {
-                        "Новые данные PLANNER не проходят проверку формата."
+            withOrdinaryPrimaryWriterAdmission<PlannerUpdateResult>(appContext,
+                { PlannerUpdateResult.Rejected("Локальная запись заблокирована незавершённым состоянием восстановления.") }) {
+                synchronized(STORAGE_LOCK) {
+                    restoreReceipt = null
+                    val before = when (val loaded = loadUnsafe(forMutation = true)) {
+                        is PlannerLoadResult.Success -> loaded.plans
+                        is PlannerLoadResult.Failure -> return@synchronized PlannerUpdateResult.Rejected(loaded.message)
                     }
-                    val committed = preferences.edit().putString(SNAPSHOT_KEY, json).commit()
-                    val observed = loadUnsafe(forMutation = true)
-                    when {
-                        !committed -> PlannerUpdateResult.WriteFailed(
-                            "Запись на диск не подтверждена. Проверь данные перед повтором.",
-                        )
-                        observed is PlannerLoadResult.Success && observed.plans == updated ->
-                            PlannerUpdateResult.Updated(updated).also { restoreReceipt = WeakReference(it) }
-                        else -> PlannerUpdateResult.WriteFailed(
-                            "Сохранение PLANNER не подтверждено повторным чтением. Проверь данные перед повтором.",
-                        )
+                    val updated = try {
+                        transform(before).also(::validate)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        return@synchronized PlannerUpdateResult.Rejected(error.message ?: "Изменение плана отклонено.")
                     }
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (error: Exception) {
-                    PlannerUpdateResult.WriteFailed(error.message ?: "Не удалось сохранить планы.")
+                    try {
+                        val json = encodePlans(updated)
+                        require(decode(json, forMutation = true) == updated) {
+                            "Новые данные PLANNER не проходят проверку формата."
+                        }
+                        val committed = preferences.edit().putString(SNAPSHOT_KEY, json).commit()
+                        val observed = loadUnsafe(forMutation = true)
+                        when {
+                            !committed -> PlannerUpdateResult.WriteFailed(
+                                "Запись на диск не подтверждена. Проверь данные перед повтором.",
+                            )
+                            observed is PlannerLoadResult.Success && observed.plans == updated ->
+                                PlannerUpdateResult.Updated(updated).also { restoreReceipt = WeakReference(it) }
+                            else -> PlannerUpdateResult.WriteFailed(
+                                "Сохранение PLANNER не подтверждено повторным чтением. Проверь данные перед повтором.",
+                            )
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        PlannerUpdateResult.WriteFailed(error.message ?: "Не удалось сохранить планы.")
+                    }
                 }
             }
         }

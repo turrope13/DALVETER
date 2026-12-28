@@ -4,6 +4,7 @@ import ru.dikora.app.data.isSafeLocalPhotoName
 
 import android.content.Context
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
+import ru.dikora.app.data.backup.withOrdinaryPrimaryWriterAdmission
 import ru.dikora.app.data.backup.guardBackupJson
 import ru.dikora.app.data.backup.readConfirmedRestorePrimaryDocument
 import java.util.concurrent.CancellationException
@@ -20,7 +21,8 @@ interface GearStorage {
 
 /** Separate, local-only store; it never reads or writes MAP/JOURNAL preference keys or Room. */
 class SharedPreferencesGearStorage(context: Context) : GearStorage {
-    private val preferences = context.applicationContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+    private val appContext = context.applicationContext
+    private val preferences = appContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
 
     // Do not keep an inventory snapshot alive solely for an unwired readback proof.
     private var restoreReceipt: WeakReference<GearUpdateResult.Updated>? = null
@@ -31,36 +33,39 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
         val lease = LocalRestoreWriteBarrier.instance.tryWriter()
             ?: return GearUpdateResult.Rejected("Локальная запись временно заблокирована операцией восстановления.")
         return lease.use {
-            synchronized(STORAGE_LOCK) {
-                restoreReceipt = null
-                val before = when (val result = loadUnsafe(forMutation = true)) {
-                    is GearLoadResult.Success -> result.snapshot
-                    is GearLoadResult.Failure -> return@synchronized GearUpdateResult.Rejected(result.message)
-                }
-                val updated = try {
-                    transform(before).also(::validateSnapshot)
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (error: Exception) {
-                    return@synchronized GearUpdateResult.Rejected(error.message ?: "Изменение снаряжения отклонено.")
-                }
-                try {
-                    val committed = persistUnsafe(updated)
-                    val observed = loadUnsafe(forMutation = true)
-                    when {
-                        !committed -> GearUpdateResult.WriteFailed(
-                            "Запись на диск не подтверждена. Проверь данные перед повтором.",
-                        )
-                        observed is GearLoadResult.Success && observed.snapshot == updated ->
-                            GearUpdateResult.Updated(updated).also { restoreReceipt = WeakReference(it) }
-                        else -> GearUpdateResult.WriteFailed(
-                            "Сохранение GEAR не подтверждено повторным чтением. Проверь данные перед повтором.",
-                        )
+            withOrdinaryPrimaryWriterAdmission<GearUpdateResult>(appContext,
+                { GearUpdateResult.Rejected("Локальная запись заблокирована незавершённым состоянием восстановления.") }) {
+                synchronized(STORAGE_LOCK) {
+                    restoreReceipt = null
+                    val before = when (val result = loadUnsafe(forMutation = true)) {
+                        is GearLoadResult.Success -> result.snapshot
+                        is GearLoadResult.Failure -> return@synchronized GearUpdateResult.Rejected(result.message)
                     }
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (error: Exception) {
-                    GearUpdateResult.WriteFailed(error.message ?: "Не удалось сохранить DALVETER GEAR.")
+                    val updated = try {
+                        transform(before).also(::validateSnapshot)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        return@synchronized GearUpdateResult.Rejected(error.message ?: "Изменение снаряжения отклонено.")
+                    }
+                    try {
+                        val committed = persistUnsafe(updated)
+                        val observed = loadUnsafe(forMutation = true)
+                        when {
+                            !committed -> GearUpdateResult.WriteFailed(
+                                "Запись на диск не подтверждена. Проверь данные перед повтором.",
+                            )
+                            observed is GearLoadResult.Success && observed.snapshot == updated ->
+                                GearUpdateResult.Updated(updated).also { restoreReceipt = WeakReference(it) }
+                            else -> GearUpdateResult.WriteFailed(
+                                "Сохранение GEAR не подтверждено повторным чтением. Проверь данные перед повтором.",
+                            )
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        GearUpdateResult.WriteFailed(error.message ?: "Не удалось сохранить DALVETER GEAR.")
+                    }
                 }
             }
         }

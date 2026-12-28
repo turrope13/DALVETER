@@ -1,11 +1,13 @@
 package ru.dikora.app.data.backup
 
 import android.util.AtomicFile
+import android.content.Context
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.util.UUID
+import java.util.concurrent.CancellationException
 
 /** Single-process journal foundation. Not a writer barrier or restore authorization. */
 internal class RestoreOperationJournal(private val directory: File) {
@@ -20,21 +22,50 @@ internal class RestoreOperationJournal(private val directory: File) {
     fun readForRecovery(): Record? = synchronized(lock) { readLocked(rejectPending = true) }
 
     fun begin(): Record = synchronized(lock) {
+        check(ordinaryPrimaryDepth == 0) { "Ordinary primary write is active" }
         val previous = readLocked()
         check(previous == null || previous.state.isTerminal) { "Unfinished restore operation" }
         Record(UUID.randomUUID(), RestoreJournalPhase.PREPARING).also { persist(it) }
     }
 
     fun transition(expected: Record, next: RestoreJournalPhase): Record = synchronized(lock) {
+        check(ordinaryPrimaryDepth == 0) { "Ordinary primary write is active" }
         check(readLocked() == expected) { "Stale restore operation" }
         check(expected.state.canTransitionTo(next)) { "Invalid restore transition" }
         expected.copy(state = next).also { persist(it) }
     }
 
     fun transitionForRecovery(expected: Record, next: RestoreJournalPhase): Record = synchronized(lock) {
+        check(ordinaryPrimaryDepth == 0) { "Ordinary primary write is active" }
         check(readLocked(rejectPending = true) == expected) { "Stale restore operation" }
         check(expected.state.canTransitionTo(next)) { "Invalid restore transition" }
         expected.copy(state = next).also { persist(it) }
+    }
+
+    /**
+     * Ordinary Gear/Planner writer admission only. Caller already owns a normal writer
+     * lease. Hold this journal monitor through the actual store mutation and readback
+     * so in-process journal API transitions cannot race the admitted operation.
+     * This is not a restore permit, raw filesystem isolation or cross-process lock.
+     */
+    internal fun <T> withOrdinaryPrimaryAdmission(rejected: () -> T, block: () -> T): T = synchronized(lock) {
+        val safe = try {
+            storageRoot()
+            val state = readLocked(rejectPending = true)?.state
+            state == null || state.isTerminal
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            false
+        }
+        if (!safe) return@synchronized rejected()
+        check(ordinaryPrimaryDepth < Int.MAX_VALUE)
+        ordinaryPrimaryDepth++
+        try {
+            block()
+        } finally {
+            ordinaryPrimaryDepth--
+        }
     }
 
     private fun readLocked(rejectPending: Boolean = false): Record? {
@@ -101,5 +132,24 @@ internal class RestoreOperationJournal(private val directory: File) {
     private companion object {
         const val FILE_NAME = "restore-operation.state"
         val lock = Any()
+        // Accessed only under lock. Reject reentrant journal mutation as well as serializing other threads.
+        var ordinaryPrimaryDepth = 0
     }
+}
+
+/** Resolve the application-owned journal without creating recovery evidence or changing normal data.
+ * Only ordinary storage writers call this after obtaining their existing normal lease. */
+internal fun <T> withOrdinaryPrimaryWriterAdmission(
+    context: Context,
+    rejected: () -> T,
+    block: () -> T,
+): T {
+    val journal = try {
+        RestoreOperationJournal(context.applicationContext.filesDir)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        return rejected()
+    }
+    return journal.withOrdinaryPrimaryAdmission(rejected, block)
 }
