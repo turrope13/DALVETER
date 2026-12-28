@@ -4,7 +4,7 @@ const catalog=require('./catalog.cjs')
 const findArticle=catalog.attach(cards,catalog.load())
 const no='Недостаточно проверенных данных R59.'
 function lookup(q){
- const article=findArticle(q)
+ const article=findArticle(q.replace(/^Обзор R59: /,""))
  if(article>=0)return article
  const text=q.trim().toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').replace(/[?.!]+$/,'')
  return [/^(?:(?:какое )?(?:латинское|научное) название (?:у )?(?:речного )?окуня|окунь(?: речной)? (?:по латыни|на латыни))$/u,/^(?:(?:зачем |зачем нужны |какие бывают |как подобрать )?слои одежды|одежда слоями|как одеваться слоями)$/u,/^(?:(?:как (?:планировать|спланировать|составить план) маршрута?|план маршрута|первый поход|как подготовиться к первому походу))$/u,/^(?:(?:как (?:правильно |безопасно )?наблюдать|наблюдение) за (?:дикими )?животными)$/u].findIndex(r=>r.test(text))
@@ -13,6 +13,7 @@ async function select(q,signal){
  const index=lookup(q)
  if(index<0)return [-1,0,0]
  const card=cards[index]
+ if(q.startsWith("Обзор R59: "))return [await require("./review.cjs").review(card,signal)?index:-1,0,0]
  const prompt=index<4?q:card[4]?'Какое научное название у вида «'+card[1]+'»?':'Есть ли в справочнике статья «'+card[1]+'»?'
  const r=await fetch('http://127.0.0.1:11449/api/chat',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},signal:signal||AbortSignal.timeout(25000),body:JSON.stringify({model:'qwen2.5:1.5b',stream:false,messages:[{role:'system',content:card[4]?'Copy the scientific name exactly as written after «Научное название:» and before the period. Return only the Latin name. Preserve spelling and case.':'Есть ли в справке полезная информация по теме вопроса? Ответь только ДА или НЕТ. Если данных нет, ответь НЕТ.'},{role:'user',content:card[4]?card[1]+'\n'+card[2]:'Вопрос: '+JSON.stringify(prompt)+'\nСправка: '+card.slice(1,3).join('. ')}],options:{temperature:0,num_gpu:0,num_thread:2,num_ctx:1024,num_predict:32}})})
  if(!r.ok)throw Error()
@@ -26,7 +27,7 @@ function cachedTaxonomy(pick){
  const confirmed=new Set()
  return async (question,signal)=>{
    const i=lookup(question)
-   if(i<4||!cards[i][4])return pick(question,signal)
+   if(question.startsWith("Обзор R59: ")||i<4||!cards[i][4])return pick(question,signal)
    if(confirmed.has(i))return [i,0,0]
    const result=await pick(question,signal)
    if(result[0]===i&&!signal?.aborted)confirmed.add(i)
