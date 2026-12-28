@@ -1,0 +1,130 @@
+name: DALVETER actual native Qwen x86 Android device test
+on:
+  push:
+    branches: [integration/petro-actual-qwen-x86-20261228]
+    paths: ['.github/workflows/petro-actual-qwen-x86.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-actual-qwen-x86
+  cancel-in-progress: false
+jobs:
+  native-x86-qwen:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact candidate and provision isolated pinned toolkit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f0a09b3541bd97165bc117a2caa0d0ec6d89205f
+          test "$(git rev-parse 'HEAD^^{tree}')" = ff14b9474d141f4d2b76cbfc039ab7f90ee6831a
+          cmp <(printf '%s\n' 'A	app/src/androidTest/java/ru/dikora/app/data/ai/QwenActualDeviceAcceptanceTest.kt' 'A	scripts/ci/petro_actual_qwen_device.sh' 'A	.github/workflows/petro-actual-qwen-x86.yml' | LC_ALL=C sort) <(git diff --name-status HEAD^ HEAD | LC_ALL=C sort)
+          test "$(git hash-object app/src/androidTest/java/ru/dikora/app/data/ai/QwenActualDeviceAcceptanceTest.kt)" = 3bf957b1c77679b4d5360fbaf72bd9eaf55bdedd
+          test "$(git hash-object scripts/ci/petro_actual_qwen_device.sh)" = 3b8f677f8dae861f7c5298c8e02a657b17ddbd48
+          bash -n scripts/ci/petro_actual_qwen_device.sh
+          test "$(git rev-parse HEAD:app/src/main/cpp/llama_jni.cpp)" = bf82cebe07d10e3b327cda540b3a9701696b293d
+          test "$(git rev-parse HEAD:app/src/main/cpp/CMakeLists.txt)" = d44cc5bb272eacef6f4a86a650f0fe0c4436116b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt)" = 8400734544b01a8849ef03d7219a69c18baa19f4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt)" = 0a0957664f947b3e80f5ed80833a1bba91cd3edf
+          test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          printf 'SOURCE=%s\nTREE=%s\n' "$(git rev-parse HEAD^)" "$(git rev-parse 'HEAD^^{tree}')"
+          test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+          grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          root="$RUNNER_TEMP/pilot-toolkit"
+          mkdir -p "$root"/{jdk,sdk/platforms,sdk/build-tools}
+          original_sdk="${ANDROID_HOME:?}"
+          echo "ORIGINAL_ANDROID_HOME=$original_sdk" >> "$GITHUB_ENV"
+          cd "$root"
+          curl -fsSL --retry 2 --max-time 180 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz' -o jdk.tar.gz
+          echo '0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  jdk.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/platform-35_r02.zip' -o platform.zip
+          echo '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform.zip' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/build-tools_r34-linux.zip' -o build-tools.zip
+          echo 'e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  build-tools.zip' | sha256sum -c -
+          echo 'd6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9  build-tools.zip' | sha1sum -c -
+          test "$(git hash-object build-tools.zip)" = e534f1d50e9ad6d40bd43896bcdcaf054c5089ea
+          tar -xzf jdk.tar.gz -C jdk --strip-components=1
+          unzip -q platform.zip -d sdk/platforms
+          unzip -q build-tools.zip -d sdk/build-tools
+          mv sdk/build-tools/android-14 sdk/build-tools/34.0.0
+          test "$(sha256sum sdk/platforms/android-35/android.jar | cut -d' ' -f1)" = 4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b
+          grep -Fx 'Pkg.Revision=34.0.0' sdk/build-tools/34.0.0/source.properties
+          cp -a "$original_sdk/licenses" sdk/licenses
+          echo "JAVA_HOME=$root/jdk" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$root/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$root/sdk" >> "$GITHUB_ENV"
+          echo "$root/jdk/bin" >> "$GITHUB_PATH"
+          echo "BUILD_TOOLS_EVIDENCE=Google original ZIP, exact official AOSP Git blob, independently corroborated SHA256; F-Droid signature expired, NOT release-grade authentication"
+      - name: Restore dependency cache (provisional; not independently verified)
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Provision exact NDK CMake and native source
+        shell: bash
+        timeout-minutes: 18
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/pilot-toolkit"
+          cd "$root"
+          curl -fsSL --retry 2 --max-time 300 https://dl.google.com/android/repository/android-ndk-r26d-linux.zip -o ndk.zip
+          test "$(stat -c '%s' ndk.zip)" = 668556491
+          echo 'fcdad75a765a46a9cf6560353f480db251d14765  ndk.zip' | sha1sum -c -
+          echo 'eefeafe7ccf177de7cc57158da585e7af119bb7504a63604ad719e4b2a328b54  ndk.zip' | sha256sum -c -
+          mkdir -p sdk/ndk
+          unzip -q ndk.zip -d sdk/ndk
+          mv sdk/ndk/android-ndk-r26d sdk/ndk/26.3.11579264
+          grep -Eq '^Pkg[.]Revision[[:space:]]*=[[:space:]]*26[.]3[.]11579264[[:space:]]*$' sdk/ndk/26.3.11579264/source.properties
+          curl -fsSL --retry 2 --max-time 180 https://dl.google.com/android/repository/cmake-3.22.1-linux.zip -o cmake.zip
+          test "$(stat -c '%s' cmake.zip)" = 22308647
+          echo 'fd0a48b4a758310df8c7aa51f59840ed48fe7ed8  cmake.zip' | sha1sum -c -
+          echo '9196644852a978012caf7a4067ba1898debf6cc204c3341562771e31080d6869  cmake.zip' | sha256sum -c -
+          test "$(git hash-object cmake.zip)" = c67c93cad5dbd780f8ddd333341b1ff95c5efc4f
+          mkdir -p sdk/cmake/3.22.1
+          unzip -q cmake.zip -d sdk/cmake/3.22.1
+          sdk/cmake/3.22.1/bin/cmake --version | head -2
+          sdk/cmake/3.22.1/bin/ninja --version
+          curl -fsSL --retry 2 --max-time 180 https://dl.google.com/android/repository/build-tools_r35.0.1_linux.zip -o tools35.zip
+          echo '5993499f3229a021b89f87088c57242aeefaa62316bf3d69da7de40bfd5350f1  tools35.zip' | sha256sum -c -
+          echo 'e009a9b188cfeb1d2b4c318ab5cb4f1ddc368861  tools35.zip' | sha1sum -c -
+          mkdir -p tools35-unpacked
+          unzip -q tools35.zip -d tools35-unpacked
+          mapfile -t roots < <(find tools35-unpacked -mindepth 1 -maxdepth 1 -type d)
+          test "${#roots[@]}" = 1
+          mv "${roots[0]}" sdk/build-tools/35.0.1
+          cd "$GITHUB_WORKSPACE"
+          bash scripts/ci/provision-llama-source.sh
+          bash scripts/ci/test-native-verification.sh
+          g++ -std=c++17 -Wall -Wextra -Werror -Iapp/src/main/cpp app/src/test/cpp/inference_policy_test.cpp -o "$RUNNER_TEMP/inference-policy-test"
+          "$RUNNER_TEMP/inference-policy-test"
+          echo "Native NDK r26d legacy toolchain exact official SHA1; independent SHA256 corroboration but expired signature; pilot only"
+      - name: Build exact app and device test for disposable x86 Android only
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          bash gradlew --version
+          bash gradlew --no-daemon --no-parallel --max-workers=2 -PdalveterNativeAi=true -PdalveterNativeAbi=x86_64 :app:assembleDebug :app:assembleDebugAndroidTest
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          test -s app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          test -z "$(find app/build -type f -name '*.aab' -print -quit)"
+      - name: Actual offline Android runtime and separate narrow quality gate
+        shell: bash
+        timeout-minutes: 35
+        run: bash scripts/ci/petro_actual_qwen_device.sh
+      - name: Remove disposable package outputs even on failure
+        if: always()
+        shell: bash
+        run: |
+          rm -rf app/build/outputs/apk
+          test -z "$(find app/build/outputs -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
