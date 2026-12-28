@@ -1,0 +1,151 @@
+name: DALVETER More concise native geometry and retained controls exact11
+on:
+  push:
+    branches: ['integration/petro-more-hub-rebaseline-20261228']
+    paths: ['.github/workflows/petro-more-hub-rebaseline.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-more-hub-rebaseline
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-more-hub-rebaseline-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'a82614163909f7cc9223c7247fe618d7f74a0ae2' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[more-hub-rebaseline]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: a82614163909f7cc9223c7247fe618d7f74a0ae2
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact test-only More adaptation and unchanged app
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          w=.github/workflows/petro-more-hub-rebaseline.yml
+          t=app/src/test/java/ru/dikora/app/ui/screens/DalveterHubSwissUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$t")"
+          test "$(git rev-parse "$SOURCE:$t")" = 4c5f9f7f9211549d4fbd317ef7e585eceba6ab16
+          test "$(git rev-parse HEAD:$t)" = 95c0b9e86efc704abd02ea0b88bbc8932fd26490
+          test "$(git rev-parse "$SOURCE^{tree}")" = 98ee4bf1e56a8f5219b4a73edf2065791b5e257c
+          export GIT_INDEX_FILE="$RUNNER_TEMP/more-hub-rebaseline.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,4c5f9f7f9211549d4fbd317ef7e585eceba6ab16,$t"
+          test "$(git write-tree)" = "$(git rev-parse "$SOURCE^{tree}")"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/ai-privacy-width-green.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ai-privacy-width-green" >> "$GITHUB_ENV"
+          echo 'MORE_HUB_REBASE_SCOPE testOnly1 unchangedApp1'
+      - name: Run exact original eight More and three controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest)
+          bash scripts/ci/cache-robolectric-sdks.sh
+          c=ru.dikora.app.ui.screens.DalveterHubSwissUiTest
+          for group in native sizes v2 controls; do
+            case "$group" in
+              native) filters=(--tests "$c.swissMoreNativeGeometry" --tests "$c.swissMoreEffectsOffCanonicalPhoto" --tests "$c.swissMoreZeroStrengthCanonicalPhoto") ;;
+              sizes) filters=(--tests "$c.swissMoreDoubleFontControls" --tests "$c.swissMoreMediumControls" --tests "$c.swissMoreLandscapeControls") ;;
+              v2) filters=(--tests "$c.v2MoreEffectsOffNoPhoto" --tests "$c.v2MoreZeroStrengthNoPhoto") ;;
+              controls) filters=(--tests "$c.legacyMoreStillWorks" --tests "$c.swissOutingNativeGeometry" --tests "$c.swissToolsNativeGeometry") ;;
+            esac
+            test ! -e app/build/test-results/testDebugUnitTest
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/ai-workspace-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/ai-workspace-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/ai-workspace-$group-dry.txt"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/ai-workspace-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/ai-workspace-$group.rc"
+            echo "MORE_HUB_GROUP=$group RC=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/ai-workspace-$group.log" | tail -15 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/ai-workspace-$group-xml"
+          done
+      - name: Verify exact original identities, native paint, asset hash and retained routes
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.DalveterHubSwissUiTest'
+          expected={'native':{'swissMoreNativeGeometry':('more','normal',1),'swissMoreEffectsOffCanonicalPhoto':('more','off',1),'swissMoreZeroStrengthCanonicalPhoto':('more','zero',1)},'sizes':{'swissMoreDoubleFontControls':('more','large',0),'swissMoreMediumControls':('more','medium',0),'swissMoreLandscapeControls':('more','landscape',0)},'v2':{'v2MoreEffectsOffNoPhoto':('more','v2-off',0),'v2MoreZeroStrengthNoPhoto':('more','v2-zero',0)},'controls':{'legacyMoreStillWorks':('more','legacy',0),'swissOutingNativeGeometry':('outing','normal',1),'swissToolsNativeGeometry':('tools','normal',1)}}
+          sizes={'normal':('1.0',390,844),'off':('1.0',390,844),'zero':('1.0',390,844),'v2-off':('1.0',390,844),'v2-zero':('1.0',390,844),'large':('2.0',320,760),'medium':('1.2',390,844),'landscape':('1.0',844,390)}
+          temp=Path(os.environ['RUNNER_TEMP']);seen=set();ok=True
+          for group,methods in expected.items():
+              files=list((temp/('ai-workspace-'+group+'-xml')).glob('TEST-*.xml'))
+              assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=16_000_000
+              data=f.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+              root=ET.fromstring(data);assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')==str(len(methods))
+              cases=list(root.iter('testcase'));assert len(cases)==len(methods) and {c.get('name') for c in cases}==set(methods)
+              failures=0;skips=0
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'));assert key[0]==cls and key not in seen;seen.add(key)
+                  errors=c.findall('failure')+c.findall('error');assert len(errors)<=1
+                  if errors:
+                      failures+=1;e=errors[0];typ=e.get('type','');print('MORE_HUB_FAIL',group,key[1],typ if re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',typ) else 'other')
+                      for frame in re.findall(r'DalveterHubSwissUiTest\.kt:([0-9]{1,6})',e.text or '')[:8]:print('SAFE_FRAME',key[1],frame)
+                  if c.find('skipped') is not None:skips+=1
+              assert int(root.get('failures','-1'))+int(root.get('errors','-1'))==failures and int(root.get('skipped','-1'))==skips
+              rc=(temp/('ai-workspace-'+group+'.rc')).read_text().strip();assert rc==('1' if failures else '0')
+              good=not failures and not skips and rc=='0'
+              want=[]
+              for route,scope,positive in methods.values():
+                  want.append(f'HUB_SWISS_CONTROLS_OK route={route} scope={scope}')
+                  want.append(f'HUB_SWISS_{"NATIVE_PASS" if positive else "CONTROL_PASS"} route={route} scope={scope}')
+                  if route!='outing':want.append(f'HUB_SWISS_SEARCH_OK route={route} matchingResult=1 queryExact=true exclusions=2')
+                  if route=='more' and scope!='legacy':
+                      font,w,h=sizes[scope]; want.append(f'MORE_CONCISE_ART_ABSENT font={font} width={w} height={h}')
+                      if positive:want.append('MORE_CONCISE_RETAINED_ASSET_OK')
+                  if route=='outing' and positive:want.append('HUB_SWISS_CANONICAL_PHOTO_OK route=outing')
+              out=[l.strip() for n in root.iter('system-out') for l in (n.text or '').splitlines()]
+              counts=Counter(out); required=Counter(want)
+              for marker,count in required.items(): print('MORE_HUB_MARKER',group,marker,'count='+str(counts[marker]),'expected='+str(count))
+              accepted=good and all(counts[marker]==count for marker,count in required.items())
+              ok=ok and accepted
+              print('MORE_HUB_SCOPE',group,'exact',len(methods),'accepted',int(accepted),'failures',failures,'skips',skips)
+          assert len(seen)==11 and ok
+          print('MORE_HUB_REBASE_GREEN exact11 more8 legacy1 outing1 tools1 artAbsent8 nativePaint5 retainedAsset3 noPackages1 noFullAcceptance1')
+          PY
