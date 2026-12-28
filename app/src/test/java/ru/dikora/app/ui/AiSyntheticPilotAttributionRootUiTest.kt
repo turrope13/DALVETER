@@ -351,7 +351,7 @@ class AiSyntheticPilotAttributionRootUiTest {
             println("AI_PILOT_COMPACT_CONTROLS_READY root=1 width=320 font=200 codec=1 revoked=1 noWrites=1")
             var stage="header";var target:SemanticsMatcher?=null;var unmerged=false;var phase="lookup"
             var witnesses=0
-            var topFixed=0;var topNested=0;var controlsViewportId:Int?=null
+            var menuOpens=0;var menuControlWitnesses=0;var controlsViewportId:Int?=null
             fun begin(scope:String,matcher:SemanticsMatcher,tree:Boolean=false):SemanticsNodeInteraction {
                 stage=scope;target=matcher;unmerged=tree;phase="lookup"
                 return compose.onNode(matcher,useUnmergedTree=tree)
@@ -360,32 +360,16 @@ class AiSyntheticPilotAttributionRootUiTest {
                 if(scroll){
                     phase="scroll"
                     val semantics=node.fetchSemanticsNode()
-                    // Compose performScrollTo reveals only its closest scroll parent.
-                    // For nested mode/prompt rails, first reveal the real horizontal rail in its outer vertical viewport.
-                    val topAction=stage in setOf("guide","new","history")
-                    if(topAction||stage.startsWith("mode_")||stage.startsWith("prompt_")) {
-                        var inner=semantics.parent
-                        while(inner!=null&&!inner.config.contains(SemanticsActions.ScrollBy))inner=inner.parent
-                        val rail=requireNotNull(inner)
-                        check(rail.config.contains(SemanticsProperties.HorizontalScrollAxisRange))
-                        var outer=rail.parent
-                        while(outer!=null&&!outer.config.contains(SemanticsActions.ScrollBy))outer=outer.parent
-                        if(topAction&&outer==null) {
-                            // Historical layout pins the toolbar: the original horizontal item scroll still applies.
-                            topFixed++
-                            println("AI_PILOT_COMPACT_TOP_RAIL stage=$stage nested=0")
-                        } else {
-                            val vertical=requireNotNull(outer)
-                            check(vertical.config.contains(SemanticsProperties.VerticalScrollAxisRange))
-                            compose.onNode(SemanticsMatcher("actual horizontal rail") { it.id==rail.id },useUnmergedTree=unmerged)
-                                .performScrollTo().assertIsDisplayed()
-                            println("AI_PILOT_COMPACT_NESTED_RAIL_REVEALED stage=$stage")
-                            controlsViewportId=vertical.id
-                            if(topAction) {
-                                topNested++
-                                println("AI_PILOT_COMPACT_TOP_RAIL stage=$stage nested=1")
-                            }
-                        }
+                    // The approved chat-first UI moves controls into a real modal vertical viewport.
+                    // Require the actual scroll ancestor, not a synthetic label or an offscreen toolbar.
+                    val menuAction=stage in setOf("guide","new","history","access","provider","privacy","footer") || stage.startsWith("mode_") || stage.startsWith("prompt_")
+                    if(menuAction) {
+                        var vertical=semantics.parent
+                        while(vertical!=null&&!vertical.config.contains(SemanticsActions.ScrollBy))vertical=vertical.parent
+                        val viewport=requireNotNull(vertical)
+                        check(viewport.config.contains(SemanticsProperties.VerticalScrollAxisRange))
+                        controlsViewportId=viewport.id
+                        menuControlWitnesses++
                     }
                     // Use real existing ScrollBy ancestor only; a pinned control must already be displayed.
                     var ancestor=semantics.parent
@@ -420,27 +404,36 @@ class AiSyntheticPilotAttributionRootUiTest {
                 witnesses++
             }
             fun action(scope:String,tag:String,caption:String,open:Boolean=false) {
-                val n=begin(scope,hasTestTag(tag) and hasText(caption))
+                val n=begin(scope,hasTestTag(tag) and hasText(caption) and hasAnyAncestor(isDialog()))
                 visible(n);hit(n);phase="enabled";n.assertIsEnabled();witnesses++
                 if(open){phase="open";n.performClick()}
             }
+            fun openMenu() {
+                val menu=begin("menu",hasTestTag("dv_ai_chat_menu") and hasContentDescription("Настройки помощника"))
+                visible(menu,scroll=false);hit(menu);phase="enabled";menu.assertIsEnabled();menu.performClick()
+                read("menu_title","Настройки помощника",scroll=false)
+                menuOpens++;historyUnchanged()
+            }
             try {
-                read("header","ИИ-помощник",scroll=false)
+                read("header","Помощник",scroll=false)
                 val back=begin("back",hasContentDescription("Назад"));visible(back,scroll=false);hit(back);witnesses++
+                openMenu()
                 action("guide","dv_ai_guide","Офлайн-справка")
                 action("new","dv_ai_new","Новый диалог")
                 action("history","dv_ai_history","История (1)",open=true)
                 read("history_dialog","История диалогов · только устройство",scroll=false)
                 val closeHistory=begin("history_close",hasText("Готово") and hasClickAction());visible(closeHistory,scroll=false);phase="close";closeHistory.performClick()
                 historyUnchanged()
+                openMenu()
                 read("privacy","Личные данные выключены · доступен справочник")
-                action("access","dv_ai_access","Доступ",open=true)
+                action("access","dv_ai_access","Приватность",open=true)
                 read("access_dialog","AI · приватность и доступ",scroll=false)
                 val master=begin("personal_access",hasText("Разрешить анализ личных данных") and SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.Switch))
                 visible(master);hit(master);phase="off";master.assertIsOff();witnesses++
                 val cancelAccess=begin("access_cancel",hasText("Отмена") and hasClickAction());visible(cancelAccess,scroll=false);phase="close";cancelAccess.performClick()
                 historyUnchanged()
-                action("provider","dv_ai_provider","Авто (Core 3.0)",open=true)
+                openMenu()
+                action("provider","dv_ai_provider","Дополнительно: другие подключения",open=true)
                 read("provider_dialog","AI · Провайдеры и модели",scroll=false)
                 val consentCopy="Я согласен на передачу текста вопросов в облако после фильтрации. Не вводи личные данные."
                 read("consent_label",consentCopy)
@@ -451,8 +444,9 @@ class AiSyntheticPilotAttributionRootUiTest {
                 visible(consent);phase="off";consent.assertIsOff();witnesses++
                 val cancelProvider=begin("provider_cancel",hasText("Отмена") and hasClickAction());visible(cancelProvider,scroll=false);phase="close";cancelProvider.performClick()
                 historyUnchanged()
+                openMenu()
                 for((index,mode) in AiMode.entries.withIndex()) {
-                    val n=begin("mode_$index",hasText(mode.label) and hasClickAction())
+                    val n=begin("mode_$index",hasText(mode.label) and hasClickAction() and hasAnyAncestor(isDialog()))
                     visible(n);hit(n);phase="enabled";n.assertIsEnabled();witnesses++
                 }
                 val prompts=listOf(
@@ -464,9 +458,23 @@ class AiSyntheticPilotAttributionRootUiTest {
                     "bear" to "Что делать при встрече с медведем?",
                     "fishing_gear" to "Проверь снаряжение к рыбалке")
                 for((index,prompt) in prompts.withIndex()) {
-                    val n=begin("prompt_$index",hasTestTag("dv_ai_prompt_"+prompt.first) and hasText(prompt.second))
+                    val n=begin("prompt_$index",hasTestTag("dv_ai_prompt_"+prompt.first) and hasText(prompt.second) and hasAnyAncestor(isDialog()))
                     visible(n);hit(n);phase="enabled";n.assertIsEnabled();witnesses++
                 }
+                // Empty composer must not turn the moved encyclopedia action into an enabled send.
+                val footer=begin("footer",hasTestTag("dv_ai_search_encyclopedia") and hasAnyAncestor(isDialog()))
+                visible(footer);footer.assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp);phase="disabled";footer.assertIsNotEnabled();witnesses++
+                val viewportId=requireNotNull(controlsViewportId)
+                val controls=compose.onNode(SemanticsMatcher("actual modal vertical controls viewport") { it.id==viewportId })
+                val cf=controls.getUnclippedBoundsInRoot();val cv=controls.getBoundsInRoot()
+                fun h(top:androidx.compose.ui.unit.Dp,bottom:androidx.compose.ui.unit.Dp)=(bottom-top).value.roundToInt()
+                assertTrue("Actual menu scroll area",h(cf.top,cf.bottom)>0&&h(cv.top,cv.bottom)>0)
+                assertEquals(4,menuOpens)
+                assertEquals(7+AiMode.entries.size+prompts.size,menuControlWitnesses)
+                println("AI_PILOT_COMPACT_MENU_RELOCATED opens=$menuOpens controls=$menuControlWitnesses menuVisibleH="+h(cv.top,cv.bottom))
+                val closeMenu=begin("menu_close",hasText("Готово") and hasClickAction() and hasAnyAncestor(isDialog()));visible(closeMenu,scroll=false);hit(closeMenu);phase="close";closeMenu.performClick()
+                compose.onNodeWithTag("dv_ai_guide").assertDoesNotExist()
+                historyUnchanged()
                 val composer=begin("composer",hasTestTag("dv_ai_question") and hasSetTextAction())
                 visible(composer,scroll=false);phase="enabled";composer.assertIsEnabled()
                 phase="editable";assertEquals("",composer.fetchSemanticsNode().config[SemanticsProperties.EditableText].text);witnesses++
@@ -479,23 +487,16 @@ class AiSyntheticPilotAttributionRootUiTest {
                 println("AI_PILOT_COMPACT_CONTROLS_PASS witnesses=$witnesses noWrites=1 fakeCalls=1")
                 // Root history must be a genuine nonzero scrollable area, not replaced by a controls-only screen.
                 val history=begin("history_list",messageList);visible(history,scroll=false)
-                val viewportId=requireNotNull(controlsViewportId)
-                val controls=compose.onNode(SemanticsMatcher("actual vertical controls viewport") { it.id==viewportId })
-                val footer=compose.onNode(hasTestTag("dv_ai_search_encyclopedia"))
-                val cf=controls.getUnclippedBoundsInRoot();val cv=controls.getBoundsInRoot()
                 val hf=history.getUnclippedBoundsInRoot();val hv=history.getBoundsInRoot()
-                val ff=footer.getUnclippedBoundsInRoot();val fv=footer.getBoundsInRoot()
-                fun h(top:androidx.compose.ui.unit.Dp,bottom:androidx.compose.ui.unit.Dp)=(bottom-top).value.roundToInt()
-                println("AI_PILOT_COMPACT_LAYOUT_BOUNDS controlsFullH="+h(cf.top,cf.bottom)+" controlsVisibleH="+h(cv.top,cv.bottom)+
-                    " historyFullH="+h(hf.top,hf.bottom)+" historyVisibleH="+h(hv.top,hv.bottom)+
-                    " footerFullH="+h(ff.top,ff.bottom)+" footerVisibleH="+h(fv.top,fv.bottom)+" topFixed=$topFixed topNested=$topNested")
+                assertTrue("Actual chat history remains visible",h(hf.top,hf.bottom)>0&&h(hv.top,hv.bottom)>0)
+                println("AI_PILOT_COMPACT_LAYOUT_BOUNDS historyFullH="+h(hf.top,hf.bottom)+" historyVisibleH="+h(hv.top,hv.bottom)+" menuOpens=$menuOpens")
                 phase="scroll";history.performScrollToIndex(1);compose.waitForIdle()
                 completeLabel(offlineLabel,colors.surface)
                 val labelNode=compose.onNode(hasText(offlineLabel) and layout,useUnmergedTree=true)
                 val lf=labelNode.getUnclippedBoundsInRoot();val lv=labelNode.getBoundsInRoot()
                 println("AI_PILOT_COMPACT_LAYOUT_LABEL fullH="+h(lf.top,lf.bottom)+" visibleH="+h(lv.top,lv.bottom))
-                // Placement is a separate final assertion; no historical fixed toolbar can pass the relocation contract.
-                phase="placement";assertEquals(0,topFixed);assertEquals(3,topNested)
+                // Placement is a separate final assertion: modal controls do not replace the real history.
+                phase="placement";assertEquals(4,menuOpens);compose.onNode(isDialog()).assertDoesNotExist()
                 historyUnchanged()
                 println("AI_PILOT_COMPACT_HISTORY_PASS history=1 labels=1 noWrites=1")
             } catch(failure:Throwable) {

@@ -255,7 +255,7 @@ class SwissToolsFieldKitVariantPhotoRootUiTest {
                     .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
             }
             completeText(hubTag,label)
-            val insetPhotos = inspectFieldKitPhotos(context,swiss,variant)
+            val compact = inspectCompactFieldKit(context,swiss,variant)
             // Do not fail on missing proposed decoration until every original route
             // and privacy control has run unchanged below.
 
@@ -364,8 +364,8 @@ class SwissToolsFieldKitVariantPhotoRootUiTest {
             }
             assertReadyGuest()
             println("SWISS_TOOLS_ROOT_DIRECT_NATIVE_OK routes=8 noLocationNetwork=1")
-            println("FIELDKIT_VARIANT_PHOTO_TERMINAL_READY scope=$variant photos=${insetPhotos.first} caption=${insetPhotos.second} originalRoutes=8 noLocationNetwork=1")
-            assertEquals("FIELDKIT_VARIANT_INSET_PHOTOS_REQUIRED expected=8 caption=1 scope=$variant",8 to 1,insetPhotos)
+            println("FIELDKIT_COMPACT_TERMINAL scope=$variant rows=${compact.first} decorations=${compact.second} originalRoutes=8 noLocationNetwork=1")
+            assertEquals("FIELDKIT_COMPACT_REQUIRED rows=8 decorations=0 scope=$variant",8 to 0,compact)
 
         } catch (failure: Throwable) {
             primaryFailure = failure
@@ -432,7 +432,9 @@ class SwissToolsFieldKitVariantPhotoRootUiTest {
     /** Inspect actual root first fold before any search/route. No screenshot file.
      * On the pre-change baseline exactly zero thumbnails and zero caption are allowed to reach
      * the final RED assertion; partial decoration must fail at its own nonterminal assertion. */
-    private fun inspectFieldKitPhotos(context:Context,swiss:DalveterSwissTokens,variant:String):Pair<Int,Int> {
+    // The compact design supersedes the decorative photo treatment; retain the
+    // original direct route, touch, text, contrast and repository asset checks.
+    private fun inspectCompactFieldKit(context:Context,swiss:DalveterSwissTokens,variant:String):Pair<Int,Int> {
         val records=listOf(
             Triple("compass","Компас","Направление"),
             Triple("altitude","Высота","Барометрическая оценка"),
@@ -445,78 +447,54 @@ class SwissToolsFieldKitVariantPhotoRootUiTest {
         )
         val dockTop=compose.onNode(dock).assertIsDisplayed().getBoundsInRoot().top.value
         val tops=mutableListOf<Float>()
+        val bottoms=mutableListOf<Float>()
         val bounds=mutableMapOf<String,Rect>()
-        val photos=mutableListOf<String>()
-        val caption=compose.onAllNodesWithTag("tools-fieldkit-photo-caption",useUnmergedTree=true).fetchSemanticsNodes()
-        assertTrue(caption.size<=1)
+        val inks=mutableMapOf<String,Color>()
+        val decorations=listOf("dalveter-hub-tools-swiss-masthead","dalveter-hub-tools-swiss-photo","tools-fieldkit-photo-caption")+
+            records.map { "tools-fieldkit-photo-${it.first}" }
+        for(tag in decorations) assertTrue(compose.onAllNodesWithTag(tag,useUnmergedTree=true).fetchSemanticsNodes().isEmpty())
+        for(label in listOf("Полевой набор","Всё необходимое на природе","Иллюстрации · не текущие условия"))
+            assertTrue(compose.onAllNodesWithText(label,useUnmergedTree=true).fetchSemanticsNodes().isEmpty())
         for((index,item) in records.withIndex()) {
             val (key,title,subtitle)=item
             val tag="dalveter-hub-section-0-action-$index"
-            val card=compose.onNode(hasTestTag(tag) and button and hasText(title) and hasClickAction()).assertIsDisplayed()
-            val full=card.getUnclippedBoundsInRoot();val visible=card.getBoundsInRoot()
+            val card=compose.onNode(hasTestTag(tag) and button and hasText(title) and hasClickAction())
+                .assertIsDisplayed().assertIsEnabled().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            val full=card.getUnclippedBoundsInRoot()
+            assertUnclipped(card,"Compact direct action")
             assertEquals(173f,(full.right-full.left).value,1f)
-            assertEquals(119f,(full.bottom-full.top).value,1f)
-            assertTrue((visible.bottom-visible.top).value>=48f && (visible.right-visible.left).value>=48f)
-            tops.add(full.top.value)
+            assertEquals(if(index%2==0)18f else 199f,full.left.value,1f)
+            assertTrue((full.bottom-full.top).value in 48f..80f)
+            assertTrue(full.bottom.value<=dockTop+1f)
+            tops.add(full.top.value);bottoms.add(full.bottom.value)
             val icon=compose.onNodeWithTag("$tag-icon",useUnmergedTree=true).assertIsDisplayed()
             val arrow=compose.onNodeWithTag("$tag-arrow",useUnmergedTree=true).assertIsDisplayed()
             assertUnclipped(icon,"Field kit icon");assertUnclipped(arrow,"Field kit arrow")
             val titleNode=compose.onNode(hasText(title) and hasAnyAncestor(hasTestTag(tag)) and
                 SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true).assertIsDisplayed()
-            val subtitleNode=compose.onNode(hasText(subtitle) and hasAnyAncestor(hasTestTag(tag)) and
-                SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true).assertIsDisplayed()
-            completeText(tag,title);completeText(tag,subtitle)
-            val actualSubtitle=mutableListOf<TextLayoutResult>()
-            subtitleNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(actualSubtitle))}
-            val subtitleInk=actualSubtitle.single().layoutInput.style.color
-            assertEquals(swiss.mutedInk,subtitleInk)
-            assertTrue(dalveterSwissContrast(subtitleInk,swiss.panel)>=4.5f)
-            assertTrue(subtitleNode.getBoundsInRoot().bottom.value<=dockTop+1f)
-            assertTrue(titleNode.getBoundsInRoot().bottom.value<=dockTop+1f)
-            val photoTag="tools-fieldkit-photo-$key"
-            val matches=compose.onAllNodesWithTag(photoTag,useUnmergedTree=true).fetchSemanticsNodes()
-            assertTrue(matches.size<=1)
-            if(matches.size==1) {
-                val photo=compose.onNode(hasTestTag(photoTag) and hasAnyAncestor(hasTestTag(tag)),useUnmergedTree=true)
-                    .assertIsDisplayed().assertWidthIsEqualTo(80.dp).assertHeightIsEqualTo(38.dp)
-                assertUnclipped(photo,"Independent decorative thumbnail")
-                photo.assert(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick).not())
-                photo.assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription).not())
-                val pb=photo.getBoundsInRoot()
-                val ib=icon.getBoundsInRoot();val ab=arrow.getBoundsInRoot()
-                assertTrue(ib.right.value<=pb.left.value+1f && pb.right.value<=ab.left.value+1f)
-                assertTrue(pb.bottom.value<=titleNode.getBoundsInRoot().top.value+1f && pb.bottom.value<=dockTop+1f)
-                assertTrue(pb.top.value>=full.top.value && pb.bottom.value<=full.bottom.value)
-                photos.add(key)
-                bounds[key]=photo.fetchSemanticsNode().boundsInWindow
-            }
+            completeText(tag,title)
+            val layout=mutableListOf<TextLayoutResult>()
+            titleNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(layout))}
+            val text=layout.single()
+            assertEquals(1,text.lineCount)
+            assertFalse(text.didOverflowWidth)
+            val ink=text.layoutInput.style.color
+            assertEquals(swiss.ink,ink)
+            assertTrue(ink.alpha==1f && dalveterSwissContrast(ink,swiss.panel)>=4.5f)
+            val ib=icon.getBoundsInRoot();val ab=arrow.getBoundsInRoot();val tb=titleNode.getBoundsInRoot()
+            assertTrue(ib.right.value<=ab.left.value+1f)
+            assertTrue(tb.bottom.value<=dockTop+1f)
+            assertTrue(compose.onAllNodesWithText(subtitle,useUnmergedTree=true).fetchSemanticsNodes().isEmpty())
+            bounds[key]=card.fetchSemanticsNode().boundsInWindow
+            inks[key]=ink
         }
         for(i in 0 until 8 step 2) {
             assertEquals(tops[i],tops[i+1],1f)
-            if(i>0)assertEquals(127f,tops[i]-tops[i-2],1f)
+            assertEquals(bottoms[i],bottoms[i+1],1f)
+            if(i>0) assertEquals(8f,tops[i]-bottoms[i-2],1f)
         }
-        assertTrue("No partial inset layout",photos.isEmpty() || photos.size==8)
-        println("FIELDKIT_VARIANT_BASELINE_GEOMETRY scope=$variant rows=8 peerWidth=173 pitch=127 labels=16 touch=8 nativeSubtitleColors=8")
-        if(photos.isEmpty()) {
-            assertEquals(0,caption.size)
-            return 0 to 0
-        }
-        assertEquals(1,caption.size)
-        val cap=compose.onNodeWithTag("tools-fieldkit-photo-caption",useUnmergedTree=true)
-            .assertIsDisplayed().assertTextEquals("Иллюстрации · не текущие условия")
-        assertUnclipped(cap,"Shared illustration caption")
-        val capLayout=mutableListOf<TextLayoutResult>()
-        cap.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(capLayout))}
-        val text=capLayout.single()
-        assertEquals("Иллюстрации · не текущие условия",text.layoutInput.text.text)
-        assertFalse(text.didOverflowHeight || text.didOverflowWidth || text.multiParagraph.didExceedMaxLines)
-        assertEquals(1,text.lineCount)
-        assertEquals(text.layoutInput.text.length,text.getLineEnd(0,visibleEnd=true))
-        assertEquals(swiss.mutedInk,text.layoutInput.style.color)
-        val actualCaptionRatio=dalveterSwissContrast(text.layoutInput.style.color,swiss.canvas)
-        assertTrue(text.layoutInput.style.color.alpha==1f && actualCaptionRatio>=4.5f)
-        assertTrue(cap.getBoundsInRoot().bottom.value<=tops.first()+1f)
-        val captionBounds=cap.fetchSemanticsNode().boundsInWindow
+        // Independent archival asset identity remains required even though the
+        // new layout deliberately does not render these files on the Tools root.
         val assets=mapOf(
             "compass" to ("images/dalveter/themes-v2/taiga.webp" to "6fd18749cdd1153ca7a4ed63e51b6602bcacd222db904a4e9f22c90b39beac17"),
             "altitude" to ("images/dalveter/themes-v2/stone.webp" to "a0c3298529584aa557602aad968bd24826fb745604a7b88420ea7a8a2804afe4"),
@@ -531,7 +509,6 @@ class SwissToolsFieldKitVariantPhotoRootUiTest {
             val(path,sha)=pair
             assertEquals(sha,MessageDigest.getInstance("SHA-256").digest(context.assets.open(path).use{it.readBytes()}).joinToString(""){"%02x".format(it)})
         }
-        compose.waitUntil(20_000){assets.values.all{(path,_)->DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(path,384))?.let{!it.isRecycled&&it.width>0&&it.height>0}==true}}
         compose.waitForIdle()
         compose.runOnIdle {
             val view=compose.activity.window.decorView
@@ -539,77 +516,21 @@ class SwissToolsFieldKitVariantPhotoRootUiTest {
             val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
             try {
                 view.draw(Canvas(frame));val origin=IntArray(2);view.getLocationInWindow(origin)
-                // The shared caption sits on the actual opaque theme canvas, not translucent photo art.
-                // Left page gutter on the same caption row has no glyph/interactive content.
-                val canvasY=(captionBounds.center.y-origin[1]).toInt()
-                assertTrue(canvasY in 0 until frame.height)
-                val canvasPixel=frame.getPixel(2,canvasY)
-                assertEquals(swiss.canvas.toArgb(),canvasPixel)
-                assertEquals(255,android.graphics.Color.alpha(canvasPixel))
-                println("FIELDKIT_VARIANT_CAPTION_NATIVE scope=$variant contrastMilli=${(actualCaptionRatio*1000).roundToInt()} canvasOpaque=1 resolvedInk=1")
-                // Independent CPU reference for the actual stock Compose Image(bitmap) path:
-                // Default alignment Center, ContentScale.Crop, BitmapPainter FilterQuality.Low
-                // (bilinear), integer destination size and integer Center translation.
-                // AndroidX PainterModifier.kt at 62445fc4172c325a24c1cc656088365a7d522c88
-                // and BitmapPainter.kt at b827e60cec1f802a9fa2dbfbe6a0ddd7576bafca.
-                // Sample the SAME destination pixel centers, not floor() of ideal source u/v.
-                fun reference(bitmap:Bitmap,px:Double,py:Double,w:Float,h:Float,centered:Boolean=true):Int {
-                    val scale=maxOf(w/bitmap.width,h/bitmap.height)
-                    val dw=(bitmap.width*scale).roundToInt()
-                    val dh=(bitmap.height*scale).roundToInt()
-                    val dx=if(centered)((w.roundToInt()-dw)/2f).roundToInt()else 0
-                    val dy=if(centered)((h.roundToInt()-dh)/2f).roundToInt()else 0
-                    val sx=((px-dx)*bitmap.width/dw-.5).coerceIn(0.0,bitmap.width-1.0)
-                    val sy=((py-dy)*bitmap.height/dh-.5).coerceIn(0.0,bitmap.height-1.0)
-                    val x0=sx.toInt();val y0=sy.toInt()
-                    val x1=(x0+1).coerceAtMost(bitmap.width-1);val y1=(y0+1).coerceAtMost(bitmap.height-1)
-                    val fx=sx-x0;val fy=sy-y0
-                    val a=bitmap.getPixel(x0,y0);val b=bitmap.getPixel(x1,y0)
-                    val c=bitmap.getPixel(x0,y1);val d=bitmap.getPixel(x1,y1)
-                    fun channel(shift:Int):Int {
-                        fun value(pixel:Int)=(pixel shr shift) and 255
-                        return ((1-fx)*(1-fy)*value(a)+fx*(1-fy)*value(b)+
-                            (1-fx)*fy*value(c)+fx*fy*value(d)).roundToInt().coerceIn(0,255)
-                    }
-                    return android.graphics.Color.argb(channel(24),channel(16),channel(8),channel(0))
-                }
-                // Independent wrong-reference controls use actual captured pixels; not a second draw.
-                // Same scale but incorrect top-left crop, flat white, distinct source per route.
-                val wrongKeys=mapOf("compass" to "altitude","altitude" to "distance","distance" to "moon",
-                    "sun" to "moon","moon" to "weather","weather" to "nature","nature" to "safety","safety" to "compass")
-                for((key,pair) in assets) {
-                    val original=requireNotNull(DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(pair.first,384)))
-                    val pb=requireNotNull(bounds[key])
-                    val wrongPath=requireNotNull(assets[wrongKeys.getValue(key)]).first
-                    assertTrue(wrongPath!=pair.first)
-                    val wrongOriginal=requireNotNull(DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(wrongPath,384)))
-                    val colors=mutableSetOf<Int>();var matching=0
-                    var wrongCrop=0;var flat=0;var wrongAsset=0
-                    val samples=listOf(.15f,.3f,.45f,.6f,.75f,.9f)
-                    fun delta(a:Int,z:Int)=listOf(16,8,0).sumOf{shift->abs(((a shr shift) and 255)-((z shr shift) and 255))}
-                    for(u in samples)for(v in samples) {
-                        val x=(pb.left+pb.width*u-origin[0]).toInt()
-                        val y=(pb.top+pb.height*v-origin[1]).toInt()
-                        assertTrue(x in 0 until frame.width&&y in 0 until frame.height)
-                        val pixel=frame.getPixel(x,y)
-                        assertEquals(255,android.graphics.Color.alpha(pixel));colors.add(pixel)
-                        val px=x+origin[0]+.5-pb.left;val py=y+origin[1]+.5-pb.top
-                        val expected=reference(original,px,py,pb.width,pb.height)
-                        assertEquals(255,android.graphics.Color.alpha(expected))
-                        if(delta(pixel,expected)<=80)matching++
-                        if(delta(pixel,reference(original,px,py,pb.width,pb.height,centered=false))<=80)wrongCrop++
-                        if(delta(pixel,android.graphics.Color.WHITE)<=80)flat++
-                        if(delta(pixel,reference(wrongOriginal,px,py,pb.width,pb.height))<=80)wrongAsset++
-                    }
-                    println("FIELDKIT_INSET_NATIVE_DIAG route=$key samples=36 matching=$matching colors=${colors.size} width=${pb.width.roundToInt()} height=${pb.height.roundToInt()} sourceWidth=${original.width} sourceHeight=${original.height}")
-                    println("FIELDKIT_INSET_NEGATIVES route=$key samples=36 wrongCrop=$wrongCrop flat=$flat wrongAsset=$wrongAsset")
-                    assertTrue("Native opaque original inset art",matching>=29&&colors.size>=12)
-                    assertTrue("Wrong crop, flat and wrong source must all be rejected",wrongCrop<29&&flat<29&&wrongAsset<29)
-                    println("FIELDKIT_INSET_NATIVE_PHOTO route=$key samples=36 matching=$matching colors=${colors.size}")
+                for((key,b) in bounds) {
+                    // Sample the opaque side gutter of the actual rendered card,
+                    // well inside its edge and outside title/icon glyphs.
+                    val x=(b.left+2-origin[0]).toInt()
+                    val y=(b.center.y-origin[1]).toInt()
+                    assertTrue(x in 0 until frame.width&&y in 0 until frame.height)
+                    val pixel=frame.getPixel(x,y)
+                    assertEquals(255,android.graphics.Color.alpha(pixel))
+                    assertEquals(swiss.panel.toArgb(),pixel)
+                    assertTrue(dalveterSwissContrast(inks.getValue(key),Color(pixel))>=4.5f)
                 }
             } finally { frame.recycle() }
         }
-        return 8 to 1
+        println("FIELDKIT_COMPACT_ROOT_OK scope=$variant rows=8 width=173 compact=8 oneLine=8 photos=0 caption=0 secondary=0 opaquePanels=8 titleContrast=8 assetHashes=8")
+        return bounds.size to 0
     }
 
     private fun bit(value: Boolean) = if (value) 1 else 0

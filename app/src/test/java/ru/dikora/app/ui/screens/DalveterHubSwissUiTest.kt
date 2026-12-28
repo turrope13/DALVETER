@@ -134,15 +134,23 @@ class DalveterHubSwissUiTest {
         }
         val a=card(base+"0").performScrollTo().assertIsDisplayed()
         val aBounds=a.getUnclippedBoundsInRoot()
-        val firstTitle=complete(labels[0],font);complete(labels[1],font)
+        val firstTitle=complete(labels[0],font);if(route=="more"&&!legacy)compose.onAllNodesWithText(labels[1],useUnmergedTree=true).assertCountEquals(0) else complete(labels[1],font)
         // Sample actual opaque route row, away from hairline and glyph; no exported screenshot.
         a.performScrollTo().assertIsDisplayed()
         val samples=if(positive) sampleSurface(a) else emptyList()
         val b=card(base+"1").performScrollTo().assertIsDisplayed()
         val bBounds=b.getUnclippedBoundsInRoot()
-        complete(labels[2],font);complete(labels[3],font)
+        complete(labels[2],font);if(route=="more"&&!legacy)compose.onAllNodesWithText(labels[3],useUnmergedTree=true).assertCountEquals(0) else complete(labels[3],font)
         b.performScrollTo().assertIsDisplayed().performTouchInput{click(center)}
         compose.runOnIdle{assertEquals(1,calls)}
+        if(route=="more"&&!legacy){
+            compose.onNodeWithTag("$root-swiss-photo",useUnmergedTree=true).assertDoesNotExist()
+            listOf("activities","knowledge","community","profile","data","settings").forEach { key ->
+                compose.onNodeWithTag("more-section-photo-$key",useUnmergedTree=true).assertDoesNotExist()
+            }
+            compose.onNodeWithTag("more-section-photo-caption",useUnmergedTree=true).assertDoesNotExist()
+            println("MORE_CONCISE_ART_ABSENT font=$font width=$width height=$height")
+        }
         val scope=if(legacy)"legacy" else if(glass==AppearanceGlassMode.OFF) if(canonical)"off" else "v2-off" else if(intensity==0) if(canonical)"zero" else "v2-zero" else if(font==2f)"large" else if(font==1.2f)"medium" else if(height==390)"landscape" else "normal"
         println("HUB_SWISS_CONTROLS_OK route=$route scope=$scope")
         if(!positive){
@@ -174,6 +182,11 @@ class DalveterHubSwissUiTest {
         val context=compose.activity.applicationContext
         val hash=MessageDigest.getInstance("SHA-256").digest(context.assets.open(path).use{it.readBytes()}).joinToString(""){"%02x".format(it)}
         assertEquals(expectedSha,hash)
+        if(route=="more"){
+            compose.onNodeWithTag("$root-swiss-photo",useUnmergedTree=true).assertDoesNotExist()
+            println("MORE_CONCISE_RETAINED_ASSET_OK")
+            return
+        }
         val key=DikoraAssetBitmapCache.key(path,if(trip)780 else 384)
         val h=if(trip)160 else 130
         val photo=compose.onNodeWithTag("$root-swiss-photo",useUnmergedTree=true).performScrollTo().assertIsDisplayed()

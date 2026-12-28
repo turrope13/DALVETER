@@ -233,28 +233,125 @@ class AiSwissWorkspaceUiTest {
             compose.onNode(send).assertIsDisplayed().assertIsNotEnabled()
             compose.onNode(question).performTextReplacement("Синтетический черновик")
             assertEnabledSendTouchTarget(send)
-            openGuideWithTouch()
+            // The one legacy case retains its original direct controls and checks.
+            if(legacy) {
+                openGuideWithTouch()
+                await(hasText("Справка без сети") and hasAnyAncestor(isDialog()))
+                compose.onNodeWithText("Что видно на карте без сети?").assertExists()
+                compose.onNodeWithText("Закрыть справку").performClick()
+                compose.onNode(question).assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("Синтетический черновик")))
+                reveal(hasTestTag("dv_ai_history")).assertTextContains("История (0)").assertHasClickAction().performClick()
+                await(hasText("История диалогов · только устройство") and hasAnyAncestor(isDialog()))
+                compose.onNodeWithText("Удалить всю историю").assertIsNotEnabled()
+                compose.onNodeWithText("Готово").performClick()
+                reveal(hasTestTag("dv_ai_access")).assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).assertHasClickAction().performClick()
+                await(hasText("AI · приватность и доступ") and hasAnyAncestor(isDialog()))
+                compose.onNodeWithText("Разрешить анализ личных данных").assertExists()
+                compose.onNodeWithText("Отмена").performClick()
+                reveal(hasTestTag("dv_ai_provider")).assertHasClickAction().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+                // No provider/model diagnostic or download is executed in this fixture.
+                reveal(hasTestTag("dv_ai_new")).assertHasClickAction().assertIsEnabled()
+                val privacy="Личные данные выключены · доступен справочник"
+                val privacyNode=reveal(hasText(privacy) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),unmerged=true)
+                val ls=mutableListOf<TextLayoutResult>();privacyNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(ls))}
+                val l=ls.single();assertEquals(privacy,l.layoutInput.text.text);assertFalse(l.didOverflowHeight||l.didOverflowWidth||l.multiParagraph.didExceedMaxLines)
+                assertEquals(privacy.length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
+                reveal(hasText("Справка работает без сети и модели. Ответы модели могут содержать ошибки."))
+                compose.onNode(question).performTextReplacement("")
+                compose.onNode(send).assertIsNotEnabled()
+                compose.runOnIdle{
+                    assertEquals(0,writes.get());assertEquals(0,privateKnowledgeAccess.get());assertEquals(0,callbacks.get());assertEquals(0,mediaAccess.get())
+                    assertFalse(db.isOpen);assertPrivateDocumentsAbsent(context)
+                }
+                println("AI_SWISS_CONTROLS_OK scope=$scope")
+                if(!positive){
+                    compose.onNodeWithTag("ai-swiss-photo",useUnmergedTree=true).assertDoesNotExist()
+                    if(legacy)compose.onNodeWithTag("ai-swiss-workspace",useUnmergedTree=true).assertDoesNotExist()
+                    println("AI_SWISS_CONTROL_PASS scope=$scope");return
+                }
+            }
+            // Swiss cases use the compact chat menu, retaining the actual dialogs.
+            fun openMenu() {
+                val menu=await(hasTestTag("dv_ai_chat_menu")).assertIsDisplayed()
+                    .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).assertIsEnabled().assertHasClickAction()
+                menu.assert(hasContentDescription("Настройки помощника"))
+                menu.performTouchInput { click(center) }
+                await(hasText("Настройки помощника") and hasAnyAncestor(isDialog())).assertIsDisplayed()
+            }
+            fun action(tag:String,label:String):SemanticsNodeInteraction {
+                return await(hasTestTag(tag) and hasAnyAncestor(isDialog())).performScrollTo()
+                    .assertIsDisplayed().assertTextContains(label).assertIsEnabled().assertHasClickAction()
+                    .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            }
+            fun closeMenu() {
+                await(hasText("Готово") and hasAnyAncestor(isDialog())).performClick()
+                compose.onNodeWithText("Настройки помощника").assertDoesNotExist()
+            }
+            openMenu()
+            val guide=action("dv_ai_guide","Офлайн-справка")
+            val guideNode=guide.fetchSemanticsNode()
+            val minimum=with(guideNode.layoutInfo.density){48.dp.toPx()}
+            assertTrue("Offline guide real touch width",guideNode.touchBoundsInRoot.width>=minimum)
+            assertTrue("Offline guide real touch height",guideNode.touchBoundsInRoot.height>=minimum)
+            guide.performTouchInput { click(center) }
             await(hasText("Справка без сети") and hasAnyAncestor(isDialog()))
             compose.onNodeWithText("Что видно на карте без сети?").assertExists()
             compose.onNodeWithText("Закрыть справку").performClick()
             compose.onNode(question).assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("Синтетический черновик")))
-            reveal(hasTestTag("dv_ai_history")).assertTextContains("История (0)").assertHasClickAction().performClick()
+            openMenu()
+            action("dv_ai_history","История (0)").performTouchInput { click(center) }
             await(hasText("История диалогов · только устройство") and hasAnyAncestor(isDialog()))
             compose.onNodeWithText("Удалить всю историю").assertIsNotEnabled()
             compose.onNodeWithText("Готово").performClick()
-            reveal(hasTestTag("dv_ai_access")).assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).assertHasClickAction().performClick()
+            openMenu()
+            action("dv_ai_access","Приватность").performTouchInput { click(center) }
             await(hasText("AI · приватность и доступ") and hasAnyAncestor(isDialog()))
             compose.onNodeWithText("Разрешить анализ личных данных").assertExists()
             compose.onNodeWithText("Отмена").performClick()
-            reveal(hasTestTag("dv_ai_provider")).assertHasClickAction().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
-            // No provider/model diagnostic or download is executed in this fixture.
-            reveal(hasTestTag("dv_ai_new")).assertHasClickAction().assertIsEnabled()
+            openMenu()
+            action("dv_ai_provider","Дополнительно: другие подключения")
+            action("dv_ai_new","Новый диалог")
+            // No provider/model diagnostic, download, new conversation or send.
             val privacy="Личные данные выключены · доступен справочник"
-            val privacyNode=reveal(hasText(privacy) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),unmerged=true)
+            val privacyNode=compose.onNode(hasText(privacy) and hasAnyAncestor(isDialog()) and
+                SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true)
+                .performScrollTo().assertIsDisplayed()
             val ls=mutableListOf<TextLayoutResult>();privacyNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(ls))}
-            val l=ls.single();assertEquals(privacy,l.layoutInput.text.text);assertFalse(l.didOverflowHeight||l.didOverflowWidth||l.multiParagraph.didExceedMaxLines)
-            assertEquals(privacy.length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
-            reveal(hasText("Справка работает без сети и модели. Ответы модели могут содержать ошибки."))
+            val l=ls.single()
+            val n=l.lineCount
+            val visibleEnd=l.getLineEnd(n-1,visibleEnd=true)
+            val bounds=privacyNode.fetchSemanticsNode().boundsInRoot
+            val overflowHeight=l.didOverflowHeight
+            val overflowWidth=l.didOverflowWidth
+            val overflowLines=l.multiParagraph.didExceedMaxLines
+            // Only fixed fixture geometry/boolean metrics. Never print answer text, user data or bitmap.
+            println("AI_PRIVACY_LAYOUT scope=$scope textEqual=${if(privacy==l.layoutInput.text.text)1 else 0} height=${if(overflowHeight)1 else 0} width=${if(overflowWidth)1 else 0} maxLines=${if(overflowLines)1 else 0} n=$n visibleEnd=$visibleEnd expectedEnd=${privacy.length}")
+            println("AI_PRIVACY_GEOMETRY scope=$scope sizeW=${l.size.width} sizeH=${l.size.height} paraW=${l.multiParagraph.width} paraH=${l.multiParagraph.height} maxW=${l.layoutInput.constraints.maxWidth} maxH=${l.layoutInput.constraints.maxHeight} lastBottom=${l.getLineBottom(n-1)} maxRight=${(0 until n).maxOf{l.getLineRight(it)}} minLeft=${(0 until n).minOf{l.getLineLeft(it)}} boundsW=${bounds.width} boundsH=${bounds.height} fontScale=$fontScale")
+            assertEquals("AI_PRIVACY_TEXT_EQUAL",privacy,l.layoutInput.text.text)
+            assertFalse("AI_PRIVACY_HEIGHT_OVERFLOW",overflowHeight)
+            assertFalse("AI_PRIVACY_WIDTH_OVERFLOW",overflowWidth)
+            assertFalse("AI_PRIVACY_MAXLINES_OVERFLOW",overflowLines)
+            assertEquals("AI_PRIVACY_VISIBLE_END",privacy.length,visibleEnd)
+            closeMenu()
+            compose.onNode(question).assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("Синтетический черновик")))
+            // Actual offline/model limitations are visible in the compact empty-chat body.
+            val warning="Ответы могут содержать ошибки. Без сети доступна офлайн-справка."
+            val warningNode=reveal(hasText(warning) and hasAnyAncestor(hasTestTag("ai-swiss-chat-empty")) and
+                SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),unmerged=true)
+            val warningLayouts=mutableListOf<TextLayoutResult>()
+            warningNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(warningLayouts))}
+            val w=warningLayouts.single()
+            val wn=w.lineCount
+            val we=w.getLineEnd(wn-1,visibleEnd=true)
+            val wb=warningNode.fetchSemanticsNode().boundsInRoot
+            val wh=w.didOverflowHeight;val ww=w.didOverflowWidth;val wm=w.multiParagraph.didExceedMaxLines
+            println("AI_WARNING_LAYOUT scope=$scope textEqual=${if(warning==w.layoutInput.text.text)1 else 0} height=${if(wh)1 else 0} width=${if(ww)1 else 0} maxLines=${if(wm)1 else 0} n=$wn visibleEnd=$we expectedEnd=${warning.length}")
+            println("AI_WARNING_GEOMETRY scope=$scope sizeW=${w.size.width} sizeH=${w.size.height} paraW=${w.multiParagraph.width} paraH=${w.multiParagraph.height} maxW=${w.layoutInput.constraints.maxWidth} maxH=${w.layoutInput.constraints.maxHeight} lastBottom=${w.getLineBottom(wn-1)} maxRight=${(0 until wn).maxOf{w.getLineRight(it)}} minLeft=${(0 until wn).minOf{w.getLineLeft(it)}} boundsW=${wb.width} boundsH=${wb.height} fontScale=$fontScale")
+            assertEquals("AI_WARNING_TEXT_EQUAL",warning,w.layoutInput.text.text)
+            assertFalse("AI_WARNING_HEIGHT_OVERFLOW",wh)
+            assertFalse("AI_WARNING_WIDTH_OVERFLOW",ww)
+            assertFalse("AI_WARNING_MAXLINES_OVERFLOW",wm)
+            assertEquals("AI_WARNING_VISIBLE_END",warning.length,we)
             compose.onNode(question).performTextReplacement("")
             compose.onNode(send).assertIsNotEnabled()
             compose.runOnIdle{
@@ -262,42 +359,50 @@ class AiSwissWorkspaceUiTest {
                 assertFalse(db.isOpen);assertPrivateDocumentsAbsent(context)
             }
             println("AI_SWISS_CONTROLS_OK scope=$scope")
-            if(!positive){
-                compose.onNodeWithTag("ai-swiss-photo",useUnmergedTree=true).assertDoesNotExist()
-                if(legacy)compose.onNodeWithTag("ai-swiss-workspace",useUnmergedTree=true).assertDoesNotExist()
-                println("AI_SWISS_CONTROL_PASS scope=$scope");return
-            }
-            println("AI_SWISS_DIAG_STAGE scope=$scope stage=start")
-            val row=reveal(hasTestTag("dv_ai_history"));val bounds=row.getUnclippedBoundsInRoot()
-            val geometry=abs((bounds.right-bounds.left).value-354f)<=1f&&(bounds.bottom-bounds.top).value>=64f
-            println("AI_SWISS_DIAG_ROW scope=$scope width_mdp=${diagnosticMilli((bounds.right-bounds.left).value)} height_mdp=${diagnosticMilli((bounds.bottom-bounds.top).value)} geometry=$geometry")
-            val samples=samplePanel(row,scope)
-            val paint=samples.all{distance(it,swiss.panel.toArgb())<=6&&dalveterSwissContrast(swiss.ink,Color(it))>=4.5f}
-            println("AI_SWISS_DIAG_PAINT scope=$scope panel=${diagnosticColor(swiss.panel.toArgb())} ink=${diagnosticColor(swiss.ink.toArgb())} p0=${diagnosticColor(samples[0])} p1=${diagnosticColor(samples[1])} d0=${distance(samples[0],swiss.panel.toArgb())} d1=${distance(samples[1],swiss.panel.toArgb())} c0_milli=${diagnosticMilli(dalveterSwissContrast(swiss.ink,Color(samples[0])))} c1_milli=${diagnosticMilli(dalveterSwissContrast(swiss.ink,Color(samples[1])))} paint=$paint")
-            val heading=compose.onNode(hasText("ИИ-помощник") and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true)
-            val title=mutableListOf<TextLayoutResult>();heading.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(title))}
-            println("AI_SWISS_DIAG_TITLE_COUNT scope=$scope count=${title.size}")
-            val t=title.single()
-            println("AI_SWISS_DIAG_TEXT scope=$scope size_msp=${diagnosticMilli(t.layoutInput.style.fontSize.value)} weight=${t.layoutInput.style.fontWeight?.weight?:-1} overflow_h=${t.didOverflowHeight} overflow_w=${t.didOverflowWidth} lines=${t.lineCount} visible_end=${if(t.lineCount>0)t.getLineEnd(t.lineCount-1,visibleEnd=true) else -1} expected_end=${"ИИ-помощник".length}")
-            val typography=t.layoutInput.style.fontSize==31.sp&&t.layoutInput.style.fontWeight==FontWeight(780)&&
-                !t.didOverflowHeight&&!t.didOverflowWidth&&t.getLineEnd(t.lineCount-1,visibleEnd=true)=="ИИ-помощник".length
-            println("AI_SWISS_DIAG_RESULT scope=$scope geometry=$geometry paint=$paint typography=$typography")
-            assertTrue("AI_SWISS_REQUIRED scope=$scope geometry=$geometry paint=$paint typography=$typography",geometry&&paint&&typography)
-            println("AI_SWISS_DIAG_STAGE scope=$scope stage=design_ok")
-            compose.onNodeWithTag("ai-swiss-workspace",useUnmergedTree=true).assertExists()
-            println("AI_SWISS_DIAG_STAGE scope=$scope stage=workspace_ok")
-            // The recognition row opens the actual read-only existing evidence dialog, never photo selection or inference.
-            reveal(hasTestTag("dv_ai_vision_status")).assertTextContains("Статус функции · фото пока недоступно").assertHasClickAction().performClick()
-            println("AI_SWISS_DIAG_STAGE scope=$scope stage=vision_tap")
+            // Recognition is the existing read-only evidence dialog, never a photo/inference action.
+            openMenu()
+            action("dv_ai_vision_status","Распознавание · статус функции").performTouchInput { click(center) }
             await(hasText("AI Vision · Техническая оценка") and hasAnyAncestor(isDialog()))
-            println("AI_SWISS_DIAG_STAGE scope=$scope stage=vision_dialog")
             compose.onNodeWithText("Текущий статус: Текстовая модель Qwen2.5-0.5B не содержит весов",substring=true).assertExists()
-            println("AI_SWISS_DIAG_STAGE scope=$scope stage=vision_content")
             compose.onNodeWithText("Понятно").performClick()
             println("AI_SWISS_VISION_STATUS_OK scope=$scope")
-            println("AI_SWISS_DIAG_STAGE scope=$scope stage=photo_start")
-            proofPhoto(context,scope)
-            println("AI_SWISS_NATIVE_PASS scope=$scope")
+            compose.onNodeWithTag("ai-swiss-chat-empty",useUnmergedTree=true).assertIsDisplayed()
+            compose.onNodeWithTag("ai-swiss-photo",useUnmergedTree=true).assertDoesNotExist()
+            compose.onNodeWithTag("ai-swiss-intro",useUnmergedTree=true).assertDoesNotExist()
+            val heading=compose.onNode(hasText("Помощник") and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true).assertIsDisplayed()
+            val title=mutableListOf<TextLayoutResult>();heading.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(title))}
+            val t=title.single()
+            assertEquals("Помощник",t.layoutInput.text.text)
+            assertEquals(if(fontScale>=1.3f)18.sp else 27.sp,t.layoutInput.style.fontSize)
+            assertEquals(FontWeight(780),t.layoutInput.style.fontWeight)
+            assertEquals(swiss.ink,t.layoutInput.style.color)
+            assertTrue(dalveterSwissContrast(t.layoutInput.style.color,swiss.canvas)>=4.5f)
+            assertFalse(t.didOverflowHeight||t.didOverflowWidth||t.multiParagraph.didExceedMaxLines)
+            assertEquals("Помощник".length,t.getLineEnd(t.lineCount-1,visibleEnd=true))
+            val menu=compose.onNodeWithTag("dv_ai_chat_menu").assertIsDisplayed().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            val hb=heading.getUnclippedBoundsInRoot();val mb=menu.getUnclippedBoundsInRoot()
+            assertTrue(hb.right.value<=mb.left.value+1f)
+            if(positive) {
+                val b=menu.fetchSemanticsNode().boundsInWindow
+                val colors=compose.runOnIdle {
+                    val view=compose.activity.window.decorView;val origin=IntArray(2);view.getLocationInWindow(origin)
+                    val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
+                    try {
+                        view.draw(Canvas(frame))
+                        listOf(.25f,.75f).map { f ->
+                            val x=frame.width-3;val y=(b.top+b.height*f-origin[1]).roundToInt()
+                            assertTrue(y in 0 until frame.height);frame.getPixel(x,y)
+                        }
+                    } finally { frame.recycle() }
+                }
+                assertTrue(colors.all { android.graphics.Color.alpha(it)==255 &&
+                    distance(it,swiss.canvas.toArgb())<=6 && dalveterSwissContrast(t.layoutInput.style.color,Color(it))>=4.5f })
+            }
+            // Original authored asset remains independently verified, not rendered.
+            val path="images/dalveter/themes-v2/taiga.webp"
+            val hash=MessageDigest.getInstance("SHA-256").digest(context.assets.open(path).use{it.readBytes()}).joinToString(""){"%02x".format(it)}
+            assertEquals("6fd18749cdd1153ca7a4ed63e51b6602bcacd222db904a4e9f22c90b39beac17",hash)
+            println("AI_SWISS_COMPACT_REBASE_OK scope=$scope menus=5 guide=1 history=1 privacy=1 controls=2 vision=1 warning=1 noPhoto=1 assetHash=1 nativeCanvas=${if(positive)1 else 0} noWrites=1")
         }finally{
             assertEquals(0,writes.get());assertEquals(0,privateKnowledgeAccess.get());assertEquals(0,callbacks.get());assertEquals(0,mediaAccess.get())
             assertFalse(db.isOpen);assertPrivateDocumentsAbsent(context)
@@ -330,48 +435,6 @@ class AiSwissWorkspaceUiTest {
         val node=compose.onNode(matcher,useUnmergedTree=unmerged)
         if(compose.onAllNodes(matcher and hasAnyAncestor(hasScrollAction()),useUnmergedTree=unmerged).fetchSemanticsNodes().size==1)node.performScrollTo()
         return node.assertIsDisplayed()
-    }
-    /** Bound measurements to known synthetic UI values; no capture file, texts or model data. */
-    private fun diagnosticMilli(value:Float):Int = if(value.isFinite() && value in -100000f..100000f) (value*1000f).roundToInt() else -100000001
-    private fun diagnosticColor(value:Int):String = value.toUInt().toString(16).padStart(8,'0')
-    private fun samplePanel(node:SemanticsNodeInteraction,scope:String):List<Int>{
-        val b=node.fetchSemanticsNode().boundsInWindow
-        return compose.runOnIdle{
-            val view=compose.activity.window.decorView;val origin=IntArray(2);view.getLocationInWindow(origin)
-            val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
-            try{view.draw(Canvas(frame));
-                println("AI_SWISS_DIAG_FRAME scope=$scope frame_w=${frame.width} frame_h=${frame.height} origin_x=${origin[0]} origin_y=${origin[1]} left_mpx=${diagnosticMilli(b.left)} top_mpx=${diagnosticMilli(b.top)} right_mpx=${diagnosticMilli(b.right)} bottom_mpx=${diagnosticMilli(b.bottom)}")
-                listOf(.17f,.82f).mapIndexed{index,f->
-                    val x=(b.right-origin[0]-3f).roundToInt();val y=(b.top-origin[1]+b.height*f).roundToInt()
-                    println("AI_SWISS_DIAG_COORD scope=$scope sample=$index x=$x y=$y valid=${x in 0 until frame.width&&y in 0 until frame.height}")
-                    assertTrue(x in 0 until frame.width&&y in 0 until frame.height);frame.getPixel(x,y)}}finally{frame.recycle()}
-        }
-    }
-    private fun proofPhoto(context:Context,scope:String){
-        val path="images/dalveter/themes-v2/taiga.webp";val key=DikoraAssetBitmapCache.key(path,384)
-        val hash=MessageDigest.getInstance("SHA-256").digest(context.assets.open(path).use{it.readBytes()}).joinToString(""){"%02x".format(it)}
-        assertEquals("6fd18749cdd1153ca7a4ed63e51b6602bcacd222db904a4e9f22c90b39beac17",hash)
-        val photo=reveal(hasTestTag("ai-swiss-photo"),unmerged=true).assertWidthIsEqualTo(390.dp).assertHeightIsEqualTo(146.dp)
-            .assertHasNoClickAction().assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription).not())
-        compose.waitUntil(20_000){DikoraAssetBitmapCache.get(key)?.let{!it.isRecycled&&it.width>0&&it.height>0}==true}
-        val source=requireNotNull(DikoraAssetBitmapCache.get(key));val b=photo.fetchSemanticsNode().boundsInWindow
-        compose.runOnIdle{
-            val view=compose.activity.window.decorView;val origin=IntArray(2);view.getLocationInWindow(origin)
-            val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
-            try{view.draw(Canvas(frame));var matching=0;var total=0
-                val scale=maxOf(390f/source.width,146f/source.height)
-                for(x in listOf(50,120,195,270,340))for(y in listOf(36,73,109)){
-                    val sx=((x-195f)/scale+source.width/2f).roundToInt();val sy=((y-73f)/scale+source.height/2f).roundToInt()
-                    val dx=(b.left-origin[0]+x).roundToInt();val dy=(b.top-origin[1]+y).roundToInt()
-                    assertTrue(dx in 0 until frame.width&&dy in 0 until frame.height)
-                    val delta=(-2..2).minOf{ox->(-2..2).minOf{oy->distance(frame.getPixel(dx,dy),
-                        source.getPixel((sx+ox).coerceIn(0,source.width-1),(sy+oy).coerceIn(0,source.height-1)))}}
-                    if(delta<=55)matching++;total++
-                };println("AI_SWISS_DIAG_PHOTO scope=$scope matches=$matching total=$total source_w=${source.width} source_h=${source.height}")
-                assertTrue("Actual original decorative photo crop",matching*4>=total*3)
-            }finally{frame.recycle()}
-        }
-        println("AI_SWISS_CANONICAL_PHOTO_OK")
     }
     private fun distance(a:Int,b:Int)=listOf(16,8,0).sumOf{shift->abs(((a shr shift) and 255)-((b shr shift) and 255))}
     /** Fail closed by presence only. Never read or decrypt any private document. */
