@@ -50,13 +50,20 @@ import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceEntry
 import ru.dikora.app.data.PlaceLoadResult
 import ru.dikora.app.data.PlaceUpdateResult
+import java.util.Properties
+import ru.dikora.app.data.backup.BackupArchiveManager
+import ru.dikora.app.data.backup.BackupRestoreMode
+import ru.dikora.app.data.backup.BackupRestoreExecutionStatus
+import ru.dikora.app.data.backup.BackupValidationStatus
+import ru.dikora.app.data.backup.BackupVerificationStatus
 import ru.dikora.app.ui.screens.BackupCenterScreen
 import ru.dikora.app.ui.theme.DikoraTheme
 
 /**
  * Actual public export and read-only validation through simulated Android SAF results.
  * Two fresh, distinct synthetic storage contexts, one real scratch ZIP. No external
- * providers, user records, real device, public restore or payload application.
+ * providers, user records, real device or public restore. The offline archive diagnostic
+ * uses synthetic bytes only and internal payload application; no map engine.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "w480dp-h1100dp")
@@ -178,6 +185,111 @@ class BackupPortableUserJourneyUiTest {
             target.clearOwnPrefs()
             assertTrue(root.canonicalFile.parentFile == cache && !Files.isSymbolicLink(root.toPath()))
             assertTrue(root.deleteRecursively())
+        }
+    }
+
+    @Test fun archivedOfflineMapBytesAndCatalogMustMergeTogether() = runBlocking {
+        withContext(Dispatchers.IO) {
+            val app = RuntimeEnvironment.getApplication()
+            assertTrue(app.javaClass == Application::class.java)
+            val sandbox = RuntimeEnvironment.getTempDirectory().basePath.toFile().canonicalFile
+            val cache = app.cacheDir.canonicalFile
+            assertTrue(cache.toPath().startsWith(sandbox.toPath()) && cache != sandbox)
+            assertTrue(Files.isDirectory(cache.toPath(), LinkOption.NOFOLLOW_LINKS))
+            val root = Files.createTempDirectory(cache.toPath(), "dalveter-offline-archive-").toFile().canonicalFile
+            assertTrue(root.parentFile == cache && Files.isDirectory(root.toPath(), LinkOption.NOFOLLOW_LINKS))
+            val prefix = "backup_portable_" + UUID.randomUUID().toString().replace("-", "") + "_"
+            val source = IsolatedContext(app, childDir(root, "source"), prefix + "source_")
+            val target = IsolatedContext(app, childDir(root, "target"), prefix + "target_")
+            val sourceId = UUID.randomUUID().toString()
+            val targetId = UUID.randomUUID().toString()
+            val sourceBytes = "synthetic-source-map-archive-bytes".toByteArray(Charsets.UTF_8)
+            val targetBytes = "synthetic-target-map-archive-bytes".toByteArray(Charsets.UTF_8)
+            fun seedCatalog(ctx: IsolatedContext, id: String, data: ByteArray) {
+                val dir = File(ctx.filesDir, "offline-map-catalog").also { check(it.mkdir() && it.canonicalFile.parentFile == ctx.filesDir.canonicalFile) }
+                File(dir, "$id.map").writeBytes(data)
+                val p = Properties().apply {
+                    setProperty("count", "1")
+                    setProperty("entry.0.id", id)
+                    setProperty("entry.0.name", "Synthetic map fixture")
+                    setProperty("entry.0.bytes", data.size.toString())
+                    setProperty("entry.0.sha256", digest(data))
+                    setProperty("entry.0.imported", "1767000000000")
+                    setProperty("entry.0.state", "CANDIDATE")
+                }
+                File(dir, "catalog.properties").outputStream().use { p.store(it, null) }
+            }
+            fun snapshot(ctx: IsolatedContext): Map<String, String> = ctx.filesDir.walkTopDown().filter { it.isFile }
+                .associate { it.relativeTo(ctx.filesDir).invariantSeparatorsPath to digest(it.readBytes()) }
+            try {
+                // No Mapsforge engine invocation: bytes exercise archive integrity only.
+                seedCatalog(source, sourceId, sourceBytes)
+                seedCatalog(target, targetId, targetBytes)
+                val sourcePlace = PlaceEntry("synthetic-src-place", "Источник", "Синтетическая запись", 1767000000000L)
+                val targetPlace = PlaceEntry("synthetic-dst-place", "Приёмник", "Синтетическая запись", 1767000001000L)
+                assertTrue(LocalStore(source).updatePlaces { listOf(sourcePlace) } is PlaceUpdateResult.Updated)
+                assertTrue(LocalStore(target).updatePlaces { listOf(targetPlace) } is PlaceUpdateResult.Updated)
+                val a = BackupArchiveManager(source)
+                val b = BackupArchiveManager(target)
+                val sourceZip = File(root, "source.zip")
+                val targetZip = File(root, "target.zip")
+                val planA = a.prepare()
+                val planB = b.prepare()
+                assertEquals(1, planA.offlineMapCount)
+                assertEquals(1, planB.offlineMapCount)
+                sourceZip.outputStream().use { a.write(it, planA) }
+                targetZip.outputStream().use { b.write(it, planB) }
+                fun checkedArchive(file: File, manager: BackupArchiveManager, id: String, bytes: ByteArray): Pair<Map<String, String>, List<Pair<String, ByteArray>>> {
+                    val report = file.inputStream().use { manager.validate(it) }
+                    assertEquals(report.errors.joinToString(), BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+                    assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+                    val (data, media) = file.inputStream().use { manager.extractArchiveEntries(it) }
+                    val map = requireNotNull(data["data/map.json"])
+                    val rows = JSONObject(map).getJSONArray("offlineMaps")
+                    assertEquals(1, rows.length())
+                    val row = rows.getJSONObject(0)
+                    assertEquals(id, row.getString("id"))
+                    assertEquals(digest(bytes), row.getString("sha256"))
+                    assertEquals(bytes.size.toLong(), row.getLong("byteCount"))
+                    assertEquals(1, media.size)
+                    assertEquals("media/offline-maps/$id.map", media.single().first)
+                    assertArrayEquals(bytes, media.single().second)
+                    return mapOf("data/map.json" to map) to media
+                }
+                val (incoming, media) = checkedArchive(sourceZip, a, sourceId, sourceBytes)
+                checkedArchive(targetZip, b, targetId, targetBytes)
+                val sourceHash = digest(sourceZip.readBytes()); val targetHash = digest(targetZip.readBytes())
+                val sourceFiles = snapshot(source); val targetFiles = snapshot(target)
+                val sourcePrefs = source.nonEmptySnapshot(); val targetPrefs = target.nonEmptySnapshot()
+                for (mode in BackupRestoreMode.values()) {
+                    val denied = sourceZip.inputStream().use { b.restore(it, mode) }
+                    assertTrue(denied.isFailure)
+                    assertTrue(denied.exceptionOrNull()?.message.orEmpty().contains("заблокировано"))
+                    assertEquals(targetFiles, snapshot(target)); assertEquals(targetPrefs, target.nonEmptySnapshot())
+                }
+                println("BACKUP_OFFLINE_ARCHIVE_CONTROL zip=2 hash=2 media=2 publicDenied=2")
+                val result = b.applyPayload(incoming, media, BackupRestoreMode.MERGE_ADD_NEW, null)
+                assertEquals(BackupRestoreExecutionStatus.SUCCESS, result.status)
+                val rows = (LocalStore(target).loadPlaces() as PlaceLoadResult.Success).places
+                assertEquals(setOf(sourcePlace, targetPlace), rows.toSet())
+                val dir = File(target.filesDir, "offline-map-catalog")
+                val sourceFile = File(dir, "$sourceId.map")
+                val targetFile = File(dir, "$targetId.map")
+                val catalog = Properties().apply { File(dir, "catalog.properties").inputStream().use { load(it) } }
+                val ids = (0 until catalog.getProperty("count").toInt()).map { catalog.getProperty("entry.$it.id") }.toSet()
+                val fileRestored = sourceFile.isFile && sourceFile.readBytes().contentEquals(sourceBytes)
+                val catalogRestored = sourceId in ids
+                assertArrayEquals(targetBytes, targetFile.readBytes())
+                assertTrue(targetId in ids)
+                assertEquals(sourceFiles, snapshot(source)); assertEquals(sourcePrefs, source.nonEmptySnapshot())
+                assertEquals(sourceHash, digest(sourceZip.readBytes())); assertEquals(targetHash, digest(targetZip.readBytes()))
+                println("BACKUP_OFFLINE_ARCHIVE_MERGE success=true fileRestored=$fileRestored catalogRestored=$catalogRestored targetRetained=true sourceUnchanged=true")
+                assertTrue("OFFLINE_ARCHIVE_MERGE_MISSING", fileRestored && catalogRestored)
+            } finally {
+                source.clearOwnPrefs(); target.clearOwnPrefs()
+                assertTrue(root.canonicalFile.parentFile == cache && !Files.isSymbolicLink(root.toPath()))
+                assertTrue(root.deleteRecursively())
+            }
         }
     }
 
