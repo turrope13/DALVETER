@@ -1,0 +1,183 @@
+name: DALVETER Safety presentation deadline pure holder strict RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-safety-deferred-marker-red-20261227']
+    paths: ['.github/workflows/petro-safety-recovery-refresh-deadline-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-safety-deferred-marker-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-safety-deferred-marker-red-20261227' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'e661a968345510711b225e275509a695832e5b62' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[safety-recovery-readonly-host-lifecycle-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: e661a968345510711b225e275509a695832e5b62
+      SOURCE_TREE: 75187512a5e9f3e1ec17ab0438992d60828d1220
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+
+      - name: Verify exact held UI parent and pure deadline stub scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          holder=app/src/main/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolder.kt
+          fixture=app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshDeadlineTest.kt
+          workflow=.github/workflows/petro-safety-recovery-refresh-deadline-red.yml
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nA\t%s\n' "$workflow" "$holder" "$fixture")"
+          test "$(git rev-parse "$SOURCE:$holder")" = 22e4759898751317b5c4b1d6b73a4c9bbb159093
+          test "$(git rev-parse "HEAD:$holder")" = beaa476aa0fdce5f5a314ad1bcd966286815a6b4
+          test "$(git rev-parse "HEAD:$fixture")" = 6752c9ac057c6a1bd57a4b442604b0770b42098d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyRecoveryRefreshHolderTest.kt)" = 39771426b36d02ffe7610b2114f837d37708e977
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyRecoveryReadOnlyHost.kt)" = 4713e9c42f3582734577a2d68c8761660516a8dc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyRecoveryRootUiTest.kt)" = 9c0500cff5e91b401b666f2401223900ed820bfe
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyRecoveryReadOnlyHostLifecycleDiagnosticTest.kt)" = 850b43b7fb052e27ec7e716ba38cdc99fcbd810a
+          test "$(git grep -l 'expirePresentation' -- app/src/main/java)" = "$holder"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/deadline-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove "$workflow" "$fixture"
+          git update-index --cacheinfo "100644,22e4759898751317b5c4b1d6b73a4c9bbb159093,$holder"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/deadline-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-primary-admission" >> "$GITHUB_ENV"
+      - name: Bind exact accepted producer and retained holder receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=https://api.github.com/repos/turrope13/DALVETER
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/runs/52188099740" > "$RUNNER_TEMP/producer-run.json"
+          curl --silent --show-error --fail --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161381138671" > "$RUNNER_TEMP/producer-job.json"
+          curl --silent --show-error --fail --location --max-time 60 --max-filesize 12000000 -H "Authorization: Bearer $GH_READ_TOKEN" "$api/actions/jobs/161381138671/logs" > "$RUNNER_TEMP/producer.log"
+          python3 - <<'PYBIND'
+          import os,json,re,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          run=json.loads((temp/'producer-run.json').read_text())
+          job=json.loads((temp/'producer-job.json').read_text())
+          assert run['id']==52188099740 and run['head_sha']=='0ad2e196784e90ec8d3adba837d35b0312dc80ad'
+          assert run['head_branch']=='integration/petro-safety-deferred-marker-red-20261227' and run['path']=='.github/workflows/petro-safety-recovery-producer-correlation-green.yml'
+          assert run['event']=='push' and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
+          assert run['repository']['full_name']=='turrope13/DALVETER' and run['repository']['private'] is False
+          assert run['actor']['login']==run['triggering_actor']['login']=='turrope13'
+          assert job['id']==161381138671 and job['run_id']==run['id'] and job['head_sha']==run['head_sha'] and job['conclusion']=='success'
+          steps={step['name']:step['conclusion'] for step in job['steps']}
+          assert steps['Verify exact RED139 parent and actual coherent producer-only scope']=='success'
+          assert steps['Run exact139 retained132 plus 7 actual producer contracts']=='success'
+          assert steps['Require exact139 producer correlation strict GREEN without packages']=='success'
+          lines=[m[1] for l in (temp/'producer.log').read_text(errors='strict').splitlines() if (m:=re.fullmatch(r'\d{4}-\d{2}-\d{2}T[0-9:.]+Z (.*)',l))]
+          assert lines.count('SAFETY_PHASE4E2_GREEN_GRADLE_RC=0')==1
+          assert lines.count('SAFETY_PHASE4E2_GREEN_ACCEPTED exact139 retained139 skips0 actualCoherentCorrelation=true exactTwoReads=true driftTokenSuppressed=true oldGenerationDenied=true actualSameGenResolved=true noProjectionEffects=true noUi=true noWorkerWiring=true physicalDurability=false deliveryClaim=false publicRestore=false productRelease=false')==1
+          print('SAFETY_DEADLINE_PRIOR_BOUND accepted139=true pureHolderControlsRetained6=true fullUiNotAccepted=true')
+          PYBIND
+          rm -f "$RUNNER_TEMP/producer.log"
+      - name: Run exact15 pure holder cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.safety.SafetyRecoveryRefreshHolderTest' --tests 'ru.dikora.app.data.safety.SafetyRecoveryRefreshDeadlineTest' )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/primary-staged-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/primary-staged-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/primary-staged-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/primary-staged-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/primary-staged-test.rc"
+          echo "SAFETY_DEADLINE_GRADLE_RC=$rc"
+
+      - name: Require exact15 pure holder strict RED without packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test "$(cat "$RUNNER_TEMP/primary-staged-test.rc")" = 1
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          pkg='ru.dikora.app.data.safety.'
+          old=pkg+'SafetyRecoveryRefreshHolderTest'
+          new=pkg+'SafetyRecoveryRefreshDeadlineTest'
+          retained={'coalescesRepeatedRefreshRequestsAndRunsOnlyOneQueuedObservation','staleNeutralAndResolvedCompletionsCannotOverrideNewerPending','knownPendingThenMissingEvidenceRemainsUnresolvedUntilOwnResolution','unknownAmbiguityCannotClearWithMissingOrUncorrelatedResolution','newerPendingSurvivesOlderResolutionUntilOwnVerifiedReread','freshHolderStartsCheckingAndNeutralOrResolvedMustBeFresh'}
+          red={
+              'activeExpiryWarnsWithoutReleasingTicketOrStartingQueuedIo':('activeExpiry','CHECKING'),
+              'lateNeutralCannotReplaceTimeoutWarning':('lateNeutral','NO_RECORDED_INCIDENT'),
+              'lateResolvedCannotReplaceWarningWhileQueuedFreshReadOwed':('lateResolvedQueued','CHECKING'),
+              'knownPendingSurvivesExpiryAndLateMatchingResolved':('knownPending','RESOLVED_RECORD'),
+              'freshIndependentNeutralCanReplaceOnlyTimeoutUncertainty':('freshNeutral','NO_RECORDED_INCIDENT'),
+          }
+          controls={'latePendingStrengthensWarningAndRequiresMatchingResolution','staleForeignAndDuplicateExpiryCannotChangeCurrentOrCompletedState','actualModelAmbiguityRemainsStickyAfterExpiryAndFreshNeutral','priorResolvedEvidenceDisappearanceCannotBecomeNeutralAfterExpiry'}
+          expected={old:retained,new:set(red)|controls}
+          paths=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths)==2
+          seen=set();suites=set();passed=failed=0
+          for p in paths:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=2_000_000
+              root=ET.parse(p).getroot()
+              cls=root.get('name')
+              assert cls in expected and cls not in suites;suites.add(cls)
+              assert int(root.get('tests'))==len(expected[cls]) and int(root.get('errors'))==int(root.get('skipped'))==0
+              assert int(root.get('failures'))==(5 if cls==new else 0)
+              if cls==new:
+                  actual=[l for l in (root.findtext('system-out') or '').splitlines() if l.startswith('SAFETY_DEADLINE_')]
+                  markers={f'SAFETY_DEADLINE_OBSERVED {case} state={state} syntheticOnly=true' for case,state in red.values()}
+                  markers|={f'SAFETY_DEADLINE_CONTROL {case}' for case in ('latePending','staleForeign','observedAmbiguous','vanishedResolved')}
+                  assert len(actual)==9 and set(actual)==markers
+                  for line in actual:print(line)
+              for t in root.iter('testcase'):
+                  method=t.get('name')
+                  assert t.get('classname')==cls and method in expected[cls] and (cls,method) not in seen;seen.add((cls,method))
+                  assert t.find('error') is None and t.find('skipped') is None
+                  failures=t.findall('failure')
+                  if cls==new and method in red:
+                      case,state=red[method];assert len(failures)==1 and failures[0].get('type')=='java.lang.AssertionError'
+                      msg=failures[0].get('message') or failures[0].text or ''
+                      assert 'SAFETY_DEADLINE_UNAVAILABLE '+case in msg and 'but was:<'+state+'>' in msg
+                      assert 'SafetyRecoveryRefreshDeadlineTest.'+method in (failures[0].text or '')
+                      failed+=1;print('SAFETY_DEADLINE_EXPECTED_RED',method,case)
+                  else:
+                      assert not failures;passed+=1;print('SAFETY_DEADLINE_CONTROL_PASS',cls,method)
+          assert seen=={(c,n) for c,ns in expected.items() for n in ns} and suites==set(expected)
+          assert passed==10 and failed==5
+          print('SAFETY_DEADLINE_STRICT_RED_ACCEPTED exact15 retainedHolder6 intendedRed5 controls10 skips0 pureModelOnly=true hostUnchanged=true fullUiNotAccepted=true noIoClaim=true publicRestore=false productRelease=false')
+          PYCODE

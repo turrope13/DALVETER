@@ -66,6 +66,11 @@ internal class SafetyRecoveryRefreshHolder {
         return SafetyRecoveryRefreshTicket().also { active = it }
     }
 
+    /** Presentation deadline only; never completes IO or starts a queued refresh. */
+    @Synchronized fun expirePresentation(ticket: SafetyRecoveryRefreshTicket) {
+        // Deny-default stub: deliberate behavioral RED, not wired to the host.
+    }
+
     @Synchronized fun complete(
         ticket: SafetyRecoveryRefreshTicket,
         observation: SafetyRecoveryRefreshObservation
