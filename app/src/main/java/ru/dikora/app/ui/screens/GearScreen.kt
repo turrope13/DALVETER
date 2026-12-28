@@ -370,6 +370,26 @@ fun GearScreen(
         // On small/large-text windows, the tabs and status scroll with content
         // so they cannot consume all available space above the primary action.
         val scrollControls = stackDikoraSection(maxWidth.value, LocalDensity.current.fontScale) || maxHeight < 480.dp
+        // An independent decorative panel, never a photo of inventory or a
+        // statement about equipment condition. Every noncanonical presentation
+        // retains the exact previous controls and summary layout.
+        val inventoryAppearance = LocalDalveterAppearanceSettings.current
+        val inventoryColors = MaterialTheme.colorScheme
+        val inventoryConfig = androidx.compose.ui.platform.LocalConfiguration.current
+        val inventoryFont = LocalDensity.current.fontScale
+        val inventorySwiss = if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current ==
+            ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS)
+            ru.dikora.app.ui.theme.resolveDalveterSwissPresentation(inventoryColors, inventoryAppearance) else null
+        val inventoryArt = inventorySwiss?.takeIf {
+            inventoryAppearance == ru.dikora.app.data.appearance.AppearanceSettings(
+                basePalette = ru.dikora.app.data.appearance.AppearanceBasePalette.SWISS) &&
+                !scrollControls && it.canvas == Color.White && it.panel.alpha == 1f && it.mutedInk.alpha == 1f &&
+                inventoryColors.surface.alpha == 1f &&
+                ru.dikora.app.ui.theme.dalveterSwissContrast(it.mutedInk, inventoryColors.surface) >= 4.5f &&
+                inventoryConfig.screenWidthDp >= 390 && inventoryConfig.screenHeightDp >= 844 &&
+                maxWidth >= 390.dp && maxHeight >= 680.dp &&
+                inventoryFont.isFinite() && inventoryFont > 0f && inventoryFont <= 1.15f
+        }
         val catalogControls: @Composable (Modifier) -> Unit = { modifier ->
             GearCatalogControls(
                 showKits = showKits,
@@ -458,6 +478,17 @@ fun GearScreen(
                             }
                             if (attention.isNotEmpty()) Text("Сроки до ${reviewThrough.format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy"))}, наличие и состояние.", style = MaterialTheme.typography.bodySmall)
                             Text("По сохранённым данным, не проверка исправности.", style = MaterialTheme.typography.bodySmall)
+                            if (inventoryArt != null) {
+                                Text("Иллюстрация · не фото снаряжения",
+                                    modifier = Modifier.fillMaxWidth().dvTestTag("gear-swiss-inventory-photo-caption"),
+                                    style = MaterialTheme.typography.bodySmall, color = inventoryArt.mutedInk)
+                                ru.dikora.app.ui.theme.DikoraAssetImage(
+                                    assetPath = "images/dalveter/themes-v2/wood.webp", contentDescription = null,
+                                    modifier = Modifier.fillMaxWidth().height(88.dp).background(inventoryArt.panel)
+                                        .dvTestTag("gear-swiss-inventory-photo"),
+                                    contentScale = ContentScale.Crop,
+                                    shape = androidx.compose.ui.graphics.RectangleShape, maxEdge = 384)
+                            }
                         }
                     }
                 }
