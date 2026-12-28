@@ -75,7 +75,7 @@ fun main() {
         val snapshot = WeatherSnapshot(locations = listOf(location), forecasts = listOf(valid))
         val readOnly = MetRefreshPipeline(revokedSession,
             { WeatherLoadResult.Success(snapshot.locations, snapshot.observations, snapshot.forecasts) },
-            { error("Offline candidate must not write shared local forecasts") })
+            { _, _ -> error("Offline candidate must not write shared local forecasts") })
         val offline = { granted.copy(online = false) }
         val reused = readOnly.refresh(location, { NOW }, { true }, { true }, contact, access = offline)
         check(reused is WeatherForecastResult.Available && reused.fromCache && reused.forecast == valid)

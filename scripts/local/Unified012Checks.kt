@@ -30,10 +30,15 @@ private class MemoryStore(var snapshot: WeatherSnapshot) {
     var fail = false
     var beforeUpdate: () -> Unit = {}
     fun load() = WeatherLoadResult.Success(snapshot.locations,snapshot.observations,snapshot.forecasts)
-    fun update(transform: (WeatherSnapshot)->WeatherSnapshot): WeatherWriteResult {
+    fun update(beforeCommit: () -> Boolean, transform: (WeatherSnapshot)->WeatherSnapshot): WeatherWriteResult {
         updates++; beforeUpdate()
         if(fail) return WeatherWriteResult.Failure("uncertain",true)
-        return try { snapshot=transform(snapshot); WeatherWriteResult.Updated(snapshot) }
+        return try {
+            val candidate = transform(snapshot)
+            if (!beforeCommit()) return WeatherWriteResult.Failure("consent revoked")
+            snapshot = candidate
+            WeatherWriteResult.Updated(snapshot)
+        }
         catch(e: Exception) { WeatherWriteResult.Failure("rejected") }
     }
 }

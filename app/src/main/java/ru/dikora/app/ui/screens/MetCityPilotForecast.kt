@@ -139,7 +139,7 @@ private fun MetCityPilotForCenter(
                             MetRequestCoordinator(MetRetryStore(context.filesDir.resolve("met-city-pilot/retry"))),
                             MetHttpsTransport()
                         )
-                        val result = MetRefreshPipeline(session, storage::load, storage::update).refresh(
+                        val result = MetRefreshPipeline(session, storage::load, storage::updateGuarded).refresh(
                             location, System::currentTimeMillis, ::metCityPilotEnabled, allowed, MET_CONTACT,
                             checkCancellation = { worker.ensureActive() },
                             access = { MetForegroundAccess(inUse.get(), online, publicCityConsent = allowed()) }
