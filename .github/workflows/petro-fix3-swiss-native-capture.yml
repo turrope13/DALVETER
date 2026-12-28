@@ -1,0 +1,197 @@
+name: DALVETER synthetic FIX3 Swiss native first viewports exact5
+on:
+  push:
+    branches: ['integration/petro-fix3-swiss-native-capture-20261228']
+    paths: ['.github/workflows/petro-fix3-swiss-native-capture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-fix3-swiss-native-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-fix3-swiss-native-capture-20261228' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c40656ee4e91497ac6f333fc928376e3a9702ae1' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[fix3-swiss-native-capture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: c40656ee4e91497ac6f333fc928376e3a9702ae1
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact one test-only adaptation and unchanged app
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          w=.github/workflows/petro-fix3-swiss-native-capture.yml
+          t=app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' "$w" "$t")"
+          test "$(git rev-parse "$SOURCE:$t")" = adf6cda825084f60ccc3901696da430ab9b81e96
+          test "$(git rev-parse HEAD:$t)" = 2db8cb580b7e5a6877647c9478080b8f18158685
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 8fc8bfac83d8d3e652fa6581bfd4392582e86867
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/OutingHubLaconicDirectActionUiTest.kt)" = 96696e20c128022227f7d4ddba3f76467f6db3fc
+          test "$(git rev-parse "$SOURCE^{tree}")" = 9043e78669b94c4ed9a4902198ee3adf3f6fb587
+          export GIT_INDEX_FILE="$RUNNER_TEMP/fix3-swiss-native-capture.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w"
+          git update-index --cacheinfo "100644,adf6cda825084f60ccc3901696da430ab9b81e96,$t"
+          test "$(git write-tree)" = "$(git rev-parse "$SOURCE^{tree}")"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/fix3-swiss-native-capture.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '%s  %s\n' 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17 gradle/wrapper/gradle-wrapper.jar | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ai-privacy-width-green" >> "$GITHUB_ENV"
+          echo 'OUTING_MASTHEAD_SCOPE testOnly1 unchangedApp1'
+      - name: Run exact original masthead and direct Outing groups
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          export DALVETER_PREVIEW_DIR="$RUNNER_TEMP/swiss-native-png"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          test "$(git rev-parse HEAD:gradle/preview-screenshots.init.gradle)" = 4425e822d3793f56dfdcc1e3589273626f46eb9a
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/preview-screenshots.init.gradle :app:testDebugUnitTest)
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for group in compact outing direct; do
+            case "$group" in
+              compact) filters=(--tests "ru.dikora.app.ui.SwissHubMastheadRootUiTest.swissToolsHasReferenceMasthead" --tests "ru.dikora.app.ui.SwissHubMastheadRootUiTest.swissMoreHasReferenceMasthead") ;;
+              outing) filters=(--tests "ru.dikora.app.ui.SwissHubMastheadRootUiTest.swissOutingHasReferenceMasthead") ;;
+              direct) filters=(--tests "ru.dikora.app.ui.screens.OutingHubLaconicDirectActionUiTest.plannedDirectStartNormal390" --tests "ru.dikora.app.ui.screens.OutingHubLaconicDirectActionUiTest.plannedDirectStartLarge320") ;;
+            esac
+            test ! -e app/build/test-results/testDebugUnitTest
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/ai-workspace-$group-dry.txt" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/ai-workspace-$group-dry.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/ai-workspace-$group-dry.txt"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/ai-workspace-$group.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/ai-workspace-$group.rc"
+            echo "OUTING_MASTHEAD_GROUP=$group RC=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/ai-workspace-$group.log" | tail -15 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/ai-workspace-$group-xml"
+          done
+      - name: Verify five exact identities and actual native and safety markers
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          mast='ru.dikora.app.ui.SwissHubMastheadRootUiTest'
+          direct='ru.dikora.app.ui.screens.OutingHubLaconicDirectActionUiTest'
+          expected={'compact':(mast,{'swissToolsHasReferenceMasthead','swissMoreHasReferenceMasthead'}),'outing':(mast,{'swissOutingHasReferenceMasthead'}),'direct':(direct,{'plannedDirectStartNormal390','plannedDirectStartLarge320'})}
+          temp=Path(os.environ['RUNNER_TEMP']);seen=set();ok=True
+          for group,(cls,methods) in expected.items():
+              files=list((temp/('ai-workspace-'+group+'-xml')).glob('TEST-*.xml'))
+              assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+              f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=16_000_000
+              data=f.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+              root=ET.fromstring(data);assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')==str(len(methods))
+              cases=list(root.iter('testcase'));assert len(cases)==len(methods) and {c.get('name') for c in cases}==methods
+              failures=0;skips=0
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'));assert key[0]==cls and key not in seen;seen.add(key)
+                  errors=c.findall('failure')+c.findall('error');assert len(errors)<=1
+                  if errors:
+                      failures+=1;e=errors[0];typ=e.get('type','');print('OUTING_MASTHEAD_FAIL',group,key[1],typ if re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',typ) else 'other')
+                      for frame in re.findall(r'(?:OutingHubLaconicDirectActionUiTest|SwissHubMastheadRootUiTest)\.kt:([0-9]{1,6})',e.text or '')[:8]:print('SAFE_FRAME',key[1],frame)
+                      if group=='outing':
+                          hit=re.search(r'(?:Concise outing photo starts y≈128 actual=|Actual title to photo gap 8dp actual=)(-?[0-9]{1,6}(?:\.[0-9]{1,6})?)',e.get('message',''))
+                          if hit:print('OUTING_LAYOUT_ACTUAL value='+hit[1])
+                  if c.find('skipped') is not None:skips+=1
+              assert int(root.get('failures','-1'))+int(root.get('errors','-1'))==failures and int(root.get('skipped','-1'))==skips
+              rc=(temp/('ai-workspace-'+group+'.rc')).read_text().strip();assert rc==('1' if failures else '0')
+              good=not failures and not skips and rc=='0'
+              want=[]
+              if group=='compact':
+                  for slug in ('more','tools'):want.extend([f'SWISS_HUB_MASTHEAD_CONTROLS_OK hub={slug}',f'SWISS_HUB_COMPACT_HEADER_NATIVE_OK hub={slug} title=1 masthead=0 photo=0 directControls=2'])
+                  want.append('SWISS_TOOLS_MASTHEAD_FIELD_KIT_AND_NAVIGATION_OK visibleDirect=2 scrollNavigation=2 noMapAction=1')
+              if group=='outing':
+                  want.extend(['SWISS_HUB_MASTHEAD_CONTROLS_OK hub=outing','SWISS_HUB_MASTHEAD_NATIVE_OK hub=outing passive=1 rule=1 reference=1'])
+              if group in ('compact','outing'):
+                  for slug in (('more','tools') if group=='compact' else ('outing',)):
+                      want.append(f'SWISS_FIX3_NATIVE_PNG hub={slug} synthetic=1 native=1 width=390 height=844 light=1')
+              if group=='direct':
+                  for font in (100,200):
+                      want.extend([f'OUTING_LACONIC_OBSERVED font={font} planned=1 controls=2 direct=1 redundant=0 selectedLabel=1',f'OUTING_LACONIC_DIRECT_OK font={font} start=1 plans=1 createPlan=1 active6=1 history1=1 noDuplicate=1 controls48=1 synthetic=1'])
+              out=[l.strip() for n in root.iter('system-out') for l in (n.text or '').splitlines()]
+              counts=Counter(out); required=Counter(want)
+              for marker,count in required.items(): print('OUTING_MASTHEAD_MARKER',group,marker,'count='+str(counts[marker]),'expected='+str(count))
+              geometry=True
+              if group=='outing':
+                  matches=[x for x in out if re.fullmatch(r'SWISS_OUTING_CONCISE_PHOTO_GEOMETRY_OK subtitle=0 titleGap=[0-9]{1,3}(?:\.[0-9]{1,6})? photoY=[0-9]{1,3}(?:\.[0-9]{1,6})?',x)]
+                  geometry=len(matches)==1
+                  if geometry:
+                      m=re.search(r'titleGap=([0-9.]+) photoY=([0-9.]+)',matches[0])
+                      geometry=7<=float(m[1])<=9 and 122<=float(m[2])<=134
+                      print(matches[0])
+              accepted=good and geometry and all(counts[marker]==count for marker,count in required.items())
+              ok=ok and accepted
+              print('OUTING_MASTHEAD_SCOPE',group,'exact',len(methods),'accepted',int(accepted),'failures',failures,'skips',skips)
+          assert len(seen)==5 and ok
+          print('OUTING_MASTHEAD_GREEN exact5 compact2 outing1 direct2 nativeBrand1 subtitle0 gap8 noPackages1 noFullAcceptance1')
+          PY
+      - name: Validate exact synthetic PNG outputs before artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYPNG'
+          import hashlib,os,struct
+          from pathlib import Path
+          d=Path(os.environ['RUNNER_TEMP'])/'swiss-native-png'
+          names={f'fix3-swiss-{x}-light-390x844.png' for x in ('outing','tools','more')}
+          assert {p.name for p in d.iterdir()}==names
+          lines=[]
+          for n in sorted(names):
+              p=d/n
+              assert p.is_file() and not p.is_symlink() and 1000<p.stat().st_size<=5_000_000
+              b=p.read_bytes()
+              assert b[:8]==b'\x89PNG\r\n\x1a\n' and b[12:16]==b'IHDR'
+              assert struct.unpack('>II',b[16:24])==(390,844)
+              lines.append(hashlib.sha256(b).hexdigest()+'  '+n)
+          (d/'SHA256SUMS.txt').write_text('\n'.join(lines)+'\n')
+          (d/'PROVENANCE.txt').write_text('Synthetic guest, actual DikoraApp Android-code Robolectric native decor, SDK34, Swiss light, 390x844 mdpi fontScale1, source c40656ee4e91497ac6f333fc928376e3a9702ae1, test-only capture changes. Not physical-phone screenshot.\n')
+          print('SWISS_FIX3_PNG_EXACT count=3 width390 height844 synthetic1 native1 physical0')
+          PYPNG
+      - name: Upload only three synthetic PNGs and their checksums
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fix3-swiss-native-first-viewports
+          path: ${{ runner.temp }}/swiss-native-png
+          retention-days: 1
+          if-no-files-found: error

@@ -351,6 +351,10 @@ class SwissHubMastheadRootUiTest {
                 assertReadyGuest()
                 println("SWISS_HUB_COMPACT_HEADER_NATIVE_OK hub=$slug title=1 masthead=0 photo=0 directControls=2")
             }
+            // First viewport, before the tools-only proof scroll; this branch is test-only.
+            assertReadyGuest()
+            captureSwissFirstViewport(slug)
+            assertReadyGuest()
             if (slug == "tools") {
                 // The same real Map/Places and offline controls follow the field kit; reveal them by actual scrolling.
                 // Never invoke either callback, preserve their original peer geometry and complete text checks.
@@ -735,6 +739,33 @@ class SwissHubMastheadRootUiTest {
                 assertTrue("Actual compact title has native foreground and canvas",inkCount>=20&&canvasCount>=20)
             } finally {bitmap.recycle()}
         }
+    }
+
+    /** Exact synthetic, native Android view. Output is opt-in and never uses private data. */
+    private fun captureSwissFirstViewport(slug: String) {
+        val path=System.getProperty("dalveter.previewDir") ?: return
+        assertTrue(slug in setOf("outing","tools","more"))
+        val dir=File(path).toPath()
+        assertTrue(Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS) && !Files.isSymbolicLink(dir))
+        val target=dir.resolve("fix3-swiss-$slug-light-390x844.png")
+        compose.waitForIdle()
+        compose.runOnIdle {
+            val view=compose.activity.window.decorView
+            assertTrue(view.isAttachedToWindow && view.width==390 && view.height==844)
+            assertEquals(160,view.resources.displayMetrics.densityDpi)
+            val bitmap=Bitmap.createBitmap(390,844,Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(bitmap))
+                val colors=mutableSetOf<Int>()
+                for(y in 20 until 844 step 20)for(x in 20 until 390 step 20) colors.add(bitmap.getPixel(x,y))
+                assertTrue("Real native screen pixel variety",colors.size>=6)
+                Files.newOutputStream(target,java.nio.file.StandardOpenOption.CREATE_NEW,
+                    java.nio.file.StandardOpenOption.WRITE).use {
+                    assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG,100,it))
+                }
+            } finally { bitmap.recycle() }
+        }
+        println("SWISS_FIX3_NATIVE_PNG hub=$slug synthetic=1 native=1 width=390 height=844 light=1")
     }
 
     /** Native in-memory pixel proof only: no previewDir, PNG, artifact or export. */
