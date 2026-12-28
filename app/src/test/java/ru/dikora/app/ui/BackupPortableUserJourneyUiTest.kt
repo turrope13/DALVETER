@@ -50,13 +50,19 @@ import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceEntry
 import ru.dikora.app.data.PlaceLoadResult
 import ru.dikora.app.data.PlaceUpdateResult
+import ru.dikora.app.data.backup.BackupArchiveManager
+import ru.dikora.app.data.backup.BackupRestoreMode
+import ru.dikora.app.data.backup.BackupRestoreExecutionStatus
+import ru.dikora.app.data.backup.BackupValidationStatus
+import ru.dikora.app.data.backup.BackupVerificationStatus
 import ru.dikora.app.ui.screens.BackupCenterScreen
 import ru.dikora.app.ui.theme.DikoraTheme
 
 /**
  * Actual public export and read-only validation through simulated Android SAF results.
  * Two fresh, distinct synthetic storage contexts, one real scratch ZIP. No external
- * providers, user records, real device, public restore or payload application.
+ * providers, user records, real device or public restore. A separate internal MAP
+ * subset witness exercises only synthetic archive records and restores their preimage.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "w480dp-h1100dp")
@@ -167,6 +173,77 @@ class BackupPortableUserJourneyUiTest {
             assertEquals(1, registry.createLaunches); assertEquals(1, registry.verifyLaunches)
             println("BACKUP_PORTABLE_TARGET_OK verify=1 totalReads=2 totalWrites=1 sameArchive=true sourceUnchanged=true targetUnchanged=true restoreAction=0")
             println("BACKUP_PORTABLE_JOURNEY_OK syntheticContexts=2 actualPublicExport=true actualReadOnlyVerification=true restoreEnabled=false migrationProved=false")
+            // Direct data-layer gate and archive-backed MAP subset witness. Never pass the complete
+            // archive to applyPayload: JournalDatabase.get is process-global, not context-isolated.
+            runBlocking {
+                withContext(Dispatchers.IO) {
+                    val manager = BackupArchiveManager(target)
+                    for (mode in BackupRestoreMode.values()) {
+                        val denied = archive.inputStream().use { manager.restore(it, mode) }
+                        assertTrue(denied.isFailure)
+                        assertTrue(denied.exceptionOrNull()?.message.orEmpty().contains("заблокировано"))
+                        assertSourceAndTarget(source, target, sourcePlace, targetPlace, aBefore, bBefore)
+                        assertEquals(archiveHash, digest(archive.readBytes()))
+                    }
+                    println("BACKUP_DATA_GATE_DENIED modes=2 sourceUnchanged=1 targetUnchanged=1")
+
+                    val targetArchive = File(root, "target-preimage.zip")
+                    assertFalse(targetArchive.exists())
+                    val plan = manager.prepare()
+                    targetArchive.outputStream().use { manager.write(it, plan) }
+                    assertTrue(targetArchive.isFile && targetArchive.length() in 1..8_000_000L)
+                    val targetHash = digest(targetArchive.readBytes())
+                    val targetReport = targetArchive.inputStream().use { manager.validate(it) }
+                    assertEquals(BackupValidationStatus.VALID_WITH_WARNINGS, targetReport.status)
+                    assertEquals(BackupVerificationStatus.VALID, targetReport.sha256Integrity)
+                    inspectArchive(targetArchive, targetPlace.id, sourcePlace.id)
+                    assertSourceAndTarget(source, target, sourcePlace, targetPlace, aBefore, bBefore)
+
+                    val (incomingEntries, incomingMedia) = archive.inputStream().use { manager.extractArchiveEntries(it) }
+                    val (preimageEntries, preimageMedia) = targetArchive.inputStream().use { manager.extractArchiveEntries(it) }
+                    assertTrue(incomingMedia.isEmpty() && preimageMedia.isEmpty())
+                    val incoming = mapOf("data/map.json" to requireNotNull(incomingEntries["data/map.json"]))
+                    val preimage = mapOf("data/map.json" to requireNotNull(preimageEntries["data/map.json"]))
+                    fun targetRows() = (LocalStore(target).loadPlaces() as PlaceLoadResult.Success).places
+                    fun outsideMap(snapshot: Map<String, Map<String, Any>>) =
+                        snapshot.filterKeys { it != "dikora_local" && it != "dikora_map_viewport_v1" }
+                    fun assertSubsetUnchanged() {
+                        assertEquals(aBefore, source.nonEmptySnapshot())
+                        assertEquals(listOf(sourcePlace), (LocalStore(source).loadPlaces() as PlaceLoadResult.Success).places)
+                        val actual = target.nonEmptySnapshot()
+                        assertEquals(outsideMap(bBefore), outsideMap(actual))
+                        assertEquals(bBefore["dikora_local"].orEmpty().filterKeys { it != "saved_places" },
+                            actual["dikora_local"].orEmpty().filterKeys { it != "saved_places" })
+                        assertNoJournalOrMedia(source)
+                        assertNoJournalOrMedia(target)
+                        assertEquals(archiveHash, digest(archive.readBytes()))
+                        assertEquals(targetHash, digest(targetArchive.readBytes()))
+                    }
+
+                    val first = manager.applyPayload(incoming, emptyList(), BackupRestoreMode.MERGE_ADD_NEW, null)
+                    assertEquals(BackupRestoreExecutionStatus.SUCCESS, first.status)
+                    assertEquals(1, first.placesRestored)
+                    assertEquals(listOf(targetPlace, sourcePlace), targetRows())
+                    assertSubsetUnchanged()
+                    val mergedSnapshot = target.nonEmptySnapshot()
+                    val replay = manager.applyPayload(incoming, emptyList(), BackupRestoreMode.MERGE_ADD_NEW, null)
+                    assertEquals(BackupRestoreExecutionStatus.SUCCESS, replay.status)
+                    assertEquals(0, replay.placesRestored)
+                    assertEquals(listOf(targetPlace, sourcePlace), targetRows())
+                    assertEquals(mergedSnapshot, target.nonEmptySnapshot())
+                    assertSubsetUnchanged()
+
+                    // This is a MAP subset preimage test, not production rollback.
+                    val reverted = manager.applyPayload(preimage, emptyList(), BackupRestoreMode.FULL_REPLACE, null)
+                    assertEquals(BackupRestoreExecutionStatus.SUCCESS, reverted.status)
+                    assertEquals(1, reverted.placesRestored)
+                    assertSourceAndTarget(source, target, sourcePlace, targetPlace, aBefore, bBefore)
+                    assertEquals(archiveHash, digest(archive.readBytes()))
+                    assertEquals(targetHash, digest(targetArchive.readBytes()))
+                    println("BACKUP_MAP_SUBSET_ARCHIVE_RECEIPT merge=1 replay=0 rollback=1 sourceUnchanged=1 targetRestored=1 fullMigration=0 restoreEnabled=0")
+                }
+            }
+            restoreBlocked()
         } finally {
             // Clear only explicitly tracked, unique synthetic namespaces and the
             // owned, canonical temporary directory; never inspect an old singleton.
