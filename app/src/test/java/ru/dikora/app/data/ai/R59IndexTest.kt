@@ -15,17 +15,32 @@ class R59IndexTest {
         val rows = JSONObject(raw).getJSONArray("articles")
         var count = 0
         var tax = 0
+        var regional = 0
         for (i in 0 until rows.length()) {
             val a = rows.getJSONObject(i)
             val card = cards[r59Key(a.getString("title"))]
             if (a.optBoolean("isArchived")) { check(card == null); continue }
             check(card != null && card[0] == a.getString("id") && card[3].startsWith("https://"))
+            val q = "Где встречается " + a.getString("title") + "?"
+            check(cards[r59Key(q)] == card)
+            check(r59PublicPrompt(card) != q)
+            val answer = r59Details(q, card)
+            if (card.size == 6) {
+                regional++
+                check(answer.contains(a.getString("regionalNotes")))
+                check(answer.contains("https://api.gbif.org/v1/occurrence/search?"))
+                check(!r59Details("Научное название " + card[1], card).contains("Источник наблюдений"))
+            } else check(answer.contains("Нет подтверждённых примеров"))
             count++
             if (card[2].startsWith("Научное название:")) tax++
         }
-        check(count == 999 && tax == 822)
+        check(count == 999 && tax == 822 && regional == 385)
         check(cards[r59Key("Расскажи про рысь?")]?.first() == "mammal-eurasian-lynx")
         check(cards[r59Key("Можно ли есть неизвестный гриб?")] == null)
-        println("R59 Android JSON PASS: $count active, $tax taxonomy")
+        check(labCard("Какой штраф за наблюдение за животными?") == null)
+        check(labCard("План маршрута и рысь") == null)
+        check(labCard("Как планировать маршрут?")?.first() == "guide-first-outing")
+        check(r59PublicPrompt(checkNotNull(labCard("Как одеваться слоями?"))) == "Зачем слои одежды?")
+        println("R59 Android JSON PASS: $count active, $tax taxonomy, $regional regional")
     }
 }
