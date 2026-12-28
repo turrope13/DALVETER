@@ -189,7 +189,7 @@ class AiRepository(
             if (encyclopediaOnly || mode != AiMode.LOCAL)
                 return AiWriteResult.Failure("Выбери локального помощника.")
             val raw = Regex("""/онлайн +согласен +([^\r\n]{1,500})""", RegexOption.IGNORE_CASE).matchEntire(prompt.trim())
-                ?: return AiWriteResult.Failure("Через Tuna будет передан текст вопроса. Не вводи личные данные. Для одного запроса введи /онлайн согласен и вопрос до 500 символов.")
+                ?: return AiWriteResult.Failure("Через Tuna будут переданы название статьи или готовый вопрос по теме и открытый ключ устройства. Для одного запроса введи /онлайн согласен и вопрос до 500 символов.")
             sanitizeAiText(raw.groupValues[1]).trim()
         } else sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
@@ -266,7 +266,7 @@ class AiRepository(
             prepareGuestCatalog()
             val card = article(question)
             val matched = preferences.providerMode == AiProviderMode.AUTO && card != null && !structured &&
-                labEndpoint != null && labRef(if (articleIndex?.get(r59Key(question)) != null) card[1] else question, labEndpoint) == card[0]
+                labEndpoint != null && labRef(r59PublicPrompt(card), labEndpoint) == card[0]
             val note = if (!matched) "" else when (card?.get(0)) {
                 "fish-perch-eu" -> "Поиск по латинскому названию ведёт к карточке вида. По нему нельзя подтвердить признаки конкретной рыбы."
                 "gear-layering" -> "Комплект подбирают по условиям выхода."
@@ -275,8 +275,8 @@ class AiRepository(
                 else -> ""
             }
             AiAnswer(text = if (card == null) "Недостаточно проверенных данных R59. Открой поиск по энциклопедии."
-                else (if (matched) "Qwen · " + card[1] + "\n" else "Офлайн · " + card[1] + "\n") + card[2] + " " + note + "\nИсточник R59 · " + card[3],
-                mode = mode, insufficientData = card == null, evidenceSummary = "R59 · проверен только указанный фрагмент")
+                else (if (matched) "Qwen + R59 · " else "Офлайн · ") + card[1] + "\n" + r59Details(question, card) + if (note.isBlank()) "" else "\n$note",
+                mode = mode, insufficientData = card == null || (taxonKey(question).startsWith("где ") && card.size != 6), evidenceSummary = "R59 · источники указаны отдельно для каждого фрагмента")
         } else if (encyclopediaOnly) {
             engine.searchEncyclopedia(question, context.records).let { result ->
                 if (context.warnings.isEmpty()) result
@@ -603,9 +603,14 @@ internal fun deleteConfirmedLocalAiConversation(storage: AiStorage, expected: Ai
     }
 
 internal fun labCard(q: String): List<String>? {
-    if (Regex("съе|гриб|доз|яд|бол|лекар|руж|патрон|уби|травм|леч|опас|можно ли есть", RegexOption.IGNORE_CASE).containsMatchIn(q)) return null
-    val patterns = listOf("окун.*(латин|науч)|(?:латин|науч).*окун", "сло[яеиёв].*одеж|одеж.*сло", "перв.*поход|план.*маршрут", "наблюд.*животн")
-    val index = patterns.indices.singleOrNull { Regex(patterns[it], RegexOption.IGNORE_CASE).containsMatchIn(q) } ?: return null
+    val patterns = listOf(
+        "(?:какое )?(?:латинское|научное) название (?:у )?(?:речного )?окуня|окунь(?: речной)? (?:по латыни|на латыни)",
+        "(?:зачем |зачем нужны |какие бывают |как подобрать )?слои одежды|одежда слоями|как одеваться слоями",
+        "(?:как (?:планировать|спланировать|составить план) маршрута?|план маршрута|первый поход|как подготовиться к первому походу)",
+        "(?:как (?:правильно |безопасно )?наблюдать|наблюдение) за (?:дикими )?животными",
+    )
+    val text = taxonKey(q).trimEnd('?', '.', '!')
+    val index = patterns.indices.firstOrNull { Regex(patterns[it]).matches(text) } ?: return null
     return listOf(
         listOf("fish-perch-eu","Окунь речной","Perca fluviatilis","https://www.gbif.org/taxon/6V3PB"),
         listOf("gear-layering","Одежда слоями для переменчивой погоды","Базовый слой отводит влагу, утепляющий удерживает тепло, наружный защищает от ветра и осадков.","https://www.rei.com/learn/expert-advice/layering-basics.html?related-style-id=203404"),
