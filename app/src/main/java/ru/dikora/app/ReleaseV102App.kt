@@ -88,8 +88,8 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
             homeContent = { openPreparation ->
                 ReleaseV2HomeScreen(onOpenWeather = { weatherOpen = true }, onOpenPreparation = openPreparation)
             },
-            mapContent = { openGrounds ->
-                V1FieldMapScreen(selectedGround = selectedGround, onOpenGrounds = openGrounds)
+            mapContent = { openGrounds, openTools ->
+                V1FieldMapScreen(selectedGround = selectedGround, onOpenGrounds = openGrounds, onOpenTools = openTools)
             },
             groundsContent = { openMap ->
                 Column(Modifier.fillMaxSize()) {

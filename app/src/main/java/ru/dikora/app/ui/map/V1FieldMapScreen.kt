@@ -48,6 +48,7 @@ import ru.dikora.app.R
 import ru.dikora.app.data.CoordinateValidator
 import ru.dikora.app.data.PlaceCategory
 import ru.dikora.app.data.PlaceCoordinates
+import ru.dikora.app.ui.screens.MapToolsCard
 import ru.dikora.app.ui.screens.ReleaseV103Chevron
 import ru.dikora.app.ui.screens.ReleaseV103PrimaryAction
 import ru.dikora.app.ui.screens.ReleaseV104RenderedIcon
@@ -99,6 +100,7 @@ internal fun V1FieldMapScreen(
     selectedGround: V1MapGroundSelection? = null,
     onOpenGrounds: () -> Unit,
     onlineProvider: MapBasemapProvider = remember { OnlineRasterBasemapProvider() },
+    onOpenTools: (() -> Unit)? = null,
 ) {
     // Network consent applies only while this map view is open.
     var online by remember { mutableStateOf(false) }
@@ -323,6 +325,7 @@ internal fun V1FieldMapScreen(
             )
         }
 
+        onOpenTools?.let { MapToolsCard(it) }
         DalveterNoticeCard(
             text = "Точки хозяйств справочные. Уточняйте границы, режим территории и разрешения по официальным источникам.",
         )

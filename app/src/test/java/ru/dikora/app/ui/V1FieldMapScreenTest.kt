@@ -47,6 +47,7 @@ class V1FieldMapScreenTest {
             assertNull(request.get())
         }
         compose.onNodeWithText("Открыть локальные карты").assertDoesNotExist()
+        compose.onNodeWithText("Полевые инструменты").assertDoesNotExist()
         compose.onNodeWithText("Подробная карта по интернету").assertIsDisplayed().performClick()
         compose.waitUntil(10_000) { calls.get() > 0 }
         assertTrue(request.get().points.isEmpty())

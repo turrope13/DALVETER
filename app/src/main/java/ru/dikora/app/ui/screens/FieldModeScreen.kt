@@ -962,7 +962,6 @@ internal fun FieldCompassPanel(embeddedInDirectTool: Boolean = false) {
     DisposableEffect(context) {
         val manager = context.getSystemService(android.content.Context.SENSOR_SERVICE) as? android.hardware.SensorManager
         val sensor = manager?.getDefaultSensor(android.hardware.Sensor.TYPE_ROTATION_VECTOR)
-        hasSensor = sensor != null
         val listener = object : android.hardware.SensorEventListener {
             override fun onSensorChanged(event: android.hardware.SensorEvent) {
                 val rotation = FloatArray(9)
@@ -980,8 +979,14 @@ internal fun FieldCompassPanel(embeddedInDirectTool: Boolean = false) {
             }
             override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) = Unit
         }
-        manager?.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_UI)
-        onDispose { manager?.unregisterListener(listener) }
+        val registered = try {
+            manager != null && sensor != null &&
+                manager.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_UI)
+        } catch (_: RuntimeException) {
+            false
+        }
+        hasSensor = registered
+        onDispose { if (registered) manager?.unregisterListener(listener) }
     }
     FieldCompassReadout(hasSensor, azimuth, embeddedInDirectTool)
 }

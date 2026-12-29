@@ -16,6 +16,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import ru.dikora.app.R
@@ -166,15 +168,27 @@ internal fun FieldCalculatorsPanel() {
 }
 
 @Composable
-internal fun FieldNumericInput(value: String, onChange: (String) -> Unit, label: String) {
-    OutlinedTextField(value, { onChange(it.take(20)) }, label = { Text(label) },
-        singleLine = true, modifier = Modifier.fillMaxWidth())
+internal fun FieldNumericInput(value: String, onChange: (String) -> Unit, label: String, wrapLabel: Boolean = false) {
+    FieldLabeledInput(value, { onChange(it.take(20)) }, label, wrapLabel)
 }
 
 @Composable
-internal fun FieldCoordinateInput(value: String, onChange: (String) -> Unit, label: String) {
-    OutlinedTextField(value, { onChange(CoordinateValidator.boundedEditorInput(it)) }, label = { Text(label) },
-        singleLine = true, modifier = Modifier.fillMaxWidth())
+internal fun FieldCoordinateInput(value: String, onChange: (String) -> Unit, label: String, wrapLabel: Boolean = false) {
+    FieldLabeledInput(value, { onChange(CoordinateValidator.boundedEditorInput(it)) }, label, wrapLabel)
+}
+
+@Composable
+private fun FieldLabeledInput(value: String, onChange: (String) -> Unit, label: String, wrapLabel: Boolean) {
+    if (wrapLabel && LocalDensity.current.fontScale >= 1.3f) {
+        Column(Modifier.fillMaxWidth()) {
+            Text(label, modifier = Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.labelLarge)
+            OutlinedTextField(value, onChange, singleLine = true,
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = label })
+        }
+    } else {
+        OutlinedTextField(value, onChange, label = { Text(label) },
+            singleLine = true, modifier = Modifier.fillMaxWidth())
+    }
 }
 
 @Composable
@@ -246,12 +260,12 @@ private fun FieldScaleCalculator() {
 
 
 @Composable
-private fun FieldCoordinateConverter() {
+internal fun FieldCoordinateConverter(compactLabels: Boolean = false) {
     var latitude by rememberSaveable { mutableStateOf("") }
     var longitude by rememberSaveable { mutableStateOf("") }
     val clipboard = LocalClipboardManager.current
-    FieldCoordinateInput(latitude, { latitude = it }, "Широта, десятичные градусы")
-    FieldCoordinateInput(longitude, { longitude = it }, "Долгота, десятичные градусы")
+    FieldCoordinateInput(latitude, { latitude = it }, "Широта, десятичные градусы", wrapLabel = compactLabels)
+    FieldCoordinateInput(longitude, { longitude = it }, "Долгота, десятичные градусы", wrapLabel = compactLabels)
     val input = CoordinateValidator.parse(latitude, longitude)
     val coordinates = (input as? CoordinateInputResult.Valid)?.coordinates
     if (coordinates == null) {

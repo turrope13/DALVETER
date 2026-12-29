@@ -1,0 +1,79 @@
+package ru.dikora.app.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import ru.dikora.app.ui.theme.DalveterBackAction
+import ru.dikora.app.ui.theme.DalveterRadius
+import ru.dikora.app.ui.theme.DalveterStroke
+import ru.dikora.app.ui.theme.rememberDalveterSurfaces
+
+@Composable
+internal fun MapToolsCard(open: () -> Unit) {
+    val surfaces = rememberDalveterSurfaces()
+    Surface(
+        modifier = Modifier.fillMaxWidth()
+            .testTag("map-tools-open").clickable(role = Role.Button, onClick = open),
+        color = surfaces.cardElevated,
+        shape = RoundedCornerShape(DalveterRadius.control),
+        border = BorderStroke(DalveterStroke.contour, surfaces.cardContour),
+    ) {
+        Row(
+            Modifier.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.Explore, null, tint = surfaces.swiss.accentText)
+            Text(MapToolPage.MENU.title, style = MaterialTheme.typography.titleSmall, color = surfaces.swiss.ink)
+        }
+    }
+}
+
+@Composable
+internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit) {
+    key(page) {
+        Column(
+            Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp)
+                .semantics { paneTitle = page.title },
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            DalveterBackAction(
+                label = if (page == MapToolPage.MENU) "К карте" else "К инструментам",
+                onClick = { navigate(page.parent()) },
+                modifier = Modifier.fillMaxWidth().testTag("map-tools-back"),
+            )
+            Text(page.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            when (page) {
+                MapToolPage.MENU -> {
+                    MapToolPage.entries.filter { it != MapToolPage.MENU }.forEach { child ->
+                        OutlinedButton(
+                            onClick = { navigate(child) },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("map-tools-${child.name}"),
+                        ) { Text(child.title) }
+                    }
+                    Text("Компас и барометр зависят от датчиков устройства. Координаты вводятся вручную.",
+                        style = MaterialTheme.typography.bodyMedium)
+                }
+                MapToolPage.COMPASS -> FieldCompassPanel(embeddedInDirectTool = true)
+                MapToolPage.PRESSURE -> FieldBarometerPanel(compactLabels = true)
+                MapToolPage.COORDINATES -> FieldCoordinateConverter(compactLabels = true)
+            }
+        }
+    }
+}

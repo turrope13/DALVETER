@@ -16,7 +16,7 @@ import ru.dikora.app.data.core.estimateFieldPressureAltitudeChange
 import java.util.Locale
 
 @Composable
-internal fun FieldBarometerPanel() {
+internal fun FieldBarometerPanel(compactLabels: Boolean = false) {
     val context = LocalContext.current
     val provider = remember(context) { FieldPressureProvider(context) }
     val scope = rememberCoroutineScope()
@@ -56,9 +56,9 @@ internal fun FieldBarometerPanel() {
         }
     }
     HorizontalDivider()
-    FieldNumericInput(first, { first = it }, "Первое давление, гПа")
-    FieldNumericInput(second, { second = it }, "Второе давление, гПа")
-    FieldNumericInput(seaLevel, { seaLevel = it }, "Опорное давление на уровне моря, гПа")
+    FieldNumericInput(first, { first = it }, "Первое давление, гПа", wrapLabel = compactLabels)
+    FieldNumericInput(second, { second = it }, "Второе давление, гПа", wrapLabel = compactLabels)
+    FieldNumericInput(seaLevel, { seaLevel = it }, "Опорное давление на уровне моря, гПа", wrapLabel = compactLabels)
     val a = number(first); val b = number(second); val ref = number(seaLevel)
     val altitude = if (a != null && ref != null) estimateFieldPressureAltitude(a, ref) else null
     val change = if (a != null && b != null && ref != null) estimateFieldPressureAltitudeChange(a,b,ref) else null
