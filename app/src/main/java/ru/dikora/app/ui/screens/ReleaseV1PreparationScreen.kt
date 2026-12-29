@@ -1,9 +1,11 @@
 package ru.dikora.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material3.*
@@ -12,8 +14,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -21,12 +27,21 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.gear.ReleaseV1PreparationItem
 import ru.dikora.app.data.gear.ReleaseV1PreparationStore
+import ru.dikora.app.ui.theme.DalveterEditorialCard
+import ru.dikora.app.ui.theme.DalveterElevation
+import ru.dikora.app.ui.theme.DalveterRadius
+import ru.dikora.app.ui.theme.DalveterSpacing
+import ru.dikora.app.ui.theme.DalveterStatusChip
+import ru.dikora.app.ui.theme.DalveterStroke
+import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 
 @Composable
 fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current.applicationContext
     val store = remember(context) { ReleaseV1PreparationStore(context) }
     val scope = rememberCoroutineScope()
+    val surfaces = rememberDalveterSurfaces()
+    val tokens = surfaces.swiss
     var checklist by remember { mutableStateOf(emptyList<ReleaseV1PreparationItem>()) }
     var draft by rememberSaveable { mutableStateOf("") }
     var busy by remember { mutableStateOf(true) }
@@ -56,75 +71,180 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
 
     LaunchedEffect(store) { refresh() }
     val invalid = draft.length > ReleaseV1PreparationStore.MAX_TITLE || draft.any { it.isISOControl() }
+    val takenCount = checklist.count { it.taken }
+    val progress = if (checklist.isEmpty()) 0f else takenCount.toFloat() / checklist.size.toFloat()
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(horizontal = DalveterSpacing.lg, vertical = DalveterSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
     ) {
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Подготовка", style = MaterialTheme.typography.headlineSmall)
-                if (ready) Text("Взято ${checklist.count { it.taken }} из ${checklist.size}", style = MaterialTheme.typography.titleMedium)
+            DalveterEditorialCard(elevated = true, accentRailColor = tokens.accent) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    if (LocalDensity.current.fontScale <= 1.4f) {
+                        Surface(
+                            modifier = Modifier.size(46.dp),
+                            shape = RoundedCornerShape(13.dp),
+                            color = surfaces.cardSubtle,
+                            border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                ReleaseV104RenderedIcon("preparation", Modifier.size(40.dp))
+                            }
+                        }
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(
+                            text = "Подготовка",
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = tokens.ink,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        if (ready) {
+                            Text(
+                                text = "Взято $takenCount из ${checklist.size}",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = tokens.accentText,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    }
+                    if (ready && checklist.isNotEmpty()) {
+                        DalveterStatusChip(
+                            text = "${(progress * 100).toInt()}%",
+                            accent = takenCount == checklist.size,
+                        )
+                    }
+                }
+                if (ready && checklist.isNotEmpty()) {
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier.fillMaxWidth().height(6.dp),
+                        color = tokens.accent,
+                        trackColor = surfaces.cardSubtle,
+                    )
+                }
             }
         }
         if (busy) item { CircularProgressIndicator() }
         problem?.let { message ->
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(message, color = MaterialTheme.colorScheme.error)
-                    Button(onClick = { scope.launch { refresh() } }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text("Обновить список")
-                    }
+                DalveterEditorialCard {
+                    Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    Button(
+                        onClick = { scope.launch { refresh() } },
+                        enabled = !busy,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    ) { Text("Обновить список") }
                 }
             }
         }
         if (ready) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DalveterEditorialCard(elevated = true) {
                     OutlinedTextField(
                         value = draft,
                         onValueChange = { draft = it.take(ReleaseV1PreparationStore.MAX_TITLE + 1) },
                         modifier = Modifier.fillMaxWidth().testTag("v1-preparation-title-input"),
                         label = { Text("Что взять?") },
                         singleLine = true,
+                        shape = RoundedCornerShape(DalveterRadius.control),
                         enabled = !busy && checklist.size < ReleaseV1PreparationStore.MAX_ITEMS,
-                        isError = invalid
+                        isError = invalid,
                     )
                     if (invalid) Text("До 100 символов, одна строка", color = MaterialTheme.colorScheme.error)
-                    Button(
+                    ReleaseV103PrimaryAction(
+                        label = "Добавить",
                         onClick = {
                             val title = draft
                             change({ store.add(title) }) { draft = "" }
                         },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        enabled = !busy && !invalid && draft.isNotBlank() && checklist.size < ReleaseV1PreparationStore.MAX_ITEMS
-                    ) { Text("Добавить") }
-                    if (checklist.size >= ReleaseV1PreparationStore.MAX_ITEMS) Text("В списке уже 100 вещей.")
-                    if (checklist.isEmpty()) Text("Добавьте первую вещь для выезда.")
+                        enabled = !busy && !invalid && draft.isNotBlank() && checklist.size < ReleaseV1PreparationStore.MAX_ITEMS,
+                    )
+                    if (checklist.size >= ReleaseV1PreparationStore.MAX_ITEMS) {
+                        Text("В списке уже 100 вещей.", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                    }
+                }
+            }
+            if (checklist.isEmpty()) {
+                item {
+                    DalveterEditorialCard {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (LocalDensity.current.fontScale <= 1.4f) {
+                                ReleaseV104RenderedIcon("preparation", Modifier.size(64.dp))
+                            }
+                            Text(
+                                text = "Добавьте первую вещь для выезда.",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = tokens.ink,
+                            )
+                            Text(
+                                text = "Список сохраняется локально на устройстве и работает без сети.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = tokens.mutedInk,
+                            )
+                        }
+                    }
                 }
             }
             items(checklist, key = { it.id }) { item ->
-                Column {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(DalveterRadius.control),
+                    color = if (item.taken) surfaces.cardSubtle else surfaces.cardElevated,
+                    shadowElevation = if (item.taken) DalveterElevation.flat else DalveterElevation.card,
+                    border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp),
+                    ) {
                         Row(
-                            Modifier.weight(1f).heightIn(min = 48.dp).toggleable(
-                                value = item.taken, enabled = !busy, role = Role.Checkbox,
-                                onValueChange = { taken -> change({ store.setTaken(item.id, taken) }) }
-                            ).padding(vertical = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                            Modifier
+                                .weight(1f)
+                                .heightIn(min = 52.dp)
+                                .toggleable(
+                                    value = item.taken,
+                                    enabled = !busy,
+                                    role = Role.Checkbox,
+                                    onValueChange = { taken -> change({ store.setTaken(item.id, taken) }) },
+                                )
+                                .padding(vertical = 8.dp, horizontal = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Checkbox(checked = item.taken, onCheckedChange = null, enabled = !busy)
-                            Text(item.title, modifier = Modifier.weight(1f),
+                            Text(
+                                text = item.title,
+                                modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.bodyLarge,
-                                textDecoration = if (item.taken) TextDecoration.LineThrough else TextDecoration.None)
+                                color = if (item.taken) tokens.mutedInk else tokens.ink,
+                                textDecoration = if (item.taken) TextDecoration.LineThrough else TextDecoration.None,
+                            )
                         }
-                        IconButton(onClick = { change({ store.delete(item.id) }) }, enabled = !busy) {
-                            Icon(Icons.Rounded.DeleteOutline, contentDescription = "Удалить ${item.title}")
+                        IconButton(
+                            onClick = { change({ store.delete(item.id) }) },
+                            enabled = !busy,
+                            modifier = Modifier.size(48.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.DeleteOutline,
+                                contentDescription = "Удалить ${item.title}",
+                                tint = tokens.mutedInk,
+                            )
                         }
                     }
-                    HorizontalDivider()
                 }
             }
         }

@@ -2,8 +2,6 @@ package ru.dikora.app
 
 import android.content.Context
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -16,6 +14,7 @@ import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgePersonalStorage
 import ru.dikora.app.ui.map.V1FieldMapScreen
 import ru.dikora.app.ui.map.V1MapGroundSelection
 import ru.dikora.app.ui.screens.*
+import ru.dikora.app.ui.theme.DalveterBackAction
 import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 
 /** Next pilot only. Retains the V1 package and local stores without initializing unrelated modules. */
@@ -39,11 +38,16 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
             },
             groundsContent = { openMap ->
                 Column(Modifier.fillMaxSize()) {
-                    TextButton(onClick = openMap, modifier = Modifier.heightIn(min = 48.dp)) { Text("К карте") }
+                    Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        DalveterBackAction(label = "К карте", onClick = openMap)
+                    }
                     Box(Modifier.fillMaxWidth().weight(1f)) {
                         ReleaseV1HuntingGroundsScreen(onOpenMap = { name, coordinates ->
-                            selectedGround = V1MapGroundSelection(name,
-                                PlaceCoordinates(coordinates.latitude, coordinates.longitude), coordinates.kind)
+                            selectedGround = V1MapGroundSelection(
+                                name,
+                                PlaceCoordinates(coordinates.latitude, coordinates.longitude),
+                                coordinates.kind,
+                            )
                             openMap()
                         })
                     }
@@ -64,7 +68,9 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
             settingsContent = { ReleaseV102SettingsScreen(settings) },
             preparationContent = { close ->
                 Column(Modifier.fillMaxSize()) {
-                    TextButton(onClick = close, modifier = Modifier.heightIn(min = 48.dp)) { Text("На главную") }
+                    Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        DalveterBackAction(label = "На главную", onClick = close)
+                    }
                     Box(Modifier.fillMaxWidth().weight(1f)) { ReleaseV1PreparationScreen() }
                 }
             },

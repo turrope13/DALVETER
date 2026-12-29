@@ -1,10 +1,11 @@
 package ru.dikora.app.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,11 +15,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,16 +29,29 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.grounds.HuntingGround
 import ru.dikora.app.data.grounds.HuntingGroundCatalog
 import ru.dikora.app.data.grounds.HuntingGroundCoordinates
 import ru.dikora.app.data.grounds.HuntingGroundPrice
+import ru.dikora.app.ui.theme.DalveterBackAction
+import ru.dikora.app.ui.theme.DalveterEditorialCard
+import ru.dikora.app.ui.theme.DalveterNoticeCard
+import ru.dikora.app.ui.theme.DalveterRadius
+import ru.dikora.app.ui.theme.DalveterSearchBar
+import ru.dikora.app.ui.theme.DalveterSpacing
+import ru.dikora.app.ui.theme.DalveterStatusChip
+import ru.dikora.app.ui.theme.DalveterStroke
+import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 
 /** Local operator directory; does not transmit searches or load any remote page on rendering. */
 @Composable
@@ -45,13 +60,18 @@ internal fun ReleaseV1HuntingGroundsScreen(
 ) {
     val context = LocalContext.current.applicationContext
     val catalog = remember(context) { runCatching { HuntingGroundCatalog.load(context) }.getOrNull() }
+    val surfaces = rememberDalveterSurfaces()
+    val tokens = surfaces.swiss
     var query by rememberSaveable { mutableStateOf("") }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     val selected = catalog?.entries?.firstOrNull { it.id == selectedId }
     BackHandler(enabled = selected != null) { selectedId = null }
+
     if (catalog == null) {
-        Text("Справочник угодий сейчас недоступен. Данные не удалось прочитать.",
-            modifier = Modifier.padding(16.dp))
+        DalveterNoticeCard(
+            text = "Справочник угодий сейчас недоступен. Данные не удалось прочитать.",
+            modifier = Modifier.padding(DalveterSpacing.lg),
+        )
         return
     }
     if (selected != null) {
@@ -59,35 +79,89 @@ internal fun ReleaseV1HuntingGroundsScreen(
         return
     }
     val matches = remember(catalog, query) { catalog.search(query) }
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Угодья и хозяйства", style = MaterialTheme.typography.headlineSmall)
-        Text("Начальный каталог: ${catalog.entries.size} хозяйств. Не является полным реестром.",
-            style = MaterialTheme.typography.bodySmall)
-        OutlinedTextField(
-            value = query, onValueChange = { query = it.take(100) },
-            label = { Text("Название или регион") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().testTag("v1-grounds-search"),
+    Column(
+        modifier = Modifier.fillMaxSize().padding(horizontal = DalveterSpacing.lg),
+        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "Угодья и хозяйства",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = tokens.ink,
+                modifier = Modifier.weight(1f).semantics { heading() },
+            )
+            DalveterStatusChip(text = "${catalog.entries.size}")
+        }
+        Text(
+            text = "Начальный каталог: ${catalog.entries.size} хозяйств. Не является полным реестром.",
+            style = MaterialTheme.typography.bodySmall,
+            color = tokens.mutedInk,
+        )
+        DalveterSearchBar(
+            value = query,
+            onValueChange = { query = it.take(100) },
+            label = "Название или регион",
+            modifier = Modifier.testTag("v1-grounds-search"),
         )
         if (matches.isEmpty()) {
-            Text("Нет совпадений в каталоге. Это не означает, что в регионе нет хозяйств.")
+            DalveterNoticeCard(
+                text = "Нет совпадений в каталоге. Это не означает, что в регионе нет хозяйств.",
+            )
         } else {
             LazyColumn(
                 modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 items(matches, key = { it.id }) { ground ->
-                    Card(Modifier.fillMaxWidth().testTag("v1-ground-${ground.id}").clickable(role = Role.Button) {
-                        selectedId = ground.id
-                    }) {
-                        Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(ground.name, style = MaterialTheme.typography.titleMedium)
-                            Text(ground.region, style = MaterialTheme.typography.bodyMedium)
-                            val price = ground.prices.firstOrNull { it.qualifier != "HISTORICAL" }
-                            Text(if (price != null) "${price.label}: ${priceText(price)} · уточнить" else "Актуальная цена не подтверждена",
-                                style = MaterialTheme.typography.bodySmall)
+                    DalveterEditorialCard(
+                        modifier = Modifier.testTag("v1-ground-${ground.id}"),
+                        elevated = true,
+                        onClick = { selectedId = ground.id },
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = ground.name,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = tokens.ink,
+                                )
+                                Text(
+                                    text = ground.region,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = tokens.mutedInk,
+                                )
+                            }
+                            if (LocalDensity.current.fontScale <= 1.3f) {
+                                ReleaseV103Chevron()
+                            }
+                        }
+                        val price = ground.prices.firstOrNull { it.qualifier != "HISTORICAL" }
+                        Surface(
+                            shape = RoundedCornerShape(DalveterRadius.chip),
+                            color = if (price != null) surfaces.accentSoft else surfaces.cardSubtle,
+                            border = BorderStroke(
+                                DalveterStroke.hairline,
+                                if (price != null) surfaces.accentBorder else tokens.hairline,
+                            ),
+                        ) {
+                            Text(
+                                text = if (price != null) "${price.label}: ${priceText(price)} · уточнить" else "Актуальная цена не подтверждена",
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (price != null) tokens.accentText else tokens.mutedInk,
+                            )
                         }
                     }
                 }
@@ -103,62 +177,108 @@ private fun GroundDetails(
     onOpenMap: ((String, HuntingGroundCoordinates) -> Unit)?,
 ) {
     val uriHandler = LocalUriHandler.current
+    val surfaces = rememberDalveterSurfaces()
+    val tokens = surfaces.swiss
     var linkFailed by remember { mutableStateOf(false) }
     fun openLink(url: String) {
         linkFailed = runCatching { uriHandler.openUri(url) }.isFailure
     }
+
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = DalveterSpacing.lg, vertical = DalveterSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
     ) {
-        TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp).testTag("v1-ground-back")) {
-            Text("Назад к списку")
+        DalveterBackAction(
+            label = "Назад к списку",
+            onClick = onBack,
+            modifier = Modifier.testTag("v1-ground-back"),
+        )
+
+        DalveterEditorialCard(elevated = true, accentRailColor = tokens.accent) {
+            Text(
+                text = ground.name,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = tokens.ink,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(ground.region, style = MaterialTheme.typography.titleMedium, color = tokens.accentText)
+            Text(ground.locality, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+            Text(ground.operator, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+            DalveterStatusChip(text = "Проверено: ${ground.checkedAt}")
         }
-        Text(ground.name, style = MaterialTheme.typography.headlineSmall)
-        Text(ground.region, style = MaterialTheme.typography.titleMedium)
-        Text(ground.locality)
-        Text(ground.operator, style = MaterialTheme.typography.bodySmall)
-        Text("Данные опубликованы хозяйством. Статус угодий в государственном реестре не подтверждён. Перед выездом уточните разрешения, границы и условия.",
-            style = MaterialTheme.typography.bodySmall)
-        Text("Проверено: ${ground.checkedAt}", style = MaterialTheme.typography.bodySmall)
+
+        DalveterNoticeCard(
+            text = "Данные опубликованы хозяйством. Статус угодий в государственном реестре не подтверждён. Перед выездом уточните разрешения, границы и условия.",
+        )
+
         val point = ground.coordinates
-        if (point != null) {
-            Text("Офис, не граница угодья. Координаты опубликованы в контактах хозяйства.",
-                style = MaterialTheme.typography.bodySmall)
-        } else {
-            Text("Точные координаты не подтверждены. Уточните место у хозяйства.",
-                style = MaterialTheme.typography.bodySmall)
-        }
-        Text("Ориентировочные цены", style = MaterialTheme.typography.titleMedium)
-        Text("Это не предложение о продаже и не окончательная стоимость. Возможны сборы, доплаты и изменение условий.",
-            style = MaterialTheme.typography.bodySmall)
-        if (ground.prices.isEmpty()) Text("Цены не опубликованы.")
-        ground.prices.forEach { price ->
-            Text(price.label, style = MaterialTheme.typography.titleSmall)
-            Text(priceText(price))
-            Text("${price.period} · проверено ${price.checkedAt}", style = MaterialTheme.typography.bodySmall)
-        }
-        Text("Контакты", style = MaterialTheme.typography.titleMedium)
-        ground.contacts.forEach {
-            SelectionContainer { Text(if (it.kind == "phone") "Телефон: ${it.value}" else "Электронная почта: ${it.value}") }
-        }
+        DalveterNoticeCard(
+            text = if (point != null) {
+                "Офис, не граница угодья. Координаты опубликованы в контактах хозяйства."
+            } else {
+                "Точные координаты не подтверждены. Уточните место у хозяйства."
+            },
+        )
+
         if (point != null && onOpenMap != null) {
-            TextButton(
+            ReleaseV103PrimaryAction(
+                label = "Показать офис на карте",
                 onClick = { onOpenMap(ground.name, point) },
-                modifier = Modifier.heightIn(min = 48.dp).testTag("v1-ground-open-map"),
-            ) { Text("Показать офис на карте") }
+                modifier = Modifier.testTag("v1-ground-open-map"),
+            )
         }
-        Text("Источники", style = MaterialTheme.typography.titleMedium)
-        TextButton(onClick = { openLink(ground.website) }, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Открыть сайт хозяйства")
-        }
-        ground.sourceUrls.filter { it != ground.website }.forEachIndexed { index, url ->
-            TextButton(onClick = { openLink(url) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Источник ${index + 2}: ${java.net.URI(url).host}")
+
+        DalveterEditorialCard(elevated = true) {
+            Text("Ориентировочные цены", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+            Text(
+                text = "Это не предложение о продаже и не окончательная стоимость. Возможны сборы, доплаты и изменение условий.",
+                style = MaterialTheme.typography.bodySmall,
+                color = tokens.mutedInk,
+            )
+            if (ground.prices.isEmpty()) {
+                Text("Цены не опубликованы.", style = MaterialTheme.typography.bodyMedium, color = tokens.mutedInk)
+            } else {
+                ground.prices.forEachIndexed { idx, price ->
+                    if (idx > 0) HorizontalDivider(color = tokens.hairline)
+                    Text(price.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = tokens.ink)
+                    Text(priceText(price), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = tokens.accentText)
+                    Text("${price.period} · проверено ${price.checkedAt}", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                }
             }
         }
-        if (linkFailed) Text("Не удалось открыть источник. Проверьте браузер и подключение.")
-        Spacer(Modifier.height(16.dp))
+
+        DalveterEditorialCard(elevated = true) {
+            Text("Контакты", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+            ground.contacts.forEach {
+                SelectionContainer {
+                    Text(
+                        text = if (it.kind == "phone") "Телефон: ${it.value}" else "Электронная почта: ${it.value}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = tokens.ink,
+                    )
+                }
+            }
+        }
+
+        DalveterEditorialCard {
+            Text("Источники", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+            TextButton(onClick = { openLink(ground.website) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Открыть сайт хозяйства", fontWeight = FontWeight.SemiBold)
+            }
+            ground.sourceUrls.filter { it != ground.website }.forEachIndexed { index, url ->
+                TextButton(onClick = { openLink(url) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text("Источник ${index + 2}: ${java.net.URI(url).host}")
+                }
+            }
+            if (linkFailed) {
+                Text("Не удалось открыть источник. Проверьте браузер и подключение.", color = MaterialTheme.colorScheme.error)
+            }
+        }
+        Spacer(Modifier.height(DalveterSpacing.md))
     }
 }
 

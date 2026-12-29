@@ -2,17 +2,22 @@ package ru.dikora.app.ui.screens
 
 import android.content.Context
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -21,8 +26,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PreferenceWriteResult
+import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.data.appearance.AppearancePreferences
 import ru.dikora.app.data.appearance.AppearanceSettings
+import ru.dikora.app.ui.theme.DalveterEditorialCard
+import ru.dikora.app.ui.theme.DalveterRadius
+import ru.dikora.app.ui.theme.DalveterSpacing
+import ru.dikora.app.ui.theme.DalveterStatusChip
+import ru.dikora.app.ui.theme.DalveterStroke
+import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 
 /** Root-owned state; explicit, serialized confirmed writes use the existing local stores. */
@@ -94,11 +106,25 @@ internal fun rememberReleaseV102SettingsState(context: Context, store: LocalStor
     return remember(appContext, store, scope) { ReleaseV102SettingsState(appContext, store, scope) }
 }
 
+private fun paletteDisplayName(palette: AppearanceBasePalette): String = when (palette) {
+    AppearanceBasePalette.SWISS -> "Swiss"
+    AppearanceBasePalette.TAIGA_V2 -> "Тайга"
+    AppearanceBasePalette.MARBLE_V2 -> "Мрамор"
+    AppearanceBasePalette.AURORA_V2 -> "Северное сияние"
+    AppearanceBasePalette.GRAPHITE_V2 -> "Графит"
+    AppearanceBasePalette.WOOD_V2 -> "Дерево"
+    AppearanceBasePalette.LAKE_V2 -> "Озеро"
+    AppearanceBasePalette.STONE_V2 -> "Горный камень"
+    else -> "Пользовательская"
+}
+
 /** Local profile and the existing full seven-style appearance editor, no mandatory account. */
 @Composable
 internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
     var showAppearance by rememberSaveable { mutableStateOf(false) }
     BackHandler(enabled = showAppearance) { if (!state.saving) showAppearance = false }
+    val surfaces = rememberDalveterSurfaces()
+    val tokens = surfaces.swiss
 
     if (showAppearance) {
         Box(Modifier.fillMaxSize().testTag("v102-settings-appearance-editor")) {
@@ -113,62 +139,147 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
         }
     } else {
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = DalveterSpacing.lg, vertical = DalveterSpacing.md)
                 .testTag("v102-settings-screen"),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
         ) {
-            Text("Настройки", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
-            Surface(Modifier.fillMaxWidth().testTag("v104-profile-card"),
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface, shadowElevation = 3.dp,
-                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.4f)
-                            ReleaseV104RenderedIcon("community", Modifier.size(58.dp))
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text("Профиль", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-                            Text("Гость · локальный профиль", Modifier.testTag("v102-settings-guest"),
-                                style = MaterialTheme.typography.titleMedium)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = "Настройки",
+                    modifier = Modifier.weight(1f).semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = tokens.ink,
+                )
+                DalveterStatusChip(text = "Локально")
+            }
+
+            DalveterEditorialCard(
+                modifier = Modifier.testTag("v104-profile-card"),
+                elevated = true,
+                accentRailColor = tokens.accent,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    if (LocalDensity.current.fontScale <= 1.4f) {
+                        Surface(
+                            modifier = Modifier.size(56.dp),
+                            shape = RoundedCornerShape(15.dp),
+                            color = surfaces.cardSubtle,
+                            border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                ReleaseV104RenderedIcon("community", Modifier.size(48.dp))
+                            }
                         }
                     }
-                    Text("Вход в аккаунт не требуется. Настройки хранятся на устройстве.",
-                        style = MaterialTheme.typography.bodyMedium)
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    HomeRegionField(
-                        selectedId = state.homeRegionId,
-                        enabled = !state.saving,
-                        onSelect = state::chooseHomeRegion,
-                    )
-                }
-            }
-            Surface(Modifier.fillMaxWidth(), shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface, shadowElevation = 3.dp,
-                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.4f)
-                            ReleaseV104RenderedIcon("settings", Modifier.size(46.dp))
-                        Text("Внешний вид", Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-                    }
-                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("Тёмная тема", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                        Switch(
-                            checked = state.darkTheme,
-                            onCheckedChange = state::chooseDarkTheme,
-                            enabled = !state.saving,
-                            modifier = Modifier.testTag("v102-settings-dark"),
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = "Профиль",
+                            modifier = Modifier.semantics { heading() },
+                            style = MaterialTheme.typography.titleLarge,
+                            color = tokens.ink,
+                        )
+                        Text(
+                            text = "Гость · локальный профиль",
+                            modifier = Modifier.testTag("v102-settings-guest"),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = tokens.accentText,
+                            fontWeight = FontWeight.SemiBold,
                         )
                     }
-                    ReleaseV103PrimaryAction(
-                        "Стиль, цвета и оформление", onClick = { showAppearance = true },
-                        modifier = Modifier.testTag("v102-settings-appearance"), enabled = !state.saving,
+                }
+                Text(
+                    text = "Вход в аккаунт не требуется. Настройки хранятся на устройстве.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = tokens.mutedInk,
+                )
+                HorizontalDivider(color = tokens.hairline)
+                HomeRegionField(
+                    selectedId = state.homeRegionId,
+                    enabled = !state.saving,
+                    onSelect = state::chooseHomeRegion,
+                )
+            }
+
+            DalveterEditorialCard(elevated = true) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    if (LocalDensity.current.fontScale <= 1.4f) {
+                        Surface(
+                            modifier = Modifier.size(46.dp),
+                            shape = RoundedCornerShape(13.dp),
+                            color = surfaces.cardSubtle,
+                            border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                ReleaseV104RenderedIcon("settings", Modifier.size(38.dp))
+                            }
+                        }
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(
+                            text = "Внешний вид",
+                            modifier = Modifier.semantics { heading() },
+                            style = MaterialTheme.typography.titleLarge,
+                            color = tokens.ink,
+                        )
+                        Text(
+                            text = "Палитра: ${paletteDisplayName(state.appearance.basePalette)} · ${if (state.darkTheme) "Тёмная" else "Светлая"}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = tokens.mutedInk,
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 52.dp)
+                        .background(surfaces.cardSubtle, RoundedCornerShape(DalveterRadius.control))
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "Тёмная тема",
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = tokens.ink,
+                    )
+                    Switch(
+                        checked = state.darkTheme,
+                        onCheckedChange = state::chooseDarkTheme,
+                        enabled = !state.saving,
+                        modifier = Modifier.testTag("v102-settings-dark"),
                     )
                 }
+                ReleaseV103PrimaryAction(
+                    label = "Стиль, цвета и оформление",
+                    onClick = { showAppearance = true },
+                    modifier = Modifier.testTag("v102-settings-appearance"),
+                    enabled = !state.saving,
+                )
             }
+
             if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
-            state.applyError?.let { Text(it, color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodyMedium) }
+            state.applyError?.let {
+                Text(
+                    text = it,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            Spacer(Modifier.height(DalveterSpacing.xs))
         }
     }
 }
