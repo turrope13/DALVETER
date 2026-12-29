@@ -242,6 +242,10 @@ internal val AiLaunchContextSaver = listSaver<AiLaunchContext, String>(
 fun DikoraApp() {
     val context = LocalContext.current
     val store = remember { LocalStore(context.applicationContext) }
+    if (BuildConfig.DALVETER_RELEASE_V1) {
+        ReleaseV1App(context.applicationContext, store)
+        return
+    }
     val placeRepository = remember {
         LocalPlaceRepository(store, InternalPlacePhotoStorage(context.applicationContext))
     }
