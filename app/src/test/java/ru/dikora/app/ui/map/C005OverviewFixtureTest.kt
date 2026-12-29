@@ -1,6 +1,14 @@
 package ru.dikora.app.ui.map
 
 import android.app.Application
+import android.Manifest
+import android.content.pm.PackageManager
+import android.net.http.HttpResponseCache
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Implements
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Resetter
 import android.database.sqlite.SQLiteDatabase
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -77,7 +85,7 @@ private object BlockedProvider:MapBasemapProvider {
     @Composable override fun Content(request:MapViewRequest,modifier:Modifier,onPlaceSelected:(String)->Unit,onMeasureTap:(PlaceCoordinates)->Unit,onViewportChanged:(MapViewport)->Unit,onRendererError:(String)->Unit){error("Online provider must not be used by fixture")}
 }
 private data class View(val reader:MbTilesReader,val center:OnlineMapProjection.Location,val zoom:Int)
-@Composable private fun OverviewFixture(dir:File, source:()->InputStream, opens:AtomicInteger, active:AtomicInteger){
+@Composable private fun OverviewFixture(dir:File, source:()->InputStream, opens:AtomicInteger, active:AtomicInteger, onlineProvider:MapBasemapProvider=BlockedProvider){
     var ticket by remember{mutableStateOf<Int?>(null)}; var epoch by remember{mutableIntStateOf(0)}; var view by remember{mutableStateOf<View?>(null)}; var failed by remember{mutableStateOf(false)}
     fun close(){view=null; ticket=null}
     BackHandler(enabled=ticket!=null){close()}
@@ -102,7 +110,7 @@ private data class View(val reader:MbTilesReader,val center:OnlineMapProjection.
         if(ticket==null){
             if(failed)Text("Расширенный обзор недоступен. Обычная карта сохранена.",Modifier.testTag("c005-error"))
             OutlinedButton(onClick={if(ticket==null&&!gate.get()){failed=false;view=null;ticket=++epoch}},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("c005-open")){Text("Расширенный обзор")}
-            Box(Modifier.weight(1f)){V1FieldMapScreen(onOpenGrounds={},onlineProvider=BlockedProvider)}
+            Box(Modifier.weight(1f)){V1FieldMapScreen(onOpenGrounds={},onlineProvider=onlineProvider)}
         }else{
             Text("Natural Earth · общественное достояние · 1:50 млн · не для навигации"); Text("Нет дорог, троп и границ. www.naturalearthdata.com/about/terms-of-use/")
             TextButton(onClick=::close,modifier=Modifier.heightIn(min=48.dp).testTag("c005-close")){Text("К обычной карте")}
@@ -154,5 +162,191 @@ class C005OverviewFixtureTest {
         val dir=folder.newFolder().canonicalFile;val opens=AtomicInteger();val active=AtomicInteger()
         compose.setContent{DikoraTheme(darkTheme=false){OverviewFixture(dir,{ByteArrayInputStream(byteArrayOf(1,2,3))},opens,active)}}
         compose.onNodeWithTag("c005-open").performClick();compose.waitUntil(20_000){compose.onAllNodesWithTag("c005-error").fetchSemanticsNodes().isNotEmpty()};compose.onNodeWithContentDescription("Обзор Северной Евразии").assertIsDisplayed();compose.onNodeWithTag("c005-local").assertDoesNotExist();compose.waitUntil(10_000){active.get()==0};assertTrue(dir.listFiles().orEmpty().isEmpty());assertEquals(1,opens.get())
+    }
+}
+
+// Append to the existing C005OverviewFixtureTest.kt in the same test-only file.
+// Imports required (add with other imports):
+// android.Manifest
+// android.content.pm.PackageManager
+// android.net.http.HttpResponseCache
+// org.robolectric.RuntimeEnvironment
+// org.robolectric.Shadows.shadowOf
+// org.robolectric.annotation.Implements
+// org.robolectric.annotation.Implementation
+// org.robolectric.annotation.Resetter
+
+/** The real OnlineTileClient checks this API before it can create any URL. */
+@Implements(HttpResponseCache::class)
+class C007RecordingHttpCacheProbe {
+    companion object {
+        val checks = AtomicInteger()
+        val installs = AtomicInteger()
+        @JvmStatic @Implementation
+        protected fun getInstalled(): HttpResponseCache? {
+            checks.incrementAndGet()
+            throw IllegalStateException("C007 fixture blocks online cache before URL")
+        }
+        @JvmStatic @Implementation
+        protected fun install(directory: File, maxSize: Long): HttpResponseCache {
+            installs.incrementAndGet()
+            throw IllegalStateException("C007 fixture blocks online cache install")
+        }
+        @JvmStatic @Resetter
+        fun reset() { checks.set(0); installs.set(0) }
+    }
+}
+
+/** Positive control for the V1 provider injection; no network implementation. */
+private class C007RecordingProvider : MapBasemapProvider {
+    val calls = AtomicInteger()
+    override val availability = MapBasemapAvailability.Available("C007 recording provider", false)
+    @Composable
+    override fun Content(
+        request: MapViewRequest,
+        modifier: Modifier,
+        onPlaceSelected: (String) -> Unit,
+        onMeasureTap: (PlaceCoordinates) -> Unit,
+        onViewportChanged: (MapViewport) -> Unit,
+        onRendererError: (String) -> Unit,
+    ) {
+        SideEffect { calls.incrementAndGet() }
+        Text("C007 provider control", modifier.testTag("c007-provider-control"))
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(
+    sdk = [34], application = Application::class,
+    qualifiers = "w390dp-h844dp-mdpi",
+    shadows = [C007RecordingHttpCacheProbe::class],
+)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@SQLiteMode(SQLiteMode.Mode.NATIVE)
+class C007OverviewNoNetworkTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    @get:Rule val folder = TemporaryFolder()
+
+    private fun source(): InputStream {
+        val inputs = mutableListOf<InputStream>()
+        try {
+            for (i in 0..5) inputs += requireNotNull(javaClass.getResourceAsStream("/c005/C004-overview.part-${i.toString().padStart(2, '0')}"))
+            return SequenceInputStream(Collections.enumeration(inputs))
+        } catch (problem: Throwable) {
+            inputs.forEach { runCatching { it.close() } }
+            throw problem
+        }
+    }
+
+    private fun denyPermissions() {
+        val app = RuntimeEnvironment.getApplication()
+        val permissions = arrayOf(Manifest.permission.INTERNET, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        shadowOf(app).denyPermissions(*permissions)
+        permissions.forEach { assertEquals(it, PackageManager.PERMISSION_DENIED, app.checkSelfPermission(it)) }
+    }
+
+    private fun assertDenied() {
+        val app = RuntimeEnvironment.getApplication()
+        listOf(Manifest.permission.INTERNET, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+            .forEach { assertEquals(it, PackageManager.PERMISSION_DENIED, app.checkSelfPermission(it)) }
+    }
+
+    private fun calibrateProbe() {
+        C007RecordingHttpCacheProbe.reset()
+        val client = OnlineTileClient(compose.activity.applicationContext)
+        // Do not call load unless interception is independently demonstrated.
+        assertEquals(1, C007RecordingHttpCacheProbe.checks.get())
+        assertEquals(0, C007RecordingHttpCacheProbe.installs.get())
+        val problem = runBlocking {
+            runCatching { client.load(OnlineTileCoordinates(0, 0, 0)) }.exceptionOrNull()
+        }
+        assertTrue(problem is IllegalStateException)
+        assertEquals("Кеш онлайн-карт недоступен", problem?.message)
+        C007RecordingHttpCacheProbe.reset()
+    }
+
+    private fun assertNoOnlineBoundary() {
+        assertEquals(0, C007RecordingHttpCacheProbe.checks.get())
+        assertEquals(0, C007RecordingHttpCacheProbe.installs.get())
+    }
+
+    @Test fun firstOpenAndExplicitLocalOverviewWithDeniedPermissions() {
+        denyPermissions()
+        calibrateProbe()
+        val app = compose.activity.applicationContext
+        val prefs = app.getSharedPreferences("map_network", 0)
+        val before = prefs.all.toMap()
+        val cache = File(app.cacheDir, "online-map-http")
+        val hadCache = cache.exists()
+        val dir = folder.newFolder().canonicalFile
+        val opens = AtomicInteger()
+        val active = AtomicInteger()
+        val provider = C007RecordingProvider()
+        compose.setContent {
+            DikoraTheme(darkTheme = false) { OverviewFixture(dir, ::source, opens, active, provider) }
+        }
+        compose.onNodeWithContentDescription("Обзор Северной Евразии").assertIsDisplayed()
+        compose.onNodeWithText("Офлайн-обзор · Natural Earth · не для навигации").assertIsDisplayed()
+        assertEquals(0, opens.get())
+        assertEquals(0, provider.calls.get())
+        assertNoOnlineBoundary()
+        repeat(2) {
+            compose.onNodeWithTag("c005-open").performClick()
+            compose.waitUntil(20_000) { compose.onAllNodesWithTag("c005-local").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithContentDescription("Офлайн-карта MBTiles. Масштаб 3. Сохранённых точек в слое: 0").assertIsDisplayed()
+            compose.onNodeWithContentDescription("Приблизить карту").performClick()
+            compose.onNodeWithContentDescription("Офлайн-карта MBTiles. Масштаб 4. Сохранённых точек в слое: 0").assertIsDisplayed()
+            assertNoOnlineBoundary()
+            compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+            compose.onNodeWithContentDescription("Обзор Северной Евразии").assertIsDisplayed()
+            compose.waitUntil(10_000) { active.get() == 0 }
+            assertTrue(dir.listFiles().orEmpty().isEmpty())
+        }
+        assertEquals(2, opens.get())
+        assertEquals(0, provider.calls.get())
+        assertNoOnlineBoundary()
+        assertDenied()
+        assertEquals(before, prefs.all.toMap())
+        assertEquals(hadCache, cache.exists())
+    }
+
+    @Test fun corruptLocalInputReturnsStarterWithoutOnlineFallback() {
+        denyPermissions()
+        calibrateProbe()
+        val dir = folder.newFolder().canonicalFile
+        val opens = AtomicInteger()
+        val active = AtomicInteger()
+        val provider = C007RecordingProvider()
+        compose.setContent {
+            DikoraTheme(darkTheme = false) {
+                OverviewFixture(dir, { ByteArrayInputStream(byteArrayOf(1, 2, 3)) }, opens, active, provider)
+            }
+        }
+        compose.onNodeWithTag("c005-open").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithTag("c005-error").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Обзор Северной Евразии").assertIsDisplayed()
+        compose.onNodeWithTag("c005-local").assertDoesNotExist()
+        compose.waitUntil(10_000) { active.get() == 0 }
+        assertEquals(1, opens.get())
+        assertEquals(0, provider.calls.get())
+        assertNoOnlineBoundary()
+        assertDenied()
+        assertTrue(dir.listFiles().orEmpty().isEmpty())
+    }
+
+    @Test fun explicitProviderControlIsObservableWithoutActualNetwork() {
+        denyPermissions()
+        calibrateProbe()
+        val provider = C007RecordingProvider()
+        compose.setContent {
+            DikoraTheme(darkTheme = false) { V1FieldMapScreen(onOpenGrounds = {}, onlineProvider = provider) }
+        }
+        compose.onNodeWithContentDescription("Обзор Северной Евразии").assertIsDisplayed()
+        assertEquals(0, provider.calls.get())
+        compose.onNodeWithText("Подробная карта по интернету").performScrollTo().performClick()
+        compose.onNodeWithTag("c007-provider-control").assertExists()
+        assertTrue(provider.calls.get() > 0)
+        assertNoOnlineBoundary()
+        assertDenied()
     }
 }
