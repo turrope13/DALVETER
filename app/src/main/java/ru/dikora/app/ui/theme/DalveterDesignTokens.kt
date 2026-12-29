@@ -64,20 +64,21 @@ internal object DalveterRadius {
     val chip: Dp = 10.dp
     val control: Dp = 14.dp
     val iconWell: Dp = 14.dp
-    val card: Dp = 18.dp
+    val card: Dp = 20.dp
     val hero: Dp = 20.dp
 }
 
 internal object DalveterStroke {
     val hairline: Dp = 1.dp
+    val contour: Dp = 1.25.dp
     val active: Dp = 1.5.dp
     val accentRail: Dp = 3.dp
 }
 
 internal object DalveterElevation {
     val flat: Dp = 0.dp
-    val card: Dp = 1.dp
-    val raised: Dp = 3.dp
+    val card: Dp = 2.dp
+    val raised: Dp = 4.dp
     val dock: Dp = 6.dp
 }
 
@@ -98,6 +99,7 @@ internal data class DalveterSurfaceTokens(
 ) {
     val isDark: Boolean get() = !isLight
     val statusInk: Color get() = swiss.ink
+    val cardContour: Color get() = lerp(swiss.hairline, swiss.ink, if (isLight) 0.10f else 0.16f)
 }
 
 @Composable
@@ -155,8 +157,8 @@ internal fun DalveterEditorialCard(
         modifier = baseModifier,
         shape = shape,
         color = if (elevated) surfaces.cardElevated else surfaces.swiss.panel,
-        shadowElevation = if (elevated) surfaces.cardShadow else DalveterElevation.flat,
-        border = BorderStroke(DalveterStroke.hairline, surfaces.swiss.hairline),
+        shadowElevation = if (elevated) surfaces.raisedShadow else surfaces.cardShadow,
+        border = BorderStroke(DalveterStroke.contour, surfaces.cardContour),
     ) {
         if (accentRailColor != null) {
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
@@ -224,8 +226,8 @@ internal fun DalveterCategoryStackCard(
         color = surfaces.cardElevated,
         shadowElevation = surfaces.raisedShadow,
         border = BorderStroke(
-            if (pressed) DalveterStroke.active else DalveterStroke.hairline,
-            if (pressed) surfaces.accentBorder else tokens.hairline,
+            if (pressed) DalveterStroke.active else DalveterStroke.contour,
+            if (pressed) surfaces.accentBorder else surfaces.cardContour,
         ),
     ) {
         Row(
@@ -409,7 +411,7 @@ internal fun DalveterBackAction(
         shape = RoundedCornerShape(DalveterRadius.control),
         color = surfaces.cardElevated,
         shadowElevation = surfaces.cardShadow,
-        border = BorderStroke(DalveterStroke.hairline, surfaces.swiss.hairline),
+        border = BorderStroke(DalveterStroke.contour, surfaces.cardContour),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
@@ -495,8 +497,9 @@ internal fun DalveterNoticeCard(
         color = if (accent) surfaces.accentSoft else surfaces.cardSubtle,
         border = BorderStroke(
             DalveterStroke.hairline,
-            if (accent) surfaces.accentBorder else surfaces.swiss.hairline,
+            if (accent) surfaces.accentBorder else surfaces.cardContour,
         ),
+        shadowElevation = surfaces.cardShadow,
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),

@@ -44,12 +44,23 @@ class ReleaseV102SpeciesPhotoUiTest {
         compose.onNodeWithTag("release-v1-search").performTextInput("лось")
         val mooseTag = "release-v1-species-" + moose.id
         compose.waitUntil(60_000) { compose.onAllNodesWithTag(mooseTag).fetchSemanticsNodes().size == 1 }
+        val moosePreview = compose.onNodeWithTag("v107-species-preview-${moose.id}", useUnmergedTree = true)
+            .getUnclippedBoundsInRoot()
+        assertEquals(4f / 3f, (moosePreview.right - moosePreview.left).value /
+            (moosePreview.bottom - moosePreview.top).value, 0.02f)
         compose.onNodeWithTag(mooseTag).performClick()
         compose.waitUntil(60_000) { compose.onAllNodesWithTag("release-v1-detail").fetchSemanticsNodes().size == 1 }
         compose.onNodeWithText(moose.title).assertExists()
         compose.onNodeWithText("Сроки и правила охоты").assertExists()
         compose.onNodeWithText("Московская область").assertExists()
-        compose.onNodeWithTag("release-v1-detail-back").performClick()
+        compose.waitUntil(60_000) { compose.onAllNodesWithTag("v107-photo-panel").fetchSemanticsNodes().size == 1 }
+        compose.onNodeWithTag("v107-photo-indicator").assertTextEquals("1 / 2")
+        compose.onNodeWithTag("v107-species-sources-content").assertDoesNotExist()
+        compose.onNodeWithTag("v107-species-sources").performScrollTo().performClick()
+        compose.onNodeWithTag("v107-species-sources-content").assertExists()
+        compose.onNodeWithTag("v107-species-sources").performScrollTo().performClick()
+        compose.onNodeWithTag("v107-species-sources-content").assertDoesNotExist()
+        compose.onNodeWithTag("release-v1-detail-back").performScrollTo().performClick()
         compose.onNodeWithTag("release-v106-reference-back").performClick()
         compose.onNodeWithTag("release-v102-reference-FISH").performClick()
         compose.waitUntil(60_000) { compose.onAllNodesWithTag("release-v1-search").fetchSemanticsNodes().size == 1 }

@@ -62,6 +62,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import ru.dikora.app.ui.theme.DalveterRadius
+import ru.dikora.app.ui.theme.DalveterStroke
+import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
@@ -308,8 +312,10 @@ internal fun AppearanceScreen(
             Text("Настройте цвета, значки и декоративные эффекты поддерживаемых разделов. Предпросмотр не изменяет карту, личные данные или настройки доступа.",
                 style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
 
-            // A navigation shortcut, never an Apply action. Keep the existing single
-            // inline review button and its confirmation flow exactly where they are.
+            // A navigation shortcut, never an Apply action. Keep confirmation and storage unchanged.
+            val jumpEnabled = !saving && formScroll.maxValue in 1 until Int.MAX_VALUE
+            val jumpSurfaces = if (swiss) rememberDalveterSurfaces(colors, current) else null
+            val jumpShape = if (swiss) RoundedCornerShape(DalveterRadius.card) else DikoraTokens.controlRadius
             OutlinedButton(
                 onClick = {
                     focusManager.clearFocus()
@@ -319,10 +325,16 @@ internal fun AppearanceScreen(
                         if (end in 1 until Int.MAX_VALUE) formScroll.scrollTo(end)
                     }
                 },
-                enabled = !saving && formScroll.maxValue in 1 until Int.MAX_VALUE,
+                enabled = jumpEnabled,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)
+                    .then(if (jumpSurfaces != null && jumpEnabled) Modifier.shadow(jumpSurfaces.cardShadow, jumpShape) else Modifier)
                     .dvTestTag("appearance-jump-to-save"),
-                shape = DikoraTokens.controlRadius,
+                shape = jumpShape,
+                border = BorderStroke(if (swiss) DalveterStroke.contour else 1.dp,
+                    if (!jumpEnabled) colors.onSurface.copy(alpha = 0.12f) else jumpSurfaces?.cardContour ?: colors.outline),
+                colors = if (jumpSurfaces != null) ButtonDefaults.outlinedButtonColors(
+                    containerColor = jumpSurfaces.cardElevated, contentColor = jumpSurfaces.swiss.accentText
+                ) else ButtonDefaults.outlinedButtonColors(),
             ) {
                 // The outlined button's real padded width is the label's viewport. Avoid the
                 // shrink-wrapped intrinsic paragraph rounding that can flag a clipped glyph at
@@ -1321,22 +1333,33 @@ private fun SwissAppearanceFeaturedGrid(selected:AppearanceBasePalette,enabled:B
                             else -> appearanceBaseTitle(base)
                         }
                         val asset=if(base==AppearanceBasePalette.SWISS) "images/dalveter/swiss/weather_panorama.webp" else requireNotNull(dalveterV2ThemeArtworkPath(base))
-                        Column(Modifier.weight(1f).heightIn(min=DikoraTokens.touchTarget)
-                            .dvTestTag("appearance-base-"+base.name)
-                            .selectable(selected=active,enabled=enabled,role=Role.RadioButton,onClick={onSelect(base)}),
-                            horizontalAlignment=Alignment.Start,verticalArrangement=Arrangement.spacedBy(3.dp)) {
-                            Box(Modifier.fillMaxWidth().height(64.dp).background(tokens.panel)) {
-                                DikoraAssetImage(assetPath=asset,contentDescription=null,modifier=Modifier.fillMaxSize(),shape=RectangleShape,maxEdge=128)
+                        val tileSurfaces = rememberDalveterSurfaces()
+                        Surface(
+                            modifier = Modifier.weight(1f).heightIn(min = DikoraTokens.touchTarget)
+                                .dvTestTag("appearance-base-" + base.name)
+                                .selectable(selected = active, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(base) }),
+                            shape = RoundedCornerShape(DalveterRadius.control),
+                            color = tileSurfaces.cardElevated,
+                            shadowElevation = if (active) tileSurfaces.raisedShadow else tileSurfaces.cardShadow,
+                            border = BorderStroke(if (active) DalveterStroke.active else DalveterStroke.contour,
+                                if (active) tokens.accent else tileSurfaces.cardContour),
+                        ) {
+                            Column(Modifier.fillMaxWidth().padding(4.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Box(Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(10.dp)).background(tokens.panel)) {
+                                    DikoraAssetImage(assetPath = asset, contentDescription = null,
+                                        modifier = Modifier.fillMaxSize(), shape = RectangleShape, maxEdge = 128)
+                                }
+                                Box(Modifier.fillMaxWidth().height(3.dp)) {
+                                    Box(Modifier.fillMaxWidth().height(if (active) 3.dp else 1.dp)
+                                        .background(if (active) tokens.accent else tileSurfaces.cardContour))
+                                }
+                                Text(caption, modifier = Modifier.fillMaxWidth().padding(bottom = 3.dp),
+                                    textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (active) tokens.accentText else tokens.ink)
                             }
-                            // Reserve the same space for every caption; preserve the original
-                            // top-aligned 3dp selected accent and 1dp inactive hairline.
-                            Box(Modifier.fillMaxWidth().height(3.dp)) {
-                                Box(Modifier.fillMaxWidth().height(if(active)3.dp else 1.dp)
-                                    .background(if(active)tokens.accent else tokens.hairline))
-                            }
-                            Text(caption,modifier=Modifier.fillMaxWidth(),textAlign=TextAlign.Center,
-                                style=MaterialTheme.typography.bodyMedium,fontWeight=if(active)FontWeight.Bold else FontWeight.Medium,
-                                color=if(active)tokens.accentText else tokens.ink)
                         }
                     }
                     repeat(columns-group.size){Spacer(Modifier.weight(1f))}

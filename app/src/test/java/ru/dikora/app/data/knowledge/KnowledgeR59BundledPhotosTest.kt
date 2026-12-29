@@ -11,6 +11,27 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class KnowledgeR59BundledPhotosTest {
+    @Test fun v107SixSpeciesHaveRealAdditionalVerifiedPhotos() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val catalog = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
+        val byId = catalog.articles.associateBy { it.id }
+        val expected = mapOf("fish-perch-eu" to 2, "fish-amur-pike" to 3, "birds-snipe" to 2,
+            "bird-mallard" to 2, "mammals-wild-boar" to 2, "mammal-moose" to 2)
+        val paths = mutableSetOf<String>()
+        for ((id, count) in expected) {
+            val cover = requireNotNull(byId.getValue(id).imageAssetPath)
+            val gallery = BundledKnowledgePhotoCredits.gallery(context, id, cover)
+            assertEquals(id, count, gallery.photos.size)
+            assertEquals(id, 0, gallery.omittedCount)
+            assertEquals(id, cover, gallery.photos.first().path)
+            for (photo in gallery.photos) {
+                assertTrue(id, paths.add(photo.path))
+                assertTrue(id, photo.author.isNotBlank() && photo.licenseUrl.isNotBlank() && photo.source.isNotBlank())
+            }
+        }
+        assertEquals(13, paths.size)
+    }
+
     @Test fun everyR59CoverResolvesOfflineThroughProductionGallery() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val catalog = AssetKnowledgeCatalogProvider(context).load().getOrThrow()

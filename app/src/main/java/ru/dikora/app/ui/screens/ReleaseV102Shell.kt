@@ -416,45 +416,28 @@ internal fun ReleaseV102GeneralReference(onBack: (() -> Unit)? = null) {
         )
         DalveterStatusChip(text = "Общее образование · без расчётов", accent = true)
 
-        DalveterEditorialCard(elevated = true) {
-            Text(
-                text = "Физика движения",
-                style = MaterialTheme.typography.titleLarge,
-                color = tokens.ink,
-            )
-            Text(
-                text = "На движение любого тела в воздухе действуют сила тяжести и аэродинамическое сопротивление среды. Траектория в классической механике описывается общими законами кинематики.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = tokens.ink,
-            )
-        }
-        DalveterEditorialCard(elevated = true) {
-            Text(
-                text = "Словарь механики и атмосферы",
-                style = MaterialTheme.typography.titleLarge,
-                color = tokens.ink,
-            )
-            Text(
-                text = "Плотность воздуха зависит от температуры, атмосферного давления и влажности. Ветер и перепады высот относятся к общим метеорологическим факторам; актуальный прогноз отображается отдельно на главной, если подключён источник.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = tokens.ink,
-            )
-        }
-        DalveterEditorialCard(elevated = true) {
-            Text(
-                text = "Общие правила безопасности",
-                style = MaterialTheme.typography.titleLarge,
-                color = tokens.ink,
-            )
-            Text(
-                text = "Соблюдайте законодательство, требования техники безопасности и официальные инструкции. Раздел носит исключительно просветительский характер и не является калькулятором стрельбы.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = tokens.ink,
-            )
-        }
-        DalveterNoticeCard(
-            text = "Справочник не содержит таблиц прицельных поправок, выбора снаряжения или боеприпасов и моделей выстрела.",
+        val topics = listOf(
+            "Физика движения" to "Кинематика описывает изменение положения тела во времени. Скорость характеризует движение, ускорение — изменение скорости.",
+            "Силы в природе" to "Тяжесть направлена к Земле. Сопротивление среды возникает при движении тела относительно воздуха или воды.",
+            "Атмосфера" to "Температура, давление и влажность характеризуют состояние воздуха. В разделе «Погода» отображаются доступные данные и время их обновления.",
+            "Измерения" to "Любое измерение имеет погрешность. Сравнивайте сведения из надёжных источников, обращая внимание на единицы и время наблюдения.",
+            "Безопасный выезд" to "Проверьте правила территории, предупреждения об опасной погоде, связь, аптечку и план возвращения. При чрезвычайной ситуации — 112.",
         )
+        topics.forEach { (heading, description) ->
+            DalveterEditorialCard(elevated = true) {
+                Text(
+                    text = heading,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = tokens.ink,
+                )
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = tokens.ink,
+                )
+            }
+        }
+        DalveterNoticeCard(text = "Общие сведения не заменяют официальные правила безопасности.")
         Spacer(Modifier.height(DalveterSpacing.xs))
     }
 }

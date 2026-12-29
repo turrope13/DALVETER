@@ -9,7 +9,21 @@
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/c4de466721ecd32e60bd09505391025d75ffd9d965fca0623913d9eb1b0e8a6b.webp",
-    "sha256": "c4de466721ecd32e60bd09505391025d75ffd9d965fca0623913d9eb1b0e8a6b"
+    "sha256": "c4de466721ecd32e60bd09505391025d75ffd9d965fca0623913d9eb1b0e8a6b",
+    "gallery": [
+      {
+        "author": "Esquilo",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=22545335",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Abborre.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Речной окунь в аквариуме, вид сбоку.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/bc0766c7590cdccd66595093380d46718d84e00b528a4a7d3fd46930c9e1c55d.webp",
+        "sha256": "bc0766c7590cdccd66595093380d46718d84e00b528a4a7d3fd46930c9e1c55d"
+      }
+    ]
   },
   "bird-mallard": {
     "author": "Acabashi",
@@ -21,7 +35,21 @@
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/b49e156b731f3405baec7aefa554b3cdf917216143a33fd52af46094a7409f28.webp",
-    "sha256": "b49e156b731f3405baec7aefa554b3cdf917216143a33fd52af46094a7409f28"
+    "sha256": "b49e156b731f3405baec7aefa554b3cdf917216143a33fd52af46094a7409f28",
+    "gallery": [
+      {
+        "author": "Jac. Janssen from Baarlo lb, NL",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=75077025",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/20160522_006_Kessel_Weerdbeemden_eend_met_kuikens_%2827073082792%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "description": "Самка кряквы с утятами.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/e3f12a79850a45aa57b14b3626bfa31ec3ab34fb06766afcc3bc3ae7bd7447d3.webp",
+        "sha256": "e3f12a79850a45aa57b14b3626bfa31ec3ab34fb06766afcc3bc3ae7bd7447d3"
+      }
+    ]
   },
   "mammal-moose": {
     "author": "Bouke ten Cate",
@@ -33,7 +61,21 @@
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/8a917abef5f2d0cd29a3f918a67e13c7fa7f1c1c0f4fd91804b10ece8a58da58.webp",
-    "sha256": "8a917abef5f2d0cd29a3f918a67e13c7fa7f1c1c0f4fd91804b10ece8a58da58"
+    "sha256": "8a917abef5f2d0cd29a3f918a67e13c7fa7f1c1c0f4fd91804b10ece8a58da58",
+    "gallery": [
+      {
+        "author": "Jerryviaja.com",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=118194024",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Elk_on_the_forest_fo_sweden_2.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Самец лося в лесу.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/1155c91fa7962d0a6a3bbad1671a1ee88c8ffadf827834c2beb454631f911237.webp",
+        "sha256": "1155c91fa7962d0a6a3bbad1671a1ee88c8ffadf827834c2beb454631f911237"
+      }
+    ]
   },
   "mammal-baikal-seal": {
     "author": "Dion Art",
@@ -1569,7 +1611,21 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/3670955bd34ff156c28364dcfd491833289f1421ab20068d71ea5292603937ad.webp",
-    "sha256": "3670955bd34ff156c28364dcfd491833289f1421ab20068d71ea5292603937ad"
+    "sha256": "3670955bd34ff156c28364dcfd491833289f1421ab20068d71ea5292603937ad",
+    "gallery": [
+      {
+        "author": "Luiseach94",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=112189218",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Bachyn%C4%9B_se_sel%C3%A1tky.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Самка кабана с поросятами.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/abae0a812ac63598fa509f45e6929cac6c7a31d3521d0ea28471fcb91efc69e4.webp",
+        "sha256": "abae0a812ac63598fa509f45e6929cac6c7a31d3521d0ea28471fcb91efc69e4"
+      }
+    ]
   },
   "mammal-eurasian-beaver": {
     "author": "Bouke ten Cate",
@@ -2409,7 +2465,33 @@
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/93dbb224b6d680541668267148eff69601e94e646d6975210d91e31777d9736c.webp",
-    "sha256": "93dbb224b6d680541668267148eff69601e94e646d6975210d91e31777d9736c"
+    "sha256": "93dbb224b6d680541668267148eff69601e94e646d6975210d91e31777d9736c",
+    "gallery": [
+      {
+        "author": "Andshel",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=23419812",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%90%D0%BC%D1%83%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D1%89%D1%83%D0%BA%D0%B0_%D0%B2_%D0%B0%D0%BA%D0%B2%D0%B0%D1%80%D0%B8%D1%83%D0%BC%D0%B5.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Амурская щука в аквариуме, вид сбоку.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/40eef733029520c7fb1e1866a482d154bda2d2ed21e6d62d55406e4fde7e57e8.webp",
+        "sha256": "40eef733029520c7fb1e1866a482d154bda2d2ed21e6d62d55406e4fde7e57e8"
+      },
+      {
+        "author": "LukaE",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=123985204",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/%D0%90%D0%BC%D1%83%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D1%89%D1%83%D0%BA%D0%B0.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Амурская щука возле камней.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/729b741128e2fc0c155489a134d0a52a23874950cec7bd7d1ceec10a4b5ca6ce.webp",
+        "sha256": "729b741128e2fc0c155489a134d0a52a23874950cec7bd7d1ceec10a4b5ca6ce"
+      }
+    ]
   },
   "fish-amur-catfish": {
     "author": "rhosoi",
@@ -2997,7 +3079,21 @@
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/8b855614b3627c37500a6417908280bd5b734855b516da0e61b5868cfd88eaa3.webp",
-    "sha256": "8b855614b3627c37500a6417908280bd5b734855b516da0e61b5868cfd88eaa3"
+    "sha256": "8b855614b3627c37500a6417908280bd5b734855b516da0e61b5868cfd88eaa3",
+    "gallery": [
+      {
+        "author": "Frebeck",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=33037565",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Bekassine_Futtersuche_Fr%C3%BChling.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Бекас ищет корм.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/a8c0e0cd4919dcbe5cd3cd51e93d7e305949dbd1b7ed838fc3af4fbd02fd15e0.webp",
+        "sha256": "a8c0e0cd4919dcbe5cd3cd51e93d7e305949dbd1b7ed838fc3af4fbd02fd15e0"
+      }
+    ]
   },
   "birds-barnacle-goose": {
     "author": "Alexis Lours",

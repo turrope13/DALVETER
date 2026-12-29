@@ -18,12 +18,14 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -292,6 +294,7 @@ internal fun ReleaseV1Shell(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReleaseV1SpeciesDetail(
     article: KnowledgeArticle,
@@ -328,7 +331,7 @@ private fun ReleaseV1SpeciesDetail(
                         KnowledgePhotoGallery(emptyList())
                     }
                 }
-                gallery?.let { KnowledgeGalleryBody(article.id, article.title, path, it) }
+                gallery?.let { KnowledgeGalleryBody(article.id, article.title, path, it, inlineSwipe = photoFirst) }
                     ?: DalveterNoticeCard(text = "Проверяем иллюстрацию…")
             }
             if (photoFirst && article.imageAssetPath.isNullOrBlank()) {
@@ -349,12 +352,16 @@ private fun ReleaseV1SpeciesDetail(
                 article.scientificName?.takeIf { it.isNotBlank() }?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
                 }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    DalveterStatusChip(text = article.category.label)
-                    DalveterStatusChip(text = article.sourceStatus.label, accent = true)
+                if (photoFirst) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        DalveterStatusChip(text = article.category.label)
+                        DalveterStatusChip(text = article.sourceStatus.label, accent = true)
+                    }
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        DalveterStatusChip(text = article.category.label)
+                        DalveterStatusChip(text = article.sourceStatus.label, accent = true)
+                    }
                 }
                 article.category.riskNotice()?.let {
                     Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
@@ -362,52 +369,92 @@ private fun ReleaseV1SpeciesDetail(
                 if (article.summary.isNotBlank()) {
                     Text(article.summary, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = tokens.ink)
                 }
-                if (article.body.isNotBlank()) {
+                if (!photoFirst && article.body.isNotBlank()) {
                     Text(article.body, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
                 }
             }
 
-            if (article.regionalNotes.isNotBlank() || article.seasonalNotes.isNotBlank()) {
-                DalveterEditorialCard(elevated = true) {
-                    if (article.regionalNotes.isNotBlank()) {
-                        Text("Ареал", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
-                        Text(article.regionalNotes, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
-                    }
-                    if (article.regionalNotes.isNotBlank() && article.seasonalNotes.isNotBlank()) {
-                        HorizontalDivider(color = tokens.hairline)
-                    }
-                    if (article.seasonalNotes.isNotBlank()) {
-                        Text(
-                            text = "Сезонные сведения о виде (не сроки разрешённой охоты/рыбалки)",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = tokens.ink,
-                        )
-                        Text(article.seasonalNotes, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+            // In the compact edition, practical rules and risks are visible without expanding sections.
+            if (photoFirst) {
+                DalveterEditorialCard(elevated = true) { rulesContent(article) }
+                if (article.body.isNotBlank()) {
+                    V107Disclosure("Описание вида", "v107-species-description") {
+                        Text(article.body, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
                     }
                 }
-            }
-
-            DalveterEditorialCard(elevated = true) {
-                rulesContent(article)
-            }
-
-            DalveterEditorialCard {
-                Text("Источник", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
-                if (article.sourceTitle.isNotBlank()) {
-                    Text(article.sourceTitle, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+                if (article.regionalNotes.isNotBlank() || article.seasonalNotes.isNotBlank()) {
+                    V107Disclosure("Ареал и сезонность", "v107-species-region-notes") {
+                        V107SpeciesNotes(article)
+                    }
                 }
-                if (isSafeKnowledgeSource(article.sourceUrl)) {
-                    Text(article.sourceUrl.orEmpty(), style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                V107Disclosure("Источники", "v107-species-sources") { V107SpeciesSources(article) }
+            } else {
+                if (article.regionalNotes.isNotBlank() || article.seasonalNotes.isNotBlank()) {
+                    DalveterEditorialCard(elevated = true) { V107SpeciesNotes(article) }
                 }
-                article.sourceScopes().forEach { evidence ->
-                    HorizontalDivider(color = tokens.hairline)
-                    Text("${evidence.kind.label} · ${evidence.checkedOn}", style = MaterialTheme.typography.labelLarge, color = tokens.ink)
-                    Text(evidence.sourceUrl, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                DalveterEditorialCard(elevated = true) { rulesContent(article) }
+                DalveterEditorialCard {
+                    Text("Источник", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+                    V107SpeciesSources(article)
                 }
             }
             Spacer(Modifier.height(DalveterSpacing.md))
         }
+    }
+}
+
+@Composable
+private fun V107Disclosure(title: String, tag: String, content: @Composable ColumnScope.() -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val tokens = rememberDalveterSurfaces().swiss
+    DalveterEditorialCard(elevated = true, contentPadding = PaddingValues(12.dp)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .testTag(tag).clickable(role = Role.Button) { expanded = !expanded }
+                .semantics { stateDescription = if (expanded) "Развёрнуто" else "Свёрнуто" },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold, color = tokens.ink)
+            Text(if (expanded) "−" else "+", style = MaterialTheme.typography.titleLarge, color = tokens.ink)
+        }
+        if (expanded) {
+            HorizontalDivider(color = tokens.hairline)
+            Column(Modifier.fillMaxWidth().testTag("$tag-content"), verticalArrangement = Arrangement.spacedBy(DalveterSpacing.xs),
+                content = content)
+        }
+    }
+}
+
+@Composable
+private fun V107SpeciesNotes(article: KnowledgeArticle) {
+    val tokens = rememberDalveterSurfaces().swiss
+    if (article.regionalNotes.isNotBlank()) {
+        Text("Ареал", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+        Text(article.regionalNotes, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+    }
+    if (article.regionalNotes.isNotBlank() && article.seasonalNotes.isNotBlank()) HorizontalDivider(color = tokens.hairline)
+    if (article.seasonalNotes.isNotBlank()) {
+        Text("Сезонные сведения о виде (не сроки разрешённой охоты/рыбалки)",
+            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+        Text(article.seasonalNotes, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+    }
+}
+
+@Composable
+private fun V107SpeciesSources(article: KnowledgeArticle) {
+    val tokens = rememberDalveterSurfaces().swiss
+    if (article.sourceTitle.isNotBlank()) {
+        Text(article.sourceTitle, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+    }
+    if (isSafeKnowledgeSource(article.sourceUrl)) {
+        Text(article.sourceUrl.orEmpty(), style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+    }
+    article.sourceScopes().forEach { evidence ->
+        HorizontalDivider(color = tokens.hairline)
+        Text("${evidence.kind.label} · ${evidence.checkedOn}", style = MaterialTheme.typography.labelLarge, color = tokens.ink)
+        Text(evidence.sourceUrl, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
     }
 }
 
@@ -578,7 +625,7 @@ internal fun ReleaseV102SpeciesBrowser(
                                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                                     ) {
                                         a.imageAssetPath?.takeIf { it.isNotBlank() }?.let {
-                                            KnowledgeAssetImage(a.id, it, Modifier.size(66.dp))
+                                            KnowledgeAssetImage(a.id, it, Modifier.size(width = 64.dp, height = 48.dp), contentScale = ContentScale.Crop)
                                         }
                                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                             Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)

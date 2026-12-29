@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -228,19 +229,20 @@ internal fun ReleaseV104SpeciesPhotoCard(
         shape = shape,
         color = surfaces.cardElevated,
         shadowElevation = surfaces.cardShadow,
-        border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+        border = BorderStroke(DalveterStroke.contour, surfaces.cardContour),
     ) {
         Column(Modifier.fillMaxWidth()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(4f / 3f)
+                    .testTag("v107-species-preview-${article.id}")
                     .background(surfaces.cardSubtle),
                 contentAlignment = Alignment.Center,
             ) {
                 val asset = article.imageAssetPath?.takeIf { it.isNotBlank() }
                 if (asset != null) {
-                    KnowledgeAssetImage(article.id, asset, Modifier.fillMaxSize())
+                    KnowledgeAssetImage(article.id, asset, Modifier.fillMaxSize(), shape = androidx.compose.ui.graphics.RectangleShape, contentScale = ContentScale.Crop)
                 } else {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
