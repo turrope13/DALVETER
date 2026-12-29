@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -336,7 +338,7 @@ private fun ReleaseV1SpeciesDetail(
                 )
             }
 
-            DalveterEditorialCard(elevated = true, accentRailColor = tokens.accent) {
+            DalveterEditorialCard(elevated = true) {
                 Text(
                     text = article.title,
                     modifier = Modifier.semantics { heading() },
@@ -415,6 +417,7 @@ internal fun ReleaseV102SpeciesBrowser(
     repository: KnowledgeRepository,
     tab: ReleaseV1Tab,
     profileRegionId: String?,
+    onBack: (() -> Unit)? = null,
     rulesContent: @Composable (KnowledgeArticle) -> Unit,
 ) {
     require(tab == ReleaseV1Tab.ANIMALS || tab == ReleaseV1Tab.FISH)
@@ -424,19 +427,30 @@ internal fun ReleaseV102SpeciesBrowser(
     var query by rememberSaveable(tab.name) { mutableStateOf("") }
     var articleId by rememberSaveable(tab.name) { mutableStateOf<String?>(null) }
     var retry by remember { mutableIntStateOf(0) }
+    val gridState = rememberLazyGridState()
+    val listState = rememberLazyListState()
     val catalog by produceState<KnowledgeLoadResult?>(null, repository, retry) {
         value = null
         value = withContext(Dispatchers.IO) { repository.loadPublicCatalog() }
     }
     BackHandler(enabled = articleId != null) { articleId = null }
     Column(
-        Modifier.fillMaxSize().padding(horizontal = DalveterSpacing.lg).testTag("release-v1-species"),
+        Modifier.fillMaxSize().padding(horizontal = DalveterSpacing.screenHorizontal).testTag("release-v1-species"),
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
     ) {
         if (articleId == null) {
+            if (onBack != null) {
+                Box(Modifier.padding(top = DalveterSpacing.xs)) {
+                    DalveterBackAction(
+                        label = "Справочник",
+                        onClick = onBack,
+                        modifier = Modifier.testTag("release-v106-reference-back"),
+                    )
+                }
+            }
             Text(
                 text = tab.label,
-                modifier = Modifier.padding(top = 2.dp).semantics { heading() },
+                modifier = Modifier.padding(top = if (onBack == null) 8.dp else 0.dp).semantics { heading() },
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.ExtraBold,
                 color = tokens.ink,
@@ -465,26 +479,30 @@ internal fun ReleaseV102SpeciesBrowser(
                 if (article != null) {
                     ReleaseV1SpeciesDetail(article, onBack = { articleId = null }, rulesContent = rulesContent, photoFirst = true)
                 } else {
-                    if (tab == ReleaseV1Tab.ANIMALS) {
-                        Surface(
-                            shape = RoundedCornerShape(DalveterRadius.chip),
-                            color = if (profileRegion != null) surfaces.accentSoft else surfaces.cardSubtle,
-                            border = BorderStroke(
-                                DalveterStroke.hairline,
-                                if (profileRegion != null) surfaces.accentBorder else tokens.hairline,
-                            ),
-                        ) {
-                            Text(
-                                text = profileRegion?.let { "${it.name} · сначала региональные сведения, не разрешение на охоту" }
-                                    ?: "Выберите регион в профиле",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = if (profileRegion != null) tokens.accentText else tokens.mutedInk,
-                                fontWeight = FontWeight.Medium,
-                                modifier = Modifier
-                                    .padding(horizontal = 10.dp, vertical = 6.dp)
-                                    .testTag("release-v102-profile-region"),
-                            )
+                    Surface(
+                        shape = RoundedCornerShape(DalveterRadius.chip),
+                        color = if (profileRegion != null) surfaces.accentSoft else surfaces.cardSubtle,
+                        border = BorderStroke(
+                            DalveterStroke.hairline,
+                            if (profileRegion != null) surfaces.accentBorder else tokens.hairline,
+                        ),
+                    ) {
+                        val regionCaption = if (tab == ReleaseV1Tab.ANIMALS) {
+                            profileRegion?.let { "${it.name} · сначала региональные сведения, не разрешение на охоту" }
+                                ?: "Выберите регион в профиле"
+                        } else {
+                            profileRegion?.let { "${it.name} · правила рыбалки уточняются по бассейну" }
+                                ?: "Выберите регион в профиле"
                         }
+                        Text(
+                            text = regionCaption,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (profileRegion != null) tokens.accentText else tokens.mutedInk,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                                .testTag("release-v102-profile-region"),
+                        )
                     }
                     DalveterSearchBar(
                         value = query,
@@ -517,10 +535,11 @@ internal fun ReleaseV102SpeciesBrowser(
                         Box(Modifier.weight(1f).fillMaxWidth().testTag("v104-species-grid")) {
                             androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
                                 columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(2),
+                                state = gridState,
                                 modifier = Modifier.fillMaxSize().testTag("release-v1-species-list"),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp),
-                                contentPadding = PaddingValues(top = 2.dp, bottom = 14.dp),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                                contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
                             ) {
                                 items(count = rows.size, key = { index -> rows[index].article.id }) { index ->
                                     val entryArticle = rows[index].article
@@ -536,8 +555,9 @@ internal fun ReleaseV102SpeciesBrowser(
                     } else {
                         LazyColumn(
                             Modifier.weight(1f).fillMaxWidth().testTag("release-v1-species-list"),
-                            contentPadding = PaddingValues(top = 2.dp, bottom = 14.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            state = listState,
+                            contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             items(rows, key = { it.article.id }) { entry ->
                                 val a = entry.article
@@ -550,7 +570,7 @@ internal fun ReleaseV102SpeciesBrowser(
                                     color = surfaces.cardElevated,
                                     shape = RoundedCornerShape(DalveterRadius.card),
                                     border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
-                                    shadowElevation = 2.dp,
+                                    shadowElevation = surfaces.cardShadow,
                                 ) {
                                     Row(
                                         Modifier.padding(10.dp),

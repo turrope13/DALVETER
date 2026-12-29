@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterNoticeCard
 import ru.dikora.app.ui.theme.DalveterRadius
+import ru.dikora.app.ui.theme.DalveterSectionHeader
 import ru.dikora.app.ui.theme.DalveterSpacing
 import ru.dikora.app.ui.theme.DalveterStatusChip
 import ru.dikora.app.ui.theme.DalveterStroke
@@ -98,9 +99,9 @@ internal fun ReleaseV2HomeScreen(
         modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = DalveterSpacing.lg, vertical = DalveterSpacing.sm)
+            .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.sm)
             .testTag("release-v2-home"),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -122,20 +123,10 @@ internal fun ReleaseV2HomeScreen(
         onOpenPreparation?.let { open -> ReleaseV104TripCard(open) }
 
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    text = "Новости и изменения",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = tokens.ink,
-                    modifier = Modifier.weight(1f).semantics { heading() },
-                )
-                DalveterStatusChip(text = "${releaseV2OfficialNews.size} записи", accent = true)
-            }
+            DalveterSectionHeader(
+                title = "Новости и изменения",
+                badge = "${releaseV2OfficialNews.size} записи",
+            )
             Text(
                 text = "Проверено ${RELEASE_V2_NEWS_CHECKED.split('-').reversed().joinToString(".")} · Встроенная подборка, не обновляется автоматически.",
                 style = MaterialTheme.typography.bodySmall,
@@ -148,21 +139,13 @@ internal fun ReleaseV2HomeScreen(
             DalveterEditorialCard(
                 modifier = Modifier.testTag("release-v2-news-${news.id}"),
                 elevated = index == 0,
-                accentRailColor = if (index == 0) tokens.accent else null,
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = "${news.category} · ${news.publishedOn.split('-').reversed().joinToString(".")}",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = tokens.accentText,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                Text(
+                    text = "${news.category} · ${news.publishedOn.split('-').reversed().joinToString(".")}",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = tokens.accentText,
+                )
                 Text(
                     text = news.title,
                     style = MaterialTheme.typography.titleMedium,
@@ -194,7 +177,7 @@ internal fun ReleaseV2HomeScreen(
                             text = "${news.source}: открыть источник",
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
-                            color = tokens.accentText,
+                            color = tokens.ink,
                             modifier = Modifier.weight(1f),
                         )
                         Icon(

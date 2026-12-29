@@ -80,7 +80,7 @@ internal fun ReleaseV1HuntingGroundsScreen(
     }
     val matches = remember(catalog, query) { catalog.search(query) }
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = DalveterSpacing.lg),
+        modifier = Modifier.fillMaxSize().padding(horizontal = DalveterSpacing.screenHorizontal),
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
     ) {
         Row(
@@ -147,20 +147,26 @@ internal fun ReleaseV1HuntingGroundsScreen(
                             }
                         }
                         val price = ground.prices.firstOrNull { it.qualifier != "HISTORICAL" }
-                        Surface(
-                            shape = RoundedCornerShape(DalveterRadius.chip),
-                            color = if (price != null) surfaces.accentSoft else surfaces.cardSubtle,
-                            border = BorderStroke(
-                                DalveterStroke.hairline,
-                                if (price != null) surfaces.accentBorder else tokens.hairline,
-                            ),
-                        ) {
+                        HorizontalDivider(color = tokens.hairline, thickness = DalveterStroke.hairline)
+                        if (price != null) {
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = priceText(price),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = tokens.ink,
+                                )
+                                Text(
+                                    text = "${price.label} · уточнить условия у хозяйства",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = tokens.mutedInk,
+                                )
+                            }
+                        } else {
                             Text(
-                                text = if (price != null) "${price.label}: ${priceText(price)} · уточнить" else "Актуальная цена не подтверждена",
-                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                text = "Актуальная цена не подтверждена · уточнить у хозяйства",
                                 style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = if (price != null) tokens.accentText else tokens.mutedInk,
+                                color = tokens.mutedInk,
                             )
                         }
                     }
@@ -188,7 +194,7 @@ private fun GroundDetails(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = DalveterSpacing.lg, vertical = DalveterSpacing.md),
+            .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.md),
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
     ) {
         DalveterBackAction(
@@ -197,7 +203,7 @@ private fun GroundDetails(
             modifier = Modifier.testTag("v1-ground-back"),
         )
 
-        DalveterEditorialCard(elevated = true, accentRailColor = tokens.accent) {
+        DalveterEditorialCard(elevated = true) {
             Text(
                 text = ground.name,
                 style = MaterialTheme.typography.headlineSmall,

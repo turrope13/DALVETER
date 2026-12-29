@@ -1,0 +1,80 @@
+{
+  "baseRevision": 59,
+  "baseCommit": "1c12a6617ec39401a401dd35b93222b9be25651c",
+  "baseCatalogSha256": "90010244d4048e466e319770ec6d64b19dfb2eab6b4c3c4a2f2a4610e8d8f115",
+  "basePhotoCreditsSha256": "f2764e6e4042843cdf29cd16d13c5e949e55b12e6315e0d14980135ad8bb84ab",
+  "candidateRevision": 60,
+  "productionAllowed": false,
+  "reason": "Requires independent Android gallery acceptance and exact versioned catalog merge; no new legal claims.",
+  "photoAdditions": [
+    {
+      "speciesId": "fish-zander",
+      "scientificName": "Sander lucioperca",
+      "title": "Судак",
+      "oldPath": null,
+      "newPath": "knowledge/photos/62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba.webp",
+      "originalSha256": "5b9ecf3fffbf3dd46b24324f6bdb68e6c468e526b86f52481efa208a59b597c0",
+      "appSha256": "62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba",
+      "bytes": 71074,
+      "checkedOn": "2026-12-29",
+      "credit": {
+        "author": "eLNuko",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sander_lucioperca_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Sander_lucioperca_1.jpg",
+        "license": "PUBLIC-DOMAIN",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "description": "Фото судака (Sander lucioperca), вид подтверждён страницей автора.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba.webp",
+        "sha256": "62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba"
+      }
+    },
+    {
+      "speciesId": "insects-small-tortoiseshell",
+      "scientificName": "Aglais urticae",
+      "title": "Крапивница",
+      "oldPath": null,
+      "newPath": "knowledge/photos/559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7.webp",
+      "originalSha256": "9875e381d9d4fdc00a0390b4289e6d086ffc39c83234b5dc6c16e9a97c0242b8",
+      "appSha256": "559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7",
+      "bytes": 85518,
+      "checkedOn": "2026-12-29",
+      "credit": {
+        "author": "Kristian Peters (Fabelfroh)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aglais_urticae.jpeg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Aglais_urticae.jpeg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Фото крапивницы (Aglais urticae), изображение Quality Image Wikimedia Commons.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7.webp",
+        "sha256": "559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7"
+      }
+    },
+    {
+      "speciesId": "insects-german-wasp",
+      "scientificName": "Vespula germanica",
+      "title": "Оса германская",
+      "oldPath": null,
+      "newPath": "knowledge/photos/fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864.webp",
+      "originalSha256": "bee41eaf5692d423526e0a185eb96f5461677394e2417202e2649146632304d8",
+      "appSha256": "fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864",
+      "bytes": 39236,
+      "checkedOn": "2026-12-29",
+      "credit": {
+        "author": "Manuel Hervas",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespula_Germanica.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Vespula_Germanica.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Фото германской осы (Vespula germanica), источник и вид сверены по странице автора.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864.webp",
+        "sha256": "fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864"
+      }
+    }
+  ]
+}

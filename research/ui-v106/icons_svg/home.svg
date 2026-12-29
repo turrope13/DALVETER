@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+
+  <defs>
+    <!-- Soft grounded contact shadow -->
+    <radialGradient id="contactShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0B1117" stop-opacity="0.34"/>
+      <stop offset="62%" stop-color="#0B1117" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1117" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Anodized graphite body -->
+    <linearGradient id="graphiteTop" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#485460"/>
+      <stop offset="45%" stop-color="#2B343E"/>
+      <stop offset="100%" stop-color="#192027"/>
+    </linearGradient>
+    <linearGradient id="graphiteSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E262E"/>
+      <stop offset="100%" stop-color="#0F1419"/>
+    </linearGradient>
+    <!-- Brushed titanium/aluminum bezel -->
+    <linearGradient id="titanium" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#F7F9FB"/>
+      <stop offset="35%" stop-color="#D7DFE6"/>
+      <stop offset="70%" stop-color="#A6B2BD"/>
+      <stop offset="100%" stop-color="#7B8793"/>
+    </linearGradient>
+    <!-- Warm satin ceramic -->
+    <linearGradient id="ceramic" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F0F3F6"/>
+      <stop offset="100%" stop-color="#D4DCE3"/>
+    </linearGradient>
+    <linearGradient id="ceramicSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8D1DA"/>
+      <stop offset="100%" stop-color="#9BA7B3"/>
+    </linearGradient>
+    <!-- Signal crimson / terracotta accent -->
+    <linearGradient id="crimsonTop" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F25C4D"/>
+      <stop offset="50%" stop-color="#D93829"/>
+      <stop offset="100%" stop-color="#A62217"/>
+    </linearGradient>
+    <linearGradient id="crimsonSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9E1F15"/>
+      <stop offset="100%" stop-color="#6E130C"/>
+    </linearGradient>
+    <!-- Alpine pine / forest teal accent (secondary natural accent for animals/fish/grounds) -->
+    <linearGradient id="pineTop" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#4A8B71"/>
+      <stop offset="55%" stop-color="#2D634E"/>
+      <stop offset="100%" stop-color="#1B4234"/>
+    </linearGradient>
+    <!-- Deep river blue accent (for fish & physics) -->
+    <linearGradient id="riverTop" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#4A89B8"/>
+      <stop offset="55%" stop-color="#2B628E"/>
+      <stop offset="100%" stop-color="#193E5C"/>
+    </linearGradient>
+    <!-- Top specular rim highlight -->
+    <linearGradient id="specRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Base squircle medallion for unified optical weight -->
+    <linearGradient id="tileBase" x1="15%" y1="8%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#EDF1F5"/>
+      <stop offset="100%" stop-color="#D7DFE7"/>
+    </linearGradient>
+    <linearGradient id="tileExtrude" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B9C4CF"/>
+      <stop offset="100%" stop-color="#8C99A6"/>
+    </linearGradient>
+  </defs>
+
+
+      <ellipse cx="128" cy="222" rx="86" ry="18" fill="url(#contactShadow)"/>
+      <!-- Foundation plinth 3D -->
+      <rect x="36" y="182" width="184" height="28" rx="12" fill="url(#graphiteSide)"/>
+      <rect x="36" y="174" width="184" height="24" rx="12" fill="url(#graphiteTop)"/>
+      <!-- Ceramic cabin wall -->
+      <polygon points="56,176 128,70 200,176" fill="url(#ceramic)"/>
+      <polygon points="56,176 128,70 200,176" fill="none" stroke="#B7C2CC" stroke-width="2"/>
+      <!-- Panoramic dark alpine glass window -->
+      <polygon points="92,174 128,112 164,174" fill="url(#graphiteTop)"/>
+      <polygon points="98,170 128,120 158,170" fill="#2A3B48"/>
+      <!-- Warm glowing interior window reflection -->
+      <rect x="125" y="122" width="6" height="50" fill="#637483"/>
+      <rect x="104" y="148" width="48" height="5" fill="#637483"/>
+      <!-- Sculpted crimson A-frame roof with 3D overhang -->
+      <path d="M28 164 L118 44 C123 37, 133 37, 138 44 L228 164 C232 170, 228 179, 220 179 L204 179 L128 74 L52 179 L36 179 C28 179, 24 170, 28 164 Z" fill="url(#crimsonSide)"/>
+      <path d="M28 156 L118 36 C123 29, 133 29, 138 36 L228 156 C232 162, 228 171, 220 171 L204 171 L128 66 L52 171 L36 171 C28 171, 24 162, 28 156 Z" fill="url(#crimsonTop)"/>
+      <!-- Roof specular ridge -->
+      <path d="M36 158 L124 40" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    
+</svg>

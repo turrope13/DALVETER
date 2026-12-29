@@ -14,6 +14,11 @@ import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.BuildConfig
 import ru.dikora.app.DikoraApp
 
+/**
+ * V106 update: Reference tab opens the 3-card vertical hub (no top horizontal switcher).
+ * After searching Animals ("лось"), navigates back to the Reference hub via release-v106-reference-back
+ * before opening Fish ("окунь"). All original business invariants remain intact.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "w390dp-h844dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -28,6 +33,7 @@ class ReleaseV102RootUiTest {
         tabs.forEach { compose.onNodeWithTag("release-v102-tab-$it").assertExists().assertHasClickAction() }
         compose.onNodeWithTag("release-v102-tab-HOME").assertIsSelected()
         compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick().assertIsSelected()
+        compose.onNodeWithTag("release-v106-reference-hub").assertIsDisplayed()
         listOf("ANIMALS", "FISH", "GENERAL").forEach {
             compose.onNodeWithTag("release-v102-reference-$it").assertExists().assertHasClickAction()
         }
@@ -35,6 +41,8 @@ class ReleaseV102RootUiTest {
         compose.waitUntil(60_000) { compose.onAllNodesWithTag("release-v1-species-list").fetchSemanticsNodes().size == 1 }
         compose.onNodeWithTag("release-v1-search").performTextInput("лось")
         compose.waitUntil(60_000) { compose.onAllNodesWithText("Лось", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("release-v106-reference-back").performClick()
+        compose.onNodeWithTag("release-v106-reference-hub").assertIsDisplayed()
         compose.onNodeWithTag("release-v102-reference-FISH").performClick()
         compose.waitUntil(60_000) { compose.onAllNodesWithTag("release-v1-species-list").fetchSemanticsNodes().size == 1 }
         compose.onNodeWithTag("release-v1-search").performTextInput("окунь")

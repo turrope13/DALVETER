@@ -18,6 +18,10 @@ import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.knowledge.*
 
+/**
+ * V106 update: Reference tab opens the 3-card vertical hub (displaying selected profile region RU-MOS),
+ * then drills into Animals -> Moose -> Back to Animals -> Back to Hub -> Fish -> Perch.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "ru-rRU-w390dp-h844dp", application = Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -32,6 +36,9 @@ class ReleaseV102SpeciesPhotoUiTest {
         val perch = all.first { it.title.contains("окунь", ignoreCase = true) && it.category == KnowledgeCategory.FISH && !it.isArchived }
         compose.setContent { DikoraApp() }
         compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick()
+        compose.onNodeWithTag("release-v106-reference-hub").assertIsDisplayed()
+        compose.onNodeWithTag("release-v102-profile-region").assertTextContains("Московская область", substring = true)
+        compose.onNodeWithTag("release-v102-reference-ANIMALS").performClick()
         compose.waitUntil(60_000) { compose.onAllNodesWithTag("release-v1-search").fetchSemanticsNodes().size == 1 }
         compose.onNodeWithTag("release-v102-profile-region").assertTextContains("Московская область", substring = true)
         compose.onNodeWithTag("release-v1-search").performTextInput("лось")
@@ -42,6 +49,8 @@ class ReleaseV102SpeciesPhotoUiTest {
         compose.onNodeWithText(moose.title).assertExists()
         compose.onNodeWithText("Сроки и правила охоты").assertExists()
         compose.onNodeWithText("Московская область").assertExists()
+        compose.onNodeWithTag("release-v1-detail-back").performClick()
+        compose.onNodeWithTag("release-v106-reference-back").performClick()
         compose.onNodeWithTag("release-v102-reference-FISH").performClick()
         compose.waitUntil(60_000) { compose.onAllNodesWithTag("release-v1-search").fetchSemanticsNodes().size == 1 }
         compose.onNodeWithTag("release-v1-search").performTextInput("окунь")

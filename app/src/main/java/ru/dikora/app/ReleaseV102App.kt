@@ -84,6 +84,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
                 )
             }
         } else ReleaseV102Shell(
+            profileRegionId = settings.homeRegionId,
             homeContent = { openPreparation ->
                 ReleaseV2HomeScreen(onOpenWeather = { weatherOpen = true }, onOpenPreparation = openPreparation)
             },
@@ -108,15 +109,21 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
                 }
             },
             communityContent = { goHome -> ReleaseV102CommunityTab(repository, onBack = goHome) },
-            referenceContent = { section ->
+            referenceContent = { section, onBackToHub ->
                 when (section) {
                     ReleaseV102Reference.ANIMALS -> ReleaseV102SpeciesBrowser(
-                        repository, ReleaseV1Tab.ANIMALS, settings.homeRegionId,
+                        repository = repository,
+                        tab = ReleaseV1Tab.ANIMALS,
+                        profileRegionId = settings.homeRegionId,
+                        onBack = onBackToHub,
                     ) { article -> ReleaseV1HuntingRules(article, settings.homeRegionId) }
                     ReleaseV102Reference.FISH -> ReleaseV102SpeciesBrowser(
-                        repository, ReleaseV1Tab.FISH, settings.homeRegionId,
+                        repository = repository,
+                        tab = ReleaseV1Tab.FISH,
+                        profileRegionId = settings.homeRegionId,
+                        onBack = onBackToHub,
                     ) { article -> ReleaseV1FishingRules(article, settings.homeRegionId) }
-                    ReleaseV102Reference.GENERAL -> ReleaseV102GeneralReference()
+                    ReleaseV102Reference.GENERAL -> ReleaseV102GeneralReference(onBack = onBackToHub)
                 }
             },
             settingsContent = { ReleaseV102SettingsScreen(settings) },
