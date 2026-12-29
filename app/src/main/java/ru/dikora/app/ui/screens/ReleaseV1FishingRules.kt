@@ -3,8 +3,11 @@ package ru.dikora.app.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -14,11 +17,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.knowledge.KnowledgeArticle
 import ru.dikora.app.data.knowledge.KnowledgeCategory
+import ru.dikora.app.data.profile.HomeRegionCatalog
+import java.util.Locale
 
 internal enum class ReleaseV1FishingRegion(val label: String) {
     OTHER("Другой регион / не выбран"), MOSCOW("Москва и Московская область"),
@@ -83,11 +89,41 @@ private val releaseV1FishingRuleRows = listOf(
 internal fun releaseV1FishingRulesFor(articleId: String, region: ReleaseV1FishingRegion): List<ReleaseV1FishingRule> =
     releaseV1FishingRuleRows.filter { it.region == region && (it.articleIds.isEmpty() || articleId in it.articleIds) }
 
+internal const val RELEASE_V1_CASPIAN_PLACE_ID = "WATER-CASPIAN"
+internal data class ReleaseV1FishingPlace(val id: String, val label: String)
+private val caspianFishingPlace = ReleaseV1FishingPlace(RELEASE_V1_CASPIAN_PLACE_ID, "Каспийское море (водоём)")
+private val fishingRegionByDirectoryId = mapOf(
+    "RU-MOW" to ReleaseV1FishingRegion.MOSCOW, "RU-MOS" to ReleaseV1FishingRegion.MOSCOW,
+    "RU-MUR" to ReleaseV1FishingRegion.MURMANSK, "RU-SAK" to ReleaseV1FishingRegion.SAKHALIN,
+    "RU-BEL" to ReleaseV1FishingRegion.BELGOROD, "RU-BRY" to ReleaseV1FishingRegion.BRYANSK,
+    "RU-VLA" to ReleaseV1FishingRegion.VLADIMIR, "RU-VLG" to ReleaseV1FishingRegion.VOLOGDA,
+    "RU-IVA" to ReleaseV1FishingRegion.IVANOVO, "RU-KLU" to ReleaseV1FishingRegion.KALUGA,
+    "RU-KOS" to ReleaseV1FishingRegion.KOSTROMA, "RU-KRS" to ReleaseV1FishingRegion.KURSK,
+    "RU-NIZ" to ReleaseV1FishingRegion.NIZHNY, "RU-ORL" to ReleaseV1FishingRegion.OREL,
+    "RU-RYA" to ReleaseV1FishingRegion.RYAZAN, "RU-SMO" to ReleaseV1FishingRegion.SMOLENSK,
+    "RU-TAM" to ReleaseV1FishingRegion.TAMBOV, "RU-TVE" to ReleaseV1FishingRegion.TVER,
+    "RU-TUL" to ReleaseV1FishingRegion.TULA, "RU-YAR" to ReleaseV1FishingRegion.YAROSLAVL,
+    "RU-AST" to ReleaseV1FishingRegion.ASTRAKHAN, "RU-KL" to ReleaseV1FishingRegion.KALMYKIA
+)
+internal fun releaseV1FishingPlaces(query: String): List<ReleaseV1FishingPlace> {
+    fun normalize(text: String) = text.trim().lowercase(Locale.ROOT).replace('ё', 'е')
+    val options = HomeRegionCatalog.search(query).map { ReleaseV1FishingPlace(it.id, it.name) }
+    return if (normalize(caspianFishingPlace.label).contains(normalize(query))) options + caspianFishingPlace else options
+}
+internal fun releaseV1FishingPlaceLabel(id: String?): String? =
+    if (id == RELEASE_V1_CASPIAN_PLACE_ID) caspianFishingPlace.label else HomeRegionCatalog.find(id)?.name
+internal fun releaseV1FishingRulesForPlace(articleId: String, placeId: String?): List<ReleaseV1FishingRule> {
+    val region = if (placeId == RELEASE_V1_CASPIAN_PLACE_ID) ReleaseV1FishingRegion.CASPIAN else placeId?.let(fishingRegionByDirectoryId::get)
+    return region?.let { releaseV1FishingRulesFor(articleId, it) }.orEmpty()
+}
+
 @Composable
 internal fun ReleaseV1FishingRules(article: KnowledgeArticle) {
     if (article.category != KnowledgeCategory.FISH || article.isArchived) return
-    var region by remember(article.id) { mutableStateOf(ReleaseV1FishingRegion.OTHER) }
-    var choosing by remember(article.id) { mutableStateOf(false) }
+    var placeId by rememberSaveable(article.id) { mutableStateOf<String?>(null) }
+    var choosing by rememberSaveable(article.id) { mutableStateOf(false) }
+    var query by rememberSaveable(article.id) { mutableStateOf("") }
+    val placeLabel = releaseV1FishingPlaceLabel(placeId)
     var showBasins by remember(article.id) { mutableStateOf(false) }
     var openError by remember(article.id) { mutableStateOf(false) }
     val uri = LocalUriHandler.current
@@ -95,14 +131,14 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Рыбалка: сроки и правила", style = MaterialTheme.typography.titleLarge)
         Text("Справочно. Источники просмотрены 29.12.2026. Действующая редакция и полный набор ограничений не подтверждены.", style = MaterialTheme.typography.bodyMedium)
-        OutlinedButton(onClick = { choosing = true }, modifier = Modifier.fillMaxWidth()) { Text(region.label) }
-        DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
-            ReleaseV1FishingRegion.entries.forEach { option ->
-                DropdownMenuItem(text = { Text(option.label) }, onClick = { region = option; choosing = false })
-            }
+        OutlinedButton(onClick = { query = ""; choosing = true }, modifier = Modifier.fillMaxWidth()) { Text(placeLabel ?: "Выбрать регион или водоём") }
+        val rows = remember(article.id, placeId) { releaseV1FishingRulesForPlace(article.id, placeId) }
+        if (placeLabel == null) {
+            Text("Сначала выберите территорию. Даты не определяются по ареалу рыб.")
+        } else if (rows.isEmpty()) {
+            Text("Сроки для выбранного вида и региона не подтверждены. Это не означает, что лов разрешён.")
         }
-        val rows = releaseV1FishingRulesFor(article.id, region)
-        if (rows.isEmpty()) Text("Сроки для выбранного вида и региона не подтверждены. Это не означает, что лов разрешён.")
+        if (placeLabel != null) TextButton(onClick = { placeId = null; openError = false }) { Text("Сбросить выбор") }
         rows.forEach { row ->
             Text(row.water, style = MaterialTheme.typography.titleMedium)
             if (row.period != null) Text("Период по источнику: ${row.period}")
@@ -122,5 +158,31 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle) {
             releaseV1FishingBasinSources.forEach { source -> TextButton(onClick = { open(source.url) }) { Text(source.label) } }
         }
         if (openError) Text("Не удалось открыть источник. Проверьте подключение к интернету.")
+    }
+    if (choosing) {
+        val options = remember(query) { releaseV1FishingPlaces(query) }
+        AlertDialog(
+            onDismissRequest = { choosing = false },
+            title = { Text("Выбрать регион или водоём") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = query, onValueChange = { query = it.take(100) },
+                        label = { Text("Поиск региона или водоёма") }, singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    LazyColumn(modifier = Modifier.heightIn(max = 280.dp)) {
+                        items(options, key = { it.id }) { option ->
+                            TextButton(
+                                onClick = { placeId = option.id; choosing = false; openError = false },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text(option.label) }
+                        }
+                    }
+                    if (options.isEmpty()) Text("Регион не найден")
+                }
+            },
+            confirmButton = { TextButton(onClick = { choosing = false }) { Text("Закрыть") } }
+        )
     }
 }
