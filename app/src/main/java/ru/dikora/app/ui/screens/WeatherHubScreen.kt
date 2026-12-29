@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -79,6 +80,26 @@ internal fun WeatherHubScreen(
     var selectedHourIndex by rememberSaveable { mutableIntStateOf(0) }
     val resolvedZone = remember(selectedRegionId) { WeatherRegionTimezones.resolve(selectedRegionId) }
     val center = remember(selectedRegionId) { selectedRegionId?.let(MetRegionCenters::find) }
+
+    val tabScroll = key(activeTab) { rememberScrollState() }
+    var moonOpen by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = moonOpen) { moonOpen = false }
+    if (moonOpen) {
+        Column(
+            modifier.fillMaxSize().background(tokens.canvas).safeDrawingPadding()
+                .verticalScroll(rememberScrollState()).padding(16.dp).testTag("weather-hub-moon-screen"),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(
+                onClick = { moonOpen = false },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("weather-hub-moon-back"),
+            ) { Text("Назад к погоде") }
+            Text("Фазы Луны", modifier = Modifier.semantics { heading() },
+                style = MaterialTheme.typography.titleLarge, color = tokens.ink)
+            OfflineAstronomyPanel(null, AstronomyPanelMode.MOON)
+        }
+        return
+    }
 
     Column(
         modifier = modifier
@@ -163,10 +184,16 @@ internal fun WeatherHubScreen(
             Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(key(activeTab) { rememberScrollState() })
+                .verticalScroll(tabScroll)
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (activeTab == WeatherHubTab.NOW) {
+                OutlinedButton(
+                    onClick = { moonOpen = true },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("weather-hub-moon-open"),
+                ) { Text("Фазы Луны") }
+            }
             WeatherStateBanner(
                 state = uiState,
                 resolvedZone = resolvedZone,
