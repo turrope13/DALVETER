@@ -282,6 +282,525 @@
         "checkedAt": "2026-12-29"
       },
       "boundarySourceUrl": null
+    },
+    {
+      "id": "belka-tver",
+      "name": "Белка",
+      "region": "Тверская область",
+      "locality": "Кесовогорский район, деревня Вязовец",
+      "operator": "ООО «Белка»",
+      "website": "https://ooobelka.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (920) 685-17-05",
+          "sourceUrl": "https://ooobelka.ru/"
+        },
+        {
+          "kind": "email",
+          "value": "belka-hunting@mail.ru",
+          "sourceUrl": "https://ooobelka.ru/pricemore"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Организация охоты на утку",
+          "amountRub": 5000,
+          "unit": "человек / сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ooobelka.ru/pricemore",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана"
+        },
+        {
+          "label": "Организация охоты на зайца",
+          "amountRub": 3000,
+          "unit": "человек / охота",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ooobelka.ru/pricemore",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана"
+        }
+      ],
+      "sourceUrls": [
+        "https://ooobelka.ru/",
+        "https://ooobelka.ru/pricemore"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "zarechie-yaroslavl",
+      "name": "Заречье",
+      "region": "Ярославская область",
+      "locality": "Первомайский муниципальный округ, деревня Новинка",
+      "operator": "Охотничье хозяйство «Заречье»",
+      "website": "https://ohota-zarechie.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (960) 533-94-57",
+          "sourceUrl": "https://ohota-zarechie.ru/"
+        },
+        {
+          "kind": "email",
+          "value": "ohotazarechie@gmail.com",
+          "sourceUrl": "https://ohota-zarechie.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Стоимость трофея: кабан до года",
+          "amountRub": 20000,
+          "unit": "трофей",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohota-zarechie.ru/ohota/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; проживание и обслуживание отдельно"
+        },
+        {
+          "label": "Стоимость трофея: лось до года",
+          "amountRub": 55000,
+          "unit": "трофей",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohota-zarechie.ru/ohota/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; проживание и обслуживание отдельно"
+        }
+      ],
+      "sourceUrls": [
+        "https://ohota-zarechie.ru/",
+        "https://ohota-zarechie.ru/ohota/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "l-trans-karelia",
+      "name": "Л-Транс",
+      "region": "Республика Карелия",
+      "locality": "Питкярантский район",
+      "operator": "ООО «Л-Транс»",
+      "website": "https://ltrans-hunt.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (921) 011-25-08",
+          "sourceUrl": "https://ltrans-hunt.ru/"
+        },
+        {
+          "kind": "email",
+          "value": "ohotoved@ltranspit.ru",
+          "sourceUrl": "https://ltrans-hunt.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Путёвка на птицу для охотников не из Питкярантского района",
+          "amountRub": 1000,
+          "unit": "сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ltrans-hunt.ru/price.html",
+          "checkedAt": "2026-12-29",
+          "period": "Прайс 2026–2027; с НДС"
+        },
+        {
+          "label": "Та же категория путёвки на птицу",
+          "amountRub": 10000,
+          "unit": "сезон",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ltrans-hunt.ru/price.html",
+          "checkedAt": "2026-12-29",
+          "period": "Прайс 2026–2027; с НДС"
+        }
+      ],
+      "sourceUrls": [
+        "https://ltrans-hunt.ru/",
+        "https://ltrans-hunt.ru/price.html"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "volkovskoe",
+      "name": "Волковское",
+      "region": "Свердловская область",
+      "locality": "Артинский городской округ, деревня Волково",
+      "operator": "ООО «Эверест»",
+      "website": "https://ohothozyaystvo.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (932) 603-98-63",
+          "sourceUrl": "https://ohothozyaystvo.ru/prices"
+        },
+        {
+          "kind": "email",
+          "value": "oxota_2024@mail.ru",
+          "sourceUrl": "https://ohothozyaystvo.ru/prices"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Тариф хозяйства на кабана до года (назван стоимостью лицензии)",
+          "amountRub": 25000,
+          "unit": "за особь",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohothozyaystvo.ru/prices",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; не государственный сбор"
+        },
+        {
+          "label": "Проживание с трёхразовым питанием",
+          "amountRub": 15000,
+          "unit": "человек / сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohothozyaystvo.ru/prices",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана"
+        }
+      ],
+      "sourceUrls": [
+        "https://ohothozyaystvo.ru/",
+        "https://ohothozyaystvo.ru/prices"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "novokozulskii",
+      "name": "ГМ охота клуб",
+      "region": "Красноярский край",
+      "locality": "Козульский район",
+      "operator": "ООО «Новокозульский леспромхоз»",
+      "website": "https://gm-ohota.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (923) 757-64-77",
+          "sourceUrl": "https://gm-ohota.ru/prays-list"
+        },
+        {
+          "kind": "email",
+          "value": "info@gm-ohota.ru",
+          "sourceUrl": "https://gm-ohota.ru/prays-list"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Охота на зайца с обслуживанием",
+          "amountRub": 1100,
+          "unit": "день",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://gm-ohota.ru/prays-list",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; осенне-зимний раздел, окончательная цена по договору"
+        },
+        {
+          "label": "Охота на лисицу с обслуживанием",
+          "amountRub": 1800,
+          "unit": "день",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://gm-ohota.ru/prays-list",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; осенне-зимний раздел, окончательная цена по договору"
+        }
+      ],
+      "sourceUrls": [
+        "https://gm-ohota.ru/",
+        "https://gm-ohota.ru/prays-list"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "dubrovinskoe",
+      "name": "Дубровинское",
+      "region": "Курганская область",
+      "locality": "Мишкинский район, село Дубровное, улица Советская, 102",
+      "operator": "Охотничье хозяйство «Дубровинское»",
+      "website": "https://dubrovinskoe45.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (919) 595-00-99",
+          "sourceUrl": "https://dubrovinskoe45.ru/"
+        },
+        {
+          "kind": "email",
+          "value": "oxota_dubrovnoe@mail.ru",
+          "sourceUrl": "https://dubrovinskoe45.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Путёвка на утку",
+          "amountRub": 1500,
+          "unit": "сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://dubrovinskoe45.ru/page/okhota",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; сайт обновлён 10.12.2026"
+        },
+        {
+          "label": "Проживание на базе",
+          "amountRub": 2000,
+          "unit": "человек / сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://dubrovinskoe45.ru/page/okhota",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; сайт обновлён 10.12.2026"
+        }
+      ],
+      "sourceUrls": [
+        "https://dubrovinskoe45.ru/",
+        "https://dubrovinskoe45.ru/page/okhota"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "trofey-tatarstan",
+      "name": "Трофей",
+      "region": "Республика Татарстан",
+      "locality": "Высокогорский район; контактный адрес — Казань, Вишневского, 26",
+      "operator": "РОО охотников РТ «Трофей»",
+      "website": "https://www.trofeyrt.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (960) 045-24-93",
+          "sourceUrl": "https://www.trofeyrt.ru/"
+        },
+        {
+          "kind": "email",
+          "value": "trofeyrt@gmail.com",
+          "sourceUrl": "https://www.trofeyrt.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Путёвка на зайца-русака",
+          "amountRub": 5300,
+          "unit": "путёвка",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://www.trofeyrt.ru/news.html",
+          "checkedAt": "2026-12-29",
+          "period": "Объявление хозяйства 2026–2027; длительность путёвки не указана"
+        },
+        {
+          "label": "Путёвка на бобра",
+          "amountRub": 2800,
+          "unit": "путёвка",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://www.trofeyrt.ru/news.html",
+          "checkedAt": "2026-12-29",
+          "period": "Объявление хозяйства 2026–2027; длительность путёвки не указана"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.trofeyrt.ru/",
+        "https://www.trofeyrt.ru/news.html"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "meshcherskoe-dorofeevo",
+      "name": "Мещерское — Дорофеево",
+      "region": "Московская область",
+      "locality": "Орехово-Зуевский район, деревня Дорофеево, 62Г",
+      "operator": "МГО ВФСО «Динамо»",
+      "website": "https://mgodynamo.ru/okhotoobshchestvo/okhotniche-rybolovnaya-baza-dorofeevo-okhotniche-rybolovnogo-khozyajstva-meshcherskoe",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (915) 176-15-64",
+          "sourceUrl": "https://mgodynamo.ru/okhotoobshchestvo/okhotniche-rybolovnaya-baza-dorofeevo-okhotniche-rybolovnogo-khozyajstva-meshcherskoe"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Охота на водоплавающую дичь",
+          "amountRub": 1500,
+          "unit": "день",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://mgodynamo.ru/okhotoobshchestvo/okhotniche-rybolovnaya-baza-dorofeevo-okhotniche-rybolovnogo-khozyajstva-meshcherskoe",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; для членов общества предусмотрены скидки"
+        },
+        {
+          "label": "Охота на полевую и болотно-луговую дичь",
+          "amountRub": 900,
+          "unit": "день",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://mgodynamo.ru/okhotoobshchestvo/okhotniche-rybolovnaya-baza-dorofeevo-okhotniche-rybolovnogo-khozyajstva-meshcherskoe",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; для членов общества предусмотрены скидки"
+        }
+      ],
+      "sourceUrls": [
+        "https://mgodynamo.ru/okhotoobshchestvo/okhotniche-rybolovnaya-baza-dorofeevo-okhotniche-rybolovnogo-khozyajstva-meshcherskoe"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "moskvoretskoe-krasnovidovo",
+      "name": "Москворецкое — Красновидово",
+      "region": "Московская область",
+      "locality": "Можайский район, посёлок Красновидово (база выдачи путёвок)",
+      "operator": "ОРХ «Москворецкое», филиал МСОО «МООиР»",
+      "website": "https://krasnovidovo.com/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (495) 198-16-56",
+          "sourceUrl": "https://krasnovidovo.com/prices/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Путёвка на пернатую дичь, кроме первых двух дней сезона",
+          "amountRub": 300,
+          "unit": "день",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://krasnovidovo.com/prices/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; въезд и дополнительные услуги оплачиваются отдельно"
+        },
+        {
+          "label": "Путёвка на пушные виды",
+          "amountRub": 6000,
+          "unit": "сезон",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://krasnovidovo.com/prices/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; въезд и дополнительные услуги оплачиваются отдельно"
+        }
+      ],
+      "sourceUrls": [
+        "https://krasnovidovo.com/",
+        "https://krasnovidovo.com/prices/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "manuilovskoe",
+      "name": "Мануйловское",
+      "region": "Новосибирская область",
+      "locality": "Болотнинский район, деревня Сабановка, улица Фермерская, 14А",
+      "operator": "Охотничье угодье «Мануйловское»",
+      "website": "https://ohota-nsk.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (913) 939-70-23",
+          "sourceUrl": "https://ohota-nsk.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Доставка к месту охоты и егерское обслуживание",
+          "amountRub": 3000,
+          "unit": "комплекс; длительность не указана",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohota-nsk.ru/trofei/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана"
+        },
+        {
+          "label": "Питание: три приёма пищи",
+          "amountRub": 1500,
+          "unit": "человек",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohota-nsk.ru/czeny/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; длительность не уточнена"
+        }
+      ],
+      "sourceUrls": [
+        "https://ohota-nsk.ru/",
+        "https://ohota-nsk.ru/trofei/",
+        "https://ohota-nsk.ru/czeny/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "kluchi-chelyabinsk",
+      "name": "Ключи",
+      "region": "Челябинская область",
+      "locality": "Пластовский район, село Поляновка, улица Центральная, 69",
+      "operator": "Охотничье угодье «Ключи»",
+      "website": "https://www.ohota-kluchi174.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (35134) 4-27-98",
+          "sourceUrl": "https://www.ohota-kluchi174.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Обслуживание одного охотника на охоте на лису или зайца",
+          "amountRub": 3000,
+          "unit": "человек / день",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://www.ohota-kluchi174.ru/services/okhota-na-lisu-i-zaytsa/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана"
+        },
+        {
+          "label": "Проживание: одно место в общей комнате",
+          "amountRub": 1000,
+          "unit": "койко-место / сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://www.ohota-kluchi174.ru/services/okhota-na-lisu-i-zaytsa/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ohota-kluchi174.ru/",
+        "https://www.ohota-kluchi174.ru/services/okhota-na-lisu-i-zaytsa/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
     }
   ]
 }

@@ -82,13 +82,17 @@ fun ReleaseV1HuntingRules(article: KnowledgeArticle) {
                     HuntingNoticePeriod.PUBLISHED_WINDOW -> "Дата входит в опубликованный период; право на охоту не подтверждено."
                     HuntingNoticePeriod.NOT_YET -> "Опубликованный период ещё не начался."
                     HuntingNoticePeriod.HISTORICAL -> "Прошедший период; не используйте как календарь нового сезона."
-                    HuntingNoticePeriod.UNVERIFIED_DATE -> "Не удалось оценить даты; проверьте официальную публикацию."
+                    HuntingNoticePeriod.UNVERIFIED_DATE -> if (notice.publishedOn.isBlank()) {
+                        "Точный день публикации не указан; действующую редакцию нужно проверить."
+                    } else {
+                        "Не удалось оценить даты; проверьте официальную публикацию."
+                    }
                 },
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(notice.scope, style = MaterialTheme.typography.bodySmall)
             if (notice.limitation.isNotBlank()) Text(notice.limitation, style = MaterialTheme.typography.bodySmall)
-            Text("${notice.authority}\nПубликация: ${notice.publishedOn}. Проверено наличие публикации: ${notice.checkedOn}.",
+            Text("${notice.authority}\nПубликация: ${notice.publishedOn.ifBlank { "дата не указана" }}. Проверено наличие публикации: ${notice.checkedOn}.",
                 style = MaterialTheme.typography.bodySmall)
             TextButton(onClick = { open(notice.sourceUrl) }) { Text("Открыть официальное уведомление") }
         }

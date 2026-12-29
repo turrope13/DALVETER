@@ -86,4 +86,4 @@ private val noticeRows = listOf(
 
 /** Stable species IDs only; no fuzzy matching or fallback from other regions. */
 fun huntingRuleNotices(articleId: String, regionId: String? = null): List<HuntingRuleNotice> =
-    noticeRows.filter { it.articleId == articleId && (regionId == null || it.regionId == regionId) }
+    (noticeRows + regionalHuntingNoticeRows).filter { it.articleId == articleId && (regionId == null || it.regionId == regionId) }

@@ -22,7 +22,13 @@ import ru.dikora.app.data.knowledge.KnowledgeCategory
 
 internal enum class ReleaseV1FishingRegion(val label: String) {
     OTHER("Другой регион / не выбран"), MOSCOW("Москва и Московская область"),
-    MURMANSK("Мурманская область"), SAKHALIN("Сахалинская область")
+    MURMANSK("Мурманская область"), SAKHALIN("Сахалинская область"),
+    BELGOROD("Белгородская область"), BRYANSK("Брянская область"), VLADIMIR("Владимирская область"),
+    VOLOGDA("Вологодская область"), IVANOVO("Ивановская область"), KALUGA("Калужская область"),
+    KOSTROMA("Костромская область"), KURSK("Курская область"), NIZHNY("Нижегородская область"),
+    OREL("Орловская область"), RYAZAN("Рязанская область"), SMOLENSK("Смоленская область"),
+    TAMBOV("Тамбовская область"), TVER("Тверская область"), TULA("Тульская область"), YAROSLAVL("Ярославская область"),
+    ASTRAKHAN("Астраханская область"), KALMYKIA("Республика Калмыкия"), CASPIAN("Каспийское море")
 }
 internal data class ReleaseV1FishingSource(val label: String, val url: String)
 private const val fishingIndex = "https://fish.gov.ru/dokumenty/spravochnaya-informacziya/"
@@ -41,7 +47,9 @@ internal val releaseV1FishingBasinSources = listOf(
 internal data class ReleaseV1FishingRule(
     val id: String, val region: ReleaseV1FishingRegion, val articleIds: Set<String>,
     val water: String, val period: String?, val notice: String, val sourceUrl: String,
-    val publishedOn: String?
+    val publishedOn: String?,
+    val primarySourceUrl: String? = null,
+    val primaryClause: String? = null
 )
 private val releaseV1FishingRuleRows = listOf(
     ReleaseV1FishingRule("moscow-coolers", ReleaseV1FishingRegion.MOSCOW, emptySet(),
@@ -71,7 +79,7 @@ private val releaseV1FishingRuleRows = listOf(
     ReleaseV1FishingRule("sakhalin-590", ReleaseV1FishingRegion.SAKHALIN, setOf("fish-pink-salmon"),
         "Восточно-Сахалинская подзона", null,
         "Приказ № 590 от 07.09.2026 меняет правила вылова горбуши. Обновления вступают в силу 11.12.2026 и 01.03.2027, а конкретный срок для вида требует проверки применимого пункта.", sakhalinSource, "02.12.2026")
-)
+) + releaseV1MoscowRegionalRows + releaseV1VolgaOrderRows
 internal fun releaseV1FishingRulesFor(articleId: String, region: ReleaseV1FishingRegion): List<ReleaseV1FishingRule> =
     releaseV1FishingRuleRows.filter { it.region == region && (it.articleIds.isEmpty() || articleId in it.articleIds) }
 
@@ -99,7 +107,10 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle) {
             Text(row.water, style = MaterialTheme.typography.titleMedium)
             if (row.period != null) Text("Период по источнику: ${row.period}")
             Text(row.notice)
-            TextButton(onClick = { open(row.sourceUrl) }) { Text("Официальное разъяснение" + (row.publishedOn?.let { " · $it" } ?: " · дата публикации не указана")) }
+            TextButton(onClick = { open(row.sourceUrl) }) { Text("Официальный источник" + (row.publishedOn?.let { " · $it" } ?: " · дата публикации не указана")) }
+            row.primarySourceUrl?.let { primary ->
+                TextButton(onClick = { open(primary) }) { Text("Нормативный акт · " + row.primaryClause.orEmpty()) }
+            }
         }
         Text("Перед выездом уточните водоём, участок, дату, вид, допустимые снасти, минимальный размер, суточную норму, особые условия и необходимость путёвки. Не проверены отдельно — не считать разрешёнными.")
         TextButton(onClick = { open(fishingGuide) }) { Text("Памятка Росрыболовства") }

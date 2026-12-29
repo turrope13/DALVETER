@@ -48,12 +48,27 @@ class ReleaseV1HuntingGroundsUiTest {
         compose.onNodeWithTag("v1-ground-tiss").assertIsDisplayed().performClick()
         compose.onNodeWithTag("v1-ground-open-map").assertDoesNotExist()
         compose.onNodeWithText("Точные координаты не подтверждены", substring = true).assertExists()
+        compose.onNodeWithTag("v1-ground-back").performScrollTo().performClick()
+        compose.onNodeWithTag("v1-grounds-search").performTextClearance()
+        compose.onNodeWithTag("v1-grounds-search").performTextInput("Л-Транс")
+        compose.onNodeWithText("Путёвка на птицу для охотников не из Питкярантского района", substring = true).assertExists()
+        compose.onNodeWithTag("v1-ground-l-trans-karelia").performClick()
+        compose.onAllNodesWithText("Прайс 2026–2027; с НДС", substring = true).assertCountEquals(2)
+        compose.onNodeWithTag("v1-ground-open-map").assertDoesNotExist()
+
     }
 
     @Test fun assetFactsRemainPartialAndInvalidSchemaFailsClosed() {
         val catalog = HuntingGroundCatalog.load(ApplicationProvider.getApplicationContext<Context>())
-        assertEquals(6, catalog.entries.size)
-        assertEquals(6, catalog.entries.map { it.region }.distinct().size)
+        assertEquals(17, catalog.entries.size)
+        assertEquals(16, catalog.entries.map { it.region }.distinct().size)
+        assertEquals(27, catalog.entries.sumOf { it.contacts.size })
+        assertEquals(33, catalog.entries.sumOf { it.prices.size })
+        val karelia = catalog.entries.single { it.id == "l-trans-karelia" }
+        assertEquals(listOf(1000, 10000), karelia.prices.map { it.amountRub })
+        assertEquals(listOf("сутки", "сезон"), karelia.prices.map { it.unit })
+        assertTrue(karelia.prices.all { it.period == "Прайс 2026–2027; с НДС" })
+        assertEquals("TEXT_ONLY", karelia.locationStatus)
         assertTrue(catalog.entries.all { it.registryStatus == "UNCONFIRMED" })
         assertEquals(listOf("kozhinskoe"), catalog.entries.filter { it.coordinates != null }.map { it.id })
         assertEquals("HISTORICAL", catalog.entries.first { it.id == "kozhinskoe" }.prices.single().qualifier)

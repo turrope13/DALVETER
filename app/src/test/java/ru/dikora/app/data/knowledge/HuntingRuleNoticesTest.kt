@@ -6,7 +6,7 @@ import org.junit.Test
 
 class HuntingRuleNoticesTest {
     @Test fun exactSpeciesAndRegionOnly() {
-        val wolf = huntingRuleNotices("mammals-wolf").single()
+        val wolf = huntingRuleNotices("mammals-wolf", "RU-MOS").single()
         assertEquals("RU-MOS", wolf.regionId)
         assertEquals("2026-08-01", wolf.startOn)
         assertEquals("2027-03-31", wolf.endOn)
@@ -18,7 +18,7 @@ class HuntingRuleNoticesTest {
     }
 
     @Test fun datedNoticeDoesNotRollOverOrInferPermission() {
-        val wolf = huntingRuleNotices("mammals-wolf").single()
+        val wolf = huntingRuleNotices("mammals-wolf", "RU-MOS").single()
         assertEquals(HuntingNoticePeriod.PUBLISHED_WINDOW, wolf.periodStatus(LocalDate.parse("2026-08-01")))
         assertEquals(HuntingNoticePeriod.PUBLISHED_WINDOW, wolf.periodStatus(LocalDate.parse("2027-03-31")))
         assertEquals(HuntingNoticePeriod.HISTORICAL, wolf.periodStatus(LocalDate.parse("2027-04-01")))
@@ -28,13 +28,13 @@ class HuntingRuleNoticesTest {
     }
 
     @Test fun sourceScopeAndLimitsRemainAttached() {
-        val hare = huntingRuleNotices("mammals-mountain-hare").single()
+        val hare = huntingRuleNotices("mammals-mountain-hare", "RU-MOS").single()
         assertEquals("2026-07-31", hare.publishedOn)
         assertEquals("2026-12-29", hare.checkedOn)
         assertTrue(hare.sourceUrl.startsWith("https://klh.mosreg.ru/"))
         assertTrue(hare.scope.contains("Общедоступные"))
         assertTrue(hare.limitation.contains("1 особь"))
-        assertTrue(huntingRuleNotices("mammal-eurasian-beaver").single().limitation.contains("не уточнён"))
+        assertTrue(huntingRuleNotices("mammal-eurasian-beaver", "RU-MOS").single().limitation.contains("не уточнён"))
         assertEquals(HuntingNoticePeriod.UNVERIFIED_DATE,
             hare.copy(startOn = "2026-02-30").periodStatus(LocalDate.parse("2026-12-29")))
         assertEquals(HuntingNoticePeriod.UNVERIFIED_DATE,
@@ -46,7 +46,7 @@ class HuntingRuleNoticesTest {
             "mammals-mountain-hare", "mammals-brown-hare", "mammal-eurasian-beaver",
             "mammals-squirrel", "mammals-stoat", "mammals-weasel", "mammals-pine-marten",
             "mammals-mink")
-        val notices = ids.flatMap { huntingRuleNotices(it) }
+        val notices = ids.flatMap { huntingRuleNotices(it, "RU-MOS") }
         assertEquals(11, notices.size)
         assertEquals(11, notices.map { it.articleId }.toSet().size)
         assertEquals(setOf("RU-MOS"), notices.map { it.regionId }.toSet())

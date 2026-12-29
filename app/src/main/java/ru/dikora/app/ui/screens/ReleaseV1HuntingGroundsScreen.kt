@@ -84,7 +84,7 @@ internal fun ReleaseV1HuntingGroundsScreen(
                             Text(ground.name, style = MaterialTheme.typography.titleMedium)
                             Text(ground.region, style = MaterialTheme.typography.bodyMedium)
                             val price = ground.prices.firstOrNull { it.qualifier != "HISTORICAL" }
-                            Text(if (price != null) "${priceText(price)} · уточнить" else "Актуальная цена не подтверждена",
+                            Text(if (price != null) "${price.label}: ${priceText(price)} · уточнить" else "Актуальная цена не подтверждена",
                                 style = MaterialTheme.typography.bodySmall)
                         }
                     }
