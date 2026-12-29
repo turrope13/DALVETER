@@ -1,0 +1,144 @@
+name: DALVETER V112 R2 isolated failure diagnostics
+on:
+  push:
+    branches: ['integration/dalveter-v112-isolated-diagnostics-20261229']
+    paths: ['.github/workflows/petro-v112-isolated-diagnostics.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v112-isolated-diagnostics
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v112-isolated-diagnostics-20261229' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '41e2eb57c0c62ee0038a7a7033fb33375916767f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v112-isolated-diagnostics]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      SOURCE: 41e2eb57c0c62ee0038a7a7033fb33375916767f
+      SOURCE_TREE: 90446532d90b7bbffc239ca975fe60611d933c42
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged R2 source and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-v112-isolated-diagnostics.yml')"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v112-diagnostic" >> "$GITHUB_ENV"
+      - name: Isolate exact class execution and report safe diagnostic receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/diagnostic.init.gradle" <<'GRADLE'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                      testLogging {
+                          events 'passed', 'failed', 'skipped'
+                          exceptionFormat 'full'
+                          showStandardStreams = false
+                      }
+                      beforeTest { descriptor ->
+                          println("DIAG_TEST_START ${descriptor.className}.${descriptor.name}")
+                      }
+                      afterTest { descriptor, result ->
+                          println("DIAG_TEST_END ${descriptor.className}.${descriptor.name} ${result.resultType} durationMs=${result.endTime-result.startTime}")
+                      }
+                  }
+              }
+          }
+          GRADLE
+          # Exact original methods are executed unchanged; six separate Gradle invocations,
+          # each with one class and fresh forked test JVM. No retry or continue-on-error gate.
+          cat >"$RUNNER_TEMP/expected.json" <<'JSON'
+          {
+            "ru.dikora.app.ui.ReleaseV111LocalRouteRootUiTest": ["localRouteCreateRenameAppendKeepsExistingCoordinatesIdsAndPlanLink"],
+            "ru.dikora.app.ui.ReleaseV106ReferenceAndLayoutUiTest": ["verticalReferenceHubGeometryNavigationAndStatePreservation", "v106AssetsDecodeCleanlyAndPreserveLegacyIcons", "enlargedReferenceCardsRemainIndependentAndReachable", "natureLibraryLargeTextNavigation"],
+            "ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest": ["homePreparationKeepsFiveDestinationsAndExistingGearEntry", "privateDiaryCreatesCompletesAndReadsBackWithoutChangingOldRows"],
+            "ru.dikora.app.data.journal.OrdinaryDiaryOperationGuardTest": ["createReadbackAndReopenNeverReplaySameIdOrNewOpen", "otherKindOpenAndAmbiguousRowsDenyBeforeMutation", "failedOrAmbiguousCommitDoesNotRetryAndPersistedOpenBlocksNewCreation", "receiptWithoutMatchingReadbackIsNeverConfirmed"],
+            "ru.dikora.app.data.journal.OrdinaryDiaryRoomGuardTest": ["restoreDenialStaleRowAndPendingPlaceLeaveRoomUnchangedAcrossRepositoryRecreation"],
+            "ru.dikora.app.ui.ReleaseV111LocalRouteGuardUiTest": ["delayedRealCommitLocksEveryTabAndBackUntilReadback", "blockedRestoreRequiresExplicitRetryAndDoesNotMutateBytes", "falseCommitAfterActualWriteIsUnconfirmedAndNeverReplayed", "readableUnknownFieldsCannotBeDiscardedByNewRoute", "staleEditorDoesNotOverwriteConcurrentActualRoute"]
+          }
+          JSON
+          cat >"$RUNNER_TEMP/receipt.py" <<'PY'
+          import json, pathlib, re, sys, xml.etree.ElementTree as ET
+          expected_file, cls, result_dir, exit_code = sys.argv[1:]
+          expected = set(json.load(open(expected_file))[cls])
+          cases=[]
+          for file in pathlib.Path(result_dir).glob('TEST-*.xml'):
+              cases.extend(ET.parse(file).getroot().findall('.//testcase'))
+          actual=[(c.attrib.get('classname'),c.attrib.get('name')) for c in cases]
+          exact=len(actual)==len(expected) and set(actual)=={(cls, name) for name in expected}
+          good=True
+          for c in cases:
+              bad=c.find('failure')
+              if bad is None: bad=c.find('error')
+              skipped=c.find('skipped') is not None
+              name=c.attrib.get('name','')
+              state='PASS' if bad is None and not skipped else ('SKIP' if skipped else 'FAIL')
+              print(f'DIAG_CASE {cls}.{name} {state} seconds={c.attrib.get("time", "?")}')
+              good &= state=='PASS'
+              if bad is not None:
+                  failure_type=bad.attrib.get('type','unknown')
+                  print('DIAG_TYPE', failure_type if re.fullmatch(r'[\w.$]+',failure_type) else 'unknown')
+                  # Only stack frame symbols+line numbers, not data, env vars, raw stderr, or arbitrary messages.
+                  frames=re.findall(r'^\s*at\s+([\w.$<>-]+\([\w.$-]+(?::\d+)?\))\s*$',bad.text or '',re.M)
+                  for frame in frames[:80]: print('DIAG_FRAME',frame)
+                  for cause in re.findall(r'^Caused by:\s+([\w.$]+)',bad.text or '',re.M): print('DIAG_CAUSE',cause)
+          print(f'DIAG_CLASS {cls} exact={exact} count={len(actual)} expected={len(expected)} gradleExit={exit_code} allPass={good}')
+          sys.exit(0 if exact and good and exit_code=='0' else 1)
+          PY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/diagnostic.init.gradle" :app:testDebugUnitTest)
+          failures=0
+          classes=0
+          while IFS= read -r cls; do
+            classes=$((classes+1))
+            # Runner-local generated test results only; never remove source or user files.
+            rm -rf app/build/test-results/testDebugUnitTest
+            echo "DIAG_CLASS_BEGIN $cls invocation=$classes"
+            set +e
+            bash gradlew "${args[@]}" --tests "$cls" >"$RUNNER_TEMP/diag-$classes.log" 2>&1
+            status=$?
+            set -e
+            # The fixture class/method names and receipt timing only, no raw Gradle log dump.
+            grep -E '^DIAG_TEST_(START|END) [A-Za-z0-9_.$]+( (SUCCESS|FAILURE|SKIPPED) durationMs=[0-9]+)?$' "$RUNNER_TEMP/diag-$classes.log" || true
+            if ! python3 "$RUNNER_TEMP/receipt.py" "$RUNNER_TEMP/expected.json" "$cls" app/build/test-results/testDebugUnitTest "$status"; then
+              failures=$((failures+1))
+            fi
+          done < <(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/expected.json")
+          test "$classes" -eq 6
+          printf 'DIAG_R2_ISOLATED classes=%s failed=%s expectedMethods=17 noPackaging=1 noPhysicalAcceptance=1\n' "$classes" "$failures"
+          test "$failures" -eq 0
