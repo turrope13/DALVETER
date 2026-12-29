@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,6 +48,7 @@ internal fun ReleaseV1HuntingGroundsScreen(
     var query by rememberSaveable { mutableStateOf("") }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     val selected = catalog?.entries?.firstOrNull { it.id == selectedId }
+    BackHandler(enabled = selected != null) { selectedId = null }
     if (catalog == null) {
         Text("Справочник угодий сейчас недоступен. Данные не удалось прочитать.",
             modifier = Modifier.padding(16.dp))

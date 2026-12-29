@@ -14,16 +14,18 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlin.math.ceil
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -72,24 +74,64 @@ internal fun ReleaseV1Shell(
     Scaffold(
         modifier = Modifier.testTag("release-v1-shell"),
         bottomBar = {
-            val compact = LocalConfiguration.current.screenWidthDp < 360 || LocalDensity.current.fontScale >= 1.5f
             Surface(tonalElevation = 3.dp) {
-                Column(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()) {
-                    ReleaseV1Tab.entries.chunked(if (compact) 2 else 5).forEach { group ->
-                        Row(Modifier.fillMaxWidth()) {
-                            group.forEach { item ->
-                                Box(
-                                    Modifier.weight(1f).heightIn(min = 56.dp)
-                                        .selectable(selected = tab == item, role = Role.Tab, onClick = {
-                                            if (tab != item) { articleId = null; selected = item.name }
-                                        }).padding(horizontal = 4.dp, vertical = 8.dp)
-                                        .testTag("release-v1-tab-" + item.name),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Text(item.label, textAlign = TextAlign.Center,
-                                        color = if (tab == item) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = if (tab == item) FontWeight.Bold else FontWeight.Medium,
-                                        style = MaterialTheme.typography.labelLarge)
+                BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()) {
+                    val density = LocalDensity.current
+                    val style = MaterialTheme.typography.labelLarge
+                    val measurer = rememberTextMeasurer()
+                    // Measure both selection font weights using the actual system scale.
+                    // Equal 160dp cells clipped the long Russian labels at 320dp / 200%.
+                    val textSizes = ReleaseV1Tab.entries.associateWith { item ->
+                        listOf(FontWeight.Medium, FontWeight.Bold).map { weight ->
+                            measurer.measure(AnnotatedString(item.label),
+                                style = style.copy(fontWeight = weight, textAlign = TextAlign.Center),
+                                maxLines = 1, softWrap = false)
+                        }
+                    }
+                    val requiredWidths = textSizes.mapValues { (_, layouts) ->
+                        val widthPx = layouts.maxOf { ceil(maxOf(it.size.width.toFloat(), it.multiParagraph.width)).toInt() }
+                        maxOf(48.dp, with(density) { widthPx.toDp() } + 10.dp)
+                    }
+                    val requiredTextHeights = textSizes.mapValues { (_, layouts) ->
+                        val heightPx = layouts.maxOf { layout ->
+                            ceil(maxOf(layout.size.height.toFloat(), layout.multiParagraph.height,
+                                if (layout.lineCount > 0) layout.getLineBottom(layout.lineCount - 1) else 0f)).toInt()
+                        }
+                        with(density) { heightPx.toDp() } + 2.dp
+                    }
+                    val groups = mutableListOf<MutableList<ReleaseV1Tab>>()
+                    var usedWidth = 0.dp
+                    for (item in ReleaseV1Tab.entries) {
+                        val required = requiredWidths.getValue(item)
+                        if (groups.isEmpty() || usedWidth + required > maxWidth) {
+                            groups.add(mutableListOf(item))
+                            usedWidth = required
+                        } else {
+                            groups.last().add(item)
+                            usedWidth += required
+                        }
+                    }
+                    Column(Modifier.fillMaxWidth()) {
+                        groups.forEach { group ->
+                            val equalWidth = maxWidth / group.size
+                            val equalCells = group.all { requiredWidths.getValue(it) <= equalWidth }
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                group.forEach { item ->
+                                    Box(
+                                        Modifier.weight(if (equalCells) 1f else requiredWidths.getValue(item).value)
+                                            .heightIn(min = 56.dp)
+                                            .selectable(selected = tab == item, role = Role.Tab, onClick = {
+                                                if (tab != item) { articleId = null; selected = item.name }
+                                            }).padding(horizontal = 4.dp, vertical = 8.dp)
+                                            .testTag("release-v1-tab-" + item.name),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Text(item.label, modifier = Modifier.heightIn(min = requiredTextHeights.getValue(item)),
+                                            textAlign = TextAlign.Center,
+                                            color = if (tab == item) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = if (tab == item) FontWeight.Bold else FontWeight.Medium,
+                                            style = style)
+                                    }
                                 }
                             }
                         }
