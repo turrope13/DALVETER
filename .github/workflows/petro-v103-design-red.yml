@@ -15,22 +15,22 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-v103-design-20261229' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '856b07bbd5dca04f79d45e093e118ab0254d59f3' && github.event.after == github.sha &&
+      github.event.before == '412ff7ca6eff9c5fff9828f1922d8e292b937953' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[v103-design-red]')
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     env:
-      SOURCE: 856b07bbd5dca04f79d45e093e118ab0254d59f3
-      SOURCE_TREE: 0a3c5e9c93859d3ad60f18f3200b66e063980b00
+      SOURCE: 412ff7ca6eff9c5fff9828f1922d8e292b937953
+      SOURCE_TREE: 000d78c32530a380839097d54d4452c6a4f7ef1d
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 8
+          fetch-depth: 0
           persist-credentials: false
           submodules: false
           lfs: false
@@ -41,7 +41,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
-          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-v103-design-red.yml' 'app/src/test/java/ru/dikora/app/ui/ReleaseV103DesignUiTest.kt' 'docs/superpowers/plans/2026-12-29-dalveter-v103-design.md')"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'M\t%s\n' '.github/workflows/petro-v103-design-red.yml')"
           test -z "$(git status --porcelain)"
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
           printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
