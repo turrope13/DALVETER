@@ -1,0 +1,482 @@
+name: DALVETER 1.0.4 premium 3D test pilot (legacy layout instability unresolved)
+on:
+  push:
+    branches: ['integration/petro-v104-next-pilot-build-20261229']
+    paths: ['.github/workflows/petro-v104-next-pilot-build.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-v104-next-pilot-build
+  cancel-in-progress: false
+jobs:
+  v104-no-native-pilot:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-v104-next-pilot-build-20261229' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '1c12a6617ec39401a401dd35b93222b9be25651c' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v104-next-pilot]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Bind exact next-pilot verification; retain separate unresolved legacy failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for job in 162478912357 162478912081; do
+            curl -fsSL --max-time 30 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/turrope13/DALVETER/actions/jobs/$job" -o "$RUNNER_TEMP/receipt-$job.json"
+          done
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import json,sys
+          from pathlib import Path
+          base=Path(sys.argv[1])
+          for job,run,head,name,conclusion in [
+              (162478912357,52517683348,'80639407dbc949359914c0e774481e172fc536f5','verify-next','success'),
+              (162478912081,52517683348,'80639407dbc949359914c0e774481e172fc536f5','verify-legacy','failure'),
+          ]:
+              j=json.loads((base/f'receipt-{job}.json').read_text())
+              assert j['id']==job and j['run_id']==run and j['head_sha']==head and j['name']==name
+              assert j['status']=='completed' and j['conclusion']==conclusion
+          print('V104_NEXT_PILOT_GATE exactNext13Lint0 legacy47of48EntryUnresolved1 noReleaseClaim1')
+          PY
+      - name: Verify exact candidate and provision isolated pinned toolkit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 1c12a6617ec39401a401dd35b93222b9be25651c
+          test "$(git rev-parse 'HEAD^^{tree}')" = 67994647876b5dd44b22e4f94c46b9791c631082
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v104-next-pilot-build.yml
+          test "$(git rev-parse HEAD^^)" = 129f33b57de70aa2aea0be7cdf415d2433e5817f
+          test "$(git rev-parse 'HEAD^^^{tree}')" = 39eeefa290dc94f5e32118599a35bda723521447
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/build.gradle.kts
+          python3 - <<'PY'
+          import subprocess
+          old=subprocess.check_output(['git','show','HEAD^^:app/build.gradle.kts'])
+          new=subprocess.check_output(['git','show','HEAD^:app/build.gradle.kts'])
+          assert old.count(b'versionCode = if (releaseNext) 6')==1
+          assert old.count(b'versionName = if (releaseNext) "1.0.3"')==1
+          assert new==old.replace(b'versionCode = if (releaseNext) 6',b'versionCode = if (releaseNext) 7').replace(b'versionName = if (releaseNext) "1.0.3"',b'versionName = if (releaseNext) "1.0.4"')
+          print('V104_METADATA_ONLY_DELTA_OK testedSource=129f33b57de70aa2aea0be7cdf415d2433e5817f')
+          PY
+          printf 'SOURCE=%s\nTREE=%s\n' "$(git rev-parse HEAD^)" "$(git rev-parse 'HEAD^^{tree}')"
+          test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+          grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          root="$RUNNER_TEMP/pilot-toolkit"
+          mkdir -p "$root"/{jdk,sdk/platforms,sdk/build-tools}
+          original_sdk="${ANDROID_HOME:?}"
+          echo "ORIGINAL_ANDROID_HOME=$original_sdk" >> "$GITHUB_ENV"
+          cd "$root"
+          curl -fsSL --retry 2 --max-time 180 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz' -o jdk.tar.gz
+          echo '0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  jdk.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/platform-35_r02.zip' -o platform.zip
+          echo '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform.zip' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/build-tools_r34-linux.zip' -o build-tools.zip
+          echo 'e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  build-tools.zip' | sha256sum -c -
+          echo 'd6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9  build-tools.zip' | sha1sum -c -
+          test "$(git hash-object build-tools.zip)" = e534f1d50e9ad6d40bd43896bcdcaf054c5089ea
+          tar -xzf jdk.tar.gz -C jdk --strip-components=1
+          unzip -q platform.zip -d sdk/platforms
+          unzip -q build-tools.zip -d sdk/build-tools
+          mv sdk/build-tools/android-14 sdk/build-tools/34.0.0
+          test "$(sha256sum sdk/platforms/android-35/android.jar | cut -d' ' -f1)" = 4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b
+          grep -Fx 'Pkg.Revision=34.0.0' sdk/build-tools/34.0.0/source.properties
+          cp -a "$original_sdk/licenses" sdk/licenses
+          echo "JAVA_HOME=$root/jdk" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$root/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$root/sdk" >> "$GITHUB_ENV"
+          echo "$root/jdk/bin" >> "$GITHUB_PATH"
+          echo "BUILD_TOOLS_EVIDENCE=Google original ZIP, exact official AOSP Git blob, independently corroborated SHA256; F-Droid signature expired, NOT release-grade authentication"
+      - name: Restore dependency cache (provisional; not independently verified)
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Actual first-edition independent debug build (no native AI)
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          bash gradlew --version
+          bash gradlew --no-daemon --no-parallel --max-workers=2 -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true :app:assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,zipfile
+          manifest=json.loads(Path('research/design/v104/ASSETS_MANIFEST.json').read_text())
+          assert len(manifest)==7
+          with zipfile.ZipFile('app/build/outputs/apk/debug/app-debug.apk') as z:
+              for name,item in manifest.items():
+                  data=z.read('assets/images/dalveter/v104/'+name)
+                  assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256']
+          print('V104_ORIGINAL_GRAPHICS_IN_APK_OK exact7 blender6 panorama1')
+          PY
+          mapfile -t configs < <(find app/build/generated -type f -path '*/ru/dikora/app/BuildConfig.java')
+          test "${#configs[@]}" = 1
+          grep -Eq 'boolean DALVETER_RELEASE_V1 = true;' "${configs[0]}"
+          grep -Eq 'boolean DALVETER_RELEASE_NEXT = true;' "${configs[0]}"
+          unzip -Z1 app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/v1-apk-entries.txt"
+          mkdir -p "$RUNNER_TEMP/pilot-evidence"
+          python3 - "$RUNNER_TEMP/pilot-evidence/native-allowlist.txt" <<'PY'
+          import hashlib,struct,sys,zipfile
+          from pathlib import Path
+          apk=Path('app/build/outputs/apk/debug/app-debug.apk')
+          root=Path.home()/'.gradle/caches/modules-2/files-2.1/androidx.graphics'
+          aars=sorted(a for a in root.rglob('*.aar') if a.relative_to(root).parts[0] in ('graphics-path','graphics-path-android'))
+          expected={'armeabi-v7a':40,'arm64-v8a':183,'x86':3,'x86_64':62}
+          with zipfile.ZipFile(apk) as az:
+              libs=[n for n in az.namelist() if n.startswith('lib/') and n.endswith('.so')]
+              assert libs and len(libs)==len(set(libs)),libs
+              out=[]
+              for n in libs:
+                  p=n.split('/')
+                  assert len(p)==3 and p[1] in expected and p[2]=='libandroidx.graphics.path.so',n
+                  raw=az.read(n)
+                  assert raw[:4]==b'\x7fELF' and raw[5]==1 and struct.unpack_from('<H',raw,18)[0]==expected[p[1]],n
+                  matches=[]
+                  for a in aars:
+                      with zipfile.ZipFile(a) as ar:
+                          jni='jni/'+p[1]+'/'+p[2]
+                          if jni in ar.namelist() and ar.read(jni)==raw:
+                              matches.append(str(a.relative_to(root)))
+                  assert len(matches)==1,(n,matches)
+                  out.append(n+' sha256='+hashlib.sha256(raw).hexdigest()+' exactAar='+matches[0])
+              out.append('V1_ANDROIDX_NATIVE_ALLOWLIST_OK entries='+str(len(libs))+' nativeAi=0 otherNative=0 byteExactAar=1')
+          Path(sys.argv[1]).write_text('\n'.join(out)+'\n')
+          for line in out: print(line)
+          PY
+          printf 'SOURCE=%s\nTREE=%s\nRELEASE_V1=true\nRELEASE_NEXT=true\nNATIVE_AI=false\nTESTED_SOURCE=129f33b57de70aa2aea0be7cdf415d2433e5817f\nNEXT_VERIFY_RUN=52517683348\nNEXT_VERIFY_JOB=162478912357\nLEGACY_COMBINED_RUN=52517683348\nLEGACY_ENTRY_UNRESOLVED=1\nLEGACY_COMPACT_UNRESOLVED=1\nTEST_PILOT_ONLY=true\n' "$(git rev-parse HEAD^)" "$(git rev-parse 'HEAD^^{tree}')" > "$RUNNER_TEMP/pilot-evidence/source.txt"
+          sha256sum app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-sha256.txt"
+          stat -c '%s' app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-bytes.txt"
+          find "$HOME/.gradle/caches/modules-2/files-2.1" -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/pilot-evidence/resolved-cache-sha256.txt"
+          echo "DEPENDENCY_RECEIPT=observed cache hashes, not verified upstream"
+      - name: Verify actual pilot manifest and developer signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          ev="$RUNNER_TEMP/pilot-evidence"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          analyzer="$ORIGINAL_ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          if ! test -x "$analyzer"; then analyzer=$(find "$ORIGINAL_ANDROID_HOME/cmdline-tools" -type f -path '*/bin/apkanalyzer' | head -1); fi
+          test -x "$analyzer"
+          "$analyzer" manifest print "$apk" > "$ev/packaged-manifest.xml"
+          "$bt/aapt2" dump xmltree --file AndroidManifest.xml "$apk" > "$ev/packaged-manifest-raw.txt"
+          "$bt/aapt2" dump badging "$apk" > "$ev/badging.txt"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" | tee "$ev/debug-signature.txt"
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" "$ev/debug-signature.txt"
+          "$bt/zipalign" -c -v 4 "$apk" > "$ev/zipalign.txt"
+          python3 -m unittest discover -s research -p test_packaged_manifest_policy.py -v
+          python3 - "$ev" <<'PY'
+          import json,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          sys.path.insert(0,'research')
+          from packaged_manifest_policy import A, inspect, reconcile_affinities
+          ev=Path(sys.argv[1])
+          root=ET.parse(ev/'packaged-manifest.xml').getroot()
+          assert root.get('package')=='ru.dikora.app.v1pilot', 'not isolated pilot'
+          assert root.get(A+'versionCode')=='7' and root.get(A+'versionName')=='1.0.4'
+          app=root.find('application')
+          assert app is not None and app.get(A+'debuggable')=='true'
+          for node in app:
+              if node.tag in ('activity','activity-alias','service','receiver','provider'):
+                  assert '.' in node.get(A+'name','') and not node.get(A+'name','').startswith('.'), 'unqualified component'
+          assert any(n.get(A+'name')=='ru.dikora.app.MainActivity' for n in app.findall('activity'))
+          normalized=reconcile_affinities(root,(ev/'packaged-manifest-raw.txt').read_text())
+          normalized.set('package','ru.dikora.app')
+          report=inspect(normalized)
+          report.update(actualPackage=root.get('package'),debuggable=True,scope='isolated pilot manifest; no release approval')
+          (ev/'manifest-policy.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          assert not report['findings'],report['findings']
+          PY
+          touch "$RUNNER_TEMP/pilot-evidence/manifest-pass"
+      - name: Smoke actual first-edition offline navigation on disposable API35 emulator
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$ORIGINAL_ANDROID_HOME"
+          export ANDROID_HOME="$sdk" ANDROID_SDK_ROOT="$sdk" ANDROID_AVD_HOME="$RUNNER_TEMP/pilot-avd"
+          export PATH="$sdk/emulator:$sdk/platform-tools:$sdk/cmdline-tools/latest/bin:$PATH"
+          test -c /dev/kvm
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+          if [[ ! -x "$sdk/emulator/emulator" || ! -x "$sdk/platform-tools/adb" || ! -f "$sdk/system-images/android-35/google_apis/x86_64/system.img" ]]; then
+            sdkmanager --sdk_root="$sdk" --install 'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+          fi
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-v1 --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-v1 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/pilot-emulator.log" 2>&1 < /dev/null &
+          trap 'timeout 20 adb emu kill || true' EXIT
+          adb start-server
+          deadline=$((SECONDS+360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+          adb shell input keyevent 82
+          adb shell wm size 1080x2400
+          adb shell wm density 440
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          adb shell am start -W -n ru.dikora.app.v1pilot/ru.dikora.app.MainActivity
+          python3 - "$RUNNER_TEMP/pilot-evidence/smoke.txt" <<'PYCODE'
+          import re,subprocess,sys,time,xml.etree.ElementTree as ET
+          from pathlib import Path
+          package='ru.dikora.app.v1pilot'
+          tabs={'Главная','Карта','Сообщество','Справочник','Настройки'}
+          screen_dir=Path(sys.argv[1]).parent/'screens'
+          screen_dir.mkdir()
+          def adb(*args,timeout=20):
+              return subprocess.run(['adb',*args],check=True,capture_output=True,timeout=timeout).stdout
+          def nodes():
+              adb('shell','uiautomator','dump','/data/local/tmp/dv-v1.xml')
+              xml=adb('exec-out','cat','/data/local/tmp/dv-v1.xml')
+              return [n for n in ET.fromstring(xml).iter('node') if n.get('package')==package]
+          def labels(rows):
+              return {v for n in rows for v in (n.get('text',''),n.get('content-desc',''))}
+          def wait(predicate,description):
+              deadline=time.monotonic()+70
+              while time.monotonic()<deadline:
+                  try:
+                      rows=nodes()
+                      if predicate(rows): return rows
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(2)
+              raise AssertionError('Visible v104 UI missing: '+description)
+          def tap(rows,label,bottom=False):
+              choices=[]
+              for node in rows:
+                  if node.get('text')!=label and node.get('content-desc')!=label: continue
+                  b=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',node.get('bounds',''))
+                  if b:
+                      x1,y1,x2,y2=map(int,b.groups())
+                      if x2>x1 and y2>y1: choices.append((y2, (x1+x2)//2, (y1+y2)//2))
+              assert choices,'No visible control: '+label
+              _,x,y=(max(choices) if bottom else min(choices))
+              adb('shell','input','tap',str(x),str(y))
+          def capture(name):
+              raw=adb('exec-out','screencap','-p',timeout=30)
+              assert raw.startswith(b'\x89PNG\r\n\x1a\n') and 1000<len(raw)<10*1024*1024
+              (screen_dir/(name+'.png')).write_bytes(raw)
+          rows=wait(lambda r:tabs<=labels(r) and {'Погода','DALVETER','Подготовка к выезду','Иллюстрация · не прогноз'}<=labels(r),'five tabs and weather status')
+          capture('01-home')
+          tap(rows,'Справочник',True)
+          rows=wait(lambda r:{'DALVETER','Животные','Рыбы','Баллистика','Поиск','Бекас'}<=labels(r),'three reference tabs and animal search')
+          capture('04-reference-animals')
+          tap(rows,'Бекас')
+          rows=wait(lambda r:{'Бекас','К списку'}<=labels(r) and 'Проверяем иллюстрацию…' not in labels(r),'animal detail')
+          capture('09-animal-detail')
+          tap(rows,'К списку')
+          rows=wait(lambda r:{'Бекас','Поиск'}<=labels(r),'back to animal list')
+          tap(rows,'Рыбы')
+          rows=wait(lambda r:'Поиск' in labels(r) and 'Рыбы' in labels(r) and 'Амурская щука' in labels(r),'fish encyclopedia search')
+          capture('06-reference-fish')
+          tap(rows,'Амурская щука')
+          rows=wait(lambda r:{'Амурская щука','К списку'}<=labels(r) and 'Проверяем иллюстрацию…' not in labels(r),'fish detail')
+          capture('10-fish-detail')
+          tap(rows,'К списку')
+          rows=wait(lambda r:{'Амурская щука','Поиск'}<=labels(r),'back to fish list')
+          tap(rows,'Баллистика')
+          rows=wait(lambda r:'Баллистика: общие сведения' in labels(r),'general reference only')
+          capture('11-general-reference')
+          tap(rows,'Карта',True)
+          rows=wait(lambda r:'Обзор Северной Евразии' in labels(r) and 'Выбрать хозяйство или угодье' in labels(r),'bundled overview and grounds entry')
+          capture('02-map')
+          tap(rows,'Выбрать хозяйство или угодье')
+          rows=wait(lambda r:'Угодья и хозяйства' in labels(r),'grounds directory')
+          capture('07-grounds')
+          tap(rows,'Главная',True)
+          rows=wait(lambda r:'Подготовка к выезду' in labels(r),'home preparation entry')
+          tap(rows,'Подготовка к выезду')
+          rows=wait(lambda r:'Что взять?' in labels(r),'preparation editor')
+          capture('08-preparation')
+          tap(rows,'Сообщество',True)
+          rows=wait(lambda r:'Локальная подготовка · сетевые функции не подключены' in labels(r),'local-only community status')
+          capture('03-community')
+          tap(rows,'Настройки',True)
+          rows=wait(lambda r:{'DALVETER','Гость · локальный профиль'}<=labels(r),'settings and profile')
+          capture('05-settings')
+          if 'Стиль, цвета и оформление' not in labels(rows):
+              adb('shell','input','swipe','540','1300','540','650','300')
+          rows=wait(lambda r:'Стиль, цвета и оформление' in labels(r),'reachable appearance action')
+          adb('shell','rm','-f','/data/local/tmp/dv-v1.xml')
+          assert adb('shell','pidof',package).strip()
+          assert len(list(screen_dir.glob('*.png')))==11
+          receipt='V104_SYNTHETIC_LAUNCH_PASS api35 fiveTabs=1 reference3=1 animals=1 fish=1 bundledMap=1 grounds=1 preparation=1 communityLocal=1 settings=1 screens=11 details2=1 generalReference=1 originalGraphics7=1 onlineMapConsent=0 physicalPhone=0 runnerDebugSignatureOnly=1'
+          Path(sys.argv[1]).write_text(receipt+'\n',encoding='utf-8')
+          print(receipt)
+          PYCODE
+          adb logcat -d -b crash -t 300 > "$RUNNER_TEMP/pilot-crash.log"
+          ! grep -F 'ru.dikora.app.v1pilot' "$RUNNER_TEMP/pilot-crash.log"
+          touch "$RUNNER_TEMP/pilot-evidence/smoke-pass"
+      - name: Encrypt private APK only after manifest and emulator verification
+        id: encrypt
+        shell: bash
+        run: |
+          set -euo pipefail
+          ev="$RUNNER_TEMP/pilot-evidence"
+          test -f "$ev/manifest-pass" && test -f "$ev/smoke-pass"
+          cert="$RUNNER_TEMP/recipient-cert.pem"
+          cat > "$cert" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEPTCCAqWgAwIBAgIUWfbGtxAva1kOgSOk8YAbUVWcwtgwDQYJKoZIhvcNAQEL
+          BQAwLjEsMCoGA1UEAwwjREFMVkVURVIgVjEgdGVzdCBhcnRpZmFjdCByZWNpcGll
+          bnQwHhcNMjYxMjI5MDUwNjIyWhcNMjcwMTEyMDUwNjIyWjAuMSwwKgYDVQQDDCNE
+          QUxWRVRFUiBWMSB0ZXN0IGFydGlmYWN0IHJlY2lwaWVudDCCAaIwDQYJKoZIhvcN
+          AQEBBQADggGPADCCAYoCggGBANdWFcL17l2vQ+Gq+63UVbJGpUriC9ikaKWfzP8A
+          yLMMMYTNuG3TWQg/fk065fTYbwl9IwPG3LbxOTyFx+B4Ggmjhul/Z23ebiwN3oxk
+          G38fmSt8ROg/pq3zuciKCpKVlU2EZnQmjNkggjbhVmUfbLp5MGlCYsJUEACutzRW
+          4sXL9QnZ7FsMJTdHcMHfm98NGph9jA4iuHLClcunDpZmpNxAeOl1AXLjrIcabxhY
+          jMQAezB3gnPm8iuonmvalRnlfs3z3yQI95bh9aD8RIoitp7hdSWs0LkloazCvOJB
+          OBztMwDUsTMSBKXTayQWEbdlqnlZIdq9vrFuyyIR+ETv3qfTOL3QauSI3h3YujLQ
+          9HrbeBE5MBRSKXWVhJoGR16EX4XKQ8U1sXtemyAQZmE6zifOcrsoODnkB0jfaol/
+          8xj88lqqy86VR8xG9270lfKSsDD6ki+YoI8D0L3vEn91zmrI2mTXphF00nhirw3f
+          cCeTH1X4uj0VkbK1/l980nhnHwIDAQABo1MwUTAdBgNVHQ4EFgQUP1l5o95HcOs2
+          vQAzfGz3lJ4+7U4wHwYDVR0jBBgwFoAUP1l5o95HcOs2vQAzfGz3lJ4+7U4wDwYD
+          VR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAXFRj+C5pLzK3vjD6N3s9
+          pX2mOIBln9vfFUJvTTxZTE5vrRR0lyE3iVO5LW2ZFgBi+Vz4nFNIWzHcC38a4j2N
+          70JNiNq72Pal5+7YVB1G523za3OzFKuEN4BqEMNr7ff4d5uVj5XTUQvpdF0tINoY
+          jcY+xj5Z+VwZ/kyjojKwLGIMTOv0sMq4t/LGE63fzWS6cqXaYjuxzEo40JlxQ857
+          IXAkCRtMpaoj308JYrpH7Ynm6Xh506tRjySFqx9Ju1PptgeSmB2UF4UorAgrTA4k
+          GMC5FhJSozYiNq4Gxx5SyQzCMGllUny3PinuIARMeOM5THs7hi317QwQaM16tKXq
+          qiMi95QK3mobcCLrT0OiRkADH7v0Cq8O8JqmFT4vVMGfSJwJlvX79XIS7imO9WMW
+          Yo8jQpEmhWvn+ZPHsKNJT0ft8FQfy67MFiD9dxB2TodXBMQ8sGvYO1Slg4ODnSXz
+          ouiRY/TA0lCT2s1h9IQuQTXA+3rAjTcmuikPLxcZu4k/
+          -----END CERTIFICATE-----
+          CERT
+          test "$(openssl x509 -in "$cert" -noout -fingerprint -sha256 | cut -d= -f2)" = '42:90:27:C8:29:F7:E3:CD:3E:3F:49:67:9C:75:2E:7C:EA:62:3F:1F:4E:0D:D2:1F:FE:91:14:77:2D:93:A6:C4'
+          openssl x509 -in "$cert" -checkend 0 -noout
+          out="$RUNNER_TEMP/private-pilot-upload"
+          mkdir -p "$out"
+          openssl cms -encrypt -aes-256-gcm -binary -in app/build/outputs/apk/debug/app-debug.apk -outform DER -out "$out/pilot.apk.cms" "$cert"
+          (cd "$out"; sha256sum pilot.apk.cms > cms-sha256.txt)
+          cp "$ev/"{source.txt,apk-sha256.txt,apk-bytes.txt,debug-signature.txt,manifest-policy.json,badging.txt,resolved-cache-sha256.txt,zipalign.txt,smoke.txt,native-allowlist.txt} "$out/"
+          test "$(find "$out" -maxdepth 1 -type f -name '*.apk' -o -name '*.aab' | wc -l)" = 0
+          test -s "$out/pilot.apk.cms"
+          cat "$out/cms-sha256.txt"
+          mkdir -p "$RUNNER_TEMP/v1-chunks" "$RUNNER_TEMP/v1-receipts"
+          split -b 20m -d -a 2 "$out/pilot.apk.cms" "$RUNNER_TEMP/v1-chunks/chunk-"
+          cp "$out/"*.txt "$out/"*.json "$RUNNER_TEMP/v1-receipts/"
+          (cd "$RUNNER_TEMP/v1-chunks"; sha256sum chunk-* > "$RUNNER_TEMP/v1-receipts/chunks-sha256.txt")
+          count="$(find "$RUNNER_TEMP/v1-chunks" -maxdepth 1 -type f | wc -l)"
+          test "$count" -ge 1 && test "$count" -le 8
+          mkdir -p "$RUNNER_TEMP/v104-capture-cms"
+          python3 - "$ev" "$RUNNER_TEMP/v104-capture.zip" <<'PY'
+          import sys,zipfile
+          from pathlib import Path
+          ev=Path(sys.argv[1]); files=sorted((ev/'screens').glob('*.png'))
+          assert len(files)==11
+          with zipfile.ZipFile(sys.argv[2],'w',zipfile.ZIP_DEFLATED) as z:
+              for p in files: z.write(p,p.name)
+              for n in ('source.txt','smoke.txt','apk-sha256.txt','manifest-policy.json'): z.write(ev/n,n)
+              z.writestr('provenance.txt','Actual Android 15 emulator capture of runner-signed build, not a physical phone or locally re-signed user copy. No online map consent.\n')
+          with zipfile.ZipFile(sys.argv[2]) as z: assert z.testzip() is None
+          PY
+          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/v104-capture.zip" -outform DER -out "$RUNNER_TEMP/v104-capture-cms/capture.zip.cms" "$cert"
+          (cd "$RUNNER_TEMP/v104-capture-cms"; sha256sum capture.zip.cms > cms-sha256.txt)
+          printf 'V104_CAPTURE_ZIP '; sha256sum "$RUNNER_TEMP/v104-capture.zip" | cut -d' ' -f1
+          echo "part_count=$count" >> "$GITHUB_OUTPUT"
+          printf "V1_CMS_PARTS=%s\n" "$count"
+      - name: Upload encrypted actual emulator screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v104-screens-cms
+          path: ${{ runner.temp }}/v104-capture-cms/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload small verified receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-receipts
+          path: ${{ runner.temp }}/v1-receipts/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 00
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 1 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-00
+          path: ${{ runner.temp }}/v1-chunks/chunk-00
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 01
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 2 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-01
+          path: ${{ runner.temp }}/v1-chunks/chunk-01
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 02
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 3 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-02
+          path: ${{ runner.temp }}/v1-chunks/chunk-02
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 03
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 4 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-03
+          path: ${{ runner.temp }}/v1-chunks/chunk-03
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 04
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 5 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-04
+          path: ${{ runner.temp }}/v1-chunks/chunk-04
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 05
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 6 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-05
+          path: ${{ runner.temp }}/v1-chunks/chunk-05
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 06
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 7 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-06
+          path: ${{ runner.temp }}/v1-chunks/chunk-06
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 07
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 8 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-07
+          path: ${{ runner.temp }}/v1-chunks/chunk-07
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup raw package
+        if: always()
+        shell: bash
+        run: rm -f app/build/outputs/apk/debug/app-debug.apk
+
