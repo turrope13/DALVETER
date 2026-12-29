@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -53,12 +54,15 @@ class WeatherHubScreenComposeTest {
                 }
             }
         }
+        for (tab in listOf("now", "hourly", "weekly", "places", "diary")) {
+            compose.onNodeWithTag("weather-hub-tab-$tab").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
         compose.onNodeWithTag("weather-now-caption").assertTextContains("не текущая погода", substring = true)
         compose.onNodeWithTag("weather-hub-tab-hourly").performClick()
         compose.onNodeWithTag("weather-hourly-accessible-table").assertIsDisplayed()
-        compose.onNodeWithTag("weather-hub-tab-places").performClick()
-        compose.onNodeWithTag("weather-region-search").performTextInput("Владивосток")
-        compose.onNodeWithTag("weather-region-RU-PRI").performClick()
+        compose.onNodeWithTag("weather-hub-tab-places").assertIsDisplayed().performClick().assertIsSelected()
+        compose.onNodeWithTag("weather-region-search").performScrollTo().assertIsDisplayed().performTextInput("Владивосток")
+        compose.onNodeWithTag("weather-region-RU-PRI").performScrollTo().assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals("RU-PRI", pickedRegion) }
     }
 }

@@ -54,6 +54,7 @@ internal enum class WeatherHubTab(val title: String) {
  * - Supports Light & Dark themes, 200% fontScale and 320dp width (switches chart to accessible list).
  * - All active touch targets >= 48dp; TalkBack semantics and headings preserved.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun WeatherHubScreen(
     uiState: WeatherUiState,
@@ -123,24 +124,36 @@ internal fun WeatherHubScreen(
             }
         }
 
-        // 5 internal sections rail
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 4.dp)
-                .testTag("weather-hub-tabs"),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            WeatherHubTab.entries.forEach { tab ->
-                FilterChip(
-                    selected = activeTab == tab,
-                    onClick = { activeTab = tab },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("weather-hub-tab-${tab.name.lowercase(Locale.ROOT)}"),
-                    label = { Text(tab.title) },
-                )
+        // All internal destinations must remain reachable at 320dp / 200% font.
+        // On compact layouts wrap the labels instead of making off-screen chips clickable
+        // through a horizontally scrolling semantics tree.
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val compactRail = maxWidth < 360.dp || LocalDensity.current.fontScale >= 1.3f
+            val tabs: @Composable () -> Unit = {
+                WeatherHubTab.entries.forEach { tab ->
+                    FilterChip(
+                        selected = activeTab == tab,
+                        onClick = { activeTab = tab },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                            .testTag("weather-hub-tab-${tab.name.lowercase(Locale.ROOT)}"),
+                        label = { Text(tab.title) },
+                    )
+                }
+            }
+            if (compactRail) {
+                FlowRow(
+                    Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
+                        .testTag("weather-hub-tabs"),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    maxItemsInEachRow = 2,
+                ) { tabs() }
+            } else {
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp, vertical = 4.dp).testTag("weather-hub-tabs"),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) { tabs() }
             }
         }
 
@@ -150,7 +163,7 @@ internal fun WeatherHubScreen(
             Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(key(activeTab) { rememberScrollState() })
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
