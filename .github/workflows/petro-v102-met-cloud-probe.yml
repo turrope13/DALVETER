@@ -1,0 +1,80 @@
+name: MET accepted-provider cloud reachability check
+on:
+  push:
+    branches: ['research/petro-v102-met-cloud-probe-20261229']
+    paths: ['.github/workflows/petro-v102-met-cloud-probe.yml']
+permissions: {}
+concurrency:
+  group: dalveter-met-cloud-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/research/petro-v102-met-cloud-probe-20261229' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'e3a0580e72d418a3be836f90a78e2708e0a7ed92' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v102-met-cloud-check]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Single identified HTTPS forecast request, generic city, no user data
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/met-cache"
+          cat >"$RUNNER_TEMP/met-cache/check_met.py" <<'PY'
+          import datetime as dt, email.utils, gzip, hashlib, io, json, math, ssl, urllib.parse, urllib.request, urllib.error, zlib
+          from pathlib import Path
+          # Generic Kazan public city point, NOT user GPS. Operator accepted MET terms 29.12.2026.
+          url='https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=55.79&lon=49.12'
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  p=urllib.parse.urlsplit(newurl)
+                  if p.scheme!='https' or p.hostname!='api.met.no':
+                      raise urllib.error.HTTPError(newurl,code,'unsafe redirect',headers,fp)
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          opener=urllib.request.build_opener(SafeRedirect, urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+          try:
+              with opener.open(urllib.request.Request(url,headers={'User-Agent':'DALVETER/1.0.2 https://github.com/turrope13/DALVETER','Accept':'application/json','Accept-Encoding':'gzip, deflate'}),timeout=20) as res:
+                  code=res.status; headers=dict(res.headers.items()); b=res.read(1024*1024+1)
+                  print('V102_MET_HTTP',code,'bytes',len(b))
+          except urllib.error.HTTPError as e:
+              print('V102_MET_HTTP',e.code,'no_forecast_no_retry')
+              raise SystemExit(0)
+          except (urllib.error.URLError,TimeoutError) as e:
+              print('V102_MET_NETWORK_UNAVAILABLE',type(e).__name__,'no_retry')
+              raise SystemExit(0)
+          assert code in (200,203) and 1<=len(b)<=1024*1024
+          enc=next((v.lower() for k,v in headers.items() if k.lower()=='content-encoding'),'')
+          if enc=='gzip':
+              with gzip.GzipFile(fileobj=io.BytesIO(b)) as gz: b=gz.read(2*1024*1024+1)
+          elif enc=='deflate':
+              dec=zlib.decompressobj(); b=dec.decompress(b,2*1024*1024+1); assert dec.eof
+          else: assert enc in ('','identity')
+          assert 1<=len(b)<=2*1024*1024
+          def hdr(name): return next((v for k,v in headers.items() if k.lower()==name.lower()),None)
+          expires=hdr('Expires'); modified=hdr('Last-Modified')
+          assert expires and modified
+          expiry=email.utils.parsedate_to_datetime(expires)
+          lm=email.utils.parsedate_to_datetime(modified)
+          received=dt.datetime.now(dt.timezone.utc)
+          assert expiry.tzinfo and lm.tzinfo
+          # Cache before reading the forecast. One call; never repeat before both expiry and 3h.
+          out=Path(__file__).parent
+          (out/'forecast.json').write_bytes(b)
+          receipt={'source':'MET Norway','license':'CC BY 4.0','url':url,'receivedUtc':received.isoformat(),'expires':expires,'lastModified':modified,'nextEarliestUtc':max(expiry,received+dt.timedelta(hours=3)).isoformat(),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'deprecated':code==203,'personalLocation':False}
+          (out/'cache-receipt.json').write_text(json.dumps(receipt),encoding='utf-8')
+          doc=json.loads(b); assert doc['type']=='Feature'
+          series=doc['properties']['timeseries']; assert 1<=len(series)<=500
+          first=series[0]; data=first['data']['instant']['details']
+          fields=('air_temperature','wind_speed','air_pressure_at_sea_level')
+          assert all(isinstance(data.get(k),(int,float)) and math.isfinite(data[k]) for k in fields)
+          assert all(isinstance(row.get('time'),str) for row in series)
+          print('V102_MET_FORECAST_OK rows='+str(len(series))+' fields='+str(len(fields))+' cache=1 personalLocation=0 noRetry=1 deprecated='+str(int(code==203)))
+          print('V102_MET_RECEIPT',json.dumps(receipt,sort_keys=True))
+          PY
+          python3 -I -B "$RUNNER_TEMP/met-cache/check_met.py"
