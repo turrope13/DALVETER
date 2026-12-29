@@ -1,0 +1,149 @@
+{
+  "baseRevision": 60,
+  "baseCommit": "e41f2b1d02d347dff9969c094cb4e46313917b47",
+  "baseCatalogSha256": "9b1a16ed236de221b08002ac7d4838d7cc5c6fb24fdecd784e0d4c31fbb8c77d",
+  "basePhotoCreditsSha256": "9ba72388e4f7bd551b44f84195be8b7d6c06f6371dda98dda70ae0b261ebd3db",
+  "candidateRevision": 61,
+  "productionAllowed": false,
+  "reason": "R60 and R61 need independent Android gallery acceptance; no new legal claims.",
+  "photoAdditions": [
+    {
+      "speciesId": "insects-two-spot",
+      "scientificName": "Adalia bipunctata",
+      "title": "Двухточечная божья коровка",
+      "oldPath": null,
+      "newPath": "knowledge/photos/6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef.webp",
+      "originalSha256": "e5417a51d3f4f6cdffe1a62b91bfb11ef1b6ecd656974c7c8fb3428954c67f89",
+      "appSha256": "6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef",
+      "bytes": 34514,
+      "checkedOn": "2026-12-29",
+      "credit": {
+        "author": "Matthieu Sontag (Mirgolth) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adalia_bipunctata.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Adalia_bipunctata.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Двухточечная божья коровка (Adalia bipunctata), фотография автора во Франции; исходник 480×592.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef.webp",
+        "sha256": "6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef"
+      }
+    },
+    {
+      "speciesId": "mammal-caspian-seal",
+      "scientificName": "Pusa caspica",
+      "title": "Каспийская нерпа",
+      "oldPath": null,
+      "newPath": "knowledge/photos/ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369.webp",
+      "originalSha256": "9818099f41d5e575f56eaadadc1a7426d4adb70c4b0c0a1cf705c59d344de62b",
+      "appSha256": "ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369",
+      "bytes": 85884,
+      "checkedOn": "2026-12-29",
+      "credit": {
+        "author": "Aboutaleb Nadri / Mehr News Agency",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caspian_seal_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Caspian_seal_02.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Каспийская нерпа (Pusa caspica), выпуск спасённого животного; лицензия исходника проверена Commons 4nn1l2.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369.webp",
+        "sha256": "ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369"
+      }
+    },
+    {
+      "speciesId": "mammal-asian-black-bear",
+      "scientificName": "Ursus thibetanus",
+      "title": "Белогрудый медведь",
+      "oldPath": null,
+      "newPath": "knowledge/photos/bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6.webp",
+      "originalSha256": "80c6f94cf78abd67831f2fb2b338f05db4ffd6b7ecff0e42d905210f3d490768",
+      "appSha256": "bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6",
+      "bytes": 226546,
+      "checkedOn": "2026-12-29",
+      "credit": {
+        "author": "H. Zell",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ursus_thibetanus_01.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Ursus_thibetanus_01.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Белогрудые медведи (Ursus thibetanus) в парке Sigean; запечатлены особи в неволе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6.webp",
+        "sha256": "bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6"
+      }
+    },
+    {
+      "speciesId": "bird-white-headed-duck",
+      "scientificName": "Oxyura leucocephala",
+      "title": "Савка",
+      "oldPath": null,
+      "newPath": "knowledge/photos/a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c.webp",
+      "originalSha256": "527dd2a13ebfc8de2f031b209aa36df2e39da930a5ac9847e537e3effc6cd6d5",
+      "appSha256": "a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c",
+      "bytes": 106850,
+      "checkedOn": "2026-12-29",
+      "credit": {
+        "author": "Dick Daniels (carolinabirds.org)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:White-headed_Duck_(Oxyura_leucocephala)_RWD1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/White-headed_Duck_%28Oxyura_leucocephala%29_RWD1.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Савка (Oxyura leucocephala), фотография из Sylvan Heights Waterfowl Park.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c.webp",
+        "sha256": "a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c"
+      }
+    },
+    {
+      "speciesId": "ru-gbif-2495414",
+      "scientificName": "Columba livia",
+      "title": "Сизый голубь",
+      "oldPath": null,
+      "newPath": "knowledge/photos/397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de.webp",
+      "originalSha256": "03e50a08974665349b2610bacfe77d9210825b083c1a5f50ad4c2e8ff32735f4",
+      "appSha256": "397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de",
+      "bytes": 98084,
+      "checkedOn": "2026-12-29",
+      "credit": {
+        "author": "MPF",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Columba_livia.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Columba_livia.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Сизый голубь (Columba livia), городская одичавшая особь с окраской, близкой к дикому типу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de.webp",
+        "sha256": "397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de"
+      }
+    },
+    {
+      "speciesId": "ru-gbif-5229167",
+      "scientificName": "Milvus migrans",
+      "title": "Чёрный коршун",
+      "oldPath": null,
+      "newPath": "knowledge/photos/ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67.webp",
+      "originalSha256": "724da738c6aa2539eb9f2cb555cb3a4a0ecc988239c0a6d6035309679215d7d4",
+      "appSha256": "ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67",
+      "bytes": 23000,
+      "checkedOn": "2026-12-29",
+      "credit": {
+        "author": "Ferdinand Grassmann (Fgrassmann)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milvus_migrans_2005.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Milvus_migrans_2005.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Чёрный коршун (Milvus migrans) в полёте; фотография от 19 июня 2005 года.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67.webp",
+        "sha256": "ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67"
+      }
+    }
+  ]
+}

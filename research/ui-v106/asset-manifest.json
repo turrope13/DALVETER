@@ -1,0 +1,213 @@
+{
+  "version": "V106",
+  "selected_concept": "Concept A — Tactile Anodized Graphite, Brushed Titanium & Satin Ceramic",
+  "concepts_compared": [
+    "Concept A: Matte Premium Plastic & Satin Anodized Metal (SELECTED — highest legibility at 40dp & 64dp on both Light and Dark)",
+    "Concept B: Carved Basalt Slate, Travertine & Antique Bronze (warm mineral, lower contrast on dark mode)",
+    "Concept C: Minimalist Layered Frosted Glass & Matte Clay (softer edges, less crisp at 40dp)"
+  ],
+  "total_icons": 10,
+  "total_bytes": 143072,
+  "assets": [
+    {
+      "name": "home",
+      "role": "bottom_nav",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/home.webp",
+      "source_svg": "icons_svg/home.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 14290,
+      "sha256": "597306a651731bf990b3a4f9639f995412947af8f473a3d4a8b6146694551cff",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        19,
+        22,
+        173,
+        180
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    },
+    {
+      "name": "map",
+      "role": "bottom_nav",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/map.webp",
+      "source_svg": "icons_svg/map.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 17348,
+      "sha256": "d4350150e1f156e7ebb4b6622640f29dd0ed786ddc79c7e5766304c763bb6d89",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        33,
+        19,
+        159,
+        180
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    },
+    {
+      "name": "community",
+      "role": "bottom_nav",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/community.webp",
+      "source_svg": "icons_svg/community.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 12930,
+      "sha256": "9ab7ad84752500e4628c5542126a6b7952664f51e2e5b71d3751d16a9d5a0ca6",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        25,
+        36,
+        167,
+        180
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    },
+    {
+      "name": "reference",
+      "role": "bottom_nav",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/reference.webp",
+      "source_svg": "icons_svg/reference.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 12142,
+      "sha256": "3336954b52597c8b501fe8536f97057f8fc261be7a0ba37bbbdd9320e47a87e4",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        26,
+        40,
+        166,
+        180
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    },
+    {
+      "name": "settings",
+      "role": "bottom_nav",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/settings.webp",
+      "source_svg": "icons_svg/settings.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 15912,
+      "sha256": "d467813fd82c78cc64a3b9b77b6ad65c3394235942ac9e06cdbee2779a63e831",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        31,
+        31,
+        161,
+        180
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    },
+    {
+      "name": "animals",
+      "role": "reference_hub_card",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/animals.webp",
+      "source_svg": "icons_svg/animals.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 16142,
+      "sha256": "520b381d1dc49bb55d45e3a2707a7d510dc12119cdb03be46572ac4c587e0ecd",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        25,
+        24,
+        167,
+        182
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    },
+    {
+      "name": "fish",
+      "role": "reference_hub_card",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/fish.webp",
+      "source_svg": "icons_svg/fish.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 15612,
+      "sha256": "e66bb9aa50fd8415e548f685be50d9990c5ba3673493c1a7bfc4ed3cd5955106",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        25,
+        24,
+        167,
+        182
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    },
+    {
+      "name": "ballistics",
+      "role": "reference_hub_card",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/ballistics.webp",
+      "source_svg": "icons_svg/ballistics.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 14360,
+      "sha256": "107a7b30c9787178ba7c48395c8ba1baebaeb7124ef3ba724a313be96a0cbfac",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        25,
+        24,
+        167,
+        182
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    },
+    {
+      "name": "preparation",
+      "role": "subsection",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/preparation.webp",
+      "source_svg": "icons_svg/preparation.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 11470,
+      "sha256": "15b2914c43849ac87c4730e0f4efacc38e1145cce81102dd6291c012446f0445",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        39,
+        25,
+        153,
+        180
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    },
+    {
+      "name": "grounds",
+      "role": "subsection",
+      "relative_asset_path": "app/src/main/assets/images/dalveter/v106/grounds.webp",
+      "source_svg": "icons_svg/grounds.svg",
+      "width": 192,
+      "height": 192,
+      "format": "WEBP_LOSSLESS_RGBA",
+      "bytes": 12866,
+      "sha256": "33f3ea6f5e2067fd5b41d7f6155a340165dd95dd9c3b9e5ac6354bbdd139cee4",
+      "alpha_corners_zero": true,
+      "opaque_bbox_192": [
+        36,
+        22,
+        156,
+        180
+      ],
+      "origin": "Original layered-3D SVG engineered for DALVETER V106 (Concept A: Tactile Anodized Graphite & Satin Ceramic) and rasterized via WeasyPrint + Poppler pdftocairo (2x SSAA)",
+      "license": "Original project asset (0 RUB, no third-party stock/trademarks)"
+    }
+  ]
+}

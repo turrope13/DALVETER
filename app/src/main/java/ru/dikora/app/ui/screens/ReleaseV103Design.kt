@@ -17,16 +17,23 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.ui.theme.DalveterElevation
+import ru.dikora.app.ui.theme.DalveterSpacing
+import ru.dikora.app.ui.theme.DalveterStroke
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.dalveterSwissActionShape
 import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 
-/** One responsive Swiss Alpine identity; the established community masthead owns its own back route. */
+/**
+ * V106 responsive Swiss Outdoor-Tech masthead.
+ * Guarantees zero overlap between wordmark, alpine emblem, and tagline on 320..412dp and 100..200% fontScale.
+ */
 @Composable
 internal fun ReleaseV103Masthead() {
     val surfaces = rememberDalveterSurfaces()
@@ -40,24 +47,28 @@ internal fun ReleaseV103Masthead() {
             Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = DalveterSpacing.screenHorizontal),
         ) {
-            val compact = maxWidth < 324.dp || LocalDensity.current.fontScale > 1.15f
-            Column(Modifier.fillMaxWidth().padding(top = if (compact) 6.dp else 7.dp, bottom = 0.dp)) {
+            val fontScale = LocalDensity.current.fontScale
+            val compact = maxWidth < 340.dp || fontScale > 1.15f
+            val showTagline = maxWidth >= 376.dp && fontScale <= 1.05f
+            Column(Modifier.fillMaxWidth().padding(top = if (compact) 8.dp else 10.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
                         text = "DALVETER",
-                        fontSize = if (compact) 19.sp else 28.sp,
-                        lineHeight = if (compact) 24.sp else 32.sp,
-                        letterSpacing = if (compact) 0.4.sp else 0.8.sp,
+                        fontSize = if (compact) 20.sp else 24.sp,
+                        lineHeight = if (compact) 26.sp else 30.sp,
+                        letterSpacing = if (compact) 0.5.sp else 0.9.sp,
                         fontWeight = FontWeight.Black,
                         color = tokens.ink,
+                        maxLines = 1,
+                        softWrap = false,
                     )
-                    Canvas(Modifier.size(if (compact) 24.dp else 38.dp, if (compact) 18.dp else 28.dp)) {
+                    Canvas(Modifier.size(if (compact) 22.dp else 28.dp, if (compact) 16.dp else 20.dp)) {
                         val mark = Path().apply {
                             moveTo(0f, size.height)
                             lineTo(size.width * .25f, size.height * .33f)
@@ -73,22 +84,24 @@ internal fun ReleaseV103Masthead() {
                         }
                         drawPath(mark, tokens.accent)
                     }
-                    if (!compact) {
-                        Spacer(Modifier.weight(1f))
+                    if (showTagline) {
+                        Spacer(Modifier.weight(1f).widthIn(min = 12.dp))
                         Text(
-                            text = "АУТДОР · ПУТЕШЕСТВИЯ",
+                            text = "ПОЛЕВОЙ АТЛАС",
                             fontSize = 10.sp,
                             lineHeight = 14.sp,
-                            letterSpacing = 1.1.sp,
+                            letterSpacing = 1.2.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = tokens.mutedInk,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Clip,
                         )
                     }
                 }
-                Spacer(Modifier.height(if (compact) 5.dp else 7.dp))
-                // Precision Swiss alpine dual-tone baseline rule
-                Row(Modifier.fillMaxWidth().height(1.5.dp)) {
-                    Box(Modifier.width(34.dp).fillMaxHeight().background(tokens.accent))
+                Spacer(Modifier.height(if (compact) 7.dp else 9.dp))
+                Row(Modifier.fillMaxWidth().height(DalveterStroke.hairline)) {
+                    Box(Modifier.width(36.dp).fillMaxHeight().background(tokens.accent))
                     Box(Modifier.weight(1f).fillMaxHeight().background(tokens.hairline))
                 }
             }
@@ -96,7 +109,11 @@ internal fun ReleaseV103Masthead() {
     }
 }
 
-/** Existing font families and accessibility scaling are retained; only surface ladder & hierarchy are unified. */
+/**
+ * V106 Editorial Outdoor-Tech surface & typography ladder.
+ * Explicit sp line-heights + LineHeightStyle prevent Cyrillic line collisions at 200% fontScale,
+ * while preserving all 7 owner palettes and system font scaling.
+ */
 @Composable
 internal fun ReleaseV103PageTheme(content: @Composable () -> Unit) {
     val t = MaterialTheme.typography
@@ -105,33 +122,59 @@ internal fun ReleaseV103PageTheme(content: @Composable () -> Unit) {
     val isLight = colors.background.luminance() > 0.5f
     val refined = when {
         appearance.basePalette == AppearanceBasePalette.SWISS && isLight -> colors.copy(
-            background = Color(0xFFF3F5F7),
+            background = Color(0xFFF4F6F8),
             surface = Color(0xFFFFFFFF),
-            surfaceVariant = Color(0xFFE7ECF0),
-            outlineVariant = Color(0xFFD4DBE1),
+            surfaceVariant = Color(0xFFEAEFF3),
+            outlineVariant = Color(0xFFD6DDE4),
         )
         appearance.basePalette == AppearanceBasePalette.SWISS && !isLight -> colors.copy(
-            background = Color(0xFF101418),
-            surface = Color(0xFF181E24),
-            surfaceVariant = Color(0xFF222A32),
-            outlineVariant = Color(0xFF313B46),
+            background = Color(0xFF0F1317),
+            surface = Color(0xFF171D23),
+            surfaceVariant = Color(0xFF212932),
+            outlineVariant = Color(0xFF2E3843),
         )
         else -> colors
     }
+    val lhs = LineHeightStyle(
+        alignment = LineHeightStyle.Alignment.Proportional,
+        trim = LineHeightStyle.Trim.None,
+    )
     MaterialTheme(
         colorScheme = refined,
         typography = t.copy(
-            headlineMedium = t.headlineMedium.copy(fontSize = 28.sp, lineHeight = 35.sp, fontWeight = FontWeight.ExtraBold),
-            headlineSmall = t.headlineSmall.copy(fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold),
-            titleLarge = t.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
-            titleMedium = t.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-            labelLarge = t.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+            headlineMedium = t.headlineMedium.copy(
+                fontSize = 26.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold, lineHeightStyle = lhs,
+            ),
+            headlineSmall = t.headlineSmall.copy(
+                fontSize = 22.sp, lineHeight = 29.sp, fontWeight = FontWeight.Bold, lineHeightStyle = lhs,
+            ),
+            titleLarge = t.titleLarge.copy(
+                fontSize = 18.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold, lineHeightStyle = lhs,
+            ),
+            titleMedium = t.titleMedium.copy(
+                fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold, lineHeightStyle = lhs,
+            ),
+            bodyMedium = t.bodyMedium.copy(
+                fontSize = 14.sp, lineHeight = 21.sp, lineHeightStyle = lhs,
+            ),
+            bodySmall = t.bodySmall.copy(
+                fontSize = 13.sp, lineHeight = 19.sp, lineHeightStyle = lhs,
+            ),
+            labelLarge = t.labelLarge.copy(
+                fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold, lineHeightStyle = lhs,
+            ),
+            labelMedium = t.labelMedium.copy(
+                fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, lineHeightStyle = lhs,
+            ),
+            labelSmall = t.labelSmall.copy(
+                fontSize = 11.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium, lineHeightStyle = lhs,
+            ),
         ),
         content = content,
     )
 }
 
-/** A real click target and signature angled shape shared by editorial primary actions. */
+/** Primary tactile action button with >=52dp touch target and accessible contrast. */
 @Composable
 internal fun ReleaseV103PrimaryAction(
     label: String,
@@ -145,16 +188,16 @@ internal fun ReleaseV103PrimaryAction(
         Button(
             onClick = onClick,
             enabled = enabled,
-            modifier = modifier.fillMaxWidth().heightIn(min = 54.dp),
+            modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
             shape = dalveterSwissActionShape(maxWidth.value, font),
-            elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp, pressedElevation = 0.dp),
+            elevation = ButtonDefaults.buttonElevation(defaultElevation = 1.dp, pressedElevation = 0.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = tokens.actionFill,
                 contentColor = tokens.actionInk,
                 disabledContainerColor = tokens.hairline,
                 disabledContentColor = tokens.mutedInk,
             ),
-            contentPadding = PaddingValues(start = 18.dp, end = 22.dp, top = 10.dp, bottom = 10.dp),
+            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
         ) {
             Text(
                 text = label,
@@ -166,14 +209,14 @@ internal fun ReleaseV103PrimaryAction(
                 Spacer(Modifier.width(10.dp))
                 Box(
                     Modifier
-                        .size(32.dp)
-                        .background(tokens.actionInk.copy(alpha = 0.18f), CircleShape),
+                        .size(30.dp)
+                        .background(tokens.actionInk.copy(alpha = 0.16f), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(17.dp),
                     )
                 }
             }
@@ -181,23 +224,23 @@ internal fun ReleaseV103PrimaryAction(
     }
 }
 
-/** Decorative direction cue; the containing species or directory card owns the click and accessibility label. */
+/** Unified circular trailing direction cue used across cards and directory rows. */
 @Composable
 internal fun ReleaseV103Chevron() {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
     Surface(
-        modifier = Modifier.size(30.dp),
+        modifier = Modifier.size(32.dp),
         shape = CircleShape,
-        color = surfaces.accentSoft,
-        border = BorderStroke(1.dp, surfaces.accentBorder),
+        color = surfaces.cardSubtle,
+        border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
-                tint = tokens.accentText,
+                tint = tokens.ink,
             )
         }
     }

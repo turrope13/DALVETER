@@ -7,34 +7,33 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import ru.dikora.app.data.knowledge.KnowledgeArticle
-import ru.dikora.app.ui.theme.DalveterElevation
 import ru.dikora.app.ui.theme.DalveterRadius
+import ru.dikora.app.ui.theme.DalveterSpacing
 import ru.dikora.app.ui.theme.DalveterStroke
 import ru.dikora.app.ui.theme.DikoraAssetImage
 import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 
-private const val V105_ASSET_ROOT = "images/dalveter/v105"
+internal const val V106_ICON_ASSET_ROOT = "images/dalveter/v106"
+private const val V105_HERO_ASSET = "images/dalveter/v105/field-hero.webp"
 
-/** Local original studio-rendered 3-D outdoor-tech icons, not a font or network download. */
+/** Local original V106 layered-3D outdoor-tech icons (lossless RGBA WebP, zero network calls). */
 @Composable
 internal fun ReleaseV104RenderedIcon(name: String, modifier: Modifier = Modifier) {
     DikoraAssetImage(
-        assetPath = "$V105_ASSET_ROOT/$name.webp",
+        assetPath = "$V106_ICON_ASSET_ROOT/$name.webp",
         contentDescription = null,
         modifier = modifier,
         shape = RoundedCornerShape(6.dp),
@@ -42,209 +41,176 @@ internal fun ReleaseV104RenderedIcon(name: String, modifier: Modifier = Modifier
     )
 }
 
+/**
+ * V106 Weather Hero Card: strict two-zone editorial composition.
+ * Readable forecast/status text is NEVER overlaid on top of busy landscape photography.
+ * Preserves exact weather contract ("Источник прогноза не подключён") and keeps compact height
+ * so the first news item remains visible above the fold on 390x844 dp.
+ */
 @Composable
 internal fun ReleaseV104WeatherHero(onOpenWeather: (() -> Unit)?) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
     val frame = RoundedCornerShape(DalveterRadius.hero)
+    val topShape = RoundedCornerShape(topStart = DalveterRadius.hero, topEnd = DalveterRadius.hero)
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("release-v2-weather"),
         shape = frame,
-        color = tokens.panel,
-        shadowElevation = DalveterElevation.raised,
+        color = surfaces.cardElevated,
+        shadowElevation = surfaces.raisedShadow,
         border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
     ) {
         Column(Modifier.fillMaxWidth().testTag("v104-editorial-weather-hero")) {
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val compact = maxWidth < 300.dp || LocalDensity.current.fontScale > 1.3f
-                if (compact) {
-                    Column {
-                        DikoraAssetImage(
-                            assetPath = "$V105_ASSET_ROOT/field-hero.webp",
-                            contentDescription = null,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(96.dp)
-                                .testTag("v103-home-outdoor-photo"),
-                            shape = RoundedCornerShape(topStart = DalveterRadius.hero, topEnd = DalveterRadius.hero),
-                            maxEdge = 1024,
+            // Zone 1: Clean atmospheric landscape banner (illustration only, no forecast text on photo)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(74.dp)
+                    .background(surfaces.cardSubtle),
+            ) {
+                DikoraAssetImage(
+                    assetPath = V105_HERO_ASSET,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize().testTag("v103-home-outdoor-photo"),
+                    shape = topShape,
+                    maxEdge = 1024,
+                )
+                Surface(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    color = Color(0xCC0D141B),
+                ) {
+                    Text(
+                        text = "Иллюстрация · не прогноз",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFFF0F4F8),
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                    )
+                }
+            }
+            // Zone 2: High-contrast solid surface for readable weather status
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = DalveterSpacing.md, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = "Погода",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = tokens.ink,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = surfaces.statusFill,
+                        border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+                    ) {
+                        Text(
+                            text = "Нет источника",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = tokens.mutedInk,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                         )
-                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            WeatherStatusText(tokens.ink, tokens.mutedInk)
-                            Text(
-                                text = "Иллюстрация · не прогноз",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = tokens.mutedInk,
-                            )
-                        }
-                    }
-                } else {
-                    Box(Modifier.fillMaxWidth().heightIn(min = 148.dp)) {
-                        DikoraAssetImage(
-                            assetPath = "$V105_ASSET_ROOT/field-hero.webp",
-                            contentDescription = null,
-                            modifier = Modifier.matchParentSize().testTag("v103-home-outdoor-photo"),
-                            shape = frame,
-                            maxEdge = 1024,
-                        )
-                        // Layered dual-stop editorial scrim preserving high-contrast readability on the left
-                        Box(
-                            Modifier
-                                .matchParentSize()
-                                .background(
-                                    Brush.horizontalGradient(
-                                        0f to Color(0xE60A131A),
-                                        0.58f to Color(0xBD0D1821),
-                                        0.85f to Color(0x520D1821),
-                                        1f to Color(0x1A0D1821),
-                                    ),
-                                    frame,
-                                ),
-                        )
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth(0.84f)
-                                .padding(horizontal = 16.dp, vertical = 14.dp),
-                            verticalArrangement = Arrangement.spacedBy(5.dp),
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            ) {
-                                Box(
-                                    Modifier
-                                        .size(7.dp)
-                                        .background(Color(0xFFFF6B72), CircleShape),
-                                )
-                                Text(
-                                    text = "Иллюстрация · не прогноз",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFFE6EEF2),
-                                    modifier = Modifier
-                                        .background(Color(0x990A131A), RoundedCornerShape(6.dp))
-                                        .padding(horizontal = 7.dp, vertical = 2.dp),
-                                )
-                            }
-                            WeatherStatusText(Color.White, Color(0xFFDCE6EC))
-                        }
                     }
                 }
-                onOpenWeather?.let { open ->
-                    IconButton(
-                        onClick = open,
-                        modifier = Modifier.align(Alignment.TopEnd).padding(5.dp).size(48.dp)
-                            .background(tokens.actionFill, CircleShape)
-                            .testTag("v105-open-weather"),
-                    ) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = "Открыть погоду", tint = tokens.actionInk)
-                    }
+                Text(
+                    text = "Источник прогноза не подключён",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = tokens.ink,
+                    modifier = Modifier.testTag("release-v2-weather-status"),
+                )
+                Text(
+                    text = "Температура, ветер, осадки: нет данных.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = tokens.mutedInk,
+                )
+            }
+            onOpenWeather?.let { open ->
+                HorizontalDivider(color = tokens.hairline, thickness = DalveterStroke.hairline)
+                TextButton(
+                    onClick = open,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v105-open-weather"),
+                ) {
+                    Text("Открыть погоду", fontWeight = FontWeight.SemiBold, color = tokens.accentText)
                 }
             }
         }
     }
 }
 
-@Composable
-private fun WeatherStatusText(ink: Color, secondary: Color) {
-    Text(
-        text = "Погода",
-        style = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp),
-        fontWeight = FontWeight.Black,
-        color = ink,
-    )
-    Text(
-        text = "Источник прогноза не подключён",
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.Bold,
-        color = ink,
-        modifier = Modifier.testTag("release-v2-weather-status"),
-    )
-    Text(
-        text = "Температура, ветер, осадки: нет данных.",
-        style = MaterialTheme.typography.bodySmall,
-        color = secondary,
-    )
-}
-
-/** Compact, elevated expedition-gear command card with 3-D backpack emblem and tactile CTA arrow. */
+/** Clean, symmetrical expedition preparation card with V106 3D backpack icon and unified chevron. */
 @Composable
 internal fun ReleaseV104TripCard(onClick: () -> Unit) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
+    val fontScale = LocalDensity.current.fontScale
     val shape = RoundedCornerShape(DalveterRadius.card)
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 66.dp)
+            .heightIn(min = 68.dp)
             .clickable(role = Role.Button, onClick = onClick)
             .testTag("v102-open-preparation"),
         shape = shape,
         color = surfaces.cardElevated,
-        shadowElevation = DalveterElevation.card,
+        shadowElevation = surfaces.cardShadow,
         border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = DalveterSpacing.md, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
         ) {
-            Box(
-                Modifier
-                    .width(DalveterStroke.accentRail)
-                    .fillMaxHeight()
-                    .background(tokens.accent),
-            )
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = 12.dp, vertical = 9.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                if (LocalDensity.current.fontScale <= 1.4f) {
-                    Surface(
-                        modifier = Modifier.size(48.dp),
-                        shape = RoundedCornerShape(13.dp),
-                        color = surfaces.cardSubtle,
-                        border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            ReleaseV104RenderedIcon("preparation", Modifier.size(42.dp))
-                        }
+            if (fontScale <= 1.45f) {
+                Surface(
+                    modifier = Modifier.size(46.dp),
+                    shape = RoundedCornerShape(DalveterRadius.iconWell),
+                    color = surfaces.cardSubtle,
+                    border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        ReleaseV104RenderedIcon("preparation", Modifier.size(38.dp))
                     }
                 }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        text = "Подготовка к выезду",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = tokens.ink,
-                    )
-                    Text(
-                        text = "Список снаряжения · офлайн чек-лист",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = tokens.mutedInk,
-                    )
-                }
-                if (LocalDensity.current.fontScale <= 1.4f) {
-                    Box(
-                        Modifier.size(34.dp).background(tokens.actionFill, CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                            contentDescription = null,
-                            tint = tokens.actionInk,
-                            modifier = Modifier.size(19.dp),
-                        )
-                    }
-                }
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = "Подготовка к выезду",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = tokens.ink,
+                )
+                Text(
+                    text = "Список снаряжения · офлайн чек-лист",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = tokens.mutedInk,
+                )
+            }
+            if (fontScale <= 1.45f) {
+                ReleaseV103Chevron()
             }
         }
     }
 }
 
-/** Real article photography stays in the existing knowledge image pipeline. Never fabricate species photos. */
+/**
+ * Symmetrical species catalog card with safe 4:3 photo aspect ratio, honest placeholder,
+ * balanced 2-line title rhythm (Pocket Casts NetworkCard pattern), and zero clipped badges.
+ * Real species photography stays strictly in the existing verified knowledge pipeline.
+ */
 @Composable
 internal fun ReleaseV104SpeciesPhotoCard(
     article: KnowledgeArticle,
@@ -261,14 +227,14 @@ internal fun ReleaseV104SpeciesPhotoCard(
             .testTag("release-v1-species-" + article.id),
         shape = shape,
         color = surfaces.cardElevated,
-        shadowElevation = DalveterElevation.card,
+        shadowElevation = surfaces.cardShadow,
         border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
     ) {
-        Column {
+        Column(Modifier.fillMaxWidth()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(114.dp)
+                    .aspectRatio(4f / 3f)
                     .background(surfaces.cardSubtle),
                 contentAlignment = Alignment.Center,
             ) {
@@ -278,12 +244,13 @@ internal fun ReleaseV104SpeciesPhotoCard(
                 } else {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.padding(12.dp),
                     ) {
                         Surface(
                             modifier = Modifier.size(38.dp),
                             shape = CircleShape,
-                            color = tokens.panel,
+                            color = surfaces.cardElevated,
                             border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -291,7 +258,7 @@ internal fun ReleaseV104SpeciesPhotoCard(
                                     imageVector = Icons.AutoMirrored.Rounded.MenuBook,
                                     contentDescription = null,
                                     tint = tokens.mutedInk,
-                                    modifier = Modifier.size(20.dp),
+                                    modifier = Modifier.size(18.dp),
                                 )
                             }
                         }
@@ -304,34 +271,33 @@ internal fun ReleaseV104SpeciesPhotoCard(
                 }
             }
             Column(
-                modifier = Modifier.padding(horizontal = 11.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(5.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(
                     text = article.title,
                     minLines = 2,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = tokens.ink,
                 )
                 Row(
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Surface(
-                        modifier = Modifier.weight(1f, fill = false),
-                        shape = RoundedCornerShape(8.dp),
-                        color = surfaces.statusFill,
-                    ) {
-                        Text(
-                            text = article.category.label,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Medium,
-                            color = tokens.mutedInk,
-                        )
-                    }
-                    Spacer(Modifier.weight(1f))
+                    Text(
+                        text = article.category.label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = tokens.mutedInk,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
                     ReleaseV103Chevron()
                 }
                 if (hasRegionalNotice) {
@@ -341,11 +307,13 @@ internal fun ReleaseV104SpeciesPhotoCard(
                         border = BorderStroke(DalveterStroke.hairline, surfaces.accentBorder),
                     ) {
                         Text(
-                            text = "Региональная справка",
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                            text = "Региональные сведения",
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                             style = MaterialTheme.typography.labelSmall,
                             color = tokens.accentText,
                             fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }

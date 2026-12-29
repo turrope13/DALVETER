@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+
+  <defs>
+    <!-- Soft grounded contact shadow -->
+    <radialGradient id="contactShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0B1117" stop-opacity="0.34"/>
+      <stop offset="62%" stop-color="#0B1117" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1117" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Anodized graphite body -->
+    <linearGradient id="graphiteTop" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#485460"/>
+      <stop offset="45%" stop-color="#2B343E"/>
+      <stop offset="100%" stop-color="#192027"/>
+    </linearGradient>
+    <linearGradient id="graphiteSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E262E"/>
+      <stop offset="100%" stop-color="#0F1419"/>
+    </linearGradient>
+    <!-- Brushed titanium/aluminum bezel -->
+    <linearGradient id="titanium" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#F7F9FB"/>
+      <stop offset="35%" stop-color="#D7DFE6"/>
+      <stop offset="70%" stop-color="#A6B2BD"/>
+      <stop offset="100%" stop-color="#7B8793"/>
+    </linearGradient>
+    <!-- Warm satin ceramic -->
+    <linearGradient id="ceramic" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F0F3F6"/>
+      <stop offset="100%" stop-color="#D4DCE3"/>
+    </linearGradient>
+    <linearGradient id="ceramicSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8D1DA"/>
+      <stop offset="100%" stop-color="#9BA7B3"/>
+    </linearGradient>
+    <!-- Signal crimson / terracotta accent -->
+    <linearGradient id="crimsonTop" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F25C4D"/>
+      <stop offset="50%" stop-color="#D93829"/>
+      <stop offset="100%" stop-color="#A62217"/>
+    </linearGradient>
+    <linearGradient id="crimsonSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9E1F15"/>
+      <stop offset="100%" stop-color="#6E130C"/>
+    </linearGradient>
+    <!-- Alpine pine / forest teal accent (secondary natural accent for animals/fish/grounds) -->
+    <linearGradient id="pineTop" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#4A8B71"/>
+      <stop offset="55%" stop-color="#2D634E"/>
+      <stop offset="100%" stop-color="#1B4234"/>
+    </linearGradient>
+    <!-- Deep river blue accent (for fish & physics) -->
+    <linearGradient id="riverTop" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#4A89B8"/>
+      <stop offset="55%" stop-color="#2B628E"/>
+      <stop offset="100%" stop-color="#193E5C"/>
+    </linearGradient>
+    <!-- Top specular rim highlight -->
+    <linearGradient id="specRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Base squircle medallion for unified optical weight -->
+    <linearGradient id="tileBase" x1="15%" y1="8%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#EDF1F5"/>
+      <stop offset="100%" stop-color="#D7DFE7"/>
+    </linearGradient>
+    <linearGradient id="tileExtrude" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B9C4CF"/>
+      <stop offset="100%" stop-color="#8C99A6"/>
+    </linearGradient>
+  </defs>
+
+
+      <ellipse cx="128" cy="222" rx="88" ry="18" fill="url(#contactShadow)"/>
+      <!-- Shared 3D graphite plinth -->
+      <rect x="34" y="180" width="188" height="30" rx="15" fill="url(#graphiteSide)"/>
+      <rect x="34" y="170" width="188" height="28" rx="14" fill="url(#graphiteTop)"/>
+      <rect x="40" y="172" width="176" height="4" rx="2" fill="url(#specRim)"/>
+      <!-- Back-left figure (graphite jacket, ceramic head) -->
+      <path d="M46 176 C46 138, 70 120, 98 120 C126 120, 146 138, 146 176 Z" fill="url(#graphiteSide)"/>
+      <path d="M46 168 C46 130, 70 112, 98 112 C126 112, 146 130, 146 168 Z" fill="url(#graphiteTop)"/>
+      <path d="M84 114 L98 134 L112 114" fill="none" stroke="#9AA6B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="96" cy="78" r="26" fill="url(#ceramicSide)"/>
+      <circle cx="96" cy="74" r="26" fill="url(#ceramic)"/>
+      <!-- Front-right figure (crimson alpine shell, ceramic head) -->
+      <path d="M108 182 C108 144, 132 126, 160 126 C188 126, 210 144, 210 182 Z" fill="url(#crimsonSide)"/>
+      <path d="M108 174 C108 136, 132 118, 160 118 C188 118, 210 136, 210 174 Z" fill="url(#crimsonTop)"/>
+      <path d="M146 120 L160 140 L174 120" fill="none" stroke="#FFD6D2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="159" cy="84" r="27" fill="url(#ceramicSide)"/>
+      <circle cx="159" cy="80" r="27" fill="url(#ceramic)"/>
+      <circle cx="152" cy="72" r="7" fill="#FFFFFF" opacity="0.65"/>
+    
+</svg>

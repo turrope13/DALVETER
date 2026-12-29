@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+
+  <defs>
+    <!-- Soft grounded contact shadow -->
+    <radialGradient id="contactShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0B1117" stop-opacity="0.34"/>
+      <stop offset="62%" stop-color="#0B1117" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1117" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Anodized graphite body -->
+    <linearGradient id="graphiteTop" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#485460"/>
+      <stop offset="45%" stop-color="#2B343E"/>
+      <stop offset="100%" stop-color="#192027"/>
+    </linearGradient>
+    <linearGradient id="graphiteSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E262E"/>
+      <stop offset="100%" stop-color="#0F1419"/>
+    </linearGradient>
+    <!-- Brushed titanium/aluminum bezel -->
+    <linearGradient id="titanium" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#F7F9FB"/>
+      <stop offset="35%" stop-color="#D7DFE6"/>
+      <stop offset="70%" stop-color="#A6B2BD"/>
+      <stop offset="100%" stop-color="#7B8793"/>
+    </linearGradient>
+    <!-- Warm satin ceramic -->
+    <linearGradient id="ceramic" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F0F3F6"/>
+      <stop offset="100%" stop-color="#D4DCE3"/>
+    </linearGradient>
+    <linearGradient id="ceramicSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8D1DA"/>
+      <stop offset="100%" stop-color="#9BA7B3"/>
+    </linearGradient>
+    <!-- Signal crimson / terracotta accent -->
+    <linearGradient id="crimsonTop" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F25C4D"/>
+      <stop offset="50%" stop-color="#D93829"/>
+      <stop offset="100%" stop-color="#A62217"/>
+    </linearGradient>
+    <linearGradient id="crimsonSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9E1F15"/>
+      <stop offset="100%" stop-color="#6E130C"/>
+    </linearGradient>
+    <!-- Alpine pine / forest teal accent (secondary natural accent for animals/fish/grounds) -->
+    <linearGradient id="pineTop" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#4A8B71"/>
+      <stop offset="55%" stop-color="#2D634E"/>
+      <stop offset="100%" stop-color="#1B4234"/>
+    </linearGradient>
+    <!-- Deep river blue accent (for fish & physics) -->
+    <linearGradient id="riverTop" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#4A89B8"/>
+      <stop offset="55%" stop-color="#2B628E"/>
+      <stop offset="100%" stop-color="#193E5C"/>
+    </linearGradient>
+    <!-- Top specular rim highlight -->
+    <linearGradient id="specRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Base squircle medallion for unified optical weight -->
+    <linearGradient id="tileBase" x1="15%" y1="8%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#EDF1F5"/>
+      <stop offset="100%" stop-color="#D7DFE7"/>
+    </linearGradient>
+    <linearGradient id="tileExtrude" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B9C4CF"/>
+      <stop offset="100%" stop-color="#8C99A6"/>
+    </linearGradient>
+  </defs>
+
+
+      <ellipse cx="128" cy="224" rx="76" ry="16" fill="url(#contactShadow)"/>
+      <!-- Top carry handle -->
+      <path d="M104 48 C104 30, 152 30, 152 48 L152 60 L140 60 L140 48 C140 42, 116 42, 116 48 L116 60 L104 60 Z" fill="url(#crimsonTop)"/>
+      <!-- Main 3D pack shell -->
+      <rect x="54" y="64" width="148" height="150" rx="34" fill="url(#graphiteSide)"/>
+      <rect x="54" y="54" width="148" height="150" rx="34" fill="url(#graphiteTop)"/>
+      <!-- Top ceramic flap -->
+      <path d="M58 84 C58 64, 72 54, 92 54 L164 54 C184 54, 198 64, 198 84 L194 114 C192 126, 182 134, 170 134 L86 134 C74 134, 64 126, 62 114 Z" fill="url(#ceramic)"/>
+      <!-- Twin crimson compression straps -->
+      <rect x="82" y="54" width="16" height="148" rx="6" fill="url(#crimsonTop)"/>
+      <rect x="158" y="54" width="16" height="148" rx="6" fill="url(#crimsonTop)"/>
+      <!-- Metallic titanium buckles -->
+      <rect x="78" y="114" width="24" height="20" rx="5" fill="url(#titanium)"/>
+      <rect x="154" y="114" width="24" height="20" rx="5" fill="url(#titanium)"/>
+      <!-- Lower front pocket -->
+      <rect x="76" y="148" width="104" height="40" rx="12" fill="#232C35" stroke="#4D5B69" stroke-width="2"/>
+      <rect x="104" y="158" width="48" height="5" rx="2.5" fill="#9AA6B2"/>
+    
+</svg>

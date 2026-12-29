@@ -113,7 +113,7 @@ internal fun V1FieldMapScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = DalveterSpacing.lg, vertical = DalveterSpacing.md),
+            .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.md),
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
     ) {
         Row(
@@ -135,7 +135,7 @@ internal fun V1FieldMapScreen(
         }
 
         selectedGround?.let { ground ->
-            DalveterEditorialCard(accentRailColor = tokens.accent, elevated = true) {
+            DalveterEditorialCard(elevated = true) {
                 Text(
                     text = ground.name,
                     style = MaterialTheme.typography.titleMedium,
@@ -159,7 +159,7 @@ internal fun V1FieldMapScreen(
                 .clickable(role = Role.Button, onClick = onOpenGrounds),
             shape = RoundedCornerShape(DalveterRadius.card),
             color = surfaces.cardElevated,
-            shadowElevation = DalveterElevation.card,
+            shadowElevation = surfaces.cardShadow,
             border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
         ) {
             Row(
@@ -175,7 +175,7 @@ internal fun V1FieldMapScreen(
                         border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            ReleaseV104RenderedIcon("map", Modifier.size(36.dp))
+                            ReleaseV104RenderedIcon("grounds", Modifier.size(36.dp))
                         }
                     }
                 }
@@ -203,7 +203,7 @@ internal fun V1FieldMapScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(DalveterRadius.card),
                 color = surfaces.cardElevated,
-                shadowElevation = DalveterElevation.raised,
+                shadowElevation = surfaces.raisedShadow,
                 border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
             ) {
                 Column(Modifier.fillMaxWidth()) {
@@ -270,7 +270,7 @@ internal fun V1FieldMapScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(DalveterRadius.card),
                 color = surfaces.cardElevated,
-                shadowElevation = DalveterElevation.raised,
+                shadowElevation = surfaces.raisedShadow,
                 border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
             ) {
                 Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

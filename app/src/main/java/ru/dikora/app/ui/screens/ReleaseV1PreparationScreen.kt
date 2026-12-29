@@ -76,11 +76,11 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = DalveterSpacing.lg, vertical = DalveterSpacing.md),
+        contentPadding = PaddingValues(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.md),
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
     ) {
         item {
-            DalveterEditorialCard(elevated = true, accentRailColor = tokens.accent) {
+            DalveterEditorialCard(elevated = true) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -203,7 +203,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(DalveterRadius.control),
                     color = if (item.taken) surfaces.cardSubtle else surfaces.cardElevated,
-                    shadowElevation = if (item.taken) DalveterElevation.flat else DalveterElevation.card,
+                    shadowElevation = if (item.taken) DalveterElevation.flat else surfaces.cardShadow,
                     border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
                 ) {
                     Row(

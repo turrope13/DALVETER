@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+
+  <defs>
+    <radialGradient id="cShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E3142" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1E3142" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="clayBase" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#5B7387"/>
+      <stop offset="100%" stop-color="#324657"/>
+    </linearGradient>
+    <linearGradient id="frostGlass" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#DDE7F0" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#FF786B"/>
+      <stop offset="100%" stop-color="#E04336"/>
+    </linearGradient>
+  </defs>
+
+
+  <ellipse cx="128" cy="222" rx="84" ry="18" fill="url(#cShadow)"/>
+  <rect x="44" y="54" width="168" height="164" rx="52" fill="#243442"/>
+  <rect x="44" y="44" width="168" height="164" rx="52" fill="url(#clayBase)"/>
+  <circle cx="128" cy="126" r="64" fill="url(#frostGlass)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5"/>
+  <polygon points="164,90 137,135 119,117" fill="url(#coral)"/>
+  <polygon points="92,162 119,117 137,135" fill="#324657"/>
+  <circle cx="128" cy="126" r="10" fill="#FFFFFF"/>
+
+</svg>

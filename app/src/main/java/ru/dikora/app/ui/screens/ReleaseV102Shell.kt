@@ -3,9 +3,9 @@ package ru.dikora.app.ui.screens
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -18,10 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -35,8 +32,10 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
+import ru.dikora.app.data.profile.HomeRegionCatalog
+import ru.dikora.app.ui.theme.DalveterBackAction
+import ru.dikora.app.ui.theme.DalveterCategoryStackCard
 import ru.dikora.app.ui.theme.DalveterEditorialCard
-import ru.dikora.app.ui.theme.DalveterElevation
 import ru.dikora.app.ui.theme.DalveterNoticeCard
 import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSpacing
@@ -52,27 +51,22 @@ internal enum class ReleaseV102Reference(val label: String) {
     ANIMALS("Животные"), FISH("Рыбы"), GENERAL("Баллистика")
 }
 
-/** Authentic 3-D studio icon in a theme-aware dimensional dock well with top accent cue. */
+/** V106 clean dimensional dock pill with crisp V106 3D icon and subtle top indicator (no clipped border). */
 @Composable
 private fun ReleaseV102IconBadge(tab: ReleaseV102Tab, selected: Boolean) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
-    val shape = RoundedCornerShape(13.dp)
-    val front by animateColorAsState(
-        targetValue = if (selected) surfaces.accentSoft else surfaces.cardSubtle,
-        label = "nav-front",
+    val shape = RoundedCornerShape(14.dp)
+    val pillColor by animateColorAsState(
+        targetValue = if (selected) surfaces.accentSoft else Color.Transparent,
+        animationSpec = tween(durationMillis = 150),
+        label = "nav-pill",
     )
-    val lower by animateColorAsState(
-        targetValue = if (selected) lerp(surfaces.accentSoft, tokens.accent, 0.14f) else surfaces.cardSubtle,
-        label = "nav-depth",
+    val indicatorWidth by animateDpAsState(
+        targetValue = if (selected) 22.dp else 0.dp,
+        animationSpec = tween(durationMillis = 150),
+        label = "nav-indicator",
     )
-    val borderColor by animateColorAsState(
-        targetValue = if (selected) tokens.accent else tokens.hairline,
-        label = "nav-border",
-    )
-    val lift by animateDpAsState(targetValue = if (selected) 4.dp else 0.dp, label = "nav-lift")
-    val indicatorWidth by animateDpAsState(targetValue = if (selected) 20.dp else 0.dp, label = "nav-indicator")
-
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -83,18 +77,18 @@ private fun ReleaseV102IconBadge(tab: ReleaseV102Tab, selected: Boolean) {
                 .height(2.5.dp)
                 .background(if (selected) tokens.accent else Color.Transparent, RoundedCornerShape(2.dp)),
         )
-        Box(
-            Modifier
-                .size(42.dp)
-                .shadow(lift, shape)
-                .background(Brush.verticalGradient(listOf(front, lower)), shape)
-                .border(if (selected) DalveterStroke.active else DalveterStroke.hairline, borderColor, shape),
-            contentAlignment = Alignment.Center,
+        Surface(
+            modifier = Modifier.size(width = 48.dp, height = 38.dp),
+            shape = shape,
+            color = pillColor,
+            border = if (selected) BorderStroke(DalveterStroke.hairline, surfaces.accentBorder) else null,
         ) {
-            ReleaseV104RenderedIcon(
-                name = tab.name.lowercase(java.util.Locale.ROOT),
-                modifier = Modifier.size(36.dp).testTag("v104-rendered-icon-" + tab.name),
-            )
+            Box(contentAlignment = Alignment.Center) {
+                ReleaseV104RenderedIcon(
+                    name = tab.name.lowercase(java.util.Locale.ROOT),
+                    modifier = Modifier.size(30.dp).testTag("v104-rendered-icon-" + tab.name),
+                )
+            }
         }
     }
 }
@@ -106,15 +100,25 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV10
     Surface(
         color = surfaces.dockSurface,
         tonalElevation = 0.dp,
-        shadowElevation = DalveterElevation.dock,
+        shadowElevation = surfaces.dockShadow,
     ) {
         Column(Modifier.fillMaxWidth()) {
             HorizontalDivider(color = tokens.hairline, thickness = DalveterStroke.hairline)
-            BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()) {
+            BoxWithConstraints(
+                Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 4.dp)
+                    .selectableGroup(),
+            ) {
                 val available = maxWidth
                 val density = LocalDensity.current
                 val measurer = rememberTextMeasurer()
-                val style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp, textAlign = TextAlign.Center)
+                val style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 10.5.sp,
+                    lineHeight = 14.sp,
+                    textAlign = TextAlign.Center,
+                )
                 val required = ReleaseV102Tab.entries.associateWith { tab ->
                     val measured = listOf(FontWeight.Medium, FontWeight.Bold).map { weight ->
                         measurer.measure(
@@ -148,9 +152,9 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV10
                                 BoxWithConstraints(
                                     Modifier
                                         .weight(if (equalCells) 1f else required.getValue(item).value)
-                                        .heightIn(min = 72.dp)
+                                        .heightIn(min = 66.dp)
                                         .selectable(selected = item == selected, role = Role.Tab, onClick = { onSelect(item) })
-                                        .padding(horizontal = 3.dp, vertical = 5.dp)
+                                        .padding(horizontal = 2.dp, vertical = 5.dp)
                                         .testTag("release-v102-tab-" + item.name),
                                     contentAlignment = Alignment.Center,
                                 ) {
@@ -178,7 +182,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV10
                                             text = item.label,
                                             modifier = Modifier.fillMaxWidth().heightIn(min = minHeight),
                                             style = labelStyle,
-                                            color = if (item == selected) tokens.accentText else tokens.ink,
+                                            color = if (item == selected) tokens.accentText else tokens.mutedInk,
                                         )
                                     }
                                 }
@@ -191,92 +195,133 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV10
     }
 }
 
+/**
+ * V106 Reference Hub — dedicated landing screen for the "Справочник" tab.
+ * Displays strictly ONE heading, compact profile region line, and a vertical stack of
+ * exactly THREE full-width proportional cards from top to bottom:
+ *   1. Животные
+ *   2. Рыбы
+ *   3. Баллистика: общая теория и безопасность
+ * No top horizontal switcher, no auto-opening Animals.
+ */
 @Composable
-private fun ReleaseV102ReferenceBar(selected: ReleaseV102Reference, onSelect: (ReleaseV102Reference) -> Unit) {
+internal fun ReleaseV106ReferenceHub(
+    profileRegionId: String?,
+    onSelect: (ReleaseV102Reference) -> Unit,
+) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
-    @Composable
-    fun Choice(item: ReleaseV102Reference, modifier: Modifier) {
-        val active = selected == item
-        val bg by animateColorAsState(if (active) tokens.actionFill else Color.Transparent, label = "ref-bg")
-        val fg by animateColorAsState(if (active) tokens.actionInk else tokens.ink, label = "ref-fg")
-        Surface(
-            modifier = modifier
-                .heightIn(min = 48.dp)
-                .selectable(selected = active, role = Role.Tab, onClick = { onSelect(item) })
-                .testTag("release-v102-reference-" + item.name),
-            shape = RoundedCornerShape(DalveterRadius.control),
-            color = bg,
-            contentColor = fg,
-            shadowElevation = if (active) DalveterElevation.card else DalveterElevation.flat,
-        ) {
-            Box(Modifier.padding(horizontal = 8.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+    val profileRegion = HomeRegionCatalog.find(profileRegionId)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.md)
+            .testTag("release-v106-reference-hub"),
+        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = "Справочник",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = tokens.ink,
+                modifier = Modifier.semantics { heading() },
+            )
+            Surface(
+                shape = RoundedCornerShape(DalveterRadius.chip),
+                color = if (profileRegion != null) surfaces.accentSoft else surfaces.cardSubtle,
+                border = BorderStroke(
+                    DalveterStroke.hairline,
+                    if (profileRegion != null) surfaces.accentBorder else tokens.hairline,
+                ),
+            ) {
                 Text(
-                    text = item.label,
-                    style = MaterialTheme.typography.labelLarge,
-                    textAlign = TextAlign.Center,
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
+                    text = profileRegion?.let { "Регион профиля: ${it.name}" }
+                        ?: "Регион не выбран · настроить в профиле",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (profileRegion != null) tokens.accentText else tokens.mutedInk,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                        .testTag("release-v102-profile-region"),
                 )
             }
         }
-    }
 
-    BoxWithConstraints(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .selectableGroup(),
-    ) {
-        val scale = LocalDensity.current.fontScale
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(DalveterRadius.card),
-            color = surfaces.cardSubtle,
-            border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+        Column(
+            modifier = Modifier.fillMaxWidth().testTag("release-v106-reference-stack"),
+            verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
         ) {
-            if (scale >= 1.5f || maxWidth < 300.dp) {
-                Column(Modifier.padding(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ReleaseV102Reference.entries.forEach { Choice(it, Modifier.fillMaxWidth()) }
-                }
-            } else {
-                Row(Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ReleaseV102Reference.entries.forEach { Choice(it, Modifier.weight(1f)) }
-                }
-            }
+            DalveterCategoryStackCard(
+                title = "Животные",
+                subtitle = "Виды, реальные фото и региональные сведения",
+                iconAssetPath = "$V106_ICON_ASSET_ROOT/animals.webp",
+                onClick = { onSelect(ReleaseV102Reference.ANIMALS) },
+                modifier = Modifier.testTag("release-v102-reference-ANIMALS"),
+            )
+            DalveterCategoryStackCard(
+                title = "Рыбы",
+                subtitle = "Пресноводные и морские виды, правила рыбалки",
+                iconAssetPath = "$V106_ICON_ASSET_ROOT/fish.webp",
+                onClick = { onSelect(ReleaseV102Reference.FISH) },
+                modifier = Modifier.testTag("release-v102-reference-FISH"),
+            )
+            DalveterCategoryStackCard(
+                title = "Баллистика: общая теория и безопасность",
+                subtitle = "Общая физика, словарь механики и правила безопасности",
+                iconAssetPath = "$V106_ICON_ASSET_ROOT/ballistics.webp",
+                onClick = { onSelect(ReleaseV102Reference.GENERAL) },
+                modifier = Modifier.testTag("release-v102-reference-GENERAL"),
+            )
         }
+
+        DalveterNoticeCard(
+            text = "Справочник доступен офлайн. Для правовых сведений проверяйте источник и дату; отсутствие данных не означает разрешение.",
+        )
+        Spacer(Modifier.height(DalveterSpacing.xs))
     }
 }
 
-/** Navigation has no dependency on a server. All leaf screens are supplied by the owning app. */
+/**
+ * V106 Shell — preserves all 5 bottom destinations, removes the top Reference switcher,
+ * introduces the vertical 3-card Reference Hub, and preserves per-tab state & back navigation.
+ */
 @Composable
 internal fun ReleaseV102Shell(
     homeContent: @Composable (openPreparation: () -> Unit) -> Unit,
     mapContent: @Composable (openGrounds: () -> Unit) -> Unit,
     groundsContent: @Composable (openMap: () -> Unit) -> Unit,
     communityContent: @Composable (goHome: () -> Unit) -> Unit,
-    referenceContent: @Composable (ReleaseV102Reference) -> Unit,
+    referenceContent: @Composable (ReleaseV102Reference, onBack: () -> Unit) -> Unit,
     settingsContent: @Composable () -> Unit,
     preparationContent: @Composable (close: () -> Unit) -> Unit,
+    profileRegionId: String? = null,
 ) {
     var selected by rememberSaveable { mutableStateOf(ReleaseV102Tab.HOME.name) }
-    var reference by rememberSaveable { mutableStateOf(ReleaseV102Reference.ANIMALS.name) }
+    // Null means the user is on the 3-card Reference Hub landing screen (never auto-opens Animals)
+    var referenceSection by rememberSaveable { mutableStateOf<String?>(null) }
     var grounds by rememberSaveable { mutableStateOf(false) }
     var preparing by rememberSaveable { mutableStateOf(false) }
     val tab = ReleaseV102Tab.entries.firstOrNull { it.name == selected } ?: ReleaseV102Tab.HOME
-    val section = ReleaseV102Reference.entries.firstOrNull { it.name == reference } ?: ReleaseV102Reference.ANIMALS
+    val activeReference = ReleaseV102Reference.entries.firstOrNull { it.name == referenceSection }
     val holder = rememberSaveableStateHolder()
+
     fun goHome() {
         selected = ReleaseV102Tab.HOME.name
         grounds = false
         preparing = false
     }
-    BackHandler(enabled = tab != ReleaseV102Tab.HOME || preparing || grounds) {
+
+    BackHandler(enabled = tab != ReleaseV102Tab.HOME || preparing) {
         when {
-            preparing -> preparing = false
-            grounds -> grounds = false
+            tab == ReleaseV102Tab.HOME && preparing -> preparing = false
+            tab == ReleaseV102Tab.MAP && grounds -> grounds = false
+            tab == ReleaseV102Tab.REFERENCE && activeReference != null -> referenceSection = null
             else -> goHome()
         }
     }
+
     Scaffold(
         modifier = Modifier.testTag("release-v102-shell"),
         topBar = {
@@ -284,8 +329,17 @@ internal fun ReleaseV102Shell(
         },
         bottomBar = {
             ReleaseV102BottomBar(tab) { item ->
-                if (item != tab) {
+                if (item == tab) {
+                    // Pocket Casts pattern: tapping the active tab resets its inner stack to root
+                    when (item) {
+                        ReleaseV102Tab.HOME -> preparing = false
+                        ReleaseV102Tab.MAP -> grounds = false
+                        ReleaseV102Tab.REFERENCE -> referenceSection = null
+                        else -> Unit
+                    }
+                } else {
                     selected = item.name
+                    if (item == ReleaseV102Tab.REFERENCE) referenceSection = null
                     grounds = false
                     preparing = false
                 }
@@ -304,10 +358,18 @@ internal fun ReleaseV102Shell(
                     } else holder.SaveableStateProvider("map") { mapContent { grounds = true } }
                     ReleaseV102Tab.COMMUNITY -> holder.SaveableStateProvider("community") { communityContent { goHome() } }
                     ReleaseV102Tab.SETTINGS -> holder.SaveableStateProvider("settings") { settingsContent() }
-                    ReleaseV102Tab.REFERENCE -> Column(Modifier.fillMaxSize()) {
-                        ReleaseV102ReferenceBar(section) { reference = it.name }
-                        Box(Modifier.fillMaxWidth().weight(1f)) {
-                            holder.SaveableStateProvider("reference-" + section.name) { referenceContent(section) }
+                    ReleaseV102Tab.REFERENCE -> {
+                        if (activeReference == null) {
+                            holder.SaveableStateProvider("reference-hub") {
+                                ReleaseV106ReferenceHub(
+                                    profileRegionId = profileRegionId,
+                                    onSelect = { chosen -> referenceSection = chosen.name },
+                                )
+                            }
+                        } else {
+                            holder.SaveableStateProvider("reference-" + activeReference.name) {
+                                referenceContent(activeReference) { referenceSection = null }
+                            }
                         }
                     }
                 }
@@ -323,63 +385,76 @@ internal fun ReleaseV102Shell(
     }
 }
 
+/**
+ * General educational physics & safety section (no weapon calculations, aiming tables, or ballistics solver).
+ */
 @Composable
-internal fun ReleaseV102GeneralReference() {
+internal fun ReleaseV102GeneralReference(onBack: (() -> Unit)? = null) {
     val surfaces = rememberDalveterSurfaces()
+    val tokens = surfaces.swiss
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = DalveterSpacing.lg, vertical = DalveterSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
+            .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.sm)
+            .testTag("release-v106-general-reference"),
+        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
     ) {
+        if (onBack != null) {
+            DalveterBackAction(
+                label = "Справочник",
+                onClick = onBack,
+                modifier = Modifier.testTag("release-v106-reference-back"),
+            )
+        }
         Text(
-            text = "Баллистика: общие сведения",
+            text = "Баллистика: общая теория и безопасность",
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.semantics { heading() },
             fontWeight = FontWeight.ExtraBold,
-            color = surfaces.swiss.ink,
+            color = tokens.ink,
         )
-        DalveterStatusChip(text = "Образовательная справка · без расчётов", accent = true)
+        DalveterStatusChip(text = "Общее образование · без расчётов", accent = true)
+
         DalveterEditorialCard(elevated = true) {
             Text(
                 text = "Физика движения",
                 style = MaterialTheme.typography.titleLarge,
-                color = surfaces.swiss.ink,
+                color = tokens.ink,
             )
             Text(
-                text = "На движение объектов в воздухе влияют гравитация и сопротивление среды.",
+                text = "На движение любого тела в воздухе действуют сила тяжести и аэродинамическое сопротивление среды. Траектория в классической механике описывается общими законами кинематики.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = surfaces.swiss.ink,
+                color = tokens.ink,
             )
         }
         DalveterEditorialCard(elevated = true) {
             Text(
-                text = "Погодные условия",
+                text = "Словарь механики и атмосферы",
                 style = MaterialTheme.typography.titleLarge,
-                color = surfaces.swiss.ink,
+                color = tokens.ink,
             )
             Text(
-                text = "Температура, ветер и давление относятся к общим метеорологическим данным. Актуальный прогноз отображается отдельно на главной, если источник доступен.",
+                text = "Плотность воздуха зависит от температуры, атмосферного давления и влажности. Ветер и перепады высот относятся к общим метеорологическим факторам; актуальный прогноз отображается отдельно на главной, если подключён источник.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = surfaces.swiss.ink,
+                color = tokens.ink,
             )
         }
-        DalveterEditorialCard(accentRailColor = surfaces.swiss.accent) {
+        DalveterEditorialCard(elevated = true) {
             Text(
-                text = "Безопасность",
+                text = "Общие правила безопасности",
                 style = MaterialTheme.typography.titleLarge,
-                color = surfaces.swiss.ink,
+                color = tokens.ink,
             )
             Text(
-                text = "Соблюдайте правила безопасности, законодательство и инструкции производителя. Раздел не является калькулятором стрельбы.",
+                text = "Соблюдайте законодательство, требования техники безопасности и официальные инструкции. Раздел носит исключительно просветительский характер и не является калькулятором стрельбы.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = surfaces.swiss.ink,
+                color = tokens.ink,
             )
         }
         DalveterNoticeCard(
-            text = "Справочный раздел носит исключительно ознакомительный характер и не содержит прицельных поправок, расчётов стрельбы или подбора снаряжения.",
+            text = "Справочник не содержит таблиц прицельных поправок, выбора снаряжения или боеприпасов и моделей выстрела.",
         )
-        Spacer(Modifier.height(DalveterSpacing.sm))
+        Spacer(Modifier.height(DalveterSpacing.xs))
     }
 }

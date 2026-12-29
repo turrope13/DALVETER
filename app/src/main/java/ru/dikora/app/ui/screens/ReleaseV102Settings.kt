@@ -142,7 +142,7 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = DalveterSpacing.lg, vertical = DalveterSpacing.md)
+                .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.md)
                 .testTag("v102-settings-screen"),
             verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
         ) {
@@ -163,7 +163,6 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
             DalveterEditorialCard(
                 modifier = Modifier.testTag("v104-profile-card"),
                 elevated = true,
-                accentRailColor = tokens.accent,
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

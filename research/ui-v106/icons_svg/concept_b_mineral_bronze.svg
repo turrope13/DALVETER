@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+
+  <defs>
+    <radialGradient id="bShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1A1510" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1A1510" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="basalt" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#53514C"/>
+      <stop offset="55%" stop-color="#363531"/>
+      <stop offset="100%" stop-color="#22211E"/>
+    </linearGradient>
+    <linearGradient id="basaltSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2A2926"/>
+      <stop offset="100%" stop-color="#171614"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#E0C39B"/>
+      <stop offset="50%" stop-color="#B08959"/>
+      <stop offset="100%" stop-color="#785A34"/>
+    </linearGradient>
+    <linearGradient id="travertine" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F6F1E7"/>
+      <stop offset="100%" stop-color="#DFD4C2"/>
+    </linearGradient>
+    <linearGradient id="moss" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#4A8A68"/>
+      <stop offset="100%" stop-color="#25543C"/>
+    </linearGradient>
+  </defs>
+
+
+  <ellipse cx="128" cy="222" rx="84" ry="18" fill="url(#bShadow)"/>
+  <path d="M108 38 C108 22, 148 22, 148 38 L148 56 L136 56 L136 40 C136 34, 120 34, 120 40 L120 56 L108 56 Z" fill="url(#bronze)"/>
+  <circle cx="128" cy="140" r="82" fill="url(#basaltSide)"/>
+  <circle cx="128" cy="130" r="82" fill="url(#basalt)"/>
+  <circle cx="128" cy="130" r="68" fill="url(#bronze)"/>
+  <circle cx="128" cy="130" r="59" fill="url(#travertine)"/>
+  <rect x="125" y="76" width="6" height="14" rx="3" fill="#25543C"/>
+  <rect x="125" y="170" width="6" height="14" rx="3" fill="#785A34"/>
+  <rect x="74" y="127" width="14" height="6" rx="3" fill="#785A34"/>
+  <rect x="168" y="127" width="14" height="6" rx="3" fill="#785A34"/>
+  <polygon points="162,94 137,138 119,120" fill="url(#moss)"/>
+  <polygon points="94,162 119,120 137,138" fill="url(#basalt)"/>
+  <circle cx="128" cy="130" r="11" fill="url(#bronze)"/>
+  <circle cx="128" cy="130" r="5" fill="#22211E"/>
+
+</svg>

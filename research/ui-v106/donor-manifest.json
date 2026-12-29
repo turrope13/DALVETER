@@ -1,0 +1,230 @@
+{
+  "version": "V106",
+  "generated_at": "2026-12-29",
+  "base_commit_sha": "8297b8668ea9571f7259c283e9382de904b74fea",
+  "base_tree_sha": "3f96b9d6392d2459fd95f0b6719a84d11dcce5e4",
+  "kotlin_files_count": 15,
+  "webp_assets_count": 10,
+  "kotlin_files": [
+    {
+      "path": "app/src/main/java/ru/dikora/app/ReleaseV102App.kt",
+      "lines": 86,
+      "bytes": 4275,
+      "sha256": "c65a5d02d18cf8b1a010e6c1fc30215f8dadb52505d362451a8717f660959dd1",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/V1FieldMapScreen.kt",
+      "lines": 331,
+      "bytes": 15698,
+      "sha256": "1e59d8985fc61c1117c157a85c9b6f45cf6ab164bfe4ae3edc8520c0448efaf4",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Settings.kt",
+      "lines": 284,
+      "bytes": 12965,
+      "sha256": "fa7ed75d8eb3d46cb94ae0ab4299042cee1ac90a108d915edcd5f5eaa132849f",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt",
+      "lines": 459,
+      "bytes": 22536,
+      "sha256": "defdffd1f57dd99d30d8e029717784e35e433a02ad43d83ed8b2812feb2f996f",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV103Design.kt",
+      "lines": 247,
+      "bytes": 10680,
+      "sha256": "3a0eff32eb4a2239c92c7bbc8b9db616adeaeeadaa327d175f826c3f303f20c6",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt",
+      "lines": 323,
+      "bytes": 14077,
+      "sha256": "4ef08417ac623d8ae677aab342e28981c42e9ff6112ff694560839fd18844e82",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1HuntingGroundsScreen.kt",
+      "lines": 299,
+      "bytes": 14614,
+      "sha256": "d73a4250108362974549d10f8890f90f674244e3164f61bd2ea2d996654d5156",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1PreparationScreen.kt",
+      "lines": 252,
+      "bytes": 12569,
+      "sha256": "113ebbff23107f3a8724029d08631b99bd402319671c3ef60de7c4eb9db51274",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1Shell.kt",
+      "lines": 608,
+      "bytes": 35632,
+      "sha256": "dddad7ab6aa73ebecf2adbe8ee236ef42c71d838c86d709d8abd359926861617",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt",
+      "lines": 206,
+      "bytes": 10274,
+      "sha256": "eeba8f40627df61772359c39c1bf5e14ac5c8d9ac655d16563ea1df17977adf6",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/theme/DalveterDesignTokens.kt",
+      "lines": 482,
+      "bytes": 18139,
+      "sha256": "e6f56a53141fd673836209f79217abf4b65fe0d8230a455179e7c272889a321f",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/ReleaseV102RootUiTest.kt",
+      "lines": 56,
+      "bytes": 3340,
+      "sha256": "d963f725b7718b0e36cf3f1d1c517beed6a5ba2c9c51890581b2ecefd085faf1",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/ReleaseV102SpeciesPhotoUiTest.kt",
+      "lines": 66,
+      "bytes": 4176,
+      "sha256": "50d5b09ab0050e4f1c0f9ff01b06b9c013c72c7740bc154f6d3975bdd4a98ed4",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/ReleaseV104VisualUiTest.kt",
+      "lines": 60,
+      "bytes": 3285,
+      "sha256": "ec01299fb3331dc7317a97020ac8c0a096480a3f2fd9dc045979fdb5c0d7e40b",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/ReleaseV106ReferenceAndLayoutUiTest.kt",
+      "lines": 156,
+      "bytes": 9658,
+      "sha256": "35bbfab860d2943754e337c4d65a525f759f0b20b474d0b0801f890ece041328",
+      "brace_delta": 0,
+      "paren_delta": 0,
+      "bracket_delta": 0,
+      "syntax_balance_ok": true
+    }
+  ],
+  "webp_assets": [
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/animals.webp",
+      "bytes": 16142,
+      "sha256": "520b381d1dc49bb55d45e3a2707a7d510dc12119cdb03be46572ac4c587e0ecd"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/ballistics.webp",
+      "bytes": 14360,
+      "sha256": "107a7b30c9787178ba7c48395c8ba1baebaeb7124ef3ba724a313be96a0cbfac"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/community.webp",
+      "bytes": 12930,
+      "sha256": "9ab7ad84752500e4628c5542126a6b7952664f51e2e5b71d3751d16a9d5a0ca6"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/fish.webp",
+      "bytes": 15612,
+      "sha256": "e66bb9aa50fd8415e548f685be50d9990c5ba3673493c1a7bfc4ed3cd5955106"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/grounds.webp",
+      "bytes": 12866,
+      "sha256": "33f3ea6f5e2067fd5b41d7f6155a340165dd95dd9c3b9e5ac6354bbdd139cee4"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/home.webp",
+      "bytes": 14290,
+      "sha256": "597306a651731bf990b3a4f9639f995412947af8f473a3d4a8b6146694551cff"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/map.webp",
+      "bytes": 17348,
+      "sha256": "d4350150e1f156e7ebb4b6622640f29dd0ed786ddc79c7e5766304c763bb6d89"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/preparation.webp",
+      "bytes": 11470,
+      "sha256": "15b2914c43849ac87c4730e0f4efacc38e1145cce81102dd6291c012446f0445"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/reference.webp",
+      "bytes": 12142,
+      "sha256": "3336954b52597c8b501fe8536f97057f8fc261be7a0ba37bbbdd9320e47a87e4"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/v106/settings.webp",
+      "bytes": 15912,
+      "sha256": "d467813fd82c78cc64a3b9b77b6ad65c3394235942ac9e06cdbee2779a63e831"
+    }
+  ],
+  "required_tags_verified": [
+    "release-v106-reference-hub",
+    "release-v106-reference-stack",
+    "release-v106-reference-back",
+    "release-v106-general-reference",
+    "release-v102-profile-region",
+    "release-v102-reference-"
+  ],
+  "untouched_modules": [
+    "app/src/main/java/ru/dikora/app/weather/* (Weather module untouched)",
+    "app/src/main/assets/catalog/* (Scientific catalog R59 untouched)",
+    "app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt",
+    "app/src/main/java/ru/dikora/app/data/LocalStore.kt",
+    "app/src/main/assets/images/dalveter/v104/*",
+    "app/src/main/assets/images/dalveter/v105/*",
+    "app/build.gradle.kts",
+    "app/src/main/AndroidManifest.xml"
+  ]
+}

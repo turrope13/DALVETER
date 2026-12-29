@@ -15,6 +15,10 @@ import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.BuildConfig
 import ru.dikora.app.DikoraApp
 
+/**
+ * V106 update: Reference tab opens the 3-card vertical hub first instead of auto-opening Animals.
+ * Navigates Hub -> Animals -> Detail -> Back to Animals -> Back to Hub -> Fish.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "w390dp-h844dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -33,6 +37,8 @@ class ReleaseV104VisualUiTest {
             compose.onNodeWithTag("v104-rendered-icon-$tab", useUnmergedTree = true).assertExists()
         }
         compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick().assertIsSelected()
+        compose.onNodeWithTag("release-v106-reference-hub").assertIsDisplayed()
+        compose.onNodeWithTag("release-v102-reference-ANIMALS").performClick()
         compose.waitUntil(60_000) {
             compose.onAllNodesWithTag("release-v1-species-list").fetchSemanticsNodes().size == 1
         }
@@ -40,6 +46,7 @@ class ReleaseV104VisualUiTest {
         compose.onNodeWithText("Бекас").assertIsDisplayed().performClick()
         compose.onNodeWithTag("release-v1-detail").assertExists()
         compose.onNodeWithTag("release-v1-detail-back").performClick()
+        compose.onNodeWithTag("release-v106-reference-back").performClick()
         compose.onNodeWithTag("release-v102-reference-FISH").performClick()
         compose.waitUntil(60_000) {
             compose.onAllNodesWithText("Амурская щука").fetchSemanticsNodes().isNotEmpty()
