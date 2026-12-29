@@ -122,7 +122,7 @@ internal fun ReleaseV2HomeScreen(
 
         onOpenPreparation?.let { open -> ReleaseV104TripCard(open) }
 
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             DalveterSectionHeader(
                 title = "Новости и изменения",
                 badge = "${releaseV2OfficialNews.size} записи",
@@ -139,6 +139,7 @@ internal fun ReleaseV2HomeScreen(
             DalveterEditorialCard(
                 modifier = Modifier.testTag("release-v2-news-${news.id}"),
                 elevated = index == 0,
+                accentRailColor = if (index == 0) tokens.accent else null,
             ) {
                 Text(
                     text = "${news.category} · ${news.publishedOn.split('-').reversed().joinToString(".")}",

@@ -142,9 +142,9 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.md)
+                .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.sm)
                 .testTag("v102-settings-screen"),
-            verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -169,18 +169,16 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     if (LocalDensity.current.fontScale <= 1.4f) {
-                        Surface(
-                            modifier = Modifier.size(56.dp),
-                            shape = RoundedCornerShape(15.dp),
-                            color = surfaces.cardSubtle,
-                            border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+                        Box(
+                            modifier = Modifier
+                                .size(50.dp)
+                                .background(surfaces.cardSubtle, RoundedCornerShape(DalveterRadius.iconWell)),
+                            contentAlignment = Alignment.Center,
                         ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                ReleaseV104RenderedIcon("community", Modifier.size(48.dp))
-                            }
+                            ReleaseV104RenderedIcon("community", Modifier.size(40.dp))
                         }
                     }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
                             text = "Профиль",
                             modifier = Modifier.semantics { heading() },
@@ -190,7 +188,7 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                         Text(
                             text = "Гость · локальный профиль",
                             modifier = Modifier.testTag("v102-settings-guest"),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleSmall,
                             color = tokens.accentText,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -198,7 +196,7 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                 }
                 Text(
                     text = "Вход в аккаунт не требуется. Настройки хранятся на устройстве.",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodySmall,
                     color = tokens.mutedInk,
                 )
                 HorizontalDivider(color = tokens.hairline)
@@ -213,21 +211,19 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     if (LocalDensity.current.fontScale <= 1.4f) {
-                        Surface(
-                            modifier = Modifier.size(46.dp),
-                            shape = RoundedCornerShape(13.dp),
-                            color = surfaces.cardSubtle,
-                            border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+                        Box(
+                            modifier = Modifier
+                                .size(46.dp)
+                                .background(surfaces.cardSubtle, RoundedCornerShape(DalveterRadius.iconWell)),
+                            contentAlignment = Alignment.Center,
                         ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                ReleaseV104RenderedIcon("settings", Modifier.size(38.dp))
-                            }
+                            ReleaseV104RenderedIcon("settings", Modifier.size(36.dp))
                         }
                     }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
                             text = "Внешний вид",
                             modifier = Modifier.semantics { heading() },
