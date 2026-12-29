@@ -3,10 +3,6 @@ package ru.dikora.app.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -20,6 +16,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.knowledge.KnowledgeArticle
 import ru.dikora.app.data.knowledge.KnowledgeCategory
@@ -123,15 +121,44 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle) {
     var placeId by rememberSaveable(article.id) { mutableStateOf<String?>(null) }
     var choosing by rememberSaveable(article.id) { mutableStateOf(false) }
     var query by rememberSaveable(article.id) { mutableStateOf("") }
+    var placePage by rememberSaveable(article.id) { mutableStateOf(0) }
     val placeLabel = releaseV1FishingPlaceLabel(placeId)
     var showBasins by remember(article.id) { mutableStateOf(false) }
     var openError by remember(article.id) { mutableStateOf(false) }
     val uri = LocalUriHandler.current
+    val focus = LocalFocusManager.current
     fun open(url: String) { openError = runCatching { uri.openUri(url) }.isFailure }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Рыбалка: сроки и правила", style = MaterialTheme.typography.titleLarge)
         Text("Справочно. Источники просмотрены 29.12.2026. Действующая редакция и полный набор ограничений не подтверждены.", style = MaterialTheme.typography.bodyMedium)
-        OutlinedButton(onClick = { query = ""; choosing = true }, modifier = Modifier.fillMaxWidth()) { Text(placeLabel ?: "Выбрать регион или водоём") }
+        OutlinedButton(onClick = { query = ""; placePage = 0; choosing = true }, modifier = Modifier.fillMaxWidth().testTag("v1-fishing-place-open")) { Text(placeLabel ?: "Выбрать регион или водоём") }
+        if (choosing) {
+            val options = remember(query) { releaseV1FishingPlaces(query) }
+            val pageSize = 8
+            val pageCount = ((options.size + pageSize - 1) / pageSize).coerceAtLeast(1)
+            val visiblePage = placePage.coerceIn(0, pageCount - 1)
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it.take(100); placePage = 0 },
+                label = { Text("Поиск региона или водоёма") }, singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("v1-fishing-place-search")
+            )
+            if (options.isEmpty()) Text("Регион не найден")
+            else {
+                options.drop(visiblePage * pageSize).take(pageSize).forEach { option ->
+                    TextButton(
+                        onClick = { focus.clearFocus(force = true); placeId = option.id; choosing = false; openError = false },
+                        modifier = Modifier.fillMaxWidth().testTag("v1-fishing-place-${option.id}")
+                    ) { Text(option.label) }
+                }
+                if (pageCount > 1) {
+                    Text("Страница ${visiblePage + 1} из $pageCount", modifier = Modifier.testTag("v1-fishing-place-page"))
+                    TextButton(enabled = visiblePage > 0, onClick = { focus.clearFocus(force = true); placePage = visiblePage - 1 }, modifier = Modifier.testTag("v1-fishing-place-prev")) { Text("Предыдущая страница") }
+                    TextButton(enabled = visiblePage + 1 < pageCount, onClick = { focus.clearFocus(force = true); placePage = visiblePage + 1 }, modifier = Modifier.testTag("v1-fishing-place-next")) { Text("Следующая страница") }
+                }
+            }
+            TextButton(onClick = { focus.clearFocus(force = true); choosing = false }, modifier = Modifier.testTag("v1-fishing-place-close")) { Text("Закрыть выбор") }
+        }
         val rows = remember(article.id, placeId) { releaseV1FishingRulesForPlace(article.id, placeId) }
         if (placeLabel == null) {
             Text("Сначала выберите территорию. Даты не определяются по ареалу рыб.")
@@ -158,31 +185,5 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle) {
             releaseV1FishingBasinSources.forEach { source -> TextButton(onClick = { open(source.url) }) { Text(source.label) } }
         }
         if (openError) Text("Не удалось открыть источник. Проверьте подключение к интернету.")
-    }
-    if (choosing) {
-        val options = remember(query) { releaseV1FishingPlaces(query) }
-        AlertDialog(
-            onDismissRequest = { choosing = false },
-            title = { Text("Выбрать регион или водоём") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = query, onValueChange = { query = it.take(100) },
-                        label = { Text("Поиск региона или водоёма") }, singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    LazyColumn(modifier = Modifier.heightIn(max = 280.dp)) {
-                        items(options, key = { it.id }) { option ->
-                            TextButton(
-                                onClick = { placeId = option.id; choosing = false; openError = false },
-                                modifier = Modifier.fillMaxWidth()
-                            ) { Text(option.label) }
-                        }
-                    }
-                    if (options.isEmpty()) Text("Регион не найден")
-                }
-            },
-            confirmButton = { TextButton(onClick = { choosing = false }) { Text("Закрыть") } }
-        )
     }
 }

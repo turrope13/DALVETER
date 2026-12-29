@@ -100,18 +100,29 @@ internal fun ReleaseV1Shell(
                         }
                         with(density) { heightPx.toDp() } + 2.dp
                     }
-                    val groups = mutableListOf<MutableList<ReleaseV1Tab>>()
-                    var usedWidth = 0.dp
-                    for (item in ReleaseV1Tab.entries) {
-                        val required = requiredWidths.getValue(item)
-                        if (groups.isEmpty() || usedWidth + required > availableWidth) {
-                            groups.add(mutableListOf(item))
-                            usedWidth = required
-                        } else {
-                            groups.last().add(item)
-                            usedWidth += required
+                    fun packGroups(items: List<ReleaseV1Tab>): List<List<ReleaseV1Tab>> {
+                        val groups = mutableListOf<MutableList<ReleaseV1Tab>>()
+                        var usedWidth = 0.dp
+                        for (item in items) {
+                            val required = requiredWidths.getValue(item)
+                            if (groups.isEmpty() || usedWidth + required > availableWidth) {
+                                groups.add(mutableListOf(item))
+                                usedWidth = required
+                            } else {
+                                groups.last().add(item)
+                                usedWidth += required
+                            }
                         }
+                        return groups
                     }
+                    // At enlarged text reserve an entire row for the two longest labels.
+                    // The three shorter choices remain direct and share a row only when measured widths fit.
+                    val roomy = density.fontScale >= 1.5f || availableWidth < 360.dp
+                    val groups = if (roomy) {
+                        listOf(listOf(ReleaseV1Tab.ANIMALS)) +
+                            packGroups(listOf(ReleaseV1Tab.FISH, ReleaseV1Tab.MAP, ReleaseV1Tab.GROUNDS)) +
+                            listOf(listOf(ReleaseV1Tab.PREPARATION))
+                    } else packGroups(ReleaseV1Tab.entries)
                     Column(Modifier.fillMaxWidth()) {
                         groups.forEach { group ->
                             val equalWidth = availableWidth / group.size
@@ -127,7 +138,7 @@ internal fun ReleaseV1Shell(
                                             .testTag("release-v1-tab-" + item.name),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Text(item.label, modifier = Modifier.heightIn(min = requiredTextHeights.getValue(item)),
+                                        Text(item.label, modifier = Modifier.fillMaxWidth().heightIn(min = requiredTextHeights.getValue(item)),
                                             textAlign = TextAlign.Center,
                                             color = if (tab == item) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                             fontWeight = if (tab == item) FontWeight.Bold else FontWeight.Medium,

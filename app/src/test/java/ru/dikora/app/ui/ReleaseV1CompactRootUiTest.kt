@@ -63,6 +63,13 @@ class ReleaseV1CompactRootUiTest {
             val layout = result.single()
             assertEquals(destination.label, layout.layoutInput.text.text)
             assertEquals("Do not shrink the system font scale", 2f, layout.layoutInput.density.fontScale, 0.01f)
+            println("V1_TAB_LAYOUT tab=${destination.name} " +
+                "labelDp=${(actual.right - actual.left).value}x${(actual.bottom - actual.top).value} " +
+                "sizePx=${layout.size.width}x${layout.size.height} " +
+                "paragraphPx=${layout.multiParagraph.width}x${layout.multiParagraph.height} " +
+                "constraints=${layout.layoutInput.constraints} maxLines=${layout.layoutInput.maxLines} " +
+                "lineCount=${layout.lineCount} softWrap=${layout.layoutInput.softWrap} " +
+                "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight}")
             assertFalse(destination.label + " has text overflow", layout.hasVisualOverflow)
         }
     }
