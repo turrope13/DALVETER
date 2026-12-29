@@ -14,9 +14,9 @@ class KnowledgeR59BundledPhotosTest {
     @Test fun everyR59CoverResolvesOfflineThroughProductionGallery() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val catalog = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
-        assertEquals(59, catalog.revision)
+        assertEquals(60, catalog.revision)
         val covers = catalog.articles.filter { !it.imageAssetPath.isNullOrBlank() }
-        assertEquals(582, covers.size)
+        assertEquals(585, covers.size)
         val paths = mutableSetOf<String>()
         for (article in covers) {
             val path = requireNotNull(article.imageAssetPath)
@@ -27,6 +27,12 @@ class KnowledgeR59BundledPhotosTest {
             assertEquals(article.id, path, photo.path)
             assertTrue(article.id, photo.author.isNotBlank() && photo.description.isNotBlank())
             when (article.id) {
+                "fish-zander" -> {
+                    assertEquals("PUBLIC-DOMAIN", photo.license)
+                    assertEquals("eLNuko", photo.author)
+                }
+                "insects-small-tortoiseshell" -> assertEquals("CC-BY-SA-3.0", photo.license)
+                "insects-german-wasp" -> assertEquals("CC-BY-SA-4.0", photo.license)
                 "fish-baikal-omul" -> assertEquals("CC0-1.0", photo.license)
                 "bird-whooper-swan" -> assertTrue(photo.description.contains("тундровые лебеди"))
                 "plants-dandelion" -> assertTrue(photo.description.contains("Стрекоза"))

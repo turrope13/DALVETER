@@ -1,5 +1,5 @@
 {
-  "revision": 59,
+  "revision": 60,
   "articles": [
     {
       "id": "fish-perch-eu",
@@ -96,7 +96,8 @@
           "checkedOn": "2026-12-11",
           "sourceUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?genus=Sander&species=lucioperca&tbl=species"
         }
-      ]
+      ],
+      "imageAssetPath": "knowledge/photos/62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba.webp"
     },
     {
       "id": "bird-mallard",
@@ -11003,7 +11004,8 @@
           "checkedOn": "2026-12-27",
           "sourceUrl": "https://api.gbif.org/v1/occurrence/search?country=RU&taxon_key=1894840&limit=0&facet=month&facet=stateProvince"
         }
-      ]
+      ],
+      "imageAssetPath": "knowledge/photos/559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7.webp"
     },
     {
       "id": "insects-red-admiral",
@@ -13007,7 +13009,8 @@
           "checkedOn": "2026-12-27",
           "sourceUrl": "https://api.gbif.org/v1/occurrence/search?country=RU&taxon_key=1311649&limit=0&facet=month&facet=stateProvince"
         }
-      ]
+      ],
+      "imageAssetPath": "knowledge/photos/fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864.webp"
     },
     {
       "id": "insects-hornet",
