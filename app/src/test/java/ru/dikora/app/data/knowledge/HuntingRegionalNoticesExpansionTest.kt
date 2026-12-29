@@ -7,8 +7,8 @@ import org.junit.Test
 class HuntingRegionalNoticesExpansionTest {
     @Test fun crossRegionSameSpeciesKeepsDistinctExactWindows() {
         val wolf = huntingRuleNotices("mammals-wolf")
-        assertEquals(setOf("RU-MOS", "RU-KGN", "RU-TYU", "RU-IRK"), wolf.map { it.regionId }.toSet())
-        assertEquals(4, wolf.size)
+        assertEquals(setOf("RU-MOS", "RU-KGN", "RU-TYU", "RU-IRK", "RU-NEN", "RU-AMU"), wolf.map { it.regionId }.toSet())
+        assertEquals(6, wolf.size)
         val minkMoscow = huntingRuleNotices("mammals-mink", "RU-MOS").single()
         val minkTyumen = huntingRuleNotices("mammals-mink", "RU-TYU").single()
         assertEquals("2026-10-15", minkMoscow.startOn)
