@@ -523,7 +523,33 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/892e096f24def282eca7169a3b5e6602ee0b73ab62c7744988917b391b86a831.webp",
-    "sha256": "892e096f24def282eca7169a3b5e6602ee0b73ab62c7744988917b391b86a831"
+    "sha256": "892e096f24def282eca7169a3b5e6602ee0b73ab62c7744988917b391b86a831",
+    "gallery": [
+      {
+        "author": "Charles J. Sharp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_hare_(Lepus_europaeus)_Marken_2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/European_hare_%28Lepus_europaeus%29_Marken_2.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Заяц-русак (Lepus europaeus) в траве, Маркен, Нидерланды.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944.webp",
+        "sha256": "69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944"
+      },
+      {
+        "author": "Steve Knight from Halstead, United Kingdom",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brown_hare_(Lepus_europaeus)_at_Abberton_Reservoir_-_Explored_%5E38_-_Flickr_-_kitmasterbloke.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Brown_hare_%28Lepus_europaeus%29_at_Abberton_Reservoir_-_Explored_%5E38_-_Flickr_-_kitmasterbloke.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "description": "Заяц-русак (Lepus europaeus), боковой ракурс, заповедник Abberton Reservoir, Великобритания.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe.webp",
+        "sha256": "7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe"
+      }
+    ]
   },
   "mammals-mountain-hare": {
     "author": "Евгений Егорейченков",
@@ -1799,7 +1825,33 @@
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/ae99511da340bfbd4196116877d0360e8f82af5f4abe9c3624c2fae6f30827db.webp",
-    "sha256": "ae99511da340bfbd4196116877d0360e8f82af5f4abe9c3624c2fae6f30827db"
+    "sha256": "ae99511da340bfbd4196116877d0360e8f82af5f4abe9c3624c2fae6f30827db",
+    "gallery": [
+      {
+        "author": "Liquid Art",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grayling_Underwater_(Thymallus_Thymallus).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Grayling_Underwater_%28Thymallus_Thymallus%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Хариус европейский (Thymallus thymallus), подводный снимок в реке Дрина; вид в естественной среде.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db.webp",
+        "sha256": "100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db"
+      },
+      {
+        "author": "High Plains Grifter",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grayling_Thymallus_thymallus.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Grayling_Thymallus_thymallus.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Хариус европейский (Thymallus thymallus), вид сбоку в подсачеке, река Уай.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a.webp",
+        "sha256": "cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a"
+      }
+    ]
   },
   "mammals-hedgehog": {
     "author": "Jörg Hempel",
@@ -6475,7 +6527,33 @@
     "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
     "identityReviewed": true,
     "sha256": "06dccb0aaf93b569924040941b648beda3495eebe9f934c699a7c984069312a0",
-    "assetPath": "knowledge/photos/06dccb0aaf93b569924040941b648beda3495eebe9f934c699a7c984069312a0.webp"
+    "assetPath": "knowledge/photos/06dccb0aaf93b569924040941b648beda3495eebe9f934c699a7c984069312a0.webp",
+    "gallery": [
+      {
+        "author": "Iidkk",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_rudd_wroclaw_zoo.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Common_rudd_wroclaw_zoo.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Краснопёрка (Scardinius erythrophthalmus), вид сбоку в аквариуме зоопарка Вроцлава.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784.webp",
+        "sha256": "6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784"
+      },
+      {
+        "author": "Emőke Dénes",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hal_-_Scardinius_erythrophthalmus_-_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Hal_-_Scardinius_erythrophthalmus_-_1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Краснопёрка (Scardinius erythrophthalmus), крупный вид сбоку в аквариуме Bodorka Balaton.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f.webp",
+        "sha256": "07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f"
+      }
+    ]
   },
   "fish-salmon": {
     "author": "Hartley, William W.",

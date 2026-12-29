@@ -70,6 +70,35 @@ class KnowledgeR59BundledPhotosTest {
         assertEquals(9, paths.size)
     }
 
+    @Test fun v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val articles = AssetKnowledgeCatalogProvider(context).load().getOrThrow().articles.associateBy { it.id }
+        val expected = mapOf(
+            "fish-grayling" to listOf(
+                Triple("Liquid Art", "CC-BY-SA-4.0", "https://commons.wikimedia.org/wiki/File:Grayling_Underwater_(Thymallus_Thymallus).jpg"),
+                Triple("High Plains Grifter", "CC-BY-SA-4.0", "https://commons.wikimedia.org/wiki/File:Grayling_Thymallus_thymallus.JPG")),
+            "fish-rudd" to listOf(
+                Triple("Iidkk", "CC-BY-SA-4.0", "https://commons.wikimedia.org/wiki/File:Common_rudd_wroclaw_zoo.jpg"),
+                Triple("Emőke Dénes", "CC-BY-SA-4.0", "https://commons.wikimedia.org/wiki/File:Hal_-_Scardinius_erythrophthalmus_-_1.jpg")),
+            "mammals-brown-hare" to listOf(
+                Triple("Charles J. Sharp", "CC-BY-SA-4.0", "https://commons.wikimedia.org/wiki/File:European_hare_(Lepus_europaeus)_Marken_2.jpg"),
+                Triple("Steve Knight from Halstead, United Kingdom", "CC-BY-4.0", "https://commons.wikimedia.org/wiki/File:Brown_hare_(Lepus_europaeus)_at_Abberton_Reservoir_-_Explored_%5E38_-_Flickr_-_kitmasterbloke.jpg")))
+        val paths = mutableSetOf<String>()
+        for ((id, extra) in expected) {
+            val cover = requireNotNull(articles.getValue(id).imageAssetPath)
+            val gallery = BundledKnowledgePhotoCredits.gallery(context, id, cover)
+            assertEquals(id, 3, gallery.photos.size)
+            assertEquals(id, 0, gallery.omittedCount)
+            assertEquals(id, cover, gallery.photos.first().path)
+            assertEquals(id, extra, gallery.photos.drop(1).map { Triple(it.author, it.license, it.source) })
+            gallery.photos.forEach { photo ->
+                assertTrue(id, paths.add(photo.path))
+                assertTrue(id, photo.licenseUrl.isNotBlank() && photo.description.isNotBlank())
+            }
+        }
+        assertEquals(9, paths.size)
+    }
+
     @Test fun everyR59CoverResolvesOfflineThroughProductionGallery() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val catalog = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
