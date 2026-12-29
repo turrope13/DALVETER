@@ -123,10 +123,14 @@ private fun RouteWindowResize() {
                 if (current and mask == resize) {
                     val restored = (current and mask.inv()) or (previous and mask)
                     window.setSoftInputMode(restored)
-                    // Window.setSoftInputMode(0) clears the explicit-mode flag but can
-                    // leave the attribute unchanged. Restore the exact adjustment bits too.
-                    if (window.attributes.softInputMode != restored) {
-                        window.attributes = window.attributes.apply { softInputMode = restored }
+                    // Window.setSoftInputMode(nonzero) assigns the exact bitfield.
+                    // Only UNSPECIFIED (zero) clears the explicit flag without assigning it.
+                    // Restore that exceptional attribute using the named API constant.
+                    if (restored == WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED &&
+                        window.attributes.softInputMode != WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED) {
+                        window.attributes = window.attributes.apply {
+                            softInputMode = WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED
+                        }
                     }
                 }
             }
