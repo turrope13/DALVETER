@@ -5,6 +5,12 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// First release navigation is opt-in; the full application remains unchanged by default.
+val releaseV1 = providers.gradleProperty("dalveterReleaseV1").map {
+    require(it == "true" || it == "false") { "dalveterReleaseV1 must be true or false" }
+    it.toBoolean()
+}.orElse(false).get()
+
 val nativeAiEnabled = providers.gradleProperty("dalveterNativeAi").map {
     require(it == "true" || it == "false") { "dalveterNativeAi must be true or false" }
     it.toBoolean()
@@ -46,8 +52,9 @@ android {
         applicationId = "ru.dikora.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = if (releaseV1) 3 else 2
+        versionName = if (releaseV1) "1.0.0" else "1.1.0"
+        buildConfigField("boolean", "DALVETER_RELEASE_V1", releaseV1.toString())
 
         if (nativeAiEnabled) ndk {
             abiFilters += listOf(dalveterNativeAbi)
