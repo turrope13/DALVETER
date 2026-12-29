@@ -33,7 +33,8 @@ import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 /** Next pilot only. Retains the V1 package and local stores without initializing unrelated modules. */
 @Composable
 internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryOverride: GearRepository? = null,
-    routeStoreOverride: RouteStore? = null, routeWriterOverride: LocalRouteWriter? = null) {
+    routeStoreOverride: RouteStore? = null, routeWriterOverride: LocalRouteWriter? = null,
+    routeImeInsetsOverride: WindowInsets? = null) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
@@ -52,6 +53,9 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
         routeWriterOverride ?: if (routeStoreOverride == null) processLocalRouteWriter else LocalRouteWriter()
     }
     val navigationLock = remember(routeWriter) { derivedStateOf { gearWriteBusy.value || routeWriter.busy.value } }
+    // Dirty route edits guard destination changes, not editor actions. Writes retain the separate live lock.
+    val routeDraftDirty = remember { mutableStateOf(false) }
+    val shellNavigationLock = remember(navigationLock) { derivedStateOf { navigationLock.value || routeDraftDirty.value } }
     val gearNotice = rememberSaveable { mutableStateOf<String?>(null) }
     var selectedGround by remember { mutableStateOf<V1MapGroundSelection?>(null) }
     var weatherOpen by rememberSaveable { mutableStateOf(false) }
@@ -114,7 +118,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
             }
         } else ReleaseV102Shell(
             profileRegionId = settings.homeRegionId,
-            navigationLock = navigationLock,
+            navigationLock = shellNavigationLock,
             homeContent = { openPreparation ->
                 ReleaseV2HomeScreen(onOpenWeather = { weatherOpen = true }, onOpenPreparation = openPreparation)
             },
@@ -123,7 +127,8 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                     onOpenTools = openTools, onOpenRoutes = openRoutes)
             },
             routesContent = { close ->
-                ReleaseV111LocalRouteScreen(routeStore, routeWriter, navigationLock, close)
+                ReleaseV111LocalRouteScreen(routeStore, routeWriter, navigationLock, close,
+                    onDraftDirtyChanged = { routeDraftDirty.value = it }, imeInsetsOverride = routeImeInsetsOverride)
             },
             groundsContent = { openMap ->
                 Column(Modifier.fillMaxSize()) {

@@ -1,18 +1,29 @@
 package ru.dikora.app.ui.screens
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 import ru.dikora.app.data.map.RouteStore
@@ -81,24 +92,96 @@ private fun validRouteText(value: String) = value.isNotBlank() && value.length <
 // An append must not normalize/truncate an unchanged legacy title.
 private fun validRouteTitle(value: String, baseline: SavedRoute?) = value == baseline?.title || validRouteText(value)
 
+private fun routeActivity(context: Context): Activity? {
+    var current = context
+    while (current is ContextWrapper) {
+        if (current is Activity) return current
+        val base = current.baseContext ?: return null
+        if (base === current) return null
+        current = base
+    }
+    return current as? Activity
+}
+
+/** Only the routes destination temporarily requests adjustResize. Other destinations
+ * retain their existing soft-input policy; no manifest/global map changes. */
+@Composable
+private fun RouteWindowResize() {
+    val context = LocalContext.current
+    val window = remember(context) { routeActivity(context)?.window }
+    DisposableEffect(window) {
+        val mask = WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST
+        val resize = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+        val previous = window?.attributes?.softInputMode
+        val changed = previous != null && previous and mask != resize
+        if (changed && window != null && previous != null) {
+            window.setSoftInputMode((previous and mask.inv()) or resize)
+        }
+        onDispose {
+            if (changed && window != null && previous != null) {
+                val current = window.attributes.softInputMode
+                if (current and mask == resize) {
+                    val restored = (current and mask.inv()) or (previous and mask)
+                    window.setSoftInputMode(restored)
+                    // Window.setSoftInputMode(0) clears the explicit-mode flag but can
+                    // leave the attribute unchanged. Restore the exact adjustment bits too.
+                    if (window.attributes.softInputMode != restored) {
+                        window.attributes = window.attributes.apply { softInputMode = restored }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 internal fun ReleaseV111LocalRouteScreen(
     store: RouteStore,
     writer: LocalRouteWriter,
     navigationLock: State<Boolean>,
     onBack: () -> Unit,
+    onDraftDirtyChanged: (Boolean) -> Unit = {},
+    imeInsetsOverride: WindowInsets? = null,
 ) {
+    RouteWindowResize()
+    val focusManager = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    val imeInsets = imeInsetsOverride ?: WindowInsets.ime
+    val imeVisible = imeInsets.getBottom(LocalDensity.current) > 0
     var snapshot by remember { mutableStateOf<List<SavedRoute>?>(null) }
     var reading by remember { mutableStateOf(true) }
     var readFailed by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
     var draft by remember { mutableStateOf<LocalRouteDraft?>(null) }
     var submitted by remember { mutableStateOf<LocalRouteDraft?>(null) }
+    var discardConfirm by remember { mutableStateOf(false) }
     var title by remember { mutableStateOf("") }
     var stopName by remember { mutableStateOf("") }
     var stops by remember { mutableStateOf<List<RouteStop>>(emptyList()) }
     val busy = writer.busy.value
     val locked = navigationLock.value
+
+    fun dirty(): Boolean {
+        val original = draft?.baseline
+        return draft != null && (title != original?.title.orEmpty() ||
+            stops != original?.stops.orEmpty() || stopName.isNotEmpty())
+    }
+    fun notifyDirty() { onDraftDirtyChanged(dirty()) }
+    fun hideKeyboard() {
+        focusManager.clearFocus()
+        keyboard?.hide()
+    }
+    fun closeDraft() {
+        hideKeyboard()
+        discardConfirm = false
+        draft = null
+        title = ""
+        stopName = ""
+        stops = emptyList()
+        notifyDirty()
+    }
+    val currentDirtyCallback by rememberUpdatedState(onDraftDirtyChanged)
+    DisposableEffect(Unit) { onDispose { currentDirtyCallback(false) } }
 
     // Re-enter/recreate -> actual data only. No cached empty library on parse failure.
     LaunchedEffect(store, busy, writer.generation.value, refresh) {
@@ -109,8 +192,8 @@ internal fun ReleaseV111LocalRouteScreen(
             readFailed = loaded.isFailure
             reading = false
             if (submitted != null) {
-                draft = null
                 submitted = null
+                closeDraft()
             }
         }
     }
@@ -122,17 +205,28 @@ internal fun ReleaseV111LocalRouteScreen(
         title = item?.title.orEmpty()
         stopName = ""
         stops = item?.stops.orEmpty().toList()
+        notifyDirty()
     }
-    fun back() {
+    fun back(system: Boolean = false) {
         if (navigationLock.value || submitted != null) return
-        if (draft != null) draft = null else onBack()
+        if (draft == null) { onBack(); return }
+        // Some platform Back dispatches reach Compose while the IME is still visible.
+        // Consume them by clearing focus, never by dropping the unsaved route.
+        if (system && imeVisible) { hideKeyboard(); return }
+        if (dirty()) {
+            hideKeyboard()
+            discardConfirm = true
+        } else closeDraft()
     }
-    BackHandler { back() }
+    BackHandler { if (discardConfirm) discardConfirm = false else back(system = true) }
 
     fun append(owner: LocalRouteDraft) {
         if (navigationLock.value || submitted != null || draft !== owner || !validRouteText(stopName) || stops.size >= 500) return
         stops = stops + RouteStop(UUID.randomUUID().toString(), stopName.trim(), null)
         stopName = ""
+        notifyDirty()
+        // The real Add action has accepted the point. Collapse the IME without Back.
+        hideKeyboard()
     }
     fun save(owner: LocalRouteDraft) {
         if (navigationLock.value || submitted != null || draft !== owner || reading || snapshot == null ||
@@ -144,6 +238,7 @@ internal fun ReleaseV111LocalRouteScreen(
             // Do not retain/replay even an uncertain request. Reload observed data first.
             submitted = owner
             reading = true
+            hideKeyboard()
         }
     }
 
@@ -151,7 +246,8 @@ internal fun ReleaseV111LocalRouteScreen(
     val editorLocked = locked || submitted != null
     if (editing != null) {
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DalveterSpacing.screenHorizontal)
+            Modifier.fillMaxSize().windowInsetsPadding(imeInsets)
+                .verticalScroll(rememberScrollState()).padding(DalveterSpacing.screenHorizontal)
                 .testTag("v111-route-editor"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -160,8 +256,12 @@ internal fun ReleaseV111LocalRouteScreen(
                 modifier = Modifier.semantics { heading() })
             Text(ROUTE_GUIDANCE)
             if (submitted != null) Text("Сохранение…", modifier = Modifier.testTag("v111-route-busy"))
-            OutlinedTextField(title, { if (!navigationLock.value && submitted == null && draft === editing) title = it },
+            OutlinedTextField(title, { if (!navigationLock.value && submitted == null && draft === editing) {
+                title = it; notifyDirty()
+            } },
                 enabled = !editorLocked, singleLine = true, label = { Text("Название маршрута") },
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { hideKeyboard() }),
                 modifier = Modifier.fillMaxWidth().testTag("v111-route-title"))
             stops.forEach { point ->
                 key(point.id) {
@@ -170,8 +270,12 @@ internal fun ReleaseV111LocalRouteScreen(
                         ?: "Без координат", style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            OutlinedTextField(stopName, { if (!navigationLock.value && submitted == null && draft === editing) stopName = it },
+            OutlinedTextField(stopName, { if (!navigationLock.value && submitted == null && draft === editing) {
+                stopName = it; notifyDirty()
+            } },
                 enabled = !editorLocked && stops.size < 500, singleLine = true, label = { Text("Название точки") },
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { hideKeyboard() }),
                 modifier = Modifier.fillMaxWidth().testTag("v111-route-stop-name"))
             OutlinedButton(onClick = { append(editing) }, enabled = !editorLocked && validRouteText(stopName) && stops.size < 500,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-add-stop")) { Text("Добавить точку") }
@@ -180,7 +284,7 @@ internal fun ReleaseV111LocalRouteScreen(
             Button(onClick = { save(editing) }, enabled = !editorLocked && validRouteTitle(title, editing.baseline) &&
                 (editing.baseline != null || stops.isNotEmpty()) && stopName.isBlank(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-save")) { Text("Сохранить") }
-            OutlinedButton(onClick = ::back, enabled = !editorLocked,
+            OutlinedButton(onClick = { back() }, enabled = !editorLocked,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-editor-back")) { Text("К списку") }
         }
     } else {
@@ -189,7 +293,7 @@ internal fun ReleaseV111LocalRouteScreen(
             contentPadding = PaddingValues(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                OutlinedButton(onClick = ::back, enabled = !locked,
+                OutlinedButton(onClick = { back() }, enabled = !locked,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-back")) { Text("К карте") }
                 Text("Маршруты", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                     modifier = Modifier.semantics { heading() })
@@ -225,5 +329,26 @@ internal fun ReleaseV111LocalRouteScreen(
                 }
             }
         }
+    }
+    if (discardConfirm && draft != null && !editorLocked) {
+        AlertDialog(
+            onDismissRequest = { discardConfirm = false },
+            modifier = Modifier.testTag("v112-route-discard-dialog"),
+            title = { Text("Закрыть черновик?") },
+            text = { Text("Изменения не сохранены. Можно продолжить редактирование.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (!navigationLock.value && submitted == null && discardConfirm) closeDraft()
+                }, modifier = Modifier.heightIn(min = 48.dp).testTag("v112-route-discard-confirm")) {
+                    Text("Не сохранять")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { discardConfirm = false },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("v112-route-discard-cancel")) {
+                    Text("Продолжить")
+                }
+            },
+        )
     }
 }

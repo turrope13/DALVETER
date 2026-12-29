@@ -375,7 +375,11 @@ internal fun ReleaseV102Shell(
                         preparationContent { if (navigationLock?.value != true) preparing = false }
                     } else holder.SaveableStateProvider("home") { homeContent { preparing = true } }
                     ReleaseV102Tab.MAP -> if (routes) holder.SaveableStateProvider("routes") {
-                        routesContent { if (navigationLock?.value != true) routes = false }
+                        // This Box is already inset by Scaffold's padding above. Tell the route
+                        // editor's IME modifier which portion has already been consumed.
+                        Box(Modifier.fillMaxSize().consumeWindowInsets(padding)) {
+                            routesContent { if (navigationLock?.value != true) routes = false }
+                        }
                     } else if (grounds) holder.SaveableStateProvider("grounds") {
                         groundsContent { grounds = false }
                     } else {
