@@ -1,0 +1,91 @@
+selector_id	selector_label	denominator_type	hunting_rows	hunting_distinct_species	hunting_dated_rows	hunting_undated_rows	hunting_primary_act_rows	hunting_without_any_notice	fishing_rows	fishing_general_water_rows	fishing_species_rows	fishing_distinct_explicit_species	fishing_cards_with_any_row	fishing_cards_without_row	fishing_primary_order_rows	fishing_advisory_with_primary_reference_rows	fishing_advisory_only_rows
+APP-CRIMEA	Республика Крым	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+APP-DONETSK	Донецкая Народная Республика	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+APP-KHERSON	Херсонская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+APP-LUHANSK	Луганская Народная Республика	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+APP-SEVASTOPOL	Севастополь	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+APP-ZAPORIZHZHIA	Запорожская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-AD	Республика Адыгея	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-AL	Республика Алтай	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-ALT	Алтайский край	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-AMU	Амурская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-ARK	Архангельская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-AST	Астраханская область	REGION_SELECTOR	0	0	0	0	0	419	3	0	3	2	2	69	3	0	0
+RU-BA	Республика Башкортостан	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-BEL	Белгородская область	REGION_SELECTOR	0	0	0	0	0	419	3	2	1	1	71	0	0	3	0
+RU-BRY	Брянская область	REGION_SELECTOR	0	0	0	0	0	419	4	3	1	1	71	0	0	4	0
+RU-BU	Республика Бурятия	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-CE	Чеченская Республика	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-CHE	Челябинская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-CHU	Чукотский автономный округ	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-CU	Чувашская Республика — Чувашия	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-DA	Республика Дагестан	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-IN	Республика Ингушетия	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-IRK	Иркутская область	REGION_SELECTOR	24	21	24	0	24	398	0	0	0	0	0	71	0	0	0
+RU-IVA	Ивановская область	REGION_SELECTOR	2	1	2	0	0	418	4	1	3	4	71	0	0	4	0
+RU-KAM	Камчатский край	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KB	Кабардино-Балкарская Республика	REGION_SELECTOR	2	2	2	0	2	417	0	0	0	0	0	71	0	0	0
+RU-KC	Карачаево-Черкесская Республика	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KDA	Краснодарский край	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KEM	Кемеровская область — Кузбасс	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KGD	Калининградская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KGN	Курганская область	REGION_SELECTOR	8	8	1	7	0	411	0	0	0	0	0	71	0	0	0
+RU-KHA	Хабаровский край	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KHM	Ханты-Мансийский автономный округ — Югра	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KIR	Кировская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KK	Республика Хакасия	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KL	Республика Калмыкия	REGION_SELECTOR	0	0	0	0	0	419	1	0	1	1	1	70	1	0	0
+RU-KLU	Калужская область	REGION_SELECTOR	0	0	0	0	0	419	3	2	1	1	71	0	0	3	0
+RU-KO	Республика Коми	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KOS	Костромская область	REGION_SELECTOR	0	0	0	0	0	419	3	2	1	1	71	0	0	3	0
+RU-KR	Республика Карелия	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-KRS	Курская область	REGION_SELECTOR	0	0	0	0	0	419	4	3	1	1	71	0	0	4	0
+RU-KYA	Красноярский край	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-LEN	Ленинградская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-LIP	Липецкая область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-MAG	Магаданская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-ME	Республика Марий Эл	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-MO	Республика Мордовия	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-MOS	Московская область	REGION_SELECTOR	11	11	11	0	0	408	6	3	3	3	71	0	0	0	6
+RU-MOW	Москва	REGION_SELECTOR	0	0	0	0	0	419	6	3	3	3	71	0	0	0	6
+RU-MUR	Мурманская область	REGION_SELECTOR	0	0	0	0	0	419	2	1	1	2	71	0	0	0	2
+RU-NEN	Ненецкий автономный округ	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-NGR	Новгородская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-NIZ	Нижегородская область	REGION_SELECTOR	0	0	0	0	0	419	6	5	1	1	71	0	0	6	0
+RU-NVS	Новосибирская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-OMS	Омская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-ORE	Оренбургская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-ORL	Орловская область	REGION_SELECTOR	0	0	0	0	0	419	3	2	1	1	71	0	0	3	0
+RU-PER	Пермский край	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-PNZ	Пензенская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-PRI	Приморский край	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-PSK	Псковская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-ROS	Ростовская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-RYA	Рязанская область	REGION_SELECTOR	0	0	0	0	0	419	3	2	1	1	71	0	0	3	0
+RU-SA	Республика Саха (Якутия)	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-SAK	Сахалинская область	REGION_SELECTOR	0	0	0	0	0	419	1	0	1	1	1	70	0	0	1
+RU-SAM	Самарская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-SAR	Саратовская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-SE	Республика Северная Осетия — Алания	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-SMO	Смоленская область	REGION_SELECTOR	0	0	0	0	0	419	4	3	1	1	71	0	0	4	0
+RU-SPE	Санкт-Петербург	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-STA	Ставропольский край	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-SVE	Свердловская область	REGION_SELECTOR	2	1	2	0	2	418	0	0	0	0	0	71	0	0	0
+RU-TA	Республика Татарстан	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-TAM	Тамбовская область	REGION_SELECTOR	0	0	0	0	0	419	4	2	2	2	71	0	0	4	0
+RU-TOM	Томская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-TUL	Тульская область	REGION_SELECTOR	0	0	0	0	0	419	5	2	3	3	71	0	0	5	0
+RU-TVE	Тверская область	REGION_SELECTOR	0	0	0	0	0	419	13	6	7	5	71	0	0	13	0
+RU-TY	Республика Тыва	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-TYU	Тюменская область	REGION_SELECTOR	31	30	0	31	0	389	0	0	0	0	0	71	0	0	0
+RU-UD	Удмуртская Республика	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-ULY	Ульяновская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-VGG	Волгоградская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-VLA	Владимирская область	REGION_SELECTOR	0	0	0	0	0	419	3	2	1	1	71	0	0	3	0
+RU-VLG	Вологодская область	REGION_SELECTOR	0	0	0	0	0	419	4	2	2	4	71	0	0	4	0
+RU-VOR	Воронежская область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-YAN	Ямало-Ненецкий автономный округ	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-YAR	Ярославская область	REGION_SELECTOR	0	0	0	0	0	419	10	8	2	2	71	0	0	10	0
+RU-YEV	Еврейская автономная область	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+RU-ZAB	Забайкальский край	REGION_SELECTOR	0	0	0	0	0	419	0	0	0	0	0	71	0	0	0
+WATER-CASPIAN	Каспийское море (водоём)	WATER_ONLY	NA	NA	NA	NA	NA	NA	2	1	1	1	71	0	2	0	0
