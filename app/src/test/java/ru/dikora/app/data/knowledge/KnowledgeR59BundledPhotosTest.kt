@@ -48,6 +48,28 @@ class KnowledgeR59BundledPhotosTest {
         assertEquals(8, paths.size)
     }
 
+    @Test fun v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val articles = AssetKnowledgeCatalogProvider(context).load().getOrThrow().articles.associateBy { it.id }
+        val expected = mapOf("fish-tench" to listOf("CC-BY-SA-3.0", "CC-BY-2.5"),
+            "fish-burbot" to listOf("Public-domain", "CC-BY-SA-3.0"),
+            "mammals-squirrel" to listOf("CC-BY-SA-4.0", "CC-BY-4.0"))
+        val paths = mutableSetOf<String>()
+        for ((id, extraLicenses) in expected) {
+            val cover = requireNotNull(articles.getValue(id).imageAssetPath)
+            val gallery = BundledKnowledgePhotoCredits.gallery(context, id, cover)
+            assertEquals(id, 3, gallery.photos.size)
+            assertEquals(id, 0, gallery.omittedCount)
+            assertEquals(id, cover, gallery.photos.first().path)
+            assertEquals(id, extraLicenses.map { it.uppercase() }, gallery.photos.drop(1).map { it.license.uppercase() })
+            gallery.photos.forEach { photo ->
+                assertTrue(id, paths.add(photo.path))
+                assertTrue(id, photo.author.isNotBlank() && photo.licenseUrl.isNotBlank() && photo.source.isNotBlank())
+            }
+        }
+        assertEquals(9, paths.size)
+    }
+
     @Test fun everyR59CoverResolvesOfflineThroughProductionGallery() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val catalog = AssetKnowledgeCatalogProvider(context).load().getOrThrow()

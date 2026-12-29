@@ -473,7 +473,33 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/6a519ec45c4227976555af32fdf495734aadcca2346653e1af6d28dc1c691ffb.webp",
-    "sha256": "6a519ec45c4227976555af32fdf495734aadcca2346653e1af6d28dc1c691ffb"
+    "sha256": "6a519ec45c4227976555af32fdf495734aadcca2346653e1af6d28dc1c691ffb",
+    "gallery": [
+      {
+        "author": "Viridiflavus",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FemaleTench1.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/FemaleTench1.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Взрослый линь (Tinca tinca), вид сбоку; фон удалён в исходной публикации.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4.webp",
+        "sha256": "aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4"
+      },
+      {
+        "author": "Viridiflavus",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:JuvenileTenchTincaTinca.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/JuvenileTenchTincaTinca.JPG",
+        "license": "CC-BY-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "description": "Молодь линя (Tinca tinca), вид сбоку.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291.webp",
+        "sha256": "48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291"
+      }
+    ]
   },
   "mammal-red-fox": {
     "author": "ClaudiaTen",
@@ -533,7 +559,33 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/64d884a0458c4e8ee012c24687a389013ef24a8c5561058081c50e249643effc.webp",
-    "sha256": "64d884a0458c4e8ee012c24687a389013ef24a8c5561058081c50e249643effc"
+    "sha256": "64d884a0458c4e8ee012c24687a389013ef24a8c5561058081c50e249643effc",
+    "gallery": [
+      {
+        "author": "Dunpharlain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_red_squirrel_(Sciurus_vulgaris).JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Eurasian_red_squirrel_%28Sciurus_vulgaris%29.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Обыкновенная белка (Sciurus vulgaris), крупный план на стволе.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a.webp",
+        "sha256": "201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a"
+      },
+      {
+        "author": "Damians95",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian-red-squirrel-with-nut.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Eurasian-red-squirrel-with-nut.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "description": "Обыкновенная белка (Sciurus vulgaris) с орехом на ветке.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/d9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9.webp",
+        "sha256": "d9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9"
+      }
+    ]
   },
   "mammals-stoat": {
     "author": "Marton Berntsen, crop by User:MPF",
@@ -2601,7 +2653,33 @@
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/b5e0b65a77d4f2b447569791cda445263c16ed841c48751dc487c231c3288b87.webp",
-    "sha256": "b5e0b65a77d4f2b447569791cda445263c16ed841c48751dc487c231c3288b87"
+    "sha256": "b5e0b65a77d4f2b447569791cda445263c16ed841c48751dc487c231c3288b87",
+    "gallery": [
+      {
+        "author": "Sam Stukel / USFWS",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burbot_(51239920460).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Burbot_%2851239920460%29.jpg",
+        "license": "Public-domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "description": "Налим (Lota lota), снимок USFWS, рыбоводный питомник Gavins Point, США.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed.webp",
+        "sha256": "80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed"
+      },
+      {
+        "author": "Fungus Guy",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burbot_(Batchawana_B)_1.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Burbot_%28Batchawana_B%29_1.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Крупный план головы налима (Lota lota), озеро Верхнее.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac.webp",
+        "sha256": "fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac"
+      }
+    ]
   },
   "fish-bream": {
     "author": "Sergey Basalaev",
