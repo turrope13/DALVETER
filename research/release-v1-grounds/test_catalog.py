@@ -25,7 +25,7 @@ class CatalogTests(unittest.TestCase):
     def test_partial_coverage_and_unique_ids(self):
         self.assertEqual(self.catalog["schemaVersion"], 1)
         self.assertEqual(self.catalog["coverageStatus"], "PARTIAL")
-        self.assertEqual(len(self.entries), 17)
+        self.assertEqual(len(self.entries), 27)
         ids = [e["id"] for e in self.entries]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(set(ids), {
@@ -33,11 +33,14 @@ class CatalogTests(unittest.TestCase):
             "belka-tver", "zarechie-yaroslavl", "l-trans-karelia", "volkovskoe", "novokozulskii",
             "dubrovinskoe", "trofey-tatarstan", "meshcherskoe-dorofeevo", "moskvoretskoe-krasnovidovo",
             "manuilovskoe", "kluchi-chelyabinsk",
+            "bober-bashkortostan", "krutoe-ryazan", "krasnyi-olen-tyumen", "obdyr-komi",
+            "lesnoi-kordon-samara", "novosergievskoe", "anerid-kaluga", "naprudnovskoe-kostroma",
+            "vroooir-voronezh", "variant-arkhangelsk",
         })
-        self.assertEqual(sum(len(e["contacts"]) for e in self.entries), 27)
-        self.assertEqual(sum(len(e["prices"]) for e in self.entries), 33)
+        self.assertEqual(sum(len(e["contacts"]) for e in self.entries), 41)
+        self.assertEqual(sum(len(e["prices"]) for e in self.entries), 51)
         self.assertTrue(all(re.fullmatch(r"[a-z0-9-]+", i) for i in ids))
-        self.assertEqual(len(set(e["region"] for e in self.entries)), 16)
+        self.assertEqual(len(set(e["region"] for e in self.entries)), 26)
 
     def test_all_entries_have_contact_and_provenance(self):
         for e in self.entries:
@@ -65,7 +68,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertTrue(p["period"])
                 date.fromisoformat(p["checkedAt"])
                 self.assertIn(p["sourceUrl"], e["sourceUrls"])
-        self.assertTrue(all(p["qualifier"] == "HISTORICAL" for e in self.entries if e["id"] == "kozhinskoe" for p in e["prices"]))
+        self.assertTrue(all(p["qualifier"] == "HISTORICAL" for e in self.entries if e["id"] in {"kozhinskoe", "novosergievskoe"} for p in e["prices"]))
 
     def test_coordinates_are_only_explicitly_labeled_office(self):
         coords = [(e, e.get("coordinates")) for e in self.entries if e.get("coordinates")]

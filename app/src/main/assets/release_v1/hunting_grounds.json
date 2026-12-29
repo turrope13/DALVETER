@@ -801,6 +801,450 @@
       "locationStatus": "TEXT_ONLY",
       "coordinates": null,
       "boundarySourceUrl": null
+    },
+    {
+      "id": "bober-bashkortostan",
+      "name": "Бобер",
+      "region": "Республика Башкортостан",
+      "locality": "Стерлибашевский район, село Стерлибашево, улица 50 лет Октября, 15 (выдача разрешений)",
+      "operator": "ООО «ОХ «Бобер»»",
+      "website": "https://ohbober.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (987) 044-00-03",
+          "sourceUrl": "https://ohbober.ru/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D1%85%D0%BE%D1%82%D1%8B/"
+        },
+        {
+          "kind": "email",
+          "value": "ohotarb@yandex.ru",
+          "sourceUrl": "https://ohbober.ru/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D1%85%D0%BE%D1%82%D1%8B/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Разовая путёвка на зайца, без обслуживания",
+          "amountRub": 600,
+          "unit": "два дня подряд",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohbober.ru/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D1%85%D0%BE%D1%82%D1%8B/",
+          "checkedAt": "2026-12-29",
+          "period": "Прайс 2026–2027; есть льготные категории"
+        },
+        {
+          "label": "Сезонная путёвка на зайца, без обслуживания",
+          "amountRub": 3000,
+          "unit": "сезон",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohbober.ru/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D1%85%D0%BE%D1%82%D1%8B/",
+          "checkedAt": "2026-12-29",
+          "period": "Прайс 2026–2027; есть льготные категории"
+        }
+      ],
+      "sourceUrls": [
+        "https://ohbober.ru/",
+        "https://ohbober.ru/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D1%85%D0%BE%D1%82%D1%8B/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "krutoe-ryazan",
+      "name": "Крутое на ручье Золотом",
+      "region": "Рязанская область",
+      "locality": "Сасовский район, деревня Крутое",
+      "operator": "Охотхозяйство в Крутом на ручье Золотом",
+      "website": "https://krutoepark.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (920) 631-51-51",
+          "sourceUrl": "https://krutoepark.ru/dosug/ohota/ceny/"
+        },
+        {
+          "kind": "email",
+          "value": "krutoepark@mail.ru",
+          "sourceUrl": "https://krutoepark.ru/dosug/ohota/ceny/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Путёвка на пушную дичь для охотников не из Придорожного сельского поселения",
+          "amountRub": 6000,
+          "unit": "сезон / один участок",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://krutoepark.ru/dosug/ohota/ceny/",
+          "checkedAt": "2026-12-29",
+          "period": "Осенне-зимний прайс 2026–2027; лесная куница и бобр отдельно; сбор дополнительно"
+        },
+        {
+          "label": "Путёвка на пушную дичь для зарегистрированных жителей Придорожного сельского поселения",
+          "amountRub": 2000,
+          "unit": "сезон / один участок",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://krutoepark.ru/dosug/ohota/ceny/",
+          "checkedAt": "2026-12-29",
+          "period": "Осенне-зимний прайс 2026–2027; лесная куница и бобр отдельно; сбор дополнительно"
+        }
+      ],
+      "sourceUrls": [
+        "https://krutoepark.ru/",
+        "https://krutoepark.ru/dosug/ohota/ceny/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "krasnyi-olen-tyumen",
+      "name": "Ранчо Красный Олень",
+      "region": "Тюменская область",
+      "locality": "Армизонский район, Ивановское сельское поселение",
+      "operator": "ООО «Престиж Лайт»",
+      "website": "https://xn--72-6kc6cfj5c.xn--p1ai/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (982) 971-11-87",
+          "sourceUrl": "https://xn--72-6kc6cfj5c.xn--p1ai/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Услуги егеря для группы до четырёх охотников",
+          "amountRub": 1000,
+          "unit": "день",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://xn--72-6kc6cfj5c.xn--p1ai/tseny_na_trofeynuyu_okhotu",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; самостоятельная охота не предоставляется"
+        }
+      ],
+      "sourceUrls": [
+        "https://xn--72-6kc6cfj5c.xn--p1ai/",
+        "https://xn--72-6kc6cfj5c.xn--p1ai/tseny_na_trofeynuyu_okhotu"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "obdyr-komi",
+      "name": "Обдыр",
+      "region": "Республика Коми",
+      "locality": "Княжпогостский район, посёлок Обдыр",
+      "operator": "Охотничье хозяйство «Обдыр»",
+      "website": "https://ohotatur.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (912) 181-07-05",
+          "sourceUrl": "https://ohotatur.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Егерское обслуживание одного человека",
+          "amountRub": 2500,
+          "unit": "человек / день",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohotatur.ru/stoimost-uslug",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; тариф услуги, трофей оплачивается отдельно"
+        },
+        {
+          "label": "Проживание в гостевом доме",
+          "amountRub": 3500,
+          "unit": "человек / сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohotatur.ru/stoimost-uslug",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана"
+        }
+      ],
+      "sourceUrls": [
+        "https://ohotatur.ru/",
+        "https://ohotatur.ru/stoimost-uslug"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "lesnoi-kordon-samara",
+      "name": "Лесной Кордон — Пестравка",
+      "region": "Самарская область",
+      "locality": "Пестравка; контактный офис — Самара, проспект Карла Маркса, 201Б",
+      "operator": "ООО «Берег-Охотсервис»",
+      "website": "https://www.ohota163.ru/forest-cordon.html",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (927) 019-45-33",
+          "sourceUrl": "https://www.ohota163.ru/forest-cordon.html"
+        },
+        {
+          "kind": "email",
+          "value": "bereg-as@bk.ru",
+          "sourceUrl": "https://www.ohota163.ru/forest-cordon.html"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Суточная путёвка",
+          "amountRub": 1000,
+          "unit": "сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://www.ohota163.ru/forest-cordon.html",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; только при аренде жилья на базе"
+        },
+        {
+          "label": "Сезонная путёвка",
+          "amountRub": 5000,
+          "unit": "сезон",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://www.ohota163.ru/forest-cordon.html",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; только при аренде жилья на базе"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ohota163.ru/forest-cordon.html",
+        "https://www.bereg-as.ru/about/structure/ooo-bereg-okhotservis/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "novosergievskoe",
+      "name": "Новосергиевское",
+      "region": "Оренбургская область",
+      "locality": "Новосергиевское хозяйство; офис ОренООООиР — Оренбург, улица Чкалова, 22",
+      "operator": "Оренбургская областная общественная организация охотников и рыболовов",
+      "website": "https://www.ooir56.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (3532) 31-17-07",
+          "sourceUrl": "https://www.ooir56.ru/about/contacts/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Организация охоты на сибирскую косулю по завершённому предложению",
+          "amountRub": 9000,
+          "unit": "предложение; точная единица не указана",
+          "qualifier": "HISTORICAL",
+          "sourceUrl": "https://www.ooir56.ru/%D0%BE%D1%85%D0%BE%D1%82%D0%B0-%D0%BD%D0%B0-%D0%BA%D0%BE%D1%81%D1%83%D0%BB%D1%8E/",
+          "checkedAt": "2026-12-29",
+          "period": "12.12.2025–10.01.2026; предложение завершено"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.ooir56.ru/",
+        "https://www.ooir56.ru/about/contacts/",
+        "https://www.ooir56.ru/%D0%BE%D1%85%D0%BE%D1%82%D0%B0-%D0%BD%D0%B0-%D0%BA%D0%BE%D1%81%D1%83%D0%BB%D1%8E/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "anerid-kaluga",
+      "name": "Анерид — Старое Шопотово",
+      "region": "Калужская область",
+      "locality": "Барятинский район, деревня Старое Шопотово",
+      "operator": "Охотничье хозяйство «Анерид»",
+      "website": "https://ehkoferma-staroe-shopotovo.ru/ohota-kaluzhskaya-oblast/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (925) 261-30-33",
+          "sourceUrl": "https://ehkoferma-staroe-shopotovo.ru/ohota-kaluzhskaya-oblast/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Егерское обслуживание на утку",
+          "amountRub": 1500,
+          "unit": "услуга; длительность не указана",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ehkoferma-staroe-shopotovo.ru/ohota-kaluzhskaya-oblast/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; обязательны проживание и егерь"
+        },
+        {
+          "label": "Проживание охотника с питанием",
+          "amountRub": 3500,
+          "unit": "человек / сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ehkoferma-staroe-shopotovo.ru/ohota-kaluzhskaya-oblast/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; гостевые дома экофермы"
+        }
+      ],
+      "sourceUrls": [
+        "https://ehkoferma-staroe-shopotovo.ru/ohota-kaluzhskaya-oblast/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "naprudnovskoe-kostroma",
+      "name": "Напрудновское",
+      "region": "Костромская область",
+      "locality": "Чухломский муниципальный район",
+      "operator": "Охотничье хозяйство «Напрудновское»",
+      "website": "https://naprudnovo.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (962) 184-98-48",
+          "sourceUrl": "https://naprudnovo.ru/o-nas/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Организация охоты на гуся",
+          "amountRub": 3000,
+          "unit": "человек / охота",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://naprudnovo.ru/ohota-na-gusya/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; рекомендуется не менее двух полных дней"
+        },
+        {
+          "label": "Размещение: вариант №2, на двух–четырёх гостей",
+          "amountRub": 10000,
+          "unit": "сутки / объект",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://naprudnovo.ru/o-nas/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; не общая цена охоты"
+        }
+      ],
+      "sourceUrls": [
+        "https://naprudnovo.ru/",
+        "https://naprudnovo.ru/o-nas/",
+        "https://naprudnovo.ru/ohota-na-gusya/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "vroooir-voronezh",
+      "name": "ВРОООиР — региональная организация",
+      "region": "Воронежская область",
+      "locality": "Хозяйства общества в области; офис — Воронеж, улица Минская, 1",
+      "operator": "Воронежская региональная общественная организация охотников и рыболовов",
+      "website": "https://oir-vrn.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (473) 226-55-60",
+          "sourceUrl": "https://oir-vrn.ru/contacts.html"
+        },
+        {
+          "kind": "email",
+          "value": "wroooir@mail.ru",
+          "sourceUrl": "https://oir-vrn.ru/contacts.html"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Путёвка на зайца-русака и лисицу для членов ВРОООиР",
+          "amountRub": 500,
+          "unit": "день / одно хозяйство",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://oir-vrn.ru/readnews-172.html",
+          "checkedAt": "2026-12-29",
+          "period": "Объявление 2026–2027; тариф периода 17.10.2026–31.01.2027"
+        },
+        {
+          "label": "Путёвка на зайца-русака и лисицу для лиц без членства",
+          "amountRub": 1500,
+          "unit": "день / одно хозяйство",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://oir-vrn.ru/readnews-172.html",
+          "checkedAt": "2026-12-29",
+          "period": "Объявление 2026–2027; тариф периода 17.10.2026–31.01.2027"
+        }
+      ],
+      "sourceUrls": [
+        "https://oir-vrn.ru/",
+        "https://oir-vrn.ru/contacts.html",
+        "https://oir-vrn.ru/readnews-172.html"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "variant-arkhangelsk",
+      "name": "Вариант",
+      "region": "Архангельская область",
+      "locality": "Каргопольский район; контактный адрес — Каргополь, улица Авиаторов, 4В",
+      "operator": "ООО «Вариант»",
+      "website": "https://ohvariant.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (911) 570-51-78",
+          "sourceUrl": "https://ohvariant.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Услуги одного егеря",
+          "amountRub": 2500,
+          "unit": "егерь / сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohvariant.ru/priceuslugi",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; тариф отдельной услуги"
+        },
+        {
+          "label": "Проживание",
+          "amountRub": 2500,
+          "unit": "человек / сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohvariant.ru/priceuslugi",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана"
+        }
+      ],
+      "sourceUrls": [
+        "https://ohvariant.ru/",
+        "https://ohvariant.ru/priceuslugi"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
     }
   ]
 }
