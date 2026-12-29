@@ -230,7 +230,9 @@ data class BackupValidationReport(
     val dataContract: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else BackupVerificationStatus.VALID,
     val relationshipValidation: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else BackupVerificationStatus.VALID,
     val resourceLimits: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else BackupVerificationStatus.VALID,
-    val overallVerification: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else if (status == BackupValidationStatus.VALID) BackupVerificationStatus.VALID else BackupVerificationStatus.PARTIAL
+    val overallVerification: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else if (status == BackupValidationStatus.VALID) BackupVerificationStatus.VALID else BackupVerificationStatus.PARTIAL,
+    /** V1 validates image bytes but does not establish the positional MAP photo convention. */
+    val mapPhotoSlots: BackupVerificationStatus = BackupVerificationStatus.NOT_VERIFIED
 )
 
 data class BackupPreview(
@@ -2057,6 +2059,16 @@ class BackupArchiveManager internal constructor(
                 return invalid("Unexpected path in backup: ${declared.path}", dataContract = BackupVerificationStatus.INVALID)
             }
         }
+        val mapSlots = if (version == 2) {
+            verifyMapPhotoSlots(parsedData.getValue("data/map.json"), listed)
+        } else BackupVerificationStatus.NOT_VERIFIED
+        if (mapSlots == BackupVerificationStatus.INVALID) {
+            return invalid("Список фотографий MAP не соответствует файлам архива.",
+                mediaValidation = BackupVerificationStatus.INVALID).copy(mapPhotoSlots = mapSlots)
+        }
+        val mediaFinalStatus = if (audit.mediaStatus == BackupVerificationStatus.NOT_VERIFIED ||
+            (version == 2 && mapSlots != BackupVerificationStatus.VALID)
+        ) BackupVerificationStatus.NOT_VERIFIED else BackupVerificationStatus.VALID
         var portableSnapshot: PortableDataSnapshot? = null
         if (version >= 2) {
             val contractRoot = try {
@@ -2141,6 +2153,7 @@ class BackupArchiveManager internal constructor(
                     photoCount = photoCount, warnings = listOf("One or more required modules are not fully supported."),
                     archiveCompleteness = PortableDataStatus.UNSUPPORTED, portableLimitations = portableSnapshot.limitations,
                     portableRecordCount = portableSnapshot.records.size, relationshipCount = portableSnapshot.relationships.size,
+                    mediaValidation = mediaFinalStatus, mapPhotoSlots = mapSlots,
                     dataContract = BackupVerificationStatus.PARTIAL, overallVerification = BackupVerificationStatus.PARTIAL)
             }
             val mediaPaths: Map<String, BackupEntryDigest> = listed.filter { it.path.startsWith("media/") }.associateBy { it.path }
@@ -2172,7 +2185,6 @@ class BackupArchiveManager internal constructor(
         val complete = completeness == PortableDataStatus.COMPLETE &&
             manifestCoverage == PortableDataStatus.COMPLETE &&
             manifestConsistency == BackupConsistencyStatus.CONSISTENT && root.optBoolean("complete", false)
-        val mediaFinalStatus = if (audit.mediaStatus == BackupVerificationStatus.NOT_VERIFIED) BackupVerificationStatus.NOT_VERIFIED else BackupVerificationStatus.VALID
         val overallStatus = if (complete && warnings.isEmpty() && mediaFinalStatus == BackupVerificationStatus.VALID) BackupVerificationStatus.VALID else BackupVerificationStatus.PARTIAL
         val status = if (overallStatus == BackupVerificationStatus.VALID) BackupValidationStatus.VALID else BackupValidationStatus.VALID_WITH_WARNINGS
 
@@ -2214,6 +2226,7 @@ class BackupArchiveManager internal constructor(
             crcIntegrity = BackupVerificationStatus.VALID,
             sha256Integrity = BackupVerificationStatus.VALID,
             mediaValidation = mediaFinalStatus,
+            mapPhotoSlots = mapSlots,
             dataContract = BackupVerificationStatus.VALID,
             relationshipValidation = BackupVerificationStatus.VALID,
             resourceLimits = BackupVerificationStatus.VALID,
@@ -2394,6 +2407,45 @@ class BackupArchiveManager internal constructor(
             "SETTINGS" -> data.getValue("data/settings.json").optJSONObject("stores")?.optJSONObject("dikora_local")?.length() ?: 0
             else -> -1
         }
+    }
+
+    /** Called after archive paths, owners, sizes and hashes have been checked. */
+    private fun verifyMapPhotoSlots(map: JSONObject, listed: List<BackupEntryDigest>): BackupVerificationStatus {
+        val photos = listed.filter { it.module == "MAP" && it.path.startsWith("media/photos/") }
+            .groupBy { it.ownerRecordId }
+        val stores = map.optJSONObject("stores") ?: return BackupVerificationStatus.NOT_VERIFIED
+        val store = stores.optJSONObject("dikora_local")
+        if (store == null && stores.has("dikora_local")) return BackupVerificationStatus.NOT_VERIFIED
+        if (store == null || !store.has("saved_places")) {
+            return if (photos.isEmpty()) BackupVerificationStatus.VALID else BackupVerificationStatus.INVALID
+        }
+        val raw = store.optJSONObject("saved_places")?.opt("value") as? String
+            ?: return BackupVerificationStatus.INVALID
+        // The same guarded array was parsed by countRecords; reject blank wrappers too.
+        if (raw.isBlank()) return BackupVerificationStatus.INVALID
+        val places = parseBackupArray(raw)
+        val owners = mutableSetOf<String>()
+        var result = BackupVerificationStatus.VALID
+        for (i in 0 until places.length()) {
+            val place = places.optJSONObject(i) ?: return BackupVerificationStatus.INVALID
+            val id = place.opt("id") as? String ?: return BackupVerificationStatus.INVALID
+            if (id.isBlank() || !owners.add(id)) return BackupVerificationStatus.INVALID
+            if (place.isNull("photoFileNames")) {
+                result = BackupVerificationStatus.NOT_VERIFIED
+                continue
+            }
+            val names = place.optJSONArray("photoFileNames") ?: return BackupVerificationStatus.INVALID
+            val files = photos[id].orEmpty()
+            if (files.size != names.length()) return BackupVerificationStatus.INVALID
+            val ids = files.mapTo(hashSetOf()) { it.mediaId }
+            for (slot in 0 until names.length()) {
+                val name = names.opt(slot) as? String ?: return BackupVerificationStatus.INVALID
+                if (!ru.dikora.app.data.isSafeLocalPhotoName(name) || "$id#photo-$slot" !in ids) {
+                    return BackupVerificationStatus.INVALID
+                }
+            }
+        }
+        return result
     }
 
     private fun idsFromArray(root: JSONObject, key: String): Set<String> =

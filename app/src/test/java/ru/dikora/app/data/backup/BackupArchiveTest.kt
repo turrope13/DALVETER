@@ -410,6 +410,7 @@ class BackupArchiveTest {
         val report = manager.validate(ByteArrayInputStream(archive))
         assertEquals(report.errors.joinToString(), 1, report.photoCount)
         assertEquals(BackupVerificationStatus.VALID, report.mediaValidation)
+        assertEquals(BackupVerificationStatus.NOT_VERIFIED, report.mapPhotoSlots)
         assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
         assertEquals(BackupValidationStatus.VALID, report.status)
         assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
