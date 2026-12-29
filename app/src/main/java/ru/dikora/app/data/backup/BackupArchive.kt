@@ -903,6 +903,107 @@ class BackupArchiveManager internal constructor(
         }
     }
 
+    /**
+     * Canonical GEAR media has no admitted owner-to-local-file restore transaction yet.
+     * Legacy flat writes are retained only when they cannot overwrite any existing
+     * media or reference. A metadata-only reference may retain the same existing
+     * item/file, never attach another owner's filename. This is a preflight, not
+     * an atomic media transaction or proof of archived byte identity.
+     */
+    private fun hasUnsafeGearPhotoApply(
+        jsonEntries: Map<String, String>,
+        mediaFiles: List<Pair<String, ByteArray>>,
+        checkCancellation: () -> Unit
+    ): Boolean {
+        fun safeName(name: String): Boolean =
+            ru.dikora.app.data.isSafeLocalPhotoName(name) && !name.endsWith(".tmp")
+        val legacyNames = linkedSetOf<String>()
+        for ((path, _) in mediaFiles) {
+            if (!path.startsWith("media/photos/gear/", ignoreCase = true)) continue
+            // The actual portable writer emits lowercase, nested owner/media IDs.
+            // Only the old flat uppercase writer is understood by applyPayload.
+            if (!path.startsWith("media/photos/GEAR/")) return true
+            val name = path.removePrefix("media/photos/GEAR/")
+            if (!safeName(name) || !legacyNames.add(name)) return true
+        }
+
+        // Match the existing GEAR reader's snapshot precedence exactly. A malformed
+        // snapshot that cannot be parsed here also cannot be applied by that reader;
+        // keep its existing module failure handling for non-media payloads.
+        val incoming = mutableListOf<Pair<String, String>>()
+        val snapshot = jsonEntries["data/gear.json"]?.let { raw ->
+            try {
+                val gearObj = JSONObject(raw)
+                val snapshotStr = gearObj.optJSONObject("stores")?.optJSONObject("dikora_gear")
+                    ?.optJSONObject("snapshot_v1")?.optString("value")?.takeIf(String::isNotBlank)
+                    ?: gearObj.optJSONObject("stores")?.optString("dikora_gear")
+                        ?.let { runCatching { JSONObject(it).optString("snapshot_v1") }.getOrNull() }?.takeIf(String::isNotBlank)
+                    ?: gearObj.optJSONObject("snapshot")?.toString()
+                snapshotStr?.takeIf(String::isNotBlank)?.let(::JSONObject)
+            } catch (_: JSONException) { null }
+              catch (_: IllegalArgumentException) { null }
+        }
+        val items = snapshot?.optJSONArray("items") ?: JSONArray()
+        for (i in 0 until items.length()) {
+            checkCancellation()
+            val item = items.optJSONObject(i) ?: continue
+            val id = item.optString("id").takeIf(String::isNotBlank) ?: continue
+            if (!item.has("photoFileName") || item.isNull("photoFileName")) continue
+            val name = item.opt("photoFileName") as? String ?: return true
+            if (name.isBlank()) continue // same as the existing optional field reader
+            if (!safeName(name)) return true
+            incoming += id to name
+        }
+        if (legacyNames.isEmpty() && incoming.isEmpty()) return false
+
+        return try {
+            checkCancellation()
+            val local = SharedPreferencesGearStorage(context).load() as? GearLoadResult.Success ?: return true
+            val localById = local.snapshot.items.associateBy { it.id }
+            val files = context.filesDir.canonicalFile
+            val directory = File(files, "gear_photos")
+            if (java.nio.file.Files.isSymbolicLink(directory.toPath()) || directory.canonicalFile.parentFile != files) return true
+            for (name in legacyNames) {
+                val file = File(directory, name)
+                // Never overwrite or introduce bytes at a name already owned by a
+                // current item, even if its file is missing.
+                if (local.snapshot.items.any { it.photoFileName == name } ||
+                    file.exists() || java.nio.file.Files.isSymbolicLink(file.toPath())) return true
+            }
+            val inspected = hashSetOf<String>()
+            var remainingBytes = ru.dikora.app.data.gear.InternalGearPhotoStorage.MAX_TOTAL_BYTES
+            for ((id, name) in incoming) {
+                checkCancellation()
+                // No filename-only attachment, even if the target has that file.
+                if (localById[id]?.photoFileName != name || name in legacyNames) return true
+                if (!inspected.add(name)) continue
+                val file = File(directory, name)
+                val size = file.length()
+                if (file.canonicalFile.parentFile != directory.canonicalFile ||
+                    !java.nio.file.Files.isRegularFile(file.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS) ||
+                    !file.canRead() || size !in 1L..minOf(ru.dikora.app.data.gear.InternalGearPhotoStorage.MAX_PHOTO_BYTES, remainingBytes)) return true
+                val (signature, evidence) = file.inputStream().buffered().use { input ->
+                    val prefix = ByteArray(4096)
+                    input.mark(prefix.size)
+                    var length = 0
+                    while (length < prefix.size) {
+                        checkCancellation()
+                        val count = input.read(prefix, length, prefix.size - length)
+                        if (count < 0) break
+                        if (count == 0) throw IOException("Чтение фотографии остановилось.")
+                        length += count
+                    }
+                    input.reset()
+                    prefix.copyOf(length) to backupByteEvidence(input, size, checkCancellation = checkCancellation)
+                }
+                if (evidence.size != size || inspectImage(signature, "GEAR local photo").status != BackupVerificationStatus.VALID) return true
+                remainingBytes -= evidence.size
+            }
+            false
+        } catch (cancelled: java.util.concurrent.CancellationException) { throw cancelled }
+          catch (_: Exception) { true }
+    }
+
     internal suspend fun applyPayload(
         jsonEntries: Map<String, String>,
         mediaFiles: List<Pair<String, ByteArray>>,
@@ -950,6 +1051,13 @@ class BackupArchiveManager internal constructor(
             return BackupRestoreOutcome(
                 status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
                 errorMessage = "MAP_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий мест пока не поддерживается. Данные не изменены."
+            )
+        }
+        val gearPreflightJob = currentCoroutineContext()[Job]
+        if (hasUnsafeGearPhotoApply(jsonEntries, mediaFiles) { gearPreflightJob?.ensureActive(); Unit }) {
+            return BackupRestoreOutcome(
+                status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
+                errorMessage = "GEAR_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий снаряжения пока не подтверждено. Данные не изменены."
             )
         }
         var placesCount = 0
