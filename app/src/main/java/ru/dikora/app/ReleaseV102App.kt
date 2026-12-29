@@ -27,6 +27,9 @@ import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgePersonalStorage
 import ru.dikora.app.ui.map.V1FieldMapScreen
 import ru.dikora.app.ui.map.V1MapGroundSelection
 import ru.dikora.app.ui.screens.*
+import ru.dikora.app.data.journal.JournalDatabase
+import ru.dikora.app.data.journal.JournalRepository
+import ru.dikora.app.data.PlaceVisitStore
 import ru.dikora.app.ui.theme.DalveterBackAction
 import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 
@@ -51,7 +54,10 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     val routeWriter = remember(routeStoreOverride, routeWriterOverride) {
         routeWriterOverride ?: if (routeStoreOverride == null) processLocalRouteWriter else LocalRouteWriter()
     }
-    val navigationLock = remember(routeWriter) { derivedStateOf { gearWriteBusy.value || routeWriter.busy.value } }
+    val journalWriter = processLocalJournalWriter
+    val navigationLock = remember(routeWriter, journalWriter) { derivedStateOf {
+        gearWriteBusy.value || routeWriter.busy.value || journalWriter.busy.value
+    } }
     val gearNotice = rememberSaveable { mutableStateOf<String?>(null) }
     var selectedGround by remember { mutableStateOf<V1MapGroundSelection?>(null) }
     var weatherOpen by rememberSaveable { mutableStateOf(false) }
@@ -164,7 +170,13 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
             settingsContent = { ReleaseV102SettingsScreen(settings) },
             preparationContent = { close ->
                 var gearOpen by remember { mutableStateOf(false) }
-                if (gearOpen) {
+                var diaryOpen by rememberSaveable { mutableStateOf(false) }
+                if (diaryOpen) {
+                    val diary = remember(appContext) { JournalRepository(JournalDatabase.get(appContext), NoDiaryPhotoAccess, PlaceVisitStore(appContext)) }
+                    ReleaseV111LocalJournalScreen(diary, journalWriter, navigationLock) {
+                        if (!navigationLock.value) diaryOpen = false
+                    }
+                } else if (gearOpen) {
                     ReleaseV110OrdinaryGearScreen(gearRepository, gearWriteBusy, gearNotice,
                         onBack = { if (!gearWriteBusy.value) gearOpen = false })
                 } else Column(Modifier.fillMaxSize()) {
@@ -172,7 +184,10 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                         DalveterBackAction(label = "На главную", onClick = close)
                     }
                     Box(Modifier.fillMaxWidth().weight(1f)) {
-                        ReleaseV1PreparationScreen(onOpenGear = { if (!navigationLock.value) gearOpen = true })
+                        ReleaseV1PreparationScreen(
+                            onOpenGear = { if (!navigationLock.value) gearOpen = true },
+                            onOpenJournal = { if (!navigationLock.value) diaryOpen = true },
+                        )
                     }
                 }
             },

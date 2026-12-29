@@ -37,7 +37,8 @@ import ru.dikora.app.ui.theme.DalveterStroke
 import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 
 @Composable
-fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() -> Unit)? = null) {
+fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() -> Unit)? = null,
+    onOpenJournal: (() -> Unit)? = null) {
     val context = LocalContext.current.applicationContext
     val store = remember(context) { ReleaseV1PreparationStore(context) }
     val scope = rememberCoroutineScope()
@@ -151,6 +152,14 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
                     enabled = !busy,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v110-gear-open"),
                 ) { Text("Снаряжение") }
+            }
+        }
+        onOpenJournal?.let { openJournal ->
+            item {
+                OutlinedButton(onClick = { if (!busy) openJournal() }, enabled = !busy,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-journal-open")) {
+                    Text("Личный дневник")
+                }
             }
         }
         if (busy) item { CircularProgressIndicator() }
