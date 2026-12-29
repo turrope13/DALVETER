@@ -1,6 +1,9 @@
 package ru.dikora.app.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -10,7 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Person
@@ -22,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -36,6 +40,8 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 
 internal enum class ReleaseV102Tab(val label: String) {
     HOME("Главная"), MAP("Карта"), COMMUNITY("Сообщество"), REFERENCE("Справочник"), SETTINGS("Настройки")
@@ -50,29 +56,33 @@ private val ReleaseV102Tab.icon: ImageVector
         ReleaseV102Tab.MAP -> Icons.Rounded.Explore
         ReleaseV102Tab.COMMUNITY -> Icons.Rounded.Person
         ReleaseV102Tab.REFERENCE -> Icons.AutoMirrored.Rounded.MenuBook
-        ReleaseV102Tab.SETTINGS -> Icons.Rounded.Build
+        ReleaseV102Tab.SETTINGS -> Icons.Rounded.Settings
     }
 
 /** Native vector badge: shaped depth, tonal highlight, no raster blur, theme-aware. */
 @Composable
 private fun ReleaseV102IconBadge(icon: ImageVector, selected: Boolean) {
     val colors = MaterialTheme.colorScheme
+    val tokens = resolveDalveterSwissPresentation(colors, LocalDalveterAppearanceSettings.current)
     val shape = RoundedCornerShape(12.dp)
-    val gradient = if (selected) listOf(colors.primaryContainer, colors.primary.copy(alpha = 0.30f))
-        else listOf(colors.surface, colors.surfaceVariant)
+    val front by animateColorAsState(if (selected) tokens.actionFill else colors.surface, label = "nav-front")
+    val lower by animateColorAsState(if (selected) lerp(tokens.actionFill, tokens.ink, 0.10f)
+        else colors.surfaceVariant, label = "nav-depth")
+    val ink by animateColorAsState(if (selected) tokens.actionInk else tokens.iconInk, label = "nav-ink")
+    val lift by animateDpAsState(if (selected) 6.dp else 3.dp, label = "nav-lift")
     Box(
-        Modifier.size(36.dp).shadow(if (selected) 6.dp else 3.dp, shape)
-            .background(Brush.verticalGradient(gradient), shape),
+        Modifier.size(38.dp).shadow(lift, shape)
+            .background(Brush.verticalGradient(listOf(front, lower)), shape)
+            .border(1.dp, if (selected) tokens.actionInk.copy(alpha = 0.22f) else tokens.hairline, shape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(23.dp),
-            tint = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant)
+        Icon(icon, contentDescription = null, modifier = Modifier.size(23.dp), tint = ink)
     }
 }
 
 @Composable
 private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV102Tab) -> Unit) {
-    Surface(tonalElevation = 4.dp, shadowElevation = 5.dp) {
+    Surface(color = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp, shadowElevation = 5.dp) {
         BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()) {
             val available = maxWidth
             val density = LocalDensity.current
@@ -133,12 +143,15 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV10
 @Composable
 private fun ReleaseV102ReferenceBar(selected: ReleaseV102Reference, onSelect: (ReleaseV102Reference) -> Unit) {
     @Composable fun Choice(item: ReleaseV102Reference, modifier: Modifier) {
+        val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
         Surface(modifier.heightIn(min = 48.dp)
             .selectable(selected = selected == item, role = Role.Tab, onClick = { onSelect(item) })
             .testTag("release-v102-reference-" + item.name),
             shape = RoundedCornerShape(16.dp),
-            color = if (selected == item) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
-            tonalElevation = if (selected == item) 3.dp else 0.dp,
+            color = if (selected == item) tokens.actionFill else tokens.panel,
+            contentColor = if (selected == item) tokens.actionInk else tokens.ink,
+            border = androidx.compose.foundation.BorderStroke(1.dp, if (selected == item) tokens.actionFill else tokens.hairline),
+            shadowElevation = if (selected == item) 2.dp else 0.dp,
         ) {
             Box(Modifier.padding(8.dp), contentAlignment = Alignment.Center) {
                 Text(item.label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center,
@@ -184,13 +197,16 @@ internal fun ReleaseV102Shell(
             else -> goHome()
         }
     }
-    Scaffold(modifier = Modifier.testTag("release-v102-shell"), bottomBar = {
+    Scaffold(modifier = Modifier.testTag("release-v102-shell"), topBar = {
+        if (tab != ReleaseV102Tab.COMMUNITY) ReleaseV103Masthead()
+    }, bottomBar = {
         ReleaseV102BottomBar(tab) { item ->
             if (item != tab) { selected = item.name; grounds = false; preparing = false }
         }
     }) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            when (tab) {
+            @Composable fun CurrentPage() {
+                when (tab) {
                 ReleaseV102Tab.HOME -> if (preparing) holder.SaveableStateProvider("preparation") {
                     preparationContent { preparing = false }
                 } else holder.SaveableStateProvider("home") { homeContent { preparing = true } }
@@ -205,7 +221,10 @@ internal fun ReleaseV102Shell(
                         holder.SaveableStateProvider("reference-" + section.name) { referenceContent(section) }
                     }
                 }
+                }
             }
+            if (tab == ReleaseV102Tab.COMMUNITY) CurrentPage()
+            else ReleaseV103PageTheme { CurrentPage() }
         }
     }
 }

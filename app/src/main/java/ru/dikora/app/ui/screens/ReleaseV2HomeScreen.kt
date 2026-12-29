@@ -1,5 +1,9 @@
 package ru.dikora.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,6 +27,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ru.dikora.app.ui.theme.DikoraAssetImage
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 
 internal data class ReleaseV2OfficialNews(
     val id: String,
@@ -72,6 +79,7 @@ internal fun ReleaseV2HomeScreen(
     onOpenPreparation: (() -> Unit)? = null,
 ) {
     val uriHandler = LocalUriHandler.current
+    val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
     var openError by remember { mutableStateOf(false) }
     Column(
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
@@ -81,7 +89,7 @@ internal fun ReleaseV2HomeScreen(
         Text("Главная", style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
         Surface(Modifier.fillMaxWidth().testTag("release-v2-weather"),
-            shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceVariant) {
+            shape = RoundedCornerShape(18.dp), color = tokens.panel, border = BorderStroke(1.dp, tokens.hairline), shadowElevation = 2.dp) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("Погода", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text("Источник прогноза не подключён", style = MaterialTheme.typography.titleMedium,
@@ -91,7 +99,18 @@ internal fun ReleaseV2HomeScreen(
             }
         }
         onOpenPreparation?.let { open ->
-            TextButton(onClick = open, modifier = Modifier.fillMaxWidth().testTag("v102-open-preparation")) { Text("Подготовка к выезду") }
+            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
+                color = tokens.panel, border = BorderStroke(1.dp, tokens.hairline), shadowElevation = 3.dp) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    DikoraAssetImage(assetPath = "images/dalveter/themes-v2/lake.webp", contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().height(108.dp).testTag("v103-home-outdoor-photo"),
+                        shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp), maxEdge = 384)
+                    Text("Пейзаж · иллюстрация", Modifier.padding(horizontal = 12.dp),
+                        style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+                    ReleaseV103PrimaryAction("Подготовка к выезду", open,
+                        Modifier.padding(horizontal = 10.dp, vertical = 6.dp).testTag("v102-open-preparation"))
+                }
+            }
         }
         Text("Новости и изменения", style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
@@ -99,15 +118,15 @@ internal fun ReleaseV2HomeScreen(
             style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("release-v2-news-snapshot"))
         releaseV2OfficialNews.forEach { news ->
             Surface(Modifier.fillMaxWidth().testTag("release-v2-news-${news.id}"),
-                shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceVariant) {
+                shape = RoundedCornerShape(14.dp), color = tokens.panel, border = BorderStroke(1.dp, tokens.hairline), shadowElevation = 1.dp) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text("${news.category} · ${news.publishedOn.split('-').reversed().joinToString(".")}",
-                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        style = MaterialTheme.typography.labelMedium, color = tokens.accentText)
                     Text(news.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(news.summary, style = MaterialTheme.typography.bodyMedium)
                     TextButton(onClick = {
                         openError = runCatching { if (openNewsUrl != null) openNewsUrl(news.url) else uriHandler.openUri(news.url) }.isFailure
-                    }, modifier = Modifier.testTag("release-v2-news-${news.id}-source")) {
+                    }, modifier = Modifier.heightIn(min = 48.dp).testTag("release-v2-news-${news.id}-source")) {
                         Text("${news.source}: открыть источник")
                     }
                 }

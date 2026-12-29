@@ -363,8 +363,9 @@ internal fun ReleaseV102SpeciesBrowser(
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp)
                                     .clickable(role = Role.Button, onClick = { articleId = a.id })
                                     .testTag("release-v1-species-" + a.id),
-                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                color = MaterialTheme.colorScheme.surface,
                                 shape = MaterialTheme.shapes.large,
+                                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                                 shadowElevation = 2.dp,
                             ) {
                                 Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
@@ -382,6 +383,7 @@ internal fun ReleaseV102SpeciesBrowser(
                                                     color = MaterialTheme.colorScheme.primary)
                                         }
                                     }
+                                    if (LocalDensity.current.fontScale <= 1.3f) ReleaseV103Chevron()
                                 }
                             }
                         }

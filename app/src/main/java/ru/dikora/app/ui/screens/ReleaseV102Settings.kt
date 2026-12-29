@@ -139,11 +139,10 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                     modifier = Modifier.testTag("v102-settings-dark"),
                 )
             }
-            OutlinedButton(
-                onClick = { showAppearance = true },
-                enabled = !state.saving,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v102-settings-appearance"),
-            ) { Text("Стиль, цвета и оформление") }
+            ReleaseV103PrimaryAction(
+                "Стиль, цвета и оформление", onClick = { showAppearance = true },
+                modifier = Modifier.testTag("v102-settings-appearance"), enabled = !state.saving,
+            )
             if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
             state.applyError?.let { Text(it, color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodyMedium) }
