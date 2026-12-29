@@ -76,6 +76,7 @@ internal fun ReleaseV1Shell(
         bottomBar = {
             Surface(tonalElevation = 3.dp) {
                 BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()) {
+                    val availableWidth = maxWidth
                     val density = LocalDensity.current
                     val style = MaterialTheme.typography.labelLarge
                     val measurer = rememberTextMeasurer()
@@ -103,7 +104,7 @@ internal fun ReleaseV1Shell(
                     var usedWidth = 0.dp
                     for (item in ReleaseV1Tab.entries) {
                         val required = requiredWidths.getValue(item)
-                        if (groups.isEmpty() || usedWidth + required > maxWidth) {
+                        if (groups.isEmpty() || usedWidth + required > availableWidth) {
                             groups.add(mutableListOf(item))
                             usedWidth = required
                         } else {
@@ -113,7 +114,7 @@ internal fun ReleaseV1Shell(
                     }
                     Column(Modifier.fillMaxWidth()) {
                         groups.forEach { group ->
-                            val equalWidth = maxWidth / group.size
+                            val equalWidth = availableWidth / group.size
                             val equalCells = group.all { requiredWidths.getValue(it) <= equalWidth }
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 group.forEach { item ->
