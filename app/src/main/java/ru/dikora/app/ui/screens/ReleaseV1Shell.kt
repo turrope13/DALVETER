@@ -1,0 +1,227 @@
+package ru.dikora.app.ui.screens
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+import ru.dikora.app.data.knowledge.*
+
+internal enum class ReleaseV1Tab(val label: String) {
+    ANIMALS("Животные"), FISH("Рыбы"), MAP("Карта"), GROUNDS("Угодья"), PREPARATION("Подготовка")
+}
+
+internal fun releaseV1Species(entries: List<KnowledgeEntry>, tab: ReleaseV1Tab, query: String = "",
+                              checkCancellation: () -> Unit = {}): List<KnowledgeEntry> {
+    val categories = when (tab) {
+        ReleaseV1Tab.ANIMALS -> setOf(KnowledgeCategory.MAMMALS, KnowledgeCategory.BIRDS,
+            KnowledgeCategory.INSECTS, KnowledgeCategory.ARACHNIDS, KnowledgeCategory.AMPHIBIANS, KnowledgeCategory.REPTILES)
+        ReleaseV1Tab.FISH -> setOf(KnowledgeCategory.FISH)
+        else -> return emptyList()
+    }
+    return searchKnowledge(knowledgeBrowseScope(entries, categories = categories, availableOfflineOnly = true),
+        query = query, checkCancellation = checkCancellation)
+}
+
+/** The first edition has exactly five top-level destinations. Existing full-app navigation is untouched. */
+@Composable
+internal fun ReleaseV1Shell(
+    repository: KnowledgeRepository,
+    mapContent: @Composable (onOpenGrounds: () -> Unit) -> Unit,
+    groundsContent: @Composable (onOpenMap: () -> Unit) -> Unit,
+    preparationContent: @Composable () -> Unit,
+    animalRulesContent: @Composable (KnowledgeArticle) -> Unit = {},
+    fishRulesContent: @Composable (KnowledgeArticle) -> Unit = {},
+) {
+    var selected by rememberSaveable { mutableStateOf(ReleaseV1Tab.ANIMALS.name) }
+    val tab = ReleaseV1Tab.entries.firstOrNull { it.name == selected } ?: ReleaseV1Tab.ANIMALS
+    var animalQuery by rememberSaveable { mutableStateOf("") }
+    var fishQuery by rememberSaveable { mutableStateOf("") }
+    var articleId by rememberSaveable { mutableStateOf<String?>(null) }
+    var retry by remember { mutableIntStateOf(0) }
+    val catalog by produceState<KnowledgeLoadResult?>(null, repository, retry) {
+        value = null
+        value = withContext(Dispatchers.IO) { repository.loadPublicCatalog() }
+    }
+    val openArticle = articleId
+    BackHandler(enabled = openArticle != null) { articleId = null }
+    Scaffold(
+        modifier = Modifier.testTag("release-v1-shell"),
+        bottomBar = {
+            val compact = LocalConfiguration.current.screenWidthDp < 360 || LocalDensity.current.fontScale >= 1.5f
+            Surface(tonalElevation = 3.dp) {
+                Column(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()) {
+                    ReleaseV1Tab.entries.chunked(if (compact) 2 else 5).forEach { group ->
+                        Row(Modifier.fillMaxWidth()) {
+                            group.forEach { item ->
+                                Box(
+                                    Modifier.weight(1f).heightIn(min = 56.dp)
+                                        .selectable(selected = tab == item, role = Role.Tab, onClick = {
+                                            if (tab != item) { articleId = null; selected = item.name }
+                                        }).padding(horizontal = 4.dp, vertical = 8.dp)
+                                        .testTag("release-v1-tab-" + item.name),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text(item.label, textAlign = TextAlign.Center,
+                                        color = if (tab == item) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = if (tab == item) FontWeight.Bold else FontWeight.Medium,
+                                        style = MaterialTheme.typography.labelLarge)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+    ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            when (tab) {
+                ReleaseV1Tab.MAP -> mapContent { selected = ReleaseV1Tab.GROUNDS.name; articleId = null }
+                ReleaseV1Tab.GROUNDS -> groundsContent { selected = ReleaseV1Tab.MAP.name; articleId = null }
+                ReleaseV1Tab.PREPARATION -> preparationContent()
+                else -> {
+                    val query = if (tab == ReleaseV1Tab.ANIMALS) animalQuery else fishQuery
+                    val loaded = catalog
+                    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp).testTag("release-v1-species"),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(tab.label, Modifier.padding(top = 12.dp).semantics { heading() },
+                            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        when (loaded) {
+                            null -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
+                            is KnowledgeLoadResult.Failure -> {
+                                Text("Не удалось открыть встроенный справочник.", color = MaterialTheme.colorScheme.error)
+                                Button(onClick = { retry++ }) { Text("Повторить") }
+                            }
+                            is KnowledgeLoadResult.Success -> {
+                                val allowed = remember(loaded, tab) {
+                                    knowledgeBrowseScope(loaded.entries, categories = if (tab == ReleaseV1Tab.FISH)
+                                        setOf(KnowledgeCategory.FISH) else setOf(KnowledgeCategory.MAMMALS,
+                                        KnowledgeCategory.BIRDS, KnowledgeCategory.INSECTS, KnowledgeCategory.ARACHNIDS,
+                                        KnowledgeCategory.AMPHIBIANS, KnowledgeCategory.REPTILES), availableOfflineOnly = true)
+                                }
+                                val article = allowed.singleOrNull { it.article.id == openArticle }?.article
+                                if (article != null) {
+                                    ReleaseV1SpeciesDetail(article, onBack = { articleId = null },
+                                        rulesContent = if (tab == ReleaseV1Tab.FISH) fishRulesContent else animalRulesContent)
+                                } else {
+                                    OutlinedTextField(value = query, onValueChange = { value ->
+                                        if (tab == ReleaseV1Tab.FISH) fishQuery = value.take(256) else animalQuery = value.take(256)
+                                    }, label = { Text("Поиск") }, singleLine = true,
+                                        modifier = Modifier.fillMaxWidth().testTag("release-v1-search"))
+                                    loaded.catalogWarning?.let { Text("Не удалось подтвердить обновление каталога. Показаны доступные данные.",
+                                        style = MaterialTheme.typography.bodySmall) }
+                                    val results by produceState<Pair<String, List<KnowledgeEntry>>?>(null, loaded, tab, query) {
+                                        value = withContext(Dispatchers.Default) {
+                                            val job = currentCoroutineContext()
+                                            "${tab.name}:$query" to releaseV1Species(loaded.entries, tab, query) { job.ensureActive() }
+                                        }
+                                    }
+                                    val list = results?.takeIf { it.first == "${tab.name}:$query" }?.second
+                                    if (list == null) CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
+                                    else if (list.isEmpty()) Text("Ничего не найдено.")
+                                    else LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("release-v1-species-list"),
+                                        verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        items(list, key = { it.article.id }) { entry ->
+                                            val a = entry.article
+                                            Surface(modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)
+                                                .clickable(role = Role.Button, onClick = { articleId = a.id })
+                                                .testTag("release-v1-species-" + a.id),
+                                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                                shape = MaterialTheme.shapes.medium) {
+                                                Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                                    a.imageAssetPath?.takeIf { it.isNotBlank() }?.let {
+                                                        KnowledgeAssetImage(a.id, it, Modifier.size(56.dp))
+                                                    }
+                                                    Column(Modifier.weight(1f)) {
+                                                        Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                                        Text(a.category.label, style = MaterialTheme.typography.bodySmall)
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReleaseV1SpeciesDetail(article: KnowledgeArticle, onBack: () -> Unit,
+                                   rulesContent: @Composable (KnowledgeArticle) -> Unit) {
+    key(article.id) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("release-v1-detail"),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp).testTag("release-v1-detail-back")) {
+                Text("К списку")
+            }
+            Text(article.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold)
+            article.scientificName?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            article.imageAssetPath?.takeIf { it.isNotBlank() }?.let { path ->
+                val context = LocalContext.current.applicationContext
+                val gallery by produceState<KnowledgePhotoGallery?>(null, article.id, path) {
+                    value = try {
+                        withContext(Dispatchers.IO) { BundledKnowledgePhotoCredits.gallery(context, article.id, path) }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        KnowledgePhotoGallery(emptyList())
+                    }
+                }
+                gallery?.let { KnowledgeGalleryBody(article.id, article.title, path, it) }
+                    ?: Text("Проверяем иллюстрацию…", style = MaterialTheme.typography.bodySmall)
+            }
+            Text(article.sourceStatus.label, style = MaterialTheme.typography.labelLarge)
+            article.category.riskNotice()?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            if (article.summary.isNotBlank()) Text(article.summary, fontWeight = FontWeight.SemiBold)
+            if (article.body.isNotBlank()) Text(article.body)
+            if (article.regionalNotes.isNotBlank()) {
+                Text("Ареал", style = MaterialTheme.typography.titleMedium)
+                Text(article.regionalNotes)
+            }
+            if (article.seasonalNotes.isNotBlank()) {
+                Text("Сезонные сведения о виде (не сроки разрешённой охоты/рыбалки)", style = MaterialTheme.typography.titleMedium)
+                Text(article.seasonalNotes)
+            }
+            rulesContent(article)
+            Text("Источник", style = MaterialTheme.typography.titleMedium)
+            if (article.sourceTitle.isNotBlank()) Text(article.sourceTitle)
+            if (isSafeKnowledgeSource(article.sourceUrl)) Text(article.sourceUrl.orEmpty(), style = MaterialTheme.typography.bodySmall)
+            article.sourceScopes().forEach { evidence ->
+                Text("${evidence.kind.label} · ${evidence.checkedOn}", style = MaterialTheme.typography.labelLarge)
+                Text(evidence.sourceUrl, style = MaterialTheme.typography.bodySmall)
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+    }
+}
