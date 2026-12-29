@@ -33,6 +33,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.knowledge.*
+import ru.dikora.app.data.profile.HomeRegionCatalog
 
 internal enum class ReleaseV1Tab(val label: String) {
     ANIMALS("Животные"), FISH("Рыбы"), MAP("Карта"), GROUNDS("Угодья"), PREPARATION("Подготовка")
@@ -234,7 +235,7 @@ internal fun ReleaseV1Shell(
 
 @Composable
 private fun ReleaseV1SpeciesDetail(article: KnowledgeArticle, onBack: () -> Unit,
-                                   rulesContent: @Composable (KnowledgeArticle) -> Unit) {
+                                   rulesContent: @Composable (KnowledgeArticle) -> Unit, photoFirst: Boolean = false) {
     key(article.id) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("release-v1-detail"),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -243,7 +244,7 @@ private fun ReleaseV1SpeciesDetail(article: KnowledgeArticle, onBack: () -> Unit
             }
             Text(article.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold)
-            article.scientificName?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            if (!photoFirst) article.scientificName?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             article.imageAssetPath?.takeIf { it.isNotBlank() }?.let { path ->
                 val context = LocalContext.current.applicationContext
                 val gallery by produceState<KnowledgePhotoGallery?>(null, article.id, path) {
@@ -257,6 +258,13 @@ private fun ReleaseV1SpeciesDetail(article: KnowledgeArticle, onBack: () -> Unit
                 }
                 gallery?.let { KnowledgeGalleryBody(article.id, article.title, path, it) }
                     ?: Text("Проверяем иллюстрацию…", style = MaterialTheme.typography.bodySmall)
+            }
+            if (photoFirst) {
+                if (article.imageAssetPath.isNullOrBlank()) Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.surfaceVariant) {
+                    Text("Подтверждённое фото пока отсутствует", Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium)
+                }
+                article.scientificName?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             }
             Text(article.sourceStatus.label, style = MaterialTheme.typography.labelLarge)
             article.category.riskNotice()?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -279,6 +287,107 @@ private fun ReleaseV1SpeciesDetail(article: KnowledgeArticle, onBack: () -> Unit
                 Text(evidence.sourceUrl, style = MaterialTheme.typography.bodySmall)
             }
             Spacer(Modifier.height(16.dp))
+        }
+    }
+}
+
+/** New release uses the verified legacy article renderer and its license/credit handling. */
+@Composable
+internal fun ReleaseV102SpeciesBrowser(
+    repository: KnowledgeRepository,
+    tab: ReleaseV1Tab,
+    profileRegionId: String?,
+    rulesContent: @Composable (KnowledgeArticle) -> Unit,
+) {
+    require(tab == ReleaseV1Tab.ANIMALS || tab == ReleaseV1Tab.FISH)
+    val profileRegion = HomeRegionCatalog.find(profileRegionId)
+    var query by rememberSaveable(tab.name) { mutableStateOf("") }
+    var articleId by rememberSaveable(tab.name) { mutableStateOf<String?>(null) }
+    var retry by remember { mutableIntStateOf(0) }
+    val catalog by produceState<KnowledgeLoadResult?>(null, repository, retry) {
+        value = null
+        value = withContext(Dispatchers.IO) { repository.loadPublicCatalog() }
+    }
+    BackHandler(enabled = articleId != null) { articleId = null }
+    Column(
+        Modifier.fillMaxSize().padding(horizontal = 16.dp).testTag("release-v1-species"),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(tab.label, Modifier.padding(top = 8.dp).semantics { heading() },
+            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        when (val loaded = catalog) {
+            null -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
+            is KnowledgeLoadResult.Failure -> {
+                Text("Не удалось открыть встроенный справочник.", color = MaterialTheme.colorScheme.error)
+                Button(onClick = { retry++ }) { Text("Повторить") }
+            }
+            is KnowledgeLoadResult.Success -> {
+                val allowed = remember(loaded, tab) {
+                    knowledgeBrowseScope(loaded.entries, categories = if (tab == ReleaseV1Tab.FISH)
+                        setOf(KnowledgeCategory.FISH) else setOf(KnowledgeCategory.MAMMALS,
+                        KnowledgeCategory.BIRDS, KnowledgeCategory.INSECTS, KnowledgeCategory.ARACHNIDS,
+                        KnowledgeCategory.AMPHIBIANS, KnowledgeCategory.REPTILES), availableOfflineOnly = true)
+                }
+                val article = allowed.singleOrNull { it.article.id == articleId }?.article
+                if (article != null) {
+                    ReleaseV1SpeciesDetail(article, onBack = { articleId = null }, rulesContent = rulesContent, photoFirst = true)
+                } else {
+                    if (tab == ReleaseV1Tab.ANIMALS) {
+                        Text(profileRegion?.let { "${it.name} · сначала региональные сведения, не разрешение на охоту" }
+                            ?: "Выберите регион в профиле", style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.testTag("release-v102-profile-region"))
+                    }
+                    OutlinedTextField(query, { query = it.take(256) }, label = { Text("Поиск") },
+                        singleLine = true, modifier = Modifier.fillMaxWidth().testTag("release-v1-search"))
+                    loaded.catalogWarning?.let { Text("Не удалось подтвердить обновление каталога. Показаны доступные данные.",
+                        style = MaterialTheme.typography.bodySmall) }
+                    val regionKey = if (tab == ReleaseV1Tab.ANIMALS) profileRegion?.id else null
+                    val key = "${tab.name}:$regionKey:$query"
+                    val results by produceState<Pair<String, List<KnowledgeEntry>>?>(null, loaded, tab, query, regionKey) {
+                        value = withContext(Dispatchers.Default) {
+                            val job = currentCoroutineContext()
+                            val filtered = releaseV1Species(loaded.entries, tab, query) { job.ensureActive() }
+                            val ordered = if (tab == ReleaseV1Tab.ANIMALS)
+                                prioritizeRegionalHuntingReferences(filtered, regionKey) { job.ensureActive() } else filtered
+                            key to ordered
+                        }
+                    }
+                    val rows = results?.takeIf { it.first == key }?.second
+                    if (rows == null) CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
+                    else if (rows.isEmpty()) Text("Ничего не найдено.")
+                    else LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("release-v1-species-list"),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(rows, key = { it.article.id }) { entry ->
+                            val a = entry.article
+                            Surface(
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp)
+                                    .clickable(role = Role.Button, onClick = { articleId = a.id })
+                                    .testTag("release-v1-species-" + a.id),
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                shape = MaterialTheme.shapes.large,
+                                shadowElevation = 2.dp,
+                            ) {
+                                Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    a.imageAssetPath?.takeIf { it.isNotBlank() }?.let {
+                                        KnowledgeAssetImage(a.id, it, Modifier.size(66.dp))
+                                    }
+                                    Column(Modifier.weight(1f)) {
+                                        Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                        Text(a.category.label, style = MaterialTheme.typography.bodySmall)
+                                        if (tab == ReleaseV1Tab.ANIMALS && regionKey != null) {
+                                            val state = remember(a.id, regionKey) { regionalHuntingReferenceState(a.id, regionKey) }
+                                            if (state == RegionalHuntingReferenceState.HAS_NOTICE)
+                                                Text("Региональная справка", style = MaterialTheme.typography.labelMedium,
+                                                    color = MaterialTheme.colorScheme.primary)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

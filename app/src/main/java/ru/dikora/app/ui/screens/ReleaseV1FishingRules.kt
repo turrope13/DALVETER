@@ -126,9 +126,9 @@ internal fun releaseV1FishingRulesForPlace(articleId: String, placeId: String?):
 }
 
 @Composable
-internal fun ReleaseV1FishingRules(article: KnowledgeArticle) {
+internal fun ReleaseV1FishingRules(article: KnowledgeArticle, profileRegionId: String? = null) {
     if (article.category != KnowledgeCategory.FISH || article.isArchived) return
-    var placeId by rememberSaveable(article.id) { mutableStateOf<String?>(null) }
+    var placeId by rememberSaveable(article.id, profileRegionId) { mutableStateOf(HomeRegionCatalog.find(profileRegionId)?.id) }
     var choosing by rememberSaveable(article.id) { mutableStateOf(false) }
     var query by rememberSaveable(article.id) { mutableStateOf("") }
     var placePage by rememberSaveable(article.id) { mutableStateOf(0) }

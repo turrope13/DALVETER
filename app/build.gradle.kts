@@ -11,6 +11,12 @@ val releaseV1 = providers.gradleProperty("dalveterReleaseV1").map {
     it.toBoolean()
 }.orElse(false).get()
 
+val releaseNext = providers.gradleProperty("dalveterReleaseNext").map {
+    require(it == "true" || it == "false") { "dalveterReleaseNext must be true or false" }
+    it.toBoolean()
+}.orElse(false).get()
+require(!releaseNext || releaseV1) { "dalveterReleaseNext requires dalveterReleaseV1" }
+
 val nativeAiEnabled = providers.gradleProperty("dalveterNativeAi").map {
     require(it == "true" || it == "false") { "dalveterNativeAi must be true or false" }
     it.toBoolean()
@@ -52,9 +58,10 @@ android {
         applicationId = "ru.dikora.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = if (releaseV1) 4 else 2
-        versionName = if (releaseV1) "1.0.1" else "1.1.0"
+        versionCode = if (releaseNext) 5 else if (releaseV1) 4 else 2
+        versionName = if (releaseNext) "1.0.2" else if (releaseV1) "1.0.1" else "1.1.0"
         buildConfigField("boolean", "DALVETER_RELEASE_V1", releaseV1.toString())
+        buildConfigField("boolean", "DALVETER_RELEASE_NEXT", releaseNext.toString())
 
         if (nativeAiEnabled) ndk {
             abiFilters += listOf(dalveterNativeAbi)

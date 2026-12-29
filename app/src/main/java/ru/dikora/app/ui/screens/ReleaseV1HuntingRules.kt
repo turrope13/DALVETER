@@ -34,8 +34,8 @@ import java.time.LocalDate
 
 /** Embedded in an animal article; no extra top-level destination or implicit geolocation. */
 @Composable
-fun ReleaseV1HuntingRules(article: KnowledgeArticle) {
-    var selectedRegionId by rememberSaveable(article.id) { mutableStateOf<String?>(null) }
+fun ReleaseV1HuntingRules(article: KnowledgeArticle, profileRegionId: String? = null) {
+    var selectedRegionId by rememberSaveable(article.id, profileRegionId) { mutableStateOf(HomeRegionCatalog.find(profileRegionId)?.id) }
     var selectingRegion by rememberSaveable(article.id) { mutableStateOf(false) }
     var query by rememberSaveable(article.id) { mutableStateOf("") }
     var linkProblem by remember(article.id) { mutableStateOf(false) }

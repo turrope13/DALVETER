@@ -4,12 +4,14 @@ import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import ru.dikora.app.BuildConfig
 import ru.dikora.app.DikoraApp
 
 @RunWith(RobolectricTestRunner::class)
@@ -19,6 +21,7 @@ class ReleaseV102RootUiTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun newTopLevelDestinationsAndIndependentReferenceTabs() {
+        assumeTrue(BuildConfig.DALVETER_RELEASE_NEXT)
         compose.setContent { DikoraApp() }
         compose.onNodeWithTag("release-v102-shell").assertExists()
         val tabs = listOf("HOME", "MAP", "COMMUNITY", "REFERENCE", "SETTINGS")
