@@ -141,6 +141,7 @@ import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraPrimaryButton
 import ru.dikora.app.ui.theme.DikoraSecondaryButton
 import ru.dikora.app.ui.theme.DikoraTokens
+import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -1597,18 +1598,45 @@ private fun CommunitySwissCreateDraftAction(tokens: DalveterSwissTokens, onCreat
 @Composable
 private fun CommunitySwissSectionRow(title: String, subtitle: String, icon: DalveterIconKey, tag: String,
     tokens: DalveterSwissTokens, onOpen: () -> Unit) {
+    val surfaces = rememberDalveterSurfaces()
+    val compact = LocalDensity.current.fontScale > 1.4f
     Column(Modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.divider))
         Row(Modifier.fillMaxWidth().heightIn(min = 68.dp).clickable(role = Role.Button, onClick = onOpen)
             .testTag("community-swiss-row-$tag").padding(horizontal = 4.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            DalveterStyledIcon(icon, contentDescription = null, modifier = Modifier.size(24.dp), tint = tokens.iconInk)
+            if (compact) {
+                DalveterStyledIcon(icon, contentDescription = null, modifier = Modifier.size(24.dp), tint = tokens.iconInk)
+            } else {
+                Surface(
+                    modifier = Modifier.size(40.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    color = surfaces.cardSubtle,
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        DalveterStyledIcon(icon, contentDescription = null, modifier = Modifier.size(22.dp), tint = tokens.iconInk)
+                    }
+                }
+            }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
             }
-            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp),
-                tint = tokens.accentText)
+            if (compact) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp),
+                    tint = tokens.accentText)
+            } else {
+                Surface(
+                    modifier = Modifier.size(32.dp),
+                    shape = CircleShape,
+                    color = surfaces.cardSubtle,
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null,
+                            modifier = Modifier.size(18.dp), tint = tokens.accentText)
+                    }
+                }
+            }
         }
     }
 }
