@@ -1,0 +1,134 @@
+name: DALVETER R07 narrow directory verification
+on:
+  push:
+    branches: ['integration/dalveter-r07-narrow-directory-20261229']
+    paths: ['.github/workflows/petro-r07-narrow-directory.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-r07-narrow-directory
+  cancel-in-progress: false
+jobs:
+  verify-next:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-r07-narrow-directory-20261229' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '6879993943e53fe67affc073e03ad015a3774839' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[r07-narrow-directory]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      SOURCE: 6879993943e53fe67affc073e03ad015a3774839
+      SOURCE_TREE: 92a01c88a98295a200e050026876114aec641d98
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-r07-narrow-directory.yml')"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v1" >> "$GITHUB_ENV"
+      - name: Run source-scoped directory data and real UI checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 research/release-v1-grounds/test_catalog.py
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/v1-dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/v1-dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/v1-dry.log"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/v1-test.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v1-test.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v1-test.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+          test "$rc" = 0
+      - name: Require exact 2 test identities and no failures or skips
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest': 2}
+          seen={}; bad=0; ids=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              for marker in (root.findtext('system-out') or '').splitlines():
+                  if marker.startswith(('V109_MOON_DIRECT_OK','V102_COMPACT_OK','RELEASE_V102_ROOT_OK')): print(marker[:500])
+              for case in root.findall('testcase'):
+                  key=case.get('classname'),case.get('name')
+                  assert key not in ids, key
+                  ids.add(key); seen[key[0]]=seen.get(key[0],0)+1
+                  failed=any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                  print('V102_CASE',*key,'FAIL_OR_SKIP' if failed else 'PASS')
+                  if failed:
+                      witness=next(case.find(tag) for tag in ('failure','error','skipped') if case.find(tag) is not None)
+                      print('V102_CASE_DETAIL',*key,witness.get('type',''),str(witness.get('message',''))[:1000])
+                      frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',witness.text or '')
+                      for frame in list(dict.fromkeys(frames[:6]+[x for x in frames if x.startswith('ru.dikora.app.')][:8])): print('V102_CASE_FRAME',frame)
+                  bad+=failed
+          assert seen==expected,(seen,expected)
+          assert bad==0,bad
+          expected_ids={'ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest': ['bundledPartialCatalogIsSearchableAndDistinguishesOfficePoint', 'assetFactsRemainPartialAndInvalidSchemaFailsClosed']}
+          assert ids=={(cls,method) for cls,methods in expected_ids.items() for method in methods},(ids,expected_ids)
+          assert len(ids)==2
+          print('R07_DIRECTORY_NARROW_GREEN exact2 pass2 classes1 noPhysicalAcceptance1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Lint first release
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          f=Path('app/build/reports/lint-results-debug.xml')
+          root=ET.parse(f).getroot()
+          issues=root.findall('issue')
+          bad=[i for i in issues if i.get('severity') in ('Error','Fatal')]
+          assert not bad,[(i.get('id'),i.get('message')) for i in bad]
+          print('RELEASE_V109_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
