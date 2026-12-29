@@ -159,7 +159,11 @@ class ReleaseV106ReferenceAndLayoutUiTest {
                 assertTrue(it(result))
             }
             assertEquals(2f, result.single().layoutInput.density.fontScale, 0.01f)
-            assertFalse(title + " overflow", result.single().hasVisualOverflow)
+            val layout = result.single()
+            assertFalse(title + " overflow size=" + layout.size + " constraints=" + layout.layoutInput.constraints +
+                " lines=" + layout.lineCount + " paragraph=" + layout.multiParagraph.width + "x" + layout.multiParagraph.height +
+                " font=" + layout.layoutInput.style.fontSize + " lineHeight=" + layout.layoutInput.style.lineHeight,
+                layout.hasVisualOverflow)
         }
         widths.forEach { assertEquals(widths.first(), it, 1f) }
         compose.onNodeWithTag("release-v102-reference-GENERAL").performClick()

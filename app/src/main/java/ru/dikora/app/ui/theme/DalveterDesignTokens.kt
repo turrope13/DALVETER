@@ -31,10 +31,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.appearance.AppearanceSettings
+import kotlin.math.ceil
 
 /**
  * DALVETER V106 — Editorial Outdoor-Tech Design System Tokens.
@@ -254,17 +259,24 @@ internal fun DalveterCategoryStackCard(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(DalveterSpacing.xxs),
             ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = tokens.ink,
-                )
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = tokens.mutedInk,
-                )
+                if (fontScale >= 1.5f) {
+                    // Measure full wrapped text at the real user density before laying it out.
+                    // A fractional paragraph bottom must not be rounded down by the container.
+                    DalveterMeasuredCardText(title, MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), tokens.ink)
+                    DalveterMeasuredCardText(subtitle, MaterialTheme.typography.bodyMedium, tokens.mutedInk)
+                } else {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = tokens.ink,
+                    )
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = tokens.mutedInk,
+                    )
+                }
             }
             if (fontScale <= 1.55f) {
                 Surface(
@@ -284,6 +296,26 @@ internal fun DalveterCategoryStackCard(
                 }
             }
         }
+    }
+}
+
+/** Reserve the measured paragraph bounds at actual font scale, without reducing text size. */
+@Composable
+private fun DalveterMeasuredCardText(text: String, style: TextStyle, color: Color) {
+    val density = LocalDensity.current
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val widthPx = with(density) { maxWidth.roundToPx() }.coerceAtLeast(1)
+        val measured = measurer.measure(
+            AnnotatedString(text),
+            style = style,
+            constraints = Constraints(maxWidth = widthPx),
+        )
+        val lastBottom = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
+        val required = with(density) {
+            ceil(maxOf(measured.size.height.toFloat(), measured.multiParagraph.height, lastBottom)).toInt().toDp()
+        } + 2.dp
+        Text(text = text, color = color, style = style, modifier = Modifier.fillMaxWidth().heightIn(min = required))
     }
 }
 
