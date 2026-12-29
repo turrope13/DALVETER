@@ -4,6 +4,10 @@ import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.weather.*
 import androidx.compose.foundation.layout.*
@@ -71,8 +75,18 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
                         readOfflineWeatherRegion(weatherStorage, region, System.currentTimeMillis())
                     }
                 }
+                val lifecycle = LocalLifecycleOwner.current.lifecycle
+                val now by produceState(System.currentTimeMillis(), lifecycle) {
+                    lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                        while (true) {
+                            value = System.currentTimeMillis()
+                            delay(5_000L)
+                        }
+                    }
+                }
                 WeatherHubScreen(
                     uiState = state,
+                    nowMs = now,
                     selectedRegionId = weatherRegion,
                     consentGranted = false,
                     gatewayConfigured = false,

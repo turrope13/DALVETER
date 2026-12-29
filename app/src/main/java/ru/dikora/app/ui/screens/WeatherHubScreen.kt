@@ -80,6 +80,9 @@ internal fun WeatherHubScreen(
     var selectedHourIndex by rememberSaveable { mutableIntStateOf(0) }
     val resolvedZone = remember(selectedRegionId) { WeatherRegionTimezones.resolve(selectedRegionId) }
     val center = remember(selectedRegionId) { selectedRegionId?.let(MetRegionCenters::find) }
+    val displayState = remember(uiState, selectedRegionId, nowMs) {
+        revalidateMountedWeatherState(uiState, selectedRegionId, nowMs)
+    }
 
     val tabScroll = key(activeTab) { rememberScrollState() }
     var moonOpen by rememberSaveable { mutableStateOf(false) }
@@ -138,7 +141,7 @@ internal fun WeatherHubScreen(
             }
             IconButton(
                 onClick = onRefresh,
-                enabled = center != null && uiState !is WeatherUiState.Loading,
+                enabled = center != null && displayState !is WeatherUiState.Loading,
                 modifier = Modifier.size(48.dp).testTag("weather-hub-refresh"),
             ) {
                 Icon(Icons.Rounded.Refresh, contentDescription = if (gatewayConfigured) "Обновить прогноз" else "Перечитать локальные данные", tint = tokens.accentText)
@@ -195,7 +198,7 @@ internal fun WeatherHubScreen(
                 ) { Text("Фазы Луны") }
             }
             WeatherStateBanner(
-                state = uiState,
+                state = displayState,
                 resolvedZone = resolvedZone,
                 onToggleConsent = onToggleConsent,
                 onRefresh = onRefresh,
@@ -203,25 +206,25 @@ internal fun WeatherHubScreen(
                 onOpenPlaces = { activeTab = WeatherHubTab.PLACES },
             )
 
-            val activeForecast: WeatherForecast? = when (uiState) {
-                is WeatherUiState.FreshOnline -> uiState.forecast
-                is WeatherUiState.ValidCache -> uiState.forecast
-                is WeatherUiState.StaleOffline -> uiState.forecast
-                is WeatherUiState.PartialForecast -> uiState.forecast
+            val activeForecast: WeatherForecast? = when (displayState) {
+                is WeatherUiState.FreshOnline -> displayState.forecast
+                is WeatherUiState.ValidCache -> displayState.forecast
+                is WeatherUiState.StaleOffline -> displayState.forecast
+                is WeatherUiState.PartialForecast -> displayState.forecast
                 else -> null
             }
 
             when (activeTab) {
                 WeatherHubTab.NOW -> {
-                    val sample: WeatherForecastPoint? = when (uiState) {
-                        is WeatherUiState.FreshOnline -> uiState.sample.point
-                        is WeatherUiState.ValidCache -> uiState.sample.point
-                        is WeatherUiState.StaleOffline -> uiState.forecast.hourly
+                    val sample: WeatherForecastPoint? = when (displayState) {
+                        is WeatherUiState.FreshOnline -> displayState.sample.point
+                        is WeatherUiState.ValidCache -> displayState.sample.point
+                        is WeatherUiState.StaleOffline -> displayState.forecast.hourly
                             .lastOrNull { it.time <= nowMs && forecastPointHasData(it) }
                         else -> null
                     }
                     if (sample != null) {
-                        val isStale = uiState is WeatherUiState.StaleOffline
+                        val isStale = displayState is WeatherUiState.StaleOffline
                         Text(
                             if (isStale) "Последние сохранённые значения (не текущая погода)"
                             else "Ближайший расчёт прогноза (не датчик)",

@@ -90,3 +90,37 @@ internal fun readOfflineWeatherRegion(storage: WeatherStorage, regionId: String?
     return cache.nearbySample(now)?.let { WeatherUiState.ValidCache(center, cache, it) }
         ?: WeatherUiState.PartialForecast(center, cache, "Сохранённый прогноз не содержит ближайшей точки.")
 }
+
+/**
+ * A mounted screen must not keep presenting yesterday's or future-receipt data as current.
+ * Reclassify the already validated local snapshot without another read, write or request.
+ * Keep the original state outside this function so correcting the clock can recover its data.
+ */
+internal fun revalidateMountedWeatherState(
+    state: WeatherUiState,
+    selectedRegionId: String?,
+    now: Long,
+): WeatherUiState {
+    val (center, forecast) = when (state) {
+        is WeatherUiState.FreshOnline -> state.center to state.forecast
+        is WeatherUiState.ValidCache -> state.center to state.forecast
+        is WeatherUiState.StaleOffline -> state.center to state.forecast
+        is WeatherUiState.PartialForecast -> state.center to state.forecast
+        else -> return state
+    }
+    if (selectedRegionId == null) return WeatherUiState.FirstEmpty
+    val selected = MetRegionCenters.find(selectedRegionId)
+        ?: return WeatherUiState.UnknownLocation("Для выбранного региона нет опорного города.")
+    if (selected != center || forecast.locationId != selected.location().id)
+        return WeatherUiState.ChangedLocationPending(selected)
+    if (!forecastCacheUsable(forecast, now))
+        return WeatherUiState.ClockError("Время или содержимое сохранённого прогноза не подтверждено.")
+    if (!forecastMayServeWithoutRequest(forecast, now))
+        return if (state is WeatherUiState.StaleOffline) state else WeatherUiState.StaleOffline(
+            selected, forecast, "Срок действия прогноза истёк. Показаны последние сохранённые данные.",
+        )
+    val sample = forecast.nearbySample(now)
+        ?: return WeatherUiState.PartialForecast(selected, forecast, "Сохранённый прогноз не содержит ближайшей точки.")
+    return if (state is WeatherUiState.FreshOnline) state.copy(sample = sample)
+        else WeatherUiState.ValidCache(selected, forecast, sample)
+}
