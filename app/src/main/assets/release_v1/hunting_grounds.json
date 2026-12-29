@@ -947,6 +947,16 @@
           "kind": "phone",
           "value": "+7 (912) 181-07-05",
           "sourceUrl": "https://ohotatur.ru/"
+        },
+        {
+          "kind": "phone",
+          "value": "+7 (912) 167-68-95",
+          "sourceUrl": "https://ohotatur.ru/"
+        },
+        {
+          "kind": "email",
+          "value": "extrimsport69@yandex.ru",
+          "sourceUrl": "https://ohotatur.ru/ohota"
         }
       ],
       "prices": [
@@ -967,11 +977,21 @@
           "sourceUrl": "https://ohotatur.ru/stoimost-uslug",
           "checkedAt": "2026-12-29",
           "period": "Дата действия цены не указана"
+        },
+        {
+          "label": "Программа с проживанием (заявленная начальная цена)",
+          "amountRub": 20000,
+          "unit": "программа; условия уточнить",
+          "qualifier": "FROM",
+          "sourceUrl": "https://ohotatur.ru/ohota",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия и точная комплектация не указаны; цена не гарантирована"
         }
       ],
       "sourceUrls": [
         "https://ohotatur.ru/",
-        "https://ohotatur.ru/stoimost-uslug"
+        "https://ohotatur.ru/stoimost-uslug",
+        "https://ohotatur.ru/ohota"
       ],
       "checkedAt": "2026-12-29",
       "registryStatus": "UNCONFIRMED",
@@ -1239,6 +1259,47 @@
       "sourceUrls": [
         "https://ohvariant.ru/",
         "https://ohvariant.ru/priceuslugi"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "zateryannyi-kumir-altai",
+      "name": "Затерянный Кумир",
+      "region": "Алтайский край",
+      "locality": "Чарышский район по сообщению поставщика; отдельный контактный адрес сайта — Республика Алтай, с. Усть-Кумир (не точка угодья)",
+      "operator": "Затерянный Кумир — название поставщика услуг; юридический оператор не подтверждён",
+      "website": "https://altai-hant.ru/o-nas",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (913) 023-64-26",
+          "sourceUrl": "https://altai-hant.ru/contacts"
+        },
+        {
+          "kind": "email",
+          "value": "artart8181@ya.ru",
+          "sourceUrl": "https://altai-hant.ru/contacts"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Организация программы без стоимости трофея",
+          "amountRub": 190000,
+          "unit": "программа 5–8 дней; условия уточнить",
+          "qualifier": "FROM",
+          "sourceUrl": "https://altai-hant.ru/cena-na-oxoty",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия цены не указана; начальная цена поставщика, не гарантирована"
+        }
+      ],
+      "sourceUrls": [
+        "https://altai-hant.ru/o-nas",
+        "https://altai-hant.ru/contacts",
+        "https://altai-hant.ru/cena-na-oxoty"
       ],
       "checkedAt": "2026-12-29",
       "registryStatus": "UNCONFIRMED",

@@ -60,10 +60,20 @@ class ReleaseV1HuntingGroundsUiTest {
 
     @Test fun assetFactsRemainPartialAndInvalidSchemaFailsClosed() {
         val catalog = HuntingGroundCatalog.load(ApplicationProvider.getApplicationContext<Context>())
-        assertEquals(27, catalog.entries.size)
-        assertEquals(26, catalog.entries.map { it.region }.distinct().size)
-        assertEquals(41, catalog.entries.sumOf { it.contacts.size })
-        assertEquals(51, catalog.entries.sumOf { it.prices.size })
+        assertEquals(28, catalog.entries.size)
+        assertEquals(27, catalog.entries.map { it.region }.distinct().size)
+        assertEquals(45, catalog.entries.sumOf { it.contacts.size })
+        assertEquals(53, catalog.entries.sumOf { it.prices.size })
+        val obdyr = catalog.entries.single { it.id == "obdyr-komi" }
+        assertEquals(3, obdyr.contacts.size)
+        assertEquals(3, obdyr.prices.size)
+        assertEquals("FROM", obdyr.prices.last().qualifier)
+        val altai = catalog.entries.single { it.id == "zateryannyi-kumir-altai" }
+        assertEquals("TEXT_ONLY", altai.locationStatus)
+        assertNull(altai.coordinates)
+        assertEquals("UNCONFIRMED", altai.registryStatus)
+        assertEquals(190000, altai.prices.single().amountRub)
+        assertEquals("FROM", altai.prices.single().qualifier)
         val karelia = catalog.entries.single { it.id == "l-trans-karelia" }
         assertEquals(listOf(1000, 10000), karelia.prices.map { it.amountRub })
         assertEquals(listOf("сутки", "сезон"), karelia.prices.map { it.unit })
