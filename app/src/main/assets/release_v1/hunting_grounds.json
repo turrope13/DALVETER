@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "coverageStatus": "PARTIAL",
+  "entries": [
+    {
+      "id": "borisovskoe",
+      "name": "Борисовское",
+      "region": "Липецкая область",
+      "locality": "село Горицы",
+      "operator": "АО «Экосистема»",
+      "website": "https://borisovskoeohota.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (905) 688-49-65",
+          "sourceUrl": "https://borisovskoeohota.ru/contacts"
+        },
+        {
+          "kind": "email",
+          "value": "info@borisovskoe.ru",
+          "sourceUrl": "https://borisovskoeohota.ru/contacts"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Путёвка на зайца-русака",
+          "amountRub": 2000,
+          "unit": "сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://borisovskoeohota.ru/prajs-list",
+          "checkedAt": "2026-12-29",
+          "period": "Летний и осенне-зимний прайс 2026–2027"
+        },
+        {
+          "label": "Путёвка на боровую дичь",
+          "amountRub": 2000,
+          "unit": "сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://borisovskoeohota.ru/prajs-list",
+          "checkedAt": "2026-12-29",
+          "period": "Летний и осенне-зимний прайс 2026–2027"
+        }
+      ],
+      "sourceUrls": [
+        "https://borisovskoeohota.ru/",
+        "https://borisovskoeohota.ru/contacts",
+        "https://borisovskoeohota.ru/prajs-list"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "tiss",
+      "name": "ТИСС",
+      "region": "Ленинградская область",
+      "locality": "Ломоносовский район, Низинское сельское поселение",
+      "operator": "ООО «ТИСС»",
+      "website": "https://tisshunting.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (903) 094-05-29",
+          "sourceUrl": "https://tisshunting.ru/"
+        },
+        {
+          "kind": "email",
+          "value": "tiss-hunting@mail.ru",
+          "sourceUrl": "https://tisshunting.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Сезонная путёвка на гуся и селезня, без членства",
+          "amountRub": 20000,
+          "unit": "сезон",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://tisshunting.ru/product-category/putevki/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия не указана"
+        },
+        {
+          "label": "Членство в обществе",
+          "amountRub": 36000,
+          "unit": "год",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://tisshunting.ru/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия не указана"
+        }
+      ],
+      "sourceUrls": [
+        "https://tisshunting.ru/",
+        "https://tisshunting.ru/product-category/putevki/",
+        "https://tisshunting.ru/rekvizity/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "nazarechye",
+      "name": "Назаречье",
+      "region": "Смоленская область",
+      "locality": "Гагаринский район, деревня Аржаники",
+      "operator": "ООО «ЭКО-ЛАЙН»",
+      "website": "https://nazarechye.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (910) 767-75-35",
+          "sourceUrl": "https://nazarechye.ru/"
+        },
+        {
+          "kind": "email",
+          "value": "ohota@nazarechye.ru",
+          "sourceUrl": "https://nazarechye.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Организация охоты на дикую утку",
+          "amountRub": 5000,
+          "unit": "человек",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://nazarechye.ru/price/hunting",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия не указана"
+        },
+        {
+          "label": "Организация однодневной охоты на лося",
+          "amountRub": 16000,
+          "unit": "день",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://nazarechye.ru/price/hunting",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия не указана"
+        }
+      ],
+      "sourceUrls": [
+        "https://nazarechye.ru/",
+        "https://nazarechye.ru/price/hunting",
+        "https://nazarechye.ru/contacts/map-nazarechye"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "energiya-pskov",
+      "name": "Энергия",
+      "region": "Псковская область",
+      "locality": "Псковская область; точное место нужно уточнить",
+      "operator": "Охотничье хозяйство «Энергия»",
+      "website": "https://ohota-pskov.ru/",
+      "contacts": [
+        {
+          "kind": "email",
+          "value": "ohota-pskov@yandex.ru",
+          "sourceUrl": "https://ohota-pskov.ru/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Охота на косулю",
+          "amountRub": 35000,
+          "unit": "предложение; точная единица не указана",
+          "qualifier": "FROM",
+          "sourceUrl": "https://ohota-pskov.ru/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия не указана"
+        },
+        {
+          "label": "Охота на лося",
+          "amountRub": 100000,
+          "unit": "предложение; точная единица не указана",
+          "qualifier": "FROM",
+          "sourceUrl": "https://ohota-pskov.ru/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия не указана"
+        }
+      ],
+      "sourceUrls": [
+        "https://ohota-pskov.ru/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "povetlujye",
+      "name": "Поветлужье",
+      "region": "Нижегородская область",
+      "locality": "Воскресенский район, село Троицкое",
+      "operator": "ООО «Поветлужье»",
+      "website": "https://ohota-na-vetluge.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (951) 918-66-89",
+          "sourceUrl": "https://ohota-na-vetluge.ru/kontakty/"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Путёвка на зайца или лисицу",
+          "amountRub": 2000,
+          "unit": "сутки",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohota-na-vetluge.ru/ceny/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия не указана; левый берег Ветлуги"
+        },
+        {
+          "label": "Путёвка на зайца или лисицу",
+          "amountRub": 5000,
+          "unit": "месяц",
+          "qualifier": "PUBLISHED",
+          "sourceUrl": "https://ohota-na-vetluge.ru/ceny/",
+          "checkedAt": "2026-12-29",
+          "period": "Дата действия не указана; левый берег Ветлуги"
+        }
+      ],
+      "sourceUrls": [
+        "https://ohota-na-vetluge.ru/",
+        "https://ohota-na-vetluge.ru/kontakty/",
+        "https://ohota-na-vetluge.ru/ceny/"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "TEXT_ONLY",
+      "coordinates": null,
+      "boundarySourceUrl": null
+    },
+    {
+      "id": "kozhinskoe",
+      "name": "Кожинское",
+      "region": "Владимирская область",
+      "locality": "Кольчугинский район, деревня Петрищево, 1 (офис)",
+      "operator": "Охотничье хозяйство «Кожинское»",
+      "website": "https://kozhinskoe.ru/",
+      "contacts": [
+        {
+          "kind": "phone",
+          "value": "+7 (903) 961-14-91",
+          "sourceUrl": "https://kozhinskoe.ru/contact"
+        }
+      ],
+      "prices": [
+        {
+          "label": "Егерское обслуживание одного охотника",
+          "amountRub": 3000,
+          "unit": "день",
+          "qualifier": "HISTORICAL",
+          "sourceUrl": "https://kozhinskoe.ru/price",
+          "checkedAt": "2026-12-29",
+          "period": "Прайс 2025 года"
+        }
+      ],
+      "sourceUrls": [
+        "https://kozhinskoe.ru/",
+        "https://kozhinskoe.ru/contact",
+        "https://kozhinskoe.ru/price",
+        "https://yandex.ru/navi?ll=39.20955585604139%2C56.347805378919354&whatshere%5Bpoint%5D=39.20736143187153%2C56.34660894965578&whatshere%5Bzoom%5D=16.060448&z=16.060448"
+      ],
+      "checkedAt": "2026-12-29",
+      "registryStatus": "UNCONFIRMED",
+      "locationStatus": "OFFICE_POINT",
+      "coordinates": {
+        "latitude": 56.34660894965578,
+        "longitude": 39.20736143187153,
+        "kind": "office",
+        "sourceUrl": "https://kozhinskoe.ru/contact",
+        "checkedAt": "2026-12-29"
+      },
+      "boundarySourceUrl": null
+    }
+  ]
+}
