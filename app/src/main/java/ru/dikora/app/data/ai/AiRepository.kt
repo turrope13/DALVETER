@@ -467,12 +467,16 @@ class AiRepository(
             val updated = current.copy(title = title, updatedAt = maxOf(now + 1, current.updatedAt + 1L), context = current.context, messages = current.messages + user + response)
             latest.copy(preferences = if (encyclopediaOnly) latest.preferences else latest.preferences.copy(mode = mode), conversations = (latest.conversations.map { if (it.id == conversationId) updated else it }).sortedByDescending { it.updatedAt })
         }
-        // Do not call the storage-reading PcServerPermit while holding the storage writer lock.
-        // Session liveness is atomic; snapshot/context/consent checks remain inside the transform.
+        // Capture the release lease outside the writer lock. Never call the storage-reading
+        // PcServerPermit here; only atomic session/denial state and an atomic-only release lease
+        // may be revalidated at the durable boundary after encoding and before commit.
+        val releaseCommitLease = pcPermit?.releaseLeaseForCommit()
         return if (pcSession == null) storage.update(transform)
         else storage.updateGuarded({
             requestJob?.ensureActive()
-            pcSession.isCurrent(pcServerOwner)
+            pcSession.isCurrent(pcServerOwner) &&
+                (releaseCommitLease == null ||
+                    (pcPermit?.releaseDenialObserved() != true && releaseCommitLease.beforeStorageCommit()))
         }, transform)
     }
 

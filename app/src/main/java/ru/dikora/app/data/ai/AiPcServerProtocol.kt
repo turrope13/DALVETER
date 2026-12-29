@@ -39,8 +39,10 @@ internal class PcServerPermit private constructor(
 ) {
     internal constructor(session: PcServerSessionGrant, owner: Any, request: AiPilotRequestPermit) :
         this(session,owner,request::stillCurrent)
-    private var denied = false
-    private var releaseLease: PcReleaseRequestLease? = null
+    @Volatile private var denied = false
+    @Volatile private var releaseLease: PcReleaseRequestLease? = null
+    internal fun releaseLeaseForCommit(): PcReleaseRequestLease? = releaseLease
+    internal fun releaseDenialObserved(): Boolean = denied
     @Synchronized internal fun stillCurrent(): Boolean {
         if (denied) return false
         if (!session.isCurrent(owner) || !requestCurrent() || releaseLease?.checkCurrent() == false) denied = true

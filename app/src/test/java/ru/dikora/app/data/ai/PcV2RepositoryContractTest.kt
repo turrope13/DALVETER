@@ -425,7 +425,9 @@ class PcV2RepositoryContractTest {
                 else -> error("unexpected synthetic release route")
             }
         }
-        val gate=PcReleaseRequestGate("ru.dikora.app",false,policy::get,clock::get)
+        val gate=if(phase==ReleaseCommitMutation.CALLBACK_UNSAFE)
+            PcReleaseRequestGate("ru.dikora.app",false,policy::get,clock::get)
+        else PcReleaseRequestGate("ru.dikora.app",false,policy,clock)
         val transport=AiPcReleaseTransport(gate,io,wire,clock::get,{nonce},{probe})
         var armed=false; var transformed=false; var entries=0
         val storage=object:AiStorage by backing {
