@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.gear.ReleaseV1PreparationItem
 import ru.dikora.app.data.gear.ReleaseV1PreparationStore
+import ru.dikora.app.data.gear.ReleaseV1PreparationTemplates
 import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterElevation
 import ru.dikora.app.ui.theme.DalveterRadius
@@ -47,10 +48,13 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
     var busy by remember { mutableStateOf(true) }
     var ready by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
+    var templatesExpanded by rememberSaveable { mutableStateOf(false) }
+    var statusNote by remember { mutableStateOf<String?>(null) }
 
     suspend fun refresh() {
         busy = true
         problem = null
+        statusNote = null
         val result = withContext(Dispatchers.IO) { store.load() }
         result.onSuccess { checklist = it; ready = true }
             .onFailure { ready = false; problem = "Не удалось прочитать список. Исходные данные не изменены." }
@@ -61,6 +65,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
         if (busy || !ready) return
         busy = true
         problem = null
+        statusNote = null
         scope.launch {
             val result = withContext(Dispatchers.IO) { action() }
             result.onSuccess { checklist = it; afterSuccess() }
@@ -75,7 +80,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
     val progress = if (checklist.isEmpty()) 0f else takenCount.toFloat() / checklist.size.toFloat()
 
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().testTag("v1-preparation-scroll"),
         contentPadding = PaddingValues(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.md),
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
     ) {
@@ -130,6 +135,13 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
                         trackColor = surfaces.cardSubtle,
                     )
                 }
+                if (ready && takenCount > 0) {
+                    OutlinedButton(
+                        onClick = { change({ store.resetTaken() }) { statusNote = "Отметки сброшены. Вещи сохранены." } },
+                        enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                            .testTag("v1-preparation-reset-taken"),
+                    ) { Text("Сбросить отметки") }
+                }
             }
         }
         if (busy) item { CircularProgressIndicator() }
@@ -143,6 +155,12 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) { Text("Обновить список") }
                 }
+            }
+        }
+        statusNote?.let { note ->
+            item {
+                Text(note, style = MaterialTheme.typography.bodyMedium, color = tokens.accentText,
+                    modifier = Modifier.testTag("v1-preparation-status-note"))
             }
         }
         if (ready) {
@@ -243,6 +261,28 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
                                 contentDescription = "Удалить ${item.title}",
                                 tint = tokens.mutedInk,
                             )
+                        }
+                    }
+                }
+            }
+            item {
+                DalveterEditorialCard {
+                    OutlinedButton(
+                        onClick = { templatesExpanded = !templatesExpanded },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v1-preparation-templates"),
+                    ) { Text(if (templatesExpanded) "Скрыть шаблоны" else "Шаблоны сборов") }
+                    if (templatesExpanded) {
+                        ReleaseV1PreparationTemplates.presets.forEach { preset ->
+                            OutlinedButton(
+                                onClick = {
+                                    change({ store.applyTemplate(preset.items) }) {
+                                        statusNote = "Все пункты шаблона есть в списке."
+                                    }
+                                },
+                                enabled = !busy && checklist.size < ReleaseV1PreparationStore.MAX_ITEMS,
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                    .testTag("v1-preparation-template-${preset.id}"),
+                            ) { Text(preset.label) }
                         }
                     }
                 }
