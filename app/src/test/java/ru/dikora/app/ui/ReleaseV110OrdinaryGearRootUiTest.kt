@@ -58,7 +58,7 @@ class ReleaseV110OrdinaryGearRootUiTest {
             val checklist = compose.onNodeWithTag("v1-preparation-scroll")
             checklist.performScrollToNode(hasTestTag("v110-gear-open"))
             compose.onNodeWithTag("v110-gear-open").assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
-            compose.waitUntil(20_000) { compose.onAllNodesWithTag("v110-gear-list").fetchSemanticsNodes().size == 1 }
+            compose.waitUntil(20_000) { compose.onAllNodesWithTag("v110-gear-add").fetchSemanticsNodes().size == 1 }
             val list = compose.onNodeWithTag("v110-gear-list")
             list.performScrollToNode(hasTestTag("v110-gear-item-fixture-gear"))
             compose.onNodeWithTag("v110-gear-item-fixture-excluded-1").assertDoesNotExist()

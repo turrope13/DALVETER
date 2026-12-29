@@ -94,7 +94,7 @@ private fun ReleaseV102IconBadge(tab: ReleaseV102Tab, selected: Boolean) {
 }
 
 @Composable
-private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV102Tab) -> Unit) {
+private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = true, onSelect: (ReleaseV102Tab) -> Unit) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
     Surface(
@@ -153,7 +153,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV10
                                     Modifier
                                         .weight(if (equalCells) 1f else required.getValue(item).value)
                                         .heightIn(min = 66.dp)
-                                        .selectable(selected = item == selected, role = Role.Tab, onClick = { onSelect(item) })
+                                        .selectable(selected = item == selected, enabled = enabled, role = Role.Tab, onClick = { onSelect(item) })
                                         .padding(horizontal = 2.dp, vertical = 5.dp)
                                         .testTag("release-v102-tab-" + item.name),
                                     contentAlignment = Alignment.Center,
@@ -305,6 +305,7 @@ internal fun ReleaseV102Shell(
     settingsContent: @Composable () -> Unit,
     preparationContent: @Composable (close: () -> Unit) -> Unit,
     profileRegionId: String? = null,
+    navigationLock: State<Boolean>? = null,
 ) {
     var selected by rememberSaveable { mutableStateOf(ReleaseV102Tab.HOME.name) }
     // Null means the user is on the 4-card Reference Hub landing screen (never auto-opens Animals)
@@ -317,6 +318,7 @@ internal fun ReleaseV102Shell(
     val holder = rememberSaveableStateHolder()
 
     fun goHome() {
+        if (navigationLock?.value == true) return
         selected = ReleaseV102Tab.HOME.name
         mapTool = null
         grounds = false
@@ -324,6 +326,7 @@ internal fun ReleaseV102Shell(
     }
 
     BackHandler(enabled = tab != ReleaseV102Tab.HOME || preparing) {
+        if (navigationLock?.value == true) return@BackHandler
         when {
             tab == ReleaseV102Tab.HOME && preparing -> preparing = false
             tab == ReleaseV102Tab.MAP && mapTool != null -> mapTool = mapTool?.parent()
@@ -339,7 +342,8 @@ internal fun ReleaseV102Shell(
             if (tab != ReleaseV102Tab.COMMUNITY) ReleaseV103Masthead()
         },
         bottomBar = {
-            ReleaseV102BottomBar(tab) { item ->
+            ReleaseV102BottomBar(tab, enabled = navigationLock?.value != true) { item ->
+                if (navigationLock?.value == true) return@ReleaseV102BottomBar
                 mapTool = null
                 if (item == tab) {
                     // Pocket Casts pattern: tapping the active tab resets its inner stack to root
@@ -363,7 +367,7 @@ internal fun ReleaseV102Shell(
             fun CurrentPage() {
                 when (tab) {
                     ReleaseV102Tab.HOME -> if (preparing) holder.SaveableStateProvider("preparation") {
-                        preparationContent { preparing = false }
+                        preparationContent { if (navigationLock?.value != true) preparing = false }
                     } else holder.SaveableStateProvider("home") { homeContent { preparing = true } }
                     ReleaseV102Tab.MAP -> if (grounds) holder.SaveableStateProvider("grounds") {
                         groundsContent { grounds = false }
