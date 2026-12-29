@@ -33,7 +33,7 @@ ksp {
 android {
     buildTypes {
         getByName("debug") {
-            applicationIdSuffix = ".acceptancepilot"
+            applicationIdSuffix = if (releaseV1) ".v1pilot" else ".acceptancepilot"
         }
         getByName("release") {
             isMinifyEnabled = true

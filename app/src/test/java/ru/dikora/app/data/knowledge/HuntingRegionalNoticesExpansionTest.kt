@@ -62,16 +62,33 @@ class HuntingRegionalNoticesExpansionTest {
         assertTrue(huntingRuleNotices("mammals-polecat", "RU-KGN").isEmpty())
     }
 
+    @Test fun ivanovoBearPublishedPeriodsAreSeparateAndScoped() {
+        val records = huntingRuleNotices("mammal-brown-bear", "RU-IVA")
+        assertEquals(2, records.size)
+        val autumn = records.single { it.startOn == "2026-08-01" }
+        val spring = records.single { it.startOn == "2027-03-21" }
+        assertEquals("2026-12-31", autumn.endOn)
+        assertEquals("2027-06-10", spring.endOn)
+        assertTrue(records.all { it.publishedOn == "2026-11-11" })
+        assertTrue(records.all { it.limitation.contains("31 особь") && it.limitation.contains("не персональная") })
+        assertEquals(HuntingNoticePeriod.PUBLISHED_WINDOW, autumn.periodStatus(LocalDate.parse("2026-12-29")))
+        assertEquals(HuntingNoticePeriod.NOT_YET, spring.periodStatus(LocalDate.parse("2026-12-29")))
+        assertEquals(HuntingNoticePeriod.HISTORICAL, spring.periodStatus(LocalDate.parse("2027-06-11")))
+        assertTrue(huntingRuleNotices("mammal-asian-black-bear", "RU-IVA").isEmpty())
+    }
+
     @Test fun exactExpansionRowsAreScopedAndSourceBound() {
         val rows = regionalHuntingNoticeRows
-        assertEquals(setOf("RU-KGN", "RU-TYU"), rows.map { it.regionId }.toSet())
+        assertEquals(setOf("RU-KGN", "RU-TYU", "RU-IVA"), rows.map { it.regionId }.toSet())
         assertEquals(rows.size, rows.map { listOf(it.articleId, it.regionId, it.startOn, it.endOn) }.toSet().size)
         assertEquals(8, rows.count { it.regionId == "RU-KGN" })
         assertEquals(31, rows.count { it.regionId == "RU-TYU" })
+        assertEquals(2, rows.count { it.regionId == "RU-IVA" })
         assertTrue(rows.all { it.checkedOn == "2026-12-29" })
         assertTrue(rows.all { LocalDate.parse(it.endOn) >= LocalDate.parse(it.startOn) })
         assertTrue(rows.all { it.sourceUrl.startsWith("https://animals.kurganobl.ru/") ||
-            it.sourceUrl == "https://docs.mfcto.ru/api/file/654008ab-2d31-7cfe-595a-30719e3bbafa" })
+            it.sourceUrl == "https://docs.mfcto.ru/api/file/654008ab-2d31-7cfe-595a-30719e3bbafa" ||
+            it.sourceUrl == "https://eco.ivanovoobl.ru/news/?id=124583&type=news" })
         assertTrue(rows.none { it.articleId == "mammals-roe-deer" })
     }
 }

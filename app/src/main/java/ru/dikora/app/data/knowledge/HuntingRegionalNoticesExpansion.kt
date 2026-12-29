@@ -1,6 +1,6 @@
 package ru.dikora.app.data.knowledge
 
-// All three documents were read directly from the official authority/service on 2026-12-29.
+// All four documents were read directly from the official authority/service on 2026-12-29.
 // These are published calendar notices, not a consolidated review of current law or permissions.
 private const val KURGAN_CALENDAR =
     "https://animals.kurganobl.ru/upload/iblock/1f6/igv86whm5892j1438kobg1eiljwndhwh.pdf#page=1"
@@ -8,6 +8,24 @@ private const val KURGAN_MOOSE =
     "https://animals.kurganobl.ru/about/news/13896/"
 private const val TYUMEN_CALENDAR =
     "https://docs.mfcto.ru/api/file/654008ab-2d31-7cfe-595a-30719e3bbafa"
+
+private const val IVANOVO_BEAR_NOTICE =
+    "https://eco.ivanovoobl.ru/news/?id=124583&type=news"
+
+private fun ivanovoBearNotice(start: String, end: String) = HuntingRuleNotice(
+    articleId = "mammal-brown-bear",
+    regionId = "RU-IVA",
+    region = "Ивановская область",
+    resourceName = "Бурый медведь",
+    scope = "В региональной памятке указан общий период сезона. Проверяйте условия конкретных угодий и своё разрешение.",
+    startOn = start,
+    endOn = end,
+    publishedOn = "2026-11-11",
+    checkedOn = "2026-12-29",
+    authority = "Департамент природных ресурсов и экологии Ивановской области",
+    sourceUrl = IVANOVO_BEAR_NOTICE,
+    limitation = "По памятке общий региональный лимит сезона 2026–2027: 31 особь; это не персональная норма и не подтверждение остатка квоты."
+)
 
 private const val KURGAN_SCOPE =
     "Общедоступные охотничьи угодья Курганской области. Распределение разрешений по конкретному угодью и квоте."
@@ -121,4 +139,7 @@ internal val regionalHuntingNoticeRows: List<HuntingRuleNotice> = listOf(
     tyumenCalendar("birds-coot", "Лысуха", "2026-08-22", "2026-11-30", limitation = "Раздел летне-осеннего периода. " + NO_NUMERIC_LIMIT),
     tyumenCalendar("ru-gbif-2473958", "Серая куропатка", "2026-08-22", "2026-11-30", limitation = "Раздел летне-осеннего периода. Норма таблицы: пять особей за сезон; иные периоды отдельно."),
     tyumenCalendar("birds-hooded-crow", "Серая ворона", "2026-08-22", "2026-11-30", limitation = "Раздел летне-осеннего периода. " + NO_NUMERIC_LIMIT),
+
+    ivanovoBearNotice("2026-08-01", "2026-12-31"),
+    ivanovoBearNotice("2027-03-21", "2027-06-10"),
 )
