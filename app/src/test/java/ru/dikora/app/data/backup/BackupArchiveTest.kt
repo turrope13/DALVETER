@@ -1434,20 +1434,96 @@ class BackupArchiveTest {
     @Test
     fun restorePhotoWriteErrorCapturedInWarningsWithoutHaltingPayload() = runBlocking {
         val manager = BackupArchiveManager(context)
-        val mediaFiles = listOf("media/photos/MAP/non_writable_file.jpg" to byteArrayOf(0x01, 0x02))
-        val placesPhotoDir = java.io.File(context.filesDir, "places/photos")
-        placesPhotoDir.deleteRecursively()
-        placesPhotoDir.parentFile?.mkdirs()
-        placesPhotoDir.createNewFile()
+        // MAP media is rejected by preflight; use a supported writer to inject an actual write failure.
+        val mediaFiles = listOf("media/photos/GEAR/non_writable_file.jpg" to byteArrayOf(0x01, 0x02))
+        val gearPhotoDir = java.io.File(context.filesDir, "gear_photos")
+        gearPhotoDir.deleteRecursively()
+        gearPhotoDir.parentFile?.mkdirs()
+        assertTrue(gearPhotoDir.createNewFile())
 
-        val outcome = manager.applyPayload(emptyMap(), mediaFiles, BackupRestoreMode.MERGE_ADD_NEW, null)
-        assertFalse(outcome.isSuccess)
-        assertTrue(outcome.isPartial)
-        assertEquals(BackupRestoreExecutionStatus.PARTIAL, outcome.status)
-        assertTrue(outcome.warnings.any { it.contains("Не удалось восстановить медиафайл") })
-
-        placesPhotoDir.delete()
+        try {
+            val outcome = manager.applyPayload(emptyMap(), mediaFiles, BackupRestoreMode.MERGE_ADD_NEW, null)
+            assertFalse(outcome.isSuccess)
+            assertTrue(outcome.isPartial)
+            assertEquals(BackupRestoreExecutionStatus.PARTIAL, outcome.status)
+            assertEquals(0, outcome.photosRestored)
+            assertTrue(outcome.warnings.any { it.contains("Не удалось восстановить медиафайл media/photos/GEAR/non_writable_file.jpg") })
+        } finally {
+            assertTrue(gearPhotoDir.delete())
+        }
         Unit
+    }
+
+    @Test
+    fun mapPhotoMediaOrDanglingReferencesFailBeforeAnyIndependentWrite() = runBlocking {
+        val namespace = "c005_apply_gate_${UUID.randomUUID()}_"
+        val names = listOf("dikora_local", "dikora_gear")
+        val ownPrefs = names.associateWith { context.getSharedPreferences(namespace + it, Context.MODE_PRIVATE) }
+        for ((name, prefs) in ownPrefs) assertTrue(prefs.edit().putString("gate_original", name).commit())
+        val original = ownPrefs.mapValues { it.value.all.toMap() }
+        val root = java.nio.file.Files.createTempDirectory(context.cacheDir.toPath(), "c005-apply-gate-").toFile()
+        val gearDir = java.io.File(root, "gear_photos")
+        assertTrue(gearDir.mkdir())
+        val existing = java.io.File(gearDir, "existing.jpg")
+        val wouldWrite = java.io.File(gearDir, "would-write.jpg")
+        val originalMedia = byteArrayOf(7, 8, 9)
+        existing.writeBytes(originalMedia)
+        var prefAccesses = 0
+        var fileAccesses = 0
+        val sandbox = object : ContextWrapper(context) {
+            override fun getApplicationContext(): Context = this
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                prefAccesses++
+                return checkNotNull(ownPrefs[name]) { "Unexpected store reached after MAP preflight" }
+            }
+            override fun getFilesDir(): java.io.File {
+                fileAccesses++
+                return root
+            }
+        }
+        try {
+            val manager = BackupArchiveManager(sandbox) { error("Journal DB must not be reached") }
+            val (fixtures, _) = createFullElevenModulesPayload()
+            fun segment(value: String) = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(value.toByteArray())
+            val validPng = java.util.Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
+            val mapPhoto = "media/photos/map/${segment("place-1")}/${segment("place-1#photo-0")}.png" to validPng
+            val independentMedia = listOf(
+                "media/photos/GEAR/existing.jpg" to byteArrayOf(1, 2),
+                "media/photos/GEAR/would-write.jpg" to byteArrayOf(3, 4)
+            )
+            for (mode in BackupRestoreMode.values()) {
+                for (dangling in listOf(false, true)) {
+                    val map = JSONObject(fixtures.getValue("data/map.json"))
+                    if (dangling) map.getJSONArray("places").getJSONObject(0)
+                        .put("photoFileNames", org.json.JSONArray().put("missing.jpg"))
+                    val payload = mapOf("data/map.json" to map.toString(), "data/gear.json" to fixtures.getValue("data/gear.json"))
+                    val media = if (dangling) independentMedia else listOf(mapPhoto) + independentMedia
+                    val outcome = manager.applyPayload(payload, media, mode, "synthetic-preimage")
+                    assertEquals(BackupRestoreExecutionStatus.FAILED, outcome.status)
+                    assertEquals(mode, outcome.mode)
+                    assertEquals("synthetic-preimage", outcome.preRestoreBackupPath)
+                    assertEquals("MAP_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий мест пока не поддерживается. Данные не изменены.", outcome.errorMessage)
+                    assertTrue(outcome.warnings.isEmpty())
+                    assertEquals(0, outcome.placesRestored)
+                    assertEquals(0, outcome.gearItemsRestored)
+                    assertEquals(0, outcome.photosRestored)
+                    assertEquals(0, prefAccesses)
+                    assertEquals(0, fileAccesses)
+                    assertEquals(original, ownPrefs.mapValues { it.value.all.toMap() })
+                    assertTrue(existing.readBytes().contentEquals(originalMedia))
+                    assertFalse(wouldWrite.exists())
+                    assertEquals(setOf("gear_photos"), root.list().orEmpty().toSet())
+                    assertEquals(setOf("existing.jpg"), gearDir.list().orEmpty().toSet())
+                    println("C005_MAP_APPLY_GATE mode=$mode dangling=$dangling failed=1 prefAccesses=0 fileAccesses=0 unchanged=1")
+                }
+            }
+        } finally {
+            for ((name, prefs) in ownPrefs) {
+                assertTrue(prefs.edit().clear().commit())
+                context.deleteSharedPreferences(namespace + name)
+            }
+            assertTrue(root.deleteRecursively())
+        }
     }
 
     @Test
@@ -1480,6 +1556,7 @@ class BackupArchiveTest {
     }
 
     private fun createFullElevenModulesPayload(): Pair<Map<String, String>, List<Pair<String, ByteArray>>> {
+        // Metadata-only MAP here; MAP photo-bearing restore is covered by the separate fail-closed gate.
         val mapJson = """
         {
             "schemaVersion": 1,
@@ -1492,7 +1569,7 @@ class BackupArchiveTest {
                     "category": "FISHING",
                     "latitude": 60.123,
                     "longitude": 30.456,
-                    "photoFileNames": ["photo1.jpg"],
+                    "photoFileNames": [],
                     "isFavorite": true,
                     "isPrivate": true
                 }
