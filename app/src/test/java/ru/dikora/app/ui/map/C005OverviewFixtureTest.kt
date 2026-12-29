@@ -33,12 +33,14 @@ import org.robolectric.annotation.SQLiteMode
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.ui.theme.DikoraTheme
 import java.io.*
+import java.lang.reflect.Proxy
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.util.Collections
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 
 // Natural Earth public domain, general overview only. Test resources are not shipped in the APK.
 private const val SIZE = 3186688L
@@ -198,23 +200,25 @@ class C007RecordingHttpCacheProbe {
 }
 
 /** Positive control for the V1 provider injection; no network implementation. */
-private class C007RecordingProvider : MapBasemapProvider {
+private class C007RecordingProvider {
     val calls = AtomicInteger()
-    override val availability = MapBasemapAvailability.Available("C007 recording provider", false)
-    @Composable
-    override fun Content(
-        request: MapViewRequest,
-        modifier: Modifier,
-        onPlaceSelected: (String) -> Unit,
-        onMeasureTap: (PlaceCoordinates) -> Unit,
-        onViewportChanged: (MapViewport) -> Unit,
-        onRendererError: (String) -> Unit,
-    ) {
-        SideEffect { calls.incrementAndGet() }
-        Text("C007 provider control", modifier.testTag("c007-provider-control"))
-    }
+    val request = AtomicReference<MapViewRequest?>()
+    val adapter: MapBasemapProvider =
+        Proxy.newProxyInstance(MapBasemapProvider::class.java.classLoader, arrayOf(MapBasemapProvider::class.java)) { proxy, method, args ->
+            when (method.name) {
+                "getAvailability" -> MapBasemapAvailability.Available("C007 recording provider", false)
+                "Content" -> {
+                    request.set(args?.firstOrNull() as MapViewRequest)
+                    calls.incrementAndGet()
+                    null
+                }
+                "equals" -> proxy === args?.firstOrNull()
+                "hashCode" -> System.identityHashCode(proxy)
+                "toString" -> "C007 recording provider"
+                else -> error("Unexpected provider method: ${method.name}")
+            }
+        } as MapBasemapProvider
 }
-
 @RunWith(RobolectricTestRunner::class)
 @Config(
     sdk = [34], application = Application::class,
@@ -283,12 +287,13 @@ class C007OverviewNoNetworkTest {
         val active = AtomicInteger()
         val provider = C007RecordingProvider()
         compose.setContent {
-            DikoraTheme(darkTheme = false) { OverviewFixture(dir, ::source, opens, active, provider) }
+            DikoraTheme(darkTheme = false) { OverviewFixture(dir, ::source, opens, active, provider.adapter) }
         }
         compose.onNodeWithContentDescription("Обзор Северной Евразии").assertIsDisplayed()
         compose.onNodeWithText("Офлайн-обзор · Natural Earth · не для навигации").assertIsDisplayed()
         assertEquals(0, opens.get())
         assertEquals(0, provider.calls.get())
+        assertNull(provider.request.get())
         assertNoOnlineBoundary()
         repeat(2) {
             compose.onNodeWithTag("c005-open").performClick()
@@ -304,6 +309,7 @@ class C007OverviewNoNetworkTest {
         }
         assertEquals(2, opens.get())
         assertEquals(0, provider.calls.get())
+        assertNull(provider.request.get())
         assertNoOnlineBoundary()
         assertDenied()
         assertEquals(before, prefs.all.toMap())
@@ -319,7 +325,7 @@ class C007OverviewNoNetworkTest {
         val provider = C007RecordingProvider()
         compose.setContent {
             DikoraTheme(darkTheme = false) {
-                OverviewFixture(dir, { ByteArrayInputStream(byteArrayOf(1, 2, 3)) }, opens, active, provider)
+                OverviewFixture(dir, { ByteArrayInputStream(byteArrayOf(1, 2, 3)) }, opens, active, provider.adapter)
             }
         }
         compose.onNodeWithTag("c005-open").performClick()
@@ -329,6 +335,7 @@ class C007OverviewNoNetworkTest {
         compose.waitUntil(10_000) { active.get() == 0 }
         assertEquals(1, opens.get())
         assertEquals(0, provider.calls.get())
+        assertNull(provider.request.get())
         assertNoOnlineBoundary()
         assertDenied()
         assertTrue(dir.listFiles().orEmpty().isEmpty())
@@ -339,13 +346,20 @@ class C007OverviewNoNetworkTest {
         calibrateProbe()
         val provider = C007RecordingProvider()
         compose.setContent {
-            DikoraTheme(darkTheme = false) { V1FieldMapScreen(onOpenGrounds = {}, onlineProvider = provider) }
+            DikoraTheme(darkTheme = false) { V1FieldMapScreen(onOpenGrounds = {}, onlineProvider = provider.adapter) }
         }
         compose.onNodeWithContentDescription("Обзор Северной Евразии").assertIsDisplayed()
         assertEquals(0, provider.calls.get())
+        assertNull(provider.request.get())
         compose.onNodeWithText("Подробная карта по интернету").performScrollTo().performClick()
-        compose.onNodeWithTag("c007-provider-control").assertExists()
+        compose.waitUntil(10_000) { provider.calls.get() > 0 }
+        compose.onNodeWithText("Отключить онлайн-карту").assertExists()
         assertTrue(provider.calls.get() > 0)
+        val request = requireNotNull(provider.request.get())
+        assertTrue(request.points.isEmpty())
+        assertNull(request.userPosition)
+        assertEquals(PlaceCoordinates(61.0, 96.0), request.initialCenter)
+        assertEquals(3, request.viewport?.zoom)
         assertNoOnlineBoundary()
         assertDenied()
     }
