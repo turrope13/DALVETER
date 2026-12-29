@@ -24,6 +24,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import kotlin.math.ceil
 import kotlinx.coroutines.CancellationException
@@ -93,13 +94,6 @@ internal fun ReleaseV1Shell(
                         val widthPx = layouts.maxOf { ceil(maxOf(it.size.width.toFloat(), it.multiParagraph.width)).toInt() }
                         maxOf(48.dp, with(density) { widthPx.toDp() } + 10.dp)
                     }
-                    val requiredTextHeights = textSizes.mapValues { (_, layouts) ->
-                        val heightPx = layouts.maxOf { layout ->
-                            ceil(maxOf(layout.size.height.toFloat(), layout.multiParagraph.height,
-                                if (layout.lineCount > 0) layout.getLineBottom(layout.lineCount - 1) else 0f)).toInt()
-                        }
-                        with(density) { heightPx.toDp() } + 2.dp
-                    }
                     fun packGroups(items: List<ReleaseV1Tab>): List<List<ReleaseV1Tab>> {
                         val groups = mutableListOf<MutableList<ReleaseV1Tab>>()
                         var usedWidth = 0.dp
@@ -129,7 +123,7 @@ internal fun ReleaseV1Shell(
                             val equalCells = group.all { requiredWidths.getValue(it) <= equalWidth }
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 group.forEach { item ->
-                                    Box(
+                                    BoxWithConstraints(
                                         Modifier.weight(if (equalCells) 1f else requiredWidths.getValue(item).value)
                                             .heightIn(min = 56.dp)
                                             .selectable(selected = tab == item, role = Role.Tab, onClick = {
@@ -138,11 +132,20 @@ internal fun ReleaseV1Shell(
                                             .testTag("release-v1-tab-" + item.name),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Text(item.label, modifier = Modifier.fillMaxWidth().heightIn(min = requiredTextHeights.getValue(item)),
-                                            textAlign = TextAlign.Center,
+                                        val weight = if (tab == item) FontWeight.Bold else FontWeight.Medium
+                                        val labelStyle = style.copy(fontWeight = weight, textAlign = TextAlign.Center)
+                                        // The actual post-padding cell width is authoritative for line extents.
+                                        // Match the existing complete-text helper without exposing its file-private API.
+                                        val widthPx = with(density) { maxWidth.roundToPx() }.coerceAtLeast(1)
+                                        val measured = measurer.measure(AnnotatedString(item.label), style = labelStyle,
+                                            constraints = Constraints(maxWidth = widthPx))
+                                        val lastBottom = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
+                                        val heightPx = ceil(maxOf(measured.size.height.toFloat(),
+                                            measured.multiParagraph.height, lastBottom)).toInt()
+                                        val minimumHeight = with(density) { heightPx.toDp() } + 2.dp
+                                        Text(item.label, modifier = Modifier.fillMaxWidth().heightIn(min = minimumHeight),
                                             color = if (tab == item) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = if (tab == item) FontWeight.Bold else FontWeight.Medium,
-                                            style = style)
+                                            style = labelStyle)
                                     }
                                 }
                             }
