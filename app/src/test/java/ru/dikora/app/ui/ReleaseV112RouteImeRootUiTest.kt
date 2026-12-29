@@ -82,7 +82,7 @@ class ReleaseV112RouteImeRootUiTest {
             val bounds = control.getUnclippedBoundsInRoot()
             val visible = control.getBoundsInRoot()
             assertTrue("control $tag overlaps synthetic IME: $bounds", bounds.bottom.value <= shellBottom-keyboardHeight+1f)
-            assertEquals("control $tag is partially clipped", bounds.height.value, visible.height.value, 1f)
+            assertEquals("control $tag is partially clipped", (bounds.bottom - bounds.top).value, (visible.bottom - visible.top).value, 1f)
             control.performTouchInput { click() }
         }
         touchAboveIme("v111-route-add-stop")
