@@ -124,6 +124,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
                         onBack = onBackToHub,
                     ) { article -> ReleaseV1FishingRules(article, settings.homeRegionId) }
                     ReleaseV102Reference.GENERAL -> ReleaseV102GeneralReference(onBack = onBackToHub)
+                    ReleaseV102Reference.NATURE -> ReleaseV109NatureLibrary(onBackToHub)
                 }
             },
             settingsContent = { ReleaseV102SettingsScreen(settings) },
