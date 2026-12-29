@@ -115,7 +115,7 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
         LazyColumn(Modifier.weight(1f).testTag("nature-list"), state = list,
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { Text(if (category == KnowledgeCategory.SEASONAL) "Сезонные наблюдения" else category.label, style = MaterialTheme.typography.titleMedium) }
-            if (category != KnowledgeCategory.SEASONAL) item { Text(NATURE_OBSERVATION_NOTICE, style = MaterialTheme.typography.bodySmall) }
+            if (category != KnowledgeCategory.SEASONAL) item { Text("Только для наблюдений. Не определяйте съедобность по карточкам.", style = MaterialTheme.typography.bodySmall) }
             when {
                 matches.isEmpty() -> item { Text("Ничего не найдено") }
                 else -> items(matches, key = { it.article.id }) { entry ->

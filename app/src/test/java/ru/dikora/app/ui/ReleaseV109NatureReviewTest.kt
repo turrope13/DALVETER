@@ -33,6 +33,8 @@ class ReleaseV109NatureReviewTest {
         assertTrue(species.all { it.article.body.isEmpty() && it.article.regionalNotes.isEmpty() && it.article.seasonalNotes.isEmpty() && it.article.subjects.isEmpty() && it.article.synonyms.isEmpty() && it.article.relatedIds.isEmpty() && !it.article.imageAssetPath.isNullOrBlank() })
         assertTrue(entries.all { it.article.sourceStatus == KnowledgeSourceStatus.PARTIALLY_VERIFIED && !it.article.isArchived && it.article.isOfflineAvailable })
         assertTrue(entries.all { it.personal == KnowledgePersonalRecord(it.article.id) })
+        assertEquals(listOf("fungi-porcini"), searchKnowledge(entries, "белый гриб", KnowledgeCategory.FUNGI).map { it.article.id })
+        assertTrue(searchKnowledge(entries, "берёза", KnowledgeCategory.FUNGI).isEmpty())
     }
 
     @Test fun hiddenBodyIsNotReturnedAndUnreviewedEditionRejected() {
