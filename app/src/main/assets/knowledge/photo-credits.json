@@ -423,7 +423,33 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/910673b13a2682192aee48e6c5ed4411b5e967c80f06c642586372c988afb545.webp",
-    "sha256": "910673b13a2682192aee48e6c5ed4411b5e967c80f06c642586372c988afb545"
+    "sha256": "910673b13a2682192aee48e6c5ed4411b5e967c80f06c642586372c988afb545",
+    "gallery": [
+      {
+        "author": "Georg Mittenecker",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=984099",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Esox_Lucius.JPG",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "description": "Обыкновенная щука в аквариуме Maretarium Kotka, Финляндия.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/6d37f3d140be7d66c8e8d6e8340aece0d9d7e15c4eda07bb81ca60553bea62a5.webp",
+        "sha256": "6d37f3d140be7d66c8e8d6e8340aece0d9d7e15c4eda07bb81ca60553bea62a5"
+      },
+      {
+        "author": "AsgerJon",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=15915948",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Esox_Lucius.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+        "description": "Обыкновенная щука, озеро Nørre Sø, Дания.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/eb6758a2608eeaa04f977adea627e3dd672d6b53d4975103c94fd0031479169b.webp",
+        "sha256": "eb6758a2608eeaa04f977adea627e3dd672d6b53d4975103c94fd0031479169b"
+      }
+    ]
   },
   "fish-ruff": {
     "author": "Tiit Hunt",
@@ -2587,7 +2613,33 @@
     "transformations": "Ориентация по EXIF, длинная сторона до 1100 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31.webp",
-    "sha256": "d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31"
+    "sha256": "d6b405b350f4750e8cd7c1303c4f05e2afc30ace6d27355db1bc519245770d31",
+    "gallery": [
+      {
+        "author": "Reaperman",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=3980213",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Abramis_brama_by_RpM.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Лещ, боковой вид.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/a46fd7d0a1faa8c2855674b19bf658a356d25aabbd83a08314ed8892ef86b2ed.webp",
+        "sha256": "a46fd7d0a1faa8c2855674b19bf658a356d25aabbd83a08314ed8892ef86b2ed"
+      },
+      {
+        "author": "Viktorianec",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=3317879",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Abramis_brama.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Лещи, несколько особей.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/9c0ed5db5a02e3d95c03c5bee8ce289de7f3aa3d07eda271fc898d638ce2f3f3.webp",
+        "sha256": "9c0ed5db5a02e3d95c03c5bee8ce289de7f3aa3d07eda271fc898d638ce2f3f3"
+      }
+    ]
   },
   "fish-herring": {
     "author": "Mikael Nyman",
@@ -7089,7 +7141,21 @@
     "transformations": "Ориентация по EXIF; длинная сторона до 1024 px; WebP; удалены EXIF и GPS. Лицензия производной версии сохранена.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba.webp",
-    "sha256": "62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba"
+    "sha256": "62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba",
+    "gallery": [
+      {
+        "author": "Basilicofresco",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=65491451",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Sander_lucioperca%2C_Acquario_del_Po.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Судак в Acquario del Po, Италия, боковой вид.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/eda7ae57bd1c51fb95b94d88739431978242aa93d83e90d91319895618492389.webp",
+        "sha256": "eda7ae57bd1c51fb95b94d88739431978242aa93d83e90d91319895618492389"
+      }
+    ]
   },
   "insects-small-tortoiseshell": {
     "author": "Kristian Peters (Fabelfroh)",

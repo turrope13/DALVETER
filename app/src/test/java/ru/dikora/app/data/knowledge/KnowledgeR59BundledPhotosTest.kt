@@ -32,6 +32,22 @@ class KnowledgeR59BundledPhotosTest {
         assertEquals(13, paths.size)
     }
 
+    @Test fun v108AdditionalFishGalleriesHaveVerifiedDistinctImages() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val articles = AssetKnowledgeCatalogProvider(context).load().getOrThrow().articles.associateBy { it.id }
+        val expected = mapOf("fish-pike" to 3, "fish-zander" to 2, "fish-bream" to 3)
+        val paths = mutableSetOf<String>()
+        for ((id, count) in expected) {
+            val cover = requireNotNull(articles.getValue(id).imageAssetPath)
+            val gallery = BundledKnowledgePhotoCredits.gallery(context, id, cover)
+            assertEquals(id, count, gallery.photos.size)
+            assertEquals(id, 0, gallery.omittedCount)
+            assertEquals(id, cover, gallery.photos.first().path)
+            gallery.photos.forEach { assertTrue(id, paths.add(it.path)) }
+        }
+        assertEquals(8, paths.size)
+    }
+
     @Test fun everyR59CoverResolvesOfflineThroughProductionGallery() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val catalog = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
