@@ -1,0 +1,220 @@
+name: DALVETER R61 photo-only candidate independent verification
+on:
+  push:
+    branches: ['integration/petro-r61-photo-v105-20261229']
+    paths: ['.github/workflows/petro-r61-photo-verify.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-r61-photo-verify
+  cancel-in-progress: false
+jobs:
+  verify-next:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-r61-photo-v105-20261229' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '6aa9f9c7495b2fd4d758fc6e4c7122e55fb40c96' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[r61-photo-verify]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      SOURCE: 6aa9f9c7495b2fd4d758fc6e4c7122e55fb40c96
+      SOURCE_TREE: 50c6c813a9c347c2f14df1274b521cc1ab6035c1
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-r61-photo-verify.yml')"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v1" >> "$GITHUB_ENV"
+      - name: Run new navigation and donor tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          manifest=json.loads(Path('research/design/v104/ASSETS_MANIFEST.json').read_text())
+          p=Path('app/src/main/assets/images/dalveter/v104')
+          assert set(manifest)=={'home.webp','map.webp','community.webp','reference.webp','settings.webp','preparation.webp','field-hero.webp'}
+          for name,expected in manifest.items():
+              raw=(p/name).read_bytes()
+              assert len(raw)==expected['bytes']
+              assert hashlib.sha256(raw).hexdigest()==expected['sha256']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==expected['git_blob']
+          print('V104_ORIGINAL_ASSETS_OK blender6 panorama1 exact7')
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ReleaseV102App.kt').read_bytes()).hexdigest()=='91f1e84e032285dc4d9c78d296ac50691b0bd672a9b82ccc4e2148cac0259a0c'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/map/V1FieldMapScreen.kt').read_bytes()).hexdigest()=='68e56d29b41d1cd09e97114716950cc4edb7c1eeea25d0c1817603b40421fe80'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Settings.kt').read_bytes()).hexdigest()=='f3c2f754bca2cd0af1d90f2cf46afb6f4a8e13436c14f45c905db9c1bda0ec33'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt').read_bytes()).hexdigest()=='84cee9d0534e10b3ace4821a504475336459cc9a89fcd60f0b733ce46692a67f'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/screens/ReleaseV103Design.kt').read_bytes()).hexdigest()=='1e557364669f06db51b6128fa434a800f516ae9ceb51c68b2376070c4a1ecc1a'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt').read_bytes()).hexdigest()=='2a5cb09d0e693bc746beb733ad9a0f9accd2cad8e3c01a127ca0a05ff9634704'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1HuntingGroundsScreen.kt').read_bytes()).hexdigest()=='5e64aff831b5f6e5f5726a8f9d6696a1b6aea6f3c90e25f6b6e55c57b7f4b5de'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1PreparationScreen.kt').read_bytes()).hexdigest()=='7831a4450d787645ed4451596af38861574c28ac7bc55a4ac4956371397bd53b'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1Shell.kt').read_bytes()).hexdigest()=='d235b287357194fcc410b4fafccde81fc5b287dcf3a32ad976923ad1ce719db6'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt').read_bytes()).hexdigest()=='1ce7bd11c084b2e43e74fc5e17151f1938e41014cbf1bc54f79372b691be1355'
+          assert hashlib.sha256(Path('app/src/main/java/ru/dikora/app/ui/theme/DalveterDesignTokens.kt').read_bytes()).hexdigest()=='3db06908e6611df81dd8122dc119ffa614cf75c96a43414fb72f3a6aa52fbd3b'
+          assert hashlib.sha256(Path('app/src/main/assets/images/dalveter/v105/community.webp').read_bytes()).hexdigest()=='ebeea64e4097af11138064a2a048738882847e93acdd18ef44d4ce74039e9d01'
+          assert hashlib.sha256(Path('app/src/main/assets/images/dalveter/v105/field-hero.webp').read_bytes()).hexdigest()=='65ebc99858c88a231ae5f0233ebcc91970d2c30e4a46f58b96bfb768386cd721'
+          assert hashlib.sha256(Path('app/src/main/assets/images/dalveter/v105/home.webp').read_bytes()).hexdigest()=='bf5fc79c4570f8a48c7f5acfabb0dcb9edb04a6109d2b9596a6068912b2b74f6'
+          assert hashlib.sha256(Path('app/src/main/assets/images/dalveter/v105/map.webp').read_bytes()).hexdigest()=='4dfd683dd98ddeb99b91b65ecb61f744b3cdb128df7fe0875c3f9e17777d99bf'
+          assert hashlib.sha256(Path('app/src/main/assets/images/dalveter/v105/preparation.webp').read_bytes()).hexdigest()=='a768e6bce48c4bbc7d319fe485737b33c539668a2b9ed839d443cebc867eccc8'
+          assert hashlib.sha256(Path('app/src/main/assets/images/dalveter/v105/reference.webp').read_bytes()).hexdigest()=='2296c980acc0504abecd3201209b11aaf5806548d7bcd6b396f23879b4b02bdb'
+          assert hashlib.sha256(Path('app/src/main/assets/images/dalveter/v105/settings.webp').read_bytes()).hexdigest()=='a26bebd992b8bf2873b276f453c1fec2ebb34133dffdbe37243d7ecf74c5304c'
+          print('V105_CANDIDATE_BYTES_OK exact18')
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/catalog-v1.json').read_bytes()).hexdigest()=='2beb5692055a993d5444de725109c02f7a00e54b507e74888d9085dc58f27b19'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photo-credits.json').read_bytes()).hexdigest()=='939aa0d03fbb440c9027fce7f6e40b6b81622298fea50066d34e5020847441d6'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photos/559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7.webp').read_bytes()).hexdigest()=='559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photos/62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba.webp').read_bytes()).hexdigest()=='62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photos/fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864.webp').read_bytes()).hexdigest()=='fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864'
+          assert hashlib.sha256(Path('app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt').read_bytes()).hexdigest()=='603e9534c21589a9b1ad04a62d1c4ffc82aa890d4a1410f815f95868e67d37ed'
+          assert hashlib.sha256(Path('research/knowledge-r60/photo-admission.json').read_bytes()).hexdigest()=='f4a7589b5c5fcc7c897ba86b8162d3b87f0073512665858bb02a7f98dc8b4ba9'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photos/ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67.webp').read_bytes()).hexdigest()=='ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photos/bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6.webp').read_bytes()).hexdigest()=='bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photos/397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de.webp').read_bytes()).hexdigest()=='397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photos/ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369.webp').read_bytes()).hexdigest()=='ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photos/6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef.webp').read_bytes()).hexdigest()=='6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef'
+          assert hashlib.sha256(Path('app/src/main/assets/knowledge/photos/a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c.webp').read_bytes()).hexdigest()=='a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c'
+          assert hashlib.sha256(Path('research/knowledge-r61/photo-admission.json').read_bytes()).hexdigest()=='a1a829e21afde6501e9a11a7ebdc1e6174d1a9239c38519d2b85da0f5f4df4b1'
+          import subprocess
+          base = 'e41f2b1d02d347dff9969c094cb4e46313917b47'
+          root = Path('app/src/main/assets/knowledge')
+          original = json.loads(subprocess.check_output(['git','show',base+':app/src/main/assets/knowledge/catalog-v1.json']))
+          current=json.loads((root/'catalog-v1.json').read_bytes())
+          oldcredits=json.loads(subprocess.check_output(['git','show',base+':app/src/main/assets/knowledge/photo-credits.json']))
+          newcredits=json.loads((root/'photo-credits.json').read_bytes())
+          manifest=json.loads(Path('research/knowledge-r61/photo-admission.json').read_bytes())
+          expected={r['speciesId']:r for r in manifest['photoAdditions']}
+          assert set(expected)=={'insects-two-spot','mammal-caspian-seal','mammal-asian-black-bear','bird-white-headed-duck','ru-gbif-2495414','ru-gbif-5229167'}
+          assert original['revision']==60 and current['revision']==61
+          assert len(original['articles'])==len(current['articles'])==1000
+          for old,new in zip(original['articles'],current['articles']):
+              assert old['id']==new['id']
+              if old['id'] in expected:
+                  r=expected[old['id']]
+                  assert not old.get('imageAssetPath') and new['imageAssetPath']==r['newPath']
+                  assert all(old.get(k)==new.get(k) for k in set(old)|set(new) if k!='imageAssetPath')
+                  assert newcredits[old['id']]==r['credit']
+              else: assert old==new
+          assert all(newcredits[k]==v for k,v in oldcredits.items())
+          assert len(oldcredits)==585 and len(newcredits)==591
+          assert set(newcredits)-set(oldcredits)==set(expected)
+          paths=[a['imageAssetPath'] for a in current['articles'] if a.get('imageAssetPath')]
+          assert len(paths)==len(set(paths))==591
+          print('R61_PHOTO_DELTA_OK old585 new591 noScientificOrLegalMutation 1000cards')
+          PY
+          python3 research/release-v1-coverage/verify_f404abcd.py .
+          python3 research/release-v1-grounds/test_catalog.py
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.ui.ReleaseV102RootUiTest
+             --tests ru.dikora.app.ui.ReleaseV102CompactUiTest
+             --tests ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest
+             --tests ru.dikora.app.ui.ReleaseV2HomeScreenTest
+             --tests ru.dikora.app.ui.ReleaseV102SettingsUiTest
+             --tests ru.dikora.app.data.knowledge.RegionalHuntingReferencesTest
+             --tests ru.dikora.app.ui.ReleaseV102CommunityReferencesTest
+             --tests ru.dikora.app.ui.ReleaseV103DesignUiTest
+             --tests ru.dikora.app.ui.ReleaseV104VisualUiTest
+             --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest
+             --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest
+             --tests ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest
+             --tests ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test
+             --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/v1-dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/v1-dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/v1-dry.log"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/v1-test.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v1-test.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v1-test.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -40 || true
+          test "$rc" = 0
+      - name: Require exact 53 test identities and no failures or skips
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'ru.dikora.app.ui.ReleaseV102RootUiTest': 1, 'ru.dikora.app.ui.ReleaseV102CompactUiTest': 1, 'ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest': 1, 'ru.dikora.app.ui.ReleaseV2HomeScreenTest': 2, 'ru.dikora.app.ui.ReleaseV102SettingsUiTest': 1, 'ru.dikora.app.data.knowledge.RegionalHuntingReferencesTest': 4, 'ru.dikora.app.ui.ReleaseV102CommunityReferencesTest': 1, 'ru.dikora.app.ui.ReleaseV103DesignUiTest': 1, 'ru.dikora.app.ui.ReleaseV104VisualUiTest': 1, 'ru.dikora.app.data.knowledge.KnowledgeRepositoryTest': 26, 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest': 10, 'ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest': 2, 'ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test': 1, 'ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest': 1}
+          seen={}; bad=0; ids=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              for marker in (root.findtext('system-out') or '').splitlines():
+                  if marker.startswith(('V102_COMPACT_OK','V102_SPECIES_PROFILE_OK','RELEASE_V102_ROOT_OK','V103_DESIGN_CONTRACT_GREEN','V104_VISUAL_CONTRACT_GREEN')): print(marker[:500])
+              for case in root.findall('testcase'):
+                  key=case.get('classname'),case.get('name')
+                  assert key not in ids, key
+                  ids.add(key); seen[key[0]]=seen.get(key[0],0)+1
+                  failed=any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                  print('V102_CASE',*key,'FAIL_OR_SKIP' if failed else 'PASS')
+                  if failed:
+                      witness=next(case.find(tag) for tag in ('failure','error','skipped') if case.find(tag) is not None)
+                      print('V102_CASE_DETAIL',*key,witness.get('type',''),str(witness.get('message',''))[:1000])
+                      frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',witness.text or '')
+                      for frame in list(dict.fromkeys(frames[:6]+[x for x in frames if x.startswith('ru.dikora.app.')][:8])): print('V102_CASE_FRAME',frame)
+                  bad+=failed
+          assert seen==expected,(seen,expected)
+          assert bad==0,bad
+          expected_ids={'ru.dikora.app.ui.ReleaseV102RootUiTest': ['newTopLevelDestinationsAndIndependentReferenceTabs'], 'ru.dikora.app.ui.ReleaseV102CompactUiTest': ['enlargedTabsPreserveTextAndTouchTargets'], 'ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest': ['profileRegionAndIndependentSpeciesDetails'], 'ru.dikora.app.ui.ReleaseV2HomeScreenTest': ['curatedNewsHasOrderedUniqueTrustedSources', 'homeShowsHonestWeatherAndOpensOnlyExplicitSource'], 'ru.dikora.app.ui.ReleaseV102SettingsUiTest': ['guestSettingsUseConfirmedLocalStoresAndActualAppearanceEditor'], 'ru.dikora.app.data.knowledge.RegionalHuntingReferencesTest': ['exactProfileRegionStablePartitionAndNoHiddenSpecies', 'unsetInvalidAndOtherRegionDoNotBorrowNotices', 'aPublishedNoticeIsNeverAConfirmedPermission', 'partitionRetainsIncomingOrderAndHonorsCancellation'], 'ru.dikora.app.ui.ReleaseV102CommunityReferencesTest': ['onlyActiveOfflineSpeciesAreOfferedAndNoPersonalNoteIsCopied'], 'ru.dikora.app.ui.ReleaseV103DesignUiTest': ['swissIdentityAndActionsRemainConsistent'], 'ru.dikora.app.ui.ReleaseV104VisualUiTest': ['compactEditorialHeroAndPhotoCatalogAreRealNavigation'], 'ru.dikora.app.data.knowledge.KnowledgeRepositoryTest': ['catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes', 'offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded', 'identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords', 'damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite', 'russianCatalogFacetsAndPhotosAreConsistent', 'syntheticCatalogSizesSupportCombinedSearch', 'searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks', 'favoriteAndPersonalNoteAreStoredAndCanBeReopened', 'openingArticleAddsItToRecentlyViewed', 'catalogueUpdatePreservesStableIdsAndPersonalData', 'personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp', 'stableIdsDoNotChangeAcrossContentUpdate', 'corruptedCatalogueAndPersonalDataAreNotOverwritten', 'searchRanksTitlesAndSupportsReorderedRussianWords', 'searchIncludesStructuredRussianRegionsAndSubjects', 'searchSortsStableIdsAndChecksCancellationDuringRanking', 'duplicateCatalogUpdatePreservesExistingArticles', 'damagedPersonalStorageDoesNotPreventOfflineReading', 'catalogueCacheInvalidatesAcrossInstancesAndCorruption', 'catalogAndRetiredPersonalRecordsUseOnePersonalRead', 'openingArticleDoesNotReloadWholeCatalogueForHistory', 'firstLaunchCacheWriteFailureKeepsBundledArticlesReadable', 'failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData', 'confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead', 'unreadableBundleWarnsWhenStoredCatalogRemainsReadable', 'stableArticleOrderUsesIdForEquivalentRussianTitles'], 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest': ['coverMustBelongToRequestedArticleAndMatchItsDigest', 'licenseMustMatchExactSupportedDeedVersion', 'licenseUrlLengthFollowsSourceLimit', 'invalidGalleryRowsCannotHideValidAttributedCover', 'byteVerificationFailureHidesCoverOrAdditionalPhoto', 'galleryCapPreservesOrderAndCountsEveryOmittedRow', 'sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities', 'allBundledPhotosHaveMatchingReviewedAttribution', 'bundledVisualsAndPinsDecodeOffline', 'everyBundledGalleryPassesByteVerification'], 'ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest': ['limitedSourceReviewNeverClaimsVerification', 'newSafetyAndGearCardsAreSearchableOffline'], 'ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test': ['reviewedTaxaKeepStableIdsAndExplicitEvidenceScope'], 'ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest': ['everyR59CoverResolvesOfflineThroughProductionGallery']}
+          assert ids=={(cls,method) for cls,methods in expected_ids.items() for method in methods},(ids,expected_ids)
+          assert len(ids)==53
+          print('R61_PHOTO_TARGETED_GREEN exact53 pass53 classes14 noPhysicalAcceptance1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Lint first release
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          f=Path('app/build/reports/lint-results-debug.xml')
+          root=ET.parse(f).getroot()
+          issues=root.findall('issue')
+          bad=[i for i in issues if i.get('severity') in ('Error','Fatal')]
+          assert not bad,[(i.get('id'),i.get('message')) for i in bad]
+          print('R61_PHOTO_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
