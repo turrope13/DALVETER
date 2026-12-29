@@ -48,7 +48,7 @@ internal enum class ReleaseV102Tab(val label: String) {
 }
 
 internal enum class ReleaseV102Reference(val label: String) {
-    ANIMALS("Животные"), FISH("Рыбы"), GENERAL("Баллистика")
+    ANIMALS("Животные"), FISH("Рыбы"), GENERAL("Баллистика"), NATURE("Природа и библиотека")
 }
 
 /** V106 clean dimensional dock pill with crisp V106 3D icon and subtle top indicator (no clipped border). */
@@ -198,10 +198,11 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV10
 /**
  * V106 Reference Hub — dedicated landing screen for the "Справочник" tab.
  * Displays strictly ONE heading, compact profile region line, and a vertical stack of
- * exactly THREE full-width proportional cards from top to bottom:
+ * exactly FOUR full-width proportional cards from top to bottom:
  *   1. Животные
  *   2. Рыбы
  *   3. Баллистика: общая теория и безопасность
+ *   4. Природа и библиотека
  * No top horizontal switcher, no auto-opening Animals.
  */
 @Composable
@@ -274,6 +275,13 @@ internal fun ReleaseV106ReferenceHub(
                 onClick = { onSelect(ReleaseV102Reference.GENERAL) },
                 modifier = Modifier.testTag("release-v102-reference-GENERAL"),
             )
+            DalveterCategoryStackCard(
+                title = ReleaseV102Reference.NATURE.label,
+                subtitle = "Растения, грибы и сезонные наблюдения",
+                iconAssetPath = "$V106_ICON_ASSET_ROOT/reference.webp",
+                onClick = { onSelect(ReleaseV102Reference.NATURE) },
+                modifier = Modifier.testTag("release-v102-reference-NATURE"),
+            )
         }
 
         DalveterNoticeCard(
@@ -285,7 +293,7 @@ internal fun ReleaseV106ReferenceHub(
 
 /**
  * V106 Shell — preserves all 5 bottom destinations, removes the top Reference switcher,
- * introduces the vertical 3-card Reference Hub, and preserves per-tab state & back navigation.
+ * introduces the vertical 4-card Reference Hub, and preserves per-tab state & back navigation.
  */
 @Composable
 internal fun ReleaseV102Shell(
@@ -299,7 +307,7 @@ internal fun ReleaseV102Shell(
     profileRegionId: String? = null,
 ) {
     var selected by rememberSaveable { mutableStateOf(ReleaseV102Tab.HOME.name) }
-    // Null means the user is on the 3-card Reference Hub landing screen (never auto-opens Animals)
+    // Null means the user is on the 4-card Reference Hub landing screen (never auto-opens Animals)
     var referenceSection by rememberSaveable { mutableStateOf<String?>(null) }
     var mapTool by rememberSaveable { mutableStateOf<MapToolPage?>(null) }
     var grounds by rememberSaveable { mutableStateOf(false) }

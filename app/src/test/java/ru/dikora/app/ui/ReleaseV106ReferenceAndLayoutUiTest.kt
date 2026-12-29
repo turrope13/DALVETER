@@ -25,8 +25,8 @@ import ru.dikora.app.ui.screens.ReleaseV102Tab
 /**
  * DALVETER V106 — Comprehensive Reference Architecture, Geometry & Asset Verification Suite.
  * Covers all 8 acceptance criteria from Section 8 of PROMPT_GEMINI_DALVETER_UI_V106.txt:
- *  1) Reference Hub renders 3 vertical full-width cards strictly top-to-bottom with equal widths and 0 overlap.
- *  2) No top horizontal switcher, no auto-opening Animals; visible and system Back return to the 3-card Hub.
+ *  1) Reference Hub renders 4 vertical full-width cards strictly top-to-bottom with equal widths and 0 overlap.
+ *  2) No top horizontal switcher, no auto-opening Animals; visible and system Back return to the 4-card Hub.
  *  3) Animals -> search "Лось" -> Moose detail -> Back preserves search query -> Back returns to Hub.
  *  4) Fish -> search "Окунь" -> Perch detail -> Back -> Hub.
  *  5) General Ballistics educational section -> no weapon calculator/aiming tables -> Back -> Hub.
@@ -62,7 +62,7 @@ class ReleaseV106ReferenceAndLayoutUiTest {
             .assertIsDisplayed()
             .assertTextEquals("Источник прогноза не подключён")
 
-        // 1 & 2: Open Reference -> 3 vertical cards strictly top-to-bottom, no auto-open Animals
+        // 1 & 2: Open Reference -> 4 vertical cards strictly top-to-bottom, no auto-open Animals
         compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick().assertIsSelected()
         compose.onNodeWithTag("release-v106-reference-hub").assertIsDisplayed()
         compose.onAllNodesWithTag("release-v1-species-list").assertCountEquals(0)
@@ -76,6 +76,12 @@ class ReleaseV106ReferenceAndLayoutUiTest {
             .assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(48.dp).getUnclippedBoundsInRoot()
         val generalBounds = compose.onNodeWithTag("release-v102-reference-GENERAL")
             .assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(48.dp).getUnclippedBoundsInRoot()
+
+        val natureBounds = compose.onNodeWithTag("release-v102-reference-NATURE")
+            .assertHasClickAction().assertHeightIsAtLeast(48.dp).getUnclippedBoundsInRoot()
+        assertTrue(generalBounds.bottom <= natureBounds.top)
+        assertEquals(generalBounds.left.value, natureBounds.left.value, 1f)
+        assertEquals(generalBounds.right.value, natureBounds.right.value, 1f)
 
         // Strictly stacked top-to-bottom with zero overlap
         assertTrue("Animals must be strictly above Fish", animalsBounds.bottom <= fishBounds.top)
@@ -129,7 +135,7 @@ class ReleaseV106ReferenceAndLayoutUiTest {
         compose.onNodeWithTag("release-v106-reference-back").performClick()
         compose.onNodeWithTag("release-v106-reference-hub").assertIsDisplayed()
 
-        println("V106_REFERENCE_AND_LAYOUT_OK hubCards=3 verticalStack=1 backStatePreserved=1")
+        println("V106_REFERENCE_AND_LAYOUT_OK hubCards=4 verticalStack=1 backStatePreserved=1")
     }
 
 
@@ -141,7 +147,8 @@ class ReleaseV106ReferenceAndLayoutUiTest {
         compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick()
         compose.onNodeWithTag("release-v106-reference-hub").assertIsDisplayed()
         val cards = listOf("ANIMALS" to "Животные", "FISH" to "Рыбы",
-            "GENERAL" to "Баллистика: общая теория и безопасность")
+            "GENERAL" to "Баллистика: общая теория и безопасность",
+            "NATURE" to "Природа и библиотека")
         val widths = mutableListOf<Float>()
         for ((key, title) in cards) {
             val tag = "release-v102-reference-$key"
@@ -165,6 +172,7 @@ class ReleaseV106ReferenceAndLayoutUiTest {
                 " font=" + layout.layoutInput.style.fontSize + " lineHeight=" + layout.layoutInput.style.lineHeight,
                 layout.hasVisualOverflow)
         }
+        compose.onNodeWithTag("release-v102-reference-GENERAL").performScrollTo()
         widths.forEach { assertEquals(widths.first(), it, 1f) }
         compose.onNodeWithTag("release-v102-reference-GENERAL").performClick()
         compose.onNodeWithTag("release-v106-general-reference").assertIsDisplayed()
@@ -173,6 +181,57 @@ class ReleaseV106ReferenceAndLayoutUiTest {
         compose.onNodeWithTag("release-v102-tab-HOME").performClick()
         compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick()
         compose.onNodeWithTag("release-v106-reference-hub").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-sw320dp-w320dp-h844dp-mdpi", fontScale = 2f)
+    fun natureLibraryLargeTextNavigation() {
+        assumeTrue(BuildConfig.DALVETER_RELEASE_NEXT)
+        compose.setContent { DikoraApp() }
+        fun node(tag: String) = compose.onNodeWithTag(tag)
+        fun target(tag: String) = node(tag).assertIsDisplayed().assertHasClickAction()
+            .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+        fun awaitTag(tag: String) = compose.waitUntil(60_000) {
+            compose.onAllNodesWithTag(tag).fetchSemanticsNodes().size == 1
+        }
+        fun back() = compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        assertEquals(5, ReleaseV102Tab.entries.size)
+        val dock = "release-v102-tab-REFERENCE"
+        target(dock).performClick()
+        val card = "release-v102-reference-NATURE"
+        node(card).performScrollTo()
+        target(card).performClick()
+        awaitTag("nature-FUNGI")
+        val bounds = listOf("PLANTS", "FUNGI", "SEASONAL").map {
+            target("nature-$it").getUnclippedBoundsInRoot()
+        }
+        bounds.zipWithNext().forEach { (a, b) -> assertTrue(a.bottom <= b.top) }
+        assertTrue(bounds.last().bottom <= node("release-v102-tab-HOME").getUnclippedBoundsInRoot().top)
+        target("nature-FUNGI").performClick()
+        node("nature-search").performTextInput("берёза")
+        node("nature-search").performTextReplacement("белый гриб")
+        val mushroom = "nature-item-fungi-porcini"
+        awaitTag("nature-list")
+        node("nature-list").performScrollToNode(hasTestTag(mushroom))
+        val row = target(mushroom).getUnclippedBoundsInRoot()
+        assertTrue(node("nature-search").getUnclippedBoundsInRoot().bottom <= row.top)
+        assertTrue(row.bottom <= node("release-v102-tab-HOME").getUnclippedBoundsInRoot().top)
+        target(mushroom).performClick()
+        val detailBack = target("release-v1-detail-back").getUnclippedBoundsInRoot()
+        assertTrue(node("release-v1-detail").getUnclippedBoundsInRoot().bottom <=
+            node("release-v102-tab-HOME").getUnclippedBoundsInRoot().top)
+        assertTrue(detailBack.bottom <= node("release-v102-tab-HOME").getUnclippedBoundsInRoot().top)
+        node("release-v1-detail").assertIsDisplayed()
+        compose.onNodeWithText("Только для наблюдения.", substring = true).performScrollTo().assertIsDisplayed()
+        back()
+        node("nature-search").assertTextContains("белый гриб")
+        awaitTag("nature-list")
+        node("nature-list").performScrollToNode(hasTestTag(mushroom))
+        target(mushroom).assertIsDisplayed()
+        target("nature-back").performClick()
+        target("nature-SEASONAL").assertIsDisplayed()
+        back()
+        node(card).performScrollTo().assertIsDisplayed()
     }
 
     @Test fun v106AssetsDecodeCleanlyAndPreserveLegacyIcons() {

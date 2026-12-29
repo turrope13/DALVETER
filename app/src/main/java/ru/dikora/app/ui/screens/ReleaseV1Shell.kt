@@ -296,11 +296,12 @@ internal fun ReleaseV1Shell(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ReleaseV1SpeciesDetail(
+internal fun ReleaseV1SpeciesDetail(
     article: KnowledgeArticle,
     onBack: () -> Unit,
     rulesContent: @Composable (KnowledgeArticle) -> Unit,
     photoFirst: Boolean = false,
+    introNotice: String? = null,
 ) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
@@ -319,6 +320,8 @@ private fun ReleaseV1SpeciesDetail(
                 modifier = Modifier.testTag("release-v1-detail-back"),
             )
 
+            introNotice?.let { DalveterNoticeCard(text = it) }
+
             // Hero photograph first (or honest placeholder), preserving exact credit & license pipeline
             article.imageAssetPath?.takeIf { it.isNotBlank() }?.let { path ->
                 val context = LocalContext.current.applicationContext
@@ -333,6 +336,9 @@ private fun ReleaseV1SpeciesDetail(
                 }
                 gallery?.let { KnowledgeGalleryBody(article.id, article.title, path, it, inlineSwipe = photoFirst) }
                     ?: DalveterNoticeCard(text = "Проверяем иллюстрацию…")
+            }
+            if (!photoFirst && article.category in natureCategories && article.imageAssetPath.isNullOrBlank()) {
+                DalveterNoticeCard(text = "Фото отсутствует")
             }
             if (photoFirst && article.imageAssetPath.isNullOrBlank()) {
                 DalveterNoticeCard(
@@ -352,7 +358,7 @@ private fun ReleaseV1SpeciesDetail(
                 article.scientificName?.takeIf { it.isNotBlank() }?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
                 }
-                if (photoFirst) {
+                if (photoFirst || article.category in natureCategories) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         DalveterStatusChip(text = article.category.label)
                         DalveterStatusChip(text = article.sourceStatus.label, accent = true)
