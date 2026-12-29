@@ -89,6 +89,13 @@ class ReleaseV111LocalJournalRootUiTest {
         assertNull(finished.openSlot)
         assertNotNull(finished.completedAt)
         assertEquals(newNote, finished.note)
+        // Room can commit before the writer's independent readback and UI refresh.
+        val completedLabel = "${OutingKind.REST.label} · ${OutingStatus.COMPLETED.label}"
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithText(completedLabel).fetchSemanticsNodes().size == 1 &&
+                compose.onAllNodesWithTag("v111-journal-finish").fetchSemanticsNodes().isEmpty()
+        }
+        compose.onNodeWithText(completedLabel).assertExists()
         back()
         awaitTag("v111-journal-list")
         back()
@@ -98,10 +105,16 @@ class ReleaseV111LocalJournalRootUiTest {
         assertFiveTabs()
         openDiary()
         val newItem = "v111-journal-item-${created.id}"
-        awaitTag("v111-journal-list")
+        // LazyColumn exists during loading; the enabled add button is composed only
+        // after successful Room readback with no open/ambiguous outing or pending write.
+        compose.waitUntil(20_000) {
+            compose.onAllNodes(hasTestTag("v111-journal-add") and isEnabled()).fetchSemanticsNodes().size == 1
+        }
         compose.onNodeWithTag("v111-journal-list").performScrollToNode(hasTestTag(newItem))
         target(newItem).performClick()
         compose.onNodeWithTag("v111-journal-note").performScrollTo().assertTextContains(newNote)
+        compose.onNodeWithText(completedLabel).assertExists()
+        assertEquals(finished, runBlocking { dao.getOuting(created.id) })
         val after = runBlocking { dao.getAllOutingsForBackup() }
         assertEquals(initial.associateBy { it.id }, after.filter { it.id != created.id }.associateBy { it.id })
         assertEquals(initial.size + 1, after.size)
