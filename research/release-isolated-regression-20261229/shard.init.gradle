@@ -1,0 +1,79 @@
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+import org.gradle.api.tasks.testing.Test
+import org.gradle.api.file.FileTreeElement
+import org.gradle.api.specs.Spec
+
+def count=6
+int index=Integer.parseInt(System.getenv('DV_SHARD_INDEX') ?: '-1')
+assert index>=0 && index<count
+String dest=System.getenv('DV_SHARD_INVENTORY')
+assert dest != null && !dest.isEmpty()
+def sha={String x -> MessageDigest.getInstance('SHA-256').digest(x.getBytes('UTF-8')).encodeHex().toString()}
+def bucket={String path ->
+    assert path.endsWith('.class')
+    String owner=path.substring(0,path.length()-6).split('[$]',2)[0]
+    return (Long.parseLong(sha(owner).substring(0,8),16) % count).intValue()
+}
+gradle.projectsEvaluated {
+  gradle.rootProject.allprojects { p ->
+    p.tasks.withType(Test).configureEach { t ->
+      if(t.path==':app:testDebugUnitTest') {
+        assert t.includes.isEmpty()
+        assert t.excludes.isEmpty()
+        t.include({ FileTreeElement e -> e.directory || (e.path.endsWith('.class') && bucket(e.path)==index) } as Spec<FileTreeElement>)
+        t.filter.excludeTestsMatching('ru.dikora.app.data.weather.WeatherUncertainWriteTest')
+        t.filter.excludeTestsMatching('ru.dikora.app.data.backup.BackupArchiveTest.remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits')
+        t.filter.excludeTestsMatching('ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest.freshDark200')
+        t.filter.excludeTestsMatching('ru.dikora.app.ui.screens.WeatherSwissOfflineSixHourExpiryUiTest.mountedDefaultOfflineSixHourCacheExpiresWithoutInventingLiveWeather')
+        assert t.forkEvery==16L && t.maxParallelForks==1 && t.scanForTestClasses
+        if(index==5) t.forkEvery=1L
+        def witness=new File(dest+'.workers.jsonl')
+        def witnessLock=new Object()
+        if(index==5) t.afterTest { d,r ->
+          synchronized(witnessLock) {
+            def cursor=d
+            String worker=null
+            while(cursor!=null) {
+              if(cursor.name ==~ /Gradle Test Executor [0-9]{1,6}/) worker=cursor.name
+              cursor=cursor.parent
+            }
+            assert worker!=null && d.className!=null && d.name!=null
+            assert witness.isFile() && witness.length()<2_000_000L
+            witness.append(JsonOutput.toJson([d.className,d.name,worker,r.resultType.toString()])+'\n','UTF-8')
+          }
+        }
+        t.doFirst {
+          assert t.forkEvery==(index==5?1L:16L) && t.maxParallelForks==1 && t.scanForTestClasses
+          if(index==5) {
+            assert !witness.exists() && witness.parentFile.isDirectory()
+            assert witness.createNewFile()
+          }
+          def all=[:]
+          t.testClassesDirs.files.each { root ->
+            if(root.exists()) {
+              assert root.isDirectory()
+              root.eachFileRecurse { f ->
+                if(f.isFile() && f.name.endsWith('.class')) {
+                  String rel=root.toPath().relativize(f.toPath()).toString().replace('\\','/')
+                  assert !all.containsKey(rel)
+                  all[rel]=f.canonicalFile
+                }
+              }
+            }
+          }
+          assert !all.isEmpty()
+          def selected=all.findAll{k,v -> bucket(k)==index}
+          assert selected.size()>0
+          def actual=t.candidateClassFiles.files.collect{it.canonicalFile}.toSet()
+          assert actual==selected.values().toSet() // no extra, omitted or overlapping discovery class files
+          def lines=all.keySet().sort()
+          def digest=sha(lines.join('\n')+'\n')
+          def selectedDigest=sha(selected.keySet().sort().join('\n')+'\n')
+          new File(dest).text=JsonOutput.toJson([schema:1,index:index,shards:count,classes:all.size(),classDigest:digest,selectedClasses:selected.size(),selectedDigest:selectedDigest])+'\n'
+          t.logger.lifecycle("SHARD_CLASS_INVENTORY index=${index} classes=${all.size()} selected=${selected.size()} digest=${digest} policy=${t.forkEvery}x1")
+        }
+      }
+    }
+  }
+}
