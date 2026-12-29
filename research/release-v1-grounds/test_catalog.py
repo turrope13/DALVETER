@@ -25,7 +25,7 @@ class CatalogTests(unittest.TestCase):
     def test_partial_coverage_and_unique_ids(self):
         self.assertEqual(self.catalog["schemaVersion"], 1)
         self.assertEqual(self.catalog["coverageStatus"], "PARTIAL")
-        self.assertEqual(len(self.entries), 27)
+        self.assertEqual(len(self.entries), 28)
         ids = [e["id"] for e in self.entries]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(set(ids), {
@@ -35,12 +35,12 @@ class CatalogTests(unittest.TestCase):
             "manuilovskoe", "kluchi-chelyabinsk",
             "bober-bashkortostan", "krutoe-ryazan", "krasnyi-olen-tyumen", "obdyr-komi",
             "lesnoi-kordon-samara", "novosergievskoe", "anerid-kaluga", "naprudnovskoe-kostroma",
-            "vroooir-voronezh", "variant-arkhangelsk",
+            "vroooir-voronezh", "variant-arkhangelsk", "zateryannyi-kumir-altai",
         })
-        self.assertEqual(sum(len(e["contacts"]) for e in self.entries), 41)
-        self.assertEqual(sum(len(e["prices"]) for e in self.entries), 51)
+        self.assertEqual(sum(len(e["contacts"]) for e in self.entries), 45)
+        self.assertEqual(sum(len(e["prices"]) for e in self.entries), 53)
         self.assertTrue(all(re.fullmatch(r"[a-z0-9-]+", i) for i in ids))
-        self.assertEqual(len(set(e["region"] for e in self.entries)), 26)
+        self.assertEqual(len(set(e["region"] for e in self.entries)), 27)
 
     def test_all_entries_have_contact_and_provenance(self):
         for e in self.entries:
