@@ -1,6 +1,11 @@
 package ru.dikora.app
 
 import android.content.Context
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.saveable.rememberSaveable
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import ru.dikora.app.data.weather.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -30,9 +35,58 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
     }
     val settings = rememberReleaseV102SettingsState(appContext, store)
     var selectedGround by remember { mutableStateOf<V1MapGroundSelection?>(null) }
+    var weatherOpen by rememberSaveable { mutableStateOf(false) }
+    var weatherDiaryOpen by rememberSaveable { mutableStateOf(false) }
+    var weatherRegion by rememberSaveable(settings.homeRegionId) { mutableStateOf(settings.homeRegionId) }
+    var weatherRetry by remember { mutableIntStateOf(0) }
+    val weatherStorage = remember(appContext) { SharedPreferencesWeatherStorage(appContext) }
+    val weatherRepository = remember(appContext, weatherStorage) {
+        WeatherRepository(weatherStorage, WeatherPhotoStore(appContext))
+    }
+    BackHandler(enabled = weatherOpen) {
+        if (weatherDiaryOpen) {
+            weatherDiaryOpen = false
+            weatherRetry++
+        } else weatherOpen = false
+    }
     DikoraAppearanceTheme(settings.darkTheme, settings.appearance) {
-        ReleaseV102Shell(
-            homeContent = { openPreparation -> ReleaseV2HomeScreen(onOpenPreparation = openPreparation) },
+        if (weatherOpen && weatherDiaryOpen) {
+            // Existing local repository and actual diary UI, provider remains NotConfigured.
+            WeatherScreen(
+                repository = weatherRepository,
+                mapPlaces = emptyList(),
+                mapLoadError = null,
+                outings = emptyList(),
+                plans = emptyList(),
+                onOpenMapPlace = {},
+                onBack = { weatherDiaryOpen = false; weatherRetry++ },
+            )
+        } else if (weatherOpen) {
+            // No endpoint is activated: only read the durable local cache.
+            // A keyed composition cannot display a prior region's delayed read.
+            key(weatherRegion) {
+                val state by produceState<WeatherUiState>(WeatherUiState.Loading(weatherRegion?.let(MetRegionCenters::find)), weatherRegion, weatherRetry) {
+                    val region = weatherRegion
+                    value = withContext(Dispatchers.IO) {
+                        readOfflineWeatherRegion(weatherStorage, region, System.currentTimeMillis())
+                    }
+                }
+                WeatherHubScreen(
+                    uiState = state,
+                    selectedRegionId = weatherRegion,
+                    consentGranted = false,
+                    gatewayConfigured = false,
+                    onSelectRegion = { weatherRegion = it },
+                    onToggleConsent = {},
+                    onRefresh = { weatherRetry++ },
+                    onOpenDiary = { weatherDiaryOpen = true },
+                    onBack = { weatherOpen = false },
+                )
+            }
+        } else ReleaseV102Shell(
+            homeContent = { openPreparation ->
+                ReleaseV2HomeScreen(onOpenWeather = { weatherOpen = true }, onOpenPreparation = openPreparation)
+            },
             mapContent = { openGrounds ->
                 V1FieldMapScreen(selectedGround = selectedGround, onOpenGrounds = openGrounds)
             },

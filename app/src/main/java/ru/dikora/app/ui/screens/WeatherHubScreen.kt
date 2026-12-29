@@ -1,0 +1,584 @@
+package ru.dikora.app.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import ru.dikora.app.data.weather.*
+import ru.dikora.app.ui.theme.DikoraAssetImage
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
+import java.time.Instant
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+internal enum class WeatherHubTab(val title: String) {
+    NOW("Сейчас"),
+    HOURLY("По часам"),
+    WEEKLY("На неделю"),
+    PLACES("Места"),
+    DIARY("Дневник"),
+}
+
+/**
+ * Unified outdoor-tech Weather hub with 5 internal sections:
+ * Сейчас / По часам / На неделю / Места / Дневник.
+ * - Never adds a 6th bottom navigation tab.
+ * - Supports Light & Dark themes, 200% fontScale and 320dp width (switches chart to accessible list).
+ * - All active touch targets >= 48dp; TalkBack semantics and headings preserved.
+ */
+@Composable
+internal fun WeatherHubScreen(
+    uiState: WeatherUiState,
+    selectedRegionId: String?,
+    consentGranted: Boolean,
+    nowMs: Long = System.currentTimeMillis(),
+    onSelectRegion: (String) -> Unit,
+    onToggleConsent: (Boolean) -> Unit,
+    onRefresh: () -> Unit,
+    onCancelRefresh: () -> Unit = {},
+    onOpenDiary: () -> Unit = {},
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    gatewayConfigured: Boolean = false,
+) {
+    val tokens = resolveDalveterSwissPresentation(
+        MaterialTheme.colorScheme,
+        LocalDalveterAppearanceSettings.current,
+    )
+    var activeTab by rememberSaveable { mutableStateOf(WeatherHubTab.NOW) }
+    var regionSearch by rememberSaveable { mutableStateOf("") }
+    var selectedHourIndex by rememberSaveable { mutableIntStateOf(0) }
+    val resolvedZone = remember(selectedRegionId) { WeatherRegionTimezones.resolve(selectedRegionId) }
+    val center = remember(selectedRegionId) { selectedRegionId?.let(MetRegionCenters::find) }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(tokens.canvas)
+            .testTag("weather-hub-screen"),
+    ) {
+        // Header
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(
+                onClick = onBack,
+                modifier = Modifier.size(48.dp).testTag("weather-hub-back"),
+            ) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад", tint = tokens.ink)
+            }
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "Погода",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Black,
+                    color = tokens.ink,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(
+                    center?.let { "${it.label} · опорный город (${resolvedZone.basis.label})" }
+                        ?: "Регион не выбран",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = tokens.mutedInk,
+                )
+            }
+            IconButton(
+                onClick = onRefresh,
+                enabled = center != null && uiState !is WeatherUiState.Loading,
+                modifier = Modifier.size(48.dp).testTag("weather-hub-refresh"),
+            ) {
+                Icon(Icons.Rounded.Refresh, contentDescription = if (gatewayConfigured) "Обновить прогноз" else "Перечитать локальные данные", tint = tokens.accentText)
+            }
+        }
+
+        // 5 internal sections rail
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 4.dp)
+                .testTag("weather-hub-tabs"),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            WeatherHubTab.entries.forEach { tab ->
+                FilterChip(
+                    selected = activeTab == tab,
+                    onClick = { activeTab = tab },
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("weather-hub-tab-${tab.name.lowercase(Locale.ROOT)}"),
+                    label = { Text(tab.title) },
+                )
+            }
+        }
+
+        HorizontalDivider(color = tokens.hairline)
+
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            WeatherStateBanner(
+                state = uiState,
+                resolvedZone = resolvedZone,
+                onToggleConsent = onToggleConsent,
+                onRefresh = onRefresh,
+                onCancelRefresh = onCancelRefresh,
+                onOpenPlaces = { activeTab = WeatherHubTab.PLACES },
+            )
+
+            val activeForecast: WeatherForecast? = when (uiState) {
+                is WeatherUiState.FreshOnline -> uiState.forecast
+                is WeatherUiState.ValidCache -> uiState.forecast
+                is WeatherUiState.StaleOffline -> uiState.forecast
+                is WeatherUiState.PartialForecast -> uiState.forecast
+                else -> null
+            }
+
+            when (activeTab) {
+                WeatherHubTab.NOW -> {
+                    val sample: WeatherForecastPoint? = when (uiState) {
+                        is WeatherUiState.FreshOnline -> uiState.sample.point
+                        is WeatherUiState.ValidCache -> uiState.sample.point
+                        is WeatherUiState.StaleOffline -> uiState.forecast.hourly
+                            .lastOrNull { it.time <= nowMs && forecastPointHasData(it) }
+                        else -> null
+                    }
+                    if (sample != null) {
+                        val isStale = uiState is WeatherUiState.StaleOffline
+                        Text(
+                            if (isStale) "Последние сохранённые значения (не текущая погода)"
+                            else "Ближайший расчёт прогноза (не датчик)",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isStale) MaterialTheme.colorScheme.error else tokens.ink,
+                            modifier = Modifier.testTag("weather-now-caption"),
+                        )
+                        WeatherHubNowCard(sample, resolvedZone)
+                        val hints = WeatherConditionClassifier.neutralOutdoorHints(sample)
+                        Surface(
+                            Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(14.dp),
+                            color = tokens.panel,
+                            border = BorderStroke(1.dp, tokens.hairline),
+                        ) {
+                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    "Планирование выезда (справочно)",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = tokens.ink,
+                                )
+                                hints.forEach { hint ->
+                                    Text("• $hint", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                                }
+                            }
+                        }
+                    }
+                }
+                WeatherHubTab.HOURLY -> {
+                    val hourly = activeForecast?.hourly.orEmpty().filter(::forecastPointHasData)
+                    if (hourly.isEmpty()) {
+                        Text("Нет почасовых точек от источника.", color = tokens.mutedInk)
+                    } else {
+                        val fontScale = LocalDensity.current.fontScale
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            val accessibleListMode = maxWidth < 340.dp || fontScale >= 1.5f
+                            if (!accessibleListMode) {
+                                InteractiveTemperatureChart(
+                                    points = hourly.take(48),
+                                    selectedIndex = selectedHourIndex.coerceIn(0, hourly.take(48).lastIndex),
+                                    resolvedZone = resolvedZone,
+                                    onSelect = { selectedHourIndex = it },
+                                )
+                            } else {
+                                Text(
+                                    "Табличный режим для крупного шрифта / узкого экрана",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = tokens.mutedInk,
+                                    modifier = Modifier.testTag("weather-hourly-accessible-table"),
+                                )
+                            }
+                        }
+                        hourly.take(48).forEachIndexed { idx, pt ->
+                            val timeLabel = WeatherRegionTimezones.formatFull(pt.time, resolvedZone)
+                            Surface(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clickable { selectedHourIndex = idx },
+                                shape = RoundedCornerShape(12.dp),
+                                color = if (idx == selectedHourIndex) tokens.selectionFill else tokens.panel,
+                                border = BorderStroke(1.dp, tokens.hairline),
+                            ) {
+                                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    Text(timeLabel, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = tokens.ink)
+                                    val line = buildList {
+                                        pt.temperatureC?.let { add("${fmt(it)} °C") }
+                                        pt.windSpeedMps?.let { add("ветер ${fmt(it)} м/с") }
+                                        pt.precipitationMm?.let { add("1 ч: ${fmt(it)} мм") }
+                                        pt.precipitationNext6hMm?.let { add("6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+                                    }.joinToString(" · ")
+                                    Text(line.ifBlank { "Нет значений" }, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+                                }
+                            }
+                        }
+                    }
+                }
+                WeatherHubTab.WEEKLY -> {
+                    val loc = center?.location()
+                    val outlook = if (activeForecast != null && loc != null) {
+                        activeForecast.outlook(loc, nowMs, resolvedZone.zoneId)
+                    } else null
+                    if (outlook == null) {
+                        Text("Недельный прогноз недоступен без подтверждённых данных источника.", color = tokens.mutedInk)
+                    } else {
+                        val dayFmt = DateTimeFormatter.ofPattern("EEE, dd MMM", Locale("ru"))
+                        outlook.days.forEach { day ->
+                            Surface(
+                                Modifier.fillMaxWidth().testTag("weather-weekly-day-${day.date}"),
+                                shape = RoundedCornerShape(14.dp),
+                                color = tokens.panel,
+                                border = BorderStroke(1.dp, tokens.hairline),
+                            ) {
+                                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(
+                                        day.date.format(dayFmt).replaceFirstChar { it.titlecase(Locale("ru")) },
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = tokens.ink,
+                                    )
+                                    if (day.samples.isEmpty()) {
+                                        Text("Нет прогнозных точек на этот день.", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                                    } else {
+                                        val rangeText = if (day.lowC != null && day.highC != null) {
+                                            "От ${fmt(day.lowC)} до ${fmt(day.highC)} °C (${day.samples.size} точ.)"
+                                        } else "Температура не указана"
+                                        Text(rangeText, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+                                        if (day.samples.size < 4) {
+                                            Text("Неполное покрытие суток", style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+                                        }
+                                        day.peakSixHourMm?.let {
+                                            Text("Макс. осадки за 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                                        }
+                                        day.daylight?.let { solar ->
+                                            val sr = solar.sunrise?.let { WeatherRegionTimezones.formatShort(it.toEpochMilli(), resolvedZone) }
+                                            val ss = solar.sunset?.let { WeatherRegionTimezones.formatShort(it.toEpochMilli(), resolvedZone) }
+                                            val astro = when {
+                                                sr != null && ss != null -> "Восход $sr · закат $ss (расчёт)"
+                                                else -> "Полярный день/ночь или нет расчёта"
+                                            }
+                                            Text(astro, style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                WeatherHubTab.PLACES -> {
+                    Text(
+                        "Справочник 83 опорных городов (офлайн)",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = tokens.ink,
+                    )
+                    OutlinedTextField(
+                        value = regionSearch,
+                        onValueChange = { regionSearch = it.take(80) },
+                        label = { Text("Поиск региона или города") },
+                        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().testTag("weather-region-search"),
+                    )
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            if (gatewayConfigured) "Онлайн-загрузка для опорного города (без GPS)" else "Онлайн-источник не подключён",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = tokens.ink,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Switch(
+                            checked = consentGranted && gatewayConfigured,
+                            enabled = gatewayConfigured,
+                            onCheckedChange = onToggleConsent,
+                            modifier = Modifier.testTag("weather-consent-switch"),
+                        )
+                    }
+                    val allCenters = remember {
+                        MetRegionCenters.regionIds()
+                            .mapNotNull(MetRegionCenters::find)
+                            .sortedBy(MetRegionCenters.Center::label)
+                    }
+                    val filtered = remember(allCenters, regionSearch) {
+                        val q = regionSearch.trim().lowercase(Locale("ru"))
+                        if (q.isEmpty()) allCenters
+                        else allCenters.filter {
+                            it.label.lowercase(Locale("ru")).contains(q) ||
+                                it.regionId.lowercase(Locale.ROOT).contains(q)
+                        }
+                    }
+                    filtered.take(25).forEach { item ->
+                        val selected = item.regionId == selectedRegionId
+                        Surface(
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .clickable(role = Role.Button) {
+                                    onSelectRegion(item.regionId)
+                                    activeTab = WeatherHubTab.NOW
+                                }
+                                .testTag("weather-region-${item.regionId}"),
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (selected) tokens.selectionFill else tokens.panel,
+                            border = BorderStroke(1.dp, if (selected) tokens.accent else tokens.hairline),
+                        ) {
+                            Row(
+                                Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(item.label, fontWeight = FontWeight.Bold, color = tokens.ink)
+                                    Text(
+                                        "${item.regionId} · ${WeatherRegionTimezones.ianaIdFor(item.regionId) ?: "время устройства"}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = tokens.mutedInk,
+                                    )
+                                }
+                                if (selected) Text("Выбран", style = MaterialTheme.typography.labelMedium, color = tokens.accentText, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
+                WeatherHubTab.DIARY -> {
+                    Text(
+                        "Дневник погоды и ручные наблюдения",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = tokens.ink,
+                    )
+                    Text(
+                        "Ручные записи и фотографии хранятся только на устройстве, работают без сети и никогда не передаются внешним серверам.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = tokens.mutedInk,
+                    )
+                    Button(
+                        onClick = onOpenDiary,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("weather-open-diary"),
+                    ) {
+                        Text("Открыть дневник наблюдений и фото")
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** One explicit time basis for the selected reference city and every displayed metric. */
+@Composable
+private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone) {
+    val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = tokens.panel,
+        border = BorderStroke(1.dp, tokens.hairline),
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(WeatherRegionTimezones.formatFull(point.time, zone), style = MaterialTheme.typography.labelLarge, color = tokens.mutedInk)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.weight(1f)) {
+                    point.temperatureC?.let { Text("${fmt(it)} °C", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = tokens.ink) }
+                    val condition = WeatherConditionClassifier.classify(point)
+                    if (condition.confirmedByMetrics) Text(condition.label, style = MaterialTheme.typography.bodyMedium, color = tokens.mutedInk)
+                }
+                // Only known wind/cloud metrics. Never infer sun/daylight or precipitation type.
+                val graphic = when {
+                    point.windSpeedMps?.let { it >= 10.0 } == true -> "wind"
+                    point.cloudCoverPercent?.let { it >= 66 } == true -> "cloudy"
+                    else -> null
+                }
+                if (graphic != null && LocalDensity.current.fontScale < 1.5f) {
+                    DikoraAssetImage("images/dalveter/weather/v1/$graphic.webp", contentDescription = null,
+                        modifier = Modifier.size(56.dp), shape = RoundedCornerShape(8.dp), maxEdge = 192)
+                }
+            }
+            val metrics = buildList {
+                point.feelsLikeC?.let { add("Ощущается: ${fmt(it)} °C") }
+                point.windSpeedMps?.let { add("Ветер: ${fmt(it)} м/с") }
+                point.windDirectionDegrees?.let { add("Направление, откуда дует: $it°") }
+                point.windGustMps?.let { add("Порывы: ${fmt(it)} м/с") }
+                point.pressureHpa?.let { add("Давление на уровне моря: ${fmt(it)} гПа") }
+                point.humidityPercent?.let { add("Влажность: $it%") }
+                point.cloudCoverPercent?.let { add("Облачность: $it%") }
+                point.visibilityKm?.let { add("Видимость: ${fmt(it)} км") }
+                point.precipitationProbabilityPercent?.let { add("Вероятность осадков за 1 ч: $it%") }
+                point.precipitationMm?.let { add("Осадки за 1 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+                point.precipitationNext6hMm?.let { add("Осадки за следующие 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+                point.sunriseAt?.let { add("Восход: ${WeatherRegionTimezones.formatFull(it, zone)}") }
+                point.sunsetAt?.let { add("Закат: ${WeatherRegionTimezones.formatFull(it, zone)}") }
+            }
+            metrics.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = tokens.ink) }
+        }
+    }
+}
+
+@Composable
+private fun WeatherStateBanner(
+    state: WeatherUiState,
+    resolvedZone: WeatherRegionTimezones.ResolvedZone,
+    onToggleConsent: (Boolean) -> Unit,
+    onRefresh: () -> Unit,
+    onCancelRefresh: () -> Unit,
+    onOpenPlaces: () -> Unit,
+) {
+    val (title, body, isError) = when (state) {
+        WeatherUiState.FirstEmpty -> Triple("Регион не выбран", "Выберите опорный город в разделе «Места». Данные не подставляются автоматически.", false)
+        is WeatherUiState.Loading -> Triple("Чтение данных…", "Цифры появятся только после проверки прогноза.", false)
+        is WeatherUiState.FreshOnline -> Triple("Актуальный прогноз", "Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)} · ${state.forecast.attribution}", false)
+        is WeatherUiState.ValidCache -> Triple("Актуальный кэш", "Сохранённый прогноз действителен. Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", false)
+        is WeatherUiState.StaleOffline -> Triple("Данные устарели (офлайн)", "${state.reason} Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", true)
+        is WeatherUiState.OfflineWithoutData -> Triple("Нет сети и нет кэша", "Подключитесь к сети для загрузки прогноза или используйте офлайн-дневник.", true)
+        is WeatherUiState.NoConsent -> Triple("Онлайн-загрузка отключена", "Разрешите передачу кода опорного города (без GPS) для получения прогноза.", false)
+        is WeatherUiState.DeniedGps -> Triple("Геопозиция не разрешена", "Вы можете использовать прогноз по опорному городу региона без GPS.", false)
+        is WeatherUiState.UnknownLocation -> Triple("Место не поддерживается", state.message, true)
+        is WeatherUiState.ChangedLocationPending -> Triple("Место изменено", "Предыдущий запрос отменён. Обновите прогноз для нового региона.", false)
+        is WeatherUiState.ProviderUnavailable -> Triple("Источник недоступен", state.detail, true)
+        is WeatherUiState.RateLimited -> Triple("Ограничение частоты (429/503)", "Повторите позже${state.retryAfterRaw?.let { " (Retry-After: $it)" }.orEmpty()}.", true)
+        is WeatherUiState.InvalidSchema -> Triple("Некорректный ответ сервиса", "Данные отклонены проверкой целостности; старый кэш не повреждён.", true)
+        is WeatherUiState.ClockError -> Triple("Ошибка системных часов", state.detail, true)
+        is WeatherUiState.Cancelled -> Triple("Обновление отменено", "Запрос остановлен пользователем. Предыдущие данные сохранены.", false)
+        is WeatherUiState.PartialForecast -> Triple("Частичный прогноз", state.detail, false)
+    }
+
+    Card(
+        Modifier.fillMaxWidth().testTag("weather-state-banner"),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isError) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = if (isError) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer,
+        ),
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text(body, style = MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                when (state) {
+                    is WeatherUiState.NoConsent -> OutlinedButton(onClick = { onToggleConsent(true) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Разрешить") }
+                    is WeatherUiState.Loading -> OutlinedButton(onClick = onCancelRefresh, modifier = Modifier.heightIn(min = 48.dp)) { Text("Отменить") }
+                    WeatherUiState.FirstEmpty, is WeatherUiState.UnknownLocation -> OutlinedButton(onClick = onOpenPlaces, modifier = Modifier.heightIn(min = 48.dp)) { Text("Выбрать регион") }
+                    is WeatherUiState.StaleOffline, is WeatherUiState.ProviderUnavailable, is WeatherUiState.OfflineWithoutData, is WeatherUiState.Cancelled, is WeatherUiState.ChangedLocationPending ->
+                        OutlinedButton(onClick = onRefresh, modifier = Modifier.heightIn(min = 48.dp)) { Text("Повторить") }
+                    else -> Unit
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun InteractiveTemperatureChart(
+    points: List<WeatherForecastPoint>,
+    selectedIndex: Int,
+    resolvedZone: WeatherRegionTimezones.ResolvedZone,
+    onSelect: (Int) -> Unit,
+) {
+    val series = remember(points) {
+        points.mapIndexedNotNull { i, p -> p.temperatureC?.let { Triple(i, p.time, it) } }
+    }
+    if (series.size < 2) return
+    val minT = series.minOf { it.third }
+    val maxT = series.maxOf { it.third }
+    val range = (maxT - minT).coerceAtLeast(1.0)
+    val lineColor = MaterialTheme.colorScheme.primary
+    val bg = MaterialTheme.colorScheme.surfaceVariant
+    val grid = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+
+    Column(Modifier.fillMaxWidth()) {
+        Canvas(
+            Modifier
+                .fillMaxWidth()
+                .height(124.dp)
+                .semantics {
+                    contentDescription = "График температуры от ${fmt(minT)} до ${fmt(maxT)} градусов, ${series.size} точек"
+                },
+        ) {
+            drawRect(bg)
+            val padX = 12.dp.toPx()
+            val padY = 10.dp.toPx()
+            val w = size.width - padX * 2
+            val h = size.height - padY * 2
+            listOf(0f, 0.5f, 1f).forEach { f ->
+                val y = padY + h * f
+                drawLine(grid, Offset(padX, y), Offset(size.width - padX, y), strokeWidth = 1.dp.toPx())
+            }
+            val tMin = series.first().second
+            val span = (series.last().second - tMin).coerceAtLeast(1L)
+            val path = Path()
+            var prevIndex = -2
+            var prevTime = Long.MIN_VALUE
+            val baseStep = (series[1].second - series[0].second).coerceAtLeast(60_000L)
+            series.forEach { (idx, millis, temp) ->
+                val x = padX + w * ((millis - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
+                val y = padY + h * (1f - ((temp - minT) / range).toFloat())
+                val gap = idx - prevIndex > 1 || (prevTime != Long.MIN_VALUE && millis - prevTime > baseStep * 3)
+                if (gap || prevIndex < 0) path.moveTo(x, y) else path.lineTo(x, y)
+                if (idx == selectedIndex) drawCircle(lineColor, radius = 5.dp.toPx(), center = Offset(x, y))
+                prevIndex = idx
+                prevTime = millis
+            }
+            drawPath(path, color = lineColor, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
+        }
+        val sel = points.getOrNull(selectedIndex)
+        if (sel != null) {
+            Text(
+                "Выбрано: ${WeatherRegionTimezones.formatFull(sel.time, resolvedZone)} · ${sel.temperatureC?.let { "${fmt(it)} °C" } ?: "нет данных"}",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+    }
+}
+
+private fun fmt(value: Double): String =
+    String.format(Locale.ROOT, "%.1f", value).trimEnd('0').trimEnd('.')

@@ -1,0 +1,500 @@
+{
+  "RU-AD": {
+    "label": "Майкоп",
+    "lat": "44.6099",
+    "lon": "40.1200",
+    "tz": "Europe/Moscow"
+  },
+  "RU-AL": {
+    "label": "Горно-Алтайск",
+    "lat": "51.9613",
+    "lon": "85.9576",
+    "tz": "Asia/Barnaul"
+  },
+  "RU-ALT": {
+    "label": "Барнаул",
+    "lat": "53.3549",
+    "lon": "83.7450",
+    "tz": "Asia/Barnaul"
+  },
+  "RU-AMU": {
+    "label": "Благовещенск",
+    "lat": "50.2666",
+    "lon": "127.5333",
+    "tz": "Asia/Yakutsk"
+  },
+  "RU-ARK": {
+    "label": "Архангельск",
+    "lat": "64.5749",
+    "lon": "40.5450",
+    "tz": "Europe/Moscow"
+  },
+  "RU-AST": {
+    "label": "Астрахань",
+    "lat": "46.3486",
+    "lon": "48.0549",
+    "tz": "Europe/Astrakhan"
+  },
+  "RU-BA": {
+    "label": "Уфа",
+    "lat": "54.7919",
+    "lon": "56.0380",
+    "tz": "Asia/Yekaterinburg"
+  },
+  "RU-BEL": {
+    "label": "Белгород",
+    "lat": "50.6299",
+    "lon": "36.5999",
+    "tz": "Europe/Moscow"
+  },
+  "RU-BRY": {
+    "label": "Брянск",
+    "lat": "53.2599",
+    "lon": "34.4299",
+    "tz": "Europe/Moscow"
+  },
+  "RU-BU": {
+    "label": "Улан-Удэ",
+    "lat": "51.8249",
+    "lon": "107.6249",
+    "tz": "Asia/Irkutsk"
+  },
+  "RU-CE": {
+    "label": "Грозный",
+    "lat": "43.3186",
+    "lon": "45.6986",
+    "tz": "Europe/Moscow"
+  },
+  "RU-CHE": {
+    "label": "Челябинск",
+    "lat": "55.1569",
+    "lon": "61.4367",
+    "tz": "Asia/Yekaterinburg"
+  },
+  "RU-CHU": {
+    "label": "Анадырь",
+    "lat": "64.7369",
+    "lon": "177.4749",
+    "tz": "Asia/Anadyr"
+  },
+  "RU-CU": {
+    "label": "Чебоксары",
+    "lat": "56.1299",
+    "lon": "47.2500",
+    "tz": "Europe/Moscow"
+  },
+  "RU-DA": {
+    "label": "Махачкала",
+    "lat": "42.9800",
+    "lon": "47.4999",
+    "tz": "Europe/Moscow"
+  },
+  "RU-IN": {
+    "label": "Назрань",
+    "lat": "43.2330",
+    "lon": "44.7830",
+    "tz": "Europe/Moscow"
+  },
+  "RU-IRK": {
+    "label": "Иркутск",
+    "lat": "52.2846",
+    "lon": "104.2838",
+    "tz": "Asia/Irkutsk"
+  },
+  "RU-IVA": {
+    "label": "Иваново",
+    "lat": "57.0100",
+    "lon": "41.0099",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KAM": {
+    "label": "Петропавловск-Камчатский",
+    "lat": "53.0619",
+    "lon": "158.6230",
+    "tz": "Asia/Kamchatka"
+  },
+  "RU-KB": {
+    "label": "Нальчик",
+    "lat": "43.4981",
+    "lon": "43.6179",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KC": {
+    "label": "Черкесск",
+    "lat": "44.2904",
+    "lon": "42.0600",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KDA": {
+    "label": "Краснодар",
+    "lat": "45.0199",
+    "lon": "39.0000",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KEM": {
+    "label": "Кемерово",
+    "lat": "55.3399",
+    "lon": "86.0899",
+    "tz": "Asia/Novokuznetsk"
+  },
+  "RU-KGD": {
+    "label": "Калининград",
+    "lat": "54.7000",
+    "lon": "20.4973",
+    "tz": "Europe/Kaliningrad"
+  },
+  "RU-KGN": {
+    "label": "Курган",
+    "lat": "55.4599",
+    "lon": "65.3449",
+    "tz": "Asia/Yekaterinburg"
+  },
+  "RU-KHA": {
+    "label": "Хабаровск",
+    "lat": "48.4549",
+    "lon": "135.1200",
+    "tz": "Asia/Vladivostok"
+  },
+  "RU-KHM": {
+    "label": "Ханты-Мансийск",
+    "lat": "61.0015",
+    "lon": "69.0015",
+    "tz": "Asia/Yekaterinburg"
+  },
+  "RU-KIR": {
+    "label": "Киров",
+    "lat": "58.5900",
+    "lon": "49.6699",
+    "tz": "Europe/Kirov"
+  },
+  "RU-KK": {
+    "label": "Абакан",
+    "lat": "53.7036",
+    "lon": "91.4450",
+    "tz": "Asia/Krasnoyarsk"
+  },
+  "RU-KL": {
+    "label": "Элиста",
+    "lat": "46.3286",
+    "lon": "44.2087",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KLU": {
+    "label": "Калуга",
+    "lat": "54.5203",
+    "lon": "36.2700",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KO": {
+    "label": "Сыктывкар",
+    "lat": "61.6599",
+    "lon": "50.8199",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KOS": {
+    "label": "Кострома",
+    "lat": "57.7700",
+    "lon": "40.9400",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KR": {
+    "label": "Петрозаводск",
+    "lat": "61.7813",
+    "lon": "34.3612",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KRS": {
+    "label": "Курск",
+    "lat": "51.7399",
+    "lon": "36.1900",
+    "tz": "Europe/Moscow"
+  },
+  "RU-KYA": {
+    "label": "Красноярск",
+    "lat": "56.0159",
+    "lon": "92.8640",
+    "tz": "Asia/Krasnoyarsk"
+  },
+  "RU-LEN": {
+    "label": "Гатчина",
+    "lat": "59.5706",
+    "lon": "30.1333",
+    "tz": "Europe/Moscow"
+  },
+  "RU-LIP": {
+    "label": "Липецк",
+    "lat": "52.6200",
+    "lon": "39.6399",
+    "tz": "Europe/Moscow"
+  },
+  "RU-MAG": {
+    "label": "Магадан",
+    "lat": "59.5749",
+    "lon": "150.8100",
+    "tz": "Asia/Magadan"
+  },
+  "RU-ME": {
+    "label": "Йошкар-Ола",
+    "lat": "56.6353",
+    "lon": "47.8749",
+    "tz": "Europe/Moscow"
+  },
+  "RU-MO": {
+    "label": "Саранск",
+    "lat": "54.1703",
+    "lon": "45.1800",
+    "tz": "Europe/Moscow"
+  },
+  "RU-MOS": {
+    "label": "Коломна",
+    "lat": "55.0799",
+    "lon": "38.7849",
+    "tz": "Europe/Moscow"
+  },
+  "RU-MOW": {
+    "label": "Москва",
+    "lat": "55.7541",
+    "lon": "37.6135",
+    "tz": "Europe/Moscow"
+  },
+  "RU-MUR": {
+    "label": "Мурманск",
+    "lat": "68.9699",
+    "lon": "33.1000",
+    "tz": "Europe/Moscow"
+  },
+  "RU-NEN": {
+    "label": "Нарьян-Мар",
+    "lat": "67.6474",
+    "lon": "53.0574",
+    "tz": "Europe/Moscow"
+  },
+  "RU-NGR": {
+    "label": "Великий Новгород",
+    "lat": "58.4999",
+    "lon": "31.3300",
+    "tz": "Europe/Moscow"
+  },
+  "RU-NIZ": {
+    "label": "Нижний Новгород",
+    "lat": "56.3349",
+    "lon": "43.9981",
+    "tz": "Europe/Moscow"
+  },
+  "RU-NVS": {
+    "label": "Новосибирск",
+    "lat": "55.0319",
+    "lon": "82.9580",
+    "tz": "Asia/Novosibirsk"
+  },
+  "RU-OMS": {
+    "label": "Омск",
+    "lat": "54.9919",
+    "lon": "73.3980",
+    "tz": "Asia/Omsk"
+  },
+  "RU-ORE": {
+    "label": "Оренбург",
+    "lat": "51.7799",
+    "lon": "55.1100",
+    "tz": "Asia/Yekaterinburg"
+  },
+  "RU-ORL": {
+    "label": "Орёл",
+    "lat": "52.9699",
+    "lon": "36.0699",
+    "tz": "Europe/Moscow"
+  },
+  "RU-PER": {
+    "label": "Пермь",
+    "lat": "58.0019",
+    "lon": "56.2480",
+    "tz": "Asia/Yekaterinburg"
+  },
+  "RU-PNZ": {
+    "label": "Пенза",
+    "lat": "53.1800",
+    "lon": "44.9999",
+    "tz": "Europe/Moscow"
+  },
+  "RU-PRI": {
+    "label": "Владивосток",
+    "lat": "43.1300",
+    "lon": "131.9100",
+    "tz": "Asia/Vladivostok"
+  },
+  "RU-PSK": {
+    "label": "Псков",
+    "lat": "57.8299",
+    "lon": "28.3299",
+    "tz": "Europe/Moscow"
+  },
+  "RU-ROS": {
+    "label": "Ростов-на-Дону",
+    "lat": "47.2365",
+    "lon": "39.7107",
+    "tz": "Europe/Moscow"
+  },
+  "RU-RYA": {
+    "label": "Рязань",
+    "lat": "54.6199",
+    "lon": "39.7199",
+    "tz": "Europe/Moscow"
+  },
+  "RU-SA": {
+    "label": "Якутск",
+    "lat": "62.0349",
+    "lon": "129.7350",
+    "tz": "Asia/Yakutsk"
+  },
+  "RU-SAK": {
+    "label": "Южно-Сахалинск",
+    "lat": "46.9649",
+    "lon": "142.7400",
+    "tz": "Asia/Sakhalin"
+  },
+  "RU-SAM": {
+    "label": "Самара",
+    "lat": "53.1969",
+    "lon": "50.1493",
+    "tz": "Europe/Samara"
+  },
+  "RU-SAR": {
+    "label": "Саратов",
+    "lat": "51.5819",
+    "lon": "46.0280",
+    "tz": "Europe/Saratov"
+  },
+  "RU-SE": {
+    "label": "Владикавказ",
+    "lat": "43.0503",
+    "lon": "44.6699",
+    "tz": "Europe/Moscow"
+  },
+  "RU-SMO": {
+    "label": "Смоленск",
+    "lat": "54.7826",
+    "lon": "32.0473",
+    "tz": "Europe/Moscow"
+  },
+  "RU-SPE": {
+    "label": "Санкт-Петербург",
+    "lat": "59.9409",
+    "lon": "30.3140",
+    "tz": "Europe/Moscow"
+  },
+  "RU-STA": {
+    "label": "Ставрополь",
+    "lat": "45.0500",
+    "lon": "41.9800",
+    "tz": "Europe/Moscow"
+  },
+  "RU-SVE": {
+    "label": "Екатеринбург",
+    "lat": "56.8519",
+    "lon": "60.5980",
+    "tz": "Asia/Yekaterinburg"
+  },
+  "RU-TA": {
+    "label": "Казань",
+    "lat": "55.7518",
+    "lon": "49.1243",
+    "tz": "Europe/Moscow"
+  },
+  "RU-TAM": {
+    "label": "Тамбов",
+    "lat": "52.7300",
+    "lon": "41.4300",
+    "tz": "Europe/Moscow"
+  },
+  "RU-TOM": {
+    "label": "Томск",
+    "lat": "56.4949",
+    "lon": "84.9750",
+    "tz": "Asia/Tomsk"
+  },
+  "RU-TUL": {
+    "label": "Тула",
+    "lat": "54.1999",
+    "lon": "37.6299",
+    "tz": "Europe/Moscow"
+  },
+  "RU-TVE": {
+    "label": "Тверь",
+    "lat": "56.8599",
+    "lon": "35.8899",
+    "tz": "Europe/Moscow"
+  },
+  "RU-TY": {
+    "label": "Кызыл",
+    "lat": "51.7067",
+    "lon": "94.3830",
+    "tz": "Asia/Krasnoyarsk"
+  },
+  "RU-TYU": {
+    "label": "Тюмень",
+    "lat": "57.1400",
+    "lon": "65.5299",
+    "tz": "Asia/Yekaterinburg"
+  },
+  "RU-UD": {
+    "label": "Ижевск",
+    "lat": "56.8500",
+    "lon": "53.2300",
+    "tz": "Europe/Samara"
+  },
+  "RU-ULY": {
+    "label": "Ульяновск",
+    "lat": "54.3299",
+    "lon": "48.4100",
+    "tz": "Europe/Ulyanovsk"
+  },
+  "RU-VGG": {
+    "label": "Волгоград",
+    "lat": "48.7119",
+    "lon": "44.4980",
+    "tz": "Europe/Volgograd"
+  },
+  "RU-VLA": {
+    "label": "Владимир",
+    "lat": "56.1299",
+    "lon": "40.4099",
+    "tz": "Europe/Moscow"
+  },
+  "RU-VLG": {
+    "label": "Вологда",
+    "lat": "59.2099",
+    "lon": "39.9199",
+    "tz": "Europe/Moscow"
+  },
+  "RU-VOR": {
+    "label": "Воронеж",
+    "lat": "51.6653",
+    "lon": "39.1868",
+    "tz": "Europe/Moscow"
+  },
+  "RU-YAN": {
+    "label": "Салехард",
+    "lat": "66.5350",
+    "lon": "66.6099",
+    "tz": "Asia/Yekaterinburg"
+  },
+  "RU-YAR": {
+    "label": "Ярославль",
+    "lat": "57.6199",
+    "lon": "39.8700",
+    "tz": "Europe/Moscow"
+  },
+  "RU-YEV": {
+    "label": "Биробиджан",
+    "lat": "48.7974",
+    "lon": "132.9507",
+    "tz": "Asia/Vladivostok"
+  },
+  "RU-ZAB": {
+    "label": "Чита",
+    "lat": "52.0550",
+    "lon": "113.4650",
+    "tz": "Asia/Chita"
+  }
+}

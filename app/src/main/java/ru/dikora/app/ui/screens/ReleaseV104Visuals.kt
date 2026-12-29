@@ -130,14 +130,15 @@ internal fun ReleaseV104WeatherHero(onOpenWeather: (() -> Unit)?) {
                         }
                     }
                 }
-            }
-            onOpenWeather?.let { open ->
-                HorizontalDivider(color = tokens.hairline)
-                TextButton(
-                    onClick = open,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) {
-                    Text("Погодные записи", fontWeight = FontWeight.SemiBold)
+                onOpenWeather?.let { open ->
+                    IconButton(
+                        onClick = open,
+                        modifier = Modifier.align(Alignment.TopEnd).padding(5.dp).size(48.dp)
+                            .background(tokens.actionFill, CircleShape)
+                            .testTag("v105-open-weather"),
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = "Открыть погоду", tint = tokens.actionInk)
+                    }
                 }
             }
         }
