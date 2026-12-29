@@ -161,6 +161,18 @@ class GearRepositoryTest {
     }
 
     @Test
+    fun fullExpectedItemRejectsSameTimestampReplacement() = runBlocking {
+        val actual = SharedPreferencesGearStorage(context)
+        val repo = GearRepository(actual, photos)
+        val original = repo.saveItem(draft(name = "Компас"), emptySet()).getOrThrow().item
+        val changed = original.copy(notes = "Изменено восстановлением")
+        assertTrue(actual.update { it.copy(items = listOf(changed)) } is GearUpdateResult.Updated)
+        val stale = draft(id = original.id, name = "Новый компас").copy(expectedUpdatedAt = original.updatedAt)
+        assertTrue(repo.saveItem(stale, emptySet(), expectedItem = original).isFailure)
+        assertEquals(changed, (repo.load() as GearLoadResult.Success).snapshot.items.single())
+    }
+
+    @Test
     fun itemCrudPreservesStableIdAndCreatedAt() = runBlocking {
         val created = repository.saveItem(draft(name = "Спиннинг"), emptySet()).getOrThrow().item
         val updated = repository.saveItem(

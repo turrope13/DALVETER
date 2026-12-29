@@ -16,6 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceCoordinates
+import ru.dikora.app.data.gear.GearRepository
+import ru.dikora.app.data.gear.SharedPreferencesGearStorage
+import ru.dikora.app.data.gear.InternalGearPhotoStorage
 import ru.dikora.app.data.knowledge.AssetKnowledgeCatalogProvider
 import ru.dikora.app.data.knowledge.KnowledgeRepository
 import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgeCatalogStorage
@@ -28,7 +31,7 @@ import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 
 /** Next pilot only. Retains the V1 package and local stores without initializing unrelated modules. */
 @Composable
-internal fun ReleaseV102App(context: Context, store: LocalStore) {
+internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryOverride: GearRepository? = null) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
@@ -38,6 +41,11 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
         )
     }
     val settings = rememberReleaseV102SettingsState(appContext, store)
+    val gearRepository = remember(appContext, gearRepositoryOverride) {
+        gearRepositoryOverride ?: GearRepository(SharedPreferencesGearStorage(appContext), InternalGearPhotoStorage(appContext))
+    }
+    val gearWriteBusy = remember { mutableStateOf(false) }
+    val gearNotice = rememberSaveable { mutableStateOf<String?>(null) }
     var selectedGround by remember { mutableStateOf<V1MapGroundSelection?>(null) }
     var weatherOpen by rememberSaveable { mutableStateOf(false) }
     var weatherDiaryOpen by rememberSaveable { mutableStateOf(false) }
@@ -99,6 +107,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
             }
         } else ReleaseV102Shell(
             profileRegionId = settings.homeRegionId,
+            navigationLock = gearWriteBusy,
             homeContent = { openPreparation ->
                 ReleaseV2HomeScreen(onOpenWeather = { weatherOpen = true }, onOpenPreparation = openPreparation)
             },
@@ -143,11 +152,17 @@ internal fun ReleaseV102App(context: Context, store: LocalStore) {
             },
             settingsContent = { ReleaseV102SettingsScreen(settings) },
             preparationContent = { close ->
-                Column(Modifier.fillMaxSize()) {
+                var gearOpen by remember { mutableStateOf(false) }
+                if (gearOpen) {
+                    ReleaseV110OrdinaryGearScreen(gearRepository, gearWriteBusy, gearNotice,
+                        onBack = { if (!gearWriteBusy.value) gearOpen = false })
+                } else Column(Modifier.fillMaxSize()) {
                     Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                         DalveterBackAction(label = "На главную", onClick = close)
                     }
-                    Box(Modifier.fillMaxWidth().weight(1f)) { ReleaseV1PreparationScreen() }
+                    Box(Modifier.fillMaxWidth().weight(1f)) {
+                        ReleaseV1PreparationScreen(onOpenGear = { if (!gearWriteBusy.value) gearOpen = true })
+                    }
                 }
             },
         )

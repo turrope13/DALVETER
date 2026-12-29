@@ -22,7 +22,8 @@ class GearRepository(
     suspend fun saveItem(
         draft: GearDraft,
         selectedKitIds: Set<String>,
-        newPhotoUri: Uri? = null
+        newPhotoUri: Uri? = null,
+        expectedItem: GearItem? = null,
     ): Result<GearSaveOutcome> = withContext(Dispatchers.IO) {
         mutationMutex.withRestoreWriterResult {
             var copiedPhoto: String? = null
@@ -36,6 +37,11 @@ class GearRepository(
                         if (matches.isEmpty()) "Предмет больше не найден." else "У предмета повторяется ID; изменение заблокировано."
                     }
                     matches.single()
+                }
+                // A restore may replace a row without changing its timestamp. A narrow
+                // editor can additionally pin the whole row it read, not only its version.
+                require(expectedItem == null || oldItem == expectedItem) {
+                    "Предмет изменился после открытия редактора. Открой актуальную запись."
                 }
                 require(draft.expectedUpdatedAt == null || oldItem?.updatedAt == draft.expectedUpdatedAt) {
                     "Предмет изменился после открытия редактора. Открой актуальную запись."
