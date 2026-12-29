@@ -147,7 +147,8 @@ class ReleaseV106ReferenceAndLayoutUiTest {
             val tag = "release-v102-reference-$key"
             val card = compose.onNodeWithTag(tag)
             card.performScrollTo().assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(48.dp)
-            widths += card.getUnclippedBoundsInRoot().width.value
+            val bounds = card.getUnclippedBoundsInRoot()
+            widths += (bounds.right - bounds.left).value
             val label = compose.onNode(
                 hasText(title) and hasAnyAncestor(hasTestTag(tag)) and
                     SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult),
