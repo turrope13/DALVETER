@@ -1,0 +1,937 @@
+name: DALVETER 1.0.11 actual Android capture pilot R4 (exact combined source)
+on:
+  push:
+    branches: ['integration/dalveter-v111-capture-pilot-r4-20261229']
+    paths: ['.github/workflows/petro-v111-capture-pilot-r4.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-v111-capture-pilot-r4
+  cancel-in-progress: false
+jobs:
+  v111-no-native-pilot-r4:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v111-capture-pilot-r4-20261229' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'abdab579bb1aee68e97d1baa349750d06ce73cd5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v111-capture-pilot-r4]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Verify exact candidate and provision isolated pinned toolkit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = abdab579bb1aee68e97d1baa349750d06ce73cd5
+          test "$(git rev-parse 'HEAD^^{tree}')" = e1fd0bda9133d26a7fde130923b3e92e746ff8bf
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v111-capture-pilot-r4.yml
+          test "$(git rev-parse HEAD^^)" = 5616cf1d008ddae505a991a1de43657bf33f2b91
+          test "$(git rev-parse 'HEAD^^^{tree}')" = e33c2509f3b7c4b4cfa5065d49ad4f8f63408c76
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/build.gradle.kts
+          grep -F 'versionCode = if (releaseNext) 14' app/build.gradle.kts
+          grep -F 'versionName = if (releaseNext) "1.0.11"' app/build.gradle.kts
+          echo "V111 exact combined source plus version-only change; independent CI receipt prerequisite"
+          printf 'SOURCE=%s\nTREE=%s\n' "$(git rev-parse HEAD^)" "$(git rev-parse 'HEAD^^{tree}')"
+          test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+          grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          root="$RUNNER_TEMP/pilot-toolkit"
+          mkdir -p "$root"/{jdk,sdk/platforms,sdk/build-tools}
+          original_sdk="${ANDROID_HOME:?}"
+          echo "ORIGINAL_ANDROID_HOME=$original_sdk" >> "$GITHUB_ENV"
+          cd "$root"
+          curl -fsSL --retry 2 --max-time 180 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz' -o jdk.tar.gz
+          echo '0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  jdk.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/platform-35_r02.zip' -o platform.zip
+          echo '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform.zip' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/build-tools_r34-linux.zip' -o build-tools.zip
+          echo 'e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  build-tools.zip' | sha256sum -c -
+          echo 'd6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9  build-tools.zip' | sha1sum -c -
+          test "$(git hash-object build-tools.zip)" = e534f1d50e9ad6d40bd43896bcdcaf054c5089ea
+          tar -xzf jdk.tar.gz -C jdk --strip-components=1
+          unzip -q platform.zip -d sdk/platforms
+          unzip -q build-tools.zip -d sdk/build-tools
+          mv sdk/build-tools/android-14 sdk/build-tools/34.0.0
+          test "$(sha256sum sdk/platforms/android-35/android.jar | cut -d' ' -f1)" = 4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b
+          grep -Fx 'Pkg.Revision=34.0.0' sdk/build-tools/34.0.0/source.properties
+          cp -a "$original_sdk/licenses" sdk/licenses
+          echo "JAVA_HOME=$root/jdk" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$root/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$root/sdk" >> "$GITHUB_ENV"
+          echo "$root/jdk/bin" >> "$GITHUB_PATH"
+          echo "BUILD_TOOLS_EVIDENCE=Google original ZIP, exact official AOSP Git blob, independently corroborated SHA256; F-Droid signature expired, NOT release-grade authentication"
+      - name: Restore dependency cache (provisional; not independently verified)
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Actual first-edition independent debug build (no native AI)
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          bash gradlew --version
+          bash gradlew --no-daemon --no-parallel --max-workers=2 -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true :app:assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,zipfile
+          manifest=json.loads(Path('research/design/v104/ASSETS_MANIFEST.json').read_text())
+          assert len(manifest)==7
+          with zipfile.ZipFile('app/build/outputs/apk/debug/app-debug.apk') as z:
+              for name,item in manifest.items():
+                  data=z.read('assets/images/dalveter/v104/'+name)
+                  assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256']
+              new=z.read('assets/images/dalveter/v105/community.webp')
+              assert len(new)==21944 and hashlib.sha256(new).hexdigest()=='ebeea64e4097af11138064a2a048738882847e93acdd18ef44d4ce74039e9d01'
+              new=z.read('assets/images/dalveter/v105/field-hero.webp')
+              assert len(new)==39242 and hashlib.sha256(new).hexdigest()=='65ebc99858c88a231ae5f0233ebcc91970d2c30e4a46f58b96bfb768386cd721'
+              new=z.read('assets/images/dalveter/v105/home.webp')
+              assert len(new)==23926 and hashlib.sha256(new).hexdigest()=='bf5fc79c4570f8a48c7f5acfabb0dcb9edb04a6109d2b9596a6068912b2b74f6'
+              new=z.read('assets/images/dalveter/v105/map.webp')
+              assert len(new)==25016 and hashlib.sha256(new).hexdigest()=='4dfd683dd98ddeb99b91b65ecb61f744b3cdb128df7fe0875c3f9e17777d99bf'
+              new=z.read('assets/images/dalveter/v105/preparation.webp')
+              assert len(new)==20602 and hashlib.sha256(new).hexdigest()=='a768e6bce48c4bbc7d319fe485737b33c539668a2b9ed839d443cebc867eccc8'
+              new=z.read('assets/images/dalveter/v105/reference.webp')
+              assert len(new)==14618 and hashlib.sha256(new).hexdigest()=='2296c980acc0504abecd3201209b11aaf5806548d7bcd6b396f23879b4b02bdb'
+              new=z.read('assets/images/dalveter/v105/settings.webp')
+              assert len(new)==25296 and hashlib.sha256(new).hexdigest()=='a26bebd992b8bf2873b276f453c1fec2ebb34133dffdbe37243d7ecf74c5304c'
+              raw=z.read('assets/images/dalveter/v106/animals.webp'); assert len(raw)==16142 and hashlib.sha256(raw).hexdigest()=='520b381d1dc49bb55d45e3a2707a7d510dc12119cdb03be46572ac4c587e0ecd'
+              raw=z.read('assets/images/dalveter/v106/ballistics.webp'); assert len(raw)==14360 and hashlib.sha256(raw).hexdigest()=='107a7b30c9787178ba7c48395c8ba1baebaeb7124ef3ba724a313be96a0cbfac'
+              raw=z.read('assets/images/dalveter/v106/community.webp'); assert len(raw)==12930 and hashlib.sha256(raw).hexdigest()=='9ab7ad84752500e4628c5542126a6b7952664f51e2e5b71d3751d16a9d5a0ca6'
+              raw=z.read('assets/images/dalveter/v106/fish.webp'); assert len(raw)==15612 and hashlib.sha256(raw).hexdigest()=='e66bb9aa50fd8415e548f685be50d9990c5ba3673493c1a7bfc4ed3cd5955106'
+              raw=z.read('assets/images/dalveter/v106/grounds.webp'); assert len(raw)==12866 and hashlib.sha256(raw).hexdigest()=='33f3ea6f5e2067fd5b41d7f6155a340165dd95dd9c3b9e5ac6354bbdd139cee4'
+              raw=z.read('assets/images/dalveter/v106/home.webp'); assert len(raw)==14290 and hashlib.sha256(raw).hexdigest()=='597306a651731bf990b3a4f9639f995412947af8f473a3d4a8b6146694551cff'
+              raw=z.read('assets/images/dalveter/v106/map.webp'); assert len(raw)==17348 and hashlib.sha256(raw).hexdigest()=='d4350150e1f156e7ebb4b6622640f29dd0ed786ddc79c7e5766304c763bb6d89'
+              raw=z.read('assets/images/dalveter/v106/preparation.webp'); assert len(raw)==11470 and hashlib.sha256(raw).hexdigest()=='15b2914c43849ac87c4730e0f4efacc38e1145cce81102dd6291c012446f0445'
+              raw=z.read('assets/images/dalveter/v106/reference.webp'); assert len(raw)==12142 and hashlib.sha256(raw).hexdigest()=='3336954b52597c8b501fe8536f97057f8fc261be7a0ba37bbbdd9320e47a87e4'
+              raw=z.read('assets/images/dalveter/v106/settings.webp'); assert len(raw)==15912 and hashlib.sha256(raw).hexdigest()=='d467813fd82c78cc64a3b9b77b6ad65c3394235942ac9e06cdbee2779a63e831'
+              raw=z.read('assets/knowledge/catalog-v1.json'); assert len(raw)==2074519 and hashlib.sha256(raw).hexdigest()=='2beb5692055a993d5444de725109c02f7a00e54b507e74888d9085dc58f27b19'
+              raw=z.read('assets/knowledge/photo-credits.json'); assert len(raw)==517888 and hashlib.sha256(raw).hexdigest()=='8d727dc1bb17528dd2ac6a3ec28e177b6142bbffc43da7fbb9b61b3fc9edbeb8'
+              raw=z.read('assets/knowledge/photos/397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de.webp'); assert len(raw)==98084 and hashlib.sha256(raw).hexdigest()=='397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de'
+              raw=z.read('assets/knowledge/photos/559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7.webp'); assert len(raw)==85518 and hashlib.sha256(raw).hexdigest()=='559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7'
+              raw=z.read('assets/knowledge/photos/62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba.webp'); assert len(raw)==71074 and hashlib.sha256(raw).hexdigest()=='62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba'
+              raw=z.read('assets/knowledge/photos/6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef.webp'); assert len(raw)==34514 and hashlib.sha256(raw).hexdigest()=='6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef'
+              raw=z.read('assets/knowledge/photos/a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c.webp'); assert len(raw)==106850 and hashlib.sha256(raw).hexdigest()=='a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c'
+              raw=z.read('assets/knowledge/photos/ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67.webp'); assert len(raw)==23000 and hashlib.sha256(raw).hexdigest()=='ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67'
+              raw=z.read('assets/knowledge/photos/bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6.webp'); assert len(raw)==226546 and hashlib.sha256(raw).hexdigest()=='bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6'
+              raw=z.read('assets/knowledge/photos/ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369.webp'); assert len(raw)==85884 and hashlib.sha256(raw).hexdigest()=='ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369'
+              raw=z.read('assets/knowledge/photos/fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864.webp'); assert len(raw)==39236 and hashlib.sha256(raw).hexdigest()=='fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864'
+              raw=z.read('assets/knowledge/photos/1155c91fa7962d0a6a3bbad1671a1ee88c8ffadf827834c2beb454631f911237.webp'); assert len(raw)==100732 and hashlib.sha256(raw).hexdigest()=='1155c91fa7962d0a6a3bbad1671a1ee88c8ffadf827834c2beb454631f911237'
+              raw=z.read('assets/knowledge/photos/40eef733029520c7fb1e1866a482d154bda2d2ed21e6d62d55406e4fde7e57e8.webp'); assert len(raw)==108566 and hashlib.sha256(raw).hexdigest()=='40eef733029520c7fb1e1866a482d154bda2d2ed21e6d62d55406e4fde7e57e8'
+              raw=z.read('assets/knowledge/photos/6d37f3d140be7d66c8e8d6e8340aece0d9d7e15c4eda07bb81ca60553bea62a5.webp'); assert len(raw)==70812 and hashlib.sha256(raw).hexdigest()=='6d37f3d140be7d66c8e8d6e8340aece0d9d7e15c4eda07bb81ca60553bea62a5'
+              raw=z.read('assets/knowledge/photos/729b741128e2fc0c155489a134d0a52a23874950cec7bd7d1ceec10a4b5ca6ce.webp'); assert len(raw)==248980 and hashlib.sha256(raw).hexdigest()=='729b741128e2fc0c155489a134d0a52a23874950cec7bd7d1ceec10a4b5ca6ce'
+              raw=z.read('assets/knowledge/photos/9c0ed5db5a02e3d95c03c5bee8ce289de7f3aa3d07eda271fc898d638ce2f3f3.webp'); assert len(raw)==75688 and hashlib.sha256(raw).hexdigest()=='9c0ed5db5a02e3d95c03c5bee8ce289de7f3aa3d07eda271fc898d638ce2f3f3'
+              raw=z.read('assets/knowledge/photos/a46fd7d0a1faa8c2855674b19bf658a356d25aabbd83a08314ed8892ef86b2ed.webp'); assert len(raw)==180482 and hashlib.sha256(raw).hexdigest()=='a46fd7d0a1faa8c2855674b19bf658a356d25aabbd83a08314ed8892ef86b2ed'
+              raw=z.read('assets/knowledge/photos/a8c0e0cd4919dcbe5cd3cd51e93d7e305949dbd1b7ed838fc3af4fbd02fd15e0.webp'); assert len(raw)==114160 and hashlib.sha256(raw).hexdigest()=='a8c0e0cd4919dcbe5cd3cd51e93d7e305949dbd1b7ed838fc3af4fbd02fd15e0'
+              raw=z.read('assets/knowledge/photos/abae0a812ac63598fa509f45e6929cac6c7a31d3521d0ea28471fcb91efc69e4.webp'); assert len(raw)==70844 and hashlib.sha256(raw).hexdigest()=='abae0a812ac63598fa509f45e6929cac6c7a31d3521d0ea28471fcb91efc69e4'
+              raw=z.read('assets/knowledge/photos/bc0766c7590cdccd66595093380d46718d84e00b528a4a7d3fd46930c9e1c55d.webp'); assert len(raw)==26062 and hashlib.sha256(raw).hexdigest()=='bc0766c7590cdccd66595093380d46718d84e00b528a4a7d3fd46930c9e1c55d'
+              raw=z.read('assets/knowledge/photos/e3f12a79850a45aa57b14b3626bfa31ec3ab34fb06766afcc3bc3ae7bd7447d3.webp'); assert len(raw)==49310 and hashlib.sha256(raw).hexdigest()=='e3f12a79850a45aa57b14b3626bfa31ec3ab34fb06766afcc3bc3ae7bd7447d3'
+              raw=z.read('assets/knowledge/photos/eb6758a2608eeaa04f977adea627e3dd672d6b53d4975103c94fd0031479169b.webp'); assert len(raw)==119214 and hashlib.sha256(raw).hexdigest()=='eb6758a2608eeaa04f977adea627e3dd672d6b53d4975103c94fd0031479169b'
+              raw=z.read('assets/knowledge/photos/eda7ae57bd1c51fb95b94d88739431978242aa93d83e90d91319895618492389.webp'); assert len(raw)==143680 and hashlib.sha256(raw).hexdigest()=='eda7ae57bd1c51fb95b94d88739431978242aa93d83e90d91319895618492389'
+              raw=z.read('assets/knowledge/photos/aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4.webp'); assert len(raw)==40486 and hashlib.sha256(raw).hexdigest()=='aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4'
+              raw=z.read('assets/knowledge/photos/48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291.webp'); assert len(raw)==50938 and hashlib.sha256(raw).hexdigest()=='48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291'
+              raw=z.read('assets/knowledge/photos/80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed.webp'); assert len(raw)==40976 and hashlib.sha256(raw).hexdigest()=='80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed'
+              raw=z.read('assets/knowledge/photos/fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac.webp'); assert len(raw)==93464 and hashlib.sha256(raw).hexdigest()=='fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac'
+              raw=z.read('assets/knowledge/photos/201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a.webp'); assert len(raw)==69894 and hashlib.sha256(raw).hexdigest()=='201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a'
+              raw=z.read('assets/knowledge/photos/d9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9.webp'); assert len(raw)==98248 and hashlib.sha256(raw).hexdigest()=='d9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9'
+              raw=z.read('assets/knowledge/photos/07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f.webp'); assert len(raw)==146908 and hashlib.sha256(raw).hexdigest()=='07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f'
+              raw=z.read('assets/knowledge/photos/100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db.webp'); assert len(raw)==133096 and hashlib.sha256(raw).hexdigest()=='100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db'
+              raw=z.read('assets/knowledge/photos/69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944.webp'); assert len(raw)==229584 and hashlib.sha256(raw).hexdigest()=='69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944'
+              raw=z.read('assets/knowledge/photos/6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784.webp'); assert len(raw)==109578 and hashlib.sha256(raw).hexdigest()=='6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784'
+              raw=z.read('assets/knowledge/photos/7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe.webp'); assert len(raw)==122842 and hashlib.sha256(raw).hexdigest()=='7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe'
+              raw=z.read('assets/knowledge/photos/cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a.webp'); assert len(raw)==161966 and hashlib.sha256(raw).hexdigest()=='cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a'
+              raw=z.read('assets/release_v1/hunting_grounds.json'); assert len(raw)==51388 and hashlib.sha256(raw).hexdigest()=='52e8789b5d87116d7f556a2f40643746934b62a0e27f59833a873cbed3c412a5'
+          print('V111_GRAPHICS_R61_R07_IN_APK_OK original14 new10 prior9photos plus24galleryphotos reviewed28grounds') 
+          PY
+          mapfile -t configs < <(find app/build/generated -type f -path '*/ru/dikora/app/BuildConfig.java')
+          test "${#configs[@]}" = 1
+          grep -Eq 'boolean DALVETER_RELEASE_V1 = true;' "${configs[0]}"
+          grep -Eq 'boolean DALVETER_RELEASE_NEXT = true;' "${configs[0]}"
+          unzip -Z1 app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/v1-apk-entries.txt"
+          mkdir -p "$RUNNER_TEMP/pilot-evidence"
+          python3 - "$RUNNER_TEMP/pilot-evidence/native-allowlist.txt" <<'PY'
+          import hashlib,struct,sys,zipfile
+          from pathlib import Path
+          apk=Path('app/build/outputs/apk/debug/app-debug.apk')
+          root=Path.home()/'.gradle/caches/modules-2/files-2.1/androidx.graphics'
+          aars=sorted(a for a in root.rglob('*.aar') if a.relative_to(root).parts[0] in ('graphics-path','graphics-path-android'))
+          expected={'armeabi-v7a':40,'arm64-v8a':183,'x86':3,'x86_64':62}
+          with zipfile.ZipFile(apk) as az:
+              libs=[n for n in az.namelist() if n.startswith('lib/') and n.endswith('.so')]
+              assert libs and len(libs)==len(set(libs)),libs
+              out=[]
+              for n in libs:
+                  p=n.split('/')
+                  assert len(p)==3 and p[1] in expected and p[2]=='libandroidx.graphics.path.so',n
+                  raw=az.read(n)
+                  assert raw[:4]==b'\x7fELF' and raw[5]==1 and struct.unpack_from('<H',raw,18)[0]==expected[p[1]],n
+                  matches=[]
+                  for a in aars:
+                      with zipfile.ZipFile(a) as ar:
+                          jni='jni/'+p[1]+'/'+p[2]
+                          if jni in ar.namelist() and ar.read(jni)==raw:
+                              matches.append(str(a.relative_to(root)))
+                  assert len(matches)==1,(n,matches)
+                  out.append(n+' sha256='+hashlib.sha256(raw).hexdigest()+' exactAar='+matches[0])
+              out.append('V1_ANDROIDX_NATIVE_ALLOWLIST_OK entries='+str(len(libs))+' nativeAi=0 otherNative=0 byteExactAar=1')
+          Path(sys.argv[1]).write_text('\n'.join(out)+'\n')
+          for line in out: print(line)
+          PY
+          printf 'SOURCE=%s\nTREE=%s\nRELEASE_V1=true\nRELEASE_NEXT=true\nNATIVE_AI=false\nCOMBINED_TEST_SOURCE=5616cf1d008ddae505a991a1de43657bf33f2b91\nCOMBINED_VERIFY_RUN=52605768206\nCOMBINED_VERIFY_STATUS=INDEPENDENT_EXPECTED_GREEN\nTEST_PILOT_ONLY=true\n' "$(git rev-parse HEAD^)" "$(git rev-parse 'HEAD^^{tree}')" > "$RUNNER_TEMP/pilot-evidence/source.txt"
+          sha256sum app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-sha256.txt"
+          stat -c '%s' app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-bytes.txt"
+          find "$HOME/.gradle/caches/modules-2/files-2.1" -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/pilot-evidence/resolved-cache-sha256.txt"
+          echo "DEPENDENCY_RECEIPT=observed cache hashes, not verified upstream"
+      - name: Verify actual pilot manifest and developer signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          ev="$RUNNER_TEMP/pilot-evidence"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          analyzer="$ORIGINAL_ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          if ! test -x "$analyzer"; then analyzer=$(find "$ORIGINAL_ANDROID_HOME/cmdline-tools" -type f -path '*/bin/apkanalyzer' | head -1); fi
+          test -x "$analyzer"
+          "$analyzer" manifest print "$apk" > "$ev/packaged-manifest.xml"
+          "$bt/aapt2" dump xmltree --file AndroidManifest.xml "$apk" > "$ev/packaged-manifest-raw.txt"
+          "$bt/aapt2" dump badging "$apk" > "$ev/badging.txt"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" | tee "$ev/debug-signature.txt"
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" "$ev/debug-signature.txt"
+          "$bt/zipalign" -c -v 4 "$apk" > "$ev/zipalign.txt"
+          python3 -m unittest discover -s research -p test_packaged_manifest_policy.py -v
+          python3 - "$ev" <<'PY'
+          import json,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          sys.path.insert(0,'research')
+          from packaged_manifest_policy import A, inspect, reconcile_affinities
+          ev=Path(sys.argv[1])
+          root=ET.parse(ev/'packaged-manifest.xml').getroot()
+          assert root.get('package')=='ru.dikora.app.v1pilot', 'not isolated pilot'
+          assert root.get(A+'versionCode')=='14' and root.get(A+'versionName')=='1.0.11'
+          app=root.find('application')
+          assert app is not None and app.get(A+'debuggable')=='true'
+          for node in app:
+              if node.tag in ('activity','activity-alias','service','receiver','provider'):
+                  assert '.' in node.get(A+'name','') and not node.get(A+'name','').startswith('.'), 'unqualified component'
+          assert any(n.get(A+'name')=='ru.dikora.app.MainActivity' for n in app.findall('activity'))
+          normalized=reconcile_affinities(root,(ev/'packaged-manifest-raw.txt').read_text())
+          normalized.set('package','ru.dikora.app')
+          report=inspect(normalized)
+          report.update(actualPackage=root.get('package'),debuggable=True,scope='isolated pilot manifest; no release approval')
+          (ev/'manifest-policy.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          assert not report['findings'],report['findings']
+          PY
+          touch "$RUNNER_TEMP/pilot-evidence/manifest-pass"
+      - name: Smoke actual first-edition offline navigation on disposable API35 emulator
+        timeout-minutes: 38
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$ORIGINAL_ANDROID_HOME"
+          export ANDROID_HOME="$sdk" ANDROID_SDK_ROOT="$sdk" ANDROID_AVD_HOME="$RUNNER_TEMP/pilot-avd"
+          export PATH="$sdk/emulator:$sdk/platform-tools:$sdk/cmdline-tools/latest/bin:$PATH"
+          test -c /dev/kvm
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+          if [[ ! -x "$sdk/emulator/emulator" || ! -x "$sdk/platform-tools/adb" || ! -f "$sdk/system-images/android-35/google_apis/x86_64/system.img" ]]; then
+            sdkmanager --sdk_root="$sdk" --install 'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+          fi
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-v1 --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-v1 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/pilot-emulator.log" 2>&1 < /dev/null &
+          trap 'timeout 20 adb emu kill || true' EXIT
+          adb start-server
+          deadline=$((SECONDS+360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+          adb shell input keyevent 82
+          adb shell wm size 1080x2400
+          adb shell wm density 440
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          adb shell am start -W -n ru.dikora.app.v1pilot/ru.dikora.app.MainActivity
+          python3 - "$RUNNER_TEMP/pilot-evidence/smoke.txt" <<'PYCODE'
+          import json,re,subprocess,sys,time,xml.etree.ElementTree as ET
+          from pathlib import Path
+          package='ru.dikora.app.v1pilot'
+          tabs={'Главная','Карта','Сообщество','Справочник','Настройки'}
+          screen_dir=Path(sys.argv[1]).parent/'screens'
+          screen_dir.mkdir()
+          def adb(*args,timeout=20):
+              return subprocess.run(['adb',*args],check=True,capture_output=True,timeout=timeout).stdout
+          node_parents={}
+          def nodes():
+              adb('shell','uiautomator','dump','/data/local/tmp/dv-v1.xml')
+              xml=adb('exec-out','cat','/data/local/tmp/dv-v1.xml')
+              tree=ET.fromstring(xml)
+              node_parents.clear()
+              node_parents.update({child:parent for parent in tree.iter() for child in parent})
+              return [n for n in tree.iter('node') if n.get('package')==package]
+          def labels(rows):
+              return {v for n in rows for v in (n.get('text',''),n.get('content-desc',''))}
+          def wait(predicate,description):
+              deadline=time.monotonic()+70
+              while time.monotonic()<deadline:
+                  try:
+                      rows=nodes()
+                      if predicate(rows): return rows
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(2)
+              raise AssertionError('Visible v111 UI missing: '+description)
+          def normalized(v): return ' '.join(v.split())
+          def has(rows,label):
+              return any(normalized(label) in normalized(v) for v in labels(rows))
+          def tap(rows,label,bottom=False,partial=False):
+              choices=[]
+              for node in rows:
+                  vals=tuple(normalized(v) for v in (node.get('text',''),node.get('content-desc','')))
+                  exact=label in vals
+                  if not exact and not (partial and any(label in v for v in vals)): continue
+                  b=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',node.get('bounds',''))
+                  if b:
+                      x1,y1,x2,y2=map(int,b.groups())
+                      if x2>x1 and y2>y1: choices.append((exact,y2,(x1+x2)//2,(y1+y2)//2))
+              assert choices,'No visible control: '+label
+              exacts=[c for c in choices if c[0]] or choices
+              _,_,x,y=(max(exacts,key=lambda c:c[1]) if bottom else min(exacts,key=lambda c:c[1]))
+              adb('shell','input','tap',str(x),str(y))
+          def capture(name):
+              raw=adb('exec-out','screencap','-p',timeout=30)
+              assert raw.startswith(b'\x89PNG\r\n\x1a\n') and 1000<len(raw)<10*1024*1024
+              (screen_dir/(name+'.png')).write_bytes(raw)
+          def dimensions():
+              import struct
+              raw=adb('exec-out','screencap','-p',timeout=30)
+              return struct.unpack('>II',raw[16:24])
+          def swipe_content(rows,up=False):
+              width,height=dimensions()
+              bounds=[]
+              for n in rows:
+                  if n.get('scrollable')!='true': continue
+                  b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+                  if len(b)==4:
+                      x1,y1,x2,y2=b
+                      if y2-y1>=height*0.18: bounds.append((y2-y1,x1,y1,x2,y2))
+              if bounds:
+                  _,x1,y1,x2,y2=max(bounds)
+                  x=(x1+x2)//2; start=int(y1+(y2-y1)*0.82); end=int(y1+(y2-y1)*0.24)
+              else:
+                  x=width//2; start=int(height*0.65); end=int(height*0.30)
+              if up: start,end=end,start
+              adb('shell','input','swipe',str(x),str(start),str(x),str(end),'350')
+          def scroll(rows,label,up=False):
+              for i in range(7):
+                  if has(rows,label): return rows
+                  swipe_content(rows,up)
+                  time.sleep(.8)
+                  rows=nodes()
+              print('V111_SCROLL_LABELS',label,repr(sorted(labels(rows)))[:1600])
+              assert has(rows,label), 'unreachable '+label
+              return rows
+          def hub(rows):
+              return has(rows,'Животные') and has(rows,'Рыбы') and has(rows,'Баллистика: общая теория и безопасность') and not has(rows,'Поиск')
+          rows=wait(lambda r:tabs<=labels(r) and has(r,'Погода') and has(r,'Источник прогноза не подключён'),'five tabs and honest weather status')
+          capture('01-home-light')
+          rows=scroll(rows,'Открыть погоду')
+          tap(rows,'Открыть погоду',partial=True)
+          rows=wait(lambda r:has(r,'Погода') and has(r,'Регион не выбран') and has(r,'Назад'),'offline Weather Hub')
+          capture('02-weather-hub')
+          rows=scroll(rows,'Фазы Луны')
+          tap(rows,'Фазы Луны',partial=True)
+          rows=wait(lambda r:has(r,'Луна · офлайн') and has(r,'Назад к погоде'),'offline Moon panel')
+          capture('22-moon-offline')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Погода') and has(r,'Фазы Луны'),'Moon back to weather')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:tabs<=labels(r),'weather return')
+          tap(rows,'Справочник',True)
+          rows=wait(hub,'vertical category landing')
+          capture('03-reference-hub-light')
+          tap(rows,'Животные',partial=True)
+          rows=wait(lambda r:has(r,'Поиск') and has(r,'Бекас'),'animal encyclopedia')
+          capture('04-animals')
+          tap(rows,'Бекас',partial=True)
+          rows=wait(lambda r:has(r,'Бекас') and has(r,'К списку') and not has(r,'Проверяем иллюстрацию…'),'animal detail')
+          capture('05-animal-detail')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Бекас') and has(r,'Поиск'),'system Back to animal list')
+          adb('shell','input','keyevent','4')
+          rows=wait(hub,'system Back to reference hub')
+          tap(rows,'Рыбы',partial=True)
+          rows=wait(lambda r:has(r,'Поиск') and has(r,'Амурская щука'),'fish encyclopedia')
+          capture('06-fish')
+          tap(rows,'Амурская щука',partial=True)
+          rows=wait(lambda r:has(r,'Амурская щука') and has(r,'К списку') and not has(r,'Проверяем иллюстрацию…'),'fish detail')
+          capture('07-fish-detail')
+          gallery_notes=[]
+          try:
+              rows=scroll(rows,'Следующее фото')
+              tap(rows,'Следующее фото',partial=True)
+              rows=wait(lambda r:has(r,'2 / 3'),'Amur pike second gallery page')
+              capture('20-fish-gallery-second')
+              rows=scroll(rows,'О фото')
+              tap(rows,'О фото',partial=True)
+              rows=wait(lambda r:has(r,'Фото: Andshel') or has(r,'Фото: LukaE'),'current photo attribution')
+              capture('21-fish-gallery-credit')
+              gallery_notes.append('gallery=SECOND_AND_CREDIT')
+          except Exception as e:
+              gallery_notes.append('gallery=NOT_CAPTURED '+type(e).__name__)
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Амурская щука') and has(r,'Поиск'),'back to fish list')
+          adb('shell','input','keyevent','4')
+          rows=wait(hub,'back to hub from fish')
+          tap(rows,'Баллистика: общая теория и безопасность',partial=True)
+          rows=wait(lambda r:has(r,'Общее образование · без расчётов'),'general reference only')
+          capture('08-general-reference')
+          adb('shell','input','keyevent','4')
+          rows=wait(hub,'back from general reference')
+          rows=scroll(rows,'Природа и библиотека')
+          tap(rows,'Природа и библиотека',partial=True)
+          rows=wait(lambda r:has(r,'Растения') and has(r,'Грибы') and has(r,'Сезонные наблюдения'),'Nature library categories')
+          capture('23-nature-hub')
+          tap(rows,'Растения',partial=False)
+          rows=wait(lambda r:has(r,'Поиск') and has(r,'Растения'),'reviewed plant list')
+          capture('24-nature-plants')
+          rows=scroll(rows,'Сосна обыкновенная')
+          tap(rows,'Сосна обыкновенная',partial=True)
+          rows=wait(lambda r:has(r,'К списку') and has(r,'Только для наблюдения.'),'Nature safe detail')
+          capture('25-nature-plant-detail')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Поиск'),'Nature detail back')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Растения') and has(r,'Грибы'),'Nature categories return')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:hub(r) or has(r,'Природа и библиотека'),'Nature back to reference')
+          rows=scroll(rows,'Животные',up=True)
+          tap(rows,'Карта',True)
+          rows=wait(lambda r:has(r,'Обзор Северной Евразии') and has(r,'Выбрать хозяйство или угодье'),'bundled overview and grounds entry')
+          capture('09-map')
+          tap(rows,'Выбрать хозяйство или угодье',partial=True)
+          rows=wait(lambda r:has(r,'Угодья и хозяйства'),'grounds directory')
+          capture('10-grounds')
+          tap(rows,'Карта',True)
+          rows=wait(lambda r:has(r,'Обзор Северной Евразии'),'Map return')
+          rows=scroll(rows,'Полевые инструменты')
+          tap(rows,'Полевые инструменты',partial=True)
+          rows=wait(lambda r:has(r,'Компас') and has(r,'Барометр') and has(r,'Форматы координат'),'Field tools menu')
+          capture('26-map-tools')
+          tap(rows,'Компас')
+          rows=wait(lambda r:has(r,'К инструментам') and has(r,'Компас'),'offline compass panel')
+          capture('27-compass')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Барометр') and has(r,'Форматы координат'),'Field tool back')
+          tap(rows,'Барометр')
+          rows=wait(lambda r:has(r,'Получить показание барометра') and has(r,'К инструментам'),'offline barometer panel')
+          capture('28-barometer')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Форматы координат') and has(r,'Компас'),'Field tool menu return')
+          tap(rows,'Форматы координат')
+          rows=wait(lambda r:has(r,'Широта, десятичные градусы') and has(r,'Долгота, десятичные градусы'),'manual coordinate form')
+          capture('29-coordinate-converter')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Компас') and has(r,'Барометр'),'coordinate form back')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Полевые инструменты') or has(r,'Обзор Северной Евразии'),'field tools back to map')
+          rows=scroll(rows,'Обзор Северной Евразии',up=True)
+          # Local route flow: make a synthetic route using the visible controls, never a GPS/provider.
+          route_guide='Список точек для подготовки. Не для навигации.'
+          route_allowed=('Маршруты','К карте','Новый маршрут','Название маршрута','Название точки',
+                         'Добавить точку','Сохранить','К списку',route_guide,'SyntheticRouteV111',
+                         'SyntheticStopV111','Без координат','Добавьте введённую точку перед сохранением.',
+                         'Пока нет сохранённых маршрутов.','Сохранено.','Точек: 1','Без координат: 1','Открыть')
+          def route_bounds(n):
+              b=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',n.get('bounds',''))
+              if not b: return None
+              x1,y1,x2,y2=map(int,b.groups())
+              return (x1,y1,x2,y2) if x2>x1 and y2>y1 else None
+          def route_node_info(n):
+              cls=n.get('class','')
+              cls=cls if cls in ('android.widget.EditText','android.widget.TextView','android.widget.Button','android.view.View') else 'other'
+              return (cls,n.get('enabled')=='true',n.get('clickable')=='true',route_bounds(n))
+          def route_ancestors(n):
+              parents=[]
+              for _ in range(5):
+                  n=node_parents.get(n)
+                  if n is None or n.get('package')!=package: break
+                  parents.append(n)
+              return parents
+          def route_diagnostic(rows,stage):
+              # Fixed synthetic labels and bounded ancestry metadata only, never raw XML/prefs.
+              hits=[]
+              for n in rows:
+                  vals=tuple(normalized(n.get(k,'')) for k in ('text','content-desc'))
+                  matched=[token for token in route_allowed if any(token in v for v in vals)]
+                  if not matched: continue
+                  parents=[route_node_info(p) for p in route_ancestors(n)[:3]]
+                  hits.append((matched,route_node_info(n),parents))
+              print('V111_ROUTE_R4_DIAG',stage,'imeConfirmed='+str(ime_confirmed()),'imeVisibleTop='+str(visible_ime_top()),repr(hits[:20])[:3000],flush=True)
+          def ime_confirmed():
+              # Diagnostic only: this global state may outlive the displayed IME. Never use it to issue Back.
+              try:
+                  info=adb('shell','dumpsys','input_method').decode('utf-8','replace')
+                  return bool(re.search(r'\b(?:mInputShown|mIsInputViewShown)=true\b',info))
+              except subprocess.SubprocessError:
+                  return False
+          def visible_ime_top():
+              # Independent visible nonempty IME inset used only for safe viewport geometry.
+              try:
+                  info=adb('shell','dumpsys','window','insets').decode('utf-8','replace')
+                  tops=[]
+                  for line in info.splitlines():
+                      if not re.search(r'\b(?:mType|type)=ime\b',line) or not re.search(r'\b(?:mVisible|visible)=true\b',line): continue
+                      frame=re.search(r'\b(?:mFrame|frame)=\[(\d+),(\d+)\]\[(\d+),(\d+)\]',line)
+                      if frame:
+                          x1,y1,x2,y2=map(int,frame.groups())
+                          if x2>x1 and y2>y1: tops.append(y1)
+                  return min(tops) if tops else None
+              except subprocess.SubprocessError:
+                  return None
+          def route_editor_visible(rows):
+              return any(has(rows,x) for x in ('Название маршрута','Название точки','Добавить точку','Сохранить','К списку'))
+          def route_swipe(rows,up=False):
+              # Gesture only within the actual route scroll container, clipped above
+              # a positively observed keyboard frame. Never send Back to dismiss an IME.
+              ime_top=visible_ime_top()
+              candidates=[]
+              for n in rows:
+                  if n.get('scrollable')!='true': continue
+                  b=route_bounds(n)
+                  if b is None: continue
+                  x1,y1,x2,y2=b
+                  if ime_top is not None: y2=min(y2,ime_top)
+                  if y2-y1>=180 and x2-x1>=100:
+                      candidates.append((y2-y1,x1,y1,x2,y2))
+              if not candidates:
+                  route_diagnostic(rows,'no-safe-route-scroll-viewport')
+                  raise AssertionError('No verified route scroll viewport; draft preserved')
+              _,x1,y1,x2,y2=max(candidates)
+              x=(x1+x2)//2; start=int(y1+(y2-y1)*.78); end=int(y1+(y2-y1)*.25)
+              if up: start,end=end,start
+              adb('shell','input','swipe',str(x),str(start),str(x),str(end),'350')
+          def route_scroll_to(rows,label,up=False):
+              for _ in range(6):
+                  matches=[n for n in rows if any(normalized(label) in normalized(n.get(k,'')) for k in ('text','content-desc')) and route_bounds(n)]
+                  ime_top=visible_ime_top()
+                  if any(ime_top is None or route_bounds(n)[3]<=ime_top for n in matches): return rows
+                  # Map/list entries outside the unsaved editor use the proven general scroll;
+                  # the unsaved editor must only use its actual app viewport.
+                  if route_editor_visible(rows): route_swipe(rows,up)
+                  else: swipe_content(rows,up)
+                  time.sleep(.6)
+                  rows=nodes()
+              route_diagnostic(rows,'scroll-'+label)
+              raise AssertionError('Route control not visible after bounded scroll: '+label)
+          def route_wait(predicate,stage,seconds=70):
+              deadline=time.monotonic()+seconds
+              rows=[]
+              while time.monotonic()<deadline:
+                  try:
+                      rows=nodes()
+                      if predicate(rows): return rows
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(.8)
+              route_diagnostic(rows,stage)
+              raise AssertionError('Actual route UI not verified: '+stage)
+          def exact_static(rows,text):
+              return any(normalized(n.get('text',''))==text and n.get('class')!='android.widget.EditText'
+                         and n.get('editable')!='true' and route_bounds(n) is not None
+                         for n in rows)
+          def route_tap_button(rows,label):
+              # Compose exposes a separate TextView label beneath its actual clickable Button.
+              # Resolve only the nearest enabled clickable ancestor, or a uniquely contained
+              # android.widget.Button if the accessibility hierarchy is flattened.
+              def matches(n):
+                  return label in (normalized(n.get('text','')),normalized(n.get('content-desc','')))
+              def fits(child,parent):
+                  cb,pb=route_bounds(child),route_bounds(parent)
+                  if cb is None or pb is None: return False
+                  a,b,c,d=cb; x,y,u,v=pb
+                  return x<=a<c<=u and y<=b<d<=v and v-y<=max(220,3*(d-b)) and abs((y+v)-(b+d))<=max(24,(v-y)//2)
+              def enabled_button(n,child,ancestral):
+                  if n.get('package')!=package or n.get('enabled')!='true' or n.get('clickable')!='true': return False
+                  if n.get('scrollable')=='true' or n.get('checkable')=='true' or not fits(child,n): return False
+                  cls=n.get('class','')
+                  if cls=='android.widget.Button': return True
+                  # Some Compose buttons use generic View in accessibility; only accept its direct
+                  # tight ancestor relationship, explicit focusability and sole exact label.
+                  if not ancestral or cls!='android.view.View' or n.get('focusable')!='true': return False
+                  content={normalized(v.get(k,'')) for v in n.iter('node') for k in ('text','content-desc') if normalized(v.get(k,''))}
+                  return content=={label} and not any(v.get('class')=='android.widget.EditText' for v in n.iter('node'))
+              candidates={}
+              for child in rows:
+                  if not matches(child) or child.get('enabled')!='true' or route_bounds(child) is None: continue
+                  nearest=next((n for n in [child]+route_ancestors(child) if n.get('clickable')=='true'),None)
+                  if nearest is not None:
+                      if enabled_button(nearest,child,True): candidates[nearest]=child
+                      continue
+                  flat=[n for n in rows if n.get('class')=='android.widget.Button' and enabled_button(n,child,False)]
+                  if len(flat)==1: candidates[flat[0]]=child
+              if len(candidates)!=1:
+                  route_diagnostic(rows,'button-parent-'+label)
+                  raise AssertionError('Unique actual enabled route button not verified: '+label)
+              parent,child=next(iter(candidates.items()))
+              x1,y1,x2,y2=route_bounds(child)
+              ime_top=visible_ime_top()
+              if ime_top is not None and y2>ime_top:
+                  route_diagnostic(rows,'button-covered-by-ime-'+label)
+                  raise AssertionError('Actual route button covered by visible IME: '+label)
+              print('V111_ROUTE_R4_BUTTON',label,'label',route_node_info(child),'parent',route_node_info(parent),flush=True)
+              adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
+          rows=route_scroll_to(rows,'Маршруты',up=True)
+          tap(rows,'Маршруты')
+          rows=route_wait(lambda r:has(r,'К карте') and has(r,'Новый маршрут') and has(r,route_guide)
+                    and has(r,'Пока нет сохранённых маршрутов.'),'empty actual local route library')
+          capture('33-route-list')
+          tap(rows,'Новый маршрут')
+          rows=route_wait(lambda r:has(r,'Название маршрута') and has(r,'Название точки') and has(r,route_guide),'actual route editor')
+          tap(rows,'Название маршрута',partial=True)
+          adb('shell','input','text','SyntheticRouteV111')
+          rows=route_wait(lambda r:has(r,'SyntheticRouteV111'),'synthetic route title entered')
+          rows=route_scroll_to(rows,'Название точки')
+          tap(rows,'Название точки',partial=True)
+          adb('shell','input','text','SyntheticStopV111')
+          rows=route_wait(lambda r:has(r,'SyntheticStopV111'),'synthetic route stop entered')
+          # Keep the draft intact: scroll to an unoccluded, actual button without Back.
+          rows=route_scroll_to(rows,'Добавить точку')
+          route_tap_button(rows,'Добавить точку')
+          time.sleep(.6)
+          rows=nodes()
+          # R3 established Back may close the editor after Add even while dumpsys
+          # reports IME shown. Do not send ANY Back with this unsaved draft.
+          # Log only bounded synthetic state immediately after the physical tap.
+          route_diagnostic(rows,'post-add-before-scroll')
+          if not route_editor_visible(rows):
+              raise AssertionError('Actual editor left after Add without any Back; investigate production UI')
+          # The added point appears ABOVE the input/button, often outside its previous viewport.
+          # Inspect the top of the editor before waiting for a static named point and null-coordinate label.
+          for _ in range(6):
+              if (has(rows,route_guide) and has(rows,'SyntheticRouteV111') and
+                      exact_static(rows,'SyntheticStopV111') and exact_static(rows,'Без координат')):
+                  break
+              route_swipe(rows,up=True)
+              time.sleep(.6)
+              rows=nodes()
+          rows=route_wait(lambda r:has(r,route_guide) and has(r,'SyntheticRouteV111') and
+                    exact_static(r,'SyntheticStopV111') and exact_static(r,'Без координат'),
+                    'named static coordinate-free stop added without Back',seconds=20)
+          capture('34-route-editor')
+          rows=route_scroll_to(rows,'Сохранить')
+          route_tap_button(rows,'Сохранить')
+          rows=route_wait(lambda r:has(r,'SyntheticRouteV111') and has(r,'Сохранено.') and
+                    has(r,'Точек: 1') and has(r,'Без координат: 1'),'confirmed actual route save')
+          capture('35-route-saved')
+          def read_synthetic_route():
+              # Debug-only run-as, from this disposable fresh app. Never store or print preference data.
+              raw=adb('exec-out','run-as',package,'cat','shared_prefs/dikora_routes_v1.xml')
+              strings=ET.fromstring(raw).findall("./string[@name='routes']")
+              assert len(strings)==1 and strings[0].text
+              library=json.loads(strings[0].text)
+              assert library['version']==1 and len(library['routes'])==1
+              r=library['routes'][0]
+              assert r['title']=='SyntheticRouteV111' and r['id'] and r['returnToStart'] is False
+              assert len(r['stops'])==1 and r['stops'][0]['title']=='SyntheticStopV111'
+              assert r['stops'][0]['id'] and r['stops'][0]['lat'] is None and r['stops'][0]['lon'] is None
+              return r
+          persisted=read_synthetic_route()
+          rows=route_scroll_to(rows,'К карте',up=True)
+          tap(rows,'К карте')
+          rows=route_wait(lambda r:has(r,'Обзор Северной Евразии'),'routes back to bundled map')
+          # Force-stop before reopening; proves fresh-process reading rather than retained Compose state.
+          adb('shell','am','force-stop',package)
+          assert read_synthetic_route()==persisted
+          adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+          rows=route_wait(lambda r:tabs<=labels(r),'fresh process five tabs')
+          tap(rows,'Карта',True)
+          rows=route_wait(lambda r:has(r,'Маршруты'),'fresh process map route entry')
+          tap(rows,'Маршруты')
+          rows=route_wait(lambda r:has(r,'SyntheticRouteV111') and has(r,'Точек: 1') and
+                    has(r,'Без координат: 1') and has(r,route_guide),'actual route reopened from storage')
+          rows=route_scroll_to(rows,'Открыть')
+          tap(rows,'Открыть')
+          rows=route_wait(lambda r:has(r,'SyntheticRouteV111') and exact_static(r,'SyntheticStopV111') and
+                    exact_static(r,'Без координат') and has(r,route_guide),'reopened exact named stop; not for navigation')
+          assert read_synthetic_route()==persisted
+          adb('shell','input','keyevent','4')
+          rows=route_wait(lambda r:has(r,'SyntheticRouteV111') and has(r,'К карте'),'route editor system Back to list')
+          adb('shell','input','keyevent','4')
+          rows=route_wait(lambda r:has(r,'Обзор Северной Евразии'),'route list system Back to map')
+          tap(rows,'Главная',True)
+          rows=wait(lambda r:tabs<=labels(r),'home return')
+          rows=scroll(rows,'Подготовка к выезду')
+          tap(rows,'Подготовка к выезду',partial=True)
+          rows=wait(lambda r:has(r,'Что взять?'),'preparation editor')
+          capture('11-preparation')
+          rows=scroll(rows,'Снаряжение')
+          tap(rows,'Снаряжение')
+          rows=wait(lambda r:has(r,'К подготовке') and has(r,'Добавить'),'ordinary local gear catalogue')
+          capture('30-gear-list')
+          tap(rows,'Добавить')
+          rows=wait(lambda r:has(r,'Новый предмет') and has(r,'Название') and has(r,'Количество'),'ordinary gear form')
+          capture('31-gear-editor')
+          tap(rows,'Название',partial=True)
+          adb('shell','input','text','SyntheticGearItem')
+          rows=wait(lambda r:has(r,'SyntheticGearItem'),'synthetic gear draft')
+          rows=scroll(rows,'Сохранить')
+          tap(rows,'Сохранить')
+          rows=wait(lambda r:has(r,'SyntheticGearItem') and has(r,'Сохранено.'),'confirmed synthetic gear item')
+          capture('32-gear-saved')
+          rows=scroll(rows,'К подготовке',up=True)
+          tap(rows,'К подготовке')
+          rows=wait(lambda r:has(r,'Что взять?'),'gear back to preparation')
+          rows=scroll(rows,'Снаряжение')
+          tap(rows,'Снаряжение')
+          rows=wait(lambda r:has(r,'SyntheticGearItem') and has(r,'Количество: 1'),'gear reopened from actual local storage')
+          rows=scroll(rows,'К подготовке',up=True)
+          tap(rows,'К подготовке')
+          rows=wait(lambda r:has(r,'Что взять?'),'gear reopened back to preparation')
+          tap(rows,'Сообщество',True)
+          rows=wait(lambda r:has(r,'Локальная подготовка · сетевые функции не подключены'),'local-only community status')
+          capture('12-community')
+          tap(rows,'Настройки',True)
+          rows=wait(lambda r:has(r,'DALVETER') and has(r,'Гость · локальный профиль'),'settings and profile')
+          capture('13-settings-light')
+          # All 13 standard screens and navigation already captured. Check the extra appearance control separately.
+          notes=gallery_notes.copy()
+          try:
+              rows=scroll(rows,'Стиль')
+              assert has(rows,'оформление'), 'appearance label incomplete'
+              capture('14-settings-appearance')
+              tap(rows,'Стиль',partial=True)
+              rows=wait(lambda r:has(r,'Стиль приложения') and has(r,'Назад'),'actual appearance editor')
+              capture('15-appearance-editor')
+              notes.append('appearanceEntry=OPENED')
+              adb('shell','input','keyevent','4')
+              rows=wait(lambda r:tabs<=labels(r) and (has(r,'Тёмная тема') or has(r,'Гость · локальный профиль')),'return from appearance')
+          except Exception as e:
+              notes.append('appearanceEntry=NOT_VERIFIED '+type(e).__name__)
+              rows=nodes()
+              if has(rows,'Стиль приложения') or has(rows,'Назад'): adb('shell','input','keyevent','4'); rows=nodes()
+          # Standard screens cannot be lost because a supplementary capture is unavailable.
+          try:
+              rows=scroll(rows,'Тёмная тема',up=has(rows,'Стиль'))
+              switches=[n for n in rows if n.get('class')=='android.widget.Switch' and n.get('checkable')=='true']
+              assert len(switches)==1
+              n=switches[0]
+              if n.get('checked')!='true':
+                  x1,y1,x2,y2=map(int,re.findall(r'\d+',n.get('bounds','')))
+                  adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
+              rows=wait(lambda r:any('Палитра:' in v and 'Тёмная' in v for v in labels(r)),'dark persisted')
+              tap(rows,'Справочник',True)
+              rows=wait(hub,'dark reference hub')
+              capture('16-reference-hub-dark')
+              tap(rows,'Главная',True)
+              rows=wait(lambda r:tabs<=labels(r) and has(r,'Погода'),'dark home')
+              capture('17-home-dark')
+              notes.append('dark=2')
+          except Exception as e:
+              notes.append('dark=NOT_CAPTURED '+type(e).__name__)
+          try:
+              adb('shell','wm','size','880x2320')
+              adb('shell','settings','put','system','font_scale','2.0')
+              adb('shell','am','force-stop',package)
+              adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+              rows=wait(lambda r:has(r,'Справочник') and has(r,'Главная'),'compact bottom navigation')
+              tap(rows,'Справочник',True)
+              rows=wait(lambda r:has(r,'Животные') and not has(r,'Поиск'),'compact hub')
+              capture('18-reference-hub-320dp-200pct-top')
+              rows=scroll(rows,'Баллистика: общая теория и безопасность')
+              capture('19-reference-hub-320dp-200pct-bottom')
+              notes.append('compact=2')
+          except Exception as e:
+              notes.append('compact=NOT_CAPTURED '+type(e).__name__)
+          adb('shell','rm','-f','/data/local/tmp/dv-v1.xml')
+          assert adb('shell','pidof',package).strip()
+          assert len(list(screen_dir.glob('*.png')))>=27
+          receipt='V111_SYNTHETIC_LAUNCH_PASS api35 fiveTabs=1 referenceVerticalHub=1 animals=1 fish=1 bundledMap=1 grounds=1 preparation=1 communityLocal=1 settings=1 weatherOffline=1 details2=1 generalReference=1 moonOffline=1 nature=1 fieldTools=1 ordinaryGearSaveReopen=1 localRouteSaveReopen=1 localRouteNullCoordinates=1 localRouteFreshProcess=1 actualScreens='+str(len(list(screen_dir.glob('*.png'))))+' onlineMapConsent=0 physicalPhone=0 runnerDebugSignatureOnly=1 '+ ' '.join(notes)
+          Path(sys.argv[1]).write_text(receipt+'\n',encoding='utf-8')
+          print(receipt)
+          PYCODE
+          adb logcat -d -b crash -t 300 > "$RUNNER_TEMP/pilot-crash.log"
+          ! grep -F 'ru.dikora.app.v1pilot' "$RUNNER_TEMP/pilot-crash.log"
+          touch "$RUNNER_TEMP/pilot-evidence/smoke-pass"
+      - name: Encrypt private APK only after manifest and emulator verification
+        id: encrypt
+        shell: bash
+        run: |
+          set -euo pipefail
+          ev="$RUNNER_TEMP/pilot-evidence"
+          test -f "$ev/manifest-pass" && test -f "$ev/smoke-pass"
+          cert="$RUNNER_TEMP/recipient-cert.pem"
+          cat > "$cert" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEPTCCAqWgAwIBAgIUWfbGtxAva1kOgSOk8YAbUVWcwtgwDQYJKoZIhvcNAQEL
+          BQAwLjEsMCoGA1UEAwwjREFMVkVURVIgVjEgdGVzdCBhcnRpZmFjdCByZWNpcGll
+          bnQwHhcNMjYxMjI5MDUwNjIyWhcNMjcwMTEyMDUwNjIyWjAuMSwwKgYDVQQDDCNE
+          QUxWRVRFUiBWMSB0ZXN0IGFydGlmYWN0IHJlY2lwaWVudDCCAaIwDQYJKoZIhvcN
+          AQEBBQADggGPADCCAYoCggGBANdWFcL17l2vQ+Gq+63UVbJGpUriC9ikaKWfzP8A
+          yLMMMYTNuG3TWQg/fk065fTYbwl9IwPG3LbxOTyFx+B4Ggmjhul/Z23ebiwN3oxk
+          G38fmSt8ROg/pq3zuciKCpKVlU2EZnQmjNkggjbhVmUfbLp5MGlCYsJUEACutzRW
+          4sXL9QnZ7FsMJTdHcMHfm98NGph9jA4iuHLClcunDpZmpNxAeOl1AXLjrIcabxhY
+          jMQAezB3gnPm8iuonmvalRnlfs3z3yQI95bh9aD8RIoitp7hdSWs0LkloazCvOJB
+          OBztMwDUsTMSBKXTayQWEbdlqnlZIdq9vrFuyyIR+ETv3qfTOL3QauSI3h3YujLQ
+          9HrbeBE5MBRSKXWVhJoGR16EX4XKQ8U1sXtemyAQZmE6zifOcrsoODnkB0jfaol/
+          8xj88lqqy86VR8xG9270lfKSsDD6ki+YoI8D0L3vEn91zmrI2mTXphF00nhirw3f
+          cCeTH1X4uj0VkbK1/l980nhnHwIDAQABo1MwUTAdBgNVHQ4EFgQUP1l5o95HcOs2
+          vQAzfGz3lJ4+7U4wHwYDVR0jBBgwFoAUP1l5o95HcOs2vQAzfGz3lJ4+7U4wDwYD
+          VR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAXFRj+C5pLzK3vjD6N3s9
+          pX2mOIBln9vfFUJvTTxZTE5vrRR0lyE3iVO5LW2ZFgBi+Vz4nFNIWzHcC38a4j2N
+          70JNiNq72Pal5+7YVB1G523za3OzFKuEN4BqEMNr7ff4d5uVj5XTUQvpdF0tINoY
+          jcY+xj5Z+VwZ/kyjojKwLGIMTOv0sMq4t/LGE63fzWS6cqXaYjuxzEo40JlxQ857
+          IXAkCRtMpaoj308JYrpH7Ynm6Xh506tRjySFqx9Ju1PptgeSmB2UF4UorAgrTA4k
+          GMC5FhJSozYiNq4Gxx5SyQzCMGllUny3PinuIARMeOM5THs7hi317QwQaM16tKXq
+          qiMi95QK3mobcCLrT0OiRkADH7v0Cq8O8JqmFT4vVMGfSJwJlvX79XIS7imO9WMW
+          Yo8jQpEmhWvn+ZPHsKNJT0ft8FQfy67MFiD9dxB2TodXBMQ8sGvYO1Slg4ODnSXz
+          ouiRY/TA0lCT2s1h9IQuQTXA+3rAjTcmuikPLxcZu4k/
+          -----END CERTIFICATE-----
+          CERT
+          test "$(openssl x509 -in "$cert" -noout -fingerprint -sha256 | cut -d= -f2)" = '42:90:27:C8:29:F7:E3:CD:3E:3F:49:67:9C:75:2E:7C:EA:62:3F:1F:4E:0D:D2:1F:FE:91:14:77:2D:93:A6:C4'
+          openssl x509 -in "$cert" -checkend 0 -noout
+          out="$RUNNER_TEMP/private-pilot-upload"
+          mkdir -p "$out"
+          openssl cms -encrypt -aes-256-gcm -binary -in app/build/outputs/apk/debug/app-debug.apk -outform DER -out "$out/pilot.apk.cms" "$cert"
+          (cd "$out"; sha256sum pilot.apk.cms > cms-sha256.txt)
+          cp "$ev/"{source.txt,apk-sha256.txt,apk-bytes.txt,debug-signature.txt,manifest-policy.json,badging.txt,resolved-cache-sha256.txt,zipalign.txt,smoke.txt,native-allowlist.txt} "$out/"
+          test "$(find "$out" -maxdepth 1 -type f -name '*.apk' -o -name '*.aab' | wc -l)" = 0
+          test -s "$out/pilot.apk.cms"
+          cat "$out/cms-sha256.txt"
+          mkdir -p "$RUNNER_TEMP/v1-chunks" "$RUNNER_TEMP/v1-receipts"
+          split -b 20m -d -a 2 "$out/pilot.apk.cms" "$RUNNER_TEMP/v1-chunks/chunk-"
+          cp "$out/"*.txt "$out/"*.json "$RUNNER_TEMP/v1-receipts/"
+          (cd "$RUNNER_TEMP/v1-chunks"; sha256sum chunk-* > "$RUNNER_TEMP/v1-receipts/chunks-sha256.txt")
+          count="$(find "$RUNNER_TEMP/v1-chunks" -maxdepth 1 -type f | wc -l)"
+          test "$count" -ge 1 && test "$count" -le 8
+          mkdir -p "$RUNNER_TEMP/v111-capture-r4-cms"
+          python3 - "$ev" "$RUNNER_TEMP/v111-capture-r4.zip" <<'PY'
+          import sys,zipfile
+          from pathlib import Path
+          ev=Path(sys.argv[1]); files=sorted((ev/'screens').glob('*.png'))
+          mandatory={x+'.png' for x in ['01-home-light', '02-weather-hub', '03-reference-hub-light', '04-animals', '05-animal-detail', '06-fish', '07-fish-detail', '08-general-reference', '09-map', '10-grounds', '11-preparation', '12-community', '13-settings-light', '22-moon-offline', '23-nature-hub', '24-nature-plants', '25-nature-plant-detail', '26-map-tools', '27-compass', '28-barometer', '29-coordinate-converter', '30-gear-list', '31-gear-editor', '32-gear-saved', '33-route-list', '34-route-editor', '35-route-saved']}
+          optional={x+'.png' for x in ['14-settings-appearance', '15-appearance-editor', '16-reference-hub-dark', '17-home-dark', '18-reference-hub-320dp-200pct-top', '19-reference-hub-320dp-200pct-bottom', '20-fish-gallery-second', '21-fish-gallery-credit']}
+          actual={p.name for p in files}
+          assert mandatory<=actual<=mandatory|optional,(sorted(mandatory-actual),sorted(actual-mandatory-optional))
+          assert len(actual)==len(files) and 27<=len(files)<=35
+          import re
+          receipt=(ev/'smoke.txt').read_text()
+          assert all(marker in receipt for marker in ('localRouteSaveReopen=1','localRouteNullCoordinates=1','localRouteFreshProcess=1'))
+          match=re.search(r'\bactualScreens=(\d+)\b',receipt)
+          assert match and int(match.group(1))==len(files), (match.group(1) if match else None,len(files))
+          for p in files:
+              assert 1000<p.stat().st_size<10*1024*1024
+              with p.open('rb') as f: assert f.read(8)==b'\x89PNG\r\n\x1a\n'
+          with zipfile.ZipFile(sys.argv[2],'w',zipfile.ZIP_DEFLATED) as z:
+              for p in files: z.write(p,p.name)
+              for n in ('source.txt','smoke.txt','apk-sha256.txt','manifest-policy.json'): z.write(ev/n,n)
+              z.writestr('provenance.txt','Actual Android 15 emulator capture of runner-signed build, not a physical phone or locally re-signed user copy. No online map consent. Route and gear data are synthetic; named route point has no coordinates. No physical navigation.\n')
+          with zipfile.ZipFile(sys.argv[2]) as z: assert z.testzip() is None
+          PY
+          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/v111-capture-r4.zip" -outform DER -out "$RUNNER_TEMP/v111-capture-r4-cms/capture.zip.cms" "$cert"
+          (cd "$RUNNER_TEMP/v111-capture-r4-cms"; sha256sum capture.zip.cms > cms-sha256.txt)
+          printf 'V111_CAPTURE_ZIP '; sha256sum "$RUNNER_TEMP/v111-capture-r4.zip" | cut -d' ' -f1
+          echo "part_count=$count" >> "$GITHUB_OUTPUT"
+          printf "V1_CMS_PARTS=%s\n" "$count"
+      - name: Upload encrypted actual emulator screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v111-r4-screens-cms
+          path: ${{ runner.temp }}/v111-capture-r4-cms/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload small verified receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-receipts
+          path: ${{ runner.temp }}/v1-receipts/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 00
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 1 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-00
+          path: ${{ runner.temp }}/v1-chunks/chunk-00
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 01
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 2 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-01
+          path: ${{ runner.temp }}/v1-chunks/chunk-01
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 02
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 3 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-02
+          path: ${{ runner.temp }}/v1-chunks/chunk-02
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 03
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 4 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-03
+          path: ${{ runner.temp }}/v1-chunks/chunk-03
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 04
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 5 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-04
+          path: ${{ runner.temp }}/v1-chunks/chunk-04
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 05
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 6 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-05
+          path: ${{ runner.temp }}/v1-chunks/chunk-05
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 06
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 7 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-06
+          path: ${{ runner.temp }}/v1-chunks/chunk-06
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 07
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 8 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-07
+          path: ${{ runner.temp }}/v1-chunks/chunk-07
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup raw package and emulator captures
+        if: always()
+        shell: bash
+        run: |
+          rm -f app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/v111-capture-r4.zip"
+          rm -rf "$RUNNER_TEMP/pilot-evidence/screens"
+
