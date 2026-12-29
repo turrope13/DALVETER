@@ -1,5 +1,7 @@
 package ru.dikora.app.data.map
 
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import android.content.Context
 import android.content.SharedPreferences
 import java.nio.ByteBuffer
@@ -45,6 +47,12 @@ internal fun decodeRouteImportSnapshot(bytes: ByteArray, checkCancellation: () -
     return root.optJSONObject("routeStudioSnapshot") ?: root
 }
 
+// Last claimed editor write for this process only. No route data retained.
+internal enum class EditorWrite { WRITING, CONFIRMED, UNCONFIRMED }
+internal data class EditorReceipt(val number: Long, val json: Boolean, val state: EditorWrite)
+private val lastEditorWrite = MutableStateFlow<EditorReceipt?>(null)
+internal val editorWriteStatus = lastEditorWrite.asStateFlow()
+
 class RouteStore internal constructor(private val prefs: SharedPreferences) {
     constructor(context: Context) : this(context.applicationContext.getSharedPreferences("dikora_routes_v1", Context.MODE_PRIVATE))
 
@@ -72,6 +80,9 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
 
     /** A null baseline means creation only. An edited or deleted route must never be silently replaced. */
     fun saveIfUnchanged(route: SavedRoute, expected: SavedRoute?): Result<Unit> =
+        saveIfUnchanged(route, expected, null)
+
+    internal fun saveIfUnchanged(route: SavedRoute, expected: SavedRoute?, claimWrite: (() -> Unit)?): Result<Unit> =
         withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
             synchronized(lock) {
                 runCatching {
@@ -85,7 +96,14 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
                     val candidate = if (expected == null) canonicalNewRouteZeros(route) else route
                     // An earlier failed disk write can already have changed preferences in memory.
                     // Confirm even a no-op retry, without changing route order.
-                    write(if (current == candidate) routes else routes.filterNot { it.id == candidate.id } + candidate)
+                    // Preserve existing library order: an edit replaces the same CAS slot;
+                    // a verified creation appends exactly one route.
+                    val updated = when {
+                        current == candidate -> routes
+                        current == null -> routes + candidate
+                        else -> routes.map { if (it.id == candidate.id) candidate else it }
+                    }
+                    write(updated, claimWrite)
                 }
             }
         }
@@ -287,7 +305,11 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
     }
 
     /** Additive import only. Rechecks conflicts under the same lock as the write. */
-    fun mergeImport(snapshot: JSONObject, existingPlanIds: Set<String>): Result<RouteImportPreview> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
+    fun mergeImport(snapshot: JSONObject, existingPlanIds: Set<String>): Result<RouteImportPreview> =
+        mergeImport(snapshot, existingPlanIds, null)
+
+    internal fun mergeImport(snapshot: JSONObject, existingPlanIds: Set<String>,
+        claimWrite: (() -> Unit)?): Result<RouteImportPreview> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
         synchronized(lock) {
             runCatching {
                 val (stable, local, incoming) = prepareImport(snapshot)
@@ -298,12 +320,16 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
                 require(links.keys().asSequence().all { it in existingPlanIds }) { "Экспедиция не найдена" }
                 // An identical import still needs durable confirmation after an uncertain write.
                 val ids = local.mapTo(hashSetOf()) { it.id }
-                val editor = prefs.edit().putString("routes", encodeLibrary(local + incoming.filter { it.id !in ids }))
-                links.keys().forEach { planId -> editor.putString("plan_route:" + planId, links.get(planId) as String) }
-                check(editor.commit()) { "Запись импорта на диск не подтверждена" }
-                check(read() == local + incoming.filter { it.id !in ids } &&
-                    links.keys().asSequence().all { prefs.getString("plan_route:" + it, null) == links.getString(it) }) {
-                    "Импорт не подтверждён повторным чтением"
+                val updated = local + incoming.filter { it.id !in ids }
+                val encoded = encodeLibrary(updated)
+                confirmWrite(claimWrite, json = true) {
+                    val editor = prefs.edit().putString("routes", encoded)
+                    links.keys().forEach { planId -> editor.putString("plan_route:" + planId, links.get(planId) as String) }
+                    check(editor.commit()) { "Запись импорта на диск не подтверждена" }
+                    check(read() == updated &&
+                        links.keys().asSequence().all { prefs.getString("plan_route:" + it, null) == links.getString(it) }) {
+                        "Импорт не подтверждён повторным чтением"
+                    }
                 }
                 preview
             }
@@ -388,11 +414,30 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         }
     }
 
-    private fun write(routes: List<SavedRoute>) {
+    private fun write(routes: List<SavedRoute>, claimWrite: (() -> Unit)? = null) {
         // A readable newer document may contain fields this version cannot preserve.
         read(forMutation = true)
-        check(prefs.edit().putString("routes",encodeLibrary(routes)).commit()) { "Запись маршрутов на диск не подтверждена" }
-        check(read() == routes) { "Запись маршрутов не подтверждена повторным чтением" }
+        val encoded = encodeLibrary(routes)
+        confirmWrite(claimWrite, json = false) {
+            check(prefs.edit().putString("routes", encoded).commit()) { "Запись маршрутов на диск не подтверждена" }
+            check(read() == routes) { "Запись маршрутов не подтверждена повторным чтением" }
+        }
+    }
+
+    // Both callers hold the same route lock and restore guard through readback.
+    private fun confirmWrite(claim: (() -> Unit)?, json: Boolean, commitAndVerify: () -> Unit) {
+        if (claim == null) return commitAndVerify()
+        claim()
+        val receipt = EditorReceipt((lastEditorWrite.value?.number ?: 0L) + 1L, json, EditorWrite.WRITING)
+        lastEditorWrite.value = receipt
+        var confirmed = false
+        try {
+            commitAndVerify()
+            confirmed = true
+        } finally {
+            lastEditorWrite.value = receipt.copy(state =
+                if (confirmed) EditorWrite.CONFIRMED else EditorWrite.UNCONFIRMED)
+        }
     }
 
     private fun requireKnownFields(value: JSONObject, known: Set<String>) {

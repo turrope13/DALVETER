@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import ru.dikora.app.data.map.RouteStore
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.gear.GearRepository
@@ -31,7 +32,8 @@ import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 
 /** Next pilot only. Retains the V1 package and local stores without initializing unrelated modules. */
 @Composable
-internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryOverride: GearRepository? = null) {
+internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryOverride: GearRepository? = null,
+    routeStoreOverride: RouteStore? = null, routeWriterOverride: LocalRouteWriter? = null) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
@@ -45,6 +47,11 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
         gearRepositoryOverride ?: GearRepository(SharedPreferencesGearStorage(appContext), InternalGearPhotoStorage(appContext))
     }
     val gearWriteBusy = remember { mutableStateOf(false) }
+    val routeStore = remember(appContext, routeStoreOverride) { routeStoreOverride ?: RouteStore(appContext) }
+    val routeWriter = remember(routeStoreOverride, routeWriterOverride) {
+        routeWriterOverride ?: if (routeStoreOverride == null) processLocalRouteWriter else LocalRouteWriter()
+    }
+    val navigationLock = remember(routeWriter) { derivedStateOf { gearWriteBusy.value || routeWriter.busy.value } }
     val gearNotice = rememberSaveable { mutableStateOf<String?>(null) }
     var selectedGround by remember { mutableStateOf<V1MapGroundSelection?>(null) }
     var weatherOpen by rememberSaveable { mutableStateOf(false) }
@@ -107,12 +114,16 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
             }
         } else ReleaseV102Shell(
             profileRegionId = settings.homeRegionId,
-            navigationLock = gearWriteBusy,
+            navigationLock = navigationLock,
             homeContent = { openPreparation ->
                 ReleaseV2HomeScreen(onOpenWeather = { weatherOpen = true }, onOpenPreparation = openPreparation)
             },
-            mapContent = { openGrounds, openTools ->
-                V1FieldMapScreen(selectedGround = selectedGround, onOpenGrounds = openGrounds, onOpenTools = openTools)
+            mapContent = { openGrounds, openTools, openRoutes ->
+                V1FieldMapScreen(selectedGround = selectedGround, onOpenGrounds = openGrounds,
+                    onOpenTools = openTools, onOpenRoutes = openRoutes)
+            },
+            routesContent = { close ->
+                ReleaseV111LocalRouteScreen(routeStore, routeWriter, navigationLock, close)
             },
             groundsContent = { openMap ->
                 Column(Modifier.fillMaxSize()) {
@@ -161,7 +172,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                         DalveterBackAction(label = "На главную", onClick = close)
                     }
                     Box(Modifier.fillMaxWidth().weight(1f)) {
-                        ReleaseV1PreparationScreen(onOpenGear = { if (!gearWriteBusy.value) gearOpen = true })
+                        ReleaseV1PreparationScreen(onOpenGear = { if (!navigationLock.value) gearOpen = true })
                     }
                 }
             },

@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -101,6 +102,7 @@ internal fun V1FieldMapScreen(
     onOpenGrounds: () -> Unit,
     onlineProvider: MapBasemapProvider = remember { OnlineRasterBasemapProvider() },
     onOpenTools: (() -> Unit)? = null,
+    onOpenRoutes: (() -> Unit)? = null,
 ) {
     // Network consent applies only while this map view is open.
     var online by remember { mutableStateOf(false) }
@@ -197,6 +199,20 @@ internal fun V1FieldMapScreen(
                 if (LocalDensity.current.fontScale <= 1.4f) {
                     ReleaseV103Chevron()
                 }
+            }
+        }
+
+        onOpenRoutes?.let { open ->
+            Surface(
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                    .testTag("v111-route-open").clickable(role = Role.Button, onClick = open),
+                shape = RoundedCornerShape(DalveterRadius.card),
+                color = surfaces.cardElevated,
+                border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+            ) {
+                Text("Маршруты", modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                    color = tokens.ink)
             }
         }
 

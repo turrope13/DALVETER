@@ -298,7 +298,8 @@ internal fun ReleaseV106ReferenceHub(
 @Composable
 internal fun ReleaseV102Shell(
     homeContent: @Composable (openPreparation: () -> Unit) -> Unit,
-    mapContent: @Composable (openGrounds: () -> Unit, openTools: () -> Unit) -> Unit,
+    mapContent: @Composable (openGrounds: () -> Unit, openTools: () -> Unit, openRoutes: () -> Unit) -> Unit,
+    routesContent: @Composable (close: () -> Unit) -> Unit,
     groundsContent: @Composable (openMap: () -> Unit) -> Unit,
     communityContent: @Composable (goHome: () -> Unit) -> Unit,
     referenceContent: @Composable (ReleaseV102Reference, onBack: () -> Unit) -> Unit,
@@ -312,6 +313,7 @@ internal fun ReleaseV102Shell(
     var referenceSection by rememberSaveable { mutableStateOf<String?>(null) }
     var mapTool by rememberSaveable { mutableStateOf<MapToolPage?>(null) }
     var grounds by rememberSaveable { mutableStateOf(false) }
+    var routes by rememberSaveable { mutableStateOf(false) }
     var preparing by rememberSaveable { mutableStateOf(false) }
     val tab = ReleaseV102Tab.entries.firstOrNull { it.name == selected } ?: ReleaseV102Tab.HOME
     val activeReference = ReleaseV102Reference.entries.firstOrNull { it.name == referenceSection }
@@ -322,6 +324,7 @@ internal fun ReleaseV102Shell(
         selected = ReleaseV102Tab.HOME.name
         mapTool = null
         grounds = false
+        routes = false
         preparing = false
     }
 
@@ -331,6 +334,7 @@ internal fun ReleaseV102Shell(
             tab == ReleaseV102Tab.HOME && preparing -> preparing = false
             tab == ReleaseV102Tab.MAP && mapTool != null -> mapTool = mapTool?.parent()
             tab == ReleaseV102Tab.MAP && grounds -> grounds = false
+            tab == ReleaseV102Tab.MAP && routes -> routes = false
             tab == ReleaseV102Tab.REFERENCE && activeReference != null -> referenceSection = null
             else -> goHome()
         }
@@ -345,6 +349,7 @@ internal fun ReleaseV102Shell(
             ReleaseV102BottomBar(tab, enabled = navigationLock?.value != true) { item ->
                 if (navigationLock?.value == true) return@ReleaseV102BottomBar
                 mapTool = null
+                routes = false
                 if (item == tab) {
                     // Pocket Casts pattern: tapping the active tab resets its inner stack to root
                     when (item) {
@@ -369,14 +374,17 @@ internal fun ReleaseV102Shell(
                     ReleaseV102Tab.HOME -> if (preparing) holder.SaveableStateProvider("preparation") {
                         preparationContent { if (navigationLock?.value != true) preparing = false }
                     } else holder.SaveableStateProvider("home") { homeContent { preparing = true } }
-                    ReleaseV102Tab.MAP -> if (grounds) holder.SaveableStateProvider("grounds") {
+                    ReleaseV102Tab.MAP -> if (routes) holder.SaveableStateProvider("routes") {
+                        routesContent { if (navigationLock?.value != true) routes = false }
+                    } else if (grounds) holder.SaveableStateProvider("grounds") {
                         groundsContent { grounds = false }
                     } else {
                         val page = mapTool
                         if (page != null) {
                             MapFieldTools(page) { mapTool = it }
                         } else holder.SaveableStateProvider("map") {
-                            mapContent({ grounds = true }, { mapTool = MapToolPage.MENU })
+                            mapContent({ grounds = true }, { mapTool = MapToolPage.MENU },
+                                { if (navigationLock?.value != true) routes = true })
                         }
                     }
                     ReleaseV102Tab.COMMUNITY -> holder.SaveableStateProvider("community") { communityContent { goHome() } }
