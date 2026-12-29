@@ -35,6 +35,9 @@ internal fun metCityPilotEnabled() = BuildConfig.DEBUG &&
 private const val MET_CONTACT = "https://github.com/turrope13/DALVETER"
 private class MetCityGrant
 
+internal fun metCityLiveAccess(inUse: () -> Boolean, allowed: () -> Boolean, online: () -> Boolean): () -> MetForegroundAccess =
+    { MetForegroundAccess(inUse(), online(), publicCityConsent = allowed()) }
+
 @Composable
 internal fun MetCityPilotForecast(render: @Composable (WeatherForecastResult.Available, MetRegionCenters.Center) -> Unit) {
     if (!metCityPilotEnabled()) return
@@ -120,16 +123,18 @@ private fun MetCityPilotForCenter(
                 try {
                     val (fresh, cached) = withContext(Dispatchers.IO) {
                         val worker = coroutineContext
-                        val allowed = { inUse.get() && grantedCity.get() === grant && metCityPilotEnabled() }
+                        val settings = LocalStore(context.applicationContext)
+                        val allowed = { inUse.get() && grantedCity.get() === grant && metCityPilotEnabled() &&
+                            runCatching { settings.homeRegionId == center.regionId }.getOrDefault(false) }
                         val manager = context.getSystemService(ConnectivityManager::class.java)
-                        val online = runCatching {
+                        val online = { runCatching {
                             manager?.let { it.getNetworkCapabilities(it.activeNetwork)
                                 ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) } == true
-                        }.getOrDefault(false)
+                        }.getOrDefault(false) }
                         val storage = SharedPreferencesWeatherStorage.cityPilot(context)
                         val existing = storage.load() as? WeatherLoadResult.Success
                         val prepared = existing != null && (location in existing.locations ||
-                            (allowed() && storage.update { state ->
+                            (allowed() && storage.updateGuarded(allowed) { state ->
                                 check(allowed())
                                 check(state.locations.none { it.id == location.id })
                                 state.copy(locations = state.locations + location)
@@ -142,7 +147,7 @@ private fun MetCityPilotForCenter(
                         val result = MetRefreshPipeline(session, storage::load, storage::updateGuarded).refresh(
                             location, System::currentTimeMillis, ::metCityPilotEnabled, allowed, MET_CONTACT,
                             checkCancellation = { worker.ensureActive() },
-                            access = { MetForegroundAccess(inUse.get(), online, publicCityConsent = allowed()) }
+                            access = metCityLiveAccess(inUse::get, allowed, online)
                         )
                         result to readCityCache()
                     }
