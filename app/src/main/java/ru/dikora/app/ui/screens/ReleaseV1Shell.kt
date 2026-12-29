@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -34,6 +35,9 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.knowledge.*
 import ru.dikora.app.data.profile.HomeRegionCatalog
+
+/** Scoped diagnostics only: default null; no extra layout modifier in ordinary app. */
+internal val LocalV1ListLayoutWitness = compositionLocalOf<((String, String) -> Unit)?> { null }
 
 internal enum class ReleaseV1Tab(val label: String) {
     ANIMALS("Животные"), FISH("Рыбы"), MAP("Карта"), GROUNDS("Угодья"), PREPARATION("Подготовка")
@@ -72,6 +76,7 @@ internal fun ReleaseV1Shell(
         value = withContext(Dispatchers.IO) { repository.loadPublicCatalog() }
     }
     val openArticle = articleId
+    val layoutWitness = LocalV1ListLayoutWitness.current
     BackHandler(enabled = openArticle != null) { articleId = null }
     Scaffold(
         modifier = Modifier.testTag("release-v1-shell"),
@@ -201,7 +206,11 @@ internal fun ReleaseV1Shell(
                                     val list = results?.takeIf { it.first == "${tab.name}:$query" }?.second
                                     if (list == null) CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
                                     else if (list.isEmpty()) Text("Ничего не найдено.")
-                                    else LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("release-v1-species-list"),
+                                    else LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("release-v1-species-list")
+                                        .then(if (layoutWitness == null) Modifier else Modifier.onGloballyPositioned { coordinates ->
+                                            if (coordinates.isAttached && coordinates.size.width > 0 && coordinates.size.height > 0)
+                                                layoutWitness(tab.name, query)
+                                        }),
                                         verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                         items(list, key = { it.article.id }) { entry ->
                                             val a = entry.article
