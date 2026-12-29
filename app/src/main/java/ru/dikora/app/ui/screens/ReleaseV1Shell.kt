@@ -313,7 +313,7 @@ internal fun ReleaseV102SpeciesBrowser(
         Modifier.fillMaxSize().padding(horizontal = 16.dp).testTag("release-v1-species"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(tab.label, Modifier.padding(top = 8.dp).semantics { heading() },
+        if (articleId == null) Text(tab.label, Modifier.padding(top = 4.dp).semantics { heading() },
             style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         when (val loaded = catalog) {
             null -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
@@ -355,7 +355,28 @@ internal fun ReleaseV102SpeciesBrowser(
                     val rows = results?.takeIf { it.first == key }?.second
                     if (rows == null) CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
                     else if (rows.isEmpty()) Text("Ничего не найдено.")
-                    else LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("release-v1-species-list"),
+                    else if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 360 &&
+                        LocalDensity.current.fontScale <= 1.3f) {
+                        Box(Modifier.weight(1f).fillMaxWidth().testTag("v104-species-grid")) {
+                            androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
+                                columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(2),
+                                modifier = Modifier.fillMaxSize().testTag("release-v1-species-list"),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                                contentPadding = PaddingValues(bottom = 12.dp),
+                            ) {
+                                items(count = rows.size, key = { index -> rows[index].article.id }) { index ->
+                                    val article = rows[index].article
+                                    val hasNotice = if (tab == ReleaseV1Tab.ANIMALS && regionKey != null) {
+                                        remember(article.id, regionKey) {
+                                            regionalHuntingReferenceState(article.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
+                                        }
+                                    } else false
+                                    ReleaseV104SpeciesPhotoCard(article, hasNotice) { articleId = article.id }
+                                }
+                            }
+                        }
+                    } else LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("release-v1-species-list"),
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(rows, key = { it.article.id }) { entry ->
                             val a = entry.article

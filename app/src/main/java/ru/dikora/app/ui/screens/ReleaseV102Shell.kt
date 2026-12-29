@@ -11,12 +11,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -50,33 +43,24 @@ internal enum class ReleaseV102Reference(val label: String) {
     ANIMALS("Животные"), FISH("Рыбы"), GENERAL("Баллистика")
 }
 
-private val ReleaseV102Tab.icon: ImageVector
-    get() = when (this) {
-        ReleaseV102Tab.HOME -> Icons.Rounded.Home
-        ReleaseV102Tab.MAP -> Icons.Rounded.Explore
-        ReleaseV102Tab.COMMUNITY -> Icons.Rounded.Person
-        ReleaseV102Tab.REFERENCE -> Icons.AutoMirrored.Rounded.MenuBook
-        ReleaseV102Tab.SETTINGS -> Icons.Rounded.Settings
-    }
-
-/** Native vector badge: shaped depth, tonal highlight, no raster blur, theme-aware. */
+/** Authentic Blender icon in a theme-aware dimensional control. */
 @Composable
-private fun ReleaseV102IconBadge(icon: ImageVector, selected: Boolean) {
+private fun ReleaseV102IconBadge(tab: ReleaseV102Tab, selected: Boolean) {
     val colors = MaterialTheme.colorScheme
     val tokens = resolveDalveterSwissPresentation(colors, LocalDalveterAppearanceSettings.current)
     val shape = RoundedCornerShape(12.dp)
-    val front by animateColorAsState(if (selected) tokens.actionFill else colors.surface, label = "nav-front")
-    val lower by animateColorAsState(if (selected) lerp(tokens.actionFill, tokens.ink, 0.10f)
+    val front by animateColorAsState(if (selected) tokens.selectionFill else colors.surface, label = "nav-front")
+    val lower by animateColorAsState(if (selected) lerp(tokens.selectionFill, tokens.accent, 0.10f)
         else colors.surfaceVariant, label = "nav-depth")
-    val ink by animateColorAsState(if (selected) tokens.actionInk else tokens.iconInk, label = "nav-ink")
-    val lift by animateDpAsState(if (selected) 6.dp else 3.dp, label = "nav-lift")
+    val lift by animateDpAsState(if (selected) 5.dp else 1.dp, label = "nav-lift")
     Box(
-        Modifier.size(38.dp).shadow(lift, shape)
+        Modifier.size(43.dp).shadow(lift, shape)
             .background(Brush.verticalGradient(listOf(front, lower)), shape)
-            .border(1.dp, if (selected) tokens.actionInk.copy(alpha = 0.22f) else tokens.hairline, shape),
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) tokens.accent else tokens.hairline, shape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(23.dp), tint = ink)
+        ReleaseV104RenderedIcon(tab.name.lowercase(java.util.Locale.ROOT),
+            Modifier.size(40.dp).testTag("v104-rendered-icon-" + tab.name))
     }
 }
 
@@ -127,7 +111,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, onSelect: (ReleaseV10
                                 val last = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
                                 val minHeight = with(density) { ceil(maxOf(measured.size.height.toFloat(), measured.multiParagraph.height, last)).toInt().toDp() } + 2.dp
                                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    ReleaseV102IconBadge(item.icon, item == selected)
+                                    ReleaseV102IconBadge(item, item == selected)
                                     Text(item.label, modifier = Modifier.fillMaxWidth().heightIn(min = minHeight),
                                         style = labelStyle, color = if (item == selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
                                 }
@@ -224,7 +208,7 @@ internal fun ReleaseV102Shell(
                 }
             }
             if (tab == ReleaseV102Tab.COMMUNITY) CurrentPage()
-            else ReleaseV103PageTheme { CurrentPage() }
+            else ReleaseV103PageTheme { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { CurrentPage() } }
         }
     }
 }

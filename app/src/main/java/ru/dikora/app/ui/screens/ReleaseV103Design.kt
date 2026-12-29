@@ -11,11 +11,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 import ru.dikora.app.ui.theme.dalveterSwissActionShape
@@ -54,7 +57,13 @@ internal fun ReleaseV103Masthead() {
 @Composable
 internal fun ReleaseV103PageTheme(content: @Composable () -> Unit) {
     val t = MaterialTheme.typography
-    MaterialTheme(typography = t.copy(
+    val colors = MaterialTheme.colorScheme
+    val appearance = LocalDalveterAppearanceSettings.current
+    val refined = if (appearance.basePalette == AppearanceBasePalette.SWISS && colors.background.luminance() > .5f)
+        colors.copy(background = Color(0xFFF2F4F5), surface = Color.White,
+            surfaceVariant = Color(0xFFE9EDF0), outlineVariant = Color(0xFFD8DDE1))
+        else colors
+    MaterialTheme(colorScheme = refined, typography = t.copy(
         headlineMedium = t.headlineMedium.copy(fontSize = 30.sp, lineHeight = 37.sp, fontWeight = FontWeight.ExtraBold),
         headlineSmall = t.headlineSmall.copy(fontSize = 26.sp, lineHeight = 33.sp, fontWeight = FontWeight.Bold),
         titleLarge = t.titleLarge.copy(fontWeight = FontWeight.Bold),

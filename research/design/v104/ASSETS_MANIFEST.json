@@ -1,0 +1,37 @@
+{
+  "home.webp": {
+    "bytes": 21514,
+    "sha256": "c3ca40a463ba1af89c827fa0b27b77a8f52ed5b4e6e2e04948f24b4f660481e7",
+    "git_blob": "67e9925e82c6c2bde906c57b11df270cb031afdc"
+  },
+  "community.webp": {
+    "bytes": 15972,
+    "sha256": "d9154f4216ce5c76e46c45d370cf883142df43d77a70258e036dc345575bed2d",
+    "git_blob": "c84de4f093589fa21b7be7649591b1cf9d7571dd"
+  },
+  "reference.webp": {
+    "bytes": 14718,
+    "sha256": "ee004413da50b148fcf2848f0ac427d132f4510f71a25601a05b76b5f3102217",
+    "git_blob": "750e46ffae4365956caf682abeaaf91c95755917"
+  },
+  "settings.webp": {
+    "bytes": 13214,
+    "sha256": "be541ee201863083d9f15059a1ef1a435cbaef9e2f14ff8b67b3cbee3040fcb1",
+    "git_blob": "195d96a09332d071a604d01d469d00daa8a3a5f0"
+  },
+  "preparation.webp": {
+    "bytes": 13526,
+    "sha256": "6595626552c5f77765519c8123782174da6e848f40d84cf7b7ba857659f6db4d",
+    "git_blob": "d4f47c4531d46692d8f82b26a88e831de2d4fd01"
+  },
+  "map.webp": {
+    "bytes": 13518,
+    "sha256": "8f533e3375c6388f98f9f2825cf42d43c7b3f1616613efdafb37da1549f6045c",
+    "git_blob": "7e07f1e9b2b25ac0e2d9dc2554ecbfdfa0751dd8"
+  },
+  "field-hero.webp": {
+    "bytes": 144252,
+    "sha256": "9393f7a8022b00c5fa5718e5accf2bee0c86d1a628cfaba379fceaa627146c9c",
+    "git_blob": "da33992ab539498dfd7fa2c1074da3a5cc3250c1"
+  }
+}

@@ -118,31 +118,54 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text("Настройки", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
-            Text("Профиль", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-            Text("Гость · локальный профиль", Modifier.testTag("v102-settings-guest"),
-                style = MaterialTheme.typography.titleMedium)
-            Text("Вход в аккаунт не требуется. Настройки хранятся на устройстве.",
-                style = MaterialTheme.typography.bodyMedium)
-            HomeRegionField(
-                selectedId = state.homeRegionId,
-                enabled = !state.saving,
-                onSelect = state::chooseHomeRegion,
-            )
-            HorizontalDivider()
-            Text("Внешний вид", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Тёмная тема", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                Switch(
-                    checked = state.darkTheme,
-                    onCheckedChange = state::chooseDarkTheme,
-                    enabled = !state.saving,
-                    modifier = Modifier.testTag("v102-settings-dark"),
-                )
+            Surface(Modifier.fillMaxWidth().testTag("v104-profile-card"),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface, shadowElevation = 3.dp,
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.4f)
+                            ReleaseV104RenderedIcon("community", Modifier.size(58.dp))
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Профиль", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                            Text("Гость · локальный профиль", Modifier.testTag("v102-settings-guest"),
+                                style = MaterialTheme.typography.titleMedium)
+                        }
+                    }
+                    Text("Вход в аккаунт не требуется. Настройки хранятся на устройстве.",
+                        style = MaterialTheme.typography.bodyMedium)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    HomeRegionField(
+                        selectedId = state.homeRegionId,
+                        enabled = !state.saving,
+                        onSelect = state::chooseHomeRegion,
+                    )
+                }
             }
-            ReleaseV103PrimaryAction(
-                "Стиль, цвета и оформление", onClick = { showAppearance = true },
-                modifier = Modifier.testTag("v102-settings-appearance"), enabled = !state.saving,
-            )
+            Surface(Modifier.fillMaxWidth(), shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface, shadowElevation = 3.dp,
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.4f)
+                            ReleaseV104RenderedIcon("settings", Modifier.size(46.dp))
+                        Text("Внешний вид", Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                    }
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Тёмная тема", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        Switch(
+                            checked = state.darkTheme,
+                            onCheckedChange = state::chooseDarkTheme,
+                            enabled = !state.saving,
+                            modifier = Modifier.testTag("v102-settings-dark"),
+                        )
+                    }
+                    ReleaseV103PrimaryAction(
+                        "Стиль, цвета и оформление", onClick = { showAppearance = true },
+                        modifier = Modifier.testTag("v102-settings-appearance"), enabled = !state.saving,
+                    )
+                }
+            }
             if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
             state.applyError?.let { Text(it, color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodyMedium) }

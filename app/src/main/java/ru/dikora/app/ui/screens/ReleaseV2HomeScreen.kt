@@ -2,7 +2,6 @@ package ru.dikora.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,7 +26,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import ru.dikora.app.ui.theme.DikoraAssetImage
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 
@@ -82,43 +80,21 @@ internal fun ReleaseV2HomeScreen(
     val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
     var openError by remember { mutableStateOf(false) }
     Column(
-        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)
             .testTag("release-v2-home"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-        Text("Главная", style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
-        Surface(Modifier.fillMaxWidth().testTag("release-v2-weather"),
-            shape = RoundedCornerShape(18.dp), color = tokens.panel, border = BorderStroke(1.dp, tokens.hairline), shadowElevation = 2.dp) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Погода", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text("Источник прогноза не подключён", style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.testTag("release-v2-weather-status"))
-                Text("Температура, ветер, осадки: нет данных.", style = MaterialTheme.typography.bodyMedium)
-                onOpenWeather?.let { open -> TextButton(onClick = open) { Text("Погодные записи") } }
-            }
-        }
-        onOpenPreparation?.let { open ->
-            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp),
-                color = tokens.panel, border = BorderStroke(1.dp, tokens.hairline), shadowElevation = 3.dp) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    DikoraAssetImage(assetPath = "images/dalveter/themes-v2/lake.webp", contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().height(108.dp).testTag("v103-home-outdoor-photo"),
-                        shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp), maxEdge = 384)
-                    Text("Пейзаж · иллюстрация", Modifier.padding(horizontal = 12.dp),
-                        style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
-                    ReleaseV103PrimaryAction("Подготовка к выезду", open,
-                        Modifier.padding(horizontal = 10.dp, vertical = 6.dp).testTag("v102-open-preparation"))
-                }
-            }
-        }
+        Text("Главная", style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.ExtraBold, modifier = Modifier.semantics { heading() })
+        ReleaseV104WeatherHero(onOpenWeather)
+        onOpenPreparation?.let { open -> ReleaseV104TripCard(open) }
         Text("Новости и изменения", style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
         Text("Проверено ${RELEASE_V2_NEWS_CHECKED.split('-').reversed().joinToString(".")} · Встроенная подборка, не обновляется автоматически.",
             style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("release-v2-news-snapshot"))
         releaseV2OfficialNews.forEach { news ->
             Surface(Modifier.fillMaxWidth().testTag("release-v2-news-${news.id}"),
-                shape = RoundedCornerShape(14.dp), color = tokens.panel, border = BorderStroke(1.dp, tokens.hairline), shadowElevation = 1.dp) {
+                shape = RoundedCornerShape(16.dp), color = tokens.panel, border = BorderStroke(1.dp, tokens.hairline), shadowElevation = 2.dp) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text("${news.category} · ${news.publishedOn.split('-').reversed().joinToString(".")}",
                         style = MaterialTheme.typography.labelMedium, color = tokens.accentText)
