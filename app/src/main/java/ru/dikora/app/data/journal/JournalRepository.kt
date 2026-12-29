@@ -126,6 +126,36 @@ class JournalRepository(
         outing
     }
 
+    /** Private pilot reads only outing headers, never event/photo/other sidecar data. */
+    internal suspend fun loadOrdinaryDiaryRows(): List<OutingEntity> = dao.getAllOutingsForBackup()
+
+    /** Ordinary REST completion: compare the exact observed row inside the guarded transaction. */
+    internal suspend fun finishOrdinaryDiaryOuting(expected: OutingEntity): OutingEntity = withRestoreWriter {
+        database.withTransaction {
+            val row = requireNotNull(dao.getOuting(expected.id)) { "Выезд не найден." }
+            check(row == expected && row.kind == OutingKind.REST &&
+                row.status in setOf(OutingStatus.ACTIVE, OutingStatus.PAUSED) && row.openSlot == "OPEN" && row.place == null) {
+                "Состояние выезда изменилось. Обновите дневник."
+            }
+            check(dao.getAllOutingsForBackup().count { it.status != OutingStatus.COMPLETED } == 1) {
+                "Обнаружено несколько открытых выездов. Изменения отключены."
+            }
+            // A pending place edge is keyed by updatedAt. Never change that version if
+            // the old row has any active or pending relationship, or cannot be checked.
+            val links = requireNotNull(placeVisitStore) { "Связи выезда не проверены." }.load()
+            check(links is ru.dikora.app.data.PlaceVisitLoadResult.Success && links.links.none { it.outingId == row.id }) {
+                "Связь выезда с местом не подтверждена. Завершение недоступно."
+            }
+            val now = completionClockMillis()
+            check(now >= row.startedAt) { "Время завершения раньше начала выезда." }
+            val completed = row.copy(status = OutingStatus.COMPLETED, completedAt = now,
+                updatedAt = nextUpdatedAt(row.updatedAt, now), openSlot = null)
+            // No place links, photos or events are edited by the ordinary pilot.
+            dao.updateOuting(completed)
+            completed
+        }
+    }
+
     suspend fun pauseOuting(id: String) = changeOpenOuting(id, OutingStatus.ACTIVE) { outing ->
         outing.copy(status = OutingStatus.PAUSED, pausedAt = System.currentTimeMillis(), updatedAt = nextUpdatedAt(outing.updatedAt))
     }

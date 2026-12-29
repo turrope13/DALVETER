@@ -195,7 +195,7 @@ private fun GroundDetails(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
     ) {
         DalveterBackAction(
             label = "Назад к списку",
