@@ -125,7 +125,10 @@ class ReleaseV1CompactRootUiTest {
         tab(ReleaseV1Tab.GROUNDS).assertIsSelected()
         tab(ReleaseV1Tab.PREPARATION).performClick()
         tab(ReleaseV1Tab.PREPARATION).assertIsSelected()
-        compose.onNodeWithText("Что взять?").performScrollTo().assertIsDisplayed()
+        awaitTag("v1-preparation-title-input")
+        compose.onNodeWithTag("v1-preparation-title-input").performScrollTo().assertIsDisplayed().assertIsEnabled()
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsActions.SetText))
+        compose.onNodeWithText("Что взять?", useUnmergedTree = true).assertIsDisplayed()
         assertTabLabels()
         println("V1_COMPACT_ROOT_OK tabs=5 fontScale=2 speciesBack=1 groundBack=1 mapOffline=1 preparation=1 actualFlag=${if (BuildConfig.DALVETER_RELEASE_V1) 1 else 0}")
     }

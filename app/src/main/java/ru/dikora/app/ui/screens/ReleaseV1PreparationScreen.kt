@@ -12,6 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -84,7 +85,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier) {
                     OutlinedTextField(
                         value = draft,
                         onValueChange = { draft = it.take(ReleaseV1PreparationStore.MAX_TITLE + 1) },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("v1-preparation-title-input"),
                         label = { Text("Что взять?") },
                         singleLine = true,
                         enabled = !busy && checklist.size < ReleaseV1PreparationStore.MAX_ITEMS,
