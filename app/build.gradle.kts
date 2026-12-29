@@ -52,8 +52,8 @@ android {
         applicationId = "ru.dikora.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = if (releaseV1) 3 else 2
-        versionName = if (releaseV1) "1.0.0" else "1.1.0"
+        versionCode = if (releaseV1) 4 else 2
+        versionName = if (releaseV1) "1.0.1" else "1.1.0"
         buildConfigField("boolean", "DALVETER_RELEASE_V1", releaseV1.toString())
 
         if (nativeAiEnabled) ndk {
