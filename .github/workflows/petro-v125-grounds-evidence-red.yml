@@ -1,0 +1,119 @@
+name: DALVETER V125 grounds evidence strict RED
+on:
+  push:
+    branches: ['integration/dalveter-v125-grounds-evidence-red-20261230']
+    paths: ['.github/workflows/petro-v125-grounds-evidence-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v125-grounds-evidence-red
+  cancel-in-progress: false
+jobs:
+  verify-next:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v125-grounds-evidence-red-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '64cb795628486df1242ba7425b0d55c1dd17a31f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v125-grounds-evidence-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      SOURCE: 64cb795628486df1242ba7425b0d55c1dd17a31f
+      SOURCE_TREE: 257c539b078fcea9048b18598a57dae92b1834c6
+      BASE: d2903f29c3129ad5ded474c60e1605c7c044edcf
+      BASE_TREE: b1639d1696c2c27bfaeb14ab0295f1d69c3f9a5b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify test-only delta and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-v125-grounds-evidence-red.yml')"
+          screen=app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1HuntingGroundsScreen.kt
+          testfile=app/src/test/java/ru/dikora/app/ui/ReleaseV124GroundEvidenceUiTest.kt
+          test "$(git diff --name-status "$BASE" "$SOURCE")" = "$(printf 'A\t%s\n' "$testfile")"
+          test "$(git rev-parse "$BASE:$screen")" = dce973b62e682a9bcf99d17ae8987cfebb8b5725
+          test "$(git rev-parse "$SOURCE:$screen")" = dce973b62e682a9bcf99d17ae8987cfebb8b5725
+          test "$(git rev-parse "$SOURCE:$testfile")" = 08227768eeae6d8c856c823e6d32602dea75b751
+          test "$(git rev-parse "$SOURCE:app/src/main/assets/release_v1/hunting_grounds.json")" = bd7b344a0c31f683bcb79b1afee20736db25ddbc
+          printf '64c591406ad1cd20d9c9aeb1c7fa7b50b54e08bafdce23f699255249fe575786  %s\n' "$testfile" | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v125-grounds-red" >> "$GITHUB_ENV"
+      - name: Strict RED missing grounds evidence association
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'INIT'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          INIT
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.ui.ReleaseV124GroundEvidenceUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/dry.log"; then exit 1; fi
+          rm -rf app/build/test-results/testDebugUnitTest
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/red.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/red.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/red.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -100 || true
+          test "$rc" -ne 0
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.ReleaseV124GroundEvidenceUiTest'
+          expected={'quotedPricePreviewIncludesExactPeriodAndCheckedAt':('v124-ground-preview-evidence-l-trans-karelia',40),'contactPriceAndOfficeEvidenceResolveToExactSourceWithoutAutoOpening':('v124-ground-office-evidence',59),'textOnlyGroundRetainsNoMapActionAndStableBackSearch':None}
+          seen=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  assert case.get('classname')==cls
+                  n=case.get('name');assert n in expected and n not in seen;seen.add(n)
+                  assert case.find('error') is None and case.find('skipped') is None
+                  fail=case.find('failure');witness=expected[n]
+                  if witness is not None:
+                      assert fail is not None
+                      detail=(fail.get('message') or '')+'\n'+(fail.text or '')
+                      assert 'AssertionError' in (fail.get('type') or '') and witness[0] in detail and f'ReleaseV124GroundEvidenceUiTest.kt:{witness[1]}' in detail
+                      print('V125_GROUNDS_RED_EXPECTED',n,witness[0],witness[1])
+                  else:
+                      assert fail is None
+                      print('V125_GROUNDS_RED_CONTROL_PASS',n)
+          assert seen==set(expected),seen
+          print('V125_GROUNDS_STRICT_RED exact3 expectedFailures2 control1')
+          PY
+          test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
