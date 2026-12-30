@@ -1,0 +1,147 @@
+name: DALVETER C008 canonical JOURNAL photo apply strict RED
+on:
+  push:
+    branches: ['integration/dalveter-v114-restore-c008-journal-photo-red-20261230']
+    paths: ['.github/workflows/petro-v114-restore-c008-journal-photo-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v114-restore-c008-journal-photo-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v114-restore-c008-journal-photo-red-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'ea93ccebae338891f37761cb4b1ed85156a44074' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v114-restore-c008-journal-photo-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: d8100b93b4f9cf1ab82f89495a619e86eb12128b
+      BASE_TREE: 6a2c60a685fd284fcafde7f7464c7b1e7d4a395d
+      SOURCE: 'ea93ccebae338891f37761cb4b1ed85156a44074'
+      SOURCE_TREE: 'bb3cd95317f3f4bd49d72cf4f256ad4d254cfd20'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify sole test addition, unchanged accepted source and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          t=app/src/test/java/ru/dikora/app/data/backup/C008JournalPortablePhotoApplyTest.kt
+          w=.github/workflows/petro-v114-restore-c008-journal-photo-red.yml
+          test "$(git diff --name-status "$BASE" "$SOURCE")" = "$(printf 'A\t%s\n' "$t")"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          test "$(git rev-parse HEAD:$t)" = 29672105a4e882ce88213f251cc8252b96031004
+          printf 'e460bebbeab2d20fbe7409bf3528f8b32e9bdc18710f027287f96c115b5e19dc  %s\n' "$t" | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = ba7c6359f92ef8937456200cfff00e16ec300069
+          export GIT_INDEX_FILE="$RUNNER_TEMP/c008-exact.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$t"
+          test "$(git write-tree)" = "$BASE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/c008-exact.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-c008" >> "$GITHUB_ENV"
+          echo 'C008_JOURNAL_SCOPE_OK testOnly1 unchangedAcceptedTree1 noPublicRestore1'
+      - name: Run exact metadata control and canonical JOURNAL photo diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/c008-isolation.init.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/c008-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.data.backup.C008JournalPortablePhotoApplyTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/c008-dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/c008-dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/c008-dry.log"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/c008-test.log" 2>&1 || rc=$?
+          test "$rc" = 0 || test "$rc" = 1
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/c008.rc"
+          echo "C008_JOURNAL_TEST_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/c008-test.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/c008-test.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+          test "$rc" = 1
+      - name: Require strict observed C008 RED and metadata control PASS
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.data.backup.C008JournalPortablePhotoApplyTest'
+          names={'metadataOnlyJournalExportCanApplyToIndependentStore','canonicalJournalPhotoRestoreCannotReportDanglingSuccess'}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=16_000_000
+          data=f.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+          root=ET.fromstring(data);assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          assert root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0'
+          cases=list(root.iter('testcase'));assert len(cases)==2 and {c.get('name') for c in cases}==names
+          lines=[line.strip() for n in root.iter('system-out') for line in (n.text or '').splitlines()]
+          markers=[
+              'C008_JOURNAL_PORTABLE_APPLY photo=false archiveMedia=0 success=true restoredOutings=1 restoredEvents=1 restoredPhotos=0 referencePresent=false referenceBytes=false unchanged=false',
+              'C008_JOURNAL_PORTABLE_APPLY photo=true archiveMedia=1 success=true restoredOutings=1 restoredEvents=1 restoredPhotos=0 referencePresent=true referenceBytes=false unchanged=false'
+          ]
+          for m in markers:print('C008_JOURNAL_WITNESS',m,'count='+str(lines.count(m)))
+          assert [line for line in lines if line.startswith('C008_JOURNAL_PORTABLE_APPLY ')] and all(lines.count(m)==1 for m in markers)
+          assert len([line for line in lines if line.startswith('C008_JOURNAL_PORTABLE_APPLY ')])==2
+          bad={}
+          for c in cases:
+              assert c.get('classname')==cls and c.find('skipped') is None
+              errs=c.findall('failure')+c.findall('error');assert len(errs)<=1
+              if errs:
+                  e=errs[0];bad[c.get('name')]=e.get('type','')
+                  print('C008_JOURNAL_CASE RED',c.get('name'),e.get('type',''))
+                  assert e.tag=='failure' and 'JOURNAL_CANONICAL_PHOTO_DANGLING_SUCCESS' in e.get('message','')
+              else:print('C008_JOURNAL_CASE PASS',c.get('name'))
+          assert bad=={'canonicalJournalPhotoRestoreCannotReportDanglingSuccess':'java.lang.AssertionError'}
+          assert (temp/'c008.rc').read_text().strip()=='1'
+          print('C008_JOURNAL_STRICT_RED exact2 pass1 red1 actualArchive1 danglingSuccess1 noPublicRestore1')
+          PY
