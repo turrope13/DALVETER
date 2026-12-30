@@ -1,0 +1,14 @@
+{
+  "digest": "ece68b68fdcb2fd4d7f322286caa2e71196a32a1d27e5f4904d73a973ef396fa",
+  "decisions": {
+    "lab-perch": {
+      "status": "confirmed",
+      "review": {
+        "point": "§1",
+        "proof": "https://example.org/d001/fixture",
+        "ticket": "lab-1"
+      },
+      "fingerprint": "48493a4cee59721a4bfa7542860572db4ef846770d7cd89c7c513b52d6eebf34"
+    }
+  }
+}

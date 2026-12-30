@@ -1,0 +1,14 @@
+{
+  "digest": "6ce638c75b8009e19f409bb9b4abb3b578add527d6cc224f15d2e2e4f8465733",
+  "decisions": {
+    "lab-pike": {
+      "status": "cancelled",
+      "review": {
+        "point": "§2",
+        "proof": "https://example.org/d001/fixture",
+        "ticket": "lab-2"
+      },
+      "fingerprint": "50fed455098d776b168ebb51d98d7df237efbf910b1991b83b7ad5dd5304031d"
+    }
+  }
+}

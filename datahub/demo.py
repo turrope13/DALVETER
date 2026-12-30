@@ -7,10 +7,10 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from .collector import collect
 from .model import validate
+from .pilot import URL, process
 from .packages import SIGN, apply, build, encode, read
 
 DAY = "2026-01-15"
-URL = "https://example.org/d001/fixture"
 
 
 def fixture(key="lab-perch", version=1, title="Окунь", category="species", values=None):
@@ -28,16 +28,19 @@ def run(root):
     public = key.public_key()
     (root / "trusted-public.der").write_bytes(public.public_bytes(
         serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo))
-    a, b = fixture(), fixture("lab-pike", title="Щука")
-    renamed = dict(fixture(version=2, title="Окунь речной"), effective="2026-01-14")
-    cancelled = dict(b, version=2, status="cancelled", review=dict(ticket="lab-2", proof=URL, point="§2"))
+    examples = Path(__file__).with_name("examples")
     report = []
     with TemporaryDirectory() as work:
-        for version, base, changes in [(62, 0, [a, b]), (63, 62, [renamed]), (64, 63, [cancelled])]:
-            # Raw observations do not confer approval. Only pre-reviewed fixture objects enter the signer.
+        for version, base in [(62, 0), (63, 62), (64, 63)]:
+            # A missing raw row is never evidence. The separate review includes a retained archive row.
+            document = examples / f"{version}.json"
             observed = collect(Path(work), "fixture", URL, "json", encode([
                 {"id": row["id"], "title": row["values"]["title"], "version": row["version"]}
-                for row in ([a, b] if version == 62 else [renamed, b] if version == 63 else [renamed])]))
+                for row in json.loads(document.read_bytes())
+                if version != 64 or row["id"] != "lab-pike"]))
+            reviewed = process(Path(work) / "desk", document, "RU-TOM", DAY,
+                               examples / f"{version}.review.json")
+            changes = reviewed["changes"]
             package = build(changes, version, base, DAY, lambda data: key.sign(data, SIGN))
             directory = root / str(version)
             directory.mkdir(exist_ok=True)
