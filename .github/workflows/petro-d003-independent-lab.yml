@@ -1,0 +1,132 @@
+name: DALVETER D003 independent debug laboratory
+on:
+  push:
+    branches: ['integration/dalveter-data-hub-d003-lab-20261230']
+    paths: ['.github/workflows/petro-d003-independent-lab.yml']
+permissions:
+  contents: read
+jobs:
+  datahub-d003:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'f87afa2a1cdf85f43706bf6521e5a5704277112c' && github.event.after == github.sha &&
+      github.event.created == false && github.event.forced == false && github.event.deleted == false &&
+      startsWith(github.event.head_commit.message, '[d003-independent-lab]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Exact source and laboratory-only boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=f87afa2a1cdf85f43706bf6521e5a5704277112c
+          BASE=060ed6ef8da2539c73cb31cafe0b4135e8c9109e
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = b4189e698e30af4d07c113972b1eafb8185c0088
+          test "$(git rev-list --count "$BASE..$SOURCE")" -eq 7
+          test "$(git diff --name-only "$BASE" "$SOURCE" | wc -l)" -eq 16
+          test -z "$(git diff --name-only "$BASE" "$SOURCE" -- app/src/main)"
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-d003-independent-lab.yml
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 2a98317bc4987ab9502f2b8adf5a26052100e0c3
+          printf 'f09a31c3b3ba2b3a649e9397216f5a98aff566209d6242b6745d3d94d8937ac5  SHA256SUMS\n' | sha256sum -c
+          test "$(wc -l < SHA256SUMS)" -eq 57
+          sha256sum -c SHA256SUMS
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo D003_SOURCE_HASHES_57_PASS debugOnly1
+      - name: Python offline pilot and disposable local fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m venv "$RUNNER_TEMP/d003-venv"
+          "$RUNNER_TEMP/d003-venv/bin/python" -m pip install --disable-pip-version-check -r datahub/requirements.txt
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v pdftotext
+          pdftotext -v
+          "$RUNNER_TEMP/d003-venv/bin/python" - <<'PY'
+          import os, sys, unittest, runpy
+          from pathlib import Path
+          attempts=[]
+          def guard(event,args):
+              if event.startswith('socket.') or event in ('os.system','os.exec','os.posix_spawn'):
+                  attempts.append(event); raise PermissionError('offline lab')
+              if event=='subprocess.Popen':
+                  exe,argv,*_=args
+                  if os.path.basename(os.fsdecode(exe))!='pdftotext' or list(argv)!=['pdftotext','-enc','UTF-8','-','-']:
+                      attempts.append(event); raise PermissionError('unexpected process')
+          sys.addaudithook(guard)
+          suite=unittest.defaultTestLoader.loadTestsFromNames(['datahub.test_collector','datahub.test_packages','datahub.test_pilot','datahub.test_kurgan'])
+          assert suite.countTestCases()==29
+          result=unittest.TextTestRunner(verbosity=2).run(suite)
+          assert result.wasSuccessful() and result.testsRun==29 and not result.skipped
+          sys.path.insert(0,str(Path('datahub/sources').resolve()))
+          sys.argv=['datahub/sources/check.py']; runpy.run_path('datahub/sources/check.py',run_name='__main__')
+          from datahub.audit_catalog import audit,BUNDLED
+          x=audit(BUNDLED); assert x['revision']==61 and x['articles']==1000 and x['pilot_preflight']
+          from datahub.demo import run
+          run(Path(os.environ['RUNNER_TEMP'])/'d003-fixtures')
+          assert not attempts,attempts
+          print('D003_INDEPENDENT_PYTHON_GREEN exact29 pass29 source57 registry89 networkAttempts0 syntheticKeysOnly1')
+          PY
+          echo "D001_FIXTURES=$RUNNER_TEMP/d003-fixtures" >> "$GITHUB_ENV"
+      - name: Android debug interoperability 42
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I datahub/tests.init.gradle \
+            :app:testDebugUnitTest --rerun --tests 'ru.dikora.app.datahub.HubTest' --tests '*KnowledgeRepositoryTest' --tests '*KnowledgeR59BundledPhotosTest'
+          python3 - <<'PY'
+          import hashlib,glob,json,xml.etree.ElementTree as ET
+          expected={(s['name'],c) for s in json.load(open('TEST_RESULTS.json'))['android']['suites'] for c in s['cases']}
+          assert len(expected)==42
+          ids=set()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  k=(case.attrib['classname'],case.attrib['name']); assert k not in ids,k
+                  assert not any(case.find(tag) is not None for tag in ('failure','error','skipped')),k
+                  ids.add(k)
+          assert ids==expected,(ids-expected,expected-ids)
+          digest=hashlib.sha256(('\n'.join(c+'#'+n for c,n in sorted(ids))+'\n').encode()).hexdigest()
+          assert digest=='482dae1aad5c890d14fa629d2f9dca1d25ae241f049d0f2267100aa2bb661a31',digest
+          print('D003_INDEPENDENT_ANDROID_GREEN exact42 pass42 classes3 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Android Lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          items=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not any(i.get('severity') in ('Error','Fatal') for i in items)
+          print('D003_INDEPENDENT_LINT_GREEN error0 fatal0 total='+str(len(items)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
