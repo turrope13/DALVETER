@@ -161,6 +161,12 @@ internal fun ReleaseV1HuntingGroundsScreen(
                                     style = MaterialTheme.typography.bodySmall,
                                     color = tokens.mutedInk,
                                 )
+                                Text(
+                                    text = "Период: ${price.period} · проверено ${price.checkedAt}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = tokens.mutedInk,
+                                    modifier = Modifier.testTag("v124-ground-preview-evidence-${ground.id}"),
+                                )
                             }
                         } else {
                             Text(
@@ -185,6 +191,10 @@ private fun GroundDetails(
     val uriHandler = LocalUriHandler.current
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
+    // The catalog already validates that every evidence URL belongs to sourceUrls.
+    // Keep website first so its number agrees with the existing source ordering.
+    val sources = listOf(ground.website) + ground.sourceUrls.filter { it != ground.website }
+    fun sourceNumber(url: String): Int = sources.indexOf(url) + 1
     var linkFailed by remember { mutableStateOf(false) }
     fun openLink(url: String) {
         linkFailed = runCatching { uriHandler.openUri(url) }.isFailure
@@ -230,6 +240,15 @@ private fun GroundDetails(
             },
         )
 
+        if (point != null) {
+            Text(
+                text = "Проверено ${point.checkedAt} · источник ${sourceNumber(point.sourceUrl)}",
+                style = MaterialTheme.typography.bodySmall,
+                color = tokens.mutedInk,
+                modifier = Modifier.testTag("v124-ground-office-evidence"),
+            )
+        }
+
         if (point != null && onOpenMap != null) {
             ReleaseV103PrimaryAction(
                 label = "Показать офис на карте",
@@ -252,32 +271,50 @@ private fun GroundDetails(
                     if (idx > 0) HorizontalDivider(color = tokens.hairline)
                     Text(price.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = tokens.ink)
                     Text(priceText(price), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = tokens.accentText)
-                    Text("${price.period} · проверено ${price.checkedAt}", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                    Text(
+                        text = "${price.period} · проверено ${price.checkedAt} · источник ${sourceNumber(price.sourceUrl)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = tokens.mutedInk,
+                        modifier = Modifier.testTag("v124-ground-price-evidence-$idx"),
+                    )
                 }
             }
         }
 
         DalveterEditorialCard(elevated = true) {
             Text("Контакты", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
-            ground.contacts.forEach {
+            ground.contacts.forEachIndexed { index, contact ->
                 SelectionContainer {
                     Text(
-                        text = if (it.kind == "phone") "Телефон: ${it.value}" else "Электронная почта: ${it.value}",
+                        text = if (contact.kind == "phone") "Телефон: ${contact.value}" else "Электронная почта: ${contact.value}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = tokens.ink,
                     )
                 }
+                Text(
+                    text = "Источник ${sourceNumber(contact.sourceUrl)}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = tokens.mutedInk,
+                    modifier = Modifier.testTag("v124-ground-contact-evidence-$index"),
+                )
             }
         }
 
         DalveterEditorialCard {
             Text("Источники", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
-            TextButton(onClick = { openLink(ground.website) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Открыть сайт хозяйства", fontWeight = FontWeight.SemiBold)
-            }
-            ground.sourceUrls.filter { it != ground.website }.forEachIndexed { index, url ->
-                TextButton(onClick = { openLink(url) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Источник ${index + 2}: ${java.net.URI(url).host}")
+            sources.forEachIndexed { index, url ->
+                if (index == 0) {
+                    Text("Источник 1: ${java.net.URI(url).host}", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                }
+                TextButton(
+                    onClick = { openLink(url) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("v124-ground-source-${index + 1}"),
+                ) {
+                    if (index == 0) {
+                        Text("Открыть сайт хозяйства", fontWeight = FontWeight.SemiBold)
+                    } else {
+                        Text("Источник ${index + 1}: ${java.net.URI(url).host}")
+                    }
                 }
             }
             if (linkFailed) {
