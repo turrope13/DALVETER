@@ -200,6 +200,7 @@ internal fun WeatherHubScreen(
             WeatherStateBanner(
                 state = displayState,
                 resolvedZone = resolvedZone,
+                gatewayConfigured = gatewayConfigured,
                 onToggleConsent = onToggleConsent,
                 onRefresh = onRefresh,
                 onCancelRefresh = onCancelRefresh,
@@ -510,6 +511,7 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
 private fun WeatherStateBanner(
     state: WeatherUiState,
     resolvedZone: WeatherRegionTimezones.ResolvedZone,
+    gatewayConfigured: Boolean,
     onToggleConsent: (Boolean) -> Unit,
     onRefresh: () -> Unit,
     onCancelRefresh: () -> Unit,
@@ -521,8 +523,8 @@ private fun WeatherStateBanner(
         is WeatherUiState.FreshOnline -> Triple("Актуальный прогноз", "Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)} · ${state.forecast.attribution}", false)
         is WeatherUiState.ValidCache -> Triple("Актуальный кэш", "Сохранённый прогноз действителен. Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", false)
         is WeatherUiState.StaleOffline -> Triple("Данные устарели (офлайн)", "${state.reason} Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", true)
-        is WeatherUiState.OfflineWithoutData -> Triple("Нет сети и нет кэша", "Подключитесь к сети для загрузки прогноза или используйте офлайн-дневник.", true)
-        is WeatherUiState.NoConsent -> Triple("Онлайн-загрузка отключена", "Разрешите передачу кода опорного города (без GPS) для получения прогноза.", false)
+        is WeatherUiState.OfflineWithoutData -> if (gatewayConfigured) Triple("Нет сети и нет кэша", "Подключитесь к сети для загрузки прогноза или используйте офлайн-дневник.", true) else Triple("Нет сохранённого прогноза", "Онлайн-источник не подключён. Можно использовать офлайн-дневник.", true)
+        is WeatherUiState.NoConsent -> if (gatewayConfigured) Triple("Онлайн-загрузка отключена", "Разрешите передачу кода опорного города (без GPS) для получения прогноза.", false) else Triple("Онлайн-источник не подключён", "Доступны сохранённые данные и офлайн-дневник.", false)
         is WeatherUiState.DeniedGps -> Triple("Геопозиция не разрешена", "Вы можете использовать прогноз по опорному городу региона без GPS.", false)
         is WeatherUiState.UnknownLocation -> Triple("Место не поддерживается", state.message, true)
         is WeatherUiState.ChangedLocationPending -> Triple("Место изменено", "Предыдущий запрос отменён. Обновите прогноз для нового региона.", false)
@@ -546,11 +548,17 @@ private fun WeatherStateBanner(
             Text(body, style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 when (state) {
-                    is WeatherUiState.NoConsent -> OutlinedButton(onClick = { onToggleConsent(true) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Разрешить") }
-                    is WeatherUiState.Loading -> OutlinedButton(onClick = onCancelRefresh, modifier = Modifier.heightIn(min = 48.dp)) { Text("Отменить") }
+                    is WeatherUiState.NoConsent -> {
+                        if (gatewayConfigured) OutlinedButton(onClick = { onToggleConsent(true) }, modifier = Modifier.heightIn(min = 48.dp).testTag("weather-banner-consent")) { Text("Разрешить") }
+                        Unit
+                    }
+                    is WeatherUiState.Loading -> {
+                        if (gatewayConfigured) OutlinedButton(onClick = onCancelRefresh, modifier = Modifier.heightIn(min = 48.dp).testTag("weather-banner-cancel")) { Text("Отменить") }
+                        Unit
+                    }
                     WeatherUiState.FirstEmpty, is WeatherUiState.UnknownLocation -> OutlinedButton(onClick = onOpenPlaces, modifier = Modifier.heightIn(min = 48.dp)) { Text("Выбрать регион") }
                     is WeatherUiState.StaleOffline, is WeatherUiState.ProviderUnavailable, is WeatherUiState.OfflineWithoutData, is WeatherUiState.Cancelled, is WeatherUiState.ChangedLocationPending ->
-                        OutlinedButton(onClick = onRefresh, modifier = Modifier.heightIn(min = 48.dp)) { Text("Повторить") }
+                        OutlinedButton(onClick = onRefresh, modifier = Modifier.heightIn(min = 48.dp).testTag("weather-banner-retry")) { Text(if (gatewayConfigured) "Повторить" else "Перечитать данные") }
                     else -> Unit
                 }
             }
