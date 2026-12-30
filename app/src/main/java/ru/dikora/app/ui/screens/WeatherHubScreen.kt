@@ -234,6 +234,7 @@ internal fun WeatherHubScreen(
                             color = if (isStale) MaterialTheme.colorScheme.error else tokens.ink,
                             modifier = Modifier.testTag("weather-now-caption"),
                         )
+                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
                         WeatherHubNowCard(sample, resolvedZone)
                         val hints = WeatherConditionClassifier.neutralOutdoorHints(sample)
                         Surface(
@@ -254,11 +255,14 @@ internal fun WeatherHubScreen(
                                 }
                             }
                         }
+                    } else {
+                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
                     }
                 }
                 WeatherHubTab.HOURLY -> {
                     val hourly = activeForecast?.hourly.orEmpty().filter(::forecastPointHasData)
                     if (hourly.isEmpty()) {
+                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
                         Text("Нет почасовых точек от источника.", color = tokens.mutedInk)
                     } else {
                         val fontScale = LocalDensity.current.fontScale
@@ -280,12 +284,15 @@ internal fun WeatherHubScreen(
                                 )
                             }
                         }
+                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
                         hourly.take(48).forEachIndexed { idx, pt ->
                             val timeLabel = WeatherRegionTimezones.formatFull(pt.time, resolvedZone)
                             Surface(
                                 Modifier
                                     .fillMaxWidth()
-                                    .clickable { selectedHourIndex = idx },
+                                    .heightIn(min = 48.dp)
+                                    .clickable(role = Role.Button) { selectedHourIndex = idx }
+                                    .testTag("weather-hourly-row-$idx"),
                                 shape = RoundedCornerShape(12.dp),
                                 color = if (idx == selectedHourIndex) tokens.selectionFill else tokens.panel,
                                 border = BorderStroke(1.dp, tokens.hairline),
@@ -295,8 +302,12 @@ internal fun WeatherHubScreen(
                                     val line = buildList {
                                         pt.temperatureC?.let { add("${fmt(it)} °C") }
                                         pt.windSpeedMps?.let { add("ветер ${fmt(it)} м/с") }
-                                        pt.precipitationMm?.let { add("1 ч: ${fmt(it)} мм") }
-                                        pt.precipitationNext6hMm?.let { add("6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+                                        pt.windDirectionDegrees?.let { add("ветер откуда $it°") }
+                                        pt.windGustMps?.let { add("порывы ${fmt(it)} м/с") }
+                                        pt.humidityPercent?.let { add("влажность $it%") }
+                                        pt.pressureHpa?.let { add("давление на уровне моря ${fmt(it)} гПа") }
+                                        pt.precipitationMm?.let { add("осадки за 1 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+                                        pt.precipitationNext6hMm?.let { add("осадки за следующие 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
                                     }.joinToString(" · ")
                                     Text(line.ifBlank { "Нет значений" }, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
                                 }
@@ -305,6 +316,7 @@ internal fun WeatherHubScreen(
                     }
                 }
                 WeatherHubTab.WEEKLY -> {
+                    activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
                     val loc = center?.location()
                     val outlook = if (activeForecast != null && loc != null) {
                         activeForecast.outlook(loc, nowMs, resolvedZone.zoneId)
@@ -338,7 +350,7 @@ internal fun WeatherHubScreen(
                                             Text("Неполное покрытие суток", style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
                                         }
                                         day.peakSixHourMm?.let {
-                                            Text("Макс. осадки за 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                                            Text("Макс. осадки за следующие 6 ч по точкам: ${weatherSixHourPrecipitationAmount(it)} мм", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
                                         }
                                         day.daylight?.let { solar ->
                                             val sr = solar.sunrise?.let { WeatherRegionTimezones.formatShort(it.toEpochMilli(), resolvedZone) }
@@ -458,6 +470,27 @@ internal fun WeatherHubScreen(
     }
 }
 
+/** Attribution accompanies the forecast in every data tab, including partial and cached data. */
+@Composable
+private fun WeatherHubForecastCredit(forecast: WeatherForecast, creditInBanner: Boolean) {
+    val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
+    Text(
+        listOf("Источник: ${forecast.sourceName}", if (creditInBanner) "" else forecast.attribution)
+            .filter { it.isNotBlank() }.joinToString("\n"),
+        style = MaterialTheme.typography.labelSmall,
+        color = tokens.mutedInk,
+        modifier = Modifier.testTag("weather-forecast-credit"),
+    )
+    if (forecast.sourceName == MET_SOURCE_NAME) {
+        Text(
+            "Штормовые предупреждения этим источником не передаются.",
+            style = MaterialTheme.typography.labelSmall,
+            color = tokens.mutedInk,
+            modifier = Modifier.testTag("weather-forecast-warning"),
+        )
+    }
+}
+
 /** One explicit time basis for the selected reference city and every displayed metric. */
 @Composable
 private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone) {
@@ -533,7 +566,7 @@ private fun WeatherStateBanner(
         is WeatherUiState.InvalidSchema -> Triple("Некорректный ответ сервиса", "Данные отклонены проверкой целостности; старый кэш не повреждён.", true)
         is WeatherUiState.ClockError -> Triple("Ошибка системных часов", state.detail, true)
         is WeatherUiState.Cancelled -> Triple("Обновление отменено", "Запрос остановлен пользователем. Предыдущие данные сохранены.", false)
-        is WeatherUiState.PartialForecast -> Triple("Частичный прогноз", state.detail, false)
+        is WeatherUiState.PartialForecast -> Triple("Частичный прогноз", "${state.detail} Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", false)
     }
 
     Card(

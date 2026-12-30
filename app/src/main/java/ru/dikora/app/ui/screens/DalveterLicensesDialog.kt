@@ -31,7 +31,8 @@ private val licenseTitles = linkedMapOf(
     "map_renderer_licenses_notice.txt" to "Карты — компоненты и авторство",
     "mapsforge_0_25_0_gpl.txt" to "Mapsforge 0.25.0 — GPL",
     "mapsforge_0_25_0_lgpl.txt" to "Mapsforge 0.25.0 — LGPL",
-    "androidsvg_1_4_apache.txt" to "AndroidSVG 1.4 — Apache"
+    "androidsvg_1_4_apache.txt" to "AndroidSVG 1.4 — Apache",
+    "natural-earth-physical-world-110m-v1.json" to "Natural Earth 1:110m — обзорная карта и авторство"
 )
 
 @Composable

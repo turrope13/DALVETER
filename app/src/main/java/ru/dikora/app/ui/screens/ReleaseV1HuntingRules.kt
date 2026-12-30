@@ -20,6 +20,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.knowledge.HUNTING_NO_NOTICE
 import ru.dikora.app.data.knowledge.HUNTING_REGION_SERVICES_URL
@@ -59,10 +61,10 @@ fun ReleaseV1HuntingRules(article: KnowledgeArticle, profileRegionId: String? = 
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Сроки и правила охоты", style = MaterialTheme.typography.titleLarge)
+        Text("Сроки и правила охоты", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
         OutlinedButton(
             onClick = { query = ""; selectingRegion = true },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
         ) { Text(selectedRegion?.name ?: "Выбрать регион") }
 
         if (selectedRegion == null) {
@@ -94,17 +96,17 @@ fun ReleaseV1HuntingRules(article: KnowledgeArticle, profileRegionId: String? = 
             if (notice.limitation.isNotBlank()) Text(notice.limitation, style = MaterialTheme.typography.bodySmall)
             Text("${notice.authority}\nПубликация: ${notice.publishedOn.ifBlank { "дата не указана" }}. Проверено наличие публикации: ${notice.checkedOn}.",
                 style = MaterialTheme.typography.bodySmall)
-            TextButton(onClick = { open(notice.sourceUrl) }) { Text("Открыть официальное уведомление") }
+            TextButton(onClick = { open(notice.sourceUrl) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Открыть официальное уведомление") }
         }
         Text(HUNTING_RULES_CAUTION, style = MaterialTheme.typography.bodySmall)
 
-        Text("Что проверить", style = MaterialTheme.typography.titleMedium)
+        Text("Что проверить", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         Text("Охотничий билет; разрешение на добычу именно в выбранных угодьях; дополнительные документы и местные условия; квоты, ограничения и особые охраняемые территории.")
         if (selectedRegionId == "RU-MOS") {
-            TextButton(onClick = { open(HUNTING_REQUIREMENTS_URL) }) { Text("Охотничий билет: разъяснение региона") }
-            TextButton(onClick = { open(HUNTING_REGION_SERVICES_URL) }) { Text("Государственные услуги региона") }
+            TextButton(onClick = { open(HUNTING_REQUIREMENTS_URL) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Охотничий билет: разъяснение региона") }
+            TextButton(onClick = { open(HUNTING_REGION_SERVICES_URL) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Государственные услуги региона") }
         }
-        TextButton(onClick = { open(HUNTING_RULES_PORTAL) }) { Text("Официальный портал правовой информации") }
+        TextButton(onClick = { open(HUNTING_RULES_PORTAL) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Официальный портал правовой информации") }
         if (linkProblem) Text("Не удалось открыть источник. Проверьте браузер и соединение.", style = MaterialTheme.typography.bodySmall)
     }
 
@@ -130,14 +132,14 @@ fun ReleaseV1HuntingRules(article: KnowledgeArticle, profileRegionId: String? = 
                                     selectingRegion = false
                                     linkProblem = false
                                 },
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                             ) { Text(region.name) }
                         }
                     }
                     if (options.isEmpty()) Text("Регион не найден")
                 }
             },
-            confirmButton = { TextButton(onClick = { selectingRegion = false }) { Text("Закрыть") } }
+            confirmButton = { TextButton(onClick = { selectingRegion = false }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Закрыть") } }
         )
     }
 }

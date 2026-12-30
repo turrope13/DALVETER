@@ -13,6 +13,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -56,7 +58,7 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
     if (loaded == null || category == null) {
         Column(page.verticalScroll(categoriesScroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             DalveterBackAction("Справочник", { back() }, Modifier.testTag("nature-hub-back"))
-            Text(ReleaseV102Reference.NATURE.label, style = MaterialTheme.typography.titleLarge)
+            Text(ReleaseV102Reference.NATURE.label, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             Text("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.", style = MaterialTheme.typography.bodyMedium)
             when {
                 catalog == null -> Text("Загрузка каталога…")
@@ -114,7 +116,7 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
         }
         LazyColumn(Modifier.weight(1f).testTag("nature-list"), state = list,
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            item { Text(if (category == KnowledgeCategory.SEASONAL) "Сезонные наблюдения" else category.label, style = MaterialTheme.typography.titleMedium) }
+            item { Text(if (category == KnowledgeCategory.SEASONAL) "Сезонные наблюдения" else category.label, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium) }
             if (category != KnowledgeCategory.SEASONAL) item { Text("Только для наблюдений. Не определяйте съедобность по карточкам.", style = MaterialTheme.typography.bodySmall) }
             when {
                 matches.isEmpty() -> item { Text("Ничего не найдено") }

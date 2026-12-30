@@ -34,6 +34,7 @@ import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSpacing
 import ru.dikora.app.ui.theme.DalveterStatusChip
 import ru.dikora.app.ui.theme.DalveterStroke
+import ru.dikora.app.ui.theme.DikoraSecondaryButton
 import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 
@@ -122,6 +123,7 @@ private fun paletteDisplayName(palette: AppearanceBasePalette): String = when (p
 @Composable
 internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
     var showAppearance by rememberSaveable { mutableStateOf(false) }
+    var showLicenses by rememberSaveable { mutableStateOf(false) }
     BackHandler(enabled = showAppearance) { if (!state.saving) showAppearance = false }
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
@@ -266,6 +268,14 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                 )
             }
 
+            DikoraSecondaryButton(
+                onClick = { showLicenses = true },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v102-settings-licenses"),
+                enabled = !state.saving,
+            ) {
+                Text("Лицензии и источники")
+            }
+
             if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
             state.applyError?.let {
                 Text(
@@ -277,4 +287,5 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
             Spacer(Modifier.height(DalveterSpacing.xs))
         }
     }
+    if (showLicenses) DalveterLicensesDialog(onDismiss = { showLicenses = false })
 }

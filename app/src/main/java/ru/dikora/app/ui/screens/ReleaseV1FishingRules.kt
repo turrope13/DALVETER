@@ -3,6 +3,7 @@ package ru.dikora.app.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -17,6 +18,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.knowledge.KnowledgeArticle
@@ -156,9 +159,9 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle, profileRegionId: S
     val focus = LocalFocusManager.current
     fun open(url: String) { openError = runCatching { uri.openUri(url) }.isFailure }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Рыбалка: сроки и правила", style = MaterialTheme.typography.titleLarge)
+        Text("Рыбалка: сроки и правила", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
         Text("Справочно. Источники просмотрены 29.12.2026. Действующая редакция и полный набор ограничений не подтверждены.", style = MaterialTheme.typography.bodyMedium)
-        OutlinedButton(onClick = { query = ""; placePage = 0; choosing = true }, modifier = Modifier.fillMaxWidth().testTag("v1-fishing-place-open")) { Text(placeLabel ?: "Выбрать регион или водоём") }
+        OutlinedButton(onClick = { query = ""; placePage = 0; choosing = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v1-fishing-place-open")) { Text(placeLabel ?: "Выбрать регион или водоём") }
         if (choosing) {
             val options = remember(query) { releaseV1FishingPlaces(query) }
             val pageSize = 8
@@ -175,16 +178,16 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle, profileRegionId: S
                 options.drop(visiblePage * pageSize).take(pageSize).forEach { option ->
                     TextButton(
                         onClick = { focus.clearFocus(force = true); placeId = option.id; choosing = false; openError = false },
-                        modifier = Modifier.fillMaxWidth().testTag("v1-fishing-place-${option.id}")
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v1-fishing-place-${option.id}")
                     ) { Text(option.label) }
                 }
                 if (pageCount > 1) {
                     Text("Страница ${visiblePage + 1} из $pageCount", modifier = Modifier.testTag("v1-fishing-place-page"))
-                    TextButton(enabled = visiblePage > 0, onClick = { focus.clearFocus(force = true); placePage = visiblePage - 1 }, modifier = Modifier.testTag("v1-fishing-place-prev")) { Text("Предыдущая страница") }
-                    TextButton(enabled = visiblePage + 1 < pageCount, onClick = { focus.clearFocus(force = true); placePage = visiblePage + 1 }, modifier = Modifier.testTag("v1-fishing-place-next")) { Text("Следующая страница") }
+                    TextButton(enabled = visiblePage > 0, onClick = { focus.clearFocus(force = true); placePage = visiblePage - 1 }, modifier = Modifier.heightIn(min = 48.dp).testTag("v1-fishing-place-prev")) { Text("Предыдущая страница") }
+                    TextButton(enabled = visiblePage + 1 < pageCount, onClick = { focus.clearFocus(force = true); placePage = visiblePage + 1 }, modifier = Modifier.heightIn(min = 48.dp).testTag("v1-fishing-place-next")) { Text("Следующая страница") }
                 }
             }
-            TextButton(onClick = { focus.clearFocus(force = true); choosing = false }, modifier = Modifier.testTag("v1-fishing-place-close")) { Text("Закрыть выбор") }
+            TextButton(onClick = { focus.clearFocus(force = true); choosing = false }, modifier = Modifier.heightIn(min = 48.dp).testTag("v1-fishing-place-close")) { Text("Закрыть выбор") }
         }
         val rows = remember(article.id, placeId) { releaseV1FishingRulesForPlace(article.id, placeId) }
         if (placeLabel == null) {
@@ -192,24 +195,24 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle, profileRegionId: S
         } else if (rows.isEmpty()) {
             Text("Сроки для выбранного вида и региона не подтверждены. Это не означает, что лов разрешён.")
         }
-        if (placeLabel != null) TextButton(onClick = { placeId = null; openError = false }) { Text("Сбросить выбор") }
+        if (placeLabel != null) TextButton(onClick = { placeId = null; openError = false }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Сбросить выбор") }
         rows.forEach { row ->
             Text(row.water, style = MaterialTheme.typography.titleMedium)
             if (row.period != null) Text("Период по источнику: ${row.period}")
             Text(row.notice)
-            TextButton(onClick = { open(row.sourceUrl) }) { Text("Официальный источник" + (row.publishedOn?.let { " · $it" } ?: " · дата публикации не указана")) }
+            TextButton(onClick = { open(row.sourceUrl) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Официальный источник" + (row.publishedOn?.let { " · $it" } ?: " · дата публикации не указана")) }
             row.primarySourceUrl?.let { primary ->
-                TextButton(onClick = { open(primary) }) { Text("Нормативный акт · " + row.primaryClause.orEmpty()) }
+                TextButton(onClick = { open(primary) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Нормативный акт · " + row.primaryClause.orEmpty()) }
             }
         }
         Text("Перед выездом уточните водоём, участок, дату, вид, допустимые снасти, минимальный размер, суточную норму, особые условия и необходимость путёвки. Не проверены отдельно — не считать разрешёнными.")
-        TextButton(onClick = { open(fishingGuide) }) { Text("Памятка Росрыболовства") }
-        TextButton(onClick = { open(fishingTerritories) }) { Text("Территориальные управления Росрыболовства") }
-        TextButton(onClick = { open(fishingIndex) }) { Text("Официальный перечень правил") }
-        TextButton(onClick = { showBasins = !showBasins }) { Text(if (showBasins) "Свернуть 8 бассейнов" else "Показать 8 бассейнов") }
+        TextButton(onClick = { open(fishingGuide) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Памятка Росрыболовства") }
+        TextButton(onClick = { open(fishingTerritories) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Территориальные управления Росрыболовства") }
+        TextButton(onClick = { open(fishingIndex) }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Официальный перечень правил") }
+        TextButton(onClick = { showBasins = !showBasins }, modifier = Modifier.heightIn(min = 48.dp)) { Text(if (showBasins) "Свернуть 8 бассейнов" else "Показать 8 бассейнов") }
         if (showBasins) {
             Text("Справочные редакции на сайте ведомства от 05.11.2025. Требуется проверка последующих изменений, включая поправки 2026 года.")
-            releaseV1FishingBasinSources.forEach { source -> TextButton(onClick = { open(source.url) }) { Text(source.label) } }
+            releaseV1FishingBasinSources.forEach { source -> TextButton(onClick = { open(source.url) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(source.label) } }
         }
         if (openError) Text("Не удалось открыть источник. Проверьте подключение к интернету.")
     }
