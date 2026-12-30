@@ -1,0 +1,668 @@
+name: DALVETER V115 expanded union exact 480
+on:
+  push:
+    branches: ['integration/dalveter-v115-expanded-union-20261230']
+    paths: ['.github/workflows/petro-v115-expanded-union.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-v115-expanded-union
+  cancel-in-progress: false
+jobs:
+  verify-next:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v115-expanded-union-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'ba9175c4682cc279583ecd4355dbcfb8b38614c4' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v115-expanded-union]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    env:
+      SOURCE: ba9175c4682cc279583ecd4355dbcfb8b38614c4
+      SOURCE_TREE: e09ee745f126f87454f4eca70b17c9e8e7802a87
+      BASE: 1f261d8e5a775371307cd97caf07d80683152b31
+      BASE_TREE: dec43c85124f53e02f6f57d3314cc97280cd7da8
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify aggregate source and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git rev-parse 'd0fc47429209ac8e5dd0ff843b2518aa80f4b471^{tree}')" = 1c1e95b8f8b817eb832d97c7560166c6a0a0b6d6
+          test "$(git rev-parse 'e99220e4c6a76ad2d942b586a992046e2b89a5ef^{tree}')" = 41882c80008d7a27f2beaaaafde6bf2598218c2d
+          test "$(git rev-parse 'ff61de947e4a20866e9bd58788de00d349c23d44^{tree}')" = d473043aa7cd68de4568c16bfbfca92167a551e0
+          test "$(git merge-base "$BASE" ff61de947e4a20866e9bd58788de00d349c23d44)" = 5616cf1d008ddae505a991a1de43657bf33f2b91
+          git merge-base --is-ancestor "$BASE" d0fc47429209ac8e5dd0ff843b2518aa80f4b471
+          git merge-base --is-ancestor "$BASE" e99220e4c6a76ad2d942b586a992046e2b89a5ef
+          git diff --name-status "$BASE" "$SOURCE" > "$RUNNER_TEMP/actual-expanded-delta"
+          cat >"$RUNNER_TEMP/expected-expanded-delta" <<'DELTA'
+          M	app/src/main/java/ru/dikora/app/ReleaseV102App.kt
+          M	app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt
+          M	app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt
+          M	app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt
+          M	app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalRouteScreen.kt
+          A	app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingKamaRegionalSources.kt
+          A	app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingMiddleVolgaRegionalSources.kt
+          M	app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingRules.kt
+          A	app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingWesternRegionalSources.kt
+          M	app/src/test/java/ru/dikora/app/data/backup/BackupArchiveTest.kt
+          A	app/src/test/java/ru/dikora/app/data/backup/C005MapPhotoSlotsTest.kt
+          A	app/src/test/java/ru/dikora/app/data/backup/C006GearPhotoPreflightTest.kt
+          A	app/src/test/java/ru/dikora/app/data/backup/C006GearPortablePhotoApplyTest.kt
+          A	app/src/test/java/ru/dikora/app/data/backup/C007WeatherPhotoPreflightTest.kt
+          A	app/src/test/java/ru/dikora/app/data/backup/C007WeatherPortablePhotoApplyTest.kt
+          A	app/src/test/java/ru/dikora/app/data/backup/C008JournalPhotoPreflightTest.kt
+          A	app/src/test/java/ru/dikora/app/data/backup/C008JournalPortablePhotoApplyTest.kt
+          A	app/src/test/java/ru/dikora/app/ui/ReleaseV114DiaryImeRootUiTest.kt
+          A	app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingKamaRegionalSourcesTest.kt
+          A	app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingMiddleVolgaRegionalSourcesTest.kt
+          M	app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingPlaceSelectionTest.kt
+          A	app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingWesternRegionalSourcesTest.kt
+          DELTA
+          cmp "$RUNNER_TEMP/expected-expanded-delta" "$RUNNER_TEMP/actual-expanded-delta"
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ReleaseV102App.kt")" = fda04ae0a261d51d6b47a03ed83b6bae067b5bdd
+          test "$(git rev-parse "d0fc47429209ac8e5dd0ff843b2518aa80f4b471:app/src/main/java/ru/dikora/app/ReleaseV102App.kt")" = fda04ae0a261d51d6b47a03ed83b6bae067b5bdd
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt")" = ea72edd8e033cb89a1be228b2e5905265a335793
+          test "$(git rev-parse "ff61de947e4a20866e9bd58788de00d349c23d44:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt")" = ea72edd8e033cb89a1be228b2e5905265a335793
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt")" = 5b64094b92ed2cb8884b1179276a85dc732e78ca
+          test "$(git rev-parse "d0fc47429209ac8e5dd0ff843b2518aa80f4b471:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt")" = 5b64094b92ed2cb8884b1179276a85dc732e78ca
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt")" = 4903ae5f468243f6c3b7a8f30280d2ac1fcffa04
+          test "$(git rev-parse "d0fc47429209ac8e5dd0ff843b2518aa80f4b471:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt")" = 4903ae5f468243f6c3b7a8f30280d2ac1fcffa04
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalRouteScreen.kt")" = f55db98c3ffae169492119e2eea39ca8201e7900
+          test "$(git rev-parse "d0fc47429209ac8e5dd0ff843b2518aa80f4b471:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalRouteScreen.kt")" = f55db98c3ffae169492119e2eea39ca8201e7900
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingKamaRegionalSources.kt")" = 1d62f6d09ad84481376733419a9313fcb3300d73
+          test "$(git rev-parse "e99220e4c6a76ad2d942b586a992046e2b89a5ef:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingKamaRegionalSources.kt")" = 1d62f6d09ad84481376733419a9313fcb3300d73
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingMiddleVolgaRegionalSources.kt")" = 7d54aef7546b4932cf972129f5fa93bca185f957
+          test "$(git rev-parse "e99220e4c6a76ad2d942b586a992046e2b89a5ef:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingMiddleVolgaRegionalSources.kt")" = 7d54aef7546b4932cf972129f5fa93bca185f957
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingRules.kt")" = 08e43bfae3b8a6c61675256c79fdecb4b0c8216f
+          test "$(git rev-parse "e99220e4c6a76ad2d942b586a992046e2b89a5ef:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingRules.kt")" = 08e43bfae3b8a6c61675256c79fdecb4b0c8216f
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingWesternRegionalSources.kt")" = dae35206c3c87912778432e378bc81a9caca9e06
+          test "$(git rev-parse "e99220e4c6a76ad2d942b586a992046e2b89a5ef:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingWesternRegionalSources.kt")" = dae35206c3c87912778432e378bc81a9caca9e06
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/data/backup/BackupArchiveTest.kt")" = 1fa983adfe9e597421c4ec466d3ac9bda2f0397b
+          test "$(git rev-parse "ff61de947e4a20866e9bd58788de00d349c23d44:app/src/test/java/ru/dikora/app/data/backup/BackupArchiveTest.kt")" = 1fa983adfe9e597421c4ec466d3ac9bda2f0397b
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/data/backup/C005MapPhotoSlotsTest.kt")" = aea401051827a09787072b927f701414492f7a1d
+          test "$(git rev-parse "ff61de947e4a20866e9bd58788de00d349c23d44:app/src/test/java/ru/dikora/app/data/backup/C005MapPhotoSlotsTest.kt")" = aea401051827a09787072b927f701414492f7a1d
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/data/backup/C006GearPhotoPreflightTest.kt")" = de284a6288fd7f4059447cac9c2767390ecae711
+          test "$(git rev-parse "ff61de947e4a20866e9bd58788de00d349c23d44:app/src/test/java/ru/dikora/app/data/backup/C006GearPhotoPreflightTest.kt")" = de284a6288fd7f4059447cac9c2767390ecae711
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/data/backup/C006GearPortablePhotoApplyTest.kt")" = 5344a55dbf1ae74ddf8fb9f0aa1b014188042f11
+          test "$(git rev-parse "ff61de947e4a20866e9bd58788de00d349c23d44:app/src/test/java/ru/dikora/app/data/backup/C006GearPortablePhotoApplyTest.kt")" = 5344a55dbf1ae74ddf8fb9f0aa1b014188042f11
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/data/backup/C007WeatherPhotoPreflightTest.kt")" = 82e3a7682e84a6a81ddebbf8967f95d1d45223c0
+          test "$(git rev-parse "ff61de947e4a20866e9bd58788de00d349c23d44:app/src/test/java/ru/dikora/app/data/backup/C007WeatherPhotoPreflightTest.kt")" = 82e3a7682e84a6a81ddebbf8967f95d1d45223c0
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/data/backup/C007WeatherPortablePhotoApplyTest.kt")" = 794dae5dcec3fbab37988f5db2e8c9990dc392ff
+          test "$(git rev-parse "ff61de947e4a20866e9bd58788de00d349c23d44:app/src/test/java/ru/dikora/app/data/backup/C007WeatherPortablePhotoApplyTest.kt")" = 794dae5dcec3fbab37988f5db2e8c9990dc392ff
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/data/backup/C008JournalPhotoPreflightTest.kt")" = 6fa0ce386b5a90fd9ad230b4b6520e6ffba34d45
+          test "$(git rev-parse "ff61de947e4a20866e9bd58788de00d349c23d44:app/src/test/java/ru/dikora/app/data/backup/C008JournalPhotoPreflightTest.kt")" = 6fa0ce386b5a90fd9ad230b4b6520e6ffba34d45
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/data/backup/C008JournalPortablePhotoApplyTest.kt")" = 29672105a4e882ce88213f251cc8252b96031004
+          test "$(git rev-parse "ff61de947e4a20866e9bd58788de00d349c23d44:app/src/test/java/ru/dikora/app/data/backup/C008JournalPortablePhotoApplyTest.kt")" = 29672105a4e882ce88213f251cc8252b96031004
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/ReleaseV114DiaryImeRootUiTest.kt")" = b76b8bcee7403e1e43e85b0c742875e6bd0428e3
+          test "$(git rev-parse "d0fc47429209ac8e5dd0ff843b2518aa80f4b471:app/src/test/java/ru/dikora/app/ui/ReleaseV114DiaryImeRootUiTest.kt")" = b76b8bcee7403e1e43e85b0c742875e6bd0428e3
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingKamaRegionalSourcesTest.kt")" = 86df3df559f23497bf510ac1f1aca631ed8d86db
+          test "$(git rev-parse "e99220e4c6a76ad2d942b586a992046e2b89a5ef:app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingKamaRegionalSourcesTest.kt")" = 86df3df559f23497bf510ac1f1aca631ed8d86db
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingMiddleVolgaRegionalSourcesTest.kt")" = db86d904c5a52ac0f65f395b2ea145f27254dbef
+          test "$(git rev-parse "e99220e4c6a76ad2d942b586a992046e2b89a5ef:app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingMiddleVolgaRegionalSourcesTest.kt")" = db86d904c5a52ac0f65f395b2ea145f27254dbef
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingPlaceSelectionTest.kt")" = e21d9a9eb4127bda7917e4cd7808651700326eb2
+          test "$(git rev-parse "e99220e4c6a76ad2d942b586a992046e2b89a5ef:app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingPlaceSelectionTest.kt")" = e21d9a9eb4127bda7917e4cd7808651700326eb2
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingWesternRegionalSourcesTest.kt")" = dcc79ca015cbbadc84bd5d45fd142555020732ca
+          test "$(git rev-parse "e99220e4c6a76ad2d942b586a992046e2b89a5ef:app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingWesternRegionalSourcesTest.kt")" = dcc79ca015cbbadc84bd5d45fd142555020732ca
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-v115-expanded-union.yml')"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v115-expanded-union" >> "$GITHUB_ENV"
+      - name: Require exact successful upstream runs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r run job sha parent path digest; do
+            test "$(git rev-list --parents -n1 "$sha")" = "$sha $parent"
+            test "$(git show "$sha:$path" | sha256sum | cut -d' ' -f1)" = "$digest"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg sha "$sha" --arg path "$path" --argjson run "$run" '.id==$run and .head_sha==$sha and .path==$path and .event=="push" and .run_attempt==1 and .status=="completed" and .conclusion=="success"' >/dev/null
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job" | jq -e --arg sha "$sha" --argjson run "$run" --argjson job "$job" '.id==$job and .run_id==$run and .head_sha==$sha and .name=="verify-next" and .status=="completed" and .conclusion=="success"' >/dev/null
+            echo "UPSTREAM_RECEIPT_OK run=$run job=$job source=$parent overlay=$sha"
+          done <<'RECEIPTS'
+          52648463065 162927545198 3c06cfa01f4fa3c275636e2154bca0a9b055c73a d0fc47429209ac8e5dd0ff843b2518aa80f4b471 .github/workflows/petro-v114-diary-ime-green.yml 8ad0c7365d24d4b80279e9cdd1c1c9b75a9fab49b5ce789697d35f1a9836ffa0
+          52651462587 162937489795 45930d741cb0bbeac16892e6b899734cc5530430 e99220e4c6a76ad2d942b586a992046e2b89a5ef .github/workflows/petro-v115-fishing-middle-volga.yml 5342fbcac8cc7463b17052ea5e651e3a7ce946f271a471958df87348a8b6f782
+          52651466075 162937500594 8a76ce93966deab3b0056b24d2b6a5c686d9f10a ff61de947e4a20866e9bd58788de00d349c23d44 .github/workflows/petro-v114-restore-c008-journal-photo-green.yml f2cf9a3bf8b0cff595e0a3f05719df7fc87cdaa1e07a37468315e15612445376
+          RECEIPTS
+      - name: Run exact combined navigation, safety and data regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '2beb5692055a993d5444de725109c02f7a00e54b507e74888d9085dc58f27b19  app/src/main/assets/knowledge/catalog-v1.json\n' | sha256sum --check
+          printf '8d727dc1bb17528dd2ac6a3ec28e177b6142bbffc43da7fbb9b61b3fc9edbeb8  app/src/main/assets/knowledge/photo-credits.json\n' | sha256sum --check
+          printf 'aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4  app/src/main/assets/knowledge/photos/aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4.webp\n' | sha256sum --check
+          printf '48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291  app/src/main/assets/knowledge/photos/48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291.webp\n' | sha256sum --check
+          printf '80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed  app/src/main/assets/knowledge/photos/80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed.webp\n' | sha256sum --check
+          printf 'fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac  app/src/main/assets/knowledge/photos/fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac.webp\n' | sha256sum --check
+          printf '201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a  app/src/main/assets/knowledge/photos/201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a.webp\n' | sha256sum --check
+          printf 'd9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9  app/src/main/assets/knowledge/photos/d9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9.webp\n' | sha256sum --check
+          printf '07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f  app/src/main/assets/knowledge/photos/07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f.webp\n' | sha256sum --check
+          printf '100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db  app/src/main/assets/knowledge/photos/100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db.webp\n' | sha256sum --check
+          printf '69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944  app/src/main/assets/knowledge/photos/69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944.webp\n' | sha256sum --check
+          printf '6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784  app/src/main/assets/knowledge/photos/6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784.webp\n' | sha256sum --check
+          printf '7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe  app/src/main/assets/knowledge/photos/7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe.webp\n' | sha256sum --check
+          printf 'cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a  app/src/main/assets/knowledge/photos/cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a.webp\n' | sha256sum --check
+          (cd research/weather-gemini-v2/gateway && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_weather_cache.py test_petro_gateway_boundary.py) 2>&1 | tee "$RUNNER_TEMP/v114-gateway.log"
+          grep -Eq '^Ran 16 tests in [0-9.]+s$' "$RUNNER_TEMP/v114-gateway.log"
+          grep -Fxq 'OK' "$RUNNER_TEMP/v114-gateway.log"
+          ! grep -Eq '(^FAILED|^OK \(skipped=| \.\.\. skipped)' "$RUNNER_TEMP/v114-gateway.log"
+          echo V114_GATEWAY_EXACT16_PASS
+          python3 research/release-v1-coverage/verify_f404abcd.py .
+          printf '52e8789b5d87116d7f556a2f40643746934b62a0e27f59833a873cbed3c412a5  app/src/main/assets/release_v1/hunting_grounds.json\n' | sha256sum --check
+          python3 research/release-v1-grounds/test_catalog.py
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/v1-dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/v1-dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/v1-dry.log"; then exit 1; fi
+          # Fail once before all test-group invocations if the source cannot compile.
+          compile_args=("${args[@]:0:${#args[@]}-1}" :app:compileDebugUnitTestKotlin)
+          rc=0
+          bash gradlew "${compile_args[@]}" > "$RUNNER_TEMP/v114-compile.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v114-compile.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v114-compile.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+          test "$rc" = 0
+          echo V114_UNION_COMPILE_ONCE_PASS
+          # Exact previously green 288 identities plus two V114 diary IME/dirty-draft methods.
+          # Proven singleton classes and new root tests each use separate invocations.
+          # Every class still gets a fresh test JVM (forkEvery=1). No retries.
+          mkdir -p "$RUNNER_TEMP/v114-xml"
+          cat > "$RUNNER_TEMP/v114-groups.txt" <<'GROUPS'
+          ReleaseV111LocalRouteRootUiTest 1 ru.dikora.app.ui.ReleaseV111LocalRouteRootUiTest
+          ReleaseV106ReferenceAndLayoutUiTest 4 ru.dikora.app.ui.ReleaseV106ReferenceAndLayoutUiTest
+          ReleaseV111LocalJournalRootUiTest 2 ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest
+          ReleaseV114DiaryImeRootUiTest 2 ru.dikora.app.ui.ReleaseV114DiaryImeRootUiTest
+          OrdinaryDiaryOperationGuardTest 4 ru.dikora.app.data.journal.OrdinaryDiaryOperationGuardTest
+          OrdinaryDiaryRoomGuardTest 1 ru.dikora.app.data.journal.OrdinaryDiaryRoomGuardTest
+          ReleaseV111LocalRouteGuardUiTest 5 ru.dikora.app.ui.ReleaseV111LocalRouteGuardUiTest
+          weather-data 53 ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest ru.dikora.app.data.weather.WeatherUncertainWriteTest ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest ru.dikora.app.data.weather.WeatherDataIntegrityTest ru.dikora.app.data.weather.WeatherOutlookTest ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest ru.dikora.app.data.weather.WeatherGatewayContractTest
+          knowledge-data 48 ru.dikora.app.data.knowledge.RegionalHuntingReferencesTest ru.dikora.app.data.knowledge.KnowledgeRepositoryTest ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest
+          gear-data 31 ru.dikora.app.data.gear.ReleaseV1PreparationStoreTest ru.dikora.app.data.gear.ReleaseV1PreparationTemplatesAndResetTest ru.dikora.app.data.gear.GearRepositoryTest
+          map-and-journal-data 68 ru.dikora.app.ui.screens.C003RouteStoreTest ru.dikora.app.data.map.RouteImportTest ru.dikora.app.data.map.RouteSignedZeroStorageTest ru.dikora.app.data.journal.JournalRepositoryTest
+          other-ui-a 16 ru.dikora.app.ui.ReleaseV102RootUiTest ru.dikora.app.ui.ReleaseV102CompactUiTest ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest ru.dikora.app.ui.ReleaseV2HomeScreenTest ru.dikora.app.ui.ReleaseV102SettingsUiTest ru.dikora.app.ui.ReleaseV102CommunityReferencesTest ru.dikora.app.ui.ReleaseV103DesignUiTest ru.dikora.app.ui.ReleaseV104VisualUiTest ru.dikora.app.ui.WeatherHubEntryUiTest ru.dikora.app.ui.WeatherHubScreenComposeTest ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest ru.dikora.app.ui.screens.AppearanceSaveJumpUiTest ru.dikora.app.ui.ReleaseV1PreparationUiTest
+          other-ui-b 28 ru.dikora.app.ui.ReleaseV1PreparationTemplatesUiTest ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest ru.dikora.app.ui.ReleaseWeatherMoonTest ru.dikora.app.ui.ReleaseMapFieldToolsTest ru.dikora.app.ui.V1FieldMapScreenTest ru.dikora.app.ui.screens.FieldSwissCompassUiTest ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest ru.dikora.app.ui.ReleaseV109NatureReviewTest ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest ru.dikora.app.ui.WeatherHubLiveClockUiTest ru.dikora.app.ui.ReleaseV110OrdinaryGearRootUiTest ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest
+          ReleaseV112RouteDiscardRootUiTest 1 ru.dikora.app.ui.ReleaseV112RouteDiscardRootUiTest
+          ReleaseV112RouteImeRootUiTest 1 ru.dikora.app.ui.ReleaseV112RouteImeRootUiTest
+          ReleaseV112CombinedNavigationLockUiTest 1 ru.dikora.app.ui.ReleaseV112CombinedNavigationLockUiTest
+          ReleaseC005DesignPartialUiTest 1 ru.dikora.app.ui.ReleaseC005DesignPartialUiTest
+          ReleaseC006NarrowRootUiTest 2 ru.dikora.app.ui.ReleaseC006NarrowRootUiTest
+          c005-legacy-controls 3 ru.dikora.app.ui.FishingSourcesSettingsUiTest ru.dikora.app.data.HomeRegionSettingTest
+          c006-community-controls 18 ru.dikora.app.ui.screens.CommunitySwissReferenceUiTest ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest ru.dikora.app.ui.CommunityReadyDraftsUiTest
+          GROUPS
+          failures=0
+          group_count=0
+          expected_total=0
+          while read -r group expected_methods class_list; do
+            group_count=$((group_count+1))
+            expected_total=$((expected_total+expected_methods))
+            # Clear only runner-generated test output between distinct immutable filters.
+            rm -rf app/build/test-results/testDebugUnitTest
+            filters=()
+            read -ra classes <<< "$class_list"
+            for cls in "${classes[@]}"; do filters+=(--tests "$cls"); done
+            echo "V114_GROUP_BEGIN $group classes=${#classes[@]} methods=$expected_methods"
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/v114-$group.log" 2>&1 || rc=$?
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v114-$group.log" | tail -15 || true
+            grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v114-$group.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+            group_ok=1
+            if ! python3 - "$expected_methods" "$class_list" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          records=[]
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              records.extend((c.get('classname'),c.get('name')) for c in ET.parse(f).getroot().findall('testcase'))
+          expected_classes=set(sys.argv[2].split())
+          assert len(records)==int(sys.argv[1]) and len(records)==len(set(records)), len(records)
+          assert {c for c,m in records}==expected_classes, {c for c,m in records}
+          print('V114_GROUP_XML exactClasses='+str(len(expected_classes))+' exactCount='+str(len(records)))
+          PY
+            then group_ok=0; fi
+            shopt -s nullglob
+            for report in app/build/test-results/testDebugUnitTest/TEST-*.xml; do
+              destination="$RUNNER_TEMP/v114-xml/${report##*/}"
+              if test -e "$destination"; then echo 'V114_GROUP_DUPLICATE_XML'; group_ok=0
+              else cp "$report" "$destination"; fi
+            done
+            shopt -u nullglob
+            echo "V114_GROUP_END $group gradleExit=$rc exactXml=$group_ok"
+            if test "$rc" -ne 0 || test "$group_ok" -ne 1; then failures=$((failures+1)); fi
+          done < "$RUNNER_TEMP/v114-groups.txt"
+          test "$group_count" -eq 20
+          test "$expected_total" -eq 290
+          echo "V114_ISOLATED_GROUPS total=$group_count failed=$failures methodsExpected=$expected_total"
+          test "$failures" -eq 0
+      - name: Require exact 290 test identities and no failures or skips
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'ru.dikora.app.ui.ReleaseV102RootUiTest': 1, 'ru.dikora.app.ui.ReleaseV102CompactUiTest': 1, 'ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest': 1, 'ru.dikora.app.ui.ReleaseV2HomeScreenTest': 2, 'ru.dikora.app.ui.ReleaseV102SettingsUiTest': 1, 'ru.dikora.app.data.knowledge.RegionalHuntingReferencesTest': 4, 'ru.dikora.app.ui.ReleaseV102CommunityReferencesTest': 1, 'ru.dikora.app.ui.ReleaseV103DesignUiTest': 1, 'ru.dikora.app.ui.ReleaseV104VisualUiTest': 1, 'ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest': 4, 'ru.dikora.app.data.weather.WeatherUncertainWriteTest': 1, 'ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest': 2, 'ru.dikora.app.data.weather.WeatherDataIntegrityTest': 28, 'ru.dikora.app.data.weather.WeatherOutlookTest': 4, 'ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest': 2, 'ru.dikora.app.ui.WeatherHubEntryUiTest': 1, 'ru.dikora.app.ui.WeatherHubScreenComposeTest': 1, 'ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest': 5, 'ru.dikora.app.data.weather.WeatherGatewayContractTest': 7, 'ru.dikora.app.data.knowledge.KnowledgeRepositoryTest': 26, 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest': 10, 'ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest': 2, 'ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test': 1, 'ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest': 5, 'ru.dikora.app.ui.ReleaseV106ReferenceAndLayoutUiTest': 4, 'ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest': 2, 'ru.dikora.app.ui.screens.AppearanceSaveJumpUiTest': 2, 'ru.dikora.app.data.gear.ReleaseV1PreparationStoreTest': 5, 'ru.dikora.app.data.gear.ReleaseV1PreparationTemplatesAndResetTest': 7, 'ru.dikora.app.ui.ReleaseV1PreparationUiTest': 1, 'ru.dikora.app.ui.ReleaseV1PreparationTemplatesUiTest': 1, 'ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest': 1, 'ru.dikora.app.ui.ReleaseWeatherMoonTest': 1, 'ru.dikora.app.ui.ReleaseMapFieldToolsTest': 2, 'ru.dikora.app.ui.V1FieldMapScreenTest': 3, 'ru.dikora.app.ui.screens.FieldSwissCompassUiTest': 4, 'ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest': 4, 'ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest': 2, 'ru.dikora.app.ui.ReleaseV109NatureReviewTest': 2, 'ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest': 2, 'ru.dikora.app.ui.WeatherHubLiveClockUiTest': 2, 'ru.dikora.app.ui.ReleaseV110OrdinaryGearRootUiTest': 1, 'ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest': 3, 'ru.dikora.app.data.gear.GearRepositoryTest': 19, 'ru.dikora.app.ui.ReleaseV111LocalRouteRootUiTest': 1, 'ru.dikora.app.ui.ReleaseV111LocalRouteGuardUiTest': 5, 'ru.dikora.app.ui.screens.C003RouteStoreTest': 7, 'ru.dikora.app.data.map.RouteImportTest': 23, 'ru.dikora.app.data.map.RouteSignedZeroStorageTest': 5, 'ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest': 2, 'ru.dikora.app.data.journal.OrdinaryDiaryOperationGuardTest': 4, 'ru.dikora.app.data.journal.OrdinaryDiaryRoomGuardTest': 1, 'ru.dikora.app.data.journal.JournalRepositoryTest': 33, 'ru.dikora.app.ui.ReleaseV112RouteDiscardRootUiTest': 1, 'ru.dikora.app.ui.ReleaseV112RouteImeRootUiTest': 1, 'ru.dikora.app.ui.ReleaseC005DesignPartialUiTest': 1, 'ru.dikora.app.ui.FishingSourcesSettingsUiTest': 2, 'ru.dikora.app.data.HomeRegionSettingTest': 1, 'ru.dikora.app.ui.screens.CommunitySwissReferenceUiTest': 8, 'ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest': 4, 'ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest': 4, 'ru.dikora.app.ui.CommunityReadyDraftsUiTest': 2, 'ru.dikora.app.ui.ReleaseC006NarrowRootUiTest': 2, 'ru.dikora.app.ui.ReleaseV112CombinedNavigationLockUiTest': 1, 'ru.dikora.app.ui.ReleaseV114DiaryImeRootUiTest': 2}
+          seen={}; bad=0; ids=set()
+          for f in (Path(os.environ['RUNNER_TEMP'])/'v114-xml').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              for marker in (root.findtext('system-out') or '').splitlines():
+                  if marker.startswith(('V109_MOON_DIRECT_OK','V102_COMPACT_OK','RELEASE_V102_ROOT_OK')): print(marker[:500])
+              for case in root.findall('testcase'):
+                  key=case.get('classname'),case.get('name')
+                  assert key not in ids, key
+                  ids.add(key); seen[key[0]]=seen.get(key[0],0)+1
+                  failed=any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                  print('V102_CASE',*key,'FAIL_OR_SKIP' if failed else 'PASS')
+                  if failed:
+                      witness=next(case.find(tag) for tag in ('failure','error','skipped') if case.find(tag) is not None)
+                      print('V102_CASE_DETAIL',*key,witness.get('type',''),str(witness.get('message',''))[:1000])
+                      frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',witness.text or '')
+                      for frame in list(dict.fromkeys(frames[:6]+[x for x in frames if x.startswith('ru.dikora.app.')][:8])): print('V102_CASE_FRAME',frame)
+                  bad+=failed
+          assert seen==expected,(seen,expected)
+          assert bad==0,bad
+          expected_ids={'ru.dikora.app.ui.ReleaseV102RootUiTest': ['newTopLevelDestinationsAndIndependentReferenceTabs'], 'ru.dikora.app.ui.ReleaseV102CompactUiTest': ['enlargedTabsPreserveTextAndTouchTargets'], 'ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest': ['profileRegionAndIndependentSpeciesDetails'], 'ru.dikora.app.ui.ReleaseV2HomeScreenTest': ['curatedNewsHasOrderedUniqueTrustedSources', 'homeShowsHonestWeatherAndOpensOnlyExplicitSource'], 'ru.dikora.app.ui.ReleaseV102SettingsUiTest': ['guestSettingsUseConfirmedLocalStoresAndActualAppearanceEditor'], 'ru.dikora.app.data.knowledge.RegionalHuntingReferencesTest': ['exactProfileRegionStablePartitionAndNoHiddenSpecies', 'unsetInvalidAndOtherRegionDoNotBorrowNotices', 'aPublishedNoticeIsNeverAConfirmedPermission', 'partitionRetainsIncomingOrderAndHonorsCancellation'], 'ru.dikora.app.ui.ReleaseV102CommunityReferencesTest': ['onlyActiveOfflineSpeciesAreOfferedAndNoPersonalNoteIsCopied'], 'ru.dikora.app.ui.ReleaseV103DesignUiTest': ['swissIdentityAndActionsRemainConsistent'], 'ru.dikora.app.ui.ReleaseV104VisualUiTest': ['compactEditorialHeroAndPhotoCatalogAreRealNavigation'], 'ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest': ['noRevocationCommitsValidSyntheticMet', 'revokeBeforeTransformCannotPersist', 'revokeAfterTransformCannotPersist', 'networkLossAfterTransformCannotPersist'], 'ru.dikora.app.data.weather.WeatherUncertainWriteTest': ['failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter'], 'ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest': ['revocationInsideStorageTransactionCannotPersistNewForecast', 'unchangedConsentAllowsOtherwiseIdenticalNewForecast'], 'ru.dikora.app.data.weather.WeatherDataIntegrityTest': ['malformedForecastArrayAndSchemaArePreserved', 'ambiguousMapLocationsCannotBeSaved', 'exhaustedWeatherVersionsNeverWrapOrDecrease', 'weatherPhotoDeletionRejectsDirectoriesAndInvalidNames', 'sharedPhotoSurvivesReplacementAndLastReferenceControlsDeletion', 'discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto', 'newObservationCannotClaimAbsentPhoto', 'newObservationCannotClaimDirectoryAsPhoto', 'legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved', 'corruptedMetadataNeverAuthorizesPhotoDeletion', 'forecastForAnotherLocationIsRejectedAndCacheIsIdentified', 'freshCacheIsReusedUntilExactExpiryThenOfflineFallbackPreservesTimestamps', 'noCacheReturnsOriginalFailureAndDoesNotCreateForecast', 'rejectedSaveReturnsExplicitErrorWithUnchangedLastGoodForecast', 'cancellationDoesNotBecomeAnErrorFallbackOrSaveLateProviderData', 'unchangedObservationKeepsRevisionAcrossRepositoryReopen', 'staleObservationCannotOverwriteOrRecreateDeletedRecord', 'renamedMapPlaceWithoutCoordinatesInvalidatesOnlyItsOwnForecast', 'delayedForecastCannotOverwriteNewerCacheOrChangedLocation', 'conflictingAndStaleForecastCannotReplaceCurrentCache', 'metValidatorPersistsWithForecastAndIsRemovedWithPlace', 'corruptedMetMetadataDoesNotOverwriteSnapshot', 'delayedResponseCannotReplaceConcurrentCommitWithEarlierReceipt', 'selectionRoundTripInvalidatesInFlightResultButKeepsFavoriteAndPhoto', 'exceptionAfterReopenKeepsStaleCacheAndDoesNotExposeTransportDetails', 'validatedNetworkRefreshesOnceThenReusesCache', 'changedRegionWhileOfflineCancelsPendingRefresh', 'sixHourRainSurvivesReopeningWithoutCreatingHourlyRain'], 'ru.dikora.app.data.weather.WeatherOutlookTest': ['changingZoneRegroupsSamplesAcrossMidnightWithoutInventingCoverage', 'staleIsHistoryAndFutureReceiptOrOtherRegionIsRejected', 'solarEventsRespectCivilDateAcrossAntimeridianAndMissingPolarSupport', 'invalidMetricOrWrongRegionCannotEnterMetCache'], 'ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest': ['signedZeroLegacyCacheAllowsUnrelatedFavoriteWriteWithoutLoss', 'positiveZeroLegacyCacheKeepsOrdinaryFieldsAndFavoriteWrite'], 'ru.dikora.app.ui.WeatherHubEntryUiTest': ['homeOpensActualOfflineWeatherAndReturnsWithoutNewBottomTab'], 'ru.dikora.app.ui.WeatherHubScreenComposeTest': ['staleStateNeverClaimsCurrentWeatherAndSwitchesTabsAt200PercentFont'], 'ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest': ['consentRevocationMidFlightPreventsDurableCommit', 'regionSwitchABAPreventsStaleCommitAndPreservesFavorites', 'rateLimitedFallsBackToStaleCacheWithoutOverwriting', 'revalidationExtendsOnlyExpiryWithoutReplacingReceiptOrData', 'revoked429ResponseDoesNotReturnOldSelection'], 'ru.dikora.app.data.weather.WeatherGatewayContractTest': ['decodesValidV2EnvelopeAndPreservesSixHourPrecipWithoutInventingHourly', 'rejectsUnknownSchemaTruncatedJsonFutureReceiptAndCoordinateMismatch', 'all83RegionsHaveValidIanaTimezones', 'transportRejectsDirectMetPlainHttpAndQueryStrings', 'classifierNeverInventsSunOrRainWhenMetricsAbsent', 'v2RejectsForeignMetadataConflictingAliasesAndExpiredCurrentFlag', 'precipitationAmountDoesNotEstablishSnowOrRainType'], 'ru.dikora.app.data.knowledge.KnowledgeRepositoryTest': ['catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes', 'offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded', 'identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords', 'damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite', 'russianCatalogFacetsAndPhotosAreConsistent', 'syntheticCatalogSizesSupportCombinedSearch', 'searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks', 'favoriteAndPersonalNoteAreStoredAndCanBeReopened', 'openingArticleAddsItToRecentlyViewed', 'catalogueUpdatePreservesStableIdsAndPersonalData', 'personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp', 'stableIdsDoNotChangeAcrossContentUpdate', 'corruptedCatalogueAndPersonalDataAreNotOverwritten', 'searchRanksTitlesAndSupportsReorderedRussianWords', 'searchIncludesStructuredRussianRegionsAndSubjects', 'searchSortsStableIdsAndChecksCancellationDuringRanking', 'duplicateCatalogUpdatePreservesExistingArticles', 'damagedPersonalStorageDoesNotPreventOfflineReading', 'catalogueCacheInvalidatesAcrossInstancesAndCorruption', 'catalogAndRetiredPersonalRecordsUseOnePersonalRead', 'openingArticleDoesNotReloadWholeCatalogueForHistory', 'firstLaunchCacheWriteFailureKeepsBundledArticlesReadable', 'failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData', 'confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead', 'unreadableBundleWarnsWhenStoredCatalogRemainsReadable', 'stableArticleOrderUsesIdForEquivalentRussianTitles'], 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest': ['coverMustBelongToRequestedArticleAndMatchItsDigest', 'licenseMustMatchExactSupportedDeedVersion', 'licenseUrlLengthFollowsSourceLimit', 'invalidGalleryRowsCannotHideValidAttributedCover', 'byteVerificationFailureHidesCoverOrAdditionalPhoto', 'galleryCapPreservesOrderAndCountsEveryOmittedRow', 'sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities', 'allBundledPhotosHaveMatchingReviewedAttribution', 'bundledVisualsAndPinsDecodeOffline', 'everyBundledGalleryPassesByteVerification'], 'ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest': ['limitedSourceReviewNeverClaimsVerification', 'newSafetyAndGearCardsAreSearchableOffline'], 'ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test': ['reviewedTaxaKeepStableIdsAndExplicitEvidenceScope'], 'ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest': ['everyR59CoverResolvesOfflineThroughProductionGallery', 'v107SixSpeciesHaveRealAdditionalVerifiedPhotos', 'v108AdditionalFishGalleriesHaveVerifiedDistinctImages', 'v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos', 'v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos'], 'ru.dikora.app.ui.ReleaseV106ReferenceAndLayoutUiTest': ['verticalReferenceHubGeometryNavigationAndStatePreservation', 'v106AssetsDecodeCleanlyAndPreserveLegacyIcons', 'enlargedReferenceCardsRemainIndependentAndReachable', 'natureLibraryLargeTextNavigation'], 'ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest': ['threeVerifiedAssetsSwipeGeometryAndCurrentAttributionAtLargeFont', 'singleVerifiedAssetHidesPaginationButRetainsAttribution'], 'ru.dikora.app.ui.screens.AppearanceSaveJumpUiTest': ['jumpOnlyScrollsAndInlineReviewCancelAndPhysicalConfirmationRemainExplicit', 'shortViewportAtDoubleFontKeepsInlineApplyReachableAndInvalidDraftUnsaved'], 'ru.dikora.app.data.gear.ReleaseV1PreparationStoreTest': ['customItemsAndTakenStatePersistAcrossInstances', 'deletionRetainsOtherItemsAndTheirProgress', 'invalidChangesDoNotOverwriteStoredDocument', 'malformedOrUnknownFieldsAreNotSilentlyReplaced', 'itemCountLimitPreservesExistingChecklist'], 'ru.dikora.app.data.gear.ReleaseV1PreparationTemplatesAndResetTest': ['resetTakenUnchecksAllItemsWithoutDeletingOrReordering', 'applyTemplateAppendsOnlyMissingItemsAndPreservesExistingTakenState', 'invalidOrOverflowingTemplateDoesNotMutateStoredDocument', 'allBuiltInTemplatesAreValidAndNonEmpty', 'exclusiveRestoreRejectsBothOperationsWithoutChangingStoredBytes', 'malformedStoredDocumentIsNotReplacedByTemplateOrReset', 'fullListAcceptsOnlyExistingTemplateItemsAndRejectsNewOnes'], 'ru.dikora.app.ui.ReleaseV1PreparationUiTest': ['addCheckReopenAndDeleteAreVisible'], 'ru.dikora.app.ui.ReleaseV1PreparationTemplatesUiTest': ['templatesAndResetAtLargeFontKeepExistingItemAndId'], 'ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest': ['directMoonUsesCivilUtcWithSavedLongitudeWhileSunUsesSolarDate'], 'ru.dikora.app.ui.ReleaseWeatherMoonTest': ['moonFromHomeReturnsToWeatherThenHome'], 'ru.dikora.app.ui.ReleaseMapFieldToolsTest': ['noSensorsAndBothBackPaths', 'manualConversionAndTabReset'], 'ru.dikora.app.ui.V1FieldMapScreenTest': ['firstOpenShowsBundledOverviewAndDirectoryWithoutNetworkOrDownload', 'selectedGroundOfficeIsPointNotBoundaryAndOnlyEntersOnlineAfterConsent', 'antimeridianOverviewAndUnsupportedLocationsAreHonest'], 'ru.dikora.app.ui.screens.FieldSwissCompassUiTest': ['legacyReadoutSeamKeepsOriginalStatesAndDirection', 'swissUnavailableWaitingAndInvalidNeverShowAReading', 'swissActualReadingDialMatchesDirectionAndNativeNeedle', 'swiss320DoubleFontHasFullHeadingAndNoFakeLocation'], 'ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest': ['differentiatesIncompleteMalformedAndOutOfRangeInsteadOfShowingStaleResult', 'pastedPrecisionCannotTurnOutOfRangeCoordinatesIntoBoundaries', 'pasteBeyondTheParserBudgetIsStillInvalid', 'signedCommaDecimalsSurviveSwitchingToolsAndKeepExistingCopyFormat'], 'ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest': ['swissDirectToolsNormalVisualReference', 'swissDirectToolsLargeTextFallback'], 'ru.dikora.app.ui.ReleaseV109NatureReviewTest': ['exactReviewedEditionAndProjectedContent', 'hiddenBodyIsNotReturnedAndUnreviewedEditionRejected'], 'ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest': ['bundledPartialCatalogIsSearchableAndDistinguishesOfficePoint', 'assetFactsRemainPartialAndInvalidSchemaFailsClosed'], 'ru.dikora.app.ui.WeatherHubLiveClockUiTest': ['mountedCacheBecomesHistoricalAtExactExpiryWithoutRefresh', 'mountedCacheWithFutureReceiptHidesNumbersAcrossTabsAndRecovers'], 'ru.dikora.app.ui.ReleaseV110OrdinaryGearRootUiTest': ['ordinaryGearAddsAndEditsWithoutChangingHiddenFieldsOrKitsAtLargeFont'], 'ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest': ['tabsAndBackStayLockedUntilRealWriteReadback', 'exclusiveRestoreDenialDoesNotReplayOrChangeActualBytes', 'uncertainAfterActualCommitShowsRecordAndNeverRepeatsWrite'], 'ru.dikora.app.data.gear.GearRepositoryTest': ['sharedPreferencesGearSnapshotSurvivesRepositoryRecreation', 'persistedCareSurvivesReopeningAndLegacyEdit', 'unknownGearFieldsAreReadableButNeverDiscardedByRewrite', 'malformedGearJsonAndCancellationLeavePersistedBytesUntouched', 'malformedGearArrayRowsAreNeverSilentlySkipped', 'staleItemDraftCannotReplaceMoreRecentChangesOrMembership', 'fullExpectedItemRejectsSameTimestampReplacement', 'itemCrudPreservesStableIdAndCreatedAt', 'searchFiltersAcrossNameBrandAndModel_andDirectionCategoryAndSortWork', 'oneItemCanBelongToSeveralKits_andRemovingMembershipKeepsInventoryItem', 'editingItemPreservesItsPositionInExistingKits', 'deletingCustomKitLeavesInventoryIntact_andBuiltInKitCannotBeDeleted', 'deletingItemRemovesItFromAllKits_butNotifiesWhichKitsChanged', 'deletingItemDoesNotDeleteSharedPhotoUntilLastReferenceIsRemoved', 'explicitlyRemovingPhotoDeletesItOnlyAfterMetadataUpdate', 'photoCopyFailureDoesNotCreateAnItem_andUncertainMetadataCommitRetainsCopiedPhoto', 'corruptSharedPreferencesGearDataIsNotOverwrittenAndRejectsMutations', 'deletingGearItemAndKitPreservesIndependentPlannerRecord', 'settingStockToZeroPreservesTheItemAndItsKitAfterReopening'], 'ru.dikora.app.ui.ReleaseV111LocalRouteRootUiTest': ['localRouteCreateRenameAppendKeepsExistingCoordinatesIdsAndPlanLink'], 'ru.dikora.app.ui.ReleaseV111LocalRouteGuardUiTest': ['delayedRealCommitLocksEveryTabAndBackUntilReadback', 'blockedRestoreRequiresExplicitRetryAndDoesNotMutateBytes', 'falseCommitAfterActualWriteIsUnconfirmedAndNeverReplayed', 'readableUnknownFieldsCannotBeDiscardedByNewRoute', 'staleEditorDoesNotOverwriteConcurrentActualRoute'], 'ru.dikora.app.ui.screens.C003RouteStoreTest': ['rejectedCleanupDoesNotLeakPermitAndLegacyMergeHasNoEditorReceipt', 'cancelAfterValidationBeforeClaim', 'claimWinsAndReopenSeesExactlyOneRoute', 'casEditPreservesLibraryOrderAndCreationAppends', 'staleBaselineNeverReachesClaim', 'commitFalseEvenWithChangedMemoryAndFailedReadback', 'jsonClaimCancellationAndReadback'], 'ru.dikora.app.data.map.RouteImportTest': ['identicalImportIsIdempotent', 'conflictingRouteDoesNotOverwrite', 'newRoutePreservesLocalLibrary', 'missingPlanBlocksImport', 'danglingRouteBlocksImport', 'linkedRouteCannotBeDeletedUntilExplicitlyUnlinked', 'stalePlanLinkChangeDoesNotOverwriteAnotherSelection', 'staleEditorCannotOverwriteChangedRoute', 'staleEditorCannotResurrectDeletedRouteOrReplaceExistingId', 'conditionalDeletionChecksContentAndCurrentLinks', 'unchangedSaveAndIdenticalImportStillRequireDiskConfirmation', 'routeLibraryStillReadableWhenLinkSidecarIsDamaged', 'routeLinkDiagnosticsPreserveDuplicatePlanIdentities', 'explicitRepairRemovesOnlyConfirmedOrphan', 'repairRejectsChangedTarget', 'newerRouteFieldsRemainReadableButAreNeverSilentlyDiscarded', 'trailingRouteContentCannotBeOverwritten', 'unknownIncomingFieldsAreNotDiscardedOnImport', 'importPreviewRejectsUnknownFieldsWithoutHidingSavedRoutesOrChangingBytes', 'repeatedImportOfMaximumRoutePreservesStopIdsLinksAndCoordinateEdgesAcrossInstances', 'documentDecoderRejectsDuplicatesBeforeParsingAndKeepsValidWrapperSupport', 'documentDecoderDoesNotPublishParsedSnapshotAfterCancellation', 'stringVersionIsRejected'], 'ru.dikora.app.data.map.RouteSignedZeroStorageTest': ['ordinaryRouteSavesAndReopensExactly', 'gpxRouteWithSignedZeroSavesWithoutChangingExistingRoute', 'kmlRouteWithSignedZeroSavesWithoutChangingExistingRoute', 'existingRouteEditStillFailsClosedOnNonCanonicalCoordinateAndRetainsBytes', 'preexistingNegativeZeroLibraryIsNeverSilentlyRewrittenByNewSave'], 'ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest': ['homePreparationKeepsFiveDestinationsAndExistingGearEntry', 'privateDiaryCreatesCompletesAndReadsBackWithoutChangingOldRows'], 'ru.dikora.app.data.journal.OrdinaryDiaryOperationGuardTest': ['createReadbackAndReopenNeverReplaySameIdOrNewOpen', 'otherKindOpenAndAmbiguousRowsDenyBeforeMutation', 'failedOrAmbiguousCommitDoesNotRetryAndPersistedOpenBlocksNewCreation', 'receiptWithoutMatchingReadbackIsNeverConfirmed'], 'ru.dikora.app.data.journal.OrdinaryDiaryRoomGuardTest': ['restoreDenialStaleRowAndPendingPlaceLeaveRoomUnchangedAcrossRepositoryRecreation'], 'ru.dikora.app.data.journal.JournalRepositoryTest': ['readSnapshotContainsOnlyMatchingRoomRowsAfterDelete', 'observedSnapshotIncludesBothTables', 'exclusiveAdmissionRejectsJournalMutations', 'retryAfterReopeningKeepsTheOriginalOutingAndPlaceAndCanLinkPlanner', 'openingAutosaveAndEquivalentPlaceSelectionDoNotWriteAnOutingRow', 'completedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality', 'pausedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality', 'noteOnlyEditDoesNotBlockLegacyCompletedOutingWithInvertedInterval', 'actualPlaceOnlyChangeAdvancesVersionAndPreservesFields', 'earlyCompletionPreservesRoomAndPendingPlaceLinkUntilExactStart', 'completionUsesWallTimeForManuallyBackdatedOutingNotFutureRevision', 'statusChangesKeepOutingVersionIncreasingAfterClockMovesBack', 'staleEventDeletionPreservesNewPhotoAndAllowsFreshConfirmation', 'staleDeleteDoesNotDiscardChangedEventFields', 'staleEventEditorCannotOverwriteNewerFields', 'onlyOneOpenOutingCanExist_andPauseResumeIsPersisted', 'concurrentStartRequestsCreateOnlyOneOutingAndKeepItsPlaceLink', 'activeOutingSurvivesClosingAndReopeningDatabase', 'changingKindCannotHideExistingFishingResult', 'kindCanChangeWithOnlyNeutralNotes', 'legacyMismatchRemainsEditableAndCanBeReclassifiedToMatch', 'outingTypesEventsCompletionEditingAndPhotoRelationsWorkOffline', 'sharedJournalMediaRemainsUntilLastReferenceIsDeleted', 'cancelledAddAfterCopyRemovesTheOrphanWithoutCreatingAnEvent', 'cancelledUpdateAfterCopyRemovesOnlyUnreferencedFiles', 'failedTransactionRemovesOnlyUnreferencedFilesAndKeepsTheOriginalFailure', 'rolledBackPhotoInsertKeepsOriginalErrorAndAttemptsRemainingOrphanDeletes', 'editingEventCannotMoveItToAnotherOutingOrRecreateDeletedEvent', 'savedPlaceLinksSurviveOutingEditsAndMultipleVisits_butDeletedOutingsLeaveNoHistory', 'corruptedVisitStoreRejectsOnlyTheRequestedLinkAndDoesNotCreatePartialOuting', 'journalCreatesAndReadsOutingsWithoutInternetPermission', 'firstRoomOpenImportsPreviousSharedPreferencesJournalWithoutDeletingIt', 'deletingPlannerPlanPreservesRealJournalOutingAndMapLink'], 'ru.dikora.app.ui.ReleaseV112RouteDiscardRootUiTest': ['dirtyBackCancelRetainsNamedPointAndPendingTextThenExplicitDiscardDoesNotPersist'], 'ru.dikora.app.ui.ReleaseV112RouteImeRootUiTest': ['insetKeepsActualAddSaveAndDoneReachableWithoutDiscardingDraftAndRestoresWindowMode'], 'ru.dikora.app.ui.ReleaseC005DesignPartialUiTest': ['enlargedRootSettingsRegionAndLegalNoticeRemainReachable'], 'ru.dikora.app.ui.FishingSourcesSettingsUiTest': ['noFishingReferenceOnWelcome', 'settingsFallbackOpensOnlyAfterTappingAnOfficialLink'], 'ru.dikora.app.data.HomeRegionSettingTest': ['regionIsExplicitAndCanBeChangedOrCleared'], 'ru.dikora.app.ui.screens.CommunitySwissReferenceUiTest': ['canonicalSwissOffExactForestAndActualLocalRoutes', 'canonicalSwissZeroStillShowsExactForest', 'legacyGrammarNoSwissArt', 'legacyPaletteNoSwissArt', 'olderV2OffNoSwissArt', 'olderV2ZeroNoSwissArt', 'enlargedCanonicalNoArtButControlsRemain', 'landscapeCanonicalNoArtButControlsRemain'], 'ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest': ['tabsRemainDuringPendingLocalRead', 'loadErrorKeepsRealTabsAndRetryRecovers', 'railHasAccessibleEndpointControlAndUnclippedEndpoints', 'everyExistingTabReachesItsRealLocalSection'], 'ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest': ['uncertainAutosaveDoesNotClaimDraftWasNotSaved', 'definitelyRejectedAutosaveKeepsOldTitleAndDisplaysNotSaved', 'uncertainReadyMarkDoesNotClaimPreparationFailed', 'definitelyRejectedReadyMarkKeepsSavedDraftUnprepared'], 'ru.dikora.app.ui.CommunityReadyDraftsUiTest': ['preparedTabShowsLocalPreparedItemFromDefaultDraftsSelection', 'resetInPreparedTabDoesNotChangeDraftsAllStatusSelectionAtNarrowWidth'], 'ru.dikora.app.ui.ReleaseC006NarrowRootUiTest': ['compactActualGroundsKeepLegalUncertaintyAndSourcesVisibleWithoutDisclosure', 'swissCommunityRowGeometryAndLocalPublicationTruth'], 'ru.dikora.app.ui.ReleaseV112CombinedNavigationLockUiTest': ['dirtyRouteAndJournalMutationLocksAreIndependentAndReleaseToFiveTabRoot'], 'ru.dikora.app.ui.ReleaseV114DiaryImeRootUiTest': ['softwareInsetKeepsFullSaveTouchableAndPreservesInputThroughBackThenRealRoomWrite', 'dirtyDiaryCancelRetainsTitleAndMultilineNoteAndExplicitDiscardNeverWrites']}
+          assert ids=={(cls,method) for cls,methods in expected_ids.items() for method in methods},(ids,expected_ids)
+          assert len(ids)==290
+          print('RELEASE_V114_DIARY_IME_GREEN exact290 pass290 classes65 isolatedGroups20 noPhysicalAcceptance1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Run exact Middle Volga Kama Western fishing 24
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.ui.ReleaseV1FishingMiddleVolgaRegionalSourcesTest
+             --tests ru.dikora.app.ui.ReleaseV1FishingKamaRegionalSourcesTest
+             --tests ru.dikora.app.ui.ReleaseV1FishingWesternRegionalSourcesTest
+             --tests ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionTest
+             --tests ru.dikora.app.ui.ReleaseV1FishingRulesTest
+             --tests ru.dikora.app.ui.ReleaseV1FishingRegionalSourcesTest
+             --tests ru.dikora.app.ui.ReleaseV1FishingAdditionalBasinSourcesTest
+             --tests ru.dikora.app.ui.ReleaseV1FishingFurtherBasinSourcesTest
+             --tests ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/v1-dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/v1-dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/v1-dry.log"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/v1-test.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v1-test.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v1-test.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+          test "$rc" = 0
+          mkdir -p "$RUNNER_TEMP/v114-fishing-xml"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v114-fishing-xml/"
+      - name: Require exact 24 test identities and no failures or skips
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'ru.dikora.app.ui.ReleaseV1FishingWesternRegionalSourcesTest': 3, 'ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionTest': 2, 'ru.dikora.app.ui.ReleaseV1FishingRulesTest': 3, 'ru.dikora.app.ui.ReleaseV1FishingRegionalSourcesTest': 3, 'ru.dikora.app.ui.ReleaseV1FishingAdditionalBasinSourcesTest': 3, 'ru.dikora.app.ui.ReleaseV1FishingFurtherBasinSourcesTest': 3, 'ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionUiTest': 1, 'ru.dikora.app.ui.ReleaseV1FishingKamaRegionalSourcesTest': 3, 'ru.dikora.app.ui.ReleaseV1FishingMiddleVolgaRegionalSourcesTest': 3}
+          seen={}; bad=0; ids=set()
+          for f in (Path(os.environ['RUNNER_TEMP'])/'v114-fishing-xml').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              for marker in (root.findtext('system-out') or '').splitlines():
+                  if marker.startswith(('V109_MOON_DIRECT_OK','V102_COMPACT_OK','RELEASE_V102_ROOT_OK')): print(marker[:500])
+              for case in root.findall('testcase'):
+                  key=case.get('classname'),case.get('name')
+                  assert key not in ids, key
+                  ids.add(key); seen[key[0]]=seen.get(key[0],0)+1
+                  failed=any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                  print('V102_CASE',*key,'FAIL_OR_SKIP' if failed else 'PASS')
+                  if failed:
+                      witness=next(case.find(tag) for tag in ('failure','error','skipped') if case.find(tag) is not None)
+                      print('V102_CASE_DETAIL',*key,witness.get('type',''),str(witness.get('message',''))[:1000])
+                      frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',witness.text or '')
+                      for frame in list(dict.fromkeys(frames[:6]+[x for x in frames if x.startswith('ru.dikora.app.')][:8])): print('V102_CASE_FRAME',frame)
+                  bad+=failed
+          assert seen==expected,(seen,expected)
+          assert bad==0,bad
+          expected_ids={'ru.dikora.app.ui.ReleaseV1FishingWesternRegionalSourcesTest': ['exactPrimaryRowsPreserveRegionAndDocumentScope', 'pskovLakeAndSpeciesRestrictionsDoNotSpreadBeyondTheirScope', 'novgorodWinterFormAndSpeciesRulesRemainExplicit'], 'ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionTest': ['allSharedDirectoryLabelsPlusCaspianAreSearchable', 'exactMappingRetainsAllCurrentRulesWithoutUnknownFallback'], 'ru.dikora.app.ui.ReleaseV1FishingRulesTest': ['eightOfficialBasinsAreSourceDirectoryNotPermissions', 'exactSpeciesAndRegionScopeNeverLeaksSpeciesRule', 'regionRestrictionsRemainExplicitlyScopedAndAdvisory'], 'ru.dikora.app.ui.ReleaseV1FishingRegionalSourcesTest': ['centralRegionalSourcesHaveExactCoverageAndNoDuplicateIds', 'adjacentRegionsHaveDifferentWinterAndSpeciesRules', 'explicitNewOrdersKeepAbsoluteYearsAndGeography'], 'ru.dikora.app.ui.ReleaseV1FishingAdditionalBasinSourcesTest': ['exactNewRowsAndPrimarySourceCoverage', 'azovRestrictionsStayWithinRegionSpeciesAndWaterScope', 'westernScopeDistinguishesCityFromOblastAndPreservesOldRecords'], 'ru.dikora.app.ui.ReleaseV1FishingFurtherBasinSourcesTest': ['exactRowsAndSourceCoverage', 'northernRestrictionsRetainIceAndNamedTerritorialScope', 'volgaRestrictsBurbotOnlyInSamaraAndDoesNotInventPermission'], 'ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionUiTest': ['changingKnownToUnknownRegionRemovesPreviousRule'], 'ru.dikora.app.ui.ReleaseV1FishingKamaRegionalSourcesTest': ['exactPrimaryRowsPreserveRegionAndDocumentScope', 'bashkirWaterSectionsAndSpeciesRemainExplicit', 'udmurtSeasonDoesNotExtendToAllWatersAndTaxaRemainExplicit'], 'ru.dikora.app.ui.ReleaseV1FishingMiddleVolgaRegionalSourcesTest': ['exactPrimaryRowsPreserveRegionAndDocumentScope', 'mariElReservoirsAndRestrictedSpeciesRemainExplicit', 'chuvashiaSuraBoundariesAndRestrictedTaxaRemainExplicit']}
+          assert ids=={(cls,method) for cls,methods in expected_ids.items() for method in methods},(ids,expected_ids)
+          assert len(ids)==24
+          print('V115_FISHING_MIDDLE_VOLGA_GREEN exact24 pass24 classes9 newRows12 priorRows24 regions6 reviewedEditionOnly1 noPermissionClaim1 noPhysicalPhone1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Run exact restore main and fresh poison
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest)
+          # Per-class forkEvery=1 cannot isolate two methods in the same class. The exact
+          # synthetic unconfirmed WEATHER commit intentionally poisons the process guard.
+          # Keep its assertions; execute it in a separate fresh Gradle JVM invocation.
+          main_filters=(
+             --tests ru.dikora.app.data.backup.C005MapPhotoSlotsTest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.exportedArchiveExcludesStoredCloudCredentialsAndConsent
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorAcceptsOrdinaryZip
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsAmbiguousAndDeepManifestBeforeParsing
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rollbackExtractionRejectsUnsafePathsAndOversizedManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rollbackVerificationDistinguishesWarningsFromIntegrityFailures
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rollbackRejectsIncompleteArchiveBeforeChangingPlaces
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rollbackExtractionPropagatesCancellation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsContradictoryCompressionMethod
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsContradictoryFlags
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsEntryOnAnotherDisk
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsTruncatedEndComment
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsWrongCentralDirectorySize
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsMultiDiskArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsOversizedZip64Record
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsUnresolvedZip64Sentinels
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorChecksZip64LocatorAndDirectoryEvidence
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.writesAndVerifiesVersionedManifestAndAllRequiredModules
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsManifestV2StableIdSummaryThatDisagreesWithPortableContract
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.readsLegacyManifestV1AsPartialWithoutPortableContract
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.incompleteCoverageCannotBeReportedAsFullyValid
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.completeClaimsCannotHideUnverifiedBackupMedia
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.unchangedCompletePreviewWithVerifiedImageMetadata
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.unrecognisedExplicitCoverageDoesNotImplyComplete
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.absentLegacyCoverageKeepsCompatibility
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.blockedRestoreDoesNotCreateAnyTemporaryArchiveDuringInputRead
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.malformedModuleJsonWithMatchingDigestIsRejected
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsChangedPayloadWhenSha256DoesNotMatchManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCoercedArchiveAndModuleMetadata
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.manifestTimestampMustRepresentRealCalendarDate
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.reportsNewerArchiveVersionAsUnsupportedBeforeRestore
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsZipSlipBeforeReadingPayload
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsDuplicateSourcePathsInsteadOfProducingAnArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsArchiveWhenManifestReferencesMissingPhotoEntry
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCorruptedImageSignatureInArchivePhoto
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.archiveWriterStreamsWithoutBufferingWholeArchiveInMemory
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsArchiveWithDiscrepantManifestCounts
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsArchiveWhenMediaChecksumDiffersFromManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.safFailureLeavesStateConsistentWithoutFalseSuccess
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.statusModelSeparatesCoverageConsistencyAndIntegrity
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.completeRequiresBothCompleteCoverageAndConsistentSnapshot
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.preparedBackupRejectsSameLengthPhotoReplacement
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.detectsFileContentChangeEvenWhenByteSizeRemainsIdentical
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.detectsSharedPreferencesChangeEvenWhenStringLengthRemainsIdentical
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreOperationStateTransitionsAudit
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreGateRejectsExecutionWhenAnyEvidenceIsMissing
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.fullRestoreRequiresStrictValidIntegrityBeforeStaging
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.mergeAnalyzerIdentifiesOrphanRelationshipsWithoutAutoHealing
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restorePreviewProvidesFiveDimensionalStatusSeparation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreReadinessIsBlockedWhenIntegrityIsInvalid
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.validationRejectsDuplicateZipEntries
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsPhotoWithMimeThatDoesNotMatchItsSignature
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.detectsImageMimeFromContentRatherThanFilename
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.keepsSameIdDifferentPayloadAsConflictAndNeverChoosesIncoming
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.identicalPayloadWithDifferentJsonKeyOrderIsAlreadyPresent
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.refusesDuplicateStableIdsInsideIncomingArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.validatorRejectsArchiveMissingRequiredModulePayload
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCorruptedCentralDirectory
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCrcMismatch
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsLocalHeaderVsCentralDirectoryMismatch
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.handlesZip64ArchiveSafely
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.handlesDataDescriptorCorrectly
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsDuplicateEntriesInArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsZipSlipPathTraversal
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsZipBombCompressionRatio
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsSizeIntegerOverflow
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsExcessiveFileCount
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsExcessivelyLongPathOrDepth
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsEncryptedArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCorruptedImageFile
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsImageWithExcessiveDimensionsPixelFlood
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsMalformedManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsUnknownVersionInManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsSha256MismatchAgainstManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreMergeModeBlockedFailClosedAndLeavesStateUnchanged
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreFullReplaceModeBlockedFailClosedAndLeavesStateUnchanged
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreRejectsCorruptedArchiveWithoutExecutingMutation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreMergeModeIsIdempotentAndDoesNotDuplicateEntries
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreFullReplaceRollsBackOnFailure
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.fullReplacePayloadRestoresPreviousPlaces
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreUnpackingPrematureEofFailsSafelyWithoutStateMutation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restorePhotoWriteErrorCapturedInWarningsWithoutHaltingPayload
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreCriticalRollbackFailureSurfacesSafetyBackupPath
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreRejectsArchiveExceedingMaxFileCount
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.remainingRestoreReceiptMatrixDoesNotCountUnadmittedWrites
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreAllElevenModulesAndSidecarsFullReplace
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreAllElevenModulesMergeAddNewPreservesExisting
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.assessRestoreSafetyProductionReportBlockedBecauseCapabilitiesUnproven
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.portableRestoreGatePassesWhenAllCapabilitiesExplicitlyProven
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.portableRestoreGateBlocksWhenAnySingleCapabilityMissing
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.mediaValidationStrictnessNotVerifiedAndPartialBlocked
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.archiveCompletenessAndConsistencyStrictnessBlocksGate
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.stalledArchiveStreamIsRejectedAndPartialFileRemoved
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.archiveSpoolAcceptsExactLimitAndPreservesBytes
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.exportReadbackMustMatchWrittenArchiveIdentityAndIntegrity
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreBoundedStreamingEnforcesByteLimit
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreStreamingCancellationCleansUpTempFile
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.fullReplacePayloadRecoversPlacesAfterPartialMutation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.allPublicRestoreOverloadsBlockedFailClosedWithoutStorageMutation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.assessRestoreSafetyInvalidArchiveBlockedByGate
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.globalOperationLockPreventsDeadlockAndProtectsConcurrentAccess
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.mapPhotoMediaOrDanglingReferencesFailBeforeAnyIndependentWrite
+             --tests ru.dikora.app.data.backup.PortableDataContractTest
+             --tests ru.dikora.app.data.backup.JsonShapeGuardTest
+             --tests ru.dikora.app.data.backup.C006GearPhotoPreflightTest
+             --tests ru.dikora.app.data.backup.C006GearPortablePhotoApplyTest
+             --tests ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest
+             --tests ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest
+             --tests ru.dikora.app.data.backup.C008JournalPhotoPreflightTest
+             --tests ru.dikora.app.data.backup.C008JournalPortablePhotoApplyTest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.legacyElevenModulePhotoFixtureIsRejectedBeforeAnyWrite
+          )
+          poison_filters=(--tests ru.dikora.app.data.backup.BackupArchiveTest.remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits)
+          for scope in main poison; do
+            if [ "$scope" = main ]; then filters=("${main_filters[@]}"); else filters=("${poison_filters[@]}"); fi
+            test ! -e app/build/test-results/testDebugUnitTest
+            test ! -e "$RUNNER_TEMP/c005-r3-$scope"
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/v1-$scope-dry.log" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/v1-$scope-dry.log"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/v1-$scope-dry.log"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/v1-$scope-test.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/c005-r3-$scope.rc"
+            echo "C005_ISOLATION_RC scope=$scope rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v1-$scope-test.log" | tail -15 || true
+            grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v1-$scope-test.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/c005-r3-$scope"
+          done
+          test "$(cat "$RUNNER_TEMP/c005-r3-main.rc")" = 0
+          test "$(cat "$RUNNER_TEMP/c005-r3-poison.rc")" = 0
+      - name: Require exact 166 test identities and no failures or skips
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'ru.dikora.app.data.backup.C005MapPhotoSlotsTest': 12, 'ru.dikora.app.data.backup.BackupArchiveTest': 104, 'ru.dikora.app.data.backup.PortableDataContractTest': 24, 'ru.dikora.app.data.backup.JsonShapeGuardTest': 3, 'ru.dikora.app.data.backup.C006GearPhotoPreflightTest': 6, 'ru.dikora.app.data.backup.C006GearPortablePhotoApplyTest': 2, 'ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest': 6, 'ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest': 2, 'ru.dikora.app.data.backup.C008JournalPhotoPreflightTest': 5, 'ru.dikora.app.data.backup.C008JournalPortablePhotoApplyTest': 2}
+          seen={}; bad=0; ids=set(); gate=set(); gear=set(); weather=set(); journal=set()
+          temp=Path(os.environ['RUNNER_TEMP'])
+          poison=('ru.dikora.app.data.backup.BackupArchiveTest','remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits')
+          scoped={'main':set(),'poison':set()}
+          for scope in ('main','poison'):
+              directory=temp/('c005-r3-'+scope)
+              assert directory.is_dir(),scope
+              for f in directory.glob('TEST-*.xml'):
+                  root=ET.parse(f).getroot()
+                  for marker in (root.findtext('system-out') or '').splitlines():
+                      if marker.startswith(('V109_MOON_DIRECT_OK','V102_COMPACT_OK','RELEASE_V102_ROOT_OK')): print(marker[:500])
+                      if marker.startswith('C005_MAP_APPLY_GATE '):
+                          assert marker not in gate, marker
+                          gate.add(marker); print(marker[:500])
+                      if marker.startswith(('C006_GEAR_PREFLIGHT ','C006_GEAR_RETAINED ','C006_GEAR_PORTABLE_APPLY ')):
+                          assert marker not in gear,marker
+                          gear.add(marker); print(marker[:500])
+                      if marker.startswith(('C007_WEATHER_PREFLIGHT ','C007_WEATHER_RETAINED ','C007_WEATHER_PORTABLE_APPLY ')):
+                          assert marker not in weather,marker
+                          weather.add(marker); print(marker[:500])
+                      if marker.startswith(('C008_JOURNAL_PREFLIGHT ','C008_JOURNAL_METADATA_MERGE ','C008_JOURNAL_LEGACY_FULL_FIXTURE ','C008_JOURNAL_PORTABLE_APPLY ')):
+                          assert marker not in journal,marker
+                          journal.add(marker); print(marker[:500])
+                  for case in root.findall('testcase'):
+                      key=case.get('classname'),case.get('name')
+                      assert (key==poison)==(scope=='poison'),(scope,key)
+                      scoped[scope].add(key)
+                      assert key not in ids, key
+                      ids.add(key); seen[key[0]]=seen.get(key[0],0)+1
+                      failed=any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                      print('V102_CASE',*key,'FAIL_OR_SKIP' if failed else 'PASS')
+                      if failed:
+                          witness=next(case.find(tag) for tag in ('failure','error','skipped') if case.find(tag) is not None)
+                          print('V102_CASE_DETAIL',*key,witness.get('type',''),str(witness.get('message',''))[:1000])
+                          frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',witness.text or '')
+                          for frame in list(dict.fromkeys(frames[:6]+[x for x in frames if x.startswith('ru.dikora.app.')][:8])): print('V102_CASE_FRAME',frame)
+                      bad+=failed
+          assert seen==expected,(seen,expected)
+          assert bad==0,bad
+          expected_ids={'ru.dikora.app.data.backup.C005MapPhotoSlotsTest': ['matchingSlotIsReadableButRestoreRemainsClosed', 'twoDistinctSlotsMayShareContent', 'secondFileMissingIsInvalid', 'missingFileIsInvalid', 'wrongSlotWithMatchingOwnerAndCountIsInvalid', 'photoBeyondExplicitEmptyListIsInvalid', 'blankFilenameIsInvalid', 'nonStringFilenameIsInvalid', 'nonLocalFilenameIsInvalid', 'nullableLegacyPhotoListIsReadableWithoutConfirmingSlots', 'malformedListIsInvalid', 'absentSlotMetadataDoesNotProveMediaIntegrity'], 'ru.dikora.app.data.backup.BackupArchiveTest': ['exportedArchiveExcludesStoredCloudCredentialsAndConsent', 'securityAuditorAcceptsOrdinaryZip', 'securityAuditorRejectsAmbiguousAndDeepManifestBeforeParsing', 'rollbackExtractionRejectsUnsafePathsAndOversizedManifest', 'rollbackVerificationDistinguishesWarningsFromIntegrityFailures', 'rollbackRejectsIncompleteArchiveBeforeChangingPlaces', 'rollbackExtractionPropagatesCancellation', 'securityAuditorRejectsContradictoryCompressionMethod', 'securityAuditorRejectsContradictoryFlags', 'securityAuditorRejectsEntryOnAnotherDisk', 'securityAuditorRejectsTruncatedEndComment', 'securityAuditorRejectsWrongCentralDirectorySize', 'securityAuditorRejectsMultiDiskArchive', 'securityAuditorRejectsOversizedZip64Record', 'securityAuditorRejectsUnresolvedZip64Sentinels', 'securityAuditorChecksZip64LocatorAndDirectoryEvidence', 'writesAndVerifiesVersionedManifestAndAllRequiredModules', 'rejectsManifestV2StableIdSummaryThatDisagreesWithPortableContract', 'readsLegacyManifestV1AsPartialWithoutPortableContract', 'incompleteCoverageCannotBeReportedAsFullyValid', 'completeClaimsCannotHideUnverifiedBackupMedia', 'unchangedCompletePreviewWithVerifiedImageMetadata', 'unrecognisedExplicitCoverageDoesNotImplyComplete', 'absentLegacyCoverageKeepsCompatibility', 'blockedRestoreDoesNotCreateAnyTemporaryArchiveDuringInputRead', 'previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia', 'malformedModuleJsonWithMatchingDigestIsRejected', 'rejectsChangedPayloadWhenSha256DoesNotMatchManifest', 'rejectsCoercedArchiveAndModuleMetadata', 'manifestTimestampMustRepresentRealCalendarDate', 'reportsNewerArchiveVersionAsUnsupportedBeforeRestore', 'rejectsZipSlipBeforeReadingPayload', 'rejectsDuplicateSourcePathsInsteadOfProducingAnArchive', 'rejectsArchiveWhenManifestReferencesMissingPhotoEntry', 'rejectsCorruptedImageSignatureInArchivePhoto', 'archiveWriterStreamsWithoutBufferingWholeArchiveInMemory', 'rejectsArchiveWithDiscrepantManifestCounts', 'rejectsArchiveWhenMediaChecksumDiffersFromManifest', 'safFailureLeavesStateConsistentWithoutFalseSuccess', 'statusModelSeparatesCoverageConsistencyAndIntegrity', 'completeRequiresBothCompleteCoverageAndConsistentSnapshot', 'preparedBackupRejectsSameLengthPhotoReplacement', 'detectsFileContentChangeEvenWhenByteSizeRemainsIdentical', 'detectsSharedPreferencesChangeEvenWhenStringLengthRemainsIdentical', 'restoreOperationStateTransitionsAudit', 'restoreGateRejectsExecutionWhenAnyEvidenceIsMissing', 'fullRestoreRequiresStrictValidIntegrityBeforeStaging', 'mergeAnalyzerIdentifiesOrphanRelationshipsWithoutAutoHealing', 'restorePreviewProvidesFiveDimensionalStatusSeparation', 'restoreReadinessIsBlockedWhenIntegrityIsInvalid', 'validationRejectsDuplicateZipEntries', 'rejectsPhotoWithMimeThatDoesNotMatchItsSignature', 'detectsImageMimeFromContentRatherThanFilename', 'keepsSameIdDifferentPayloadAsConflictAndNeverChoosesIncoming', 'identicalPayloadWithDifferentJsonKeyOrderIsAlreadyPresent', 'refusesDuplicateStableIdsInsideIncomingArchive', 'validatorRejectsArchiveMissingRequiredModulePayload', 'rejectsCorruptedCentralDirectory', 'rejectsCrcMismatch', 'rejectsLocalHeaderVsCentralDirectoryMismatch', 'handlesZip64ArchiveSafely', 'handlesDataDescriptorCorrectly', 'rejectsDuplicateEntriesInArchive', 'rejectsZipSlipPathTraversal', 'rejectsZipBombCompressionRatio', 'rejectsSizeIntegerOverflow', 'rejectsExcessiveFileCount', 'rejectsExcessivelyLongPathOrDepth', 'rejectsEncryptedArchive', 'rejectsCorruptedImageFile', 'rejectsImageWithExcessiveDimensionsPixelFlood', 'rejectsMalformedManifest', 'rejectsUnknownVersionInManifest', 'rejectsSha256MismatchAgainstManifest', 'restoreMergeModeBlockedFailClosedAndLeavesStateUnchanged', 'restoreFullReplaceModeBlockedFailClosedAndLeavesStateUnchanged', 'restoreRejectsCorruptedArchiveWithoutExecutingMutation', 'restoreMergeModeIsIdempotentAndDoesNotDuplicateEntries', 'restoreFullReplaceRollsBackOnFailure', 'fullReplacePayloadRestoresPreviousPlaces', 'restoreUnpackingPrematureEofFailsSafelyWithoutStateMutation', 'restorePhotoWriteErrorCapturedInWarningsWithoutHaltingPayload', 'restoreCriticalRollbackFailureSurfacesSafetyBackupPath', 'restoreRejectsArchiveExceedingMaxFileCount', 'remainingRestoreReceiptMatrixDoesNotCountUnadmittedWrites', 'remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits', 'restoreAllElevenModulesAndSidecarsFullReplace', 'restoreAllElevenModulesMergeAddNewPreservesExisting', 'assessRestoreSafetyProductionReportBlockedBecauseCapabilitiesUnproven', 'portableRestoreGatePassesWhenAllCapabilitiesExplicitlyProven', 'portableRestoreGateBlocksWhenAnySingleCapabilityMissing', 'mediaValidationStrictnessNotVerifiedAndPartialBlocked', 'archiveCompletenessAndConsistencyStrictnessBlocksGate', 'stalledArchiveStreamIsRejectedAndPartialFileRemoved', 'archiveSpoolAcceptsExactLimitAndPreservesBytes', 'exportReadbackMustMatchWrittenArchiveIdentityAndIntegrity', 'restoreBoundedStreamingEnforcesByteLimit', 'restoreStreamingCancellationCleansUpTempFile', 'fullReplacePayloadRecoversPlacesAfterPartialMutation', 'allPublicRestoreOverloadsBlockedFailClosedWithoutStorageMutation', 'assessRestoreSafetyInvalidArchiveBlockedByGate', 'globalOperationLockPreventsDeadlockAndProtectsConcurrentAccess', 'mapPhotoMediaOrDanglingReferencesFailBeforeAnyIndependentWrite','legacyElevenModulePhotoFixtureIsRejectedBeforeAnyWrite'], 'ru.dikora.app.data.backup.PortableDataContractTest': ['preservesStableIdsAndMovesPhotoLinkToMediaIdWithoutFilenameIdentity', 'relationshipValidatorReportsMissingTargetsAndOrphanSourcesWithoutDeletingEdges', 'reportsDuplicateEdgesAndForbiddenCycles', 'contractRoundTripRetainsModuleStatusesMediaAndRelationshipIds', 'mergePlannerReportsIdenticalAndConflictingRecordsWithoutMutation', 'mergePreviewOrderIsStableAcrossInputOrdering', 'mergePlannerRecognizesSamePhotoBytesAcrossDifferentLocalPaths', 'restoreGateRemainsDisabledWithoutTransactionAndRollbackEvidence', 'builderMarksMissingRequiredModuleUnsupportedRatherThanInventingData', 'plannerArraySnapshotExportsNestedChecklistAndPreparationWithCompositeStableIds', 'journalSidecarFavoritesAndPlaceLinksBecomeDiagnosedRelationships', 'knowledgeAdapterPreservesPersonalNotesFavoritesAndOrderedCollections', 'weatherAdapterPreservesForecastObservationsAndMapsPhotoByOwnerId', 'safetyAdapterCreatesGroupAndItemRecordsWithoutDroppingChecklistState', 'communityAdapterPreservesLocalSettingsDraftReferencesAndPhotoIdentity', 'intelligenceAdapterSeparatesMessagesAndRetainsSourcesAndRating', 'duplicateContentWithDifferentLocalNamesUsesSameContentIdentity', 'validatorFlagsMediaWithUnknownOwnerRecord', 'validatorRequiresDeterministicPositionForOrderedMedia', 'allNineRequiredModulesHaveActiveSnapshotAdapters', 'snapshotDetectsExternalUnverifiedKnowledgeLinksWithoutValidationFailure', 'missingRequiredRelationBlocksCompleteStatus', 'portableMediaInputTraversalsDoNotGrowWithEveryRecord', 'portableMediaOwnerScopeKeepsPhotoOfflineMapAndJournalIdentitySeparate'], 'ru.dikora.app.data.backup.JsonShapeGuardTest': ['missingOptionalFieldsAreAllowed', 'unknownNestedFieldsAreRejected', 'strictGuardRejectsDuplicateAndTrailingContent'], 'ru.dikora.app.data.backup.C006GearPhotoPreflightTest': ['canonicalGearMediaMergeRejectedBeforeAccess', 'canonicalGearMediaReplaceRejectedBeforeAccess', 'danglingGearReferenceMergeRejectedWithoutWrites', 'danglingGearReferenceReplaceRejectedWithoutWrites', 'sameIdAndExistingVerifiedReferenceCanRestoreMetadataWithoutMediaWrite', 'legacyUppercaseMediaCannotOverwriteReferencedLocalFile'], 'ru.dikora.app.data.backup.C006GearPortablePhotoApplyTest': ['metadataOnlyGearExportCanApplyToIndependentStore', 'canonicalGearPhotoRestoreCannotReportDanglingSuccess'], 'ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest': ['canonicalWeatherMediaMergeRejectedBeforeAccess','canonicalWeatherMediaReplaceRejectedBeforeAccess','danglingWeatherReferenceMergeRejectedWithoutWrites','danglingWeatherReferenceReplaceRejectedWithoutWrites','sameIdAndExistingVerifiedReferenceCanRestoreMetadataWithoutMediaWrite','sameOwnerWithTruncatedJpegCannotRestoreMetadata'], 'ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest': ['metadataOnlyWeatherExportCanApplyToIndependentStore','canonicalWeatherPhotoRestoreCannotReportDanglingSuccess'], 'ru.dikora.app.data.backup.C008JournalPhotoPreflightTest': ['canonicalJournalMediaMergeRejectedBeforeAccess','canonicalJournalMediaReplaceRejectedBeforeAccess','journalPhotoRowsMergeRejectedBeforeAccess','journalPhotoRowsReplaceRejectedBeforeAccess','metadataOnlyMergeRetainsExistingJournalPhoto'], 'ru.dikora.app.data.backup.C008JournalPortablePhotoApplyTest': ['metadataOnlyJournalExportCanApplyToIndependentStore','canonicalJournalPhotoRestoreCannotReportDanglingSuccess']}
+          assert ids=={(cls,method) for cls,methods in expected_ids.items() for method in methods},(ids,expected_ids)
+          assert gate=={f'C005_MAP_APPLY_GATE mode={mode} dangling={dangling} failed=1 prefAccesses=0 fileAccesses=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE') for dangling in ('false','true')},gate
+          expected_gear={f'C006_GEAR_PREFLIGHT mode={mode} case=canonical failed=1 prefAccesses=0 fileAccesses=0 edits=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE')}
+          expected_gear|={f'C006_GEAR_PREFLIGHT mode={mode} case={case} failed=1 prefAccesses=1 fileAccesses=1 edits=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE') for case in ('missing','foreignOwner')}
+          expected_gear|={
+              'C006_GEAR_PREFLIGHT mode=FULL_REPLACE case=legacyCollision failed=1 prefAccesses=1 fileAccesses=1 edits=0 unchanged=1',
+              'C006_GEAR_RETAINED sameOwner=1 bytesSame=1 photosRestored=0',
+              'C006_GEAR_PORTABLE_APPLY photo=false archiveMedia=0 success=true restoredItems=1 restoredPhotos=0 referenceBytes=false unchanged=false',
+              'C006_GEAR_PORTABLE_APPLY photo=true archiveMedia=1 success=false restoredItems=0 restoredPhotos=0 referenceBytes=false unchanged=true'
+          }
+          assert gear==expected_gear,(gear,expected_gear)
+          expected_weather={f'C007_WEATHER_PREFLIGHT mode={mode} case={case} failed=1 prefAccesses=0 fileAccesses=0 edits=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE') for case in ('canonical','mixedCase','nestedUpper','legacyFlat')}
+          expected_weather|={f'C007_WEATHER_PREFLIGHT mode={mode} case={case} failed=1 prefAccesses=1 fileAccesses=1 edits=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE') for case in ('missing','foreignOwner')}
+          expected_weather|={
+              'C007_WEATHER_PREFLIGHT mode=FULL_REPLACE case=truncatedLocal failed=1 prefAccesses=1 fileAccesses=1 edits=0 unchanged=1',
+              'C007_WEATHER_RETAINED sameOwner=1 bytesSame=1 photosRestored=0',
+              'C007_WEATHER_PORTABLE_APPLY photo=false archiveMedia=0 success=true restoredObservations=1 restoredPhotos=0 referencePresent=false referenceBytes=false unchanged=false',
+              'C007_WEATHER_PORTABLE_APPLY photo=true archiveMedia=1 success=false restoredObservations=0 restoredPhotos=0 referencePresent=false referenceBytes=false unchanged=true'
+          }
+          assert weather==expected_weather,(weather,expected_weather)
+          expected_journal={f'C008_JOURNAL_PREFLIGHT mode={mode} case={case} failed=1 prefAccesses=0 fileAccesses=0 dbAccesses=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE') for case in ('canonical','mixedCase','nestedUpper','legacyFlat','dangling','sameLocalIdentity','foreignOwner','malformedRows','explicitNullRows')}
+          expected_journal|={f'C008_JOURNAL_LEGACY_FULL_FIXTURE mode={mode} domains=11 countersZero=14 prefAccesses=0 fileAccesses=0 dbAccesses=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE')}
+          expected_journal|={
+              'C008_JOURNAL_METADATA_MERGE existingPhotoRetained=1 bytesSame=1 photosRestored=0',
+              'C008_JOURNAL_PORTABLE_APPLY photo=false archiveMedia=0 success=true restoredOutings=1 restoredEvents=1 restoredPhotos=0 referencePresent=false referenceBytes=false unchanged=false',
+              'C008_JOURNAL_PORTABLE_APPLY photo=true archiveMedia=1 success=false restoredOutings=0 restoredEvents=0 restoredPhotos=0 referencePresent=false referenceBytes=false unchanged=true'
+          }
+          assert journal==expected_journal,(journal,expected_journal)
+          assert len(ids)==166
+          assert scoped['poison']=={poison} and len(scoped['main'])==165 and scoped['main']==ids-{poison}
+          assert all((temp/('c005-r3-'+s+'.rc')).read_text().strip()=='0' for s in ('main','poison'))
+          print('C008_ISOLATION_SCOPE main165 poison1 separateGradleInvocations2')
+          print('C008_JOURNAL_GREEN exact166 pass166 prior158 new8 classes10 journalMarkers23 weatherMarkers16 gearMarkers10 mapGate4 noPublicRestore1 noPhysicalPhone1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Require exact aggregate 480 test identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected_ids={'ru.dikora.app.data.HomeRegionSettingTest': ['regionIsExplicitAndCanBeChangedOrCleared'], 'ru.dikora.app.data.backup.BackupArchiveTest': ['exportedArchiveExcludesStoredCloudCredentialsAndConsent', 'securityAuditorAcceptsOrdinaryZip', 'securityAuditorRejectsAmbiguousAndDeepManifestBeforeParsing', 'rollbackExtractionRejectsUnsafePathsAndOversizedManifest', 'rollbackVerificationDistinguishesWarningsFromIntegrityFailures', 'rollbackRejectsIncompleteArchiveBeforeChangingPlaces', 'rollbackExtractionPropagatesCancellation', 'securityAuditorRejectsContradictoryCompressionMethod', 'securityAuditorRejectsContradictoryFlags', 'securityAuditorRejectsEntryOnAnotherDisk', 'securityAuditorRejectsTruncatedEndComment', 'securityAuditorRejectsWrongCentralDirectorySize', 'securityAuditorRejectsMultiDiskArchive', 'securityAuditorRejectsOversizedZip64Record', 'securityAuditorRejectsUnresolvedZip64Sentinels', 'securityAuditorChecksZip64LocatorAndDirectoryEvidence', 'writesAndVerifiesVersionedManifestAndAllRequiredModules', 'rejectsManifestV2StableIdSummaryThatDisagreesWithPortableContract', 'readsLegacyManifestV1AsPartialWithoutPortableContract', 'incompleteCoverageCannotBeReportedAsFullyValid', 'completeClaimsCannotHideUnverifiedBackupMedia', 'unchangedCompletePreviewWithVerifiedImageMetadata', 'unrecognisedExplicitCoverageDoesNotImplyComplete', 'absentLegacyCoverageKeepsCompatibility', 'blockedRestoreDoesNotCreateAnyTemporaryArchiveDuringInputRead', 'previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia', 'malformedModuleJsonWithMatchingDigestIsRejected', 'rejectsChangedPayloadWhenSha256DoesNotMatchManifest', 'rejectsCoercedArchiveAndModuleMetadata', 'manifestTimestampMustRepresentRealCalendarDate', 'reportsNewerArchiveVersionAsUnsupportedBeforeRestore', 'rejectsZipSlipBeforeReadingPayload', 'rejectsDuplicateSourcePathsInsteadOfProducingAnArchive', 'rejectsArchiveWhenManifestReferencesMissingPhotoEntry', 'rejectsCorruptedImageSignatureInArchivePhoto', 'archiveWriterStreamsWithoutBufferingWholeArchiveInMemory', 'rejectsArchiveWithDiscrepantManifestCounts', 'rejectsArchiveWhenMediaChecksumDiffersFromManifest', 'safFailureLeavesStateConsistentWithoutFalseSuccess', 'statusModelSeparatesCoverageConsistencyAndIntegrity', 'completeRequiresBothCompleteCoverageAndConsistentSnapshot', 'preparedBackupRejectsSameLengthPhotoReplacement', 'detectsFileContentChangeEvenWhenByteSizeRemainsIdentical', 'detectsSharedPreferencesChangeEvenWhenStringLengthRemainsIdentical', 'restoreOperationStateTransitionsAudit', 'restoreGateRejectsExecutionWhenAnyEvidenceIsMissing', 'fullRestoreRequiresStrictValidIntegrityBeforeStaging', 'mergeAnalyzerIdentifiesOrphanRelationshipsWithoutAutoHealing', 'restorePreviewProvidesFiveDimensionalStatusSeparation', 'restoreReadinessIsBlockedWhenIntegrityIsInvalid', 'validationRejectsDuplicateZipEntries', 'rejectsPhotoWithMimeThatDoesNotMatchItsSignature', 'detectsImageMimeFromContentRatherThanFilename', 'keepsSameIdDifferentPayloadAsConflictAndNeverChoosesIncoming', 'identicalPayloadWithDifferentJsonKeyOrderIsAlreadyPresent', 'refusesDuplicateStableIdsInsideIncomingArchive', 'validatorRejectsArchiveMissingRequiredModulePayload', 'rejectsCorruptedCentralDirectory', 'rejectsCrcMismatch', 'rejectsLocalHeaderVsCentralDirectoryMismatch', 'handlesZip64ArchiveSafely', 'handlesDataDescriptorCorrectly', 'rejectsDuplicateEntriesInArchive', 'rejectsZipSlipPathTraversal', 'rejectsZipBombCompressionRatio', 'rejectsSizeIntegerOverflow', 'rejectsExcessiveFileCount', 'rejectsExcessivelyLongPathOrDepth', 'rejectsEncryptedArchive', 'rejectsCorruptedImageFile', 'rejectsImageWithExcessiveDimensionsPixelFlood', 'rejectsMalformedManifest', 'rejectsUnknownVersionInManifest', 'rejectsSha256MismatchAgainstManifest', 'restoreMergeModeBlockedFailClosedAndLeavesStateUnchanged', 'restoreFullReplaceModeBlockedFailClosedAndLeavesStateUnchanged', 'restoreRejectsCorruptedArchiveWithoutExecutingMutation', 'restoreMergeModeIsIdempotentAndDoesNotDuplicateEntries', 'restoreFullReplaceRollsBackOnFailure', 'fullReplacePayloadRestoresPreviousPlaces', 'restoreUnpackingPrematureEofFailsSafelyWithoutStateMutation', 'restorePhotoWriteErrorCapturedInWarningsWithoutHaltingPayload', 'restoreCriticalRollbackFailureSurfacesSafetyBackupPath', 'restoreRejectsArchiveExceedingMaxFileCount', 'remainingRestoreReceiptMatrixDoesNotCountUnadmittedWrites', 'remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits', 'restoreAllElevenModulesAndSidecarsFullReplace', 'restoreAllElevenModulesMergeAddNewPreservesExisting', 'assessRestoreSafetyProductionReportBlockedBecauseCapabilitiesUnproven', 'portableRestoreGatePassesWhenAllCapabilitiesExplicitlyProven', 'portableRestoreGateBlocksWhenAnySingleCapabilityMissing', 'mediaValidationStrictnessNotVerifiedAndPartialBlocked', 'archiveCompletenessAndConsistencyStrictnessBlocksGate', 'stalledArchiveStreamIsRejectedAndPartialFileRemoved', 'archiveSpoolAcceptsExactLimitAndPreservesBytes', 'exportReadbackMustMatchWrittenArchiveIdentityAndIntegrity', 'restoreBoundedStreamingEnforcesByteLimit', 'restoreStreamingCancellationCleansUpTempFile', 'fullReplacePayloadRecoversPlacesAfterPartialMutation', 'allPublicRestoreOverloadsBlockedFailClosedWithoutStorageMutation', 'assessRestoreSafetyInvalidArchiveBlockedByGate', 'globalOperationLockPreventsDeadlockAndProtectsConcurrentAccess', 'mapPhotoMediaOrDanglingReferencesFailBeforeAnyIndependentWrite', 'legacyElevenModulePhotoFixtureIsRejectedBeforeAnyWrite'], 'ru.dikora.app.data.backup.C005MapPhotoSlotsTest': ['matchingSlotIsReadableButRestoreRemainsClosed', 'twoDistinctSlotsMayShareContent', 'secondFileMissingIsInvalid', 'missingFileIsInvalid', 'wrongSlotWithMatchingOwnerAndCountIsInvalid', 'photoBeyondExplicitEmptyListIsInvalid', 'blankFilenameIsInvalid', 'nonStringFilenameIsInvalid', 'nonLocalFilenameIsInvalid', 'nullableLegacyPhotoListIsReadableWithoutConfirmingSlots', 'malformedListIsInvalid', 'absentSlotMetadataDoesNotProveMediaIntegrity'], 'ru.dikora.app.data.backup.C006GearPhotoPreflightTest': ['canonicalGearMediaMergeRejectedBeforeAccess', 'canonicalGearMediaReplaceRejectedBeforeAccess', 'danglingGearReferenceMergeRejectedWithoutWrites', 'danglingGearReferenceReplaceRejectedWithoutWrites', 'sameIdAndExistingVerifiedReferenceCanRestoreMetadataWithoutMediaWrite', 'legacyUppercaseMediaCannotOverwriteReferencedLocalFile'], 'ru.dikora.app.data.backup.C006GearPortablePhotoApplyTest': ['metadataOnlyGearExportCanApplyToIndependentStore', 'canonicalGearPhotoRestoreCannotReportDanglingSuccess'], 'ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest': ['canonicalWeatherMediaMergeRejectedBeforeAccess', 'canonicalWeatherMediaReplaceRejectedBeforeAccess', 'danglingWeatherReferenceMergeRejectedWithoutWrites', 'danglingWeatherReferenceReplaceRejectedWithoutWrites', 'sameIdAndExistingVerifiedReferenceCanRestoreMetadataWithoutMediaWrite', 'sameOwnerWithTruncatedJpegCannotRestoreMetadata'], 'ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest': ['metadataOnlyWeatherExportCanApplyToIndependentStore', 'canonicalWeatherPhotoRestoreCannotReportDanglingSuccess'], 'ru.dikora.app.data.backup.C008JournalPhotoPreflightTest': ['canonicalJournalMediaMergeRejectedBeforeAccess', 'canonicalJournalMediaReplaceRejectedBeforeAccess', 'journalPhotoRowsMergeRejectedBeforeAccess', 'journalPhotoRowsReplaceRejectedBeforeAccess', 'metadataOnlyMergeRetainsExistingJournalPhoto'], 'ru.dikora.app.data.backup.C008JournalPortablePhotoApplyTest': ['metadataOnlyJournalExportCanApplyToIndependentStore', 'canonicalJournalPhotoRestoreCannotReportDanglingSuccess'], 'ru.dikora.app.data.backup.JsonShapeGuardTest': ['missingOptionalFieldsAreAllowed', 'unknownNestedFieldsAreRejected', 'strictGuardRejectsDuplicateAndTrailingContent'], 'ru.dikora.app.data.backup.PortableDataContractTest': ['preservesStableIdsAndMovesPhotoLinkToMediaIdWithoutFilenameIdentity', 'relationshipValidatorReportsMissingTargetsAndOrphanSourcesWithoutDeletingEdges', 'reportsDuplicateEdgesAndForbiddenCycles', 'contractRoundTripRetainsModuleStatusesMediaAndRelationshipIds', 'mergePlannerReportsIdenticalAndConflictingRecordsWithoutMutation', 'mergePreviewOrderIsStableAcrossInputOrdering', 'mergePlannerRecognizesSamePhotoBytesAcrossDifferentLocalPaths', 'restoreGateRemainsDisabledWithoutTransactionAndRollbackEvidence', 'builderMarksMissingRequiredModuleUnsupportedRatherThanInventingData', 'plannerArraySnapshotExportsNestedChecklistAndPreparationWithCompositeStableIds', 'journalSidecarFavoritesAndPlaceLinksBecomeDiagnosedRelationships', 'knowledgeAdapterPreservesPersonalNotesFavoritesAndOrderedCollections', 'weatherAdapterPreservesForecastObservationsAndMapsPhotoByOwnerId', 'safetyAdapterCreatesGroupAndItemRecordsWithoutDroppingChecklistState', 'communityAdapterPreservesLocalSettingsDraftReferencesAndPhotoIdentity', 'intelligenceAdapterSeparatesMessagesAndRetainsSourcesAndRating', 'duplicateContentWithDifferentLocalNamesUsesSameContentIdentity', 'validatorFlagsMediaWithUnknownOwnerRecord', 'validatorRequiresDeterministicPositionForOrderedMedia', 'allNineRequiredModulesHaveActiveSnapshotAdapters', 'snapshotDetectsExternalUnverifiedKnowledgeLinksWithoutValidationFailure', 'missingRequiredRelationBlocksCompleteStatus', 'portableMediaInputTraversalsDoNotGrowWithEveryRecord', 'portableMediaOwnerScopeKeepsPhotoOfflineMapAndJournalIdentitySeparate'], 'ru.dikora.app.data.gear.GearRepositoryTest': ['sharedPreferencesGearSnapshotSurvivesRepositoryRecreation', 'persistedCareSurvivesReopeningAndLegacyEdit', 'unknownGearFieldsAreReadableButNeverDiscardedByRewrite', 'malformedGearJsonAndCancellationLeavePersistedBytesUntouched', 'malformedGearArrayRowsAreNeverSilentlySkipped', 'staleItemDraftCannotReplaceMoreRecentChangesOrMembership', 'fullExpectedItemRejectsSameTimestampReplacement', 'itemCrudPreservesStableIdAndCreatedAt', 'searchFiltersAcrossNameBrandAndModel_andDirectionCategoryAndSortWork', 'oneItemCanBelongToSeveralKits_andRemovingMembershipKeepsInventoryItem', 'editingItemPreservesItsPositionInExistingKits', 'deletingCustomKitLeavesInventoryIntact_andBuiltInKitCannotBeDeleted', 'deletingItemRemovesItFromAllKits_butNotifiesWhichKitsChanged', 'deletingItemDoesNotDeleteSharedPhotoUntilLastReferenceIsRemoved', 'explicitlyRemovingPhotoDeletesItOnlyAfterMetadataUpdate', 'photoCopyFailureDoesNotCreateAnItem_andUncertainMetadataCommitRetainsCopiedPhoto', 'corruptSharedPreferencesGearDataIsNotOverwrittenAndRejectsMutations', 'deletingGearItemAndKitPreservesIndependentPlannerRecord', 'settingStockToZeroPreservesTheItemAndItsKitAfterReopening'], 'ru.dikora.app.data.gear.ReleaseV1PreparationStoreTest': ['customItemsAndTakenStatePersistAcrossInstances', 'deletionRetainsOtherItemsAndTheirProgress', 'invalidChangesDoNotOverwriteStoredDocument', 'malformedOrUnknownFieldsAreNotSilentlyReplaced', 'itemCountLimitPreservesExistingChecklist'], 'ru.dikora.app.data.gear.ReleaseV1PreparationTemplatesAndResetTest': ['resetTakenUnchecksAllItemsWithoutDeletingOrReordering', 'applyTemplateAppendsOnlyMissingItemsAndPreservesExistingTakenState', 'invalidOrOverflowingTemplateDoesNotMutateStoredDocument', 'allBuiltInTemplatesAreValidAndNonEmpty', 'exclusiveRestoreRejectsBothOperationsWithoutChangingStoredBytes', 'malformedStoredDocumentIsNotReplacedByTemplateOrReset', 'fullListAcceptsOnlyExistingTemplateItemsAndRejectsNewOnes'], 'ru.dikora.app.data.journal.JournalRepositoryTest': ['readSnapshotContainsOnlyMatchingRoomRowsAfterDelete', 'observedSnapshotIncludesBothTables', 'exclusiveAdmissionRejectsJournalMutations', 'retryAfterReopeningKeepsTheOriginalOutingAndPlaceAndCanLinkPlanner', 'openingAutosaveAndEquivalentPlaceSelectionDoNotWriteAnOutingRow', 'completedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality', 'pausedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality', 'noteOnlyEditDoesNotBlockLegacyCompletedOutingWithInvertedInterval', 'actualPlaceOnlyChangeAdvancesVersionAndPreservesFields', 'earlyCompletionPreservesRoomAndPendingPlaceLinkUntilExactStart', 'completionUsesWallTimeForManuallyBackdatedOutingNotFutureRevision', 'statusChangesKeepOutingVersionIncreasingAfterClockMovesBack', 'staleEventDeletionPreservesNewPhotoAndAllowsFreshConfirmation', 'staleDeleteDoesNotDiscardChangedEventFields', 'staleEventEditorCannotOverwriteNewerFields', 'onlyOneOpenOutingCanExist_andPauseResumeIsPersisted', 'concurrentStartRequestsCreateOnlyOneOutingAndKeepItsPlaceLink', 'activeOutingSurvivesClosingAndReopeningDatabase', 'changingKindCannotHideExistingFishingResult', 'kindCanChangeWithOnlyNeutralNotes', 'legacyMismatchRemainsEditableAndCanBeReclassifiedToMatch', 'outingTypesEventsCompletionEditingAndPhotoRelationsWorkOffline', 'sharedJournalMediaRemainsUntilLastReferenceIsDeleted', 'cancelledAddAfterCopyRemovesTheOrphanWithoutCreatingAnEvent', 'cancelledUpdateAfterCopyRemovesOnlyUnreferencedFiles', 'failedTransactionRemovesOnlyUnreferencedFilesAndKeepsTheOriginalFailure', 'rolledBackPhotoInsertKeepsOriginalErrorAndAttemptsRemainingOrphanDeletes', 'editingEventCannotMoveItToAnotherOutingOrRecreateDeletedEvent', 'savedPlaceLinksSurviveOutingEditsAndMultipleVisits_butDeletedOutingsLeaveNoHistory', 'corruptedVisitStoreRejectsOnlyTheRequestedLinkAndDoesNotCreatePartialOuting', 'journalCreatesAndReadsOutingsWithoutInternetPermission', 'firstRoomOpenImportsPreviousSharedPreferencesJournalWithoutDeletingIt', 'deletingPlannerPlanPreservesRealJournalOutingAndMapLink'], 'ru.dikora.app.data.journal.OrdinaryDiaryOperationGuardTest': ['createReadbackAndReopenNeverReplaySameIdOrNewOpen', 'otherKindOpenAndAmbiguousRowsDenyBeforeMutation', 'failedOrAmbiguousCommitDoesNotRetryAndPersistedOpenBlocksNewCreation', 'receiptWithoutMatchingReadbackIsNeverConfirmed'], 'ru.dikora.app.data.journal.OrdinaryDiaryRoomGuardTest': ['restoreDenialStaleRowAndPendingPlaceLeaveRoomUnchangedAcrossRepositoryRecreation'], 'ru.dikora.app.data.knowledge.KnowledgeEditorialSourcesTest': ['limitedSourceReviewNeverClaimsVerification', 'newSafetyAndGearCardsAreSearchableOffline'], 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest': ['coverMustBelongToRequestedArticleAndMatchItsDigest', 'licenseMustMatchExactSupportedDeedVersion', 'licenseUrlLengthFollowsSourceLimit', 'invalidGalleryRowsCannotHideValidAttributedCover', 'byteVerificationFailureHidesCoverOrAdditionalPhoto', 'galleryCapPreservesOrderAndCountsEveryOmittedRow', 'sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities', 'allBundledPhotosHaveMatchingReviewedAttribution', 'bundledVisualsAndPinsDecodeOffline', 'everyBundledGalleryPassesByteVerification'], 'ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest': ['everyR59CoverResolvesOfflineThroughProductionGallery', 'v107SixSpeciesHaveRealAdditionalVerifiedPhotos', 'v108AdditionalFishGalleriesHaveVerifiedDistinctImages', 'v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos', 'v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos'], 'ru.dikora.app.data.knowledge.KnowledgeRepositoryTest': ['catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes', 'offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded', 'identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords', 'damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite', 'russianCatalogFacetsAndPhotosAreConsistent', 'syntheticCatalogSizesSupportCombinedSearch', 'searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks', 'favoriteAndPersonalNoteAreStoredAndCanBeReopened', 'openingArticleAddsItToRecentlyViewed', 'catalogueUpdatePreservesStableIdsAndPersonalData', 'personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp', 'stableIdsDoNotChangeAcrossContentUpdate', 'corruptedCatalogueAndPersonalDataAreNotOverwritten', 'searchRanksTitlesAndSupportsReorderedRussianWords', 'searchIncludesStructuredRussianRegionsAndSubjects', 'searchSortsStableIdsAndChecksCancellationDuringRanking', 'duplicateCatalogUpdatePreservesExistingArticles', 'damagedPersonalStorageDoesNotPreventOfflineReading', 'catalogueCacheInvalidatesAcrossInstancesAndCorruption', 'catalogAndRetiredPersonalRecordsUseOnePersonalRead', 'openingArticleDoesNotReloadWholeCatalogueForHistory', 'firstLaunchCacheWriteFailureKeepsBundledArticlesReadable', 'failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData', 'confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead', 'unreadableBundleWarnsWhenStoredCatalogRemainsReadable', 'stableArticleOrderUsesIdForEquivalentRussianTitles'], 'ru.dikora.app.data.knowledge.KnowledgeTaxonomyReview25Test': ['reviewedTaxaKeepStableIdsAndExplicitEvidenceScope'], 'ru.dikora.app.data.knowledge.RegionalHuntingReferencesTest': ['exactProfileRegionStablePartitionAndNoHiddenSpecies', 'unsetInvalidAndOtherRegionDoNotBorrowNotices', 'aPublishedNoticeIsNeverAConfirmedPermission', 'partitionRetainsIncomingOrderAndHonorsCancellation'], 'ru.dikora.app.data.map.RouteImportTest': ['identicalImportIsIdempotent', 'conflictingRouteDoesNotOverwrite', 'newRoutePreservesLocalLibrary', 'missingPlanBlocksImport', 'danglingRouteBlocksImport', 'linkedRouteCannotBeDeletedUntilExplicitlyUnlinked', 'stalePlanLinkChangeDoesNotOverwriteAnotherSelection', 'staleEditorCannotOverwriteChangedRoute', 'staleEditorCannotResurrectDeletedRouteOrReplaceExistingId', 'conditionalDeletionChecksContentAndCurrentLinks', 'unchangedSaveAndIdenticalImportStillRequireDiskConfirmation', 'routeLibraryStillReadableWhenLinkSidecarIsDamaged', 'routeLinkDiagnosticsPreserveDuplicatePlanIdentities', 'explicitRepairRemovesOnlyConfirmedOrphan', 'repairRejectsChangedTarget', 'newerRouteFieldsRemainReadableButAreNeverSilentlyDiscarded', 'trailingRouteContentCannotBeOverwritten', 'unknownIncomingFieldsAreNotDiscardedOnImport', 'importPreviewRejectsUnknownFieldsWithoutHidingSavedRoutesOrChangingBytes', 'repeatedImportOfMaximumRoutePreservesStopIdsLinksAndCoordinateEdgesAcrossInstances', 'documentDecoderRejectsDuplicatesBeforeParsingAndKeepsValidWrapperSupport', 'documentDecoderDoesNotPublishParsedSnapshotAfterCancellation', 'stringVersionIsRejected'], 'ru.dikora.app.data.map.RouteSignedZeroStorageTest': ['ordinaryRouteSavesAndReopensExactly', 'gpxRouteWithSignedZeroSavesWithoutChangingExistingRoute', 'kmlRouteWithSignedZeroSavesWithoutChangingExistingRoute', 'existingRouteEditStillFailsClosedOnNonCanonicalCoordinateAndRetainsBytes', 'preexistingNegativeZeroLibraryIsNeverSilentlyRewrittenByNewSave'], 'ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest': ['noRevocationCommitsValidSyntheticMet', 'revokeBeforeTransformCannotPersist', 'revokeAfterTransformCannotPersist', 'networkLossAfterTransformCannotPersist'], 'ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest': ['revocationInsideStorageTransactionCannotPersistNewForecast', 'unchangedConsentAllowsOtherwiseIdenticalNewForecast'], 'ru.dikora.app.data.weather.WeatherDataIntegrityTest': ['malformedForecastArrayAndSchemaArePreserved', 'ambiguousMapLocationsCannotBeSaved', 'exhaustedWeatherVersionsNeverWrapOrDecrease', 'weatherPhotoDeletionRejectsDirectoriesAndInvalidNames', 'sharedPhotoSurvivesReplacementAndLastReferenceControlsDeletion', 'discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto', 'newObservationCannotClaimAbsentPhoto', 'newObservationCannotClaimDirectoryAsPhoto', 'legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved', 'corruptedMetadataNeverAuthorizesPhotoDeletion', 'forecastForAnotherLocationIsRejectedAndCacheIsIdentified', 'freshCacheIsReusedUntilExactExpiryThenOfflineFallbackPreservesTimestamps', 'noCacheReturnsOriginalFailureAndDoesNotCreateForecast', 'rejectedSaveReturnsExplicitErrorWithUnchangedLastGoodForecast', 'cancellationDoesNotBecomeAnErrorFallbackOrSaveLateProviderData', 'unchangedObservationKeepsRevisionAcrossRepositoryReopen', 'staleObservationCannotOverwriteOrRecreateDeletedRecord', 'renamedMapPlaceWithoutCoordinatesInvalidatesOnlyItsOwnForecast', 'delayedForecastCannotOverwriteNewerCacheOrChangedLocation', 'conflictingAndStaleForecastCannotReplaceCurrentCache', 'metValidatorPersistsWithForecastAndIsRemovedWithPlace', 'corruptedMetMetadataDoesNotOverwriteSnapshot', 'delayedResponseCannotReplaceConcurrentCommitWithEarlierReceipt', 'selectionRoundTripInvalidatesInFlightResultButKeepsFavoriteAndPhoto', 'exceptionAfterReopenKeepsStaleCacheAndDoesNotExposeTransportDetails', 'validatedNetworkRefreshesOnceThenReusesCache', 'changedRegionWhileOfflineCancelsPendingRefresh', 'sixHourRainSurvivesReopeningWithoutCreatingHourlyRain'], 'ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest': ['consentRevocationMidFlightPreventsDurableCommit', 'regionSwitchABAPreventsStaleCommitAndPreservesFavorites', 'rateLimitedFallsBackToStaleCacheWithoutOverwriting', 'revalidationExtendsOnlyExpiryWithoutReplacingReceiptOrData', 'revoked429ResponseDoesNotReturnOldSelection'], 'ru.dikora.app.data.weather.WeatherGatewayContractTest': ['decodesValidV2EnvelopeAndPreservesSixHourPrecipWithoutInventingHourly', 'rejectsUnknownSchemaTruncatedJsonFutureReceiptAndCoordinateMismatch', 'all83RegionsHaveValidIanaTimezones', 'transportRejectsDirectMetPlainHttpAndQueryStrings', 'classifierNeverInventsSunOrRainWhenMetricsAbsent', 'v2RejectsForeignMetadataConflictingAliasesAndExpiredCurrentFlag', 'precipitationAmountDoesNotEstablishSnowOrRainType'], 'ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest': ['signedZeroLegacyCacheAllowsUnrelatedFavoriteWriteWithoutLoss', 'positiveZeroLegacyCacheKeepsOrdinaryFieldsAndFavoriteWrite'], 'ru.dikora.app.data.weather.WeatherOutlookTest': ['changingZoneRegroupsSamplesAcrossMidnightWithoutInventingCoverage', 'staleIsHistoryAndFutureReceiptOrOtherRegionIsRejected', 'solarEventsRespectCivilDateAcrossAntimeridianAndMissingPolarSupport', 'invalidMetricOrWrongRegionCannotEnterMetCache'], 'ru.dikora.app.data.weather.WeatherUncertainWriteTest': ['failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter'], 'ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest': ['uncertainAutosaveDoesNotClaimDraftWasNotSaved', 'definitelyRejectedAutosaveKeepsOldTitleAndDisplaysNotSaved', 'uncertainReadyMarkDoesNotClaimPreparationFailed', 'definitelyRejectedReadyMarkKeepsSavedDraftUnprepared'], 'ru.dikora.app.ui.CommunityReadyDraftsUiTest': ['preparedTabShowsLocalPreparedItemFromDefaultDraftsSelection', 'resetInPreparedTabDoesNotChangeDraftsAllStatusSelectionAtNarrowWidth'], 'ru.dikora.app.ui.FishingSourcesSettingsUiTest': ['noFishingReferenceOnWelcome', 'settingsFallbackOpensOnlyAfterTappingAnOfficialLink'], 'ru.dikora.app.ui.ReleaseC005DesignPartialUiTest': ['enlargedRootSettingsRegionAndLegalNoticeRemainReachable'], 'ru.dikora.app.ui.ReleaseC006NarrowRootUiTest': ['compactActualGroundsKeepLegalUncertaintyAndSourcesVisibleWithoutDisclosure', 'swissCommunityRowGeometryAndLocalPublicationTruth'], 'ru.dikora.app.ui.ReleaseMapFieldToolsTest': ['noSensorsAndBothBackPaths', 'manualConversionAndTabReset'], 'ru.dikora.app.ui.ReleaseV102CommunityReferencesTest': ['onlyActiveOfflineSpeciesAreOfferedAndNoPersonalNoteIsCopied'], 'ru.dikora.app.ui.ReleaseV102CompactUiTest': ['enlargedTabsPreserveTextAndTouchTargets'], 'ru.dikora.app.ui.ReleaseV102RootUiTest': ['newTopLevelDestinationsAndIndependentReferenceTabs'], 'ru.dikora.app.ui.ReleaseV102SettingsUiTest': ['guestSettingsUseConfirmedLocalStoresAndActualAppearanceEditor'], 'ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest': ['profileRegionAndIndependentSpeciesDetails'], 'ru.dikora.app.ui.ReleaseV103DesignUiTest': ['swissIdentityAndActionsRemainConsistent'], 'ru.dikora.app.ui.ReleaseV104VisualUiTest': ['compactEditorialHeroAndPhotoCatalogAreRealNavigation'], 'ru.dikora.app.ui.ReleaseV106ReferenceAndLayoutUiTest': ['verticalReferenceHubGeometryNavigationAndStatePreservation', 'v106AssetsDecodeCleanlyAndPreserveLegacyIcons', 'enlargedReferenceCardsRemainIndependentAndReachable', 'natureLibraryLargeTextNavigation'], 'ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest': ['threeVerifiedAssetsSwipeGeometryAndCurrentAttributionAtLargeFont', 'singleVerifiedAssetHidesPaginationButRetainsAttribution'], 'ru.dikora.app.ui.ReleaseV109NatureReviewTest': ['exactReviewedEditionAndProjectedContent', 'hiddenBodyIsNotReturnedAndUnreviewedEditionRejected'], 'ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest': ['tabsAndBackStayLockedUntilRealWriteReadback', 'exclusiveRestoreDenialDoesNotReplayOrChangeActualBytes', 'uncertainAfterActualCommitShowsRecordAndNeverRepeatsWrite'], 'ru.dikora.app.ui.ReleaseV110OrdinaryGearRootUiTest': ['ordinaryGearAddsAndEditsWithoutChangingHiddenFieldsOrKitsAtLargeFont'], 'ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest': ['homePreparationKeepsFiveDestinationsAndExistingGearEntry', 'privateDiaryCreatesCompletesAndReadsBackWithoutChangingOldRows'], 'ru.dikora.app.ui.ReleaseV111LocalRouteGuardUiTest': ['delayedRealCommitLocksEveryTabAndBackUntilReadback', 'blockedRestoreRequiresExplicitRetryAndDoesNotMutateBytes', 'falseCommitAfterActualWriteIsUnconfirmedAndNeverReplayed', 'readableUnknownFieldsCannotBeDiscardedByNewRoute', 'staleEditorDoesNotOverwriteConcurrentActualRoute'], 'ru.dikora.app.ui.ReleaseV111LocalRouteRootUiTest': ['localRouteCreateRenameAppendKeepsExistingCoordinatesIdsAndPlanLink'], 'ru.dikora.app.ui.ReleaseV112CombinedNavigationLockUiTest': ['dirtyRouteAndJournalMutationLocksAreIndependentAndReleaseToFiveTabRoot'], 'ru.dikora.app.ui.ReleaseV112RouteDiscardRootUiTest': ['dirtyBackCancelRetainsNamedPointAndPendingTextThenExplicitDiscardDoesNotPersist'], 'ru.dikora.app.ui.ReleaseV112RouteImeRootUiTest': ['insetKeepsActualAddSaveAndDoneReachableWithoutDiscardingDraftAndRestoresWindowMode'], 'ru.dikora.app.ui.ReleaseV114DiaryImeRootUiTest': ['softwareInsetKeepsFullSaveTouchableAndPreservesInputThroughBackThenRealRoomWrite', 'dirtyDiaryCancelRetainsTitleAndMultilineNoteAndExplicitDiscardNeverWrites'], 'ru.dikora.app.ui.ReleaseV1FishingAdditionalBasinSourcesTest': ['exactNewRowsAndPrimarySourceCoverage', 'azovRestrictionsStayWithinRegionSpeciesAndWaterScope', 'westernScopeDistinguishesCityFromOblastAndPreservesOldRecords'], 'ru.dikora.app.ui.ReleaseV1FishingFurtherBasinSourcesTest': ['exactRowsAndSourceCoverage', 'northernRestrictionsRetainIceAndNamedTerritorialScope', 'volgaRestrictsBurbotOnlyInSamaraAndDoesNotInventPermission'], 'ru.dikora.app.ui.ReleaseV1FishingKamaRegionalSourcesTest': ['exactPrimaryRowsPreserveRegionAndDocumentScope', 'bashkirWaterSectionsAndSpeciesRemainExplicit', 'udmurtSeasonDoesNotExtendToAllWatersAndTaxaRemainExplicit'], 'ru.dikora.app.ui.ReleaseV1FishingMiddleVolgaRegionalSourcesTest': ['exactPrimaryRowsPreserveRegionAndDocumentScope', 'mariElReservoirsAndRestrictedSpeciesRemainExplicit', 'chuvashiaSuraBoundariesAndRestrictedTaxaRemainExplicit'], 'ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionTest': ['allSharedDirectoryLabelsPlusCaspianAreSearchable', 'exactMappingRetainsAllCurrentRulesWithoutUnknownFallback'], 'ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionUiTest': ['changingKnownToUnknownRegionRemovesPreviousRule'], 'ru.dikora.app.ui.ReleaseV1FishingRegionalSourcesTest': ['centralRegionalSourcesHaveExactCoverageAndNoDuplicateIds', 'adjacentRegionsHaveDifferentWinterAndSpeciesRules', 'explicitNewOrdersKeepAbsoluteYearsAndGeography'], 'ru.dikora.app.ui.ReleaseV1FishingRulesTest': ['eightOfficialBasinsAreSourceDirectoryNotPermissions', 'exactSpeciesAndRegionScopeNeverLeaksSpeciesRule', 'regionRestrictionsRemainExplicitlyScopedAndAdvisory'], 'ru.dikora.app.ui.ReleaseV1FishingWesternRegionalSourcesTest': ['exactPrimaryRowsPreserveRegionAndDocumentScope', 'pskovLakeAndSpeciesRestrictionsDoNotSpreadBeyondTheirScope', 'novgorodWinterFormAndSpeciesRulesRemainExplicit'], 'ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest': ['bundledPartialCatalogIsSearchableAndDistinguishesOfficePoint', 'assetFactsRemainPartialAndInvalidSchemaFailsClosed'], 'ru.dikora.app.ui.ReleaseV1PreparationTemplatesUiTest': ['templatesAndResetAtLargeFontKeepExistingItemAndId'], 'ru.dikora.app.ui.ReleaseV1PreparationUiTest': ['addCheckReopenAndDeleteAreVisible'], 'ru.dikora.app.ui.ReleaseV2HomeScreenTest': ['curatedNewsHasOrderedUniqueTrustedSources', 'homeShowsHonestWeatherAndOpensOnlyExplicitSource'], 'ru.dikora.app.ui.ReleaseWeatherMoonTest': ['moonFromHomeReturnsToWeatherThenHome'], 'ru.dikora.app.ui.V1FieldMapScreenTest': ['firstOpenShowsBundledOverviewAndDirectoryWithoutNetworkOrDownload', 'selectedGroundOfficeIsPointNotBoundaryAndOnlyEntersOnlineAfterConsent', 'antimeridianOverviewAndUnsupportedLocationsAreHonest'], 'ru.dikora.app.ui.WeatherHubEntryUiTest': ['homeOpensActualOfflineWeatherAndReturnsWithoutNewBottomTab'], 'ru.dikora.app.ui.WeatherHubLiveClockUiTest': ['mountedCacheBecomesHistoricalAtExactExpiryWithoutRefresh', 'mountedCacheWithFutureReceiptHidesNumbersAcrossTabsAndRecovers'], 'ru.dikora.app.ui.WeatherHubScreenComposeTest': ['staleStateNeverClaimsCurrentWeatherAndSwitchesTabsAt200PercentFont'], 'ru.dikora.app.ui.screens.AppearanceSaveJumpUiTest': ['jumpOnlyScrollsAndInlineReviewCancelAndPhysicalConfirmationRemainExplicit', 'shortViewportAtDoubleFontKeepsInlineApplyReachableAndInvalidDraftUnsaved'], 'ru.dikora.app.ui.screens.C003RouteStoreTest': ['rejectedCleanupDoesNotLeakPermitAndLegacyMergeHasNoEditorReceipt', 'cancelAfterValidationBeforeClaim', 'claimWinsAndReopenSeesExactlyOneRoute', 'casEditPreservesLibraryOrderAndCreationAppends', 'staleBaselineNeverReachesClaim', 'commitFalseEvenWithChangedMemoryAndFailedReadback', 'jsonClaimCancellationAndReadback'], 'ru.dikora.app.ui.screens.CommunitySwissReferenceUiTest': ['canonicalSwissOffExactForestAndActualLocalRoutes', 'canonicalSwissZeroStillShowsExactForest', 'legacyGrammarNoSwissArt', 'legacyPaletteNoSwissArt', 'olderV2OffNoSwissArt', 'olderV2ZeroNoSwissArt', 'enlargedCanonicalNoArtButControlsRemain', 'landscapeCanonicalNoArtButControlsRemain'], 'ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest': ['tabsRemainDuringPendingLocalRead', 'loadErrorKeepsRealTabsAndRetryRecovers', 'railHasAccessibleEndpointControlAndUnclippedEndpoints', 'everyExistingTabReachesItsRealLocalSection'], 'ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest': ['directMoonUsesCivilUtcWithSavedLongitudeWhileSunUsesSolarDate'], 'ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest': ['differentiatesIncompleteMalformedAndOutOfRangeInsteadOfShowingStaleResult', 'pastedPrecisionCannotTurnOutOfRangeCoordinatesIntoBoundaries', 'pasteBeyondTheParserBudgetIsStillInvalid', 'signedCommaDecimalsSurviveSwitchingToolsAndKeepExistingCopyFormat'], 'ru.dikora.app.ui.screens.FieldSwissCompassUiTest': ['legacyReadoutSeamKeepsOriginalStatesAndDirection', 'swissUnavailableWaitingAndInvalidNeverShowAReading', 'swissActualReadingDialMatchesDirectionAndNativeNeedle', 'swiss320DoubleFontHasFullHeadingAndNoFakeLocation'], 'ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest': ['swissDirectToolsNormalVisualReference', 'swissDirectToolsLargeTextFallback']}
+          expected={(cls,method) for cls,methods in expected_ids.items() for method in methods}
+          seen=set()
+          t=Path(os.environ['RUNNER_TEMP'])
+          for name,count in [('v114-xml',290),('v114-fishing-xml',24),('c005-r3-main',165),('c005-r3-poison',1)]:
+              local=set()
+              directory=t/name
+              assert directory.is_dir(), name
+              for f in directory.glob('TEST-*.xml'):
+                  for case in ET.parse(f).getroot().findall('testcase'):
+                      k=case.get('classname'),case.get('name')
+                      assert k not in seen and k not in local,(name,k)
+                      assert all(case.find(x) is None for x in ('failure','error','skipped')),(name,k)
+                      local.add(k)
+              assert len(local)==count,(name,len(local),count)
+              if name=='c005-r3-poison':
+                  assert local=={('ru.dikora.app.data.backup.BackupArchiveTest','remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits')}
+              seen.update(local)
+          assert seen==expected,(seen-expected,expected-seen)
+          digest=hashlib.sha256(('\n'.join(c+'#'+m for c,m in sorted(seen))+'\n').encode()).hexdigest()
+          assert digest=='88662571bf870c262e91cc4434a13e95c784d7926cfdb91ba34447246200d042',digest
+          print('V115_EXPANDED_UNION_GREEN exact480 pass480 classes84 groups23 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Lint first release
+        shell: bash
+        run: |
+          set -euo pipefail
+          lint_rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle :app:lintDebug || lint_rc=$?
+          export LINT_RC="$lint_rc"
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          import os
+          f=Path('app/build/reports/lint-results-debug.xml')
+          if not f.is_file():
+              # Some AGP failures emit only the intermediate text report. Print every error line,
+              # never treat a missing XML or failed Gradle exit as a green lint result.
+              for t in (Path('app/build/reports/lint-results-debug.txt'),
+                        Path('app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt')):
+                  if t.is_file():
+                      for line in t.read_text(errors='replace').splitlines():
+                          if 'Error:' in line or 'Fatal:' in line: print('V114_LINT_TEXT_DIAG',line)
+              raise AssertionError('Lint XML unavailable; exit='+os.environ['LINT_RC'])
+          root=ET.parse(f).getroot()
+          issues=root.findall('issue')
+          bad=[i for i in issues if i.get('severity') in ('Error','Fatal')]
+          for i in bad:
+              locs=[(loc.get('file',''),loc.get('line',''),loc.get('column','')) for loc in i.findall('location')]
+              print('V114_LINT_DIAG',i.get('id'),i.get('severity'),locs,i.get('message',''),flush=True)
+          assert not bad,[(i.get('id'),i.get('message')) for i in bad]
+          assert os.environ['LINT_RC']=='0',os.environ['LINT_RC']
+          print('RELEASE_V114_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
