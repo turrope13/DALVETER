@@ -1,0 +1,104 @@
+name: DALVETER V135 weather chart geometry and periods
+on:
+  push:
+    branches: [integration/dalveter-v135-weather-chart-20261230]
+permissions:
+  contents: read
+jobs:
+  weather-v135:
+    if: github.event_name == 'push' && github.run_attempt == 1 && github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == 'e012b498a7dbebee3348b818d2fe9e1a0cf62745' && github.event.created == false && github.event.forced == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Verify exact candidate and preconditions
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=e012b498a7dbebee3348b818d2fe9e1a0cf62745
+          BASE=c2d60a865425697da3da70835f3add8b8270dd16
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = "$BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 24879f8b59ee9c6d77e7f56ea63d780ea43461ae
+          test "$(git diff --name-only "$BASE" "$SOURCE" | wc -l)" = 4
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt")" = 373708e2e6fd8198cedbeb2eef70b8ce58df9b87
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/data/weather/WeatherPrecipitationChartSeries.kt")" = 344f22d16669d06d12f8def58f5346d344c2f2ba
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/data/weather/WeatherPrecipitationChartSeriesTest.kt")" = 654974e59f5d782c087da8ba835a3eacd61eb542
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/WeatherHubChartLayoutTest.kt")" = f4701dfcb1f47d8411c5c379b77fcb16625aa8d9
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/WeatherHubScreenComposeTest.kt")" = 7ee7d0c16c3770b19883491291de645c2c4537e8
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-v135-weather-chart.yml
+          git checkout --detach "$SOURCE"
+          git diff --exit-code
+          grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -n "${JAVA_HOME_17_X64:-}"
+          "$JAVA_HOME_17_X64/bin/java" -version
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo V135_WEATHER_SOURCE_EXACT
+      - name: Gateway synthetic checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/weather-gemini-v2/gateway
+          python3 -m unittest -v test_weather_cache.py test_petro_gateway_boundary.py 2>&1 | tee /tmp/v135-gateway.txt
+          grep -E '^Ran 16 tests in' /tmp/v135-gateway.txt
+          grep -Fx OK /tmp/v135-gateway.txt
+      - name: Verify weather chart geometry, independent periods, and existing tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/v135-expected.json <<'JSON'
+          {"ru.dikora.app.ui.ReleaseV2HomeScreenTest":["curatedNewsHasOrderedUniqueTrustedSources","homeShowsHonestWeatherAndOpensOnlyExplicitSource"],"ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest":["noRevocationCommitsValidSyntheticMet","revokeBeforeTransformCannotPersist","revokeAfterTransformCannotPersist","networkLossAfterTransformCannotPersist"],"ru.dikora.app.data.weather.WeatherUncertainWriteTest":["failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter"],"ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest":["revocationInsideStorageTransactionCannotPersistNewForecast","unchangedConsentAllowsOtherwiseIdenticalNewForecast"],"ru.dikora.app.data.weather.WeatherDataIntegrityTest":["malformedForecastArrayAndSchemaArePreserved","ambiguousMapLocationsCannotBeSaved","exhaustedWeatherVersionsNeverWrapOrDecrease","weatherPhotoDeletionRejectsDirectoriesAndInvalidNames","sharedPhotoSurvivesReplacementAndLastReferenceControlsDeletion","discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto","newObservationCannotClaimAbsentPhoto","newObservationCannotClaimDirectoryAsPhoto","legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved","corruptedMetadataNeverAuthorizesPhotoDeletion","forecastForAnotherLocationIsRejectedAndCacheIsIdentified","freshCacheIsReusedUntilExactExpiryThenOfflineFallbackPreservesTimestamps","noCacheReturnsOriginalFailureAndDoesNotCreateForecast","rejectedSaveReturnsExplicitErrorWithUnchangedLastGoodForecast","cancellationDoesNotBecomeAnErrorFallbackOrSaveLateProviderData","unchangedObservationKeepsRevisionAcrossRepositoryReopen","staleObservationCannotOverwriteOrRecreateDeletedRecord","renamedMapPlaceWithoutCoordinatesInvalidatesOnlyItsOwnForecast","delayedForecastCannotOverwriteNewerCacheOrChangedLocation","conflictingAndStaleForecastCannotReplaceCurrentCache","metValidatorPersistsWithForecastAndIsRemovedWithPlace","corruptedMetMetadataDoesNotOverwriteSnapshot","delayedResponseCannotReplaceConcurrentCommitWithEarlierReceipt","selectionRoundTripInvalidatesInFlightResultButKeepsFavoriteAndPhoto","exceptionAfterReopenKeepsStaleCacheAndDoesNotExposeTransportDetails","validatedNetworkRefreshesOnceThenReusesCache","changedRegionWhileOfflineCancelsPendingRefresh","sixHourRainSurvivesReopeningWithoutCreatingHourlyRain"],"ru.dikora.app.data.weather.WeatherOutlookTest":["changingZoneRegroupsSamplesAcrossMidnightWithoutInventingCoverage","staleIsHistoryAndFutureReceiptOrOtherRegionIsRejected","solarEventsRespectCivilDateAcrossAntimeridianAndMissingPolarSupport","invalidMetricOrWrongRegionCannotEnterMetCache"],"ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest":["signedZeroLegacyCacheAllowsUnrelatedFavoriteWriteWithoutLoss","positiveZeroLegacyCacheKeepsOrdinaryFieldsAndFavoriteWrite"],"ru.dikora.app.ui.WeatherHubEntryUiTest":["homeOpensActualOfflineWeatherAndReturnsWithoutNewBottomTab"],"ru.dikora.app.ui.WeatherHubScreenComposeTest":["staleStateNeverClaimsCurrentWeatherAndSwitchesTabsAt200PercentFont","offlineBannerOffersOnlyRealLocalActionsAndConfiguredControlStillWorks","cachedForecastKeepsCreditsPeriodsAndHourlyTargetsWithoutInventingValues"],"ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest":["consentRevocationMidFlightPreventsDurableCommit","regionSwitchABAPreventsStaleCommitAndPreservesFavorites","rateLimitedFallsBackToStaleCacheWithoutOverwriting","revalidationExtendsOnlyExpiryWithoutReplacingReceiptOrData","revoked429ResponseDoesNotReturnOldSelection"],"ru.dikora.app.data.weather.WeatherGatewayContractTest":["decodesValidV2EnvelopeAndPreservesSixHourPrecipWithoutInventingHourly","rejectsUnknownSchemaTruncatedJsonFutureReceiptAndCoordinateMismatch","all83RegionsHaveValidIanaTimezones","transportRejectsDirectMetPlainHttpAndQueryStrings","classifierNeverInventsSunOrRainWhenMetricsAbsent","v2RejectsForeignMetadataConflictingAliasesAndExpiredCurrentFlag","precipitationAmountDoesNotEstablishSnowOrRainType"],"ru.dikora.app.ui.ReleaseWeatherMoonTest":["moonFromHomeReturnsToWeatherThenHome"],"ru.dikora.app.ui.WeatherHubLiveClockUiTest":["mountedCacheBecomesHistoricalAtExactExpiryWithoutRefresh","mountedCacheWithFutureReceiptHidesNumbersAcrossTabsAndRecovers"],"ru.dikora.app.data.weather.WeatherPrecipitationChartSeriesTest":["hourlySeriesUsesOnlyKnownOneHourValuesAndKeepsTimeGaps","sixHourFallbackNeverIncludesTheOneHourValueOrFillsNull","traceAndTrueZeroUseTheirActualMaximumAndInvalidValuesAreNotPoints"],"ru.dikora.app.ui.WeatherHubChartLayoutTest":["wideDaylightChartsStackWithoutOverlap","wideNightChartsStackWithoutOverlap","narrowWidthAnd200PercentFontUseConfigurationTable","wideWidthAt200PercentFontStillUsesConfigurationTable","wideSixHourFallbackChartUsesItsOwnPeriodAndTrueTraceMaximum"]}
+          JSON
+          cat >/tmp/v135-isolate.gradle <<'GROOVY'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                      ignoreFailures = false
+                  }
+              }
+          }
+          GROOVY
+          args=()
+          while IFS= read -r name; do args+=(--tests "$name"); done < <(python3 -c 'import json; print("\n".join(json.load(open("/tmp/v135-expected.json"))))')
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I /tmp/v135-isolate.gradle \
+            :app:testDebugUnitTest --rerun "${args[@]}"
+          python3 - <<'PY'
+          import json,glob,xml.etree.ElementTree as ET,collections
+          exp=json.load(open('/tmp/v135-expected.json'))
+          want=collections.Counter((c,n) for c,ns in exp.items() for n in ns)
+          got=collections.Counter()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              for case in root.findall('testcase'):
+                  assert not any(case.find(k) is not None for k in ('failure','error','skipped')), (f,case.attrib)
+                  got[case.attrib['classname'],case.attrib['name']]+=1
+          assert got==want,(want-got,got-want)
+          assert len(got)==70
+          print('V135_WEATHER_CHART_GREEN exact70 pass70 classes15 noPackaging1')
+          PY
+      - name: Android Lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET, collections
+          root=ET.parse('app/build/reports/lint-results-debug.xml').getroot()
+          counts=collections.Counter(i.attrib.get('severity') for i in root.findall('issue'))
+          assert not (counts['Error'] or counts['Fatal']),counts
+          print('V135_WEATHER_LINT_GREEN error0 fatal0 total='+str(sum(counts.values())))
+          PY
