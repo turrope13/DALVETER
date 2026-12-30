@@ -1,0 +1,151 @@
+name: DALVETER V127 grounds evidence UI GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v127-grounds-evidence-green-20261230']
+    paths: ['.github/workflows/petro-v127-grounds-evidence-green.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v127-grounds-evidence-green
+  cancel-in-progress: false
+jobs:
+  verify-next:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v127-grounds-evidence-green-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'badcd359d29d9631834cd938c286882f08f39d5d' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v127-grounds-evidence-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      SOURCE: badcd359d29d9631834cd938c286882f08f39d5d
+      SOURCE_TREE: 812f3cac9335ef33ac59343f67a5d7987f92e464
+      BASE: d2903f29c3129ad5ded474c60e1605c7c044edcf
+      BASE_TREE: b1639d1696c2c27bfaeb14ab0295f1d69c3f9a5b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact two-path grounds evidence delta and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE 64cb795628486df1242ba7425b0d55c1dd17a31f"
+          test "$(git rev-list --parents -n1 64cb795628486df1242ba7425b0d55c1dd17a31f)" = "64cb795628486df1242ba7425b0d55c1dd17a31f $BASE"
+          test "$(git rev-parse '64cb795628486df1242ba7425b0d55c1dd17a31f^{tree}')" = 257c539b078fcea9048b18598a57dae92b1834c6
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-v127-grounds-evidence-green.yml')"
+          screen=app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1HuntingGroundsScreen.kt
+          testfile=app/src/test/java/ru/dikora/app/ui/ReleaseV124GroundEvidenceUiTest.kt
+          test "$(git diff --name-status "$BASE" 64cb795628486df1242ba7425b0d55c1dd17a31f)" = "$(printf 'A\t%s\n' "$testfile")"
+          test "$(git diff --name-status 64cb795628486df1242ba7425b0d55c1dd17a31f "$SOURCE")" = "$(printf 'M\t%s\n' "$screen")"
+          test "$(git rev-parse "$BASE:$screen")" = dce973b62e682a9bcf99d17ae8987cfebb8b5725
+          test "$(git rev-parse "64cb795628486df1242ba7425b0d55c1dd17a31f:$screen")" = dce973b62e682a9bcf99d17ae8987cfebb8b5725
+          test "$(git rev-parse "$SOURCE:$screen")" = c1376b20b7fcd9db697d558c285bb0304ff96746
+          printf 'f139e435d46588b7b89ee65f20cf536a118de85766779f9351ca4f79c35b3c6b  %s\n' "$screen" | sha256sum --check
+          test "$(git rev-parse "$SOURCE:$testfile")" = 08227768eeae6d8c856c823e6d32602dea75b751
+          test "$(git rev-parse "$SOURCE:app/src/main/assets/release_v1/hunting_grounds.json")" = bd7b344a0c31f683bcb79b1afee20736db25ddbc
+          printf '64c591406ad1cd20d9c9aeb1c7fa7b50b54e08bafdce23f699255249fe575786  %s\n' "$testfile" | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v127-grounds-green" >> "$GITHUB_ENV"
+      - name: Require actual strict RED receipt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=51674dcfb52f09acdff74f06e7f5ab8c301e35a5
+          path=.github/workflows/petro-v125-grounds-evidence-red.yml
+          test "$(git rev-list --parents -n1 "$sha")" = "$sha 64cb795628486df1242ba7425b0d55c1dd17a31f"
+          test "$(git show "$sha:$path" | sha256sum | cut -d' ' -f1)" = d060a213bf115a6add3f21a59c49d614213110652f1e5211d28b026ef7fc8f6b
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52676074943" | jq -e --arg sha "$sha" --arg path "$path" '.head_sha==$sha and .path==$path and .event=="push" and .run_attempt==1 and .status=="completed" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/163018574869" | jq -e --arg sha "$sha" '.id==163018574869 and .run_id==52676074943 and .head_sha==$sha and .name=="verify-next" and .status=="completed" and .conclusion=="success"' >/dev/null
+          echo V127_PRIOR_STRICT_RED_RECEIPT_OK
+      - name: Run exact seven grounds and compact UI tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'INIT'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          INIT
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.ui.ReleaseV124GroundEvidenceUiTest
+             --tests ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest
+             --tests ru.dikora.app.ui.ReleaseC006NarrowRootUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/dry.log"; then exit 1; fi
+          rm -rf app/build/test-results/testDebugUnitTest
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/green.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/green.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/green.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -100 || true
+          test "$rc" = 0
+      - name: Require exact seven successful grounds tests
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTEST'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'ru.dikora.app.ui.ReleaseV124GroundEvidenceUiTest':['quotedPricePreviewIncludesExactPeriodAndCheckedAt','contactPriceAndOfficeEvidenceResolveToExactSourceWithoutAutoOpening','textOnlyGroundRetainsNoMapActionAndStableBackSearch'],'ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest':['bundledPartialCatalogIsSearchableAndDistinguishesOfficePoint','assetFactsRemainPartialAndInvalidSchemaFailsClosed'],'ru.dikora.app.ui.ReleaseC006NarrowRootUiTest':['compactActualGroundsKeepLegalUncertaintyAndSourcesVisibleWithoutDisclosure','swissCommunityRowGeometryAndLocalPublicationTruth']}
+          seen=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.get('classname'),case.get('name'))
+                  assert key not in seen;seen.add(key)
+                  failure=next((case.find(t) for t in ('failure','error','skipped') if case.find(t) is not None),None)
+                  if failure is not None: print('V127_CASE_FAILURE',*key,(failure.get('message') or '')[:600])
+                  assert failure is None,key
+                  print('V127_CASE_PASS',*key)
+          assert seen=={(c,n) for c,ns in expected.items() for n in ns},seen
+          print('V127_GROUNDS_EVIDENCE_GREEN exact7 pass7 classes3 unchangedRegistry1 noPermissionClaim1 noPhysicalPhone1')
+          PYTEST
+          test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
+      - name: Lint first release
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PYTEST'
+          import xml.etree.ElementTree as ET
+          root=ET.parse('app/build/reports/lint-results-debug.xml').getroot()
+          issues=root.findall('issue')
+          bad=[i for i in issues if i.get('severity') in ('Error','Fatal')]
+          assert not bad,[(i.get('id'),i.get('message')) for i in bad]
+          print('V127_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PYTEST
+          test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
