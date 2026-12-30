@@ -1,0 +1,90 @@
+id,name,acts,basin_candidates,registers,regional_news,legal_coverage
+RU-AD,Республика Адыгея,acts,unknown,fns|egrul,unknown,unknown
+RU-AL,Республика Алтай,acts,unknown,fns|egrul,unknown,unknown
+RU-BA,Республика Башкортостан,acts,basin-vk,fns|egrul,unknown,unknown
+RU-BU,Республика Бурятия,acts,basin-bajkal,fns|egrul,unknown,unknown
+RU-DA,Республика Дагестан,acts,basin-vk,fns|egrul,unknown,unknown
+APP-DONETSK,Донецкая Народная Республика,acts,unknown,fns|egrul,unknown,unknown
+RU-IN,Республика Ингушетия,acts,unknown,fns|egrul,unknown,unknown
+RU-KB,Кабардино-Балкарская Республика,acts,basin-vk,fns|egrul,unknown,unknown
+RU-KL,Республика Калмыкия,acts,basin-vk,fns|egrul,unknown,unknown
+RU-KC,Карачаево-Черкесская Республика,acts,unknown,fns|egrul,unknown,unknown
+RU-KR,Республика Карелия,acts,basin-severnye,fns|egrul,unknown,unknown
+RU-KO,Республика Коми,acts,basin-severnye,fns|egrul,unknown,unknown
+APP-CRIMEA,Республика Крым,acts,unknown,fns|egrul,unknown,unknown
+APP-LUHANSK,Луганская Народная Республика,acts,unknown,fns|egrul,unknown,unknown
+RU-ME,Республика Марий Эл,acts,basin-vk,fns|egrul,unknown,unknown
+RU-MO,Республика Мордовия,acts,basin-vk,fns|egrul,unknown,unknown
+RU-SA,Республика Саха (Якутия),acts,basin-vs,fns|egrul,unknown,unknown
+RU-SE,Республика Северная Осетия — Алания,acts,basin-vk,fns|egrul,unknown,unknown
+RU-TA,Республика Татарстан,acts,basin-vk,fns|egrul,tatarstan2026,unknown
+RU-TY,Республика Тыва,acts,unknown,fns|egrul,unknown,unknown
+RU-UD,Удмуртская Республика,acts,basin-vk,fns|egrul,unknown,unknown
+RU-KK,Республика Хакасия,acts,unknown,fns|egrul,unknown,unknown
+RU-CE,Чеченская Республика,acts,basin-vk,fns|egrul,unknown,unknown
+RU-CU,Чувашская Республика — Чувашия,acts,basin-vk,fns|egrul,unknown,unknown
+RU-ALT,Алтайский край,acts,unknown,fns|egrul,unknown,unknown
+RU-ZAB,Забайкальский край,acts,unknown,fns|egrul,unknown,unknown
+RU-KAM,Камчатский край,acts,unknown,fns|egrul,unknown,unknown
+RU-KDA,Краснодарский край,acts,basin-ach,fns|egrul,krasnodar2026,unknown
+RU-KYA,Красноярский край,acts,unknown,fns|egrul,unknown,unknown
+RU-PER,Пермский край,acts,basin-vk,fns|egrul,unknown,unknown
+RU-PRI,Приморский край,acts,unknown,fns|egrul,unknown,unknown
+RU-STA,Ставропольский край,acts,unknown,fns|egrul,unknown,unknown
+RU-KHA,Хабаровский край,acts,unknown,fns|egrul,unknown,unknown
+RU-AMU,Амурская область,acts,unknown,fns|egrul,unknown,unknown
+RU-ARK,Архангельская область,acts,basin-severnye,fns|egrul,unknown,unknown
+RU-AST,Астраханская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-BEL,Белгородская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-BRY,Брянская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-VLA,Владимирская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-VGG,Волгоградская область,acts,basin-ach|basin-vk,fns|egrul,volgograd2026,unknown
+RU-VLG,Вологодская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-VOR,Воронежская область,acts,basin-ach,fns|egrul,voronezh2026,unknown
+APP-ZAPORIZHZHIA,Запорожская область,acts,unknown,fns|egrul,unknown,unknown
+RU-IVA,Ивановская область,acts,basin-vk,fns|egrul,ivanovo,unknown
+RU-IRK,Иркутская область,acts|IRKUTSK_SOURCE,basin-bajkal,fns|egrul,unknown,unknown
+RU-KGD,Калининградская область,acts,basin-zapadnye,fns|egrul,kaliningrad2026,unknown
+RU-KLU,Калужская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-KEM,Кемеровская область — Кузбасс,acts,unknown,fns|egrul,unknown,unknown
+RU-KIR,Кировская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-KOS,Костромская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-KGN,Курганская область,acts,unknown,fns|egrul,kurgan,unknown
+RU-KRS,Курская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-LEN,Ленинградская область,acts,basin-zapadnye,fns|egrul,unknown,unknown
+RU-LIP,Липецкая область,acts,unknown,fns|egrul,unknown,unknown
+RU-MAG,Магаданская область,acts,unknown,fns|egrul,unknown,unknown
+RU-MOS,Московская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-MUR,Мурманская область,acts,basin-severnye,fns|egrul,murmanskSource,unknown
+RU-NIZ,Нижегородская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-NGR,Новгородская область,acts,basin-zapadnye,fns|egrul,unknown,unknown
+RU-NVS,Новосибирская область,acts,unknown,fns|egrul,unknown,unknown
+RU-OMS,Омская область,acts,unknown,fns|egrul,unknown,unknown
+RU-ORE,Оренбургская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-ORL,Орловская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-PNZ,Пензенская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-PSK,Псковская область,acts,basin-zapadnye,fns|egrul,unknown,unknown
+RU-ROS,Ростовская область,acts,unknown,fns|egrul,unknown,unknown
+RU-RYA,Рязанская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-SAM,Самарская область,acts,basin-vk,fns|egrul,samara2026,unknown
+RU-SAR,Саратовская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-SAK,Сахалинская область,acts,basin-dv,fns|egrul,sakhalinSource,unknown
+RU-SVE,Свердловская область,acts|SVERDLOVSK_SOURCE,unknown,fns|egrul,unknown,unknown
+RU-SMO,Смоленская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-TAM,Тамбовская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-TVE,Тверская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-TOM,Томская область,acts,basin-zs,fns|egrul,unknown,unknown
+RU-TUL,Тульская область,acts,basin-ach|basin-vk,fns|egrul,unknown,unknown
+RU-TYU,Тюменская область,acts,unknown,fns|egrul,unknown,unknown
+RU-ULY,Ульяновская область,acts,unknown,fns|egrul,unknown,unknown
+APP-KHERSON,Херсонская область,acts,unknown,fns|egrul,unknown,unknown
+RU-CHE,Челябинская область,acts,unknown,fns|egrul,unknown,unknown
+RU-YAR,Ярославская область,acts,basin-vk,fns|egrul,unknown,unknown
+RU-MOW,Москва,acts,basin-vk,fns|egrul,unknown,unknown
+RU-SPE,Санкт-Петербург,acts,basin-zapadnye,fns|egrul,unknown,unknown
+APP-SEVASTOPOL,Севастополь,acts,unknown,fns|egrul,unknown,unknown
+RU-YEV,Еврейская автономная область,acts,unknown,fns|egrul,unknown,unknown
+RU-NEN,Ненецкий автономный округ,acts,unknown,fns|egrul,NENETS_SEASON,unknown
+RU-KHM,Ханты-Мансийский автономный округ — Югра,acts,unknown,fns|egrul,unknown,unknown
+RU-CHU,Чукотский автономный округ,acts,basin-dv,fns|egrul,unknown,unknown
+RU-YAN,Ямало-Ненецкий автономный округ,acts,unknown,fns|egrul,unknown,unknown

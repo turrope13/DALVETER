@@ -1,6 +1,10 @@
 package ru.dikora.app.datahub
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import kotlinx.coroutines.*
@@ -12,10 +16,16 @@ import androidx.compose.ui.unit.dp
 @Composable
 internal fun HubStatusCard(status: HubStatus, enabled: Boolean = true, onCheck: () -> Unit) {
     Card {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("База · версия ${status.version}", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             Text(status.checked?.let { "Пакет проверен $it" } ?: "Обновления ещё не проверялись")
             Text(status.changes)
+            status.dates?.let { row ->
+                Text("Даты материала «${row.title}»", style = MaterialTheme.typography.titleSmall)
+                Text("Опубликовано ${row.published}")
+                Text("Источник проверен ${row.checked}")
+                Text("Действует с ${row.effective}")
+            }
             Button(onClick = onCheck, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text("Проверить обновления")
             }
@@ -32,6 +42,7 @@ internal fun LocalHubPanel(catalog: HubCatalog, pending: () -> HubPacket?) {
     var busy by remember(catalog) { mutableStateOf(false) }
     LaunchedEffect(catalog) { status = withContext(Dispatchers.IO) { catalog.status() } }
     Column {
+        if (message.isNotEmpty()) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         status?.let { current ->
             HubStatusCard(current, enabled = !busy) {
                 busy = true
@@ -56,6 +67,5 @@ internal fun LocalHubPanel(catalog: HubCatalog, pending: () -> HubPacket?) {
                 }
             }
         }
-        if (message.isNotEmpty()) Text(message)
     }
 }

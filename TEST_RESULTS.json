@@ -1,22 +1,44 @@
 {
-  "base": "16d544cf9a345f54fbbcd2005b29aa06e7949f7b",
-  "code_sha": "a22272ee36a4ab5361b4eaa8ef0481e48fcb15ec",
-  "pr": "https://github.com/turrope13/DALVETER/pull/446",
-  "profile": "debug V1=true NEXT=true nativeAi=false, Gradle 8.9, API 35, Robolectric SDK 34 for HubTest",
-  "registry": {
-    "status": "PASS",
-    "sources": 16,
-    "regions": 89,
-    "direct_candidates_regions": 9,
-    "business_links": 28,
-    "confirmed_legal_regions": 0,
-    "command": "python datahub/sources/check.py"
+  "base": "70f3303c39da187fc593a68cb499ba847ecf1984",
+  "code_sha": "d7b639b76587604ac20bd42cf8c7763ccc06b9a9",
+  "pr": "https://github.com/turrope13/DALVETER/pull/448",
+  "catalog": {
+    "D001_V140": {
+      "revision": 61,
+      "articles": 1000,
+      "sha256": "2beb5692055a993d5444de725109c02f7a00e54b507e74888d9085dc58f27b19",
+      "id_collisions": 0,
+      "pilot_preflight": true
+    },
+    "main_snapshot": {
+      "revision": 48,
+      "articles": 720,
+      "sha256": "353c1f801c9fc5879a70127303c25945d8a1a99107d4063da42e113e94e14f58",
+      "id_collisions": 0,
+      "pilot_preflight": true
+    }
   },
-  "lab": {
+  "matrix": {
+    "regions": 89,
+    "new_links": 20,
+    "basin_candidates_regions": 54,
+    "news_regions": 11,
+    "regional_acts_regions": 2,
+    "confirmed_legal_coverage": 0
+  },
+  "context_mode": {
+    "version": "2.2.25",
+    "bytes": 5789,
+    "chunks": 10,
+    "index_response_bytes": 56,
+    "search_response_bytes": 879,
+    "seconds": 0.105,
+    "network_calls_observed": 0
+  },
+  "python": {
     "status": "PASS",
     "command": "bash datahub/lab.sh",
-    "seconds_unittest": 0.337,
-    "tests": [
+    "cases": [
       "test_baseline (datahub.test_collector.CollectorTest.test_baseline)",
       "test_formats (datahub.test_collector.CollectorTest.test_formats)",
       "test_http (datahub.test_collector.CollectorTest.test_http)",
@@ -30,24 +52,29 @@
       "test_end_to_end (datahub.test_packages.Packages.test_end_to_end)",
       "test_interrupt_and_rollback (datahub.test_packages.Packages.test_interrupt_and_rollback)",
       "test_no_unsigned_or_incompatible (datahub.test_packages.Packages.test_no_unsigned_or_incompatible)",
-      "test_omission_replay_conflict (datahub.test_packages.Packages.test_omission_replay_conflict)"
-    ]
+      "test_omission_replay_conflict (datahub.test_packages.Packages.test_omission_replay_conflict)",
+      "test_duplicate_keys (datahub.test_pilot.Pilot.test_duplicate_keys)",
+      "test_examples_are_android_payloads (datahub.test_pilot.Pilot.test_examples_are_android_payloads)",
+      "test_no_inherited_approval_or_conflicting_editions (datahub.test_pilot.Pilot.test_no_inherited_approval_or_conflicting_editions)",
+      "test_no_legal_inference (datahub.test_pilot.Pilot.test_no_legal_inference)",
+      "test_omission_cannot_change_snapshot (datahub.test_pilot.Pilot.test_omission_cannot_change_snapshot)",
+      "test_partial_review_and_forged_evidence (datahub.test_pilot.Pilot.test_partial_review_and_forged_evidence)",
+      "test_preflight_guards_against_reusing_catalog_ids_or_revisions (datahub.test_pilot.Pilot.test_preflight_guards_against_reusing_catalog_ids_or_revisions)",
+      "test_review_bound_to_bytes_date_and_history (datahub.test_pilot.Pilot.test_review_bound_to_bytes_date_and_history)",
+      "test_scope_and_calendar (datahub.test_pilot.Pilot.test_scope_and_calendar)"
+    ],
+    "seconds": 0.897
   },
+  "environment": "V1/NEXT debug, JDK 21, SDK 35, Gradle 8.9, Robolectric SDK 34 for HubTest",
   "android": {
     "status": "PASS",
+    "seconds": 337.114,
     "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I datahub/tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.datahub.*' --tests '*KnowledgeRepositoryTest' --tests '*KnowledgeR59BundledPhotosTest'",
-    "fixtures": "python -m datahub.demo /tmp/dinterop",
-    "D001_FIXTURES": "/tmp/dinterop",
-    "seconds": 308.769,
-    "log_bytes": 12491,
+    "log_bytes": 12786,
+    "total": 39,
     "suites": [
       {
-        "suite": "ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest",
-        "tests": 8,
-        "errors": 0,
-        "failures": 0,
-        "skipped": 0,
-        "seconds": 5.195,
+        "name": "ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest",
         "cases": [
           "v119SixThirdPhotosKeepOriginalOrderAndExactCredits",
           "v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos",
@@ -57,15 +84,14 @@
           "everyR59CoverResolvesOfflineThroughProductionGallery",
           "v108AdditionalFishGalleriesHaveVerifiedDistinctImages",
           "v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos"
-        ]
-      },
-      {
-        "suite": "ru.dikora.app.data.knowledge.KnowledgeRepositoryTest",
-        "tests": 26,
-        "errors": 0,
+        ],
+        "tests": 8,
         "failures": 0,
         "skipped": 0,
-        "seconds": 6.734,
+        "errors": 0
+      },
+      {
+        "name": "ru.dikora.app.data.knowledge.KnowledgeRepositoryTest",
         "cases": [
           "offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded",
           "russianCatalogFacetsAndPhotosAreConsistent",
@@ -93,69 +119,155 @@
           "firstLaunchCacheWriteFailureKeepsBundledArticlesReadable",
           "unreadableBundleWarnsWhenStoredCatalogRemainsReadable",
           "searchIncludesStructuredRussianRegionsAndSubjects"
-        ]
-      },
-      {
-        "suite": "ru.dikora.app.datahub.HubTest",
-        "tests": 3,
-        "errors": 0,
+        ],
+        "tests": 26,
         "failures": 0,
         "skipped": 0,
-        "seconds": 7.748,
+        "errors": 0
+      },
+      {
+        "name": "ru.dikora.app.datahub.HubTest",
         "cases": [
           "localCheckAction",
+          "darkDates",
           "damagedCurrentSlotFallsBackAndUnknownSignerIsRejected",
+          "lightDates",
           "upgradeArchiveRecoverAndPreserveUserState"
-        ]
+        ],
+        "tests": 5,
+        "failures": 0,
+        "skipped": 0,
+        "errors": 0
       }
     ],
-    "stderr": "Robolectric Invalid ID 0x00000000. Gradle deprecation warning."
-  },
-  "measured": {
-    "full": {
-      "manifest.json": 208,
-      "payload.json": 890891,
-      "signature.der": 71
-    },
-    "delta": {
-      "manifest.json": 206,
-      "payload.json": 8891,
-      "signature.der": 71
-    }
-  },
-  "interop_bytes": [
-    2026,
-    1166,
-    1149
-  ],
-  "not_run": [
-    "CI workflow_dispatch",
-    "emulator/device",
-    "production transport",
-    "full application suite",
-    "key rotation",
-    "OS notifications",
-    "power loss",
-    "WorkManager"
-  ],
-  "context_mode": {
-    "version": "2.2.25",
-    "index_bytes": 14944,
-    "index_response": 56,
-    "search_response": 1864,
-    "seconds": 0.083815,
-    "network_calls_seen": 0
+    "environment": "export D001_FIXTURES=/tmp/d2files"
   },
   "lint": {
-    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true :app:lintDebug",
     "status": "PASS",
+    "seconds": 424.945,
+    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true :app:lintDebug",
+    "log_bytes": 1756,
     "counts": {
       "Warning": 56,
       "Information": 32
     },
-    "donor": [],
-    "seconds": 321.852,
-    "errors": 0
+    "donor": []
   },
-  "jdk": "21.0.13.1"
+  "final_interop": {
+    "status": "PASS",
+    "seconds": 18.741,
+    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I datahub/tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.datahub.*'",
+    "log_bytes": 2885,
+    "total": 5,
+    "suites": [
+      {
+        "name": "ru.dikora.app.datahub.HubTest",
+        "cases": [
+          "localCheckAction",
+          "darkDates",
+          "damagedCurrentSlotFallsBackAndUnknownSignerIsRejected",
+          "lightDates",
+          "upgradeArchiveRecoverAndPreserveUserState"
+        ],
+        "tests": 5,
+        "failures": 0,
+        "skipped": 0,
+        "errors": 0
+      }
+    ],
+    "environment": "export D001_FIXTURES=/tmp/d2final"
+  },
+  "demo": {
+    "command": "python -m datahub.demo /tmp/d2final",
+    "steps": [
+      {
+        "version": 62,
+        "collection": "updated",
+        "discovered": {
+          "added": [
+            "lab-perch",
+            "lab-pike"
+          ],
+          "replaced": [],
+          "missing": [],
+          "duplicates": []
+        },
+        "approved": [
+          {
+            "id": "lab-perch",
+            "before": null,
+            "after": 1,
+            "status": "confirmed",
+            "source": "https://example.org/d001/fixture"
+          },
+          {
+            "id": "lab-pike",
+            "before": null,
+            "after": 1,
+            "status": "confirmed",
+            "source": "https://example.org/d001/fixture"
+          }
+        ],
+        "bytes": 2026
+      },
+      {
+        "version": 63,
+        "collection": "updated",
+        "discovered": {
+          "added": [],
+          "replaced": [
+            "lab-perch"
+          ],
+          "missing": [],
+          "duplicates": []
+        },
+        "approved": [
+          {
+            "id": "lab-perch",
+            "before": 1,
+            "after": 2,
+            "status": "confirmed",
+            "source": "https://example.org/d001/fixture"
+          }
+        ],
+        "bytes": 1166
+      },
+      {
+        "version": 64,
+        "collection": "incomplete",
+        "discovered": {
+          "added": [],
+          "replaced": [],
+          "missing": [
+            "lab-pike"
+          ],
+          "duplicates": []
+        },
+        "approved": [
+          {
+            "id": "lab-pike",
+            "before": 1,
+            "after": 2,
+            "status": "cancelled",
+            "source": "https://example.org/d001/fixture"
+          }
+        ],
+        "bytes": 1150
+      }
+    ]
+  },
+  "notes": [
+    "Robolectric stderr Invalid ID 0x00000000",
+    "Gradle deprecations",
+    "Final interop repeats five cases already counted in 39"
+  ],
+  "not_run": [
+    "CI",
+    "physical device",
+    "TalkBack audio",
+    "full suite",
+    "live data or signing",
+    "network update",
+    "release build"
+  ]
 }

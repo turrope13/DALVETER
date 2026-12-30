@@ -1,0 +1,23 @@
+{
+  "digest": "a604269385ce143b9078636e965e3a0912f87486ca47f15dcab84f0c008cbefb",
+  "decisions": {
+    "lab-perch": {
+      "status": "confirmed",
+      "review": {
+        "point": "§1",
+        "proof": "https://example.org/d001/fixture",
+        "ticket": "lab-1"
+      },
+      "fingerprint": "cc491a6845748b4c4f5eb023b36d23847663b35d1e6560fbd6da2bd9f6d3b8fa"
+    },
+    "lab-pike": {
+      "status": "confirmed",
+      "review": {
+        "point": "§1",
+        "proof": "https://example.org/d001/fixture",
+        "ticket": "lab-1"
+      },
+      "fingerprint": "c29a3320653056a2d76d70e4c4efa7fdf09bd9e8a788c04a75b9ee278dd7c1e4"
+    }
+  }
+}
