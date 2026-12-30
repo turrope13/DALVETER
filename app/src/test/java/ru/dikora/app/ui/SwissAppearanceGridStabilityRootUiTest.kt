@@ -14,6 +14,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
@@ -51,7 +52,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import ru.dikora.app.DikoraApp
+import ru.dikora.app.DikoraFullApp
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.appearance.*
@@ -187,7 +188,8 @@ class SwissAppearanceGridStabilityRootUiTest {
                     density = localDensity.density; font = localDensity.fontScale
                     rootContextMatches = rootContext === context
                 }
-                DikoraApp()
+                // This route starts at the full Swiss dock, even when built alongside NEXT.
+                DikoraFullApp()
             }
             val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(60)
             await(bottomTab("Главная"), deadline).assertIsDisplayed().assertIsSelected()
@@ -386,6 +388,11 @@ class SwissAppearanceGridStabilityRootUiTest {
             (text.top-tile.top).value.roundToInt(),(text.bottom-text.top).value.roundToInt())
     }
 
+    // Both fixtures assert mdpi. The raised tile has 4dp inner padding around
+    // the 64dp Crop viewport and a 4dp gap before the fixed 3dp indicator slot.
+    private fun artworkBounds(tile: Rect): Rect =
+        Rect(tile.left + 4f, tile.top + 4f, tile.right - 4f, tile.top + 4f + 64f)
+
     /** Actual native selection marker remains a three-pixel accent when active
      * and a one-pixel hairline when inactive. The neighboring gap supplies the
      * actual compositing background; no sampled value is treated as user data. */
@@ -398,17 +405,19 @@ class SwissAppearanceGridStabilityRootUiTest {
             val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
             try {
                 view.draw(Canvas(frame));val origin=IntArray(2);view.getLocationInWindow(origin)
-                val top=(bounds.top-origin[1]).roundToInt()
+                val stripeTop=(artworkBounds(bounds).bottom + 4f - origin[1]).roundToInt()
+                // DalveterSurfaceTokens.cardContour for this light Swiss fixture.
+                val contour=lerp(tokens.hairline,tokens.ink,0.10f)
                 fun match(a:Int,b:Int)=listOf(16,8,0).sumOf{shift->abs(((a shr shift) and 255)-((b shr shift) and 255))}<=6
                 var red=0;var hair=0
                 for(u in listOf(.25f,.5f,.75f)) {
                     val x=(bounds.left+bounds.width*u-origin[0]).toInt()
-                    assertTrue(x in 0 until frame.width&&top+69 in 0 until frame.height&&top+66>=0)
-                    val gap=frame.getPixel(x,top+66)
+                    assertTrue(x in 0 until frame.width&&stripeTop+2 in 0 until frame.height&&stripeTop-1>=0)
+                    val gap=frame.getPixel(x,stripeTop-1)
                     assertEquals(255,android.graphics.Color.alpha(gap))
-                    val expectedHair=tokens.hairline.compositeOver(Color(gap)).toArgb()
-                    for(y in 67..69) {
-                        val pixel=frame.getPixel(x,top+y)
+                    val expectedHair=contour.compositeOver(Color(gap)).toArgb()
+                    for(y in 0..2) {
+                        val pixel=frame.getPixel(x,stripeTop+y)
                         assertEquals(255,android.graphics.Color.alpha(pixel))
                         if(match(pixel,accent))red++
                         if(match(pixel,expectedHair))hair++
@@ -425,9 +434,10 @@ class SwissAppearanceGridStabilityRootUiTest {
         }
     }
 
-    /** Source layout defines the top 64dp image box; actual native pixels must
+    /** Source layout defines the inset 64dp image box; actual native pixels must
      * match the corresponding decoded existing asset. No new asset rights claim. */
-    private fun sampleFeaturedArtwork(context:Context,slug:String,index:Int,base:AppearanceBasePalette,bounds:Rect) {
+    private fun sampleFeaturedArtwork(context:Context,slug:String,index:Int,base:AppearanceBasePalette,tile:Rect) {
+        val bounds=artworkBounds(tile)
         val stem=when(base) {
             AppearanceBasePalette.SWISS -> null
             AppearanceBasePalette.TAIGA_V2 -> "taiga"
@@ -441,6 +451,22 @@ class SwissAppearanceGridStabilityRootUiTest {
         }
         val path=if(stem==null) "images/dalveter/swiss/weather_panorama.webp" else "images/dalveter/themes-v2/$stem.webp"
         compose.waitUntil(20_000){DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(path,128))?.let{!it.isRecycled&&it.width>0&&it.height>0}==true}
+        // A decoded bitmap can be cached before produceState publishes it to Compose.
+        // Wait for the inset panel to paint, then independently compare all 36 samples.
+        val probe = Bitmap.createBitmap(12, 12, Bitmap.Config.ARGB_8888)
+        try {
+            compose.waitUntil(20_000) {
+                compose.runOnIdle {
+                    val view = compose.activity.window.decorView
+                    val origin = IntArray(2)
+                    view.getLocationInWindow(origin)
+                    val canvas = Canvas(probe)
+                    canvas.translate(origin[0] - bounds.center.x + 6f, origin[1] - bounds.center.y + 6f)
+                    view.draw(canvas)
+                    (0 until 12).any { x -> probe.getPixel(x, x) != probe.getPixel(0, 0) }
+                }
+            }
+        } finally { probe.recycle() }
         compose.waitForIdle()
         compose.runOnIdle {
             val view=compose.activity.window.decorView
@@ -448,7 +474,7 @@ class SwissAppearanceGridStabilityRootUiTest {
             try {
                 view.draw(Canvas(frame));val origin=IntArray(2);view.getLocationInWindow(origin)
                 val original=requireNotNull(DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(path,128)))
-                val w=bounds.width;val h=64f
+                val w=bounds.width;val h=bounds.height
                 val scale=maxOf(w/original.width,h/original.height)
                 val dw=(original.width*scale).roundToInt();val dh=(original.height*scale).roundToInt()
                 val dx=((w.roundToInt()-dw)/2f).roundToInt();val dy=((h.roundToInt()-dh)/2f).roundToInt()
@@ -472,7 +498,12 @@ class SwissAppearanceGridStabilityRootUiTest {
                     val pixel=frame.getPixel(x,y);assertEquals(255,android.graphics.Color.alpha(pixel));colors.add(pixel)
                     if(delta(pixel,reference(x+origin[0]+.5-bounds.left,y+origin[1]+.5-bounds.top))<=80)matching++
                 }
-                assertTrue("Actual existing thumbnail",matching>=29&&colors.size>=12)
+                assertTrue("Actual existing thumbnail case=$slug index=$index matching=$matching colors=${colors.size}",matching>=29&&colors.size>=12)
+                if (index == 0) System.getProperty("dalveter.previewDir")?.let { dir ->
+                    File(dir, "grid-$slug.png").outputStream().use {
+                        assertTrue(frame.compress(Bitmap.CompressFormat.PNG, 100, it))
+                    }
+                }
                 println("APPEARANCE_GRID_DIAG_PHOTO case=$slug index=$index widthPx=${w.roundToInt()} heightPx=64 samples=36 matching=$matching colors=${colors.size}")
             } finally {frame.recycle()}
         }

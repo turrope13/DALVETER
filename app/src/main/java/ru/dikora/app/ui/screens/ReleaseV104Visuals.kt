@@ -207,6 +207,52 @@ internal fun ReleaseV104TripCard(onClick: () -> Unit) {
     }
 }
 
+/** Shared single-column presentation for the reviewed species lists at large text sizes. */
+@Composable
+internal fun ReferenceSpeciesRow(
+    article: KnowledgeArticle,
+    tag: String,
+    regionalNotice: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val surfaces = rememberDalveterSurfaces()
+    val tokens = surfaces.swiss
+    Surface(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp)
+            .clickable(role = Role.Button, onClick = onClick).testTag(tag),
+        color = surfaces.cardElevated,
+        shape = RoundedCornerShape(DalveterRadius.card),
+        border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+        shadowElevation = surfaces.cardShadow,
+    ) {
+        Row(
+            Modifier.padding(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            val preview = Modifier.size(80.dp, 60.dp).testTag("v107-species-preview-${article.id}")
+            val path = article.imageAssetPath
+            if (path.isNullOrBlank()) {
+                Box(preview.background(surfaces.cardSubtle, RoundedCornerShape(DalveterRadius.control)),
+                    contentAlignment = Alignment.Center) {
+                    Icon(Icons.AutoMirrored.Rounded.MenuBook, "Фото уточняется", tint = tokens.mutedInk)
+                }
+            } else {
+                KnowledgeAssetImage(article.id, path, preview, contentScale = ContentScale.Crop)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(article.title, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+                Text(article.category.label, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                if (regionalNotice) {
+                    Text("Региональная справка", style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold, color = tokens.accentText)
+                }
+            }
+            if (LocalDensity.current.fontScale <= 1.3f) ReleaseV103Chevron()
+        }
+    }
+}
+
 /**
  * Symmetrical species catalog card with safe 4:3 photo aspect ratio, honest placeholder,
  * balanced 2-line title rhythm (Pocket Casts NetworkCard pattern), and zero clipped badges.

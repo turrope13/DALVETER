@@ -48,7 +48,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import ru.dikora.app.DikoraApp
+import ru.dikora.app.DikoraFullApp
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.appearance.*
@@ -204,7 +204,8 @@ class SwissR59KnowledgePluralRootUiTest {
                     density = localDensity.density; font = localDensity.fontScale
                     rootContextMatches = rootContext === context
                 }
-                DikoraApp()
+                // This route starts at the full Swiss dock, even when built alongside NEXT.
+                DikoraFullApp()
             }
             val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(60)
             await(bottomTab("Главная"), deadline).assertIsDisplayed().assertIsSelected()
@@ -242,7 +243,7 @@ class SwissR59KnowledgePluralRootUiTest {
             }
             // Actual root route, no direct-screen injection or fake catalogue.
             val publicCatalogue = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
-            assertEquals(59, publicCatalogue.revision)
+            assertEquals(61, publicCatalogue.revision)
             assertEquals(1000, publicCatalogue.articles.map { it.id }.toSet().size)
             assertEquals(999, publicCatalogue.articles.count { !it.isArchived })
             assertEquals(999, publicCatalogue.articles.count { !it.isArchived && it.isOfflineAvailable })
@@ -251,7 +252,9 @@ class SwissR59KnowledgePluralRootUiTest {
             assertEquals("knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp", fishPath)
             val gallery = BundledKnowledgePhotoCredits.gallery(context, fish.id, fishPath)
             assertEquals(0, gallery.omittedCount)
-            val credit = gallery.photos.single()
+            assertEquals(3, gallery.photos.size)
+            assertEquals(3, gallery.photos.map { it.path }.distinct().size)
+            val credit = gallery.photos.first()
             assertEquals(fishPath, credit.path)
             assertEquals("CC-BY-SA-3.0", credit.license)
             assertTrue(credit.author.isNotBlank())
@@ -280,7 +283,7 @@ class SwissR59KnowledgePluralRootUiTest {
             assertEquals(publicCatalogue,persisted)
             assertReadyGuest()
             assertRootWindow()
-            println("R59_KNOWLEDGE_CATALOGUE_OK revision=59 total=1000 active=999 offline=999 actualRoot=1")
+            println("R59_KNOWLEDGE_CATALOGUE_OK revision=${publicCatalogue.revision} total=1000 active=999 offline=999 actualRoot=1")
 
             // Select the real category rather than generating a preview list.
             val fishRow=hasTestTag("knowledge-swiss-section-FISHES") and hasClickAction()
@@ -300,7 +303,7 @@ class SwissR59KnowledgePluralRootUiTest {
             assertEquals(2,allFishHeadings)
             assertEquals(1,listFishHeadings)
             println("R59_KNOWLEDGE_CATEGORY_HEADINGS_OK total=$allFishHeadings list=$listFishHeadings outer=1")
-            await(hasText("Каталог v59"),routeDeadline()).assertIsDisplayed()
+            await(hasText("Каталог v${publicCatalogue.revision}"),routeDeadline()).assertIsDisplayed()
             // The same LiveRegion result count, accepting only known noun forms during
             // readiness. The grammar itself is asserted once, terminally, after ALL controls.
             val liveCount=hasText("материал",substring=true) and
@@ -324,7 +327,7 @@ class SwissR59KnowledgePluralRootUiTest {
             search.performTextReplacement("Rutilus rutilus")
             list.performScrollToIndex(0)
             await(hasText("Результаты поиска по всей энциклопедии") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading),routeDeadline()).assertIsDisplayed()
-            await(hasText("Каталог v59"),routeDeadline()).assertIsDisplayed()
+            await(hasText("Каталог v${publicCatalogue.revision}"),routeDeadline()).assertIsDisplayed()
             // The heading is synchronous but the actual search is debounced. Its current
             // searchKey alone permits the LiveRegion count; pending/error branches do not.
             // Verify the exact input and reject the previous category's 71-count explicitly.

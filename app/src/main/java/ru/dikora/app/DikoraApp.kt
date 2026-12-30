@@ -240,16 +240,21 @@ internal val AiLaunchContextSaver = listSaver<AiLaunchContext, String>(
 
 @Composable
 fun DikoraApp() {
+    if (BuildConfig.DALVETER_RELEASE_NEXT || BuildConfig.DALVETER_RELEASE_V1) {
+        val context = LocalContext.current.applicationContext
+        val store = remember { LocalStore(context) }
+        if (BuildConfig.DALVETER_RELEASE_NEXT) ReleaseV102App(context, store)
+        else ReleaseV1App(context, store)
+    } else {
+        DikoraFullApp()
+    }
+}
+
+/** Full production shell. Its Swiss dock and guest journal are separate from the V1/NEXT shells. */
+@Composable
+internal fun DikoraFullApp() {
     val context = LocalContext.current
     val store = remember { LocalStore(context.applicationContext) }
-    if (BuildConfig.DALVETER_RELEASE_NEXT) {
-        ReleaseV102App(context.applicationContext, store)
-        return
-    }
-    if (BuildConfig.DALVETER_RELEASE_V1) {
-        ReleaseV1App(context.applicationContext, store)
-        return
-    }
     val placeRepository = remember {
         LocalPlaceRepository(store, InternalPlacePhotoStorage(context.applicationContext))
     }

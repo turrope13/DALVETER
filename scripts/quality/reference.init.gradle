@@ -1,0 +1,17 @@
+// One Robolectric class per process, as in V129. Never edit the user's Gradle settings.
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { p ->
+        p.tasks.withType(Test).configureEach {
+            forkEvery = 1L
+            maxParallelForks = 1
+            def cases = System.getenv('REFERENCE_CASES')
+            if (cases) {
+                new File(cases).readLines().each { name ->
+                    include(name.substring(0, name.lastIndexOf('.')).replace('.', '/') + '.class')
+                }
+            }
+            def screenshots = System.getenv('REFERENCE_CAPTURES')
+            if (screenshots) systemProperty('dalveter.previewDir', screenshots)
+        }
+    }
+}
