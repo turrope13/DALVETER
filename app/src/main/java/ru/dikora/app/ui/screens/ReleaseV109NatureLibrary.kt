@@ -10,6 +10,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
@@ -67,9 +68,16 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
                     Button({ retry++ }, control) { Text("Повторить") }
                 }
 
-                else -> natureCategories.forEach { item ->
-                    OutlinedButton({ categoryName = item.name }, control.testTag("nature-${item.name}")) {
-                        Text(if (item == KnowledgeCategory.SEASONAL) "Сезонные наблюдения" else item.label)
+                else -> {
+                    val counts = remember(loaded) {
+                        knowledgeBrowseScope(loaded, natureCategories, availableOfflineOnly = true)
+                            .groupingBy { it.article.category }.eachCount()
+                    }
+                    natureCategories.forEach { item ->
+                        val label = if (item == KnowledgeCategory.SEASONAL) "Сезонные наблюдения" else item.label
+                        OutlinedButton({ categoryName = item.name }, control.testTag("nature-${item.name}")) {
+                            Text("$label · ${counts[item] ?: 0}")
+                        }
                     }
                 }
             }
@@ -123,7 +131,20 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
                 else -> items(matches, key = { it.article.id }) { entry ->
                     val id = entry.article.id
                     OutlinedButton({ articleId = id }, control.testTag("nature-item-$id")) {
-                        Text(entry.article.title)
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            entry.article.imageAssetPath?.takeIf { it.isNotBlank() }?.let { path ->
+                                KnowledgeAssetImage(
+                                    id,
+                                    path,
+                                    Modifier.size(48.dp).testTag("nature-thumbnail-$id"),
+                                )
+                            }
+                            Text(entry.article.title, modifier = Modifier.weight(1f))
+                        }
                     }
                 }
             }
