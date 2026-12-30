@@ -56,7 +56,7 @@ class KnowledgeDomainFilterTextInkUiTest {
         }
         noPrivateData()
         val catalogue = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
-        assertEquals(59, catalogue.revision)
+        assertEquals(61, catalogue.revision)
         assertEquals(1000, catalogue.articles.map { it.id }.toSet().size)
         val writes = AtomicInteger()
         fun unexpectedWrite(): Nothing {
