@@ -84,6 +84,19 @@ internal fun formatWindFrom(speedMps: Double?, fromDegrees: Int?, gustMps: Doubl
 internal fun compactNumber(value: Double): String =
     String.format(Locale.ROOT, "%.1f", value).trimEnd('0').trimEnd('.')
 
+/** A chart must not bridge a missing step or a multi-step time hole. */
+internal fun forecastLineShouldBreak(
+    previousIndex: Int,
+    index: Int,
+    previousTime: Long,
+    time: Long,
+    baseStep: Long,
+): Boolean {
+    if (previousIndex < 0) return true
+    return index - previousIndex > 1 ||
+        (previousTime != Long.MIN_VALUE && time - previousTime > baseStep * 3)
+}
+
 internal fun weatherTransportFailureDetail(error: Throwable): String =
     if (error is IOException && error.message?.contains("время ожидания") == true) {
         "Превышено время ожидания ответа."

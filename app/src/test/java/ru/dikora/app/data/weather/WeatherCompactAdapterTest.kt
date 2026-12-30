@@ -2,6 +2,7 @@ package ru.dikora.app.data.weather
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -81,6 +82,10 @@ class WeatherCompactAdapterTest {
         assertTrue(today.incomplete)
         assertTrue(current.timeLabel.contains("29.12.2026"))
         assertFalse(view.warnings.joinToString().contains("оруж"))
+        assertEquals(0.2, today.peakPrecipitationMm!!, 0.0001)
+        assertNull(today.peakPrecipitationNext6hMm)
+        assertEquals(1.5, view.days[1].peakPrecipitationNext6hMm!!, 0.0001)
+        assertNull(view.days[1].peakPrecipitationMm)
     }
 
     @Test fun staleTimeoutOfflineEmptyAndForeignPlaceDoNotInventNumbers() {
@@ -122,5 +127,107 @@ class WeatherCompactAdapterTest {
         assertNull(formatWindFrom(null, null, null))
         assertEquals("Превышено время ожидания ответа.", weatherTransportFailureDetail(IOException("Превышено время ожидания ответа")))
         assertEquals("Не удалось подключиться к погодному сервису.", weatherTransportFailureDetail(IOException("network down")))
+    }
+
+    @Test fun metDocumentKeepsGapsSeparateAccumulationsAndRejectsForeignCoordinates() {
+        val place = MetRegionCenters.find("RU-MOW")!!.location()
+        val body = """
+        {"type":"Feature","geometry":{"type":"Point","coordinates":[37.6135,55.7541]},
+         "properties":{"meta":{"units":{
+           "air_temperature":"celsius","precipitation_amount":"mm","relative_humidity":"%","air_pressure_at_sea_level":"hPa"}},
+         "timeseries":[
+           {"time":"2026-12-29T12:00:00Z","data":{"instant":{"details":{"air_temperature":1.0,"relative_humidity":0}},
+             "next_1_hours":{"details":{"precipitation_amount":0.4}},
+             "next_6_hours":{"details":{"precipitation_amount":1.5}}}},
+           {"time":"2026-12-29T15:00:00Z","data":{"instant":{"details":{"air_temperature":2.0}},
+             "next_1_hours":{"details":{"precipitation_amount":0.0004}}}}
+         ]}}
+        """.trimIndent()
+        val decoded = MetForecastAdapter.decode(place, now - 60_000, now + 3_600_000, MetJsonDocument.parse(body))
+        assertNull(decoded.current)
+        assertTrue(decoded.daily.isEmpty())
+        assertEquals(2, decoded.hourly.size)
+        assertEquals(compactInstant("2026-12-29T15:00:00Z"), decoded.hourly[1].time)
+        val first = decoded.hourly[0]
+        assertEquals(0.4, first.precipitationMm!!, 0.0001)
+        assertEquals(1.5, first.precipitationNext6hMm!!, 0.0001)
+        assertNotEquals(first.precipitationMm, first.precipitationNext6hMm)
+        assertTrue(decoded.daily.isEmpty())
+        assertEquals(0, first.humidityPercent)
+        assertNull(first.pressureHpa)
+        assertNull(first.windSpeedMps)
+        assertNull(decoded.hourly[1].humidityPercent)
+        assertEquals(0.0004, decoded.hourly[1].precipitationMm!!, 0.0000001)
+        assertNull(decoded.hourly[1].precipitationNext6hMm)
+        val shifted = body.replace("37.6135", "37.7000")
+        assertTrue(runCatching { MetForecastAdapter.decode(place, now - 60_000, now + 3_600_000, MetJsonDocument.parse(shifted)) }.isFailure)
+    }
+
+    @Test fun localMidnightSplitsDaysAndStaleCacheIsNotFresh() {
+        val instant = compactInstant("2026-12-29T21:30:00Z")
+        val moscowNow = compactInstant("2026-12-29T20:30:00Z")
+        val moscow = MetRegionCenters.find("RU-MOW")!!.location()
+        val vladivostok = MetRegionCenters.find("RU-PRI")!!.location()
+        val evening = compactInstant("2026-12-29T20:00:00Z")
+        val afterMidnight = compactInstant("2026-12-29T21:30:00Z")
+        val moscowView = adaptCompactWeather(
+            series(moscow, moscowNow, evening to -3.0, afterMidnight to -1.0),
+            moscow,
+            moscowNow,
+            WeatherRegionTimezones.resolve("RU-MOW"),
+        )
+        assertEquals(java.time.LocalDate.parse("2026-12-29"), moscowView.days[0].date)
+        assertEquals(1, moscowView.days[0].sampleCount)
+        assertEquals(-3.0, moscowView.days[0].lowC!!, 0.0001)
+        assertEquals(java.time.LocalDate.parse("2026-12-30"), moscowView.days[1].date)
+        assertEquals(1, moscowView.days[1].sampleCount)
+        assertEquals(-1.0, moscowView.days[1].lowC!!, 0.0001)
+
+        val east = adaptCompactWeather(
+            series(
+                vladivostok,
+                instant,
+                compactInstant("2026-12-29T13:30:00Z") to 4.0,
+                compactInstant("2026-12-29T14:00:00Z") to 5.0,
+                evening to 6.0,
+            ),
+            vladivostok,
+            instant,
+            WeatherRegionTimezones.resolve("RU-PRI"),
+        )
+        assertEquals(java.time.LocalDate.parse("2026-12-30"), east.days[0].date)
+        assertEquals(2, east.days[0].sampleCount)
+        assertEquals(5.0, east.days[0].lowC!!, 0.0001)
+        assertEquals(6.0, east.days[0].highC!!, 0.0001)
+        assertTrue(east.days.none { it.date == java.time.LocalDate.parse("2026-12-29") })
+        assertEquals(2, east.days.sumOf { it.sampleCount })
+
+        val fresh = series(moscow, instant, afterMidnight to -1.0)
+        assertTrue(forecastMayServeWithoutRequest(fresh, instant))
+        assertFalse(fresh.status(instant) == WeatherDataStatus.STALE)
+        val expired = fresh.copy(validUntil = instant - 1)
+        assertFalse(forecastMayServeWithoutRequest(expired, instant))
+        val staleView = adaptCompactWeather(expired, moscow, instant, WeatherRegionTimezones.resolve("RU-MOW"))
+        assertTrue(staleView.stale)
+        assertEquals(-1.0, staleView.current!!.temperatureC!!, 0.0001)
+        assertTrue(staleView.warnings.any { it.contains("не текущая погода") })
+        assertEquals(MET_SOURCE_NAME, staleView.sourceName)
+        assertTrue(forecastLineShouldBreak(-1, 0, Long.MIN_VALUE, 1L, 3_600_000))
+        assertFalse(forecastLineShouldBreak(0, 1, 0L, 3_600_000, 3_600_000))
+        assertTrue(forecastLineShouldBreak(0, 2, 0L, 3_600_000, 3_600_000))
+        assertTrue(forecastLineShouldBreak(0, 1, 0L, 3_600_000 * 4, 3_600_000))
+    }
+
+    private fun series(place: WeatherLocation, now: Long, vararg points: Pair<Long, Double>): WeatherForecast {
+        val key = requireNotNull(place.metCoordinates())
+        return WeatherForecast(
+            locationId = place.id,
+            fetchedAt = now - 60_000,
+            validUntil = now + 3_600_000,
+            sourceName = MET_SOURCE_NAME,
+            attribution = MetForecastAdapter.CREDIT,
+            hourly = points.map { (time, temp) -> WeatherForecastPoint(time, temperatureC = temp) },
+            metCache = MetCacheMetadata(key.first, key.second, null),
+        )
     }
 }

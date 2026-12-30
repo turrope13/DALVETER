@@ -1,0 +1,79 @@
+# Focused weather checks for G002. No APK/AAB. Uses the same V1/NEXT flags,
+# packaging guard and test isolation as the existing DALVETER unit workflows.
+name: DALVETER weather G002
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - integration/dalveter-v129-r3-checklist-fishing-union-20261230
+    paths:
+      - app/src/main/java/ru/dikora/app/data/weather/**
+      - app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt
+      - app/src/test/java/ru/dikora/app/data/weather/**
+      - app/src/test/java/ru/dikora/app/ui/WeatherHubScreenComposeTest.kt
+      - .github/workflows/dalveter-weather-g002.yml
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-weather-g002-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  weather-unit-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: JDK 17 + Gradle cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Ensure Android platform 35
+        run: |
+          set -euo pipefail
+          if [ -z "${ANDROID_HOME:-}" ]; then
+            echo "ANDROID_HOME is unset. Same precondition as k2-test-lint.yml. NOT installing a second SDK."
+            exit 1
+          fi
+          if [ ! -d "${ANDROID_HOME}/platforms/android-35" ]; then
+            sdkmanager "platforms;android-35" </dev/null
+          fi
+          test -f "${ANDROID_HOME}/platforms/android-35/android.jar"
+
+      - name: Weather unit tests (no packaging)
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g \
+            -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false \
+            -PdalveterReleaseV1=true \
+            -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle \
+            -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest \
+            --tests ru.dikora.app.data.weather.WeatherCompactAdapterTest \
+            --tests ru.dikora.app.data.weather.WeatherGatewayHostContractTest \
+            --tests ru.dikora.app.data.weather.WeatherGatewayContractTest \
+            --tests ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest \
+            --tests ru.dikora.app.ui.WeatherHubScreenComposeTest
+
+      - name: lintDebug (no packaging)
+        if: always()
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g \
+            -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false \
+            -PdalveterReleaseV1=true \
+            -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle \
+            :app:lintDebug

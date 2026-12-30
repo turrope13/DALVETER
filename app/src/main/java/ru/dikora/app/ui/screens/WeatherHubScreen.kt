@@ -234,7 +234,7 @@ internal fun WeatherHubScreen(
                             color = if (isStale) MaterialTheme.colorScheme.error else tokens.ink,
                             modifier = Modifier.testTag("weather-now-caption"),
                         )
-                        WeatherHubNowCard(sample, resolvedZone)
+                        WeatherHubNowCard(sample, resolvedZone, activeForecast?.sourceName)
                         Text(
                             "Официальные штормовые предупреждения этим источником не передаются.",
                             style = MaterialTheme.typography.labelSmall,
@@ -289,7 +289,7 @@ internal fun WeatherHubScreen(
                                         formatWindFrom(pt.windSpeedMps, pt.windDirectionDegrees, pt.windGustMps)?.let { add("ветер $it") }
                                         pt.humidityPercent?.let { add("влажность $it%") }
                                         pt.pressureHpa?.let { add("давление ${fmt(it)} гПа") }
-                                        pt.precipitationMm?.let { add("1 ч: ${fmt(it)} мм") }
+                                        pt.precipitationMm?.let { add("1 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
                                         pt.precipitationNext6hMm?.let { add("6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
                                     }.joinToString(" · ")
                                     Text(line.ifBlank { "Нет значений" }, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
@@ -344,6 +344,9 @@ internal fun WeatherHubScreen(
                                         }
                                         if (day.samples.size < 4) {
                                             Text("Неполное покрытие суток", style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+                                        }
+                                        day.peakSamplePrecipitationMm?.let {
+                                            Text("Макс. осадки за 1 ч: ${weatherSixHourPrecipitationAmount(it)} мм", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
                                         }
                                         day.peakSixHourMm?.let {
                                             Text("Макс. осадки за 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
@@ -468,7 +471,11 @@ internal fun WeatherHubScreen(
 
 /** One explicit time basis for the selected reference city and every displayed metric. */
 @Composable
-private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone) {
+private fun WeatherHubNowCard(
+    point: WeatherForecastPoint,
+    zone: WeatherRegionTimezones.ResolvedZone,
+    sourceName: String?,
+) {
     val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -478,6 +485,14 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(WeatherRegionTimezones.formatFull(point.time, zone), style = MaterialTheme.typography.labelLarge, color = tokens.mutedInk)
+            sourceName?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = tokens.mutedInk,
+                    modifier = Modifier.testTag("weather-now-source"),
+                )
+            }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.weight(1f)) {
                     point.temperatureC?.let { Text("${fmt(it)} °C", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = tokens.ink) }
@@ -513,6 +528,7 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                     metrics.joinToString(" · "),
                     style = MaterialTheme.typography.bodyMedium,
                     color = tokens.ink,
+                    softWrap = true,
                     modifier = Modifier.testTag("weather-now-metrics"),
                 )
             }
@@ -624,7 +640,7 @@ private fun InteractiveTemperatureChart(
             series.forEach { (idx, millis, temp) ->
                 val x = padX + w * ((millis - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
                 val y = padY + h * (1f - ((temp - minT) / range).toFloat())
-                val gap = idx - prevIndex > 1 || (prevTime != Long.MIN_VALUE && millis - prevTime > baseStep * 3)
+                val gap = forecastLineShouldBreak(prevIndex, idx, prevTime, millis, baseStep)
                 if (gap || prevIndex < 0) path.moveTo(x, y) else path.lineTo(x, y)
                 if (idx == selectedIndex) drawCircle(lineColor, radius = 5.dp.toPx(), center = Offset(x, y))
                 prevIndex = idx
