@@ -1,0 +1,102 @@
+name: DALVETER V130 nature accessibility
+on:
+  push:
+    branches: [integration/dalveter-v130-nature-accessibility-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nature-v130:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Verify exact candidate and preconditions
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=caf0a86038680adfe7d46572f65bc67b525c136c
+          BASE=2a401a0ffe04b95a32a1c631edcb7c34c91d5a26
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = "$BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 23b6c47c546aabaa189a014779e2784a3e221ee5
+          test "$(git diff --name-only "$BASE" "$SOURCE" | wc -l)" = 2
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureLibrary.kt")" = 44db3eccc351ed8e05d0a0f8b90b481546930c69
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureLibraryUxA11yUiTest.kt")" = 8ea8d13bf2b0e538e477f4d0247b60af6d1278aa
+          test "$(git rev-parse "$SOURCE:app/src/main/assets/knowledge/catalog-v1.json")" = 2a98317bc4987ab9502f2b8adf5a26052100e0c3
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-v130-nature-accessibility.yml
+          git checkout --detach "$SOURCE"
+          git diff --exit-code
+          grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -n "${JAVA_HOME_17_X64:-}"
+          "$JAVA_HOME_17_X64/bin/java" -version
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo V130_NATURE_SOURCE_EXACT
+      - name: Gateway synthetic checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/weather-gemini-v2/gateway
+          python3 -m unittest -v test_weather_cache.py test_petro_gateway_boundary.py 2>&1 | tee /tmp/v130-gateway.txt
+          grep -E '^Ran 16 tests in' /tmp/v130-gateway.txt
+          grep -Fx OK /tmp/v130-gateway.txt
+      - name: Verify actual nature library and review boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/v130-nature-expected.json <<'JSON'
+          {"ru.dikora.app.ui.ReleaseV102RootUiTest":["newTopLevelDestinationsAndIndependentReferenceTabs"],"ru.dikora.app.ui.ReleaseV102CompactUiTest":["enlargedTabsPreserveTextAndTouchTargets"],"ru.dikora.app.ui.ReleaseV109NatureReviewTest":["exactReviewedEditionAndProjectedContent","hiddenBodyIsNotReturnedAndUnreviewedEditionRejected"],"ru.dikora.app.ui.ReleaseV109NatureLibraryUxA11yUiTest":["activeNatureLibraryExposesHeadingsWarningsTargetsAndSearchAtNative320dp200Percent"]}
+          JSON
+          cat >/tmp/v130-nature-isolate.gradle <<'GROOVY'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                      ignoreFailures = false
+                  }
+              }
+          }
+          GROOVY
+          args=()
+          while IFS= read -r name; do args+=(--tests "$name"); done < <(python3 -c 'import json; print("\n".join(json.load(open("/tmp/v130-nature-expected.json"))))')
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I /tmp/v130-nature-isolate.gradle \
+            :app:testDebugUnitTest --rerun "${args[@]}"
+          python3 - <<'PY'
+          import json,glob,xml.etree.ElementTree as ET,collections
+          exp=json.load(open('/tmp/v130-nature-expected.json'))
+          want=collections.Counter((c,n) for c,ns in exp.items() for n in ns)
+          got=collections.Counter()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              for case in root.findall('testcase'):
+                  assert not any(case.find(k) is not None for k in ('failure','error','skipped')), (f,case.attrib)
+                  got[case.attrib['classname'],case.attrib['name']]+=1
+          assert got==want,(want-got,got-want)
+          assert len(got)==5
+          print('V130_NATURE_ACCESSIBILITY_GREEN exact5 pass5 classes4 noPackaging1')
+          PY
+      - name: Android Lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET, collections
+          root=ET.parse('app/build/reports/lint-results-debug.xml').getroot()
+          counts=collections.Counter(i.attrib.get('severity') for i in root.findall('issue'))
+          assert not (counts['Error'] or counts['Fatal']),counts
+          print('V130_NATURE_LINT_GREEN error0 fatal0 total='+str(sum(counts.values())))
+          PY
