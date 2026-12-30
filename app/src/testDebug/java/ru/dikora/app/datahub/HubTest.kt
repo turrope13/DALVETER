@@ -24,6 +24,7 @@ import java.security.spec.X509EncodedKeySpec
 import java.time.LocalDate
 import java.util.concurrent.CancellationException
 
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "ru-rRU-sw320dp-w320dp-h844dp-mdpi", fontScale = 2f)
 class HubTest {
@@ -241,6 +242,7 @@ class HubTest {
         notice.performScrollTo().assertIsDisplayed()
         val layouts = mutableListOf<TextLayoutResult>()
         notice.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        println("D003 layout dark=$dark lines=${layouts.single().lineCount} overflow=${layouts.single().hasVisualOverflow} bounds=$a / $b")
         check(layouts.single().lineCount > 1 && !layouts.single().hasVisualOverflow)
         compose.onNodeWithText("Источник · https://example.org/d001/fixture").performScrollTo().assertIsDisplayed()
         listOf("База · версия 63", "Пакет проверен 2026-01-16", "Даты материала «Окунь речной»",
