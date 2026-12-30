@@ -145,6 +145,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                 }
                 Column(Modifier.fillMaxWidth()) {
                     groups.forEach { group ->
+                        val compact = groups.size > 1
                         val equal = available / group.size
                         val equalCells = group.all { required.getValue(it) <= equal }
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -152,7 +153,12 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                                 BoxWithConstraints(
                                     Modifier
                                         .weight(if (equalCells) 1f else required.getValue(item).value)
-                                        .heightIn(min = 66.dp)
+                                        .heightIn(min = if (compact) 48.dp else 66.dp)
+                                        .background(
+                                            if (compact && item == selected) tokens.accent.copy(alpha = 0.12f)
+                                            else Color.Transparent,
+                                            RoundedCornerShape(14.dp),
+                                        )
                                         .selectable(selected = item == selected, enabled = enabled, role = Role.Tab, onClick = { onSelect(item) })
                                         .padding(horizontal = 2.dp, vertical = 5.dp)
                                         .testTag("release-v102-tab-" + item.name),
@@ -177,7 +183,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         verticalArrangement = Arrangement.spacedBy(3.dp),
                                     ) {
-                                        ReleaseV102IconBadge(item, item == selected)
+                                        if (!compact) ReleaseV102IconBadge(item, item == selected)
                                         Text(
                                             text = item.label,
                                             modifier = Modifier.fillMaxWidth().heightIn(min = minHeight),

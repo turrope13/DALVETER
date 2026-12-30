@@ -233,7 +233,7 @@ internal fun DalveterCategoryStackCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = DalveterSpacing.md, vertical = DalveterSpacing.md),
+                .padding(horizontal = DalveterSpacing.md, vertical = DalveterSpacing.sm),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
         ) {
@@ -328,6 +328,7 @@ internal fun DalveterSectionHeader(
     modifier: Modifier = Modifier,
     badge: String? = null,
     subtitle: String? = null,
+    accentBadge: Boolean = false,
 ) {
     val surfaces = rememberDalveterSurfaces()
     val fontScale = LocalDensity.current.fontScale
@@ -340,7 +341,7 @@ internal fun DalveterSectionHeader(
                 fontWeight = FontWeight.ExtraBold,
                 color = surfaces.swiss.ink,
             )
-            DalveterStatusChip(text = badge)
+            DalveterStatusChip(text = badge, accent = accentBadge)
         } else {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -355,7 +356,7 @@ internal fun DalveterSectionHeader(
                     color = surfaces.swiss.ink,
                 )
                 if (badge != null) {
-                    DalveterStatusChip(text = badge)
+                    DalveterStatusChip(text = badge, accent = accentBadge)
                 }
             }
         }

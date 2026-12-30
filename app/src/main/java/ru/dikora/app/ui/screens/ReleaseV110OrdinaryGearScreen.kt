@@ -150,8 +150,7 @@ internal fun ReleaseV110OrdinaryGearScreen(
             item {
                 OutlinedButton(onClick = ::back, enabled = !busy.value,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v110-gear-back")) { Text("К подготовке") }
-                Text("Снаряжение", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier.semantics { heading() })
+                ru.dikora.app.ui.theme.DalveterSectionHeader("Снаряжение", Modifier.padding(top = 12.dp))
             }
             if (busy.value) item { CircularProgressIndicator(modifier = Modifier.testTag("v110-gear-busy")) }
             if (!busy.value) notice.value?.let { message ->
@@ -173,7 +172,7 @@ internal fun ReleaseV110OrdinaryGearScreen(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v110-gear-add")) { Text("Добавить") }
                 }
                 val shown = current.items.filter(::ordinary)
-                if (shown.isEmpty()) item { Text("Пока нет обычных предметов снаряжения.") }
+                if (shown.isEmpty()) item { ru.dikora.app.ui.theme.DalveterNoticeCard(text = "Пока нет обычных предметов снаряжения.") }
                 items(shown, key = { it.id }) { item ->
                     DalveterEditorialCard {
                         Text(item.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)

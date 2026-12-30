@@ -151,22 +151,14 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
                 }
             }
         }
-        onOpenGear?.let { openGear ->
-            item {
-                OutlinedButton(
-                    onClick = { if (!busy) openGear() },
-                    enabled = !busy,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v110-gear-open"),
-                ) { Text("Снаряжение") }
-            }
-        }
-        onOpenJournal?.let { openJournal ->
-            item {
-                OutlinedButton(onClick = { if (!busy) openJournal() }, enabled = !busy,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-journal-open")) {
-                    Text("Личный дневник")
-                }
-            }
+        if (onOpenGear != null || onOpenJournal != null) item {
+            ru.dikora.app.ui.theme.DalveterActionGrid(
+                actions = listOfNotNull(
+                    onOpenGear?.let { ru.dikora.app.ui.theme.DalveterAction("Снаряжение", "v110-gear-open", it) },
+                    onOpenJournal?.let { ru.dikora.app.ui.theme.DalveterAction("Личный дневник", "v111-journal-open", it) },
+                ),
+                enabled = !busy,
+            )
         }
         if (busy) item { CircularProgressIndicator() }
         problem?.let { message ->
