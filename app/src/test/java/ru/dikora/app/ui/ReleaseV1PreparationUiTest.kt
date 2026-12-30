@@ -83,9 +83,39 @@ class ReleaseV1PreparationUiTest {
         assertTrue(prefs.edit().clear().commit())
         val store = ReleaseV1PreparationStore(app)
         try {
-            assertTrue(store.load().getOrThrow().isEmpty())
+            val initial = store.load()
+            assertTrue(initial.getOrThrow().isEmpty())
             compose.setContent { MaterialTheme { ReleaseV1PreparationScreen() } }
-            compose.waitUntil(20_000) { compose.onAllNodesWithText("Взято 0 из 0").fetchSemanticsNodes().size == 1 }
+            try {
+                compose.waitUntil(20_000) { compose.onAllNodesWithText("Взято 0 из 0").fetchSemanticsNodes().size == 1 }
+            } catch (timeout: ComposeTimeoutException) {
+                fun count(probe: () -> Int): String = runCatching { probe().toString() }
+                    .getOrElse { it.javaClass.simpleName }
+                fun textCount(value: String, unmerged: Boolean = false): String =
+                    count { compose.onAllNodesWithText(value, useUnmergedTree = unmerged).fetchSemanticsNodes().size }
+                fun tagCount(value: String): String =
+                    count { compose.onAllNodesWithTag(value, useUnmergedTree = true).fetchSemanticsNodes().size }
+                val storageProbe = java.util.concurrent.FutureTask<String> {
+                    store.load().fold({ "success size=${it.size}" }, { "failure ${it.javaClass.simpleName}" })
+                }
+                Thread(storageProbe, "v129-diagnostic-load").apply { isDaemon = true; start() }
+                val after = runCatching {
+                    storageProbe.get(2, java.util.concurrent.TimeUnit.SECONDS)
+                }.getOrElse { it.javaClass.simpleName }
+                storageProbe.cancel(true)
+                val details = listOf(
+                    "initial=success size=0", "after=$after",
+                    "clock=${compose.mainClock.currentTime}", "autoAdvance=${compose.mainClock.autoAdvance}",
+                    "roots=${count { compose.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().size }}",
+                    "scroll=${tagCount("v1-preparation-scroll")}", "input=${tagCount("v1-preparation-title-input")}",
+                    "heading=${textCount("Подготовка")}", "progressMerged=${textCount("Взято 0 из 0")}",
+                    "progressUnmerged=${textCount("Взято 0 из 0", true)}",
+                    "add=${textCount("Добавить")}", "refresh=${textCount("Обновить список")}",
+                    "readError=${textCount("Не удалось прочитать список. Исходные данные не изменены.")}",
+                    "busyIndicator=${count { compose.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.ProgressBarRangeInfo), useUnmergedTree = true).fetchSemanticsNodes().size }}",
+                ).joinToString(" ")
+                throw AssertionError("V129_INIT_DIAG $details", timeout)
+            }
             compose.onNodeWithTag("v1-preparation-title-input").assertIsEnabled().performTextInput("Вода")
             compose.onNodeWithText("Добавить").assertIsEnabled().performClick()
             compose.waitUntil(20_000) { compose.onAllNodesWithText("Взято 0 из 1").fetchSemanticsNodes().size == 1 }
