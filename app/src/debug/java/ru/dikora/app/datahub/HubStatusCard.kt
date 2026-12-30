@@ -1,0 +1,61 @@
+package ru.dikora.app.datahub
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import kotlinx.coroutines.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+
+@Composable
+internal fun HubStatusCard(status: HubStatus, enabled: Boolean = true, onCheck: () -> Unit) {
+    Card {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("База · версия ${status.version}", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+            Text(status.checked?.let { "Пакет проверен $it" } ?: "Обновления ещё не проверялись")
+            Text(status.changes)
+            Button(onClick = onCheck, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text("Проверить обновления")
+            }
+        }
+    }
+}
+
+/** Integrator supplies only local, bounded bytes. No network permissions or jobs here. */
+@Composable
+internal fun LocalHubPanel(catalog: HubCatalog, pending: () -> HubPacket?) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var status by remember(catalog) { mutableStateOf<HubStatus?>(null) }
+    var message by remember(catalog) { mutableStateOf("") }
+    var busy by remember(catalog) { mutableStateOf(false) }
+    LaunchedEffect(catalog) { status = withContext(Dispatchers.IO) { catalog.status() } }
+    Column {
+        status?.let { current ->
+            HubStatusCard(current, enabled = !busy) {
+                busy = true
+                message = "Проверяем локальный пакет…"
+                scope.launch {
+                    try {
+                        val updated = withContext(Dispatchers.IO) {
+                            val packet = pending() ?: return@withContext null
+                            val worker = coroutineContext
+                            catalog.install(packet) { worker.ensureActive() }
+                            catalog.status()
+                        }
+                        if (updated != null) status = updated
+                        message = if (updated == null) "Нет локального пакета" else "База обновлена"
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        message = "Не удалось применить пакет. Проверьте версию и источник."
+                    } finally {
+                        busy = false
+                    }
+                }
+            }
+        }
+        if (message.isNotEmpty()) Text(message)
+    }
+}
