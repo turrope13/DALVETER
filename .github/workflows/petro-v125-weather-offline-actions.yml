@@ -1,0 +1,187 @@
+name: DALVETER V125 offline weather truthful action RED GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v125-weather-offline-actions-20261230']
+    paths: ['.github/workflows/petro-v125-weather-offline-actions.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v125-weather-offline-actions
+  cancel-in-progress: false
+jobs:
+  verify-next:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v125-weather-offline-actions-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '64adf28ea9d49ec4744a68d01662d587fe90f56c' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v125-weather-offline-actions]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      SOURCE: 64adf28ea9d49ec4744a68d01662d587fe90f56c
+      SOURCE_TREE: 9238921329b56e5eccbc9556471f75ecd6c4d6fb
+      BASE: d2903f29c3129ad5ded474c60e1605c7c044edcf
+      BASE_TREE: b1639d1696c2c27bfaeb14ab0295f1d69c3f9a5b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exactly two paths and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-v125-weather-offline-actions.yml')"
+          screen=app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt
+          testfile=app/src/test/java/ru/dikora/app/ui/WeatherHubScreenComposeTest.kt
+          test "$(git diff --name-status "$BASE" "$SOURCE")" = "$(printf 'M\t%s\nM\t%s\n' "$screen" "$testfile")"
+          test "$(git rev-parse "$BASE:$screen")" = be709cbd5ef6619cbf64e98ae6f7a2bdd512f720
+          test "$(git rev-parse "$BASE:$testfile")" = 4a832c75608b1948d4102acf24297c2efbb80bcb
+          test "$(git rev-parse "$SOURCE:$screen")" = 4a48aef70f0d27c82b430fcdbe957616fe542594
+          test "$(git rev-parse "$SOURCE:$testfile")" = a4ac9c82b31a2530056bc9af776c982e81bc0853
+          printf '60446b6d9cfbbd2cd6fb27b1ec6603dc090be7e70bed14750e2bb6f321552208  %s\n' "$screen" | sha256sum --check
+          printf '55d2bcf0949b697b6b45322a7dbb2adf06ccc361e9c2dc8c8a279a8aa562bb8b  %s\n' "$testfile" | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v125-weather" >> "$GITHUB_ENV"
+      - name: Strict RED old screen offers impossible cancel
+        shell: bash
+        run: |
+          set -euo pipefail
+          screen=app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt
+          restore_screen() {
+            rc=$?
+            trap - EXIT
+            git show "$SOURCE:$screen" > "$screen" || rc=1
+            test "$(git hash-object "$screen")" = 4a48aef70f0d27c82b430fcdbe957616fe542594 || rc=1
+            test -z "$(git status --porcelain --untracked-files=all)" || rc=1
+            exit "$rc"
+          }
+          trap restore_screen EXIT
+          git show "$BASE:$screen" > "$screen"
+          test "$(git hash-object "$screen")" = be709cbd5ef6619cbf64e98ae6f7a2bdd512f720
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'INIT'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          INIT
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.ui.WeatherHubScreenComposeTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/dry.log"; then exit 1; fi
+          rm -rf app/build/test-results/testDebugUnitTest
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/red.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/red.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/red.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -100 || true
+          test "$rc" -ne 0
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'staleStateNeverClaimsCurrentWeatherAndSwitchesTabsAt200PercentFont':False,'offlineBannerOffersOnlyRealLocalActionsAndConfiguredControlStillWorks':True}
+          seen=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  assert case.get('classname')=='ru.dikora.app.ui.WeatherHubScreenComposeTest'
+                  n=case.get('name');assert n in expected and n not in seen;seen.add(n)
+                  assert case.find('error') is None and case.find('skipped') is None
+                  fail=case.find('failure')
+                  if expected[n]:
+                      assert fail is not None
+                      detail=(fail.get('message') or '')+'\n'+(fail.text or '')
+                      assert 'AssertionError' in (fail.get('type') or '') and 'Отменить' in detail and 'WeatherHubScreenComposeTest.kt:88' in detail
+                      print('V125_RED_EXPECTED_OFFLINE_NOOP_CANCEL',n)
+                  else:
+                      assert fail is None
+                      print('V125_RED_CONTROL_PASS',n)
+          assert seen==set(expected),seen
+          print('V125_WEATHER_STRICT_RED exact2 expectedFailure1 control1')
+          PY
+          test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
+      - name: Verify corrected screen and existing weather controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain)"
+          rm -rf app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.ui.WeatherHubScreenComposeTest
+             --tests ru.dikora.app.ui.WeatherHubLiveClockUiTest
+             --tests ru.dikora.app.ui.WeatherHubEntryUiTest
+             --tests ru.dikora.app.ui.ReleaseWeatherMoonTest)
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/green.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/green.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/green.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -100 || true
+          test "$rc" = 0
+      - name: Require exact six weather tests
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'ru.dikora.app.ui.WeatherHubScreenComposeTest':['staleStateNeverClaimsCurrentWeatherAndSwitchesTabsAt200PercentFont','offlineBannerOffersOnlyRealLocalActionsAndConfiguredControlStillWorks'],'ru.dikora.app.ui.WeatherHubLiveClockUiTest':['mountedCacheBecomesHistoricalAtExactExpiryWithoutRefresh','mountedCacheWithFutureReceiptHidesNumbersAcrossTabsAndRecovers'],'ru.dikora.app.ui.WeatherHubEntryUiTest':['homeOpensActualOfflineWeatherAndReturnsWithoutNewBottomTab'],'ru.dikora.app.ui.ReleaseWeatherMoonTest':['moonFromHomeReturnsToWeatherThenHome']}
+          seen=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.get('classname'),case.get('name'))
+                  assert key not in seen;seen.add(key)
+                  failure=next((case.find(t) for t in ('failure','error','skipped') if case.find(t) is not None),None)
+                  if failure is not None: print('V125_CASE_FAILURE',*key,(failure.get('message') or '')[:600])
+                  assert failure is None,key
+                  print('V125_CASE_PASS',*key)
+          assert seen=={(c,n) for c,ns in expected.items() for n in ns},seen
+          print('V125_WEATHER_OFFLINE_GREEN exact6 pass6 classes4 noProviderActivation1 noPhysicalPhone1')
+          PY
+          test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
+      - name: Lint first release
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root=ET.parse('app/build/reports/lint-results-debug.xml').getroot()
+          issues=root.findall('issue')
+          bad=[i for i in issues if i.get('severity') in ('Error','Fatal')]
+          assert not bad,[(i.get('id'),i.get('message')) for i in bad]
+          print('V125_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
