@@ -131,11 +131,11 @@ def reconcile(rows):
 def alerts(old, new, region, consent, on):
     if not consent or not region:
         return []
-    return [r["id"] for r in new if r["region"] == region and decision(r, on) == "confirmed"
+    return [r["id"] for r in reconcile(new) if r["region"] == region and decision(r, on) == "confirmed"
             and (r["category"] in ("hunting", "fishing", "act") or
                  (r["category"] == "news" and r["values"]["importance"] == "important"))
-            and (r["id"] not in old or any(old[r["id"]][k] != r[k]
-                for k in ("values", "scope", "region", "effective", "ends", "status")))]
+            and (r["id"] not in old or (r["version"] > old[r["id"]]["version"] and any(old[r["id"]][k] != r[k]
+                for k in ("values", "scope", "region", "effective", "ends", "status"))))]
 
 
 if __name__ == "__main__":
