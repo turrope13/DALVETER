@@ -235,25 +235,12 @@ internal fun WeatherHubScreen(
                             modifier = Modifier.testTag("weather-now-caption"),
                         )
                         WeatherHubNowCard(sample, resolvedZone)
-                        val hints = WeatherConditionClassifier.neutralOutdoorHints(sample)
-                        Surface(
-                            Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(14.dp),
-                            color = tokens.panel,
-                            border = BorderStroke(1.dp, tokens.hairline),
-                        ) {
-                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(
-                                    "Планирование выезда (справочно)",
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = tokens.ink,
-                                )
-                                hints.forEach { hint ->
-                                    Text("• $hint", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
-                                }
-                            }
-                        }
+                        Text(
+                            "Официальные штормовые предупреждения этим источником не передаются.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = tokens.mutedInk,
+                            modifier = Modifier.testTag("weather-now-warning"),
+                        )
                     }
                 }
                 WeatherHubTab.HOURLY -> {
@@ -271,6 +258,10 @@ internal fun WeatherHubScreen(
                                     resolvedZone = resolvedZone,
                                     onSelect = { selectedHourIndex = it },
                                 )
+                                InteractivePrecipitationChart(
+                                    points = hourly.take(48),
+                                    selectedIndex = selectedHourIndex.coerceIn(0, hourly.take(48).lastIndex),
+                                )
                             } else {
                                 Text(
                                     "Табличный режим для крупного шрифта / узкого экрана",
@@ -285,6 +276,7 @@ internal fun WeatherHubScreen(
                             Surface(
                                 Modifier
                                     .fillMaxWidth()
+                                    .heightIn(min = 48.dp)
                                     .clickable { selectedHourIndex = idx },
                                 shape = RoundedCornerShape(12.dp),
                                 color = if (idx == selectedHourIndex) tokens.selectionFill else tokens.panel,
@@ -294,7 +286,9 @@ internal fun WeatherHubScreen(
                                     Text(timeLabel, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = tokens.ink)
                                     val line = buildList {
                                         pt.temperatureC?.let { add("${fmt(it)} °C") }
-                                        pt.windSpeedMps?.let { add("ветер ${fmt(it)} м/с") }
+                                        formatWindFrom(pt.windSpeedMps, pt.windDirectionDegrees, pt.windGustMps)?.let { add("ветер $it") }
+                                        pt.humidityPercent?.let { add("влажность $it%") }
+                                        pt.pressureHpa?.let { add("давление ${fmt(it)} гПа") }
                                         pt.precipitationMm?.let { add("1 ч: ${fmt(it)} мм") }
                                         pt.precipitationNext6hMm?.let { add("6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
                                     }.joinToString(" · ")
@@ -334,6 +328,20 @@ internal fun WeatherHubScreen(
                                             "От ${fmt(day.lowC)} до ${fmt(day.highC)} °C (${day.samples.size} точ.)"
                                         } else "Температура не указана"
                                         Text(rangeText, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+                                        day.peakWindMps?.let {
+                                            Text("Ветер до ${fmt(it)} м/с", style = MaterialTheme.typography.bodySmall, color = tokens.ink)
+                                        }
+                                        val humidities = day.samples.mapNotNull { it.humidityPercent }
+                                        if (humidities.isNotEmpty()) {
+                                            val humidity = if (humidities.min() == humidities.max()) "${humidities.min()}%"
+                                            else "${humidities.min()}–${humidities.max()}%"
+                                            Text("Влажность $humidity", style = MaterialTheme.typography.bodySmall, color = tokens.ink)
+                                        }
+                                        day.pressureRangeHpa?.let { range ->
+                                            val pressure = if (range.start == range.endInclusive) "${fmt(range.start)} гПа"
+                                            else "${fmt(range.start)}–${fmt(range.endInclusive)} гПа"
+                                            Text("Давление $pressure", style = MaterialTheme.typography.bodySmall, color = tokens.ink)
+                                        }
                                         if (day.samples.size < 4) {
                                             Text("Неполное покрытие суток", style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
                                         }
@@ -487,22 +495,27 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                         modifier = Modifier.size(56.dp), shape = RoundedCornerShape(8.dp), maxEdge = 192)
                 }
             }
-            val metrics = buildList {
-                point.feelsLikeC?.let { add("Ощущается: ${fmt(it)} °C") }
-                point.windSpeedMps?.let { add("Ветер: ${fmt(it)} м/с") }
-                point.windDirectionDegrees?.let { add("Направление, откуда дует: $it°") }
-                point.windGustMps?.let { add("Порывы: ${fmt(it)} м/с") }
-                point.pressureHpa?.let { add("Давление на уровне моря: ${fmt(it)} гПа") }
-                point.humidityPercent?.let { add("Влажность: $it%") }
-                point.cloudCoverPercent?.let { add("Облачность: $it%") }
-                point.visibilityKm?.let { add("Видимость: ${fmt(it)} км") }
-                point.precipitationProbabilityPercent?.let { add("Вероятность осадков за 1 ч: $it%") }
-                point.precipitationMm?.let { add("Осадки за 1 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
-                point.precipitationNext6hMm?.let { add("Осадки за следующие 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
-                point.sunriseAt?.let { add("Восход: ${WeatherRegionTimezones.formatFull(it, zone)}") }
-                point.sunsetAt?.let { add("Закат: ${WeatherRegionTimezones.formatFull(it, zone)}") }
+            val metrics = listOfNotNull(
+                point.feelsLikeC?.let { "Ощущается ${fmt(it)} °C" },
+                formatWindFrom(point.windSpeedMps, point.windDirectionDegrees, point.windGustMps)?.let { "Ветер $it" },
+                point.humidityPercent?.let { "Влажность $it%" },
+                point.pressureHpa?.let { "Давление ${fmt(it)} гПа" },
+                point.cloudCoverPercent?.let { "Облачность $it%" },
+                point.visibilityKm?.let { "Видимость ${fmt(it)} км" },
+                point.precipitationProbabilityPercent?.let { "Вероятность осадков за 1 ч $it%" },
+                point.precipitationMm?.let { "Осадки за 1 ч ${weatherSixHourPrecipitationAmount(it)} мм" },
+                point.precipitationNext6hMm?.let { "Осадки за 6 ч ${weatherSixHourPrecipitationAmount(it)} мм" },
+                point.sunriseAt?.let { "Восход ${WeatherRegionTimezones.formatShort(it, zone)}" },
+                point.sunsetAt?.let { "Закат ${WeatherRegionTimezones.formatShort(it, zone)}" },
+            )
+            if (metrics.isNotEmpty()) {
+                Text(
+                    metrics.joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = tokens.ink,
+                    modifier = Modifier.testTag("weather-now-metrics"),
+                )
             }
-            metrics.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = tokens.ink) }
         }
     }
 }
@@ -633,3 +646,49 @@ private fun InteractiveTemperatureChart(
 
 private fun fmt(value: Double): String =
     String.format(Locale.ROOT, "%.1f", value).trimEnd('0').trimEnd('.')
+
+@Composable
+private fun InteractivePrecipitationChart(
+    points: List<WeatherForecastPoint>,
+    selectedIndex: Int,
+) {
+    val hourly = remember(points) { points.mapIndexedNotNull { i, p -> p.precipitationMm?.let { Triple(i, p.time, it) } } }
+    val sixHour = remember(points) { points.mapIndexedNotNull { i, p -> p.precipitationNext6hMm?.let { Triple(i, p.time, it) } } }
+    val series = if (hourly.size >= 2) hourly else sixHour
+    if (series.size < 2) return
+    val six = hourly.size < 2
+    val maxAmount = series.maxOf { it.third }.coerceAtLeast(0.1)
+    val barColor = MaterialTheme.colorScheme.tertiary
+    val bg = MaterialTheme.colorScheme.surfaceVariant
+    Column(Modifier.fillMaxWidth().testTag("weather-precip-chart")) {
+        Text(
+            if (six) "Осадки за следующие 6 ч, мм" else "Осадки за 1 ч, мм",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Canvas(
+            Modifier.fillMaxWidth().height(72.dp).semantics {
+                contentDescription = "График осадков, ${series.size} точек, максимум ${fmt(maxAmount)} мм"
+            },
+        ) {
+            drawRect(bg)
+            val padX = 12.dp.toPx()
+            val padY = 8.dp.toPx()
+            val w = size.width - padX * 2
+            val h = size.height - padY * 2
+            val tMin = series.first().second
+            val span = (series.last().second - tMin).coerceAtLeast(1L)
+            series.forEach { (idx, millis, amount) ->
+                val x = padX + w * ((millis - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
+                val barH = h * (amount / maxAmount).toFloat().coerceIn(0f, 1f)
+                drawLine(
+                    color = barColor,
+                    start = Offset(x, padY + h),
+                    end = Offset(x, padY + h - barH),
+                    strokeWidth = if (idx == selectedIndex) 4.dp.toPx() else 2.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+            }
+        }
+    }
+}
