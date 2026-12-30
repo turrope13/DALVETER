@@ -56,13 +56,16 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
         routeWriterOverride ?: if (routeStoreOverride == null) processLocalRouteWriter else LocalRouteWriter()
     }
     val journalWriter = processLocalJournalWriter
-    // Mutations lock all destinations and child write/back actions. Dirty route edits
+    // Mutations lock all destinations and child write/back actions. Dirty local edits
     // lock only shell destination changes, not editor actions or explicit discard.
     val navigationLock = remember(routeWriter, journalWriter) { derivedStateOf {
         gearWriteBusy.value || routeWriter.busy.value || journalWriter.busy.value
     } }
     val routeDraftDirty = remember { mutableStateOf(false) }
-    val shellNavigationLock = remember(navigationLock) { derivedStateOf { navigationLock.value || routeDraftDirty.value } }
+    val diaryDraftDirty = remember { mutableStateOf(false) }
+    val shellNavigationLock = remember(navigationLock) { derivedStateOf {
+        navigationLock.value || routeDraftDirty.value || diaryDraftDirty.value
+    } }
     val gearNotice = rememberSaveable { mutableStateOf<String?>(null) }
     var selectedGround by remember { mutableStateOf<V1MapGroundSelection?>(null) }
     var weatherOpen by rememberSaveable { mutableStateOf(false) }
@@ -179,7 +182,10 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                 var diaryOpen by rememberSaveable { mutableStateOf(false) }
                 if (diaryOpen) {
                     val diary = remember(appContext) { JournalRepository(JournalDatabase.get(appContext), NoDiaryPhotoAccess, PlaceVisitStore(appContext)) }
-                    ReleaseV111LocalJournalScreen(diary, journalWriter, navigationLock) {
+                    ReleaseV111LocalJournalScreen(diary, journalWriter, navigationLock,
+                        onDraftDirtyChanged = { diaryDraftDirty.value = it },
+                        // Existing synthetic test seam is shared by the two actual local editors.
+                        imeInsetsOverride = routeImeInsetsOverride) {
                         if (!navigationLock.value) diaryOpen = false
                     }
                 } else if (gearOpen) {

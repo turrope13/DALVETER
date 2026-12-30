@@ -3,6 +3,7 @@ package ru.dikora.app.ui.screens
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.view.Window
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
@@ -32,6 +33,7 @@ import ru.dikora.app.data.map.SavedRoute
 import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterSpacing
 import java.util.UUID
+import java.util.WeakHashMap
 
 private const val UNCERTAIN_ROUTE = "Сохранение не подтверждено. Запись могла измениться. Проверьте список перед новой записью."
 private const val ROUTE_NOT_STARTED = "Не сохранено. Запись не начата. Проверьте список и повторите вручную."
@@ -103,24 +105,37 @@ private fun routeActivity(context: Context): Activity? {
     return current as? Activity
 }
 
-/** Only the routes destination temporarily requests adjustResize. Other destinations
- * retain their existing soft-input policy; no manifest/global map changes. */
-@Composable
-private fun RouteWindowResize() {
-    val context = LocalContext.current
-    val window = remember(context) { routeActivity(context)?.window }
-    DisposableEffect(window) {
-        val mask = WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST
-        val resize = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
-        val previous = window?.attributes?.softInputMode
-        val changed = previous != null && previous and mask != resize
-        if (changed && window != null && previous != null) {
-            window.setSoftInputMode((previous and mask.inv()) or resize)
+/** Shared scoped policy for the two local editors, on Compose's UI dispatcher.
+ * A transition may briefly overlap effects; only the last owner restores the original mode. */
+private class LocalEditorResizeLease(val previousMode: Int, var owners: Int = 1)
+private val localEditorResizeLeases = WeakHashMap<Window, LocalEditorResizeLease>()
+
+private fun acquireLocalEditorResize(window: Window): () -> Unit {
+    val mask = WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST
+    val resize = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+    val existing = localEditorResizeLeases[window]
+    val lease = if (existing != null) {
+        existing.owners++
+        existing
+    } else {
+        val previous = window.attributes.softInputMode
+        LocalEditorResizeLease(previous).also {
+            localEditorResizeLeases[window] = it
+            if (previous and mask != resize) {
+                window.setSoftInputMode((previous and mask.inv()) or resize)
+            }
         }
-        onDispose {
-            if (changed && window != null && previous != null) {
+    }
+    var released = false
+    return {
+        if (!released) {
+            released = true
+            lease.owners--
+            if (lease.owners == 0) {
+                localEditorResizeLeases.remove(window)
+                val previous = lease.previousMode
                 val current = window.attributes.softInputMode
-                if (current and mask == resize) {
+                if (previous and mask != resize && current and mask == resize) {
                     val restored = (current and mask.inv()) or (previous and mask)
                     window.setSoftInputMode(restored)
                     // Window.setSoftInputMode(nonzero) assigns the exact bitfield.
@@ -139,6 +154,16 @@ private fun RouteWindowResize() {
 }
 
 @Composable
+internal fun LocalEditorWindowResize() {
+    val context = LocalContext.current
+    val window = remember(context) { routeActivity(context)?.window }
+    DisposableEffect(window) {
+        val release = window?.let(::acquireLocalEditorResize)
+        onDispose { release?.invoke() }
+    }
+}
+
+@Composable
 internal fun ReleaseV111LocalRouteScreen(
     store: RouteStore,
     writer: LocalRouteWriter,
@@ -147,7 +172,7 @@ internal fun ReleaseV111LocalRouteScreen(
     onDraftDirtyChanged: (Boolean) -> Unit = {},
     imeInsetsOverride: WindowInsets? = null,
 ) {
-    RouteWindowResize()
+    LocalEditorWindowResize()
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     val imeInsets = imeInsetsOverride ?: WindowInsets.ime
