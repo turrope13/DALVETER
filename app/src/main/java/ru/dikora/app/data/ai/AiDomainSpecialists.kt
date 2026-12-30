@@ -45,10 +45,14 @@ object AiDomainSpecialists {
         val warnings = mutableListOf<String>()
         var actionDraft: AiActionDraft? = null
 
-        val isPike = q.contains("щук")
-        val isZander = q.contains("судак")
-        val isPerch = q.contains("окун")
-        val isCarp = q.contains("карп") || q.contains("сазан") || q.contains("карась")
+        val intent = EncyclopediaQuery(query)
+        if (intent.species.size > 1 || (intent.species.isEmpty() && intent.excluded.any { it in AiEntityExtractor.speciesKeys })) {
+            return SpecialistEvaluation(AiExpertDomain.FISHING, "Уточните один вид рыбы для подбора снастей.",
+                emptyList(), confidence = 0f)
+        }
+        val isPike = "щук" in intent.species
+        val isZander = "судак" in intent.species
+        val isPerch = "окун" in intent.species
         val isIceFishing = q.contains("зима") || q.contains("зимн") || q.contains("лед") || q.contains("мормышк") || q.contains("жерлиц")
 
         // Personal data correlation

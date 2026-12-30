@@ -141,7 +141,9 @@ class MultiDomainSearchEngine {
         feedbackProfile: AiFeedbackProfile? = null
     ): List<ScoredRecord> {
         val tokenSeparator = Regex("[^\\p{L}\\p{N}]+")
-        val cleanQuery = query.lowercase(Locale.ROOT).replace('ё', 'е').trim()
+        val intent = EncyclopediaQuery(query)
+        val cleanQuery = if (intent.excluded.isEmpty()) EncyclopediaQuery.normalize(query)
+            else intent.positive.joinToString(" ")
         val tokens = cleanQuery.split(tokenSeparator)
             .filter { it.length >= 2 }
             .distinct()
@@ -167,6 +169,8 @@ class MultiDomainSearchEngine {
             val bodyTokens = normBody.split(tokenSeparator).filter { it.length >= 2 }
             val bodyStems = bodyTokens.mapTo(hashSetOf()) { AiRussianStemmer.stem(it) }
             val bodyWords = bodyTokens.toHashSet()
+
+            if (intent.excluded.isNotEmpty() && EncyclopediaQuery.keys(normTitle).any { it in intent.excluded }) continue
 
             // 1. Direct and Stemmed Title Match
             for (token in tokens) {

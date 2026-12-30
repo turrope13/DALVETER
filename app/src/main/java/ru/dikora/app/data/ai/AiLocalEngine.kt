@@ -13,6 +13,8 @@ class AiLocalEngine(
     private val dialogueEngine: AiDialogueEngine = AiDialogueEngine(),
     private val analyticsEngine: CrossDomainAnalyticsEngine = CrossDomainAnalyticsEngine()
 ) {
+    private val encyclopediaIndex = EncyclopediaIndex()
+
     internal fun searchEncyclopedia(query: String, records: List<AiLocalRecord>): AiAnswer =
         answerKnowledge(query, records.filter { it.module == AiModule.KNOWLEDGE }, AiMode.KNOWLEDGE, null)
             .let { result ->
@@ -450,32 +452,54 @@ class AiLocalEngine(
 
     private fun answerKnowledge(query: String, rows: List<AiLocalRecord>, mode: AiMode, contextId: String?): AiAnswer {
         val searchable = AiKnowledgeEvidence.eligible(rows).filter { it.kind == "article" }
+        val intent = EncyclopediaQuery(query)
         val ranked = if (contextId != null) {
             val selected = searchable.singleOrNull { it.id == contextId }
                 ?: return unsupported(mode, "Выбранная статья недоступна или её запись неоднозначна. Открой её заново в энциклопедии.")
             listOf(selected)
-        } else rank(query, searchable).take(4).ifEmpty { IntegratedKnowledgeLookup.search(query, searchable) }
-        if (ranked.isEmpty()) return unsupported(mode, "В локальном каталоге KNOWLEDGE не найдено подходящих материалов.")
+        } else encyclopediaIndex.find(intent, searchable).ifEmpty {
+            if (intent.excluded.isEmpty() && intent.species.isEmpty()) IntegratedKnowledgeLookup.search(query, searchable)
+            else emptyList()
+        }
+        if (ranked.isEmpty()) {
+            val stale = rows.groupBy { it.id }.values.any { copies ->
+                val row = copies.distinct().singleOrNull() ?: return@any false
+                row.id.isNotBlank() && row.kind == "article" && row.fields["archived"].let { it == null || it == "false" } &&
+                    row.fields["status"] in setOf(KnowledgeSourceStatus.OUTDATED.name, KnowledgeSourceStatus.OUTDATED.label) &&
+                    EncyclopediaQuery.keys(row.title).let { title ->
+                        title.any { it in intent.species.ifEmpty { intent.stems } } && title.none { it in intent.excluded }
+                    }
+            }
+            return unsupported(mode, if (stale) "Материал устарел. Подтвердить сведения по нему нельзя."
+                else "Надёжных сведений по запросу в энциклопедии нет. Уточните название или вид.")
+        }
         val facts = ranked.joinToString("\n\n") { row ->
-            val status = row.fields["status"].orEmpty().ifBlank { "неизвестен" }
-            val checked = row.verifiedAt?.let(::aiDate) ?: "дата проверки не указана"
+            val status = KnowledgeSourceStatus.entries.firstOrNull { it.label == row.fields["status"] }
+                ?.takeUnless { it == KnowledgeSourceStatus.VERIFIED && !AiKnowledgeEvidence.hasVerificationMetadata(row) }
+                ?.label ?: "проверка не подтверждена"
+            val checked = row.verifiedAt?.takeIf { it in 1L..System.currentTimeMillis() }?.let(::aiDate) ?: "дата проверки не указана"
             val excerpt = sanitizeAiText(row.body, 420)
             val scope = row.fields["evidenceScope"]?.takeIf { it.isNotBlank() }?.let { sanitizeAiText(it, 400) }
                 ?: "область проверки не указана"
-            val scopeNote = if (contextId != null) "\nПо источникам отмечено: $scope. Другие утверждения требуют отдельной сверки." else ""
+            val scopeNote = if (contextId != null || !row.fields["evidenceScope"].isNullOrBlank()) "\nПо источникам отмечено: $scope. Другие утверждения требуют отдельной сверки." else ""
             "«${row.title}» — ${row.fields["category"].orEmpty()}. Статус: $status. Дата проверки: $checked.$scopeNote\nМатериал: ${excerpt.ifBlank { "текст статьи пуст" }}\nИсточник в статье: ${row.sourceTitle ?: "не указан"}${row.sourceUrl?.takeIf { ru.dikora.app.data.knowledge.isSafeKnowledgeSource(it) }?.let { " ($it)" }.orEmpty()}"
         }
         val unverified = ranked.any { !AiKnowledgeEvidence.hasVerificationMetadata(it) }
-        val law = ranked.any { it.fields["category"] == "Правила охоты и рыбалки" } || listOf("закон", "правил", "лимит", "разрешен", "запрет").any { query.contains(it, true) }
+        val law = ranked.any { it.fields["category"] == "Правила охоты и рыбалки" } || listOf("закон", "правил", "лимит", "разрешен", "запрет", "можно ли", "разрешён").any { query.contains(it, true) }
         val medical = listOf("ядов", "отрав", "укус", "травм", "медицин", "гриб").any { query.contains(it, true) }
         val caution = buildList {
             if (unverified) add("У материала(ов) нет достаточных метаданных полной проверки: это не подтверждённый факт.")
             addAll(ranked.mapNotNull(AiKnowledgeEvidence::riskNotice).distinct())
-            if (law) add("Для законодательства проверь актуальные официальные правила именно для региона и даты.")
+            if (law) add("Это не разрешение на охоту или рыбалку. Для законодательства проверь актуальные официальные правила именно для региона и даты.")
             if (medical) add("Это не медицинская диагностика и не замена специалисту/экстренным службам; не определяй съедобность грибов по этому ответу.")
         }.joinToString(" ")
-        val heading = if (contextId != null) "Выдержка из выбранной статьи" else "Поиск по статьям энциклопедии"
-        return AiAnswer("$heading:\n\n$facts${if (caution.isNotBlank()) "\n\n$caution" else ""}", ranked.map(AiLocalRecord::citation), "Статус и источник взяты из локального каталога. Текст ответа содержит выдержки из статей.", listOf("Открыть статью KNOWLEDGE"), mode, unverified)
+        val multiple = contextId == null && intent.species.size > 1
+        val heading = when {
+            contextId != null -> "Выдержка из выбранной статьи"
+            multiple -> "В запросе несколько видов. Уточните вид для точного ответа. Найденные материалы"
+            else -> "Поиск по статьям энциклопедии"
+        }
+        return AiAnswer("$heading:\n\n$facts${if (caution.isNotBlank()) "\n\n$caution" else ""}", ranked.map(AiLocalRecord::citation), "Статус и источник взяты из локального каталога. Текст ответа содержит выдержки из статей.", listOf("Открыть статью KNOWLEDGE"), mode, unverified || multiple || law)
     }
 
     private fun answerJournal(query: String, rows: List<AiLocalRecord>, mode: AiMode, contextId: String?): AiAnswer {

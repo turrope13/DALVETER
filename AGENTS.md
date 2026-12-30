@@ -19,3 +19,19 @@
 - **SECURITY (user directive 2026-12-23, ЭТАП 008 §2):** never let `set -x`/`set -euo pipefail -x` trace contain secrets: build token-bearing values only under `set +x`, prefer credential helpers over tokens embedded in URLs (GITHUB_TOKEN via env at auth time), redact trace streams before they hit any file (`sed -u -E 's#(x-access-token:)[^@]*#...#g'`), and run a canary scan (`\bgh[sou]_[A-Za-z0-9]{20,}`) refusing to publish any file that matches — never rely on redaction alone. Do not force-push evidence branches; keep them append-only. Report CI status/PASS-FAIL honestly; never suppress push errors. See research/SECURITY_INCIDENT_REVIEW.md.
 
 - **AGENT INFRASTRUCTURE ARCHIVED (user directive 2026-12-24, ЭТАП 014 §2):** external AI agents/subagents/OpenCode/mini_agent/shared-inference experiments are ARCHIVED and INACTIVE — do not relaunch without explicit owner permission; see research/agent-lab/ARCHIVED_INACTIVE.md (sources/benchmarks preserved). Allowed: deterministic scripts, compilers, analyzers, parallel processes, GitHub Actions. Local AI inside the DALVETER app (Native AI/Intelligence, §24) is NOT affected and must continue.
+
+## AI assistant and context lab (V129)
+
+- Scope is local search, evidence and composer. Keep Petro's integration branch, signing, native build, release and workflows untouched. No APK, listeners, remote inference or paid jobs.
+- Under app/src/main/java/ru/dikora/app, follow ui/screens/AiAssistantScreen → data/ai/AiRepository → AiLocalEngine.answerKnowledge → EncyclopediaIndex in EncyclopediaQuery.kt. AiContext supplies public rows. AiKnowledgeEvidence enforces eligibility before indexing. General conversation uses AiDialogueEngine, AiSearchEngine and AiDomainSpecialists. Never infer permission from a region or editorial status.
+- Start with git diff --stat and rg -n 'searchEncyclopedia|answerKnowledge' app/src/main. Read ranges with sed. Keep local MCP stdio indexes ephemeral and free of private data. Reuse unchanged Gradle inputs and cached dependencies. No broad dumps.
+- From the root use Bash. On 8 GB run one command at a time. Keep logs in a private temporary directory and record exit code, elapsed time, XML counts and first error. Re-run after code, inputs or toolchain change.
+
+```bash
+verify_dalveter() {
+  bash gradlew --no-parallel --max-workers=2 -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle "$@"
+}
+verify_dalveter :app:testDebugUnitTest --tests '*AiEncyclopediaQualityTest' --tests '*AiSearchAndAnalyticsIntegrityTest' --tests '*AiAssistantDraftUiTest'
+verify_dalveter :app:testDebugUnitTest
+verify_dalveter :app:lintDebug
+```
