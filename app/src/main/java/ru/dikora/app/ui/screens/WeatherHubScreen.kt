@@ -252,16 +252,21 @@ internal fun WeatherHubScreen(
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             val accessibleListMode = weatherHourlyPrefersTable(maxWidth.value, fontScale)
                             if (!accessibleListMode) {
-                                InteractiveTemperatureChart(
-                                    points = hourly.take(48),
-                                    selectedIndex = selectedHourIndex.coerceIn(0, hourly.take(48).lastIndex),
-                                    resolvedZone = resolvedZone,
-                                    onSelect = { selectedHourIndex = it },
-                                )
-                                InteractivePrecipitationChart(
-                                    points = hourly.take(48),
-                                    selectedIndex = selectedHourIndex.coerceIn(0, hourly.take(48).lastIndex),
-                                )
+                                Column(
+                                    Modifier.fillMaxWidth().testTag("weather-hourly-chart-stack"),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    InteractiveTemperatureChart(
+                                        points = hourly.take(48),
+                                        selectedIndex = selectedHourIndex.coerceIn(0, hourly.take(48).lastIndex),
+                                        resolvedZone = resolvedZone,
+                                        onSelect = { selectedHourIndex = it },
+                                    )
+                                    InteractivePrecipitationChart(
+                                        points = hourly.take(48),
+                                        selectedIndex = selectedHourIndex.coerceIn(0, hourly.take(48).lastIndex),
+                                    )
+                                }
                             } else {
                                 Text(
                                     "Табличный режим для крупного шрифта / узкого экрана",
@@ -613,13 +618,19 @@ private fun InteractiveTemperatureChart(
     val bg = MaterialTheme.colorScheme.surfaceVariant
     val grid = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
 
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().testTag("weather-temp-chart")) {
+        Text(
+            "Температура, °C",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.testTag("weather-temp-chart-label"),
+        )
         Canvas(
             Modifier
                 .fillMaxWidth()
                 .height(124.dp)
                 .semantics {
-                    contentDescription = "График температуры от ${fmt(minT)} до ${fmt(maxT)} градусов, ${series.size} точек"
+                    contentDescription = "График температуры от ${fmt(minT)} до ${fmt(maxT)} градусов, ${series.size} точек, пропуски не соединяются"
                 },
         ) {
             drawRect(bg)
@@ -671,6 +682,14 @@ private fun InteractivePrecipitationChart(
     val chart = remember(points) { precipitationChartSeries(points) } ?: return
     val maxAmount = chart.maxMm
     val scale = if (maxAmount > 0.0) maxAmount else 1.0
+    val trace = chart.points.any { it.amountMm > 0.0 && it.amountMm < 0.001 }
+    val measuredZero = chart.points.any { it.amountMm == 0.0 }
+    val description = buildString {
+        append("График осадков, ${chart.points.size} точек, максимум ${weatherSixHourPrecipitationAmount(maxAmount)} мм")
+        if (trace) append(". Есть след меньше 0,001 мм, это не ноль")
+        if (measuredZero) append(". Есть отмеренный ноль")
+        append(". Пропуски не заполняются")
+    }
     val six = chart.kind == PrecipitationSeriesKind.SIX_HOUR
     val barColor = MaterialTheme.colorScheme.tertiary
     val bg = MaterialTheme.colorScheme.surfaceVariant
@@ -682,7 +701,7 @@ private fun InteractivePrecipitationChart(
         )
         Canvas(
             Modifier.fillMaxWidth().height(72.dp).semantics {
-                contentDescription = "График осадков, ${chart.points.size} точек, максимум ${weatherSixHourPrecipitationAmount(maxAmount)} мм"
+                contentDescription = description
             },
         ) {
             drawRect(bg)

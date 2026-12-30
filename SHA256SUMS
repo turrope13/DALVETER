@@ -1,0 +1,5 @@
+790ad8e1a07011daf427be1345b3d9ab8e8f082ae11eb015886aa44dbf5c1d29  app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt
+a2a3e0206997cd985b0f39f6cfacf37473c519d372e420eb91daa262b1734de2  app/src/test/java/ru/dikora/app/ui/WeatherHubChartLayoutTest.kt
+34977a94b87a09f1f5e5c6d57a8f18e5e94d1992c8b18f37ff6709b1e09b9aac  .github/workflows/dalveter-weather-g002.yml
+a62d200b66d054a6dc624cd9efbafcf5f4d13eb0a2d18ee188e6d4ad0a49d1ce  FINAL_REPORT_FOR_PETRO.md
+b10fc144323800b675db4ec8156015e1e57e15e07340ea7fc84cca0f51fca989  TEST_RESULTS.json
