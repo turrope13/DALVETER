@@ -39,9 +39,10 @@ class ReleaseV1FishingPlaceSelectionTest {
             "RU-KR" to ReleaseV1FishingRegion.KARELIA, "RU-SAM" to ReleaseV1FishingRegion.SAMARA,
             "RU-TA" to ReleaseV1FishingRegion.TATARSTAN,
             "RU-PSK" to ReleaseV1FishingRegion.PSKOV, "RU-NGR" to ReleaseV1FishingRegion.NOVGOROD,
+            "RU-BA" to ReleaseV1FishingRegion.BASHKORTOSTAN, "RU-UD" to ReleaseV1FishingRegion.UDMURTIA,
             RELEASE_V1_CASPIAN_PLACE_ID to ReleaseV1FishingRegion.CASPIAN
         )
-        assertEquals(36, expected.size)
+        assertEquals(38, expected.size)
         val ids = listOf("fish-pike", "fish-burbot", "fish-roach", "fish-zander", "fish-tench", "fish-ide", "fish-asp", "fish-bream", "fish-trout", "fish-whitefish", "fish-pink-salmon", "fish-sterlet")
         for (place in releaseV1FishingPlaces("")) for (id in ids) {
             val baseline = expected[place.id]?.let { releaseV1FishingRulesFor(id, it) }.orEmpty()
