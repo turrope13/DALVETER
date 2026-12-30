@@ -38,6 +38,9 @@ class ReleaseV114DiaryImeRootUiTest {
         compose.onNodeWithTag("v102-open-preparation").performScrollTo().performTouchInput { click() }
         val preparation = compose.onNodeWithTag("v1-preparation-scroll").assertExists()
         preparation.performScrollToNode(hasTestTag("v111-journal-open"))
+        compose.waitUntil(20_000) {
+            compose.onAllNodes(hasTestTag("v111-journal-open") and isEnabled()).fetchSemanticsNodes().size == 1
+        }
         compose.onNodeWithTag("v111-journal-open").assertIsEnabled().performTouchInput { click() }
         compose.waitUntil(20_000) {
             compose.onAllNodes(hasTestTag("v111-journal-add") and isEnabled()).fetchSemanticsNodes().size == 1
