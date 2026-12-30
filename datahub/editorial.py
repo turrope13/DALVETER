@@ -10,8 +10,7 @@ def queue(candidate, previous=None):
         validate(previous)
         require(row["id"] == previous["id"] and row["category"] == previous["category"]
                 and row["version"] > previous["version"], "identity or edition mismatch")
-    diff = {k: {"from": (previous or {}).get(k), "to": v} for k, v in row.items()
-            if k not in ("status", "review") and (previous or {}).get(k) != v}
+    diff = field_diff(row, previous)
     pending = dict(row, status="review")
     return pending, diff, sha256(encode(pending)).hexdigest()
 
@@ -21,3 +20,8 @@ def decide(pending, fingerprint, status, evidence):
     require(sha256(encode(pending)).hexdigest() == fingerprint, "candidate changed")
     require(status in ("confirmed", "cancelled", "conflict", "stale"), "unsupported disposition")
     return validate(dict(pending, status=status, review=evidence))
+
+
+def field_diff(row, previous=None):
+    return {k: {"from": (previous or {}).get(k), "to": v} for k, v in row.items()
+            if k not in ("status", "review") and (previous or {}).get(k) != v}
