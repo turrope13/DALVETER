@@ -968,8 +968,8 @@ private fun CommunityDraftEditorDialog(
                     OutlinedButton(onClick = { typeMenu = true }, modifier = Modifier.fillMaxWidth()) { Text("Тип: ${type.label}") }
                     DropdownMenu(expanded = typeMenu, onDismissRequest = { typeMenu = false }) { CommunityPostType.entries.forEach { option -> DropdownMenuItem(text = { Text(option.label) }, onClick = { type = option; typeMenu = false }) } }
                 }
-                OutlinedTextField(value = title, onValueChange = { title = it.take(120) }, label = { Text("Заголовок") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = body, onValueChange = { body = it.take(12_000) }, label = { Text("Текст") }, minLines = 4, maxLines = 10, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(shape = RoundedCornerShape(ru.dikora.app.ui.theme.DalveterRadius.control), value = title, onValueChange = { title = it.take(120) }, label = { Text("Заголовок") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(shape = RoundedCornerShape(ru.dikora.app.ui.theme.DalveterRadius.control), value = body, onValueChange = { body = it.take(12_000) }, label = { Text("Текст") }, minLines = 4, maxLines = 10, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(value = tagsText, onValueChange = { tagsText = it.take(800) }, label = { Text("Теги через запятую · до 20") }, modifier = Modifier.fillMaxWidth())
                 OutlinedButton(onClick = {
                     val date = Instant.ofEpochMilli(happenedAt).atZone(ZoneId.systemDefault()).toLocalDate()
@@ -1275,23 +1275,23 @@ private fun CommunityDraftFilterControls(
     withLinks: Boolean, onWithLinks: (Boolean) -> Unit,
     showStatus: Boolean
 ) {
-    if (showStatus) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    if (showStatus) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         CommunityDraftStatusFilter.entries.forEach { option ->
-            FilterChip(selected = status == option, onClick = { onStatus(option) }, label = { Text(option.label) })
+            FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = status == option, onClick = { onStatus(option) }, label = { Text(option.label) })
         }
     }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-        FilterChip(selected = type == null, onClick = { onType(null) }, label = { Text("Все типы") })
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = type == null, onClick = { onType(null) }, label = { Text("Все типы") })
         CommunityPostType.entries.forEach { option ->
-            FilterChip(selected = type == option, onClick = { onType(if (type == option) null else option) }, label = { Text(option.label) })
+            FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = type == option, onClick = { onType(if (type == option) null else option) }, label = { Text(option.label) })
         }
     }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         CommunityDraftPeriod.entries.forEach { option ->
-            FilterChip(selected = period == option, onClick = { onPeriod(option) }, label = { Text(option.label) })
+            FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = period == option, onClick = { onPeriod(option) }, label = { Text(option.label) })
         }
-        FilterChip(selected = withPhotos, onClick = { onWithPhotos(!withPhotos) }, label = { Text("Есть фото") })
-        FilterChip(selected = withLinks, onClick = { onWithLinks(!withLinks) }, label = { Text("Есть связи") })
+        FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = withPhotos, onClick = { onWithPhotos(!withPhotos) }, label = { Text("Есть фото") })
+        FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = withLinks, onClick = { onWithLinks(!withLinks) }, label = { Text("Есть связи") })
     }
 }
 
@@ -1515,7 +1515,7 @@ private fun CommunitySwissReferenceTabs(section:CommunitySection,tokens:Dalveter
 @Composable
 private fun CommunitySwissReferencePhoto() {
     DikoraAssetImage("images/dalveter/swiss/community/forest.webp",contentDescription=null,
-        modifier=Modifier.fillMaxWidth().height(187.dp).testTag("community-swiss-photo"),
+        modifier=Modifier.fillMaxWidth().height(if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.5f) 96.dp else 144.dp).testTag("community-swiss-photo"),
         shape=RoundedCornerShape(0.dp),maxEdge=640)
 }
 
@@ -1529,7 +1529,7 @@ private fun CommunitySwissReferenceHero(tokens:DalveterSwissTokens) {
         Text("Локальные материалы",modifier=Modifier.fillMaxWidth().padding(top=10.dp),
             style=MaterialTheme.typography.labelLarge.copy(fontSize=14.sp,lineHeight=19.sp,letterSpacing=0.6.sp),
             color=tokens.accentText,fontWeight=FontWeight.ExtraBold)
-        Text("Люди, маршруты и опыт.",modifier=Modifier.widthIn(max=280.dp).fillMaxWidth().padding(top=4.dp),
+        Text("Люди, маршруты и опыт.",modifier=Modifier.fillMaxWidth().padding(top=4.dp),
             style=MaterialTheme.typography.headlineMedium.copy(fontSize=26.sp,lineHeight=32.sp),color=tokens.ink,fontWeight=FontWeight.Black)
     }
 }
@@ -1562,7 +1562,7 @@ private fun CommunitySwissEditorialHeading(tokens: DalveterSwissTokens) {
             modifier = Modifier.padding(top = 4.dp, bottom = 10.dp), style = MaterialTheme.typography.bodyMedium,
             color = tokens.mutedInk)
         DikoraAssetImage(photo, contentDescription = null,
-            modifier = Modifier.fillMaxWidth().height(187.dp).testTag("community-swiss-photo"),
+            modifier = Modifier.fillMaxWidth().height(if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.5f) 96.dp else 144.dp).testTag("community-swiss-photo"),
             shape = RoundedCornerShape(0.dp), maxEdge = if (canonical) 640 else 384)
         Text("Иллюстрация · не публикация", modifier = Modifier.padding(top = 4.dp),
             style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)

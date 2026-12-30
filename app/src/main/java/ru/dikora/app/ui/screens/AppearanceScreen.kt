@@ -33,6 +33,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -1316,7 +1317,7 @@ private fun SwissAppearanceFeaturedGrid(selected:AppearanceBasePalette,enabled:B
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val font=LocalDensity.current.fontScale
         val columns=dikoraTileColumns(maxWidth.value,font,4,66f,8f)
-        Column(Modifier.fillMaxWidth().selectableGroup().dvTestTag("appearance-swiss-featured-bases"),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.fillMaxWidth().selectableGroup().dvTestTag("appearance-swiss-featured-bases"),verticalArrangement=Arrangement.spacedBy(8.dp)) {
             swissFeaturedBases.chunked(columns).forEach { group ->
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                     group.forEach { base ->
@@ -1350,6 +1351,16 @@ private fun SwissAppearanceFeaturedGrid(selected:AppearanceBasePalette,enabled:B
                                 Box(Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(10.dp)).background(tokens.panel)) {
                                     DikoraAssetImage(assetPath = asset, contentDescription = null,
                                         modifier = Modifier.fillMaxSize(), shape = RectangleShape, maxEdge = 128)
+                                    if (active) {
+                                        // Selection remains visible without relying on colour alone.
+                                        Icon(
+                                            imageVector = Icons.Rounded.Check,
+                                            contentDescription = null,
+                                            tint = tokens.ink,
+                                            modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)
+                                                .size(22.dp).background(tokens.panel, RoundedCornerShape(11.dp)).padding(3.dp),
+                                        )
+                                    }
                                 }
                                 Box(Modifier.fillMaxWidth().height(3.dp)) {
                                     Box(Modifier.fillMaxWidth().height(if (active) 3.dp else 1.dp)
