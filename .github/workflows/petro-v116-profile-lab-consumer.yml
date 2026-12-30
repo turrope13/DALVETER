@@ -1,0 +1,102 @@
+name: DALVETER profile lab independent Kotlin consumer C008
+on:
+  push:
+    branches: ['integration/dalveter-v116-profile-lab-consumer-20261230']
+    paths: ['.github/workflows/petro-v116-profile-lab-consumer.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v116-profile-lab-consumer
+  cancel-in-progress: false
+jobs:
+  verify-next:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v116-profile-lab-consumer-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '7ca5de7669faa2337e1955479d9b8046369ed58f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v116-profile-lab-consumer]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 7ca5de7669faa2337e1955479d9b8046369ed58f
+      SOURCE_TREE: 4dea537146349f0f94fdba0af1cc8b511f6d47dc
+      BASE: ba9175c4682cc279583ecd4355dbcfb8b38614c4
+      BASE_TREE: e09ee745f126f87454f4eca70b17c9e8e7802a87
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify test-only scope and fixture hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-v116-profile-lab-consumer.yml')"
+          test "$(git diff --name-status "$BASE" "$SOURCE")" = "$(printf 'A\t%s\n' app/src/test/java/ru/dikora/app/research/profilelab/ProfileLab8.kt app/src/test/java/ru/dikora/app/research/profilelab/ProfileLab8ConsumerTest.kt app/src/test/resources/profile-lab-c008/golden.json app/src/test/resources/profile-lab-c008/request.schema.json app/src/test/resources/profile-lab-c008/response.schema.json)"
+          printf '%s  %s\n' 31cd3f52d5aff732eeafa8bfb9b2f53bf00a5feedea985e0008b18525cbecaa4 app/src/test/java/ru/dikora/app/research/profilelab/ProfileLab8.kt 55fe6d7160989cbb5484e36a0bdb2258a8942f005481eebd4c0921d86ea10f62 app/src/test/java/ru/dikora/app/research/profilelab/ProfileLab8ConsumerTest.kt e95a171384367f1c6ba7541549117bd396a4741b1b8541774bdf271bdc544bfa app/src/test/resources/profile-lab-c008/golden.json d23ca013dbdcdea4a1cdce786584b84dbb774ac8b26a09d4c52867399bc93c37 app/src/test/resources/profile-lab-c008/request.schema.json eef75593e6034e5893f66a044222c9fff079b4ce4006cd605244771b3c1bfe26 app/src/test/resources/profile-lab-c008/response.schema.json | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v116-profile-lab" >> "$GITHUB_ENV"
+      - name: Run exact independent Kotlin fixture tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/cache-robolectric-sdks.sh
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+             --tests ru.dikora.app.research.profilelab.ProfileLab8ConsumerTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/dry.log"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/test.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/test.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/test.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -100 || true
+          test "$rc" = 0
+      - name: Require exact six test identities
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.research.profilelab.ProfileLab8ConsumerTest'
+          names={'exactFrozenFixtureHashes','acceptsExactSixteenGoldenPairs','rejectsExactFortyNineGoldenFrames','sixIndependentLexicalRejectionsOnSave','frameBoundsUnicodeAndGenericInvalid','responseFirstReplayDeniedAreConsumerOnly'}
+          seen=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.get('classname'),case.get('name'))
+                  assert key not in seen
+                  seen.add(key)
+                  bad=any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                  print('PROFILE_LAB_CASE',*key,'FAIL_OR_SKIP' if bad else 'PASS')
+                  assert not bad,key
+          assert seen=={(cls,n) for n in names},seen
+          print('PROFILE_LAB_C008_KOTLIN_GREEN exact6 pass6 valid16 invalid49 independentLexical6 noProduction1 noNetwork1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
