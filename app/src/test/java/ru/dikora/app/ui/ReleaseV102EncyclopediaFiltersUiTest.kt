@@ -49,7 +49,12 @@ class ReleaseV102EncyclopediaFiltersUiTest {
         val tag = "release-v1-category-filter-${category.name}"
         node("release-v1-filter-bar").performScrollToNode(hasTestTag(tag))
         node(tag).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
-            .performClick().assertIsSelected()
+            .assertIsNotSelected().performClick()
+        // The lazy row can remeasure while the keyed result list changes. Independently
+        // materialize the same chip again rather than asserting against the pre-click item.
+        node("release-v1-filter-bar").assertIsDisplayed().performScrollToNode(hasTestTag(tag))
+        node(tag).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+            .assertIsSelected()
     }
 
     private fun articleRow(id: String): SemanticsNodeInteraction {

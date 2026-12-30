@@ -495,6 +495,8 @@ internal fun ReleaseV102SpeciesBrowser(
     var retry by remember { mutableIntStateOf(0) }
     val gridState = key(tab, regionKey, query, selectedCategoryName, regionalFilterId) { rememberLazyGridState() }
     val listState = key(tab, regionKey, query, selectedCategoryName, regionalFilterId) { rememberLazyListState() }
+    // Horizontal filter position belongs to the browser, not the conditional list or its result key.
+    val filterRowState = key(tab) { rememberLazyListState() }
     val catalog by produceState<KnowledgeLoadResult?>(null, repository, retry) {
         value = null
         value = withContext(Dispatchers.IO) { repository.loadPublicCatalog() }
@@ -594,6 +596,7 @@ internal fun ReleaseV102SpeciesBrowser(
                     }
                     if (tab == ReleaseV1Tab.ANIMALS || hasAnyRegionalInScope) {
                         LazyRow(
+                            state = filterRowState,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("release-v1-filter-bar"),
