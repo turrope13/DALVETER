@@ -451,6 +451,22 @@ class SwissAppearanceGridStabilityRootUiTest {
         }
         val path=if(stem==null) "images/dalveter/swiss/weather_panorama.webp" else "images/dalveter/themes-v2/$stem.webp"
         compose.waitUntil(20_000){DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(path,128))?.let{!it.isRecycled&&it.width>0&&it.height>0}==true}
+        // A decoded bitmap can be cached before produceState publishes it to Compose.
+        // Wait for the inset panel to paint, then independently compare all 36 samples.
+        val probe = Bitmap.createBitmap(12, 12, Bitmap.Config.ARGB_8888)
+        try {
+            compose.waitUntil(20_000) {
+                compose.runOnIdle {
+                    val view = compose.activity.window.decorView
+                    val origin = IntArray(2)
+                    view.getLocationInWindow(origin)
+                    val canvas = Canvas(probe)
+                    canvas.translate(origin[0] - bounds.center.x + 6f, origin[1] - bounds.center.y + 6f)
+                    view.draw(canvas)
+                    (0 until 12).any { x -> probe.getPixel(x, x) != probe.getPixel(0, 0) }
+                }
+            }
+        } finally { probe.recycle() }
         compose.waitForIdle()
         compose.runOnIdle {
             val view=compose.activity.window.decorView

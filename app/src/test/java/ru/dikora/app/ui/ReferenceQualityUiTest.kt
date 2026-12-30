@@ -53,9 +53,9 @@ class ReferenceQualityUiTest {
         assertEquals(160, config.densityDpi)
     }
 
-    private fun checkLabel(label: String) {
+    private fun checkLabel(label: String, tag: String) {
         val result = mutableListOf<TextLayoutResult>()
-        compose.onNode(hasText(label) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),
+        compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(tag)) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),
             useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(result)) }
         assertFalse(label, result.single().hasVisualOverflow)
         assertEquals(2f, result.single().layoutInput.density.fontScale, 0.01f)
@@ -108,7 +108,7 @@ class ReferenceQualityUiTest {
         for (article in articles) {
             target(article.id).performClick()
             assertEquals(article.id, opened)
-            checkLabel(article.title)
+            checkLabel(article.title, article.id)
             compose.onNodeWithTag("v107-species-preview-${article.id}", useUnmergedTree = true)
                 .assertWidthIsEqualTo(80.dp).assertHeightIsEqualTo(60.dp)
         }
@@ -143,7 +143,7 @@ class ReferenceQualityUiTest {
             "STONE_V2" to "Камень", "LAKE_V2" to "Озеро")
         for ((key, title) in cases) {
             target("appearance-base-$key")
-            checkLabel(title)
+            checkLabel(title, "appearance-base-$key")
         }
         val first = target("appearance-base-SWISS").assertIsSelected().getUnclippedBoundsInRoot()
         val second = target("appearance-base-TAIGA_V2").getUnclippedBoundsInRoot()

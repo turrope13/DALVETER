@@ -241,8 +241,8 @@ internal fun ReferenceSpeciesRow(
                 KnowledgeAssetImage(article.id, path, preview, contentScale = ContentScale.Crop)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(article.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
-                Text(article.category.label, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                Text(article.title, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+                Text(article.category.label, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
                 if (regionalNotice) {
                     Text("Региональная справка", style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold, color = tokens.accentText)
