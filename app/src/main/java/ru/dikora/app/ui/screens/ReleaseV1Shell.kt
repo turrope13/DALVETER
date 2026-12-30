@@ -274,7 +274,7 @@ internal fun ReleaseV1Shell(
                                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                                 ) {
                                                     a.imageAssetPath?.takeIf { it.isNotBlank() }?.let {
-                                                        KnowledgeAssetImage(a.id, it, Modifier.size(56.dp))
+                                                        KnowledgeAssetImage(a.id, it, Modifier.size(64.dp, 48.dp), contentScale = ContentScale.Crop)
                                                     }
                                                     Column(Modifier.weight(1f)) {
                                                         Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -351,8 +351,9 @@ internal fun ReleaseV1SpeciesDetail(
                 Text(
                     text = article.title,
                     modifier = Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.ExtraBold,
+                    style = if (LocalDensity.current.fontScale >= 1.5f) MaterialTheme.typography.titleLarge
+                        else MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
                     color = tokens.ink,
                 )
                 article.scientificName?.takeIf { it.isNotBlank() }?.let {
@@ -614,43 +615,11 @@ internal fun ReleaseV102SpeciesBrowser(
                         ) {
                             items(rows, key = { it.article.id }) { entry ->
                                 val a = entry.article
-                                Surface(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(min = 76.dp)
-                                        .clickable(role = Role.Button, onClick = { articleId = a.id })
-                                        .testTag("release-v1-species-" + a.id),
-                                    color = surfaces.cardElevated,
-                                    shape = RoundedCornerShape(DalveterRadius.card),
-                                    border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
-                                    shadowElevation = surfaces.cardShadow,
-                                ) {
-                                    Row(
-                                        Modifier.padding(10.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                    ) {
-                                        a.imageAssetPath?.takeIf { it.isNotBlank() }?.let {
-                                            KnowledgeAssetImage(a.id, it, Modifier.size(width = 64.dp, height = 48.dp), contentScale = ContentScale.Crop)
-                                        }
-                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                            Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
-                                            Text(a.category.label, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
-                                            if (tab == ReleaseV1Tab.ANIMALS && regionKey != null) {
-                                                val state = remember(a.id, regionKey) { regionalHuntingReferenceState(a.id, regionKey) }
-                                                if (state == RegionalHuntingReferenceState.HAS_NOTICE) {
-                                                    Text(
-                                                        text = "Региональная справка",
-                                                        style = MaterialTheme.typography.labelMedium,
-                                                        fontWeight = FontWeight.SemiBold,
-                                                        color = tokens.accentText,
-                                                    )
-                                                }
-                                            }
-                                        }
-                                        if (LocalDensity.current.fontScale <= 1.3f) ReleaseV103Chevron()
+                                val hasNotice = tab == ReleaseV1Tab.ANIMALS && regionKey != null &&
+                                    remember(a.id, regionKey) {
+                                        regionalHuntingReferenceState(a.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
                                     }
-                                }
+                                ReferenceSpeciesRow(a, "release-v1-species-" + a.id, hasNotice) { articleId = a.id }
                             }
                         }
                     }

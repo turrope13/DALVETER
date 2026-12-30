@@ -120,8 +120,12 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
                 matches.isEmpty() -> item { Text("Ничего не найдено") }
                 else -> items(matches, key = { it.article.id }) { entry ->
                     val id = entry.article.id
-                    OutlinedButton({ articleId = id }, control.testTag("nature-item-$id")) {
-                        Text(entry.article.title)
+                    if (category == KnowledgeCategory.SEASONAL) {
+                        OutlinedButton({ articleId = id }, control.testTag("nature-item-$id")) {
+                            Text(entry.article.title)
+                        }
+                    } else {
+                        ReferenceSpeciesRow(entry.article, "nature-item-$id") { articleId = id }
                     }
                 }
             }

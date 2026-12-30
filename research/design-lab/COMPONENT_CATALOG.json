@@ -4,6 +4,15 @@
   "policy": "Every entry: idea source (open-ui tag/entry id) + own Compose implementation + design-system mapping. No copied assets.",
   "components": [
     {
+      "id": "dv-reference-gallery-and-appearance",
+      "status": "REVIEW",
+      "open_ui_refs": ["Cosmos 1917", "Cosmos 1953", "tag-gallery-9c30a348", "tag-picker-b0220777"],
+      "idea": "Consistent preview proportions, focused photo with separate controls, fixed selection marker",
+      "dalveter_use": ["reference species", "photo viewer", "Swiss theme selector"],
+      "tokens": "DikoraTokens.subtleRadius, Material typography, DalveterSurfaceTokens.cardContour",
+      "a11y": "48dp controls, named zoom/reset, live page count, radio selection and direct page buttons"
+    },
+    {
       "id": "dv-bottom-sheet",
       "status": "PLANNED",
       "open_ui_refs": ["tag-bottom-sheet-9110fe09 (371)"],

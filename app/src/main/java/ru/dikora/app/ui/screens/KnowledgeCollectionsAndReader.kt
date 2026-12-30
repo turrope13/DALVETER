@@ -74,6 +74,10 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ZoomIn
+import androidx.compose.material.icons.rounded.ZoomOutMap
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Build
@@ -755,7 +759,7 @@ internal fun KnowledgeArticleCard(
                 KnowledgeAssetImage(
                     entry.article.id,
                     path,
-                    Modifier.fillMaxWidth().height(200.dp).clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen),
+                    Modifier.fillMaxWidth().aspectRatio(4f / 3f).clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen),
                     shape = RectangleShape
                 )
             }
@@ -1514,85 +1518,123 @@ internal fun KnowledgeGalleryBody(articleId: String, title: String, primary: Str
             }
         }
     } else {
+    val cover = selected.coerceIn(0, photos.lastIndex)
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
     DikoraAssetImage(
-        assetPath = primary,
+        assetPath = photos[cover].path,
         contentDescription = title,
-        modifier = Modifier.fillMaxWidth().height(300.dp).clickable(onClickLabel = "Открыть фотогалерею", role = Role.Button) { selected = 0; expanded = true },
+        modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f).clickable(onClickLabel = "Открыть фотогалерею", role = Role.Button) { expanded = true },
         contentScale = ContentScale.Fit,
         shape = RoundedCornerShape(24.dp),
         fallbackIcon = Icons.AutoMirrored.Rounded.MenuBook,
         maxEdge = KNOWLEDGE_READER_IMAGE_EDGE
     )
     Surface(Modifier.align(Alignment.BottomEnd).padding(8.dp), shape = RoundedCornerShape(8.dp), color = DikoraScrimTokens.scrimForestMedium) {
-        Text("1 / ${photos.size}", Modifier.padding(horizontal = 9.dp, vertical = 5.dp), color = Color.White, style = MaterialTheme.typography.labelMedium)
+        Text("${cover + 1} / ${photos.size}", Modifier.padding(horizontal = 9.dp, vertical = 5.dp), color = Color.White, style = MaterialTheme.typography.labelMedium)
     }
     }
-    TextButton(onClick = { selected = 0; expanded = true }) { Text("Фотогалерея · ${photos.size}") }
+    TextButton(onClick = { expanded = true }) { Text("Фотогалерея · ${photos.size}") }
     if (photos.size > 1) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         photos.take(4).forEachIndexed { index, photo ->
             KnowledgeReviewedThumbnail(
                 path = photo.path,
-                modifier = Modifier.size(width = 72.dp, height = 60.dp)
+                modifier = Modifier.size(width = 80.dp, height = 60.dp)
                     .semantics { contentDescription = "Открыть фотографию ${index + 1} из ${photos.size}" }
                     .clickable(role = androidx.compose.ui.semantics.Role.Button) { selected = index; expanded = true },
                 imageDescription = null
             )
         }
     }
-    PhotoAttribution(photos.first())
+    PhotoAttribution(photos[cover])
     }
     if (loaded.omittedCount > 0) Text("Часть иллюстраций скрыта: сведения или целостность файлов не подтверждены.", style = MaterialTheme.typography.bodySmall)
-    if (expanded) Dialog(onDismissRequest = closeGallery, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        val page = selected.coerceIn(0, photos.lastIndex)
+    if (expanded) {
+        val viewer = rememberPagerState(initialPage = selected.coerceIn(0, photos.lastIndex)) { photos.size }
+        val page = viewer.currentPage.coerceIn(0, photos.lastIndex)
         val current = photos[page]
-        Surface(Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxSize().padding(16.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                    TextButton(onClick = closeGallery) { Text("Закрыть") }
-                }
-                androidx.compose.runtime.key(current.path) {
-                    var zoom by remember { mutableFloatStateOf(1f) }
-                    var translation by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
-                    var viewport by remember { mutableStateOf(IntSize.Zero) }
-                    fun clamped(offset: androidx.compose.ui.geometry.Offset, scale: Float) =
-                        androidx.compose.ui.geometry.Offset(
-                            boundedKnowledgePhotoPan(offset.x, viewport.width, scale),
-                            boundedKnowledgePhotoPan(offset.y, viewport.height, scale)
-                        )
-                    val transform = rememberTransformableState { change, pan, _ ->
-                        zoom = boundedKnowledgePhotoZoom(zoom, change)
-                        translation = clamped(translation + pan, zoom)
+        val close = {
+            selected = page
+            closeGallery()
+        }
+        Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            Surface(Modifier.fillMaxSize()) {
+                BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+                    // Reserve room for the photograph even in landscape at 200% font scale.
+                    val creditLimit = maxHeight * 0.25f
+                    Column(Modifier.fillMaxSize()) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1,
+                                overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).semantics { heading() })
+                            IconButton(close, Modifier.size(48.dp)) {
+                                Icon(Icons.Rounded.Close, "Закрыть")
+                            }
+                        }
+                        var zoom by remember(current.path) { mutableFloatStateOf(1f) }
+                        var translation by remember(current.path) { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+                        var viewport by remember { mutableStateOf(IntSize.Zero) }
+                        fun clamped(offset: androidx.compose.ui.geometry.Offset, scale: Float) =
+                            androidx.compose.ui.geometry.Offset(
+                                boundedKnowledgePhotoPan(offset.x, viewport.width, scale),
+                                boundedKnowledgePhotoPan(offset.y, viewport.height, scale)
+                            )
+                        val transform = rememberTransformableState { change, pan, _ ->
+                            zoom = boundedKnowledgePhotoZoom(zoom, change)
+                            translation = clamped(translation + pan, zoom)
+                        }
+                        HorizontalPager(
+                            state = viewer,
+                            modifier = Modifier.fillMaxWidth().weight(1f).testTag("reference-viewer")
+                                .onSizeChanged { viewport = it },
+                            key = { photos[it].path },
+                            userScrollEnabled = photos.size > 1 && zoom == 1f,
+                        ) { index ->
+                            val photo = photos[index]
+                            Box(Modifier.fillMaxSize().clipToBounds()
+                                .transformable(transform, canPan = { zoom > 1f }, enabled = index == page)) {
+                                DikoraAssetImage(
+                                    assetPath = photo.path, contentDescription = photo.description,
+                                    modifier = Modifier.fillMaxSize().graphicsLayer {
+                                        if (index == page) {
+                                            scaleX = zoom
+                                            scaleY = zoom
+                                            translationX = boundedKnowledgePhotoPan(translation.x, viewport.width, zoom)
+                                            translationY = boundedKnowledgePhotoPan(translation.y, viewport.height, zoom)
+                                        }
+                                    }, contentScale = ContentScale.Fit,
+                                    fallbackIcon = Icons.AutoMirrored.Rounded.MenuBook, shape = DikoraTokens.subtleRadius
+                                )
+                            }
+                        }
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceEvenly) {
+                            if (photos.size > 1) {
+                                IconButton({ scope.launch { viewer.scrollToPage(page - 1) } }, Modifier.size(48.dp), enabled = page > 0) {
+                                    Icon(Icons.Rounded.ArrowBack, "Назад")
+                                }
+                                Text("${page + 1} из ${photos.size}", style = MaterialTheme.typography.labelMedium,
+                                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                                IconButton({ scope.launch { viewer.scrollToPage(page + 1) } }, Modifier.size(48.dp), enabled = page < photos.lastIndex) {
+                                    Icon(Icons.Rounded.ArrowForward, "Далее")
+                                }
+                            }
+                            IconButton({ zoom = boundedKnowledgePhotoZoom(zoom, 2f) },
+                                Modifier.size(48.dp).semantics { stateDescription = "${(zoom * 100).toInt()} %" }, enabled = zoom < 4f) {
+                                Icon(Icons.Rounded.ZoomIn, "Увеличить")
+                            }
+                            IconButton({
+                                zoom = 1f
+                                translation = androidx.compose.ui.geometry.Offset.Zero
+                            }, Modifier.size(48.dp), enabled = zoom != 1f) {
+                                Icon(Icons.Rounded.ZoomOutMap, "Сбросить увеличение")
+                            }
+                        }
+                        androidx.compose.runtime.key(current.path) {
+                            Column(Modifier.heightIn(max = creditLimit).verticalScroll(rememberScrollState())) {
+                                PhotoAttribution(current)
+                            }
+                        }
                     }
-                    Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()
-                        .onSizeChanged { size ->
-                            viewport = size
-                            translation = clamped(translation, zoom)
-                        }.transformable(transform)) {
-                        DikoraAssetImage(
-                            assetPath = current.path, contentDescription = current.description,
-                            modifier = Modifier.fillMaxSize().graphicsLayer {
-                                scaleX = zoom
-                                scaleY = zoom
-                                translationX = boundedKnowledgePhotoPan(translation.x, viewport.width, zoom)
-                                translationY = boundedKnowledgePhotoPan(translation.y, viewport.height, zoom)
-                            }, contentScale = ContentScale.Fit,
-                            fallbackIcon = Icons.AutoMirrored.Rounded.MenuBook, shape = DikoraTokens.subtleRadius
-                        )
-                    }
-                    TextButton(
-                        onClick = { zoom = 1f; translation = androidx.compose.ui.geometry.Offset.Zero },
-                        enabled = zoom != 1f,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    ) { Text("Сбросить увеличение") }
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    TextButton(onClick = { selected = page - 1 }, enabled = page > 0) { Text("Назад") }
-                    Text("${page + 1} из ${photos.size}", modifier = Modifier.padding(vertical = 12.dp))
-                    TextButton(onClick = { selected = page + 1 }, enabled = page < photos.lastIndex) { Text("Далее") }
-                }
-                Column(Modifier.heightIn(max = 160.dp).verticalScroll(rememberScrollState())) { PhotoAttribution(current) }
             }
         }
     }
