@@ -1,0 +1,115 @@
+{
+  "asset": "general-world-110m-v1.mbtiles",
+  "asset_path": "map/world-overview/general-world-110m-v1.mbtiles",
+  "attribution": "Made with Natural Earth.",
+  "bytes": 1695744,
+  "data_source": "Natural Earth",
+  "inputs": [
+    {
+      "name": "ne_110m_land.zip",
+      "sha256": "1926c621afd6ac67c3f36639bb1236134a48d82226dc675d3e3df53d02d2a3de",
+      "url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip",
+      "version": "4.1.0"
+    },
+    {
+      "name": "ne_110m_lakes.zip",
+      "sha256": "f2eed3c738a93010770acb0ba44273ea6a83b053641588bc902d9d6fd1cdafcb",
+      "url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_lakes.zip",
+      "version": "5.0.0"
+    },
+    {
+      "name": "ne_10m_populated_places.zip",
+      "scope": "existing regional labels independently reproduced, not rendered",
+      "sha256": "cd149186f03d2603e0410da399b980a4357d0ac32d3a2305a49ed3dffcc41d7b",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places.zip",
+      "used_in_world_raster": false,
+      "version": "5.1.2"
+    }
+  ],
+  "layers": [
+    "Natural Earth 110m land 4.1.0",
+    "Natural Earth 110m lakes 5.0.0"
+  ],
+  "license": "Public domain (Natural Earth source data)",
+  "purpose": "General world physical overview only; not for navigation or legal/safety/location decisions.",
+  "render": {
+    "GDAL": "3.10.3",
+    "Pillow": "13.0.0",
+    "Pillow_zlib": "1.3.1",
+    "Python": "3.12.16",
+    "SQLite": "3.55.0",
+    "architecture": "x86_64 Linux",
+    "colors": {
+      "land": "#70976C",
+      "water": "#C6DFE4"
+    },
+    "font": "none",
+    "format": "PNG RGB 256x256 TMS",
+    "labels": "none",
+    "recipe": "recipe/generate_general_world_overview.py",
+    "recipe_bundle_sha256": "3ec4ca178482b82727a300c033cbc41a14e15ad59ab232e7de19f052593c3afd",
+    "recipe_sha256": "2f5c73ca058c37f7c7cd94e0954d92acb03021a14833bbe308b2293bfc9553d4",
+    "reproducibility": "two independent executions in exact recorded environment, byte-identical; cross-platform reproduction not claimed",
+    "zoom_max": 5,
+    "zoom_min": 0
+  },
+  "schema": 1,
+  "sha256": "dc65f6353c8b18f3a1f36857329d3a6c722ef79559fbbadec14e88f32377ffee",
+  "source_scale": "1:110m",
+  "status": "SCOPED_UI_CANDIDATE; RELEASE_AND_PHYSICAL_DEVICE_ACCEPTANCE_NOT_CLAIMED",
+  "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "transport_parts": [
+    {
+      "bytes": 450000,
+      "name": "general-world-110m-v1.part-00",
+      "sha256": "2fdb11800df97c1beb00543d5a67f7759d3398d74a4a1e865d682e582b1a25a7"
+    },
+    {
+      "bytes": 450000,
+      "name": "general-world-110m-v1.part-01",
+      "sha256": "fa3a65ae4f17a41e5a4f9af0b6a5cc72abec885b5610c27f6544df2b5d0aa98f"
+    },
+    {
+      "bytes": 450000,
+      "name": "general-world-110m-v1.part-02",
+      "sha256": "1f1977ecf4503b10eb6b4555541caef5402e05cc1dfe7976081158b8cfa09eb1"
+    },
+    {
+      "bytes": 345744,
+      "name": "general-world-110m-v1.part-03",
+      "sha256": "d8818ba3242eaa76678f2ef636ed5fcaf1476dc51bcef10c64644e50bab81728"
+    }
+  ],
+  "usage": {
+    "detailed_map": false,
+    "device_location": false,
+    "external_network": false,
+    "navigation": false,
+    "roads_or_boundaries": false,
+    "ui": "single fixed z0 image only"
+  },
+  "validation": {
+    "asset_bytes": 1695744,
+    "counts": {
+      "0": 1,
+      "1": 4,
+      "2": 16,
+      "3": 64,
+      "4": 256,
+      "5": 1024
+    },
+    "decoded_png_count": 1365,
+    "max_zoom_exact_palette": true,
+    "palette_counts": {
+      "land": 252,
+      "mixed": 619,
+      "water": 494
+    },
+    "quick_check": "ok",
+    "sha256": "dc65f6353c8b18f3a1f36857329d3a6c722ef79559fbbadec14e88f32377ffee",
+    "tile_bytes_max": 22224,
+    "tile_bytes_min": 586,
+    "tile_count": 1365,
+    "z0_sha256": "4d5c380e6ec6fb98e9ca3c37f59d52bd8149862054a32dd4cb8a0b1cec881fc4"
+  }
+}

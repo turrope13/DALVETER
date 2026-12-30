@@ -1,0 +1,27 @@
+# V113 — candidate general-world overview bundle
+
+Status: exact candidate asset for a test-only Android AssetManager overlay. No permanent production asset or main-source addition. No UI, network, GPS, routing, imported-map engine, or manifest changes. No release/APK approval.
+
+## Identity and source
+
+- Source file: original DALVETER C004 donor `C004-overview.mbtiles`, retained byte-for-byte; the six C005/C007 test transport parts concatenate to the same bytes.
+- Size 3,186,688 bytes; SHA-256 `e57cccee65c6609ff2882a37b3da9945cba87b8db0e8b1325e47945fcaa8b1d9`.
+- Donor metadata identifies Natural Earth public-domain data, general overview 1:50 million, physical layers and selected place names. Metadata states no roads, trails, boundaries. The exact upstream layer versions and original render/style/font recipe were not recovered. The source cannot yet be independently reproduced or certified as a complete licensing inventory.
+- Natural Earth official terms (reviewed 30 Dec 2026): https://www.naturalearthdata.com/about/terms-of-use/ — source raster and vector data are public domain, permitted for commercial use and modification. This is a review of the upstream data terms, not an independent rights determination for any unidentified derivative resources.
+- Keep the original metadata and voluntary attribution `Made with Natural Earth.` The candidate notice is `app/src/test/resources/c005/general-overview-provenance-v1.json`, temporarily copied to `licenses/natural-earth-general-overview-v1.json` in the diagnostic asset overlay.
+
+## Boundaries
+
+The candidate is a world-scale overview only; it is not suitable for navigation, legal land/water boundaries, routes/trails, access permissions, current conditions, precise locations or safety decisions. It is not a nationwide detailed offline map. It has PNG TMS raster tiles at zoom 0–5, total 1,365; zoom levels do not imply survey precision. No provider, internet access, download/import process, user coordinates or external service is enabled.
+
+A production entry is **not added** in this step. A later renderer must accept only a scoped byte-read interface, not resurrect a raw database or reader outside the scope. The existing map renderer is deliberately unchanged here. Before public activation, confirm the missing donor render provenance, licensing inventory, ordinary-device storage/SQLite behavior, real screen geometry and complete release gate. The source-level Android AssetManager test is not a physical-device or packaged-APK test.
+
+## Ownership and cleanup
+
+The private app cache is supplied by `Context.applicationContext.cacheDir`; the only source is `AssetManager.open` in streaming mode. The verified backend uses a dedicated directory, exclusive claim and per-directory FileChannel lock, bounded copy/hash, read-only SQLite checks, serialized admission and noncancellable cleanup of exactly owned regular files. It intentionally retains a stable empty lock inode; unrecognized or crash-left objects block new sessions rather than being swept. The exact diagnostic workflow temporarily concatenates the existing test fixture parts into one untracked 3.18 MB asset before AGP unit resources processing, then removes only the owned overlay and verifies Git clean. A test-only property explicitly admits the AssetManager test; ordinary suites skip that diagnostic test, while the strict diagnostic gate requires it to execute without skips. No APK/AAB or other packaging task is permitted. The existing test-only parts stay untouched. Streaming input permits a future compressed asset without a build-setting change.
+
+## Required provenance before a shipping candidate
+
+Recover the original C004 producer’s exact Natural Earth source archives (dataset names, release version/date, original URLs and SHA-256), source layer selection and transformations, style/palette/line labeling and label language rules, renderer/dependency versions and deterministic command/build script, and every font/icon/sprite source with its redistribution terms and exact file hash. Rebuild the donor and compare asset/metadata/visual checks. The upstream terms alone do not identify unidentified presentation resources.
+
+A safer already documented alternative is the unchanged regional starter: `research/STARTER_BASEMAP_PROVENANCE.md` pins Natural Earth 1:110m land archive v4.1.0 SHA-256 `1926c621afd6ac67c3f36639bb1236134a48d82226dc675d3e3df53d02d2a3de`, lakes archive v5.0.0 SHA-256 `f2eed3c738a93010770acb0ba44273ea6a83b053641588bc902d9d6fd1cdafcb`, GDAL 3.10.3, and `scripts/local/generate-starter-basemap.py` with exact colours/clipping and no raster glyphs. Existing 12,807-byte vector `app/src/main/res/drawable/dv_starter_basemap.xml` SHA-256 `1de91240a041d15121c07fe2eccaff7fa45fe6e381c724fbdc523f696599050b`. Existing populated-place sample `app/src/main/assets/map/russia-places-ne51.json` (585 rows) pins Natural Earth 5.1.2 `ne_10m_populated_places.zip` SHA-256 `cd149186f03d2603e0410da399b980a4357d0ac32d3a2305a49ed3dffcc41d7b` via `scripts/local/generate-russia-map-labels.py`; exact packed JSON SHA-256 `65f5bde0ab0941803f52d7b5e6e386a49437ff5e35439d2eb46cbf935b62083e`. These are documented, reproducible inputs for the existing regional overview, not a reconstruction of C004 or a new world map. A future general world layer could use explicitly versioned public-domain source archives and a pinned render recipe with independent review; this candidate makes no such change.

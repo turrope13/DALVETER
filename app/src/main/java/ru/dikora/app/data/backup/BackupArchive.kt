@@ -1165,6 +1165,38 @@ class BackupArchiveManager internal constructor(
                 errorMessage = "JOURNAL_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий дневника пока не подтверждено. Данные не изменены."
             )
         }
+        // COMMUNITY archive media cannot be attached to a verified local owner/slot
+        // yet. No same-local-name bypass: the current filename is not archived
+        // identity or bytes. The real writer uses null for an absent avatar and
+        // an empty array for absent draft photos; malformed explicit lists are not
+        // absence. Keep the existing legacy missing-field metadata control.
+        val hasCommunityPhotoMedia = mediaFiles.any { (path, _) -> path.startsWith("media/photos/community/", ignoreCase = true) }
+        val hasCommunityPhotoReferences = jsonEntries["data/community.json"]?.let { raw ->
+            try {
+                val root = JSONObject(raw)
+                val snapshotStr = root.optJSONObject("stores")?.optJSONObject("dikora_community")
+                    ?.optJSONObject("community_v1")?.optString("value")?.takeIf(String::isNotBlank)
+                    ?: root.optJSONObject("stores")?.optString("dikora_community")
+                        ?.let { runCatching { JSONObject(it).optString("community_v1") }.getOrNull() }?.takeIf(String::isNotBlank)
+                if (snapshotStr == null) false else {
+                    val snapshot = JSONObject(snapshotStr)
+                    val profile = if (snapshot.has("profile")) snapshot.getJSONObject("profile") else null
+                    val avatarPresent = profile?.let { it.has("avatarFileName") && !it.isNull("avatarFileName") } == true
+                    val drafts = if (snapshot.has("drafts")) snapshot.getJSONArray("drafts") else JSONArray()
+                    avatarPresent || (0 until drafts.length()).any { i ->
+                        val draft = drafts.getJSONObject(i)
+                        draft.has("photoFileNames") && draft.getJSONArray("photoFileNames").length() != 0
+                    }
+                }
+            } catch (_: JSONException) { true }
+              catch (_: IllegalArgumentException) { true }
+        } ?: false
+        if (hasCommunityPhotoMedia || hasCommunityPhotoReferences) {
+            return BackupRestoreOutcome(
+                status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
+                errorMessage = "COMMUNITY_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий сообщества пока не подтверждено. Данные не изменены."
+            )
+        }
         var placesCount = 0
         var gearItemsCount = 0
         var gearKitsCount = 0

@@ -339,6 +339,9 @@ internal fun V1FieldMapScreen(
                 onClick = { online = true },
                 enabled = availability?.offlineCapable == false,
             )
+            // Independent, local-only physical overview. The starter and detailed
+            // provider retain their existing behavior and are never replaced by it.
+            PhysicalWorldOverviewCard()
         }
 
         onOpenTools?.let { MapToolsCard(it) }
