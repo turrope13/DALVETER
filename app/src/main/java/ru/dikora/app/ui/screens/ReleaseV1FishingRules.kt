@@ -51,6 +51,7 @@ private const val fishingIndex = "https://fish.gov.ru/dokumenty/spravochnaya-inf
 private const val fishingTerritories = "https://fish.gov.ru/territorialnye-upravleniya/"
 private const val fishingGuide = "https://fish.gov.ru/main-news/2026/04/24/edem-na-rybalku-kak-bystro-podgotovitsya/"
 private const val moscowSource = "https://moktu.fish.gov.ru/activities/rybookhrana/vnimanie-nerest/gorod-moskva-i-moskovskaya-oblast/"
+private const val moscowPrimarySource = "https://fish.gov.ru/wp-content/uploads/2025/11/vk.pdf#page=90"
 private const val murmanskSource = "https://murmansk.fish.gov.ru/press/news/o-srokakh-nerestovykh-ogranicheniy-lyubitelskogo-rybolovstva-v-vodnykh-obektakh-murmanskoy-oblasti/"
 private const val sakhalinSource = "https://sakhalin.fish.gov.ru/press/regionalnye-novosti/novye-pravila-rybolovstva-na-sakhaline-chto-zhdet-rybakov/"
 internal val releaseV1FishingBasinSources = listOf(
@@ -70,22 +71,22 @@ internal data class ReleaseV1FishingRule(
 private val releaseV1FishingRuleRows = listOf(
     ReleaseV1FishingRule("moscow-coolers", ReleaseV1FishingRegion.MOSCOW, emptySet(),
         "Водоёмы охлаждения Шатурской и Электрогорской ГРЭС", "22 марта — 1 июня",
-        "В памятке отмечено сезонное ограничение вылова.", moscowSource, null),
+        "В памятке отмечено сезонное ограничение вылова.", moscowSource, null, moscowPrimarySource, "п. 122"),
     ReleaseV1FishingRule("moscow-other", ReleaseV1FishingRegion.MOSCOW, emptySet(),
         "Прочие рыбохозяйственные водоёмы региона", "1 апреля — 10 июня",
-        "Нерестовые ограничения зависят от места и снасти; исключения указаны в официальной памятке.", moscowSource, null),
+        "Нерестовые ограничения зависят от места и снасти; исключения указаны в официальной памятке.", moscowSource, null, moscowPrimarySource, "п. 122"),
     ReleaseV1FishingRule("moscow-winter", ReleaseV1FishingRegion.MOSCOW, emptySet(),
         "Зимовальные ямы из приложения № 6 бассейновых правил", "1 октября — 30 апреля",
-        "В памятке указан запрет вылова на перечисленных участках.", moscowSource, null),
+        "В памятке указан запрет вылова на перечисленных участках.", moscowSource, null, moscowPrimarySource, "п. 122"),
     ReleaseV1FishingRule("moscow-burbot", ReleaseV1FishingRegion.MOSCOW, setOf("fish-burbot"),
         "Рыбохозяйственные водоёмы региона", "15 декабря — 15 января",
-        "В памятке указан отдельный запрет на вылов налима.", moscowSource, null),
+        "В памятке указан отдельный запрет на вылов налима.", moscowSource, null, moscowPrimarySource, "п. 122"),
     ReleaseV1FishingRule("moscow-sterlet", ReleaseV1FishingRegion.MOSCOW, setOf("fish-sterlet"),
         "Рыбохозяйственные водоёмы региона", null,
-        "Стерлядь включена ведомством в перечень запрещённых к вылову видов. Числовой период в этой строке не указан.", moscowSource, null),
+        "Стерлядь включена ведомством в перечень запрещённых к вылову видов. Числовой период в этой строке не указан.", moscowSource, null, moscowPrimarySource, "п. 122"),
     ReleaseV1FishingRule("moscow-trout", ReleaseV1FishingRegion.MOSCOW, setOf("fish-trout"),
         "Рыбохозяйственные водоёмы региона", null,
-        "Памятка указывает запрет на вылов жилой пресноводной формы кумжи; форму рыбы и действующую редакцию нужно уточнить.", moscowSource, null),
+        "Памятка указывает запрет на вылов жилой пресноводной формы кумжи; форму рыбы и действующую редакцию нужно уточнить.", moscowSource, null, moscowPrimarySource, "п. 122"),
     ReleaseV1FishingRule("murmansk-67.1", ReleaseV1FishingRegion.MURMANSK, emptySet(),
         "Притоки озёр и водохранилищ, а также предустьевые зоны в пределах 250 м (п. 67.1)", "1 сентября — 30 ноября",
         "Ведомство сообщает об ограничении любительского вылова всех видов в указанной зоне.", murmanskSource, "07.10.2026"),

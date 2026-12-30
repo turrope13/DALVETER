@@ -76,4 +76,28 @@ class ReleaseV1PreparationStoreTest {
         assertTrue(store.add("Ещё").isFailure)
         assertEquals(raw, prefs.getString("items_v1", null))
     }
+
+    @Test fun renamePreservesIdentityCheckmarksAndOrder() = withStore { prefs, store ->
+        val first = store.add("Термос").getOrThrow().single()
+        val second = store.add("Карта").getOrThrow().last()
+        store.setTaken(first.id, true).getOrThrow()
+        val expected = listOf(first.copy(title = "Термос с водой", taken = true), second)
+        assertEquals(expected, store.rename(first.id, first.title, " Термос с водой ").getOrThrow())
+        assertEquals(expected, ReleaseV1PreparationStore(prefs).load().getOrThrow())
+        val json = JSONArray(prefs.getString("items_v1", null)!!)
+        assertEquals(setOf("id", "title", "taken"), json.getJSONObject(0).keys().asSequence().toSet())
+    }
+
+    @Test fun renameRejectsInvalidMissingAndStaleTitlesWithoutChangingBytes() = withStore { prefs, store ->
+        val item = store.add("Вода").getOrThrow().single()
+        val renamed = store.rename(item.id, item.title, "Термос").getOrThrow()
+        val raw = prefs.getString("items_v1", null)
+        assertTrue(store.rename(item.id, item.title, "Другое").isFailure)
+        for (invalid in listOf(" ", "x".repeat(101), "Строка\nСтрока")) {
+            assertTrue(store.rename(item.id, "Термос", invalid).isFailure)
+        }
+        assertTrue(store.rename(UUID.randomUUID().toString(), "Термос", "Вода").isFailure)
+        assertEquals(raw, prefs.getString("items_v1", null))
+        assertEquals(renamed, store.load().getOrThrow())
+    }
 }

@@ -79,6 +79,14 @@ class ReleaseV1PreparationStore internal constructor(private val preferences: Sh
         items.map { if (it.id == id) it.copy(taken = taken) else it }
     }
 
+    fun rename(id: String, expectedTitle: String, title: String): Result<List<ReleaseV1PreparationItem>> = update { items ->
+        val clean = title.trim()
+        require(validTitle(clean)) { "Введите название до $MAX_TITLE символов." }
+        val current = items.singleOrNull { it.id == id } ?: error("Вещь не найдена. Обновите список.")
+        require(current.title == expectedTitle) { "Название уже изменено. Обновите список." }
+        items.map { if (it.id == id) it.copy(title = clean) else it }
+    }
+
     fun delete(id: String): Result<List<ReleaseV1PreparationItem>> = update { items ->
         require(items.any { it.id == id }) { "Вещь не найдена. Обновите список." }
         items.filterNot { it.id == id }
