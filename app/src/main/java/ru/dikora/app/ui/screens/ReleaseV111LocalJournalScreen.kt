@@ -244,7 +244,7 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
             Status()
             Text(item.title, style = MaterialTheme.typography.headlineSmall)
             Text("${item.kind.label} · ${item.status.label}")
-            Text("Начало: ${java.text.DateFormat.getDateTimeInstance().format(java.util.Date(item.startedAt))}")
+            Text("Начало: ${java.text.SimpleDateFormat("dd.MM.yyyy, HH:mm", java.util.Locale("ru", "RU")).format(java.util.Date(item.startedAt))}")
             Text(item.note.orEmpty().ifBlank { "Без заметки" }, modifier = Modifier.testTag("v111-journal-note"))
             if (diaryMayFinish(current.orEmpty(), item)) {
                 Button(onClick = { if (!navigationLock.value && !reading && !writer.uncertain.value) confirmFinish = item },
