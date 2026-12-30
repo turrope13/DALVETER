@@ -339,7 +339,33 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/42d0d54ff443d49c22c7c61bed2cb94fb9e18cedad4ef81960823ff4f00f8220.webp",
-    "sha256": "42d0d54ff443d49c22c7c61bed2cb94fb9e18cedad4ef81960823ff4f00f8220"
+    "sha256": "42d0d54ff443d49c22c7c61bed2cb94fb9e18cedad4ef81960823ff4f00f8220",
+    "gallery": [
+      {
+        "author": "NovargThree",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Tit_(Parus_Major).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Great_Tit_%28Parus_Major%29.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "description": "Большая синица (Parus major), птица на ветке, Дания.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/2ab6ea87d8199e8973080c17dfd4e295351481986450203553c49c090f188059.webp",
+        "sha256": "2ab6ea87d8199e8973080c17dfd4e295351481986450203553c49c090f188059"
+      },
+      {
+        "author": "TRinaud",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_tit_(Parus_major)_2022_2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Great_tit_%28Parus_major%29_2022_2.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "description": "Большая синица (Parus major), самка, Билефельд, Германия.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/e95564cad24bab96ce364adb57b2a5faad56e02ec712d8dffc1c35533b6aa3c9.webp",
+        "sha256": "e95564cad24bab96ce364adb57b2a5faad56e02ec712d8dffc1c35533b6aa3c9"
+      }
+    ]
   },
   "birds-greenfinch": {
     "author": "Martin Kunz",
@@ -497,7 +523,33 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/a2841ff4216657b9cd7ca55840d336441cb3b996a524d836bbd99cbe0871fa7b.webp",
-    "sha256": "a2841ff4216657b9cd7ca55840d336441cb3b996a524d836bbd99cbe0871fa7b"
+    "sha256": "a2841ff4216657b9cd7ca55840d336441cb3b996a524d836bbd99cbe0871fa7b",
+    "gallery": [
+      {
+        "author": "Gilles San Martin",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gymnocephalus_cernua.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Gymnocephalus_cernua.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "description": "Ёрш (Gymnocephalus cernua), боковой ракурс под водой.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/5b42ea09135ab3febcc7aa3dced23948948668037d52c24c533217f88c6e8381.webp",
+        "sha256": "5b42ea09135ab3febcc7aa3dced23948948668037d52c24c533217f88c6e8381"
+      },
+      {
+        "author": "G.Garitan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aquarium_nanCy_1005836.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Aquarium_nanCy_1005836.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Ёрш (Gymnocephalus cernua), в аквариуме музея Нанси.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/e9a1bc349f9929b7ffb0d12e9c1314d5c06a387a4817fcdfdc4982471d69d2cf.webp",
+        "sha256": "e9a1bc349f9929b7ffb0d12e9c1314d5c06a387a4817fcdfdc4982471d69d2cf"
+      }
+    ]
   },
   "fish-tench": {
     "author": "Mattia Nocciola",
@@ -937,7 +989,33 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/2c973efb6f500066f266c553ba74e27314d1474a3f80a002852dd9f57b52aa13.webp",
-    "sha256": "2c973efb6f500066f266c553ba74e27314d1474a3f80a002852dd9f57b52aa13"
+    "sha256": "2c973efb6f500066f266c553ba74e27314d1474a3f80a002852dd9f57b52aa13",
+    "gallery": [
+      {
+        "author": "Emőke Dénes",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hal_-_Carassius_carassius_-_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Hal_-_Carassius_carassius_-_1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Золотой карась (Carassius carassius), косой ракурс в аквариуме; часть головы за краем кадра.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/329e5425d20381899abb8f917aa5784b2f541ecca40dfc92db8f5e8444198874.webp",
+        "sha256": "329e5425d20381899abb8f917aa5784b2f541ecca40dfc92db8f5e8444198874"
+      },
+      {
+        "author": "Piet Spaans (Viridiflavus)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CarassiusCarassiusJuvenile.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/CarassiusCarassiusJuvenile.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Золотой карась (Carassius carassius), молодая особь.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/a5cbceb9ec997b55bf3afa3111985d37d7d9fbc77ad6d49c56b5c7b8845af0d9.webp",
+        "sha256": "a5cbceb9ec997b55bf3afa3111985d37d7d9fbc77ad6d49c56b5c7b8845af0d9"
+      }
+    ]
   },
   "fish-ide": {
     "author": "Viridiflavus",

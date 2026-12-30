@@ -54,7 +54,7 @@ class ReleaseV102SpeciesPhotoUiTest {
         compose.onNodeWithText("Сроки и правила охоты").assertExists()
         compose.onNodeWithText("Московская область").assertExists()
         compose.waitUntil(60_000) { compose.onAllNodesWithTag("v107-photo-panel").fetchSemanticsNodes().size == 1 }
-        compose.onNodeWithTag("v107-photo-indicator").assertTextEquals("1 / 2")
+        compose.onNodeWithTag("v107-photo-indicator").assertTextEquals("1 / 3")
         compose.onNodeWithTag("v107-species-sources-content").assertDoesNotExist()
         compose.onNodeWithTag("v107-species-sources").performScrollTo().performClick()
         compose.onNodeWithTag("v107-species-sources-content").assertExists()

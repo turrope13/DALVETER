@@ -193,4 +193,32 @@ class KnowledgeR59BundledPhotosTest {
         }
         assertEquals(9, paths.size)
     }
+
+    @Test fun v122RuffCrucianAndGreatTitHaveTwoAdditionalDistinctVerifiedPhotos() {
+        data class Admission(val id: String, val hashes: List<String>, val credits: List<Triple<String, String, String>>)
+        val expected = listOf(
+            Admission("fish-ruff", listOf("a2841ff4216657b9cd7ca55840d336441cb3b996a524d836bbd99cbe0871fa7b", "5b42ea09135ab3febcc7aa3dced23948948668037d52c24c533217f88c6e8381", "e9a1bc349f9929b7ffb0d12e9c1314d5c06a387a4817fcdfdc4982471d69d2cf"), listOf(Triple("Gilles San Martin", "CC-BY-SA-2.0", "https://commons.wikimedia.org/wiki/File:Gymnocephalus_cernua.jpg"), Triple("G.Garitan", "CC-BY-SA-4.0", "https://commons.wikimedia.org/wiki/File:Aquarium_nanCy_1005836.jpg"))),
+            Admission("fish-crucian", listOf("2c973efb6f500066f266c553ba74e27314d1474a3f80a002852dd9f57b52aa13", "329e5425d20381899abb8f917aa5784b2f541ecca40dfc92db8f5e8444198874", "a5cbceb9ec997b55bf3afa3111985d37d7d9fbc77ad6d49c56b5c7b8845af0d9"), listOf(Triple("Emőke Dénes", "CC-BY-SA-4.0", "https://commons.wikimedia.org/wiki/File:Hal_-_Carassius_carassius_-_1.jpg"), Triple("Piet Spaans (Viridiflavus)", "CC-BY-SA-3.0", "https://commons.wikimedia.org/wiki/File:CarassiusCarassiusJuvenile.JPG"))),
+            Admission("birds-great-tit", listOf("42d0d54ff443d49c22c7c61bed2cb94fb9e18cedad4ef81960823ff4f00f8220", "2ab6ea87d8199e8973080c17dfd4e295351481986450203553c49c090f188059", "e95564cad24bab96ce364adb57b2a5faad56e02ec712d8dffc1c35533b6aa3c9"), listOf(Triple("NovargThree", "CC-BY-4.0", "https://commons.wikimedia.org/wiki/File:Great_Tit_(Parus_Major).jpg"), Triple("TRinaud", "CC-BY-4.0", "https://commons.wikimedia.org/wiki/File:Great_tit_(Parus_major)_2022_2.jpg"))),
+        )
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val articles = AssetKnowledgeCatalogProvider(context).load().getOrThrow().articles.associateBy { it.id }
+        val paths = mutableSetOf<String>()
+        for (row in expected) {
+            val cover = requireNotNull(articles.getValue(row.id).imageAssetPath)
+            val gallery = BundledKnowledgePhotoCredits.gallery(context, row.id, cover)
+            assertEquals(row.id, 3, gallery.photos.size)
+            assertEquals(row.id, 0, gallery.omittedCount)
+            assertEquals(row.id, cover, gallery.photos.first().path)
+            assertEquals(row.id, row.hashes.map { "knowledge/photos/$it.webp" }, gallery.photos.map { it.path })
+            assertEquals(row.id, row.credits, gallery.photos.drop(1).map { Triple(it.author, it.license, it.source) })
+            for (photo in gallery.photos.drop(1)) {
+                val grant = if (photo.license.startsWith("CC-BY-SA")) "by-sa" else "by"
+                assertEquals(row.id, "https://creativecommons.org/licenses/$grant/${photo.license.substringAfterLast('-')}", photo.licenseUrl)
+                assertTrue(row.id, photo.description.isNotBlank() && photo.transformations.isNotBlank())
+            }
+            gallery.photos.forEach { assertTrue(row.id, paths.add(it.path)) }
+        }
+        assertEquals(9, paths.size)
+    }
 }
