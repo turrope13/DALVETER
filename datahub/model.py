@@ -7,6 +7,9 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 # Fields in values. A multi-valued condition is a separate record with its own scope.
 FIELDS = {
+    "reference": "title summary body",
+    "legal_link": "kind issuer citation clause title url",
+    "directory_price": "organization_id service amount currency quoted_on basis",
     "act": "number edition issuer title text",
     "hunting": "species area season notice clause",
     "fishing": "sector basin species season quota restriction clause",
@@ -31,11 +34,16 @@ def closed(fields):
 
 def fields(category):
     spec = {name: TEXT for name in FIELDS[category].split()}
-    for key in ("public_site", "asset_url", "license_url", "business_channel"):
+    for key in ("public_site", "asset_url", "license_url", "business_channel", "url"):
         if key in spec:
             spec[key] = URL  # only public organisational web forms
     if "sha256" in spec:
         spec["sha256"] = {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    if category == "legal_link":
+        spec["kind"] = {"enum": ["enacted", "draft", "guidance", "agency_news"]}
+    if category == "directory_price":
+        spec.update(organization_id=ID, amount={"type": "string", "pattern": "^(0|[1-9][0-9]{0,8})([.][0-9]{1,2})?$"},
+                    currency={"enum": ["RUB"]}, quoted_on=DAY)
     if category == "fishing":
         spec["sector"] = {"enum": ["recreational", "commercial"]}
     if category == "species":
@@ -93,6 +101,8 @@ def validate(row):
     for field, spec in fields(row["category"]).items():
         if spec == URL:
             check_url(row["values"][field])
+    if row["category"] == "directory_price":
+        require(row["values"]["quoted_on"] <= row["checked"], "price not yet observed")
     if row["status"] in ("confirmed", "cancelled"):
         require(row["review"] and row["published"] <= row["checked"], "missing editorial evidence")
     if row["review"]:
