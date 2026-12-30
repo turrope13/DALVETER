@@ -269,12 +269,21 @@ internal fun WeatherHubScreen(
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             val accessibleListMode = maxWidth < 340.dp || fontScale >= 1.5f
                             if (!accessibleListMode) {
-                                InteractiveTemperatureChart(
-                                    points = hourly.take(48),
-                                    selectedIndex = selectedHourIndex.coerceIn(0, hourly.take(48).lastIndex),
-                                    resolvedZone = resolvedZone,
-                                    onSelect = { selectedHourIndex = it },
-                                )
+                                Column(
+                                    Modifier.fillMaxWidth().testTag("weather-hourly-chart-stack"),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    InteractiveTemperatureChart(
+                                        points = hourly.take(48),
+                                        selectedIndex = selectedHourIndex.coerceIn(0, hourly.take(48).lastIndex),
+                                        resolvedZone = resolvedZone,
+                                        onSelect = { selectedHourIndex = it },
+                                    )
+                                    InteractivePrecipitationChart(
+                                        points = hourly.take(48),
+                                        selectedIndex = selectedHourIndex.coerceIn(0, hourly.take(48).lastIndex),
+                                    )
+                                }
                             } else {
                                 Text(
                                     "Табличный режим для крупного шрифта / узкого экрана",
@@ -617,7 +626,13 @@ private fun InteractiveTemperatureChart(
     val bg = MaterialTheme.colorScheme.surfaceVariant
     val grid = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
 
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().testTag("weather-temp-chart")) {
+        Text(
+            "Температура, °C",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.testTag("weather-temp-chart-label"),
+        )
         Canvas(
             Modifier
                 .fillMaxWidth()
@@ -666,3 +681,68 @@ private fun InteractiveTemperatureChart(
 
 private fun fmt(value: Double): String =
     String.format(Locale.ROOT, "%.1f", value).trimEnd('0').trimEnd('.')
+
+@Composable
+private fun InteractivePrecipitationChart(
+    points: List<WeatherForecastPoint>,
+    selectedIndex: Int,
+) {
+    val chart = remember(points) { precipitationChartSeries(points) } ?: return
+    val maxAmount = chart.maxMm
+    val trace = chart.points.any { it.amountMm > 0.0 && it.amountMm < 0.001 }
+    val knownZero = chart.points.any { it.amountMm == 0.0 }
+    val maximumLabel = weatherSixHourPrecipitationAmount(maxAmount)
+    val six = chart.kind == PrecipitationSeriesKind.SIX_HOUR
+    val period = if (six) "за следующие 6 ч" else "за 1 ч"
+    val description = buildString {
+        append("График осадков $period, ${chart.points.size} точек, максимум $maximumLabel мм")
+        if (trace) append(". Есть след меньше 0,001 мм, это не ноль")
+        if (knownZero) append(". Есть значение 0 мм от источника")
+        append(". Пропуски не заполняются")
+    }
+    val barColor = MaterialTheme.colorScheme.tertiary
+    val bg = MaterialTheme.colorScheme.surfaceVariant
+    Column(Modifier.fillMaxWidth().testTag("weather-precip-chart")) {
+        Text(
+            "Осадки $period, мм",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            "Максимум по точкам: $maximumLabel мм",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.testTag("weather-precip-chart-max"),
+        )
+        Canvas(
+            Modifier.fillMaxWidth().height(72.dp).semantics {
+                contentDescription = description
+            },
+        ) {
+            drawRect(bg)
+            val padX = 12.dp.toPx()
+            val padY = 8.dp.toPx()
+            val w = size.width - padX * 2
+            val h = size.height - padY * 2
+            val tMin = chart.points.first().timeMs
+            val span = (chart.points.last().timeMs - tMin).coerceAtLeast(1L)
+            chart.points.forEach { point ->
+                val x = padX + w * ((point.timeMs - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
+                val width = if (point.index == selectedIndex) 4.dp.toPx() else 2.dp.toPx()
+                if (point.amountMm == 0.0) {
+                    // A known zero gets a baseline dot; an absent point has no glyph.
+                    drawCircle(barColor, radius = width / 2f, center = Offset(x, padY + h))
+                } else {
+                    val barH = h * (point.amountMm / maxAmount).toFloat().coerceIn(0f, 1f)
+                    drawLine(
+                        color = barColor,
+                        start = Offset(x, padY + h),
+                        end = Offset(x, padY + h - barH),
+                        strokeWidth = width,
+                        cap = StrokeCap.Round,
+                    )
+                }
+            }
+        }
+    }
+}

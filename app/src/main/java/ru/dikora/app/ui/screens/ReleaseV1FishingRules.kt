@@ -63,6 +63,17 @@ internal val releaseV1FishingBasinSources = listOf(
     "Восточно-Сибирский" to "vs", "Байкальский" to "bajkal"
 ).map { (label, file) -> ReleaseV1FishingSource(label, "https://fish.gov.ru/wp-content/uploads/2025/11/$file.pdf") }
 
+/** A link to an existing reference, not a rule or a conclusion about the chosen water body. */
+internal fun releaseV1FishingBasinReferenceForPlace(placeId: String?): ReleaseV1FishingSource? {
+    val label = when (placeId) {
+        "RU-NEN" -> "Северный" // Приказ № 292, п. 2 (границы речных бассейнов)
+        "RU-YAN" -> "Западно-Сибирский" // Приказ № 646, п. 2(а)
+        "RU-IN" -> "Волжско-Каспийский" // Приказ № 695, п. 2.1
+        else -> return null
+    }
+    return releaseV1FishingBasinSources.singleOrNull { it.label == label }
+}
+
 /** Published official advisory, not a decision on current legal eligibility. No ALLOWED state. */
 internal data class ReleaseV1FishingRule(
     val id: String, val region: ReleaseV1FishingRegion, val articleIds: Set<String>,
@@ -194,6 +205,14 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle, profileRegionId: S
             Text("Сначала выберите территорию. Даты не определяются по ареалу рыб.")
         } else if (rows.isEmpty()) {
             Text("Сроки для выбранного вида и региона не подтверждены. Это не означает, что лов разрешён.")
+            releaseV1FishingBasinReferenceForPlace(placeId)?.let { source ->
+                Text("Справочная редакция бассейновых правил: файл в перечне ведомства с отметкой об изменении 05.11.2025. Применимость к конкретному водоёму и действующая редакция не подтверждены.",
+                    style = MaterialTheme.typography.bodySmall)
+                TextButton(
+                    onClick = { open(source.url) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("v1-fishing-basin-source-hint")
+                ) { Text("Проверить источник: ${source.label} бассейн") }
+            }
         }
         if (placeLabel != null) TextButton(onClick = { placeId = null; openError = false }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Сбросить выбор") }
         rows.forEach { row ->
