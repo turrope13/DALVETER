@@ -39,7 +39,7 @@ ksp {
 android {
     buildTypes {
         getByName("debug") {
-            applicationIdSuffix = if (releaseV1) ".v1pilot" else ".acceptancepilot"
+            applicationIdSuffix = if (releaseNext) ".v1preview" else if (releaseV1) ".v1pilot" else ".acceptancepilot"
         }
         getByName("release") {
             isMinifyEnabled = true
@@ -58,8 +58,8 @@ android {
         applicationId = "ru.dikora.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = if (releaseNext) 20 else if (releaseV1) 4 else 2
-        versionName = if (releaseNext) "1.0.17" else if (releaseV1) "1.0.1" else "1.1.0"
+        versionCode = if (releaseNext) 21 else if (releaseV1) 4 else 2
+        versionName = if (releaseNext) "1.0.18" else if (releaseV1) "1.0.1" else "1.1.0"
         buildConfigField("boolean", "DALVETER_RELEASE_V1", releaseV1.toString())
         buildConfigField("boolean", "DALVETER_RELEASE_NEXT", releaseNext.toString())
 
