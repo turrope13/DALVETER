@@ -2,6 +2,7 @@ package ru.dikora.app.ui.map
 
 import android.content.Context
 import android.content.res.AssetManager
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,23 +32,60 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import ru.dikora.app.ui.theme.DalveterEditorialCard
+import java.io.File
+import java.nio.file.Files
+import java.nio.file.LinkOption.NOFOLLOW_LINKS
 
 private const val WORLD_ASSET = "map/world-overview/general-world-110m-v1.mbtiles"
 
+/** Android may expose an app-private cache through a system-owned ancestor alias.
+ * Resolve that trusted Context boundary without accepting a substituted cache leaf.
+ */
+private fun trustedWorldCacheDirectory(dataDir: File, cacheDir: File): File {
+    require(dataDir.isAbsolute && cacheDir.isAbsolute)
+    require(cacheDir.name == "cache" && cacheDir.parentFile == dataDir)
+    require(dataDir.toPath() == dataDir.toPath().normalize() && cacheDir.toPath() == cacheDir.toPath().normalize())
+    require(Files.isDirectory(dataDir.toPath(), NOFOLLOW_LINKS) && !Files.isSymbolicLink(dataDir.toPath()))
+    require(Files.isDirectory(cacheDir.toPath(), NOFOLLOW_LINKS) && !Files.isSymbolicLink(cacheDir.toPath()))
+    val canonicalData = dataDir.canonicalFile
+    val canonicalCache = cacheDir.canonicalFile
+    require(canonicalCache == File(canonicalData, "cache"))
+    require(Files.isDirectory(canonicalCache.toPath(), NOFOLLOW_LINKS) && !Files.isSymbolicLink(canonicalCache.toPath()))
+    return canonicalCache
+}
+
 /** Fixed single image, not a map provider; no input coordinates, network, or raw database handles. */
 private suspend fun loadPhysicalWorldImage(context: Context): ImageBitmap = withContext(Dispatchers.IO) {
-    val bytes = PinnedOverviewStore(
-        context.cacheDir,
-        { context.assets.open(WORLD_ASSET, AssetManager.ACCESS_STREAMING) },
-        PinnedOverviewEdition.PHYSICAL_110M_CANDIDATE,
-    ).withSession { session ->
-        // The entire world, at its coarsest overview level. No detail or navigation support.
-        session.readTile(OnlineTileCoordinates(0, 0, 0))
+    var stage = "trusted-cache"
+    var alias: Boolean? = null
+    try {
+        val rawCache = context.cacheDir
+        alias = rawCache.absoluteFile != rawCache.canonicalFile
+        val cache = trustedWorldCacheDirectory(context.dataDir, rawCache)
+        Log.i("DVWorldOverview", "cacheAlias=$alias")
+        stage = "pinned-session"
+        val bytes = PinnedOverviewStore(
+            cache,
+            { context.assets.open(WORLD_ASSET, AssetManager.ACCESS_STREAMING) },
+            PinnedOverviewEdition.PHYSICAL_110M_CANDIDATE,
+        ).withSession { session ->
+            // The entire world, at its coarsest overview level. No detail or navigation support.
+            session.readTile(OnlineTileCoordinates(0, 0, 0))
+        }
+        // No publication (nor decoding) until the scoped database has closed and its
+        // owned files have been verified and cleaned. Cancellation is not a failure state.
+        currentCoroutineContext().ensureActive()
+        stage = "decode"
+        val image = decodeRasterTile(bytes).asImageBitmap()
+        Log.i("DVWorldOverview", "loaded cacheAlias=$alias")
+        image
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        // Fixed diagnostic fields only. Never log the exception message or a filesystem path.
+        Log.w("DVWorldOverview", "failed stage=$stage cacheAlias=$alias class=${error.javaClass.simpleName}")
+        throw error
     }
-    // No publication (nor decoding) until the scoped database has closed and its
-    // owned files have been verified and cleaned. Cancellation is not a failure state.
-    currentCoroutineContext().ensureActive()
-    decodeRasterTile(bytes).asImageBitmap()
 }
 
 /** Optional physical world illustration, independent from the existing starter and map engine. */
