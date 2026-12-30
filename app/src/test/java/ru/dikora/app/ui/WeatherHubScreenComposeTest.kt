@@ -67,6 +67,73 @@ class WeatherHubScreenComposeTest {
         compose.runOnIdle { assertEquals("RU-PRI", pickedRegion) }
     }
 
+    @Test fun cachedForecastKeepsCreditsPeriodsAndHourlyTargetsWithoutInventingValues() {
+        val now = Instant.parse("2026-12-29T12:00:00Z").toEpochMilli()
+        val center = MetRegionCenters.find("RU-TA")!!
+        val point = WeatherForecastPoint(
+            now - 3_600_000L,
+            temperatureC = -5.0,
+            windSpeedMps = 3.0,
+            windDirectionDegrees = 90,
+            windGustMps = 4.0,
+            humidityPercent = 0,
+            pressureHpa = 1013.0,
+            precipitationMm = 0.0002,
+            precipitationNext6hMm = 0.0,
+            sunriseAt = now - 7_200_000L,
+        )
+        val forecast = WeatherForecast(
+            locationId = center.location().id,
+            fetchedAt = now - 7_200_000L,
+            validUntil = now - 3_600_000L,
+            sourceName = MET_SOURCE_NAME,
+            attribution = MetForecastAdapter.CREDIT,
+            hourly = listOf(point),
+        )
+        val state = mutableStateOf<WeatherUiState>(WeatherUiState.StaleOffline(center, forecast, "Нет сети."))
+        compose.setContent {
+            MaterialTheme {
+                WeatherHubScreen(
+                    uiState = state.value, selectedRegionId = center.regionId, consentGranted = true,
+                    nowMs = now, onSelectRegion = {}, onToggleConsent = {}, onRefresh = {}, onBack = {},
+                )
+            }
+        }
+        fun assertCredit() {
+            compose.onNodeWithTag("weather-forecast-credit")
+                .performScrollTo().assertIsDisplayed()
+                .assertTextContains(MET_SOURCE_NAME, substring = true)
+                .assertTextContains(MetForecastAdapter.CREDIT, substring = true)
+            compose.onNodeWithTag("weather-forecast-warning").assertExists()
+        }
+        compose.onNodeWithTag("weather-now-caption").assertTextContains("не текущая погода", substring = true)
+        assertCredit()
+        compose.onNodeWithText("Давление на уровне моря: 1013 гПа").performScrollTo().assertIsDisplayed()
+        val sunrise = WeatherRegionTimezones.formatFull(point.sunriseAt!!, WeatherRegionTimezones.resolve(center.regionId))
+        compose.onNodeWithText("Восход: $sunrise").assertExists()
+        compose.onNodeWithText("Планирование выезда (справочно)").assertExists()
+
+        compose.onNodeWithTag("weather-hub-tab-hourly").performClick()
+        compose.onNodeWithTag("weather-hourly-accessible-table").assertExists()
+        assertCredit()
+        val row = compose.onNodeWithTag("weather-hourly-row-0")
+        row.performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+            .assertHasClickAction()
+            .assertTextContains("осадки за 1 ч: < 0,001 мм", substring = true)
+            .assertTextContains("осадки за следующие 6 ч: 0 мм", substring = true)
+            .assertTextContains("давление на уровне моря 1013 гПа", substring = true)
+            .assertTextContains("влажность 0%", substring = true)
+            .assertTextContains("ветер откуда 90°", substring = true)
+            .assertTextContains("порывы 4 м/с", substring = true)
+            .performClick()
+
+        compose.onNodeWithTag("weather-hub-tab-weekly").performClick()
+        assertCredit()
+        compose.runOnIdle { state.value = WeatherUiState.OfflineWithoutData(center) }
+        compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
+        compose.onNodeWithTag("weather-forecast-warning").assertDoesNotExist()
+    }
+
     @Test fun offlineBannerOffersOnlyRealLocalActionsAndConfiguredControlStillWorks() {
         val center = MetRegionCenters.find("RU-TA")!!
         val state = mutableStateOf<WeatherUiState>(WeatherUiState.Loading(center))
