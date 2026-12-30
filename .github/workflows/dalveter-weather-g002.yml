@@ -1,5 +1,11 @@
 # Focused weather checks for G002. No APK/AAB. Uses the same V1/NEXT flags,
 # packaging guard and test isolation as the existing DALVETER unit workflows.
+# Runner heaps below match k2-test-lint.yml and do not fit this 4 GB sandbox.
+# The sandbox run that passed used one JVM instead:
+# --no-daemon --no-parallel --max-workers=1
+# -Dorg.gradle.jvmargs=-Xmx2500m -XX:MaxMetaspaceSize=384m
+# -Pkotlin.compiler.execution.strategy=in-process
+# with the same -P/-I flags and the five --tests filters, then :app:lintDebug.
 name: DALVETER weather G002
 on:
   workflow_dispatch:

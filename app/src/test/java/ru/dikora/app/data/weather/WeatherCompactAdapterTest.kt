@@ -218,6 +218,50 @@ class WeatherCompactAdapterTest {
         assertTrue(forecastLineShouldBreak(0, 1, 0L, 3_600_000 * 4, 3_600_000))
     }
 
+    @Test fun precipitationSeriesKeepsOnePeriodAndTableModeMatches320dpAnd200Percent() {
+        val mixed = listOf(
+            WeatherForecastPoint(time = 0L, precipitationMm = 0.0004, precipitationNext6hMm = 9.0),
+            WeatherForecastPoint(time = 3_600_000L),
+            WeatherForecastPoint(time = 7_200_000L, precipitationMm = 0.2, precipitationNext6hMm = 8.0),
+        )
+        val hour = requireNotNull(precipitationChartSeries(mixed))
+        assertEquals(PrecipitationSeriesKind.HOUR, hour.kind)
+        assertEquals(listOf(0, 2), hour.points.map { it.index })
+        assertEquals(0.0004, hour.points.first().amountMm, 0.0000001)
+        assertEquals(0.2, hour.maxMm, 0.0001)
+        assertTrue(hour.points.none { it.amountMm == 9.0 || it.amountMm == 8.0 })
+
+        val six = requireNotNull(precipitationChartSeries(listOf(
+            WeatherForecastPoint(time = 0L, precipitationMm = 0.4, precipitationNext6hMm = 1.0),
+            WeatherForecastPoint(time = 21_600_000L, precipitationNext6hMm = 2.0),
+            WeatherForecastPoint(time = 43_200_000L),
+        )))
+        assertEquals(PrecipitationSeriesKind.SIX_HOUR, six.kind)
+        assertEquals(listOf(1.0, 2.0), six.points.map { it.amountMm })
+        assertEquals(2.0, six.maxMm, 0.0001)
+
+        assertNull(precipitationChartSeries(listOf(WeatherForecastPoint(time = 0L, precipitationMm = 1.0))))
+        assertNull(precipitationChartSeries(emptyList()))
+        assertNull(precipitationChartSeries(listOf(
+            WeatherForecastPoint(time = 0L, precipitationMm = Double.NaN),
+            WeatherForecastPoint(time = 1L, precipitationMm = -1.0),
+        )))
+        val zeros = requireNotNull(precipitationChartSeries(listOf(
+            WeatherForecastPoint(time = 0L, precipitationMm = 0.0),
+            WeatherForecastPoint(time = 1L, precipitationMm = 0.0),
+        )))
+        assertEquals(0.0, zeros.maxMm, 0.0)
+
+        assertTrue(weatherHourlyPrefersTable(320f, 1f))
+        assertTrue(weatherHourlyPrefersTable(320f, 2f))
+        assertTrue(weatherHourlyPrefersTable(1080f, 2f))
+        assertTrue(weatherHourlyPrefersTable(400f, 1.5f))
+        assertTrue(weatherHourlyPrefersTable(Float.NaN, 1f))
+        assertTrue(weatherHourlyPrefersTable(400f, Float.NaN))
+        assertFalse(weatherHourlyPrefersTable(340f, 1f))
+        assertFalse(weatherHourlyPrefersTable(480f, 1.49f))
+    }
+
     private fun series(place: WeatherLocation, now: Long, vararg points: Pair<Long, Double>): WeatherForecast {
         val key = requireNotNull(place.metCoordinates())
         return WeatherForecast(

@@ -250,7 +250,7 @@ internal fun WeatherHubScreen(
                     } else {
                         val fontScale = LocalDensity.current.fontScale
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
-                            val accessibleListMode = maxWidth < 340.dp || fontScale >= 1.5f
+                            val accessibleListMode = weatherHourlyPrefersTable(maxWidth.value, fontScale)
                             if (!accessibleListMode) {
                                 InteractiveTemperatureChart(
                                     points = hourly.take(48),
@@ -668,12 +668,10 @@ private fun InteractivePrecipitationChart(
     points: List<WeatherForecastPoint>,
     selectedIndex: Int,
 ) {
-    val hourly = remember(points) { points.mapIndexedNotNull { i, p -> p.precipitationMm?.let { Triple(i, p.time, it) } } }
-    val sixHour = remember(points) { points.mapIndexedNotNull { i, p -> p.precipitationNext6hMm?.let { Triple(i, p.time, it) } } }
-    val series = if (hourly.size >= 2) hourly else sixHour
-    if (series.size < 2) return
-    val six = hourly.size < 2
-    val maxAmount = series.maxOf { it.third }.coerceAtLeast(0.1)
+    val chart = remember(points) { precipitationChartSeries(points) } ?: return
+    val maxAmount = chart.maxMm
+    val scale = if (maxAmount > 0.0) maxAmount else 1.0
+    val six = chart.kind == PrecipitationSeriesKind.SIX_HOUR
     val barColor = MaterialTheme.colorScheme.tertiary
     val bg = MaterialTheme.colorScheme.surfaceVariant
     Column(Modifier.fillMaxWidth().testTag("weather-precip-chart")) {
@@ -684,7 +682,7 @@ private fun InteractivePrecipitationChart(
         )
         Canvas(
             Modifier.fillMaxWidth().height(72.dp).semantics {
-                contentDescription = "График осадков, ${series.size} точек, максимум ${fmt(maxAmount)} мм"
+                contentDescription = "График осадков, ${chart.points.size} точек, максимум ${weatherSixHourPrecipitationAmount(maxAmount)} мм"
             },
         ) {
             drawRect(bg)
@@ -692,16 +690,16 @@ private fun InteractivePrecipitationChart(
             val padY = 8.dp.toPx()
             val w = size.width - padX * 2
             val h = size.height - padY * 2
-            val tMin = series.first().second
-            val span = (series.last().second - tMin).coerceAtLeast(1L)
-            series.forEach { (idx, millis, amount) ->
-                val x = padX + w * ((millis - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
-                val barH = h * (amount / maxAmount).toFloat().coerceIn(0f, 1f)
+            val tMin = chart.points.first().timeMs
+            val span = (chart.points.last().timeMs - tMin).coerceAtLeast(1L)
+            chart.points.forEach { point ->
+                val x = padX + w * ((point.timeMs - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
+                val barH = if (maxAmount == 0.0) 0f else h * (point.amountMm / scale).toFloat().coerceIn(0f, 1f)
                 drawLine(
                     color = barColor,
                     start = Offset(x, padY + h),
                     end = Offset(x, padY + h - barH),
-                    strokeWidth = if (idx == selectedIndex) 4.dp.toPx() else 2.dp.toPx(),
+                    strokeWidth = if (point.index == selectedIndex) 4.dp.toPx() else 2.dp.toPx(),
                     cap = StrokeCap.Round,
                 )
             }

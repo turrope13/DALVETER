@@ -84,6 +84,37 @@ internal fun formatWindFrom(speedMps: Double?, fromDegrees: Int?, gustMps: Doubl
 internal fun compactNumber(value: Double): String =
     String.format(Locale.ROOT, "%.1f", value).trimEnd('0').trimEnd('.')
 
+internal enum class PrecipitationSeriesKind { HOUR, SIX_HOUR }
+
+internal data class PrecipitationChartPoint(val index: Int, val timeMs: Long, val amountMm: Double)
+
+/** One period only. Null steps stay absent. The scale is the real maximum, never a stand-in. */
+internal data class PrecipitationChartSeries(
+    val kind: PrecipitationSeriesKind,
+    val points: List<PrecipitationChartPoint>,
+) {
+    val maxMm: Double get() = points.maxOf { it.amountMm }
+}
+
+internal fun precipitationChartSeries(points: List<WeatherForecastPoint>): PrecipitationChartSeries? {
+    fun rows(select: (WeatherForecastPoint) -> Double?) = points.mapIndexedNotNull { index, point ->
+        val amount = select(point)
+        if (amount == null || !amount.isFinite() || amount < 0.0) null
+        else PrecipitationChartPoint(index, point.time, amount)
+    }
+    val hourly = rows { it.precipitationMm }
+    val sixHour = rows { it.precipitationNext6hMm }
+    return when {
+        hourly.size >= 2 -> PrecipitationChartSeries(PrecipitationSeriesKind.HOUR, hourly)
+        sixHour.size >= 2 -> PrecipitationChartSeries(PrecipitationSeriesKind.SIX_HOUR, sixHour)
+        else -> null
+    }
+}
+
+/** 320 dp and 200% font both use the table. Charts stay only when the row has room. */
+internal fun weatherHourlyPrefersTable(widthDp: Float, fontScale: Float): Boolean =
+    !widthDp.isFinite() || widthDp < 340f || !fontScale.isFinite() || fontScale <= 0f || fontScale >= 1.5f
+
 /** A chart must not bridge a missing step or a multi-step time hole. */
 internal fun forecastLineShouldBreak(
     previousIndex: Int,
