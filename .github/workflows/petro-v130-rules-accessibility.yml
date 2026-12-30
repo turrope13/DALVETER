@@ -1,0 +1,102 @@
+name: DALVETER V130 rules accessibility
+on:
+  push:
+    branches: [integration/dalveter-v130-rules-accessibility-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rules-v130:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Verify exact candidate and preconditions
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=b1355b6bc981caba2fb54f64034975836017bb3d
+          BASE=2a401a0ffe04b95a32a1c631edcb7c34c91d5a26
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = "$BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 8c7a4c92a2543ec9541d989a13c45c07d4bae5c8
+          test "$(git diff --name-only "$BASE" "$SOURCE" | wc -l)" = 3
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingRules.kt")" = d1f5337babfca3e81ed84592d0523a3c66a3286c
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1HuntingRules.kt")" = 811b1d1ca0fae0c3b75a0ddb7885f47cee032239
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/ReleaseV1RulesAccessibilityUiTest.kt")" = 0fef72049e24139a1ea7ffecbb669756106833a5
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-v130-rules-accessibility.yml
+          git checkout --detach "$SOURCE"
+          git diff --exit-code
+          grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -n "${JAVA_HOME_17_X64:-}"
+          "$JAVA_HOME_17_X64/bin/java" -version
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo V130_RULES_SOURCE_EXACT
+      - name: Gateway synthetic checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/weather-gemini-v2/gateway
+          python3 -m unittest -v test_weather_cache.py test_petro_gateway_boundary.py 2>&1 | tee /tmp/v130-gateway.txt
+          grep -E '^Ran 16 tests in' /tmp/v130-gateway.txt
+          grep -Fx OK /tmp/v130-gateway.txt
+      - name: Verify rule headings, native font and regions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/v130-rules-expected.json <<'JSON'
+          {"ru.dikora.app.data.knowledge.RegionalHuntingReferencesTest":["exactProfileRegionStablePartitionAndNoHiddenSpecies","unsetInvalidAndOtherRegionDoNotBorrowNotices","aPublishedNoticeIsNeverAConfirmedPermission","partitionRetainsIncomingOrderAndHonorsCancellation"],"ru.dikora.app.ui.ReleaseV1FishingWesternRegionalSourcesTest":["exactPrimaryRowsPreserveRegionAndDocumentScope","pskovLakeAndSpeciesRestrictionsDoNotSpreadBeyondTheirScope","novgorodWinterFormAndSpeciesRulesRemainExplicit"],"ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionTest":["allSharedDirectoryLabelsPlusCaspianAreSearchable","exactMappingRetainsAllCurrentRulesWithoutUnknownFallback"],"ru.dikora.app.ui.ReleaseV1FishingRulesTest":["eightOfficialBasinsAreSourceDirectoryNotPermissions","exactSpeciesAndRegionScopeNeverLeaksSpeciesRule","regionRestrictionsRemainExplicitlyScopedAndAdvisory"],"ru.dikora.app.ui.ReleaseV1FishingRegionalSourcesTest":["centralRegionalSourcesHaveExactCoverageAndNoDuplicateIds","adjacentRegionsHaveDifferentWinterAndSpeciesRules","explicitNewOrdersKeepAbsoluteYearsAndGeography"],"ru.dikora.app.ui.ReleaseV1FishingAdditionalBasinSourcesTest":["exactNewRowsAndPrimarySourceCoverage","azovRestrictionsStayWithinRegionSpeciesAndWaterScope","westernScopeDistinguishesCityFromOblastAndPreservesOldRecords"],"ru.dikora.app.ui.ReleaseV1FishingFurtherBasinSourcesTest":["exactRowsAndSourceCoverage","northernRestrictionsRetainIceAndNamedTerritorialScope","volgaRestrictsBurbotOnlyInSamaraAndDoesNotInventPermission"],"ru.dikora.app.ui.ReleaseV1FishingPlaceSelectionUiTest":["changingKnownToUnknownRegionRemovesPreviousRule"],"ru.dikora.app.ui.ReleaseV1FishingKamaRegionalSourcesTest":["exactPrimaryRowsPreserveRegionAndDocumentScope","bashkirWaterSectionsAndSpeciesRemainExplicit","udmurtSeasonDoesNotExtendToAllWatersAndTaxaRemainExplicit"],"ru.dikora.app.ui.ReleaseV1FishingMiddleVolgaRegionalSourcesTest":["exactPrimaryRowsPreserveRegionAndDocumentScope","mariElReservoirsAndRestrictedSpeciesRemainExplicit","chuvashiaSuraBoundariesAndRestrictedTaxaRemainExplicit"],"ru.dikora.app.ui.ReleaseV1FishingSuraRegionalSourcesTest":["exactPrimaryRowsPreserveRegionAndDocumentScope","mordoviaWaterScopeAndSeparateSpeciesProhibitionsRemainExplicit","penzaHydraulicStructureAndSpeciesProhibitionStayDistinct"],"ru.dikora.app.ui.ReleaseV1FishingEasternVolgaRegionalSourcesTest":["exactPrimaryRowsPreserveRegionAndDocumentScope","saratovFourSeasonScopesAndDonBasinExclusionRemainExplicit","orenburgSpecificLakeAndSpeciesRestrictionsRemainExplicit"],"ru.dikora.app.ui.ReleaseV1FishingUpperKamaRegionalSourcesTest":["exactPrimaryRowsPreserveRegionAndDocumentScope","kirovConditionalIceDateAndSterletWaterScopesRemainDistinct","permThreeReservoirSeasonsAndRestrictedSpeciesStayExplicit"],"ru.dikora.app.ui.ReleaseV1FishingCaucasusRegionalSourcesTest":["exactPrimaryRowsPreserveRegionAndDocumentScope","dagestanYearRoundSpatialAndSeasonalRestrictionsRemainExplicit","chechnyaProhibitionsRemainSeparateAndNoRegionalFallbackExists"],"ru.dikora.app.ui.ReleaseV1FishingCentralCaucasusRegionalSourcesTest":["exactPrimaryRowsPreserveRegionAndDocumentScope","balkariaRiverSectionsAndTroutFormRemainExplicit","ossetiaSpeciesSeasonsAndExceptionsRemainDistinct"],"ru.dikora.app.ui.ReleaseV1FishingMoscowPrimarySourcesTest":["sixExistingAdvisoriesRetainExactPrimarySourceAndSpeciesScope"],"ru.dikora.app.ui.ReleaseV1RulesAccessibilityUiTest":["huntingRulesExposeHeadingsWarningsAnd48dpTargetsAtActual320dp200Percent","fishingRulesExposeHeadingsPickerAndNoPermissionAtActual320dp200Percent"]}
+          JSON
+          cat >/tmp/v130-rules-isolate.gradle <<'GROOVY'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                      ignoreFailures = false
+                  }
+              }
+          }
+          GROOVY
+          args=()
+          while IFS= read -r name; do args+=(--tests "$name"); done < <(python3 -c 'import json; print("\n".join(json.load(open("/tmp/v130-rules-expected.json"))))')
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I /tmp/v130-rules-isolate.gradle \
+            :app:testDebugUnitTest --rerun "${args[@]}"
+          python3 - <<'PY'
+          import json,glob,xml.etree.ElementTree as ET,collections
+          exp=json.load(open('/tmp/v130-rules-expected.json'))
+          want=collections.Counter((c,n) for c,ns in exp.items() for n in ns)
+          got=collections.Counter()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              for case in root.findall('testcase'):
+                  assert not any(case.find(k) is not None for k in ('failure','error','skipped')), (f,case.attrib)
+                  got[case.attrib['classname'],case.attrib['name']]+=1
+          assert got==want,(want-got,got-want)
+          assert len(got)==46
+          print('V130_RULES_ACCESSIBILITY_GREEN exact46 pass46 classes17 noPackaging1')
+          PY
+      - name: Android Lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET, collections
+          root=ET.parse('app/build/reports/lint-results-debug.xml').getroot()
+          counts=collections.Counter(i.attrib.get('severity') for i in root.findall('issue'))
+          assert not (counts['Error'] or counts['Fatal']),counts
+          print('V130_RULES_LINT_GREEN error0 fatal0 total='+str(sum(counts.values())))
+          PY
