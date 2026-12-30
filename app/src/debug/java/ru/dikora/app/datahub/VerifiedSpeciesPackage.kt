@@ -13,7 +13,7 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 
 internal data class HubPacket(val manifest: ByteArray, val payload: ByteArray, val signature: ByteArray)
-internal data class Edition(val id: String, val version: Int, val article: KnowledgeArticle, val freshUntil: LocalDate, val fingerprint: String)
+internal data class Edition(val id: String, val version: Int, val article: KnowledgeArticle, val freshUntil: LocalDate, val fingerprint: String, val dates: SourceDates)
 internal data class SpeciesUpdate(val revision: Int, val base: Int, val changes: List<Edition>)
 
 internal fun digest(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256").digest(bytes)
@@ -100,5 +100,5 @@ private fun JSONObject.edition(revision: Int, issued: LocalDate, today: LocalDat
         isOfflineAvailable = true, catalogRevision = revision, isArchived = retired,
     )
     return Edition(id, number("version"), article, if (isNull("ends")) until else minOf(until, day("ends")),
-        digest(toString().toByteArray()))
+        digest(toString().toByteArray()), SourceDates(article.title, text("published"), text("checked"), text("effective")))
 }

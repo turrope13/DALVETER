@@ -1,6 +1,9 @@
 package ru.dikora.app.datahub
 
 import android.app.Application
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -59,6 +62,10 @@ class HubTest {
         fun reopen() = HubCatalog(ctx, trusted) { day }
         val hub = reopen()
         val builtIn = hub.status().version
+        val original = AssetKnowledgeCatalogProvider(ctx).load().getOrThrow()
+        check(original.revision == builtIn && original.articles.size == 1000)
+        val primary = SharedPreferencesKnowledgeCatalogStorage(ctx)
+        check(primary.replace(original) == KnowledgeWriteResult.Updated)
         hub.install(packet(62))
         val delta = packet(63)
         Assert.assertThrows(IllegalArgumentException::class.java) { hub.install(delta.copy(payload = byteArrayOf(1))) }
@@ -67,6 +74,10 @@ class HubTest {
         hub.install(delta)
         hub.install(packet(64))
         val entries = (reopen().load() as KnowledgeLoadResult.Success).entries
+        val baseline = original.articles.associateBy { it.id }
+        check(entries.size == baseline.size + 2)
+        check(entries.map { it.article }.filter { it.id in baseline }.associateBy { it.id } == baseline)
+        check((primary.load() as KnowledgeCatalogLoadResult.Success).catalog == original)
         records.forEach { saved ->
             val entry = entries.single { it.article.id == saved.articleId }
             check(entry.personal == saved)
@@ -99,6 +110,31 @@ class HubTest {
         check(hub.status().version == 62)
         check(ctx.getSharedPreferences("d001.slot.0", 0).edit().clear().commit())
         check(hub.status().version == initial)
+    }
+
+    @Test fun lightDates() = dates(false)
+    @Test fun darkDates() = dates(true)
+
+    private fun dates(dark: Boolean) {
+        val ctx = compose.activity
+        check(ctx.resources.configuration.fontScale == 2f && ctx.resources.configuration.screenWidthDp == 320)
+        val hub = HubCatalog(ctx, trusted) { LocalDate.parse("2026-01-16") }
+        hub.install(packet(62))
+        hub.install(packet(63))
+        val status = HubCatalog(ctx, trusted) { LocalDate.parse("2026-01-16") }.status()
+        var clicks = 0
+        compose.setContent {
+            MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                HubStatusCard(status) { clicks++ }
+            }
+        }
+        listOf("База · версия 63", "Пакет проверен 2026-01-16", "Даты материала «Окунь речной»",
+            "Опубликовано 2026-01-10", "Источник проверен 2026-01-15", "Действует с 2026-01-14").forEach {
+            compose.onNodeWithText(it).performScrollTo().assertIsDisplayed()
+        }
+        compose.onNodeWithText("Проверить обновления").performScrollTo().assertIsDisplayed()
+            .assertHeightIsAtLeast(48.dp).assertHasClickAction().performClick()
+        compose.runOnIdle { check(clicks == 1) }
     }
 
     @Test fun localCheckAction() {

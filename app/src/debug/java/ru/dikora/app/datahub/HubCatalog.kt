@@ -10,7 +10,8 @@ import java.nio.file.StandardCopyOption.*
 import java.security.interfaces.ECPublicKey
 import java.time.LocalDate
 
-internal data class HubStatus(val version: Int, val checked: String?, val changes: String)
+internal data class SourceDates(val title: String, val published: String, val checked: String, val effective: String)
+internal data class HubStatus(val version: Int, val checked: String?, val changes: String, val dates: SourceDates? = null)
 
 /** Debug only. Run on a worker thread. Single process, three slots so staging cannot overwrite rollback. */
 internal class HubCatalog(
@@ -50,7 +51,10 @@ internal class HubCatalog(
 
     fun status() = synchronized(lock) {
         val (catalog, meta) = current()
-        HubStatus(catalog.revision, meta?.getString("checked"), meta?.getString("changes") ?: "Встроенная база")
+        HubStatus(catalog.revision, meta?.getString("checked"), meta?.getString("changes") ?: "Встроенная база",
+            meta?.optJSONObject("first")?.let {
+                SourceDates(it.getString("title"), it.getString("published"), it.getString("checked"), it.getString("effective"))
+            })
     }
 
     fun load(): KnowledgeLoadResult = synchronized(lock) {
@@ -87,7 +91,10 @@ internal class HubCatalog(
         val staged = KnowledgeCatalog(update.revision, articles.values.toList())
         val result = SharedPreferencesKnowledgeCatalogStorage(prefs(slot)).replace(staged)
         check(result == KnowledgeWriteResult.Updated) { result.toString() }
-        val meta = JSONObject().put("slot", slot).put("hash", hash(slot)).put("versions", versions)
+        val first = update.changes.first().dates
+        val meta = JSONObject().put("first", JSONObject().put("title", first.title)
+            .put("published", first.published).put("checked", first.checked).put("effective", first.effective))
+            .put("slot", slot).put("hash", hash(slot)).put("versions", versions)
             .put("bundle", bundle.revision).put("checked", day.toString())
             .put("until", versions.keys().asSequence().map { versions.getJSONObject(it).getString("until") }.min())
             .put("changes", update.changes.joinToString(limit = 3) {

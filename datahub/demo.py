@@ -29,7 +29,7 @@ def run(root):
     (root / "trusted-public.der").write_bytes(public.public_bytes(
         serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo))
     a, b = fixture(), fixture("lab-pike", title="Щука")
-    renamed = fixture(version=2, title="Окунь речной")
+    renamed = dict(fixture(version=2, title="Окунь речной"), effective="2026-01-14")
     cancelled = dict(b, version=2, status="cancelled", review=dict(ticket="lab-2", proof=URL, point="§2"))
     report = []
     with TemporaryDirectory() as work:
