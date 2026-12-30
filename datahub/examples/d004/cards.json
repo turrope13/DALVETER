@@ -1,0 +1,15 @@
+[
+  {"id":"lab-animal","category":"species","values":{"title":"Учебный зверь","group":"MAMMALS","summary":"Пример D004","body":"Синтетическая запись"}},
+  {"id":"lab-fish","category":"species","values":{"title":"Учебная рыба","group":"FISH","summary":"Пример D004","body":"Синтетическая запись"}},
+  {"id":"lab-plant","category":"species","values":{"title":"Учебное растение","group":"PLANTS","summary":"Пример D004","body":"Синтетическая запись"}},
+  {"id":"lab-fungus","category":"species","values":{"title":"Учебный гриб","group":"FUNGI","summary":"Пример D004","body":"Синтетическая запись"}},
+  {"id":"lab-guide","category":"reference","values":{"title":"Учебная памятка","summary":"Для теста архива","body":"Синтетическая запись"}},
+  {"id":"lab-link","category":"legal_link","values":{"kind":"guidance","issuer":"Учебное ведомство","citation":"D004","clause":"Учебный пункт","title":"Учебное разъяснение","url":"https://example.org/d001/fixture"}},
+  {"id":"lab-act","category":"act","values":{"number":"LAB","edition":"A","issuer":"Учебное ведомство","title":"Учебный акт","text":"Нет правовых последствий"}},
+  {"id":"lab-news","category":"news","values":{"headline":"Учебное изменение акта LAB","summary":"Изменение только в примере","issuer":"Учебное ведомство","importance":"ordinary"}},
+  {"id":"lab-hunt","category":"hunting","values":{"species":"Учебный зверь","area":"Лаборатория","season":"Не установлен","notice":"Не разрешение","clause":"LAB"}},
+  {"id":"lab-fishing","category":"fishing","values":{"sector":"recreational","basin":"Учебный","species":"Учебная рыба","season":"Не установлен","quota":"Не установлена","restriction":"Нет правовых выводов","clause":"LAB"}},
+  {"id":"lab-org","category":"organization","values":{"legal_name":"Учебная организация","public_site":"https://example.org/d001/fixture","business_channel":"https://example.org/d001/fixture"}},
+  {"id":"lab-estate","category":"ground","values":{"area":"Учебная зона","operator":"lab-org","registry_id":"LAB-001","legal_status":"Учебный пример"}},
+  {"id":"lab-price","category":"directory_price","values":{"organization_id":"lab-org","service":"Тестовый тариф","amount":"1.00","currency":"RUB","quoted_on":"2026-01-12","basis":"Учебная единица"}}
+]

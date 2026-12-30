@@ -1,0 +1,347 @@
+{
+  "synthetic": true,
+  "external_publication": false,
+  "batches": [
+    {
+      "version": 1,
+      "bytes": 12946,
+      "diff": [
+        {
+          "id": "lab-act",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-animal",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-estate",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-fish",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-fishing",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-fungus",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-guide",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-hunt",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-link",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-news",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-org",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-plant",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-price",
+          "before": null,
+          "after": 1,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        }
+      ],
+      "coverage": {
+        "observed_ids": 13,
+        "previous_ids": 0,
+        "blocked": {},
+        "missing": [],
+        "completeness": "unknown",
+        "legal_permission": "not_assessed"
+      },
+      "count": 13
+    },
+    {
+      "version": 2,
+      "bytes": 3140,
+      "diff": [
+        {
+          "id": "lab-fish",
+          "before": 1,
+          "after": 2,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-guide",
+          "before": 1,
+          "after": 2,
+          "status": "cancelled",
+          "source": "https://example.org/d001/fixture"
+        },
+        {
+          "id": "lab-price",
+          "before": 1,
+          "after": 2,
+          "status": "confirmed",
+          "source": "https://example.org/d001/fixture"
+        }
+      ],
+      "coverage": {
+        "observed_ids": 13,
+        "previous_ids": 13,
+        "blocked": {},
+        "missing": [],
+        "completeness": "unknown",
+        "legal_permission": "not_assessed"
+      },
+      "count": 13
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "day": "2026-01-15",
+      "digest": "5c11403e0545cbe63e23a34c8208e896123310f74803d6cca22cd441613f196c",
+      "disposition": "observed",
+      "detail": {
+        "coverage": {
+          "blocked": {},
+          "completeness": "unknown",
+          "legal_permission": "not_assessed",
+          "missing": [],
+          "observed_ids": 13,
+          "previous_ids": 0
+        },
+        "queue": [
+          "lab-act",
+          "lab-animal",
+          "lab-estate",
+          "lab-fish",
+          "lab-fishing",
+          "lab-fungus",
+          "lab-guide",
+          "lab-hunt",
+          "lab-link",
+          "lab-news",
+          "lab-org",
+          "lab-plant",
+          "lab-price"
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "day": "2026-01-15",
+      "digest": "5c11403e0545cbe63e23a34c8208e896123310f74803d6cca22cd441613f196c",
+      "disposition": "accepted",
+      "detail": {
+        "ids": [
+          "lab-act",
+          "lab-animal",
+          "lab-estate",
+          "lab-fish",
+          "lab-fishing",
+          "lab-fungus",
+          "lab-guide",
+          "lab-hunt",
+          "lab-link",
+          "lab-news",
+          "lab-org",
+          "lab-plant",
+          "lab-price"
+        ],
+        "tickets": [
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1",
+          "d004-1"
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "day": "2026-01-15",
+      "digest": "c41137b75d0092c74772a1a0d17535f9a781ef592c7cf32eea404ce5063e1097",
+      "disposition": "observed",
+      "detail": {
+        "coverage": {
+          "blocked": {},
+          "completeness": "unknown",
+          "legal_permission": "not_assessed",
+          "missing": [],
+          "observed_ids": 13,
+          "previous_ids": 13
+        },
+        "queue": [
+          "lab-fish",
+          "lab-guide",
+          "lab-price"
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "day": "2026-01-15",
+      "digest": "c41137b75d0092c74772a1a0d17535f9a781ef592c7cf32eea404ce5063e1097",
+      "disposition": "deferred",
+      "detail": {
+        "coverage": {
+          "blocked": {},
+          "completeness": "unknown",
+          "legal_permission": "not_assessed",
+          "missing": [],
+          "observed_ids": 13,
+          "previous_ids": 13
+        },
+        "queue": [
+          "lab-fish",
+          "lab-guide",
+          "lab-price"
+        ],
+        "reason": "second_review"
+      }
+    },
+    {
+      "seq": 5,
+      "day": "2026-01-15",
+      "digest": "c41137b75d0092c74772a1a0d17535f9a781ef592c7cf32eea404ce5063e1097",
+      "disposition": "accepted",
+      "detail": {
+        "ids": [
+          "lab-fish",
+          "lab-guide",
+          "lab-price"
+        ],
+        "tickets": [
+          "d004-2",
+          "d004-2",
+          "d004-2"
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "region": "RU-PRI",
+    "evaluated_on": "2026-01-15",
+    "last_accepted": "2026-01-15",
+    "baseline": "c41137b75d0092c74772a1a0d17535f9a781ef592c7cf32eea404ce5063e1097",
+    "inventory": {
+      "act": {
+        "confirmed": 1
+      },
+      "species": {
+        "confirmed": 4
+      },
+      "ground": {
+        "confirmed": 1
+      },
+      "fishing": {
+        "confirmed": 1
+      },
+      "reference": {
+        "cancelled": 1
+      },
+      "hunting": {
+        "confirmed": 1
+      },
+      "legal_link": {
+        "confirmed": 1
+      },
+      "news": {
+        "confirmed": 1
+      },
+      "organization": {
+        "confirmed": 1
+      },
+      "directory_price": {
+        "confirmed": 1
+      }
+    },
+    "missing_categories": [
+      "map",
+      "photo",
+      "price"
+    ],
+    "actions": {
+      "observed": 2,
+      "accepted": 2,
+      "deferred": 1
+    },
+    "pending": {},
+    "legal_coverage": "unknown",
+    "redistribution": "HOLD"
+  },
+  "file_bytes": {
+    "1/manifest.json": 204,
+    "1/payload.json": 12671,
+    "1/signature.der": 71,
+    "1.json": 11153,
+    "2/manifest.json": 203,
+    "2/payload.json": 2865,
+    "2/signature.der": 72,
+    "2.json": 11177,
+    "delivery.sqlite": 45056,
+    "desk.sqlite": 69632
+  },
+  "traffic_scenario_bytes": 107146,
+  "disk_apparent_bytes": 153104,
+  "peak_process_kib_linux": 28440,
+  "elapsed_seconds": 0.381
+}
