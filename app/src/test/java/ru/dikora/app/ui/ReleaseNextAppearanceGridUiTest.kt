@@ -23,11 +23,7 @@ import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.data.appearance.AppearancePreferences
 import ru.dikora.app.data.appearance.AppearanceSettings
 
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = Application::class,
-    qualifiers = "ru-rRU-sw320dp-w320dp-h844dp-mdpi", fontScale = 2f)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-class ReleaseNextAppearanceGridUiTest {
+abstract class ReleaseNextAppearanceGridFixture {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val swiss = AppearanceSettings(basePalette = AppearanceBasePalette.SWISS)
     private val context get() = compose.activity.applicationContext
@@ -37,11 +33,6 @@ class ReleaseNextAppearanceGridUiTest {
         "AURORA_V2" to "Сияние", "GRAPHITE_V2" to "Графит",
         "STONE_V2" to "Камень", "LAKE_V2" to "Озеро"
     )
-
-    @Test fun savedSwissChoiceAt320() = verify(320, 2f, 2, false)
-
-    @Test @Config(qualifiers = "ru-rRU-sw390dp-w390dp-h844dp-mdpi", fontScale = 1f)
-    fun savedSwissChoiceAt390() = verify(390, 1f, 4, true)
 
     private fun tile(key: String) = compose.onNodeWithTag("appearance-base-$key")
 
@@ -63,7 +54,7 @@ class ReleaseNextAppearanceGridUiTest {
         assertEquals(scale, layout.layoutInput.density.fontScale, 0.01f)
     }
 
-    private fun verify(width: Int, scale: Float, columns: Int, dark: Boolean) {
+    protected fun verify(width: Int, scale: Float, columns: Int, dark: Boolean) {
         // This is a NEXT release route contract, not a component/legacy fallback.
         assumeTrue("Requires DALVETER_RELEASE_NEXT; run both methods in NEXT CI", BuildConfig.DALVETER_RELEASE_NEXT)
         val config = compose.activity.resources.configuration
@@ -120,4 +111,20 @@ class ReleaseNextAppearanceGridUiTest {
         assertEquals(swiss.copy(basePalette = AppearanceBasePalette.TAIGA_V2),
             AppearancePreferences.readForRoot(context))
     }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class,
+    qualifiers = "ru-rRU-sw320dp-w320dp-h844dp-mdpi", fontScale = 2f)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class ReleaseNextAppearanceGridUiTest : ReleaseNextAppearanceGridFixture() {
+    @Test fun savedSwissChoiceAt320() = verify(320, 2f, 2, false)
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class,
+    qualifiers = "ru-rRU-sw390dp-w390dp-h844dp-mdpi", fontScale = 1f)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class ReleaseNextAppearanceGridNormalUiTest : ReleaseNextAppearanceGridFixture() {
+    @Test fun savedSwissChoiceAt390() = verify(390, 1f, 4, true)
 }
