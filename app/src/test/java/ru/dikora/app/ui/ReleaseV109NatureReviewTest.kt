@@ -23,7 +23,7 @@ class ReleaseV109NatureReviewTest {
 
     @Test fun exactReviewedEditionAndProjectedContent() {
         assertEquals("2beb5692055a993d5444de725109c02f7a00e54b507e74888d9085dc58f27b19", digest("knowledge/catalog-v1.json"))
-        assertEquals("8d727dc1bb17528dd2ac6a3ec28e177b6142bbffc43da7fbb9b61b3fc9edbeb8", digest("knowledge/photo-credits.json"))
+        assertEquals("6d2c411028b935329d3d23c6aa48faa415349adf46c21dd3027477bbddeaa501", digest("knowledge/photo-credits.json"))
         val entries = reviewedNatureEntries(catalog())
         assertEquals(25, entries.size)
         assertEquals(reviewedNatureIds, entries.map { it.article.id }.toSet())

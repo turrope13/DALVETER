@@ -42,7 +42,8 @@ internal enum class ReleaseV1FishingRegion(val label: String) {
     MARI_EL("Республика Марий Эл"), CHUVASHIA("Чувашская Республика — Чувашия"),
     MORDOVIA("Республика Мордовия"), PENZA("Пензенская область"),
     SARATOV("Саратовская область"), ORENBURG("Оренбургская область"),
-    KIROV("Кировская область"), PERM("Пермский край")
+    KIROV("Кировская область"), PERM("Пермский край"),
+    DAGESTAN("Республика Дагестан"), CHECHNYA("Чеченская Республика")
 }
 internal data class ReleaseV1FishingSource(val label: String, val url: String)
 private const val fishingIndex = "https://fish.gov.ru/dokumenty/spravochnaya-informacziya/"
@@ -93,7 +94,7 @@ private val releaseV1FishingRuleRows = listOf(
     ReleaseV1FishingRule("sakhalin-590", ReleaseV1FishingRegion.SAKHALIN, setOf("fish-pink-salmon"),
         "Восточно-Сахалинская подзона", null,
         "Приказ № 590 от 07.09.2026 меняет правила вылова горбуши. Обновления вступают в силу 11.12.2026 и 01.03.2027, а конкретный срок для вида требует проверки применимого пункта.", sakhalinSource, "02.12.2026")
-) + releaseV1MoscowRegionalRows + releaseV1VolgaOrderRows + releaseV1AdditionalBasinRows + releaseV1FurtherBasinRows + releaseV1WesternRegionalRows + releaseV1KamaRegionalRows + releaseV1MiddleVolgaRegionalRows + releaseV1SuraRegionalRows + releaseV1EasternVolgaRegionalRows + releaseV1UpperKamaRegionalRows
+) + releaseV1MoscowRegionalRows + releaseV1VolgaOrderRows + releaseV1AdditionalBasinRows + releaseV1FurtherBasinRows + releaseV1WesternRegionalRows + releaseV1KamaRegionalRows + releaseV1MiddleVolgaRegionalRows + releaseV1SuraRegionalRows + releaseV1EasternVolgaRegionalRows + releaseV1UpperKamaRegionalRows + releaseV1CaucasusRegionalRows
 internal fun releaseV1FishingRulesFor(articleId: String, region: ReleaseV1FishingRegion): List<ReleaseV1FishingRule> =
     releaseV1FishingRuleRows.filter { it.region == region && (it.articleIds.isEmpty() || articleId in it.articleIds) }
 
@@ -123,7 +124,8 @@ private val fishingRegionByDirectoryId = mapOf(
     "RU-ME" to ReleaseV1FishingRegion.MARI_EL, "RU-CU" to ReleaseV1FishingRegion.CHUVASHIA,
     "RU-MO" to ReleaseV1FishingRegion.MORDOVIA, "RU-PNZ" to ReleaseV1FishingRegion.PENZA,
     "RU-SAR" to ReleaseV1FishingRegion.SARATOV, "RU-ORE" to ReleaseV1FishingRegion.ORENBURG,
-    "RU-KIR" to ReleaseV1FishingRegion.KIROV, "RU-PER" to ReleaseV1FishingRegion.PERM
+    "RU-KIR" to ReleaseV1FishingRegion.KIROV, "RU-PER" to ReleaseV1FishingRegion.PERM,
+    "RU-DA" to ReleaseV1FishingRegion.DAGESTAN, "RU-CE" to ReleaseV1FishingRegion.CHECHNYA
 )
 internal fun releaseV1FishingPlaces(query: String): List<ReleaseV1FishingPlace> {
     fun normalize(text: String) = text.trim().lowercase(Locale.ROOT).replace('ё', 'е')
