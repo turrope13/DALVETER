@@ -7,8 +7,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.IOException
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -118,5 +120,47 @@ class WeatherGatewayCommitBoundaryTest {
         }, { now })
         assertTrue(bridge.refreshRegion("RU-MOW", { true }, current::get) is WeatherUiState.ChangedLocationPending)
         assertTrue((storage.load() as WeatherLoadResult.Success).forecasts.isEmpty())
+    }
+
+    @Test fun timeoutErrorOfflineAndEmptyCacheDoNotInventForecast() {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val prefs = ctx.getSharedPreferences(SharedPreferencesWeatherStorage.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        assertTrue(prefs.edit().clear().commit())
+        val storage = SharedPreferencesWeatherStorage(ctx)
+        val calls = AtomicInteger()
+        val timeout = WeatherGatewayRepositoryBridge(storage, { _, _ ->
+            calls.incrementAndGet()
+            throw IOException("Превышено время ожидания ответа")
+        }, { now })
+        val timedOut = timeout.refreshRegion("RU-MOW", { true }, { true })
+        assertTrue(timedOut is WeatherUiState.ProviderUnavailable)
+        assertEquals("Превышено время ожидания ответа.", (timedOut as WeatherUiState.ProviderUnavailable).detail)
+        assertEquals(1, calls.get())
+        assertTrue((storage.load() as WeatherLoadResult.Success).forecasts.isEmpty())
+
+        val failed = WeatherGatewayRepositoryBridge(storage, { _, _ ->
+            throw IOException("connection reset")
+        }, { now }).refreshRegion("RU-MOW", { true }, { true })
+        assertEquals(
+            "Не удалось подключиться к погодному сервису.",
+            (failed as WeatherUiState.ProviderUnavailable).detail,
+        )
+
+        calls.set(0)
+        val offline = timeout.refreshRegion("RU-MOW", { true }, { true }, networkAvailable = { false })
+        assertTrue(offline is WeatherUiState.OfflineWithoutData)
+        assertEquals(0, calls.get())
+
+        val seeded = WeatherGatewayRepositoryBridge(storage, { _, _ -> WeatherGatewayHttpResult.Ok(validMow) }, { now })
+        assertTrue(seeded.refreshRegion("RU-MOW", { true }, { true }) is WeatherUiState.FreshOnline)
+        val expired = now + 4_000_000L
+        calls.set(0)
+        val staleOffline = WeatherGatewayRepositoryBridge(storage, { _, _ ->
+            calls.incrementAndGet()
+            throw IOException("Превышено время ожидания ответа")
+        }, { expired }).refreshRegion("RU-MOW", { true }, { true }, networkAvailable = { false })
+        assertTrue(staleOffline is WeatherUiState.StaleOffline)
+        assertEquals(0, calls.get())
+        assertEquals(1, (storage.load() as WeatherLoadResult.Success).forecasts.size)
     }
 }

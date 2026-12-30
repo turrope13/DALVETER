@@ -230,6 +230,7 @@ internal class WeatherGatewayRepositoryBridge(
         isConsentGranted: () -> Boolean,
         isSelectionStillCurrent: () -> Boolean,
         checkCancellation: () -> Unit = {},
+        networkAvailable: () -> Boolean = { true },
     ): WeatherUiState {
         val center = WeatherGatewayDecoder.centerFor(regionId)
             ?: return WeatherUiState.UnknownLocation("Для региона «$regionId» нет опорного города.")
@@ -258,6 +259,14 @@ internal class WeatherGatewayRepositoryBridge(
                 WeatherUiState.StaleOffline(center, cached, "Онлайн-загрузка отключена. Показаны последние сохранённые данные.")
             } else {
                 WeatherUiState.NoConsent(center)
+            }
+        }
+
+        if (!networkAvailable()) {
+            return if (cached != null && forecastCacheUsable(cached, nowStart)) {
+                WeatherUiState.StaleOffline(center, cached, "Сеть отключена. Показаны последние сохранённые данные.")
+            } else {
+                WeatherUiState.OfflineWithoutData(center)
             }
         }
 
@@ -347,10 +356,10 @@ internal class WeatherGatewayRepositoryBridge(
             if (!isConsentGranted()) WeatherUiState.NoConsent(center)
             else if (!isSelectionStillCurrent()) WeatherUiState.ChangedLocationPending(center)
             else fallbackOrError(center, cached, clock(), WeatherUiState.InvalidSchema(center))
-        } catch (_: Exception) {
+        } catch (error: Exception) {
             fallbackOrError(
                 center, cached, clock(),
-                WeatherUiState.ProviderUnavailable(center, "Не удалось подключиться к погодному сервису."),
+                WeatherUiState.ProviderUnavailable(center, weatherTransportFailureDetail(error)),
             )
         }
     }
