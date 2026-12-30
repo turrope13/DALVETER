@@ -1004,6 +1004,87 @@ class BackupArchiveManager internal constructor(
           catch (_: Exception) { true }
     }
 
+    /**
+     * No WEATHER archive media writer has a proven owner/reference transaction.
+     * Reject every WEATHER media namespace spelling, including legacy flat paths.
+     * Metadata may retain only an already-owned, uniquely referenced local JPEG.
+     * Bounded local evidence is not archived-byte identity or cross-store atomicity.
+     */
+    private fun hasUnsafeWeatherPhotoApply(
+        jsonEntries: Map<String, String>,
+        mediaFiles: List<Pair<String, ByteArray>>,
+        checkCancellation: () -> Unit
+    ): Boolean {
+        if (mediaFiles.any { (path, _) -> path.startsWith("media/photos/weather/", ignoreCase = true) }) return true
+        val raw = jsonEntries["data/weather.json"] ?: return false
+        // Match the existing WEATHER reader's selected snapshot precedence.
+        val snapshot = try {
+            val root = JSONObject(raw)
+            val snapshotStr = root.optJSONObject("stores")?.optJSONObject("dikora_weather")
+                ?.optJSONObject("weather_v1")?.optString("value")?.takeIf(String::isNotBlank)
+                ?: root.optJSONObject("stores")?.optString("dikora_weather")
+                    ?.let { runCatching { JSONObject(it).optString("weather_v1") }.getOrNull() }?.takeIf(String::isNotBlank)
+            snapshotStr?.let(::JSONObject)
+        } catch (_: JSONException) { null }
+          catch (_: IllegalArgumentException) { null }
+        val rows = snapshot?.optJSONArray("observations") ?: JSONArray()
+        val incoming = mutableListOf<Pair<String, String>>()
+        for (i in 0 until rows.length()) {
+            checkCancellation()
+            val row = rows.optJSONObject(i) ?: continue
+            val id = row.optString("id").takeIf(String::isNotBlank) ?: continue
+            if (!row.has("photoFileName") || row.isNull("photoFileName")) continue
+            val name = row.opt("photoFileName") as? String ?: return true
+            if (name.isBlank() || name == "null") continue
+            if (!ru.dikora.app.data.isSafeLocalPhotoName(name) || !name.endsWith(".jpg")) return true
+            incoming += id to name
+        }
+        if (incoming.isEmpty()) return false
+        if (incoming.map { it.first }.distinct().size != incoming.size ||
+            incoming.map { it.second }.distinct().size != incoming.size) return true
+        return try {
+            checkCancellation()
+            val local = SharedPreferencesWeatherStorage(context).load() as? WeatherLoadResult.Success ?: return true
+            val localById = local.observations.associateBy { it.id }
+            val files = context.filesDir.canonicalFile
+            val weather = File(files, "weather")
+            val directory = File(weather, "photos")
+            if (java.nio.file.Files.isSymbolicLink(weather.toPath()) || weather.canonicalFile.parentFile != files ||
+                java.nio.file.Files.isSymbolicLink(directory.toPath()) || directory.canonicalFile.parentFile != weather.canonicalFile) return true
+            // Conservative caps matching WeatherPhotoStore's private limits (5 MiB,
+            // 30 MiB total, 1600px edge). Read exact bounded bytes, not just a filename.
+            var remainingBytes = 30L * 1024L * 1024L
+            for ((id, name) in incoming) {
+                checkCancellation()
+                if (localById[id]?.photoFileName != name || local.observations.count { it.photoFileName == name } != 1) return true
+                val file = File(directory, name)
+                val size = file.length()
+                if (file.canonicalFile.parentFile != directory.canonicalFile ||
+                    !java.nio.file.Files.isRegularFile(file.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS) ||
+                    !file.canRead() || size !in 4L..minOf(5L * 1024L * 1024L, remainingBytes)) return true
+                val bytes = ByteArray(size.toInt())
+                file.inputStream().buffered().use { input ->
+                    var offset = 0
+                    while (offset < bytes.size) {
+                        checkCancellation()
+                        val count = input.read(bytes, offset, minOf(8192, bytes.size - offset))
+                        if (count <= 0) return true
+                        offset += count
+                    }
+                    if (input.read() != -1) return true
+                }
+                val image = inspectImage(bytes.copyOf(minOf(bytes.size, 4096)), "WEATHER local photo")
+                if (image.status != BackupVerificationStatus.VALID || image.mimeType != "image/jpeg" ||
+                    image.width !in 1..1600 || image.height !in 1..1600 ||
+                    (bytes[bytes.lastIndex - 1].toInt() and 0xFF) != 0xFF ||
+                    (bytes.last().toInt() and 0xFF) != 0xD9) return true
+                remainingBytes -= size
+            }
+            false
+        } catch (cancelled: java.util.concurrent.CancellationException) { throw cancelled }
+          catch (_: Exception) { true }
+    }
+
     internal suspend fun applyPayload(
         jsonEntries: Map<String, String>,
         mediaFiles: List<Pair<String, ByteArray>>,
@@ -1058,6 +1139,13 @@ class BackupArchiveManager internal constructor(
             return BackupRestoreOutcome(
                 status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
                 errorMessage = "GEAR_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий снаряжения пока не подтверждено. Данные не изменены."
+            )
+        }
+        val weatherPreflightJob = currentCoroutineContext()[Job]
+        if (hasUnsafeWeatherPhotoApply(jsonEntries, mediaFiles) { weatherPreflightJob?.ensureActive(); Unit }) {
+            return BackupRestoreOutcome(
+                status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
+                errorMessage = "WEATHER_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий погоды пока не подтверждено. Данные не изменены."
             )
         }
         var placesCount = 0
