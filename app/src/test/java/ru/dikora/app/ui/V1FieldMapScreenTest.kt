@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import java.lang.reflect.Proxy
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
@@ -48,7 +49,7 @@ class V1FieldMapScreenTest {
         }
         compose.onNodeWithText("Открыть локальные карты").assertDoesNotExist()
         compose.onNodeWithText("Полевые инструменты").assertDoesNotExist()
-        compose.onNodeWithText("Подробная карта по интернету").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Подробная карта по интернету").performScrollTo().assertIsDisplayed().performClick()
         compose.waitUntil(10_000) { calls.get() > 0 }
         assertTrue(request.get().points.isEmpty())
         compose.onNodeWithText("Отключить онлайн-карту").performClick()
@@ -69,7 +70,7 @@ class V1FieldMapScreenTest {
         compose.onNodeWithText("Тестовое хозяйство").assertIsDisplayed()
         compose.onNodeWithText("Офис · не границы угодья").assertIsDisplayed()
         compose.runOnIdle { assertEquals(0, calls.get()); assertNull(request.get()) }
-        compose.onNodeWithText("Подробная карта по интернету").performClick()
+        compose.onNodeWithText("Подробная карта по интернету").performScrollTo().performClick()
         compose.waitUntil(10_000) { calls.get() > 0 }
         val point = request.get().points.single()
         assertEquals(selected.coordinates, point.coordinates)
