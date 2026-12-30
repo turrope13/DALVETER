@@ -15,8 +15,8 @@ class KnowledgeR59BundledPhotosTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val catalog = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
         val byId = catalog.articles.associateBy { it.id }
-        val expected = mapOf("fish-perch-eu" to 2, "fish-amur-pike" to 3, "birds-snipe" to 2,
-            "bird-mallard" to 2, "mammals-wild-boar" to 2, "mammal-moose" to 2)
+        val expected = mapOf("fish-perch-eu" to 3, "fish-amur-pike" to 3, "birds-snipe" to 3,
+            "bird-mallard" to 3, "mammals-wild-boar" to 3, "mammal-moose" to 3)
         val paths = mutableSetOf<String>()
         for ((id, count) in expected) {
             val cover = requireNotNull(byId.getValue(id).imageAssetPath)
@@ -29,13 +29,13 @@ class KnowledgeR59BundledPhotosTest {
                 assertTrue(id, photo.author.isNotBlank() && photo.licenseUrl.isNotBlank() && photo.source.isNotBlank())
             }
         }
-        assertEquals(13, paths.size)
+        assertEquals(18, paths.size)
     }
 
     @Test fun v108AdditionalFishGalleriesHaveVerifiedDistinctImages() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val articles = AssetKnowledgeCatalogProvider(context).load().getOrThrow().articles.associateBy { it.id }
-        val expected = mapOf("fish-pike" to 3, "fish-zander" to 2, "fish-bream" to 3)
+        val expected = mapOf("fish-pike" to 3, "fish-zander" to 3, "fish-bream" to 3)
         val paths = mutableSetOf<String>()
         for ((id, count) in expected) {
             val cover = requireNotNull(articles.getValue(id).imageAssetPath)
@@ -45,7 +45,7 @@ class KnowledgeR59BundledPhotosTest {
             assertEquals(id, cover, gallery.photos.first().path)
             gallery.photos.forEach { assertTrue(id, paths.add(it.path)) }
         }
-        assertEquals(8, paths.size)
+        assertEquals(9, paths.size)
     }
 
     @Test fun v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos() {
@@ -134,5 +134,35 @@ class KnowledgeR59BundledPhotosTest {
         }
         assertTrue(BundledKnowledgePhotoCredits.gallery(context, covers.first().id,
             requireNotNull(covers.last().imageAssetPath)).photos.isEmpty())
+    }
+
+    @Test fun v119SixThirdPhotosKeepOriginalOrderAndExactCredits() {
+        data class Admission(val id: String, val hashes: List<String>, val author: String, val license: String, val source: String)
+        val expected = listOf(
+            Admission("mammal-moose", listOf("8a917abef5f2d0cd29a3f918a67e13c7fa7f1c1c0f4fd91804b10ece8a58da58", "1155c91fa7962d0a6a3bbad1671a1ee88c8ffadf827834c2beb454631f911237", "88d2a482d7be61327dc6cb07f9c5aa6b8592fba703afee7f4468ec443fe82eef"), "Anders Henrikson", "CC-BY-2.0", "https://commons.wikimedia.org/wiki/File:G%C3%A5rdsj%C3%B6_%C3%A4lgpark_2014_(14046966758).jpg"),
+            Admission("bird-mallard", listOf("b49e156b731f3405baec7aefa554b3cdf917216143a33fd52af46094a7409f28", "e3f12a79850a45aa57b14b3626bfa31ec3ab34fb06766afcc3bc3ae7bd7447d3", "c360fc902593f988c005534ab34e8266d58d89f0468f01bd1939030fbfb3d245"), "Michael Gäbler", "CC-BY-3.0", "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_female_(Linnaeus_1758).jpg"),
+            Admission("mammals-wild-boar", listOf("3670955bd34ff156c28364dcfd491833289f1421ab20068d71ea5292603937ad", "abae0a812ac63598fa509f45e6929cac6c7a31d3521d0ea28471fcb91efc69e4", "45ecf8dcdf97482ae86599225242ac4eb1dd52725187602c690b77450fa08836"), "Flocci Nivis", "CC-BY-4.0", "https://commons.wikimedia.org/wiki/File:20190716_Sus_scrofa_01.jpg"),
+            Admission("birds-snipe", listOf("8b855614b3627c37500a6417908280bd5b734855b516da0e61b5868cfd88eaa3", "a8c0e0cd4919dcbe5cd3cd51e93d7e305949dbd1b7ed838fc3af4fbd02fd15e0", "e2764b2d223b5347f0476571325875b42a9d808f4843f2206237dd5c96651aa8"), "Axel Kristinsson", "CC-BY-2.0", "https://commons.wikimedia.org/wiki/File:Common_Snipe_(3678485258).jpg"),
+            Admission("fish-perch-eu", listOf("c4de466721ecd32e60bd09505391025d75ffd9d965fca0623913d9eb1b0e8a6b", "bc0766c7590cdccd66595093380d46718d84e00b528a4a7d3fd46930c9e1c55d", "62becb0fef9491df3bddf0748bc67bb5f320d62f6e2cbfb3445d6df7321395fa"), "Gilles San Martin", "CC-BY-SA-2.0", "https://commons.wikimedia.org/wiki/File:Perca_fluviatilis_-_Perche_commune_-_European_perch.jpg"),
+            Admission("fish-zander", listOf("62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba", "eda7ae57bd1c51fb95b94d88739431978242aa93d83e90d91319895618492389", "8418c13157335a7cde5f165e4b6df93dfb29f546b1545a516963e9b8e5ada01f"), "Emőke Dénes", "CC-BY-SA-4.0", "https://commons.wikimedia.org/wiki/File:Hal_-_Sander_lucioperca_-_1.jpg"),
+        )
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val articles = AssetKnowledgeCatalogProvider(context).load().getOrThrow().articles.associateBy { it.id }
+        val paths = mutableSetOf<String>()
+        for (row in expected) {
+            val cover = requireNotNull(articles.getValue(row.id).imageAssetPath)
+            val gallery = BundledKnowledgePhotoCredits.gallery(context, row.id, cover)
+            assertEquals(row.id, 3, gallery.photos.size)
+            assertEquals(row.id, 0, gallery.omittedCount)
+            assertEquals(row.id, cover, gallery.photos.first().path)
+            assertEquals(row.id, row.hashes.map { "knowledge/photos/$it.webp" }, gallery.photos.map { it.path })
+            val third = gallery.photos.last()
+            assertEquals(row.id, Triple(row.author, row.license, row.source), Triple(third.author, third.license, third.source))
+            val grant = if (row.license.startsWith("CC-BY-SA")) "by-sa" else "by"
+            assertEquals(row.id, "https://creativecommons.org/licenses/$grant/${row.license.substringAfterLast('-')}", third.licenseUrl)
+            assertTrue(row.id, third.description.isNotBlank() && third.transformations.isNotBlank())
+            gallery.photos.forEach { assertTrue(row.id, paths.add(it.path)) }
+        }
+        assertEquals(18, paths.size)
     }
 }
