@@ -1,0 +1,161 @@
+{
+  "base": "16d544cf9a345f54fbbcd2005b29aa06e7949f7b",
+  "code_sha": "a22272ee36a4ab5361b4eaa8ef0481e48fcb15ec",
+  "pr": "https://github.com/turrope13/DALVETER/pull/446",
+  "profile": "debug V1=true NEXT=true nativeAi=false, Gradle 8.9, API 35, Robolectric SDK 34 for HubTest",
+  "registry": {
+    "status": "PASS",
+    "sources": 16,
+    "regions": 89,
+    "direct_candidates_regions": 9,
+    "business_links": 28,
+    "confirmed_legal_regions": 0,
+    "command": "python datahub/sources/check.py"
+  },
+  "lab": {
+    "status": "PASS",
+    "command": "bash datahub/lab.sh",
+    "seconds_unittest": 0.337,
+    "tests": [
+      "test_baseline (datahub.test_collector.CollectorTest.test_baseline)",
+      "test_formats (datahub.test_collector.CollectorTest.test_formats)",
+      "test_http (datahub.test_collector.CollectorTest.test_http)",
+      "test_reject (datahub.test_collector.CollectorTest.test_reject)",
+      "test_alerts (datahub.test_packages.Editorial.test_alerts)",
+      "test_all_types (datahub.test_packages.Editorial.test_all_types)",
+      "test_dates (datahub.test_packages.Editorial.test_dates)",
+      "test_manual (datahub.test_packages.Editorial.test_manual)",
+      "test_repeat_and_disconnect (datahub.test_packages.Inbox.test_repeat_and_disconnect)",
+      "test_block_unreviewed (datahub.test_packages.Packages.test_block_unreviewed)",
+      "test_end_to_end (datahub.test_packages.Packages.test_end_to_end)",
+      "test_interrupt_and_rollback (datahub.test_packages.Packages.test_interrupt_and_rollback)",
+      "test_no_unsigned_or_incompatible (datahub.test_packages.Packages.test_no_unsigned_or_incompatible)",
+      "test_omission_replay_conflict (datahub.test_packages.Packages.test_omission_replay_conflict)"
+    ]
+  },
+  "android": {
+    "status": "PASS",
+    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I datahub/tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.datahub.*' --tests '*KnowledgeRepositoryTest' --tests '*KnowledgeR59BundledPhotosTest'",
+    "fixtures": "python -m datahub.demo /tmp/dinterop",
+    "D001_FIXTURES": "/tmp/dinterop",
+    "seconds": 308.769,
+    "log_bytes": 12491,
+    "suites": [
+      {
+        "suite": "ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest",
+        "tests": 8,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 5.195,
+        "cases": [
+          "v119SixThirdPhotosKeepOriginalOrderAndExactCredits",
+          "v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos",
+          "v120ThreeCommonSpeciesHaveTwoAdditionalDistinctVerifiedPhotos",
+          "v122RuffCrucianAndGreatTitHaveTwoAdditionalDistinctVerifiedPhotos",
+          "v107SixSpeciesHaveRealAdditionalVerifiedPhotos",
+          "everyR59CoverResolvesOfflineThroughProductionGallery",
+          "v108AdditionalFishGalleriesHaveVerifiedDistinctImages",
+          "v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos"
+        ]
+      },
+      {
+        "suite": "ru.dikora.app.data.knowledge.KnowledgeRepositoryTest",
+        "tests": 26,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 6.734,
+        "cases": [
+          "offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded",
+          "russianCatalogFacetsAndPhotosAreConsistent",
+          "searchRanksTitlesAndSupportsReorderedRussianWords",
+          "stableIdsDoNotChangeAcrossContentUpdate",
+          "favoriteAndPersonalNoteAreStoredAndCanBeReopened",
+          "catalogAndRetiredPersonalRecordsUseOnePersonalRead",
+          "identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords",
+          "catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes",
+          "syntheticCatalogSizesSupportCombinedSearch",
+          "damagedPersonalStorageDoesNotPreventOfflineReading",
+          "corruptedCatalogueAndPersonalDataAreNotOverwritten",
+          "catalogueUpdatePreservesStableIdsAndPersonalData",
+          "searchSortsStableIdsAndChecksCancellationDuringRanking",
+          "duplicateCatalogUpdatePreservesExistingArticles",
+          "stableArticleOrderUsesIdForEquivalentRussianTitles",
+          "searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks",
+          "openingArticleAddsItToRecentlyViewed",
+          "personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp",
+          "failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData",
+          "catalogueCacheInvalidatesAcrossInstancesAndCorruption",
+          "openingArticleDoesNotReloadWholeCatalogueForHistory",
+          "damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite",
+          "confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead",
+          "firstLaunchCacheWriteFailureKeepsBundledArticlesReadable",
+          "unreadableBundleWarnsWhenStoredCatalogRemainsReadable",
+          "searchIncludesStructuredRussianRegionsAndSubjects"
+        ]
+      },
+      {
+        "suite": "ru.dikora.app.datahub.HubTest",
+        "tests": 3,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 7.748,
+        "cases": [
+          "localCheckAction",
+          "damagedCurrentSlotFallsBackAndUnknownSignerIsRejected",
+          "upgradeArchiveRecoverAndPreserveUserState"
+        ]
+      }
+    ],
+    "stderr": "Robolectric Invalid ID 0x00000000. Gradle deprecation warning."
+  },
+  "measured": {
+    "full": {
+      "manifest.json": 208,
+      "payload.json": 890891,
+      "signature.der": 71
+    },
+    "delta": {
+      "manifest.json": 206,
+      "payload.json": 8891,
+      "signature.der": 71
+    }
+  },
+  "interop_bytes": [
+    2026,
+    1166,
+    1149
+  ],
+  "not_run": [
+    "CI workflow_dispatch",
+    "emulator/device",
+    "production transport",
+    "full application suite",
+    "key rotation",
+    "OS notifications",
+    "power loss",
+    "WorkManager"
+  ],
+  "context_mode": {
+    "version": "2.2.25",
+    "index_bytes": 14944,
+    "index_response": 56,
+    "search_response": 1864,
+    "seconds": 0.083815,
+    "network_calls_seen": 0
+  },
+  "lint": {
+    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true :app:lintDebug",
+    "status": "PASS",
+    "counts": {
+      "Warning": 56,
+      "Information": 32
+    },
+    "donor": [],
+    "seconds": 321.852,
+    "errors": 0
+  },
+  "jdk": "21.0.13.1"
+}
