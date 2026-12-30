@@ -126,3 +126,14 @@ class Pilot(unittest.TestCase):
                         self.assertEqual(links[key]["access"], "manual_only")
                         self.assertTrue(links[key]["scope"] == "*" or row["id"] in links[key]["scope"].split("|"))
         self.assertEqual(set(regions["RU-TUL"]["basin_candidates"].split("|")), {"basin-ach", "basin-vk"})
+
+    def test_preflight_guards_against_reusing_catalog_ids_or_revisions(self):
+        from .audit_catalog import audit, BUNDLED
+        self.assertTrue(audit(BUNDLED)["pilot_preflight"])
+        local = self.root / "catalog.json"
+        for revision, key in [(62, "other"), (61, "lab-perch")]:
+            local.write_bytes(encode(dict(revision=revision, articles=[{"id": key}])))
+            self.assertFalse(audit(local)["pilot_preflight"])
+        local.write_bytes(encode(dict(revision=61, articles=[{"id": "a"}, {"id": "a"}])))
+        with self.assertRaises(ValueError):
+            audit(local)

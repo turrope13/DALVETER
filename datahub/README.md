@@ -1,5 +1,7 @@
 # D001 · Контракт локальных данных
 
+Для локальной редакционной проверки D002 см. [сценарий пилота](D002.md).
+
 Статус лабораторный. Все примеры синтетические. [Аудит](SOURCES.md) · [Реестр](sources/registry.csv) · [Матрица](sources/regions.csv) · [Сбор](COLLECTOR.md) · [JSON Schema](record-v1.schema.json)
 
 ~~~mermaid
