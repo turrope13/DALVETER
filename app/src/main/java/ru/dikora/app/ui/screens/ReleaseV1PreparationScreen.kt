@@ -1,6 +1,8 @@
 package ru.dikora.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -8,6 +10,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -51,6 +54,9 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
     var problem by remember { mutableStateOf<String?>(null) }
     var templatesExpanded by rememberSaveable { mutableStateOf(false) }
     var statusNote by remember { mutableStateOf<String?>(null) }
+    var editingId by rememberSaveable { mutableStateOf<String?>(null) }
+    var editingOriginal by rememberSaveable { mutableStateOf("") }
+    var editingDraft by rememberSaveable { mutableStateOf("") }
 
     suspend fun refresh() {
         busy = true
@@ -270,6 +276,13 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
                             )
                         }
                         IconButton(
+                            onClick = { editingId = item.id; editingOriginal = item.title; editingDraft = item.title },
+                            enabled = !busy,
+                            modifier = Modifier.size(48.dp).testTag("v129-preparation-rename-${item.id}"),
+                        ) {
+                            Icon(Icons.Rounded.Edit, contentDescription = "Переименовать ${item.title}", tint = tokens.mutedInk)
+                        }
+                        IconButton(
                             onClick = { change({ store.delete(item.id) }) },
                             enabled = !busy,
                             modifier = Modifier.size(48.dp),
@@ -306,5 +319,49 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
                 }
             }
         }
+    }
+    editingId?.let { id ->
+        val current = checklist.singleOrNull { it.id == id }
+        val conflict = ready && current?.title != editingOriginal
+        val invalidEdit = editingDraft.length > ReleaseV1PreparationStore.MAX_TITLE ||
+            editingDraft.any { it.isISOControl() }
+        AlertDialog(
+            onDismissRequest = { if (!busy) editingId = null },
+            title = { Text("Переименовать") },
+            text = {
+                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = editingDraft,
+                        onValueChange = { editingDraft = it.take(ReleaseV1PreparationStore.MAX_TITLE + 1) },
+                        modifier = Modifier.fillMaxWidth().testTag("v129-preparation-rename-input"),
+                        label = { Text("Название") }, singleLine = true,
+                        enabled = !busy, isError = invalidEdit,
+                    )
+                    if (invalidEdit) Text("До 100 символов, одна строка", color = MaterialTheme.colorScheme.error)
+                    if (!ready && !busy) {
+                        Text(problem ?: "Обновите список перед повтором.", color = MaterialTheme.colorScheme.error)
+                        OutlinedButton(onClick = { if (!busy) scope.launch { refresh() } },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v129-preparation-rename-refresh")) {
+                            Text("Обновить список")
+                        }
+                    }
+                    if (conflict) Text("Название изменилось или вещь удалена. Закройте окно и откройте нужную вещь заново.",
+                        color = MaterialTheme.colorScheme.error)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val original = editingOriginal
+                    val title = editingDraft
+                    change({ store.rename(id, original, title) }) { editingId = null; statusNote = "Название сохранено." }
+                }, enabled = ready && !busy && !conflict && !invalidEdit && editingDraft.isNotBlank() && editingDraft.trim() != editingOriginal,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("v129-preparation-rename-save")) { Text("Сохранить") }
+            },
+            dismissButton = {
+                TextButton(onClick = { if (!busy) editingId = null }, enabled = !busy,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("v129-preparation-rename-cancel")) { Text("Отмена") }
+            },
+        )
     }
 }
