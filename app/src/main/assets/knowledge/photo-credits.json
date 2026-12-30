@@ -547,7 +547,33 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/7b99a0ff00cae38033c1d46e10a55419165ec164149d1b7db44340749ca0e7da.webp",
-    "sha256": "7b99a0ff00cae38033c1d46e10a55419165ec164149d1b7db44340749ca0e7da"
+    "sha256": "7b99a0ff00cae38033c1d46e10a55419165ec164149d1b7db44340749ca0e7da",
+    "gallery": [
+      {
+        "author": "Bouke ten Cate",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rode_vos_-_red_fox_-_Vulpes_vulpes.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Rode_vos_-_red_fox_-_Vulpes_vulpes.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "description": "Лисица обыкновенная (Vulpes vulpes), общий план, животное в естественной среде, Испания.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/e78b4e6749fbcb6a32c1f7862f0aaf38c443db83cc43dc1ab37f8a30b3979d4c.webp",
+        "sha256": "e78b4e6749fbcb6a32c1f7862f0aaf38c443db83cc43dc1ab37f8a30b3979d4c"
+      },
+      {
+        "author": "Jerzy Strzelecki",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes,_Lodz(Poland)(js).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Vulpes_vulpes%2C_Lodz%28Poland%29%28js%29.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "description": "Лисица обыкновенная (Vulpes vulpes), боковой ракурс среди сухой травы, Польша.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/894b24097480cd9be0b874b1befb5f058a5aa82dd0239688440ce0ce21dcfa97.webp",
+        "sha256": "894b24097480cd9be0b874b1befb5f058a5aa82dd0239688440ce0ce21dcfa97"
+      }
+    ]
   },
   "mammals-brown-hare": {
     "author": "Nagusb",
@@ -935,7 +961,33 @@
     "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/d0ed9e7f3e9c12553c84889a095e96565ee6be7224f40c03515abf377b9d3ae8.webp",
-    "sha256": "d0ed9e7f3e9c12553c84889a095e96565ee6be7224f40c03515abf377b9d3ae8"
+    "sha256": "d0ed9e7f3e9c12553c84889a095e96565ee6be7224f40c03515abf377b9d3ae8",
+    "gallery": [
+      {
+        "author": "Philipp Speck",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lynx-lynx.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Lynx-lynx.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Рысь (Lynx lynx), сидящая особь, фронтальный ракурс; видны кисточки на ушах.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/65f05fbae531972127ffd21fc1882d5831f33b8f191e2d27517787bb59925496.webp",
+        "sha256": "65f05fbae531972127ffd21fc1882d5831f33b8f191e2d27517787bb59925496"
+      },
+      {
+        "author": "Nicolas BALDECK (MediAtta)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male_Lynx_lynx_resting_in_tree.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Male_Lynx_lynx_resting_in_tree.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Рысь (Lynx lynx), самец отдыхает на дереве в Альпийском зоопарке Инсбрука, Австрия.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/56cff1afb5de6745b86c089cfa5717ec506ff575a630b67a42df3fadf5dd71d1.webp",
+        "sha256": "56cff1afb5de6745b86c089cfa5717ec506ff575a630b67a42df3fadf5dd71d1"
+      }
+    ]
   },
   "mammals-raccoon-dog": {
     "author": "Ryzhkov Sergey",
@@ -1837,7 +1889,33 @@
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp",
-    "sha256": "efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03"
+    "sha256": "efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03",
+    "gallery": [
+      {
+        "author": "George Chernilevsky",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rutilus_rutilus_2022_G1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Rutilus_rutilus_2022_G1.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "description": "Плотва (Rutilus rutilus), вид сбоку в аквариуме; видны окраска глаз и плавников.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/b68e9663fc69ae0aa7d836acfd3d9e9a608546fca5a1e567559bdbe0be645166.webp",
+        "sha256": "b68e9663fc69ae0aa7d836acfd3d9e9a608546fca5a1e567559bdbe0be645166"
+      },
+      {
+        "author": "kallerna",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_Roach.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Common_Roach.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Плотва (Rutilus rutilus), боковой ракурс экземпляра на траве.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/f793a051a7d98550457715d6950ebee616856b95a4853a4227da2c76674e5320.webp",
+        "sha256": "f793a051a7d98550457715d6950ebee616856b95a4853a4227da2c76674e5320"
+      }
+    ]
   },
   "fish-whitefish": {
     "author": "Tigerente",

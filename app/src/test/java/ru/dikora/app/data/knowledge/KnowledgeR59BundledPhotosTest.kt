@@ -165,4 +165,32 @@ class KnowledgeR59BundledPhotosTest {
         }
         assertEquals(18, paths.size)
     }
+
+    @Test fun v120ThreeCommonSpeciesHaveTwoAdditionalDistinctVerifiedPhotos() {
+        data class Admission(val id: String, val hashes: List<String>, val credits: List<Triple<String, String, String>>)
+        val expected = listOf(
+            Admission("mammal-red-fox", listOf("7b99a0ff00cae38033c1d46e10a55419165ec164149d1b7db44340749ca0e7da", "e78b4e6749fbcb6a32c1f7862f0aaf38c443db83cc43dc1ab37f8a30b3979d4c", "894b24097480cd9be0b874b1befb5f058a5aa82dd0239688440ce0ce21dcfa97"), listOf(Triple("Bouke ten Cate", "CC-BY-4.0", "https://commons.wikimedia.org/wiki/File:Rode_vos_-_red_fox_-_Vulpes_vulpes.jpg"), Triple("Jerzy Strzelecki", "CC-BY-3.0", "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes,_Lodz(Poland)(js).jpg"))),
+            Admission("mammal-eurasian-lynx", listOf("d0ed9e7f3e9c12553c84889a095e96565ee6be7224f40c03515abf377b9d3ae8", "65f05fbae531972127ffd21fc1882d5831f33b8f191e2d27517787bb59925496", "56cff1afb5de6745b86c089cfa5717ec506ff575a630b67a42df3fadf5dd71d1"), listOf(Triple("Philipp Speck", "CC-BY-SA-3.0", "https://commons.wikimedia.org/wiki/File:Lynx-lynx.jpg"), Triple("Nicolas BALDECK (MediAtta)", "CC-BY-SA-4.0", "https://commons.wikimedia.org/wiki/File:Male_Lynx_lynx_resting_in_tree.jpg"))),
+            Admission("fish-roach", listOf("efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03", "b68e9663fc69ae0aa7d836acfd3d9e9a608546fca5a1e567559bdbe0be645166", "f793a051a7d98550457715d6950ebee616856b95a4853a4227da2c76674e5320"), listOf(Triple("George Chernilevsky", "CC-BY-4.0", "https://commons.wikimedia.org/wiki/File:Rutilus_rutilus_2022_G1.jpg"), Triple("kallerna", "CC-BY-SA-3.0", "https://commons.wikimedia.org/wiki/File:Common_Roach.JPG"))),
+        )
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val articles = AssetKnowledgeCatalogProvider(context).load().getOrThrow().articles.associateBy { it.id }
+        val paths = mutableSetOf<String>()
+        for (row in expected) {
+            val cover = requireNotNull(articles.getValue(row.id).imageAssetPath)
+            val gallery = BundledKnowledgePhotoCredits.gallery(context, row.id, cover)
+            assertEquals(row.id, 3, gallery.photos.size)
+            assertEquals(row.id, 0, gallery.omittedCount)
+            assertEquals(row.id, cover, gallery.photos.first().path)
+            assertEquals(row.id, row.hashes.map { "knowledge/photos/$it.webp" }, gallery.photos.map { it.path })
+            assertEquals(row.id, row.credits, gallery.photos.drop(1).map { Triple(it.author, it.license, it.source) })
+            for (photo in gallery.photos.drop(1)) {
+                val grant = if (photo.license.startsWith("CC-BY-SA")) "by-sa" else "by"
+                assertEquals(row.id, "https://creativecommons.org/licenses/$grant/${photo.license.substringAfterLast('-')}", photo.licenseUrl)
+                assertTrue(row.id, photo.description.isNotBlank() && photo.transformations.isNotBlank())
+            }
+            gallery.photos.forEach { assertTrue(row.id, paths.add(it.path)) }
+        }
+        assertEquals(9, paths.size)
+    }
 }
