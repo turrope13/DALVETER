@@ -1315,10 +1315,10 @@ private val swissFeaturedBases=listOf(AppearanceBasePalette.SWISS,AppearanceBase
 private fun SwissAppearanceFeaturedGrid(selected:AppearanceBasePalette,enabled:Boolean,tokens:DalveterSwissTokens,onSelect:(AppearanceBasePalette)->Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val font=LocalDensity.current.fontScale
-        val columns=dikoraTileColumns(maxWidth.value,font,4,76f,8f)
+        val columns=dikoraTileColumns(maxWidth.value,font,4,66f,8f)
         Column(Modifier.fillMaxWidth().selectableGroup().dvTestTag("appearance-swiss-featured-bases"),verticalArrangement=Arrangement.spacedBy(10.dp)) {
             swissFeaturedBases.chunked(columns).forEach { group ->
-                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                     group.forEach { base ->
                         val active=base==selected
                         val caption=when(base) {
@@ -1335,7 +1335,7 @@ private fun SwissAppearanceFeaturedGrid(selected:AppearanceBasePalette,enabled:B
                         val asset=if(base==AppearanceBasePalette.SWISS) "images/dalveter/swiss/weather_panorama.webp" else requireNotNull(dalveterV2ThemeArtworkPath(base))
                         val tileSurfaces = rememberDalveterSurfaces()
                         Surface(
-                            modifier = Modifier.weight(1f).heightIn(min = DikoraTokens.touchTarget)
+                            modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = DikoraTokens.touchTarget)
                                 .dvTestTag("appearance-base-" + base.name)
                                 .selectable(selected = active, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(base) }),
                             shape = RoundedCornerShape(DalveterRadius.control),
@@ -1357,7 +1357,7 @@ private fun SwissAppearanceFeaturedGrid(selected:AppearanceBasePalette,enabled:B
                                 }
                                 Text(caption, modifier = Modifier.fillMaxWidth().padding(bottom = 3.dp),
                                     textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = if (active) tokens.accentText else tokens.ink)
                             }
                         }

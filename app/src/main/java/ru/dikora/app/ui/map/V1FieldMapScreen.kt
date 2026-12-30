@@ -11,6 +11,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
@@ -107,6 +111,15 @@ internal fun V1FieldMapScreen(
     // Network consent applies only while this map view is open.
     var online by remember { mutableStateOf(false) }
     var rendererError by remember(selectedGround, online) { mutableStateOf("") }
+    var overviewScale by rememberSaveable { mutableFloatStateOf(OverviewCamera.Home.scale) }
+    var overviewFocusX by rememberSaveable { mutableFloatStateOf(OverviewCamera.Home.focusX) }
+    var overviewFocusY by rememberSaveable { mutableFloatStateOf(OverviewCamera.Home.focusY) }
+    val overviewCamera = overviewCamera(overviewScale, overviewFocusX, overviewFocusY)
+    fun moveOverview(next: OverviewCamera) {
+        overviewScale = next.scale
+        overviewFocusX = next.focusX
+        overviewFocusY = next.focusY
+    }
     val attribution = LocalUriHandler.current
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
@@ -292,26 +305,102 @@ internal fun V1FieldMapScreen(
                 border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
             ) {
                 Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val groundFraction = selectedGround?.coordinates?.let(::v1OverviewFraction)
                     Box(
                         Modifier
                             .fillMaxWidth()
                             .aspectRatio(2f)
-                            .clip(RoundedCornerShape(DalveterRadius.control)),
+                            .clip(RoundedCornerShape(DalveterRadius.control))
+                            .testTag("overview-viewport"),
                     ) {
                         Image(
                             painter = painterResource(R.drawable.dv_starter_basemap),
                             contentDescription = "Обзор Северной Евразии",
                             contentScale = ContentScale.FillBounds,
-                            modifier = Modifier.matchParentSize(),
+                            modifier = Modifier.matchParentSize().graphicsLayer {
+                                scaleX = overviewCamera.scale
+                                scaleY = overviewCamera.scale
+                                translationX = (0.5f - overviewCamera.focusX) * size.width * overviewCamera.scale
+                                translationY = (0.5f - overviewCamera.focusY) * size.height * overviewCamera.scale
+                                transformOrigin = TransformOrigin(0.5f, 0.5f)
+                            },
                         )
-                        selectedGround?.coordinates?.let(::v1OverviewFraction)?.let { (x, y) ->
-                            val halo = MaterialTheme.colorScheme.onPrimary
-                            val dot = tokens.accent
-                            Canvas(Modifier.matchParentSize()) {
-                                val center = Offset(size.width * x, size.height * y)
-                                drawCircle(halo, 8.dp.toPx(), center)
-                                drawCircle(dot, 5.5.dp.toPx(), center)
+                        groundFraction?.let { (imageX, imageY) ->
+                            val (viewX, viewY) = overviewViewportFraction(overviewCamera, imageX, imageY)
+                            if (viewX in 0f..1f && viewY in 0f..1f) {
+                                val halo = MaterialTheme.colorScheme.onPrimary
+                                val dot = tokens.accent
+                                Canvas(Modifier.matchParentSize().testTag("overview-ground-dot")) {
+                                    val center = Offset(size.width * viewX, size.height * viewY)
+                                    drawCircle(halo, 8.dp.toPx(), center)
+                                    drawCircle(dot, 5.5.dp.toPx(), center)
+                                }
                             }
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
+                            onClick = { moveOverview(overviewZoomed(overviewCamera, 2f)) },
+                            enabled = overviewCamera.scale < OVERVIEW_MAX_SCALE - 0.01f,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-zoom-in"),
+                        ) { Text("Крупнее") }
+                        TextButton(
+                            onClick = { moveOverview(overviewZoomed(overviewCamera, 0.5f)) },
+                            enabled = overviewCamera.scale > OVERVIEW_MIN_SCALE + 0.01f,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-zoom-out"),
+                        ) { Text("Мельче") }
+                    }
+                    TextButton(
+                        onClick = { moveOverview(OverviewCamera.Home) },
+                        enabled = !overviewCamera.isHome(),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("overview-reset"),
+                    ) { Text("Весь обзор") }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
+                            onClick = { moveOverview(overviewPanned(overviewCamera, 0.2f, 0f)) },
+                            enabled = overviewPanned(overviewCamera, 0.2f, 0f) != overviewCamera,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-pan-west"),
+                        ) { Text("Запад") }
+                        TextButton(
+                            onClick = { moveOverview(overviewPanned(overviewCamera, -0.2f, 0f)) },
+                            enabled = overviewPanned(overviewCamera, -0.2f, 0f) != overviewCamera,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-pan-east"),
+                        ) { Text("Восток") }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
+                            onClick = { moveOverview(overviewPanned(overviewCamera, 0f, 0.2f)) },
+                            enabled = overviewPanned(overviewCamera, 0f, 0.2f) != overviewCamera,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-pan-north"),
+                        ) { Text("Север") }
+                        TextButton(
+                            onClick = { moveOverview(overviewPanned(overviewCamera, 0f, -0.2f)) },
+                            enabled = overviewPanned(overviewCamera, 0f, -0.2f) != overviewCamera,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-pan-south"),
+                        ) { Text("Юг") }
+                    }
+                    Text(
+                        text = "Кадр обзора ×${overviewFrameLabel(overviewCamera.scale)} · не навигация",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = tokens.mutedInk,
+                        modifier = Modifier.testTag("overview-scale"),
+                    )
+                    if (selectedGround != null && groundFraction == null) {
+                        Text(
+                            "Точка вне обзора Северной Евразии. Этот кадр не показывает её положение.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = tokens.ink,
+                            modifier = Modifier.testTag("overview-outside-crop"),
+                        )
+                    } else if (selectedGround != null && groundFraction != null) {
+                        val (viewX, viewY) = overviewViewportFraction(overviewCamera, groundFraction.first, groundFraction.second)
+                        if (viewX !in 0f..1f || viewY !in 0f..1f) {
+                            Text(
+                                "Точка есть на обзоре, но вне текущего кадра.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = tokens.ink,
+                                modifier = Modifier.testTag("overview-outside-frame"),
+                            )
                         }
                     }
                     Row(
