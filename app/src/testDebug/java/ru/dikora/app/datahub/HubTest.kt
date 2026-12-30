@@ -83,6 +83,24 @@ class HubTest {
         check(reopen().status().version == builtIn)
     }
 
+    @Test fun damagedCurrentSlotFallsBackAndUnknownSignerIsRejected() {
+        val ctx = compose.activity
+        val day = LocalDate.parse("2026-01-16")
+        val hub = HubCatalog(ctx, trusted) { day }
+        val first = packet(62)
+        val stranger = KeyPairGenerator.getInstance("EC").apply { initialize(256) }.generateKeyPair()
+        val rejection = runCatching { first.verify(stranger.public as ECPublicKey, day) }.exceptionOrNull()
+        check(rejection is IllegalArgumentException || rejection is SignatureException)
+        Assert.assertThrows(IllegalArgumentException::class.java) { first.verify(trusted, day.minusDays(2)) }
+        val initial = hub.status().version
+        hub.install(first)
+        hub.install(packet(63))
+        check(ctx.getSharedPreferences("d001.slot.1", 0).edit().clear().commit())
+        check(hub.status().version == 62)
+        check(ctx.getSharedPreferences("d001.slot.0", 0).edit().clear().commit())
+        check(hub.status().version == initial)
+    }
+
     @Test fun localCheckAction() {
         var calls = 0
         compose.setContent { HubStatusCard(HubStatus(63, "2026-01-16", "Окунь речной")) { calls++ } }
