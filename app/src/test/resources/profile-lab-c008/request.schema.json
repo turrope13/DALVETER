@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dalveter:lab:8:request",
+  "$defs": {
+    "token": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "rev",
+        "displayName",
+        "bio"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "pattern": "^[^\\u0000]*$"
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "token",
+        "expires"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "token": {
+          "$ref": "#/$defs/token"
+        },
+        "expires": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        }
+      }
+    },
+    "empty": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "login"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "login": {
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 76,
+          "pattern": "^[a-z0-9]+(?:[._+-][a-z0-9]+)*@example[.]org(?![\\s\\S])"
+        }
+      }
+    },
+    "confirm": {
+      "type": "object",
+      "required": [
+        "login",
+        "password",
+        "token"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "login": {
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 76,
+          "pattern": "^[a-z0-9]+(?:[._+-][a-z0-9]+)*@example[.]org(?![\\s\\S])"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 128,
+          "pattern": "^(?=[^\\u0000]*\\S)[^\\u0000]*$"
+        },
+        "token": {
+          "$ref": "#/$defs/token"
+        }
+      }
+    },
+    "login": {
+      "type": "object",
+      "required": [
+        "login",
+        "password"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "login": {
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 76,
+          "pattern": "^[a-z0-9]+(?:[._+-][a-z0-9]+)*@example[.]org(?![\\s\\S])"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 128,
+          "pattern": "^(?=[^\\u0000]*\\S)[^\\u0000]*$"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "op",
+        "consent",
+        "bearer",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/lab/request"
+        },
+        "op": {
+          "$ref": "#/$defs/token"
+        },
+        "consent": {
+          "const": true
+        },
+        "bearer": {
+          "const": null
+        },
+        "body": {
+          "$ref": "#/$defs/request"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "op",
+        "consent",
+        "bearer",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/lab/confirm"
+        },
+        "op": {
+          "$ref": "#/$defs/token"
+        },
+        "consent": {
+          "const": true
+        },
+        "bearer": {
+          "const": null
+        },
+        "body": {
+          "$ref": "#/$defs/confirm"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "op",
+        "consent",
+        "bearer",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/login"
+        },
+        "op": {
+          "$ref": "#/$defs/token"
+        },
+        "consent": {
+          "const": true
+        },
+        "bearer": {
+          "const": null
+        },
+        "body": {
+          "$ref": "#/$defs/login"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "op",
+        "consent",
+        "bearer",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/read"
+        },
+        "op": {
+          "$ref": "#/$defs/token"
+        },
+        "consent": {
+          "const": true
+        },
+        "bearer": {
+          "$ref": "#/$defs/token"
+        },
+        "body": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "op",
+        "consent",
+        "bearer",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/save"
+        },
+        "op": {
+          "$ref": "#/$defs/token"
+        },
+        "consent": {
+          "const": true
+        },
+        "bearer": {
+          "$ref": "#/$defs/token"
+        },
+        "body": {
+          "$ref": "#/$defs/profile"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "op",
+        "consent",
+        "bearer",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/logout"
+        },
+        "op": {
+          "$ref": "#/$defs/token"
+        },
+        "consent": {
+          "const": true
+        },
+        "bearer": {
+          "$ref": "#/$defs/token"
+        },
+        "body": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    }
+  ]
+}

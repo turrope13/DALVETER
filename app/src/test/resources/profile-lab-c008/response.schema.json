@@ -1,0 +1,424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dalveter:lab:8:response",
+  "$defs": {
+    "token": {
+      "type": "string",
+      "minLength": 43,
+      "maxLength": 43,
+      "pattern": "^[A-Za-z0-9_-]{43}$"
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "rev",
+        "displayName",
+        "bio"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "pattern": "^[^\\u0000]*$"
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "pattern": "^[^\\u0000]*$"
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "token",
+        "expires"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "token": {
+          "$ref": "#/$defs/token"
+        },
+        "expires": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        }
+      }
+    },
+    "empty": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "login"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "login": {
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 76,
+          "pattern": "^[a-z0-9]+(?:[._+-][a-z0-9]+)*@example[.]org(?![\\s\\S])"
+        }
+      }
+    },
+    "confirm": {
+      "type": "object",
+      "required": [
+        "login",
+        "password",
+        "token"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "login": {
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 76,
+          "pattern": "^[a-z0-9]+(?:[._+-][a-z0-9]+)*@example[.]org(?![\\s\\S])"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 128,
+          "pattern": "^(?=[^\\u0000]*\\S)[^\\u0000]*$"
+        },
+        "token": {
+          "$ref": "#/$defs/token"
+        }
+      }
+    },
+    "login": {
+      "type": "object",
+      "required": [
+        "login",
+        "password"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "login": {
+          "type": "string",
+          "minLength": 13,
+          "maxLength": 76,
+          "pattern": "^[a-z0-9]+(?:[._+-][a-z0-9]+)*@example[.]org(?![\\s\\S])"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 128,
+          "pattern": "^(?=[^\\u0000]*\\S)[^\\u0000]*$"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/lab/request"
+        },
+        "status": {
+          "enum": [
+            "invalid",
+            "busy",
+            "unavailable",
+            "protocol_error",
+            "conflict",
+            "pending",
+            "unknown",
+            "accepted"
+          ]
+        },
+        "data": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/lab/confirm"
+        },
+        "status": {
+          "enum": [
+            "invalid",
+            "busy",
+            "unavailable",
+            "protocol_error",
+            "conflict",
+            "pending",
+            "unknown",
+            "denied",
+            "accepted"
+          ]
+        },
+        "data": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/login"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "data": {
+          "$ref": "#/$defs/session"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/login"
+        },
+        "status": {
+          "enum": [
+            "invalid",
+            "busy",
+            "unavailable",
+            "protocol_error",
+            "conflict",
+            "pending",
+            "unknown",
+            "denied"
+          ]
+        },
+        "data": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/read"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "data": {
+          "$ref": "#/$defs/profile"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/read"
+        },
+        "status": {
+          "enum": [
+            "invalid",
+            "busy",
+            "unavailable",
+            "protocol_error",
+            "conflict",
+            "denied"
+          ]
+        },
+        "data": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/save"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "data": {
+          "$ref": "#/$defs/profile"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/save"
+        },
+        "status": {
+          "enum": [
+            "invalid",
+            "busy",
+            "unavailable",
+            "protocol_error",
+            "conflict",
+            "pending",
+            "unknown",
+            "denied",
+            "already_applied"
+          ]
+        },
+        "data": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": "/v1/logout"
+        },
+        "status": {
+          "enum": [
+            "invalid",
+            "busy",
+            "unavailable",
+            "protocol_error",
+            "conflict",
+            "pending",
+            "unknown",
+            "denied",
+            "ok"
+          ]
+        },
+        "data": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "route",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "dv-profile-lab/8"
+        },
+        "route": {
+          "const": null
+        },
+        "status": {
+          "const": "invalid"
+        },
+        "data": {
+          "$ref": "#/$defs/empty"
+        }
+      }
+    }
+  ]
+}
