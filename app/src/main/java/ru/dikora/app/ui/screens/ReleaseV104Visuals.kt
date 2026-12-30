@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.screens
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -54,6 +55,7 @@ internal fun ReleaseV104RenderedIcon(name: String, modifier: Modifier = Modifier
  * so the first news item remains visible above the fold on 390x844 dp.
  */
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 internal fun ReleaseV104WeatherHero(
     onOpenWeather: (() -> Unit)?,
     weatherUiState: WeatherUiState? = null,
@@ -76,13 +78,13 @@ internal fun ReleaseV104WeatherHero(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(74.dp)
+                    .heightIn(min = 60.dp)
                     .background(surfaces.cardSubtle),
             ) {
                 DikoraAssetImage(
                     assetPath = V105_HERO_ASSET,
                     contentDescription = null,
-                    modifier = Modifier.fillMaxSize().testTag("v103-home-outdoor-photo"),
+                    modifier = Modifier.matchParentSize().testTag("v103-home-outdoor-photo"),
                     shape = topShape,
                     maxEdge = 1024,
                 )
@@ -106,7 +108,7 @@ internal fun ReleaseV104WeatherHero(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = DalveterSpacing.md, vertical = 12.dp),
+                    .padding(horizontal = DalveterSpacing.md, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 val forecast = when (weatherUiState) {
@@ -135,9 +137,9 @@ internal fun ReleaseV104WeatherHero(
                     is WeatherUiState.ClockError -> "Ошибка часов"
                     else -> "Нет источника"
                 }
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
@@ -328,13 +330,14 @@ internal fun ReleaseV104TripCard(onClick: () -> Unit) {
 internal fun ReleaseV104SpeciesPhotoCard(
     article: KnowledgeArticle,
     hasRegionalNotice: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
     val shape = RoundedCornerShape(DalveterRadius.card)
     Surface(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
             .testTag("release-v1-species-" + article.id),
@@ -393,8 +396,6 @@ internal fun ReleaseV104SpeciesPhotoCard(
                 Text(
                     text = article.title,
                     minLines = 2,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = tokens.ink,
@@ -408,8 +409,6 @@ internal fun ReleaseV104SpeciesPhotoCard(
                         text = article.category.label,
                         style = MaterialTheme.typography.labelSmall,
                         color = tokens.mutedInk,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
                     ReleaseV103Chevron()
@@ -426,8 +425,6 @@ internal fun ReleaseV104SpeciesPhotoCard(
                             style = MaterialTheme.typography.labelSmall,
                             color = tokens.accentText,
                             fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
