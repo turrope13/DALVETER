@@ -1,0 +1,7 @@
+b0ccc84f9b2ce8e85a35040bc925ed98d34f524fd778054c30ea2af7e3ab0c9e  app/src/main/java/ru/dikora/app/ui/map/OverviewCamera.kt
+5828e0df428d6bcb12c6c7bdb31b2ddd16dc63ed7c3a8b93a2ed1e9652e67d3e  app/src/main/java/ru/dikora/app/ui/map/V1FieldMapScreen.kt
+444727c86adc565890fd6e31e219eaa01a3317884d592bd9da485e789a08ed32  app/src/test/java/ru/dikora/app/ui/map/OverviewCameraTest.kt
+d3fa645a724e6967a97da85f464849654a07aeb03e274b1362e0123293e3ee2b  app/src/test/java/ru/dikora/app/ui/V1FieldMapOverviewLayoutTest.kt
+780f918fb6bc31e0197939e1feccd6dc418cba7c7e27ed846478075e6ec82e15  app/src/test/java/ru/dikora/app/ui/V1FieldMapScreenTest.kt
+431dad5c62e8dd88defe1f024588b987565101a50a7067decd6b9ccc1a282fd8  FINAL_REPORT_FOR_PETRO.md
+a40ee003a530038e9ff040a65cb4487107530d240402e44d46be231244fae042  TEST_RESULTS.json

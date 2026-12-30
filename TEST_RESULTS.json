@@ -1,0 +1,64 @@
+{
+  "cycle": "G005-01-02",
+  "base": "16d544cf9a345f54fbbcd2005b29aa06e7949f7b",
+  "branch": "grok/map-quality-g005",
+  "command": "ANDROID_HOME=/opt/android-sdk ./gradlew --no-daemon --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx1600m -XX:MaxMetaspaceSize=320m -XX:+UseG1GC -Pkotlin.compiler.execution.strategy=in-process -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.map.OverviewCameraTest --tests ru.dikora.app.ui.V1FieldMapOverviewLayoutTest --tests ru.dikora.app.ui.V1FieldMapScreenTest",
+  "gradle": "BUILD SUCCESSFUL in 24s",
+  "sum": {"tests": 12, "failures": 0, "errors": 0},
+  "suites": [
+    {
+      "class": "ru.dikora.app.ui.V1FieldMapOverviewLayoutTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "timeSeconds": 6.23,
+      "timestamp": "2026-12-30T14:04:53",
+      "cases": [
+        "pointOutsideTheBundledExtentIsNotDrawn",
+        "nightOverviewKeepsTheSameFrameControls",
+        "daylightOverviewZoomsPansAndReturnsWithoutNetwork",
+        "narrowWidthAnd200PercentFontKeepsOverviewControls"
+      ]
+    },
+    {
+      "class": "ru.dikora.app.ui.V1FieldMapScreenTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "timeSeconds": 0.66,
+      "timestamp": "2026-12-30T14:04:59",
+      "cases": [
+        "selectedGroundOfficeIsPointNotBoundaryAndOnlyEntersOnlineAfterConsent",
+        "firstOpenShowsBundledOverviewAndDirectoryWithoutNetworkOrDownload",
+        "antimeridianOverviewAndUnsupportedLocationsAreHonest"
+      ]
+    },
+    {
+      "class": "ru.dikora.app.ui.map.OverviewCameraTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "timeSeconds": 0.007,
+      "timestamp": "2026-12-30T14:05:00",
+      "cases": [
+        "rejectedInputDoesNotMoveTheFrame",
+        "zoomKeepsTheAnchorAndPanStaysCovered",
+        "westernPointLeavesTheFrameWhenTheCenterIsEnlarged",
+        "homeCannotPanIntoABlankEdge",
+        "zoomAroundACornerKeepsThatImagePoint"
+      ]
+    }
+  ],
+  "lintDebug": {"exit": 0, "elapsed": "11m 50s", "errors": 0, "warnings": 56, "information": 32},
+  "notRun": [
+    "process death recreate",
+    "screenshots",
+    "TalkBack",
+    "physical device",
+    "startup timing and memory",
+    "full testDebugUnitTest",
+    "G005-03",
+    "G005-04",
+    "G005-05"
+  ]
+}
