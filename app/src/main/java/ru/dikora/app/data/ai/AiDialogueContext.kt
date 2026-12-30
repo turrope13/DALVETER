@@ -26,6 +26,7 @@ data class ExtractedEntities(
 object AiEntityExtractor {
     private val FISH_SPECIES = listOf("щука", "щук", "судак", "окунь", "окун", "карась", "карп", "сазан", "сом", "лещ", "форель", "хариус", "налим", "язь", "голавль", "жерех", "лосось")
     private val GAME_SPECIES = listOf("утка", "утк", "гусь", "гус", "лось", "лос", "кабан", "заяц", "зайц", "глухарь", "тетерев", "вальдшнеп", "медведь", "медвед")
+    internal val speciesKeys by lazy { (FISH_SPECIES + GAME_SPECIES).mapTo(hashSetOf(), EncyclopediaQuery::key) }
     private val GEAR_TERMS = listOf("спиннинг", "катушка", "удочка", "воблер", "блесна", "джиг", "леска", "шнур", "палатка", "спальник", "спальный", "горелка", "лодка", "эхолот", "рюкзак", "вейдерсы")
 
     /** Legacy aliases remain in extract() for compatibility; context uses distinct subjects. */
@@ -37,7 +38,9 @@ object AiEntityExtractor {
         val words = lower.split(Regex("[^\\p{L}\\p{N}]+"))
 
         val wordStems = words.filter(String::isNotBlank).mapTo(hashSetOf(), AiRussianStemmer::stem)
+        val excluded = EncyclopediaQuery(text).excluded
         val foundSpecies = (FISH_SPECIES + GAME_SPECIES).filter { candidate ->
+            if (EncyclopediaQuery.key(candidate) in excluded) return@filter false
             when (candidate) {
                 "лось", "лос" -> words.any { it in setOf("лось", "лося", "лосю", "лосем", "лосе", "лоси", "лосей", "лосям", "лосями", "лосях") }
                 "лосось" -> words.any { it.startsWith("лосос") }

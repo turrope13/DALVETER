@@ -21,6 +21,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
@@ -314,6 +315,24 @@ class AiAssistantDraftUiTest {
 
     @Test
     @Config(qualifiers = "w320dp-h470dp-mdpi")
+    fun restoredDraftWinsOverReplayedLaunchPromptAtDoubleFontScale() {
+        val prompt = "Что взять в поход?"
+        val draft = "Палатка\nРюкзак\nЧто ещё взять в поход осенью?"
+        val restoration = showAssistant(fontScale = 2f, initialQuestion = prompt)
+        val field = hasSetTextAction()
+        waitFor(field and editableText(prompt))
+        compose.onNode(field).performTextReplacement(draft)
+        restoration.emulateSavedInstanceStateRestore()
+        waitFor(field and editableText(draft))
+        compose.onNode(field).assertIsDisplayed().assertTextContains("Вопрос")
+        val send = compose.onNodeWithContentDescription("Отправить")
+            .assertIsEnabled().assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        // mdpi in this fixture
+        assertTrue(send.width >= 48f && send.height >= 48f)
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h470dp-mdpi")
     fun sendsDraftFromShortScreenAtDoubleFontScale() {
         showAssistant(AiConversation(title = "Проверка отправки", createdAt = 1L), fontScale = 2f)
         val composer = hasSetTextAction()
@@ -596,14 +615,14 @@ class AiAssistantDraftUiTest {
     private fun editableText(text: String) =
         SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString(text))
 
-    private fun showAssistant(vararg conversations: AiConversation, fontScale: Float? = null): StateRestorationTester {
+    private fun showAssistant(vararg conversations: AiConversation, fontScale: Float? = null, initialQuestion: String? = null): StateRestorationTester {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val storage = SharedPreferencesAiStorage(context)
         assertTrue(storage.update { it.copy(conversations = conversations.toList()) } is AiWriteResult.Saved)
         val repository = buildRepository(context, storage)
         val screen: @Composable () -> Unit = {
             DikoraTheme(darkTheme = false) {
-                AiAssistantScreen(repository, AiLaunchContext(), onBack = {}, onOpenSource = {})
+                AiAssistantScreen(repository, AiLaunchContext(), initialQuestion = initialQuestion, onBack = {}, onOpenSource = {})
             }
         }
         return StateRestorationTester(compose).also { restoration ->

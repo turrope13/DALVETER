@@ -240,11 +240,17 @@ fun AiAssistantScreen(
         }
     }
 
+    // A caller can still supply the same prompt after saved-state restoration.
+    var appliedPrompt by rememberSaveable(launchContext) { mutableStateOf<String?>(null) }
     LaunchedEffect(launchContext, initialQuestion) {
-        if (initialQuestion != null) {
+        val prompt = initialQuestion?.take(AiRepository.MAX_USER_MESSAGE_LENGTH)
+        if (prompt == null) {
+            appliedPrompt = null
+        } else if (prompt != appliedPrompt) {
+            appliedPrompt = prompt
             selectedConversationId = null
             conversationSelectionInitialized = true
-            updateDraft(null, initialQuestion.take(AiRepository.MAX_USER_MESSAGE_LENGTH))
+            updateDraft(null, prompt)
             showHistory = false
             onInitialQuestionConsumed()
         }
@@ -524,8 +530,9 @@ fun AiAssistantScreen(
                     }
                 }
     }
-    val compactHistoryControls = (messageCount > 0 || processing) &&
-        (LocalConfiguration.current.screenWidthDp < 360 || LocalDensity.current.fontScale >= 1.3f)
+    val compactComposer = LocalConfiguration.current.screenWidthDp < 360 || LocalDensity.current.fontScale >= 1.3f
+    val composerLines = if (compactComposer) 2 else 4
+    val compactHistoryControls = (messageCount > 0 || processing) && compactComposer
     val topActions: @Composable () -> Unit = {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             TextButton(onClick = { showGuide = true }, modifier = Modifier.dvTestTag("dv_ai_guide")) {
@@ -545,10 +552,18 @@ fun AiAssistantScreen(
                         .padding(horizontal = if(swiss != null)18.dp else 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.Bottom,
                 ) {
-                    if(swiss==null) OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) }, modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") }, maxLines = 4, enabled = !processing)
-                    else OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) },
+                    val editQuestion: (String) -> Unit = {
+                        updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH))
+                    }
+                    if (swiss == null) OutlinedTextField(
+                        value = question, onValueChange = editQuestion,
+                        modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"),
+                        label = { Text(if (compactComposer) "Вопрос" else "Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") },
+                        maxLines = composerLines, enabled = !processing
+                    )
+                    else OutlinedTextField(value = question, onValueChange = editQuestion,
                         modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос") },
-                        maxLines = 4, enabled = !processing,shape=RectangleShape,
+                        maxLines = composerLines, enabled = !processing,shape=RectangleShape,
                         colors=OutlinedTextFieldDefaults.colors(focusedContainerColor=swiss.panel,
                             unfocusedContainerColor=swiss.ink.copy(alpha=0.055f).compositeOver(swiss.panel),
                             focusedTextColor=swiss.ink,unfocusedTextColor=swiss.ink,focusedBorderColor=swiss.accentText,
@@ -558,7 +573,7 @@ fun AiAssistantScreen(
                             if (processing) activeJob?.cancel()
                             else requestComposerSend(fromComposer=true)
                         },
-                        modifier = Modifier.dvTestTag("dv_ai_send"),
+                        modifier = Modifier.size(48.dp).dvTestTag("dv_ai_send"),
                         enabled = processing || (!mutationLoading && !pcChecking && pcPending == null && question.isNotBlank())
                     ) {
                         if(swiss!=null) {
