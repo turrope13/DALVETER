@@ -58,15 +58,17 @@ internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit) 
                 onClick = { navigate(page.parent()) },
                 modifier = Modifier.fillMaxWidth().testTag("map-tools-back"),
             )
-            Text(page.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            ru.dikora.app.ui.theme.DalveterSectionHeader(page.title)
             when (page) {
                 MapToolPage.MENU -> {
-                    MapToolPage.entries.filter { it != MapToolPage.MENU }.forEach { child ->
-                        OutlinedButton(
-                            onClick = { navigate(child) },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("map-tools-${child.name}"),
-                        ) { Text(child.title) }
-                    }
+                    ru.dikora.app.ui.theme.DalveterActionGrid(
+                        actions = MapToolPage.entries.filter { it != MapToolPage.MENU }.map { child ->
+                            ru.dikora.app.ui.theme.DalveterAction(child.title, "map-tools-${child.name}") {
+                                navigate(child)
+                            }
+                        },
+                        enabled = true,
+                    )
                     Text("Компас и барометр зависят от датчиков устройства. Координаты вводятся вручную.",
                         style = MaterialTheme.typography.bodyMedium)
                 }
