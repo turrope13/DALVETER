@@ -1,0 +1,59 @@
+{
+  "D001": {
+    "commit": "70f3303c39da187fc593a68cb499ba847ecf1984",
+    "inventory": "NOT AVAILABLE",
+    "sha256_checked": 0,
+    "ephemeral_signatures_verified": [
+      62,
+      63,
+      64
+    ],
+    "android_byte_matches": 6,
+    "fixture_sha256": {
+      "62-manifest.json": "9240c95bc3f65fd439915d034e6c2c5ddf6227aa92e70c5964a83b5ea00bf2d3",
+      "62-payload.json": "5f48b4f1639ae90bfbc2746da324295b27159893d1128db5aa6104ddd0f9b1d9",
+      "63-manifest.json": "d110cd03b3313af13bb5e7f4e3d86149e4b61aef46af31a3b7f3619102df7eab",
+      "63-payload.json": "28afda80a70e68cdef3a4a748b3f6caf092b985af459d553f9fc818b7281f89e",
+      "64-manifest.json": "d48117100b2608924dc3c52aae17fa1e21383deb2592b2c98a4d7877a147bbcc",
+      "64-payload.json": "b60bc57103da5ff45948475858e30baa54e689c69bb39b457301a373b82013cd"
+    }
+  },
+  "D002": {
+    "commit": "060ed6ef8da2539c73cb31cafe0b4135e8c9109e",
+    "inventory": "PASS",
+    "sha256_checked": 49,
+    "ephemeral_signatures_verified": [
+      62,
+      63,
+      64
+    ],
+    "android_byte_matches": 6,
+    "fixture_sha256": {
+      "62-manifest.json": "9240c95bc3f65fd439915d034e6c2c5ddf6227aa92e70c5964a83b5ea00bf2d3",
+      "62-payload.json": "5f48b4f1639ae90bfbc2746da324295b27159893d1128db5aa6104ddd0f9b1d9",
+      "63-manifest.json": "d5cf910c7ab340bb84f7c5e3523c198b51780a945e228b6a21fb0752950894e5",
+      "63-payload.json": "262ee093d2bc869643ea192533b62c0989aa52ebba23f3a85ab81ead09f37b3f",
+      "64-manifest.json": "d48117100b2608924dc3c52aae17fa1e21383deb2592b2c98a4d7877a147bbcc",
+      "64-payload.json": "b60bc57103da5ff45948475858e30baa54e689c69bb39b457301a373b82013cd"
+    }
+  },
+  "D003": {
+    "commit": "f87afa2a1cdf85f43706bf6521e5a5704277112c",
+    "inventory": "PASS",
+    "sha256_checked": 57,
+    "ephemeral_signatures_verified": [
+      62,
+      63,
+      64
+    ],
+    "android_byte_matches": 6,
+    "fixture_sha256": {
+      "62-manifest.json": "9240c95bc3f65fd439915d034e6c2c5ddf6227aa92e70c5964a83b5ea00bf2d3",
+      "62-payload.json": "5f48b4f1639ae90bfbc2746da324295b27159893d1128db5aa6104ddd0f9b1d9",
+      "63-manifest.json": "d5cf910c7ab340bb84f7c5e3523c198b51780a945e228b6a21fb0752950894e5",
+      "63-payload.json": "262ee093d2bc869643ea192533b62c0989aa52ebba23f3a85ab81ead09f37b3f",
+      "64-manifest.json": "d48117100b2608924dc3c52aae17fa1e21383deb2592b2c98a4d7877a147bbcc",
+      "64-payload.json": "b60bc57103da5ff45948475858e30baa54e689c69bb39b457301a373b82013cd"
+    }
+  }
+}
