@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -64,5 +65,40 @@ class WeatherHubScreenComposeTest {
         compose.onNodeWithTag("weather-region-search").performScrollTo().assertIsDisplayed().performTextInput("Владивосток")
         compose.onNodeWithTag("weather-region-RU-PRI").performScrollTo().assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals("RU-PRI", pickedRegion) }
+    }
+
+    @Test fun offlineBannerOffersOnlyRealLocalActionsAndConfiguredControlStillWorks() {
+        val center = MetRegionCenters.find("RU-TA")!!
+        val state = mutableStateOf<WeatherUiState>(WeatherUiState.Loading(center))
+        val configured = mutableStateOf(false)
+        var refreshes = 0
+        var cancels = 0
+        var consents = 0
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(density = 1f, fontScale = 2.0f)) {
+                MaterialTheme {
+                    WeatherHubScreen(uiState = state.value, selectedRegionId = "RU-TA", consentGranted = false,
+                        nowMs = Instant.parse("2026-12-29T12:00:00Z").toEpochMilli(),
+                        onSelectRegion = {}, onToggleConsent = { if (it) consents++ },
+                        onRefresh = { refreshes++ }, onCancelRefresh = { cancels++ },
+                        onBack = {}, gatewayConfigured = configured.value)
+                }
+            }
+        }
+        compose.onNodeWithText("Отменить").assertDoesNotExist()
+        compose.onNodeWithTag("weather-banner-cancel").assertDoesNotExist()
+        compose.onNodeWithTag("weather-hub-refresh").assertIsNotEnabled()
+        compose.runOnIdle { state.value = WeatherUiState.OfflineWithoutData(center) }
+        compose.onNodeWithText("Нет сохранённого прогноза").assertExists()
+        compose.onNodeWithText("Нет сети и нет кэша").assertDoesNotExist()
+        compose.onNodeWithTag("weather-banner-retry").performScrollTo().assertHeightIsAtLeast(48.dp).assertTextEquals("Перечитать данные").performClick()
+        compose.runOnIdle { assertEquals(1, refreshes); state.value = WeatherUiState.NoConsent(center) }
+        compose.onNodeWithTag("weather-banner-consent").assertDoesNotExist()
+        compose.onNodeWithText("Онлайн-источник не подключён").assertExists()
+        compose.runOnIdle { assertEquals(0, consents); assertEquals(0, cancels); configured.value = true }
+        compose.onNodeWithTag("weather-banner-consent").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, consents); state.value = WeatherUiState.Loading(center) }
+        compose.onNodeWithTag("weather-banner-cancel").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(1, cancels); assertEquals(1, refreshes) }
     }
 }
