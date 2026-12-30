@@ -1,0 +1,156 @@
+name: DALVETER V142 diary date independent GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v142-diary-date-green-20261230']
+    paths: ['.github/workflows/petro-v142-diary-date-green.yml']
+permissions:
+  contents: read
+jobs:
+  verify-green:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.after == github.sha &&
+      github.event.created == false && github.event.forced == false && github.event.deleted == false &&
+      startsWith(github.event.head_commit.message, '[v142-diary-date-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - name: Verify exact V142 source and regression test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^^)" = c2f42eb4907f59075339c835a798dba760a05e2d
+          test "$(git rev-parse HEAD^)" = 2b44681e48d618eaee5627e6471b6b6833e11b16
+          test "$(git rev-parse 2b44681e48d618eaee5627e6471b6b6833e11b16^{tree})" = 55b4d2c87de6ba3bacdafc75504a2898a2adb627
+          test "$(git rev-parse c2f42eb4907f59075339c835a798dba760a05e2d^{tree})" = b4d7bcc70d6f6e227c269994ad394a61c5744869
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v142-diary-date-green.yml
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV142DiaryDateUiTest.kt)" = ee337b27c9676fb54263624a3999702158251e36
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt)" = 92772d5ca034edabbccefd109e14ccbf3353be74
+          test "$(git diff --name-only HEAD^^ HEAD^ | paste -sd, -)" = "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt,app/src/test/java/ru/dikora/app/ui/ReleaseV142DiaryDateUiTest.kt"
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Verify diary regression group 1
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV142DiaryDateUiTest'
+          python3 - <<'PYTEST'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected={'ru.dikora.app.ui.ReleaseV142DiaryDateUiTest': ['russianDateAnd24HourTimeRespectDeviceZoneWithoutWriting']}
+          actual={}
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(path).getroot()
+              assert all(root.get(k)=='0' for k in ('failures','errors','skipped')), root.attrib
+              for case in root.findall('testcase'):
+                  assert case.find('failure') is None and case.find('skipped') is None and case.find('error') is None
+                  actual.setdefault(case.get('classname'),[]).append(case.get('name'))
+          assert {k:sorted(v) for k,v in actual.items()} == {k:sorted(v) for k,v in expected.items()}, actual
+          print('V142_DIARY_GROUP_1_GREEN exact1')
+          PYTEST
+      - name: Verify diary regression group 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest'
+          python3 - <<'PYTEST'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected={'ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest': ['homePreparationKeepsFiveDestinationsAndExistingGearEntry', 'privateDiaryCreatesCompletesAndReadsBackWithoutChangingOldRows']}
+          actual={}
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(path).getroot()
+              assert all(root.get(k)=='0' for k in ('failures','errors','skipped')), root.attrib
+              for case in root.findall('testcase'):
+                  assert case.find('failure') is None and case.find('skipped') is None and case.find('error') is None
+                  actual.setdefault(case.get('classname'),[]).append(case.get('name'))
+          assert {k:sorted(v) for k,v in actual.items()} == {k:sorted(v) for k,v in expected.items()}, actual
+          print('V142_DIARY_GROUP_2_GREEN exact2')
+          PYTEST
+      - name: Verify diary regression group 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV114DiaryImeRootUiTest'
+          python3 - <<'PYTEST'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected={'ru.dikora.app.ui.ReleaseV114DiaryImeRootUiTest': ['softwareInsetKeepsFullSaveTouchableAndPreservesInputThroughBackThenRealRoomWrite', 'dirtyDiaryCancelRetainsTitleAndMultilineNoteAndExplicitDiscardNeverWrites']}
+          actual={}
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(path).getroot()
+              assert all(root.get(k)=='0' for k in ('failures','errors','skipped')), root.attrib
+              for case in root.findall('testcase'):
+                  assert case.find('failure') is None and case.find('skipped') is None and case.find('error') is None
+                  actual.setdefault(case.get('classname'),[]).append(case.get('name'))
+          assert {k:sorted(v) for k,v in actual.items()} == {k:sorted(v) for k,v in expected.items()}, actual
+          print('V142_DIARY_GROUP_3_GREEN exact2')
+          PYTEST
+      - name: Verify diary regression group 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests 'ru.dikora.app.data.journal.OrdinaryDiaryOperationGuardTest' --tests 'ru.dikora.app.data.journal.OrdinaryDiaryRoomGuardTest' --tests 'ru.dikora.app.data.journal.JournalRepositoryTest'
+          python3 - <<'PYTEST'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected={'ru.dikora.app.data.journal.OrdinaryDiaryOperationGuardTest': ['createReadbackAndReopenNeverReplaySameIdOrNewOpen', 'otherKindOpenAndAmbiguousRowsDenyBeforeMutation', 'failedOrAmbiguousCommitDoesNotRetryAndPersistedOpenBlocksNewCreation', 'receiptWithoutMatchingReadbackIsNeverConfirmed'], 'ru.dikora.app.data.journal.OrdinaryDiaryRoomGuardTest': ['restoreDenialStaleRowAndPendingPlaceLeaveRoomUnchangedAcrossRepositoryRecreation'], 'ru.dikora.app.data.journal.JournalRepositoryTest': ['readSnapshotContainsOnlyMatchingRoomRowsAfterDelete', 'observedSnapshotIncludesBothTables', 'exclusiveAdmissionRejectsJournalMutations', 'retryAfterReopeningKeepsTheOriginalOutingAndPlaceAndCanLinkPlanner', 'openingAutosaveAndEquivalentPlaceSelectionDoNotWriteAnOutingRow', 'completedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality', 'pausedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality', 'noteOnlyEditDoesNotBlockLegacyCompletedOutingWithInvertedInterval', 'actualPlaceOnlyChangeAdvancesVersionAndPreservesFields', 'earlyCompletionPreservesRoomAndPendingPlaceLinkUntilExactStart', 'completionUsesWallTimeForManuallyBackdatedOutingNotFutureRevision', 'statusChangesKeepOutingVersionIncreasingAfterClockMovesBack', 'staleEventDeletionPreservesNewPhotoAndAllowsFreshConfirmation', 'staleDeleteDoesNotDiscardChangedEventFields', 'staleEventEditorCannotOverwriteNewerFields', 'onlyOneOpenOutingCanExist_andPauseResumeIsPersisted', 'concurrentStartRequestsCreateOnlyOneOutingAndKeepItsPlaceLink', 'activeOutingSurvivesClosingAndReopeningDatabase', 'changingKindCannotHideExistingFishingResult', 'kindCanChangeWithOnlyNeutralNotes', 'legacyMismatchRemainsEditableAndCanBeReclassifiedToMatch', 'outingTypesEventsCompletionEditingAndPhotoRelationsWorkOffline', 'sharedJournalMediaRemainsUntilLastReferenceIsDeleted', 'cancelledAddAfterCopyRemovesTheOrphanWithoutCreatingAnEvent', 'cancelledUpdateAfterCopyRemovesOnlyUnreferencedFiles', 'failedTransactionRemovesOnlyUnreferencedFilesAndKeepsTheOriginalFailure', 'rolledBackPhotoInsertKeepsOriginalErrorAndAttemptsRemainingOrphanDeletes', 'editingEventCannotMoveItToAnotherOutingOrRecreateDeletedEvent', 'savedPlaceLinksSurviveOutingEditsAndMultipleVisits_butDeletedOutingsLeaveNoHistory', 'corruptedVisitStoreRejectsOnlyTheRequestedLinkAndDoesNotCreatePartialOuting', 'journalCreatesAndReadsOutingsWithoutInternetPermission', 'firstRoomOpenImportsPreviousSharedPreferencesJournalWithoutDeletingIt', 'deletingPlannerPlanPreservesRealJournalOutingAndMapLink']}
+          actual={}
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(path).getroot()
+              assert all(root.get(k)=='0' for k in ('failures','errors','skipped')), root.attrib
+              for case in root.findall('testcase'):
+                  assert case.find('failure') is None and case.find('skipped') is None and case.find('error') is None
+                  actual.setdefault(case.get('classname'),[]).append(case.get('name'))
+          assert {k:sorted(v) for k,v in actual.items()} == {k:sorted(v) for k,v in expected.items()}, actual
+          print('V142_DIARY_GROUP_4_GREEN exact38')
+          PYTEST
+      - name: Verify lint without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PYTEST'
+          import xml.etree.ElementTree as ET
+          root=ET.parse('app/build/reports/lint-results-debug.xml').getroot()
+          issues=root.findall('issue')
+          assert not any(i.get('severity','').lower() in ('error','fatal') for i in issues)
+          print('V142_DIARY_LINT_GREEN error0 fatal0 total'+str(len(issues)))
+          PYTEST
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          echo 'V142_DIARY_GREEN exact43 pass43 classes6 noPackaging1'
