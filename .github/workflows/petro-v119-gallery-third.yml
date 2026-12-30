@@ -1,0 +1,132 @@
+name: DALVETER V119 licensed six third gallery photos
+on:
+  push:
+    branches: ['integration/dalveter-v119-gallery-third-20261230']
+    paths: ['.github/workflows/petro-v119-gallery-third.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v119-gallery-third
+  cancel-in-progress: false
+jobs:
+  verify-next:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v119-gallery-third-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '3c46d0067a176565ef774b8703d6d8074cdee7ec' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v119-gallery-third]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 3c46d0067a176565ef774b8703d6d8074cdee7ec
+      SOURCE_TREE: 630e590a0d38d5d5f05c3cdf55c0d727bf11e8fb
+      BASE: ba9175c4682cc279583ecd4355dbcfb8b38614c4
+      BASE_TREE: e09ee745f126f87454f4eca70b17c9e8e7802a87
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact asset and gallery-test scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-v119-gallery-third.yml')"
+          test "$(git diff --name-status "$BASE" "$SOURCE")" = "$(printf '%s\t%s\n' M app/src/main/assets/knowledge/photo-credits.json A app/src/main/assets/knowledge/photos/45ecf8dcdf97482ae86599225242ac4eb1dd52725187602c690b77450fa08836.webp A app/src/main/assets/knowledge/photos/62becb0fef9491df3bddf0748bc67bb5f320d62f6e2cbfb3445d6df7321395fa.webp A app/src/main/assets/knowledge/photos/8418c13157335a7cde5f165e4b6df93dfb29f546b1545a516963e9b8e5ada01f.webp A app/src/main/assets/knowledge/photos/88d2a482d7be61327dc6cb07f9c5aa6b8592fba703afee7f4468ec443fe82eef.webp A app/src/main/assets/knowledge/photos/c360fc902593f988c005534ab34e8266d58d89f0468f01bd1939030fbfb3d245.webp A app/src/main/assets/knowledge/photos/e2764b2d223b5347f0476571325875b42a9d808f4843f2206237dd5c96651aa8.webp M app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt M app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt)"
+          printf '%s  %s\n' cd398c4e5903dcb06120d6362cd4bd1e215b1574b24a491a2047a0c6e86c7b6d app/src/main/assets/knowledge/photo-credits.json 45ecf8dcdf97482ae86599225242ac4eb1dd52725187602c690b77450fa08836 app/src/main/assets/knowledge/photos/45ecf8dcdf97482ae86599225242ac4eb1dd52725187602c690b77450fa08836.webp 62becb0fef9491df3bddf0748bc67bb5f320d62f6e2cbfb3445d6df7321395fa app/src/main/assets/knowledge/photos/62becb0fef9491df3bddf0748bc67bb5f320d62f6e2cbfb3445d6df7321395fa.webp 8418c13157335a7cde5f165e4b6df93dfb29f546b1545a516963e9b8e5ada01f app/src/main/assets/knowledge/photos/8418c13157335a7cde5f165e4b6df93dfb29f546b1545a516963e9b8e5ada01f.webp 88d2a482d7be61327dc6cb07f9c5aa6b8592fba703afee7f4468ec443fe82eef app/src/main/assets/knowledge/photos/88d2a482d7be61327dc6cb07f9c5aa6b8592fba703afee7f4468ec443fe82eef.webp c360fc902593f988c005534ab34e8266d58d89f0468f01bd1939030fbfb3d245 app/src/main/assets/knowledge/photos/c360fc902593f988c005534ab34e8266d58d89f0468f01bd1939030fbfb3d245.webp e2764b2d223b5347f0476571325875b42a9d808f4843f2206237dd5c96651aa8 app/src/main/assets/knowledge/photos/e2764b2d223b5347f0476571325875b42a9d808f4843f2206237dd5c96651aa8.webp 5194e8b41cb7ee39644827dbfde1aae13c871ca4b71e01882cb8c04b8bb0cbdf app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt dc56e1b289038896fa253e0a95e8661d0faa241b04034210604d725ba6b05855 app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt | sha256sum --check
+          test "$(git rev-parse "$SOURCE:app/src/main/assets/knowledge/catalog-v1.json")" = "$(git rev-parse "$BASE:app/src/main/assets/knowledge/catalog-v1.json")"
+          test "$(git show "$BASE:app/src/main/assets/knowledge/photo-credits.json" | sha256sum | cut -d' ' -f1)" = 8d727dc1bb17528dd2ac6a3ec28e177b6142bbffc43da7fbb9b61b3fc9edbeb8
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v116-profile-lab" >> "$GITHUB_ENV"
+      - name: Run exact independent gallery identity and UI tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest
+             --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest
+             --tests ru.dikora.app.ui.ReleaseV109NatureReviewTest
+             --tests ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/dry.log"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/test.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/test.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/test.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -100 || true
+          test "$rc" = 0
+      - name: Require exact 20 gallery test identities
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected_ids={'ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest': ['v107SixSpeciesHaveRealAdditionalVerifiedPhotos', 'v108AdditionalFishGalleriesHaveVerifiedDistinctImages', 'v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos', 'v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos', 'everyR59CoverResolvesOfflineThroughProductionGallery', 'v119SixThirdPhotosKeepOriginalOrderAndExactCredits'], 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest': ['coverMustBelongToRequestedArticleAndMatchItsDigest', 'licenseMustMatchExactSupportedDeedVersion', 'licenseUrlLengthFollowsSourceLimit', 'invalidGalleryRowsCannotHideValidAttributedCover', 'byteVerificationFailureHidesCoverOrAdditionalPhoto', 'galleryCapPreservesOrderAndCountsEveryOmittedRow', 'sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities', 'allBundledPhotosHaveMatchingReviewedAttribution', 'bundledVisualsAndPinsDecodeOffline', 'everyBundledGalleryPassesByteVerification'], 'ru.dikora.app.ui.ReleaseV109NatureReviewTest': ['exactReviewedEditionAndProjectedContent', 'hiddenBodyIsNotReturnedAndUnreviewedEditionRejected'], 'ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest': ['threeVerifiedAssetsSwipeGeometryAndCurrentAttributionAtLargeFont', 'singleVerifiedAssetHidesPaginationButRetainsAttribution']}
+          seen=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.get('classname'),case.get('name'))
+                  assert key not in seen
+                  seen.add(key)
+                  bad=any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                  print('V119_GALLERY_CASE',*key,'FAIL_OR_SKIP' if bad else 'PASS')
+                  assert not bad,key
+          assert seen=={(cls,n) for cls,names in expected_ids.items() for n in names},seen
+          print('V119_GALLERY_THIRD_GREEN exact20 pass20 classes4 exact6new thirdPhoto1 oldCovers591 noPackaging1 noPhysicalPhone1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Lint first release
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          f=Path('app/build/reports/lint-results-debug.xml')
+          root=ET.parse(f).getroot()
+          issues=root.findall('issue')
+          bad=[i for i in issues if i.get('severity') in ('Error','Fatal')]
+          assert not bad,[(i.get('id'),i.get('message')) for i in bad]
+          print('RELEASE_V109_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
