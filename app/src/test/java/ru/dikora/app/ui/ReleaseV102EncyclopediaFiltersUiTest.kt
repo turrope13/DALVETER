@@ -47,12 +47,11 @@ class ReleaseV102EncyclopediaFiltersUiTest {
     }
     private fun openCategory(category: KnowledgeCategory) {
         val tag = "release-v1-category-filter-${category.name}"
-        node("release-v1-filter-bar").performScrollToNode(hasTestTag(tag))
-        node(tag).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
-            .assertIsNotSelected().performClick()
-        // The lazy row can remeasure while the keyed result list changes. Independently
-        // materialize the same chip again rather than asserting against the pre-click item.
-        node("release-v1-filter-bar").assertIsDisplayed().performScrollToNode(hasTestTag(tag))
+        node(tag).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+            .assertWidthIsAtLeast(48.dp).assertIsNotSelected().performClick()
+        // Result refresh must not hide the selected control or move its viewport.
+        // Confirm both the row and the selected chip remain visible without scrolling again.
+        node("release-v1-filter-bar").assertIsDisplayed()
         node(tag).assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
             .assertIsSelected()
     }
@@ -94,8 +93,7 @@ class ReleaseV102EncyclopediaFiltersUiTest {
         awaitTag("release-v1-detail")
         node("release-v1-detail-back").performClick()
         awaitTag("release-v1-filter-bar")
-        node("release-v1-filter-bar").performScrollToNode(hasTestTag("release-v1-category-filter-BIRDS"))
-        node("release-v1-category-filter-BIRDS").assertIsSelected()
+        node("release-v1-category-filter-BIRDS").performScrollTo().assertIsDisplayed().assertIsSelected()
         node("release-v1-search").assertTextContains(bird.title, substring = true)
         articleRow(bird.id).assertHasClickAction()
     }

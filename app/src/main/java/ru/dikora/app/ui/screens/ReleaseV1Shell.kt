@@ -5,7 +5,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -496,7 +496,7 @@ internal fun ReleaseV102SpeciesBrowser(
     val gridState = key(tab, regionKey, query, selectedCategoryName, regionalFilterId) { rememberLazyGridState() }
     val listState = key(tab, regionKey, query, selectedCategoryName, regionalFilterId) { rememberLazyListState() }
     // Horizontal filter position belongs to the browser, not the conditional list or its result key.
-    val filterRowState = key(tab) { rememberLazyListState() }
+    val filterScrollState = key(tab) { rememberScrollState() }
     val catalog by produceState<KnowledgeLoadResult?>(null, repository, retry) {
         value = null
         value = withContext(Dispatchers.IO) { repository.loadPublicCatalog() }
@@ -595,39 +595,38 @@ internal fun ReleaseV102SpeciesBrowser(
                         }
                     }
                     if (tab == ReleaseV1Tab.ANIMALS || hasAnyRegionalInScope) {
-                        LazyRow(
-                            state = filterRowState,
+                        // At most eight filters: keep every chip composed in a bounded viewport.
+                        // A result refresh must not retire an off-screen lazy item or change the toolbar.
+                        Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("release-v1-filter-bar"),
+                                .testTag("release-v1-filter-bar")
+                                .horizontalScroll(filterScrollState),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
                             if (hasAnyRegionalInScope) {
-                                item(key = "regional-only") {
-                                    FilterChip(
-                                        selected = regionalFilterId != null && regionalFilterId == regionKey,
-                                        onClick = { regionalFilterId = if (regionalFilterId == regionKey) null else regionKey },
-                                        label = { Text("По региону") },
-                                        modifier = Modifier
-                                            .heightIn(min = 48.dp)
-                                            .widthIn(min = 48.dp)
-                                            .testTag("release-v1-regional-only-filter"),
-                                    )
-                                }
+                                FilterChip(
+                                    selected = regionalFilterId != null && regionalFilterId == regionKey,
+                                    onClick = { regionalFilterId = if (regionalFilterId == regionKey) null else regionKey },
+                                    label = { Text("По региону") },
+                                    modifier = Modifier
+                                        .heightIn(min = 48.dp)
+                                        .widthIn(min = 48.dp)
+                                        .testTag("release-v1-regional-only-filter"),
+                                )
                             }
                             if (tab == ReleaseV1Tab.ANIMALS) {
-                                item(key = "all-categories") {
-                                    FilterChip(
-                                        selected = selectedCategory == null,
-                                        onClick = { selectedCategoryName = null },
-                                        label = { Text("Все") },
-                                        modifier = Modifier
-                                            .heightIn(min = 48.dp)
-                                            .widthIn(min = 48.dp)
-                                            .testTag("release-v1-category-filter-ALL"),
-                                    )
-                                }
-                                items(animalSpeciesCategories, key = { it.name }) { category ->
+                                FilterChip(
+                                    selected = selectedCategory == null,
+                                    onClick = { selectedCategoryName = null },
+                                    label = { Text("Все") },
+                                    modifier = Modifier
+                                        .heightIn(min = 48.dp)
+                                        .widthIn(min = 48.dp)
+                                        .testTag("release-v1-category-filter-ALL"),
+                                )
+                                animalSpeciesCategories.forEach { category ->
                                     FilterChip(
                                         selected = selectedCategory == category,
                                         onClick = {
@@ -641,7 +640,6 @@ internal fun ReleaseV102SpeciesBrowser(
                                     )
                                 }
                             }
-
                         }
                     }
                     val activeRegionalOnly = regionalFilterId != null && regionalFilterId == regionKey && hasAnyRegionalInScope
@@ -675,86 +673,90 @@ internal fun ReleaseV102SpeciesBrowser(
                             }
                         }.value
                     }
-                    if (rows == null) CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
-                    else if (rows.isEmpty()) DalveterNoticeCard(text = "Ничего не найдено.")
-                    else if (
-                        androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 360 &&
-                        LocalDensity.current.fontScale <= 1.3f
-                    ) {
-                        Box(Modifier.weight(1f).fillMaxWidth().testTag("v104-species-grid")) {
-                            androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
-                                columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(2),
-                                state = gridState,
-                                modifier = Modifier.fillMaxSize().testTag("release-v1-species-list"),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                                contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
-                            ) {
-                                items(count = rows.size, key = { index -> rows[index].article.id }) { index ->
-                                    val entryArticle = rows[index].article
-                                    val hasNotice = if (regionKey != null) {
-                                        remember(entryArticle.id, tab, regionKey) {
-                                            if (tab == ReleaseV1Tab.ANIMALS) {
-                                                regionalHuntingReferenceState(entryArticle.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
-                                            } else {
-                                                regionalFishingSpeciesReferenceState(entryArticle.id, regionKey) == RegionalFishingReferenceState.HAS_SPECIES_NOTICE
+                    // Reserve the same bounded result area for loading, empty and populated
+                    // states; the search and filter controls retain their measured geometry.
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                        if (rows == null) CircularProgressIndicator(Modifier.align(Alignment.TopCenter))
+                        else if (rows.isEmpty()) DalveterNoticeCard(text = "Ничего не найдено.")
+                        else if (
+                            androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 360 &&
+                            LocalDensity.current.fontScale <= 1.3f
+                        ) {
+                            Box(Modifier.fillMaxSize().testTag("v104-species-grid")) {
+                                androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
+                                    columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(2),
+                                    state = gridState,
+                                    modifier = Modifier.fillMaxSize().testTag("release-v1-species-list"),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                                    contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
+                                ) {
+                                    items(count = rows.size, key = { index -> rows[index].article.id }) { index ->
+                                        val entryArticle = rows[index].article
+                                        val hasNotice = if (regionKey != null) {
+                                            remember(entryArticle.id, tab, regionKey) {
+                                                if (tab == ReleaseV1Tab.ANIMALS) {
+                                                    regionalHuntingReferenceState(entryArticle.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
+                                                } else {
+                                                    regionalFishingSpeciesReferenceState(entryArticle.id, regionKey) == RegionalFishingReferenceState.HAS_SPECIES_NOTICE
+                                                }
                                             }
-                                        }
-                                    } else false
-                                    ReleaseV104SpeciesPhotoCard(entryArticle, hasNotice) { articleId = entryArticle.id }
+                                        } else false
+                                        ReleaseV104SpeciesPhotoCard(entryArticle, hasNotice) { articleId = entryArticle.id }
+                                    }
                                 }
                             }
-                        }
-                    } else {
-                        LazyColumn(
-                            Modifier.weight(1f).fillMaxWidth().testTag("release-v1-species-list"),
-                            state = listState,
-                            contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            items(rows, key = { it.article.id }) { entry ->
-                                val a = entry.article
-                                Surface(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(min = 76.dp)
-                                        .clickable(role = Role.Button, onClick = { articleId = a.id })
-                                        .testTag("release-v1-species-" + a.id),
-                                    color = surfaces.cardElevated,
-                                    shape = RoundedCornerShape(DalveterRadius.card),
-                                    border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
-                                    shadowElevation = surfaces.cardShadow,
-                                ) {
-                                    Row(
-                                        Modifier.padding(10.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        } else {
+                            LazyColumn(
+                                Modifier.fillMaxSize().testTag("release-v1-species-list"),
+                                state = listState,
+                                contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                items(rows, key = { it.article.id }) { entry ->
+                                    val a = entry.article
+                                    Surface(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .heightIn(min = 76.dp)
+                                            .clickable(role = Role.Button, onClick = { articleId = a.id })
+                                            .testTag("release-v1-species-" + a.id),
+                                        color = surfaces.cardElevated,
+                                        shape = RoundedCornerShape(DalveterRadius.card),
+                                        border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+                                        shadowElevation = surfaces.cardShadow,
                                     ) {
-                                        a.imageAssetPath?.takeIf { it.isNotBlank() }?.let {
-                                            KnowledgeAssetImage(a.id, it, Modifier.size(width = 64.dp, height = 48.dp), contentScale = ContentScale.Crop)
-                                        }
-                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                            Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
-                                            Text(a.category.label, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
-                                            if (regionKey != null) {
-                                                val hasRegionalNotice = remember(a.id, tab, regionKey) {
-                                                    if (tab == ReleaseV1Tab.ANIMALS) {
-                                                        regionalHuntingReferenceState(a.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
-                                                    } else {
-                                                        regionalFishingSpeciesReferenceState(a.id, regionKey) == RegionalFishingReferenceState.HAS_SPECIES_NOTICE
+                                        Row(
+                                            Modifier.padding(10.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        ) {
+                                            a.imageAssetPath?.takeIf { it.isNotBlank() }?.let {
+                                                KnowledgeAssetImage(a.id, it, Modifier.size(width = 64.dp, height = 48.dp), contentScale = ContentScale.Crop)
+                                            }
+                                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                                Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+                                                Text(a.category.label, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                                                if (regionKey != null) {
+                                                    val hasRegionalNotice = remember(a.id, tab, regionKey) {
+                                                        if (tab == ReleaseV1Tab.ANIMALS) {
+                                                            regionalHuntingReferenceState(a.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
+                                                        } else {
+                                                            regionalFishingSpeciesReferenceState(a.id, regionKey) == RegionalFishingReferenceState.HAS_SPECIES_NOTICE
+                                                        }
+                                                    }
+                                                    if (hasRegionalNotice) {
+                                                        Text(
+                                                            text = "Региональная справка",
+                                                            style = MaterialTheme.typography.labelMedium,
+                                                            fontWeight = FontWeight.SemiBold,
+                                                            color = tokens.accentText,
+                                                        )
                                                     }
                                                 }
-                                                if (hasRegionalNotice) {
-                                                    Text(
-                                                        text = "Региональная справка",
-                                                        style = MaterialTheme.typography.labelMedium,
-                                                        fontWeight = FontWeight.SemiBold,
-                                                        color = tokens.accentText,
-                                                    )
-                                                }
                                             }
+                                            if (LocalDensity.current.fontScale <= 1.3f) ReleaseV103Chevron()
                                         }
-                                        if (LocalDensity.current.fontScale <= 1.3f) ReleaseV103Chevron()
                                     }
                                 }
                             }
