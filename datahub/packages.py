@@ -25,6 +25,7 @@ def _rows(rows, day):
     ids = set()
     for r in rows:
         require(decision(r, day) in ("confirmed", "cancelled"), "no current editorial approval")
+        require(r["category"] != "legal_link" or r["values"]["kind"] != "draft", "draft excluded")
         require(r["id"] not in ids, "duplicate stable id")
         ids.add(r["id"])
 
@@ -105,6 +106,11 @@ def apply(path, parts, trusted, today, before_commit=lambda: None):
             rows[r["id"]] = r
             diff.append({"id": r["id"], "before": old and old["version"], "after": r["version"],
                          "status": r["status"], "source": r["source"]})
+        for row in rows.values():
+            if row["category"] == "directory_price" and row["status"] == "confirmed":
+                org = rows.get(row["values"]["organization_id"])
+                require(org and org["category"] == "organization" and org["region"] == row["region"]
+                        and decision(org, today) == "confirmed", "invalid price owner")
         require(len(rows) <= MAX_ROWS and len(encode(rows)) <= 2 * MAX_BYTES, "snapshot size")
         db.execute("UPDATE hub SET previous_version=version, previous=body, version=?,high=?,body=?",
                    (manifest["version"], manifest["version"], encode(rows)))

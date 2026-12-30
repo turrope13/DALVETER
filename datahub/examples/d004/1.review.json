@@ -1,0 +1,122 @@
+{
+  "digest": "5c11403e0545cbe63e23a34c8208e896123310f74803d6cca22cd441613f196c",
+  "decisions": {
+    "lab-act": {
+      "fingerprint": "d1631555e6c769a1038da066bdfa580064476cae9ea15755dd50a6eacaffdced",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-act"
+      }
+    },
+    "lab-animal": {
+      "fingerprint": "6ee9de04d928db9f4483ea94bbb2c4162ef4f26a645f3e2e4713257276753969",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-animal"
+      }
+    },
+    "lab-estate": {
+      "fingerprint": "9d5d693363cceeb7654e2730205b5f3309e7a56705a0ac5a9e0e1048be728d6d",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-estate"
+      }
+    },
+    "lab-fish": {
+      "fingerprint": "838399af3ae2842806bf70fc1fe0ae796816abbfed57fffe82a766797b9909e2",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-fish"
+      }
+    },
+    "lab-fishing": {
+      "fingerprint": "8a55c8fcdf666cf103c05497a18e53c44e55e972c4bcf4e2c46183a908da992d",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-fishing"
+      }
+    },
+    "lab-fungus": {
+      "fingerprint": "51c9c98037f5009adbcfb1909429878ba5be108fe3b19c7a4b882320afbad0d8",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-fungus"
+      }
+    },
+    "lab-guide": {
+      "fingerprint": "4c70a68dab79c365a62a124cc5027205d42c904d4416d35181ffda8243c7481b",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-guide"
+      }
+    },
+    "lab-hunt": {
+      "fingerprint": "d1f84207dd8af9511181a2a7069c248fd2d096580d05475d5c987b2c21344f96",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-hunt"
+      }
+    },
+    "lab-link": {
+      "fingerprint": "76a5a86eaa2d68a5e27377ac63d3dd0dd9c2c73e4aeeb5efbfbc726218966f60",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-link"
+      }
+    },
+    "lab-news": {
+      "fingerprint": "71547e21c7fe1b3570846fc7575ba9a78744dbc7faa93448be53b4e0769ab752",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-news"
+      }
+    },
+    "lab-org": {
+      "fingerprint": "ca2b44ea01c8350024d66163955962e478000ae3b08aa37cf68abaff164e4ab6",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-org"
+      }
+    },
+    "lab-plant": {
+      "fingerprint": "7d6c711a5d14348a2c2a3ffa4577c5c420328cf9559be1f0f16e3e8042afe6ba",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-plant"
+      }
+    },
+    "lab-price": {
+      "fingerprint": "0eb543969fcb8599e6bd300a8669e1063e54d8632876b7d1a271c8efc38823de",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-1",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-price"
+      }
+    }
+  }
+}

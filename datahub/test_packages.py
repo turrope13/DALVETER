@@ -16,6 +16,8 @@ class Editorial(unittest.TestCase):
         for cat in FIELDS:
             values = {k: spec.get("enum", [URL if spec.get("format") == "uri" else
                         "0"*64 if k == "sha256" else "test"])[0] for k, spec in fields(cat).items()}
+            if cat == "directory_price":
+                values.update(amount="1.00", quoted_on=DAY)
             row = fixture(category=cat, values=values)
             with self.assertRaises(ValueError):
                 validate(dict(row, origin={}))
