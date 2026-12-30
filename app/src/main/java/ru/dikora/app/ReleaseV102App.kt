@@ -37,7 +37,7 @@ import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 @Composable
 internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryOverride: GearRepository? = null,
     routeStoreOverride: RouteStore? = null, routeWriterOverride: LocalRouteWriter? = null,
-    routeImeInsetsOverride: WindowInsets? = null) {
+    routeImeInsetsOverride: WindowInsets? = null, weatherNowOverride: Long? = null) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
@@ -130,7 +130,42 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
             profileRegionId = settings.homeRegionId,
             navigationLock = shellNavigationLock,
             homeContent = { openPreparation ->
-                ReleaseV2HomeScreen(onOpenWeather = { weatherOpen = true }, onOpenPreparation = openPreparation)
+                // Local cache only, exactly as in the weather hub. Tick only while this
+                // destination is mounted and resumed; never refresh or send region/GPS data.
+                val homeNow = if (weatherNowOverride != null) weatherNowOverride else {
+                    val lifecycle = LocalLifecycleOwner.current.lifecycle
+                    val now by produceState(System.currentTimeMillis(), lifecycle) {
+                        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                            while (true) {
+                                value = System.currentTimeMillis()
+                                delay(5_000L)
+                            }
+                        }
+                    }
+                    now
+                }
+                // Reset the mounted snapshot on region changes/retry, not just its IO task.
+                key(weatherRegion, weatherRetry) {
+                    val region = weatherRegion
+                    val cached by produceState<WeatherUiState>(
+                        if (region == null) WeatherUiState.FirstEmpty
+                        else WeatherUiState.Loading(MetRegionCenters.find(region)),
+                    ) {
+                        value = withContext(Dispatchers.IO) {
+                            readOfflineWeatherRegion(weatherStorage, region, homeNow)
+                        }
+                    }
+                    val state = remember(cached, region, homeNow) {
+                        revalidateMountedWeatherState(cached, region, homeNow)
+                    }
+                    ReleaseV2HomeScreen(
+                        onOpenWeather = { weatherOpen = true },
+                        onOpenPreparation = openPreparation,
+                        weatherUiState = state,
+                        weatherRegionId = region,
+                        weatherNowMs = homeNow,
+                    )
+                }
             },
             mapContent = { openGrounds, openTools, openRoutes ->
                 V1FieldMapScreen(selectedGround = selectedGround, onOpenGrounds = openGrounds,

@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ru.dikora.app.data.weather.WeatherUiState
 import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterNoticeCard
 import ru.dikora.app.ui.theme.DalveterRadius
@@ -89,6 +90,9 @@ internal fun ReleaseV2HomeScreen(
     modifier: Modifier = Modifier,
     openNewsUrl: ((String) -> Unit)? = null,
     onOpenPreparation: (() -> Unit)? = null,
+    weatherUiState: WeatherUiState? = null,
+    weatherRegionId: String? = null,
+    weatherNowMs: Long = System.currentTimeMillis(),
 ) {
     val uriHandler = LocalUriHandler.current
     val surfaces = rememberDalveterSurfaces()
@@ -118,7 +122,7 @@ internal fun ReleaseV2HomeScreen(
             DalveterStatusChip(text = "Офлайн-режим")
         }
 
-        ReleaseV104WeatherHero(onOpenWeather)
+        ReleaseV104WeatherHero(onOpenWeather, weatherUiState, weatherRegionId, weatherNowMs)
 
         onOpenPreparation?.let { open -> ReleaseV104TripCard(open) }
 
