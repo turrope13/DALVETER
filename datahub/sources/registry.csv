@@ -1,0 +1,17 @@
+id,type,scope,url,format,cadence,terms,stable_api,checked_utc,adapter,transport,proposed_hours
+law,legislation,*,https://www.pravo.gov.ru/,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.law,HTTP_503,12
+acts,publications,*,https://publication.pravo.gov.ru/,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.acts,HTTP_503,6
+justice,faq,*,https://minjust.gov.ru/ru/appeals/faq/605/,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.justice,HTTP_403,168
+fish,basin_rules,*,https://fish.gov.ru/otraslevaya-deyatelnost/organizacziya-rybolovstva/pravila-rybolovstva/,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.fish,HTTP_403,12
+tomsk,open_data,RU-TOM,https://krh.tomsk.gov.ru/opendata/7017069388-GORF32,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.tomsk,HTTP_503,168
+fns,organization_check,*,https://www.nalog.gov.ru/donline/,text/html,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.fns,HTTP_200,720
+mnr,environment,*,https://www.mnr.gov.ru/,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.mnr,HTTP_503,24
+dor,hunting_fishing,RU-TOM,https://dor.tomsk.gov.ru/,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.dor,HTTP_503,6
+ojm,bioresources,RU-TA,https://ojm.tatarstan.ru/,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.ojm,HTTP_503,6
+mep,environment,RU-MOS,https://mep.mosreg.ru/,text/html,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.mep,HTTP_200,24
+ozm,wildlife,RU-IRK,https://irkobl.ru/sites/ozm/,text/html,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.ozm,HTTP_200,12
+nso,protected_areas,RU-NVS,https://maps.nso.ru/arcgis2/rest/services/OMS/Oopt/MapServer,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.nso,HTTP_503,720
+kurgan,news,RU-KGN,https://animals.kurganobl.ru/about/news/13896/,text/html,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.kurgan,HTTP_200,6
+ivanovo,news,RU-IVA,https://eco.ivanovoobl.ru/news/?id=124583&type=news,text/html,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.ivanovo,HTTP_200,6
+baltic,fishing_office,RU-KGD,https://fish.gov.ru/territorial_adm/zapadno-baltijskoe/,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.baltic,HTTP_403,12
+northeast,fishing_office,RU-CHU,https://fish.gov.ru/territorial_adm/severo-vostochnoe/,unknown,unknown,manual_link_only,unconfirmed,2026-12-30,editorial.northeast,HTTP_403,12
