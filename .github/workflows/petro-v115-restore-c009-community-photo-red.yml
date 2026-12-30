@@ -1,0 +1,150 @@
+name: DALVETER C009 canonical COMMUNITY photo apply strict RED
+on:
+  push:
+    branches: ['integration/dalveter-v115-restore-c009-community-photo-red-20261230']
+    paths: ['.github/workflows/petro-v115-restore-c009-community-photo-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v115-restore-c009-community-photo-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v115-restore-c009-community-photo-red-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '6285dd8c8edddb7e4eba5b6c8f52625b3c316b84' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v115-restore-c009-community-photo-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: ff61de947e4a20866e9bd58788de00d349c23d44
+      BASE_TREE: d473043aa7cd68de4568c16bfbfca92167a551e0
+      SOURCE: '6285dd8c8edddb7e4eba5b6c8f52625b3c316b84'
+      SOURCE_TREE: 'b57156003afbf7267836cf4ba042e085b367c125'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify sole test addition, unchanged accepted source and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          t=app/src/test/java/ru/dikora/app/data/backup/C009CommunityPortablePhotoApplyTest.kt
+          w=.github/workflows/petro-v115-restore-c009-community-photo-red.yml
+          test "$(git diff --name-status "$BASE" "$SOURCE")" = "$(printf 'A\t%s\n' "$t")"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' "$w")"
+          test "$(git rev-parse HEAD:$t)" = 258da19b334a8eaa2928ebc6e3b887121076e603
+          printf 'c3c422afa2cd728bc7189b316325c79cc0c4a6af9c72563456e607022713531c  %s\n' "$t" | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = ea72edd8e033cb89a1be228b2e5905265a335793
+          export GIT_INDEX_FILE="$RUNNER_TEMP/c009-exact.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$t"
+          test "$(git write-tree)" = "$BASE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/c009-exact.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-c009" >> "$GITHUB_ENV"
+          echo 'C009_COMMUNITY_SCOPE_OK testOnly1 unchangedAcceptedTree1 noPublicRestore1'
+      - name: Run exact metadata control and canonical COMMUNITY photo diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/c009-isolation.init.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/c009-isolation.init.gradle" :app:testDebugUnitTest
+             --tests ru.dikora.app.data.backup.C009CommunityPortablePhotoApplyTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/c009-dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/c009-dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/c009-dry.log"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/c009-test.log" 2>&1 || rc=$?
+          test "$rc" = 0 || test "$rc" = 1
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/c009.rc"
+          echo "C009_COMMUNITY_TEST_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/c009-test.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/c009-test.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+          test "$rc" = 1
+      - name: Require strict observed C009 RED and metadata control PASS
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          temp=Path(os.environ['RUNNER_TEMP'])
+          cls='ru.dikora.app.data.backup.C009CommunityPortablePhotoApplyTest'
+          names={'metadataOnlyCommunityExportCanApplyToIndependentStore','canonicalCommunityAvatarCannotReportDanglingSuccess','canonicalCommunityDraftPhotoCannotReportDanglingSuccess'}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert {f.name for f in files}=={'TEST-'+cls+'.xml'}
+          f=files[0];assert f.is_file() and not f.is_symlink() and 0<f.stat().st_size<=16_000_000
+          data=f.read_bytes();assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+          root=ET.fromstring(data);assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='3'
+          assert root.get('failures')=='2' and root.get('errors')=='0' and root.get('skipped')=='0'
+          cases=list(root.iter('testcase'));assert len(cases)==3 and {c.get('name') for c in cases}==names
+          lines=[line.strip() for n in root.iter('system-out') for line in (n.text or '').splitlines()]
+          markers=[
+              'C009_COMMUNITY_PORTABLE_APPLY kind=NONE archiveMedia=0 success=true restoredDrafts=1 restoredPhotos=0 avatarPresent=false draftPresent=false referenceBytes=false unchanged=false',
+              'C009_COMMUNITY_PORTABLE_APPLY kind=AVATAR archiveMedia=1 success=true restoredDrafts=1 restoredPhotos=0 avatarPresent=true draftPresent=false referenceBytes=false unchanged=false',
+              'C009_COMMUNITY_PORTABLE_APPLY kind=DRAFT archiveMedia=1 success=true restoredDrafts=1 restoredPhotos=0 avatarPresent=false draftPresent=true referenceBytes=false unchanged=false'
+          ]
+          for m in markers:print('C009_COMMUNITY_WITNESS',m,'count='+str(lines.count(m)))
+          assert [line for line in lines if line.startswith('C009_COMMUNITY_PORTABLE_APPLY ')] and all(lines.count(m)==1 for m in markers)
+          assert len([line for line in lines if line.startswith('C009_COMMUNITY_PORTABLE_APPLY ')])==3
+          bad={}
+          for c in cases:
+              assert c.get('classname')==cls and c.find('skipped') is None
+              errs=c.findall('failure')+c.findall('error');assert len(errs)<=1
+              if errs:
+                  e=errs[0];bad[c.get('name')]=e.get('type','')
+                  print('C009_COMMUNITY_CASE RED',c.get('name'),e.get('type',''))
+                  assert e.tag=='failure'
+                  expected_error={'canonicalCommunityAvatarCannotReportDanglingSuccess':'COMMUNITY_CANONICAL_AVATAR_DANGLING_SUCCESS','canonicalCommunityDraftPhotoCannotReportDanglingSuccess':'COMMUNITY_CANONICAL_DRAFT_DANGLING_SUCCESS'}
+                  assert expected_error[c.get('name')] in e.get('message','')
+              else:print('C009_COMMUNITY_CASE PASS',c.get('name'))
+          assert bad=={'canonicalCommunityAvatarCannotReportDanglingSuccess':'java.lang.AssertionError','canonicalCommunityDraftPhotoCannotReportDanglingSuccess':'java.lang.AssertionError'}
+          assert (temp/'c009.rc').read_text().strip()=='1'
+          print('C009_COMMUNITY_STRICT_RED exact3 pass1 red2 actualArchive3 danglingSuccess2 noPublicRestore1')
+          PY
