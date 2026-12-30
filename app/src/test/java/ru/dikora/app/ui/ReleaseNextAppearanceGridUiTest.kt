@@ -90,8 +90,8 @@ class ReleaseNextAppearanceGridUiTest {
                 checkLabel(key, label, scale)
                 val uncut = candidate.getUnclippedBoundsInRoot()
                 val clipped = candidate.fetchSemanticsNode().boundsInRoot
-                assertEquals(uncut.width.value, clipped.width, 1f)
-                assertEquals(uncut.height.value, clipped.height, 1f)
+                assertEquals((uncut.right - uncut.left).value, clipped.width, 1f)
+                assertEquals((uncut.bottom - uncut.top).value, clipped.height, 1f)
                 assertTrue(uncut.left >= 0.dp && uncut.right <= width.dp)
                 uncut
             }
@@ -99,7 +99,7 @@ class ReleaseNextAppearanceGridUiTest {
                 assertTrue(left.right <= right.left)
                 assertEquals(left.top, right.top)
                 assertEquals(left.bottom, right.bottom)
-                assertEquals(left.width.value, right.width.value, 1f)
+                assertEquals((left.right - left.left).value, (right.right - right.left).value, 1f)
             }
         }
 
