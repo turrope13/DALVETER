@@ -21,6 +21,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.knowledge.KnowledgeArticle
+import ru.dikora.app.data.weather.MET_SOURCE_NAME
+import ru.dikora.app.data.weather.MetRegionCenters
+import ru.dikora.app.data.weather.WeatherRegionTimezones
+import ru.dikora.app.data.weather.WeatherUiState
+import ru.dikora.app.data.weather.forecastPointHasData
 import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSpacing
 import ru.dikora.app.ui.theme.DalveterStroke
@@ -49,7 +54,12 @@ internal fun ReleaseV104RenderedIcon(name: String, modifier: Modifier = Modifier
  * so the first news item remains visible above the fold on 390x844 dp.
  */
 @Composable
-internal fun ReleaseV104WeatherHero(onOpenWeather: (() -> Unit)?) {
+internal fun ReleaseV104WeatherHero(
+    onOpenWeather: (() -> Unit)?,
+    weatherUiState: WeatherUiState? = null,
+    weatherRegionId: String? = null,
+    weatherNowMs: Long = System.currentTimeMillis(),
+) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
     val frame = RoundedCornerShape(DalveterRadius.hero)
@@ -99,6 +109,32 @@ internal fun ReleaseV104WeatherHero(onOpenWeather: (() -> Unit)?) {
                     .padding(horizontal = DalveterSpacing.md, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
+                val forecast = when (weatherUiState) {
+                    is WeatherUiState.FreshOnline -> weatherUiState.forecast
+                    is WeatherUiState.ValidCache -> weatherUiState.forecast
+                    is WeatherUiState.StaleOffline -> weatherUiState.forecast
+                    is WeatherUiState.PartialForecast -> weatherUiState.forecast
+                    else -> null
+                }
+                val sample = when (weatherUiState) {
+                    is WeatherUiState.FreshOnline -> weatherUiState.sample.point
+                    is WeatherUiState.ValidCache -> weatherUiState.sample.point
+                    // Same historical sample boundary as the verified weather hub:
+                    // a stale future step is not the latest past value.
+                    is WeatherUiState.StaleOffline -> weatherUiState.forecast.hourly
+                        .lastOrNull { it.time <= weatherNowMs && forecastPointHasData(it) }
+                    else -> null
+                }
+                val stale = weatherUiState is WeatherUiState.StaleOffline
+                val chip = when (weatherUiState) {
+                    is WeatherUiState.Loading -> "Офлайн"
+                    is WeatherUiState.FreshOnline -> "Прогноз"
+                    is WeatherUiState.ValidCache -> "Кэш"
+                    is WeatherUiState.StaleOffline -> "Устарело"
+                    is WeatherUiState.PartialForecast -> "Частично"
+                    is WeatherUiState.ClockError -> "Ошибка часов"
+                    else -> "Нет источника"
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -117,25 +153,98 @@ internal fun ReleaseV104WeatherHero(onOpenWeather: (() -> Unit)?) {
                         border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
                     ) {
                         Text(
-                            text = "Нет источника",
+                            text = chip,
                             style = MaterialTheme.typography.labelSmall,
-                            color = tokens.mutedInk,
+                            color = if (stale || weatherUiState is WeatherUiState.ClockError) MaterialTheme.colorScheme.error
+                            else tokens.mutedInk,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                         )
                     }
                 }
+                weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
+                    Text(
+                        text = center.label,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = tokens.mutedInk,
+                        modifier = Modifier.testTag("release-v2-weather-region"),
+                    )
+                }
+                val status = when {
+                    sample != null -> {
+                        val temperature = sample.temperatureC?.let { "${homeWeatherNumber(it)} °C" }
+                            ?: "Температура: нет данных"
+                        if (stale) "$temperature · не текущая погода" else temperature
+                    }
+                    stale -> "Сохранённые данные устарели · не текущая погода"
+                    weatherUiState is WeatherUiState.Loading -> "Источник прогноза не подключён"
+                    weatherUiState is WeatherUiState.PartialForecast -> weatherUiState.detail
+                    weatherUiState is WeatherUiState.ClockError -> weatherUiState.detail
+                    weatherUiState is WeatherUiState.UnknownLocation -> weatherUiState.message
+                    else -> "Источник прогноза не подключён"
+                }
                 Text(
-                    text = "Источник прогноза не подключён",
+                    text = status,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = tokens.ink,
+                    color = if (stale || weatherUiState is WeatherUiState.ClockError) MaterialTheme.colorScheme.error
+                    else tokens.ink,
                     modifier = Modifier.testTag("release-v2-weather-status"),
                 )
-                Text(
-                    text = "Температура, ветер, осадки: нет данных.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = tokens.mutedInk,
-                )
+                if (sample != null) {
+                    Text(
+                        text = if (stale) "Последние сохранённые значения (не текущая погода)"
+                        else "Ближайший расчёт прогноза (не датчик)",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = tokens.mutedInk,
+                    )
+                    val metrics = buildList {
+                        sample.windSpeedMps?.let { add("ветер ${homeWeatherNumber(it)} м/с") }
+                        sample.windDirectionDegrees?.let { add("откуда $it°") }
+                        sample.windGustMps?.let { add("порывы ${homeWeatherNumber(it)} м/с") }
+                        sample.pressureHpa?.let { add("давление на уровне моря ${homeWeatherNumber(it)} гПа") }
+                        sample.humidityPercent?.let { add("влажность $it%") }
+                        sample.precipitationMm?.let { add("следующий 1 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+                        sample.precipitationNext6hMm?.let { add("следующие 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+                    }.joinToString(" · ")
+                    if (metrics.isNotEmpty()) Text(
+                        text = metrics,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = tokens.mutedInk,
+                        modifier = Modifier.testTag("release-v2-weather-metrics"),
+                    )
+                } else if (weatherUiState is WeatherUiState.Loading) {
+                    Text(
+                        text = "Чтение сохранённых данных…",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = tokens.mutedInk,
+                        modifier = Modifier.testTag("release-v2-weather-loading"),
+                    )
+                } else if (forecast == null) {
+                    Text(
+                        text = (weatherUiState as? WeatherUiState.ProviderUnavailable)?.detail
+                            ?: "Температура, ветер, осадки: нет данных.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = tokens.mutedInk,
+                    )
+                }
+                if (forecast != null) {
+                    val zone = WeatherRegionTimezones.resolve(weatherRegionId)
+                    val received = WeatherRegionTimezones.formatFull(forecast.fetchedAt, zone)
+                    val point = sample?.let { "Точка: ${WeatherRegionTimezones.formatFull(it.time, zone)} · " }.orEmpty()
+                    val credit = listOf(forecast.sourceName, forecast.attribution).filter(String::isNotBlank).distinct()
+                        .joinToString(" · ")
+                    Text(
+                        text = "${point}Получено $received (${zone.basis.label}) · $credit",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = tokens.mutedInk,
+                        modifier = Modifier.testTag("release-v2-weather-source"),
+                    )
+                    if (forecast.sourceName == MET_SOURCE_NAME) Text(
+                        text = "Штормовые предупреждения этим источником не передаются.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = tokens.mutedInk,
+                    )
+                }
             }
             onOpenWeather?.let { open ->
                 HorizontalDivider(color = tokens.hairline, thickness = DalveterStroke.hairline)
@@ -149,6 +258,9 @@ internal fun ReleaseV104WeatherHero(onOpenWeather: (() -> Unit)?) {
         }
     }
 }
+
+private fun homeWeatherNumber(value: Double): String =
+    java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString().replace('.', ',')
 
 /** Clean, symmetrical expedition preparation card with V106 3D backpack icon and unified chevron. */
 @Composable
