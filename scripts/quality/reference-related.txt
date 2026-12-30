@@ -1,0 +1,14 @@
+ru.dikora.app.data.appearance.AppearancePreferenceStoreTest.*
+ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest.*
+ru.dikora.app.data.knowledge.KnowledgeDomainProfilesTest.*
+ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.*
+ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest.*
+ru.dikora.app.ui.ReleaseV102SettingsUiTest.*
+ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest.*
+ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest.*
+ru.dikora.app.ui.ReleaseV109NatureReviewTest.*
+ru.dikora.app.ui.screens.KnowledgePhotoViewportTest.*
+ru.dikora.app.ui.ReleaseV106ReferenceAndLayoutUiTest.natureLibraryLargeTextNavigation
+ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.readerV2KeepsPhotoCreditAndActualNavigation
+ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.readerOffKeepsPhotoCreditAndActualNavigation
+ru.dikora.app.VisualInspectionGalleryTest.*
