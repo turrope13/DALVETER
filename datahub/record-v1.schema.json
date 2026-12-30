@@ -1,0 +1,1981 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+    },
+    "category": {
+      "enum": [
+        "act",
+        "hunting",
+        "fishing",
+        "ground",
+        "organization",
+        "price",
+        "species",
+        "photo",
+        "news",
+        "map"
+      ]
+    },
+    "region": {
+      "enum": [
+        "RU",
+        "RU-AD",
+        "RU-AL",
+        "RU-BA",
+        "RU-BU",
+        "RU-DA",
+        "APP-DONETSK",
+        "RU-IN",
+        "RU-KB",
+        "RU-KL",
+        "RU-KC",
+        "RU-KR",
+        "RU-KO",
+        "APP-CRIMEA",
+        "APP-LUHANSK",
+        "RU-ME",
+        "RU-MO",
+        "RU-SA",
+        "RU-SE",
+        "RU-TA",
+        "RU-TY",
+        "RU-UD",
+        "RU-KK",
+        "RU-CE",
+        "RU-CU",
+        "RU-ALT",
+        "RU-ZAB",
+        "RU-KAM",
+        "RU-KDA",
+        "RU-KYA",
+        "RU-PER",
+        "RU-PRI",
+        "RU-STA",
+        "RU-KHA",
+        "RU-AMU",
+        "RU-ARK",
+        "RU-AST",
+        "RU-BEL",
+        "RU-BRY",
+        "RU-VLA",
+        "RU-VGG",
+        "RU-VLG",
+        "RU-VOR",
+        "APP-ZAPORIZHZHIA",
+        "RU-IVA",
+        "RU-IRK",
+        "RU-KGD",
+        "RU-KLU",
+        "RU-KEM",
+        "RU-KIR",
+        "RU-KOS",
+        "RU-KGN",
+        "RU-KRS",
+        "RU-LEN",
+        "RU-LIP",
+        "RU-MAG",
+        "RU-MOS",
+        "RU-MUR",
+        "RU-NIZ",
+        "RU-NGR",
+        "RU-NVS",
+        "RU-OMS",
+        "RU-ORE",
+        "RU-ORL",
+        "RU-PNZ",
+        "RU-PSK",
+        "RU-ROS",
+        "RU-RYA",
+        "RU-SAM",
+        "RU-SAR",
+        "RU-SAK",
+        "RU-SVE",
+        "RU-SMO",
+        "RU-TAM",
+        "RU-TVE",
+        "RU-TOM",
+        "RU-TUL",
+        "RU-TYU",
+        "RU-ULY",
+        "APP-KHERSON",
+        "RU-CHE",
+        "RU-YAR",
+        "RU-MOW",
+        "RU-SPE",
+        "APP-SEVASTOPOL",
+        "RU-YEV",
+        "RU-NEN",
+        "RU-KHM",
+        "RU-CHU",
+        "RU-YAN"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192,
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "maxLength": 2048
+    },
+    "document": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192,
+      "pattern": "\\S"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "published": {
+      "type": "string",
+      "format": "date"
+    },
+    "detected": {
+      "type": "string",
+      "format": "date"
+    },
+    "checked": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective": {
+      "type": "string",
+      "format": "date"
+    },
+    "ends": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fresh_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "discovered",
+        "review",
+        "confirmed",
+        "conflict",
+        "stale",
+        "cancelled"
+      ]
+    },
+    "review": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ticket": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+            },
+            "proof": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://",
+              "maxLength": 2048
+            },
+            "point": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "ticket",
+            "proof",
+            "point"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "values": {
+      "type": "object"
+    },
+    "origin": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "category",
+    "region",
+    "scope",
+    "source",
+    "document",
+    "version",
+    "published",
+    "detected",
+    "checked",
+    "effective",
+    "ends",
+    "fresh_until",
+    "status",
+    "review",
+    "values",
+    "origin"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "properties": {
+        "category": {
+          "const": "act"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "edition": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "issuer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "number",
+            "edition",
+            "issuer",
+            "title",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "edition": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "issuer": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "title": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "text": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "number",
+            "edition",
+            "issuer",
+            "title",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "category": {
+          "const": "hunting"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "species": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "area": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "season": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "notice": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "clause": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "species",
+            "area",
+            "season",
+            "notice",
+            "clause"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "species": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "area": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "season": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "notice": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "clause": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "species",
+            "area",
+            "season",
+            "notice",
+            "clause"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "category": {
+          "const": "fishing"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "sector": {
+              "enum": [
+                "recreational",
+                "commercial"
+              ]
+            },
+            "basin": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "species": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "season": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "quota": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "restriction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "clause": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "sector",
+            "basin",
+            "species",
+            "season",
+            "quota",
+            "restriction",
+            "clause"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "sector": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "basin": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "species": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "season": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "quota": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "restriction": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "clause": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "sector",
+            "basin",
+            "species",
+            "season",
+            "quota",
+            "restriction",
+            "clause"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "category": {
+          "const": "ground"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "area": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "operator": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "registry_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "legal_status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "area",
+            "operator",
+            "registry_id",
+            "legal_status"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "area": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "operator": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "registry_id": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "legal_status": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "area",
+            "operator",
+            "registry_id",
+            "legal_status"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "category": {
+          "const": "organization"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "legal_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "public_site": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://",
+              "maxLength": 2048
+            },
+            "business_channel": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://",
+              "maxLength": 2048
+            }
+          },
+          "required": [
+            "legal_name",
+            "public_site",
+            "business_channel"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "legal_name": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "public_site": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "business_channel": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "legal_name",
+            "public_site",
+            "business_channel"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "category": {
+          "const": "price"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "service": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "amount": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "service",
+            "amount",
+            "currency",
+            "basis"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "service": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "amount": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "currency": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "basis": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "service",
+            "amount",
+            "currency",
+            "basis"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "category": {
+          "const": "species"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "group": {
+              "enum": [
+                "FISH",
+                "BIRDS",
+                "MAMMALS",
+                "PLANTS",
+                "FUNGI",
+                "INSECTS",
+                "AMPHIBIANS",
+                "REPTILES",
+                "ARACHNIDS"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "group",
+            "title",
+            "summary",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "group": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "title": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "group",
+            "title",
+            "summary",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "category": {
+          "const": "photo"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "article_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "asset_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://",
+              "maxLength": 2048
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "license_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://",
+              "maxLength": 2048
+            },
+            "attribution": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "article_id",
+            "asset_url",
+            "sha256",
+            "author",
+            "license",
+            "license_url",
+            "attribution"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "article_id": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "asset_url": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "sha256": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "author": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "license": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "license_url": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "attribution": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "article_id",
+            "asset_url",
+            "sha256",
+            "author",
+            "license",
+            "license_url",
+            "attribution"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "category": {
+          "const": "news"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "headline": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "issuer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "importance": {
+              "enum": [
+                "ordinary",
+                "important"
+              ]
+            }
+          },
+          "required": [
+            "headline",
+            "summary",
+            "issuer",
+            "importance"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "headline": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "issuer": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "importance": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "headline",
+            "summary",
+            "issuer",
+            "importance"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "category": {
+          "const": "map"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "bounds": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "dataset": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "edition": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "format": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192,
+              "pattern": "\\S"
+            },
+            "license_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://",
+              "maxLength": 2048
+            }
+          },
+          "required": [
+            "bounds",
+            "dataset",
+            "edition",
+            "format",
+            "sha256",
+            "license",
+            "license_url"
+          ],
+          "additionalProperties": false
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "bounds": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "dataset": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "edition": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "format": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "sha256": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "license": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            "license_url": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://",
+                  "maxLength": 2048
+                },
+                "point": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "url",
+                "point"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "bounds",
+            "dataset",
+            "edition",
+            "format",
+            "sha256",
+            "license",
+            "license_url"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
