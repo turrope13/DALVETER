@@ -1148,6 +1148,23 @@ class BackupArchiveManager internal constructor(
                 errorMessage = "WEATHER_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий погоды пока не подтверждено. Данные не изменены."
             )
         }
+        // The JOURNAL reader currently derives local filenames from archive paths.
+        // No canonical or legacy owner/byte publication transaction is admitted.
+        // Even a matching local filename/ID is not proof of archived ownership/bytes.
+        val hasJournalPhotoMedia = mediaFiles.any { (path, _) -> path.startsWith("media/photos/journal/", ignoreCase = true) }
+        val hasJournalPhotoRows = jsonEntries["data/journal.json"]?.let { raw ->
+            try {
+                val root = JSONObject(raw)
+                root.has("photos") && root.getJSONArray("photos").length() != 0
+            } catch (_: JSONException) { true }
+              catch (_: IllegalArgumentException) { true }
+        } ?: false
+        if (hasJournalPhotoMedia || hasJournalPhotoRows) {
+            return BackupRestoreOutcome(
+                status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
+                errorMessage = "JOURNAL_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий дневника пока не подтверждено. Данные не изменены."
+            )
+        }
         var placesCount = 0
         var gearItemsCount = 0
         var gearKitsCount = 0
