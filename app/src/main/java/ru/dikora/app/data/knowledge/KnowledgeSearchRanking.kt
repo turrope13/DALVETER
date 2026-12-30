@@ -6,6 +6,37 @@ private fun words(value: String): Set<String> =
     value.split(wordSeparator).filterTo(hashSetOf()) { it.isNotBlank() }
 
 /**
+ * Explicit, reviewed inflections of common catalogue names. Do not equate arbitrary
+ * suffixes or search private notes/body with a stem. Category and full-token checks
+ * constrain the added recall; the existing exact/substring ranking still applies.
+ */
+private data class SpeciesInflection(val category: KnowledgeCategory, val name: String)
+
+private val speciesInflections = buildMap<String, SpeciesInflection> {
+    fun forms(category: KnowledgeCategory, name: String, vararg inflected: String) {
+        inflected.forEach { put(it, SpeciesInflection(category, name)) }
+    }
+    forms(KnowledgeCategory.MAMMALS, "лось", "лося", "лосю", "лосем", "лосе", "лоси",
+        "лосей", "лосям", "лосями", "лосях")
+    forms(KnowledgeCategory.FISH, "лосось", "лосося", "лососю", "лососем", "лососе",
+        "лососи", "лососей", "лососям", "лососями", "лососях")
+    forms(KnowledgeCategory.MAMMALS, "медведь", "медведя", "медведю", "медведем", "медведе",
+        "медведи", "медведей", "медведям", "медведями", "медведях")
+    forms(KnowledgeCategory.MAMMALS, "гималайский", "гималайского", "гималайскому",
+        "гималайским", "гималайском", "гималайские", "гималайских", "гималайскими")
+    forms(KnowledgeCategory.FISH, "щука", "щуки", "щуке", "щуку", "щукой", "щукою",
+        "щук", "щукам", "щуками", "щуках")
+    forms(KnowledgeCategory.FISH, "судак", "судака", "судаку", "судаком", "судаке",
+        "судаки", "судаков", "судакам", "судаками", "судаках")
+    forms(KnowledgeCategory.FISH, "ерш", "ерша", "ершу", "ершом", "ерше", "ерши",
+        "ершей", "ершам", "ершами", "ершах")
+    forms(KnowledgeCategory.BIRDS, "глухарь", "глухаря", "глухарю", "глухарем", "глухаре",
+        "глухари", "глухарей", "глухарям", "глухарями", "глухарях")
+    forms(KnowledgeCategory.FISH, "окунь", "окуня", "окуню", "окунем", "окуне",
+        "окуни", "окуней", "окуням", "окунями", "окунях")
+}
+
+/**
  * Preserve substring recall (including inflected Russian names), but promote exact
  * names, complete words and structured subjects above incidental body/URL matches.
  * This ranks text relevance, not scientific reliability or identification certainty.
@@ -23,6 +54,19 @@ internal fun rankKnowledgeText(
     val titleWords = words(title)
     val scientificWords = words(scientific)
     val aliases = article.synonyms.map(normalize)
+    val aliasWords by lazy {
+        aliases.flatMap { checkCancellation(); words(it) }.toHashSet()
+    }
+    fun inflectionWeight(term: String): Int {
+        val inflection = speciesInflections[term] ?: return -1
+        if (inflection.category != article.category) return -1
+        checkCancellation()
+        return when {
+            inflection.name in titleWords -> 55
+            inflection.name in aliasWords -> 48
+            else -> -1
+        }
+    }
     val subjects = article.subjects.map(normalize)
     val subjectWords = subjects.flatMap { words(it) }.toHashSet()
     // Allocate and normalize long fields only if a term cannot match a structured field.
@@ -81,7 +125,7 @@ internal fun rankKnowledgeText(
             title.contains(term) -> 40
             scientific.contains(term) -> 35
             subjects.any { it.contains(term) } -> 25
-            else -> bodyWeight(term)
+            else -> inflectionWeight(term).takeIf { it >= 0 } ?: bodyWeight(term)
         }
         if (weight < 0) return -1
         termScore += weight

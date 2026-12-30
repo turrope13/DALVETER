@@ -217,3 +217,41 @@ internal fun ReleaseV1FishingRules(article: KnowledgeArticle, profileRegionId: S
         if (openError) Text("Не удалось открыть источник. Проверьте подключение к интернету.")
     }
 }
+
+internal enum class RegionalFishingReferenceState {
+    HAS_SPECIES_NOTICE,
+    REGION_GENERAL_ONLY,
+    NO_REGIONAL_NOTICE,
+}
+
+internal fun regionalFishingSpeciesReferenceState(
+    articleId: String,
+    placeId: String?,
+): RegionalFishingReferenceState {
+    val rows = releaseV1FishingRulesForPlace(articleId, placeId)
+    if (rows.isEmpty()) return RegionalFishingReferenceState.NO_REGIONAL_NOTICE
+    return if (rows.any { articleId in it.articleIds }) {
+        RegionalFishingReferenceState.HAS_SPECIES_NOTICE
+    } else {
+        RegionalFishingReferenceState.REGION_GENERAL_ONLY
+    }
+}
+
+internal fun prioritizeRegionalFishingReferences(
+    entries: List<ru.dikora.app.data.knowledge.KnowledgeEntry>,
+    placeId: String?,
+    checkCancellation: () -> Unit = {},
+): List<ru.dikora.app.data.knowledge.KnowledgeEntry> {
+    if (placeId.isNullOrBlank()) return entries
+    val withSpeciesNotice = mutableListOf<ru.dikora.app.data.knowledge.KnowledgeEntry>()
+    val others = mutableListOf<ru.dikora.app.data.knowledge.KnowledgeEntry>()
+    for (entry in entries) {
+        checkCancellation()
+        if (regionalFishingSpeciesReferenceState(entry.article.id, placeId) == RegionalFishingReferenceState.HAS_SPECIES_NOTICE) {
+            withSpeciesNotice += entry
+        } else {
+            others += entry
+        }
+    }
+    return withSpeciesNotice + others
+}

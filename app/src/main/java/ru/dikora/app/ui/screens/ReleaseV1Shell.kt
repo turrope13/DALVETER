@@ -5,6 +5,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -464,6 +465,11 @@ private fun V107SpeciesSources(article: KnowledgeArticle) {
     }
 }
 
+private val animalSpeciesCategories = listOf(
+    KnowledgeCategory.MAMMALS, KnowledgeCategory.BIRDS, KnowledgeCategory.REPTILES,
+    KnowledgeCategory.AMPHIBIANS, KnowledgeCategory.INSECTS, KnowledgeCategory.ARACHNIDS,
+)
+
 /** New release uses the verified legacy article renderer and its license/credit handling. */
 @Composable
 internal fun ReleaseV102SpeciesBrowser(
@@ -478,10 +484,17 @@ internal fun ReleaseV102SpeciesBrowser(
     val tokens = surfaces.swiss
     val profileRegion = HomeRegionCatalog.find(profileRegionId)
     var query by rememberSaveable(tab.name) { mutableStateOf("") }
+    var selectedCategoryName by rememberSaveable(tab.name) { mutableStateOf<String?>(null) }
+    // Save the region identity, not a bare checkbox. A restored filter cannot apply to a different region.
+    var regionalFilterId by rememberSaveable(tab.name) { mutableStateOf<String?>(null) }
+    val regionKey = profileRegion?.id
+    LaunchedEffect(regionKey) {
+        if (regionalFilterId != regionKey) regionalFilterId = null
+    }
     var articleId by rememberSaveable(tab.name) { mutableStateOf<String?>(null) }
     var retry by remember { mutableIntStateOf(0) }
-    val gridState = rememberLazyGridState()
-    val listState = rememberLazyListState()
+    val gridState = key(tab, regionKey, query, selectedCategoryName, regionalFilterId) { rememberLazyGridState() }
+    val listState = key(tab, regionKey, query, selectedCategoryName, regionalFilterId) { rememberLazyListState() }
     val catalog by produceState<KnowledgeLoadResult?>(null, repository, retry) {
         value = null
         value = withContext(Dispatchers.IO) { repository.loadPublicCatalog() }
@@ -544,7 +557,7 @@ internal fun ReleaseV102SpeciesBrowser(
                             profileRegion?.let { "${it.name} · сначала региональные сведения, не разрешение на охоту" }
                                 ?: "Выберите регион в профиле"
                         } else {
-                            profileRegion?.let { "${it.name} · правила рыбалки уточняются по бассейну" }
+                            profileRegion?.let { "${it.name} · региональная справка не разрешает вылов" }
                                 ?: "Выберите регион в профиле"
                         }
                         Text(
@@ -566,19 +579,99 @@ internal fun ReleaseV102SpeciesBrowser(
                     loaded.catalogWarning?.let {
                         DalveterNoticeCard(text = "Не удалось подтвердить обновление каталога. Показаны доступные данные.")
                     }
-                    val regionKey = if (tab == ReleaseV1Tab.ANIMALS) profileRegion?.id else null
-                    val key = "${tab.name}:$regionKey:$query"
-                    val results by produceState<Pair<String, List<KnowledgeEntry>>?>(null, loaded, tab, query, regionKey) {
-                        value = withContext(Dispatchers.Default) {
-                            val job = currentCoroutineContext()
-                            val filtered = releaseV1Species(loaded.entries, tab, query) { job.ensureActive() }
-                            val ordered = if (tab == ReleaseV1Tab.ANIMALS) {
-                                prioritizeRegionalHuntingReferences(filtered, regionKey) { job.ensureActive() }
-                            } else filtered
-                            key to ordered
+                    val selectedCategory = if (tab == ReleaseV1Tab.ANIMALS) {
+                        selectedCategoryName?.let { name -> animalSpeciesCategories.firstOrNull { it.name == name } }
+                    } else null
+                    val hasAnyRegionalInScope = remember(allowed, tab, regionKey) {
+                        if (regionKey == null) false
+                        else allowed.any { entry ->
+                            if (tab == ReleaseV1Tab.ANIMALS) {
+                                regionalHuntingReferenceState(entry.article.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
+                            } else {
+                                regionalFishingSpeciesReferenceState(entry.article.id, regionKey) == RegionalFishingReferenceState.HAS_SPECIES_NOTICE
+                            }
                         }
                     }
-                    val rows = results?.takeIf { it.first == key }?.second
+                    if (tab == ReleaseV1Tab.ANIMALS || hasAnyRegionalInScope) {
+                        LazyRow(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("release-v1-filter-bar"),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (hasAnyRegionalInScope) {
+                                item(key = "regional-only") {
+                                    FilterChip(
+                                        selected = regionalFilterId != null && regionalFilterId == regionKey,
+                                        onClick = { regionalFilterId = if (regionalFilterId == regionKey) null else regionKey },
+                                        label = { Text("По региону") },
+                                        modifier = Modifier
+                                            .heightIn(min = 48.dp)
+                                            .widthIn(min = 48.dp)
+                                            .testTag("release-v1-regional-only-filter"),
+                                    )
+                                }
+                            }
+                            if (tab == ReleaseV1Tab.ANIMALS) {
+                                item(key = "all-categories") {
+                                    FilterChip(
+                                        selected = selectedCategory == null,
+                                        onClick = { selectedCategoryName = null },
+                                        label = { Text("Все") },
+                                        modifier = Modifier
+                                            .heightIn(min = 48.dp)
+                                            .widthIn(min = 48.dp)
+                                            .testTag("release-v1-category-filter-ALL"),
+                                    )
+                                }
+                                items(animalSpeciesCategories, key = { it.name }) { category ->
+                                    FilterChip(
+                                        selected = selectedCategory == category,
+                                        onClick = {
+                                            selectedCategoryName = if (selectedCategory == category) null else category.name
+                                        },
+                                        label = { Text(category.label) },
+                                        modifier = Modifier
+                                            .heightIn(min = 48.dp)
+                                            .widthIn(min = 48.dp)
+                                            .testTag("release-v1-category-filter-${category.name}"),
+                                    )
+                                }
+                            }
+
+                        }
+                    }
+                    val activeRegionalOnly = regionalFilterId != null && regionalFilterId == regionKey && hasAnyRegionalInScope
+                    val requestKey = listOf(tab.name, regionKey, selectedCategory?.name, activeRegionalOnly, query)
+                    // Changing region, category or query must not display an old result, even for one frame.
+                    val rows = key(loaded, requestKey) {
+                        produceState<List<KnowledgeEntry>?>(null) {
+                            value = withContext(Dispatchers.Default) {
+                                val job = currentCoroutineContext()
+                                val filtered = releaseV1Species(loaded.entries, tab, query) { job.ensureActive() }
+                                    .let { list ->
+                                        if (selectedCategory != null) list.filter { job.ensureActive(); it.article.category == selectedCategory }
+                                        else list
+                                    }
+                                val ordered = if (tab == ReleaseV1Tab.ANIMALS) {
+                                    prioritizeRegionalHuntingReferences(filtered, regionKey) { job.ensureActive() }
+                                } else {
+                                    prioritizeRegionalFishingReferences(filtered, regionKey) { job.ensureActive() }
+                                }
+                                val finalRows = if (activeRegionalOnly && regionKey != null) {
+                                    ordered.filter { entry ->
+                                        job.ensureActive()
+                                        if (tab == ReleaseV1Tab.ANIMALS) {
+                                            regionalHuntingReferenceState(entry.article.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
+                                        } else {
+                                            regionalFishingSpeciesReferenceState(entry.article.id, regionKey) == RegionalFishingReferenceState.HAS_SPECIES_NOTICE
+                                        }
+                                    }
+                                } else ordered
+                                finalRows
+                            }
+                        }.value
+                    }
                     if (rows == null) CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
                     else if (rows.isEmpty()) DalveterNoticeCard(text = "Ничего не найдено.")
                     else if (
@@ -596,9 +689,13 @@ internal fun ReleaseV102SpeciesBrowser(
                             ) {
                                 items(count = rows.size, key = { index -> rows[index].article.id }) { index ->
                                     val entryArticle = rows[index].article
-                                    val hasNotice = if (tab == ReleaseV1Tab.ANIMALS && regionKey != null) {
-                                        remember(entryArticle.id, regionKey) {
-                                            regionalHuntingReferenceState(entryArticle.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
+                                    val hasNotice = if (regionKey != null) {
+                                        remember(entryArticle.id, tab, regionKey) {
+                                            if (tab == ReleaseV1Tab.ANIMALS) {
+                                                regionalHuntingReferenceState(entryArticle.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
+                                            } else {
+                                                regionalFishingSpeciesReferenceState(entryArticle.id, regionKey) == RegionalFishingReferenceState.HAS_SPECIES_NOTICE
+                                            }
                                         }
                                     } else false
                                     ReleaseV104SpeciesPhotoCard(entryArticle, hasNotice) { articleId = entryArticle.id }
@@ -636,9 +733,15 @@ internal fun ReleaseV102SpeciesBrowser(
                                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                             Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
                                             Text(a.category.label, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
-                                            if (tab == ReleaseV1Tab.ANIMALS && regionKey != null) {
-                                                val state = remember(a.id, regionKey) { regionalHuntingReferenceState(a.id, regionKey) }
-                                                if (state == RegionalHuntingReferenceState.HAS_NOTICE) {
+                                            if (regionKey != null) {
+                                                val hasRegionalNotice = remember(a.id, tab, regionKey) {
+                                                    if (tab == ReleaseV1Tab.ANIMALS) {
+                                                        regionalHuntingReferenceState(a.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
+                                                    } else {
+                                                        regionalFishingSpeciesReferenceState(a.id, regionKey) == RegionalFishingReferenceState.HAS_SPECIES_NOTICE
+                                                    }
+                                                }
+                                                if (hasRegionalNotice) {
                                                     Text(
                                                         text = "Региональная справка",
                                                         style = MaterialTheme.typography.labelMedium,
