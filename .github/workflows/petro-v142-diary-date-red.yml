@@ -1,0 +1,72 @@
+name: DALVETER V142 diary date baseline RED
+on:
+  push:
+    branches: ['integration/dalveter-v142-diary-date-red-20261230']
+    paths: ['.github/workflows/petro-v142-diary-date-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.after == github.sha &&
+      github.event.created == false && github.event.forced == false && github.event.deleted == false &&
+      startsWith(github.event.head_commit.message, '[v142-diary-date-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - name: Verify unchanged V141 application and exact new test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^^)" = c2f42eb4907f59075339c835a798dba760a05e2d
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/test/java/ru/dikora/app/ui/ReleaseV142DiaryDateUiTest.kt
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v142-diary-date-red.yml
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV142DiaryDateUiTest.kt)" = ee337b27c9676fb54263624a3999702158251e36
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt)" = 4903ae5f468243f6c3b7a8f30280d2ac1fcffa04
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Baseline test must fail only at observed locale date contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV142DiaryDateUiTest'
+          result=$?
+          set -e
+          test "$result" -ne 0
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          paths = list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths) == 1, paths
+          root = ET.parse(paths[0]).getroot()
+          assert root.get('tests') == '1' and root.get('failures') == '1' and root.get('errors') == '0' and root.get('skipped') == '0', root.attrib
+          case = root.find('testcase')
+          assert case.get('classname') == 'ru.dikora.app.ui.ReleaseV142DiaryDateUiTest'
+          assert case.get('name') == 'russianDateAnd24HourTimeRespectDeviceZoneWithoutWriting'
+          fail = case.find('failure')
+          assert fail is not None
+          msg = (fail.get('message') or '') + (fail.text or '')
+          assert 'V142 diary date must use Russian numeric 24-hour format in device zone' in msg, msg[:1200]
+          print('V142_BASELINE_DATE_EXPECTED_RED exact1 assertion1 dataUnchanged1 noPackaging1')
+          print(msg.splitlines()[0][:500])
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
