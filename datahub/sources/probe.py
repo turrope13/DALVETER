@@ -24,7 +24,10 @@ TARGETS = {
     'baltic': ('fishing_office', 'RU-KGD', 'https://fish.gov.ru/territorial_adm/zapadno-baltijskoe/'),
     'northeast': ('fishing_office', 'RU-CHU', 'https://fish.gov.ru/territorial_adm/severo-vostochnoe/'),
 }
-FIELDS = 'id type scope url format cadence terms stable_api checked_utc adapter transport'.split()
+FIELDS = 'id type scope url format cadence terms stable_api checked_utc adapter transport proposed_hours'.split()
+HOURS = dict(law=12, acts=6, justice=168, fish=12, tomsk=168, fns=720,
+             mnr=24, dor=6, ojm=6, mep=24, ozm=12, nso=720, kurgan=6,
+             ivanovo=6, baltic=12, northeast=12)
 
 
 def inspect(url):
@@ -46,4 +49,4 @@ if __name__ == '__main__':
         status, mime = inspect(url)
         day = datetime.datetime.now(datetime.timezone.utc).date()
         writer.writerow([key, kind, scope, url, mime, 'unknown', 'manual_link_only',
-                         'unconfirmed', day, 'editorial.' + key, status])
+                         'unconfirmed', day, 'editorial.' + key, status, HOURS[key]])
