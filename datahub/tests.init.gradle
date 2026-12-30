@@ -1,0 +1,14 @@
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { p ->
+        p.tasks.withType(Test).configureEach {
+            maxParallelForks = 1
+            forkEvery = 1L
+            include 'ru/dikora/app/datahub/*Test.class', 'ru/dikora/app/data/knowledge/KnowledgeRepositoryTest.class', 'ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.class'
+            def dir = System.getenv('D001_FIXTURES')
+            if (dir) {
+                inputs.dir(dir)
+                systemProperty 'd001.fixtures', dir
+            }
+        }
+    }
+}

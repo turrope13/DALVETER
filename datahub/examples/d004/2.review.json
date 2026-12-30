@@ -1,0 +1,32 @@
+{
+  "digest": "c41137b75d0092c74772a1a0d17535f9a781ef592c7cf32eea404ce5063e1097",
+  "decisions": {
+    "lab-fish": {
+      "fingerprint": "136ea58d350f7e865c93439171d9f87c9045a5ad56834fcbb8c1146afd84978d",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-2",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-fish"
+      }
+    },
+    "lab-guide": {
+      "fingerprint": "a7b66912d740eb0ff6758daf3272424e6c38b781517080e1e30fe68155f2e276",
+      "status": "cancelled",
+      "review": {
+        "ticket": "d004-2",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-guide"
+      }
+    },
+    "lab-price": {
+      "fingerprint": "9470fa4be3b3ea0e3b83482fd67f1b45d66bd8fac1e79c4df639d9c9ab3ba7f5",
+      "status": "confirmed",
+      "review": {
+        "ticket": "d004-2",
+        "proof": "https://example.org/d001/fixture",
+        "point": "lab.lab-price"
+      }
+    }
+  }
+}
