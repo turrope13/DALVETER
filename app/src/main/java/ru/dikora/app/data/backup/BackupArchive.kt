@@ -230,7 +230,9 @@ data class BackupValidationReport(
     val dataContract: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else BackupVerificationStatus.VALID,
     val relationshipValidation: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else BackupVerificationStatus.VALID,
     val resourceLimits: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else BackupVerificationStatus.VALID,
-    val overallVerification: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else if (status == BackupValidationStatus.VALID) BackupVerificationStatus.VALID else BackupVerificationStatus.PARTIAL
+    val overallVerification: BackupVerificationStatus = if (status == BackupValidationStatus.INVALID) BackupVerificationStatus.INVALID else if (status == BackupValidationStatus.VALID) BackupVerificationStatus.VALID else BackupVerificationStatus.PARTIAL,
+    /** V1 validates image bytes but does not establish the positional MAP photo convention. */
+    val mapPhotoSlots: BackupVerificationStatus = BackupVerificationStatus.NOT_VERIFIED
 )
 
 data class BackupPreview(
@@ -901,6 +903,188 @@ class BackupArchiveManager internal constructor(
         }
     }
 
+    /**
+     * Canonical GEAR media has no admitted owner-to-local-file restore transaction yet.
+     * Legacy flat writes are retained only when they cannot overwrite any existing
+     * media or reference. A metadata-only reference may retain the same existing
+     * item/file, never attach another owner's filename. This is a preflight, not
+     * an atomic media transaction or proof of archived byte identity.
+     */
+    private fun hasUnsafeGearPhotoApply(
+        jsonEntries: Map<String, String>,
+        mediaFiles: List<Pair<String, ByteArray>>,
+        checkCancellation: () -> Unit
+    ): Boolean {
+        fun safeName(name: String): Boolean =
+            ru.dikora.app.data.isSafeLocalPhotoName(name) && !name.endsWith(".tmp")
+        val legacyNames = linkedSetOf<String>()
+        for ((path, _) in mediaFiles) {
+            if (!path.startsWith("media/photos/gear/", ignoreCase = true)) continue
+            // The actual portable writer emits lowercase, nested owner/media IDs.
+            // Only the old flat uppercase writer is understood by applyPayload.
+            if (!path.startsWith("media/photos/GEAR/")) return true
+            val name = path.removePrefix("media/photos/GEAR/")
+            if (!safeName(name) || !legacyNames.add(name)) return true
+        }
+
+        // Match the existing GEAR reader's snapshot precedence exactly. A malformed
+        // snapshot that cannot be parsed here also cannot be applied by that reader;
+        // keep its existing module failure handling for non-media payloads.
+        val incoming = mutableListOf<Pair<String, String>>()
+        val snapshot = jsonEntries["data/gear.json"]?.let { raw ->
+            try {
+                val gearObj = JSONObject(raw)
+                val snapshotStr = gearObj.optJSONObject("stores")?.optJSONObject("dikora_gear")
+                    ?.optJSONObject("snapshot_v1")?.optString("value")?.takeIf(String::isNotBlank)
+                    ?: gearObj.optJSONObject("stores")?.optString("dikora_gear")
+                        ?.let { runCatching { JSONObject(it).optString("snapshot_v1") }.getOrNull() }?.takeIf(String::isNotBlank)
+                    ?: gearObj.optJSONObject("snapshot")?.toString()
+                snapshotStr?.takeIf(String::isNotBlank)?.let(::JSONObject)
+            } catch (_: JSONException) { null }
+              catch (_: IllegalArgumentException) { null }
+        }
+        val items = snapshot?.optJSONArray("items") ?: JSONArray()
+        for (i in 0 until items.length()) {
+            checkCancellation()
+            val item = items.optJSONObject(i) ?: continue
+            val id = item.optString("id").takeIf(String::isNotBlank) ?: continue
+            if (!item.has("photoFileName") || item.isNull("photoFileName")) continue
+            val name = item.opt("photoFileName") as? String ?: return true
+            if (name.isBlank()) continue // same as the existing optional field reader
+            if (!safeName(name)) return true
+            incoming += id to name
+        }
+        if (legacyNames.isEmpty() && incoming.isEmpty()) return false
+
+        return try {
+            checkCancellation()
+            val local = SharedPreferencesGearStorage(context).load() as? GearLoadResult.Success ?: return true
+            val localById = local.snapshot.items.associateBy { it.id }
+            val files = context.filesDir.canonicalFile
+            val directory = File(files, "gear_photos")
+            if (java.nio.file.Files.isSymbolicLink(directory.toPath()) || directory.canonicalFile.parentFile != files) return true
+            for (name in legacyNames) {
+                val file = File(directory, name)
+                // Never overwrite or introduce bytes at a name already owned by a
+                // current item, even if its file is missing.
+                if (local.snapshot.items.any { it.photoFileName == name } ||
+                    file.exists() || java.nio.file.Files.isSymbolicLink(file.toPath())) return true
+            }
+            val inspected = hashSetOf<String>()
+            var remainingBytes = ru.dikora.app.data.gear.InternalGearPhotoStorage.MAX_TOTAL_BYTES
+            for ((id, name) in incoming) {
+                checkCancellation()
+                // No filename-only attachment, even if the target has that file.
+                if (localById[id]?.photoFileName != name || name in legacyNames) return true
+                if (!inspected.add(name)) continue
+                val file = File(directory, name)
+                val size = file.length()
+                if (file.canonicalFile.parentFile != directory.canonicalFile ||
+                    !java.nio.file.Files.isRegularFile(file.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS) ||
+                    !file.canRead() || size !in 1L..minOf(ru.dikora.app.data.gear.InternalGearPhotoStorage.MAX_PHOTO_BYTES, remainingBytes)) return true
+                val (signature, evidence) = file.inputStream().buffered().use { input ->
+                    val prefix = ByteArray(4096)
+                    input.mark(prefix.size)
+                    var length = 0
+                    while (length < prefix.size) {
+                        checkCancellation()
+                        val count = input.read(prefix, length, prefix.size - length)
+                        if (count < 0) break
+                        if (count == 0) throw IOException("Чтение фотографии остановилось.")
+                        length += count
+                    }
+                    input.reset()
+                    prefix.copyOf(length) to backupByteEvidence(input, size, checkCancellation = checkCancellation)
+                }
+                if (evidence.size != size || inspectImage(signature, "GEAR local photo").status != BackupVerificationStatus.VALID) return true
+                remainingBytes -= evidence.size
+            }
+            false
+        } catch (cancelled: java.util.concurrent.CancellationException) { throw cancelled }
+          catch (_: Exception) { true }
+    }
+
+    /**
+     * No WEATHER archive media writer has a proven owner/reference transaction.
+     * Reject every WEATHER media namespace spelling, including legacy flat paths.
+     * Metadata may retain only an already-owned, uniquely referenced local JPEG.
+     * Bounded local evidence is not archived-byte identity or cross-store atomicity.
+     */
+    private fun hasUnsafeWeatherPhotoApply(
+        jsonEntries: Map<String, String>,
+        mediaFiles: List<Pair<String, ByteArray>>,
+        checkCancellation: () -> Unit
+    ): Boolean {
+        if (mediaFiles.any { (path, _) -> path.startsWith("media/photos/weather/", ignoreCase = true) }) return true
+        val raw = jsonEntries["data/weather.json"] ?: return false
+        // Match the existing WEATHER reader's selected snapshot precedence.
+        val snapshot = try {
+            val root = JSONObject(raw)
+            val snapshotStr = root.optJSONObject("stores")?.optJSONObject("dikora_weather")
+                ?.optJSONObject("weather_v1")?.optString("value")?.takeIf(String::isNotBlank)
+                ?: root.optJSONObject("stores")?.optString("dikora_weather")
+                    ?.let { runCatching { JSONObject(it).optString("weather_v1") }.getOrNull() }?.takeIf(String::isNotBlank)
+            snapshotStr?.let(::JSONObject)
+        } catch (_: JSONException) { null }
+          catch (_: IllegalArgumentException) { null }
+        val rows = snapshot?.optJSONArray("observations") ?: JSONArray()
+        val incoming = mutableListOf<Pair<String, String>>()
+        for (i in 0 until rows.length()) {
+            checkCancellation()
+            val row = rows.optJSONObject(i) ?: continue
+            val id = row.optString("id").takeIf(String::isNotBlank) ?: continue
+            if (!row.has("photoFileName") || row.isNull("photoFileName")) continue
+            val name = row.opt("photoFileName") as? String ?: return true
+            if (name.isBlank() || name == "null") continue
+            if (!ru.dikora.app.data.isSafeLocalPhotoName(name) || !name.endsWith(".jpg")) return true
+            incoming += id to name
+        }
+        if (incoming.isEmpty()) return false
+        if (incoming.map { it.first }.distinct().size != incoming.size ||
+            incoming.map { it.second }.distinct().size != incoming.size) return true
+        return try {
+            checkCancellation()
+            val local = SharedPreferencesWeatherStorage(context).load() as? WeatherLoadResult.Success ?: return true
+            val localById = local.observations.associateBy { it.id }
+            val files = context.filesDir.canonicalFile
+            val weather = File(files, "weather")
+            val directory = File(weather, "photos")
+            if (java.nio.file.Files.isSymbolicLink(weather.toPath()) || weather.canonicalFile.parentFile != files ||
+                java.nio.file.Files.isSymbolicLink(directory.toPath()) || directory.canonicalFile.parentFile != weather.canonicalFile) return true
+            // Conservative caps matching WeatherPhotoStore's private limits (5 MiB,
+            // 30 MiB total, 1600px edge). Read exact bounded bytes, not just a filename.
+            var remainingBytes = 30L * 1024L * 1024L
+            for ((id, name) in incoming) {
+                checkCancellation()
+                if (localById[id]?.photoFileName != name || local.observations.count { it.photoFileName == name } != 1) return true
+                val file = File(directory, name)
+                val size = file.length()
+                if (file.canonicalFile.parentFile != directory.canonicalFile ||
+                    !java.nio.file.Files.isRegularFile(file.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS) ||
+                    !file.canRead() || size !in 4L..minOf(5L * 1024L * 1024L, remainingBytes)) return true
+                val bytes = ByteArray(size.toInt())
+                file.inputStream().buffered().use { input ->
+                    var offset = 0
+                    while (offset < bytes.size) {
+                        checkCancellation()
+                        val count = input.read(bytes, offset, minOf(8192, bytes.size - offset))
+                        if (count <= 0) return true
+                        offset += count
+                    }
+                    if (input.read() != -1) return true
+                }
+                val image = inspectImage(bytes.copyOf(minOf(bytes.size, 4096)), "WEATHER local photo")
+                if (image.status != BackupVerificationStatus.VALID || image.mimeType != "image/jpeg" ||
+                    image.width !in 1..1600 || image.height !in 1..1600 ||
+                    (bytes[bytes.lastIndex - 1].toInt() and 0xFF) != 0xFF ||
+                    (bytes.last().toInt() and 0xFF) != 0xD9) return true
+                remainingBytes -= size
+            }
+            false
+        } catch (cancelled: java.util.concurrent.CancellationException) { throw cancelled }
+          catch (_: Exception) { true }
+    }
+
     internal suspend fun applyPayload(
         jsonEntries: Map<String, String>,
         mediaFiles: List<Pair<String, ByteArray>>,
@@ -948,6 +1132,37 @@ class BackupArchiveManager internal constructor(
             return BackupRestoreOutcome(
                 status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
                 errorMessage = "MAP_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий мест пока не поддерживается. Данные не изменены."
+            )
+        }
+        val gearPreflightJob = currentCoroutineContext()[Job]
+        if (hasUnsafeGearPhotoApply(jsonEntries, mediaFiles) { gearPreflightJob?.ensureActive(); Unit }) {
+            return BackupRestoreOutcome(
+                status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
+                errorMessage = "GEAR_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий снаряжения пока не подтверждено. Данные не изменены."
+            )
+        }
+        val weatherPreflightJob = currentCoroutineContext()[Job]
+        if (hasUnsafeWeatherPhotoApply(jsonEntries, mediaFiles) { weatherPreflightJob?.ensureActive(); Unit }) {
+            return BackupRestoreOutcome(
+                status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
+                errorMessage = "WEATHER_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий погоды пока не подтверждено. Данные не изменены."
+            )
+        }
+        // The JOURNAL reader currently derives local filenames from archive paths.
+        // No canonical or legacy owner/byte publication transaction is admitted.
+        // Even a matching local filename/ID is not proof of archived ownership/bytes.
+        val hasJournalPhotoMedia = mediaFiles.any { (path, _) -> path.startsWith("media/photos/journal/", ignoreCase = true) }
+        val hasJournalPhotoRows = jsonEntries["data/journal.json"]?.let { raw ->
+            try {
+                val root = JSONObject(raw)
+                root.has("photos") && root.getJSONArray("photos").length() != 0
+            } catch (_: JSONException) { true }
+              catch (_: IllegalArgumentException) { true }
+        } ?: false
+        if (hasJournalPhotoMedia || hasJournalPhotoRows) {
+            return BackupRestoreOutcome(
+                status = BackupRestoreExecutionStatus.FAILED, mode = mode, preRestoreBackupPath = safetyBackupPath,
+                errorMessage = "JOURNAL_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий дневника пока не подтверждено. Данные не изменены."
             )
         }
         var placesCount = 0
@@ -2057,6 +2272,16 @@ class BackupArchiveManager internal constructor(
                 return invalid("Unexpected path in backup: ${declared.path}", dataContract = BackupVerificationStatus.INVALID)
             }
         }
+        val mapSlots = if (version == 2) {
+            verifyMapPhotoSlots(parsedData.getValue("data/map.json"), listed)
+        } else BackupVerificationStatus.NOT_VERIFIED
+        if (mapSlots == BackupVerificationStatus.INVALID) {
+            return invalid("Список фотографий MAP не соответствует файлам архива.",
+                mediaValidation = BackupVerificationStatus.INVALID).copy(mapPhotoSlots = mapSlots)
+        }
+        val mediaFinalStatus = if (audit.mediaStatus == BackupVerificationStatus.NOT_VERIFIED ||
+            (version == 2 && mapSlots != BackupVerificationStatus.VALID)
+        ) BackupVerificationStatus.NOT_VERIFIED else BackupVerificationStatus.VALID
         var portableSnapshot: PortableDataSnapshot? = null
         if (version >= 2) {
             val contractRoot = try {
@@ -2141,6 +2366,7 @@ class BackupArchiveManager internal constructor(
                     photoCount = photoCount, warnings = listOf("One or more required modules are not fully supported."),
                     archiveCompleteness = PortableDataStatus.UNSUPPORTED, portableLimitations = portableSnapshot.limitations,
                     portableRecordCount = portableSnapshot.records.size, relationshipCount = portableSnapshot.relationships.size,
+                    mediaValidation = mediaFinalStatus, mapPhotoSlots = mapSlots,
                     dataContract = BackupVerificationStatus.PARTIAL, overallVerification = BackupVerificationStatus.PARTIAL)
             }
             val mediaPaths: Map<String, BackupEntryDigest> = listed.filter { it.path.startsWith("media/") }.associateBy { it.path }
@@ -2172,7 +2398,6 @@ class BackupArchiveManager internal constructor(
         val complete = completeness == PortableDataStatus.COMPLETE &&
             manifestCoverage == PortableDataStatus.COMPLETE &&
             manifestConsistency == BackupConsistencyStatus.CONSISTENT && root.optBoolean("complete", false)
-        val mediaFinalStatus = if (audit.mediaStatus == BackupVerificationStatus.NOT_VERIFIED) BackupVerificationStatus.NOT_VERIFIED else BackupVerificationStatus.VALID
         val overallStatus = if (complete && warnings.isEmpty() && mediaFinalStatus == BackupVerificationStatus.VALID) BackupVerificationStatus.VALID else BackupVerificationStatus.PARTIAL
         val status = if (overallStatus == BackupVerificationStatus.VALID) BackupValidationStatus.VALID else BackupValidationStatus.VALID_WITH_WARNINGS
 
@@ -2214,6 +2439,7 @@ class BackupArchiveManager internal constructor(
             crcIntegrity = BackupVerificationStatus.VALID,
             sha256Integrity = BackupVerificationStatus.VALID,
             mediaValidation = mediaFinalStatus,
+            mapPhotoSlots = mapSlots,
             dataContract = BackupVerificationStatus.VALID,
             relationshipValidation = BackupVerificationStatus.VALID,
             resourceLimits = BackupVerificationStatus.VALID,
@@ -2394,6 +2620,45 @@ class BackupArchiveManager internal constructor(
             "SETTINGS" -> data.getValue("data/settings.json").optJSONObject("stores")?.optJSONObject("dikora_local")?.length() ?: 0
             else -> -1
         }
+    }
+
+    /** Called after archive paths, owners, sizes and hashes have been checked. */
+    private fun verifyMapPhotoSlots(map: JSONObject, listed: List<BackupEntryDigest>): BackupVerificationStatus {
+        val photos = listed.filter { it.module == "MAP" && it.path.startsWith("media/photos/") }
+            .groupBy { it.ownerRecordId }
+        val stores = map.optJSONObject("stores") ?: return BackupVerificationStatus.NOT_VERIFIED
+        val store = stores.optJSONObject("dikora_local")
+        if (store == null && stores.has("dikora_local")) return BackupVerificationStatus.NOT_VERIFIED
+        if (store == null || !store.has("saved_places")) {
+            return if (photos.isEmpty()) BackupVerificationStatus.VALID else BackupVerificationStatus.INVALID
+        }
+        val raw = store.optJSONObject("saved_places")?.opt("value") as? String
+            ?: return BackupVerificationStatus.INVALID
+        // The same guarded array was parsed by countRecords; reject blank wrappers too.
+        if (raw.isBlank()) return BackupVerificationStatus.INVALID
+        val places = parseBackupArray(raw)
+        val owners = mutableSetOf<String>()
+        var result = BackupVerificationStatus.VALID
+        for (i in 0 until places.length()) {
+            val place = places.optJSONObject(i) ?: return BackupVerificationStatus.INVALID
+            val id = place.opt("id") as? String ?: return BackupVerificationStatus.INVALID
+            if (id.isBlank() || !owners.add(id)) return BackupVerificationStatus.INVALID
+            if (place.isNull("photoFileNames")) {
+                result = BackupVerificationStatus.NOT_VERIFIED
+                continue
+            }
+            val names = place.optJSONArray("photoFileNames") ?: return BackupVerificationStatus.INVALID
+            val files = photos[id].orEmpty()
+            if (files.size != names.length()) return BackupVerificationStatus.INVALID
+            val ids = files.mapTo(hashSetOf()) { it.mediaId }
+            for (slot in 0 until names.length()) {
+                val name = names.opt(slot) as? String ?: return BackupVerificationStatus.INVALID
+                if (!ru.dikora.app.data.isSafeLocalPhotoName(name) || "$id#photo-$slot" !in ids) {
+                    return BackupVerificationStatus.INVALID
+                }
+            }
+        }
+        return result
     }
 
     private fun idsFromArray(root: JSONObject, key: String): Set<String> =

@@ -410,6 +410,7 @@ class BackupArchiveTest {
         val report = manager.validate(ByteArrayInputStream(archive))
         assertEquals(report.errors.joinToString(), 1, report.photoCount)
         assertEquals(BackupVerificationStatus.VALID, report.mediaValidation)
+        assertEquals(BackupVerificationStatus.NOT_VERIFIED, report.mapPhotoSlots)
         assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
         assertEquals(BackupValidationStatus.VALID, report.status)
         assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
@@ -1433,20 +1434,96 @@ class BackupArchiveTest {
     @Test
     fun restorePhotoWriteErrorCapturedInWarningsWithoutHaltingPayload() = runBlocking {
         val manager = BackupArchiveManager(context)
-        val mediaFiles = listOf("media/photos/MAP/non_writable_file.jpg" to byteArrayOf(0x01, 0x02))
-        val placesPhotoDir = java.io.File(context.filesDir, "places/photos")
-        placesPhotoDir.deleteRecursively()
-        placesPhotoDir.parentFile?.mkdirs()
-        placesPhotoDir.createNewFile()
+        // MAP media is rejected by preflight; use a supported writer to inject an actual write failure.
+        val mediaFiles = listOf("media/photos/GEAR/non_writable_file.jpg" to byteArrayOf(0x01, 0x02))
+        val gearPhotoDir = java.io.File(context.filesDir, "gear_photos")
+        gearPhotoDir.deleteRecursively()
+        gearPhotoDir.parentFile?.mkdirs()
+        assertTrue(gearPhotoDir.createNewFile())
 
-        val outcome = manager.applyPayload(emptyMap(), mediaFiles, BackupRestoreMode.MERGE_ADD_NEW, null)
-        assertFalse(outcome.isSuccess)
-        assertTrue(outcome.isPartial)
-        assertEquals(BackupRestoreExecutionStatus.PARTIAL, outcome.status)
-        assertTrue(outcome.warnings.any { it.contains("Не удалось восстановить медиафайл") })
-
-        placesPhotoDir.delete()
+        try {
+            val outcome = manager.applyPayload(emptyMap(), mediaFiles, BackupRestoreMode.MERGE_ADD_NEW, null)
+            assertFalse(outcome.isSuccess)
+            assertTrue(outcome.isPartial)
+            assertEquals(BackupRestoreExecutionStatus.PARTIAL, outcome.status)
+            assertEquals(0, outcome.photosRestored)
+            assertTrue(outcome.warnings.any { it.contains("Не удалось восстановить медиафайл media/photos/GEAR/non_writable_file.jpg") })
+        } finally {
+            assertTrue(gearPhotoDir.delete())
+        }
         Unit
+    }
+
+    @Test
+    fun mapPhotoMediaOrDanglingReferencesFailBeforeAnyIndependentWrite() = runBlocking {
+        val namespace = "c005_apply_gate_${UUID.randomUUID()}_"
+        val names = listOf("dikora_local", "dikora_gear")
+        val ownPrefs = names.associateWith { context.getSharedPreferences(namespace + it, Context.MODE_PRIVATE) }
+        for ((name, prefs) in ownPrefs) assertTrue(prefs.edit().putString("gate_original", name).commit())
+        val original = ownPrefs.mapValues { it.value.all.toMap() }
+        val root = java.nio.file.Files.createTempDirectory(context.cacheDir.toPath(), "c005-apply-gate-").toFile()
+        val gearDir = java.io.File(root, "gear_photos")
+        assertTrue(gearDir.mkdir())
+        val existing = java.io.File(gearDir, "existing.jpg")
+        val wouldWrite = java.io.File(gearDir, "would-write.jpg")
+        val originalMedia = byteArrayOf(7, 8, 9)
+        existing.writeBytes(originalMedia)
+        var prefAccesses = 0
+        var fileAccesses = 0
+        val sandbox = object : ContextWrapper(context) {
+            override fun getApplicationContext(): Context = this
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                prefAccesses++
+                return checkNotNull(ownPrefs[name]) { "Unexpected store reached after MAP preflight" }
+            }
+            override fun getFilesDir(): java.io.File {
+                fileAccesses++
+                return root
+            }
+        }
+        try {
+            val manager = BackupArchiveManager(sandbox) { error("Journal DB must not be reached") }
+            val (fixtures, _) = createFullElevenModulesPayload()
+            fun segment(value: String) = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(value.toByteArray())
+            val validPng = java.util.Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
+            val mapPhoto = "media/photos/map/${segment("place-1")}/${segment("place-1#photo-0")}.png" to validPng
+            val independentMedia = listOf(
+                "media/photos/GEAR/existing.jpg" to byteArrayOf(1, 2),
+                "media/photos/GEAR/would-write.jpg" to byteArrayOf(3, 4)
+            )
+            for (mode in BackupRestoreMode.values()) {
+                for (dangling in listOf(false, true)) {
+                    val map = JSONObject(fixtures.getValue("data/map.json"))
+                    if (dangling) map.getJSONArray("places").getJSONObject(0)
+                        .put("photoFileNames", org.json.JSONArray().put("missing.jpg"))
+                    val payload = mapOf("data/map.json" to map.toString(), "data/gear.json" to fixtures.getValue("data/gear.json"))
+                    val media = if (dangling) independentMedia else listOf(mapPhoto) + independentMedia
+                    val outcome = manager.applyPayload(payload, media, mode, "synthetic-preimage")
+                    assertEquals(BackupRestoreExecutionStatus.FAILED, outcome.status)
+                    assertEquals(mode, outcome.mode)
+                    assertEquals("synthetic-preimage", outcome.preRestoreBackupPath)
+                    assertEquals("MAP_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий мест пока не поддерживается. Данные не изменены.", outcome.errorMessage)
+                    assertTrue(outcome.warnings.isEmpty())
+                    assertEquals(0, outcome.placesRestored)
+                    assertEquals(0, outcome.gearItemsRestored)
+                    assertEquals(0, outcome.photosRestored)
+                    assertEquals(0, prefAccesses)
+                    assertEquals(0, fileAccesses)
+                    assertEquals(original, ownPrefs.mapValues { it.value.all.toMap() })
+                    assertTrue(existing.readBytes().contentEquals(originalMedia))
+                    assertFalse(wouldWrite.exists())
+                    assertEquals(setOf("gear_photos"), root.list().orEmpty().toSet())
+                    assertEquals(setOf("existing.jpg"), gearDir.list().orEmpty().toSet())
+                    println("C005_MAP_APPLY_GATE mode=$mode dangling=$dangling failed=1 prefAccesses=0 fileAccesses=0 unchanged=1")
+                }
+            }
+        } finally {
+            for ((name, prefs) in ownPrefs) {
+                assertTrue(prefs.edit().clear().commit())
+                context.deleteSharedPreferences(namespace + name)
+            }
+            assertTrue(root.deleteRecursively())
+        }
     }
 
     @Test
@@ -1478,7 +1555,19 @@ class BackupArchiveTest {
         assertTrue(msg.contains("too many entries") || msg.contains("лимит"))
     }
 
+    // The full old fixture is retained byte-for-byte below as an explicit negative
+    // control. Its six-byte JPEG prefix is not a verified, restorable photo.
     private fun createFullElevenModulesPayload(): Pair<Map<String, String>, List<Pair<String, ByteArray>>> {
+        val (original, media) = createFullElevenModulesPayloadWithUnadmittedJournalPhoto()
+        check(media.single().first == "media/photos/JOURNAL/photo-1.jpg")
+        val journal = JSONObject(original.getValue("data/journal.json"))
+        check(journal.getJSONArray("photos").length() == 1)
+        journal.put("photos", org.json.JSONArray())
+        return (original + ("data/journal.json" to journal.toString())) to emptyList()
+    }
+
+    private fun createFullElevenModulesPayloadWithUnadmittedJournalPhoto(): Pair<Map<String, String>, List<Pair<String, ByteArray>>> {
+        // Metadata-only MAP here; MAP photo-bearing restore is covered by the separate fail-closed gate.
         val mapJson = """
         {
             "schemaVersion": 1,
@@ -1491,7 +1580,7 @@ class BackupArchiveTest {
                     "category": "FISHING",
                     "latitude": 60.123,
                     "longitude": 30.456,
-                    "photoFileNames": ["photo1.jpg"],
+                    "photoFileNames": [],
                     "isFavorite": true,
                     "isPrivate": true
                 }
@@ -1827,6 +1916,85 @@ class BackupArchiveTest {
         assertTrue(problems.joinToString("; "), problems.isEmpty())
     }
 
+    @Test fun legacyElevenModulePhotoFixtureIsRejectedBeforeAnyWrite() = runBlocking {
+        val (payload, media) = createFullElevenModulesPayloadWithUnadmittedJournalPhoto()
+        assertEquals(11, payload.size)
+        assertEquals(6, media.single().second.size)
+        val token = UUID.randomUUID().toString()
+        val namespace = "c008_all_domains_${token}_"
+        val names = linkedSetOf("dikora_local", "dikora_journal_gear", "dikora_journal_preferences",
+            "dikora_map_viewport_v1", "dikora_gear", "dikora_gear_maintenance", "dikora_planner",
+            "dikora_planner_favorites", "dikora_planner_gear_prep", "dikora_planner_trip_links",
+            "dikora_knowledge_personal", "dikora_knowledge_collections", "dikora_knowledge_search",
+            "dikora_knowledge_catalog", "dikora_knowledge_preferences", "dikora_weather", "dikora_safety",
+            "dikora_community", "dikora_ai", "dikora_place_visits")
+        fun prefs(name: String) = context.getSharedPreferences(namespace + name, Context.MODE_PRIVATE)
+        val root = java.nio.file.Files.createTempDirectory(context.cacheDir.toPath(), "c008-all-domains-").toFile()
+        val photoDir = java.io.File(root, "journal_photos").apply { check(mkdir()) }
+        val originalBytes = byteArrayOf(3, 5, 7)
+        val originalPhoto = java.io.File(photoDir, "existing-sentinel.jpg").apply { writeBytes(originalBytes) }
+        val dbName = "c008-all-domains-$token.db"
+        val db = JournalDatabase.create(context, dbName)
+        var prefAccesses = 0
+        var fileAccesses = 0
+        var dbAccesses = 0
+        val sandbox = object : ContextWrapper(context) {
+            override fun getApplicationContext(): Context = this
+            override fun getFilesDir(): java.io.File { fileAccesses++; return root }
+            override fun getCacheDir(): java.io.File { fileAccesses++; return root }
+            override fun getNoBackupFilesDir(): java.io.File { fileAccesses++; return root }
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                prefAccesses++; names.add(name); return prefs(name)
+            }
+            override fun getDatabasePath(name: String): java.io.File {
+                dbAccesses++; return context.getDatabasePath(dbName)
+            }
+        }
+        try {
+            for (name in names) assertTrue(prefs(name).edit().putString("c008_preimage", name).commit())
+            val before = names.associateWith { prefs(it).all.toMap() }
+            val dao = db.journalDao()
+            val outing = OutingEntity(id = "c008-existing", kind = OutingKind.FISHING, title = "Synthetic retained outing",
+                startedAt = 1000L, status = OutingStatus.COMPLETED, completedAt = 1000L, updatedAt = 1000L, openSlot = null)
+            dao.insertOuting(outing)
+            val photo = JournalPhotoEntity("c008-existing-photo", outing.id, null, originalPhoto.name, "image/jpeg", 1000L)
+            dao.insertPhotos(listOf(photo))
+            val manager = BackupArchiveManager(sandbox) { dbAccesses++; db }
+            for (mode in BackupRestoreMode.entries) {
+                val result = manager.applyPayload(payload, media, mode, "c008-legacy-preimage")
+                assertEquals(BackupRestoreExecutionStatus.FAILED, result.status)
+                assertEquals("JOURNAL_PHOTO_RESTORE_UNSUPPORTED: Восстановление фотографий дневника пока не подтверждено. Данные не изменены.", result.errorMessage)
+                assertEquals("c008-legacy-preimage", result.preRestoreBackupPath)
+                assertEquals(mode, result.mode)
+                assertTrue(result.warnings.isEmpty())
+                assertEquals(listOf(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+                    listOf(result.placesRestored, result.gearItemsRestored, result.gearKitsRestored, result.plannerPlansRestored,
+                        result.journalOutingsRestored, result.journalEventsRestored, result.photosRestored,
+                        result.weatherLocationsRestored, result.weatherObservationsRestored, result.safetyPlansRestored,
+                        result.safetyContactsRestored, result.communityDraftsRestored, result.aiConversationsRestored, result.knowledgeRecordsRestored))
+                assertEquals(0, prefAccesses)
+                assertEquals(0, fileAccesses)
+                assertEquals(0, dbAccesses)
+                assertEquals(before, names.associateWith { prefs(it).all.toMap() })
+                assertEquals(listOf(outing), dao.getAllOutingsForBackup())
+                assertTrue(dao.getAllEventsForBackup().isEmpty())
+                assertEquals(listOf(photo), dao.getAllPhotosForBackup())
+                assertTrue(originalBytes.contentEquals(originalPhoto.readBytes()))
+                assertEquals(setOf(originalPhoto.name), photoDir.list().orEmpty().toSet())
+                assertEquals(setOf("journal_photos"), root.list().orEmpty().toSet())
+                println("C008_JOURNAL_LEGACY_FULL_FIXTURE mode=$mode domains=11 countersZero=14 prefAccesses=0 fileAccesses=0 dbAccesses=0 unchanged=1")
+            }
+        } finally {
+            db.close()
+            assertTrue(context.deleteDatabase(dbName))
+            for (name in names) {
+                assertTrue(prefs(name).edit().clear().commit())
+                context.deleteSharedPreferences(namespace + name)
+            }
+            assertTrue(root.deleteRecursively())
+        }
+    }
+
     @Test
     fun restoreAllElevenModulesAndSidecarsFullReplace() = runBlocking {
         val manager = BackupArchiveManager(context)
@@ -1842,7 +2010,7 @@ class BackupArchiveTest {
         assertEquals("plannerPlansRestored failed, warnings=${outcome.warnings}", 1, outcome.plannerPlansRestored)
         assertEquals("journalOutingsRestored failed, warnings=${outcome.warnings}", 1, outcome.journalOutingsRestored)
         assertEquals("journalEventsRestored failed, warnings=${outcome.warnings}", 1, outcome.journalEventsRestored)
-        assertEquals("photosRestored failed, warnings=${outcome.warnings}", 1, outcome.photosRestored)
+        assertEquals("Metadata-only payload must not claim photos, warnings=${outcome.warnings}", 0, outcome.photosRestored)
         assertEquals("weatherLocationsRestored failed, warnings=${outcome.warnings}", 1, outcome.weatherLocationsRestored)
         assertEquals("weatherObservationsRestored failed, warnings=${outcome.warnings}", 1, outcome.weatherObservationsRestored)
         assertEquals("safetyPlansRestored failed, warnings=${outcome.warnings}", 1, outcome.safetyPlansRestored)
@@ -1875,6 +2043,16 @@ class BackupArchiveTest {
         assertTrue(prepPrefs.getString("item_states_v1", "").orEmpty().contains("plan-1_item-1"))
         val tripLinks = context.getSharedPreferences("dikora_planner_trip_links", Context.MODE_PRIVATE)
         assertTrue(tripLinks.getString("trip_links_v1", "").orEmpty().contains("outing-1"))
+
+        // Verify metadata-only JOURNAL and its original sidecars.
+        val journalDao = JournalDatabase.get(context).journalDao()
+        assertTrue(journalDao.getAllOutingsForBackup().any { it.id == "outing-1" })
+        assertTrue(journalDao.getAllEventsForBackup().any { it.id == "event-1" && it.outingId == "outing-1" })
+        assertTrue(journalDao.getOutingPhotos("outing-1").isEmpty())
+        assertTrue(context.getSharedPreferences("dikora_journal_gear", Context.MODE_PRIVATE)
+            .getString("outing_gear_v1", "").orEmpty().contains("gear-kit-1"))
+        assertTrue(context.getSharedPreferences("dikora_journal_preferences", Context.MODE_PRIVATE)
+            .getString("favorite_outing_ids_v1", "").orEmpty().contains("outing-1"))
 
         // Verify WEATHER
         val weatherSnapshot = SharedPreferencesWeatherStorage(context).load() as WeatherLoadResult.Success
@@ -1950,6 +2128,7 @@ class BackupArchiveTest {
         val outcome = manager.applyPayload(jsonEntries, mediaFiles, BackupRestoreMode.MERGE_ADD_NEW, null)
         assertTrue("Merge restore failed: warnings=${outcome.warnings}", outcome.isSuccess)
         assertEquals(BackupRestoreMode.MERGE_ADD_NEW, outcome.mode)
+        assertEquals(0, outcome.photosRestored)
 
         // Verify MAP has both existing and incoming
         val places = (localStore.loadPlaces() as PlaceLoadResult.Success).places

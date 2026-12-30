@@ -6,11 +6,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 import ru.dikora.app.data.journal.*
@@ -113,7 +119,13 @@ internal val processLocalJournalWriter = LocalJournalWriter()
 
 @Composable
 internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer: LocalJournalWriter,
-    navigationLock: State<Boolean>, onBack: () -> Unit) {
+    navigationLock: State<Boolean>, onDraftDirtyChanged: (Boolean) -> Unit = {},
+    imeInsetsOverride: WindowInsets? = null, onBack: () -> Unit) {
+    LocalEditorWindowResize()
+    val focusManager = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    val imeInsets = imeInsetsOverride ?: WindowInsets.ime
+    val imeVisible = imeInsets.getBottom(LocalDensity.current) > 0
     val store = remember(repository) { RoomOrdinaryDiaryStore(repository) }
     var rows by remember { mutableStateOf<List<OutingEntity>?>(null) }
     var readFailed by remember { mutableStateOf(false) }
@@ -126,7 +138,24 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
     var title by remember { mutableStateOf("") }
     var note by remember { mutableStateOf("") }
     var confirmFinish by remember { mutableStateOf<OutingEntity?>(null) }
+    var discardConfirm by remember { mutableStateOf(false) }
     val busy = navigationLock.value
+    fun dirty() = draftId != null && (title.isNotEmpty() || note.isNotEmpty())
+    fun notifyDirty() { onDraftDirtyChanged(dirty()) }
+    fun hideKeyboard() {
+        focusManager.clearFocus()
+        keyboard?.hide()
+    }
+    fun closeDraft() {
+        hideKeyboard()
+        discardConfirm = false
+        draftId = null
+        title = ""
+        note = ""
+        notifyDirty()
+    }
+    val currentDirtyCallback by rememberUpdatedState(onDraftDirtyChanged)
+    DisposableEffect(Unit) { onDispose { currentDirtyCallback(false) } }
     LaunchedEffect(store, writer.busy.value, writer.generation.value, refresh) {
         if (writer.busy.value) return@LaunchedEffect
         reading = true
@@ -143,12 +172,23 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
         }
         reading = false
     }
-    fun back() {
+    fun back(system: Boolean = false) {
         if (navigationLock.value) return
-        when { confirmFinish != null -> confirmFinish = null; draftId != null -> draftId = null
-            selected != null -> selected = null; else -> onBack() }
+        when {
+            discardConfirm -> discardConfirm = false
+            confirmFinish != null -> confirmFinish = null
+            draftId != null -> {
+                if (system && imeVisible) { hideKeyboard(); return }
+                if (dirty()) {
+                    hideKeyboard()
+                    discardConfirm = true
+                } else closeDraft()
+            }
+            selected != null -> selected = null
+            else -> onBack()
+        }
     }
-    BackHandler { back() }
+    BackHandler { back(system = true) }
     val locked = busy || reading || writer.uncertain.value
     val current = rows
     val item = current?.singleOrNull { it.id == selected }
@@ -168,26 +208,39 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
     }
     if (draftId != null) {
         val owner = draftId
-        Column(page.verticalScroll(rememberScrollState()).testTag("v111-journal-editor"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(imeInsets)
+            .verticalScroll(rememberScrollState()).padding(horizontal = DalveterSpacing.screenHorizontal)
+            .testTag("v111-journal-editor"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Новая прогулка", style = MaterialTheme.typography.headlineSmall)
             Text("Личные записи хранятся на устройстве.")
-            OutlinedTextField(title, { if (!navigationLock.value && draftId == owner) title = it },
-                enabled = !locked, label = { Text("Название") }, singleLine = true, modifier = control.testTag("v111-journal-title"))
-            OutlinedTextField(note, { if (!navigationLock.value && draftId == owner) note = it },
+            OutlinedTextField(title, { if (!navigationLock.value && draftId == owner) {
+                title = it; notifyDirty()
+            } },
+                enabled = !locked, label = { Text("Название") }, singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { hideKeyboard() }),
+                modifier = control.testTag("v111-journal-title"))
+            // Keep the multiline IME's normal Enter/newline behavior. Save remains physically
+            // reachable above the keyboard; system Back dismisses focus without discarding.
+            OutlinedTextField(note, { if (!navigationLock.value && draftId == owner) {
+                note = it; notifyDirty()
+            } },
                 enabled = !locked, label = { Text("Заметка") }, minLines = 2, modifier = control.testTag("v111-journal-new-note"))
             Button(onClick = {
                 if (!navigationLock.value && !reading && !writer.uncertain.value && draftId == owner && owner != null &&
                     diaryValidTitle(title) && diaryValidNote(note) && current?.let(::diaryMayCreate) == true) {
                     val request = OrdinaryDiaryDraft(owner, title.trim(), note.trim().ifBlank { null }, System.currentTimeMillis())
-                    if (writer.start(store, DiaryOperation.Create(request))) { draftId = null; title = ""; note = "" }
+                    // Only an accepted operation may close the editor. Existing independent
+                    // write confirmation/uncertain-state handling remains unchanged.
+                    if (writer.start(store, DiaryOperation.Create(request))) closeDraft()
                 }
             }, enabled = !locked && diaryValidTitle(title) && diaryValidNote(note) && current?.let(::diaryMayCreate) == true,
                 modifier = control.testTag("v111-journal-save")) { Text("Сохранить") }
-            OutlinedButton(onClick = ::back, enabled = !busy, modifier = control) { Text("Отмена") }
+            OutlinedButton(onClick = { back() }, enabled = !busy, modifier = control) { Text("Отмена") }
         }
     } else if (item != null) {
         Column(page.verticalScroll(rememberScrollState()).testTag("v111-journal-detail"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = ::back, enabled = !busy, modifier = control) { Text("К дневнику") }
+            OutlinedButton(onClick = { back() }, enabled = !busy, modifier = control) { Text("К дневнику") }
             Status()
             Text(item.title, style = MaterialTheme.typography.headlineSmall)
             Text("${item.kind.label} · ${item.status.label}")
@@ -202,7 +255,7 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
         LazyColumn(page.testTag("v111-journal-list"), verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(vertical = 8.dp)) {
             item {
-                OutlinedButton(onClick = ::back, enabled = !busy, modifier = control) { Text("К подготовке") }
+                OutlinedButton(onClick = { back() }, enabled = !busy, modifier = control) { Text("К подготовке") }
                 Text("Личный дневник", style = MaterialTheme.typography.headlineSmall)
                 Text("Только на устройстве. Новый выезд — обычная прогулка.")
                 Status()
@@ -210,7 +263,7 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
             if (current != null) {
                 item {
                     Button(onClick = { if (!navigationLock.value && !reading && !writer.uncertain.value && diaryMayCreate(current)) {
-                        draftId = UUID.randomUUID(); title = ""; note = ""
+                        draftId = UUID.randomUUID(); title = ""; note = ""; notifyDirty()
                     } }, enabled = !locked && diaryMayCreate(current), modifier = control.testTag("v111-journal-add")) {
                         Text("Новая прогулка")
                     }
@@ -225,6 +278,27 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
                 }
             }
         }
+    }
+    if (discardConfirm && draftId != null && !busy) {
+        AlertDialog(
+            onDismissRequest = { discardConfirm = false },
+            modifier = Modifier.testTag("v114-journal-discard-dialog"),
+            title = { Text("Закрыть черновик?") },
+            text = { Text("Изменения не сохранены. Можно продолжить редактирование.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (!navigationLock.value && discardConfirm) closeDraft()
+                }, modifier = Modifier.heightIn(min = 48.dp).testTag("v114-journal-discard-confirm")) {
+                    Text("Не сохранять")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { discardConfirm = false },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("v114-journal-discard-cancel")) {
+                    Text("Продолжить")
+                }
+            },
+        )
     }
     confirmFinish?.let { expected ->
         AlertDialog(onDismissRequest = { if (!navigationLock.value) confirmFinish = null }, title = { Text("Завершить прогулку?") },

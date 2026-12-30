@@ -372,7 +372,11 @@ internal fun ReleaseV102Shell(
             fun CurrentPage() {
                 when (tab) {
                     ReleaseV102Tab.HOME -> if (preparing) holder.SaveableStateProvider("preparation") {
-                        preparationContent { if (navigationLock?.value != true) preparing = false }
+                        // The content above is already padded by Scaffold. Consume that
+                        // padding for descendants that apply IME insets (ordinary diary).
+                        Box(Modifier.fillMaxSize().consumeWindowInsets(padding)) {
+                            preparationContent { if (navigationLock?.value != true) preparing = false }
+                        }
                     } else holder.SaveableStateProvider("home") { homeContent { preparing = true } }
                     ReleaseV102Tab.MAP -> if (routes) holder.SaveableStateProvider("routes") {
                         // This Box is already inset by Scaffold's padding above. Tell the route
