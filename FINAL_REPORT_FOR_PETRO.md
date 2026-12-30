@@ -1,79 +1,132 @@
-# FINAL_REPORT_FOR_PETRO — grok/weather-quality-g001
+# FINAL_REPORT_FOR_PETRO — grok/weather-quality-g001 (G002)
 
-## База и результат
-- База: `3e323f83569e18f668f9c72a3d86981629e66815`
-- Сообщение базы: `V129 R2: exercise checklist conflict from confirmed UI-created fixture` (в задании указано V129 R3; SHA совпал, сообщение коммита — R2)
-- Функциональный коммит: `5a0fe692dacecb24a949e79abc421e9eb4ff67bc`
-- Итоговый HEAD ветки — коммит, который фиксирует эту строку (см. черновик PR)
-- main и чужие интеграционные ветки не менялись
-- Слияние не выполнялось. APK не собирался
-- Бюджет: 0 ₽. Платные ключи не подключались. Публичный сервер не открывался. Запрос к `api.met.no` не выполнялся
-- Context Mode как плагин Grok Build официально не поддерживается. Использованы локальный индекс-подход (точечное чтение) и Gradle-кэш зависимостей. Лимиты не обходились
+## База, PR и результат
+- База V129 (merge-base с проверочной веткой): `3e323f83569e18f668f9c72a3d86981629e66815`
+- Сообщение этого коммита: `V129 R2: exercise checklist conflict from confirmed UI-created fixture`
+- В задании эта точка названа V129 R3. SHA совпал. Текст коммита — R2, не R3. Другую точку не подменял
+- Проверочная ветка: `integration/dalveter-v129-r3-checklist-fishing-union-20261230`
+- Её tip на момент проверки: `58b7cf12f73ddfe1965d1e9651baacb2889b2265`. Эту ветку не двигал и не сливал
+- `git merge-base HEAD origin/integration/dalveter-v129-r3-checklist-fishing-union-20261230` = `3e323f83569e18f668f9c72a3d86981629e66815`
+- Предыдущий HEAD ветки Grok: `9a19ad2dc60cdeae8d044dd08f5b63050ad7820f`
+- Функциональный коммит G002: `71afcdbb27e12508b051d4290b1419901447b97d`
+- Первый функциональный коммит ветки: `5a0fe692dacecb24a949e79abc421e9eb4ff67bc`
+- Итоговый HEAD — коммит, который записывает этот отчёт (на один коммит новее `71afcdbb`)
+- main не менялся. Слияния нет. APK/AAB не собирались
+- Черновик: https://github.com/turrope13/DALVETER/pull/443
+- База PR переведена с `main` на `integration/dalveter-v129-r3-checklist-fishing-union-20261230`. До перевода GitHub показывал 672 файла (дифф к старому main). После перевода, до G002, было 6 файлов. Автослияние не включалось. PR остаётся draft
+- Бюджет: 0 ₽. Платных ключей нет. Публичный сервер не открывался. Запрос прогноза к `api.met.no` и GPS пользователя не выполнялись
+- Context Mode как плагин Grok Build не поддерживается. Использованы точечное чтение и уже скачанный Gradle-кэш. Лимиты не обходились
 
-## Что уже работало на базе
-- Локальный разбор MET compact: температура, ощущаемая, ветер/порывы/направление, влажность, давление, облачность, осадки 1 ч и отдельно 6 ч. Пустые поля остаются `null`, тип осадков не выдумывается (`MetForecastAdapter`)
-- Конверт шлюза schemaVersion 2, привязка к 83 опорным городам, IANA, атрибуция, отказ чужого региона/координат (`WeatherGatewayDecoder`)
-- Кэш, свежесть, согласие, отзыв согласия до записи, смена региона A→B, 429/503, устаревание без подмены «сейчас» (`WeatherGatewayRepositoryBridge`, `WeatherUiState`)
-- Экран Weather Hub: сейчас / часы / неделя / места / дневник, график температуры, 48 dp, 200% шрифт, 320 dp
-- Провайдер приложения по умолчанию не ходит в сеть. Шлюз research остаётся loopback и выключен
+## Дифф относительно V129 / проверочной ветки
+`git diff --name-only 3e323f83569e18f668f9c72a3d86981629e66815...HEAD`
 
-## Чего не хватало и что добавлено
-- Компактный локальный адаптер `adaptCompactWeather`: текущая точка (только шаг модели, не датчик), почасовой ряд и 7 суток. Нет интерполяции и чужого региона
-- Ветер читается как «м/с · откуда N° (румб) · порывы», отсутствующая часть не заменяется нулём
-- Неделя показывает ветер, влажность и давление только если они есть в точках
-- График осадков: отдельно 1 ч, если точек ≥ 2, иначе 6 ч. Не строится при одном значении и при 200%/узком экране (остаётся таблица)
-- Текст «сейчас» сокращён до одной строки метрик. Источник и время по-прежнему в плашке. Оставлено предупреждение, что штормовые сводки этим источником не передаются
-- Отказы, без подстановки чисел:
-  - таймаут (`IOException` с «время ожидания») → `ProviderUnavailable` с отдельным текстом, если кэша нет
-  - прочая ошибка связи → прежний текст «Не удалось подключиться…»
-  - сеть выключена (`networkAvailable = false`) → запрос не вызывается; пустой кэш = `OfflineWithoutData`, годный кэш = `StaleOffline`
-  - пустой кэш / чужое место / неподтверждённое время → чисел нет
-
-## Файлы
+- `FINAL_REPORT_FOR_PETRO.md`
 - `app/src/main/java/ru/dikora/app/data/weather/WeatherCompactAdapter.kt` (новый)
 - `app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt`
 - `app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt`
 - `app/src/test/java/ru/dikora/app/data/weather/WeatherCompactAdapterTest.kt` (новый)
 - `app/src/test/java/ru/dikora/app/data/weather/WeatherGatewayCommitBoundaryTest.kt`
-- `FINAL_REPORT_FOR_PETRO.md`
+- `app/src/test/java/ru/dikora/app/data/weather/WeatherGatewayHostContractTest.kt` (новый, G002)
+- `.github/workflows/dalveter-weather-g002.yml` (новый, G002)
 
-## Источник MET (документация, не живой прогноз)
-Проверена страница https://api.met.no/doc/TermsOfService , последняя ревизия на странице: 2026-11-05 (совпадает с `MetPilotCity.TERMS_REVISION`).
-- Данные open data, атрибуция CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
-- Коммерческое использование прямо не запрещено. Нельзя выдавать сервис за Yr/NRK/MET Norway и использовать знак Yr
-- API-ключа нет. Обязателен опознаваемый User-Agent (приложение и контакт)
-- Кэш обязателен: не повторять запрос до `Expires`, использовать `If-Modified-Since`
-- Координаты не точнее 4 знаков. Суммарно не выше 20 запросов/с на приложение без отдельного соглашения
-- Locationforecast 2.0 compact: https://api.met.no/weatherapi/locationforecast/2.0/documentation
-- Доступность самого провайдера с этой машины: **не проверялась**. Принятие условий владельцем это не подтверждает
+Это не «только пять файлов»: пять погодных файлов и отчёт уже были после перенацеливания PR. G002 добавил хостовый контрактный тест и минимальный CI, потому что полное Gradle-прохождение на этой машине невозможно. Чужие модули в дифф не входят.
 
-## Тесты
-| Прогон | Результат |
-| --- | --- |
-| `python3 -m unittest` `research/weather-gemini-v2/gateway` `test_weather_cache.py` + `test_petro_gateway_boundary.py` | **16/16 OK**, loopback/синтетика, без MET |
-| `WeatherCompactAdapterTest` (3 теста) | **OK**. Собрано `kotlinc` 2.0.21 только из чистых JVM-файлов погоды и запущено `org.junit.runner.JUnitCore`. Это не Gradle |
-| `:app:testDebugUnitTest` (адаптер, контракт шлюза, commit-boundary, `WeatherHubScreenComposeTest`) | **NOT RUN** |
-| Robolectric целиком | **NOT RUN** |
-| Compose UI целиком | **NOT RUN** |
-| Lint | **NOT RUN** |
+## Контракты, которые проверены кодом
+- Пустое поле остаётся `null`. Ноль влажности из разбора MET остаётся нулём. Давление без поля не становится 0
+- `MetForecastAdapter.decode` не вставляет часы между 12:00Z и 15:00Z. `current` и `daily` из compact-документа не создаются
+- `precipitationMm` (next_1_hours) и `precipitationNext6hMm` (next_6_hours) остаются разными полями. Сумма в модель и на экран не пишется. На неделе подписи «Макс. осадки за 1 ч» и «Макс. осадки за 6 ч», не суточная сумма
+- Значение в (0, 0.001) на экране идёт через `weatherSixHourPrecipitationAmount` и печатается как `< 0,001`, а не как `0`
+- График температуры не соединяет линию через пропущенный индекс или дыру больше трёх базовых шагов (`forecastLineShouldBreak`). График осадков — столбцы только одного ряда: 1 ч, если таких точек ≥ 2, иначе 6 ч. Смешивания нет
+- Москва, `2026-12-29T20:30:00Z` = 23:30 29.12: точка 20:00Z остаётся 29.12, точка 21:30Z уходит на 30.12
+- Владивосток, `2026-12-29T21:30:00Z` = 07:30 30.12: точка 13:30Z (ещё 29.12) не входит в семь суток вперёд; 14:00Z и 20:00Z остаются 30.12. Температуры 5 и 6 не смешиваются со вчерашней 4
+- Свежий кэш отдаётся без нового запроса (`ValidCache`), в том числе если сеть уже выключена
+- `validUntil` в прошлом — не CURRENT. Экран показывает последнее число и текст «не текущая погода», источник не скрывается
+- Нет согласия и пустой кэш: `NoConsent`, `fetch` не вызывается, запись пустая
+- Смена выбора региона внутри `fetch`: `ChangedLocationPending`, в хранилище ничего не попадает
+- `CancellationException` пробрасывается, запись не создаётся
+- Долгота ответа 30.3140 вместо 37.6135: `InvalidSchema`, чужие координаты не сохраняются
+- Сеть выключена и кэша нет: `OfflineWithoutData`, `fetch` не вызывается
+- `IOException` с текстом «время ожидания»: `ProviderUnavailable` «Превышено время ожидания ответа.» Пустой кэш не заполняется. Прочая ошибка связи: «Не удалось подключиться к погодному сервису.»
+- Хостовая заглушка хранилища повторяет порядок `transform`, затем `beforeCommit`, затем присваивание. Это не диск и не `SharedPreferencesWeatherStorage`. Порядок реального `updateGuarded` по-прежнему проверяется только `WeatherGatewayCommitBoundaryTest`, а он NOT RUN
 
-Причина NOT RUN: `:app:compileDebugKotlin` на этой машине (около 4 ГБ RAM, без swap) падает `OutOfMemoryError: Java heap space` при JVM-бэкенде, в том числе на `PlannerScreen`, уже при `-Xmx1900m`. При `-Xmx2600m` процесс Gradle был убит. Ошибки компиляции изменённых погодных файлов в логе нет. Старые тесты не ослаблялись и не удалялись.
+## Экран
+После этих проверок, без новой темы и без сетевого вызова:
+- на карточке «сейчас» есть имя источника (`weather-now-source`), время точки и одна переносимая строка метрик
+- предупреждение, что штормовые сводки этим источником не передаются, оставлено
+- подписи «не текущая погода» и «Ближайший расчёт» не менялись
+- при ширине < 340 dp или `fontScale` ≥ 1.5 графики заменяются таблицей `weather-hourly-accessible-table`. 320 dp и шрифт 200% попадают в этот режим. Тёмная тема идёт существующими цветами Swiss/`colorScheme`, отдельная тема не добавлялась
+- строки часа имеют `heightIn(min = 48.dp)`. Цели вкладок 48 dp не трогались
+- Оружейных расчётов, скрытого запроса и публичного шлюза в этих файлах нет. Research-шлюз остаётся вне APK
 
-Повтор для Петро, на машине CI:
+## MET — документы, не живой прогноз
+Проверено в эту сессию, без вызова Locationforecast:
+- https://api.met.no/doc/TermsOfService — последняя ревизия на странице: 2026-11-05, Geir Aalberg. Совпадает с `MetPilotCity.TERMS_REVISION`
+- Опознание через User-Agent. Трафик ниже 20 запросов/с на приложение. Не повторять запрос до `Expires`. Использовать `If-Modified-Since`. Координаты не точнее 4 знаков. Мобильное приложение не должно обновляться в фоне
+- https://api.met.no/doc/License — данные названы NLOD 2.0 и Creative Commons 4.0 BY. Указывать источник MET Norway. На проверенных страницах отдельного запрета коммерческого использования нет. Нельзя создавать впечатление, что MET одобряет использование (текст CC BY на странице условий). Иконки Yr на странице лицензии — MIT и в этот дифф не входят
+- https://api.met.no/weatherapi/locationforecast/2.0/documentation — HTTP 200, только страница документации
+- https://creativecommons.org/licenses/by/4.0/
+- Доступность провайдера и живой прогноз: **не подтверждались**. Принятие условий владельцем этого не доказывает
 
-```bash
-./gradlew :app:testDebugUnitTest \
-  --tests ru.dikora.app.data.weather.WeatherCompactAdapterTest \
-  --tests ru.dikora.app.data.weather.WeatherGatewayContractTest \
-  --tests ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest \
-  --tests ru.dikora.app.ui.WeatherHubScreenComposeTest
-./gradlew :app:lintDebug
+## Команды и результаты этой сессии
+Хост, не Gradle. `kotlinc` 2.0.21, JUnit 4.13.2. В компиляцию не входил Android-класс `SharedPreferencesWeatherStorage`: интерфейс для хоста взят отдельной незакоммиченной копией в `/tmp/hostiface`, потому что боевой `WeatherStorage.kt` тянет Android и барьер восстановления. Тест в репозитории реализует настоящий интерфейс и на CI компилируется вместе с боевым файлом.
+
+```text
+JUnit version 4.13.2
+.......
+Time: 0.154
+OK (7 tests)
 ```
 
-## Выборочная интеграция
-1. Брать только эту ветку, не main.
-2. Не включать шлюз и не ставить `networkAvailable` в true в проде, пока нет отдельного решения о живом MET.
-3. `refreshRegion(..., networkAvailable = { true })` сохраняет прежнее поведение для текущих вызовов.
-4. Новый адаптер ничего не пишет в сеть и не в хранилище. Его можно вызывать только для уже проверенного `WeatherForecast`.
-5. Не связывать прогноз с оружейными расчётами: этот набор файлов их не импортирует.
-6. После зелёного CI можно вливать отдельно от чужих веток.
+Состав 7, не «3 JVM-теста и поэтому Android зелёный»:
+- `WeatherCompactAdapterTest` — 5 тестов (свежие null, отказы без чисел, ветер, дырки MET и чужие координаты, граница суток Москва/Владивосток, разрыв линии графика)
+- `WeatherGatewayHostContractTest` — 2 теста (отзыв согласия, смена региона, отмена, чужая долгота, офлайн, таймаут, свежий кэш без повторного запроса)
+
+```text
+cd research/weather-gemini-v2/gateway
+python3 -m unittest test_weather_cache.py test_petro_gateway_boundary.py
+Ran 16 tests in 0.680s
+OK
+```
+
+Шлюз в этих тестах loopback/синтетика. В APK он не входит. Это не живой MET.
+
+Память этой машины в сессии: `MemTotal` 4024312 kB, `SwapTotal` 0.
+
+Повторный полный `:app:compileDebugKotlin` не запускался. Сохранённый лог прошлого прогона на этой же машине, `/tmp/gradle-compile.log`: задача упала за 13m 49s. Наружу это `Couldn't transform method node: PlannerScreen`, причина `Caused by: java.lang.OutOfMemoryError: Java heap space` в JVM-бэкенде Kotlin. Это не ошибка компиляции погодных файлов. Более широкий heap в том прогоне процесс не пережил. На 4 ГБ без swap полный прогон снова не запускался.
+
+## NOT RUN
+Это не полная проверка Android. Не выдавать 7 хостовых тестов за неё.
+
+| Прогон | Результат |
+| --- | --- |
+| Хост JUnit, 7 тестов выше | OK, 0.154 s |
+| Python gateway 16 тестов | OK, 0.680 s |
+| `:app:testDebugUnitTest` | **NOT RUN** |
+| `WeatherGatewayContractTest` (старый, тянет `WeatherScreen.kt`) | **NOT RUN** |
+| `WeatherGatewayCommitBoundaryTest` (Robolectric) | **NOT RUN** |
+| `WeatherHubScreenComposeTest` (200%, 320 dp, тёмная тема, 48 dp) | **NOT RUN** |
+| `:app:lintDebug` | **NOT RUN** |
+| Robolectric целиком | **NOT RUN** |
+| Сборка APK/AAB | не запускалась |
+
+Старые тесты не удалялись, не пропускались флагами и не получали больший timeout.
+
+## CI, который должен закрыть NOT RUN
+Файл `.github/workflows/dalveter-weather-g002.yml`.
+- `workflow_dispatch` и `pull_request` только в проверочную ветку, paths — погода, `WeatherHubScreen`, её Compose-тест и сам workflow
+- `permissions: contents: read`. Секретов нет. Платного runner нет. `ubuntu-latest`. `timeout-minutes: 45` (потолок сфокусированных workflow, не 120 из `k2-test-lint.yml`)
+- Флаги как в уже существующих профилях: `-PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true`
+- `-I gradle/verify-no-packaging.init.gradle` и `-I gradle/arena-tests.init.gradle` (`maxParallelForks = 1`, `forkEvery = 32`, `maxHeapSize = 512m`, `ignoreFailures = false`, запрет assemble/bundle/sign)
+- `--no-daemon --no-parallel --max-workers=1`
+- Тесты только перечисленные пять классов, включая Compose UI hub
+- Затем `:app:lintDebug` с `if: always()`. `ignoreFailures` не добавлялся. Упавший тест не делает lint успешным завершением job
+- `-Xmx3g` / `-Xmx6g` скопированы из `k2-test-lint.yml` для runner GitHub. На этой машине с 4 ГБ их запускать нельзя
+- Если на runner нет `ANDROID_HOME`, шаг останавливается. Второй SDK workflow не скачивает. Это то же предусловие, что у `k2-test-lint.yml`
+
+## Интеграция
+1. Смотреть только https://github.com/turrope13/DALVETER/pull/443. База уже проверочная ветка. Не сравнивать с `main` и не мержить
+2. Брать дифф от `3e323f83569e18f668f9c72a3d86981629e66815`, не от старого main
+3. Не включать живой шлюз и не считать хостовый прогон доказательством MET. `networkAvailable` по умолчанию `true`, чтобы старые вызовы не меняли поведение; офлайн проверяется явным `{ false }`
+4. `adaptCompactWeather` ничего не пишет в сеть и в хранилище
+5. Прогноз не связывать с оружейными расчётами. Этот дифф их не импортирует
+6. Зелёным считать только прогон workflow G002 или эквивалентный Gradle с теми же флагами и без ослабления тестов. До этого Robolectric, Compose UI и Lint остаются NOT RUN
