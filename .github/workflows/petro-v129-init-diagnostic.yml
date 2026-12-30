@@ -1,0 +1,108 @@
+name: DALVETER V129 checklist initial state diagnostic
+on:
+  push:
+    branches: ['integration/dalveter-v129-init-diagnostic-20261230']
+    paths: ['.github/workflows/petro-v129-init-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v129-init-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v129-init-diagnostic-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'e2ffef49c4aae20b9d47004d03fd774c3e636246' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v129-init-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CANDIDATE: e2ffef49c4aae20b9d47004d03fd774c3e636246
+      CANDIDATE_TREE: a6604f7bb67693bacb40eb59090c13761d919a05
+      BASE: 3e323f83569e18f668f9c72a3d86981629e66815
+      BASE_TREE: 588f56c0d477edca4b7f5d6486fefefa9e10d4b5
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify isolated diagnostic source and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $CANDIDATE"
+          test "$(git rev-parse "$CANDIDATE^{tree}")" = "$CANDIDATE_TREE"
+          test "$(git rev-list --parents -n1 "$CANDIDATE")" = "$CANDIDATE $BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git diff --name-status "$BASE" "$CANDIDATE")" = "$(printf 'M\t%s\n' app/src/test/java/ru/dikora/app/ui/ReleaseV1PreparationUiTest.kt)"
+          test "$(git rev-parse "$CANDIDATE:app/src/test/java/ru/dikora/app/ui/ReleaseV1PreparationUiTest.kt")" = 2a9a6ac76c1e5e3c65d9c29b866e698a07856964
+          test "$(git diff --name-status "$CANDIDATE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-v129-init-diagnostic.yml)"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v129-init-diagnostic" >> "$GITHUB_ENV"
+      - name: Run exact single checklist conflict test
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+          method='ru.dikora.app.ui.ReleaseV1PreparationUiTest.renameConflictKeepsDraftAndRequiresExplicitRefresh'
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest --tests "$method")
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/v1-dry.log" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/v1-dry.log"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/v1-dry.log"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/v129-init.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v129-init.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v129-init.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+          export DIAG_RC="$rc"
+          python3 - <<'PY'
+          import os, re, xml.etree.ElementTree as ET
+          from pathlib import Path
+          cases=[]
+          for file in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              cases.extend(ET.parse(file).getroot().findall('testcase'))
+          assert len(cases)==1, f'V129_INIT_DIAG_MISSING exact cases={len(cases)} gradleRc={os.environ["DIAG_RC"]}'
+          c=cases[0]
+          assert (c.get('classname'), c.get('name'))==('ru.dikora.app.ui.ReleaseV1PreparationUiTest','renameConflictKeepsDraftAndRequiresExplicitRefresh')
+          bad=next((c.find(tag) for tag in ('failure','error','skipped') if c.find(tag) is not None),None)
+          if bad is not None:
+              print('V129_INIT_DIAG_CASE_FAIL', bad.get('type',''), (bad.get('message') or '')[:1000])
+              for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.<>]+\([A-Za-z0-9_.$]+\.(?:kt|java):[0-9]+\))',bad.text or '')[:6]:
+                  print('V129_INIT_DIAG_FRAME',frame)
+              raise SystemExit(1)
+          assert os.environ['DIAG_RC']=='0'
+          print('V129_INIT_DIAGNOSTIC_SINGLE_PASS exact1 noPackaging1 noPhysicalPhone1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
