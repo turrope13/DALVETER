@@ -1,0 +1,90 @@
+id,name,federal_links,regional_candidates,legal_coverage
+RU-AD,Республика Адыгея,law|acts|justice|fish|fns|mnr,,unknown
+RU-AL,Республика Алтай,law|acts|justice|fish|fns|mnr,,unknown
+RU-BA,Республика Башкортостан,law|acts|justice|fish|fns|mnr,,unknown
+RU-BU,Республика Бурятия,law|acts|justice|fish|fns|mnr,,unknown
+RU-DA,Республика Дагестан,law|acts|justice|fish|fns|mnr,,unknown
+APP-DONETSK,Донецкая Народная Республика,law|acts|justice|fish|fns|mnr,,unknown
+RU-IN,Республика Ингушетия,law|acts|justice|fish|fns|mnr,,unknown
+RU-KB,Кабардино-Балкарская Республика,law|acts|justice|fish|fns|mnr,,unknown
+RU-KL,Республика Калмыкия,law|acts|justice|fish|fns|mnr,,unknown
+RU-KC,Карачаево-Черкесская Республика,law|acts|justice|fish|fns|mnr,,unknown
+RU-KR,Республика Карелия,law|acts|justice|fish|fns|mnr,,unknown
+RU-KO,Республика Коми,law|acts|justice|fish|fns|mnr,,unknown
+APP-CRIMEA,Республика Крым,law|acts|justice|fish|fns|mnr,,unknown
+APP-LUHANSK,Луганская Народная Республика,law|acts|justice|fish|fns|mnr,,unknown
+RU-ME,Республика Марий Эл,law|acts|justice|fish|fns|mnr,,unknown
+RU-MO,Республика Мордовия,law|acts|justice|fish|fns|mnr,,unknown
+RU-SA,Республика Саха (Якутия),law|acts|justice|fish|fns|mnr,,unknown
+RU-SE,Республика Северная Осетия — Алания,law|acts|justice|fish|fns|mnr,,unknown
+RU-TA,Республика Татарстан,law|acts|justice|fish|fns|mnr,ojm,unknown
+RU-TY,Республика Тыва,law|acts|justice|fish|fns|mnr,,unknown
+RU-UD,Удмуртская Республика,law|acts|justice|fish|fns|mnr,,unknown
+RU-KK,Республика Хакасия,law|acts|justice|fish|fns|mnr,,unknown
+RU-CE,Чеченская Республика,law|acts|justice|fish|fns|mnr,,unknown
+RU-CU,Чувашская Республика — Чувашия,law|acts|justice|fish|fns|mnr,,unknown
+RU-ALT,Алтайский край,law|acts|justice|fish|fns|mnr,,unknown
+RU-ZAB,Забайкальский край,law|acts|justice|fish|fns|mnr,,unknown
+RU-KAM,Камчатский край,law|acts|justice|fish|fns|mnr,,unknown
+RU-KDA,Краснодарский край,law|acts|justice|fish|fns|mnr,,unknown
+RU-KYA,Красноярский край,law|acts|justice|fish|fns|mnr,,unknown
+RU-PER,Пермский край,law|acts|justice|fish|fns|mnr,,unknown
+RU-PRI,Приморский край,law|acts|justice|fish|fns|mnr,,unknown
+RU-STA,Ставропольский край,law|acts|justice|fish|fns|mnr,,unknown
+RU-KHA,Хабаровский край,law|acts|justice|fish|fns|mnr,,unknown
+RU-AMU,Амурская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-ARK,Архангельская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-AST,Астраханская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-BEL,Белгородская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-BRY,Брянская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-VLA,Владимирская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-VGG,Волгоградская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-VLG,Вологодская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-VOR,Воронежская область,law|acts|justice|fish|fns|mnr,,unknown
+APP-ZAPORIZHZHIA,Запорожская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-IVA,Ивановская область,law|acts|justice|fish|fns|mnr,ivanovo,unknown
+RU-IRK,Иркутская область,law|acts|justice|fish|fns|mnr,ozm,unknown
+RU-KGD,Калининградская область,law|acts|justice|fish|fns|mnr,baltic,unknown
+RU-KLU,Калужская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-KEM,Кемеровская область — Кузбасс,law|acts|justice|fish|fns|mnr,,unknown
+RU-KIR,Кировская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-KOS,Костромская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-KGN,Курганская область,law|acts|justice|fish|fns|mnr,kurgan,unknown
+RU-KRS,Курская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-LEN,Ленинградская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-LIP,Липецкая область,law|acts|justice|fish|fns|mnr,,unknown
+RU-MAG,Магаданская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-MOS,Московская область,law|acts|justice|fish|fns|mnr,mep,unknown
+RU-MUR,Мурманская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-NIZ,Нижегородская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-NGR,Новгородская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-NVS,Новосибирская область,law|acts|justice|fish|fns|mnr,nso,unknown
+RU-OMS,Омская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-ORE,Оренбургская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-ORL,Орловская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-PNZ,Пензенская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-PSK,Псковская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-ROS,Ростовская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-RYA,Рязанская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-SAM,Самарская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-SAR,Саратовская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-SAK,Сахалинская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-SVE,Свердловская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-SMO,Смоленская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-TAM,Тамбовская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-TVE,Тверская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-TOM,Томская область,law|acts|justice|fish|fns|mnr,tomsk|dor,unknown
+RU-TUL,Тульская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-TYU,Тюменская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-ULY,Ульяновская область,law|acts|justice|fish|fns|mnr,,unknown
+APP-KHERSON,Херсонская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-CHE,Челябинская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-YAR,Ярославская область,law|acts|justice|fish|fns|mnr,,unknown
+RU-MOW,Москва,law|acts|justice|fish|fns|mnr,,unknown
+RU-SPE,Санкт-Петербург,law|acts|justice|fish|fns|mnr,,unknown
+APP-SEVASTOPOL,Севастополь,law|acts|justice|fish|fns|mnr,,unknown
+RU-YEV,Еврейская автономная область,law|acts|justice|fish|fns|mnr,,unknown
+RU-NEN,Ненецкий автономный округ,law|acts|justice|fish|fns|mnr,,unknown
+RU-KHM,Ханты-Мансийский автономный округ — Югра,law|acts|justice|fish|fns|mnr,,unknown
+RU-CHU,Чукотский автономный округ,law|acts|justice|fish|fns|mnr,northeast,unknown
+RU-YAN,Ямало-Ненецкий автономный округ,law|acts|justice|fish|fns|mnr,,unknown
