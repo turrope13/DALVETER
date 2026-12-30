@@ -1,0 +1,15 @@
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { p ->
+        p.tasks.withType(Test).configureEach {
+            maxParallelForks = 1
+            forkEvery = 1L
+            def classes = System.getenv("U001_CLASSES")
+            if (classes) classes.split(",").each { include "ru/dikora/app/ui/${it}.class" }
+            def capture = System.getenv('U001_CAPTURE')
+            if (capture) {
+                outputs.dir(capture)
+                systemProperty 'u001.capture', capture
+            }
+        }
+    }
+}
