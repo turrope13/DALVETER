@@ -78,9 +78,9 @@ object KnowledgeDichotomousKey {
                 id = "fungi_habitat",
                 question = "Где вырос гриб?",
                 options = listOf(
-                    DichotomousOption("fungi_conifer", "Хвойный лес (сосна, ель)", "Боровик, рыжик, маслёнок, польский, строчок", listOf("хвойн", "сосн", "ел", "бор", "маслен", "рыжик")),
+                    DichotomousOption("fungi_conifer", "Хвойный лес (сосна, ель)", "Боровик, рыжик, маслёнок, польский, строчок", listOf("хвойн", "сосн", "ель", "ели", "елов", "ельник", "бор", "маслен", "рыжик")),
                     DichotomousOption("fungi_deciduous", "Лиственный / смешанный лес", "Подберёзовик, подосиновик, лисичка, бледная поганка", listOf("берез", "осин", "дуб", "листвен", "смешан")),
-                    DichotomousOption("fungi_wood", "На пне, стволе или валежнике", "Опята, галерина, вешенка, трутовик, чага", listOf("пн", "древес", "валеж", "ствол", "опенок", "галерин", "вешенк", "чаг"))
+                    DichotomousOption("fungi_wood", "На пне, стволе или валежнике", "Опята, галерина, вешенка, трутовик, чага", listOf("пень", "пня", "пне", "пней", "древес", "валеж", "ствол", "опенок", "галерин", "вешенк", "чаг"))
                 )
             )
         )
@@ -101,7 +101,7 @@ object KnowledgeDichotomousKey {
                 options = listOf(
                     DichotomousOption("fish_adipose", "Есть жировой плавник у хвоста", "Лосось, форель, хариус, сиг, корюшка, голец", listOf("жиров", "лосос", "хариус", "сиг", "форел", "голец", "корюшк", "кета", "кижуч")),
                     DichotomousOption("fish_spiny", "Колючие лучи в спинном плавнике", "Окунь, судак, ёрш", listOf("колюч", "окун", "судак", "ерш", "клык")),
-                    DichotomousOption("fish_barbels", "Усики у рта или удлинённая пасть", "Сом, налим, сазан, карп, пескарь, щука", listOf("ус", "сом", "налим", "сазан", "карп", "щук", "пескар"))
+                    DichotomousOption("fish_barbels", "Усики у рта или удлинённая пасть", "Сом, налим, сазан, карп, пескарь, щука", listOf("усик", "усат", "усы", "сом", "налим", "сазан", "карп", "щук", "пескар"))
                 )
             ),
             DichotomousStep(
@@ -120,7 +120,7 @@ object KnowledgeDichotomousKey {
                 id = "track_type",
                 question = "Какой тип отпечатка виден?",
                 options = listOf(
-                    DichotomousOption("track_hoof", "Копыта (две половинки / пасынки)", "Лось, кабан, косуля, олень", listOf("копыт", "лось", "лос", "кабан", "косул", "олен")),
+                    DichotomousOption("track_hoof", "Копыта (две половинки / пасынки)", "Лось, кабан, косуля, олень", listOf("копыт", "лось", "лося", "лосе", "лоси", "кабан", "косул", "олен")),
                     DichotomousOption("track_paw_claws", "Лапа с заметными когтями", "Волк, лисица, медведь, барсук, росомаха", listOf("когт", "волк", "лис", "медвед", "барсук", "росомах", "собак")),
                     DichotomousOption("track_paw_noclaws", "Округлая лапа без когтей или «четвёрка» прыжка", "Рысь, заяц, белка, куница", listOf("без когт", "рысь", "заяц", "зайц", "белк", "куниц", "прыжк"))
                 )
@@ -200,20 +200,21 @@ object KnowledgeDichotomousKey {
         }
 
         return domainEntries.mapNotNull { entry ->
-            val haystack = normalizeKnowledgeSearchText(
-                listOf(
-                    entry.article.title,
-                    entry.article.scientificName.orEmpty(),
-                    entry.article.summary,
-                    entry.article.body,
-                    entry.article.regionalNotes,
-                    entry.article.seasonalNotes
-                ).joinToString(" ")
-            )
+            // Each field (including each known alias) is independent. A phrase
+            // split between fields is not a match; subject tags are not trait evidence.
+            val fields = buildList {
+                add(entry.article.title)
+                add(entry.article.scientificName.orEmpty())
+                addAll(entry.article.synonyms)
+                add(entry.article.summary)
+                add(entry.article.body)
+                add(entry.article.regionalNotes)
+                add(entry.article.seasonalNotes)
+            }.map { normalizeKnowledgeSearchText(it).split(' ').filter(String::isNotEmpty) }
             var matchedSteps = 0
             val matchedKeywords = mutableListOf<String>()
             selectedByStep.forEach { opt ->
-                val hits = opt.keywords.filter { kw -> haystack.contains(normalizeKnowledgeSearchText(kw)) }
+                val hits = opt.keywords.filter { kw -> fields.any { matchesDichotomousKeyword(it, kw) } }
                 if (hits.isNotEmpty()) {
                     matchedSteps++
                     matchedKeywords.addAll(hits)
@@ -240,6 +241,23 @@ object KnowledgeDichotomousKey {
                 .thenByDescending { !it.entry.article.imageAssetPath.isNullOrBlank() }
                 .thenBy { it.entry.article.title }
         ).take(limit)
+    }
+
+    /**
+     * Lexical candidate search only, not a confirmed trait or species identification.
+     * Short roots (up to three characters) require a whole token. Longer roots
+     * use word-start matching; multi-word keywords stay within one text field.
+     */
+    internal fun matchesDichotomousKeyword(tokens: List<String>, keyword: String): Boolean {
+        val words = normalizeKnowledgeSearchText(keyword).split(' ').filter(String::isNotEmpty)
+        if (words.isEmpty() || tokens.size < words.size) return false
+        return (0..(tokens.size - words.size)).any { start ->
+            words.indices.all { offset ->
+                val word = words[offset]
+                val token = tokens[start + offset]
+                if (offset == words.lastIndex && word.length >= 4) token.startsWith(word) else token == word
+            }
+        }
     }
 }
 
