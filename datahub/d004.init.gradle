@@ -1,0 +1,23 @@
+// Pass only on the dedicated V141 pilot command. No project-wide task configuration.
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { p ->
+        p.tasks.withType(Test).configureEach {
+            maxParallelForks = 1
+            forkEvery = 1L
+            include 'ru/dikora/app/datahub/*Test.class'
+            ['Repository','R59BundledPhotos','PublicCatalogPrivacy','IntegrityCatalog','PhotoMetadata'].each {
+                include "ru/dikora/app/data/knowledge/Knowledge${it}Test.class"
+            }
+            def dir = System.getenv('D001_FIXTURES')
+            if (dir) {
+                inputs.dir(dir)
+                systemProperty 'd001.fixtures', dir
+            }
+            def capture = System.getenv('D004_CAPTURE')
+            if (capture) {
+                outputs.dir(capture)
+                systemProperty 'datahub.capture', capture
+            }
+        }
+    }
+}

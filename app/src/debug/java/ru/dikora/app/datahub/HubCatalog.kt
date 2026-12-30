@@ -11,8 +11,10 @@ import java.security.interfaces.ECPublicKey
 import java.time.LocalDate
 
 internal data class SourceDates(val title: String, val published: String, val checked: String, val effective: String)
+internal data class HubChange(val title: String, val url: String)
+internal data class HubPreview(val version: Int, val changes: List<HubChange>)
 internal data class HubStatus(val version: Int, val checked: String?, val changes: String, val dates: SourceDates? = null,
-    val source: String? = null, val warning: String? = null)
+    val source: String? = null, val warning: String? = null, val details: List<HubChange> = emptyList())
 
 /** Debug only. Run on a worker thread. Single process, three slots so staging cannot overwrite rollback. */
 internal class HubCatalog(
@@ -96,6 +98,8 @@ internal class HubCatalog(
             state == null -> "Данные обновления повреждены. Открыта встроенная база."
             active == null -> null
             active.optInt("bundle") != bundle.revision -> "База приложения изменилась. Нужен полный пакет."
+            runCatching { today() > LocalDate.parse(active.getString("until")) }.getOrDefault(false) ->
+                "Срок проверки истёк. Показана резервная версия."
             meta == null -> "Обновление недоступно. Открыта встроенная база."
             active.optInt("slot") != meta.optInt("slot") -> "Открыта предыдущая версия."
             else -> null
@@ -103,7 +107,13 @@ internal class HubCatalog(
         HubStatus(catalog.revision, meta?.getString("checked"), meta?.getString("changes") ?: "Встроенная база",
             meta?.optJSONObject("first")?.let {
                 SourceDates(it.getString("title"), it.getString("published"), it.getString("checked"), it.getString("effective"))
-            }, meta?.optString("source")?.takeIf { it.isNotBlank() }, warning)
+            }, meta?.optString("source")?.takeIf { it.isNotBlank() }, warning,
+            meta?.optJSONArray("details")?.let { rows ->
+                List(rows.length()) { i ->
+                    val item = rows.getJSONObject(i)
+                    HubChange(item.getString("title"), item.getString("url"))
+                }
+            }.orEmpty())
     }
 
     fun load(): KnowledgeLoadResult = synchronized(lock) {
@@ -116,7 +126,10 @@ internal class HubCatalog(
             KnowledgeCatalogProvider { Result.success(bundle) }).load()
     }
 
-    fun install(packet: HubPacket, beforeCommit: () -> Unit = {}) = synchronized(lock) {
+    private data class Plan(val day: LocalDate, val update: SpeciesUpdate, val state: JSONObject,
+        val active: JSONObject?, val migrating: Boolean, val versions: JSONObject, val catalog: KnowledgeCatalog)
+
+    private fun prepare(packet: HubPacket): Plan {
         val day = today()
         val update = packet.verify(trusted, day)
         val s = state()
@@ -142,8 +155,23 @@ internal class HubCatalog(
             articles[change.id] = change.article
         }
         require(versions.length() <= 2000)
+        val catalog = KnowledgeCatalog(update.revision, articles.values.toList())
+        validateCatalog(catalog)
+        return Plan(day, update, s, active, migrating, versions, catalog)
+    }
+
+    /** Preview and install both verify against the current snapshot and the external trust anchor. */
+    fun preview(packet: HubPacket): HubPreview = synchronized(lock) {
+        val update = prepare(packet).update
+        HubPreview(update.revision, update.changes.map {
+            HubChange((if (it.article.isArchived) "В архиве · " else "") + it.article.title,
+                requireNotNull(it.article.sourceUrl))
+        })
+    }
+
+    fun install(packet: HubPacket, beforeCommit: () -> Unit = {}) = synchronized(lock) {
+        val (day, update, s, active, migrating, versions, staged) = prepare(packet)
         val slot = (0..2).first { it != active?.getInt("slot") && it != s.optJSONObject("previous")?.getInt("slot") }
-        val staged = KnowledgeCatalog(update.revision, articles.values.toList())
         // Establish a durable empty/legacy state before the first staging write.
         if (!journal.exists()) publish(s)
         val result = SharedPreferencesKnowledgeCatalogStorage(prefs(slot)).replace(staged)
@@ -152,6 +180,11 @@ internal class HubCatalog(
         val meta = JSONObject().put("first", JSONObject().put("title", first.title)
             .put("published", first.published).put("checked", first.checked).put("effective", first.effective))
             .put("source", update.changes.first().article.sourceUrl)
+            .put("details", org.json.JSONArray().apply {
+                update.changes.forEach { change ->
+                    put(JSONObject().put("title", change.article.title).put("url", change.article.sourceUrl))
+                }
+            })
             .put("slot", slot).put("hash", hash(slot)).put("versions", versions)
             .put("bundle", bundle.revision).put("checked", day.toString())
             .put("until", versions.keys().asSequence().map { versions.getJSONObject(it).getString("until") }.min())

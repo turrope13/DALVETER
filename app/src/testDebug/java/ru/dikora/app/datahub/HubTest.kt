@@ -229,6 +229,8 @@ class HubTest {
                 HubStatusCard(status, deferred = 2) { clicks++ }
             }
         }
+        val mode = if (dark) "dark" else "light"
+        capture("status-$mode")
         compose.onNodeWithText("Опубликовано 2026-01-10").assertDoesNotExist()
         val more = compose.onNodeWithText("Источник и ограничения")
         val deferred = compose.onNodeWithText("На проверке у редактора · 2")
@@ -245,6 +247,7 @@ class HubTest {
         println("D003 layout dark=$dark lines=${layouts.single().lineCount} overflow=${layouts.single().hasVisualOverflow} bounds=$a / $b")
         check(layouts.single().lineCount > 1 && !layouts.single().hasVisualOverflow)
         compose.onNodeWithText("Источник · https://example.org/d001/fixture").performScrollTo().assertIsDisplayed()
+        capture("details-$mode")
         listOf("База · версия 63", "Пакет проверен 2026-01-16", "Даты материала «Окунь речной»",
             "Опубликовано 2026-01-10", "Источник проверен 2026-01-15", "Действует с 2026-01-14").forEach {
             compose.onNodeWithText(it).performScrollTo().assertIsDisplayed()
@@ -260,5 +263,79 @@ class HubTest {
         compose.onNodeWithText("Пакет проверен 2026-01-16").assertIsDisplayed()
         compose.onNodeWithText("Проверить обновления").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         compose.runOnIdle { check(calls == 1) }
+    }
+    private fun capture(name: String) {
+        val dir = System.getProperty("datahub.capture") ?: return
+        compose.waitForIdle()
+        compose.runOnIdle {
+            val view = compose.activity.window.decorView
+            val frame = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(android.graphics.Canvas(frame))
+                val colors = mutableSetOf<Int>()
+                for (y in 0 until frame.height step 5) for (x in 0 until frame.width step 5) colors += frame.getPixel(x, y)
+                check(frame.width == 320 && colors.size > 64)
+                File(dir, "$name.png").outputStream().use {
+                    check(frame.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
+                }
+            } finally { frame.recycle() }
+        }
+    }
+
+    private fun awaitLabel(label: String) {
+        compose.waitUntil(5_000) { compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun panelRequiresExplicitInstallAndKeepsReviewedBytes() {
+        val hub = HubCatalog(compose.activity, trusted) { LocalDate.parse("2026-01-16") }
+        val original = packet(62)
+        var available = false
+        compose.setContent {
+            MaterialTheme(colorScheme = lightColorScheme()) {
+                androidx.compose.material3.Surface {
+                    LocalHubPanel(hub) { if (available) original else null }
+                }
+            }
+        }
+        awaitLabel("Локальная база")
+        compose.onNodeWithText("Проверить обновления").performScrollTo().performClick()
+        awaitLabel("Пакет недоступен")
+        check(hub.status().version == 61)
+        available = true
+        compose.onNodeWithText("Проверить обновления").performScrollTo().performClick()
+        awaitLabel("Обновление доступно")
+        check(hub.status().version == 61)
+        capture("available")
+        original.payload.fill(0)
+        compose.onNodeWithText("Установить версию 62").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+        awaitLabel("База обновлена")
+        check(hub.status().version == 62 && hub.status().details.size == 2)
+        capture("installed")
+        compose.onNodeWithText("Источник и ограничения").performScrollTo().performClick()
+        compose.onAllNodesWithText("Источник · https://example.org/d001/fixture").assertCountEquals(2)
+    }
+
+    @Test fun previewIsReadOnlyAndStaleContentDisplaysFallback() {
+        var day = LocalDate.parse("2026-01-16")
+        val hub = HubCatalog(compose.activity, trusted) { day }
+        val full = packet(62)
+        check(hub.preview(full).changes.size == 2 && hub.status().version == 61)
+        Assert.assertThrows(IllegalArgumentException::class.java) { hub.preview(packet(63)) }
+        hub.install(full)
+        Assert.assertThrows(IllegalArgumentException::class.java) { hub.preview(full) }
+        day = LocalDate.parse("2028-01-01")
+        val status = hub.status()
+        check(status.version == 61 && status.details.isEmpty())
+        compose.setContent { MaterialTheme(colorScheme = darkColorScheme()) { HubStatusCard(status) {} } }
+        compose.onNodeWithText("Резервная версия").assertIsDisplayed()
+        compose.onNodeWithText("Срок проверки истёк. Показана резервная версия.").performScrollTo().assertIsDisplayed()
+        capture("fallback")
+    }
+
+    @Test fun busyPanelDisablesAction() {
+        compose.setContent { HubStatusCard(HubStatus(61, null, "Встроенная база"), phase = HubPhase.CHECKING) {} }
+        compose.onNodeWithText("Идёт проверка").assertIsDisplayed()
+        compose.onNodeWithText("Проверить обновления").performScrollTo().assertIsNotEnabled()
     }
 }
