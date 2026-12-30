@@ -1,0 +1,340 @@
+name: DALVETER C007 WEATHER photo preflight GREEN and retained C006 regression
+on:
+  push:
+    branches: ['integration/dalveter-v113-restore-c007-weather-photo-green-20261230']
+    paths: ['.github/workflows/petro-v113-restore-c007-weather-photo-green.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v113-restore-c007-weather-photo-green
+  cancel-in-progress: false
+jobs:
+  verify-next:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v113-restore-c007-weather-photo-green-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'd8100b93b4f9cf1ab82f89495a619e86eb12128b' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v113-restore-c007-weather-photo-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      BASE: 36e599176e9375abda2b3b72fe03718bc2be075a
+      BASE_TREE: 1d96f32ff078b82bbc6f03bb547edeb123804ec0
+      RED: 6f943dc144750964e43ea309131606c911640566
+      RED_TREE: 63c34446907dc2d6b33e09888021b1c7a4b7e565
+      SOURCE: 'd8100b93b4f9cf1ab82f89495a619e86eb12128b'
+      SOURCE_TREE: '6a2c60a685fd284fcafde7f7464c7b1e7d4a395d'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source and pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-v113-restore-c007-weather-photo-green.yml')"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $RED"
+          test "$(git rev-list --parents -n1 "$RED")" = "$RED $BASE"
+          test "$(git rev-parse "$RED^{tree}")" = "$RED_TREE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          s=app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt
+          t1=app/src/test/java/ru/dikora/app/data/backup/C007WeatherPhotoPreflightTest.kt
+          t2=app/src/test/java/ru/dikora/app/data/backup/C007WeatherPortablePhotoApplyTest.kt
+          w=.github/workflows/petro-v113-restore-c007-weather-photo-green.yml
+          test "$(git diff --name-status "$BASE" "$SOURCE")" = "$(printf 'M\t%s\nA\t%s\nA\t%s\n' "$s" "$t1" "$t2")"
+          test "$(git diff --name-status "$BASE" "$RED")" = "$(printf 'A\t%s\n' "$t2")"
+          test "$(git diff --name-status "$RED" "$SOURCE")" = "$(printf 'M\t%s\nA\t%s\n' "$s" "$t1")"
+          test "$(git rev-parse HEAD:$s)" = ba7c6359f92ef8937456200cfff00e16ec300069
+          test "$(git rev-parse HEAD:$t1)" = 82e3a7682e84a6a81ddebbf8967f95d1d45223c0
+          test "$(git rev-parse HEAD:$t2)" = 794dae5dcec3fbab37988f5db2e8c9990dc392ff
+          export GIT_INDEX_FILE="$RUNNER_TEMP/c007-exact.index"
+          git read-tree HEAD
+          git update-index --force-remove "$w" "$t1" "$t2"
+          git update-index --cacheinfo "100644,7093cb8126e9eb13a77f9e5d950f22b474e26392,$s"
+          test "$(git write-tree)" = "$BASE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/c007-exact.index"
+          echo 'C007_WEATHER_SCOPE_OK exact3 priorSourcePreserved1 noPublicRestore1'
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v1" >> "$GITHUB_ENV"
+      - name: Run exact combined navigation, safety and data regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '2beb5692055a993d5444de725109c02f7a00e54b507e74888d9085dc58f27b19  app/src/main/assets/knowledge/catalog-v1.json\n' | sha256sum --check
+          printf '8d727dc1bb17528dd2ac6a3ec28e177b6142bbffc43da7fbb9b61b3fc9edbeb8  app/src/main/assets/knowledge/photo-credits.json\n' | sha256sum --check
+          printf 'aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4  app/src/main/assets/knowledge/photos/aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4.webp\n' | sha256sum --check
+          printf '48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291  app/src/main/assets/knowledge/photos/48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291.webp\n' | sha256sum --check
+          printf '80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed  app/src/main/assets/knowledge/photos/80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed.webp\n' | sha256sum --check
+          printf 'fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac  app/src/main/assets/knowledge/photos/fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac.webp\n' | sha256sum --check
+          printf '201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a  app/src/main/assets/knowledge/photos/201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a.webp\n' | sha256sum --check
+          printf 'd9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9  app/src/main/assets/knowledge/photos/d9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9.webp\n' | sha256sum --check
+          printf '07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f  app/src/main/assets/knowledge/photos/07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f.webp\n' | sha256sum --check
+          printf '100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db  app/src/main/assets/knowledge/photos/100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db.webp\n' | sha256sum --check
+          printf '69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944  app/src/main/assets/knowledge/photos/69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944.webp\n' | sha256sum --check
+          printf '6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784  app/src/main/assets/knowledge/photos/6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784.webp\n' | sha256sum --check
+          printf '7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe  app/src/main/assets/knowledge/photos/7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe.webp\n' | sha256sum --check
+          printf 'cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a  app/src/main/assets/knowledge/photos/cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a.webp\n' | sha256sum --check
+          (cd research/weather-gemini-v2/gateway && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_weather_cache.py test_petro_gateway_boundary.py)
+          python3 research/release-v1-coverage/verify_f404abcd.py .
+          printf '52e8789b5d87116d7f556a2f40643746934b62a0e27f59833a873cbed3c412a5  app/src/main/assets/release_v1/hunting_grounds.json\n' | sha256sum --check
+          python3 research/release-v1-grounds/test_catalog.py
+          bash scripts/ci/cache-robolectric-sdks.sh
+          cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest)
+          # Per-class forkEvery=1 cannot isolate two methods in the same class. The exact
+          # synthetic unconfirmed WEATHER commit intentionally poisons the process guard.
+          # Keep its assertions; execute it in a separate fresh Gradle JVM invocation.
+          main_filters=(
+             --tests ru.dikora.app.data.backup.C005MapPhotoSlotsTest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.exportedArchiveExcludesStoredCloudCredentialsAndConsent
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorAcceptsOrdinaryZip
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsAmbiguousAndDeepManifestBeforeParsing
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rollbackExtractionRejectsUnsafePathsAndOversizedManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rollbackVerificationDistinguishesWarningsFromIntegrityFailures
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rollbackRejectsIncompleteArchiveBeforeChangingPlaces
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rollbackExtractionPropagatesCancellation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsContradictoryCompressionMethod
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsContradictoryFlags
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsEntryOnAnotherDisk
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsTruncatedEndComment
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsWrongCentralDirectorySize
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsMultiDiskArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsOversizedZip64Record
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorRejectsUnresolvedZip64Sentinels
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.securityAuditorChecksZip64LocatorAndDirectoryEvidence
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.writesAndVerifiesVersionedManifestAndAllRequiredModules
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsManifestV2StableIdSummaryThatDisagreesWithPortableContract
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.readsLegacyManifestV1AsPartialWithoutPortableContract
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.incompleteCoverageCannotBeReportedAsFullyValid
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.completeClaimsCannotHideUnverifiedBackupMedia
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.unchangedCompletePreviewWithVerifiedImageMetadata
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.unrecognisedExplicitCoverageDoesNotImplyComplete
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.absentLegacyCoverageKeepsCompatibility
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.blockedRestoreDoesNotCreateAnyTemporaryArchiveDuringInputRead
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.malformedModuleJsonWithMatchingDigestIsRejected
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsChangedPayloadWhenSha256DoesNotMatchManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCoercedArchiveAndModuleMetadata
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.manifestTimestampMustRepresentRealCalendarDate
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.reportsNewerArchiveVersionAsUnsupportedBeforeRestore
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsZipSlipBeforeReadingPayload
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsDuplicateSourcePathsInsteadOfProducingAnArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsArchiveWhenManifestReferencesMissingPhotoEntry
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCorruptedImageSignatureInArchivePhoto
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.archiveWriterStreamsWithoutBufferingWholeArchiveInMemory
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsArchiveWithDiscrepantManifestCounts
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsArchiveWhenMediaChecksumDiffersFromManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.safFailureLeavesStateConsistentWithoutFalseSuccess
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.statusModelSeparatesCoverageConsistencyAndIntegrity
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.completeRequiresBothCompleteCoverageAndConsistentSnapshot
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.preparedBackupRejectsSameLengthPhotoReplacement
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.detectsFileContentChangeEvenWhenByteSizeRemainsIdentical
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.detectsSharedPreferencesChangeEvenWhenStringLengthRemainsIdentical
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreOperationStateTransitionsAudit
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreGateRejectsExecutionWhenAnyEvidenceIsMissing
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.fullRestoreRequiresStrictValidIntegrityBeforeStaging
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.mergeAnalyzerIdentifiesOrphanRelationshipsWithoutAutoHealing
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restorePreviewProvidesFiveDimensionalStatusSeparation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreReadinessIsBlockedWhenIntegrityIsInvalid
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.validationRejectsDuplicateZipEntries
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsPhotoWithMimeThatDoesNotMatchItsSignature
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.detectsImageMimeFromContentRatherThanFilename
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.keepsSameIdDifferentPayloadAsConflictAndNeverChoosesIncoming
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.identicalPayloadWithDifferentJsonKeyOrderIsAlreadyPresent
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.refusesDuplicateStableIdsInsideIncomingArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.validatorRejectsArchiveMissingRequiredModulePayload
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCorruptedCentralDirectory
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCrcMismatch
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsLocalHeaderVsCentralDirectoryMismatch
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.handlesZip64ArchiveSafely
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.handlesDataDescriptorCorrectly
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsDuplicateEntriesInArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsZipSlipPathTraversal
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsZipBombCompressionRatio
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsSizeIntegerOverflow
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsExcessiveFileCount
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsExcessivelyLongPathOrDepth
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsEncryptedArchive
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsCorruptedImageFile
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsImageWithExcessiveDimensionsPixelFlood
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsMalformedManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsUnknownVersionInManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.rejectsSha256MismatchAgainstManifest
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreMergeModeBlockedFailClosedAndLeavesStateUnchanged
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreFullReplaceModeBlockedFailClosedAndLeavesStateUnchanged
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreRejectsCorruptedArchiveWithoutExecutingMutation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreMergeModeIsIdempotentAndDoesNotDuplicateEntries
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreFullReplaceRollsBackOnFailure
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.fullReplacePayloadRestoresPreviousPlaces
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreUnpackingPrematureEofFailsSafelyWithoutStateMutation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restorePhotoWriteErrorCapturedInWarningsWithoutHaltingPayload
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreCriticalRollbackFailureSurfacesSafetyBackupPath
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreRejectsArchiveExceedingMaxFileCount
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.remainingRestoreReceiptMatrixDoesNotCountUnadmittedWrites
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreAllElevenModulesAndSidecarsFullReplace
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreAllElevenModulesMergeAddNewPreservesExisting
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.assessRestoreSafetyProductionReportBlockedBecauseCapabilitiesUnproven
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.portableRestoreGatePassesWhenAllCapabilitiesExplicitlyProven
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.portableRestoreGateBlocksWhenAnySingleCapabilityMissing
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.mediaValidationStrictnessNotVerifiedAndPartialBlocked
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.archiveCompletenessAndConsistencyStrictnessBlocksGate
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.stalledArchiveStreamIsRejectedAndPartialFileRemoved
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.archiveSpoolAcceptsExactLimitAndPreservesBytes
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.exportReadbackMustMatchWrittenArchiveIdentityAndIntegrity
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreBoundedStreamingEnforcesByteLimit
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.restoreStreamingCancellationCleansUpTempFile
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.fullReplacePayloadRecoversPlacesAfterPartialMutation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.allPublicRestoreOverloadsBlockedFailClosedWithoutStorageMutation
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.assessRestoreSafetyInvalidArchiveBlockedByGate
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.globalOperationLockPreventsDeadlockAndProtectsConcurrentAccess
+             --tests ru.dikora.app.data.backup.BackupArchiveTest.mapPhotoMediaOrDanglingReferencesFailBeforeAnyIndependentWrite
+             --tests ru.dikora.app.data.backup.PortableDataContractTest
+             --tests ru.dikora.app.data.backup.JsonShapeGuardTest
+             --tests ru.dikora.app.data.backup.C006GearPhotoPreflightTest
+             --tests ru.dikora.app.data.backup.C006GearPortablePhotoApplyTest
+             --tests ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest
+             --tests ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest
+          )
+          poison_filters=(--tests ru.dikora.app.data.backup.BackupArchiveTest.remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits)
+          for scope in main poison; do
+            if [ "$scope" = main ]; then filters=("${main_filters[@]}"); else filters=("${poison_filters[@]}"); fi
+            test ! -e app/build/test-results/testDebugUnitTest
+            test ! -e "$RUNNER_TEMP/c005-r3-$scope"
+            bash gradlew "${args[@]}" "${filters[@]}" --dry-run > "$RUNNER_TEMP/v1-$scope-dry.log" 2>&1
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/v1-$scope-dry.log"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/v1-$scope-dry.log"; then exit 1; fi
+            rc=0
+            bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/v1-$scope-test.log" 2>&1 || rc=$?
+            test "$rc" = 0 || test "$rc" = 1
+            printf '%s\n' "$rc" > "$RUNNER_TEMP/c005-r3-$scope.rc"
+            echo "C005_ISOLATION_RC scope=$scope rc=$rc"
+            grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v1-$scope-test.log" | tail -15 || true
+            grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v1-$scope-test.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/c005-r3-$scope"
+          done
+          test "$(cat "$RUNNER_TEMP/c005-r3-main.rc")" = 0
+          test "$(cat "$RUNNER_TEMP/c005-r3-poison.rc")" = 0
+      - name: Require exact 158 test identities and no failures or skips
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'ru.dikora.app.data.backup.C005MapPhotoSlotsTest': 12, 'ru.dikora.app.data.backup.BackupArchiveTest': 103, 'ru.dikora.app.data.backup.PortableDataContractTest': 24, 'ru.dikora.app.data.backup.JsonShapeGuardTest': 3, 'ru.dikora.app.data.backup.C006GearPhotoPreflightTest': 6, 'ru.dikora.app.data.backup.C006GearPortablePhotoApplyTest': 2, 'ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest': 6, 'ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest': 2}
+          seen={}; bad=0; ids=set(); gate=set(); gear=set(); weather=set()
+          temp=Path(os.environ['RUNNER_TEMP'])
+          poison=('ru.dikora.app.data.backup.BackupArchiveTest','remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits')
+          scoped={'main':set(),'poison':set()}
+          for scope in ('main','poison'):
+              directory=temp/('c005-r3-'+scope)
+              assert directory.is_dir(),scope
+              for f in directory.glob('TEST-*.xml'):
+                  root=ET.parse(f).getroot()
+                  for marker in (root.findtext('system-out') or '').splitlines():
+                      if marker.startswith(('V109_MOON_DIRECT_OK','V102_COMPACT_OK','RELEASE_V102_ROOT_OK')): print(marker[:500])
+                      if marker.startswith('C005_MAP_APPLY_GATE '):
+                          assert marker not in gate, marker
+                          gate.add(marker); print(marker[:500])
+                      if marker.startswith(('C006_GEAR_PREFLIGHT ','C006_GEAR_RETAINED ','C006_GEAR_PORTABLE_APPLY ')):
+                          assert marker not in gear,marker
+                          gear.add(marker); print(marker[:500])
+                      if marker.startswith(('C007_WEATHER_PREFLIGHT ','C007_WEATHER_RETAINED ','C007_WEATHER_PORTABLE_APPLY ')):
+                          assert marker not in weather,marker
+                          weather.add(marker); print(marker[:500])
+                  for case in root.findall('testcase'):
+                      key=case.get('classname'),case.get('name')
+                      assert (key==poison)==(scope=='poison'),(scope,key)
+                      scoped[scope].add(key)
+                      assert key not in ids, key
+                      ids.add(key); seen[key[0]]=seen.get(key[0],0)+1
+                      failed=any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                      print('V102_CASE',*key,'FAIL_OR_SKIP' if failed else 'PASS')
+                      if failed:
+                          witness=next(case.find(tag) for tag in ('failure','error','skipped') if case.find(tag) is not None)
+                          print('V102_CASE_DETAIL',*key,witness.get('type',''),str(witness.get('message',''))[:1000])
+                          frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',witness.text or '')
+                          for frame in list(dict.fromkeys(frames[:6]+[x for x in frames if x.startswith('ru.dikora.app.')][:8])): print('V102_CASE_FRAME',frame)
+                      bad+=failed
+          assert seen==expected,(seen,expected)
+          assert bad==0,bad
+          expected_ids={'ru.dikora.app.data.backup.C005MapPhotoSlotsTest': ['matchingSlotIsReadableButRestoreRemainsClosed', 'twoDistinctSlotsMayShareContent', 'secondFileMissingIsInvalid', 'missingFileIsInvalid', 'wrongSlotWithMatchingOwnerAndCountIsInvalid', 'photoBeyondExplicitEmptyListIsInvalid', 'blankFilenameIsInvalid', 'nonStringFilenameIsInvalid', 'nonLocalFilenameIsInvalid', 'nullableLegacyPhotoListIsReadableWithoutConfirmingSlots', 'malformedListIsInvalid', 'absentSlotMetadataDoesNotProveMediaIntegrity'], 'ru.dikora.app.data.backup.BackupArchiveTest': ['exportedArchiveExcludesStoredCloudCredentialsAndConsent', 'securityAuditorAcceptsOrdinaryZip', 'securityAuditorRejectsAmbiguousAndDeepManifestBeforeParsing', 'rollbackExtractionRejectsUnsafePathsAndOversizedManifest', 'rollbackVerificationDistinguishesWarningsFromIntegrityFailures', 'rollbackRejectsIncompleteArchiveBeforeChangingPlaces', 'rollbackExtractionPropagatesCancellation', 'securityAuditorRejectsContradictoryCompressionMethod', 'securityAuditorRejectsContradictoryFlags', 'securityAuditorRejectsEntryOnAnotherDisk', 'securityAuditorRejectsTruncatedEndComment', 'securityAuditorRejectsWrongCentralDirectorySize', 'securityAuditorRejectsMultiDiskArchive', 'securityAuditorRejectsOversizedZip64Record', 'securityAuditorRejectsUnresolvedZip64Sentinels', 'securityAuditorChecksZip64LocatorAndDirectoryEvidence', 'writesAndVerifiesVersionedManifestAndAllRequiredModules', 'rejectsManifestV2StableIdSummaryThatDisagreesWithPortableContract', 'readsLegacyManifestV1AsPartialWithoutPortableContract', 'incompleteCoverageCannotBeReportedAsFullyValid', 'completeClaimsCannotHideUnverifiedBackupMedia', 'unchangedCompletePreviewWithVerifiedImageMetadata', 'unrecognisedExplicitCoverageDoesNotImplyComplete', 'absentLegacyCoverageKeepsCompatibility', 'blockedRestoreDoesNotCreateAnyTemporaryArchiveDuringInputRead', 'previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia', 'malformedModuleJsonWithMatchingDigestIsRejected', 'rejectsChangedPayloadWhenSha256DoesNotMatchManifest', 'rejectsCoercedArchiveAndModuleMetadata', 'manifestTimestampMustRepresentRealCalendarDate', 'reportsNewerArchiveVersionAsUnsupportedBeforeRestore', 'rejectsZipSlipBeforeReadingPayload', 'rejectsDuplicateSourcePathsInsteadOfProducingAnArchive', 'rejectsArchiveWhenManifestReferencesMissingPhotoEntry', 'rejectsCorruptedImageSignatureInArchivePhoto', 'archiveWriterStreamsWithoutBufferingWholeArchiveInMemory', 'rejectsArchiveWithDiscrepantManifestCounts', 'rejectsArchiveWhenMediaChecksumDiffersFromManifest', 'safFailureLeavesStateConsistentWithoutFalseSuccess', 'statusModelSeparatesCoverageConsistencyAndIntegrity', 'completeRequiresBothCompleteCoverageAndConsistentSnapshot', 'preparedBackupRejectsSameLengthPhotoReplacement', 'detectsFileContentChangeEvenWhenByteSizeRemainsIdentical', 'detectsSharedPreferencesChangeEvenWhenStringLengthRemainsIdentical', 'restoreOperationStateTransitionsAudit', 'restoreGateRejectsExecutionWhenAnyEvidenceIsMissing', 'fullRestoreRequiresStrictValidIntegrityBeforeStaging', 'mergeAnalyzerIdentifiesOrphanRelationshipsWithoutAutoHealing', 'restorePreviewProvidesFiveDimensionalStatusSeparation', 'restoreReadinessIsBlockedWhenIntegrityIsInvalid', 'validationRejectsDuplicateZipEntries', 'rejectsPhotoWithMimeThatDoesNotMatchItsSignature', 'detectsImageMimeFromContentRatherThanFilename', 'keepsSameIdDifferentPayloadAsConflictAndNeverChoosesIncoming', 'identicalPayloadWithDifferentJsonKeyOrderIsAlreadyPresent', 'refusesDuplicateStableIdsInsideIncomingArchive', 'validatorRejectsArchiveMissingRequiredModulePayload', 'rejectsCorruptedCentralDirectory', 'rejectsCrcMismatch', 'rejectsLocalHeaderVsCentralDirectoryMismatch', 'handlesZip64ArchiveSafely', 'handlesDataDescriptorCorrectly', 'rejectsDuplicateEntriesInArchive', 'rejectsZipSlipPathTraversal', 'rejectsZipBombCompressionRatio', 'rejectsSizeIntegerOverflow', 'rejectsExcessiveFileCount', 'rejectsExcessivelyLongPathOrDepth', 'rejectsEncryptedArchive', 'rejectsCorruptedImageFile', 'rejectsImageWithExcessiveDimensionsPixelFlood', 'rejectsMalformedManifest', 'rejectsUnknownVersionInManifest', 'rejectsSha256MismatchAgainstManifest', 'restoreMergeModeBlockedFailClosedAndLeavesStateUnchanged', 'restoreFullReplaceModeBlockedFailClosedAndLeavesStateUnchanged', 'restoreRejectsCorruptedArchiveWithoutExecutingMutation', 'restoreMergeModeIsIdempotentAndDoesNotDuplicateEntries', 'restoreFullReplaceRollsBackOnFailure', 'fullReplacePayloadRestoresPreviousPlaces', 'restoreUnpackingPrematureEofFailsSafelyWithoutStateMutation', 'restorePhotoWriteErrorCapturedInWarningsWithoutHaltingPayload', 'restoreCriticalRollbackFailureSurfacesSafetyBackupPath', 'restoreRejectsArchiveExceedingMaxFileCount', 'remainingRestoreReceiptMatrixDoesNotCountUnadmittedWrites', 'remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits', 'restoreAllElevenModulesAndSidecarsFullReplace', 'restoreAllElevenModulesMergeAddNewPreservesExisting', 'assessRestoreSafetyProductionReportBlockedBecauseCapabilitiesUnproven', 'portableRestoreGatePassesWhenAllCapabilitiesExplicitlyProven', 'portableRestoreGateBlocksWhenAnySingleCapabilityMissing', 'mediaValidationStrictnessNotVerifiedAndPartialBlocked', 'archiveCompletenessAndConsistencyStrictnessBlocksGate', 'stalledArchiveStreamIsRejectedAndPartialFileRemoved', 'archiveSpoolAcceptsExactLimitAndPreservesBytes', 'exportReadbackMustMatchWrittenArchiveIdentityAndIntegrity', 'restoreBoundedStreamingEnforcesByteLimit', 'restoreStreamingCancellationCleansUpTempFile', 'fullReplacePayloadRecoversPlacesAfterPartialMutation', 'allPublicRestoreOverloadsBlockedFailClosedWithoutStorageMutation', 'assessRestoreSafetyInvalidArchiveBlockedByGate', 'globalOperationLockPreventsDeadlockAndProtectsConcurrentAccess', 'mapPhotoMediaOrDanglingReferencesFailBeforeAnyIndependentWrite'], 'ru.dikora.app.data.backup.PortableDataContractTest': ['preservesStableIdsAndMovesPhotoLinkToMediaIdWithoutFilenameIdentity', 'relationshipValidatorReportsMissingTargetsAndOrphanSourcesWithoutDeletingEdges', 'reportsDuplicateEdgesAndForbiddenCycles', 'contractRoundTripRetainsModuleStatusesMediaAndRelationshipIds', 'mergePlannerReportsIdenticalAndConflictingRecordsWithoutMutation', 'mergePreviewOrderIsStableAcrossInputOrdering', 'mergePlannerRecognizesSamePhotoBytesAcrossDifferentLocalPaths', 'restoreGateRemainsDisabledWithoutTransactionAndRollbackEvidence', 'builderMarksMissingRequiredModuleUnsupportedRatherThanInventingData', 'plannerArraySnapshotExportsNestedChecklistAndPreparationWithCompositeStableIds', 'journalSidecarFavoritesAndPlaceLinksBecomeDiagnosedRelationships', 'knowledgeAdapterPreservesPersonalNotesFavoritesAndOrderedCollections', 'weatherAdapterPreservesForecastObservationsAndMapsPhotoByOwnerId', 'safetyAdapterCreatesGroupAndItemRecordsWithoutDroppingChecklistState', 'communityAdapterPreservesLocalSettingsDraftReferencesAndPhotoIdentity', 'intelligenceAdapterSeparatesMessagesAndRetainsSourcesAndRating', 'duplicateContentWithDifferentLocalNamesUsesSameContentIdentity', 'validatorFlagsMediaWithUnknownOwnerRecord', 'validatorRequiresDeterministicPositionForOrderedMedia', 'allNineRequiredModulesHaveActiveSnapshotAdapters', 'snapshotDetectsExternalUnverifiedKnowledgeLinksWithoutValidationFailure', 'missingRequiredRelationBlocksCompleteStatus', 'portableMediaInputTraversalsDoNotGrowWithEveryRecord', 'portableMediaOwnerScopeKeepsPhotoOfflineMapAndJournalIdentitySeparate'], 'ru.dikora.app.data.backup.JsonShapeGuardTest': ['missingOptionalFieldsAreAllowed', 'unknownNestedFieldsAreRejected', 'strictGuardRejectsDuplicateAndTrailingContent'], 'ru.dikora.app.data.backup.C006GearPhotoPreflightTest': ['canonicalGearMediaMergeRejectedBeforeAccess', 'canonicalGearMediaReplaceRejectedBeforeAccess', 'danglingGearReferenceMergeRejectedWithoutWrites', 'danglingGearReferenceReplaceRejectedWithoutWrites', 'sameIdAndExistingVerifiedReferenceCanRestoreMetadataWithoutMediaWrite', 'legacyUppercaseMediaCannotOverwriteReferencedLocalFile'], 'ru.dikora.app.data.backup.C006GearPortablePhotoApplyTest': ['metadataOnlyGearExportCanApplyToIndependentStore', 'canonicalGearPhotoRestoreCannotReportDanglingSuccess'], 'ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest': ['canonicalWeatherMediaMergeRejectedBeforeAccess','canonicalWeatherMediaReplaceRejectedBeforeAccess','danglingWeatherReferenceMergeRejectedWithoutWrites','danglingWeatherReferenceReplaceRejectedWithoutWrites','sameIdAndExistingVerifiedReferenceCanRestoreMetadataWithoutMediaWrite','sameOwnerWithTruncatedJpegCannotRestoreMetadata'], 'ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest': ['metadataOnlyWeatherExportCanApplyToIndependentStore','canonicalWeatherPhotoRestoreCannotReportDanglingSuccess']}
+          assert ids=={(cls,method) for cls,methods in expected_ids.items() for method in methods},(ids,expected_ids)
+          assert gate=={f'C005_MAP_APPLY_GATE mode={mode} dangling={dangling} failed=1 prefAccesses=0 fileAccesses=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE') for dangling in ('false','true')},gate
+          expected_gear={f'C006_GEAR_PREFLIGHT mode={mode} case=canonical failed=1 prefAccesses=0 fileAccesses=0 edits=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE')}
+          expected_gear|={f'C006_GEAR_PREFLIGHT mode={mode} case={case} failed=1 prefAccesses=1 fileAccesses=1 edits=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE') for case in ('missing','foreignOwner')}
+          expected_gear|={
+              'C006_GEAR_PREFLIGHT mode=FULL_REPLACE case=legacyCollision failed=1 prefAccesses=1 fileAccesses=1 edits=0 unchanged=1',
+              'C006_GEAR_RETAINED sameOwner=1 bytesSame=1 photosRestored=0',
+              'C006_GEAR_PORTABLE_APPLY photo=false archiveMedia=0 success=true restoredItems=1 restoredPhotos=0 referenceBytes=false unchanged=false',
+              'C006_GEAR_PORTABLE_APPLY photo=true archiveMedia=1 success=false restoredItems=0 restoredPhotos=0 referenceBytes=false unchanged=true'
+          }
+          assert gear==expected_gear,(gear,expected_gear)
+          expected_weather={f'C007_WEATHER_PREFLIGHT mode={mode} case={case} failed=1 prefAccesses=0 fileAccesses=0 edits=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE') for case in ('canonical','mixedCase','nestedUpper','legacyFlat')}
+          expected_weather|={f'C007_WEATHER_PREFLIGHT mode={mode} case={case} failed=1 prefAccesses=1 fileAccesses=1 edits=0 unchanged=1' for mode in ('MERGE_ADD_NEW','FULL_REPLACE') for case in ('missing','foreignOwner')}
+          expected_weather|={
+              'C007_WEATHER_PREFLIGHT mode=FULL_REPLACE case=truncatedLocal failed=1 prefAccesses=1 fileAccesses=1 edits=0 unchanged=1',
+              'C007_WEATHER_RETAINED sameOwner=1 bytesSame=1 photosRestored=0',
+              'C007_WEATHER_PORTABLE_APPLY photo=false archiveMedia=0 success=true restoredObservations=1 restoredPhotos=0 referencePresent=false referenceBytes=false unchanged=false',
+              'C007_WEATHER_PORTABLE_APPLY photo=true archiveMedia=1 success=false restoredObservations=0 restoredPhotos=0 referencePresent=false referenceBytes=false unchanged=true'
+          }
+          assert weather==expected_weather,(weather,expected_weather)
+          assert len(ids)==158
+          assert scoped['poison']=={poison} and len(scoped['main'])==157 and scoped['main']==ids-{poison}
+          assert all((temp/('c005-r3-'+s+'.rc')).read_text().strip()=='0' for s in ('main','poison'))
+          print('C007_ISOLATION_SCOPE main157 poison1 separateGradleInvocations2')
+          print('C007_WEATHER_GREEN exact158 pass158 prior150 new8 classes8 weatherMarkers16 gearMarkers10 mapGate4 noPublicRestore1 noPhysicalPhone1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Lint first release
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          f=Path('app/build/reports/lint-results-debug.xml')
+          root=ET.parse(f).getroot()
+          issues=root.findall('issue')
+          bad=[i for i in issues if i.get('severity') in ('Error','Fatal')]
+          assert not bad,[(i.get('id'),i.get('message')) for i in bad]
+          print('RELEASE_V109_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
