@@ -1,16 +1,18 @@
 {
-  "base": "70f3303c39da187fc593a68cb499ba847ecf1984",
-  "code_sha": "d7b639b76587604ac20bd42cf8c7763ccc06b9a9",
-  "pr": "https://github.com/turrope13/DALVETER/pull/448",
+  "base": "060ed6ef8da2539c73cb31cafe0b4135e8c9109e",
+  "code_sha": "b4189e698e30af4d07c113972b1eafb8185c0088",
+  "pr": "https://github.com/turrope13/DALVETER/pull/449",
   "catalog": {
-    "D001_V140": {
+    "V141": "c2f42eb4907f59075339c835a798dba760a05e2d",
+    "blob": "2a98317bc4987ab9502f2b8adf5a26052100e0c3",
+    "local": {
       "revision": 61,
       "articles": 1000,
       "sha256": "2beb5692055a993d5444de725109c02f7a00e54b507e74888d9085dc58f27b19",
       "id_collisions": 0,
       "pilot_preflight": true
     },
-    "main_snapshot": {
+    "old_main": {
       "revision": 48,
       "articles": 720,
       "sha256": "353c1f801c9fc5879a70127303c25945d8a1a99107d4063da42e113e94e14f58",
@@ -18,22 +20,28 @@
       "pilot_preflight": true
     }
   },
-  "matrix": {
-    "regions": 89,
-    "new_links": 20,
-    "basin_candidates_regions": 54,
-    "news_regions": 11,
-    "regional_acts_regions": 2,
-    "confirmed_legal_coverage": 0
+  "source": {
+    "region": "RU-KGN",
+    "id": "kgn-13896",
+    "decision": "HOLD",
+    "matrix": "SOURCE_MATRIX.csv",
+    "cli_states": [
+      "review",
+      "linked",
+      "review",
+      "rejected",
+      "unavailable"
+    ],
+    "history_control": "PASS 5"
   },
   "context_mode": {
     "version": "2.2.25",
-    "bytes": 5789,
+    "index_bytes": 6358,
     "chunks": 10,
     "index_response_bytes": 56,
-    "search_response_bytes": 879,
-    "seconds": 0.105,
-    "network_calls_observed": 0
+    "search_response_bytes": 1029,
+    "seconds": 0.0731,
+    "observed_network_calls": 0
   },
   "python": {
     "status": "PASS",
@@ -61,125 +69,19 @@
       "test_partial_review_and_forged_evidence (datahub.test_pilot.Pilot.test_partial_review_and_forged_evidence)",
       "test_preflight_guards_against_reusing_catalog_ids_or_revisions (datahub.test_pilot.Pilot.test_preflight_guards_against_reusing_catalog_ids_or_revisions)",
       "test_review_bound_to_bytes_date_and_history (datahub.test_pilot.Pilot.test_review_bound_to_bytes_date_and_history)",
-      "test_scope_and_calendar (datahub.test_pilot.Pilot.test_scope_and_calendar)"
+      "test_scope_and_calendar (datahub.test_pilot.Pilot.test_scope_and_calendar)",
+      "test_ambiguity_and_bad_markup (datahub.test_kurgan.Kurgan.test_ambiguity_and_bad_markup)",
+      "test_body_not_stored (datahub.test_kurgan.Kurgan.test_body_not_stored)",
+      "test_duplicate_and_replay (datahub.test_kurgan.Kurgan.test_duplicate_and_replay)",
+      "test_reference_only (datahub.test_kurgan.Kurgan.test_reference_only)",
+      "test_scope_and_interruption (datahub.test_kurgan.Kurgan.test_scope_and_interruption)",
+      "test_training_cannot_replace_reference (datahub.test_kurgan.Kurgan.test_training_cannot_replace_reference)"
     ],
-    "seconds": 0.897
-  },
-  "environment": "V1/NEXT debug, JDK 21, SDK 35, Gradle 8.9, Robolectric SDK 34 for HubTest",
-  "android": {
-    "status": "PASS",
-    "seconds": 337.114,
-    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I datahub/tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.datahub.*' --tests '*KnowledgeRepositoryTest' --tests '*KnowledgeR59BundledPhotosTest'",
-    "log_bytes": 12786,
-    "total": 39,
-    "suites": [
-      {
-        "name": "ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest",
-        "cases": [
-          "v119SixThirdPhotosKeepOriginalOrderAndExactCredits",
-          "v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos",
-          "v120ThreeCommonSpeciesHaveTwoAdditionalDistinctVerifiedPhotos",
-          "v122RuffCrucianAndGreatTitHaveTwoAdditionalDistinctVerifiedPhotos",
-          "v107SixSpeciesHaveRealAdditionalVerifiedPhotos",
-          "everyR59CoverResolvesOfflineThroughProductionGallery",
-          "v108AdditionalFishGalleriesHaveVerifiedDistinctImages",
-          "v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos"
-        ],
-        "tests": 8,
-        "failures": 0,
-        "skipped": 0,
-        "errors": 0
-      },
-      {
-        "name": "ru.dikora.app.data.knowledge.KnowledgeRepositoryTest",
-        "cases": [
-          "offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded",
-          "russianCatalogFacetsAndPhotosAreConsistent",
-          "searchRanksTitlesAndSupportsReorderedRussianWords",
-          "stableIdsDoNotChangeAcrossContentUpdate",
-          "favoriteAndPersonalNoteAreStoredAndCanBeReopened",
-          "catalogAndRetiredPersonalRecordsUseOnePersonalRead",
-          "identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords",
-          "catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes",
-          "syntheticCatalogSizesSupportCombinedSearch",
-          "damagedPersonalStorageDoesNotPreventOfflineReading",
-          "corruptedCatalogueAndPersonalDataAreNotOverwritten",
-          "catalogueUpdatePreservesStableIdsAndPersonalData",
-          "searchSortsStableIdsAndChecksCancellationDuringRanking",
-          "duplicateCatalogUpdatePreservesExistingArticles",
-          "stableArticleOrderUsesIdForEquivalentRussianTitles",
-          "searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks",
-          "openingArticleAddsItToRecentlyViewed",
-          "personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp",
-          "failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData",
-          "catalogueCacheInvalidatesAcrossInstancesAndCorruption",
-          "openingArticleDoesNotReloadWholeCatalogueForHistory",
-          "damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite",
-          "confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead",
-          "firstLaunchCacheWriteFailureKeepsBundledArticlesReadable",
-          "unreadableBundleWarnsWhenStoredCatalogRemainsReadable",
-          "searchIncludesStructuredRussianRegionsAndSubjects"
-        ],
-        "tests": 26,
-        "failures": 0,
-        "skipped": 0,
-        "errors": 0
-      },
-      {
-        "name": "ru.dikora.app.datahub.HubTest",
-        "cases": [
-          "localCheckAction",
-          "darkDates",
-          "damagedCurrentSlotFallsBackAndUnknownSignerIsRejected",
-          "lightDates",
-          "upgradeArchiveRecoverAndPreserveUserState"
-        ],
-        "tests": 5,
-        "failures": 0,
-        "skipped": 0,
-        "errors": 0
-      }
-    ],
-    "environment": "export D001_FIXTURES=/tmp/d2files"
-  },
-  "lint": {
-    "status": "PASS",
-    "seconds": 424.945,
-    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true :app:lintDebug",
-    "log_bytes": 1756,
-    "counts": {
-      "Warning": 56,
-      "Information": 32
-    },
-    "donor": []
-  },
-  "final_interop": {
-    "status": "PASS",
-    "seconds": 18.741,
-    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I datahub/tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.datahub.*'",
-    "log_bytes": 2885,
-    "total": 5,
-    "suites": [
-      {
-        "name": "ru.dikora.app.datahub.HubTest",
-        "cases": [
-          "localCheckAction",
-          "darkDates",
-          "damagedCurrentSlotFallsBackAndUnknownSignerIsRejected",
-          "lightDates",
-          "upgradeArchiveRecoverAndPreserveUserState"
-        ],
-        "tests": 5,
-        "failures": 0,
-        "skipped": 0,
-        "errors": 0
-      }
-    ],
-    "environment": "export D001_FIXTURES=/tmp/d2final"
+    "seconds": 0.467
   },
   "demo": {
-    "command": "python -m datahub.demo /tmp/d2final",
-    "steps": [
+    "command": "python -m datahub.demo /tmp/d3pack",
+    "packets": [
       {
         "version": 62,
         "collection": "updated",
@@ -230,7 +132,7 @@
             "source": "https://example.org/d001/fixture"
           }
         ],
-        "bytes": 1166
+        "bytes": 1167
       },
       {
         "version": 64,
@@ -252,22 +154,194 @@
             "source": "https://example.org/d001/fixture"
           }
         ],
-        "bytes": 1150
+        "bytes": 1149
       }
     ]
   },
-  "notes": [
-    "Robolectric stderr Invalid ID 0x00000000",
-    "Gradle deprecations",
-    "Final interop repeats five cases already counted in 39"
-  ],
+  "first_android_run": {
+    "status": "FAIL",
+    "log_bytes": 13944,
+    "seconds": 292.914,
+    "tasks": "31 actionable tasks: 7 executed, 24 up-to-date",
+    "failures": [
+      "darkDates",
+      "lightDates"
+    ],
+    "passed": 40,
+    "total": 42,
+    "diagnostic": "HubTest.kt:244 lineCount > 1 && !hasVisualOverflow; first run did not record individual operands."
+  },
+  "android": {
+    "status": "PASS",
+    "log_bytes": 11703,
+    "seconds": 145.432,
+    "tasks": "31 actionable tasks: 3 executed, 28 up-to-date",
+    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I datahub/tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.datahub.*' --tests '*KnowledgeRepositoryTest' --tests '*KnowledgeR59BundledPhotosTest'",
+    "environment": "D001_FIXTURES=/tmp/d3pack",
+    "total": 42,
+    "suites": [
+      {
+        "name": "ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest",
+        "cases": [
+          "v119SixThirdPhotosKeepOriginalOrderAndExactCredits",
+          "v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos",
+          "v120ThreeCommonSpeciesHaveTwoAdditionalDistinctVerifiedPhotos",
+          "v122RuffCrucianAndGreatTitHaveTwoAdditionalDistinctVerifiedPhotos",
+          "v107SixSpeciesHaveRealAdditionalVerifiedPhotos",
+          "everyR59CoverResolvesOfflineThroughProductionGallery",
+          "v108AdditionalFishGalleriesHaveVerifiedDistinctImages",
+          "v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos"
+        ],
+        "tests": 8,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "case_seconds": {
+          "v119SixThirdPhotosKeepOriginalOrderAndExactCredits": 2.696,
+          "v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos": 0.205,
+          "v120ThreeCommonSpeciesHaveTwoAdditionalDistinctVerifiedPhotos": 0.115,
+          "v122RuffCrucianAndGreatTitHaveTwoAdditionalDistinctVerifiedPhotos": 0.105,
+          "v107SixSpeciesHaveRealAdditionalVerifiedPhotos": 0.083,
+          "everyR59CoverResolvesOfflineThroughProductionGallery": 0.611,
+          "v108AdditionalFishGalleriesHaveVerifiedDistinctImages": 0.119,
+          "v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos": 0.097
+        }
+      },
+      {
+        "name": "ru.dikora.app.data.knowledge.KnowledgeRepositoryTest",
+        "cases": [
+          "offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded",
+          "russianCatalogFacetsAndPhotosAreConsistent",
+          "searchRanksTitlesAndSupportsReorderedRussianWords",
+          "stableIdsDoNotChangeAcrossContentUpdate",
+          "favoriteAndPersonalNoteAreStoredAndCanBeReopened",
+          "catalogAndRetiredPersonalRecordsUseOnePersonalRead",
+          "identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords",
+          "catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes",
+          "syntheticCatalogSizesSupportCombinedSearch",
+          "damagedPersonalStorageDoesNotPreventOfflineReading",
+          "corruptedCatalogueAndPersonalDataAreNotOverwritten",
+          "catalogueUpdatePreservesStableIdsAndPersonalData",
+          "searchSortsStableIdsAndChecksCancellationDuringRanking",
+          "duplicateCatalogUpdatePreservesExistingArticles",
+          "stableArticleOrderUsesIdForEquivalentRussianTitles",
+          "searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks",
+          "openingArticleAddsItToRecentlyViewed",
+          "personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp",
+          "failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData",
+          "catalogueCacheInvalidatesAcrossInstancesAndCorruption",
+          "openingArticleDoesNotReloadWholeCatalogueForHistory",
+          "damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite",
+          "confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead",
+          "firstLaunchCacheWriteFailureKeepsBundledArticlesReadable",
+          "unreadableBundleWarnsWhenStoredCatalogRemainsReadable",
+          "searchIncludesStructuredRussianRegionsAndSubjects"
+        ],
+        "tests": 26,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "case_seconds": {
+          "offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded": 2.498,
+          "russianCatalogFacetsAndPhotosAreConsistent": 1.43,
+          "searchRanksTitlesAndSupportsReorderedRussianWords": 0.067,
+          "stableIdsDoNotChangeAcrossContentUpdate": 0.084,
+          "favoriteAndPersonalNoteAreStoredAndCanBeReopened": 0.105,
+          "catalogAndRetiredPersonalRecordsUseOnePersonalRead": 0.086,
+          "identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords": 0.07,
+          "catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes": 0.035,
+          "syntheticCatalogSizesSupportCombinedSearch": 0.119,
+          "damagedPersonalStorageDoesNotPreventOfflineReading": 0.064,
+          "corruptedCatalogueAndPersonalDataAreNotOverwritten": 0.032,
+          "catalogueUpdatePreservesStableIdsAndPersonalData": 0.051,
+          "searchSortsStableIdsAndChecksCancellationDuringRanking": 0.029,
+          "duplicateCatalogUpdatePreservesExistingArticles": 0.152,
+          "stableArticleOrderUsesIdForEquivalentRussianTitles": 0.037,
+          "searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks": 0.027,
+          "openingArticleAddsItToRecentlyViewed": 0.049,
+          "personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp": 0.034,
+          "failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData": 0.045,
+          "catalogueCacheInvalidatesAcrossInstancesAndCorruption": 0.036,
+          "openingArticleDoesNotReloadWholeCatalogueForHistory": 0.048,
+          "damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite": 0.042,
+          "confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead": 0.067,
+          "firstLaunchCacheWriteFailureKeepsBundledArticlesReadable": 0.036,
+          "unreadableBundleWarnsWhenStoredCatalogRemainsReadable": 0.034,
+          "searchIncludesStructuredRussianRegionsAndSubjects": 0.046
+        }
+      },
+      {
+        "name": "ru.dikora.app.datahub.HubTest",
+        "cases": [
+          "localCheckAction",
+          "darkDates",
+          "legacyStateMigratesAndBrokenCommitCannotResetHigh",
+          "damagedCurrentSlotFallsBackAndUnknownSignerIsRejected",
+          "lightDates",
+          "upgradeArchiveRecoverAndPreserveUserState",
+          "missingPointerAndInterruptedWriteCannotPromoteOrReplay",
+          "newerBundleRequiresFullUpdateAndKeepsNewContentAndNotes"
+        ],
+        "tests": 8,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "case_seconds": {
+          "localCheckAction": 8.767,
+          "darkDates": 1.61,
+          "legacyStateMigratesAndBrokenCommitCannotResetHigh": 0.7,
+          "damagedCurrentSlotFallsBackAndUnknownSignerIsRejected": 0.444,
+          "lightDates": 0.468,
+          "upgradeArchiveRecoverAndPreserveUserState": 1.287,
+          "missingPointerAndInterruptedWriteCannotPromoteOrReplay": 0.919,
+          "newerBundleRequiresFullUpdateAndKeepsNewContentAndNotes": 0.386
+        }
+      }
+    ],
+    "profile": "V1/NEXT debug, JDK 21, SDK 35, Gradle 8.9, Robolectric SDK 34 native graphics for HubTest",
+    "stderr": [
+      "Invalid ID 0x00000000",
+      "Gradle deprecation warning"
+    ],
+    "native_layout": [
+      "D003 layout dark=true lines=4 overflow=false bounds=DpRect(left=12.0.dp, top=204.0.dp, right=308.0.dp, bottom=288.0.dp) / DpRect(left=12.0.dp, top=296.0.dp, right=308.0.dp, bottom=388.0.dp)",
+      "D003 layout dark=false lines=4 overflow=false bounds=DpRect(left=12.0.dp, top=204.0.dp, right=308.0.dp, bottom=288.0.dp) / DpRect(left=12.0.dp, top=296.0.dp, right=308.0.dp, bottom=388.0.dp)"
+    ]
+  },
+  "lint": {
+    "status": "PASS",
+    "log_bytes": 1753,
+    "seconds": 360.472,
+    "tasks": "29 actionable tasks: 7 executed, 22 up-to-date",
+    "command": "/tmp/gradle-8.9/bin/gradle --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx5g -PdalveterNativeAi=false -Pkotlin.compiler.execution.strategy=in-process -I gradle/verify-no-packaging.init.gradle -PdalveterReleaseV1=true -PdalveterReleaseNext=true :app:lintDebug",
+    "counts": {
+      "Warning": 56,
+      "Information": 32
+    },
+    "by_id": {
+      "VectorRaster": 1,
+      "AndroidGradlePluginVersion": 3,
+      "GradleDependency": 15,
+      "ModifierParameter": 6,
+      "MutableCollectionMutableState": 1,
+      "ChromeOsAbiSupport": 1,
+      "ObsoleteSdkInt": 3,
+      "VectorPath": 1,
+      "AutoboxingStateCreation": 32,
+      "UnusedResources": 13,
+      "UsableSpace": 12
+    },
+    "donor": []
+  },
   "not_run": [
-    "CI",
+    "full application suite",
+    "V141 build or 651 tests",
     "physical device",
     "TalkBack audio",
-    "full suite",
-    "live data or signing",
-    "network update",
-    "release build"
+    "power failure",
+    "CI",
+    "APK/AAB",
+    "production signing or deployment",
+    "live ingestion"
   ]
 }

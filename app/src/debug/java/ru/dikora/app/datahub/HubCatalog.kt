@@ -11,24 +11,63 @@ import java.security.interfaces.ECPublicKey
 import java.time.LocalDate
 
 internal data class SourceDates(val title: String, val published: String, val checked: String, val effective: String)
-internal data class HubStatus(val version: Int, val checked: String?, val changes: String, val dates: SourceDates? = null)
+internal data class HubStatus(val version: Int, val checked: String?, val changes: String, val dates: SourceDates? = null,
+    val source: String? = null, val warning: String? = null)
 
 /** Debug only. Run on a worker thread. Single process, three slots so staging cannot overwrite rollback. */
 internal class HubCatalog(
     private val context: Context,
     private val trusted: ECPublicKey,
+    private val provider: KnowledgeCatalogProvider = AssetKnowledgeCatalogProvider(context),
     private val today: () -> LocalDate = { LocalDate.now() }
 ) {
     private companion object { val lock = Any() }
-    private val bundle by lazy { AssetKnowledgeCatalogProvider(context).load().getOrThrow() }
+    private val bundle by lazy { provider.load().getOrThrow().also(::validateCatalog) }
     private val pointer = File(context.noBackupFilesDir, "d001.json")
     private fun prefs(slot: Int) = context.getSharedPreferences("d001.slot.$slot", Context.MODE_PRIVATE)
     private fun hash(slot: Int) = digest((prefs(slot).all.values.single() as String).toByteArray())
-    private fun state() = if (pointer.exists()) JSONObject(pointer.readText()) else JSONObject()
+    // The durable commit record wins over a missing, stale or interrupted D002 pointer.
+    private val journal = File(context.noBackupFilesDir, "d003.commit")
+
+    private fun state(): JSONObject {
+        if (journal.exists()) {
+            val record = JSONObject(journal.readText())
+            val body = record.getString("body")
+            check(digest(body.toByteArray()) == record.getString("digest"))
+            return JSONObject(body).also { check(it.getInt("journal") == 1) }
+        }
+        if (pointer.exists()) {
+            val legacy = JSONObject(pointer.readText())
+            check(!legacy.has("journal") && !legacy.has("schema") && legacy.getInt("high") > 0)
+            for (key in listOf("active", "previous")) legacy.optJSONObject(key)?.let { meta ->
+                check(meta.getInt("slot") in 0..2 && meta.getInt("bundle") > 0)
+                LocalDate.parse(meta.getString("checked"))
+                LocalDate.parse(meta.getString("until"))
+                meta.getString("changes")
+                meta.getJSONObject("versions")
+                meta.optJSONObject("first")?.let { row ->
+                    row.getString("title")
+                    for (field in listOf("published", "checked", "effective")) LocalDate.parse(row.getString(field))
+                }
+            }
+            return legacy
+        }
+        // Never guess that an orphaned slot is committed or reset the replay barrier.
+        check((0..2).all { prefs(it).all.isEmpty() })
+        return JSONObject()
+    }
+
+    private fun writeAtomic(target: File, data: String) {
+        val temp = File(target.parentFile, target.name + ".pending")
+        FileOutputStream(temp).use { it.write(data.toByteArray()); it.fd.sync() }
+        Files.move(temp.toPath(), target.toPath(), ATOMIC_MOVE, REPLACE_EXISTING)
+    }
+
     private fun publish(next: JSONObject) {
-        val temp = File(pointer.parentFile, "d001.pending")
-        FileOutputStream(temp).use { it.write(next.toString().toByteArray()); it.fd.sync() }
-        Files.move(temp.toPath(), pointer.toPath(), ATOMIC_MOVE, REPLACE_EXISTING)
+        val body = next.put("journal", 1).toString()
+        writeAtomic(journal, JSONObject().put("body", body).put("digest", digest(body.toByteArray())).toString())
+        // A failed cache refresh must not turn a committed installation into a reported failure.
+        try { writeAtomic(pointer, body) } catch (_: java.io.IOException) { /* journal is authoritative */ }
     }
 
     private fun read(meta: JSONObject?, allowExpired: Boolean = false): KnowledgeCatalog? = runCatching {
@@ -51,10 +90,20 @@ internal class HubCatalog(
 
     fun status() = synchronized(lock) {
         val (catalog, meta) = current()
+        val state = runCatching { state() }.getOrNull()
+        val active = state?.optJSONObject("active")
+        val warning = when {
+            state == null -> "Данные обновления повреждены. Открыта встроенная база."
+            active == null -> null
+            active.optInt("bundle") != bundle.revision -> "База приложения изменилась. Нужен полный пакет."
+            meta == null -> "Обновление недоступно. Открыта встроенная база."
+            active.optInt("slot") != meta.optInt("slot") -> "Открыта предыдущая версия."
+            else -> null
+        }
         HubStatus(catalog.revision, meta?.getString("checked"), meta?.getString("changes") ?: "Встроенная база",
             meta?.optJSONObject("first")?.let {
                 SourceDates(it.getString("title"), it.getString("published"), it.getString("checked"), it.getString("effective"))
-            })
+            }, meta?.optString("source")?.takeIf { it.isNotBlank() }, warning)
     }
 
     fun load(): KnowledgeLoadResult = synchronized(lock) {
@@ -72,7 +121,9 @@ internal class HubCatalog(
         val update = packet.verify(trusted, day)
         val s = state()
         val active = s.optJSONObject("active")
-        val old = if (active == null) bundle else requireNotNull(read(active, allowExpired = update.base == 0))
+        val migrating = active != null && active.getInt("bundle") != bundle.revision
+        if (migrating) require(update.base == 0 && active!!.getInt("bundle") < bundle.revision)
+        val old = if (active == null || migrating) bundle else requireNotNull(read(active, allowExpired = update.base == 0))
         require(update.revision > maxOf(old.revision, s.optInt("high")))
         require(update.base == 0 || (active != null && update.base == old.revision))
         val versions = active?.getJSONObject("versions")?.let { JSONObject(it.toString()) } ?: JSONObject()
@@ -81,7 +132,11 @@ internal class HubCatalog(
         update.changes.forEach { change ->
             val previous = versions.optJSONObject(change.id)
             require(previous != null || (change.id !in articles && !change.article.isArchived))
-            if (previous?.getString("fingerprint") == change.fingerprint) return@forEach
+            if (migrating) require(change.id !in articles)
+            if (previous?.getString("fingerprint") == change.fingerprint) {
+                if (migrating) articles[change.id] = change.article
+                return@forEach
+            }
             require(change.version > (previous?.getInt("version") ?: 0))
             versions.put(change.id, JSONObject().put("version", change.version).put("until", change.freshUntil.toString()).put("fingerprint", change.fingerprint))
             articles[change.id] = change.article
@@ -89,11 +144,14 @@ internal class HubCatalog(
         require(versions.length() <= 2000)
         val slot = (0..2).first { it != active?.getInt("slot") && it != s.optJSONObject("previous")?.getInt("slot") }
         val staged = KnowledgeCatalog(update.revision, articles.values.toList())
+        // Establish a durable empty/legacy state before the first staging write.
+        if (!journal.exists()) publish(s)
         val result = SharedPreferencesKnowledgeCatalogStorage(prefs(slot)).replace(staged)
         check(result == KnowledgeWriteResult.Updated) { result.toString() }
         val first = update.changes.first().dates
         val meta = JSONObject().put("first", JSONObject().put("title", first.title)
             .put("published", first.published).put("checked", first.checked).put("effective", first.effective))
+            .put("source", update.changes.first().article.sourceUrl)
             .put("slot", slot).put("hash", hash(slot)).put("versions", versions)
             .put("bundle", bundle.revision).put("checked", day.toString())
             .put("until", versions.keys().asSequence().map { versions.getJSONObject(it).getString("until") }.min())
@@ -102,7 +160,7 @@ internal class HubCatalog(
             })
         check(read(meta) == staged)
         beforeCommit()
-        publish(JSONObject().put("active", meta).put("previous", active).put("high", update.revision))
+        publish(JSONObject().put("active", meta).put("previous", active.takeUnless { migrating }).put("high", update.revision))
     }
 
     fun rollback() = synchronized(lock) {

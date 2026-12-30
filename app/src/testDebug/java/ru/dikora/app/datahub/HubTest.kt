@@ -9,6 +9,8 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
 import org.junit.*
+import org.json.JSONObject
+import androidx.compose.ui.text.TextLayoutResult
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -22,6 +24,7 @@ import java.security.spec.X509EncodedKeySpec
 import java.time.LocalDate
 import java.util.concurrent.CancellationException
 
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "ru-rRU-sw320dp-w320dp-h844dp-mdpi", fontScale = 2f)
 class HubTest {
@@ -112,6 +115,104 @@ class HubTest {
         check(hub.status().version == initial)
     }
 
+    @Test fun missingPointerAndInterruptedWriteCannotPromoteOrReplay() {
+        val ctx = compose.activity
+        val day = LocalDate.parse("2026-01-16")
+        fun reopen() = HubCatalog(ctx, trusted) { day }
+        val pointer = File(ctx.noBackupFilesDir, "d001.json")
+        val hub = reopen()
+        hub.install(packet(62))
+        Assert.assertThrows(CancellationException::class.java) {
+            hub.install(packet(63)) { throw CancellationException() }
+        }
+        check(pointer.delete())
+        check(reopen().status().version == 62)
+        reopen().install(packet(63))
+        pointer.writeText("{")
+        check(reopen().status().version == 63)
+        reopen().rollback()
+        check(pointer.delete())
+        check(reopen().status().version == 62)
+        Assert.assertThrows(IllegalArgumentException::class.java) { reopen().install(packet(63)) }
+        check(File(ctx.noBackupFilesDir, "d003.commit").delete())
+        check(reopen().status().version == 61 && reopen().status().warning != null)
+        Assert.assertThrows(IllegalStateException::class.java) { reopen().install(packet(62)) }
+    }
+
+    @Test fun legacyStateMigratesAndBrokenCommitCannotResetHigh() {
+        val ctx = compose.activity
+        val day = LocalDate.parse("2026-01-16")
+        fun reopen() = HubCatalog(ctx, trusted) { day }
+        reopen().install(packet(62))
+        val pointer = File(ctx.noBackupFilesDir, "d001.json")
+        val legacy = JSONObject(pointer.readText()).apply {
+            remove("journal")
+            getJSONObject("active").remove("source")
+        }
+        pointer.writeText(legacy.toString())
+        val record = File(ctx.noBackupFilesDir, "d003.commit")
+        check(record.delete())
+        check(reopen().status().version == 62)
+        reopen().install(packet(63))
+        check(record.exists())
+        record.writeText("{}")
+        check(reopen().status().version == 61)
+        Assert.assertThrows(org.json.JSONException::class.java) { reopen().install(packet(62)) }
+    }
+
+    @Test fun newerBundleRequiresFullUpdateAndKeepsNewContentAndNotes() {
+        val ctx = compose.activity
+        val day = LocalDate.parse("2026-01-16")
+        val original = AssetKnowledgeCatalogProvider(ctx).load().getOrThrow()
+        val user = SharedPreferencesKnowledgePersonalStorage(ctx)
+        val note = KnowledgePersonalRecord("lab-perch", true, "Черновик")
+        check(user.update { listOf(note) } == KnowledgeWriteResult.Updated)
+        val settings = ctx.getSharedPreferences("dikora_local", 0)
+        LocalStore(ctx).apply { saveHomeRegion("RU-TOM"); saveDarkTheme(true) }
+        check(settings.edit().putString("lab-extra", "keep").commit())
+        val saved = settings.all.toMap()
+        val key = pair.public as ECPublicKey
+        fun full(version: Int): HubPacket {
+            val template = packet(62)
+            val manifest = JSONObject(String(template.manifest)).put("version", version).toString().toByteArray()
+            val signature = Signature.getInstance("SHA256withECDSA").run {
+                initSign(pair.private)
+                update(manifest)
+                sign()
+            }
+            return template.copy(manifest = manifest, signature = signature)
+        }
+        HubCatalog(ctx, key) { day }.install(full(62))
+        val extra = original.articles.first().copy(id = "new-builtin", catalogRevision = 63)
+        fun upgraded(article: KnowledgeArticle) = HubCatalog(ctx, key, KnowledgeCatalogProvider {
+            Result.success(KnowledgeCatalog(63, original.articles + article))
+        }) { day }
+        val delta = packet(63)
+        val deltaSignature = Signature.getInstance("SHA256withECDSA").run {
+            initSign(pair.private)
+            update(delta.manifest)
+            sign()
+        }
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            HubCatalog(ctx, key, KnowledgeCatalogProvider {
+                Result.success(KnowledgeCatalog(62, original.articles))
+            }) { day }.install(delta.copy(signature = deltaSignature))
+        }
+        val hub = upgraded(extra)
+        check(hub.status().version == 63 && hub.status().warning != null)
+        Assert.assertThrows(IllegalArgumentException::class.java) {
+            upgraded(extra.copy(id = "lab-perch")).install(full(65))
+        }
+        Assert.assertThrows(IllegalArgumentException::class.java) { hub.install(full(62)) }
+        hub.install(full(65))
+        val result = upgraded(extra).load() as KnowledgeLoadResult.Success
+        check(result.entries.single { it.article.id == extra.id }.article == extra)
+        check(result.entries.single { it.article.id == note.articleId }.personal == note)
+        check(result.entries.size == 1003 && settings.all == saved)
+        hub.rollback()
+        check(hub.status().version == 63)
+    }
+
     @Test fun lightDates() = dates(false)
     @Test fun darkDates() = dates(true)
 
@@ -125,9 +226,25 @@ class HubTest {
         var clicks = 0
         compose.setContent {
             MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
-                HubStatusCard(status) { clicks++ }
+                HubStatusCard(status, deferred = 2) { clicks++ }
             }
         }
+        compose.onNodeWithText("Опубликовано 2026-01-10").assertDoesNotExist()
+        val more = compose.onNodeWithText("Источник и ограничения")
+        val deferred = compose.onNodeWithText("На проверке у редактора · 2")
+        deferred.performScrollTo().assertIsDisplayed()
+        val button = compose.onNodeWithText("Проверить обновления")
+        val a = deferred.getUnclippedBoundsInRoot()
+        val b = button.getUnclippedBoundsInRoot()
+        check(a.bottom <= b.top && b.bottom <= more.getUnclippedBoundsInRoot().top)
+        more.performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
+        val notice = compose.onNodeWithText("Только локальные материалы. Справка не разрешает охоту или рыбалку.")
+        notice.performScrollTo().assertIsDisplayed()
+        val layouts = mutableListOf<TextLayoutResult>()
+        notice.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        println("D003 layout dark=$dark lines=${layouts.single().lineCount} overflow=${layouts.single().hasVisualOverflow} bounds=$a / $b")
+        check(layouts.single().lineCount > 1 && !layouts.single().hasVisualOverflow)
+        compose.onNodeWithText("Источник · https://example.org/d001/fixture").performScrollTo().assertIsDisplayed()
         listOf("База · версия 63", "Пакет проверен 2026-01-16", "Даты материала «Окунь речной»",
             "Опубликовано 2026-01-10", "Источник проверен 2026-01-15", "Действует с 2026-01-14").forEach {
             compose.onNodeWithText(it).performScrollTo().assertIsDisplayed()
@@ -141,7 +258,7 @@ class HubTest {
         var calls = 0
         compose.setContent { HubStatusCard(HubStatus(63, "2026-01-16", "Окунь речной")) { calls++ } }
         compose.onNodeWithText("Пакет проверен 2026-01-16").assertIsDisplayed()
-        compose.onNodeWithText("Проверить обновления").assertHeightIsAtLeast(48.dp).performClick()
+        compose.onNodeWithText("Проверить обновления").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         compose.runOnIdle { check(calls == 1) }
     }
 }
