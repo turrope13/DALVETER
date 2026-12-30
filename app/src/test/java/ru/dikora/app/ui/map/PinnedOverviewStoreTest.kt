@@ -9,6 +9,7 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.SQLiteMode
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -24,6 +25,7 @@ import java.util.concurrent.atomic.AtomicInteger
 /** Uses only the preexisting exact C007 test resources; the APK has no new asset. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @SQLiteMode(SQLiteMode.Mode.NATIVE)
 class PinnedOverviewStoreTest {
     @get:Rule val folder = TemporaryFolder()
@@ -55,6 +57,11 @@ class PinnedOverviewStoreTest {
             assertTrue(session.credit.contains("Natural Earth", ignoreCase = true))
             val bytes = session.readTile(firstTile)
             assertTrue(bytes.size in 1..15157)
+            // Same exact z0 fixture bytes already decoded by C005's native graphics test.
+            assertEquals("38c4d9883f9bfb189070bd4bf3f8fb73b83e7eeeaecf1067add1902523528ee4",
+                java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") {
+                    (it.toInt() and 255).toString(16).padStart(2, '0')
+                })
             val image = decodeRasterTile(bytes)
             try { assertEquals(256, image.width); assertEquals(256, image.height) } finally { image.recycle() }
             assertTrue(runCatching { session.readTile(OnlineTileCoordinates(6, 0, 0)) }.exceptionOrNull() is OnlineTileMissingException)
