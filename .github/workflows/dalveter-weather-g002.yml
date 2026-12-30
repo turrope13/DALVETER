@@ -17,6 +17,7 @@ on:
       - app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt
       - app/src/test/java/ru/dikora/app/data/weather/**
       - app/src/test/java/ru/dikora/app/ui/WeatherHubScreenComposeTest.kt
+      - app/src/test/java/ru/dikora/app/ui/WeatherHubChartLayoutTest.kt
       - .github/workflows/dalveter-weather-g002.yml
 permissions:
   contents: read
@@ -69,7 +70,8 @@ jobs:
             --tests ru.dikora.app.data.weather.WeatherGatewayHostContractTest \
             --tests ru.dikora.app.data.weather.WeatherGatewayContractTest \
             --tests ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest \
-            --tests ru.dikora.app.ui.WeatherHubScreenComposeTest
+            --tests ru.dikora.app.ui.WeatherHubScreenComposeTest \
+            --tests ru.dikora.app.ui.WeatherHubChartLayoutTest
 
       - name: lintDebug (no packaging)
         if: always()

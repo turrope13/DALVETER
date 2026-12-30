@@ -151,3 +151,52 @@ OK
 4. `adaptCompactWeather` и `precipitationChartSeries` ничего не пишут в сеть и в хранилище
 5. Прогноз не связывать с оружейными расчётами. Этот дифф их не импортирует
 6. Зелёными на этой машине считать только 23 теста пяти классов и lintDebug с 0 errors. Остальной набор — NOT RUN, пока не прогнан workflow или тот же Gradle без ослабления фильтров
+
+## G004-01 — узкий донор графиков
+- Ветка донора: `grok/weather-charts-g004`
+- База донора: `45c5c3f9e90cc81d82681d95896246576d6af254` (HEAD `grok/weather-quality-g001`, не main)
+- PR 443 не мержился и этой правкой не расширялся
+- Проверенный CI родителя: https://github.com/turrope13/DALVETER/actions/runs/52751261371 conclusion `success` на SHA `45c5c3f9e90cc81d82681d95896246576d6af254`. Шаги «Weather unit tests (no packaging)» и «lintDebug (no packaging)» оба success. Число тестов из лога CI в этот отчёт не переписывалось
+- Причина правки: `InteractiveTemperatureChart` и `InteractivePrecipitationChart` были прямыми детьми `BoxWithConstraints`, поэтому Compose складывал их в одну точку
+- Правка: оба графика внутри `Column` с `spacedBy(8.dp)` и тегом `weather-hourly-chart-stack`. Подписи разные: «Температура, °C» и «Осадки за 1 ч, мм» либо «Осадки за следующие 6 ч, мм». Сумма 1 ч и 6 ч не считается
+- Семантика температуры: реальные min/max и число точек с температурой, фраза «пропуски не соединяются». Дыра по индексу по-прежнему режется `forecastLineShouldBreak`
+- Семантика осадков: истинный максимум. След `(0, 0,001)` — «это не ноль». Отмеренный 0 назван нулём. «Пропуски не заполняются». Подпись не говорит «0,1 мм», если такого значения нет
+- Карточка «сейчас», атрибуция, предупреждение штормов, давление и полная дата в этом доноре не менялись и тестом подтверждены как всё ещё видимые. Блок «Планирование выезда» этим коммитом не возвращался и не удалялся повторно: его уже нет на базе `45c5c3f9`
+- Шлюз, форматтер ветра и контракт сети этим донором не менялись
+
+Команда, 4 ГБ, одна JVM:
+
+```text
+ANDROID_HOME=/opt/android-sdk ./gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+  -Dorg.gradle.jvmargs="-Xmx2500m -XX:MaxMetaspaceSize=384m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Dfile.encoding=UTF-8" \
+  -Pkotlin.compiler.execution.strategy=in-process \
+  -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+  -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+  :app:testDebugUnitTest --tests ru.dikora.app.ui.WeatherHubChartLayoutTest
+```
+
+`BUILD SUCCESSFUL in 2m 49s`. XML `TEST-ru.dikora.app.ui.WeatherHubChartLayoutTest.xml`, timestamp `2026-12-30T13:05:37`, tests=4 failures=0 errors=0 time=8.796s:
+
+- `wideDaylightChartsStackWithoutOverlap` OK 8.048s — `w600dp`, `fontScale=1`, `UI_MODE_NIGHT_NO` из `resources.configuration`, не из `LocalDensity`. Низ температуры минимум на 8 dp выше верха осадков, левые и правые края совпадают, ширина ≥ 400 dp
+- `wideNightChartsStackWithoutOverlap` OK 0.280s — qualifier `night`, `UI_MODE_NIGHT_YES`, тема `DikoraAppearanceTheme(isSystemInDarkTheme())`. Та же геометрия
+- `narrowWidthAnd200PercentFontUseConfigurationTable` OK 0.298s — `w320dp`, `resources.configuration.fontScale=2`. Таблица есть, оба графика отсутствуют
+- `wideWidthAt200PercentFontStillUsesConfigurationTable` OK 0.168s — `w600dp` и `fontScale=2` всё ещё таблица
+
+Скриншоты: **NOT RUN**. `captureToImage()` на этой Robolectric-сессии дал `ComposeTimeoutException: Condition still not satisfied after 2000 ms` (файлы `wide-day.NOT_RUN.txt` и `wide-night.NOT_RUN.txt` до удаления вызова). Геометрия от этого не зависит. Физический realme и TalkBack не проверялись.
+
+Lint той же кучей, `:app:lintDebug`: `BUILD SUCCESSFUL in 11m 3s`, exit 0. `lint-results-debug.xml`: errors 0, warnings 56, information 32. Новых предупреждений в графиках нет. Старое `ModifierParameter` на `WeatherHubScreen.kt:71` не трогалось.
+
+Файлы донора относительно `45c5c3f9`:
+- `app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt`
+- `app/src/test/java/ru/dikora/app/ui/WeatherHubChartLayoutTest.kt`
+- `.github/workflows/dalveter-weather-g002.yml` — в фильтр добавлен только `WeatherHubChartLayoutTest`
+- `FINAL_REPORT_FOR_PETRO.md`, `TEST_RESULTS.json`, `SHA256SUMS`
+
+Интеграция: cherry-pick коммита донора на базу, где уже есть эти два графика. Не мержить всю `grok/weather-quality-g001`, если нужен только столбец графиков. Не считать этот прогон полным релизным тестом.
+
+## Не начато в этой сессии
+- G004-02 визуальное качество остальных экранов: NOT STARTED
+- G004-03 карта и обзор: NOT STARTED
+- G004-04 производительность: NOT STARTED
+- G004-05 матрица IMPLEMENTED/VERIFIED по пяти вкладкам и поиск открытых библиотек: NOT STARTED
+
