@@ -1,0 +1,15 @@
+name: D001 offline lab
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    if: vars.D001_LAB_ENABLED == 'true' && github.ref == 'refs/heads/codex/data-hub-d001'
+    runs-on: [self-hosted, linux, d001-isolated]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash datahub/lab.sh

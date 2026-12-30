@@ -119,3 +119,20 @@ class Packages(unittest.TestCase):
             self.assertEqual(results[-1]["collection"], "incomplete")
             self.assertEqual(results[-1]["approved"][0]["status"], "cancelled")
             self.assertEqual(results[1]["approved"][0]["before"], 1)
+
+
+class Inbox(unittest.TestCase):
+    def test_repeat_and_disconnect(self):
+        from .watch import scan
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def status():
+                return next(scan(root, root/"state"))["status"]
+            path = root/"law.csv"
+            path.write_text("id,name\n1,example\n")
+            self.assertEqual(status(), "updated")
+            self.assertEqual(status(), "unchanged")
+            path.rename(root/"hold")
+            self.assertEqual(status(), "no_local_file")
+            (root/"hold").rename(path)
+            self.assertEqual(status(), "unchanged")
