@@ -1,0 +1,2099 @@
+name: DALVETER 1.0.18 separate Preview Android capture pilot
+on:
+  push:
+    branches: ['integration/dalveter-v129-preview-capture-pilot-20261230']
+    paths: ['.github/workflows/petro-v129-preview-capture-pilot.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-v129-preview-capture-pilot
+  cancel-in-progress: false
+jobs:
+  v116-no-native-aggregate-pilot:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/dalveter-v129-preview-capture-pilot-20261230' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '2a401a0ffe04b95a32a1c631edcb7c34c91d5a26' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v129-preview-capture-pilot]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 7
+      - name: Verify exact candidate and provision isolated pinned toolkit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 2a401a0ffe04b95a32a1c631edcb7c34c91d5a26
+          test "$(git rev-parse 'HEAD^^{tree}')" = 71c01ad3b9509ff9ad6c2d02239c3d273ea888b5
+          test "$(git rev-parse HEAD^^)" = 3e323f83569e18f668f9c72a3d86981629e66815
+          test "$(git rev-parse 'HEAD^^^{tree}')" = 588f56c0d477edca4b7f5d6486fefefa9e10d4b5
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/build.gradle.kts
+          test "$(git rev-parse HEAD^^:app/build.gradle.kts)" = 8df12b4994173a9267365dbcf9d1d34168238499
+          test "$(git rev-parse HEAD^:app/build.gradle.kts)" = ea2fbaf507b4d6f9459b3458476e903d38fcbdc1
+          git diff --name-status HEAD^^^ HEAD^^ > "$RUNNER_TEMP/actual-v129-r2-delta"
+          cat >"$RUNNER_TEMP/expected-v129-r2-delta" <<'DELTA129'
+          M	app/src/main/java/ru/dikora/app/data/gear/ReleaseV1PreparationStore.kt
+          M	app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingRules.kt
+          M	app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1PreparationScreen.kt
+          M	app/src/test/java/ru/dikora/app/data/gear/ReleaseV1PreparationStoreTest.kt
+          A	app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingMoscowPrimarySourcesTest.kt
+          M	app/src/test/java/ru/dikora/app/ui/ReleaseV1PreparationUiTest.kt
+          DELTA129
+          cmp "$RUNNER_TEMP/actual-v129-r2-delta" "$RUNNER_TEMP/expected-v129-r2-delta"
+          test "$(git rev-parse HEAD^^:app/src/main/java/ru/dikora/app/data/gear/ReleaseV1PreparationStore.kt)" = 95ce5fced448a97746e8d99f551b3fa333520f8e
+          test "$(git rev-parse HEAD^^:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingRules.kt)" = 594f8345cb71a3c6b09228bb610fd739a3cd529b
+          test "$(git rev-parse HEAD^^:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1PreparationScreen.kt)" = 2a3e02abe539772bf7bd75feab71eb8a05456869
+          test "$(git rev-parse HEAD^^:app/src/test/java/ru/dikora/app/data/gear/ReleaseV1PreparationStoreTest.kt)" = 1498563e2a948244f1bdfe7ae74d170d80d2bace
+          test "$(git rev-parse HEAD^^:app/src/test/java/ru/dikora/app/ui/ReleaseV1FishingMoscowPrimarySourcesTest.kt)" = 476cfd3771c5e26af8333294117d99de6f62f9e2
+          test "$(git rev-parse HEAD^^:app/src/test/java/ru/dikora/app/ui/ReleaseV1PreparationUiTest.kt)" = eeb95591cf1a55c6473a731f0ad7d382c438aff8
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52722140288" | jq -e --arg sha "58b7cf12f73ddfe1965d1e9651baacb2889b2265" --arg path ".github/workflows/petro-v129-r3-checklist-fishing-union.yml" '.head_sha==$sha and .path==$path and .event=="push" and .run_attempt==1 and .status=="completed" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/163170297832" | jq -e --arg sha "58b7cf12f73ddfe1965d1e9651baacb2889b2265" --argjson run 52722140288 '.run_id==$run and .head_sha==$sha and .name=="verify-next" and .status=="completed" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/git/commits/58b7cf12f73ddfe1965d1e9651baacb2889b2265" | jq -e --arg p "3e323f83569e18f668f9c72a3d86981629e66815" '(.parents|length)==1 and .parents[0].sha==$p' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/contents/.github/workflows/petro-v129-r3-checklist-fishing-union.yml?ref=58b7cf12f73ddfe1965d1e9651baacb2889b2265" | jq -e '.type=="file" and .sha=="1049d465b3f4b479a8d77c7877f56c28ca29e29e"' >/dev/null
+          echo V129_R3_AGGREGATE_UPSTREAM_RECEIPT_OK
+          test "$(git rev-parse HEAD^^^)" = dc523e62db91cf1a71a053da733f5eb59d960af8
+          test "$(git rev-parse 'HEAD^^^^{tree}')" = 2934f1139d7d70b51c76c6985678b3bd5a9febeb
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v129-preview-capture-pilot.yml
+          test "$(git rev-parse HEAD^^^^)" = 5b6d3e71aea130a8242af26f470f9fb1d5e50b81
+          test "$(git rev-parse 'HEAD^^^^^{tree}')" = 3225628b70d22c53805acb3a837adcf727b81da4
+          test "$(git rev-parse HEAD^^^^^)" = 2fa753e54e81a27697e6316fb2d48289bfacf750
+          test "$(git rev-parse 'HEAD^^^^^^{tree}')" = a2aa70fc57e556b86dce4daea6622e24538905d8
+          test "$(git rev-parse HEAD^^^^^^)" = de755cbe9a2dd0c2347fb92edbdcd1bd1f5ae76a
+          test "$(git rev-parse 'HEAD^^^^^^^{tree}')" = 11642b79a847693ccd16e2ca49e2995f664e4191
+          diary_test=app/src/test/java/ru/dikora/app/ui/ReleaseV114DiaryImeRootUiTest.kt
+          test "$(git diff --name-status HEAD^^^^^ HEAD^^^^)" = "$(printf 'M\t%s\n' "$diary_test")"
+          test "$(git rev-parse HEAD^^^^^:$diary_test)" = b76b8bcee7403e1e43e85b0c742875e6bd0428e3
+          test "$(git rev-parse HEAD^^^^:$diary_test)" = 5e03aedb578d8bbea0d71c3982a24f0dc350ed6f
+          ground=app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1HuntingGroundsScreen.kt
+          ground_test=app/src/test/java/ru/dikora/app/ui/ReleaseV124GroundEvidenceUiTest.kt
+          test "$(git diff --name-status HEAD^^^^^^ HEAD^^^^^)" = "$(printf 'M\t%s\nA\t%s\n' "$ground" "$ground_test")"
+          test "$(git rev-parse HEAD^^^^:$ground)" = c1376b20b7fcd9db697d558c285bb0304ff96746
+          test "$(git rev-parse HEAD^^^^:$ground_test)" = 08227768eeae6d8c856c823e6d32602dea75b751
+          card=app/src/main/java/ru/dikora/app/ui/map/PhysicalWorldOverviewCard.kt
+          test_file=app/src/test/java/ru/dikora/app/ui/ReleaseV116WorldCacheBoundaryUiTest.kt
+          test "$(git rev-parse HEAD^^^^:$card)" = ff1c57cb11233a5cb05ee70993ab17393a401bec
+          test "$(git rev-parse HEAD^^^^:$test_file)" = 7874eda4c49a93a68ebaf7282fa7ff5c23f9f869
+          test "$(git rev-parse HEAD^^^^:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = 4a48aef70f0d27c82b430fcdbe957616fe542594
+          test "$(git rev-parse HEAD^^^^:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingRules.kt)" = c17a4feaf12770aac80f59029732fb26170477a8
+          test "$(git rev-parse HEAD^^^^:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingCentralCaucasusRegionalSources.kt)" = 2bf0a40de4a778050f2f2c69025739bbe2c3d5cb
+          test "$(git rev-parse HEAD^^^^:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1FishingCaucasusRegionalSources.kt)" = 4f253cf736290bbaff440e4fdf99548e2367fda9
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52695625867" | jq -e --arg sha "9f6eed370c75424a5bd882298233fa3aa615e38d" --arg path ".github/workflows/petro-v128-r2-grounds-reference-union.yml" '.head_sha==$sha and .path==$path and .event=="push" and .run_attempt==1 and .status=="completed" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/163082603009" | jq -e --arg sha "9f6eed370c75424a5bd882298233fa3aa615e38d" --argjson run 52695625867 '.run_id==$run and .head_sha==$sha and .name=="verify-next" and .status=="completed" and .conclusion=="success"' >/dev/null
+          echo V128_AGGREGATE_UPSTREAM_RECEIPT_OK
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52673994891" | jq -e --arg sha "fa8a2fe1d1a5b234c7dfb441483ec40f2003712a" --arg path ".github/workflows/petro-v123-world-cache-alias.yml" '.head_sha==$sha and .path==$path and .run_attempt==1 and .status=="completed" and .conclusion=="success"' >/dev/null
+          echo V116_R2_CACHE_BOUNDARY_UPSTREAM_RECEIPT_OK
+          test "$(git diff --name-only HEAD^^^^ HEAD^^^)" = app/build.gradle.kts
+          test "$(git rev-parse HEAD^^^^:app/build.gradle.kts)" = 6ba5eaf9cd94aa8d29c4398311572b1682682548
+          test "$(git rev-parse HEAD^^^:app/build.gradle.kts)" = 8df12b4994173a9267365dbcf9d1d34168238499
+          grep -F 'applicationIdSuffix = if (releaseNext) ".v1preview" else if (releaseV1) ".v1pilot" else ".acceptancepilot"' app/build.gradle.kts
+          grep -F 'versionCode = if (releaseNext) 21' app/build.gradle.kts
+          grep -F 'versionName = if (releaseNext) "1.0.18"' app/build.gradle.kts
+          echo "V129 R3 exact aggregate plus preview ID and version-only file change; V129 R3, V128 and cache boundary upstream green required"
+          printf 'SOURCE=%s\nTREE=%s\n' "$(git rev-parse HEAD^)" "$(git rev-parse 'HEAD^^{tree}')"
+          test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+          grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          root="$RUNNER_TEMP/pilot-toolkit"
+          mkdir -p "$root"/{jdk,sdk/platforms,sdk/build-tools}
+          original_sdk="${ANDROID_HOME:?}"
+          echo "ORIGINAL_ANDROID_HOME=$original_sdk" >> "$GITHUB_ENV"
+          cd "$root"
+          curl -fsSL --retry 2 --max-time 180 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz' -o jdk.tar.gz
+          echo '0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  jdk.tar.gz' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/platform-35_r02.zip' -o platform.zip
+          echo '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform.zip' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/build-tools_r34-linux.zip' -o build-tools.zip
+          echo 'e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  build-tools.zip' | sha256sum -c -
+          echo 'd6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9  build-tools.zip' | sha1sum -c -
+          test "$(git hash-object build-tools.zip)" = e534f1d50e9ad6d40bd43896bcdcaf054c5089ea
+          tar -xzf jdk.tar.gz -C jdk --strip-components=1
+          unzip -q platform.zip -d sdk/platforms
+          unzip -q build-tools.zip -d sdk/build-tools
+          mv sdk/build-tools/android-14 sdk/build-tools/34.0.0
+          test "$(sha256sum sdk/platforms/android-35/android.jar | cut -d' ' -f1)" = 4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b
+          grep -Fx 'Pkg.Revision=34.0.0' sdk/build-tools/34.0.0/source.properties
+          cp -a "$original_sdk/licenses" sdk/licenses
+          echo "JAVA_HOME=$root/jdk" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$root/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$root/sdk" >> "$GITHUB_ENV"
+          echo "$root/jdk/bin" >> "$GITHUB_PATH"
+          echo "BUILD_TOOLS_EVIDENCE=Google original ZIP, exact official AOSP Git blob, independently corroborated SHA256; F-Droid signature expired, NOT release-grade authentication"
+      - name: Restore dependency cache (provisional; not independently verified)
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Actual first-edition independent debug build (no native AI)
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          bash gradlew --version
+          bash gradlew --no-daemon --no-parallel --max-workers=2 -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true :app:assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,zipfile
+          manifest=json.loads(Path('research/design/v104/ASSETS_MANIFEST.json').read_text())
+          assert len(manifest)==7
+          with zipfile.ZipFile('app/build/outputs/apk/debug/app-debug.apk') as z:
+              for name,item in manifest.items():
+                  data=z.read('assets/images/dalveter/v104/'+name)
+                  assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256']
+              new=z.read('assets/images/dalveter/v105/community.webp')
+              assert len(new)==21944 and hashlib.sha256(new).hexdigest()=='ebeea64e4097af11138064a2a048738882847e93acdd18ef44d4ce74039e9d01'
+              new=z.read('assets/images/dalveter/v105/field-hero.webp')
+              assert len(new)==39242 and hashlib.sha256(new).hexdigest()=='65ebc99858c88a231ae5f0233ebcc91970d2c30e4a46f58b96bfb768386cd721'
+              new=z.read('assets/images/dalveter/v105/home.webp')
+              assert len(new)==23926 and hashlib.sha256(new).hexdigest()=='bf5fc79c4570f8a48c7f5acfabb0dcb9edb04a6109d2b9596a6068912b2b74f6'
+              new=z.read('assets/images/dalveter/v105/map.webp')
+              assert len(new)==25016 and hashlib.sha256(new).hexdigest()=='4dfd683dd98ddeb99b91b65ecb61f744b3cdb128df7fe0875c3f9e17777d99bf'
+              new=z.read('assets/images/dalveter/v105/preparation.webp')
+              assert len(new)==20602 and hashlib.sha256(new).hexdigest()=='a768e6bce48c4bbc7d319fe485737b33c539668a2b9ed839d443cebc867eccc8'
+              new=z.read('assets/images/dalveter/v105/reference.webp')
+              assert len(new)==14618 and hashlib.sha256(new).hexdigest()=='2296c980acc0504abecd3201209b11aaf5806548d7bcd6b396f23879b4b02bdb'
+              new=z.read('assets/images/dalveter/v105/settings.webp')
+              assert len(new)==25296 and hashlib.sha256(new).hexdigest()=='a26bebd992b8bf2873b276f453c1fec2ebb34133dffdbe37243d7ecf74c5304c'
+              raw=z.read('assets/images/dalveter/v106/animals.webp'); assert len(raw)==16142 and hashlib.sha256(raw).hexdigest()=='520b381d1dc49bb55d45e3a2707a7d510dc12119cdb03be46572ac4c587e0ecd'
+              raw=z.read('assets/images/dalveter/v106/ballistics.webp'); assert len(raw)==14360 and hashlib.sha256(raw).hexdigest()=='107a7b30c9787178ba7c48395c8ba1baebaeb7124ef3ba724a313be96a0cbfac'
+              raw=z.read('assets/images/dalveter/v106/community.webp'); assert len(raw)==12930 and hashlib.sha256(raw).hexdigest()=='9ab7ad84752500e4628c5542126a6b7952664f51e2e5b71d3751d16a9d5a0ca6'
+              raw=z.read('assets/images/dalveter/v106/fish.webp'); assert len(raw)==15612 and hashlib.sha256(raw).hexdigest()=='e66bb9aa50fd8415e548f685be50d9990c5ba3673493c1a7bfc4ed3cd5955106'
+              raw=z.read('assets/images/dalveter/v106/grounds.webp'); assert len(raw)==12866 and hashlib.sha256(raw).hexdigest()=='33f3ea6f5e2067fd5b41d7f6155a340165dd95dd9c3b9e5ac6354bbdd139cee4'
+              raw=z.read('assets/images/dalveter/v106/home.webp'); assert len(raw)==14290 and hashlib.sha256(raw).hexdigest()=='597306a651731bf990b3a4f9639f995412947af8f473a3d4a8b6146694551cff'
+              raw=z.read('assets/images/dalveter/v106/map.webp'); assert len(raw)==17348 and hashlib.sha256(raw).hexdigest()=='d4350150e1f156e7ebb4b6622640f29dd0ed786ddc79c7e5766304c763bb6d89'
+              raw=z.read('assets/images/dalveter/v106/preparation.webp'); assert len(raw)==11470 and hashlib.sha256(raw).hexdigest()=='15b2914c43849ac87c4730e0f4efacc38e1145cce81102dd6291c012446f0445'
+              raw=z.read('assets/images/dalveter/v106/reference.webp'); assert len(raw)==12142 and hashlib.sha256(raw).hexdigest()=='3336954b52597c8b501fe8536f97057f8fc261be7a0ba37bbbdd9320e47a87e4'
+              raw=z.read('assets/images/dalveter/v106/settings.webp'); assert len(raw)==15912 and hashlib.sha256(raw).hexdigest()=='d467813fd82c78cc64a3b9b77b6ad65c3394235942ac9e06cdbee2779a63e831'
+              raw=z.read('assets/knowledge/catalog-v1.json'); assert len(raw)==2074519 and hashlib.sha256(raw).hexdigest()=='2beb5692055a993d5444de725109c02f7a00e54b507e74888d9085dc58f27b19'
+              raw=z.read('assets/knowledge/photo-credits.json'); assert len(raw)==535177 and hashlib.sha256(raw).hexdigest()=='ee87b31805157febba9a8bcca30cd8c2064162bba06a14ab9ed391871ba1a248'
+              raw=z.read('assets/knowledge/photos/397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de.webp'); assert len(raw)==98084 and hashlib.sha256(raw).hexdigest()=='397dea124d53e5b0ac0eb931f657a199c34e13312e15777fe414a584541262de'
+              raw=z.read('assets/knowledge/photos/559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7.webp'); assert len(raw)==85518 and hashlib.sha256(raw).hexdigest()=='559bd402d592db124077f8a9b1ae0185919941e49aa334681cacd08aee74c5b7'
+              raw=z.read('assets/knowledge/photos/62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba.webp'); assert len(raw)==71074 and hashlib.sha256(raw).hexdigest()=='62d1b2cd6b6cd86bbe4376946dfab54a8076ba5b1bfa6270f62e5b20cc02fbba'
+              raw=z.read('assets/knowledge/photos/6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef.webp'); assert len(raw)==34514 and hashlib.sha256(raw).hexdigest()=='6ea9f98f4f5123024b91bbe5eb40fc199ab837bb20a44aacbe522861e0d499ef'
+              raw=z.read('assets/knowledge/photos/a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c.webp'); assert len(raw)==106850 and hashlib.sha256(raw).hexdigest()=='a2d7736211e87b6d858dd1b2519b89e56f5e027ac8320808bdf4605ab48ed21c'
+              raw=z.read('assets/knowledge/photos/ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67.webp'); assert len(raw)==23000 and hashlib.sha256(raw).hexdigest()=='ab9fdcb027472484bf94cede4ffe9a8b9fb657f77b41805c2569994ef547df67'
+              raw=z.read('assets/knowledge/photos/bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6.webp'); assert len(raw)==226546 and hashlib.sha256(raw).hexdigest()=='bfc72eb30d698d49245954024c5e5d60ac5ca92a304fff66a448aeedbd2a39e6'
+              raw=z.read('assets/knowledge/photos/ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369.webp'); assert len(raw)==85884 and hashlib.sha256(raw).hexdigest()=='ea3c46058bc9f06b74d96e448c795aab198bbcdfe6effebd472bbf8d68a70369'
+              raw=z.read('assets/knowledge/photos/fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864.webp'); assert len(raw)==39236 and hashlib.sha256(raw).hexdigest()=='fe11a68e9eb538d7ee5f05b1b4dc60d71ee83e94e90cdf1193f1b6c98dd3c864'
+              raw=z.read('assets/knowledge/photos/1155c91fa7962d0a6a3bbad1671a1ee88c8ffadf827834c2beb454631f911237.webp'); assert len(raw)==100732 and hashlib.sha256(raw).hexdigest()=='1155c91fa7962d0a6a3bbad1671a1ee88c8ffadf827834c2beb454631f911237'
+              raw=z.read('assets/knowledge/photos/40eef733029520c7fb1e1866a482d154bda2d2ed21e6d62d55406e4fde7e57e8.webp'); assert len(raw)==108566 and hashlib.sha256(raw).hexdigest()=='40eef733029520c7fb1e1866a482d154bda2d2ed21e6d62d55406e4fde7e57e8'
+              raw=z.read('assets/knowledge/photos/6d37f3d140be7d66c8e8d6e8340aece0d9d7e15c4eda07bb81ca60553bea62a5.webp'); assert len(raw)==70812 and hashlib.sha256(raw).hexdigest()=='6d37f3d140be7d66c8e8d6e8340aece0d9d7e15c4eda07bb81ca60553bea62a5'
+              raw=z.read('assets/knowledge/photos/729b741128e2fc0c155489a134d0a52a23874950cec7bd7d1ceec10a4b5ca6ce.webp'); assert len(raw)==248980 and hashlib.sha256(raw).hexdigest()=='729b741128e2fc0c155489a134d0a52a23874950cec7bd7d1ceec10a4b5ca6ce'
+              raw=z.read('assets/knowledge/photos/9c0ed5db5a02e3d95c03c5bee8ce289de7f3aa3d07eda271fc898d638ce2f3f3.webp'); assert len(raw)==75688 and hashlib.sha256(raw).hexdigest()=='9c0ed5db5a02e3d95c03c5bee8ce289de7f3aa3d07eda271fc898d638ce2f3f3'
+              raw=z.read('assets/knowledge/photos/a46fd7d0a1faa8c2855674b19bf658a356d25aabbd83a08314ed8892ef86b2ed.webp'); assert len(raw)==180482 and hashlib.sha256(raw).hexdigest()=='a46fd7d0a1faa8c2855674b19bf658a356d25aabbd83a08314ed8892ef86b2ed'
+              raw=z.read('assets/knowledge/photos/a8c0e0cd4919dcbe5cd3cd51e93d7e305949dbd1b7ed838fc3af4fbd02fd15e0.webp'); assert len(raw)==114160 and hashlib.sha256(raw).hexdigest()=='a8c0e0cd4919dcbe5cd3cd51e93d7e305949dbd1b7ed838fc3af4fbd02fd15e0'
+              raw=z.read('assets/knowledge/photos/abae0a812ac63598fa509f45e6929cac6c7a31d3521d0ea28471fcb91efc69e4.webp'); assert len(raw)==70844 and hashlib.sha256(raw).hexdigest()=='abae0a812ac63598fa509f45e6929cac6c7a31d3521d0ea28471fcb91efc69e4'
+              raw=z.read('assets/knowledge/photos/bc0766c7590cdccd66595093380d46718d84e00b528a4a7d3fd46930c9e1c55d.webp'); assert len(raw)==26062 and hashlib.sha256(raw).hexdigest()=='bc0766c7590cdccd66595093380d46718d84e00b528a4a7d3fd46930c9e1c55d'
+              raw=z.read('assets/knowledge/photos/e3f12a79850a45aa57b14b3626bfa31ec3ab34fb06766afcc3bc3ae7bd7447d3.webp'); assert len(raw)==49310 and hashlib.sha256(raw).hexdigest()=='e3f12a79850a45aa57b14b3626bfa31ec3ab34fb06766afcc3bc3ae7bd7447d3'
+              raw=z.read('assets/knowledge/photos/eb6758a2608eeaa04f977adea627e3dd672d6b53d4975103c94fd0031479169b.webp'); assert len(raw)==119214 and hashlib.sha256(raw).hexdigest()=='eb6758a2608eeaa04f977adea627e3dd672d6b53d4975103c94fd0031479169b'
+              raw=z.read('assets/knowledge/photos/eda7ae57bd1c51fb95b94d88739431978242aa93d83e90d91319895618492389.webp'); assert len(raw)==143680 and hashlib.sha256(raw).hexdigest()=='eda7ae57bd1c51fb95b94d88739431978242aa93d83e90d91319895618492389'
+              raw=z.read('assets/knowledge/photos/aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4.webp'); assert len(raw)==40486 and hashlib.sha256(raw).hexdigest()=='aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4'
+              raw=z.read('assets/knowledge/photos/48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291.webp'); assert len(raw)==50938 and hashlib.sha256(raw).hexdigest()=='48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291'
+              raw=z.read('assets/knowledge/photos/80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed.webp'); assert len(raw)==40976 and hashlib.sha256(raw).hexdigest()=='80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed'
+              raw=z.read('assets/knowledge/photos/fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac.webp'); assert len(raw)==93464 and hashlib.sha256(raw).hexdigest()=='fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac'
+              raw=z.read('assets/knowledge/photos/201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a.webp'); assert len(raw)==69894 and hashlib.sha256(raw).hexdigest()=='201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a'
+              raw=z.read('assets/knowledge/photos/d9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9.webp'); assert len(raw)==98248 and hashlib.sha256(raw).hexdigest()=='d9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9'
+              raw=z.read('assets/knowledge/photos/07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f.webp'); assert len(raw)==146908 and hashlib.sha256(raw).hexdigest()=='07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f'
+              raw=z.read('assets/knowledge/photos/100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db.webp'); assert len(raw)==133096 and hashlib.sha256(raw).hexdigest()=='100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db'
+              raw=z.read('assets/knowledge/photos/69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944.webp'); assert len(raw)==229584 and hashlib.sha256(raw).hexdigest()=='69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944'
+              raw=z.read('assets/knowledge/photos/6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784.webp'); assert len(raw)==109578 and hashlib.sha256(raw).hexdigest()=='6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784'
+              raw=z.read('assets/knowledge/photos/7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe.webp'); assert len(raw)==122842 and hashlib.sha256(raw).hexdigest()=='7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe'
+              raw=z.read('assets/knowledge/photos/cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a.webp'); assert len(raw)==161966 and hashlib.sha256(raw).hexdigest()=='cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a'
+              raw=z.read('assets/knowledge/photos/2ab6ea87d8199e8973080c17dfd4e295351481986450203553c49c090f188059.webp'); assert len(raw)==54094 and hashlib.sha256(raw).hexdigest()=='2ab6ea87d8199e8973080c17dfd4e295351481986450203553c49c090f188059'
+              raw=z.read('assets/knowledge/photos/329e5425d20381899abb8f917aa5784b2f541ecca40dfc92db8f5e8444198874.webp'); assert len(raw)==122984 and hashlib.sha256(raw).hexdigest()=='329e5425d20381899abb8f917aa5784b2f541ecca40dfc92db8f5e8444198874'
+              raw=z.read('assets/knowledge/photos/56cff1afb5de6745b86c089cfa5717ec506ff575a630b67a42df3fadf5dd71d1.webp'); assert len(raw)==132200 and hashlib.sha256(raw).hexdigest()=='56cff1afb5de6745b86c089cfa5717ec506ff575a630b67a42df3fadf5dd71d1'
+              raw=z.read('assets/knowledge/photos/5b42ea09135ab3febcc7aa3dced23948948668037d52c24c533217f88c6e8381.webp'); assert len(raw)==60518 and hashlib.sha256(raw).hexdigest()=='5b42ea09135ab3febcc7aa3dced23948948668037d52c24c533217f88c6e8381'
+              raw=z.read('assets/knowledge/photos/65f05fbae531972127ffd21fc1882d5831f33b8f191e2d27517787bb59925496.webp'); assert len(raw)==105318 and hashlib.sha256(raw).hexdigest()=='65f05fbae531972127ffd21fc1882d5831f33b8f191e2d27517787bb59925496'
+              raw=z.read('assets/knowledge/photos/894b24097480cd9be0b874b1befb5f058a5aa82dd0239688440ce0ce21dcfa97.webp'); assert len(raw)==181846 and hashlib.sha256(raw).hexdigest()=='894b24097480cd9be0b874b1befb5f058a5aa82dd0239688440ce0ce21dcfa97'
+              raw=z.read('assets/knowledge/photos/a5cbceb9ec997b55bf3afa3111985d37d7d9fbc77ad6d49c56b5c7b8845af0d9.webp'); assert len(raw)==60812 and hashlib.sha256(raw).hexdigest()=='a5cbceb9ec997b55bf3afa3111985d37d7d9fbc77ad6d49c56b5c7b8845af0d9'
+              raw=z.read('assets/knowledge/photos/b68e9663fc69ae0aa7d836acfd3d9e9a608546fca5a1e567559bdbe0be645166.webp'); assert len(raw)==48090 and hashlib.sha256(raw).hexdigest()=='b68e9663fc69ae0aa7d836acfd3d9e9a608546fca5a1e567559bdbe0be645166'
+              raw=z.read('assets/knowledge/photos/e78b4e6749fbcb6a32c1f7862f0aaf38c443db83cc43dc1ab37f8a30b3979d4c.webp'); assert len(raw)==80500 and hashlib.sha256(raw).hexdigest()=='e78b4e6749fbcb6a32c1f7862f0aaf38c443db83cc43dc1ab37f8a30b3979d4c'
+              raw=z.read('assets/knowledge/photos/e95564cad24bab96ce364adb57b2a5faad56e02ec712d8dffc1c35533b6aa3c9.webp'); assert len(raw)==70058 and hashlib.sha256(raw).hexdigest()=='e95564cad24bab96ce364adb57b2a5faad56e02ec712d8dffc1c35533b6aa3c9'
+              raw=z.read('assets/knowledge/photos/e9a1bc349f9929b7ffb0d12e9c1314d5c06a387a4817fcdfdc4982471d69d2cf.webp'); assert len(raw)==58508 and hashlib.sha256(raw).hexdigest()=='e9a1bc349f9929b7ffb0d12e9c1314d5c06a387a4817fcdfdc4982471d69d2cf'
+              raw=z.read('assets/knowledge/photos/f793a051a7d98550457715d6950ebee616856b95a4853a4227da2c76674e5320.webp'); assert len(raw)==131246 and hashlib.sha256(raw).hexdigest()=='f793a051a7d98550457715d6950ebee616856b95a4853a4227da2c76674e5320'
+              credits=json.loads(z.read('assets/knowledge/photo-credits.json'))
+              assert len(credits)==591
+              assert sum(len(v.get('gallery',[]))==2 for v in credits.values())==21
+              assert all(len(v.get('gallery',[])) in (0,2) for v in credits.values())
+              paths={}
+              for item in credits.values():
+                  for credit in [item]+item.get('gallery',[]):
+                      path=credit['assetPath']; digest=credit['sha256']
+                      assert path.startswith('knowledge/photos/') and path.endswith('.webp')
+                      assert hashlib.sha256(z.read('assets/'+path)).hexdigest()==digest
+                      assert path not in paths or paths[path]==digest
+                      paths[path]=digest
+              assert len(paths)==633
+              print('V128_ALL_PHOTO_CREDITS_IN_APK_OK covers591 paths633 threePhotoGalleries21')
+              raw=z.read('assets/release_v1/hunting_grounds.json'); assert len(raw)==51388 and hashlib.sha256(raw).hexdigest()=='52e8789b5d87116d7f556a2f40643746934b62a0e27f59833a873cbed3c412a5'
+              # Production physical world asset only: no old C004 test fixture/overlay.
+              world=z.read('assets/map/world-overview/general-world-110m-v1.mbtiles')
+              assert len(world)==1695744 and hashlib.sha256(world).hexdigest()=='dc65f6353c8b18f3a1f36857329d3a6c722ef79559fbbadec14e88f32377ffee'
+              license_bytes=z.read('assets/licenses/natural-earth-physical-world-110m-v1.json')
+              assert len(license_bytes)==3875 and hashlib.sha256(license_bytes).hexdigest()=='19cc1702426d5ba3f35bb6570ca0cd379e842debfac117a91f503a61c1de0295'
+              license=json.loads(license_bytes)
+              assert license['sha256']==hashlib.sha256(world).hexdigest() and license['bytes']==len(world)
+              assert license['license']=='Public domain (Natural Earth source data)' and license['usage']['ui']=='single fixed z0 image only'
+              assert all(license['usage'][k] is False for k in ('detailed_map','device_location','external_network','navigation','roads_or_boundaries'))
+              assert not any('C004-overview' in n or n.startswith('assets/map/general-overview/') or n=='assets/licenses/natural-earth-general-overview-v1.json' for n in z.namelist())
+              # Verify the exact z0 image inside the packaged production DB, read-only.
+              import sqlite3,tempfile
+              with tempfile.TemporaryDirectory(prefix='v116-world-apk-') as tmp:
+                  db=Path(tmp)/'world.mbtiles'; db.write_bytes(world)
+                  with sqlite3.connect('file:'+str(db)+'?mode=ro',uri=True) as conn:
+                      tiles=conn.execute('SELECT tile_data FROM tiles WHERE zoom_level=0 AND tile_column=0 AND tile_row=0').fetchall()
+                      assert len(tiles)==1 and hashlib.sha256(tiles[0][0]).hexdigest()=='4d5c380e6ec6fb98e9ca3c37f59d52bd8149862054a32dd4cb8a0b1cec881fc4'
+              print('V116_WORLD_PRODUCTION_ASSET_APK_OK bytes1695744 exactHash1 licenseHash1 z0Hash1 oldC004Absent1')
+          print('V114_GRAPHICS_R61_R07_IN_APK_OK original14 new10 prior9photos plus36galleryphotos reviewed28grounds') 
+          PY
+          mapfile -t configs < <(find app/build/generated -type f -path '*/ru/dikora/app/BuildConfig.java')
+          test "${#configs[@]}" = 1
+          grep -Eq 'boolean DALVETER_RELEASE_V1 = true;' "${configs[0]}"
+          grep -Eq 'boolean DALVETER_RELEASE_NEXT = true;' "${configs[0]}"
+          unzip -Z1 app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/v1-apk-entries.txt"
+          mkdir -p "$RUNNER_TEMP/pilot-evidence"
+          python3 - "$RUNNER_TEMP/pilot-evidence/native-allowlist.txt" <<'PY'
+          import hashlib,struct,sys,zipfile
+          from pathlib import Path
+          apk=Path('app/build/outputs/apk/debug/app-debug.apk')
+          root=Path.home()/'.gradle/caches/modules-2/files-2.1/androidx.graphics'
+          aars=sorted(a for a in root.rglob('*.aar') if a.relative_to(root).parts[0] in ('graphics-path','graphics-path-android'))
+          expected={'armeabi-v7a':40,'arm64-v8a':183,'x86':3,'x86_64':62}
+          with zipfile.ZipFile(apk) as az:
+              libs=[n for n in az.namelist() if n.startswith('lib/') and n.endswith('.so')]
+              assert libs and len(libs)==len(set(libs)),libs
+              out=[]
+              for n in libs:
+                  p=n.split('/')
+                  assert len(p)==3 and p[1] in expected and p[2]=='libandroidx.graphics.path.so',n
+                  raw=az.read(n)
+                  assert raw[:4]==b'\x7fELF' and raw[5]==1 and struct.unpack_from('<H',raw,18)[0]==expected[p[1]],n
+                  matches=[]
+                  for a in aars:
+                      with zipfile.ZipFile(a) as ar:
+                          jni='jni/'+p[1]+'/'+p[2]
+                          if jni in ar.namelist() and ar.read(jni)==raw:
+                              matches.append(str(a.relative_to(root)))
+                  assert len(matches)==1,(n,matches)
+                  out.append(n+' sha256='+hashlib.sha256(raw).hexdigest()+' exactAar='+matches[0])
+              out.append('V1_ANDROIDX_NATIVE_ALLOWLIST_OK entries='+str(len(libs))+' nativeAi=0 otherNative=0 byteExactAar=1')
+          Path(sys.argv[1]).write_text('\n'.join(out)+'\n')
+          for line in out: print(line)
+          PY
+          printf 'SOURCE=%s\nTREE=%s\nRELEASE_V1=true\nRELEASE_NEXT=true\nNATIVE_AI=false\nCOMBINED_TEST_SOURCE=3e323f83569e18f668f9c72a3d86981629e66815\nCOMBINED_VERIFY_RUN=52722140288\nCOMBINED_VERIFY_STATUS=INDEPENDENT_EXPECTED_GREEN\nAGGREGATE_EXPECTED_TESTS=551\nAGGREGATE_EXPECTED_CLASSES=104\nAGGREGATE_EXPECTED_GROUPS=36\nFISH_VERIFIED_SELECTED_ROWS=104\nFISH_SELECTED_REGIONS=16\nFISH_MOSCOW_PRIMARY_LINKS=6\nPHOTO_COVERS=591\nPHOTO_UNIQUE_PATHS=633\nPHOTO_THREE_IMAGE_GALLERIES=21\nAGGREGATE_EXPECTED_GATEWAY_TESTS=16\nAGGREGATE_EXPECTED_LINT_ERRORS=0\nCACHE_FIX_SOURCE=7eeb87cd4e519ca84164c7777004b868ce25d801\nCACHE_FIX_VERIFY_RUN=52673994891\nCACHE_FIX_EXPECTED_RED=2\nCACHE_FIX_EXPECTED_GREEN=39\nTEST_PILOT_ONLY=true\nSEPARATE_PREVIEW_PACKAGE=ru.dikora.app.v1preview\n' "$(git rev-parse HEAD^)" "$(git rev-parse 'HEAD^^{tree}')" > "$RUNNER_TEMP/pilot-evidence/source.txt"
+          sha256sum app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-sha256.txt"
+          stat -c '%s' app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/pilot-evidence/apk-bytes.txt"
+          find "$HOME/.gradle/caches/modules-2/files-2.1" -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/pilot-evidence/resolved-cache-sha256.txt"
+          echo "DEPENDENCY_RECEIPT=observed cache hashes, not verified upstream"
+      - name: Verify actual pilot manifest and developer signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          ev="$RUNNER_TEMP/pilot-evidence"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          analyzer="$ORIGINAL_ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          if ! test -x "$analyzer"; then analyzer=$(find "$ORIGINAL_ANDROID_HOME/cmdline-tools" -type f -path '*/bin/apkanalyzer' | head -1); fi
+          test -x "$analyzer"
+          "$analyzer" manifest print "$apk" > "$ev/packaged-manifest.xml"
+          "$bt/aapt2" dump xmltree --file AndroidManifest.xml "$apk" > "$ev/packaged-manifest-raw.txt"
+          "$bt/aapt2" dump badging "$apk" > "$ev/badging.txt"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" | tee "$ev/debug-signature.txt"
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" "$ev/debug-signature.txt"
+          "$bt/zipalign" -c -v 4 "$apk" > "$ev/zipalign.txt"
+          python3 -m unittest discover -s research -p test_packaged_manifest_policy.py -v
+          python3 - "$ev" <<'PY'
+          import json,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          sys.path.insert(0,'research')
+          from packaged_manifest_policy import A, inspect, reconcile_affinities
+          ev=Path(sys.argv[1])
+          root=ET.parse(ev/'packaged-manifest.xml').getroot()
+          assert root.get('package')=='ru.dikora.app.v1preview', 'not isolated pilot'
+          assert root.get(A+'versionCode')=='21' and root.get(A+'versionName')=='1.0.18'
+          app=root.find('application')
+          assert app is not None and app.get(A+'debuggable')=='true'
+          for node in app:
+              if node.tag in ('activity','activity-alias','service','receiver','provider'):
+                  assert '.' in node.get(A+'name','') and not node.get(A+'name','').startswith('.'), 'unqualified component'
+          assert any(n.get(A+'name')=='ru.dikora.app.MainActivity' for n in app.findall('activity'))
+          normalized=reconcile_affinities(root,(ev/'packaged-manifest-raw.txt').read_text())
+          normalized.set('package','ru.dikora.app')
+          report=inspect(normalized)
+          report.update(actualPackage=root.get('package'),debuggable=True,scope='isolated pilot manifest; no release approval')
+          (ev/'manifest-policy.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          assert not report['findings'],report['findings']
+          PY
+          touch "$RUNNER_TEMP/pilot-evidence/manifest-pass"
+      - name: Smoke actual first-edition offline navigation on disposable API35 emulator
+        timeout-minutes: 45
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$ORIGINAL_ANDROID_HOME"
+          export ANDROID_HOME="$sdk" ANDROID_SDK_ROOT="$sdk" ANDROID_AVD_HOME="$RUNNER_TEMP/pilot-avd"
+          export PATH="$sdk/emulator:$sdk/platform-tools:$sdk/cmdline-tools/latest/bin:$PATH"
+          test -c /dev/kvm
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+          if [[ ! -x "$sdk/emulator/emulator" || ! -x "$sdk/platform-tools/adb" || ! -f "$sdk/system-images/android-35/google_apis/x86_64/system.img" ]]; then
+            sdkmanager --sdk_root="$sdk" --install 'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+          fi
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-v1 --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-v1 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/pilot-emulator.log" 2>&1 < /dev/null &
+          trap 'timeout 20 adb emu kill || true' EXIT
+          adb start-server
+          deadline=$((SECONDS+360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+          adb shell input keyevent 82
+          adb shell wm size 1080x2400
+          adb shell wm density 440
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          adb shell am start -W -n ru.dikora.app.v1preview/ru.dikora.app.MainActivity
+          python3 - "$RUNNER_TEMP/pilot-evidence/smoke.txt" <<'PYCODE'
+          import contextlib,json,re,sqlite3,subprocess,sys,tempfile,time,uuid,xml.etree.ElementTree as ET
+          from pathlib import Path
+          package='ru.dikora.app.v1preview'
+          tabs={'Главная','Карта','Сообщество','Справочник','Настройки'}
+          screen_dir=Path(sys.argv[1]).parent/'screens'
+          screen_dir.mkdir()
+          def adb(*args,timeout=20):
+              return subprocess.run(['adb',*args],check=True,capture_output=True,timeout=timeout).stdout
+          node_parents={}
+          def nodes():
+              adb('shell','uiautomator','dump','/data/local/tmp/dv-v1.xml')
+              xml=adb('exec-out','cat','/data/local/tmp/dv-v1.xml')
+              tree=ET.fromstring(xml)
+              node_parents.clear()
+              node_parents.update({child:parent for parent in tree.iter() for child in parent})
+              return [n for n in tree.iter('node') if n.get('package')==package]
+          def labels(rows):
+              return {v for n in rows for v in (n.get('text',''),n.get('content-desc',''))}
+          def wait(predicate,description):
+              deadline=time.monotonic()+70
+              while time.monotonic()<deadline:
+                  try:
+                      rows=nodes()
+                      if predicate(rows): return rows
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(2)
+              raise AssertionError('Visible v114 UI missing: '+description)
+          def normalized(v): return ' '.join(v.split())
+          def has(rows,label):
+              return any(normalized(label) in normalized(v) for v in labels(rows))
+          def tap(rows,label,bottom=False,partial=False):
+              choices=[]
+              for node in rows:
+                  vals=tuple(normalized(v) for v in (node.get('text',''),node.get('content-desc','')))
+                  exact=label in vals
+                  if not exact and not (partial and any(label in v for v in vals)): continue
+                  b=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',node.get('bounds',''))
+                  if b:
+                      x1,y1,x2,y2=map(int,b.groups())
+                      if x2>x1 and y2>y1: choices.append((exact,y2,(x1+x2)//2,(y1+y2)//2))
+              assert choices,'No visible control: '+label
+              exacts=[c for c in choices if c[0]] or choices
+              _,_,x,y=(max(exacts,key=lambda c:c[1]) if bottom else min(exacts,key=lambda c:c[1]))
+              adb('shell','input','tap',str(x),str(y))
+          def capture(name):
+              raw=adb('exec-out','screencap','-p',timeout=30)
+              assert raw.startswith(b'\x89PNG\r\n\x1a\n') and 1000<len(raw)<10*1024*1024
+              (screen_dir/(name+'.png')).write_bytes(raw)
+          def dimensions():
+              import struct
+              raw=adb('exec-out','screencap','-p',timeout=30)
+              return struct.unpack('>II',raw[16:24])
+          def swipe_content(rows,up=False):
+              width,height=dimensions()
+              bounds=[]
+              for n in rows:
+                  if n.get('scrollable')!='true': continue
+                  b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+                  if len(b)==4:
+                      x1,y1,x2,y2=b
+                      if y2-y1>=height*0.18: bounds.append((y2-y1,x1,y1,x2,y2))
+              if bounds:
+                  _,x1,y1,x2,y2=max(bounds)
+                  x=(x1+x2)//2; start=int(y1+(y2-y1)*0.82); end=int(y1+(y2-y1)*0.24)
+              else:
+                  x=width//2; start=int(height*0.65); end=int(height*0.30)
+              if up: start,end=end,start
+              adb('shell','input','swipe',str(x),str(start),str(x),str(end),'350')
+          def scroll(rows,label,up=False):
+              for i in range(7):
+                  if has(rows,label): return rows
+                  swipe_content(rows,up)
+                  time.sleep(.8)
+                  rows=nodes()
+              print('V114_SCROLL_LABELS',label,repr(sorted(labels(rows)))[:1600])
+              assert has(rows,label), 'unreachable '+label
+              return rows
+          def hub(rows):
+              return has(rows,'Животные') and has(rows,'Рыбы') and has(rows,'Баллистика: общая теория и безопасность') and not has(rows,'Поиск')
+          rows=wait(lambda r:tabs<=labels(r) and has(r,'Погода') and has(r,'Источник прогноза не подключён'),'five tabs and honest weather status')
+          capture('01-home-light')
+          rows=scroll(rows,'Открыть погоду')
+          tap(rows,'Открыть погоду',partial=True)
+          rows=wait(lambda r:has(r,'Погода') and has(r,'Регион не выбран') and has(r,'Назад'),'offline Weather Hub')
+          capture('02-weather-hub')
+          rows=scroll(rows,'Фазы Луны')
+          tap(rows,'Фазы Луны',partial=True)
+          rows=wait(lambda r:has(r,'Луна · офлайн') and has(r,'Назад к погоде'),'offline Moon panel')
+          capture('22-moon-offline')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Погода') and has(r,'Фазы Луны'),'Moon back to weather')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:tabs<=labels(r),'weather return')
+          tap(rows,'Справочник',True)
+          rows=wait(hub,'vertical category landing')
+          capture('03-reference-hub-light')
+          tap(rows,'Животные',partial=True)
+          rows=wait(lambda r:has(r,'Поиск') and has(r,'Бекас'),'animal encyclopedia')
+          capture('04-animals')
+          tap(rows,'Бекас',partial=True)
+          rows=wait(lambda r:has(r,'Бекас') and has(r,'К списку') and not has(r,'Проверяем иллюстрацию…'),'animal detail')
+          capture('05-animal-detail')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Бекас') and has(r,'Поиск'),'system Back to animal list')
+          adb('shell','input','keyevent','4')
+          rows=wait(hub,'system Back to reference hub')
+          tap(rows,'Рыбы',partial=True)
+          rows=wait(lambda r:has(r,'Поиск') and has(r,'Амурская щука'),'fish encyclopedia')
+          capture('06-fish')
+          tap(rows,'Амурская щука',partial=True)
+          rows=wait(lambda r:has(r,'Амурская щука') and has(r,'К списку') and not has(r,'Проверяем иллюстрацию…'),'fish detail')
+          capture('07-fish-detail')
+          gallery_notes=[]
+          try:
+              rows=scroll(rows,'Следующее фото')
+              tap(rows,'Следующее фото',partial=True)
+              rows=wait(lambda r:has(r,'2 / 3'),'Amur pike second gallery page')
+              capture('20-fish-gallery-second')
+              rows=scroll(rows,'О фото')
+              tap(rows,'О фото',partial=True)
+              rows=wait(lambda r:has(r,'Фото: Andshel') or has(r,'Фото: LukaE'),'current photo attribution')
+              capture('21-fish-gallery-credit')
+              gallery_notes.append('gallery=SECOND_AND_CREDIT')
+          except Exception as e:
+              gallery_notes.append('gallery=NOT_CAPTURED '+type(e).__name__)
+          # Verify one existing Moscow advisory using its actual local picker and read-only button.
+          def fish_exact(r, value):
+              found=[]
+              for n in r:
+                  if value not in (normalized(n.get('text','')),normalized(n.get('content-desc',''))): continue
+                  b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+                  if len(b)==4 and b[0]<b[2] and b[1]<b[3]: found.append((n,b))
+              return found
+          def fish_viewport(r):
+              w,h=dimensions(); boxes=[]
+              for n in r:
+                  if n.get('scrollable')!='true': continue
+                  b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+                  if len(b)==4 and b[2]-b[0]>=w*.6 and b[3]-b[1]>=h*.18: boxes.append(b)
+              assert boxes,'No actual fish scroll viewport'
+              return max(boxes,key=lambda b:b[3]-b[1])
+          def fish_small_swipe(r,up=False):
+              x1,y1,x2,y2=fish_viewport(r); x=(x1+x2)//2
+              a=int(y1+(y2-y1)*.70); b=int(y1+(y2-y1)*.38)
+              if up: a,b=b,a
+              adb('shell','input','swipe',str(x),str(a),str(x),str(b),'350'); time.sleep(.7)
+              return nodes()
+          def fish_button(r,value):
+              vp=fish_viewport(r); found={}
+              for n,b in fish_exact(r,value):
+                  p=n
+                  for _ in range(5):
+                      if p is None: break
+                      if p.get('clickable')=='true' and p.get('enabled')=='true':
+                          pb=list(map(int,re.findall(r'\d+',p.get('bounds',''))))
+                          if len(pb)==4 and vp[0]<=pb[0]<=b[0]<b[2]<=pb[2]<=vp[2] and vp[1]<=pb[1]<=b[1]<b[3]<=pb[3]<=vp[3]: found[p]=pb
+                          break
+                      p=node_parents.get(p)
+              return list(found.values())
+          def fish_page(r):
+              found=set()
+              for v in labels(r):
+                  m=re.fullmatch(r'Страница (\d+) из (\d+)',normalized(v))
+                  if m and len(fish_exact(r,normalized(v)))==1:
+                      a,b=map(int,m.groups())
+                      if 1<=a<=b<=12: found.add((a,b))
+              return next(iter(found)) if len(found)==1 else None
+          def fish_diag(stage,r):
+              known=('Выбрать регион или водоём','Поиск региона или водоёма','Закрыть выбор','Предыдущая страница','Следующая страница','Москва','Московская область','Сбросить выбор','Рыбалка: сроки и правила','Нормативный акт · п. 122','Водоёмы охлаждения Шатурской и Электрогорской ГРЭС')
+              print('V129_FISH_DIAG',stage,'page',fish_page(r),'fixed',[(k,[b for _,b in fish_exact(r,k)]) for k in known],flush=True)
+          def fish_reach(r,predicate,up=False,bound=25,stage='source-row'):
+              for i in range(bound+1):
+                  if predicate(r): return r
+                  if i<bound: r=fish_small_swipe(r,up)
+              fish_diag(stage,r)
+              raise AssertionError('Moscow fish UI target unreachable: '+stage)
+          def fish_click(r,value,stage):
+              choices=fish_button(r,value)
+              if len(choices)!=1:
+                  fish_diag(stage,r); raise AssertionError('Expected unique enabled fish button: '+stage)
+              x1,y1,x2,y2=choices[0]
+              adb('shell','input','touchscreen','tap',str((x1+x2)//2),str((y1+y2)//2)); time.sleep(.8)
+              return nodes()
+          selector='Выбрать регион или водоём'
+          rows=fish_reach(rows,lambda r:len(fish_button(r,selector))==1,stage='open-selector')
+          rows=fish_click(rows,selector,'open-selector')
+          # The inserted picker is BELOW selector. Do not expect an exact TextField label.
+          rows=fish_reach(rows,lambda r:fish_page(r) is not None and fish_page(r)[0]==1 and len(fish_button(r,'Закрыть выбор'))==1,bound=20,stage='picker-open-footer')
+          page_count=fish_page(rows)[1]
+          assert page_count>=2
+          for page in range(1,page_count+1):
+              assert fish_page(rows)==(page,page_count)
+              # Start from actual selector, scan options downward. Footer proved picker open.
+              rows=fish_reach(rows,lambda r:len(fish_button(r,selector))==1,up=True,bound=20,stage='picker-page-top-'+str(page))
+              for i in range(21):
+                  if len(fish_button(rows,'Москва'))==1: break
+                  if fish_page(rows)==(page,page_count) and len(fish_button(rows,'Закрыть выбор'))==1: break
+                  if i==20:
+                      fish_diag('picker-page-scan-'+str(page),rows); raise AssertionError('Picker page traversal incomplete')
+                  rows=fish_small_swipe(rows)
+              if len(fish_button(rows,'Москва'))==1:
+                  rows=fish_click(rows,'Москва','pick-moscow'); break
+              assert fish_page(rows)==(page,page_count)
+              assert page<page_count,'Moscow absent after actual last page traversal'
+              rows=fish_reach(rows,lambda r:len(fish_button(r,'Следующая страница'))==1,bound=3,stage='picker-next-'+str(page))
+              rows=fish_click(rows,'Следующая страница','picker-next-'+str(page))
+              rows=fish_reach(rows,lambda r:fish_page(r)==(page+1,page_count) and len(fish_button(r,'Закрыть выбор'))==1,bound=10,stage='picker-next-footer-'+str(page+1))
+          else: raise AssertionError('Москва not reached in bounded fish picker')
+          rows=fish_reach(rows,lambda r:len(fish_button(r,'Москва'))==1 and len(fish_button(r,'Сбросить выбор'))==1 and not fish_exact(r,'Закрыть выбор') and fish_page(r) is None,up=True,bound=30,stage='moscow-selected-picker-closed')
+          print('V129_MOSCOW_FISH_PICKER_ACTUAL_PASS page='+str(page)+' selected=Москва pickerClosed=1',flush=True)
+          gallery_notes.append('moscowFishPickerActual=1')
+          warning='Справочно. Источники просмотрены 29.12.2026. Действующая редакция и полный набор ограничений не подтверждены.'
+          # The warning is part of the same selected section and must be actually reachable.
+          # Traverse up to the warning, then down into the existing row.
+          rows=fish_reach(rows,lambda r:len(fish_exact(r,warning))==1,up=True,stage='selected-warning')
+          water='Водоёмы охлаждения Шатурской и Электрогорской ГРЭС'
+          period='Период по источнику: 22 марта — 1 июня'
+          notice='В памятке отмечено сезонное ограничение вылова.'
+          advisory='Официальный источник · дата публикации не указана'
+          act='Нормативный акт · п. 122'
+          def fish_source_visible(r):
+              vp=fish_viewport(r)
+              def inside(b): return vp[0]<=b[0]<b[2]<=vp[2] and vp[1]<=b[1]<b[3]<=vp[3]
+              anchors=[]
+              for val in (water,period,notice):
+                  found=[(n,b) for n,b in fish_exact(r,val) if inside(b)]
+                  if len(found)!=1: return False
+                  anchors.append(found[0])
+              if not (anchors[0][1][1]<anchors[1][1][1]<anchors[2][1][1]): return False
+              def enabled_button(n):
+                  p=n
+                  for _ in range(5):
+                      if p is None: return False
+                      if p.get('clickable')=='true' and p.get('enabled')=='true': return True
+                      p=node_parents.get(p)
+                  return False
+              a=[(n,b) for n,b in fish_exact(r,advisory) if inside(b) and b[1]>=anchors[2][1][3] and enabled_button(n)]
+              if not a: return False
+              advisory_bounds=min(a,key=lambda x:x[1][1])[1]
+              b=[(n,bb) for n,bb in fish_exact(r,act) if inside(bb) and bb[1]>=advisory_bounds[3] and enabled_button(n)]
+              if not b: return False
+              next_act=min(b,key=lambda x:x[1][1])[1]
+              return not any(anchors[2][1][3]<int(re.findall(r'\d+',n.get('bounds',''))[1])<next_act[1]
+                             for n in r if normalized(n.get('text','')).startswith('Период по источнику:') and len(re.findall(r'\d+',n.get('bounds','')))==4)
+          rows=fish_reach(rows,fish_source_visible,bound=35,stage='source-row')
+          print('V129_MOSCOW_FISH_PRIMARY_SOURCE_ACTUAL_PASS region=Москва row=moscow-coolers exactClause=122 sourceButtonEnabled=1 noExternalOpen=1',flush=True)
+          gallery_notes.append('moscowFishPrimarySourceActual=1')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Амурская щука') and has(r,'Поиск'),'back to fish list')
+          adb('shell','input','keyevent','4')
+          rows=wait(hub,'back to hub from fish')
+          tap(rows,'Баллистика: общая теория и безопасность',partial=True)
+          rows=wait(lambda r:has(r,'Общее образование · без расчётов'),'general reference only')
+          capture('08-general-reference')
+          adb('shell','input','keyevent','4')
+          rows=wait(hub,'back from general reference')
+          rows=scroll(rows,'Природа и библиотека')
+          tap(rows,'Природа и библиотека',partial=True)
+          rows=wait(lambda r:has(r,'Растения') and has(r,'Грибы') and has(r,'Сезонные наблюдения'),'Nature library categories')
+          capture('23-nature-hub')
+          tap(rows,'Растения',partial=False)
+          rows=wait(lambda r:has(r,'Поиск') and has(r,'Растения'),'reviewed plant list')
+          capture('24-nature-plants')
+          rows=scroll(rows,'Сосна обыкновенная')
+          tap(rows,'Сосна обыкновенная',partial=True)
+          rows=wait(lambda r:has(r,'К списку') and has(r,'Только для наблюдения.'),'Nature safe detail')
+          capture('25-nature-plant-detail')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Поиск'),'Nature detail back')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Растения') and has(r,'Грибы'),'Nature categories return')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:hub(r) or has(r,'Природа и библиотека'),'Nature back to reference')
+          rows=scroll(rows,'Животные',up=True)
+          tap(rows,'Карта',True)
+          rows=wait(lambda r:has(r,'Обзор Северной Евразии') and has(r,'Выбрать хозяйство или угодье'),'bundled overview and grounds entry')
+          capture('09-map')
+          tap(rows,'Выбрать хозяйство или угодье',partial=True)
+          rows=wait(lambda r:has(r,'Угодья и хозяйства'),'grounds directory')
+          capture('10-grounds')
+          rows=scroll(rows,'Кожинское')
+          # The catalog uses the exact title on an actual clickable card. Do not select a substring.
+          assert 'Кожинское' in {normalized(v) for v in labels(rows)}, 'Exact grounds card title not visible'
+          tap(rows,'Кожинское')
+          grounds_notice='Данные опубликованы хозяйством. Статус угодий в государственном реестре не подтверждён. Перед выездом уточните разрешения, границы и условия.'
+          grounds_markers=('Кожинское','Назад к списку','Угодья и хозяйства','Название или регион',
+                           grounds_notice,'Офис, не граница угодья','Проверено:')
+          def wait_grounds(predicate,description):
+              deadline=time.monotonic()+70
+              rows=[]
+              while time.monotonic()<deadline:
+                  try:
+                      rows=nodes()
+                      if predicate(rows): return rows
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(2)
+              # Only fixed public/synthetic marker booleans. Never raw XML, links or user text.
+              print('V114_GROUNDS_DIAG',description,[(x,has(rows,x)) for x in grounds_markers],flush=True)
+              raise AssertionError('Visible v114 UI missing: '+description)
+          # Exact source GroundDetails label uses lowercase "к": "Назад к списку",
+          # not the unrelated species-editor label "К списку". Require list to be absent.
+          rows=wait_grounds(lambda r:has(r,'Кожинское') and has(r,'Назад к списку')
+                            and not has(r,'Угодья и хозяйства') and not has(r,'Название или регион'),
+                            'C006 actual grounds detail')
+          print('V114_GROUNDS_DETAIL_VISIBLE',flush=True)
+          rows=scroll(rows,grounds_notice)
+          rows=wait_grounds(lambda r:has(r,grounds_notice) and has(r,'Офис, не граница угодья'),'C006 honest grounds legal/office labels')
+          capture('44-grounds-legal-detail')
+          rows=scroll(rows,'Проверено 2026-12-29 · источник 2')
+          rows=wait_grounds(lambda r:has(r,'Проверено 2026-12-29 · источник 2'),'V127 actual office evidence')
+          rows=scroll(rows,'Прайс 2025 года · проверено 2026-12-29 · источник 3')
+          rows=wait_grounds(lambda r:has(r,'Прайс 2025 года · проверено 2026-12-29 · источник 3'),'V127 actual price evidence')
+          rows=scroll(rows,'Источник 2')
+          rows=wait_grounds(lambda r:'Источник 2' in {normalized(v) for v in labels(r)},'V127 actual contact evidence')
+          print('V128_ACTUAL_GROUNDS_EVIDENCE_PASS office1 historicalPrice1 contact1 noExternalOpen1',flush=True)
+          # No website or contacts clicked.
+          tap(rows,'Карта',True)
+          rows=wait(lambda r:has(r,'Обзор Северной Евразии'),'Map return')
+          rows=scroll(rows,'Полевые инструменты')
+          tap(rows,'Полевые инструменты',partial=True)
+          rows=wait(lambda r:has(r,'Компас') and has(r,'Барометр') and has(r,'Форматы координат'),'Field tools menu')
+          capture('26-map-tools')
+          tap(rows,'Компас')
+          rows=wait(lambda r:has(r,'К инструментам') and has(r,'Компас'),'offline compass panel')
+          capture('27-compass')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Барометр') and has(r,'Форматы координат'),'Field tool back')
+          tap(rows,'Барометр')
+          rows=wait(lambda r:has(r,'Получить показание барометра') and has(r,'К инструментам'),'offline barometer panel')
+          capture('28-barometer')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Форматы координат') and has(r,'Компас'),'Field tool menu return')
+          tap(rows,'Форматы координат')
+          rows=wait(lambda r:has(r,'Широта, десятичные градусы') and has(r,'Долгота, десятичные градусы'),'manual coordinate form')
+          capture('29-coordinate-converter')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Компас') and has(r,'Барометр'),'coordinate form back')
+          adb('shell','input','keyevent','4')
+          rows=wait(lambda r:has(r,'Полевые инструменты') or has(r,'Обзор Северной Евразии'),'field tools back to map')
+          rows=scroll(rows,'Обзор Северной Евразии',up=True)
+          # Local route flow: make a synthetic route using the visible controls, never a GPS/provider.
+          route_guide='Список точек для подготовки. Не для навигации.'
+          route_allowed=('Маршруты','К карте','Новый маршрут','Название маршрута','Название точки',
+                         'Добавить точку','Сохранить','К списку',route_guide,'SyntheticRouteV114',
+                         'SyntheticStopV114','Без координат','Добавьте введённую точку перед сохранением.',
+                         'Пока нет сохранённых маршрутов.','Сохранено.','Точек: 1','Без координат: 1','Открыть')
+          def route_bounds(n):
+              b=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',n.get('bounds',''))
+              if not b: return None
+              x1,y1,x2,y2=map(int,b.groups())
+              return (x1,y1,x2,y2) if x2>x1 and y2>y1 else None
+          def route_node_info(n):
+              cls=n.get('class','')
+              cls=cls if cls in ('android.widget.EditText','android.widget.TextView','android.widget.Button','android.view.View') else 'other'
+              return (cls,n.get('enabled')=='true',n.get('clickable')=='true',route_bounds(n))
+          def route_ancestors(n):
+              parents=[]
+              for _ in range(5):
+                  n=node_parents.get(n)
+                  if n is None or n.get('package')!=package: break
+                  parents.append(n)
+              return parents
+          def route_diagnostic(rows,stage):
+              # Fixed synthetic labels and bounded ancestry metadata only, never raw XML/prefs.
+              hits=[]
+              for n in rows:
+                  vals=tuple(normalized(n.get(k,'')) for k in ('text','content-desc'))
+                  matched=[token for token in route_allowed if any(token in v for v in vals)]
+                  if not matched: continue
+                  parents=[route_node_info(p) for p in route_ancestors(n)[:3]]
+                  hits.append((matched,route_node_info(n),parents))
+              print('V114_ROUTE_IME_DIAG',stage,'imeConfirmed='+str(ime_confirmed()),'imeVisibleTop='+str(visible_ime_top()),repr(hits[:20])[:3000],flush=True)
+          def ime_confirmed():
+              # Diagnostic only: this global state may outlive the displayed IME. Never use it to issue Back.
+              try:
+                  info=adb('shell','dumpsys','input_method').decode('utf-8','replace')
+                  return bool(re.search(r'\b(?:mInputShown|mIsInputViewShown)=true\b',info))
+              except subprocess.SubprocessError:
+                  return False
+          def ime_window_state():
+              # AOSP API35 dumps display InsetsState from "dumpsys window -a displays".
+              # "window insets" is not a reliable dump target. No arbitrary dump text is logged.
+              display=adb('shell','dumpsys','window','-a','displays').decode('utf-8','replace')
+              windows=adb('shell','dumpsys','window','windows').decode('utf-8','replace')
+              recognized='WINDOW MANAGER DISPLAY CONTENTS' in display and 'WINDOW MANAGER WINDOWS' in windows
+              states=[]
+              tops=[]
+              for line in display.splitlines():
+                  if not re.search(r'\b(?:mType|type)=ime\b',line): continue
+                  visible=re.search(r'\b(?:mVisible|visible)=(true|false)\b',line)
+                  if not visible: continue
+                  is_visible=visible.group(1)=='true'
+                  states.append(is_visible)
+                  frame=re.search(r'\b(?:mFrame|frame)=\[(\d+),(\d+)\]\[(\d+),(\d+)\]',line)
+                  if is_visible and frame:
+                      x1,y1,x2,y2=map(int,frame.groups())
+                      if x2>x1 and y2>y1: tops.append(y1)
+              # Independent actual window evidence: inspect only IME window blocks, not app text.
+              ime_windows=[]
+              for block in re.split(r'(?m)^\s*Window #\d+ Window\{',windows)[1:]:
+                  header=block.splitlines()[0] if block.splitlines() else ''
+                  if not (re.search(r'\bInputMethod\}',header) or re.search(r'\bty=INPUT_METHOD(?:\s|\}|$)',block)): continue
+                  shown=bool(re.search(r'\b(?:isVisible|isOnScreen|mSurfaceShown)=true\b',block))
+                  surface=bool(re.search(r'\bmHasSurface=true\b',block))
+                  view_visible=bool(re.search(r'\bmViewVisibility=0x0\b',block))
+                  ime_windows.append(shown or (surface and view_visible))
+              return recognized,states,ime_windows,min(tops) if tops else None
+          def visible_ime_top():
+              return ime_window_state()[3]
+          def ime_viewport(rows,top):
+              width,_=dimensions()
+              candidates=[]
+              for n in rows:
+                  if n.get('scrollable')!='true': continue
+                  b=route_bounds(n)
+                  if b is None: continue
+                  x1,y1,x2,y2=b
+                  # Real app scroll semantics must fit entirely above the actual IME inset.
+                  if x2-x1>=width*.60 and y2-y1>=180 and y2<=top+2:
+                      candidates.append(b)
+              return max(candidates,key=lambda b:(b[3]-b[1],b[2]-b[0])) if candidates else None
+          def wait_software_ime(stage,field_predicate):
+              deadline=time.monotonic()+35
+              rows=[]; state=(False,[],[],None); viewport=None
+              while time.monotonic()<deadline:
+                  try:
+                      rows=nodes()
+                      state=ime_window_state()
+                      recognized,states,windows,top=state
+                      if recognized and any(states) and any(windows) and top is not None and field_predicate(rows):
+                          viewport=ime_viewport(rows,top)
+                          if viewport is not None:
+                              print('V114_ROUTE_IME_VISIBLE',stage,'imeInsets',states[:8],
+                                    'imeWindows',windows[:8],'visibleTop',top,'scrollViewport',viewport,flush=True)
+                              return rows
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(.8)
+              route_diagnostic(rows,stage+'-ime-viewport')
+              print('V114_ROUTE_IME_MISSING',stage,state,'viewport',viewport,flush=True)
+              raise AssertionError('Actual software IME and clipped route scroll viewport not verified: '+stage)
+          def wait_ime_closed(stage):
+              deadline=time.monotonic()+35
+              state=(False,[],[],None)
+              while time.monotonic()<deadline:
+                  try:
+                      state=ime_window_state()
+                      recognized,states,windows,top=state
+                      # After opening the real IME, its source/window must be positively observed hidden.
+                      if recognized and states and windows and not any(states) and not any(windows) and top is None:
+                          print('V114_ROUTE_IME_HIDDEN',stage,'imeInsets',states[:8],
+                                'imeWindows',windows[:8],flush=True)
+                          return nodes()
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(.8)
+              print('V114_ROUTE_IME_NOT_HIDDEN',stage,state,flush=True)
+              raise AssertionError('Actual software IME did not close: '+stage)
+          def focused_edit(rows,expected=None):
+              return any(n.get('class')=='android.widget.EditText' and n.get('focused')=='true' and
+                         (expected is None or normalized(n.get('text',''))==expected) for n in rows)
+          def route_editor_visible(rows):
+              return any(has(rows,x) for x in ('Название маршрута','Название точки','Добавить точку','Сохранить','К списку'))
+          def route_swipe(rows,up=False):
+              # Gesture only within the actual route scroll container, clipped above
+              # a positively observed keyboard frame. Never send Back to dismiss an IME.
+              ime_top=visible_ime_top()
+              candidates=[]
+              for n in rows:
+                  if n.get('scrollable')!='true': continue
+                  b=route_bounds(n)
+                  if b is None: continue
+                  x1,y1,x2,y2=b
+                  if ime_top is not None: y2=min(y2,ime_top)
+                  if y2-y1>=180 and x2-x1>=100:
+                      candidates.append((y2-y1,x1,y1,x2,y2))
+              if not candidates:
+                  route_diagnostic(rows,'no-safe-route-scroll-viewport')
+                  raise AssertionError('No verified route scroll viewport; draft preserved')
+              _,x1,y1,x2,y2=max(candidates)
+              x=(x1+x2)//2; start=int(y1+(y2-y1)*.78); end=int(y1+(y2-y1)*.25)
+              if up: start,end=end,start
+              adb('shell','input','swipe',str(x),str(start),str(x),str(end),'350')
+          def route_scroll_to(rows,label,up=False):
+              for _ in range(6):
+                  matches=[n for n in rows if any(normalized(label) in normalized(n.get(k,'')) for k in ('text','content-desc')) and route_bounds(n)]
+                  ime_top=visible_ime_top()
+                  if any(ime_top is None or route_bounds(n)[3]<=ime_top for n in matches): return rows
+                  # Map/list entries outside the unsaved editor use the proven general scroll;
+                  # the unsaved editor must only use its actual app viewport.
+                  if route_editor_visible(rows): route_swipe(rows,up)
+                  else: swipe_content(rows,up)
+                  time.sleep(.6)
+                  rows=nodes()
+              route_diagnostic(rows,'scroll-'+label)
+              raise AssertionError('Route control not visible after bounded scroll: '+label)
+          def route_wait(predicate,stage,seconds=70):
+              deadline=time.monotonic()+seconds
+              rows=[]
+              while time.monotonic()<deadline:
+                  try:
+                      rows=nodes()
+                      if predicate(rows): return rows
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(.8)
+              route_diagnostic(rows,stage)
+              raise AssertionError('Actual route UI not verified: '+stage)
+          def exact_static(rows,text):
+              return any(normalized(n.get('text',''))==text and n.get('class')!='android.widget.EditText'
+                         and n.get('editable')!='true' and route_bounds(n) is not None
+                         for n in rows)
+          def route_button_candidate(rows,label):
+              # Compose exposes a separate TextView label beneath its actual clickable Button.
+              # Resolve only the nearest enabled clickable ancestor, or a uniquely contained
+              # android.widget.Button if the accessibility hierarchy is flattened.
+              def matches(n):
+                  return label in (normalized(n.get('text','')),normalized(n.get('content-desc','')))
+              def fits(child,parent):
+                  cb,pb=route_bounds(child),route_bounds(parent)
+                  if cb is None or pb is None: return False
+                  a,b,c,d=cb; x,y,u,v=pb
+                  return x<=a<c<=u and y<=b<d<=v and v-y<=max(220,3*(d-b)) and abs((y+v)-(b+d))<=max(24,(v-y)//2)
+              def enabled_button(n,child,ancestral):
+                  if n.get('package')!=package or n.get('enabled')!='true' or n.get('clickable')!='true': return False
+                  if n.get('scrollable')=='true' or n.get('checkable')=='true' or not fits(child,n): return False
+                  cls=n.get('class','')
+                  if cls=='android.widget.Button': return True
+                  # Some Compose buttons use generic View in accessibility; only accept its direct
+                  # tight ancestor relationship, explicit focusability and sole exact label.
+                  if not ancestral or cls!='android.view.View' or n.get('focusable')!='true': return False
+                  content={normalized(v.get(k,'')) for v in n.iter('node') for k in ('text','content-desc') if normalized(v.get(k,''))}
+                  return content=={label} and not any(v.get('class')=='android.widget.EditText' for v in n.iter('node'))
+              candidates={}
+              for child in rows:
+                  if not matches(child) or child.get('enabled')!='true' or route_bounds(child) is None: continue
+                  nearest=next((n for n in [child]+route_ancestors(child) if n.get('clickable')=='true'),None)
+                  if nearest is not None:
+                      if enabled_button(nearest,child,True): candidates[nearest]=child
+                      continue
+                  flat=[n for n in rows if n.get('class')=='android.widget.Button' and enabled_button(n,child,False)]
+                  if len(flat)==1: candidates[flat[0]]=child
+              return next(iter(candidates.items())) if len(candidates)==1 else None
+          def route_tap_button(rows,label,require_visible_ime=False,capture_before=None):
+              # Resolve once per viewport, scroll only when the actual button is not fully within
+              # the actual app viewport. Never retry a physical click, never send Back.
+              for _ in range(7):
+                  state=ime_window_state()
+                  recognized,states,windows,ime_top=state
+                  candidate=route_button_candidate(rows,label)
+                  if candidate is not None:
+                      parent,child=candidate
+                      x1,y1,x2,y2=route_bounds(child)
+                      px1,py1,px2,py2=route_bounds(parent)
+                      # Emulator density=440 dpi: 48dp=132 pixels; permit 2px rounding.
+                      full_target=py2-py1>=130
+                      visible=(ime_top is None or (y2<=ime_top and py2<=ime_top))
+                      keyboard_ok=(not require_visible_ime or (recognized and any(states) and any(windows)
+                                     and ime_top is not None and ime_viewport(rows,ime_top) is not None))
+                      if full_target and visible and keyboard_ok:
+                          print('V114_ROUTE_IME_BUTTON',label,'label',route_node_info(child),
+                                'parent',route_node_info(parent),'imeTop',ime_top,flush=True)
+                          if capture_before: capture(capture_before)
+                          adb('shell','input','touchscreen','tap',str((x1+x2)//2),str((y1+y2)//2))
+                          return
+                  if route_editor_visible(rows): route_swipe(rows)
+                  else: swipe_content(rows)
+                  time.sleep(.6)
+                  rows=nodes()
+              route_diagnostic(rows,'button-parent-or-viewport-'+label)
+              raise AssertionError('Unique fully visible enabled route button not verified: '+label)
+          rows=route_scroll_to(rows,'Маршруты',up=True)
+          route_tap_button(rows,'Маршруты')
+          rows=route_wait(lambda r:has(r,'К карте') and has(r,'Новый маршрут') and has(r,route_guide)
+                    and has(r,'Пока нет сохранённых маршрутов.'),'empty actual local route library')
+          capture('33-route-list')
+          route_tap_button(rows,'Новый маршрут')
+          rows=route_wait(lambda r:has(r,'Название маршрута') and has(r,'Название точки') and has(r,route_guide),'actual route editor')
+          tap(rows,'Название маршрута',partial=True)
+          rows=wait_software_ime('title-focus',focused_edit)
+          adb('shell','input','text','SyntheticRouteV114')
+          rows=wait_software_ime('title-entered',lambda r:focused_edit(r,'SyntheticRouteV114'))
+          rows=route_scroll_to(rows,'Название точки')
+          tap(rows,'Название точки',partial=True)
+          rows=wait_software_ime('stop-focus',lambda r:focused_edit(r) and not focused_edit(r,'SyntheticRouteV114'))
+          adb('shell','input','text','SyntheticStopV114')
+          rows=wait_software_ime('stop-entered',lambda r:focused_edit(r,'SyntheticStopV114'))
+          # Actual keyboard must still be visible and the actual Add parent fully above it.
+          # Capture explicit pre-click evidence, then one real touchscreen tap.
+          rows=route_scroll_to(rows,'Добавить точку')
+          route_tap_button(rows,'Добавить точку',require_visible_ime=True,capture_before='36-route-ime-visible')
+          # No Back or synthetic focus/IME change: only successful production Add may dismiss it.
+          rows=wait_ime_closed('after-accepted-add')
+          route_diagnostic(rows,'post-add-before-scroll')
+          if not route_editor_visible(rows):
+              raise AssertionError('Actual editor left after Add without any Back')
+          for _ in range(6):
+              if (has(rows,route_guide) and has(rows,'SyntheticRouteV114') and
+                      exact_static(rows,'SyntheticStopV114') and exact_static(rows,'Без координат')):
+                  break
+              route_swipe(rows,up=True)
+              time.sleep(.6)
+              rows=nodes()
+          rows=route_wait(lambda r:has(r,route_guide) and has(r,'SyntheticRouteV114') and
+                    exact_static(r,'SyntheticStopV114') and exact_static(r,'Без координат') and
+                    not any(n.get('class')=='android.widget.EditText' and normalized(n.get('text',''))=='SyntheticStopV114' for n in r),
+                    'named static coordinate-free stop added and input cleared',seconds=25)
+          capture('34-route-editor')
+          rows=route_scroll_to(rows,'Сохранить')
+          route_tap_button(rows,'Сохранить')
+          rows=route_wait(lambda r:has(r,'SyntheticRouteV114') and has(r,'Сохранено.') and
+                    has(r,'Точек: 1') and has(r,'Без координат: 1'),'confirmed actual route save')
+          capture('35-route-saved')
+          def read_synthetic_route():
+              # Debug-only run-as, from this disposable fresh app. Never store or print preference data.
+              raw=adb('exec-out','run-as',package,'cat','shared_prefs/dikora_routes_v1.xml')
+              strings=ET.fromstring(raw).findall("./string[@name='routes']")
+              assert len(strings)==1 and strings[0].text
+              library=json.loads(strings[0].text)
+              assert library['version']==1 and len(library['routes'])==1
+              r=library['routes'][0]
+              assert r['title']=='SyntheticRouteV114' and r['id'] and r['returnToStart'] is False
+              assert len(r['stops'])==1 and r['stops'][0]['title']=='SyntheticStopV114'
+              assert r['stops'][0]['id'] and r['stops'][0]['lat'] is None and r['stops'][0]['lon'] is None
+              return r
+          persisted=read_synthetic_route()
+          rows=route_scroll_to(rows,'К карте',up=True)
+          route_tap_button(rows,'К карте')
+          rows=route_wait(lambda r:has(r,'Обзор Северной Евразии'),'routes back to bundled map')
+          # Force-stop before reopening; proves fresh-process reading rather than retained Compose state.
+          adb('shell','am','force-stop',package)
+          assert read_synthetic_route()==persisted
+          adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+          rows=route_wait(lambda r:tabs<=labels(r),'fresh process five tabs')
+          tap(rows,'Карта',True)
+          rows=route_wait(lambda r:has(r,'Маршруты'),'fresh process map route entry')
+          route_tap_button(rows,'Маршруты')
+          rows=route_wait(lambda r:has(r,'SyntheticRouteV114') and has(r,'Точек: 1') and
+                    has(r,'Без координат: 1') and has(r,route_guide),'actual route reopened from storage')
+          rows=route_scroll_to(rows,'Открыть')
+          route_tap_button(rows,'Открыть')
+          rows=route_wait(lambda r:has(r,'SyntheticRouteV114') and exact_static(r,'SyntheticStopV114') and
+                    exact_static(r,'Без координат') and has(r,route_guide),'reopened exact named stop; not for navigation')
+          assert read_synthetic_route()==persisted
+          adb('shell','input','keyevent','4')
+          rows=route_wait(lambda r:has(r,'SyntheticRouteV114') and has(r,'К карте'),'route editor system Back to list')
+          adb('shell','input','keyevent','4')
+          rows=route_wait(lambda r:has(r,'Обзор Северной Евразии'),'route list system Back to map')
+          # Actual fixed physical world overview; only an explicit local preview, never map navigation.
+          world_title='Обзор мира · не для навигации'
+          world_scope='Только суша и крупные озёра. Без названий, дорог, троп, маршрутов и границ.'
+          world_license='Natural Earth · общественное достояние · обзор 1:110 млн'
+          world_image='Общий физический обзор мира'
+          world_error='Обзор мира недоступен. Обычная карта остаётся доступной.'
+          world_markers=('Обзор мира','Закрыть обзор',world_title,world_scope,world_license,world_image,world_error,'Открываем обзор…','Обзор Северной Евразии','Офлайн-обзор','Онлайн-слой','Отключить онлайн-карту')
+          def world_exact(r,label):
+              return [n for n in r if label in tuple(normalized(n.get(k,'')) for k in ('text','content-desc')) and route_bounds(n)]
+          def world_log_markers():
+              payload=adb('logcat','-d','-v','brief','-s','DVWorldOverview:I','*:S').decode('utf-8','replace')
+              safe=[]
+              for line in payload.splitlines():
+                  if 'DVWorldOverview' not in line or ': ' not in line: continue
+                  value=line.split(': ',1)[1]
+                  if re.fullmatch(r'(?:loaded )?cacheAlias=(?:true|false)|failed stage=(?:trusted-cache|pinned-session|decode) cacheAlias=(?:true|false|null) class=[A-Za-z0-9_]{1,80}',value):
+                      safe.append(value)
+              print('V116_R2_WORLD_LOADER_MARKERS',safe[-12:],flush=True)
+              return safe
+          def world_diag(stage,r):
+              world_log_markers()
+              print('V116_WORLD_DIAG',stage,[(x,[(route_node_info(n),n.get('scrollable')=='true') for n in world_exact(r,x)[:2]]) for x in world_markers],flush=True)
+          def world_viewport(r):
+              w,h=dimensions(); candidates=[]
+              for n in r:
+                  b=route_bounds(n)
+                  if b and n.get('scrollable')=='true' and b[2]-b[0]>=w*.6 and b[3]-b[1]>=250 and 180<=b[1]<b[3]<=h-180:
+                      candidates.append(b)
+              return max(candidates,key=lambda b:b[3]-b[1]) if candidates else None
+          def world_inside(b,v):
+              if b is None or v is None: return False
+              a,y,c,d=b; x1,y1,x2,y2=v
+              return x1<=a<c<=x2 and y1+3<=y<d<=y2-3
+          def world_gesture(r,up=False):
+              v=world_viewport(r)
+              if v is None: world_diag('no-actual-scroll-viewport',r); raise AssertionError('No real world preview scroll viewport')
+              x1,y1,x2,y2=v; x=(x1+x2)//2; start=int(y1+(y2-y1)*.76); end=int(y1+(y2-y1)*.34)
+              if up: start,end=end,start
+              adb('shell','input','swipe',str(x),str(start),str(x),str(end),'350'); time.sleep(.65)
+          def world_offline_ui(r):
+              assert not world_exact(r,'Онлайн-слой') and not world_exact(r,'Отключить онлайн-карту'),'Online map layer must remain inactive'
+          def world_wait(stage,predicate,seconds=35):
+              deadline=time.monotonic()+seconds; r=[]
+              while time.monotonic()<deadline:
+                  try:
+                      r=nodes(); world_offline_ui(r)
+                      if world_exact(r,world_error): world_diag(stage,r); raise AssertionError('Actual bundled world image failed to load')
+                      if predicate(r): return r
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(.8)
+              world_diag(stage,r); raise AssertionError('Actual world state not verified: '+stage)
+          def world_seek(stage,predicate,r,up=False,attempts=16,target=None):
+              for _ in range(attempts):
+                  world_offline_ui(r)
+                  if world_exact(r,world_error): world_diag(stage,r); raise AssertionError('Actual bundled world image failed to load')
+                  if predicate(r): return r
+                  direction=up; v=world_viewport(r)
+                  # If the exact target is present but touches a clipping edge, scroll in the
+                  # direction that moves that genuine target into the visible viewport.
+                  candidates=world_exact(r,target) if target else []
+                  if len(candidates)==1 and v is not None:
+                      b=route_bounds(candidates[0])
+                      if b[1]<=v[1]+3: direction=True
+                      elif b[3]>=v[3]-3: direction=False
+                  world_gesture(r,direction); r=nodes()
+              world_diag(stage,r); raise AssertionError('Actual world control/image not reachable: '+stage)
+          def world_control(r,label,up=False):
+              def ready(rr):
+                  pair=route_button_candidate(rr,label)
+                  if pair is None: return False
+                  parent,child=pair; v=world_viewport(rr)
+                  return world_inside(route_bounds(parent),v) and world_inside(route_bounds(child),v) and route_bounds(parent)[3]-route_bounds(parent)[1]>=130
+              r=world_seek('button-'+label,ready,r,up,target=label)
+              parent,child=route_button_candidate(r,label); x1,y1,x2,y2=route_bounds(child)
+              print('V116_WORLD_BUTTON',label,'parent',route_node_info(parent),'label',route_node_info(child),flush=True)
+              adb('shell','input','touchscreen','tap',str((x1+x2)//2),str((y1+y2)//2))
+              return r
+          def world_labels_visible(r):
+              v=world_viewport(r)
+              return all(len(world_exact(r,label))==1 and world_inside(route_bounds(world_exact(r,label)[0]),v) for label in (world_title,world_scope,world_license))
+          def world_image_visible(r):
+              images=world_exact(r,world_image)
+              if len(images)!=1 or not world_inside(route_bounds(images[0]),world_viewport(r)): return False
+              x1,y1,x2,y2=route_bounds(images[0])
+              return x2-x1>=600 and abs((x2-x1)-(y2-y1))<=3
+          # Actual raster proof: sample stable interior anchor patches of the exact admitted z0 tile,
+          # independently derived from its 256x256 PNG. The sample values are colors, not locations.
+          # Runtime source is real UIAutomator image bounds + actual emulator screencap; no mocked draw.
+          def world_pixels(raw,b):
+              import struct,zlib
+              anchors=((1,1,(198,223,228)),(3,1,(112,151,108)),(4,1,(198,223,228)),(6,2,(112,151,108)),(7,2,(112,151,108)),(3,3,(198,223,228)),(6,3,(112,151,108)),(2,4,(198,223,228)),(5,5,(198,223,228)),(2,7,(112,151,108)),(6,7,(112,151,108)))
+              x1,y1,x2,y2=b; probes={}
+              for i,(ax,ay,color) in enumerate(anchors):
+                  px=x1+round((x2-x1)*ax/8); py=y1+round((y2-y1)*ay/8)
+                  for yy in range(py-2,py+3): probes.setdefault(yy,[]).append((i,px,color))
+              pos=8; chunks=[]; header=None
+              assert raw.startswith(b'\x89PNG\r\n\x1a\n')
+              while pos+12<=len(raw):
+                  n=struct.unpack_from('>I',raw,pos)[0]; kind=raw[pos+4:pos+8]; data=raw[pos+8:pos+8+n]
+                  if kind==b'IHDR': header=struct.unpack('>IIBBBBB',data)
+                  if kind==b'IDAT': chunks.append(data)
+                  if kind==b'IEND': break
+                  pos+=12+n
+              assert header is not None
+              w,h,depth,color,compression,filter_method,interlace=header
+              assert depth==8 and color in (2,6) and (compression,filter_method,interlace)==(0,0,0) and 0<=x1<x2<=w and 0<=y1<y2<=h
+              channels=4 if color==6 else 3; stride=w*channels
+              data=zlib.decompress(b''.join(chunks)); assert len(data)==h*(stride+1)
+              prev=bytearray(stride); counts=[0]*len(anchors)
+              for y in range(max(probes)+1):
+                  start=y*(stride+1); mode=data[start]; row=bytearray(data[start+1:start+1+stride]); assert 0<=mode<=4
+                  for i in range(stride):
+                      a=row[i-channels] if i>=channels else 0; b0=prev[i]; c=prev[i-channels] if i>=channels else 0
+                      if mode==1: delta=a
+                      elif mode==2: delta=b0
+                      elif mode==3: delta=(a+b0)//2
+                      elif mode==4:
+                          p=a+b0-c; pa,pb,pc=abs(p-a),abs(p-b0),abs(p-c)
+                          delta=a if pa<=pb and pa<=pc else b0 if pb<=pc else c
+                      else: delta=0
+                      row[i]=(row[i]+delta)&255
+                  for slot,px,wanted in probes.get(y,[]):
+                      for xx in range(px-2,px+3):
+                          actual=row[xx*channels:xx*channels+3]
+                          counts[slot]+=all(abs(a-b0)<=7 for a,b0 in zip(actual,wanted))
+                  prev=row
+              print('V116_WORLD_ACTUAL_PIXELS',counts,'of25 each',flush=True)
+              assert all(x>=23 for x in counts),'Actual world raster does not match the admitted image color anchors'
+          def world_cleanup_proof():
+              # No owned raster DB, sidecar or claim after publication; the harmless lock may remain.
+              paths=('overview.mbtiles','overview.part','session.claim','overview.mbtiles-journal','overview.mbtiles-wal','overview.mbtiles-shm')
+              for name in paths:
+                  command=['adb','shell','run-as',package,'test','!','-e','cache/dalveter-pinned-physical-110m-test-v1/'+name]
+                  result=subprocess.run(command,capture_output=True,timeout=15)
+                  assert result.returncode==0,'Owned world overview temporary file remains'
+              print('V116_WORLD_CACHE_CLEAN',flush=True)
+          def world_loaded(r,save_name=None):
+              if world_exact(r,'Открываем обзор…'):
+                  r=world_wait('actual-image-loader-finishes',lambda rr:not world_exact(rr,'Открываем обзор…'))
+              r=world_seek('full-actual-image',world_image_visible,r,target=world_image)
+              image=world_exact(r,world_image)[0]; bounds=route_bounds(image)
+              raw=adb('exec-out','screencap','-p',timeout=30)
+              world_pixels(raw,bounds)
+              if save_name:
+                  assert 1000<len(raw)<10*1024*1024
+                  (screen_dir/(save_name+'.png')).write_bytes(raw)
+              world_cleanup_proof()
+              return r
+          # Start on the ordinary existing Map screen after the proven local route flow.
+          assert not world_exact(rows,world_image) and not world_exact(rows,world_title)
+          assert has(rows,'Офлайн-обзор')
+          world_offline_ui(rows)
+          rows=world_control(rows,'Обзор мира')
+          rows=world_wait('world-preview-explicitly-opened',lambda r:bool(world_exact(r,world_title) or world_exact(r,world_image)))
+          rows=world_seek('actual-visible-disclaimer-and-license',world_labels_visible,rows,target=world_title)
+          capture('45-world-overview-license')
+          rows=world_loaded(rows)
+          rows=world_control(rows,'Закрыть обзор')
+          # The explicit close removes the image and scope. Seek the actual collapsed entry again.
+          rows=world_wait('world-preview-explicit-close',lambda r:not world_exact(r,world_image) and not world_exact(r,world_title))
+          rows=world_seek('collapsed-world-entry-after-close',lambda r:len(world_exact(r,'Обзор мира'))==1,rows,up=True)
+          assert not world_exact(rows,world_license) and not world_exact(rows,'Закрыть обзор')
+          rows=world_control(rows,'Обзор мира',up=True)
+          rows=world_wait('world-preview-explicitly-reopened',lambda r:bool(world_exact(r,world_title) or world_exact(r,world_image)))
+          rows=world_seek('reopened-actual-license',world_labels_visible,rows,target=world_title)
+          rows=world_loaded(rows,'46-world-overview-reopened')
+          rows=world_control(rows,'Закрыть обзор')
+          rows=world_wait('world-preview-final-explicit-close',lambda r:not world_exact(r,world_image) and not world_exact(r,world_title))
+          rows=world_seek('original-starter-restored',lambda r:has(r,'Обзор Северной Евразии') and has(r,'Выбрать хозяйство или угодье'),rows,up=True)
+          assert has(rows,'Офлайн-обзор')
+          world_offline_ui(rows)
+          world_cleanup_proof()
+          observed_loader=world_log_markers()
+          opened=[x for x in observed_loader if re.fullmatch(r'cacheAlias=(?:true|false)',x)]
+          loaded=[x.removeprefix('loaded ') for x in observed_loader if re.fullmatch(r'loaded cacheAlias=(?:true|false)',x)]
+          assert len(opened)==2 and loaded==opened and not any(x.startswith('failed ') for x in observed_loader),'Actual two cache-boundary load markers not confirmed'
+          print('V116_R2_WORLD_CACHE_BOUNDARY_PASS opened2 loaded2 alias='+opened[0].split('=')[1],flush=True)
+          print('V116_WORLD_OPEN_CLOSE_REOPEN_PASS',flush=True)
+          tap(rows,'Главная',True)
+          rows=wait(lambda r:tabs<=labels(r),'home return')
+          rows=scroll(rows,'Подготовка к выезду')
+          tap(rows,'Подготовка к выезду',partial=True)
+          rows=wait(lambda r:has(r,'Что взять?'),'preparation editor')
+          capture('11-preparation')
+          prep_old='SyntheticPrepV129'; prep_new=prep_old+'Renamed'
+          def prep_viewport(r):
+              w,h=dimensions(); candidates=[]
+              for n in r:
+                  b=route_bounds(n)
+                  if n.get('scrollable')=='true' and b is not None and b[2]-b[0]>=w*.6 and b[3]-b[1]>=180:
+                      candidates.append(b)
+              return max(candidates,key=lambda b:b[3]-b[1]) if candidates else None
+          def prep_diag(stage,r):
+              allowed={prep_old,prep_new,'Взято 0 из 0','Взято 0 из 1','Взято 1 из 1','Сбросить отметки','Название сохранено.','Изменение не подтверждено. Обновите список перед повтором.','Переименовать '+prep_old,'Переименовать '+prep_new}
+              hits=[]
+              for n in r:
+                  matched={normalized(n.get(k,'')) for k in ('text','content-desc')}&allowed
+                  if matched or n.get('scrollable')=='true':
+                      hits.append((sorted(matched),route_bounds(n),n.get('enabled'),n.get('checkable'),n.get('checked'),n.get('clickable'),[(route_bounds(a),a.get('enabled'),a.get('checkable'),a.get('checked'),a.get('clickable')) for a in route_ancestors(n)[:3]]))
+              print('V129_PREP_DIAG',stage,repr(hits[:20])[:3500],flush=True)
+          def prep_full_pair(r,title,checked):
+              viewport=prep_viewport(r)
+              if viewport is None: return None
+              vx1,vy1,vx2,vy2=viewport; found={}
+              for n in r:
+                  if normalized(n.get('text',''))!=title: continue
+                  cb=route_bounds(n)
+                  a=next((x for x in [n]+route_ancestors(n) if x.get('checkable')=='true' and x.get('clickable')=='true' and x.get('enabled')=='true'),None)
+                  if a is None or a.get('checked')!=str(checked).lower() or cb is None: continue
+                  b=route_bounds(a)
+                  if b is None: continue
+                  x1,y1,x2,y2=b; c1,d1,c2,d2=cb
+                  if vx1<=x1<=c1<c2<=x2<=vx2 and vy1<=y1<=d1<d2<=y2<=vy2 and x2-x1>=130 and y2-y1>=141:
+                      found[a]=n
+              return next(iter(found.items())) if len(found)==1 else None
+          def prep_swipe(r,up=False):
+              v=prep_viewport(r); assert v is not None,'No actual preparation scroll viewport'
+              x1,y1,x2,y2=v; x=(x1+x2)//2; start=int(y1+(y2-y1)*.78); end=int(y1+(y2-y1)*.25)
+              if up: start,end=end,start
+              adb('shell','input','swipe',str(x),str(start),str(x),str(end),'350'); time.sleep(.6); return nodes()
+          def prep_seek_row(r,title,checked,stage):
+              for attempt in range(13):
+                  pair=prep_full_pair(r,title,checked)
+                  if pair is not None:
+                      prep_diag(stage,r); return r,pair
+                  if attempt==12: break
+                  r=prep_swipe(r)
+              prep_diag(stage,r); raise AssertionError('Fully visible preparation checkable row absent: '+stage)
+          def prep_seek_progress(r,text,stage):
+              deadline=time.monotonic()+70; swipes=0
+              while time.monotonic()<deadline:
+                  if exact_static(r,text): prep_diag(stage,r); return r
+                  if exact_static(r,'Изменение не подтверждено. Обновите список перед повтором.'):
+                      prep_diag(stage,r); raise AssertionError('Preparation write unconfirmed')
+                  if not any(exact_static(r,x) for x in ('Взято 0 из 0','Взято 0 из 1','Взято 1 из 1')) and swipes<12:
+                      r=prep_swipe(r,up=True); swipes+=1
+                  else: time.sleep(.8); r=nodes()
+              prep_diag(stage,r); raise AssertionError('Actual preparation progress not verified: '+stage)
+          def prep_close_ime(expected):
+              r=nodes(); recognized,states,windows,top=ime_window_state()
+              assert recognized,'Unknown IME state'
+              if any(states) and any(windows) and top is not None:
+                  adb('shell','input','keyevent','4'); r=wait_ime_closed('preparation explicit keyboard dismissal')
+              else:
+                  assert not any(states) and not any(windows) and top is None,'Ambiguous IME state'
+              assert any(n.get('class')=='android.widget.EditText' and normalized(n.get('text',''))==expected and route_bounds(n) is not None for n in r),'Draft lost on keyboard dismissal'
+              return r
+          rows=scroll(rows,'Взято 0 из 0',up=True)
+          assert exact_static(rows,'Взято 0 из 0')
+          rows=scroll(rows,'Что взять?')
+          tap(rows,'Что взять?',partial=True)
+          rows=route_wait(focused_edit,'preparation add focus')
+          adb('shell','input','text',prep_old)
+          rows=route_wait(lambda r:focused_edit(r,prep_old),'preparation actual new title')
+          rows=prep_close_ime(prep_old)
+          route_tap_button(rows,'Добавить')
+          rows=route_wait(lambda r:has(r,'Взято 0 из 1'),'preparation one local item')
+          rows,(parent,label)=prep_seek_row(rows,prep_old,False,'before-mark-fully-visible')
+          a,b,c,d=route_bounds(label); x,y=(a+c)//2,(b+d)//2
+          print('V129_PREP_MARK_ONCE','label',route_bounds(label),'parent',route_bounds(parent),'point',(x,y),flush=True)
+          adb('shell','input','touchscreen','tap',str(x),str(y))
+          rows=prep_seek_progress(nodes(),'Взято 1 из 1','after-mark-progress')
+          rows,_=prep_seek_row(rows,prep_old,True,'after-mark-checked')
+          rows=scroll(rows,'Переименовать '+prep_old)
+          route_tap_button(rows,'Переименовать '+prep_old)
+          rows=route_wait(lambda r:has(r,'Переименовать') and any(n.get('class')=='android.widget.EditText' and normalized(n.get('text',''))==prep_old for n in r),'actual rename dialog')
+          tap(rows,prep_old)
+          rows=route_wait(lambda r:focused_edit(r,prep_old),'rename field focused')
+          adb('shell','input','keyevent','123'); adb('shell','input','text','Renamed')
+          rows=route_wait(lambda r:focused_edit(r,prep_new),'rename draft edited')
+          rows=prep_close_ime(prep_new)
+          assert has(rows,'Переименовать') and has(rows,'Сохранить')
+          route_tap_button(rows,'Сохранить')
+          rows=route_wait(lambda r:not any(n.get('class')=='android.widget.EditText' and normalized(n.get('text',''))==prep_new for n in r),'rename dialog dismissed')
+          rows=scroll(rows,'Название сохранено.',up=True)
+          assert exact_static(rows,'Название сохранено.')
+          rows=scroll(rows,'Взято 1 из 1',up=True)
+          assert exact_static(rows,'Взято 1 из 1')
+          rows,_=prep_seek_row(rows,prep_new,True,'after-rename-checked')
+          assert not exact_static(rows,prep_old)
+          print('V129_PREPARATION_RENAME_SAVE_PASS',flush=True)
+          rows=scroll(rows,'Снаряжение',up=True)
+          tap(rows,'Снаряжение')
+          rows=wait(lambda r:has(r,'К подготовке') and has(r,'Добавить'),'ordinary local gear catalogue')
+          capture('30-gear-list')
+          tap(rows,'Добавить')
+          rows=wait(lambda r:has(r,'Новый предмет') and has(r,'Название') and has(r,'Количество'),'ordinary gear form')
+          capture('31-gear-editor')
+          tap(rows,'Название',partial=True)
+          adb('shell','input','text','SyntheticGearItem')
+          rows=wait(lambda r:has(r,'SyntheticGearItem'),'synthetic gear draft')
+          rows=scroll(rows,'Сохранить')
+          tap(rows,'Сохранить')
+          rows=wait(lambda r:has(r,'SyntheticGearItem') and has(r,'Сохранено.'),'confirmed synthetic gear item')
+          capture('32-gear-saved')
+          rows=scroll(rows,'К подготовке',up=True)
+          tap(rows,'К подготовке')
+          rows=wait(lambda r:has(r,'Что взять?'),'gear back to preparation')
+          rows=scroll(rows,'Снаряжение')
+          tap(rows,'Снаряжение')
+          rows=wait(lambda r:has(r,'SyntheticGearItem') and has(r,'Количество: 1'),'gear reopened from actual local storage')
+          rows=scroll(rows,'К подготовке',up=True)
+          tap(rows,'К подготовке')
+          rows=wait(lambda r:has(r,'Что взять?'),'gear reopened back to preparation')
+          # Actual ordinary diary: fresh synthetic REST only. Existing saved-note editing is not supported.
+          diary_title='SyntheticDiaryV114'
+          diary_initial='SyntheticDiaryDraft'
+          diary_note='SyntheticDiaryDraftEdited'
+          route_allowed=route_allowed+('Личный дневник','К подготовке','Новая прогулка','Название','Заметка',
+              'Личные записи хранятся на устройстве.','Дневник пока пуст.',diary_title,diary_initial,diary_note,
+              'К дневнику','Отдых · Идёт','Отдых · Завершён','Завершить прогулку','Завершить прогулку?',
+              'Завершить','Запись останется в личном дневнике.','Новый выезд недоступен')
+          def diary_wait_ime(stage,field_predicate):
+              deadline=time.monotonic()+35
+              rows=[]; state=(False,[],[],None)
+              while time.monotonic()<deadline:
+                  try:
+                      rows=nodes()
+                      state=ime_window_state()
+                      recognized,states,windows,top=state
+                      if recognized and any(states) and any(windows) and top is not None and field_predicate(rows):
+                          viewport=ime_viewport(rows,top)
+                          if viewport is not None:
+                              print('V114_DIARY_IME_VISIBLE',stage,'imeInsets',states[:8],'imeWindows',windows[:8],'visibleTop',top,'scrollViewport',viewport,flush=True)
+                              return rows
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(.8)
+              route_diagnostic(rows,'diary-'+stage)
+              print('V114_DIARY_IME_MISSING',stage,state,flush=True)
+              raise AssertionError('Actual diary software IME, focused field and clipped scroll viewport unverified: '+stage)
+          def diary_scroll_safe(rows,label):
+              # Only scroll a genuine app viewport above the physical keyboard; no global gestures.
+              for _ in range(7):
+                  top=visible_ime_top()
+                  matches=[n for n in rows if any(normalized(label) in normalized(n.get(k,'')) for k in ('text','content-desc')) and route_bounds(n)]
+                  if any(top is None or route_bounds(n)[3]<=top for n in matches): return rows
+                  route_swipe(rows)
+                  time.sleep(.6)
+                  rows=nodes()
+              route_diagnostic(rows,'diary-scroll-'+label)
+              raise AssertionError('Diary control not reachable above actual keyboard: '+label)
+          def diary_tap_save(rows):
+              # Do not accept an overlapped/clipped accessibility node, and do not dismiss IME by Back.
+              for _ in range(7):
+                  state=ime_window_state()
+                  recognized,states,windows,top=state
+                  candidate=route_button_candidate(rows,'Сохранить')
+                  if recognized and any(states) and any(windows) and top is not None and candidate is not None:
+                      parent,child=candidate
+                      x1,y1,x2,y2=route_bounds(child)
+                      px1,py1,px2,py2=route_bounds(parent)
+                      note_fields=[n for n in rows if n.get('class')=='android.widget.EditText' and
+                                   n.get('focused')=='true' and normalized(n.get('text',''))==diary_note and route_bounds(n)]
+                      viewport=ime_viewport(rows,top)
+                      if viewport is not None and py2-py1>=130 and py2<=top and y2<=top and note_fields and all(route_bounds(n)[3]<=top for n in note_fields):
+                          vx1,vy1,vx2,vy2=viewport
+                          if not (vx1<=px1<px2<=vx2 and vy1<=py1<py2<=vy2):
+                              route_diagnostic(rows,'diary-save-parent-outside-viewport')
+                              route_swipe(rows)
+                              time.sleep(.6)
+                              rows=nodes()
+                              continue
+                          print('V114_DIARY_SAVE_BUTTON','label',route_node_info(child),'parent',route_node_info(parent),'imeTop',top,'scrollViewport',viewport,flush=True)
+                          capture('38-diary-editor-ime')
+                          adb('shell','input','touchscreen','tap',str((x1+x2)//2),str((y1+y2)//2))
+                          return
+                  # If the form fits nominal app bounds but the keyboard covers Save,
+                  # lack of a safe scroll viewport is a real blocker, not a bypass opportunity.
+                  route_diagnostic(rows,'diary-save-obstructed')
+                  route_swipe(rows)
+                  time.sleep(.6)
+                  rows=nodes()
+              route_diagnostic(rows,'diary-save-not-reachable')
+              raise AssertionError('Actual diary Save/edited note not fully reachable above visible IME')
+          def open_diary_from_home(rows):
+              rows=scroll(rows,'Подготовка к выезду')
+              tap(rows,'Подготовка к выезду',partial=True)
+              rows=wait(lambda r:has(r,'Что взять?'),'preparation before diary')
+              rows=scroll(rows,'Личный дневник')
+              route_tap_button(rows,'Личный дневник')
+              return route_wait(lambda r:has(r,'К подготовке') and has(r,'Личный дневник'),'actual diary list')
+          def reopen_diary_after_process(rows):
+              adb('shell','am','force-stop',package)
+              adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+              rows=wait(lambda r:tabs<=labels(r),'fresh process five tabs after diary')
+              tap(rows,'Главная',True)
+              rows=wait(lambda r:has(r,'Погода') and tabs<=labels(r),'fresh process home before diary')
+              return open_diary_from_home(rows)
+          def read_synthetic_diary_db(expected_status):
+              # Only the disposable debug app, after force-stop. Private temporary DB/WAL copies
+              # are deleted before continuing, never logged, uploaded or touched on real devices.
+              with tempfile.TemporaryDirectory(prefix='dalveter-diary-synthetic-') as tmp:
+                  target=Path(tmp)/'dikora_journal.db'
+                  for suffix in ('','-wal'):
+                      path='databases/dikora_journal.db'+suffix
+                      present=subprocess.run(['adb','shell','run-as',package,'test','-f',path],
+                          capture_output=True,timeout=10).returncode
+                      if suffix and present==1: continue
+                      assert present==0,'Required synthetic diary DB snapshot not found'
+                      raw=adb('exec-out','run-as',package,'cat',path)
+                      assert len(raw)<=16*1024*1024 and (suffix or len(raw)>0),'Diary snapshot size invalid'
+                      if suffix and not raw: continue
+                      (Path(tmp)/('dikora_journal.db'+suffix)).write_bytes(raw)
+                  with contextlib.closing(sqlite3.connect(target.as_uri()+'?mode=ro',uri=True)) as db:
+                      db.execute('PRAGMA query_only=ON')
+                      found=db.execute('SELECT id,kind,title,note,status,openSlot,place,startedAt,completedAt FROM journal_outings').fetchall()
+                      assert len(found)==1,'Diary fixture expected one row'
+                      sid,kind,title,note,status,slot,place,started,completed=found[0]
+                      assert str(uuid.UUID(sid))==sid and kind=='REST' and title==diary_title and note==diary_note
+                      assert status==expected_status and place is None and started>0
+                      if expected_status=='ACTIVE': assert slot=='OPEN' and completed is None
+                      else: assert status=='COMPLETED' and slot is None and completed is not None and completed>=started
+                      assert db.execute('SELECT count(*) FROM journal_events').fetchone()[0]==0
+                      assert db.execute('SELECT count(*) FROM journal_photos').fetchone()[0]==0
+                      return sid,started
+          rows=scroll(rows,'Личный дневник')
+          route_tap_button(rows,'Личный дневник')
+          rows=route_wait(lambda r:has(r,'К подготовке') and has(r,'Личный дневник') and has(r,'Новая прогулка') and has(r,'Дневник пока пуст.'),'empty actual local diary')
+          capture('37-diary-list')
+          route_tap_button(rows,'Новая прогулка')
+          rows=route_wait(lambda r:has(r,'Название') and has(r,'Заметка') and has(r,'Личные записи хранятся на устройстве.'),'actual ordinary diary draft')
+          tap(rows,'Название',partial=True)
+          rows=diary_wait_ime('title-focus',focused_edit)
+          adb('shell','input','text',diary_title)
+          rows=diary_wait_ime('title-entered',lambda r:focused_edit(r,diary_title))
+          rows=diary_scroll_safe(rows,'Заметка')
+          tap(rows,'Заметка',partial=True)
+          rows=diary_wait_ime('note-focus',lambda r:focused_edit(r) and not focused_edit(r,diary_title))
+          adb('shell','input','text',diary_initial)
+          rows=diary_wait_ime('initial-draft-note',lambda r:focused_edit(r,diary_initial))
+          # Actual supported draft edit, not editing an already saved record.
+          adb('shell','input','text','Edited')
+          rows=diary_wait_ime('edited-draft-note',lambda r:focused_edit(r,diary_note))
+          diary_tap_save(rows)
+          # Production Save itself must hide the positively observed software IME.
+          # No Back, extra tap, or focus injection between physical Save and WM verification.
+          rows=wait_ime_closed('after-diary-save')
+          print('V114_DIARY_IME_CLOSED_AFTER_SAVE',flush=True)
+          rows=route_wait(lambda r:has(r,'К дневнику') and exact_static(r,diary_title) and exact_static(r,diary_note)
+                         and has(r,'Отдых · Идёт') and has(r,'Завершить прогулку'),'confirmed actual active diary row')
+          capture('39-diary-active-saved')
+          route_tap_button(rows,'К дневнику')
+          rows=route_wait(lambda r:has(r,'К подготовке') and has(r,diary_title),'diary detail back to list')
+          route_tap_button(rows,'К подготовке')
+          rows=route_wait(lambda r:has(r,'Что взять?'),'diary leave to preparation')
+          adb('shell','am','force-stop',package)
+          active_db=read_synthetic_diary_db('ACTIVE')
+          adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+          rows=wait(lambda r:tabs<=labels(r),'fresh process after diary save')
+          tap(rows,'Главная',True)
+          rows=wait(lambda r:tabs<=labels(r) and has(r,'Погода'),'fresh home after diary save')
+          rows=open_diary_from_home(rows)
+          rows=route_wait(lambda r:has(r,diary_title) and has(r,'Идёт'),'active diary reopened from actual storage')
+          rows=scroll(rows,diary_title)
+          tap(rows,diary_title,partial=True)
+          rows=route_wait(lambda r:has(r,'К дневнику') and exact_static(r,diary_note) and has(r,'Отдых · Идёт'),'exact active note reopened')
+          rows=scroll(rows,'Завершить прогулку')
+          route_tap_button(rows,'Завершить прогулку')
+          rows=route_wait(lambda r:has(r,'Завершить прогулку?') and has(r,'Запись останется в личном дневнике.'),'actual diary finish confirmation')
+          route_tap_button(rows,'Завершить')
+          rows=route_wait(lambda r:has(r,'Отдых · Завершён') and exact_static(r,diary_note) and not has(r,'Завершить прогулку'),'confirmed ordinary diary completion')
+          route_tap_button(rows,'К дневнику')
+          rows=route_wait(lambda r:has(r,'К подготовке') and has(r,diary_title),'completed diary back to list')
+          route_tap_button(rows,'К подготовке')
+          rows=route_wait(lambda r:has(r,'Что взять?'),'completed diary leave to preparation')
+          adb('shell','am','force-stop',package)
+          assert read_synthetic_diary_db('COMPLETED')==active_db,'Synthetic note identity/start time changed'
+          adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+          rows=wait(lambda r:tabs<=labels(r),'fresh process after diary completion')
+          tap(rows,'Главная',True)
+          rows=wait(lambda r:tabs<=labels(r) and has(r,'Погода'),'fresh home after diary completion')
+          rows=open_diary_from_home(rows)
+          rows=route_wait(lambda r:has(r,diary_title) and has(r,'Завершён') and has(r,'Новая прогулка'),'completed diary reopened from actual storage')
+          rows=scroll(rows,diary_title)
+          tap(rows,diary_title,partial=True)
+          rows=route_wait(lambda r:has(r,'К дневнику') and exact_static(r,diary_title) and exact_static(r,diary_note) and has(r,'Отдых · Завершён') and not has(r,'Завершить прогулку'),'same completed diary note reopened')
+          capture('40-diary-completed-reopen')
+          route_tap_button(rows,'К дневнику')
+          rows=route_wait(lambda r:has(r,'К подготовке') and has(r,diary_title),'reopened diary back to list')
+          route_tap_button(rows,'К подготовке')
+          rows=route_wait(lambda r:has(r,'Что взять?'),'reopened diary back to preparation')
+          rows=prep_seek_progress(rows,'Взято 1 из 1','fresh-process-progress')
+          rows,_=prep_seek_row(rows,prep_new,True,'fresh-process-checked')
+          assert not exact_static(rows,prep_old)
+          rows=scroll(rows,'Взято 1 из 1',up=True)
+          assert exact_static(rows,'Взято 1 из 1')
+          print('V129_PREPARATION_RENAME_ACTUAL_PASS checked1 reopen1 noDuplicate1',flush=True)
+          tap(rows,'Сообщество',True)
+          rows=wait(lambda r:has(r,'Локальная подготовка · сетевые функции не подключены'),'local-only community status')
+          capture('12-community')
+          rows=scroll(rows,'Мои публикации')
+          tap(rows,'Мои публикации',partial=True)
+          rows=wait(lambda r:has(r,'Подтверждённых публикаций нет') and has(r,'Локальные черновики не считаются опубликованными.'),
+                    'C006 genuine local-only publications, no network simulation')
+          capture('41-community-publications-local')
+          tap(rows,'Настройки',True)
+          rows=wait(lambda r:has(r,'DALVETER') and has(r,'Гость · локальный профиль'),'settings and profile')
+          capture('13-settings-light')
+          rows=scroll(rows,'Выбрать регион')
+          tap(rows,'Выбрать регион')
+          rows=wait(lambda r:has(r,'Выберите свой регион') and has(r,'Поиск региона') and has(r,'Закрыть'),'C005 actual region picker')
+          capture('42-settings-region-picker')
+          tap(rows,'Закрыть')
+          rows=wait(lambda r:has(r,'Гость · локальный профиль') or has(r,'Официальные источники по рыболовству'),'settings after region picker without selection')
+          rows=scroll(rows,'Официальные источники по рыболовству')
+          tap(rows,'Официальные источники по рыболовству')
+          notice='Приложение не определяет правила для конкретного водоёма. Перед выездом проверьте актуальные требования в официальных источниках.'
+          rows=scroll(nodes(),notice)
+          rows=scroll(rows,'Справочник Росрыболовства')
+          rows=wait(lambda r:has(r,notice) and has(r,'Справочник Росрыболовства'),'C005 actual legal notice and official source label')
+          capture('43-settings-legal-sources')
+          # Never tap an external URI. Close only the local disclosure.
+          rows=scroll(rows,'Скрыть официальные источники',up=True)
+          tap(rows,'Скрыть официальные источники')
+          rows=wait(lambda r:has(r,'Официальные источники по рыболовству'),'legal disclosure locally closed')
+          # All 13 standard screens and navigation already captured. Check the extra appearance control separately.
+          notes=gallery_notes.copy()
+          try:
+              rows=scroll(rows,'Стиль')
+              assert has(rows,'оформление'), 'appearance label incomplete'
+              capture('14-settings-appearance')
+              tap(rows,'Стиль',partial=True)
+              rows=wait(lambda r:has(r,'Стиль приложения') and has(r,'Назад'),'actual appearance editor')
+              capture('15-appearance-editor')
+              notes.append('appearanceEntry=OPENED')
+              adb('shell','input','keyevent','4')
+              rows=wait(lambda r:tabs<=labels(r) and (has(r,'Тёмная тема') or has(r,'Гость · локальный профиль')),'return from appearance')
+          except Exception as e:
+              notes.append('appearanceEntry=NOT_VERIFIED '+type(e).__name__)
+              rows=nodes()
+              if has(rows,'Стиль приложения') or has(rows,'Назад'): adb('shell','input','keyevent','4'); rows=nodes()
+          # Supplementary V114 appearance diagnostic only; mandatory route/diary journey unchanged.
+          def dark_exact(rows,text):
+              return [n for n in rows if text in tuple(normalized(n.get(k,'')) for k in ('text','content-desc')) and route_bounds(n)]
+          def dark_switch(rows):
+              # The source puts an independent label and Switch in one Row. Do not rely on class alone.
+              labels_exact=dark_exact(rows,'Тёмная тема')
+              if len(labels_exact)!=1: return None
+              label=labels_exact[0]; lx1,ly1,lx2,ly2=route_bounds(label)
+              label_ancestors=set(route_ancestors(label))
+              candidates=[]
+              for n in rows:
+                  cls=n.get('class')
+                  if cls not in ('android.widget.Switch','android.widget.CompoundButton','android.view.View'): continue
+                  if n.get('enabled')!='true' or n.get('clickable')!='true' or n.get('checkable')!='true' or n.get('checked') not in ('false','true'): continue
+                  b=route_bounds(n)
+                  if not b: continue
+                  x1,y1,x2,y2=b
+                  # Match the actual right-hand control on the exact label's row. Require common
+                  # app ancestry, compact geometry and visible independent touch target.
+                  if x1<lx2 or abs((ly1+ly2)-(y1+y2))>100 or y2-y1>220 or x2-x1>300: continue
+                  if min(ly2,y2)<=max(ly1,y1): continue
+                  if not label_ancestors.intersection(route_ancestors(n)): continue
+                  candidates.append(n)
+              return candidates[0] if len(candidates)==1 else None
+          def dark_diag(stage,rows):
+              # Bounded known labels and checkable attributes only: no raw UI XML/preferences.
+              hits=[]
+              for n in rows:
+                  marker=next((x for x in ('Тёмная тема','Палитра: Swiss · Светлая','Палитра: Swiss · Тёмная','Стиль, цвета и оформление') if x in tuple(normalized(n.get(k,'')) for k in ('text','content-desc'))),None)
+                  if marker is not None or n.get('checkable')=='true':
+                      cls=n.get('class',''); cls=cls if cls in ('android.widget.Switch','android.widget.CompoundButton','android.view.View','android.widget.TextView') else 'other'
+                      hits.append((marker,cls,n.get('enabled')=='true',n.get('clickable')=='true',n.get('checkable')=='true',n.get('checked')=='true',route_bounds(n)))
+              print('V115_DARK_DIAG',stage,repr(hits[:12]),flush=True)
+          def dark_wait_switch(expected_dark):
+              stage='confirmed-on' if expected_dark else 'initial-off'
+              expected='Палитра: Swiss · '+('Тёмная' if expected_dark else 'Светлая')
+              deadline=time.monotonic()+35; r=[]
+              while time.monotonic()<deadline:
+                  r=nodes()
+                  candidate=dark_switch(r)
+                  if tabs<=labels(r) and len(dark_exact(r,expected))==1 and candidate is not None and candidate.get('checked')==str(expected_dark).lower():
+                      print('V115_DARK_SWITCH',stage,'class',candidate.get('class'),'bounds',route_bounds(candidate),'checked',expected_dark,flush=True)
+                      return r,candidate
+                  time.sleep(.8)
+              dark_diag(stage,r)
+              raise AssertionError('Expected visible uniquely associated dark toggle/Swiss state not verified: '+stage)
+          def dark_capture(name):
+              # Validate actual captured PNG, not a second render. Source SwissDarkColors.surface
+              # is #171819; the masthead's unoccupied right area is tokens.panel in all three actual
+              # light screenshots. Decode only needed rows, stdlib (no new packages).
+              import struct,zlib
+              capture(name)
+              raw=(screen_dir/(name+'.png')).read_bytes(); pos=8; chunks=[]; header=None
+              while pos+12<=len(raw):
+                  size=struct.unpack_from('>I',raw,pos)[0]; kind=raw[pos+4:pos+8]; data=raw[pos+8:pos+8+size]
+                  if kind==b'IHDR': header=struct.unpack('>IIBBBBB',data)
+                  if kind==b'IDAT': chunks.append(data)
+                  if kind==b'IEND': break
+                  pos+=12+size
+              assert header is not None
+              w,h,depth,color,compression,filter_method,interlace=header
+              assert (w,h)==(1080,1920) and depth==8 and color in (2,6) and (compression,filter_method,interlace)==(0,0,0),'Unexpected actual capture format'
+              channels=4 if color==6 else 3; stride=w*channels
+              pixels=zlib.decompress(b''.join(chunks)); assert len(pixels)==h*(stride+1)
+              prior=bytearray(stride); matched=total=0
+              for y in range(151):
+                  start=y*(stride+1); mode=pixels[start]; row=bytearray(pixels[start+1:start+1+stride]); assert 0<=mode<=4
+                  for i in range(stride):
+                      a=row[i-channels] if i>=channels else 0; b=prior[i]; c=prior[i-channels] if i>=channels else 0
+                      if mode==1: delta=a
+                      elif mode==2: delta=b
+                      elif mode==3: delta=(a+b)//2
+                      elif mode==4:
+                          p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+                          delta=a if pa<=pb and pa<=pc else b if pb<=pc else c
+                      else: delta=0
+                      row[i]=(row[i]+delta)&255
+                  if 100<=y<=150:
+                      for x in range(900,1001):
+                          matched+=bytes(row[x*channels:x*channels+3])==b'\x17\x18\x19'; total+=1
+                  prior=row
+              print('V115_DARK_MASTHEAD_PIXELS',name,matched,total,flush=True)
+              assert matched>=int(total*.95),'Actual masthead does not render expected Swiss dark surface'
+          dark_stage='before-switch'
+          try:
+              rows=scroll(rows,'Тёмная тема',up=has(rows,'Стиль'))
+              rows,n=dark_wait_switch(False)
+              dark_stage='physical-click'
+              x1,y1,x2,y2=route_bounds(n)
+              assert 0<=x1<x2<=1080 and 205<=y1<y2<=1650,'Dark switch outside actual app viewport'
+              adb('shell','input','touchscreen','tap',str((x1+x2)//2),str((y1+y2)//2))
+              dark_stage='confirmed-local-state'
+              rows,n=dark_wait_switch(True)
+              dark_stage='fresh-process'
+              # No preference injection; verify independent process recreation and exact local boolean.
+              adb('shell','am','force-stop',package)
+              raw=adb('exec-out','run-as',package,'cat','shared_prefs/dikora_local.xml')
+              pref=ET.fromstring(raw); dark_rows=[e for e in pref if e.get('name')=='dark_theme']
+              assert len(dark_rows)==1 and dark_rows[0].tag=='boolean' and dark_rows[0].get('value')=='true','Dark preference not confirmed on disk'
+              del raw,pref,dark_rows
+              adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+              rows=wait(lambda r:tabs<=labels(r) and has(r,'Погода'),'fresh home after dark preference')
+              dark_stage='home-dark-pixels'
+              dark_capture('17-home-dark')
+              tap(rows,'Настройки',True)
+              rows=wait(lambda r:tabs<=labels(r) and has(r,'Гость · локальный профиль'),'fresh settings after dark preference')
+              rows=scroll(rows,'Тёмная тема')
+              dark_stage='persisted-switch-after-restart'
+              rows,n=dark_wait_switch(True)
+              tap(rows,'Справочник',True)
+              rows=wait(hub,'dark reference hub')
+              dark_stage='reference-dark-pixels'
+              dark_capture('16-reference-hub-dark')
+              notes.append('dark=2 darkFreshProcess=1 darkThemeActualPixels=1')
+          except Exception as e:
+              # Never label a light/partial capture as valid dark evidence. Preserve mandatory screens.
+              for name in ('16-reference-hub-dark','17-home-dark'):
+                  (screen_dir/(name+'.png')).unlink(missing_ok=True)
+              print('V115_DARK_FAILED',dark_stage,type(e).__name__,flush=True)
+              notes.append('dark=NOT_CAPTURED '+type(e).__name__+' stage='+dark_stage)
+          # Optional compact proof is independent of the preceding (already captured) dark proof.
+          # Restore the normal Swiss light baseline via the actual enabled switch, never prefs injection.
+          def compact_diag(stage,r):
+              allowed=tabs|{'Животные','Природа и библиотека','Растения, грибы и сезонные наблюдения','Виды, реальные фото и региональные сведения','Поиск','Регион не выбран · настроить в профиле','Обзор Северной Евразии','Офлайн-обзор','Выбрать хозяйство или угодье'}
+              hits=[]
+              for node in r:
+                  vals={normalized(node.get(k,'')) for k in ('text','content-desc')}
+                  known=sorted(vals&allowed)
+                  if known or node.get('scrollable')=='true':
+                      hits.append((known,route_node_info(node),node.get('selected')=='true',node.get('scrollable')=='true',[(route_node_info(a),a.get('selected')) for a in route_ancestors(node)[:2]]))
+              print('V115_COMPACT_DIAG',stage,repr(hits[:20])[:3500],flush=True)
+          def compact_wait(stage,predicate):
+              deadline=time.monotonic()+35; r=[]
+              while time.monotonic()<deadline:
+                  try:
+                      r=nodes()
+                      if predicate(r):
+                          print('V115_COMPACT_STAGE_OK',stage,flush=True)
+                          return r
+                  except (subprocess.SubprocessError,ET.ParseError): pass
+                  time.sleep(.8)
+              compact_diag(stage,r)
+              raise AssertionError('Compact actual stage not verified: '+stage)
+          def compact_tabs(r):
+              # Actual role may be generic View; choose nearest explicit selected or clickable ancestor of exact
+              # tab label only in the actual dock region. Do not select the identical page title.
+              w,h=dimensions(); result={}
+              for label in sorted(tabs):
+                  matches={}
+                  for child in dark_exact(r,label):
+                      cb=route_bounds(child)
+                      if cb is None or cb[1]<h*.55: continue
+                      parent=next((x for x in [child]+route_ancestors(child) if x.get('clickable')=='true' or x.get('selected')=='true'),None)
+                      if parent is None or parent.get('enabled')!='true' or parent.get('scrollable')=='true': continue
+                      # A selected Role.Tab is deliberately not clickable in Android accessibility.
+                      # Require the actual explicit state; do not infer selection from its geometry.
+                      if parent.get('selected') not in ('false','true') or parent.get('clickable') not in ('false','true'): continue
+                      if parent.get('selected')=='false' and parent.get('clickable')!='true': continue
+                      pb=route_bounds(parent)
+                      if pb is None: continue
+                      x1,y1,x2,y2=pb; a,b,c,d=cb
+                      if not (0<=x1<=a<c<=x2<=w and h*.55<=y1<=b<d<=y2<=h and x2-x1>=130 and y2-y1>=130): continue
+                      matches[parent]=child
+                  if len(matches)!=1: return None
+                  result[label]=next(iter(matches))
+              if len(set(result.values()))!=len(tabs): return None
+              if sum(n.get('selected')=='true' for n in result.values())!=1: return None
+              boxes=[route_bounds(n) for n in result.values()]
+              if any(max(a[0],b[0])<min(a[2],b[2]) and max(a[1],b[1])<min(a[3],b[3]) for i,a in enumerate(boxes) for b in boxes[i+1:]): return None
+              return result
+          def compact_destination(r,label,marker):
+              d=compact_tabs(r)
+              if d is None or d[label].get('selected')!='true': return False
+              dock_top=min(route_bounds(n)[1] for n in d.values())
+              return any(marker in normalized(v) and route_bounds(n) is not None and
+                         route_bounds(n)[1]<route_bounds(n)[3]<=dock_top+2
+                         for n in r for v in (n.get('text',''),n.get('content-desc','')))
+          def compact_map_heading(r):
+              d=compact_tabs(r)
+              if d is None or d['Карта'].get('selected')!='true': return False
+              v=compact_viewport(r,d)
+              if v is None: return False
+              x1,y1,x2,y2=v; found=[]
+              for n in dark_exact(r,'Карта'):
+                  b=route_bounds(n)
+                  if b is not None and x1<=b[0]<b[2]<=x2 and y1<=b[1]<b[3]<=y2: found.append(n)
+              return len(found)==1
+          def compact_viewport(r,dock):
+              w,h=dimensions(); dock_top=min(route_bounds(n)[1] for n in dock.values()); candidates=[]
+              for n in r:
+                  b=route_bounds(n)
+                  if b is not None and n.get('scrollable')=='true' and b[2]-b[0]>=w*.6 and b[3]-b[1]>=180 and b[3]<=dock_top+2:
+                      candidates.append(b)
+              return max(candidates,key=lambda b:b[3]-b[1]) if candidates else None
+          def compact_card_visible(r,title,subtitle):
+              dock=compact_tabs(r)
+              if dock is None: return False
+              viewport=compact_viewport(r,dock)
+              if viewport is None: return False
+              vx1,vy1,vx2,vy2=viewport
+              labels_here=dark_exact(r,title); details=dark_exact(r,subtitle)
+              if not labels_here and not details:
+                  # Android accessibility may merge the exact two text values onto a clickable card.
+                  merged=dark_exact(r,normalized(title+' '+subtitle))
+                  if len(merged)!=1: return False
+                  candidate=merged[0]; a,b,c,d=route_bounds(candidate)
+                  return (candidate.get('clickable')=='true' and candidate.get('enabled')=='true' and
+                          candidate.get('scrollable')!='true' and candidate.get('class') in ('android.widget.Button','android.view.View') and
+                          vx1<=a<c<=vx2 and vy1+3<=b<d<=vy2-3)
+              if len(labels_here)!=1 or len(details)!=1: return False
+              title_node,detail_node=labels_here[0],details[0]
+              if not all(vx1<=a<c<=vx2 and vy1+3<=b<d<=vy2-3 for a,b,c,d in (route_bounds(title_node),route_bounds(detail_node))): return False
+              parent=next((n for n in [title_node]+route_ancestors(title_node) if n.get('clickable')=='true'),None)
+              if parent is None or parent.get('enabled')!='true' or parent.get('scrollable')=='true': return False
+              # Same real card, not two unrelated matching labels.
+              return parent is detail_node or parent in route_ancestors(detail_node)
+          def compact_setting(kind):
+              raw=adb('shell','wm',kind).decode('utf-8','replace')
+              pattern=r'(?m)^Override '+kind+r':\s*([^\r\n]+)'
+              hit=re.search(pattern,raw)
+              return hit.group(1).strip() if hit else None
+          def compact_png(name):
+              import struct
+              capture(name)
+              data=(screen_dir/(name+'.png')).read_bytes()
+              w,h=struct.unpack('>II',data[16:24])
+              assert w==880 and h>=1500,'Captured compact framebuffer is not 880px portrait'
+              print('V115_COMPACT_PNG',name,w,h,flush=True)
+          compact_stage='remember-display'; original_size=None; original_density=None; original_font=None; recorded=False; light_confirmed=False
+          try:
+              original_size=compact_setting('size'); original_density=compact_setting('density')
+              original_font=adb('shell','settings','get','system','font_scale').decode().strip()
+              assert original_size is None or re.fullmatch(r'\d+x\d+',original_size)
+              assert original_density=='440','Compact baseline density not confirmed'
+              assert original_font=='null' or re.fullmatch(r'\d+(?:\.\d+)?',original_font)
+              recorded=True
+              print('V115_COMPACT_BASELINE','sizeOverride',original_size,'densityOverride',original_density,'fontScale',original_font,flush=True)
+              compact_stage='restore-swiss-light-before-resize'
+              # Start/recover current activity only; all prior mandatory work is already persisted.
+              adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+              rows=compact_wait('normal-five-tabs-before-light-restore',lambda r:tabs<=labels(r))
+              tap(rows,'Настройки',True)
+              rows=compact_wait('normal-settings-before-light-restore',lambda r:tabs<=labels(r) and has(r,'Гость · локальный профиль'))
+              rows=scroll(rows,'Тёмная тема')
+              if dark_exact(rows,'Палитра: Swiss · Тёмная'):
+                  rows,n=dark_wait_switch(True)
+                  x1,y1,x2,y2=route_bounds(n)
+                  assert 0<=x1<x2<=1080 and 205<=y1<y2<=1650,'Light restore target outside normal viewport'
+                  adb('shell','input','touchscreen','tap',str((x1+x2)//2),str((y1+y2)//2))
+              rows,n=dark_wait_switch(False); light_confirmed=True
+              compact_stage='resize-and-relaunch'
+              adb('shell','am','force-stop',package)
+              raw=adb('exec-out','run-as',package,'cat','shared_prefs/dikora_local.xml')
+              pref=ET.fromstring(raw); dark_rows=[e for e in pref if e.get('name')=='dark_theme']
+              assert not dark_rows or (len(dark_rows)==1 and dark_rows[0].tag=='boolean' and dark_rows[0].get('value')=='false'),'Light theme not confirmed on disk'
+              del raw,pref,dark_rows
+              adb('shell','wm','size','880x2320')
+              adb('shell','settings','put','system','font_scale','2.0')
+              adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+              compact_stage='actual-display-configuration'
+              # Verify actual system qualifiers and current framebuffer independently of requested overrides.
+              for _ in range(20):
+                  size=compact_setting('size'); density=compact_setting('density')
+                  font=adb('shell','settings','get','system','font_scale').decode().strip()
+                  config=adb('shell','am','get-config').decode('utf-8','replace')
+                  w,h=dimensions()
+                  width_ok=bool(re.search(r'(?:^|[- ])w320dp(?:[- \r\n]|$)',config))
+                  if size is not None and size.startswith('880x') and density=='440' and font in ('2','2.0') and width_ok and w==880 and h>=1500:
+                      break
+                  time.sleep(.6)
+              else: raise AssertionError('Actual compact override/qualifiers/framebuffer not confirmed')
+              # Current activity's actual configuration, not merely Settings.System. Restrict output to booleans.
+              activity=adb('shell','dumpsys','activity','top',timeout=30).decode('utf-8','replace')
+              activities=re.split(r'(?m)^\s*ACTIVITY ',activity)
+              configs=[]
+              for section in activities:
+                  if not section.startswith(package+'/'): continue
+                  for line in section.splitlines():
+                      if not re.search(r'(?i)\b(?:mCurrentConfig(?:uration)?|mConfiguration|mLastReportedConfig(?:uration)?|mGlobalConfig)\b',line): continue
+                      hit=re.search(r'\{\s*(\d+(?:\.\d+)?)\s+[^}]*\bw320dp\b[^}]*\}',line)
+                      if hit: configs.append(float(hit.group(1)))
+              print('V115_COMPACT_CONFIG','sizeOverride',size,'densityOverride',density,'fontScaleSetting',font,'widthQualifier',width_ok,'framebuffer',(w,h),'liveActivityFontScale2',2.0 in configs,flush=True)
+              assert 2.0 in configs,'Actual app configuration font scale 2.0 not verified'
+              compact_stage='five-selectable-dock-tabs'
+              rows=compact_wait(compact_stage,lambda r:compact_tabs(r) is not None)
+              dock=compact_tabs(rows); assert dock is not None
+              print('V116_COMPACT_DOCK',[(label,route_bounds(n),n.get('selected'),n.get('clickable')) for label,n in sorted(dock.items())],flush=True)
+              # Prove each destination is physically tappable while UNselected and that the
+              # accessibility-selected state moves to that exact cell with real page content.
+              markers={'Карта':'Обзор Северной Евразии','Сообщество':'Локальная подготовка · сетевые функции не подключены',
+                       'Настройки':'Гость · локальный профиль','Главная':'Погода','Справочник':'Животные'}
+              order=['Карта','Сообщество','Настройки','Главная','Справочник']
+              if dock[order[0]].get('selected')=='true': order[0],order[1]=order[1],order[0]
+              visited=set()
+              for label in order:
+                  compact_stage='physical-dock-tab-'+label
+                  dock=compact_tabs(rows); assert dock is not None
+                  target=dock[label]
+                  assert target.get('selected')=='false' and target.get('clickable')=='true'
+                  prior=next(k for k,n in dock.items() if n.get('selected')=='true')
+                  x1,y1,x2,y2=route_bounds(target)
+                  adb('shell','input','touchscreen','tap',str((x1+x2)//2),str((y1+y2)//2))
+                  if label=='Карта':
+                      rows=compact_wait(compact_stage,compact_map_heading)
+                      compact_stage='physical-dock-map-overview-reachable'
+                      for attempt in range(13):
+                          if compact_destination(rows,label,markers[label]): break
+                          if attempt==12:
+                              compact_diag(compact_stage,rows)
+                              raise AssertionError('Compact overview inaccessible')
+                          d=compact_tabs(rows); assert d is not None and d[label].get('selected')=='true'
+                          v=compact_viewport(rows,d); assert v is not None
+                          x1,y1,x2,y2=v; x=(x1+x2)//2
+                          adb('shell','input','swipe',str(x),str(int(y1+(y2-y1)*.80)),str(x),str(int(y1+(y2-y1)*.30)),'350')
+                          time.sleep(.7); rows=nodes()
+                      print('V128_COMPACT_MAP_OVERVIEW_REACHABLE',flush=True)
+                  else:
+                      rows=compact_wait(compact_stage,lambda r:compact_destination(r,label,markers[label]))
+                  dock=compact_tabs(rows); assert dock is not None
+                  assert dock[prior].get('selected')=='false' and dock[prior].get('clickable')=='true'
+                  visited.add(label)
+                  print('V116_COMPACT_TAB_SELECTED',label,'previous',prior,route_bounds(dock[label]),flush=True)
+              assert visited==tabs
+              print('V116_COMPACT_FIVE_PHYSICAL_TABS_PASS',flush=True)
+              compact_stage='reference-hub-top'
+              rows=compact_wait(compact_stage,lambda r:not has(r,'Поиск') and compact_card_visible(r,'Животные','Виды, реальные фото и региональные сведения'))
+              compact_png('18-reference-hub-320dp-200pct-top')
+              compact_stage='reference-hub-bottom'
+              for _ in range(12):
+                  if compact_card_visible(rows,'Природа и библиотека','Растения, грибы и сезонные наблюдения'): break
+                  dock=compact_tabs(rows); viewport=compact_viewport(rows,dock) if dock is not None else None
+                  if viewport is None: compact_diag(compact_stage,rows); raise AssertionError('No real compact content scroll viewport')
+                  x1,y1,x2,y2=viewport; x=(x1+x2)//2; start=int(y1+(y2-y1)*.80); end=int(y1+(y2-y1)*.30)
+                  adb('shell','input','swipe',str(x),str(start),str(x),str(end),'350'); time.sleep(.7); rows=nodes()
+              else: compact_diag(compact_stage,rows); raise AssertionError('Actual lower nature card text not fully reachable')
+              assert not has(rows,'Поиск')
+              compact_png('19-reference-hub-320dp-200pct-bottom')
+              notes.append('compact=2 compactActualWidthDp=320 compactActualFontScale=2.0 compactLightRestored=1 compactFivePhysicalTabs=1')
+          except Exception as e:
+              for name in ('18-reference-hub-320dp-200pct-top','19-reference-hub-320dp-200pct-bottom'):
+                  (screen_dir/(name+'.png')).unlink(missing_ok=True)
+              print('V115_COMPACT_FAILED',compact_stage,type(e).__name__,'lightConfirmed',light_confirmed,flush=True)
+              notes.append('compact=NOT_CAPTURED '+type(e).__name__+' stage='+compact_stage)
+          finally:
+              # Restore the actual prior override and exact font setting, even after optional failure.
+              # No production preference injection, and never retry a dark/light write automatically.
+              if recorded:
+                  try:
+                      adb('shell','am','force-stop',package)
+                      adb('shell','wm','size',original_size if original_size is not None else 'reset')
+                      if original_font=='null': adb('shell','settings','delete','system','font_scale')
+                      else: adb('shell','settings','put','system','font_scale',original_font)
+                      adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+                      assert compact_setting('size')==original_size and compact_setting('density')==original_density
+                      assert adb('shell','settings','get','system','font_scale').decode().strip()==original_font
+                      print('V115_COMPACT_DISPLAY_RESTORED',flush=True)
+                      notes.append('compactDisplayRestored=1')
+                  except Exception as e:
+                      print('V115_COMPACT_DISPLAY_RESTORE_FAILED',type(e).__name__,flush=True)
+                      notes.append('compactDisplayRestored=NOT_VERIFIED')
+          adb('shell','rm','-f','/data/local/tmp/dv-v1.xml')
+          assert adb('shell','pidof',package).strip()
+          assert len(list(screen_dir.glob('*.png')))>=38
+          receipt='V116_SYNTHETIC_LAUNCH_PASS api35 fiveTabs=1 referenceVerticalHub=1 animals=1 fish=1 bundledMap=1 grounds=1 preparation=1 communityLocal=1 settings=1 weatherOffline=1 details2=1 generalReference=1 moonOffline=1 nature=1 fieldTools=1 ordinaryGearSaveReopen=1 localRouteSaveReopen=1 localRouteNullCoordinates=1 localRouteFreshProcess=1 localRouteSoftwareImeVisible=1 localRouteImeViewport=1 localRouteImeClosedAfterAdd=1 localDiaryDraftEdited=1 localDiarySoftwareImeSave=1 localDiaryImeViewport=1 localDiaryImeClosedAfterSave=1 localDiaryActiveReopen=1 localDiaryCompletedReopen=1 localDiaryDbExactNote=1 worldOverviewBundledHash=1 worldOverviewOpenCloseReopen=1 worldOverviewActualPixels=1 worldOverviewLicense=1 worldCacheBoundaryActual=1 c005LegalSourcesVisible=1 c006GroundsLegalVisible=1 groundEvidenceActual=1 c006LocalPublicationsVisible=1 preparationRenameFreshProcess=1 actualScreens='+str(len(list(screen_dir.glob('*.png'))))+' onlineMapConsent=0 physicalPhone=0 runnerDebugSignatureOnly=1 '+ ' '.join(notes)
+          Path(sys.argv[1]).write_text(receipt+'\n',encoding='utf-8')
+          print(receipt)
+          PYCODE
+          adb logcat -d -b crash -t 300 > "$RUNNER_TEMP/pilot-crash.log"
+          ! grep -F 'ru.dikora.app.v1preview' "$RUNNER_TEMP/pilot-crash.log"
+          touch "$RUNNER_TEMP/pilot-evidence/smoke-pass"
+      - name: Require actual compact navigation and both compact captures
+        shell: bash
+        run: |
+          set -euo pipefail
+          ev="$RUNNER_TEMP/pilot-evidence"
+          grep -F 'compact=2 compactActualWidthDp=320 compactActualFontScale=2.0 compactLightRestored=1 compactFivePhysicalTabs=1' "$ev/smoke.txt"
+          grep -F 'compactDisplayRestored=1' "$ev/smoke.txt"
+          test -s "$ev/screens/18-reference-hub-320dp-200pct-top.png"
+          test -s "$ev/screens/19-reference-hub-320dp-200pct-bottom.png"
+          echo V128_COMPACT_ACTUAL_REQUIRED_PASS
+      - name: Encrypt private APK only after manifest and emulator verification
+        id: encrypt
+        shell: bash
+        run: |
+          set -euo pipefail
+          ev="$RUNNER_TEMP/pilot-evidence"
+          test -f "$ev/manifest-pass" && test -f "$ev/smoke-pass"
+          cert="$RUNNER_TEMP/recipient-cert.pem"
+          cat > "$cert" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEPTCCAqWgAwIBAgIUanI+hdezqnPspk9PEoOgjO+KpVkwDQYJKoZIhvcNAQEL
+          BQAwLjEsMCoGA1UEAwwjREFMVkVURVIgUHJldmlldyBBcnRpZmFjdCBSZWNpcGll
+          bnQwHhcNMjYxMjMwMTAyNzU4WhcNMjcxMjMwMTAyNzU4WjAuMSwwKgYDVQQDDCNE
+          QUxWRVRFUiBQcmV2aWV3IEFydGlmYWN0IFJlY2lwaWVudDCCAaIwDQYJKoZIhvcN
+          AQEBBQADggGPADCCAYoCggGBAK+NsUZV3XJysqHIN7TZnunPxn9FM4tqNbJUuJz0
+          MjAlKH2CbXxfFfVjzS/6knHHbBr/xicrYcVHM0cLgiaq7M+b5YiMyfCUyGiGXQX5
+          1JiyP/aqU+x5uwWI03cxjTiVjPdrXVBJutALAFRD8khj2/fTjj0erirDxQRgS7MU
+          qbC2pQBN0syg5Sz5K5rS+kcWvrwPKfyrk52LSkzT5Jfk/l/rMs9NWADsYo4uFf/K
+          AsqGTXq3JJhS2eeR+b+/97+wPTKk0WBYnXa5XiHlbmPqGZbtOqXLuArVnqg305sQ
+          lNYbEhouXvnlWOg8kVzxlElXbJkNBn86F0ocazwH4p+kxA29PVwyH6tsMaH06G7K
+          rXT2djLxEBQUblAlpelPdYIYZ36nRIRPIiFJlt8NxI8+5X9dSgfA7u6lkdQ9aJIU
+          0i7LK13X5u4H+WNNkHgi97fRISa8tvpLyR/B63EdCRkHjZcqD5liFyQZbsdjyAs9
+          hvfmL9VXH7/ChqdRhbLHQbyGdQIDAQABo1MwUTAdBgNVHQ4EFgQUXUAOUWK7hKaP
+          nIf/7UX2119m/TcwHwYDVR0jBBgwFoAUXUAOUWK7hKaPnIf/7UX2119m/TcwDwYD
+          VR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAfTMUNk5/PSLnWg59vzL4
+          hqL0CPor4gqDMH8DD9MHmtp9eJ0KVnL/8Z7sXkNCJjqTCgQfwswEkRikOga/HmC/
+          MUS0zLPqiWd76UBAX2sQqPMASuIzz4Nak4gHPS26HV6RWXTcL39WSJjIEAt41XUS
+          ASaQnpufTnOAX8I8lymp0PfgbkOSFe2NEyZuJ8DP/QSNcPmerpuHRCpAebU9wTnF
+          +fF1TAYqwt/jy7M6JvkD8lNaqW9p8swMxyDx8n3OvD2D/TMjeUUoZuGtV+xCaeLF
+          dsty61TXvplT/OVYL9e3w330B8b6a3v5qTnQlnPFY5NztE/q4GGeVJYHKfOwCaIA
+          1LTSzlFs4bHQlBsJv9nDVfHb/tTJkzVLOJLfyOEx/1iOAGXO5uEB7hoCWalyuVHs
+          ZcnFLvSuhP2F+RkUvFARuulWMGK77ZRrRkbAybGDZ68jQVmMlFzx4JenMgqbNX7A
+          fijQAMqbV2yUHJr/3oDCUmAvJ2rpef5ZHuNrG4xAmN3+
+          -----END CERTIFICATE-----
+          CERT
+          test "$(openssl x509 -in "$cert" -noout -fingerprint -sha256 | cut -d= -f2)" = '37:59:7D:00:9F:F3:C7:C7:68:65:9D:AE:50:B6:58:87:AD:13:8A:21:1C:B8:53:66:7D:CC:E9:C4:AD:85:C9:64'
+          openssl x509 -in "$cert" -checkend 0 -noout
+          out="$RUNNER_TEMP/private-pilot-upload"
+          mkdir -p "$out"
+          openssl cms -encrypt -aes-256-gcm -binary -in app/build/outputs/apk/debug/app-debug.apk -outform DER -out "$out/pilot.apk.cms" "$cert"
+          (cd "$out"; sha256sum pilot.apk.cms > cms-sha256.txt)
+          cp "$ev/"{source.txt,apk-sha256.txt,apk-bytes.txt,debug-signature.txt,manifest-policy.json,badging.txt,resolved-cache-sha256.txt,zipalign.txt,smoke.txt,native-allowlist.txt} "$out/"
+          test "$(find "$out" -maxdepth 1 -type f -name '*.apk' -o -name '*.aab' | wc -l)" = 0
+          test -s "$out/pilot.apk.cms"
+          cat "$out/cms-sha256.txt"
+          mkdir -p "$RUNNER_TEMP/v1-chunks" "$RUNNER_TEMP/v1-receipts"
+          split -b 20m -d -a 2 "$out/pilot.apk.cms" "$RUNNER_TEMP/v1-chunks/chunk-"
+          cp "$out/"*.txt "$out/"*.json "$RUNNER_TEMP/v1-receipts/"
+          (cd "$RUNNER_TEMP/v1-chunks"; sha256sum chunk-* > "$RUNNER_TEMP/v1-receipts/chunks-sha256.txt")
+          count="$(find "$RUNNER_TEMP/v1-chunks" -maxdepth 1 -type f | wc -l)"
+          test "$count" -ge 1 && test "$count" -le 8
+          mkdir -p "$RUNNER_TEMP/v116-aggregate-capture-cms"
+          python3 - "$ev" "$RUNNER_TEMP/v116-aggregate-capture.zip" <<'PY'
+          import sys,zipfile
+          from pathlib import Path
+          ev=Path(sys.argv[1]); files=sorted((ev/'screens').glob('*.png'))
+          mandatory={x+'.png' for x in ['01-home-light', '02-weather-hub', '03-reference-hub-light', '04-animals', '05-animal-detail', '06-fish', '07-fish-detail', '08-general-reference', '09-map', '10-grounds', '11-preparation', '12-community', '13-settings-light', '22-moon-offline', '23-nature-hub', '24-nature-plants', '25-nature-plant-detail', '26-map-tools', '27-compass', '28-barometer', '29-coordinate-converter', '30-gear-list', '31-gear-editor', '32-gear-saved', '33-route-list', '34-route-editor', '35-route-saved', '36-route-ime-visible', '37-diary-list', '38-diary-editor-ime', '39-diary-active-saved', '40-diary-completed-reopen', '41-community-publications-local', '42-settings-region-picker', '43-settings-legal-sources', '44-grounds-legal-detail','45-world-overview-license','46-world-overview-reopened']}
+          optional={x+'.png' for x in ['14-settings-appearance', '15-appearance-editor', '16-reference-hub-dark', '17-home-dark', '18-reference-hub-320dp-200pct-top', '19-reference-hub-320dp-200pct-bottom', '20-fish-gallery-second', '21-fish-gallery-credit']}
+          actual={p.name for p in files}
+          assert mandatory<=actual<=mandatory|optional,(sorted(mandatory-actual),sorted(actual-mandatory-optional))
+          assert len(actual)==len(files) and 38<=len(files)<=46
+          import re
+          receipt=(ev/'smoke.txt').read_text()
+          assert all(marker in receipt for marker in ('localRouteSaveReopen=1','localRouteNullCoordinates=1','localRouteFreshProcess=1','localRouteSoftwareImeVisible=1','localRouteImeViewport=1','localRouteImeClosedAfterAdd=1','localDiaryDraftEdited=1','localDiarySoftwareImeSave=1','localDiaryActiveReopen=1','localDiaryCompletedReopen=1','localDiaryDbExactNote=1','worldOverviewBundledHash=1','worldOverviewOpenCloseReopen=1','worldOverviewActualPixels=1','worldOverviewLicense=1','c005LegalSourcesVisible=1','c006GroundsLegalVisible=1','groundEvidenceActual=1','c006LocalPublicationsVisible=1','preparationRenameFreshProcess=1','moscowFishPrimarySourceActual=1','moscowFishPickerActual=1'))
+          match=re.search(r'\bactualScreens=(\d+)\b',receipt)
+          assert match and int(match.group(1))==len(files), (match.group(1) if match else None,len(files))
+          for p in files:
+              assert 1000<p.stat().st_size<10*1024*1024
+              with p.open('rb') as f: assert f.read(8)==b'\x89PNG\r\n\x1a\n'
+          with zipfile.ZipFile(sys.argv[2],'w',zipfile.ZIP_DEFLATED) as z:
+              for p in files: z.write(p,p.name)
+              for n in ('source.txt','smoke.txt','apk-sha256.txt','manifest-policy.json'): z.write(ev/n,n)
+              z.writestr('provenance.txt','Actual Android 15 emulator capture of runner-signed build, not a physical phone or locally re-signed user copy. No online map consent. Route, gear and diary data are synthetic; named route point has no coordinates. Diary editing was of the draft only; the saved note was independently verified after process restart. No physical navigation. Route input used actual visible software IME; scroll viewport and full Add button verified above real IME inset, then production Add closed IME. Diary used actual visible software IME at title and note, verified clipped viewport and full enabled Save parent above actual IME, physically tapped once, and positively verified WM source/window immediately hidden before confirming persisted active and completed note. Physical world preview is a packaged local static Natural Earth illustration, not navigation; actual visible license and non-navigation scope, physical open-close-reopen and real raster color anchors verified.\n')
+          with zipfile.ZipFile(sys.argv[2]) as z: assert z.testzip() is None
+          PY
+          openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/v116-aggregate-capture.zip" -outform DER -out "$RUNNER_TEMP/v116-aggregate-capture-cms/capture.zip.cms" "$cert"
+          (cd "$RUNNER_TEMP/v116-aggregate-capture-cms"; sha256sum capture.zip.cms > cms-sha256.txt)
+          printf 'V114_CAPTURE_ZIP '; sha256sum "$RUNNER_TEMP/v116-aggregate-capture.zip" | cut -d' ' -f1
+          echo "part_count=$count" >> "$GITHUB_OUTPUT"
+          printf "V1_CMS_PARTS=%s\n" "$count"
+      - name: Upload encrypted actual emulator screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v116-aggregate-screens-cms
+          path: ${{ runner.temp }}/v116-aggregate-capture-cms/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload small verified receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-receipts
+          path: ${{ runner.temp }}/v1-receipts/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 00
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 1 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-00
+          path: ${{ runner.temp }}/v1-chunks/chunk-00
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 01
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 2 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-01
+          path: ${{ runner.temp }}/v1-chunks/chunk-01
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 02
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 3 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-02
+          path: ${{ runner.temp }}/v1-chunks/chunk-02
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 03
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 4 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-03
+          path: ${{ runner.temp }}/v1-chunks/chunk-03
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 04
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 5 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-04
+          path: ${{ runner.temp }}/v1-chunks/chunk-04
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 05
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 6 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-05
+          path: ${{ runner.temp }}/v1-chunks/chunk-05
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 06
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 7 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-06
+          path: ${{ runner.temp }}/v1-chunks/chunk-06
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload encrypted CMS chunk 07
+        if: ${{ fromJSON(steps.encrypt.outputs.part_count) >= 8 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v1-cms-07
+          path: ${{ runner.temp }}/v1-chunks/chunk-07
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup raw package and emulator captures
+        if: always()
+        shell: bash
+        run: |
+          rm -f app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/v116-aggregate-capture.zip"
+          rm -rf "$RUNNER_TEMP/pilot-evidence/screens"
+
