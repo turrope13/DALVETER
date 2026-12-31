@@ -1,0 +1,244 @@
+name: DALVETER V208 UX002 stage A selective visual integration (117 exact methods)
+on:
+  push:
+    branches: ['integration/dalveter-v208-ux002-stage-a-20261231']
+    paths: ['.github/workflows/petro-v208-ux002-stage-a.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-stage-a:
+    if: github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == 'ec25df493d37f24514e34a8555f5550d0783a038' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin stage A source, exact donor paths, protected baseline and tools
+        id: source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'ec25df493d37f24514e34a8555f5550d0783a038'
+          test "$(git rev-parse 'ec25df493d37f24514e34a8555f5550d0783a038^{tree}')" = 'ae1a509066564c1ed00895e32da487e8ff0fb782'
+          test "$(git rev-parse 'ec25df493d37f24514e34a8555f5550d0783a038^1')" = 'de63be6e9d7ee7c752acc2fd62a227156771a0de'
+          git diff --name-only 'de63be6e9d7ee7c752acc2fd62a227156771a0de' 'ec25df493d37f24514e34a8555f5550d0783a038' | LC_ALL=C sort > "$RUNNER_TEMP/v208-actual"
+          cat > "$RUNNER_TEMP/v208-expected" <<'PATHS'
+          app/src/main/java/ru/dikora/app/ui/map/V1FieldMapScreen.kt
+          app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt
+          app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt
+          app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt
+          app/src/main/java/ru/dikora/app/ui/screens/MapFieldTools.kt
+          app/src/main/java/ru/dikora/app/ui/screens/ReferenceComponents.kt
+          app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Settings.kt
+          app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt
+          app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureLibrary.kt
+          app/src/main/java/ru/dikora/app/ui/screens/ReleaseV110OrdinaryGearScreen.kt
+          app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt
+          app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalRouteScreen.kt
+          app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1HuntingGroundsScreen.kt
+          app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1PreparationScreen.kt
+          PATHS
+          cmp "$RUNNER_TEMP/v208-actual" "$RUNNER_TEMP/v208-expected"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53004614302" | jq -e '.head_sha=="de542d9eec6229b4f387b1b86ddfdc78a18e03d4" and .conclusion=="success"' >/dev/null
+          git checkout --detach 'ec25df493d37f24514e34a8555f5550d0783a038'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/map/V1FieldMapScreen.kt)" = e426bdb6beda76155137c56b17b88021360a759b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = 5a3f6569b6a03bae3f58fd4f0efddefb34555e8e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = 7559a0c3996ba36b38380b968f39df9e14b6a39c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt)" = 093f8da4bdc753f612bd102b2f05aadbdc782704
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/MapFieldTools.kt)" = 069034c8ccacf4bc2f150cdf7a8cad937f6eac99
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReferenceComponents.kt)" = d4d8166959e7f140b3388740acd6a11308ce106c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Settings.kt)" = b3cca5034e2ae852bdaf56f3addcecd115aacde5
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt)" = 8bdea4914b4deeed82a41f61a71c2fcaebf0e57a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureLibrary.kt)" = 1a5873e06de90ab4e6d16f842b1edc79beacbfe7
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV110OrdinaryGearScreen.kt)" = e9b6d62f23982e3a854e890a3467c1d7293ddc88
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt)" = 3944b34949cfe37d0f7c2c4be61e3308faf803ac
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalRouteScreen.kt)" = a0158b378a57a97f953a74080d7b73044567553c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1HuntingGroundsScreen.kt)" = 5601d128d59de0dd9f9de785efb718584de7b79e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1PreparationScreen.kt)" = 44ef88ceeb6e55293457e6c3ac2fd35e6a762a3b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = d4114139fb8e933360bd66b242a7b5be9fa77341
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 0ba659b482b74d0f8e597deafb6599b09580d43b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = a9f4e96623531145a0cecdea6841cf11fb9269c4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = 16bf1d04efd6e2026059e1dd08af1fafb13992e6
+
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo V208_STAGE_A_SOURCE_PINNED noHomeWeatherChange1 noFavorite1 noBackupChange1
+      - name: Verify root exact 1
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV102RootUiTest'
+          rc=$?
+          set -e
+          mkdir -p "$RUNNER_TEMP/v208-results/root"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v208-results/root/"
+          test "$rc" -eq 0
+      - name: Verify settings exact 11
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV102CompactUiTest' --tests 'ru.dikora.app.ui.ReleaseV102SettingsUiTest' --tests 'ru.dikora.app.ui.ReleaseV102SettingsLicensesAccessUiTest' --tests 'ru.dikora.app.ui.ReleaseNextAppearanceGridUiTest' --tests 'ru.dikora.app.ui.ReleaseNextAppearanceGridNormalUiTest' --tests 'ru.dikora.app.ui.screens.AppearanceSaveJumpUiTest' --tests 'ru.dikora.app.ui.V165SystemChromeUiTest' --tests 'ru.dikora.app.ui.FishingSourcesSettingsUiTest'
+          rc=$?
+          set -e
+          mkdir -p "$RUNNER_TEMP/v208-results/settings"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v208-results/settings/"
+          test "$rc" -eq 0
+      - name: Verify map-routes exact 22
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V1FieldMapScreenTest' --tests 'ru.dikora.app.ui.V1FieldMapOverviewLayoutTest' --tests 'ru.dikora.app.ui.ReleaseMapFieldToolsTest' --tests 'ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest' --tests 'ru.dikora.app.ui.ReleaseV124GroundEvidenceUiTest' --tests 'ru.dikora.app.ui.ReleaseV111LocalRouteRootUiTest' --tests 'ru.dikora.app.ui.ReleaseV111LocalRouteGuardUiTest' --tests 'ru.dikora.app.ui.ReleaseV112RouteDiscardRootUiTest' --tests 'ru.dikora.app.ui.ReleaseV112RouteImeRootUiTest'
+          rc=$?
+          set -e
+          mkdir -p "$RUNNER_TEMP/v208-results/map-routes"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v208-results/map-routes/"
+          test "$rc" -eq 0
+      - name: Verify prep-gear-journal exact 14
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV1PreparationUiTest' --tests 'ru.dikora.app.ui.ReleaseV1PreparationTemplatesUiTest' --tests 'ru.dikora.app.ui.ReleaseV110OrdinaryGearRootUiTest' --tests 'ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest' --tests 'ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest' --tests 'ru.dikora.app.ui.ReleaseV114DiaryImeRootUiTest' --tests 'ru.dikora.app.ui.ReleaseV142DiaryDateUiTest' --tests 'ru.dikora.app.ui.ReleaseV112CombinedNavigationLockUiTest'
+          rc=$?
+          set -e
+          mkdir -p "$RUNNER_TEMP/v208-results/prep-gear-journal"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v208-results/prep-gear-journal/"
+          test "$rc" -eq 0
+      - name: Verify community exact 19
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.screens.CommunitySwissReferenceUiTest' --tests 'ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest' --tests 'ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest' --tests 'ru.dikora.app.ui.CommunityReadyDraftsUiTest' --tests 'ru.dikora.app.ui.ReleaseV102CommunityReferencesTest'
+          rc=$?
+          set -e
+          mkdir -p "$RUNNER_TEMP/v208-results/community"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v208-results/community/"
+          test "$rc" -eq 0
+      - name: Verify nature-reference exact 12
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV106ReferenceAndLayoutUiTest' --tests 'ru.dikora.app.ui.ReleaseV109NatureLibraryUxA11yUiTest' --tests 'ru.dikora.app.ui.ReleaseV109NatureLibraryUiTest' --tests 'ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest' --tests 'ru.dikora.app.ui.ReleaseV109NatureReviewTest' --tests 'ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest' --tests 'ru.dikora.app.ui.ReleaseV102RussianSpeciesSearchUiTest'
+          rc=$?
+          set -e
+          mkdir -p "$RUNNER_TEMP/v208-results/nature-reference"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v208-results/nature-reference/"
+          test "$rc" -eq 0
+      - name: Verify home-weather exact 21
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V190RegionalNewsUiTest' --tests 'ru.dikora.app.ui.V191ReferenceTypographyUiTest' --tests 'ru.dikora.app.ui.V192NewsPolicyTest' --tests 'ru.dikora.app.ui.V192NewsRegionSwitchUiTest' --tests 'ru.dikora.app.ui.V201HomeButtonUiTest' --tests 'ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest' --tests 'ru.dikora.app.ui.V145HomeModernUiTest' --tests 'ru.dikora.app.ui.V169ReferenceDensityUiTest' --tests 'ru.dikora.app.ui.V182ReferenceViewportUiTest'
+          rc=$?
+          set -e
+          mkdir -p "$RUNNER_TEMP/v208-results/home-weather"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v208-results/home-weather/"
+          test "$rc" -eq 0
+      - name: Verify journey exact 4
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/u001.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.U001JourneyTest'
+          rc=$?
+          set -e
+          mkdir -p "$RUNNER_TEMP/v208-results/journey"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v208-results/journey/"
+          test "$rc" -eq 0
+      - name: Verify matrix exact 13
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/u001.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.U001MatrixTest'
+          rc=$?
+          set -e
+          mkdir -p "$RUNNER_TEMP/v208-results/matrix"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v208-results/matrix/"
+          test "$rc" -eq 0
+      - name: Require exact stage A methods
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,glob,os,hashlib,xml.etree.ElementTree as ET
+          expected_by_group=json.loads('{"root":{"ru.dikora.app.ui.ReleaseV102RootUiTest":["newTopLevelDestinationsAndIndependentReferenceTabs"]},"settings":{"ru.dikora.app.ui.ReleaseV102CompactUiTest":["enlargedTabsPreserveTextAndTouchTargets"],"ru.dikora.app.ui.ReleaseV102SettingsUiTest":["guestSettingsUseConfirmedLocalStoresAndActualAppearanceEditor"],"ru.dikora.app.ui.ReleaseV102SettingsLicensesAccessUiTest":["settingsOpensNaturalEarthRawNoticeAndReturns","compactSettingsLicenseRouteUsesActual320dpAnd200PercentConfiguration"],"ru.dikora.app.ui.ReleaseNextAppearanceGridUiTest":["savedSwissChoiceAt320"],"ru.dikora.app.ui.ReleaseNextAppearanceGridNormalUiTest":["savedSwissChoiceAt390"],"ru.dikora.app.ui.screens.AppearanceSaveJumpUiTest":["jumpOnlyScrollsAndInlineReviewCancelAndPhysicalConfirmationRemainExplicit","shortViewportAtDoubleFontKeepsInlineApplyReachableAndInvalidDraftUnsaved"],"ru.dikora.app.ui.V165SystemChromeUiTest":["appThemeControlsStatusAndNavigationIconContrast"],"ru.dikora.app.ui.FishingSourcesSettingsUiTest":["noFishingReferenceOnWelcome","settingsFallbackOpensOnlyAfterTappingAnOfficialLink"]},"map-routes":{"ru.dikora.app.ui.V1FieldMapScreenTest":["firstOpenShowsBundledOverviewAndDirectoryWithoutNetworkOrDownload","selectedGroundOfficeIsPointNotBoundaryAndOnlyEntersOnlineAfterConsent","antimeridianOverviewAndUnsupportedLocationsAreHonest"],"ru.dikora.app.ui.V1FieldMapOverviewLayoutTest":["daylightOverviewZoomsPansAndReturnsWithoutNetwork","nightOverviewKeepsTheSameFrameControls","narrowWidthAnd200PercentFontKeepsOverviewControls","pointOutsideTheBundledExtentIsNotDrawn"],"ru.dikora.app.ui.ReleaseMapFieldToolsTest":["noSensorsAndBothBackPaths","manualConversionAndTabReset"],"ru.dikora.app.ui.ReleaseV1HuntingGroundsUiTest":["bundledPartialCatalogIsSearchableAndDistinguishesOfficePoint","assetFactsRemainPartialAndInvalidSchemaFailsClosed"],"ru.dikora.app.ui.ReleaseV124GroundEvidenceUiTest":["quotedPricePreviewIncludesExactPeriodAndCheckedAt","contactPriceAndOfficeEvidenceResolveToExactSourceWithoutAutoOpening","textOnlyGroundRetainsNoMapActionAndStableBackSearch"],"ru.dikora.app.ui.ReleaseV111LocalRouteRootUiTest":["localRouteCreateRenameAppendKeepsExistingCoordinatesIdsAndPlanLink"],"ru.dikora.app.ui.ReleaseV111LocalRouteGuardUiTest":["delayedRealCommitLocksEveryTabAndBackUntilReadback","blockedRestoreRequiresExplicitRetryAndDoesNotMutateBytes","falseCommitAfterActualWriteIsUnconfirmedAndNeverReplayed","readableUnknownFieldsCannotBeDiscardedByNewRoute","staleEditorDoesNotOverwriteConcurrentActualRoute"],"ru.dikora.app.ui.ReleaseV112RouteDiscardRootUiTest":["dirtyBackCancelRetainsNamedPointAndPendingTextThenExplicitDiscardDoesNotPersist"],"ru.dikora.app.ui.ReleaseV112RouteImeRootUiTest":["insetKeepsActualAddSaveAndDoneReachableWithoutDiscardingDraftAndRestoresWindowMode"]},"prep-gear-journal":{"ru.dikora.app.ui.ReleaseV1PreparationUiTest":["addCheckReopenAndDeleteAreVisible","renameMarkedItemAndReopenPreservesProgressAndOrder","renameConflictKeepsDraftAndRequiresExplicitRefresh"],"ru.dikora.app.ui.ReleaseV1PreparationTemplatesUiTest":["templatesAndResetAtLargeFontKeepExistingItemAndId"],"ru.dikora.app.ui.ReleaseV110OrdinaryGearRootUiTest":["ordinaryGearAddsAndEditsWithoutChangingHiddenFieldsOrKitsAtLargeFont"],"ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest":["tabsAndBackStayLockedUntilRealWriteReadback","exclusiveRestoreDenialDoesNotReplayOrChangeActualBytes","uncertainAfterActualCommitShowsRecordAndNeverRepeatsWrite"],"ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest":["homePreparationKeepsFiveDestinationsAndExistingGearEntry","privateDiaryCreatesCompletesAndReadsBackWithoutChangingOldRows"],"ru.dikora.app.ui.ReleaseV114DiaryImeRootUiTest":["softwareInsetKeepsFullSaveTouchableAndPreservesInputThroughBackThenRealRoomWrite","dirtyDiaryCancelRetainsTitleAndMultilineNoteAndExplicitDiscardNeverWrites"],"ru.dikora.app.ui.ReleaseV142DiaryDateUiTest":["russianDateAnd24HourTimeRespectDeviceZoneWithoutWriting"],"ru.dikora.app.ui.ReleaseV112CombinedNavigationLockUiTest":["dirtyRouteAndJournalMutationLocksAreIndependentAndReleaseToFiveTabRoot"]},"community":{"ru.dikora.app.ui.screens.CommunitySwissReferenceUiTest":["canonicalSwissOffExactForestAndActualLocalRoutes","canonicalSwissZeroStillShowsExactForest","legacyGrammarNoSwissArt","legacyPaletteNoSwissArt","olderV2OffNoSwissArt","olderV2ZeroNoSwissArt","enlargedCanonicalNoArtButControlsRemain","landscapeCanonicalNoArtButControlsRemain"],"ru.dikora.app.ui.screens.CommunitySwissTabRailUiTest":["tabsRemainDuringPendingLocalRead","loadErrorKeepsRealTabsAndRetryRecovers","railHasAccessibleEndpointControlAndUnclippedEndpoints","everyExistingTabReachesItsRealLocalSection"],"ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest":["uncertainAutosaveDoesNotClaimDraftWasNotSaved","definitelyRejectedAutosaveKeepsOldTitleAndDisplaysNotSaved","uncertainReadyMarkDoesNotClaimPreparationFailed","definitelyRejectedReadyMarkKeepsSavedDraftUnprepared"],"ru.dikora.app.ui.CommunityReadyDraftsUiTest":["preparedTabShowsLocalPreparedItemFromDefaultDraftsSelection","resetInPreparedTabDoesNotChangeDraftsAllStatusSelectionAtNarrowWidth"],"ru.dikora.app.ui.ReleaseV102CommunityReferencesTest":["onlyActiveOfflineSpeciesAreOfferedAndNoPersonalNoteIsCopied"]},"nature-reference":{"ru.dikora.app.ui.ReleaseV106ReferenceAndLayoutUiTest":["verticalReferenceHubGeometryNavigationAndStatePreservation","v106AssetsDecodeCleanlyAndPreserveLegacyIcons","enlargedReferenceCardsRemainIndependentAndReachable","natureLibraryLargeTextNavigation"],"ru.dikora.app.ui.ReleaseV109NatureLibraryUxA11yUiTest":["activeNatureLibraryExposesHeadingsWarningsTargetsAndSearchAtNative320dp200Percent"],"ru.dikora.app.ui.ReleaseV109NatureLibraryUiTest":["activeNatureLibraryShowsExactReviewedCountsAndValidatedThumbnailAtNative320dp200Percent"],"ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest":["threeVerifiedAssetsSwipeGeometryAndCurrentAttributionAtLargeFont","singleVerifiedAssetHidesPaginationButRetainsAttribution"],"ru.dikora.app.ui.ReleaseV109NatureReviewTest":["exactReviewedEditionAndProjectedContent","hiddenBodyIsNotReturnedAndUnreviewedEditionRejected"],"ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest":["profileRegionAndIndependentSpeciesDetails"],"ru.dikora.app.ui.ReleaseV102RussianSpeciesSearchUiTest":["activeReferenceOpensAnimalAndFishDetailsFromInflectedNames"]},"home-weather":{"ru.dikora.app.ui.V190RegionalNewsUiTest":["noProfileRegionShowsFederalOnlyWithoutForeignRegionalNews","actualAstrakhanProfileShowsFederalBeforeMatchingRegionalItem","actualTatarstanProfileDoesNotMixAstrakhanOrFarEast"],"ru.dikora.app.ui.V191ReferenceTypographyUiTest":["homeSingleStatusPillLeavesSourceDisclosureBelowWeatherMetrics","detailedWeatherUsesCompactPillAndStillShowsCredit"],"ru.dikora.app.ui.V192NewsPolicyTest":["regionIdsMatchExactSubjectsAndNeverInferWholeBasinOrMoscowCity","scopeThenEditorialImportanceThenDateThenIdControlsOrder","everyEntryHasConsistentScopeEvidenceAndDatedSource"],"ru.dikora.app.ui.V192NewsRegionSwitchUiTest":["changingProfileRefreshesNewsIndependentlyOfWeatherRegion"],"ru.dikora.app.ui.V201HomeButtonUiTest":["detailsLabelHasSafeInsetInsideClickableButton"],"ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest":["emptyCacheCompletesActualLocalReadAndOpensHub","validDecodedCacheShowsSourceTraceAndIndependentFieldsInActualShell","actualMountedHomeReclassifiesAtExpiryAndHidesFutureReceiptThenRecovers","staleFutureOnlyCacheKeepsCreditButDoesNotDisplayFutureSampleAsHistorical","actualPickerChangesRegionWithoutShowingCachedForeignValues"],"ru.dikora.app.ui.V145HomeModernUiTest":["activeHomeHasOnlyWeatherAndNewsAndPreparationMovesToMapTools","newsRowsOpenLocalDetailsButOnlyExplicitSourceOpensUrl","compactWeatherUsesExplicitDetailActionWithoutInventingForecast"],"ru.dikora.app.ui.V169ReferenceDensityUiTest":["homeHeroAndThreeNewsRowsFitReferenceViewport","detailShowsCompactCurrentAndHourlyPreviewWithoutFirstScroll"],"ru.dikora.app.ui.V182ReferenceViewportUiTest":["completeWeatherOverviewFitsTheFirstViewport"]},"journey":{"ru.dikora.app.ui.U001JourneyTest":["destinations","preparation","moreScreens","journal"]},"matrix":{"ru.dikora.app.ui.U001MatrixTest":["w320x1light","w320x1dark","w320x2light","w320x2dark","w390x1light","w390x1dark","w390x2light","w390x2dark","w600x1light","w600x1dark","w600x2light","w600x2dark","landscapeBack"]}}')
+          seen=set()
+          for group,classes in expected_by_group.items():
+              expected={(c,t) for c,ts in classes.items() for t in ts}
+              actual=set();failed=[]
+              for f in glob.glob(os.environ['RUNNER_TEMP']+'/v208-results/'+group+'/TEST-*.xml'):
+                  for c in ET.parse(f).getroot().findall('testcase'):
+                      k=c.attrib['classname'],c.attrib['name']
+                      assert k not in actual and k not in seen,k
+                      actual.add(k)
+                      if any(c.find(t) is not None for t in ('failure','error','skipped')): failed.append(k)
+              print('V208_GROUP',group,'exact',len(actual),'wanted',len(expected),'failures',failed)
+              assert actual==expected and not failed,(group,actual-expected,expected-actual,failed)
+              seen.update(actual)
+          digest=hashlib.sha256(('\n'.join(c+'#'+t for c,t in sorted(seen))+'\n').encode()).hexdigest()
+          assert len(seen)==117 and digest=='6c8fd391b968217170455c82f67ad39cf580148fb0734531f312a955b41f7ded'
+          print('V208_STAGE_A_GREEN exact117 pass117 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Lint, no packaging
+        if: always() && !cancelled() && steps.source.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.attrib.get('severity') in ('Error','Fatal')]
+          print('V208_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
