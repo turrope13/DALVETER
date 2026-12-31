@@ -1,0 +1,65 @@
+name: DALVETER V212 exact reference geometry and honest optional metric slots RED
+on:
+  push:
+    branches: ['integration/dalveter-v212-reference-alignment-red-20261231']
+    paths: ['.github/workflows/petro-v212-reference-alignment-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == '4391705050fca038f20978ac9d13e3d3e8449878' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin unchanged production and test contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '4391705050fca038f20978ac9d13e3d3e8449878'
+          test "$(git rev-parse HEAD^^)" = 'de63be6e9d7ee7c752acc2fd62a227156771a0de'
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/test/java/ru/dikora/app/ui/V212ReferenceAlignmentUiTest.kt
+          git checkout --detach '4391705050fca038f20978ac9d13e3d3e8449878'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = '0ba659b482b74d0f8e597deafb6599b09580d43b'
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Reproduce reference frame geometry and optional fields
+        shell: bash
+        run: |
+          set -eu
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V212ReferenceAlignmentUiTest'
+          rc=$?
+          set -e
+          test "$rc" -ne 0
+          python3 - <<'PY'
+          import glob,xml.etree.ElementTree as ET
+          files=glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml')
+          assert len(files)==1
+          cases=ET.parse(files[0]).getroot().findall('testcase')
+          expected={'homeDetailActionMatchesReferenceSingleLineWithCredit':'v212_home_detail_single_line',
+                    'hourlyHeaderAndBothPlotsHaveSharedHorizontalExtent':'v212_hourly_shared_plot_extent',
+                    'missingGustAndFeelsLikeUseHonestSymmetricSlots':'v212_missing_gust_has_explicit_slot'}
+          assert {c.attrib['name'] for c in cases}==set(expected)
+          for c in cases:
+              f=c.find('failure')
+              assert f is not None, c.attrib['name']
+              msg=f.attrib.get('message','').lower()+' '+(f.text or '').lower()
+              assert expected[c.attrib['name']] in msg, msg[:2000]
+              print('V212_EXPECTED_RED',c.attrib['name'],f.attrib.get('message',''))
+          print('V212_REFERENCE_EXPECTED_RED exact3 intendedFailure3 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+
