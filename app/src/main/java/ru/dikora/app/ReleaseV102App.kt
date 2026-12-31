@@ -98,7 +98,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
         fetch?.let { WeatherGatewayRepositoryBridge(weatherStorage, it) { weatherNowOverride ?: System.currentTimeMillis() } }
     }
     val gpsBridge = remember(appContext, gpsTestHooks, weatherTransport, weatherNowOverride) {
-        val fetch = gpsTestHooks?.fetchCell ?: weatherTransport?.let { t ->
+        val fetch = gpsTestHooks?.fetchCell ?: weatherTransport?.takeIf { BuildConfig.DALVETER_WEATHER_GATEWAY_GPS_ENABLED }?.let { t ->
             { cell: WeatherGpsCell, check: () -> Unit -> t.getGpsCell(cell, check) }
         }
         fetch?.let { WeatherGpsGatewayBridge(SharedPreferencesWeatherStorage.gpsForecastCache(appContext), it) {

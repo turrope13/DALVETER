@@ -38,6 +38,13 @@ require(weatherGatewayHost.isEmpty() || (
     URI("https://$weatherGatewayHost/v1/weather").host == weatherGatewayHost
 )) { "dalveterWeatherGatewayHost must be the verified HTTPS gateway DNS hostname" }
 
+// GPS weather is separate from the regional endpoint and requires separately verified capability.
+val weatherGatewayGpsEnabled = providers.gradleProperty("dalveterWeatherGatewayGpsEnabled").map {
+    require(it == "true" || it == "false") { "dalveterWeatherGatewayGpsEnabled must be true or false" }
+    it.toBoolean()
+}.orElse(false).get()
+require(!weatherGatewayGpsEnabled || weatherGatewayHost.isNotEmpty()) { "GPS weather requires a verified gateway host" }
+
 // Emulator-only ABI selection is opt-in. ARM64 remains the default device ABI.
 val dalveterNativeAbi = providers.gradleProperty("dalveterNativeAbi").orElse("arm64-v8a").get()
 require(dalveterNativeAbi in setOf("arm64-v8a", "x86_64")) {
@@ -79,6 +86,7 @@ android {
         buildConfigField("boolean", "DALVETER_RELEASE_V1", releaseV1.toString())
         buildConfigField("boolean", "DALVETER_RELEASE_NEXT", releaseNext.toString())
         buildConfigField("String", "DALVETER_WEATHER_GATEWAY_HOST", "\"$weatherGatewayHost\"")
+        buildConfigField("boolean", "DALVETER_WEATHER_GATEWAY_GPS_ENABLED", weatherGatewayGpsEnabled.toString())
 
         if (nativeAiEnabled) ndk {
             abiFilters += listOf(dalveterNativeAbi)
