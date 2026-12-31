@@ -131,25 +131,12 @@ internal fun V1FieldMapScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.md),
-        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = "Карта",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.ExtraBold,
-                color = tokens.ink,
-                modifier = Modifier.weight(1f).semantics { heading() },
-            )
-            DalveterStatusChip(
-                text = if (canShowOnline) "Онлайн-слой" else "Офлайн-обзор",
-                accent = canShowOnline,
-            )
-        }
+        ru.dikora.app.ui.theme.DalveterSectionHeader("Карта",
+            badge = if (canShowOnline) "Онлайн-слой" else "Офлайн-обзор",
+            accentBadge = canShowOnline,
+        )
 
         selectedGround?.let { ground ->
             DalveterEditorialCard(elevated = true) {
@@ -304,7 +291,7 @@ internal fun V1FieldMapScreen(
                 shadowElevation = surfaces.raisedShadow,
                 border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
             ) {
-                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.padding(DalveterSpacing.xs), verticalArrangement = Arrangement.spacedBy(DalveterSpacing.xxs)) {
                     val groundFraction = selectedGround?.coordinates?.let(::v1OverviewFraction)
                     Box(
                         Modifier
@@ -338,6 +325,12 @@ internal fun V1FieldMapScreen(
                             }
                         }
                     }
+                    Text(
+                        text = "Кадр обзора ×${overviewFrameLabel(overviewCamera.scale)} · не навигация",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = tokens.mutedInk,
+                        modifier = Modifier.testTag("overview-scale"),
+                    )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(
                             onClick = { moveOverview(overviewZoomed(overviewCamera, 2f)) },
@@ -379,12 +372,6 @@ internal fun V1FieldMapScreen(
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-pan-south"),
                         ) { Text("Юг") }
                     }
-                    Text(
-                        text = "Кадр обзора ×${overviewFrameLabel(overviewCamera.scale)} · не навигация",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = tokens.mutedInk,
-                        modifier = Modifier.testTag("overview-scale"),
-                    )
                     if (selectedGround != null && groundFraction == null) {
                         Text(
                             "Точка вне обзора Северной Евразии. Этот кадр не показывает её положение.",

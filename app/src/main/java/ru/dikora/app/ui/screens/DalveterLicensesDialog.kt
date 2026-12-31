@@ -80,19 +80,21 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
                             Text("Тексты лицензий открытых компонентов, включённых в приложение.")
                             if (names.isEmpty()) Text("Файлы лицензий не найдены.")
                             names.forEach { file ->
-                                DikoraSecondaryButton(onClick = { selected = file }, modifier = Modifier.fillMaxWidth()) {
+                                DikoraSecondaryButton(onClick = { selected = file }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                                     Text(licenseTitles.getValue(file))
                                 }
                             }
                         }
                         readError -> Text("Не удалось прочитать файл лицензии.")
                         body == null -> Text("Читаем текст лицензии…")
-                        else -> Text(body.orEmpty(), style = MaterialTheme.typography.bodySmall)
+                        else -> androidx.compose.foundation.text.selection.SelectionContainer {
+                            Text(body.orEmpty(), style = MaterialTheme.typography.bodyMedium)
+                        }
                     }
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Закрыть") } },
-        dismissButton = { if (selected != null) TextButton(onClick = { selected = null }) { Text("К списку") } }
+        confirmButton = { TextButton(modifier = Modifier.heightIn(min = 48.dp), onClick = onDismiss) { Text("Закрыть") } },
+        dismissButton = { if (selected != null) TextButton(modifier = Modifier.heightIn(min = 48.dp), onClick = { selected = null }) { Text("К списку") } }
     )
 }

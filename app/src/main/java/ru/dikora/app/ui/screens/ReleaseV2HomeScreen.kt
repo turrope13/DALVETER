@@ -107,20 +107,7 @@ internal fun ReleaseV2HomeScreen(
             .testTag("release-v2-home"),
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = "Главная",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.ExtraBold,
-                color = tokens.ink,
-                modifier = Modifier.weight(1f).semantics { heading() },
-            )
-            DalveterStatusChip(text = "Офлайн-режим")
-        }
+        ru.dikora.app.ui.theme.DalveterSectionHeader("Главная", badge = "Офлайн-режим")
 
         ReleaseV104WeatherHero(onOpenWeather, weatherUiState, weatherRegionId, weatherNowMs)
 
@@ -142,6 +129,7 @@ internal fun ReleaseV2HomeScreen(
         releaseV2OfficialNews.forEachIndexed { index, news ->
             DalveterEditorialCard(
                 modifier = Modifier.testTag("release-v2-news-${news.id}"),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(DalveterSpacing.sm),
                 elevated = index == 0,
                 accentRailColor = if (index == 0) tokens.accent else null,
             ) {

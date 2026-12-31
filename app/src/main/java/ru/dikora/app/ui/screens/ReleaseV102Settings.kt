@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.screens
 
+import androidx.compose.foundation.selection.toggleable
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -148,19 +149,7 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                 .testTag("v102-settings-screen"),
             verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    text = "Настройки",
-                    modifier = Modifier.weight(1f).semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = tokens.ink,
-                )
-                DalveterStatusChip(text = "Локально")
-            }
+            ru.dikora.app.ui.theme.DalveterSectionHeader("Настройки", badge = "Локально")
 
             DalveterEditorialCard(
                 modifier = Modifier.testTag("v104-profile-card"),
@@ -244,6 +233,13 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                         .fillMaxWidth()
                         .heightIn(min = 52.dp)
                         .background(surfaces.cardSubtle, RoundedCornerShape(DalveterRadius.control))
+                        .toggleable(
+                            value = state.darkTheme,
+                            enabled = !state.saving,
+                            role = androidx.compose.ui.semantics.Role.Switch,
+                            onValueChange = state::chooseDarkTheme,
+                        )
+                        .testTag("v102-settings-dark")
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -255,9 +251,8 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                     )
                     Switch(
                         checked = state.darkTheme,
-                        onCheckedChange = state::chooseDarkTheme,
+                        onCheckedChange = null,
                         enabled = !state.saving,
-                        modifier = Modifier.testTag("v102-settings-dark"),
                     )
                 }
                 ReleaseV103PrimaryAction(
