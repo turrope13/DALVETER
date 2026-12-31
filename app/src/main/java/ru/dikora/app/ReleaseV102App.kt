@@ -5,6 +5,12 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -37,7 +43,8 @@ import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 @Composable
 internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryOverride: GearRepository? = null,
     routeStoreOverride: RouteStore? = null, routeWriterOverride: LocalRouteWriter? = null,
-    routeImeInsetsOverride: WindowInsets? = null, weatherNowOverride: Long? = null) {
+    routeImeInsetsOverride: WindowInsets? = null, weatherNowOverride: Long? = null,
+    weatherGatewayFetchOverride: ((String, () -> Unit) -> WeatherGatewayHttpResult)? = null) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
@@ -76,7 +83,20 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     val weatherRepository = remember(appContext, weatherStorage) {
         WeatherRepository(weatherStorage, WeatherPhotoStore(appContext))
     }
+    val weatherBridge = remember(weatherStorage, weatherGatewayFetchOverride, weatherNowOverride) {
+        val host = BuildConfig.DALVETER_WEATHER_GATEWAY_HOST
+        val transport = if (host.isBlank()) null else WeatherGatewayTransport("https://$host/v1/weather", host)
+        val fetch = weatherGatewayFetchOverride ?: transport?.let { t ->
+            { region: String, check: () -> Unit -> t.get(region, check) }
+        }
+        fetch?.let { WeatherGatewayRepositoryBridge(weatherStorage, it) { weatherNowOverride ?: System.currentTimeMillis() } }
+    }
+    // Consent is deliberately session-only in this pilot. No GPS is accessed or sent here.
+    var weatherConsent by remember { mutableStateOf(false) }
+    var weatherCancelled by remember(weatherRegion) { mutableStateOf(false) }
+    val weatherEpoch = remember { AtomicLong(0L) }
     BackHandler(enabled = weatherOpen) {
+        weatherEpoch.incrementAndGet()
         if (weatherDiaryOpen) {
             weatherDiaryOpen = false
             weatherRetry++
@@ -92,20 +112,14 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                 outings = emptyList(),
                 plans = emptyList(),
                 onOpenMapPlace = {},
-                onBack = { weatherDiaryOpen = false; weatherRetry++ },
+                onBack = { weatherEpoch.incrementAndGet(); weatherDiaryOpen = false; weatherRetry++ },
             )
         } else if (weatherOpen) {
-            // No endpoint is activated: only read the durable local cache.
-            // A keyed composition cannot display a prior region's delayed read.
-            key(weatherRegion) {
-                val state by produceState<WeatherUiState>(WeatherUiState.Loading(weatherRegion?.let(MetRegionCenters::find)), weatherRegion, weatherRetry) {
-                    val region = weatherRegion
-                    value = withContext(Dispatchers.IO) {
-                        readOfflineWeatherRegion(weatherStorage, region, System.currentTimeMillis())
-                    }
-                }
+            // A new region or consent/cancellation decision invalidates the mounted request.
+            key(weatherRegion, weatherRetry, weatherConsent, weatherCancelled, weatherBridge) {
+                val region = weatherRegion
                 val lifecycle = LocalLifecycleOwner.current.lifecycle
-                val now by produceState(System.currentTimeMillis(), lifecycle) {
+                val clock by produceState(System.currentTimeMillis(), lifecycle) {
                     lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                         while (true) {
                             value = System.currentTimeMillis()
@@ -113,25 +127,35 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                         }
                     }
                 }
+                val now = weatherNowOverride ?: clock
+                val state by if (weatherBridge == null) {
+                    produceState<WeatherUiState>(WeatherUiState.Loading(region?.let(MetRegionCenters::find)), region, weatherRetry) {
+                        value = withContext(Dispatchers.IO) {
+                            readOfflineWeatherRegion(weatherStorage, region, now)
+                        }
+                    }
+                } else rememberV149RegionWeather(weatherStorage, weatherBridge, region, weatherConsent,
+                    weatherCancelled, weatherRetry, weatherEpoch, weatherNowOverride)
                 WeatherHubScreen(
                     uiState = state,
                     nowMs = now,
                     selectedRegionId = weatherRegion,
-                    consentGranted = false,
-                    gatewayConfigured = false,
-                    onSelectRegion = { weatherRegion = it },
-                    onToggleConsent = {},
-                    onRefresh = { weatherRetry++ },
-                    onOpenDiary = { weatherDiaryOpen = true },
-                    onBack = { weatherOpen = false },
+                    consentGranted = weatherConsent,
+                    gatewayConfigured = weatherBridge != null,
+                    onSelectRegion = { weatherEpoch.incrementAndGet(); weatherCancelled = false; weatherRegion = it },
+                    onToggleConsent = { weatherEpoch.incrementAndGet(); weatherCancelled = false; weatherConsent = it },
+                    onRefresh = { weatherEpoch.incrementAndGet(); weatherCancelled = false; weatherRetry++ },
+                    onCancelRefresh = { weatherEpoch.incrementAndGet(); weatherCancelled = true },
+                    onOpenDiary = { weatherEpoch.incrementAndGet(); weatherDiaryOpen = true },
+                    onBack = { weatherEpoch.incrementAndGet(); weatherOpen = false },
                 )
             }
         } else ReleaseV102Shell(
             profileRegionId = settings.homeRegionId,
             navigationLock = shellNavigationLock,
             homeContent = { _ ->
-                // Local cache only, exactly as in the weather hub. Tick only while this
-                // destination is mounted and resumed; never refresh or send region/GPS data.
+                // Region-only gateway uses the same durable cache as the weather hub.
+                // With no configured endpoint the original local-only behavior is retained.
                 val homeNow = if (weatherNowOverride != null) weatherNowOverride else {
                     val lifecycle = LocalLifecycleOwner.current.lifecycle
                     val now by produceState(System.currentTimeMillis(), lifecycle) {
@@ -145,21 +169,24 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                     now
                 }
                 // Reset the mounted snapshot on region changes/retry, not just its IO task.
-                key(weatherRegion, weatherRetry) {
+                key(weatherRegion, weatherRetry, weatherConsent, weatherCancelled, weatherBridge) {
                     val region = weatherRegion
-                    val cached by produceState<WeatherUiState>(
-                        if (region == null) WeatherUiState.FirstEmpty
-                        else WeatherUiState.Loading(MetRegionCenters.find(region)),
-                    ) {
-                        value = withContext(Dispatchers.IO) {
-                            readOfflineWeatherRegion(weatherStorage, region, homeNow)
+                    val cached by if (weatherBridge == null) {
+                        produceState<WeatherUiState>(
+                            if (region == null) WeatherUiState.FirstEmpty
+                            else WeatherUiState.Loading(MetRegionCenters.find(region)),
+                        ) {
+                            value = withContext(Dispatchers.IO) {
+                                readOfflineWeatherRegion(weatherStorage, region, homeNow)
+                            }
                         }
-                    }
+                    } else rememberV149RegionWeather(weatherStorage, weatherBridge, region, weatherConsent,
+                        weatherCancelled, weatherRetry, weatherEpoch, weatherNowOverride)
                     val state = remember(cached, region, homeNow) {
                         revalidateMountedWeatherState(cached, region, homeNow)
                     }
                     ReleaseV2HomeScreen(
-                        onOpenWeather = { weatherOpen = true },
+                        onOpenWeather = { weatherEpoch.incrementAndGet(); weatherOpen = true },
                         weatherUiState = state,
                         weatherRegionId = region,
                         weatherNowMs = homeNow,
@@ -238,5 +265,57 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                 }
             },
         )
+    }
+}
+
+/**
+ * Region-only foreground weather. The lease is invalidated synchronously by the root on
+ * select/revoke/cancel/back, and by disposal plus coroutine cancellation on tab/lifecycle changes.
+ * Valid cache short-circuits the bridge; no background polling is installed.
+ */
+@Composable
+private fun rememberV149RegionWeather(
+    storage: WeatherStorage,
+    bridge: WeatherGatewayRepositoryBridge,
+    region: String?,
+    consent: Boolean,
+    cancelled: Boolean,
+    retry: Int,
+    epoch: AtomicLong,
+    nowOverride: Long?,
+): State<WeatherUiState> {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val expectedEpoch = remember(region, consent, cancelled, retry, bridge) { epoch.get() }
+    val mounted = remember(region, consent, cancelled, retry, bridge) { AtomicBoolean(true) }
+    DisposableEffect(mounted) { onDispose { mounted.set(false) } }
+    val initial = if (region == null) WeatherUiState.FirstEmpty else WeatherUiState.Loading(MetRegionCenters.find(region))
+    return produceState<WeatherUiState>(initial, region, consent, cancelled, retry, bridge, lifecycle) {
+        if (region == null) {
+            value = WeatherUiState.FirstEmpty
+            return@produceState
+        }
+        if (cancelled) {
+            val cached = withContext(Dispatchers.IO) {
+                readOfflineWeatherRegion(storage, region, nowOverride ?: System.currentTimeMillis())
+            }
+            value = if (cached is WeatherUiState.ProviderUnavailable || cached is WeatherUiState.Loading)
+                WeatherUiState.Cancelled(MetRegionCenters.find(region)) else cached
+            return@produceState
+        }
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            val result = withContext(Dispatchers.IO) {
+                val scope = currentCoroutineContext()
+                fun current() = mounted.get() && epoch.get() == expectedEpoch && scope.isActive
+                bridge.refreshRegion(
+                    region,
+                    isConsentGranted = { consent && current() },
+                    isSelectionStillCurrent = ::current,
+                    checkCancellation = { scope.ensureActive(); check(current()) },
+                )
+            }
+            if (mounted.get() && epoch.get() == expectedEpoch) value = result
+            // A single attempt per resume or explicit decision. Cache TTL/expiry remains authoritative.
+            awaitCancellation()
+        }
     }
 }

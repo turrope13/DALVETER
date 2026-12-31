@@ -191,6 +191,7 @@ internal fun ReleaseV104WeatherHero(
                     weatherUiState is WeatherUiState.Loading -> "Источник прогноза не подключён"
                     weatherUiState is WeatherUiState.PartialForecast -> weatherUiState.detail
                     weatherUiState is WeatherUiState.ClockError -> weatherUiState.detail
+                    weatherUiState is WeatherUiState.NoConsent -> "Разрешите онлайн-прогноз"
                     weatherUiState is WeatherUiState.UnknownLocation -> weatherUiState.message
                     else -> "Источник прогноза не подключён"
                 }

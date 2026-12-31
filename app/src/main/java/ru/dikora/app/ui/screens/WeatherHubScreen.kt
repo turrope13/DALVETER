@@ -399,7 +399,7 @@ internal fun WeatherHubScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text(
-                            if (gatewayConfigured) "Онлайн-загрузка для опорного города (без GPS)" else "Онлайн-источник не подключён",
+                            if (gatewayConfigured) "Онлайн-прогноз по опорному городу · IP шлюзу DALVETER · без GPS · на этот сеанс" else "Онлайн-источник не подключён",
                             style = MaterialTheme.typography.bodyMedium,
                             color = tokens.ink,
                             modifier = Modifier.weight(1f),
@@ -602,7 +602,7 @@ private fun WeatherStateBanner(
         is WeatherUiState.ValidCache -> Triple("Актуальный кэш", "Сохранённый прогноз действителен. Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", false)
         is WeatherUiState.StaleOffline -> Triple("Данные устарели (офлайн)", "${state.reason} Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", true)
         is WeatherUiState.OfflineWithoutData -> if (gatewayConfigured) Triple("Нет сети и нет кэша", "Подключитесь к сети для загрузки прогноза или используйте офлайн-дневник.", true) else Triple("Нет сохранённого прогноза", "Онлайн-источник не подключён. Можно использовать офлайн-дневник.", true)
-        is WeatherUiState.NoConsent -> if (gatewayConfigured) Triple("Онлайн-загрузка отключена", "Разрешите передачу кода опорного города (без GPS) для получения прогноза.", false) else Triple("Онлайн-источник не подключён", "Доступны сохранённые данные и офлайн-дневник.", false)
+        is WeatherUiState.NoConsent -> if (gatewayConfigured) Triple("Онлайн-загрузка отключена", "Разрешите передачу кода опорного города и сетевого IP шлюзу DALVETER на этот сеанс. GPS не передаётся.", false) else Triple("Онлайн-источник не подключён", "Доступны сохранённые данные и офлайн-дневник.", false)
         is WeatherUiState.DeniedGps -> Triple("Геопозиция не разрешена", "Вы можете использовать прогноз по опорному городу региона без GPS.", false)
         is WeatherUiState.UnknownLocation -> Triple("Место не поддерживается", state.message, true)
         is WeatherUiState.ChangedLocationPending -> Triple("Место изменено", "Предыдущий запрос отменён. Обновите прогноз для нового региона.", false)

@@ -1,3 +1,6 @@
+import java.util.Locale
+import java.net.URI
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -21,6 +24,19 @@ val nativeAiEnabled = providers.gradleProperty("dalveterNativeAi").map {
     require(it == "true" || it == "false") { "dalveterNativeAi must be true or false" }
     it.toBoolean()
 }.orElse(true).get()
+
+// Only an explicitly configured, owner-controlled HTTPS gateway is enabled in a build.
+// No public endpoint or credentials are bundled by default.
+val weatherGatewayHost = providers.gradleProperty("dalveterWeatherGatewayHost").orElse("").get()
+require(weatherGatewayHost.isEmpty() || (
+    weatherGatewayHost.length <= 253 &&
+    weatherGatewayHost == weatherGatewayHost.lowercase(Locale.ROOT) &&
+    weatherGatewayHost.split('.').size >= 2 &&
+    weatherGatewayHost.split('.').all { it.matches(Regex("[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")) } &&
+    weatherGatewayHost.substringAfterLast('.').matches(Regex("[a-z]{2,63}")) &&
+    weatherGatewayHost != "api.met.no" &&
+    URI("https://$weatherGatewayHost/v1/weather").host == weatherGatewayHost
+)) { "dalveterWeatherGatewayHost must be the verified HTTPS gateway DNS hostname" }
 
 // Emulator-only ABI selection is opt-in. ARM64 remains the default device ABI.
 val dalveterNativeAbi = providers.gradleProperty("dalveterNativeAbi").orElse("arm64-v8a").get()
@@ -62,6 +78,7 @@ android {
         versionName = if (releaseNext) "1.0.19" else if (releaseV1) "1.0.1" else "1.1.0"
         buildConfigField("boolean", "DALVETER_RELEASE_V1", releaseV1.toString())
         buildConfigField("boolean", "DALVETER_RELEASE_NEXT", releaseNext.toString())
+        buildConfigField("String", "DALVETER_WEATHER_GATEWAY_HOST", "\"$weatherGatewayHost\"")
 
         if (nativeAiEnabled) ndk {
             abiFilters += listOf(dalveterNativeAbi)

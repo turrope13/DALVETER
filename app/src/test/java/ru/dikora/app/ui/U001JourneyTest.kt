@@ -61,8 +61,11 @@ class U001JourneyTest {
         }
         shot("ANIMALS")
         compose.onNodeWithTag("release-v1-search").performTextInput("лось")
-        compose.waitUntil(60_000) { compose.onAllNodesWithText("Лось", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onAllNodesWithText("Лось", substring = true)[0].performClick()
+        compose.waitUntil(60_000) { compose.onAllNodesWithTag("release-v1-species-mammal-moose").fetchSemanticsNodes().size == 1 }
+        compose.onNodeWithTag("release-v1-species-mammal-moose").performClick()
+        compose.onNodeWithTag("release-v1-detail").assertExists()
+        // Gallery metadata is read asynchronously on Dispatchers.IO in the real detail.
+        compose.waitUntil(20_000) { compose.onAllNodesWithTag("v107-photo-indicator").fetchSemanticsNodes().size == 1 }
         compose.onNodeWithTag("v107-photo-indicator").assertExists()
         // The temporary fallback has an icon child. Wait for the actual Image.
         compose.waitUntil(20_000) {
