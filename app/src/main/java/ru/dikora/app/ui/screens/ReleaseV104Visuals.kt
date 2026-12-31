@@ -22,7 +22,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import ru.dikora.app.data.weather.WeatherConditionClassifier
-import ru.dikora.app.data.weather.WeatherConditionIcon
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -101,10 +100,10 @@ internal fun ReleaseV104WeatherHero(
                     maxEdge = 1024,
                 )
                 Box(Modifier.matchParentSize().background(
-                    Brush.horizontalGradient(0f to heroPanel, 0.62f to heroPanel.copy(alpha = 0.52f), 1f to heroPanel.copy(alpha = 0.45f)),
+                    Brush.horizontalGradient(0f to heroPanel, 0.62f to heroPanel.copy(alpha = 0.48f), 1f to heroPanel.copy(alpha = 0.30f)),
                 ))
                 Box(Modifier.matchParentSize().background(
-                    Brush.verticalGradient(0f to Color.Transparent, 0.35f to Color.Transparent, 1f to heroPanel),
+                    Brush.verticalGradient(0f to heroPanel.copy(alpha = 0.40f), 0.24f to Color.Transparent, 0.50f to Color.Transparent, 1f to heroPanel),
                 ))
             }
             Column(Modifier.fillMaxWidth()) {
@@ -240,15 +239,8 @@ internal fun ReleaseV104WeatherHero(
                         if (showCondition && condition != null) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 modifier = Modifier.weight(0.72f)) {
-                                val graphic = when (condition.icon) {
-                                    WeatherConditionIcon.WINDY -> "wind"
-                                    WeatherConditionIcon.CLOUDY -> "cloudy"
-                                    else -> null
-                                }
-                                graphic?.let { DikoraAssetImage("images/dalveter/weather/v1/$it.webp",
-                                    contentDescription = null, modifier = Modifier.size(36.dp),
-                                    shape = RoundedCornerShape(8.dp), maxEdge = 192) }
-                                Text(condition.label, style = MaterialTheme.typography.labelMedium, color = heroInk)
+                                sample?.let { ReferenceWeatherConditionGlyph(it, Modifier.size(42.dp)) }
+                                Text(condition.label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = heroInk)
                             }
                         }
                     }
