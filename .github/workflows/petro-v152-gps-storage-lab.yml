@@ -1,0 +1,84 @@
+name: DALVETER V152 GPS-cell storage and transport lab
+on:
+  push:
+    branches: ['integration/dalveter-v152-gps-storage-lab-20261231']
+    paths: ['.github/workflows/petro-v152-gps-storage-lab.yml']
+permissions:
+  contents: read
+jobs:
+  verify-v152:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'f278ab7db8c98a06737fe9f14b4157b6ca7fef5a' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced == false && github.event.deleted == false &&
+      github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v152-gps-storage-lab]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact GPS transport and storage lab source
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=f278ab7db8c98a06737fe9f14b4157b6ca7fef5a
+          BASE=0ea0be6415cb3db545fdc0285708ddb6eb2d2633
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = "$BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 82d1a1e5dc77762e0d4a23f2dd0e6822d718eba1
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-v152-gps-storage-lab.yml
+          git diff --name-status "$BASE" "$SOURCE" | LC_ALL=C sort > "$RUNNER_TEMP/actual"
+          cat > "$RUNNER_TEMP/expected" <<'FILES'
+          A	app/src/main/java/ru/dikora/app/data/weather/WeatherGpsGatewayBridge.kt
+          A	app/src/test/java/ru/dikora/app/data/weather/WeatherGpsStorageTest.kt
+          M	app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt
+          M	app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt
+          FILES
+          cmp "$RUNNER_TEMP/actual" "$RUNNER_TEMP/expected"
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt)" = 792fdc55dc0ff2464c9263e6a30db3562668914c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = d944396b519b746ba879f809b0a953433e3e3f3a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGpsGatewayBridge.kt)" = 2869fccfe99d2a76d0d46fe22cfe2109426d77cf
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherGpsStorageTest.kt)" = 892ee550311752d37493f38042b2456a8a0545be
+          echo V152_SOURCE_PASS gpsLabOnly1
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Kotlin isolated GPS storage and existing regional cache regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.WeatherGpsStorageTest' --tests 'ru.dikora.app.data.weather.WeatherGpsCellTest' --tests 'ru.dikora.app.data.weather.WeatherGatewayContractTest' --tests 'ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest' --tests 'ru.dikora.app.data.weather.WeatherGatewayRealStorageRegressionTest'
+          python3 - <<'PYTEST'
+          import glob,xml.etree.ElementTree as ET
+          expected={'WeatherGpsStorageTest':{'gpsTransportUsesOnlyCanonicalCellAndPinnedOwnerHost','gpsOneSlotCacheReopensAndDoesNotMutateRegionOrPersonalWeather','revokedOrWrongCellResponseDoesNotReplaceLastSaved'},'WeatherGpsCellTest':{'canonicalCellsNeverIncludeRawGps','v3CellIsBoundToCoordinatesAndSourceWithMissingMetricsPreserved','gpsSelectionRequiresAllPermissionsAndFreshCellOtherwiseSelectedRegion'},'WeatherGatewayContractTest':{'decodesValidV2EnvelopeAndPreservesSixHourPrecipWithoutInventingHourly','rejectsUnknownSchemaTruncatedJsonFutureReceiptAndCoordinateMismatch','all83RegionsHaveValidIanaTimezones','transportRejectsDirectMetPlainHttpAndQueryStrings','classifierNeverInventsSunOrRainWhenMetricsAbsent','v2RejectsForeignMetadataConflictingAliasesAndExpiredCurrentFlag','precipitationAmountDoesNotEstablishSnowOrRainType'},'WeatherGatewayCommitBoundaryTest':{'consentRevocationMidFlightPreventsDurableCommit','regionSwitchABAPreventsStaleCommitAndPreservesFavorites','rateLimitedFallsBackToStaleCacheWithoutOverwriting','revalidationExtendsOnlyExpiryWithoutReplacingReceiptOrData','revoked429ResponseDoesNotReturnOldSelection'},'WeatherGatewayRealStorageRegressionTest':{'gatewayCancellationAfterResponsePreservesReopenedSnapshot','gatewayRoundTripPreservesSimultaneousTraceAndSixHourAmountAndReusesCache'}}
+          got=set()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.attrib['classname'].split('.')[-1],case.attrib['name'])
+                  assert case.attrib['classname'].startswith('ru.dikora.app.data.weather.')
+                  assert key not in got and case.attrib['name'] in expected[key[0]]
+                  assert not any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                  got.add(key)
+          assert got=={(c,n) for c,ns in expected.items() for n in ns},got
+          print('V152_GPS_STORAGE_GREEN exact20 pass20 noPackaging1 noLiveGps1')
+          PYTEST
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
