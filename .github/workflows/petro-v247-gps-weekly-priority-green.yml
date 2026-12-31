@@ -1,0 +1,73 @@
+name: DALVETER V247 GPS weekly priority green and weather preservation
+on:
+  push:
+    branches: ['integration/dalveter-v247-gps-weekly-priority-green-20270101']
+    paths: ['.github/workflows/petro-v247-gps-weekly-priority-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7b693acc4dbdb4314366e67fe672a494f8fa4fed' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact W003 fix and actual red
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 7b693acc4dbdb4314366e67fe672a494f8fa4fed
+          test "$(git rev-parse HEAD^^)" = 06eeceb8660c70230a73e8245cf65a6df1d98b32
+          test "$(git rev-parse HEAD^^^)" = d6c2fa60d1df852a5d346c023841adbfbba2baf4
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53052553767" | jq -e '.head_sha=="f5dfcaff902e909cf2907dad26ab81259f836c03" and .conclusion=="success"' >/dev/null
+          git checkout --detach 7b693acc4dbdb4314366e67fe672a494f8fa4fed
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V246GpsWeeklyPriorityUiTest.kt)" = 2e4dcb89a34ead4fc09f2b14855597895f4a9c17
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = ce21240784b48e97fd9176c35283c4a698c89e11
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: GPS weekly regression and weather preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V246GpsWeeklyPriorityUiTest' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest' --tests 'ru.dikora.app.ui.WeatherHubScreenComposeTest' --tests 'ru.dikora.app.ui.WeatherHubLiveClockUiTest' --tests 'ru.dikora.app.ui.V212ReferenceAlignmentUiTest' --tests 'ru.dikora.app.ui.WeatherHubChartLayoutTest' --tests 'ru.dikora.app.ui.V182ReferenceViewportUiTest' --tests 'ru.dikora.app.ui.screens.WeatherDetailSeriesTest' --tests 'ru.dikora.app.ui.ReleaseV102SettingsLicensesAccessUiTest'
+          python3 - <<'PY'
+          import collections,glob,xml.etree.ElementTree as ET
+          expected={"ru.dikora.app.ui.V246GpsWeeklyPriorityUiTest":1,"ru.dikora.app.ui.V154GpsWeatherUiTest":4,"ru.dikora.app.ui.WeatherHubScreenComposeTest":3,"ru.dikora.app.ui.WeatherHubLiveClockUiTest":2,"ru.dikora.app.ui.V212ReferenceAlignmentUiTest":3,"ru.dikora.app.ui.WeatherHubChartLayoutTest":5,"ru.dikora.app.ui.V182ReferenceViewportUiTest":1,"ru.dikora.app.ui.screens.WeatherDetailSeriesTest":5,"ru.dikora.app.ui.ReleaseV102SettingsLicensesAccessUiTest":2}
+          actual=collections.Counter()
+          seen=set()
+          for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(p).getroot().findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in seen,key
+                  seen.add(key);actual[key[0]]+=1
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+          assert dict(actual)==expected,(actual,expected)
+          assert ("ru.dikora.app.ui.V246GpsWeeklyPriorityUiTest","freshGpsWeekDoesNotInheritStaleRegionAndRegionalFallbackStillHidesFuture") in seen
+          print('V247_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+      - name: Lint, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V247_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
