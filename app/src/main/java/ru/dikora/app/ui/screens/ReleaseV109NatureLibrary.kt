@@ -60,7 +60,6 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
         Column(page.verticalScroll(categoriesScroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             DalveterBackAction("Справочник", { back() }, Modifier.testTag("nature-hub-back"))
             ReferenceHeading(ReleaseV102Reference.NATURE.label)
-            ReferenceNotice("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.")
             when {
                 catalog == null -> Text("Загрузка каталога…")
                 loaded == null -> {
@@ -75,15 +74,17 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
                     }
                     natureCategories.forEach { item ->
                         val label = if (item == KnowledgeCategory.SEASONAL) "Сезонные наблюдения" else item.label
-                        ReferenceCard(control.testTag("nature-${item.name}"), onClick = { categoryName = item.name }) {
+                        ReferenceCard(control.testTag("nature-${item.name}"), onClick = { categoryName = item.name },
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("$label · ${counts[item] ?: 0}", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                                ReferenceArrow()
+                                if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.3f) ReferenceArrow()
                             }
                         }
                     }
                 }
             }
+            ReferenceNotice("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.")
         }
         return
     }
