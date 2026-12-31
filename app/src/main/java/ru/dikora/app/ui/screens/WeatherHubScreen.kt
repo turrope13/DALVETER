@@ -148,7 +148,15 @@ internal fun WeatherHubScreen(
             .background(canvas)
             .testTag("weather-hub-screen"),
     ) {
-        if (showReferenceChrome) ReleaseV103Masthead(denseWeather = denseReferenceNow)
+        if (showReferenceChrome) {
+            val appearance = LocalDalveterAppearanceSettings.current
+            if (referenceLight && appearance.accentHex == null) {
+                CompositionLocalProvider(LocalDalveterAppearanceSettings provides
+                    appearance.copy(basePalette = AppearanceBasePalette.SWISS)) {
+                    ReleaseV103Masthead(denseWeather = denseReferenceNow)
+                }
+            } else ReleaseV103Masthead(denseWeather = denseReferenceNow)
+        }
         // Header
         Row(
             Modifier
@@ -307,7 +315,7 @@ internal fun WeatherHubScreen(
                 onRefresh = onRefresh,
                 onCancelRefresh = onCancelRefresh,
                 onOpenPlaces = { activeTab = WeatherHubTab.PLACES },
-                compactCurrent = showReferenceChrome && activeTab == WeatherHubTab.NOW,
+                compactCurrent = showReferenceChrome,
             )
 
             val activeForecast: WeatherForecast? = if (gpsWeather != null) gpsWeather.forecast else when (displayState) {
@@ -420,7 +428,12 @@ internal fun WeatherHubScreen(
                                                 label = { Text(option.title) }, modifier = Modifier.heightIn(min = 48.dp))
                                         }
                                     }
-                                    val plotWidth = maxOf(this@BoxWithConstraints.maxWidth, (hourly.size * 68).dp)
+                                    val viewport = this@BoxWithConstraints.maxWidth
+                                    val plotWidth = maxOf(viewport, (hourly.size * 68).dp)
+                                    // Keep period and units inside the viewport as both plots scroll together.
+                                    val pinnedLabel = Modifier.width(viewport).offset {
+                                        androidx.compose.ui.unit.IntOffset(chartScroll.value, 0)
+                                    }
                                     Column(Modifier.horizontalScroll(chartScroll).width(plotWidth),
                                         verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Row(Modifier.fillMaxWidth()) {
@@ -436,11 +449,15 @@ internal fun WeatherHubScreen(
                                             }
                                         }
                                         if (shown != null) InteractiveTemperatureChart(hourly, selectedHourIndex,
-                                            onSelect = select, metric = shown)
-                                        InteractivePrecipitationChart(hourly, selectedHourIndex, onSelect = select)
+                                            onSelect = select, metric = shown, labelModifier = pinnedLabel)
+                                        InteractivePrecipitationChart(hourly, selectedHourIndex, onSelect = select, labelModifier = pinnedLabel)
                                     }
                                     val chosen = hourly[selectedHourIndex]
-                                    Text("Выбрано: ${WeatherRegionTimezones.formatFull(chosen.time, resolvedZone)}",
+                                    val value = shown?.let { option ->
+                                        option.read(chosen)?.let { fmt(it) + " " + option.title.substringAfterLast(", ") }
+                                    }
+                                    Text("Выбрано: ${WeatherRegionTimezones.formatFull(chosen.time, resolvedZone)}" +
+                                        (value?.let { " · $it" } ?: ""),
                                         style = MaterialTheme.typography.labelMedium, color = tokens.ink)
                                     if (shown == HourMetric.WIND && chosen.windSpeedMps != 0.0) {
                                         chosen.windDirectionDegrees?.let { degrees ->
@@ -1134,6 +1151,7 @@ private fun InteractiveTemperatureChart(
     onSelect: (Int) -> Unit,
     preview: Boolean = false,
     metric: HourMetric = HourMetric.TEMPERATURE,
+    labelModifier: Modifier = Modifier,
 ) {
     val series = remember(points, metric) {
         points.mapIndexedNotNull { i, p -> metric.read(p)?.let { Triple(i, p.time, it) } }
@@ -1141,7 +1159,7 @@ private fun InteractiveTemperatureChart(
     if (series.isEmpty()) return
     val minT = series.minOf { it.third }
     val maxT = series.maxOf { it.third }
-    val range = (maxT - minT).coerceAtLeast(1.0)
+    val range = (maxT - minT).takeIf { it > 0.0 } ?: 1.0
     val lineColor = Color(0xFFFF665C)
     val bg = if (preview) Color(0xFF0A2918) else MaterialTheme.colorScheme.surfaceVariant
     val labelColor = if (preview) Color(0xFFF9F7F1) else MaterialTheme.colorScheme.onSurfaceVariant
@@ -1152,7 +1170,7 @@ private fun InteractiveTemperatureChart(
             metric.title,
             style = if (preview) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp) else MaterialTheme.typography.labelMedium,
             color = labelColor,
-            modifier = Modifier.testTag(if (preview) "v155-now-temp-chart-label" else "weather-temp-chart-label"),
+            modifier = labelModifier.testTag(if (preview) "v155-now-temp-chart-label" else "weather-temp-chart-label"),
         )
         val chart: @Composable (Modifier) -> Unit = { chartModifier ->
         Canvas(
@@ -1252,6 +1270,7 @@ private fun InteractivePrecipitationChart(
     selectedIndex: Int,
     preview: Boolean = false,
     onSelect: (Int) -> Unit = {},
+    labelModifier: Modifier = Modifier,
 ) {
     val chart = remember(points) { precipitationChartSeries(points) } ?: return
     val maxAmount = chart.maxMm
@@ -1287,6 +1306,7 @@ private fun InteractivePrecipitationChart(
         } else {
             Text(
                 "Осадки $period, мм",
+                modifier = labelModifier,
                 style = MaterialTheme.typography.labelMedium,
                 color = labelColor,
             )
@@ -1294,7 +1314,7 @@ private fun InteractivePrecipitationChart(
                 "Максимум по точкам: $maximumLabel мм",
                 style = MaterialTheme.typography.labelSmall,
                 color = labelColor,
-                modifier = Modifier.testTag(if (preview) "v155-now-precip-chart-max" else "weather-precip-chart-max"),
+                modifier = labelModifier.testTag("weather-precip-chart-max"),
             )
         }
         Canvas(
@@ -1316,7 +1336,7 @@ private fun InteractivePrecipitationChart(
                     w / (points.size * 1.6f))
                 if (point.amountMm == 0.0) {
                     // A known zero gets a baseline dot; an absent point has no glyph.
-                    drawCircle(barColor, radius = if (preview) 2.dp.toPx() else width / 2f, center = Offset(x, padY + h))
+                    drawCircle(barColor, radius = if (!preview && point.index == selectedIndex) 4.dp.toPx() else 2.dp.toPx(), center = Offset(x, padY + h))
                 } else {
                     val barH = h * (point.amountMm / maxAmount).toFloat().coerceIn(0f, 1f)
                     drawRoundRect(barColor, topLeft = Offset(x - width / 2f, padY + h - barH),
