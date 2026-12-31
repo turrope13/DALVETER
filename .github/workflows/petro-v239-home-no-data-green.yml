@@ -1,0 +1,102 @@
+name: DALVETER V239 Home no-data green and preserve forecast
+on:
+  push:
+    branches: ['integration/dalveter-v239-home-no-data-green-20270101']
+    paths: ['.github/workflows/petro-v239-home-no-data-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '0da1ebe169c68cf525401a4f56ee9d9aefea8e53' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact Home-only delta and actual red
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 0da1ebe169c68cf525401a4f56ee9d9aefea8e53
+          test "$(git rev-parse 'HEAD^^{tree}')" = 8bf16d5f6dcec96db2afc15c280afe23df959b9d
+          test "$(git rev-parse HEAD^^)" = fecd9e3fea0e4448c196258aede9954e2f0a8bb2
+          git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort > /tmp/actual
+          printf '%s\n' app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt app/src/test/java/ru/dikora/app/ui/ReleaseV102HomeWeatherShellUiTest.kt app/src/test/java/ru/dikora/app/ui/ReleaseV104VisualUiTest.kt app/src/test/java/ru/dikora/app/ui/ReleaseV2HomeScreenTest.kt app/src/test/java/ru/dikora/app/ui/V145HomeModernUiTest.kt app/src/test/java/ru/dikora/app/ui/V156HomeReferenceUiTest.kt > /tmp/expected
+          cmp /tmp/actual /tmp/expected
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53043645633" | jq -e '.head_sha=="875a3652474bedd091d01957f8bc49a84d924a68" and .conclusion=="success"' >/dev/null
+          git checkout --detach 0da1ebe169c68cf525401a4f56ee9d9aefea8e53
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 4925b4a2bdebc516a35f03ad89c9d41fd485373f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV102HomeWeatherShellUiTest.kt)" = d514102818c590ddd86417cd3d31d78505eef8e9
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV104VisualUiTest.kt)" = a28a76e25f137245f2d62fd588b34e0b7e7107dd
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV2HomeScreenTest.kt)" = ce3ae34ef3c144f49ba148fc1c4bb12bbfb8e5d9
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V145HomeModernUiTest.kt)" = f9ddd77c4ce4566dd1d0367e169cbbee2f20eecc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V156HomeReferenceUiTest.kt)" = 547e5079ca26596d1d34dbe9ac4b9ed87a0b7157
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V238HomeNoDataUiTest.kt)" = 54c596bb084f5aab8f089ccfc8924c78d1c57020
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = fac2c1914e8066e421ce1fbd2132070f954cf00e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = 49a4738acdbd18ec4f867bcde9903e368064edf8
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Home no-data and all revised Home tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V238HomeNoDataUiTest' --tests 'ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest' --tests 'ru.dikora.app.ui.ReleaseV104VisualUiTest' --tests 'ru.dikora.app.ui.ReleaseV2HomeScreenTest' --tests 'ru.dikora.app.ui.V145HomeModernUiTest' --tests 'ru.dikora.app.ui.V156HomeReferenceUiTest'
+          python3 - <<'PY'
+          import collections,glob,xml.etree.ElementTree as ET
+          expected={"ru.dikora.app.ui.V238HomeNoDataUiTest":1,"ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest":5,"ru.dikora.app.ui.ReleaseV104VisualUiTest":1,"ru.dikora.app.ui.ReleaseV2HomeScreenTest":2,"ru.dikora.app.ui.V145HomeModernUiTest":3,"ru.dikora.app.ui.V156HomeReferenceUiTest":1}
+          actual=collections.Counter()
+          seen=set()
+          for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(p).getroot().findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in seen,key
+                  seen.add(key);actual[key[0]]+=1
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+          assert dict(actual)==expected,(actual,expected)
+          print('V239_HOME_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+      - name: Fresh weather visual and GPS preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest' --tests 'ru.dikora.app.ui.V212ReferenceAlignmentUiTest' --tests 'ru.dikora.app.ui.V163CompactVisualUiTest'
+          python3 - <<'PY'
+          import collections,glob,xml.etree.ElementTree as ET
+          expected={"ru.dikora.app.ui.V154GpsWeatherUiTest":4,"ru.dikora.app.ui.V212ReferenceAlignmentUiTest":3,"ru.dikora.app.ui.V163CompactVisualUiTest":2}
+          actual=collections.Counter()
+          seen=set()
+          for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(p).getroot().findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in seen,key
+                  seen.add(key);actual[key[0]]+=1
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+          assert dict(actual)==expected,(actual,expected)
+          print('V239_PRESERVATION_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+      - name: Lint, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V239_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
