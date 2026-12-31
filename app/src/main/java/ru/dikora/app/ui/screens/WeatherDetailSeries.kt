@@ -30,3 +30,29 @@ internal fun fullDay(times: List<Long>, day: LocalDate, zone: ZoneId): Boolean {
 internal fun weatherNumber(value: Double): String =
     String.format(Locale.ROOT, "%.1f", value).trimEnd('0').trimEnd('.').replace('.', ',')
         .let { if (it == "-0") "0" else it }
+
+/** Four equal, readable tenths-degree ticks, enclosing the actual preview samples. */
+internal data class ReferenceTemperatureAxis(
+    val minimum: Double,
+    val maximum: Double,
+    val ticksDescending: List<Double>,
+)
+
+internal fun referenceTemperatureAxis(minimum: Double, maximum: Double): ReferenceTemperatureAxis? {
+    if (!minimum.isFinite() || !maximum.isFinite() || minimum > maximum ||
+        minimum < -10_000.0 || maximum > 10_000.0) return null
+    val low = kotlin.math.floor(minimum * 10).toLong()
+    val high = kotlin.math.ceil(maximum * 10).toLong()
+    for (factor in listOf(1L, 10L, 100L, 1000L, 10000L, 100000L)) {
+        for (multiplier in listOf(1L, 2L, 5L)) {
+            val step = factor * multiplier
+            val start = Math.floorDiv(low, step) * step - if (low == high) step else 0L
+            val end = start + 3L * step
+            if (end >= high) {
+                val ticks = (3 downTo 0).map { (start + it * step) / 10.0 }
+                return ReferenceTemperatureAxis(ticks.last(), ticks.first(), ticks)
+            }
+        }
+    }
+    return null
+}
