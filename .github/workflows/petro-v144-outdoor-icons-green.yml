@@ -1,0 +1,98 @@
+name: DALVETER V144 optional outdoor icon candidate
+on:
+  push:
+    branches: ['integration/dalveter-v144-outdoor-icons-green-20261231']
+    paths: ['.github/workflows/petro-v144-outdoor-icons-green.yml']
+permissions:
+  contents: read
+jobs:
+  verify-green:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c34299ccd792f5b91e152b1aecc319011339d686' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced == false && github.event.deleted == false &&
+      github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v144-outdoor-icons-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify candidate source and isolated diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=c34299ccd792f5b91e152b1aecc319011339d686
+          BASE=d09c90422355d626cb7f2fbcb1b560f62170c32c
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = "$BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = c1622616812b2251529871e5e5b5e1875e7ab166
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-v144-outdoor-icons-green.yml
+          test "$(git diff --name-only "$BASE" "$SOURCE" | wc -l)" -eq 8
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterDesignTokens.kt)" = b8a0256910a49ea73947a437a35df5ae207baf49
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt)" = 56cc868e5ca9bf78cee52da97d5e96c5d17e765a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 1711d30da2c5a34e3847ff46dad80be856387247
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/V144OutdoorIconPolicy.kt)" = f67d4cacbdaca7ba2d6e43753b54bd67c6970c45
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V144OutdoorIconUiTest.kt)" = de17f28818a32927b85affd715fc5e6809f05929
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/gds001/animals.webp)" = 59172f737d6b2d36bf58013b210d404b5436ff26
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/gds001/preparation.webp)" = 91b3e81a3ef253abe488cae83dcd30c90f4e6630
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/gds001/provenance.json)" = 5a68ec0362f2fc199faf7b9d091f92454eac97d0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V144OutdoorIconPolicyTest.kt)" = b2f6dc9aa507cc88aa468b51933641b786013cb3
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo V144_GREEN_SOURCE_HASHES_PASS
+      - name: Verify selection, decoding and card click paths without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --rerun --tests 'ru.dikora.app.ui.V144OutdoorIconPolicyTest' --tests 'ru.dikora.app.ui.V144OutdoorIconUiTest'
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          expected={'V144OutdoorIconPolicyTest':{'swissRemainsByteExact','taigaV2SelectsOnlyTwoDecorativeCards','allOtherPalettesRetainExistingCardAssets','taigaV2RetainsEveryOtherRole'},'V144OutdoorIconUiTest':{'exactPackagedArtworkDecodes','normalLightSelectsTaigaThenSwiss','normalDarkSelectsTaigaThenSwiss','compactKeepsClickTargetsWithoutDecorativeArtwork'}}
+          expected={('ru.dikora.app.ui.'+k,n) for k,v in expected.items() for n in v}
+          seen=set()
+          for path in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(path).getroot().findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in seen and key in expected, key
+                  assert not any(c.find(t) is not None for t in ('failure','error','skipped')), key
+                  seen.add(key)
+          assert seen==expected, (seen,expected)
+          print('V144_OUTDOOR_ICON_GREEN exact8 pass8 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Android lint without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          errors=[i for i in issues if i.attrib.get('severity','').lower() in ('error','fatal')]
+          assert not errors, len(errors)
+          print('V144_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
