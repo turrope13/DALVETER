@@ -260,6 +260,20 @@ internal fun WeatherHubScreen(
                         )
                         activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
                         WeatherHubNowCard(sample, resolvedZone)
+                        V146WeatherDetailLink("По часам", "v146-open-hourly") { activeTab = WeatherHubTab.HOURLY }
+                        // A stale snapshot never becomes a future forecast preview.
+                        val previewPoints = if (isStale) emptyList() else activeForecast?.hourly.orEmpty()
+                            .filter { it.time >= nowMs && forecastPointHasData(it) }
+                            .take(4)
+                        if (previewPoints.isNotEmpty()) V155NowHourlyPreview(previewPoints, resolvedZone)
+                    } else {
+                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
+                    }
+                    if (sample != null) {
+                        V146WeatherDetailLink("Прогноз на неделю", "v146-open-weekly") { activeTab = WeatherHubTab.WEEKLY }
+                    }
+                    V146WeatherDetailLink("Фазы Луны", "weather-hub-moon-open") { moonOpen = true }
+                    if (sample != null) {
                         val hints = WeatherConditionClassifier.neutralOutdoorHints(sample)
                         Surface(
                             Modifier.fillMaxWidth(),
@@ -279,14 +293,7 @@ internal fun WeatherHubScreen(
                                 }
                             }
                         }
-                    } else {
-                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
                     }
-                    if (sample != null) {
-                        V146WeatherDetailLink("По часам", "v146-open-hourly") { activeTab = WeatherHubTab.HOURLY }
-                        V146WeatherDetailLink("Прогноз на неделю", "v146-open-weekly") { activeTab = WeatherHubTab.WEEKLY }
-                    }
-                    V146WeatherDetailLink("Фазы Луны", "weather-hub-moon-open") { moonOpen = true }
                 }
                 WeatherHubTab.HOURLY -> {
                     val hourly = activeForecast?.hourly.orEmpty().filter { forecastPointHasData(it) && (gpsWeather?.stale != true || it.time <= nowMs) }
@@ -685,12 +692,65 @@ private fun WeatherStateBanner(
     }
 }
 
+/** Four real source points; the separate detailed tab remains the full hourly view. */
+@Composable
+private fun V155NowHourlyPreview(
+    points: List<WeatherForecastPoint>,
+    zone: WeatherRegionTimezones.ResolvedZone,
+) {
+    val ink = Color(0xFFF9F7F1)
+    val panel = Color(0xFF102E23)
+    val timeFormat = DateTimeFormatter.ofPattern("HH:mm", Locale("ru"))
+    fun timeLabel(p: WeatherForecastPoint) = Instant.ofEpochMilli(p.time).atZone(zone.zoneId).format(timeFormat)
+    Surface(Modifier.fillMaxWidth().testTag("v155-now-hourly-preview"),
+        shape = RoundedCornerShape(20.dp), color = panel) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val compact = maxWidth < 280.dp || LocalDensity.current.fontScale >= 1.5f
+                if (compact) {
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    points.forEachIndexed { index, p ->
+                        Text(buildString {
+                            append(WeatherRegionTimezones.formatFull(p.time, zone))
+                            p.temperatureC?.let { append(" · ${fmt(it).replace('.', ',')} °C") }
+                            p.precipitationMm?.let { append(" · осадки за 1 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+                            p.precipitationNext6hMm?.let { append(" · осадки за следующие 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+                        }, color = ink, style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.testTag("v155-now-hourly-row-$index"))
+                    }
+                    }
+                } else {
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        points.forEachIndexed { index, p ->
+                            Column(Modifier.weight(1f).testTag("v155-now-hourly-row-$index"),
+                                horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(timeLabel(p), color = ink, style = MaterialTheme.typography.labelLarge)
+                                Text(p.temperatureC?.let { "${fmt(it).replace('.', ',')}°" } ?: "—",
+                                    color = ink, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
+                            }
+                        }
+                    }
+                    InteractiveTemperatureChart(points, 0, zone, onSelect = {}, preview = true)
+                    InteractivePrecipitationChart(points, 0, preview = true)
+                    if (points.none { it.temperatureC != null } &&
+                        precipitationChartSeries(points) == null)
+                        Text("Температура и осадки не указаны источником.", color = ink,
+                            style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun InteractiveTemperatureChart(
     points: List<WeatherForecastPoint>,
     selectedIndex: Int,
     resolvedZone: WeatherRegionTimezones.ResolvedZone,
     onSelect: (Int) -> Unit,
+    preview: Boolean = false,
 ) {
     val series = remember(points) {
         points.mapIndexedNotNull { i, p -> p.temperatureC?.let { Triple(i, p.time, it) } }
@@ -699,21 +759,22 @@ private fun InteractiveTemperatureChart(
     val minT = series.minOf { it.third }
     val maxT = series.maxOf { it.third }
     val range = (maxT - minT).coerceAtLeast(1.0)
-    val lineColor = MaterialTheme.colorScheme.primary
-    val bg = MaterialTheme.colorScheme.surfaceVariant
-    val grid = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+    val lineColor = if (preview) Color(0xFFFF665C) else MaterialTheme.colorScheme.primary
+    val bg = if (preview) Color(0xFF102E23) else MaterialTheme.colorScheme.surfaceVariant
+    val labelColor = if (preview) Color(0xFFF9F7F1) else MaterialTheme.colorScheme.onSurfaceVariant
+    val grid = if (preview) Color(0xFF496454) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
 
-    Column(Modifier.fillMaxWidth().testTag("weather-temp-chart")) {
+    Column(Modifier.fillMaxWidth().testTag(if (preview) "v155-now-temp-chart" else "weather-temp-chart")) {
         Text(
             "Температура, °C",
             style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.testTag("weather-temp-chart-label"),
+            color = labelColor,
+            modifier = Modifier.testTag(if (preview) "v155-now-temp-chart-label" else "weather-temp-chart-label"),
         )
         Canvas(
             Modifier
                 .fillMaxWidth()
-                .height(124.dp)
+                .height(if (preview) 82.dp else 124.dp)
                 .semantics {
                     contentDescription = "График температуры от ${fmt(minT)} до ${fmt(maxT)} градусов, ${series.size} точек"
                 },
@@ -745,7 +806,7 @@ private fun InteractiveTemperatureChart(
             drawPath(path, color = lineColor, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
         }
         val sel = points.getOrNull(selectedIndex)
-        if (sel != null) {
+        if (sel != null && !preview) {
             Text(
                 "Выбрано: ${WeatherRegionTimezones.formatFull(sel.time, resolvedZone)} · ${sel.temperatureC?.let { "${fmt(it)} °C" } ?: "нет данных"}",
                 style = MaterialTheme.typography.labelMedium,
@@ -763,6 +824,7 @@ private fun fmt(value: Double): String =
 private fun InteractivePrecipitationChart(
     points: List<WeatherForecastPoint>,
     selectedIndex: Int,
+    preview: Boolean = false,
 ) {
     val chart = remember(points) { precipitationChartSeries(points) } ?: return
     val maxAmount = chart.maxMm
@@ -777,22 +839,23 @@ private fun InteractivePrecipitationChart(
         if (knownZero) append(". Есть значение 0 мм от источника")
         append(". Пропуски не заполняются")
     }
-    val barColor = MaterialTheme.colorScheme.tertiary
-    val bg = MaterialTheme.colorScheme.surfaceVariant
-    Column(Modifier.fillMaxWidth().testTag("weather-precip-chart")) {
+    val barColor = if (preview) Color(0xFF9DD5ED) else MaterialTheme.colorScheme.tertiary
+    val bg = if (preview) Color(0xFF102E23) else MaterialTheme.colorScheme.surfaceVariant
+    val labelColor = if (preview) Color(0xFFF9F7F1) else MaterialTheme.colorScheme.onSurfaceVariant
+    Column(Modifier.fillMaxWidth().testTag(if (preview) "v155-now-precip-chart" else "weather-precip-chart")) {
         Text(
             "Осадки $period, мм",
             style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = labelColor,
         )
         Text(
             "Максимум по точкам: $maximumLabel мм",
             style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.testTag("weather-precip-chart-max"),
+            color = labelColor,
+            modifier = Modifier.testTag(if (preview) "v155-now-precip-chart-max" else "weather-precip-chart-max"),
         )
         Canvas(
-            Modifier.fillMaxWidth().height(72.dp).semantics {
+            Modifier.fillMaxWidth().height(if (preview) 52.dp else 72.dp).semantics {
                 contentDescription = description
             },
         ) {
@@ -805,7 +868,7 @@ private fun InteractivePrecipitationChart(
             val span = (chart.points.last().timeMs - tMin).coerceAtLeast(1L)
             chart.points.forEach { point ->
                 val x = padX + w * ((point.timeMs - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
-                val width = if (point.index == selectedIndex) 4.dp.toPx() else 2.dp.toPx()
+                val width = if (preview) 10.dp.toPx() else if (point.index == selectedIndex) 4.dp.toPx() else 2.dp.toPx()
                 if (point.amountMm == 0.0) {
                     // A known zero gets a baseline dot; an absent point has no glyph.
                     drawCircle(barColor, radius = width / 2f, center = Offset(x, padY + h))

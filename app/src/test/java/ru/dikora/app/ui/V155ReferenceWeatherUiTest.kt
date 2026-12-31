@@ -49,6 +49,11 @@ class V155ReferenceWeatherUiTest {
     fun nowHasInlineHourlyPreviewBeforeWeeklyAndMoon() {
         show(false)
         compose.onNodeWithTag("v155-now-hourly-preview").assertExists().performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("v155-now-temp-chart").assertExists()
+        compose.onNodeWithTag("v155-now-precip-chart").assertExists()
+        val temperature = compose.onNodeWithTag("v155-now-temp-chart").getUnclippedBoundsInRoot()
+        val precipitation = compose.onNodeWithTag("v155-now-precip-chart").getUnclippedBoundsInRoot()
+        assertTrue("Temperature and precipitation sections must not overlap", temperature.bottom <= precipitation.top)
         compose.onNodeWithTag("v146-open-weekly").assertExists()
         compose.onNodeWithTag("weather-hub-moon-open").assertExists()
         compose.onNodeWithTag("v155-now-hourly-preview").assertExists()
