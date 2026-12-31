@@ -26,7 +26,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CloudUpload
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -227,7 +226,7 @@ internal fun BackupCenterSection() {
         }
     }
 
-    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+    Card(shape = referenceShape(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Перенос данных и резервная копия", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(
@@ -319,7 +318,7 @@ internal fun BackupCenterSection() {
 
     if (showPreview && plan != null) {
         val preview = plan!!.preview
-        AlertDialog(
+        ReferenceDialog(
             onDismissRequest = { showPreview = false; plan = null },
             title = { Text("Состав локального архива") },
             text = {
@@ -377,7 +376,7 @@ private fun formatBytes(value: Long): String = when {
 
 @Composable
 internal fun BackupValidationResultCard(report: BackupValidationReport, diagnosticLimit: Int, onShowMore: () -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))) {
+    Card(shape = referenceShape(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))) {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Результат проверки архива", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(when (report.status) {

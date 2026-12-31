@@ -17,7 +17,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -301,6 +300,7 @@ internal fun ReleaseV1SpeciesDetail(
     rulesContent: @Composable (KnowledgeArticle) -> Unit,
     photoFirst: Boolean = false,
     introNotice: String? = null,
+    favoriteRepository: KnowledgeRepository? = null,
 ) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
@@ -378,6 +378,8 @@ internal fun ReleaseV1SpeciesDetail(
                     Text(article.body, style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
                 }
             }
+
+            favoriteRepository?.let { ReferenceFavoriteAction(it, article.id) }
 
             // In the compact edition, practical rules and risks are visible without expanding sections.
             if (photoFirst) {
@@ -479,6 +481,7 @@ internal fun ReleaseV102SpeciesBrowser(
     var query by rememberSaveable(tab.name) { mutableStateOf("") }
     var articleId by rememberSaveable(tab.name) { mutableStateOf<String?>(null) }
     var retry by remember { mutableIntStateOf(0) }
+    var favoritesOnly by rememberSaveable(tab.name) { mutableStateOf(false) }
     val gridState = rememberLazyListState()
     val listState = rememberLazyListState()
     val catalog by produceState<KnowledgeLoadResult?>(null, repository, retry) {
@@ -529,42 +532,56 @@ internal fun ReleaseV102SpeciesBrowser(
                 }
                 val article = allowed.singleOrNull { it.article.id == articleId }?.article
                 if (article != null) {
-                    ReleaseV1SpeciesDetail(article, onBack = { articleId = null }, rulesContent = rulesContent, photoFirst = true)
+                    ReleaseV1SpeciesDetail(article, onBack = { articleId = null }, rulesContent = rulesContent, photoFirst = true, favoriteRepository = repository)
                 } else {
-                    Surface(
-                        shape = RoundedCornerShape(DalveterRadius.chip),
-                        color = if (profileRegion != null) surfaces.accentSoft else surfaces.cardSubtle,
-                        border = BorderStroke(
-                            DalveterStroke.hairline,
-                            if (profileRegion != null) surfaces.accentBorder else tokens.hairline,
-                        ),
-                    ) {
-                        val regionCaption = if (tab == ReleaseV1Tab.ANIMALS) {
-                            profileRegion?.let { "${it.name} · сначала региональные сведения, не разрешение на охоту" }
-                                ?: "Выберите регион в профиле"
-                        } else {
-                            profileRegion?.let { "${it.name} · правила рыбалки уточняются по бассейну" }
-                                ?: "Выберите регион в профиле"
+                    ReferenceFilter(favoritesOnly, { favoritesOnly = !favoritesOnly },
+                        Modifier.testTag("u002-favorites")) { Text("Избранное") }
+                    Column(Modifier.heightIn(max = 180.dp).verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Surface(
+                            shape = RoundedCornerShape(DalveterRadius.chip),
+                            color = if (profileRegion != null) surfaces.accentSoft else surfaces.cardSubtle,
+                            border = BorderStroke(
+                                DalveterStroke.hairline,
+                                if (profileRegion != null) surfaces.accentBorder else tokens.hairline,
+                            ),
+                        ) {
+                            val regionCaption = if (tab == ReleaseV1Tab.ANIMALS) {
+                                profileRegion?.let { "${it.name} · сначала региональные сведения, не разрешение на охоту" }
+                                    ?: "Выберите регион в профиле"
+                            } else {
+                                profileRegion?.let { "${it.name} · правила рыбалки уточняются по бассейну" }
+                                    ?: "Выберите регион в профиле"
+                            }
+                            Text(
+                                text = regionCaption,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (profileRegion != null) tokens.accentText else tokens.mutedInk,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier
+                                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                                    .testTag("release-v102-profile-region"),
+                            )
                         }
-                        Text(
-                            text = regionCaption,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = if (profileRegion != null) tokens.accentText else tokens.mutedInk,
-                            fontWeight = FontWeight.Medium,
-                            modifier = Modifier
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                                .testTag("release-v102-profile-region"),
+                        DalveterSearchBar(
+                            value = query,
+                            onValueChange = { query = it.take(256) },
+                            label = "Поиск",
+                            modifier = Modifier.testTag("release-v1-search"),
                         )
+                        loaded.catalogWarning?.let {
+                            DalveterNoticeCard(text = "Не удалось подтвердить обновление каталога. Показаны доступные данные.")
+                        }
                     }
-                    DalveterSearchBar(
-                        value = query,
-                        onValueChange = { query = it.take(256) },
-                        label = "Поиск",
-                        modifier = Modifier.testTag("release-v1-search"),
-                    )
-                    loaded.catalogWarning?.let {
-                        DalveterNoticeCard(text = "Не удалось подтвердить обновление каталога. Показаны доступные данные.")
-                    }
+                    val favorites = if (favoritesOnly) {
+                        produceState<Result<Set<String>>?>(null, repository, retry) {
+                            value = withContext(Dispatchers.IO) {
+                                repository.loadPersonalRecords().map { records ->
+                                    records.filter { it.isFavorite }.mapTo(mutableSetOf()) { it.articleId }
+                                }
+                            }
+                        }.value
+                    } else null
                     val regionKey = if (tab == ReleaseV1Tab.ANIMALS) profileRegion?.id else null
                     val key = "${tab.name}:$regionKey:$query"
                     val results by produceState<Pair<String, List<KnowledgeEntry>>?>(null, loaded, tab, query, regionKey) {
@@ -577,15 +594,27 @@ internal fun ReleaseV102SpeciesBrowser(
                             key to ordered
                         }
                     }
-                    val rows = results?.takeIf { it.first == key }?.second
-                    if (rows == null) CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
-                    else if (rows.isEmpty()) DalveterNoticeCard(text = "Ничего не найдено.")
+                    val matches = results?.takeIf { it.first == key }?.second
+                    val rows = remember(matches, favoritesOnly, favorites) {
+                        if (!favoritesOnly) matches else favorites?.getOrNull()?.let { ids ->
+                            matches?.filter { it.article.id in ids }
+                        }
+                    }
+                    if (favorites?.isFailure == true) {
+                        ReferenceNotice("Не удалось прочитать избранное.")
+                        TextButton(onClick = { retry++ }) { Text("Повторить") }
+                    } else if (rows == null) CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
+                    else if (rows.isEmpty()) {
+                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                            ReferenceEmpty(if (favoritesOnly) "В избранном нет совпадений." else "Ничего не найдено.")
+                        }
+                    }
                     else if (
                         androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 360 &&
                         LocalDensity.current.fontScale <= 1.3f
                     ) {
                         Box(Modifier.weight(1f).fillMaxWidth().testTag("v104-species-grid")) {
-                            // Equalise each pair after measuring its actual translated text.
+                            // Keep equal image widths. Let wrapped metadata determine each card height.
                             LazyColumn(
                                 state = gridState,
                                 modifier = Modifier.fillMaxSize().testTag("release-v1-species-list"),
@@ -593,10 +622,7 @@ internal fun ReleaseV102SpeciesBrowser(
                                 contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
                             ) {
                                 items(count = (rows.size + 1) / 2, key = { rows[it * 2].article.id }) { index ->
-                                    Row(
-                                        Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                                        horizontalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
-                                    ) {
+                                    ReferenceGridRow {
                                         repeat(2) { offset ->
                                             val article = rows.getOrNull(index * 2 + offset)?.article
                                             if (article == null) Spacer(Modifier.weight(1f))
@@ -605,7 +631,7 @@ internal fun ReleaseV102SpeciesBrowser(
                                                     tab == ReleaseV1Tab.ANIMALS && regionKey != null && regionalHuntingReferenceState(article.id, regionKey) ==
                                                         RegionalHuntingReferenceState.HAS_NOTICE
                                                 }
-                                                ReleaseV104SpeciesPhotoCard(article, notice, Modifier.weight(1f).fillMaxHeight()) {
+                                                ReleaseV104SpeciesPhotoCard(article, notice, Modifier.weight(1f)) {
                                                     articleId = article.id
                                                 }
                                             }
@@ -623,41 +649,21 @@ internal fun ReleaseV102SpeciesBrowser(
                         ) {
                             items(rows, key = { it.article.id }) { entry ->
                                 val a = entry.article
-                                Surface(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(min = 76.dp)
-                                        .clickable(role = Role.Button, onClick = { articleId = a.id })
-                                        .testTag("release-v1-species-" + a.id),
-                                    color = surfaces.cardElevated,
-                                    shape = RoundedCornerShape(DalveterRadius.card),
-                                    border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
-                                    shadowElevation = surfaces.cardShadow,
-                                ) {
-                                    Row(
-                                        Modifier.padding(10.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                    ) {
-                                        a.imageAssetPath?.takeIf { it.isNotBlank() }?.let {
-                                            KnowledgeAssetImage(a.id, it, Modifier.size(width = 64.dp, height = 48.dp), contentScale = ContentScale.Crop)
+                                ReferencePhotoRow(a.id, a.imageAssetPath,
+                                    Modifier.testTag("release-v1-species-" + a.id),
+                                    onClick = { articleId = a.id }) {
+                                    Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
+                                    Text(a.category.label, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                                    if (tab == ReleaseV1Tab.ANIMALS && regionKey != null) {
+                                        val state = remember(a.id, regionKey) { regionalHuntingReferenceState(a.id, regionKey) }
+                                        if (state == RegionalHuntingReferenceState.HAS_NOTICE) {
+                                            Text(
+                                                text = "Региональная справка",
+                                                style = MaterialTheme.typography.labelMedium,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = tokens.accentText,
+                                            )
                                         }
-                                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                            Text(a.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
-                                            Text(a.category.label, style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
-                                            if (tab == ReleaseV1Tab.ANIMALS && regionKey != null) {
-                                                val state = remember(a.id, regionKey) { regionalHuntingReferenceState(a.id, regionKey) }
-                                                if (state == RegionalHuntingReferenceState.HAS_NOTICE) {
-                                                    Text(
-                                                        text = "Региональная справка",
-                                                        style = MaterialTheme.typography.labelMedium,
-                                                        fontWeight = FontWeight.SemiBold,
-                                                        color = tokens.accentText,
-                                                    )
-                                                }
-                                            }
-                                        }
-                                        if (LocalDensity.current.fontScale <= 1.3f) ReleaseV103Chevron()
                                     }
                                 }
                             }

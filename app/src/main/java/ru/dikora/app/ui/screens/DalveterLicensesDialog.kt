@@ -65,7 +65,7 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
             readError = true
         }
     }
-    AlertDialog(
+    ReferenceDialog(
         onDismissRequest = onDismiss,
         title = { Text(selected?.let { licenseTitles[it] } ?: "Лицензии и авторство") },
         text = {
@@ -77,8 +77,8 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
                         listError -> Text("Не удалось прочитать список лицензий.")
                         names == null -> Text("Читаем локальные ресурсы…")
                         selected == null -> {
-                            Text("Тексты лицензий открытых компонентов, включённых в приложение.")
-                            if (names.isEmpty()) Text("Файлы лицензий не найдены.")
+                            ReferenceNotice("Тексты лицензий открытых компонентов, включённых в приложение.")
+                            if (names.isEmpty()) ReferenceEmpty("Файлы лицензий не найдены.")
                             names.forEach { file ->
                                 DikoraSecondaryButton(onClick = { selected = file }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                                     Text(licenseTitles.getValue(file))

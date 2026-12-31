@@ -30,7 +30,6 @@ import kotlinx.coroutines.*
 import ru.dikora.app.data.map.RouteStore
 import ru.dikora.app.data.map.RouteStop
 import ru.dikora.app.data.map.SavedRoute
-import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterSpacing
 import java.util.UUID
 import java.util.WeakHashMap
@@ -283,7 +282,7 @@ internal fun ReleaseV111LocalRouteScreen(
             Text(if (editing.baseline == null) "Новый маршрут" else "Изменить маршрут",
                 style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                 modifier = Modifier.semantics { heading() })
-            Text(ROUTE_GUIDANCE)
+            ReferenceNotice(ROUTE_GUIDANCE)
             if (submitted != null) Text("Сохранение…", modifier = Modifier.testTag("v111-route-busy"))
             OutlinedTextField(title, { if (!navigationLock.value && submitted == null && draft === editing) {
                 title = it; notifyDirty()
@@ -294,9 +293,11 @@ internal fun ReleaseV111LocalRouteScreen(
                 modifier = Modifier.fillMaxWidth().testTag("v111-route-title"))
             stops.forEach { point ->
                 key(point.id) {
-                    Text(point.title, style = MaterialTheme.typography.titleMedium)
-                    Text(point.coordinates?.let { "Координаты сохранены: ${it.latitude}, ${it.longitude}" }
-                        ?: "Без координат", style = MaterialTheme.typography.bodyMedium)
+                    ReferenceCard {
+                        Text(point.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        ReferenceNotice(point.coordinates?.let { "Координаты сохранены: ${it.latitude}, ${it.longitude}" }
+                            ?: "Без координат")
+                    }
                 }
             }
             OutlinedTextField(stopName, { if (!navigationLock.value && submitted == null && draft === editing) {
@@ -324,9 +325,8 @@ internal fun ReleaseV111LocalRouteScreen(
             item {
                 OutlinedButton(onClick = { back() }, enabled = !locked,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-back")) { Text("К карте") }
-                Text("Маршруты", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.semantics { heading() })
-                Text(ROUTE_GUIDANCE)
+                ReferenceHeading("Маршруты")
+                ReferenceNotice(ROUTE_GUIDANCE)
             }
             if (busy) item { Text("Сохранение…", modifier = Modifier.testTag("v111-route-busy")) }
             if (!busy) writer.notice.value?.let { notice ->
@@ -345,9 +345,9 @@ internal fun ReleaseV111LocalRouteScreen(
                     Button(onClick = { open(null) }, enabled = !locked,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-add")) { Text("Новый маршрут") }
                 }
-                if (snapshot?.isEmpty() == true) item { Text("Пока нет сохранённых маршрутов.") }
+                if (snapshot?.isEmpty() == true) item { ReferenceEmpty("Пока нет сохранённых маршрутов.") }
                 items(snapshot.orEmpty(), key = { it.id }) { route ->
-                    DalveterEditorialCard {
+                    ReferenceCard {
                         Text(route.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         Text("Точек: ${route.stops.size} · Без координат: ${route.stops.count { it.coordinates == null }}")
                         OutlinedButton(onClick = { open(route) }, enabled = !locked,
@@ -360,7 +360,7 @@ internal fun ReleaseV111LocalRouteScreen(
         }
     }
     if (discardConfirm && draft != null && !editorLocked) {
-        AlertDialog(
+        ReferenceDialog(
             onDismissRequest = { discardConfirm = false },
             modifier = Modifier.testTag("v112-route-discard-dialog"),
             title = { Text("Закрыть черновик?") },
