@@ -1,0 +1,75 @@
+name: DALVETER V227 weather-only durable regional PostgreSQL gateway
+on:
+  push:
+    branches: ['integration/dalveter-v227-weather-postgres-20261231']
+    paths: ['.github/workflows/petro-v227-weather-postgres.yml']
+permissions:
+  contents: read
+jobs:
+  verify-postgres:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'ba8d1da56ac42d5e66749562c856dc07b4f954e6' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weather_test
+          POSTGRES_PASSWORD: local_ci_only_not_a_secret
+          POSTGRES_DB: weather_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U weather_test -d weather_test" --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin weather-only source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = ba8d1da56ac42d5e66749562c856dc07b4f954e6
+          test "$(git rev-parse 'HEAD^^{tree}')" = 169c3cb81507511586bdb6566a6c1eb823d7c5e2
+          test "$(git rev-parse HEAD^^)" = 168c9f7d27a28b47109583b223f397c62dfdb303
+          test "$(git rev-parse 'HEAD^^^{tree}')" = f7c0817e0b4b46bd228d8733d8f69cf2605ca7f1
+          git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort > /tmp/actual
+          cat >/tmp/expected <<'PATHS'
+          research/weather-gemini-v2/gateway/DEPLOYMENT_POSTGRES.md
+          research/weather-gemini-v2/gateway/Dockerfile.postgres
+          research/weather-gemini-v2/gateway/postgres_weather.py
+          research/weather-gemini-v2/gateway/requirements-postgres.txt
+          research/weather-gemini-v2/gateway/test_postgres_weather.py
+          PATHS
+          cmp /tmp/actual /tmp/expected
+          git checkout --detach ba8d1da56ac42d5e66749562c856dc07b4f954e6
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/weather_cache.py)" = 72187b2fa3f0bba9a062f8e9f89e903efdf3b1c1
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/centers.json)" = 3687458ba2e13a8d97e92816909dec73ef4df550
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/test_weather_cache.py)" = 188f4c6c65c79bcd045136e31e8cd569b9f3855d
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/test_petro_gateway_boundary.py)" = ef84710c145c96a60f77980d83074b5fdbc1f71e
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/postgres_weather.py)" = 81826c1637b655efb129efe7e9e41076519141c2
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/test_postgres_weather.py)" = 3a65f91538f04bca9ea453a5925d54410f990c6a
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/requirements-postgres.txt)" = 916e3e3d432284327fbe25d93db40f4866580d57
+      - name: Run existing SQLite and actual PostgreSQL tests, no live MET
+        shell: bash
+        env:
+          DALVETER_TEST_DATABASE_URL: postgresql://weather_test:local_ci_only_not_a_secret@127.0.0.1:5432/weather_test
+        run: |
+          set -euo pipefail
+          cd research/weather-gemini-v2/gateway
+          python3 -m venv "$RUNNER_TEMP/v227-venv"
+          p="$RUNNER_TEMP/v227-venv/bin/python"
+          "$p" -m pip install --disable-pip-version-check -r requirements-postgres.txt
+          "$p" - <<'PY'
+          import os,psycopg
+          with psycopg.connect(os.environ['DALVETER_TEST_DATABASE_URL']) as c:
+              version=c.execute("show server_version").fetchone()[0]
+              assert version.startswith('16.'),version
+              print('V227_ACTUAL_POSTGRES',version)
+          PY
+          "$p" -m unittest -v test_weather_cache.py test_petro_gateway_boundary.py test_postgres_weather.py 2>&1 | tee "$RUNNER_TEMP/v227-weather.log"
+          grep -Eq '^Ran 23 tests in ' "$RUNNER_TEMP/v227-weather.log"
+          grep -Fxq 'OK' "$RUNNER_TEMP/v227-weather.log"
+          test "$(grep -c 'test_postgres_weather.TestPostgresWeather.* \.\.\. ok$' "$RUNNER_TEMP/v227-weather.log")" = 7
+          echo V227_WEATHER_POSTGRES_GREEN exact23 postgres7 sqlite16 noLiveMet1 noDeployment1
+          test ! -d ../../../app/build/outputs/apk
