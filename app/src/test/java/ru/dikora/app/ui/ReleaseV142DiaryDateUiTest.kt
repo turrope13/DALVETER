@@ -47,6 +47,9 @@ class ReleaseV142DiaryDateUiTest {
                 dao.getAllOutingsForBackup()
             }
             compose.setContent { DikoraApp() }
+            compose.onNodeWithTag("v102-open-preparation").assertDoesNotExist()
+            compose.onNodeWithTag("release-v102-tab-MAP").performClick().assertIsSelected()
+            compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performClick()
             compose.onNodeWithTag("v102-open-preparation").performScrollTo().performClick()
             compose.onNodeWithTag("v1-preparation-scroll").performScrollToNode(hasTestTag("v111-journal-open"))
             compose.waitUntil(20_000) {
