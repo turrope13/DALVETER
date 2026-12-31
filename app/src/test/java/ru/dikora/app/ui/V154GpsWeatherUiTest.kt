@@ -51,8 +51,21 @@ class V154GpsWeatherUiTest {
         assertEquals(0,fixes.get());assertEquals(0,requests.get())
         compose.onNodeWithTag("v105-open-weather").performScrollTo().performClick()
         compose.onNodeWithTag("weather-hub-tab-places").performClick()
-        compose.onNodeWithTag("weather-gps-consent-switch").performScrollTo().assertIsOff().performClick()
-        compose.waitUntil(20_000){requests.get()==1 && (SharedPreferencesWeatherStorage.gpsForecastCache(app).load() as? WeatherLoadResult.Success)?.forecasts?.size==1}
+        val switch = compose.onNodeWithTag("weather-gps-consent-switch").performScrollTo().assertIsOff()
+        println("V161_GPS_BEFORE bounds="+switch.getUnclippedBoundsInRoot()+" displayed="+runCatching { switch.assertIsDisplayed() }.isSuccess)
+        switch.performClick()
+        try {
+            compose.waitUntil(20_000){requests.get()==1 && (SharedPreferencesWeatherStorage.gpsForecastCache(app).load() as? WeatherLoadResult.Success)?.forecasts?.size==1}
+        } catch (e: Throwable) {
+            val cache = SharedPreferencesWeatherStorage.gpsForecastCache(app).load()
+            val active = listOf("now","hourly","weekly","places","diary").filter { tab ->
+                runCatching { compose.onNodeWithTag("weather-hub-tab-$tab").assertIsSelected() }.isSuccess
+            }
+            val toggled = runCatching { compose.onNodeWithTag("weather-gps-consent-switch").assertIsOn() }.isSuccess
+            val exists = compose.onAllNodesWithTag("weather-gps-consent-switch").fetchSemanticsNodes().isNotEmpty()
+            println("V161_GPS_TIMEOUT fixes="+fixes.get()+" requests="+requests.get()+" cached="+((cache as? WeatherLoadResult.Success)?.forecasts?.size ?: -1)+" activeTabs="+active+" switchExists="+exists+" switchOn="+toggled)
+            throw e
+        }
         compose.onNodeWithTag("weather-hub-tab-now").performClick()
         compose.waitUntil(20_000){compose.onAllNodesWithTag("weather-gps-state-banner").fetchSemanticsNodes().isNotEmpty()}
         compose.onNodeWithTag("weather-gps-state-banner").assertExists()
