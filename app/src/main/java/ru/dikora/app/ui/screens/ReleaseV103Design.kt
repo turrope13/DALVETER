@@ -36,7 +36,7 @@ import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
  * Guarantees zero overlap between wordmark, alpine emblem, and tagline on 320..412dp and 100..200% fontScale.
  */
 @Composable
-internal fun ReleaseV103Masthead() {
+internal fun ReleaseV103Masthead(denseWeather: Boolean = false) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
     val reference = LocalDalveterAppearanceSettings.current.basePalette in
@@ -55,8 +55,9 @@ internal fun ReleaseV103Masthead() {
         ) {
             val fontScale = LocalDensity.current.fontScale
             val compact = maxWidth < 340.dp || fontScale > 1.15f
+            val weatherTight = denseWeather && reference && !compact
             val showTagline = !reference && maxWidth >= 376.dp && fontScale <= 1.05f
-            Column(Modifier.fillMaxWidth().padding(top = if (compact) 8.dp else 10.dp)) {
+            Column(Modifier.fillMaxWidth().padding(top = if (weatherTight) 4.dp else if (compact) 8.dp else 10.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -64,15 +65,15 @@ internal fun ReleaseV103Masthead() {
                 ) {
                     Text(
                         text = "DALVETER",
-                        fontSize = if (compact) 20.sp else if (reference) 27.sp else 24.sp,
-                        lineHeight = if (compact) 26.sp else if (reference) 33.sp else 30.sp,
+                        fontSize = if (weatherTight) 22.sp else if (compact) 20.sp else if (reference) 27.sp else 24.sp,
+                        lineHeight = if (weatherTight) 27.sp else if (compact) 26.sp else if (reference) 33.sp else 30.sp,
                         letterSpacing = if (compact) 0.5.sp else 0.9.sp,
                         fontWeight = FontWeight.Black,
                         color = tokens.ink,
                         maxLines = 1,
                         softWrap = false,
                     )
-                    Canvas(Modifier.size(if (compact) 22.dp else if (reference) 31.dp else 28.dp, if (compact) 16.dp else if (reference) 22.dp else 20.dp)) {
+                    Canvas(Modifier.size(if (weatherTight) 25.dp else if (compact) 22.dp else if (reference) 31.dp else 28.dp, if (weatherTight) 18.dp else if (compact) 16.dp else if (reference) 22.dp else 20.dp)) {
                         val mark = Path().apply {
                             moveTo(0f, size.height)
                             lineTo(size.width * .25f, size.height * .33f)
@@ -103,7 +104,7 @@ internal fun ReleaseV103Masthead() {
                         )
                     }
                 }
-                Spacer(Modifier.height(if (compact) 7.dp else 9.dp))
+                Spacer(Modifier.height(if (weatherTight) 5.dp else if (compact) 7.dp else 9.dp))
                 if (reference) {
                     Box(Modifier.width(36.dp).height(3.dp).background(tokens.accent, RoundedCornerShape(2.dp)))
                 } else Row(Modifier.fillMaxWidth().height(DalveterStroke.hairline)) {

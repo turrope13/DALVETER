@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.*
@@ -141,7 +142,7 @@ internal fun WeatherHubScreen(
             .background(canvas)
             .testTag("weather-hub-screen"),
     ) {
-        if (showReferenceChrome) ReleaseV103Masthead()
+        if (showReferenceChrome) ReleaseV103Masthead(denseWeather = denseReferenceNow)
         // Header
         Row(
             Modifier
@@ -152,9 +153,11 @@ internal fun WeatherHubScreen(
         ) {
             IconButton(
                 onClick = onBack,
-                modifier = Modifier.size(48.dp).background(tokens.panel, CircleShape).testTag("weather-hub-back"),
+                modifier = (if (denseReferenceNow) Modifier.size(48.dp) else Modifier.size(48.dp).background(tokens.panel, CircleShape)).testTag("weather-hub-back"),
             ) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад", tint = tokens.ink)
+                if (denseReferenceNow) Surface(shape = CircleShape, color = if (referenceLight) Color(0xFFF0E3D7) else tokens.panel, modifier = Modifier.size(30.dp)) {
+                    Box(contentAlignment = Alignment.Center) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад", tint = tokens.ink, modifier = Modifier.size(20.dp)) }
+                } else Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад", tint = tokens.ink)
             }
             Column(Modifier.weight(1f)) {
                 Text(
@@ -173,7 +176,16 @@ internal fun WeatherHubScreen(
                 )
             }
             if (showReferenceChrome) {
-                OutlinedButton(onClick = { activeTab = WeatherHubTab.PLACES },
+                if (denseReferenceNow) Box(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = "Выбрать регион") { activeTab = WeatherHubTab.PLACES }
+                    .testTag("v158-weather-region-selector"), contentAlignment = Alignment.Center) {
+                    Surface(shape = RoundedCornerShape(20.dp), color = canvas, border = BorderStroke(1.dp, tokens.strongRule)) {
+                        Row(Modifier.heightIn(min = 30.dp).padding(horizontal = 8.dp, vertical = 3.dp),
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text("Регион", color = tokens.ink, style = MaterialTheme.typography.labelMedium)
+                            Icon(Icons.Rounded.KeyboardArrowDown, null, tint = tokens.ink, modifier = Modifier.size(15.dp))
+                        }
+                    }
+                } else OutlinedButton(onClick = { activeTab = WeatherHubTab.PLACES },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("v158-weather-region-selector"),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     shape = RoundedCornerShape(24.dp)) {
@@ -184,9 +196,11 @@ internal fun WeatherHubScreen(
             IconButton(
                 onClick = onRefresh,
                 enabled = (gpsConfigured && gpsConsent && !gpsLocating) || (center != null && displayState !is WeatherUiState.Loading),
-                modifier = Modifier.size(48.dp).background(tokens.panel, CircleShape).testTag("weather-hub-refresh"),
+                modifier = (if (denseReferenceNow) Modifier.size(48.dp) else Modifier.size(48.dp).background(tokens.panel, CircleShape)).testTag("weather-hub-refresh"),
             ) {
-                Icon(Icons.Rounded.Refresh, contentDescription = if (gatewayConfigured) "Обновить прогноз" else "Перечитать локальные данные", tint = tokens.accentText)
+                if (denseReferenceNow) Surface(shape = CircleShape, color = if (referenceLight) Color(0xFFF0E3D7) else tokens.panel, modifier = Modifier.size(30.dp)) {
+                    Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.Refresh, contentDescription = if (gatewayConfigured) "Обновить прогноз" else "Перечитать локальные данные", tint = tokens.accentText, modifier = Modifier.size(20.dp)) }
+                } else Icon(Icons.Rounded.Refresh, contentDescription = if (gatewayConfigured) "Обновить прогноз" else "Перечитать локальные данные", tint = tokens.accentText)
             }
         }
 
@@ -310,7 +324,7 @@ internal fun WeatherHubScreen(
                     if (sample != null) {
                         val isStale = if (gpsWeather != null) gpsWeather.stale else displayState is WeatherUiState.StaleOffline
                         if (!isStale && showReferenceChrome) WeatherHubNowCard(sample, resolvedZone, denseReference = denseReferenceNow, embeddedState = if (embedCurrentState) displayState else null)
-                        Text(
+                        if (!embedCurrentState) Text(
                             if (isStale) "Последние сохранённые значения (не текущая погода)"
                             else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
                             else "Ближайший расчёт прогноза (не датчик)",
@@ -320,7 +334,7 @@ internal fun WeatherHubScreen(
                             color = if (isStale) MaterialTheme.colorScheme.error else tokens.ink,
                             modifier = Modifier.testTag("weather-now-caption"),
                         )
-                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline, inlineCompact = denseReferenceNow && !isStale) }
+                        if (!embedCurrentState) activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline, inlineCompact = denseReferenceNow && !isStale) }
                         if (isStale || !showReferenceChrome) WeatherHubNowCard(sample, resolvedZone)
                         V146WeatherDetailLink("По часам", "v146-open-hourly") { activeTab = WeatherHubTab.HOURLY }
                         // A stale snapshot never becomes a future forecast preview.
@@ -336,6 +350,7 @@ internal fun WeatherHubScreen(
                     }
                     V146WeatherDetailLink("Фазы Луны", "weather-hub-moon-open") { moonOpen = true }
                     if (sample != null) {
+                        if (embedCurrentState) activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline, inlineCompact = true) }
                         if (denseReferenceNow && !(gpsWeather?.stale ?: (displayState is WeatherUiState.StaleOffline))) {
                             WeatherHubExtraMetrics(sample, resolvedZone)
                         }
@@ -667,6 +682,14 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                     Text(WeatherRegionTimezones.formatFull(point.time, zone), style = meta, color = muted)
                     Text("Фото: иллюстрация", style = meta, color = muted)
                 }
+                if (embeddedForecast != null) {
+                    val shortSource = if (embeddedForecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else embeddedForecast.sourceName
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(shortSource, style = meta, color = muted, modifier = Modifier.weight(0.9f))
+                        Text("Расчёт прогноза · не датчик", style = meta, color = muted, modifier = Modifier.weight(1.1f)
+                            .testTag("weather-now-caption").clearAndSetSemantics { text = AnnotatedString("Ближайший расчёт прогноза (не датчик)") })
+                    }
+                }
             } else {
                 Text("Фото: иллюстрация", style = MaterialTheme.typography.labelSmall, color = muted)
                 Text(WeatherRegionTimezones.formatFull(point.time, zone), style = MaterialTheme.typography.labelLarge, color = muted)
@@ -808,7 +831,8 @@ private fun V146WeatherDetailLink(title: String, tag: String, open: () -> Unit) 
     val refLight = rememberDalveterSurfaces().isLight && LocalDalveterAppearanceSettings.current.basePalette in setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
     Surface(Modifier.fillMaxWidth().testTag(tag).clickable(role = Role.Button, onClick = open),
         shape = RoundedCornerShape(16.dp), color = if (refLight) Color(0xFFFAF1E9) else tokens.panel, border = BorderStroke(1.dp, tokens.hairline)) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 6.dp),
+        val denseLink = LocalDensity.current.fontScale < 1.5f
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 10.dp, vertical = if (denseLink) 3.dp else 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val artwork = when (tag) {
                 "v146-open-weekly" -> "images/dalveter/v145/news/astrakhan-checks.webp"
@@ -816,13 +840,13 @@ private fun V146WeatherDetailLink(title: String, tag: String, open: () -> Unit) 
                 else -> null
             }
             if (artwork != null && LocalDensity.current.fontScale < 1.5f) {
-                DikoraAssetImage(artwork, contentDescription = null, modifier = Modifier.size(72.dp, 52.dp),
+                DikoraAssetImage(artwork, contentDescription = null, modifier = Modifier.size(if (denseLink) 64.dp else 72.dp, if (denseLink) 44.dp else 52.dp),
                     shape = RoundedCornerShape(10.dp), maxEdge = 256)
             }
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = tokens.ink)
                 if (artwork != null) Text(if (tag == "v146-open-weekly") "Обзор прогноза на 7 дней · иллюстрация"
-                    else "Лунный календарь · иллюстрация", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                    else "Лунный календарь · иллюстрация", style = if (denseLink) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp) else MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
             }
             Surface(shape = CircleShape, color = tokens.canvas, modifier = Modifier.size(32.dp)) {
                 Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.KeyboardArrowRight, null, tint = tokens.ink, modifier = Modifier.size(20.dp)) }
@@ -922,7 +946,7 @@ private fun V155NowHourlyPreview(
     fun timeLabel(p: WeatherForecastPoint) = Instant.ofEpochMilli(p.time).atZone(zone.zoneId).format(timeFormat)
     Surface(Modifier.fillMaxWidth().testTag("v155-now-hourly-preview"),
         shape = RoundedCornerShape(20.dp), color = panel) {
-        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.padding(6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val compact = maxWidth < 280.dp || LocalDensity.current.fontScale >= 1.5f
                 if (compact) {
@@ -944,8 +968,8 @@ private fun V155NowHourlyPreview(
                             Column(Modifier.weight(1f).testTag("v155-now-hourly-row-$index"),
                                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(1.dp)) {
                                 Text(timeLabel(p), color = ink, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp))
-                                Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) {
-                                    ReferenceWeatherConditionGlyph(p, Modifier.size(24.dp).testTag("v171-hourly-condition-$index"))
+                                Box(Modifier.height(22.dp), contentAlignment = Alignment.Center) {
+                                    ReferenceWeatherConditionGlyph(p, Modifier.size(22.dp).testTag("v171-hourly-condition-$index"))
                                 }
                                 Text(p.temperatureC?.let { "${fmt(it).replace('.', ',')}°" } ?: "—",
                                     color = ink, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp, lineHeight = 19.sp))
@@ -994,7 +1018,7 @@ private fun InteractiveTemperatureChart(
         )
         val chart: @Composable (Modifier) -> Unit = { chartModifier ->
         Canvas(
-            chartModifier.height(if (preview) 62.dp else 124.dp)
+            chartModifier.height(if (preview) 54.dp else 124.dp)
                 .semantics {
                     contentDescription = "График температуры от ${fmt(minT)} до ${fmt(maxT)} градусов, ${series.size} точек"
                 },
@@ -1057,7 +1081,7 @@ private fun InteractiveTemperatureChart(
         }
         if (preview) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.width(34.dp).height(62.dp).padding(vertical = 5.dp),
+                Column(Modifier.width(34.dp).height(54.dp).padding(vertical = 4.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.End) {
                     listOf(minT + range, minT + range * 0.5, minT).forEach { tick ->
@@ -1134,7 +1158,7 @@ private fun InteractivePrecipitationChart(
             )
         }
         Canvas(
-            Modifier.fillMaxWidth().height(if (preview) 34.dp else 72.dp).semantics {
+            Modifier.fillMaxWidth().height(if (preview) 28.dp else 72.dp).semantics {
                 contentDescription = description
             },
         ) {
