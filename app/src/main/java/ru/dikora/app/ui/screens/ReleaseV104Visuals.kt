@@ -392,7 +392,8 @@ internal fun ReleaseV104WeatherHero(
                             TextButton(
                                 onClick = onOpenWeather,
                                 modifier = Modifier.weight(1.05f).heightIn(min = 48.dp).testTag("v105-open-weather"),
-                                contentPadding = PaddingValues(horizontal = 0.dp, vertical = 2.dp),
+                                shape = RoundedCornerShape(8.dp),
+                                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                             ) {
                                 Text("Подробный прогноз", fontWeight = FontWeight.SemiBold, color = heroInk,
                                     style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
