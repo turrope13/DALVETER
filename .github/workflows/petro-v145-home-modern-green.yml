@@ -1,0 +1,146 @@
+name: DALVETER V145 approved Home quality
+on:
+  push:
+    branches: ['integration/dalveter-v145-home-modern-green-20261231']
+    paths: ['.github/workflows/petro-v145-home-modern-green.yml']
+permissions:
+  contents: read
+jobs:
+  verify-v145:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'affd183efe90c2fdb1a65d665bc2aa4d98cf442c' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced == false && github.event.deleted == false &&
+      github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v145-home-modern-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify baseline source and isolated lab diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=affd183efe90c2fdb1a65d665bc2aa4d98cf442c
+          BASE=f40c5180abccb65720ef28538481bbbb3e1261bd
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = "$BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 0c1d2d8b9d7b2eb6c7db602c360d9caa8375d230
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-v145-home-modern-green.yml
+          test "$(git diff --name-only "$BASE" "$SOURCE" | wc -l)" -eq 16
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V145HomeModernUiTest.kt)" = 83a0d4b6f8d9f137ca1a3ad93804b65075962581
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/MapFieldTools.kt)" = 951dd5339669b3b691893e352c417d577b651c2a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = e18bbc28ed0e5dfc14e79b0233d72322ff066f4b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt)" = b4cecd4b05b247dad173dba63bcfc0982d0e0607
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV104VisualUiTest.kt)" = 8d045f6f70af1d5d3cdb0fb484040e5cb6655334
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = beeb83de5d9d752398c9eb57beb4d43e34b15f00
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV110OrdinaryGearGuardUiTest.kt)" = 434ba2336a1b474aea01b31b0296dd60d99f3ad2
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV110OrdinaryGearRootUiTest.kt)" = 6ce1d71e4dc2a66e2ad59ec9c0a598d289420af7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV111LocalJournalRootUiTest.kt)" = 2614fe23b68406c545273e5c4ee4b60d53292528
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = 31760e50bc868b04daf87cdb1b7128a167582126
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/U001JourneyTest.kt)" = 37ea2b2e12d143c383dfce55b1846d216ab56eae
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v145/news/astrakhan-checks.webp)" = aa1a8d6f57eaceb19b6c9912b437dd8587b2aa5f
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v145/news/digital-atlas.webp)" = cd415bcb7ba81918ddd62edbe52155c7df126601
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v145/news/far-east-rules.webp)" = 8c96d0c0b738afa193f31be4d50ac9a4b8ee97da
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v145/news/hunt-legal-education.webp)" = ef4a816a886b55b46b6e47206f72c6261e101f03
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v145/provenance.json)" = d12a750dd4510ad8e22aad72f81796d503f4754b
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v145/weather-hero.webp)" = ebe92b5f4e1902b5382d2692cf7ca4e825187054
+          echo V145_SOURCE_HASHES_16_PASS
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Execute exact Home and route regressions without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --rerun \
+            --tests ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest.emptyCacheCompletesActualLocalReadAndOpensHub \
+            --tests ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest.validDecodedCacheShowsSourceTraceAndIndependentFieldsInActualShell \
+            --tests ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest.actualMountedHomeReclassifiesAtExpiryAndHidesFutureReceiptThenRecovers \
+            --tests ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest.staleFutureOnlyCacheKeepsCreditButDoesNotDisplayFutureSampleAsHistorical \
+            --tests ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest.actualPickerChangesRegionWithoutShowingCachedForeignValues \
+            --tests ru.dikora.app.ui.ReleaseV2HomeScreenTest.curatedNewsHasOrderedUniqueTrustedSources \
+            --tests ru.dikora.app.ui.ReleaseV2HomeScreenTest.homeShowsHonestWeatherAndOpensOnlyExplicitSource \
+            --tests ru.dikora.app.ui.ReleaseV104VisualUiTest.compactEditorialHeroAndPhotoCatalogAreRealNavigation \
+            --tests ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest.tabsAndBackStayLockedUntilRealWriteReadback \
+            --tests ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest.exclusiveRestoreDenialDoesNotReplayOrChangeActualBytes \
+            --tests ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest.uncertainAfterActualCommitShowsRecordAndNeverRepeatsWrite \
+            --tests ru.dikora.app.ui.ReleaseV110OrdinaryGearRootUiTest.ordinaryGearAddsAndEditsWithoutChangingHiddenFieldsOrKitsAtLargeFont \
+            --tests ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest.homePreparationKeepsFiveDestinationsAndExistingGearEntry \
+            --tests ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest.privateDiaryCreatesCompletesAndReadsBackWithoutChangingOldRows \
+            --tests ru.dikora.app.ui.U001JourneyTest.destinations \
+            --tests ru.dikora.app.ui.U001JourneyTest.preparation \
+            --tests ru.dikora.app.ui.U001JourneyTest.moreScreens \
+            --tests ru.dikora.app.ui.U001JourneyTest.journal \
+            --tests ru.dikora.app.ui.U001MatrixTest.w320x1light \
+            --tests ru.dikora.app.ui.U001MatrixTest.w320x1dark \
+            --tests ru.dikora.app.ui.U001MatrixTest.w320x2light \
+            --tests ru.dikora.app.ui.U001MatrixTest.w320x2dark \
+            --tests ru.dikora.app.ui.U001MatrixTest.w390x1light \
+            --tests ru.dikora.app.ui.U001MatrixTest.w390x1dark \
+            --tests ru.dikora.app.ui.U001MatrixTest.w390x2light \
+            --tests ru.dikora.app.ui.U001MatrixTest.w390x2dark \
+            --tests ru.dikora.app.ui.U001MatrixTest.w600x1light \
+            --tests ru.dikora.app.ui.U001MatrixTest.w600x1dark \
+            --tests ru.dikora.app.ui.U001MatrixTest.w600x2light \
+            --tests ru.dikora.app.ui.U001MatrixTest.w600x2dark \
+            --tests ru.dikora.app.ui.U001MatrixTest.landscapeBack \
+            --tests ru.dikora.app.ui.ReleaseMapFieldToolsTest.noSensorsAndBothBackPaths \
+            --tests ru.dikora.app.ui.ReleaseMapFieldToolsTest.manualConversionAndTabReset \
+            --tests ru.dikora.app.ui.ReleaseV102RootUiTest.newTopLevelDestinationsAndIndependentReferenceTabs \
+            --tests ru.dikora.app.ui.V144OutdoorIconUiTest.exactPackagedArtworkDecodes \
+            --tests ru.dikora.app.ui.V144OutdoorIconUiTest.normalLightSelectsTaigaThenSwiss \
+            --tests ru.dikora.app.ui.V144OutdoorIconUiTest.normalDarkSelectsTaigaThenSwiss \
+            --tests ru.dikora.app.ui.V144OutdoorIconUiTest.compactKeepsClickTargetsWithoutDecorativeArtwork \
+            --tests ru.dikora.app.ui.V144OutdoorIconPolicyTest.swissRemainsByteExact \
+            --tests ru.dikora.app.ui.V144OutdoorIconPolicyTest.taigaV2SelectsOnlyTwoDecorativeCards \
+            --tests ru.dikora.app.ui.V144OutdoorIconPolicyTest.allOtherPalettesRetainExistingCardAssets \
+            --tests ru.dikora.app.ui.V144OutdoorIconPolicyTest.taigaV2RetainsEveryOtherRole \
+            --tests ru.dikora.app.ui.ReleaseV1PreparationUiTest.addCheckReopenAndDeleteAreVisible \
+            --tests ru.dikora.app.ui.ReleaseV1PreparationUiTest.renameMarkedItemAndReopenPreservesProgressAndOrder \
+            --tests ru.dikora.app.ui.ReleaseV1PreparationUiTest.renameConflictKeepsDraftAndRequiresExplicitRefresh \
+            --tests ru.dikora.app.ui.ReleaseV1PreparationTemplatesUiTest.templatesAndResetAtLargeFontKeepExistingItemAndId \
+            --tests ru.dikora.app.ui.V145HomeModernUiTest.activeHomeHasOnlyWeatherAndNewsAndPreparationMovesToMapTools \
+            --tests ru.dikora.app.ui.V145HomeModernUiTest.newsRowsOpenLocalDetailsButOnlyExplicitSourceOpensUrl \
+            --tests ru.dikora.app.ui.V145HomeModernUiTest.compactWeatherUsesExplicitDetailActionWithoutInventingForecast
+          python3 - <<'PY'
+          import glob,json,xml.etree.ElementTree as ET
+          expected=json.loads('{"ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest": ["emptyCacheCompletesActualLocalReadAndOpensHub", "validDecodedCacheShowsSourceTraceAndIndependentFieldsInActualShell", "actualMountedHomeReclassifiesAtExpiryAndHidesFutureReceiptThenRecovers", "staleFutureOnlyCacheKeepsCreditButDoesNotDisplayFutureSampleAsHistorical", "actualPickerChangesRegionWithoutShowingCachedForeignValues"], "ru.dikora.app.ui.ReleaseV2HomeScreenTest": ["curatedNewsHasOrderedUniqueTrustedSources", "homeShowsHonestWeatherAndOpensOnlyExplicitSource"], "ru.dikora.app.ui.ReleaseV104VisualUiTest": ["compactEditorialHeroAndPhotoCatalogAreRealNavigation"], "ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest": ["tabsAndBackStayLockedUntilRealWriteReadback", "exclusiveRestoreDenialDoesNotReplayOrChangeActualBytes", "uncertainAfterActualCommitShowsRecordAndNeverRepeatsWrite"], "ru.dikora.app.ui.ReleaseV110OrdinaryGearRootUiTest": ["ordinaryGearAddsAndEditsWithoutChangingHiddenFieldsOrKitsAtLargeFont"], "ru.dikora.app.ui.ReleaseV111LocalJournalRootUiTest": ["homePreparationKeepsFiveDestinationsAndExistingGearEntry", "privateDiaryCreatesCompletesAndReadsBackWithoutChangingOldRows"], "ru.dikora.app.ui.U001JourneyTest": ["destinations", "preparation", "moreScreens", "journal"], "ru.dikora.app.ui.U001MatrixTest": ["w320x1light", "w320x1dark", "w320x2light", "w320x2dark", "w390x1light", "w390x1dark", "w390x2light", "w390x2dark", "w600x1light", "w600x1dark", "w600x2light", "w600x2dark", "landscapeBack"], "ru.dikora.app.ui.ReleaseMapFieldToolsTest": ["noSensorsAndBothBackPaths", "manualConversionAndTabReset"], "ru.dikora.app.ui.ReleaseV102RootUiTest": ["newTopLevelDestinationsAndIndependentReferenceTabs"], "ru.dikora.app.ui.V144OutdoorIconUiTest": ["exactPackagedArtworkDecodes", "normalLightSelectsTaigaThenSwiss", "normalDarkSelectsTaigaThenSwiss", "compactKeepsClickTargetsWithoutDecorativeArtwork"], "ru.dikora.app.ui.V144OutdoorIconPolicyTest": ["swissRemainsByteExact", "taigaV2SelectsOnlyTwoDecorativeCards", "allOtherPalettesRetainExistingCardAssets", "taigaV2RetainsEveryOtherRole"], "ru.dikora.app.ui.ReleaseV1PreparationUiTest": ["addCheckReopenAndDeleteAreVisible", "renameMarkedItemAndReopenPreservesProgressAndOrder", "renameConflictKeepsDraftAndRequiresExplicitRefresh"], "ru.dikora.app.ui.ReleaseV1PreparationTemplatesUiTest": ["templatesAndResetAtLargeFontKeepExistingItemAndId"], "ru.dikora.app.ui.V145HomeModernUiTest": ["activeHomeHasOnlyWeatherAndNewsAndPreparationMovesToMapTools", "newsRowsOpenLocalDetailsButOnlyExplicitSourceOpensUrl", "compactWeatherUsesExplicitDetailActionWithoutInventingForecast"]}')
+          want={(k,n) for k,ns in expected.items() for n in ns}
+          got=set()
+          for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(p).getroot().findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in got and key in want
+                  assert not any(c.find(x) is not None for x in ('failure','error','skipped'))
+                  got.add(key)
+          assert got==want
+          print('V145_HOME_MODERN_GREEN exact49 pass49 classes15 noPackaging1')
+          PY
+      - name: Lint without packaging
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not any(x.attrib.get('severity','').lower() in ('error','fatal') for x in issues)
+          print('V145_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
