@@ -74,6 +74,31 @@ class PostgresWeatherCache(WeatherCache):
         except psycopg.Error:
             return 503,{"schemaVersion":SCHEMA_VERSION,"status":"degraded"}
 
+    def _historical_envelope(self, row, region, now):
+        """A last known forecast with its original receipt and expiry, never fresh."""
+        if not row or row["raw"] is None or row["fetched"] is None or row["expires"] is None:
+            return None
+        fetched,expires=row["fetched"],row["expires"]
+        if not 0<fetched<expires<=now or now-fetched>24*MS_HOUR:
+            return None
+        try:
+            # Validate at actual time, not an artificial earlier instant.
+            document,parsed_source_time=validate_forecast(bytes(row["raw"]),self.centers[region],now)
+        except (ValueError,KeyError,TypeError,OverflowError):
+            return None
+        from weather_cache import ATTRIBUTION
+        center=self.centers[region]
+        return {"schemaVersion":SCHEMA_VERSION,"regionId":region,
+            "locationId":f"met_region_{region}","locationLabel":center["label"],
+            "timezone":center["tz"],"sourceName":SOURCE_NAME,"attribution":ATTRIBUTION,
+            "sourceTime":row["source_time"] if row["source_time"] is not None else parsed_source_time,
+            "receivedAt":fetched,"expiresAt":expires,"fetchedAt":fetched,"validUntil":expires,
+            "freshness":"STALE","forecast":document}
+
+    def _historical_or_unavailable(self,row,region,now):
+        envelope=self._historical_envelope(row,region,now)
+        return (200,envelope) if envelope is not None else (503,UNAVAILABLE)
+
     def _get_leader(self, region):
         now=self.clock()
         try:
@@ -86,7 +111,7 @@ class PostgresWeatherCache(WeatherCache):
                 cached=self._envelope(row,region,now)
                 if cached is not None:return 200,cached
                 if now<max(g["last_reserved"]+GLOBAL_MIN_INTERVAL_MS,g["blocked_until"],row["next_allowed"] if row else 0):
-                    return 503,UNAVAILABLE
+                    return self._historical_or_unavailable(row,region,now)
                 reservation=now+MIN_INTERVAL
                 con.execute("""INSERT INTO dalveter_weather_cache(region,next_allowed) VALUES(%s,%s)
                   ON CONFLICT(region) DO UPDATE SET next_allowed=EXCLUDED.next_allowed""",(region,reservation))
@@ -96,7 +121,7 @@ class PostgresWeatherCache(WeatherCache):
             try:
                 reply=self.fetch(region,self.centers[region],modified)
             except Exception:
-                return 503,UNAVAILABLE
+                return self._historical_or_unavailable(row,region,self.clock())
             received=self.clock()
             if received<now:return 503,UNAVAILABLE
             if reply.status in (429,503):
@@ -108,8 +133,8 @@ class PostgresWeatherCache(WeatherCache):
                     pass
                 with self._connect() as con:
                     con.execute("UPDATE dalveter_weather_global SET blocked_until=GREATEST(blocked_until,%s) WHERE id=1",(received+delay,))
-                return 503,UNAVAILABLE
-            if reply.status not in (200,304):return 503,UNAVAILABLE
+                return self._historical_or_unavailable(row,region,received)
+            if reply.status not in (200,304):return self._historical_or_unavailable(row,region,received)
             try:
                 expires=http_date(reply.expires)
                 if not received<expires<=received+24*MS_HOUR:raise ValueError("invalid expiry")
@@ -122,7 +147,7 @@ class PostgresWeatherCache(WeatherCache):
                     _,source_time=validate_forecast(raw,self.centers[region],received)
                 validate_forecast(raw,self.centers[region],received)
             except (ValueError,KeyError,TypeError,OverflowError):
-                return 503,UNAVAILABLE
+                return self._historical_or_unavailable(row,region,received)
             with self._connect() as con:
                 # Stale flight cannot overwrite a later reservation/record.
                 con.execute("""UPDATE dalveter_weather_cache SET raw=%s,fetched=%s,expires=%s,
@@ -130,7 +155,7 @@ class PostgresWeatherCache(WeatherCache):
                     (raw,fetched,expires,modified,source_time,max(reservation,expires),region,reservation))
                 updated=con.execute("SELECT * FROM dalveter_weather_cache WHERE region=%s",(region,)).fetchone()
             outgoing=self._envelope(updated,region,received)
-            return (200,outgoing) if outgoing is not None else (503,UNAVAILABLE)
+            return (200,outgoing) if outgoing is not None else self._historical_or_unavailable(updated,region,received)
         except (psycopg.Error,OverflowError):
             return 503,UNAVAILABLE
 

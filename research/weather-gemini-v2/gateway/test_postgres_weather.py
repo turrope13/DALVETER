@@ -40,7 +40,12 @@ class TestPostgresWeather(unittest.TestCase):
         recreated=PostgresWeatherCache(self.dsn,CENTER,self.fetch,self.clock)
         self.assertEqual(recreated.get('RU-MOW'),(code,result))
         self.clock.now+=HOUR+1
-        self.assertEqual(recreated.get('RU-MOW')[0],503)
+        status,history=recreated.get('RU-MOW')
+        self.assertEqual(status,200)
+        self.assertEqual(history['freshness'],'STALE')
+        self.assertEqual(history['receivedAt'],result['receivedAt'])
+        self.assertEqual(history['expiresAt'],result['expiresAt'])
+        self.assertEqual(history['forecast'],result['forecast'])
         self.assertEqual(len(self.calls),1)
         self.clock.now=NOW+3*HOUR
         self.assertEqual(recreated.get('RU-MOW')[0],200)
@@ -130,8 +135,23 @@ class TestPostgresWeather(unittest.TestCase):
         self.assertEqual(self.cache.get('RU-MOW')[0],200)
         self.clock.now=NOW+HOUR
         status,result=self.cache.get('RU-MOW')
-        self.assertEqual(status,503)
-        self.assertNotIn('forecast',result)
+        self.assertEqual(status,200)
+        self.assertEqual(result['freshness'],'STALE')
+        self.assertEqual(result['expiresAt'],NOW+HOUR)
+        self.assertEqual(result['receivedAt'],NOW)
+        self.assertEqual(len(self.calls),1)
+
+    def test_outage_and_age_never_promote_history(self):
+        self.assertEqual(self.cache.get('RU-MOW')[0],200)
+        self.clock.now=NOW+3*HOUR
+        def fail(*args): raise OSError('synthetic unavailable')
+        reopened=PostgresWeatherCache(self.dsn,CENTER,fail,self.clock)
+        status,result=reopened.get('RU-MOW')
+        self.assertEqual(status,200)
+        self.assertEqual(result['freshness'],'STALE')
+        self.assertEqual(result['expiresAt'],NOW+HOUR)
+        self.clock.now=NOW+25*HOUR
+        self.assertEqual(reopened.get('RU-MOW')[0],503)
 
 if __name__=='__main__':
     unittest.main()

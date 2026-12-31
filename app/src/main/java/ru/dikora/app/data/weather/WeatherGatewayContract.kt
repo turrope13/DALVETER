@@ -54,6 +54,7 @@ internal object WeatherGatewayDecoder {
         val sourceTime: Long?
         val tz: String?
         val label: String
+        val historical: Boolean
 
         when (version) {
             1L -> {
@@ -63,12 +64,17 @@ internal object WeatherGatewayDecoder {
                 sourceTime = null
                 tz = WeatherRegionTimezones.ianaIdFor(regionId)
                 label = center.label
+                historical = false
             }
             2L -> {
                 require(root.keys.containsAll(v2RequiredFields)) { "Неполный конверт v2" }
                 require(root["regionId"] == regionId) { "Несовпадение региона" }
                 require(root["locationId"] == "met_region_$regionId") { "Несовпадение locationId" }
-                require(root["freshness"] == "CURRENT") { "Недопустимый статус свежести от шлюза" }
+                historical = when (root["freshness"]) {
+                    "CURRENT" -> false
+                    "STALE" -> true
+                    else -> error("Недопустимый статус свежести от шлюза")
+                }
                 fetched = root["receivedAt"] as? Long ?: error("Некорректное время получения")
                 expiry = root["expiresAt"] as? Long ?: error("Некорректный срок действия")
                 require(root["sourceName"] == MetForecastAdapter.SOURCE) { "Неизвестный источник" }
@@ -85,8 +91,9 @@ internal object WeatherGatewayDecoder {
             else -> error("Неподдерживаемая версия схемы: $version")
         }
 
-        require(fetched in 1..now && expiry > now && expiry <= now + DAY_MS) {
-            "Временные метки вне допустимого диапазона"
+        require(fetched in 1..now && expiry > fetched && expiry <= now + DAY_MS &&
+            (if (historical) expiry <= now else expiry > now)) {
+            "Временные метки не соответствуют заявленному статусу прогноза"
         }
         require(now - fetched <= DAY_MS) { "Ответ шлюза слишком старый" }
 
@@ -97,7 +104,9 @@ internal object WeatherGatewayDecoder {
         val decoded = MetForecastAdapter.decode(location, fetched, expiry, document).copy(
             metCache = MetCacheMetadata(key.latitude, key.longitude, null),
         )
-        require(decoded.belongsTo(location) && forecastMayServeWithoutRequest(decoded, now)) {
+        require(decoded.belongsTo(location) && (if (historical) {
+            forecastCacheUsable(decoded, now) && decoded.status(now) == WeatherDataStatus.STALE
+        } else forecastMayServeWithoutRequest(decoded, now))) {
             "Прогноз не прошёл проверку целостности"
         }
         require(decoded.hourly.all { it.time <= now + 10 * DAY_MS }) {
@@ -343,7 +352,16 @@ internal class WeatherGatewayRepositoryBridge(
                     }
                     val persisted = write.snapshot.forecasts.singleOrNull { it.locationId == location.id }
                         ?: return WeatherUiState.ProviderUnavailable(center, "Сохранённый прогноз не подтверждён.")
-                    val sample = persisted.nearbySample(clock())
+                    // An explicitly expired but valid provider receipt is history, never current weather.
+                    val presentationNow = clock()
+                    if (!forecastMayServeWithoutRequest(persisted, presentationNow)) {
+                        if (!forecastCacheUsable(persisted, presentationNow)) {
+                            return WeatherUiState.ClockError("Проверьте системное время устройства.")
+                        }
+                        return WeatherUiState.StaleOffline(center, persisted,
+                            "Источник временно не обновляется. Показаны последние сохранённые значения.")
+                    }
+                    val sample = persisted.nearbySample(presentationNow)
                     if (sample != null) {
                         WeatherUiState.FreshOnline(center, persisted, sample, decoded.sourceTimeMs)
                     } else {
