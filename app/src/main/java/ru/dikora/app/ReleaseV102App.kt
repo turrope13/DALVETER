@@ -37,7 +37,8 @@ import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 @Composable
 internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryOverride: GearRepository? = null,
     routeStoreOverride: RouteStore? = null, routeWriterOverride: LocalRouteWriter? = null,
-    routeImeInsetsOverride: WindowInsets? = null, weatherNowOverride: Long? = null) {
+    routeImeInsetsOverride: WindowInsets? = null, weatherNowOverride: Long? = null,
+    weatherGatewayFetchOverride: ((String, () -> Unit) -> WeatherGatewayHttpResult)? = null) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
