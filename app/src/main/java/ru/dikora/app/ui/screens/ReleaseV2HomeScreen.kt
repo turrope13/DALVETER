@@ -46,6 +46,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -131,28 +135,41 @@ internal fun ReleaseV2HomeScreen(
             .fillMaxSize()
             .background(canvas)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.sm)
+            .padding(horizontal = if (dense) 10.dp else DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.sm)
             .testTag("release-v2-home"),
         verticalArrangement = Arrangement.spacedBy(if (dense) 6.dp else DalveterSpacing.sm),
     ) {
         Text("Главная", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black,
-            color = tokens.ink, modifier = Modifier.semantics { heading() })
+            color = tokens.ink, modifier = Modifier.padding(start = if (dense) 6.dp else 0.dp).semantics { heading() })
 
         ReleaseV104WeatherHero(onOpenWeather, weatherUiState, weatherRegionId, weatherNowMs, gpsWeather, gpsLocating)
 
         onOpenPreparation?.let { open -> ReleaseV104TripCard(open) }
 
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.padding(horizontal = if (dense) 6.dp else 0.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text("Новости и изменения", style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Black, color = tokens.ink,
                 modifier = Modifier.semantics { heading() })
-            Text(
-                text = "Проверено ${RELEASE_V2_NEWS_CHECKED.split('-').reversed().joinToString(".")} · Встроенная подборка, не обновляется автоматически.",
-                style = editorialMeta,
-                color = tokens.mutedInk,
-                modifier = Modifier.testTag("release-v2-news-snapshot"),
-            )
-            Text("Фото: иллюстрации, не материалы событий", style = if (dense) editorialMeta else MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+            val checkedDate = RELEASE_V2_NEWS_CHECKED.split('-').reversed().joinToString(".")
+            val fullSnapshot = "Проверено $checkedDate · Встроенная подборка, не обновляется автоматически."
+            if (dense) {
+                Text("Проверено $checkedDate · офлайн-подборка", style = editorialMeta, color = tokens.mutedInk,
+                    modifier = Modifier.testTag("release-v2-news-snapshot").clearAndSetSemantics { text = AnnotatedString(fullSnapshot) })
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Не обновляется автоматически", style = editorialMeta, color = tokens.mutedInk,
+                        modifier = Modifier.weight(1f))
+                    Text("Фото: иллюстрации", style = editorialMeta, color = tokens.mutedInk,
+                        modifier = Modifier.clearAndSetSemantics { text = AnnotatedString("Фото: иллюстрации, не материалы событий") })
+                }
+            } else {
+                Text(
+                    text = "Проверено ${RELEASE_V2_NEWS_CHECKED.split('-').reversed().joinToString(".")} · Встроенная подборка, не обновляется автоматически.",
+                    style = editorialMeta,
+                    color = tokens.mutedInk,
+                    modifier = Modifier.testTag("release-v2-news-snapshot"),
+                )
+                Text("Фото: иллюстрации, не материалы событий", style = if (dense) editorialMeta else MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+            }
         }
 
         Surface(
@@ -167,8 +184,13 @@ internal fun ReleaseV2HomeScreen(
                         val expanded = expandedNews == news.id
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             val compact = maxWidth < 300.dp || LocalDensity.current.fontScale >= 1.5f
+                            val referenceRow = dense && !compact
+                            val sourceLabel = "${news.source} · ${news.publishedOn.split('-').reversed().joinToString(".")}"
+                            val openSource: () -> Unit = {
+                                openError = runCatching { if (openNewsUrl != null) openNewsUrl(news.url) else uriHandler.openUri(news.url) }.isFailure
+                            }
                             Row(
-                                Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                Modifier.fillMaxWidth().heightIn(min = if (referenceRow) 92.dp else 48.dp)
                                     .testTag("v145-news-row-${news.id}")
                                     .clickable(role = Role.Button, onClickLabel = if (expanded) "Свернуть подробности" else "Подробнее") {
                                         expandedNews = if (expanded) null else news.id
@@ -179,7 +201,7 @@ internal fun ReleaseV2HomeScreen(
                                 if (!compact) DikoraAssetImage(
                                     assetPath = "images/dalveter/v145/news/${news.id}.webp",
                                     contentDescription = null,
-                                    modifier = Modifier.size(72.dp).testTag("v145-news-photo-${news.id}"),
+                                    modifier = Modifier.size(80.dp).testTag("v145-news-photo-${news.id}"),
                                     shape = RoundedCornerShape(12.dp), maxEdge = 256,
                                 )
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (dense && !compact) 1.dp else 3.dp)) {
@@ -187,29 +209,37 @@ internal fun ReleaseV2HomeScreen(
                                         color = categoryInk, fontWeight = FontWeight.SemiBold)
                                     Text(news.title, style = if (dense && !compact) MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, lineHeight = 18.sp) else MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold, color = tokens.ink)
-                                    TextButton(
-                                        onClick = {
-                                            openError = runCatching {
-                                                if (openNewsUrl != null) openNewsUrl(news.url) else uriHandler.openUri(news.url)
-                                            }.isFailure
-                                        },
-                                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                            .testTag("release-v2-news-${news.id}-source"),
-                                        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
-                                    ) {
-                                        Text("${news.source} · ${news.publishedOn.split('-').reversed().joinToString(".")}",
-                                            modifier = Modifier.weight(1f), style = if (dense && !compact) editorialMeta else MaterialTheme.typography.bodySmall,
-                                            color = tokens.accentText)
-                                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = "Открыть источник",
-                                            tint = tokens.accentText, modifier = Modifier.size(14.dp))
+                                    if (referenceRow) {
+                                        Text(sourceLabel, style = editorialMeta, color = tokens.accentText)
+                                    } else {
+                                        TextButton(
+                                            onClick = openSource,
+                                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                                .testTag("release-v2-news-${news.id}-source"),
+                                            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+                                        ) {
+                                            Text("${news.source} · ${news.publishedOn.split('-').reversed().joinToString(".")}",
+                                                modifier = Modifier.weight(1f), style = if (dense && !compact) editorialMeta else MaterialTheme.typography.bodySmall,
+                                                color = tokens.accentText)
+                                            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = "Открыть источник",
+                                                tint = tokens.accentText, modifier = Modifier.size(14.dp))
+                                        }
                                     }
                                 }
-                                Surface(shape = CircleShape, color = if (referenceLight) Color(0xFFF0E3D7) else surfaces.cardSubtle, modifier = Modifier.size(30.dp)) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(Icons.Rounded.KeyboardArrowRight, contentDescription = null,
-                                            tint = tokens.ink, modifier = Modifier.size(20.dp))
+                                val chevron: @Composable () -> Unit = {
+                                    Surface(shape = CircleShape, color = if (referenceLight) Color(0xFFF0E3D7) else surfaces.cardSubtle, modifier = Modifier.size(26.dp)) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(Icons.Rounded.KeyboardArrowRight, contentDescription = null,
+                                                tint = tokens.ink, modifier = Modifier.size(19.dp))
+                                        }
                                     }
                                 }
+                                if (referenceRow) {
+                                    Box(Modifier.size(48.dp).clickable(role = Role.Button, onClickLabel = "Открыть источник", onClick = openSource)
+                                        .testTag("release-v2-news-${news.id}-source")
+                                        .semantics { contentDescription = "Открыть источник: $sourceLabel" },
+                                        contentAlignment = Alignment.Center) { chevron() }
+                                } else chevron()
                             }
                         }
                         if (expanded) Text(news.summary, modifier = Modifier.padding(vertical = 4.dp)
