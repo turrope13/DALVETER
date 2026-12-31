@@ -49,7 +49,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -453,7 +452,7 @@ fun CommunityScreen(
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         CommunitySection.entries.forEach { item ->
-                            FilterChip(selected = section == item, onClick = { section = item },
+                            ReferenceFilter(selected = section == item, onClick = { section = item },
                                 modifier = Modifier.widthIn(max = tabWidth).heightIn(min = DikoraTokens.touchTarget)
                                     .testTag("community-section-${item.name}"),
                                 label = { Text(item.title) })
@@ -803,7 +802,7 @@ private fun CommunityProfileCard(
     Card(Modifier.fillMaxWidth().testTag("community-profile-card"), shape = communityCardShape(),
         colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
         border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 1.dp)) {
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)) {
         Column(Modifier.fillMaxWidth().background(colors.surface).padding(communityCardPadding(14.dp, 12.dp)),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val avatar: @Composable () -> Unit = {
@@ -844,7 +843,7 @@ private fun CommunityProfileCard(
             Text("Интересы", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 CommunityInterest.entries.forEach { interest ->
-                    FilterChip(selected = interest in interests, onClick = { onInterest(interest) },
+                    ReferenceFilter(selected = interest in interests, onClick = { onInterest(interest) },
                         modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), label = { Text(interest.label) })
                 }
             }
@@ -888,8 +887,8 @@ private fun CommunityDraftCard(draft: CommunityDraft, references: List<Community
     Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = communityCardShape(),
         colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
         border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 1.dp)) {
-        Column(Modifier.padding(communityCardPadding(13.dp, 10.dp)), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)) {
+        Column(Modifier.padding(communityCardPadding(14.dp, 10.dp)), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(draft.title.ifBlank { "Без заголовка" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text("${draft.type.label} · ${communityDraftStateLabel(draft)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             Text("Изменён ${formatCommunityDate(draft.updatedAt)} · фото: ${draft.photoFileNames.size} · выбранных связей: $linkCount", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1261,7 +1260,7 @@ private fun CommunityDraftBrowseControls(query: String, onQuery: (String) -> Uni
         trailingIcon = { if (query.isNotEmpty()) TextButton(onClick = { onQuery("") }) { Text("Очистить") } })
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         CommunityDraftSort.entries.forEach { choice ->
-            FilterChip(selected = sort == choice, onClick = { onSort(choice) }, label = { Text(choice.label) })
+            ReferenceFilter(selected = sort == choice, onClick = { onSort(choice) }, label = { Text(choice.label) })
         }
     }
 }
@@ -1277,21 +1276,21 @@ private fun CommunityDraftFilterControls(
 ) {
     if (showStatus) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         CommunityDraftStatusFilter.entries.forEach { option ->
-            FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = status == option, onClick = { onStatus(option) }, label = { Text(option.label) })
+            ReferenceFilter(modifier = Modifier.heightIn(min = 48.dp), selected = status == option, onClick = { onStatus(option) }, label = { Text(option.label) })
         }
     }
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = type == null, onClick = { onType(null) }, label = { Text("Все типы") })
+        ReferenceFilter(modifier = Modifier.heightIn(min = 48.dp), selected = type == null, onClick = { onType(null) }, label = { Text("Все типы") })
         CommunityPostType.entries.forEach { option ->
-            FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = type == option, onClick = { onType(if (type == option) null else option) }, label = { Text(option.label) })
+            ReferenceFilter(modifier = Modifier.heightIn(min = 48.dp), selected = type == option, onClick = { onType(if (type == option) null else option) }, label = { Text(option.label) })
         }
     }
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         CommunityDraftPeriod.entries.forEach { option ->
-            FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = period == option, onClick = { onPeriod(option) }, label = { Text(option.label) })
+            ReferenceFilter(modifier = Modifier.heightIn(min = 48.dp), selected = period == option, onClick = { onPeriod(option) }, label = { Text(option.label) })
         }
-        FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = withPhotos, onClick = { onWithPhotos(!withPhotos) }, label = { Text("Есть фото") })
-        FilterChip(modifier = Modifier.heightIn(min = 48.dp), selected = withLinks, onClick = { onWithLinks(!withLinks) }, label = { Text("Есть связи") })
+        ReferenceFilter(modifier = Modifier.heightIn(min = 48.dp), selected = withPhotos, onClick = { onWithPhotos(!withPhotos) }, label = { Text("Есть фото") })
+        ReferenceFilter(modifier = Modifier.heightIn(min = 48.dp), selected = withLinks, onClick = { onWithLinks(!withLinks) }, label = { Text("Есть связи") })
     }
 }
 
@@ -1300,9 +1299,9 @@ private fun CommunityDraftFilterControls(
 private fun communityCardShape(): androidx.compose.ui.graphics.Shape {
     val appearance = LocalDalveterAppearanceSettings.current
     return if (isDalveterPremiumAppearance(appearance)) {
-        RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
+        RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 20.dp else 12.dp)
     } else if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(24.dp)
-    else DikoraTokens.cardRadius
+    else referenceShape()
 }
 
 @Composable
@@ -1403,7 +1402,7 @@ private fun CommunityEmptyCard(title: String, message: String) {
         .dalveterV2PanelChrome(v2, shape), shape = shape,
         colors = CardDefaults.cardColors(containerColor = if (v2 != null) Color.Transparent else colors.surface, contentColor = colors.onSurface),
         border = if (v2 != null || premium) null else BorderStroke(1.dp, colors.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 1.dp)) {
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)) {
         Column(Modifier.fillMaxWidth().then(if (v2 == null) Modifier.background(colors.surface) else Modifier)
             .padding(communityCardPadding(16.dp, 12.dp)),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1490,7 +1489,7 @@ private fun CommunitySwissReferenceTabs(section:CommunitySection,tokens:Dalveter
                         horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Bottom) {
                         Text(item.title,modifier=Modifier.padding(horizontal=12.dp,vertical=12.dp),
                             style=MaterialTheme.typography.labelLarge,fontWeight=if(isSelected)FontWeight.Bold else FontWeight.Medium,
-                            color=if(isSelected)tokens.accentText else tokens.ink)
+                            color=if(isSelected)tokens.accentText else tokens.mutedInk)
                         Box(Modifier.width(32.dp).height(3.dp).then(if(isSelected)
                             Modifier.background(tokens.accent).testTag("community-swiss-tab-accent-${item.name}") else Modifier))
                     }

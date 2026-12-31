@@ -54,10 +54,11 @@ import ru.dikora.app.data.CoordinateValidator
 import ru.dikora.app.data.PlaceCategory
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.ui.screens.MapToolsCard
-import ru.dikora.app.ui.screens.ReleaseV103Chevron
+import ru.dikora.app.ui.screens.ReferenceArrow
+import ru.dikora.app.ui.screens.ReferenceCard
+import ru.dikora.app.ui.screens.referenceShape
 import ru.dikora.app.ui.screens.ReleaseV103PrimaryAction
 import ru.dikora.app.ui.screens.ReleaseV104RenderedIcon
-import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterElevation
 import ru.dikora.app.ui.theme.DalveterNoticeCard
 import ru.dikora.app.ui.theme.DalveterRadius
@@ -139,7 +140,7 @@ internal fun V1FieldMapScreen(
         )
 
         selectedGround?.let { ground ->
-            DalveterEditorialCard(elevated = true) {
+            ReferenceCard(elevated = true) {
                 Text(
                     text = ground.name,
                     style = MaterialTheme.typography.titleMedium,
@@ -161,9 +162,9 @@ internal fun V1FieldMapScreen(
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .clickable(role = Role.Button, onClick = onOpenGrounds),
-            shape = RoundedCornerShape(DalveterRadius.card),
+            shape = referenceShape(),
             color = surfaces.cardElevated,
-            shadowElevation = surfaces.cardShadow,
+            shadowElevation = 0.dp,
             border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
         ) {
             Row(
@@ -197,7 +198,7 @@ internal fun V1FieldMapScreen(
                     )
                 }
                 if (LocalDensity.current.fontScale <= 1.4f) {
-                    ReleaseV103Chevron()
+                    ReferenceArrow()
                 }
             }
         }
@@ -206,20 +207,23 @@ internal fun V1FieldMapScreen(
             Surface(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
                     .testTag("v111-route-open").clickable(role = Role.Button, onClick = open),
-                shape = RoundedCornerShape(DalveterRadius.card),
+                shape = referenceShape(),
                 color = surfaces.cardElevated,
                 border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
             ) {
-                Text("Маршруты", modifier = Modifier.padding(16.dp),
-                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-                    color = tokens.ink)
+                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Маршруты", modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                        color = tokens.ink)
+                    ReferenceArrow()
+                }
             }
         }
 
         if (canShowOnline) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(DalveterRadius.card),
+                shape = referenceShape(),
                 color = surfaces.cardElevated,
                 shadowElevation = surfaces.raisedShadow,
                 border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
@@ -286,7 +290,7 @@ internal fun V1FieldMapScreen(
         } else {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(DalveterRadius.card),
+                shape = referenceShape(),
                 color = surfaces.cardElevated,
                 shadowElevation = surfaces.raisedShadow,
                 border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
@@ -331,7 +335,8 @@ internal fun V1FieldMapScreen(
                         color = tokens.mutedInk,
                         modifier = Modifier.testTag("overview-scale"),
                     )
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(Modifier.fillMaxWidth().background(surfaces.cardSubtle, RoundedCornerShape(14.dp)),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         TextButton(
                             onClick = { moveOverview(overviewZoomed(overviewCamera, 2f)) },
                             enabled = overviewCamera.scale < OVERVIEW_MAX_SCALE - 0.01f,
@@ -348,7 +353,8 @@ internal fun V1FieldMapScreen(
                         enabled = !overviewCamera.isHome(),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("overview-reset"),
                     ) { Text("Весь обзор") }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(Modifier.fillMaxWidth().background(surfaces.cardSubtle, RoundedCornerShape(14.dp)),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         TextButton(
                             onClick = { moveOverview(overviewPanned(overviewCamera, 0.2f, 0f)) },
                             enabled = overviewPanned(overviewCamera, 0.2f, 0f) != overviewCamera,
@@ -360,7 +366,8 @@ internal fun V1FieldMapScreen(
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-pan-east"),
                         ) { Text("Восток") }
                     }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(Modifier.fillMaxWidth().background(surfaces.cardSubtle, RoundedCornerShape(14.dp)),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         TextButton(
                             onClick = { moveOverview(overviewPanned(overviewCamera, 0f, 0.2f)) },
                             enabled = overviewPanned(overviewCamera, 0f, 0.2f) != overviewCamera,

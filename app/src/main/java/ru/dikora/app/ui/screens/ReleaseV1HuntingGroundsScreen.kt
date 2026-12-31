@@ -44,7 +44,6 @@ import ru.dikora.app.data.grounds.HuntingGroundCatalog
 import ru.dikora.app.data.grounds.HuntingGroundCoordinates
 import ru.dikora.app.data.grounds.HuntingGroundPrice
 import ru.dikora.app.ui.theme.DalveterBackAction
-import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterNoticeCard
 import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSearchBar
@@ -109,7 +108,7 @@ internal fun ReleaseV1HuntingGroundsScreen(
             modifier = Modifier.testTag("v1-grounds-search"),
         )
         if (matches.isEmpty()) {
-            DalveterNoticeCard(
+            ReferenceEmpty(
                 text = "Нет совпадений в каталоге. Это не означает, что в регионе нет хозяйств.",
             )
         } else {
@@ -119,7 +118,7 @@ internal fun ReleaseV1HuntingGroundsScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 items(matches, key = { it.id }) { ground ->
-                    DalveterEditorialCard(
+                    ReferenceCard(
                         modifier = Modifier.testTag("v1-ground-${ground.id}"),
                         elevated = true,
                         onClick = { selectedId = ground.id },
@@ -143,7 +142,7 @@ internal fun ReleaseV1HuntingGroundsScreen(
                                 )
                             }
                             if (LocalDensity.current.fontScale <= 1.3f) {
-                                ReleaseV103Chevron()
+                                ReferenceArrow()
                             }
                         }
                         val price = ground.prices.firstOrNull { it.qualifier != "HISTORICAL" }
@@ -213,7 +212,7 @@ private fun GroundDetails(
             modifier = Modifier.testTag("v1-ground-back"),
         )
 
-        DalveterEditorialCard(elevated = true) {
+        ReferenceCard(elevated = true) {
             Text(
                 text = ground.name,
                 style = MaterialTheme.typography.headlineSmall,
@@ -257,7 +256,7 @@ private fun GroundDetails(
             )
         }
 
-        DalveterEditorialCard(elevated = true) {
+        ReferenceCard(elevated = true) {
             Text("Ориентировочные цены", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
             Text(
                 text = "Это не предложение о продаже и не окончательная стоимость. Возможны сборы, доплаты и изменение условий.",
@@ -281,7 +280,7 @@ private fun GroundDetails(
             }
         }
 
-        DalveterEditorialCard(elevated = true) {
+        ReferenceCard(elevated = true) {
             Text("Контакты", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
             ground.contacts.forEachIndexed { index, contact ->
                 SelectionContainer {
@@ -300,7 +299,7 @@ private fun GroundDetails(
             }
         }
 
-        DalveterEditorialCard {
+        ReferenceCard {
             Text("Источники", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
             sources.forEachIndexed { index, url ->
                 if (index == 0) {

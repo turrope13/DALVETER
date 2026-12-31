@@ -461,7 +461,11 @@ internal fun ReleaseV102Shell(
                 CurrentPage()
             } else {
                 ReleaseV103PageTheme {
-                    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { CurrentPage() }
+                    val appearance = LocalDalveterAppearanceSettings.current
+                    val warm = tab != ReleaseV102Tab.HOME && rememberDalveterSurfaces().isLight &&
+                        appearance.basePalette in setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
+                    val canvas = if (warm) Color(0xFFFAF1E9) else MaterialTheme.colorScheme.background
+                    Box(Modifier.fillMaxSize().background(canvas)) { CurrentPage() }
                 }
             }
         }
@@ -524,3 +528,4 @@ internal fun ReleaseV102GeneralReference(onBack: (() -> Unit)? = null) {
         Spacer(Modifier.height(DalveterSpacing.xs))
     }
 }
+
