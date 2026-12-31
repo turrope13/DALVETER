@@ -71,4 +71,23 @@ class U002NavigationTest {
         waitFor("Добавить в избранное")
         check(open().loadPersonalRecord(id).getOrThrow().let { !it.isFavorite && it.note == note })
     }
+
+    @Test
+    fun gridCaptionFitsInsideCard() {
+        assumeTrue(BuildConfig.DALVETER_RELEASE_NEXT)
+        val assets = AssetKnowledgeCatalogProvider(compose.activity.applicationContext)
+        val bird = assets.load().getOrThrow().articles.first { it.title == "Бекас" && !it.isArchived }
+        compose.setContent { DikoraApp() }
+        compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick()
+        compose.onNodeWithTag("release-v102-reference-ANIMALS").performScrollTo().performClick()
+        val card = "release-v1-species-" + bird.id
+        compose.waitUntil(60000) { compose.onAllNodesWithTag(card).fetchSemanticsNodes().size == 1 }
+        val caption = compose.onNode(hasText(bird.category.label) and hasAnyAncestor(hasTestTag(card)), true)
+        val results = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        caption.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) {
+            check(it(results))
+        }
+        check(!results.single().hasVisualOverflow)
+        check(caption.getUnclippedBoundsInRoot().bottom <= compose.onNodeWithTag(card).getUnclippedBoundsInRoot().bottom)
+    }
 }
