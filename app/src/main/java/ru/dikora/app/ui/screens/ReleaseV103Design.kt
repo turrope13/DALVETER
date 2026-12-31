@@ -5,6 +5,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material3.*
@@ -38,9 +39,12 @@ import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 internal fun ReleaseV103Masthead() {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
+    val reference = LocalDalveterAppearanceSettings.current.basePalette in
+        setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
+    val mastheadColor = if (reference && surfaces.isLight) Color(0xFFFAF1E9) else tokens.panel
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("v103-brand-masthead"),
-        color = tokens.panel,
+        color = mastheadColor,
         shadowElevation = DalveterElevation.flat,
     ) {
         BoxWithConstraints(
@@ -51,7 +55,7 @@ internal fun ReleaseV103Masthead() {
         ) {
             val fontScale = LocalDensity.current.fontScale
             val compact = maxWidth < 340.dp || fontScale > 1.15f
-            val showTagline = maxWidth >= 376.dp && fontScale <= 1.05f
+            val showTagline = !reference && maxWidth >= 376.dp && fontScale <= 1.05f
             Column(Modifier.fillMaxWidth().padding(top = if (compact) 8.dp else 10.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -60,15 +64,15 @@ internal fun ReleaseV103Masthead() {
                 ) {
                     Text(
                         text = "DALVETER",
-                        fontSize = if (compact) 20.sp else 24.sp,
-                        lineHeight = if (compact) 26.sp else 30.sp,
+                        fontSize = if (compact) 20.sp else if (reference) 30.sp else 24.sp,
+                        lineHeight = if (compact) 26.sp else if (reference) 36.sp else 30.sp,
                         letterSpacing = if (compact) 0.5.sp else 0.9.sp,
                         fontWeight = FontWeight.Black,
                         color = tokens.ink,
                         maxLines = 1,
                         softWrap = false,
                     )
-                    Canvas(Modifier.size(if (compact) 22.dp else 28.dp, if (compact) 16.dp else 20.dp)) {
+                    Canvas(Modifier.size(if (compact) 22.dp else if (reference) 34.dp else 28.dp, if (compact) 16.dp else if (reference) 24.dp else 20.dp)) {
                         val mark = Path().apply {
                             moveTo(0f, size.height)
                             lineTo(size.width * .25f, size.height * .33f)
@@ -100,7 +104,9 @@ internal fun ReleaseV103Masthead() {
                     }
                 }
                 Spacer(Modifier.height(if (compact) 7.dp else 9.dp))
-                Row(Modifier.fillMaxWidth().height(DalveterStroke.hairline)) {
+                if (reference) {
+                    Box(Modifier.width(36.dp).height(3.dp).background(tokens.accent, RoundedCornerShape(2.dp)))
+                } else Row(Modifier.fillMaxWidth().height(DalveterStroke.hairline)) {
                     Box(Modifier.width(36.dp).fillMaxHeight().background(tokens.accent))
                     Box(Modifier.weight(1f).fillMaxHeight().background(tokens.hairline))
                 }

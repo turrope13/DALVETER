@@ -1,6 +1,10 @@
 package ru.dikora.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Color
+import ru.dikora.app.data.appearance.AppearanceBasePalette
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -111,28 +115,34 @@ internal fun ReleaseV2HomeScreen(
     val uriHandler = LocalUriHandler.current
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
+    val referenceLight = surfaces.isLight && LocalDalveterAppearanceSettings.current.basePalette in
+        setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
+    val canvas = if (referenceLight) Color(0xFFFAF1E9) else surfaces.canvas
+    val feed = if (referenceLight) Color(0xFFFFF8F2) else surfaces.cardElevated
+    val categoryInk = if (referenceLight) Color(0xFF194B2A) else tokens.accentText
     var openError by remember { mutableStateOf(false) }
     var expandedNews by rememberSaveable { mutableStateOf<String?>(null) }
 
     Column(
         modifier
             .fillMaxSize()
+            .background(canvas)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.sm)
             .testTag("release-v2-home"),
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
     ) {
-        ru.dikora.app.ui.theme.DalveterSectionHeader("Главная", badge = "Офлайн-режим")
+        Text("Главная", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black,
+            color = tokens.ink, modifier = Modifier.semantics { heading() })
 
         ReleaseV104WeatherHero(onOpenWeather, weatherUiState, weatherRegionId, weatherNowMs, gpsWeather, gpsLocating)
 
         onOpenPreparation?.let { open -> ReleaseV104TripCard(open) }
 
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            DalveterSectionHeader(
-                title = "Новости и изменения",
-                badge = "${releaseV2OfficialNews.size} записи",
-            )
+            Text("Новости и изменения", style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Black, color = tokens.ink,
+                modifier = Modifier.semantics { heading() })
             Text(
                 text = "Проверено ${RELEASE_V2_NEWS_CHECKED.split('-').reversed().joinToString(".")} · Встроенная подборка, не обновляется автоматически.",
                 style = MaterialTheme.typography.bodySmall,
@@ -144,7 +154,7 @@ internal fun ReleaseV2HomeScreen(
 
         Surface(
             shape = RoundedCornerShape(DalveterRadius.card),
-            color = surfaces.cardElevated,
+            color = feed,
             modifier = Modifier.fillMaxWidth().testTag("v145-news-feed"),
         ) {
             Column(Modifier.padding(horizontal = 10.dp)) {
@@ -166,12 +176,12 @@ internal fun ReleaseV2HomeScreen(
                                 if (!compact) DikoraAssetImage(
                                     assetPath = "images/dalveter/v145/news/${news.id}.webp",
                                     contentDescription = null,
-                                    modifier = Modifier.size(72.dp).testTag("v145-news-photo-${news.id}"),
+                                    modifier = Modifier.size(80.dp).testTag("v145-news-photo-${news.id}"),
                                     shape = RoundedCornerShape(12.dp), maxEdge = 256,
                                 )
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                     Text(news.category, style = MaterialTheme.typography.labelMedium,
-                                        color = tokens.accentText, fontWeight = FontWeight.SemiBold)
+                                        color = categoryInk, fontWeight = FontWeight.SemiBold)
                                     Text(news.title, style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold, color = tokens.ink)
                                     TextButton(
@@ -191,7 +201,7 @@ internal fun ReleaseV2HomeScreen(
                                             tint = tokens.accentText, modifier = Modifier.size(14.dp))
                                     }
                                 }
-                                Surface(shape = CircleShape, color = surfaces.cardSubtle, modifier = Modifier.size(34.dp)) {
+                                Surface(shape = CircleShape, color = if (referenceLight) Color(0xFFF0E3D7) else surfaces.cardSubtle, modifier = Modifier.size(30.dp)) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(Icons.Rounded.KeyboardArrowRight, contentDescription = null,
                                             tint = tokens.ink, modifier = Modifier.size(20.dp))

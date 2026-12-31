@@ -13,6 +13,14 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.People
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Settings
+import ru.dikora.app.data.appearance.AppearanceBasePalette
+import ru.dikora.app.data.appearance.AppearanceIconStyle
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -57,6 +65,22 @@ internal enum class ReleaseV102Reference(val label: String) {
 private fun ReleaseV102IconBadge(tab: ReleaseV102Tab, selected: Boolean) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
+    val appearance = LocalDalveterAppearanceSettings.current
+    val reference = appearance.basePalette in setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS) &&
+        appearance.iconStyle == AppearanceIconStyle.OUTLINE
+    if (reference) {
+        val vector = when (tab) {
+            ReleaseV102Tab.HOME -> Icons.Outlined.Home
+            ReleaseV102Tab.MAP -> Icons.Outlined.Place
+            ReleaseV102Tab.COMMUNITY -> Icons.Outlined.People
+            ReleaseV102Tab.REFERENCE -> Icons.AutoMirrored.Outlined.MenuBook
+            ReleaseV102Tab.SETTINGS -> Icons.Outlined.Settings
+        }
+        Icon(vector, contentDescription = null, modifier = Modifier.size(26.dp)
+            .testTag("v104-rendered-icon-" + tab.name),
+            tint = if (selected) tokens.actionInk else tokens.iconInk)
+        return
+    }
     val shape = RoundedCornerShape(14.dp)
     val pillColor by animateColorAsState(
         targetValue = if (selected) surfaces.accentSoft else Color.Transparent,
@@ -98,8 +122,12 @@ private fun ReleaseV102IconBadge(tab: ReleaseV102Tab, selected: Boolean) {
 private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = true, onSelect: (ReleaseV102Tab) -> Unit) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
+    val appearance = LocalDalveterAppearanceSettings.current
+    val referenceDock = appearance.basePalette in setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS) &&
+        appearance.iconStyle == AppearanceIconStyle.OUTLINE
+    val dockColor = if (referenceDock && surfaces.isLight) Color(0xFFFAF1E9) else surfaces.dockSurface
     Surface(
-        color = surfaces.dockSurface,
+        color = dockColor,
         tonalElevation = 0.dp,
         shadowElevation = surfaces.dockShadow,
     ) {
@@ -156,9 +184,10 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                                         .weight(if (equalCells) 1f else required.getValue(item).value)
                                         .heightIn(min = if (compact) 48.dp else 66.dp)
                                         .background(
-                                            if (compact && item == selected) tokens.accent.copy(alpha = 0.12f)
+                                            if (referenceDock && item == selected) tokens.actionFill
+                                            else if (compact && item == selected) tokens.accent.copy(alpha = 0.12f)
                                             else Color.Transparent,
-                                            RoundedCornerShape(14.dp),
+                                            RoundedCornerShape(if (referenceDock) 18.dp else 14.dp),
                                         )
                                         .selectable(selected = item == selected, enabled = enabled, role = Role.Tab, onClick = { onSelect(item) })
                                         .padding(horizontal = 2.dp, vertical = 5.dp)
@@ -189,7 +218,9 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                                             text = item.label,
                                             modifier = Modifier.fillMaxWidth().heightIn(min = minHeight),
                                             style = labelStyle,
-                                            color = if (item == selected) tokens.accentText else tokens.mutedInk,
+                                            color = if (referenceDock && item == selected) tokens.actionInk
+                                                else if (referenceDock) tokens.ink
+                                                else if (item == selected) tokens.accentText else tokens.mutedInk,
                                         )
                                     }
                                 }

@@ -15,11 +15,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import ru.dikora.app.data.weather.WeatherConditionClassifier
+import ru.dikora.app.data.weather.WeatherConditionIcon
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -57,8 +60,8 @@ internal fun ReleaseV104RenderedIcon(name: String, modifier: Modifier = Modifier
 }
 
 /**
- * V106 Weather Hero Card: strict two-zone editorial composition.
- * Readable forecast/status text is NEVER overlaid on top of busy landscape photography.
+ * Reference hero: an atmospheric right-side landscape fades into the solid green panel.
+ * Text stays on a high-contrast scrim; forecast values still come exclusively from the validated state.
  * Preserves exact weather contract ("Источник прогноза не подключён") and keeps compact height
  * so the first news item remains visible above the fold on 390x844 dp.
  */
@@ -86,14 +89,8 @@ internal fun ReleaseV104WeatherHero(
         color = heroPanel,
         shadowElevation = 0.dp,
     ) {
-        Column(Modifier.fillMaxWidth().testTag("v104-editorial-weather-hero")) {
-            // Zone 1: Clean atmospheric landscape banner (illustration only, no forecast text on photo)
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 60.dp)
-                    .background(heroPanel),
-            ) {
+        Box(Modifier.fillMaxWidth().testTag("v104-editorial-weather-hero")) {
+            Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(0.72f).height(138.dp)) {
                 DikoraAssetImage(
                     assetPath = "images/dalveter/v145/weather-hero.webp",
                     contentDescription = null,
@@ -101,22 +98,14 @@ internal fun ReleaseV104WeatherHero(
                     shape = topShape,
                     maxEdge = 1024,
                 )
-                Surface(
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    shape = RoundedCornerShape(8.dp),
-                    color = Color(0xCC0D141B),
-                ) {
-                    Text(
-                        text = "Иллюстрация · не прогноз",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFFF0F4F8),
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                    )
-                }
+                Box(Modifier.matchParentSize().background(
+                    Brush.horizontalGradient(0f to heroPanel, 0.62f to heroPanel.copy(alpha = 0.52f), 1f to heroPanel.copy(alpha = 0.45f)),
+                ))
+                Box(Modifier.matchParentSize().background(
+                    Brush.verticalGradient(0f to Color.Transparent, 0.35f to Color.Transparent, 1f to heroPanel),
+                ))
             }
+            Column(Modifier.fillMaxWidth()) {
             // Zone 2: High-contrast solid surface for readable weather status
             Column(
                 modifier = Modifier
@@ -151,6 +140,11 @@ internal fun ReleaseV104WeatherHero(
                     is WeatherUiState.PartialForecast -> "Частично"
                     is WeatherUiState.ClockError -> "Ошибка часов"
                     else -> "Нет источника"
+                }
+                Surface(shape = RoundedCornerShape(18.dp), color = Color(0xE6254637)) {
+                    Text("Иллюстрация · не прогноз", style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold, color = heroInk,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
                 }
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
@@ -207,14 +201,35 @@ internal fun ReleaseV104WeatherHero(
                     weatherUiState is WeatherUiState.UnknownLocation -> weatherUiState.message
                     else -> "Источник прогноза не подключён"
                 }
-                Text(
-                    text = status,
-                    style = if (sample?.temperatureC != null && !stale) MaterialTheme.typography.displaySmall else MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = if (stale || weatherUiState is WeatherUiState.ClockError) heroWarning
-                    else heroInk,
-                    modifier = Modifier.testTag("release-v2-weather-status"),
-                )
+                val condition = sample?.let(WeatherConditionClassifier::classify)
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val wide = maxWidth >= 300.dp && LocalDensity.current.fontScale < 1.5f
+                    val showCondition = wide && !stale && sample?.temperatureC != null && condition?.confirmedByMetrics == true && condition.label.length <= 22
+                    val style = if (sample?.temperatureC != null && !stale && wide)
+                        MaterialTheme.typography.displaySmall.copy(fontSize = 50.sp, lineHeight = 55.sp)
+                    else if (sample?.temperatureC != null && !stale) MaterialTheme.typography.displaySmall
+                    else MaterialTheme.typography.titleMedium
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(text = status, style = style, fontWeight = FontWeight.Black,
+                            color = if (stale || weatherUiState is WeatherUiState.ClockError) heroWarning else heroInk,
+                            modifier = Modifier.weight(1f).testTag("release-v2-weather-status"))
+                        if (showCondition && condition != null) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.weight(0.72f)) {
+                                val graphic = when (condition.icon) {
+                                    WeatherConditionIcon.WINDY -> "wind"
+                                    WeatherConditionIcon.CLOUDY -> "cloudy"
+                                    else -> null
+                                }
+                                graphic?.let { DikoraAssetImage("images/dalveter/weather/v1/$it.webp",
+                                    contentDescription = null, modifier = Modifier.size(46.dp),
+                                    shape = RoundedCornerShape(8.dp), maxEdge = 192) }
+                                Text(condition.label, style = MaterialTheme.typography.bodyMedium, color = heroInk)
+                            }
+                        }
+                    }
+                }
                 if (sample != null) {
                     Text(
                         text = if (stale) "Последние сохранённые значения (не текущая погода)"
@@ -225,8 +240,12 @@ internal fun ReleaseV104WeatherHero(
                     )
                     sample.feelsLikeC?.let { Text("Ощущается: ${homeWeatherNumber(it)} °C",
                         style = MaterialTheme.typography.bodyMedium, color = heroMuted) }
-                    val condition = WeatherConditionClassifier.classify(sample)
-                    if (condition.confirmedByMetrics) Text(condition.label, style = MaterialTheme.typography.bodyMedium, color = heroMuted)
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val inline = maxWidth >= 300.dp && LocalDensity.current.fontScale < 1.5f &&
+                            !stale && sample.temperatureC != null && condition?.confirmedByMetrics == true && condition.label.length <= 22
+                        if (!inline && condition?.confirmedByMetrics == true)
+                            Text(condition.label, style = MaterialTheme.typography.bodyMedium, color = heroMuted)
+                    }
                     val metrics = buildList {
                         sample.windSpeedMps?.let { add("ветер ${homeWeatherNumber(it)} м/с") }
                         sample.windDirectionDegrees?.let { add("откуда $it°") }
@@ -314,6 +333,7 @@ internal fun ReleaseV104WeatherHero(
                         }
                     }
                 }
+            }
             }
         }
     }
