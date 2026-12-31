@@ -1,0 +1,262 @@
+name: DALVETER V229 weather-only historical receipt and durable gateway green
+'on':
+  push:
+    branches:
+    - integration/dalveter-v229-weather-stale-green-20261231
+    paths:
+    - .github/workflows/petro-v229-weather-stale-green.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-android:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '51a63006d84495034e9a27f014b9c8aafd01a147'
+      && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+    - &id001
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Pin exact weather-only delta and red proof
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = 51a63006d84495034e9a27f014b9c8aafd01a147
+        test "$(git rev-parse 'HEAD^^{tree}')" = de06f304642c3f55cd4a33d0307e4e34f229ec04
+        test "$(git rev-parse HEAD^^)" = ff5e90803ff61e94d32e3c6182fbe9887bd8d046
+        git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort > /tmp/actual
+        cat >/tmp/expected <<'PATHS'
+        app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt
+        research/weather-gemini-v2/gateway/DEPLOYMENT_POSTGRES.md
+        research/weather-gemini-v2/gateway/postgres_weather.py
+        research/weather-gemini-v2/gateway/test_postgres_weather.py
+        PATHS
+        cmp /tmp/actual /tmp/expected
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53034988926" | jq -e '.head_sha=="59acec228277f6146fba8d7672688aa7d8dd7e93" and .conclusion=="success"' >/dev/null
+        git checkout --detach 51a63006d84495034e9a27f014b9c8aafd01a147
+        test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt)" = 50a2889a02c092a166bd7e8f53445348c1346c52
+        test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V228WeatherStaleGatewayTest.kt)" = de8752202a4fb35833ad2063cae2d323e650ff71
+        test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/postgres_weather.py)" = 809ff4380037a8092896627fbcdfd0d83e29b1d0
+        test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/test_postgres_weather.py)" = af1f6e8a3590ffd79de2e8eb21867d06b8872e17
+        test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = 49a4738acdbd18ec4f867bcde9903e368064edf8
+        test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = fac2c1914e8066e421ce1fbd2132070f954cf00e
+        grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        test -x "$JAVA_HOME_17_X64/bin/java"
+        test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+        echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+        echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      id: source
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Weather historical exact 4
+      shell: bash
+      run: |
+        set -euo pipefail
+        opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+        rm -rf app/build/test-results/testDebugUnitTest
+        set +e
+        bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V228WeatherStaleGatewayTest'
+        rc=$?
+        set -e
+        mkdir -p "$RUNNER_TEMP/v229/historical"
+        cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v229/historical/"
+        test "$rc" -eq 0
+      if: always() && !cancelled() && steps.source.outcome == 'success'
+    - name: Weather gateway exact 16
+      shell: bash
+      run: |
+        set -euo pipefail
+        opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+        rm -rf app/build/test-results/testDebugUnitTest
+        set +e
+        bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest' --tests 'ru.dikora.app.data.weather.WeatherGatewayContractTest' --tests 'ru.dikora.app.data.weather.WeatherGatewayRealStorageRegressionTest' --tests 'ru.dikora.app.data.weather.V148ActualWeatherReceiptTest'
+        rc=$?
+        set -e
+        mkdir -p "$RUNNER_TEMP/v229/gateway"
+        cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v229/gateway/"
+        test "$rc" -eq 0
+      if: always() && !cancelled() && steps.source.outcome == 'success'
+    - name: Weather storage exact 44
+      shell: bash
+      run: |
+        set -euo pipefail
+        opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+        rm -rf app/build/test-results/testDebugUnitTest
+        set +e
+        bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest' --tests 'ru.dikora.app.data.weather.WeatherUncertainWriteTest' --tests 'ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest' --tests 'ru.dikora.app.data.weather.WeatherDataIntegrityTest' --tests 'ru.dikora.app.data.weather.WeatherOutlookTest' --tests 'ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest' --tests 'ru.dikora.app.data.weather.WeatherPrecipitationChartSeriesTest'
+        rc=$?
+        set -e
+        mkdir -p "$RUNNER_TEMP/v229/storage"
+        cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v229/storage/"
+        test "$rc" -eq 0
+      if: always() && !cancelled() && steps.source.outcome == 'success'
+    - name: Weather gps exact 10
+      shell: bash
+      run: |
+        set -euo pipefail
+        opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+        rm -rf app/build/test-results/testDebugUnitTest
+        set +e
+        bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.WeatherGpsCellTest' --tests 'ru.dikora.app.data.weather.WeatherGpsStorageTest' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest'
+        rc=$?
+        set -e
+        mkdir -p "$RUNNER_TEMP/v229/gps"
+        cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v229/gps/"
+        test "$rc" -eq 0
+      if: always() && !cancelled() && steps.source.outcome == 'success'
+    - name: Weather backup exact 8
+      shell: bash
+      run: |
+        set -euo pipefail
+        opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+        rm -rf app/build/test-results/testDebugUnitTest
+        set +e
+        bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest' --tests 'ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest'
+        rc=$?
+        set -e
+        mkdir -p "$RUNNER_TEMP/v229/backup"
+        cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v229/backup/"
+        test "$rc" -eq 0
+      if: always() && !cancelled() && steps.source.outcome == 'success'
+    - name: Weather home exact 8
+      shell: bash
+      run: |
+        set -euo pipefail
+        opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+        rm -rf app/build/test-results/testDebugUnitTest
+        set +e
+        bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.ui.WeatherHubEntryUiTest' --tests 'ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest' --tests 'ru.dikora.app.ui.V149WeatherConnectionUiTest' --tests 'ru.dikora.app.ui.V149WeatherCancellationUiTest'
+        rc=$?
+        set -e
+        mkdir -p "$RUNNER_TEMP/v229/home"
+        cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v229/home/"
+        test "$rc" -eq 0
+      if: always() && !cancelled() && steps.source.outcome == 'success'
+    - name: Weather reference exact 19
+      shell: bash
+      run: |
+        set -euo pipefail
+        opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+        rm -rf app/build/test-results/testDebugUnitTest
+        set +e
+        bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.ui.WeatherHubScreenComposeTest' --tests 'ru.dikora.app.ui.ReleaseWeatherMoonTest' --tests 'ru.dikora.app.ui.WeatherHubLiveClockUiTest' --tests 'ru.dikora.app.ui.WeatherHubChartLayoutTest' --tests 'ru.dikora.app.ui.V146WeatherModernUiTest' --tests 'ru.dikora.app.ui.V155ReferenceWeatherUiTest' --tests 'ru.dikora.app.ui.V158WeatherReferenceUiTest' --tests 'ru.dikora.app.ui.V182ReferenceViewportUiTest' --tests 'ru.dikora.app.ui.V212ReferenceAlignmentUiTest'
+        rc=$?
+        set -e
+        mkdir -p "$RUNNER_TEMP/v229/reference"
+        cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v229/reference/"
+        test "$rc" -eq 0
+      if: always() && !cancelled() && steps.source.outcome == 'success'
+    - name: Require all 109 immutable weather identities
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 - <<'PYCHECK'
+        import json,glob,os,hashlib,xml.etree.ElementTree as ET
+        groups={'historical': {'ru.dikora.app.data.weather.V228WeatherStaleGatewayTest': ['explicitExpiredReceiptIsStoredAsHistoryOnEmptyInstall', 'inconsistentFreshnessForeignLocationAndOldReceiptRejected', 'revokedHistoricalResponseCannotPersist', 'usableCurrentCacheNeverFetchesHistoricalResponse']}, 'gateway': {'ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest': ['consentRevocationMidFlightPreventsDurableCommit', 'regionSwitchABAPreventsStaleCommitAndPreservesFavorites', 'rateLimitedFallsBackToStaleCacheWithoutOverwriting', 'revalidationExtendsOnlyExpiryWithoutReplacingReceiptOrData', 'revoked429ResponseDoesNotReturnOldSelection'], 'ru.dikora.app.data.weather.WeatherGatewayContractTest': ['decodesValidV2EnvelopeAndPreservesSixHourPrecipWithoutInventingHourly', 'rejectsUnknownSchemaTruncatedJsonFutureReceiptAndCoordinateMismatch', 'all83RegionsHaveValidIanaTimezones', 'transportRejectsDirectMetPlainHttpAndQueryStrings', 'classifierNeverInventsSunOrRainWhenMetricsAbsent', 'v2RejectsForeignMetadataConflictingAliasesAndExpiredCurrentFlag', 'precipitationAmountDoesNotEstablishSnowOrRainType'], 'ru.dikora.app.data.weather.WeatherGatewayRealStorageRegressionTest': ['gatewayCancellationAfterResponsePreservesReopenedSnapshot', 'gatewayRoundTripPreservesSimultaneousTraceAndSixHourAmountAndReusesCache'], 'ru.dikora.app.data.weather.V148ActualWeatherReceiptTest': ['realGatewayPayloadDecodesAndPersistsWithoutInventedMetrics', 'realPayloadForDifferentRegionIsNotPersisted']}, 'storage': {'ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest': ['noRevocationCommitsValidSyntheticMet', 'revokeBeforeTransformCannotPersist', 'revokeAfterTransformCannotPersist', 'networkLossAfterTransformCannotPersist'], 'ru.dikora.app.data.weather.WeatherUncertainWriteTest': ['failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter'], 'ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest': ['revocationInsideStorageTransactionCannotPersistNewForecast', 'unchangedConsentAllowsOtherwiseIdenticalNewForecast'], 'ru.dikora.app.data.weather.WeatherDataIntegrityTest': ['malformedForecastArrayAndSchemaArePreserved', 'ambiguousMapLocationsCannotBeSaved', 'exhaustedWeatherVersionsNeverWrapOrDecrease', 'weatherPhotoDeletionRejectsDirectoriesAndInvalidNames', 'sharedPhotoSurvivesReplacementAndLastReferenceControlsDeletion', 'discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto', 'newObservationCannotClaimAbsentPhoto', 'newObservationCannotClaimDirectoryAsPhoto', 'legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved', 'corruptedMetadataNeverAuthorizesPhotoDeletion', 'forecastForAnotherLocationIsRejectedAndCacheIsIdentified', 'freshCacheIsReusedUntilExactExpiryThenOfflineFallbackPreservesTimestamps', 'noCacheReturnsOriginalFailureAndDoesNotCreateForecast', 'rejectedSaveReturnsExplicitErrorWithUnchangedLastGoodForecast', 'cancellationDoesNotBecomeAnErrorFallbackOrSaveLateProviderData', 'unchangedObservationKeepsRevisionAcrossRepositoryReopen', 'staleObservationCannotOverwriteOrRecreateDeletedRecord', 'renamedMapPlaceWithoutCoordinatesInvalidatesOnlyItsOwnForecast', 'delayedForecastCannotOverwriteNewerCacheOrChangedLocation', 'conflictingAndStaleForecastCannotReplaceCurrentCache', 'metValidatorPersistsWithForecastAndIsRemovedWithPlace', 'corruptedMetMetadataDoesNotOverwriteSnapshot', 'delayedResponseCannotReplaceConcurrentCommitWithEarlierReceipt', 'selectionRoundTripInvalidatesInFlightResultButKeepsFavoriteAndPhoto', 'exceptionAfterReopenKeepsStaleCacheAndDoesNotExposeTransportDetails', 'validatedNetworkRefreshesOnceThenReusesCache', 'changedRegionWhileOfflineCancelsPendingRefresh', 'sixHourRainSurvivesReopeningWithoutCreatingHourlyRain'], 'ru.dikora.app.data.weather.WeatherOutlookTest': ['changingZoneRegroupsSamplesAcrossMidnightWithoutInventingCoverage', 'staleIsHistoryAndFutureReceiptOrOtherRegionIsRejected', 'solarEventsRespectCivilDateAcrossAntimeridianAndMissingPolarSupport', 'invalidMetricOrWrongRegionCannotEnterMetCache'], 'ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest': ['signedZeroLegacyCacheAllowsUnrelatedFavoriteWriteWithoutLoss', 'positiveZeroLegacyCacheKeepsOrdinaryFieldsAndFavoriteWrite'], 'ru.dikora.app.data.weather.WeatherPrecipitationChartSeriesTest': ['hourlySeriesUsesOnlyKnownOneHourValuesAndKeepsTimeGaps', 'sixHourFallbackNeverIncludesTheOneHourValueOrFillsNull', 'traceAndTrueZeroUseTheirActualMaximumAndInvalidValuesAreNotPoints']}, 'gps': {'ru.dikora.app.data.weather.WeatherGpsCellTest': ['canonicalCellsNeverIncludeRawGps', 'v3CellIsBoundToCoordinatesAndSourceWithMissingMetricsPreserved', 'gpsSelectionRequiresAllPermissionsAndFreshCellOtherwiseSelectedRegion'], 'ru.dikora.app.data.weather.WeatherGpsStorageTest': ['gpsTransportUsesOnlyCanonicalCellAndPinnedOwnerHost', 'gpsOneSlotCacheReopensAndDoesNotMutateRegionOrPersonalWeather', 'revokedOrWrongCellResponseDoesNotReplaceLastSaved'], 'ru.dikora.app.ui.V154GpsWeatherUiTest': ['gpsConsentLoadsOneCoarseForecastAndOffRestoresSelectedRegion', 'deniedGpsPermissionDoesNotAcquireOrFetch', 'revokingGpsDuringFetchKeepsDedicatedCacheEmpty', 'presentationNeverRelabelsForeignOrFutureCells']}, 'backup': {'ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest': ['canonicalWeatherMediaMergeRejectedBeforeAccess', 'canonicalWeatherMediaReplaceRejectedBeforeAccess', 'danglingWeatherReferenceMergeRejectedWithoutWrites', 'danglingWeatherReferenceReplaceRejectedWithoutWrites', 'sameIdAndExistingVerifiedReferenceCanRestoreMetadataWithoutMediaWrite', 'sameOwnerWithTruncatedJpegCannotRestoreMetadata'], 'ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest': ['metadataOnlyWeatherExportCanApplyToIndependentStore', 'canonicalWeatherPhotoRestoreCannotReportDanglingSuccess']}, 'home': {'ru.dikora.app.ui.WeatherHubEntryUiTest': ['homeOpensActualOfflineWeatherAndReturnsWithoutNewBottomTab'], 'ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest': ['emptyCacheCompletesActualLocalReadAndOpensHub', 'validDecodedCacheShowsSourceTraceAndIndependentFieldsInActualShell', 'actualMountedHomeReclassifiesAtExpiryAndHidesFutureReceiptThenRecovers', 'staleFutureOnlyCacheKeepsCreditButDoesNotDisplayFutureSampleAsHistorical', 'actualPickerChangesRegionWithoutShowingCachedForeignValues'], 'ru.dikora.app.ui.V149WeatherConnectionUiTest': ['regionFetchRequiresConsentAndHomeReusesActualDecodedCache'], 'ru.dikora.app.ui.V149WeatherCancellationUiTest': ['cancelForegroundRequestNeverCommitsLateCapturedForecast']}, 'reference': {'ru.dikora.app.ui.WeatherHubScreenComposeTest': ['staleStateNeverClaimsCurrentWeatherAndSwitchesTabsAt200PercentFont', 'offlineBannerOffersOnlyRealLocalActionsAndConfiguredControlStillWorks', 'cachedForecastKeepsCreditsPeriodsAndHourlyTargetsWithoutInventingValues'], 'ru.dikora.app.ui.ReleaseWeatherMoonTest': ['moonFromHomeReturnsToWeatherThenHome'], 'ru.dikora.app.ui.WeatherHubLiveClockUiTest': ['mountedCacheBecomesHistoricalAtExactExpiryWithoutRefresh', 'mountedCacheWithFutureReceiptHidesNumbersAcrossTabsAndRecovers'], 'ru.dikora.app.ui.WeatherHubChartLayoutTest': ['wideDaylightChartsStackWithoutOverlap', 'wideNightChartsStackWithoutOverlap', 'narrowWidthAnd200PercentFontUseConfigurationTable', 'wideWidthAt200PercentFontStillUsesConfigurationTable', 'wideSixHourFallbackChartUsesItsOwnPeriodAndTrueTraceMaximum'], 'ru.dikora.app.ui.V146WeatherModernUiTest': ['currentWeatherUsesEqualMetricCellsAndActualSourceValues', 'compactCurrentWeatherStackKeepsKnownMetricsAndDetailTabs'], 'ru.dikora.app.ui.V155ReferenceWeatherUiTest': ['nowHasInlineHourlyPreviewBeforeWeeklyAndMoon'], 'ru.dikora.app.ui.V158WeatherReferenceUiTest': ['brandedWeatherShowsFiveReachableTabsAndEqualThreeMetricCells'], 'ru.dikora.app.ui.V182ReferenceViewportUiTest': ['completeWeatherOverviewFitsTheFirstViewport'], 'ru.dikora.app.ui.V212ReferenceAlignmentUiTest': ['homeDetailActionMatchesReferenceSingleLineWithCredit', 'hourlyHeaderAndBothPlotsHaveSharedHorizontalExtent', 'missingGustAndFeelsLikeUseHonestSymmetricSlots']}}
+        seen=set();errors=[]
+        for group,classes in groups.items():
+            expected={(c,m) for c,ms in classes.items() for m in ms}
+            actual=set()
+            for path in glob.glob(os.environ['RUNNER_TEMP']+'/v229/'+group+'/TEST-*.xml'):
+                for c in ET.parse(path).getroot().findall('testcase'):
+                    k=c.attrib['classname'],c.attrib['name']
+                    assert k not in actual and k not in seen,k
+                    actual.add(k)
+                    for tag in ('failure','error','skipped'):
+                        err=c.find(tag)
+                        if err is not None:errors.append(k);print('V229_TEST_FAILURE',group,k,str(err.attrib)[:1000],(err.text or '')[:4000])
+            assert actual==expected,(group,actual-expected,expected-actual)
+            seen.update(actual)
+            print('V229_GROUP',group,'exact',len(actual))
+        assert not errors,errors
+        assert len(seen)==109
+        assert hashlib.sha256(('\n'.join(c+'#'+m for c,m in sorted(seen))+'\n').encode()).hexdigest()=='8b6aef0001237915b44b010d239a956e9bcd303cb78dc7fd881eb023a2130be0'
+        print('V229_ANDROID_WEATHER_GREEN exact109 pass109 noPackaging1')
+        PYCHECK
+        test ! -d app/build/outputs/apk
+      if: always() && !cancelled() && steps.source.outcome == 'success'
+    - name: Lint, no packaging
+      shell: bash
+      run: |
+        set -euo pipefail
+        bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+        python3 - <<'PY'
+        import xml.etree.ElementTree as ET
+        root=ET.parse('app/build/reports/lint-results-debug.xml').getroot()
+        issues=root.findall('issue')
+        assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+        print('V229_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+        PY
+        test ! -d app/build/outputs/apk
+      if: always() && !cancelled() && steps.source.outcome == 'success'
+  verify-postgres:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '51a63006d84495034e9a27f014b9c8aafd01a147'
+      && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weather_test
+          POSTGRES_PASSWORD: local_ci_only_not_a_secret
+          POSTGRES_DB: weather_test
+        ports:
+        - 5432:5432
+        options: --health-cmd "pg_isready -U weather_test -d weather_test" --health-interval 5s --health-timeout 5s --health-retries
+          12
+    steps:
+    - *id001
+    - name: Pin exact weather-only delta and red proof
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = 51a63006d84495034e9a27f014b9c8aafd01a147
+        test "$(git rev-parse 'HEAD^^{tree}')" = de06f304642c3f55cd4a33d0307e4e34f229ec04
+        test "$(git rev-parse HEAD^^)" = ff5e90803ff61e94d32e3c6182fbe9887bd8d046
+        git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort > /tmp/actual
+        cat >/tmp/expected <<'PATHS'
+        app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt
+        research/weather-gemini-v2/gateway/DEPLOYMENT_POSTGRES.md
+        research/weather-gemini-v2/gateway/postgres_weather.py
+        research/weather-gemini-v2/gateway/test_postgres_weather.py
+        PATHS
+        cmp /tmp/actual /tmp/expected
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53034988926" | jq -e '.head_sha=="59acec228277f6146fba8d7672688aa7d8dd7e93" and .conclusion=="success"' >/dev/null
+        git checkout --detach 51a63006d84495034e9a27f014b9c8aafd01a147
+        test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt)" = 50a2889a02c092a166bd7e8f53445348c1346c52
+        test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V228WeatherStaleGatewayTest.kt)" = de8752202a4fb35833ad2063cae2d323e650ff71
+        test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/postgres_weather.py)" = 809ff4380037a8092896627fbcdfd0d83e29b1d0
+        test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/test_postgres_weather.py)" = af1f6e8a3590ffd79de2e8eb21867d06b8872e17
+        test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = 49a4738acdbd18ec4f867bcde9903e368064edf8
+        test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = fac2c1914e8066e421ce1fbd2132070f954cf00e
+      env:
+        GH_TOKEN: ${{ github.token }}
+    - name: Actual PostgreSQL historical and original SQLite tests
+      shell: bash
+      env:
+        DALVETER_TEST_DATABASE_URL: postgresql://weather_test:local_ci_only_not_a_secret@127.0.0.1:5432/weather_test
+      run: |
+        set -euo pipefail
+        cd research/weather-gemini-v2/gateway
+        python3 -m venv "$RUNNER_TEMP/v227-venv"
+        p="$RUNNER_TEMP/v227-venv/bin/python"
+        "$p" -m pip install --disable-pip-version-check -r requirements-postgres.txt
+        "$p" - <<'PY'
+        import os,psycopg
+        with psycopg.connect(os.environ['DALVETER_TEST_DATABASE_URL']) as c:
+            version=c.execute("show server_version").fetchone()[0]
+            assert version.startswith('16.'),version
+            print('V227_ACTUAL_POSTGRES',version)
+        PY
+        "$p" -m unittest -v test_weather_cache.py test_petro_gateway_boundary.py test_postgres_weather.py 2>&1 | tee "$RUNNER_TEMP/v227-weather.log"
+        grep -Eq '^Ran 24 tests in ' "$RUNNER_TEMP/v227-weather.log"
+        grep -Fxq 'OK' "$RUNNER_TEMP/v227-weather.log"
+        test "$(grep -c 'test_postgres_weather.TestPostgresWeather.* \.\.\. ok$' "$RUNNER_TEMP/v227-weather.log")" = 8
+        echo V229_POSTGRES_GREEN exact24 postgres8 sqlite16 noLiveMet1 noDeployment1
+        test ! -d ../../../app/build/outputs/apk
