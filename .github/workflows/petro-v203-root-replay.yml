@@ -1,0 +1,125 @@
+name: DALVETER V203 isolated root navigation reproduction
+on:
+  push:
+    branches: ['integration/dalveter-v203-root-replay-20261231']
+    paths: ['.github/workflows/petro-v203-root-replay.yml']
+permissions:
+  contents: read
+jobs:
+  verify-union:
+    if: github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == '3616699885e48b1069ee75f0d818c6088acd7c9e' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin exact union and tools
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '3616699885e48b1069ee75f0d818c6088acd7c9e'
+          test "$(git rev-parse 3616699885e48b1069ee75f0d818c6088acd7c9e^{tree})" = '522c326b9aabab88fcdccf43565fe3b8f3f63230'
+          test "$(git rev-parse 3616699885e48b1069ee75f0d818c6088acd7c9e^1)" = '1d3b82474ccc70b369424550ad71cb3b689a2b24'
+          test "$(git diff --name-only 3616699885e48b1069ee75f0d818c6088acd7c9e^1 3616699885e48b1069ee75f0d818c6088acd7c9e | wc -l)" = 1
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52985474031" | jq -e '.head_sha=="9189691cff68471dd99421953e319fef6caf5a3a" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52991676228" | jq -e '.head_sha=="0b1561df16ecb8dee73d51818a22ebaeeaf997d0" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52991813789" | jq -e '.head_sha=="59ca495f1fedc5d9dd7d73e366307d0730830e7d" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52999307921" | jq -e '.head_sha=="64a409ef7c850e241dcb3709736310f37d18beea" and .conclusion=="failure"' >/dev/null
+          git checkout --detach '3616699885e48b1069ee75f0d818c6088acd7c9e'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = 16bf1d04efd6e2026059e1dd08af1fafb13992e6
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V158WeatherReferenceUiTest.kt)" = c046ee356f94e25c6e0e13c58d66047dc68195d5
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v158/moon-illustration.webp)" = 99c67d0bc3477c59755e2e58f70f414c2e3a0bac
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v158/provenance.json)" = d444f5c3766aa2b4a67f868b8b32e173095d17b8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt)" = 902f8a29b39ac827b31cdc65afe2b07db7b81e77
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV103Design.kt)" = 9d36d1e7a992c9c308eae9df3e03c90194af29df
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 29dda280d1436e6da203ca0b835116c86f3f600a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = a9f4e96623531145a0cecdea6841cf11fb9269c4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V156HomeReferenceUiTest.kt)" = edb20fa33dc2b5a521e321983a26dae09a389e75
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSourceDisclosure.kt)" = 4d5dbe7beb129db2d95d084b8f8916d4d4944296
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V163CompactVisualUiTest.kt)" = 0ccf0d963a3151ba219359ce04baa95da2f2a046
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/V154GpsController.kt)" = 5bfcdf74e78acbd15d72ece99e1d30303c327bd8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GpsWeatherPresentation.kt)" = 16d736a8be72f6c081b9954d6f7581c33a8a41d4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V169ReferenceDensityUiTest.kt)" = 3e32bf90dab12914042fde688f08f5c7de013dca
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V165SystemChromeUiTest.kt)" = 16c964e5d0ce145fd89015251ab1150b2796ba47
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt)" = ac0554c2f70942c6e6268ad855fba3202077ca38
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V171ReferenceGraphUiTest.kt)" = 33721e3fc1734d381fa74e2ae92a31d4489bcbff
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/cloudy.webp)" = fa779270080992dbfb5680c3aa2fb056bcf30101
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/clear.webp)" = ae7ff920ec815194fd6ddb5c9ed9707826182795
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/partly_cloudy.webp)" = 840ed10d28ccbe94737ca71d82cb4bd9199fce21
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/precipitation.webp)" = 2c2c37220275956b4f8e66a66d92218a51b4cf92
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/windy.webp)" = 252ce7f0295903a854e3ea6db7b5e85f7ce88817
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/provenance.json)" = 57f47825a0b79a767feecb408b7296484298021c
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/cloudy.svg)" = 132a460ae43eda8d95c5d62b3ae539c5dd31143f
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/clear.svg)" = 59a9cd029c8a00aa57cea9797f9bc59999bb6080
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/partly_cloudy.svg)" = 192d871387f13204c08fabcb0083df2637b5edfd
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/precipitation.svg)" = 871ff5f087be848be4dff6acd074556e1cb89b5f
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/windy.svg)" = 7acd2ac52480a3b1d01e22cc1862b70a32e0c141
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/make_glyphs.py)" = ef730a62249e6fbcf91ec2ae35a114c4bd56d86c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V182ReferenceViewportUiTest.kt)" = 0388ea204bc94e7cfb438d9dc471fe39ad91bb26
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = d4114139fb8e933360bd66b242a7b5be9fa77341
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV2HomeScreenTest.kt)" = 7e3fef2703ef26d8de56f037328ead14724d43ab
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V145HomeModernUiTest.kt)" = a678e3b553e810c8cfb0d55b87bac2602c5990e7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V192NewsPolicyTest.kt)" = e84fe96497f0af72c52f020ab66fef48035095bb
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V192NewsRegionSwitchUiTest.kt)" = 136bdbd7a25c69ec935d0f7c753cfc1672dac646
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V191ReferenceTypographyUiTest.kt)" = fd12597c8d30d140af726adea17db42624a99bd4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V190RegionalNewsUiTest.kt)" = 46c61cbc897115c3c986027b52f9e47c13a955cc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV104VisualUiTest.kt)" = 1456343143b69d9abfe4f7d938fe43e82887b10e
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+
+      - name: Reproduce exact failed V199 17-method group and separate root
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+          mkdir -p "$RUNNER_TEMP/v203-results"
+          set +e
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV102RootUiTest' --tests 'ru.dikora.app.ui.ReleaseV102CompactUiTest' --tests 'ru.dikora.app.ui.ReleaseV102SpeciesPhotoUiTest' --tests 'ru.dikora.app.ui.ReleaseV2HomeScreenTest' --tests 'ru.dikora.app.ui.ReleaseV102SettingsUiTest' --tests 'ru.dikora.app.ui.ReleaseV102CommunityReferencesTest' --tests 'ru.dikora.app.ui.ReleaseV103DesignUiTest' --tests 'ru.dikora.app.ui.ReleaseV104VisualUiTest' --tests 'ru.dikora.app.ui.WeatherHubEntryUiTest' --tests 'ru.dikora.app.ui.WeatherHubScreenComposeTest' --tests 'ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest' --tests 'ru.dikora.app.ui.screens.AppearanceSaveJumpUiTest'
+          group_rc=$?
+          mkdir -p "$RUNNER_TEMP/v203-results/group"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v203-results/group/"
+          for run in 1 2; do
+            rm -rf app/build/test-results/testDebugUnitTest
+            bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV102RootUiTest.newTopLevelDestinationsAndIndependentReferenceTabs'
+            rc=$?
+            mkdir -p "$RUNNER_TEMP/v203-results/solo-$run"
+            cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v203-results/solo-$run/"
+            echo "V203_SOLO_EXIT $run $rc"
+          done
+          set -e
+          echo "V203_GROUP_EXIT $group_rc"
+          python3 - <<'PYREPORT'
+          import glob,os,xml.etree.ElementTree as ET
+          tests={}
+          for group,expected in [('group',17),('solo-1',1),('solo-2',1)]:
+              cases={}
+              for f in glob.glob(os.environ['RUNNER_TEMP']+'/v203-results/'+group+'/TEST-*.xml'):
+                  for c in ET.parse(f).getroot().findall('testcase'):
+                      k=(c.attrib['classname'],c.attrib['name'])
+                      assert k not in cases,k
+                      failures=[c.find(t) for t in ('failure','error','skipped') if c.find(t) is not None]
+                      cases[k]=len(failures)==0
+                      if failures:
+                          print('V203_CASE_FAILURE',group,k,str(failures[0].attrib)[:2000])
+              assert len(cases)==expected,(group,len(cases))
+              root=('ru.dikora.app.ui.ReleaseV102RootUiTest','newTopLevelDestinationsAndIndependentReferenceTabs')
+              assert root in cases
+              tests[group]=all(cases.values())
+              print('V203_REPLAY',group,'exact',expected,'pass',sum(cases.values()),'rootPass',int(cases[root]))
+          print('V203_DIAGNOSTIC_COMPLETE noPackaging1 originalAggregateRemainsFailed1')
+          assert all(tests.values()),tests
+          PYREPORT
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
