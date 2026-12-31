@@ -91,7 +91,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
     ) {
         item {
-            ReferenceCard(elevated = true) {
+            ReferenceCard(elevated = true, contentPadding = PaddingValues(DalveterSpacing.cardPadding)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -162,7 +162,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
         if (busy) item { CircularProgressIndicator() }
         problem?.let { message ->
             item {
-                ReferenceCard {
+                ReferenceCard(contentPadding = PaddingValues(DalveterSpacing.cardPadding)) {
                     Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                     Button(
                         onClick = { scope.launch { refresh() } },
@@ -180,7 +180,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
         }
         if (ready) {
             item {
-                ReferenceCard(elevated = true) {
+                ReferenceCard(elevated = true, contentPadding = PaddingValues(DalveterSpacing.cardPadding)) {
                     OutlinedTextField(
                         value = draft,
                         onValueChange = { draft = it.take(ReleaseV1PreparationStore.MAX_TITLE + 1) },
@@ -207,7 +207,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
             }
             if (checklist.isEmpty()) {
                 item {
-                    ReferenceCard {
+                    ReferenceCard(contentPadding = PaddingValues(DalveterSpacing.cardPadding)) {
                         Column(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -288,7 +288,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
                 }
             }
             item {
-                ReferenceCard {
+                ReferenceCard(contentPadding = PaddingValues(DalveterSpacing.cardPadding)) {
                     OutlinedButton(
                         onClick = { templatesExpanded = !templatesExpanded },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v1-preparation-templates"),
