@@ -1,0 +1,78 @@
+name: DALVETER V249 readable temperature axis and weather preservation
+on:
+  push:
+    branches: ['integration/dalveter-v249-temperature-axis-green-20270101']
+    paths: ['.github/workflows/petro-v249-temperature-axis-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'c851d1f1386dade102626eafb4da883672f2af36' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact three-file axis fix and actual red
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = c851d1f1386dade102626eafb4da883672f2af36
+          test "$(git rev-parse HEAD^^^^)" = 3815a52874aa07d26e5aaf12691b8a7f932a1170
+          git diff --name-only 3815a52874aa07d26e5aaf12691b8a7f932a1170 HEAD^ | LC_ALL=C sort > /tmp/actual
+          printf '%s\n' app/src/main/java/ru/dikora/app/ui/screens/WeatherDetailSeries.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherDetailSeriesTest.kt > /tmp/expected
+          cmp /tmp/actual /tmp/expected
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53053997166" | jq -e '.head_sha=="cc23f63cb31cbc3b2bd378d220c72e8a933871fa" and .conclusion=="success"' >/dev/null
+          git checkout --detach c851d1f1386dade102626eafb4da883672f2af36
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V246GpsWeeklyPriorityUiTest.kt)" = 2e4dcb89a34ead4fc09f2b14855597895f4a9c17
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = b345685bb8deef1cfede7a409ce4ba85beebc87b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V248ReferenceTemperatureAxisUiTest.kt)" = f274d3d5aa76b68fd6100699c62c3b73b869968c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherDetailSeries.kt)" = 7a768db202cefbbdff6a4e5d52412f358ef5f4ba
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherDetailSeriesTest.kt)" = b5f51ea4b8e627043d91df29c93347425a6b20bf
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Temperature-axis regression, GPS and weather preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V248ReferenceTemperatureAxisUiTest' --tests 'ru.dikora.app.ui.V171ReferenceGraphUiTest' --tests 'ru.dikora.app.ui.V246GpsWeeklyPriorityUiTest' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest' --tests 'ru.dikora.app.ui.WeatherHubScreenComposeTest' --tests 'ru.dikora.app.ui.WeatherHubLiveClockUiTest' --tests 'ru.dikora.app.ui.V212ReferenceAlignmentUiTest' --tests 'ru.dikora.app.ui.WeatherHubChartLayoutTest' --tests 'ru.dikora.app.ui.V182ReferenceViewportUiTest' --tests 'ru.dikora.app.ui.screens.WeatherDetailSeriesTest' --tests 'ru.dikora.app.ui.ReleaseV102SettingsLicensesAccessUiTest'
+          python3 - <<'PY'
+          import collections,glob,xml.etree.ElementTree as ET
+          expected={"ru.dikora.app.ui.V248ReferenceTemperatureAxisUiTest":1,"ru.dikora.app.ui.V171ReferenceGraphUiTest":1,"ru.dikora.app.ui.V246GpsWeeklyPriorityUiTest":1,"ru.dikora.app.ui.V154GpsWeatherUiTest":4,"ru.dikora.app.ui.WeatherHubScreenComposeTest":3,"ru.dikora.app.ui.WeatherHubLiveClockUiTest":2,"ru.dikora.app.ui.V212ReferenceAlignmentUiTest":3,"ru.dikora.app.ui.WeatherHubChartLayoutTest":5,"ru.dikora.app.ui.V182ReferenceViewportUiTest":1,"ru.dikora.app.ui.screens.WeatherDetailSeriesTest":9,"ru.dikora.app.ui.ReleaseV102SettingsLicensesAccessUiTest":2}
+          actual=collections.Counter()
+          seen=set()
+          for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(p).getroot().findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in seen,key
+                  seen.add(key);actual[key[0]]+=1
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+          assert dict(actual)==expected,(actual,expected)
+          assert ("ru.dikora.app.ui.V246GpsWeeklyPriorityUiTest","freshGpsWeekDoesNotInheritStaleRegionAndRegionalFallbackStillHidesFuture") in seen
+          assert ("ru.dikora.app.ui.V248ReferenceTemperatureAxisUiTest","smallTemperatureRangeHasDistinctReadableAxisLabels") in seen
+          print('V249_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+      - name: Lint, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V249_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
