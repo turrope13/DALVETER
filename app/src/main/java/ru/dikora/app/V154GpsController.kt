@@ -82,7 +82,6 @@ internal fun rememberV154GpsUi(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     fun readDevice() = testHooks?.device?.invoke() ?: readV154GpsDevice(app)
     var device by remember(bridge, testHooks, permissionTick) { mutableStateOf(readDevice()) }
-    var resumeTick by remember { mutableIntStateOf(0) }
     val latestConsent by rememberUpdatedState(consent)
     val latestInvalidateRegion by rememberUpdatedState(invalidateRegionLease)
     DisposableEffect(lifecycle, bridge, testHooks, permissionTick) {
@@ -104,7 +103,10 @@ internal fun rememberV154GpsUi(
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_PAUSE, Lifecycle.Event.ON_STOP, Lifecycle.Event.ON_DESTROY -> session.invalidate()
-                Lifecycle.Event.ON_RESUME -> { changeDevice(); resumeTick++ }
+                // repeatOnLifecycle already restarts on a genuine resume. An observer added
+                // to an already-resumed owner receives ON_RESUME synchronously; re-keying
+                // produceState there can cancel the first in-flight request and dispatch it twice.
+                Lifecycle.Event.ON_RESUME -> changeDevice()
                 else -> Unit
             }
         }
@@ -115,7 +117,7 @@ internal fun rememberV154GpsUi(
         }
     }
     val canLocate = consent && session.allowed.get() && device.ready && !cancelled
-    return key(bridge, consent, device, cancelled, retry, region, permissionTick, resumeTick) {
+    return key(bridge, consent, device, cancelled, retry, region, permissionTick) {
         val mounted = remember { AtomicBoolean(true) }
         DisposableEffect(mounted) { onDispose { mounted.set(false) } }
         val initial = V154GpsUi(locating = canLocate, deviceReady = device.ready)
