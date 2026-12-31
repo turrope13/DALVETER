@@ -3,6 +3,8 @@ package ru.dikora.app.ui.screens
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -471,7 +473,7 @@ internal fun OfflineCenterScreen(
 @Composable
 private fun OfflineOverallCard(title: String, detail: String, status: OfflineAvailability) {
     val (container, content) = offlineStatusColors(status)
-    Card(modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = container, contentColor = content)) {
+    Card(modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, shape = referenceShape(), colors = CardDefaults.cardColors(containerColor = container, contentColor = content)) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 DalveterAssetIcon(offlineStatusIcon(status), tint = content)
@@ -501,15 +503,16 @@ private fun OfflineModuleCard(state: OfflineModuleState, onClick: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun OfflineEntryCard(entry: OfflineCenterEntry, onClick: () -> Unit) {
-    Card(onClick = onClick, shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+    Card(onClick = onClick, shape = referenceShape(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth().padding(13.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(entry.module.title, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.weight(1f))
                 if (entry.favorite) DalveterAssetIcon(R.drawable.dv_action_heart, contentDescription = "Избранное", tint = MaterialTheme.colorScheme.primary)
-                Text(if (entry.occurredAt > 0) formatOfflineDate(entry.occurredAt) else "Дата не указана", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 8.dp))
+                Text(if (entry.occurredAt > 0) formatOfflineDate(entry.occurredAt) else "Дата не указана", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(entry.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 3.dp))
             if (entry.detail.isNotBlank()) Text(entry.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp))
@@ -519,9 +522,9 @@ private fun OfflineEntryCard(entry: OfflineCenterEntry, onClick: () -> Unit) {
 
 @Composable
 private fun OfflineInsightCard(text: String, evidence: String?, sources: List<String>, onClick: () -> Unit) {
-    Card(onClick = onClick, shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+    Card(onClick = onClick, shape = referenceShape(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth().padding(14.dp)) {
-            Text(text, style = MaterialTheme.typography.bodyMedium, maxLines = 12, overflow = TextOverflow.Ellipsis)
+            Text(text, style = MaterialTheme.typography.bodyMedium)
             if (!evidence.isNullOrBlank()) Text("Основание: $evidence", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 7.dp))
             if (sources.isNotEmpty()) Text("Источники: ${sources.distinct().joinToString(" · ")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 7.dp))
             Text("Сохранённый вывод может быть неполным; открой INTELLIGENCE для ограничений и полного контекста →", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 7.dp))
