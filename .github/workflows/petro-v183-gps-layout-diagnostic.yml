@@ -1,0 +1,103 @@
+name: DALVETER V183 GPS measure/layout repeat diagnostic
+on:
+  push:
+    branches: ['integration/dalveter-v183-gps-layout-diagnostic-20261231']
+    paths: ['.github/workflows/petro-v183-gps-layout-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  verify-union:
+    if: github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == '3ad7791d3368085f623787396dc22c741f5ee9e5' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin exact union and tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '3ad7791d3368085f623787396dc22c741f5ee9e5'
+          test "$(git rev-parse 3ad7791d3368085f623787396dc22c741f5ee9e5^{tree})" = '4771c06e47d2e38b3daf0c28183fbef16552209a'
+          test "$(git rev-parse 3ad7791d3368085f623787396dc22c741f5ee9e5^1)" = '71cc6aef18771dc34c27713ea0a74a636ed01625'
+          test "$(git diff --name-only 3ad7791d3368085f623787396dc22c741f5ee9e5^1 3ad7791d3368085f623787396dc22c741f5ee9e5 | wc -l)" = 1
+          git checkout --detach '3ad7791d3368085f623787396dc22c741f5ee9e5'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = a231ed9094fc3d92afd395a5c44d8226a1250ca5
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V158WeatherReferenceUiTest.kt)" = c046ee356f94e25c6e0e13c58d66047dc68195d5
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v158/moon-illustration.webp)" = 99c67d0bc3477c59755e2e58f70f414c2e3a0bac
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v158/provenance.json)" = d444f5c3766aa2b4a67f868b8b32e173095d17b8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt)" = 902f8a29b39ac827b31cdc65afe2b07db7b81e77
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV103Design.kt)" = 788bf8ee0445106582ad9bad5a6ee3dea04a52c3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 64d280f7d02208fc8d87b1c90cca6a611c7ac64a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = fbce34bb36f79d26e906501519234b3b805dfd4b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V156HomeReferenceUiTest.kt)" = edb20fa33dc2b5a521e321983a26dae09a389e75
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSourceDisclosure.kt)" = 4d5dbe7beb129db2d95d084b8f8916d4d4944296
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V163CompactVisualUiTest.kt)" = 0ccf0d963a3151ba219359ce04baa95da2f2a046
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/V154GpsController.kt)" = 5bfcdf74e78acbd15d72ece99e1d30303c327bd8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GpsWeatherPresentation.kt)" = 16d736a8be72f6c081b9954d6f7581c33a8a41d4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V169ReferenceDensityUiTest.kt)" = b0f43da6b3e3b5b3b0120ff8f1f9cd015b8d6bc3
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V165SystemChromeUiTest.kt)" = 16c964e5d0ce145fd89015251ab1150b2796ba47
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt)" = ac0554c2f70942c6e6268ad855fba3202077ca38
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V171ReferenceGraphUiTest.kt)" = 33721e3fc1734d381fa74e2ae92a31d4489bcbff
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/cloudy.webp)" = fa779270080992dbfb5680c3aa2fb056bcf30101
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/clear.webp)" = ae7ff920ec815194fd6ddb5c9ed9707826182795
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/partly_cloudy.webp)" = 840ed10d28ccbe94737ca71d82cb4bd9199fce21
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/precipitation.webp)" = 2c2c37220275956b4f8e66a66d92218a51b4cf92
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/windy.webp)" = 252ce7f0295903a854e3ea6db7b5e85f7ce88817
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/weather/v178/provenance.json)" = 57f47825a0b79a767feecb408b7296484298021c
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/cloudy.svg)" = 132a460ae43eda8d95c5d62b3ae539c5dd31143f
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/clear.svg)" = 59a9cd029c8a00aa57cea9797f9bc59999bb6080
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/partly_cloudy.svg)" = 192d871387f13204c08fabcb0083df2637b5edfd
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/precipitation.svg)" = 871ff5f087be848be4dff6acd074556e1cb89b5f
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/windy.svg)" = 7acd2ac52480a3b1d01e22cc1862b70a32e0c141
+          test "$(git rev-parse HEAD:research/design/v178-weather-glyphs/make_glyphs.py)" = ef730a62249e6fbcf91ec2ae35a114c4bd56d86c
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Repeat unchanged exact GPS and combined reference tests in fresh JVMs
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+          failure=0
+          for n in 1 2 3 4; do
+            rm -rf app/build/test-results/testDebugUnitTest
+            if [[ "$n" = 4 ]]; then
+              args=(--tests 'ru.dikora.app.ui.V154GpsWeatherUiTest' --tests 'ru.dikora.app.ui.V155ReferenceWeatherUiTest' --tests 'ru.dikora.app.ui.V156HomeReferenceUiTest' --tests 'ru.dikora.app.ui.V158WeatherReferenceUiTest' --tests 'ru.dikora.app.ui.V163CompactVisualUiTest' --tests 'ru.dikora.app.ui.V165SystemChromeUiTest' --tests 'ru.dikora.app.ui.V169ReferenceDensityUiTest' --tests 'ru.dikora.app.ui.V171ReferenceGraphUiTest')
+              expected=13
+            else
+              args=(--tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.gpsConsentLoadsOneCoarseForecastAndOffRestoresSelectedRegion')
+              expected=1
+            fi
+            set +e
+            bash gradlew "${opts[@]}" :app:testDebugUnitTest "${args[@]}"
+            rc=$?
+            set -e
+            echo "V183_TRIAL run=$n expected=$expected exit=$rc"
+            if [[ "$rc" != 0 ]]; then failure=1; fi
+            set +e
+            python3 - "$n" "$expected" <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          n,expected=map(int,sys.argv[1:])
+          cases=[c for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml') for c in ET.parse(f).getroot().findall('testcase')]
+          ids={(c.get('classname'),c.get('name')) for c in cases}
+          failed=[(c.get('classname'),c.get('name')) for c in cases if any(c.find(k) is not None for k in ('failure','error','skipped'))]
+          print('V183_TRIAL_RECEIPT',n,'tests',len(cases),'distinct',len(ids),'not_passed',failed,flush=True)
+          assert len(cases)==len(ids)==expected and not failed
+          if n<4: assert ids=={('ru.dikora.app.ui.V154GpsWeatherUiTest','gpsConsentLoadsOneCoarseForecastAndOffRestoresSelectedRegion')}
+          PY
+            prc=$?
+            set -e
+            if [[ "$prc" != 0 ]]; then failure=1; fi
+          done
+          test "$failure" = 0
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
