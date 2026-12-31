@@ -1,0 +1,98 @@
+name: DALVETER V162 GPS lifecycle fix union
+on:
+  push:
+    branches: ['integration/dalveter-v162-gps-lifecycle-fix-20261231']
+    paths: ['.github/workflows/petro-v162-gps-lifecycle-fix.yml']
+permissions:
+  contents: read
+jobs:
+  verify-union:
+    if: github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == '3b30e736f48a9bb5fcaed15f1fd6b2a431c2798e' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin exact union and tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '3b30e736f48a9bb5fcaed15f1fd6b2a431c2798e'
+          test "$(git rev-parse 3b30e736f48a9bb5fcaed15f1fd6b2a431c2798e^{tree})" = '5446c7f39c782cc710e0689517679b95cfb83181'
+          test "$(git rev-parse 3b30e736f48a9bb5fcaed15f1fd6b2a431c2798e^1)" = '32248efbb21cdfdd051d421fa2867364ab0b5d3e'
+          test "$(git diff --name-only 3b30e736f48a9bb5fcaed15f1fd6b2a431c2798e^1 3b30e736f48a9bb5fcaed15f1fd6b2a431c2798e)" = app/src/main/java/ru/dikora/app/V154GpsController.kt
+          git checkout --detach '3b30e736f48a9bb5fcaed15f1fd6b2a431c2798e'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = 8a06a5cccb00f3ab11bf3f2e4bf77c168fd32f93
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V158WeatherReferenceUiTest.kt)" = c046ee356f94e25c6e0e13c58d66047dc68195d5
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v158/moon-illustration.webp)" = 99c67d0bc3477c59755e2e58f70f414c2e3a0bac
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/v158/provenance.json)" = d444f5c3766aa2b4a67f868b8b32e173095d17b8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt)" = ccf4e6692cf4127b47a348bf70660a56d8a770f9
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV103Design.kt)" = f4c870b0146ac728add87e77e604b4b32e2c13e6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 998014bba6680e2691897cb793abb0492a35ee96
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = 53b1156cd6cbeff2da8f00de306b118cd822c657
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V156HomeReferenceUiTest.kt)" = edb20fa33dc2b5a521e321983a26dae09a389e75
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/V154GpsController.kt)" = 5bfcdf74e78acbd15d72ece99e1d30303c327bd8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GpsWeatherPresentation.kt)" = 16d736a8be72f6c081b9954d6f7581c33a8a41d4
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Exact combined reference navigation, weather and preparation regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          opts=(--no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle)
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V155ReferenceWeatherUiTest' --tests 'ru.dikora.app.ui.V158WeatherReferenceUiTest' --tests 'ru.dikora.app.ui.V146WeatherModernUiTest' --tests 'ru.dikora.app.ui.WeatherHubChartLayoutTest' --tests 'ru.dikora.app.ui.WeatherHubScreenComposeTest' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest'
+          mkdir -p "$RUNNER_TEMP/v162-results/weather"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v162-results/weather/"
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V156HomeReferenceUiTest' --tests 'ru.dikora.app.ui.V145HomeModernUiTest' --tests 'ru.dikora.app.ui.ReleaseV104VisualUiTest' --tests 'ru.dikora.app.ui.ReleaseV102RootUiTest' --tests 'ru.dikora.app.ui.ReleaseV103DesignUiTest' --tests 'ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest'
+          mkdir -p "$RUNNER_TEMP/v162-results/home"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v162-results/home/"
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.ui.U001MatrixTest'
+          mkdir -p "$RUNNER_TEMP/v162-results/matrix"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v162-results/matrix/"
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV1PreparationUiTest'
+          mkdir -p "$RUNNER_TEMP/v162-results/prep"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v162-results/prep/"
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew "${opts[@]}" :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.WeatherGpsCellTest' --tests 'ru.dikora.app.data.weather.WeatherGpsStorageTest' --tests 'ru.dikora.app.data.weather.V148ActualWeatherReceiptTest' --tests 'ru.dikora.app.ui.V149WeatherCancellationUiTest.cancelForegroundRequestNeverCommitsLateCapturedForecast' --tests 'ru.dikora.app.ui.V149WeatherConnectionUiTest.regionFetchRequiresConsentAndHomeReusesActualDecodedCache'
+          mkdir -p "$RUNNER_TEMP/v162-results/data"
+          cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/v162-results/data/"
+          python3 - <<'PY'
+          import glob,collections,xml.etree.ElementTree as ET,os,json
+          seen=set();counts=collections.Counter()
+          for f in glob.glob(os.environ['RUNNER_TEMP']+'/v162-results/*/TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.attrib['classname'].split('.')[-1],case.attrib['name'])
+                  assert key not in seen and not any(case.find(tag) is not None for tag in ('failure','error','skipped')), key
+                  seen.add(key);counts[key[0]]+=1
+          expected=json.loads('{"V156HomeReferenceUiTest":1,"V145HomeModernUiTest":3,"ReleaseV104VisualUiTest":1,"ReleaseV102RootUiTest":1,"ReleaseV103DesignUiTest":1,"ReleaseV102HomeWeatherShellUiTest":5,"U001MatrixTest":13,"V155ReferenceWeatherUiTest":1,"V158WeatherReferenceUiTest":1,"V146WeatherModernUiTest":2,"WeatherHubChartLayoutTest":5,"WeatherHubScreenComposeTest":3,"V154GpsWeatherUiTest":4,"ReleaseV1PreparationUiTest":3,"WeatherGpsCellTest":3,"WeatherGpsStorageTest":3,"V148ActualWeatherReceiptTest":2,"V149WeatherCancellationUiTest":1,"V149WeatherConnectionUiTest":1}')
+          assert dict(counts)==expected,counts
+          print('V162_REFERENCE_UNION_GREEN exact54 pass54 noPackaging1 noLiveGps1 defaultGatewayOff1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Lint, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.attrib.get('severity') in ('Error','Fatal')]
+          print('V162_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
