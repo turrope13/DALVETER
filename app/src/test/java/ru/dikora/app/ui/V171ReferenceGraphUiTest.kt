@@ -51,7 +51,7 @@ class V171ReferenceGraphUiTest {
         val temp=compose.onNodeWithTag("v155-now-temp-chart").getUnclippedBoundsInRoot()
         val precip=compose.onNodeWithTag("v155-now-precip-chart").getUnclippedBoundsInRoot()
         assertTrue("Temperature/precipitation must not overlap",temp.bottom<=precip.top)
-        compose.onNodeWithTag("v155-now-precip-chart-max").assertTextContains("0 мм")
+        compose.onNodeWithTag("v155-now-precip-chart-max").assertTextEquals("Максимум по точкам: 0 мм")
         compose.onNodeWithTag("v146-open-weekly").assertExists()
         compose.onNodeWithTag("weather-hub-moon-open").assertExists()
     }
