@@ -1,0 +1,26 @@
+{
+  "scope": "Optional Taiga V2 decorations only; stylized category icon, not species photography",
+  "source": "DALVETER Gemini GDS001 generated-art declaration, no independent copyright adjudication",
+  "assets": [
+    {
+      "role": "preparation",
+      "source": "ic_dv_3d_preparation_backpack_3d_512.png",
+      "source_sha256": "b9983eb8c6ffc337f8ecacba9358b1a67a764cb4ad3c0eb6ae5581fa15adf35b",
+      "asset": "preparation.webp",
+      "size_px": 192,
+      "bytes": 24928,
+      "sha256": "3e095989292c6bc928bbf7405ef38b10512830464dda07eb94535a83eed9c141",
+      "license_evidence": "GDS001 original generation declaration; source provenance, not actual Android integration"
+    },
+    {
+      "role": "animals",
+      "source": "ic_dv_3d_animals_moose_3d_512.png",
+      "source_sha256": "c481e003c91ea264ca20a2984a8bc06f21b893a6ba84a5e22979e810bd61d878",
+      "asset": "animals.webp",
+      "size_px": 192,
+      "bytes": 21726,
+      "sha256": "548b2aa37ca99700a326ba84de93941ab220039ec6fed99dd2e937b1ca4b362b",
+      "license_evidence": "GDS001 original generation declaration; source provenance, not actual Android integration"
+    }
+  ]
+}

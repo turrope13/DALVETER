@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -250,7 +251,9 @@ internal fun DalveterCategoryStackCard(
                         DikoraAssetImage(
                             assetPath = iconAssetPath,
                             contentDescription = null,
-                            modifier = Modifier.size(iconSize),
+                            modifier = Modifier.size(iconSize).let {
+                                if (iconAssetPath.endsWith("/animals.webp")) it.testTag("v144-art-$iconAssetPath") else it
+                            },
                             shape = RoundedCornerShape(10.dp),
                             maxEdge = 192,
                         )

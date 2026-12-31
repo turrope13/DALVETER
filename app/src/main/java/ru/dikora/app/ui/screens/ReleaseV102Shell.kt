@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
 import ru.dikora.app.data.profile.HomeRegionCatalog
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.DalveterBackAction
 import ru.dikora.app.ui.theme.DalveterCategoryStackCard
 import ru.dikora.app.ui.theme.DalveterEditorialCard
@@ -263,7 +264,7 @@ internal fun ReleaseV106ReferenceHub(
             DalveterCategoryStackCard(
                 title = "Животные",
                 subtitle = "Виды, реальные фото и региональные сведения",
-                iconAssetPath = "$V106_ICON_ASSET_ROOT/animals.webp",
+                iconAssetPath = v144OutdoorIconPath("animals", LocalDalveterAppearanceSettings.current.basePalette),
                 onClick = { onSelect(ReleaseV102Reference.ANIMALS) },
                 modifier = Modifier.testTag("release-v102-reference-ANIMALS"),
             )

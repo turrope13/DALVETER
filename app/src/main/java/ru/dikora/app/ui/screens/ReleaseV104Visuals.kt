@@ -30,6 +30,7 @@ import ru.dikora.app.data.weather.forecastPointHasData
 import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSpacing
 import ru.dikora.app.ui.theme.DalveterStroke
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.DikoraAssetImage
 import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 
@@ -39,10 +40,11 @@ private const val V105_HERO_ASSET = "images/dalveter/v105/field-hero.webp"
 /** Local original V106 layered-3D outdoor-tech icons (lossless RGBA WebP, zero network calls). */
 @Composable
 internal fun ReleaseV104RenderedIcon(name: String, modifier: Modifier = Modifier) {
+    val path = v144OutdoorIconPath(name, LocalDalveterAppearanceSettings.current.basePalette)
     DikoraAssetImage(
-        assetPath = "$V106_ICON_ASSET_ROOT/$name.webp",
+        assetPath = path,
         contentDescription = null,
-        modifier = modifier,
+        modifier = if (name == "preparation") modifier.testTag("v144-art-$path") else modifier,
         shape = RoundedCornerShape(6.dp),
         maxEdge = 192,
     )
