@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 
 /** Compact visible attribution, full unmodified receipt and explicit license navigation on tap. */
@@ -37,6 +38,7 @@ internal fun WeatherSourceDisclosure(
     foreground: Color,
     isMet: Boolean,
     modifier: Modifier = Modifier,
+    summaryStyle: TextStyle? = null,
 ) {
     var open by rememberSaveable(fullText) { mutableStateOf(false) }
     var linkError by remember { mutableStateOf(false) }
@@ -51,7 +53,7 @@ internal fun WeatherSourceDisclosure(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(summary, modifier = Modifier.weight(1f), color = foreground, style = MaterialTheme.typography.labelSmall)
+        Text(summary, modifier = Modifier.weight(1f), color = foreground, style = summaryStyle ?: MaterialTheme.typography.labelSmall)
         Icon(Icons.Rounded.KeyboardArrowRight, contentDescription = null, tint = foreground, modifier = Modifier.size(20.dp))
     }
     if (open) AlertDialog(

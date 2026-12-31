@@ -143,28 +143,64 @@ internal fun ReleaseV104WeatherHero(
                     is WeatherUiState.ClockError -> "Ошибка часов"
                     else -> "Нет источника"
                 }
-                if (!dense) Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(3.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text("Погода", style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold, color = heroInk)
-                    if (gpsWeather != null) {
-                        Text(gpsWeather.label, style = MaterialTheme.typography.labelMedium, color = heroMuted,
-                            modifier = Modifier.testTag("release-v2-weather-gps-location"))
-                    } else weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
-                        Text(center.label, style = MaterialTheme.typography.labelMedium, color = heroMuted,
-                            modifier = Modifier.testTag("release-v2-weather-region"))
+                val compactSource = dense && forecast != null && sample != null && !stale
+                if (compactSource && forecast != null) {
+                    val zone = gpsWeather?.zone ?: WeatherRegionTimezones.resolve(weatherRegionId)
+                    val received = WeatherRegionTimezones.formatFull(forecast.fetchedAt, zone)
+                    val point = sample?.let { "Точка: ${WeatherRegionTimezones.formatFull(it.time, zone)} · " }.orEmpty()
+                    val credit = listOf(forecast.sourceName, forecast.attribution).filter(String::isNotBlank).distinct()
+                        .joinToString(" · ")
+                    val sourceShort = if (forecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else forecast.sourceName
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(Modifier.weight(0.9f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Погода", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = heroInk)
+                                if (gpsWeather != null) {
+                                    Text(gpsWeather.label, style = metadataStyle, color = heroMuted,
+                                        modifier = Modifier.testTag("release-v2-weather-gps-location"))
+                                } else weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
+                                    Text(center.label, style = metadataStyle, color = heroMuted,
+                                        modifier = Modifier.testTag("release-v2-weather-region"))
+                                }
+                            }
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                Text(chip, color = heroMuted, style = metadataStyle, fontWeight = FontWeight.Bold)
+                                Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
+                            }
+                        }
+                        WeatherSourceDisclosure(
+                            summary = "$sourceShort · Получено $received",
+                            fullText = "${point}Получено $received (${zone.basis.label}) · $credit",
+                            tag = "release-v2-weather-source", foreground = heroMuted,
+                            isMet = forecast.sourceName == MET_SOURCE_NAME,
+                            modifier = Modifier.weight(1.1f), summaryStyle = metadataStyle,
+                        )
                     }
-                    Surface(shape = RoundedCornerShape(18.dp), color = Color(0xFF254637),
-                        border = BorderStroke(DalveterStroke.hairline, heroMuted.copy(alpha = 0.30f))) {
-                        Text(chip, style = MaterialTheme.typography.labelSmall,
-                            color = if (stale || weatherUiState is WeatherUiState.ClockError) heroWarning else heroMuted,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+                } else {
+                    if (!dense) Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text("Погода", style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold, color = heroInk)
+                        if (gpsWeather != null) {
+                            Text(gpsWeather.label, style = MaterialTheme.typography.labelMedium, color = heroMuted,
+                                modifier = Modifier.testTag("release-v2-weather-gps-location"))
+                        } else weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
+                            Text(center.label, style = MaterialTheme.typography.labelMedium, color = heroMuted,
+                                modifier = Modifier.testTag("release-v2-weather-region"))
+                        }
+                        Surface(shape = RoundedCornerShape(18.dp), color = Color(0xFF254637),
+                            border = BorderStroke(DalveterStroke.hairline, heroMuted.copy(alpha = 0.30f))) {
+                            Text(chip, style = MaterialTheme.typography.labelSmall,
+                                color = if (stale || weatherUiState is WeatherUiState.ClockError) heroWarning else heroMuted,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+                        }
+                        if (dense) Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
                     }
-                    if (dense) Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
                 }
                 if (gpsLocating) Text("Определяем приблизительную геопозицию…",
                     style = MaterialTheme.typography.labelSmall, color = heroMuted,
@@ -305,16 +341,19 @@ internal fun ReleaseV104WeatherHero(
                     val credit = listOf(forecast.sourceName, forecast.attribution).filter(String::isNotBlank).distinct()
                         .joinToString(" · ")
                     val sourceShort = if (forecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else forecast.sourceName
-                    WeatherSourceDisclosure(
+                    if (!compactSource) WeatherSourceDisclosure(
                         summary = if (dense && !stale) "Получено $received · $sourceShort" else "${point}Получено $received · $sourceShort",
                         fullText = "${point}Получено $received (${zone.basis.label}) · $credit",
                         tag = "release-v2-weather-source", foreground = heroMuted,
                         isMet = forecast.sourceName == MET_SOURCE_NAME,
                     )
                     if (forecast.sourceName == MET_SOURCE_NAME) Text(
-                        text = "Штормовые предупреждения этим источником не передаются.",
+                        text = if (compactSource) "Штормовые предупреждения не передаются." else "Штормовые предупреждения этим источником не передаются.",
                         style = metadataStyle,
                         color = heroMuted,
+                        modifier = if (compactSource) Modifier.clearAndSetSemantics {
+                            text = AnnotatedString("Штормовые предупреждения этим источником не передаются.")
+                        } else Modifier,
                     )
                 }
             }
