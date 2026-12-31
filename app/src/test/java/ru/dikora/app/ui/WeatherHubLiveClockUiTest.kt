@@ -43,7 +43,7 @@ class WeatherHubLiveClockUiTest {
                 )
             }
         }
-        compose.onNodeWithText("Актуальный кэш").assertExists()
+        compose.onNodeWithText("Сохранено").assertExists()
         compose.onNodeWithTag("weather-now-caption").assertTextContains("Ближайший расчёт", substring = true)
     }
 
@@ -52,7 +52,7 @@ class WeatherHubLiveClockUiTest {
         compose.runOnIdle { clock.longValue = expiry }
         compose.onNodeWithText("Данные устарели (офлайн)").assertExists()
         compose.onNodeWithTag("weather-now-caption").assertTextContains("не текущая погода", substring = true)
-        compose.onNodeWithText("Актуальный кэш").assertDoesNotExist()
+        compose.onNodeWithText("Сохранено").assertDoesNotExist()
     }
 
     @Test fun mountedCacheWithFutureReceiptHidesNumbersAcrossTabsAndRecovers() {
@@ -65,7 +65,7 @@ class WeatherHubLiveClockUiTest {
         compose.onNodeWithTag("weather-hub-tab-now").performClick()
         compose.onNodeWithTag("weather-now-caption").assertDoesNotExist()
         compose.runOnIdle { clock.longValue = receipt }
-        compose.onNodeWithText("Актуальный кэш").assertExists()
+        compose.onNodeWithText("Сохранено").assertExists()
         compose.onNodeWithTag("weather-now-caption").assertTextContains("Ближайший расчёт", substring = true)
     }
 }

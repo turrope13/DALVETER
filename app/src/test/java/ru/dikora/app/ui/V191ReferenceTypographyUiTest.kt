@@ -43,9 +43,10 @@ class V191ReferenceTypographyUiTest {
             }
         }
         val value = compose.onNodeWithTag("release-v2-weather-status").getUnclippedBoundsInRoot()
-        val source = compose.onNodeWithTag("release-v2-weather-source")
-        assertTrue("V191_HOME_SOURCE_BELOW_VALUE", source.getUnclippedBoundsInRoot().top > value.bottom)
-        source.performScrollTo().assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        val receipt = compose.onNodeWithTag("release-v2-weather-receipt")
+        assertTrue("V191_HOME_RECEIPT_ABOVE_VALUE", receipt.getUnclippedBoundsInRoot().bottom <= value.top)
+        receipt.assertIsDisplayed().assertTextContains("Получено",substring=true)
         compose.onNodeWithTag("release-v2-weather-metrics").assertExists()
     }
 
@@ -59,7 +60,8 @@ class V191ReferenceTypographyUiTest {
         val hero=compose.onNodeWithTag("v146-detail-current-panel").getUnclippedBoundsInRoot()
         val pill=compose.onNodeWithTag("weather-state-banner").getUnclippedBoundsInRoot()
         assertTrue("V191_WEATHER_STATUS_PILL_WIDTH", (pill.right-pill.left).value <= (hero.right-hero.left).value*0.78f)
-        compose.onNodeWithTag("weather-forecast-credit").performScrollTo().assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
+        compose.onNodeWithTag("weather-state-banner").assertExists()
         compose.onNodeWithTag("weather-forecast-warning").performScrollTo().assertIsDisplayed()
     }
 }

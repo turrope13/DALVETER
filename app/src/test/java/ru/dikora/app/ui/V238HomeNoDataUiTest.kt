@@ -39,6 +39,7 @@ class V238HomeNoDataUiTest {
         }
         compose.onNodeWithTag("release-v2-weather-region").performScrollTo().assertIsDisplayed().assertTextEquals(center.label)
         compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").assertDoesNotExist()
         compose.onNodeWithTag("release-v2-weather-metrics").assertDoesNotExist()
         try {
             compose.onNodeWithTag("release-v2-weather-status").performScrollTo().assertIsDisplayed().assertTextEquals("Пока нет данных")

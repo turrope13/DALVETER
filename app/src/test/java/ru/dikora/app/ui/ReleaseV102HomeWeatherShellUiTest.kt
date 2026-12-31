@@ -105,6 +105,7 @@ class ReleaseV102HomeWeatherShellUiTest {
 
     private fun noForecastFields() {
         compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").assertDoesNotExist()
         compose.onNodeWithTag("release-v2-weather-metrics").assertDoesNotExist()
     }
 
@@ -126,8 +127,10 @@ class ReleaseV102HomeWeatherShellUiTest {
             .assertTextContains("на уровне моря 1014 гПа", substring = true)
             .assertTextContains("следующий 1 ч: < 0,001 мм", substring = true)
             .assertTextContains("следующие 6 ч: 1,5 мм", substring = true)
-        compose.onNodeWithTag("release-v2-weather-source").performScrollTo().assertIsDisplayed()
-            .assertTextContains(MetForecastAdapter.CREDIT, substring = true)
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        val received = WeatherRegionTimezones.formatFull(receipt,WeatherRegionTimezones.resolve("RU-MOW"))
+        compose.onNodeWithTag("release-v2-weather-receipt").performScrollTo().assertIsDisplayed()
+            .assertTextContains("Получено $received", substring = true)
         compose.onNodeWithText("Ближайший расчёт прогноза (не датчик)").assertExists()
         compose.onNodeWithText("Штормовые предупреждения этим источником не передаются.").assertExists()
     }
@@ -137,7 +140,8 @@ class ReleaseV102HomeWeatherShellUiTest {
         waitStatus("-3,5 °C")
         compose.runOnIdle { time.longValue = expiry }
         waitStatus("-3,5 °C · не текущая погода")
-        compose.onNodeWithTag("release-v2-weather-source").assertExists()
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").assertExists().assertTextContains("Получено",substring=true)
         compose.runOnIdle { time.longValue = receipt - 1L }
         waitStatus("Время или содержимое сохранённого прогноза не подтверждено.")
         noForecastFields()
@@ -149,7 +153,8 @@ class ReleaseV102HomeWeatherShellUiTest {
         time.longValue = expiry
         open("RU-MOW", decoded("RU-MOW", -3.5, futureOnly = true))
         waitStatus("Сохранённые данные устарели · не текущая погода")
-        compose.onNodeWithTag("release-v2-weather-source").assertExists()
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").assertExists().assertTextContains("Получено",substring=true)
         compose.onNodeWithTag("release-v2-weather-metrics").assertDoesNotExist()
         compose.onNodeWithText("-3,5 °C", substring = true).assertDoesNotExist()
     }
@@ -165,6 +170,7 @@ class ReleaseV102HomeWeatherShellUiTest {
         compose.onNodeWithTag("weather-hub-back").performClick()
         waitStatus("12 °C")
         compose.onNodeWithTag("release-v2-weather-region").assertTextContains("Владивосток", substring = true)
-        compose.onNodeWithTag("release-v2-weather-source").assertExists()
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").assertExists().assertTextContains("Получено",substring=true)
     }
 }

@@ -160,11 +160,11 @@ internal fun ReleaseV104WeatherHero(
                 } else null
                 var showNoDataInfo by rememberSaveable(noDataReason) { mutableStateOf(false) }
                 val chip = if (gpsWeather != null) {
-                    when { gpsWeather.stale -> "Устарело"; gpsWeather.savedOnly -> "Кэш"; else -> "GPS" }
+                    when { gpsWeather.stale -> "Устарело"; gpsWeather.savedOnly -> "Сохранено"; else -> "GPS" }
                 } else when (weatherUiState) {
                     is WeatherUiState.Loading -> "Офлайн"
                     is WeatherUiState.FreshOnline -> "Прогноз"
-                    is WeatherUiState.ValidCache -> "Кэш"
+                    is WeatherUiState.ValidCache -> "Сохранено"
                     is WeatherUiState.StaleOffline -> "Устарело"
                     is WeatherUiState.PartialForecast -> "Частично"
                     is WeatherUiState.ClockError -> "Ошибка часов"
@@ -182,11 +182,13 @@ internal fun ReleaseV104WeatherHero(
                                 Text(center.label, style = metadataStyle, color = heroMuted,
                                     modifier = Modifier.testTag("release-v2-weather-region"))
                             }
-                            if (referenceActions && forecast != null) {
+                            if (forecast != null && (referenceActions || forecast.sourceName == MET_SOURCE_NAME)) {
                                 val zone = WeatherRegionTimezones.resolve(weatherRegionId)
                                 val received = WeatherRegionTimezones.formatFull(forecast.fetchedAt, zone)
                                 Text("· $received", style = metadataStyle, color = heroMuted,
-                                    modifier = Modifier.clearAndSetSemantics { text = AnnotatedString("Получено $received") })
+                                    modifier = Modifier.then(if (forecast.sourceName == MET_SOURCE_NAME)
+                                        Modifier.testTag("release-v2-weather-receipt") else Modifier)
+                                        .clearAndSetSemantics { text = AnnotatedString("Получено $received") })
                             }
                         }
                     }
@@ -212,19 +214,19 @@ internal fun ReleaseV104WeatherHero(
                             }
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                                 Text(chip, color = heroMuted, style = metadataStyle, fontWeight = FontWeight.Bold)
-                                Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
                             }
                         }
-                        WeatherSourceDisclosure(
+                        if (forecast.sourceName == MET_SOURCE_NAME) {
+                            Text("Получено $received", style = metadataStyle, color = heroMuted,
+                                modifier = Modifier.weight(1.1f).testTag("release-v2-weather-receipt"))
+                        } else WeatherSourceDisclosure(
                             summary = "$sourceShort · Получено $received",
                             fullText = "${point}Получено $received (${zone.basis.label}) · $credit",
                             tag = "release-v2-weather-source", foreground = heroMuted,
-                            isMet = forecast.sourceName == MET_SOURCE_NAME,
-                            modifier = Modifier.weight(1.1f), summaryStyle = metadataStyle,
+                            isMet = false, modifier = Modifier.weight(1.1f), summaryStyle = metadataStyle,
                         )
                     }
                 } else {
-                    if (!dense) Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -245,7 +247,6 @@ internal fun ReleaseV104WeatherHero(
                                 color = if (stale || weatherUiState is WeatherUiState.ClockError) heroWarning else heroMuted,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
                         }
-                        if (dense) Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
                     }
                 }
                 if (gpsLocating) Text("Определяем приблизительную геопозицию…",
@@ -313,13 +314,11 @@ internal fun ReleaseV104WeatherHero(
                     val caption = if (stale) "Последние сохранённые значения (не текущая погода)"
                         else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
                         else "Ближайший расчёт прогноза (не датчик)"
-                    if (referenceActions) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(caption, modifier = Modifier.weight(1f), style = metadataStyle, color = heroMuted)
-                            Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
-                        }
-                    } else Text(caption, style = metadataStyle, color = heroMuted)
+                    val captionZone = gpsWeather?.zone ?: WeatherRegionTimezones.resolve(weatherRegionId)
+                    val visibleCaption = if (stale || gpsWeather?.savedOnly == true) caption
+                        else "Прогноз на ${WeatherRegionTimezones.formatShort(sample.time, captionZone)}"
+                    Text(visibleCaption, style = metadataStyle, color = heroMuted,
+                        modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(caption) })
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val denseValue = maxWidth >= 300.dp && LocalDensity.current.fontScale < 1.5f && !stale
                         if (!denseValue) sample.feelsLikeC?.let { Text("Ощущается: ${homeWeatherNumber(it)} °C",
@@ -400,20 +399,23 @@ internal fun ReleaseV104WeatherHero(
                     val credit = listOf(forecast.sourceName, forecast.attribution).filter(String::isNotBlank).distinct()
                         .joinToString(" · ")
                     val sourceShort = if (forecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else forecast.sourceName
-                    if (!referenceActions && (referencePill || !compactSource)) WeatherSourceDisclosure(
-                        summary = if (referencePill) "$sourceShort · Получено $received · Фото: иллюстрация"
+                    if (forecast.sourceName == MET_SOURCE_NAME) {
+                        // Full provider attribution is in Settings → Источники и лицензии.
+                        if (!referencePill && !compactSource) Text("Получено $received", style = metadataStyle,
+                            color = heroMuted, modifier = Modifier.testTag("release-v2-weather-receipt"))
+                    } else if (!referenceActions && (referencePill || !compactSource)) WeatherSourceDisclosure(
+                        summary = if (referencePill) "$sourceShort · Получено $received"
                             else if (dense && !stale) "Получено $received · $sourceShort" else "${point}Получено $received · $sourceShort",
                         fullText = "${point}Получено $received (${zone.basis.label}) · $credit",
-                        tag = "release-v2-weather-source", foreground = heroMuted,
-                        isMet = forecast.sourceName == MET_SOURCE_NAME,
+                        tag = "release-v2-weather-source", foreground = heroMuted, isMet = false,
                     )
                     if (forecast.sourceName == MET_SOURCE_NAME) Text(
-                        text = if (compactSource) "Штормовые предупреждения не передаются." else "Штормовые предупреждения этим источником не передаются.",
+                        text = "Штормовые предупреждения не включены.",
                         style = metadataStyle,
                         color = heroMuted,
-                        modifier = if (compactSource) Modifier.clearAndSetSemantics {
+                        modifier = Modifier.clearAndSetSemantics {
                             text = AnnotatedString("Штормовые предупреждения этим источником не передаются.")
-                        } else Modifier,
+                        },
                     )
                     if (referenceActions && onOpenWeather != null) {
                         HorizontalDivider(color = heroMuted.copy(alpha = 0.30f), thickness = DalveterStroke.hairline)
@@ -433,11 +435,11 @@ internal fun ReleaseV104WeatherHero(
                                     }
                                 }
                             }
-                            WeatherSourceDisclosure(
+                            if (forecast.sourceName == MET_SOURCE_NAME) Spacer(Modifier.weight(0.70f))
+                            else WeatherSourceDisclosure(
                                 summary = sourceShort,
-                                fullText = "${point}Получено $received (${zone.basis.label}) · $credit · Фото: иллюстрация",
-                                tag = "release-v2-weather-source", foreground = heroMuted,
-                                isMet = forecast.sourceName == MET_SOURCE_NAME,
+                                fullText = "${point}Получено $received (${zone.basis.label}) · $credit",
+                                tag = "release-v2-weather-source", foreground = heroMuted, isMet = false,
                                 modifier = Modifier.weight(0.70f), summaryStyle = metadataStyle,
                             )
                         }

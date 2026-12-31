@@ -53,7 +53,8 @@ class V149WeatherConnectionUiTest {
         compose.onNodeWithTag("weather-hub-back").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithTag("release-v2-weather-metrics").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("release-v2-weather-region").assertTextContains("Коломна", substring = true)
-        compose.onNodeWithTag("release-v2-weather-source").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").performScrollTo().assertIsDisplayed().assertTextContains("Получено",substring=true)
         val expected = WeatherGatewayDecoder.decode("RU-MOS", captured, 1798710054975L).forecast.nearbySample(1798710054975L)!!.point.temperatureC!!
         val expectedLabel = java.math.BigDecimal.valueOf(expected).stripTrailingZeros().toPlainString().replace('.', ',') + " °C"
         compose.onNodeWithTag("release-v2-weather-status").assertTextEquals(expectedLabel)

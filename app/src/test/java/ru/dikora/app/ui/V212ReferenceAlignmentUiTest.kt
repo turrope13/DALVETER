@@ -49,7 +49,8 @@ class V212ReferenceAlignmentUiTest {
         assertTrue("V212_HOME_DETAIL_SINGLE_LINE",results.single().lineCount==1 && !results.single().hasVisualOverflow)
         compose.onNodeWithTag("v105-open-weather").assertHeightIsAtLeast(48.dp).performClick()
         compose.runOnIdle { assertEquals(1,opened) }
-        compose.onNodeWithTag("release-v2-weather-source").assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").assertIsDisplayed().assertTextContains("Получено",substring=true)
     }
 
     private fun showWeather() {

@@ -60,6 +60,7 @@ class V251WeatherCentralCreditsUiTest {
             compose.onNodeWithTag("weather-hub-tab-$tab").performClick()
             compose.onNodeWithTag("weather-state-banner").assertExists()
             compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
+            compose.onAllNodesWithText("Фото: иллюстрация",substring=true).assertCountEquals(0)
             compose.onNodeWithTag("weather-forecast-warning").assertExists()
         }
         compose.onNodeWithTag("weather-hub-back").performClick()

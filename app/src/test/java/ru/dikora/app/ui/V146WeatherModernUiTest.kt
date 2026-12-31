@@ -60,7 +60,9 @@ class V146WeatherModernUiTest {
         compose.onNodeWithText("Давление на уровне моря: 1013 гПа").assertExists()
         compose.onNodeWithText("Осадки за 1 ч: < 0,001 мм").assertExists()
         compose.onNodeWithText("Осадки за следующие 6 ч: 1,5 мм").assertExists()
-        compose.onNodeWithTag("weather-forecast-credit").performScrollTo().assertTextContains(MetForecastAdapter.CREDIT, substring = true)
+        compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
+        compose.onNodeWithTag("weather-state-banner").assertExists()
+        compose.onNodeWithTag("weather-forecast-warning").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Ощущается:", substring = true).assertDoesNotExist()
     }
 

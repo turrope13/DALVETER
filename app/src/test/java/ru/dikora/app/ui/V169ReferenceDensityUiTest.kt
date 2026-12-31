@@ -46,7 +46,8 @@ class V169ReferenceDensityUiTest {
         assertTrue("V169_HOME_DENSITY heroHeight=${(hero.bottom-hero.top).value}",hero.bottom-hero.top<=280.dp)
         val third=compose.onNodeWithTag("v145-news-row-hunt-legal-education").getUnclippedBoundsInRoot()
         assertTrue("V169_HOME_THREE_NEWS thirdBottom=${third.bottom.value}",third.bottom<=735.dp)
-        compose.onNodeWithTag("release-v2-weather-source").assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").assertIsDisplayed().assertTextContains("Получено",substring=true)
         compose.onNodeWithTag("release-v2-news-hunt-legal-education-source").assertHasClickAction().assertHeightIsAtLeast(48.dp)
     }
     @Test fun detailShowsCompactCurrentAndHourlyPreviewWithoutFirstScroll() {
@@ -60,7 +61,8 @@ class V169ReferenceDensityUiTest {
         assertTrue("V169_DETAIL_DENSITY heroHeight=${(panel.bottom-panel.top).value}",panel.bottom-panel.top<=275.dp)
         val preview=compose.onNodeWithTag("v155-now-hourly-preview").getUnclippedBoundsInRoot()
         assertTrue("V169_DETAIL_HOURLY firstPlotTop=${preview.top.value}",preview.top<=630.dp)
-        compose.onNodeWithTag("weather-forecast-credit").performScrollTo().assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
+        compose.onNodeWithTag("weather-state-banner").assertExists()
         compose.onNodeWithTag("weather-forecast-warning").performScrollTo().assertIsDisplayed()
     }
 }

@@ -36,16 +36,6 @@ class V163CompactVisualUiTest {
             hourly=listOf(point,point.copy(time=now+3_600_000L)),metCache=MetCacheMetadata(key.first,key.second,null))
         return WeatherUiState.ValidCache(center,forecast,ForecastSample(point,true))
     }
-    private fun verifyDisclosure(tag:String) {
-        compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
-            .assertHeightIsAtLeast(48.dp).assertTextContains(MetForecastAdapter.CREDIT,substring=true)
-            .assertHasClickAction().performClick()
-        compose.onNodeWithTag("v163-source-full-details").assertTextContains(MetForecastAdapter.CREDIT,substring=true)
-        compose.onNodeWithTag("v163-source-open-provider").assertHasClickAction()
-        compose.onNodeWithTag("v163-source-open-license").assertHasClickAction()
-        compose.onNodeWithTag("v163-source-dismiss").performClick()
-        compose.onNodeWithTag("v163-source-full-details").assertDoesNotExist()
-    }
     @Test fun homeCompactCreditRemainsAccessible() {
         compose.setContent {
             DikoraAppearanceTheme(darkTheme=false,appearance=AppearanceSettings()) {
@@ -53,7 +43,8 @@ class V163CompactVisualUiTest {
             }
         }
         compose.onNodeWithTag("release-v2-weather-status").assertTextEquals("-9,2 °C")
-        verifyDisclosure("release-v2-weather-source")
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").assertIsDisplayed().assertTextContains("Получено",substring=true)
         val b=compose.onNodeWithTag("v104-editorial-weather-hero").getUnclippedBoundsInRoot()
         assertTrue("V163_HOME_HERO_COMPACT height=${(b.bottom-b.top).value}",(b.bottom-b.top)<=350.dp)
         compose.onNodeWithText("Новости и изменения").assertIsDisplayed()
@@ -67,6 +58,8 @@ class V163CompactVisualUiTest {
         }
         val panel=compose.onNodeWithTag("v146-detail-current-panel")
         panel.assertIsDisplayed()
-        verifyDisclosure("weather-forecast-credit")
+        compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
+        compose.onNodeWithTag("weather-state-banner").assertExists()
+        compose.onNodeWithTag("weather-forecast-warning").performScrollTo().assertIsDisplayed()
     }
 }

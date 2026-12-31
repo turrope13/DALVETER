@@ -64,6 +64,6 @@ class V246GpsWeeklyPriorityUiTest {
         compose.onNodeWithTag(dayTag).performScrollTo().assertIsDisplayed()
         compose.runOnIdle { activeGps.value = null }
         compose.onNodeWithTag(dayTag).assertDoesNotExist()
-        compose.onNodeWithText("Недельный прогноз недоступен без подтверждённых данных источника.").assertExists()
+        compose.onNodeWithText("Пока нет недельных данных").assertExists()
     }
 }

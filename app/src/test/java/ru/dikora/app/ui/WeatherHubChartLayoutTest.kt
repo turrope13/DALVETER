@@ -87,7 +87,7 @@ class WeatherHubChartLayoutTest {
     private fun assertWideCharts(expectNight: Boolean) {
         assertWideConfig(expectNight)
         showCachedWeather()
-        compose.onNodeWithText("Актуальный кэш").assertExists()
+        compose.onNodeWithText("Сохранено").assertExists()
         compose.onNodeWithTag("weather-now-caption").assertTextContains("Ближайший расчёт прогноза (не датчик)")
         assertCachedCredit()
         compose.onNodeWithText("Давление на уровне моря: 1013 гПа").assertExists()
@@ -150,10 +150,8 @@ class WeatherHubChartLayoutTest {
     }
 
     private fun assertCachedCredit() {
-        compose.onNodeWithTag("weather-forecast-credit")
-            .performScrollTo().assertIsDisplayed()
-            .assertTextContains(MET_SOURCE_NAME, substring = true)
-            .assertTextContains(MetForecastAdapter.CREDIT, substring = true)
+        compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
+        compose.onNodeWithTag("weather-state-banner").assertExists()
         compose.onNodeWithTag("weather-forecast-warning")
             .assertTextContains("Штормовые предупреждения этим источником не передаются.")
     }

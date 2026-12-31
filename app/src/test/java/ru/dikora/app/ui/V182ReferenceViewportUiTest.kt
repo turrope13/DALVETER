@@ -50,7 +50,8 @@ class V182ReferenceViewportUiTest {
         assertTrue("V182_FIRST_MOON_BOTTOM actual=${moon.getUnclippedBoundsInRoot().bottom.value}",moon.getUnclippedBoundsInRoot().bottom<=810.dp)
         week.assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         moon.assertIsDisplayed().assertHeightIsAtLeast(48.dp)
-        compose.onNodeWithTag("weather-forecast-credit").performScrollTo().assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
+        compose.onNodeWithTag("weather-state-banner").assertExists()
         compose.onNodeWithTag("weather-forecast-warning").performScrollTo().assertIsDisplayed()
     }
 }

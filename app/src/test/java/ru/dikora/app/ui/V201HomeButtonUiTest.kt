@@ -53,6 +53,7 @@ class V201HomeButtonUiTest {
         assertTrue("V201_DETAILS_LABEL_INSIDE_BUTTON", l.right <= b.right && l.top >= b.top && l.bottom <= b.bottom)
         button.performClick()
         compose.runOnIdle { assertEquals(1, opened) }
-        compose.onNodeWithTag("release-v2-weather-source").assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").assertIsDisplayed().assertTextContains("Получено",substring=true)
     }
 }

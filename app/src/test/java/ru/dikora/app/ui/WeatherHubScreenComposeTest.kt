@@ -100,10 +100,8 @@ class WeatherHubScreenComposeTest {
             }
         }
         fun assertCredit() {
-            compose.onNodeWithTag("weather-forecast-credit")
-                .performScrollTo().assertIsDisplayed()
-                .assertTextContains(MET_SOURCE_NAME, substring = true)
-                .assertTextContains(MetForecastAdapter.CREDIT, substring = true)
+            compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
+            compose.onNodeWithTag("weather-state-banner").assertExists()
             compose.onNodeWithTag("weather-forecast-warning").assertExists()
         }
         compose.onNodeWithTag("weather-now-caption").assertTextContains("не текущая погода", substring = true)

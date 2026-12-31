@@ -338,16 +338,19 @@ internal fun WeatherHubScreen(
                     if (sample != null) {
                         val isStale = if (gpsWeather != null) gpsWeather.stale else displayState is WeatherUiState.StaleOffline
                         if (!isStale && showReferenceChrome) WeatherHubNowCard(sample, resolvedZone, denseReference = denseReferenceNow, embeddedState = if (embedCurrentState) displayState else null)
-                        if (!embedCurrentState) Text(
-                            if (isStale) "Последние сохранённые значения (не текущая погода)"
-                            else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
-                            else "Ближайший расчёт прогноза (не датчик)",
-                            style = if (denseReferenceNow && !isStale) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp)
-                            else if (showReferenceChrome) MaterialTheme.typography.labelMedium else MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = if (isStale) MaterialTheme.colorScheme.error else tokens.ink,
-                            modifier = Modifier.testTag("weather-now-caption"),
-                        )
+                        if (!embedCurrentState) {
+                            val caption = if (isStale) "Последние сохранённые значения (не текущая погода)"
+                                else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
+                                else "Ближайший расчёт прогноза (не датчик)"
+                            Text(if (isStale || gpsWeather?.savedOnly == true) caption
+                                else "Прогноз на ${WeatherRegionTimezones.formatShort(sample.time, resolvedZone)}",
+                                style = if (denseReferenceNow && !isStale) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp)
+                                else if (showReferenceChrome) MaterialTheme.typography.labelMedium else MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isStale) MaterialTheme.colorScheme.error else tokens.ink,
+                                modifier = Modifier.testTag("weather-now-caption").clearAndSetSemantics { text = AnnotatedString(caption) },
+                            )
+                        }
                         if (!embedCurrentState) activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline, inlineCompact = denseReferenceNow && !isStale) }
                         if (isStale || !showReferenceChrome) WeatherHubNowCard(sample, resolvedZone)
                         V146WeatherDetailLink("По часам", "v146-open-hourly") { activeTab = WeatherHubTab.HOURLY }
@@ -404,7 +407,7 @@ internal fun WeatherHubScreen(
                     val select: (Int) -> Unit = { selectedTime = hourly[it].time }
                     if (hourly.isEmpty()) {
                         activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
-                        Text("Нет почасовых точек от источника.", color = tokens.mutedInk)
+                        Text("Пока нет почасовых данных", color = tokens.mutedInk)
                     } else {
                         if (periods.size > 1) Row(Modifier.horizontalScroll(rememberScrollState())) {
                             periods.forEach { period ->
@@ -519,7 +522,7 @@ internal fun WeatherHubScreen(
                         activeForecast.outlook(loc, nowMs, resolvedZone.zoneId)
                     } else null
                     if (outlook == null) {
-                        Text("Недельный прогноз недоступен без подтверждённых данных источника.", color = tokens.mutedInk)
+                        Text("Пока нет недельных данных", color = tokens.mutedInk)
                     } else {
                         val dayFmt = DateTimeFormatter.ofPattern("EEE, dd MMM", Locale("ru"))
                         val days = outlook.days.filter { it.samples.isNotEmpty() }
@@ -709,34 +712,25 @@ internal fun WeatherHubScreen(
     }
 }
 
-/** Attribution accompanies the forecast in every data tab, including partial and cached data. */
+/** MET attribution is in Settings; retain the compact outdoor-safety notice. */
 @Composable
 private fun WeatherHubForecastCredit(forecast: WeatherForecast, creditInBanner: Boolean, inlineCompact: Boolean = false) {
     val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
-    val fullText = listOf("Источник: ${forecast.sourceName}", forecast.attribution)
-        .filter { it.isNotBlank() }.joinToString("\n")
-    val shortSource = if (forecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else forecast.sourceName
-    if (inlineCompact && forecast.sourceName == MET_SOURCE_NAME) {
-        val style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp)
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            WeatherSourceDisclosure(summary = "MET Norway · CC BY 4.0", fullText = fullText,
-                tag = "weather-forecast-credit", foreground = tokens.mutedInk, isMet = true,
-                modifier = Modifier.weight(1f), summaryStyle = style)
-            Text("Штормовые предупреждения этим источником не передаются.", style = style,
-                modifier = Modifier.weight(1f).testTag("weather-forecast-warning"), color = tokens.mutedInk)
-        }
+    if (forecast.sourceName == MET_SOURCE_NAME) {
+        Text(
+            "Штормовые предупреждения не включены.",
+            style = if (inlineCompact || LocalDensity.current.fontScale < 1.5f)
+                MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp) else MaterialTheme.typography.labelSmall,
+            color = tokens.mutedInk,
+            modifier = Modifier.testTag("weather-forecast-warning").clearAndSetSemantics {
+                text = AnnotatedString("Штормовые предупреждения этим источником не передаются.")
+            },
+        )
     } else {
-        WeatherSourceDisclosure(summary = "Источник: $shortSource · подробнее", fullText = fullText,
-            tag = "weather-forecast-credit", foreground = tokens.mutedInk,
-            isMet = forecast.sourceName == MET_SOURCE_NAME)
-        if (forecast.sourceName == MET_SOURCE_NAME) {
-            Text(
-                "Штормовые предупреждения этим источником не передаются.",
-                style = if (LocalDensity.current.fontScale < 1.5f) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp) else MaterialTheme.typography.labelSmall,
-                color = tokens.mutedInk,
-                modifier = Modifier.testTag("weather-forecast-warning"),
-            )
-        }
+        val fullText = listOf("Источник: ${forecast.sourceName}", forecast.attribution)
+            .filter { it.isNotBlank() }.joinToString("\n")
+        WeatherSourceDisclosure(summary = "Источник: ${forecast.sourceName} · подробнее", fullText = fullText,
+            tag = "weather-forecast-credit", foreground = tokens.mutedInk, isMet = false)
     }
 }
 
@@ -774,7 +768,7 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                     Surface(Modifier.testTag("weather-state-banner"), color = Color(0xFF315643), shape = RoundedCornerShape(18.dp)) {
                         Row(Modifier.padding(horizontal = 10.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalAlignment = Alignment.CenterVertically) {
-                            Text(if (embeddedState is WeatherUiState.ValidCache) "Актуальный кэш" else "Актуальный прогноз",
+                            Text(if (embeddedState is WeatherUiState.ValidCache) "Сохранено" else "Обновлено",
                                 style = meta, color = ink, fontWeight = FontWeight.Bold)
                             Text("· ${WeatherRegionTimezones.formatFull(embeddedForecast.fetchedAt, zone)}", style = meta, color = muted,
                                 modifier = Modifier.clearAndSetSemantics { text = AnnotatedString("Получено ${WeatherRegionTimezones.formatFull(embeddedForecast.fetchedAt, zone)}") })
@@ -783,11 +777,9 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                 } else {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Text(WeatherRegionTimezones.formatFull(point.time, zone), style = meta, color = muted)
-                        Text("Фото: иллюстрация", style = meta, color = muted)
                     }
                 }
             } else {
-                Text("Фото: иллюстрация", style = MaterialTheme.typography.labelSmall, color = muted)
                 Text(WeatherRegionTimezones.formatFull(point.time, zone), style = MaterialTheme.typography.labelLarge, color = muted)
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (denseReference) 6.dp else 12.dp)) {
@@ -831,13 +823,10 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                 }
             }
             if (embeddedState != null) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Расчёт: ${WeatherRegionTimezones.formatFull(point.time, zone)} · не датчик", style = meta, color = muted,
-                        modifier = Modifier.weight(1f).testTag("weather-now-caption").clearAndSetSemantics {
-                            text = AnnotatedString("Ближайший расчёт прогноза (не датчик)")
-                        })
-                    Text("Фото: иллюстрация", style = meta, color = muted)
-                }
+                Text("Прогноз на ${WeatherRegionTimezones.formatFull(point.time, zone)}", style = meta, color = muted,
+                    modifier = Modifier.testTag("weather-now-caption").clearAndSetSemantics {
+                        text = AnnotatedString("Ближайший расчёт прогноза (не датчик)")
+                    })
             }
             val metrics = weatherNowMetrics(point, zone).filterNot { denseReference && it.first !in setOf("wind","pressure","precip1","humidity","gust") }
             /* V169: the remaining measured values are rendered in WeatherHubExtraMetrics after the hourly preview. */
@@ -990,8 +979,8 @@ private fun V146WeatherDetailLink(title: String, tag: String, open: () -> Unit) 
             }
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = tokens.ink)
-                if (artwork != null) Text(if (tag == "v146-open-weekly") "До 7 дней · иллюстрация"
-                    else "Лунный календарь · иллюстрация", style = if (denseLink) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp) else MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                if (artwork != null) Text(if (tag == "v146-open-weekly") "Обзор погоды до 7 дней"
+                    else "Текущая фаза и календарь", style = if (denseLink) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp) else MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
             }
             Surface(shape = CircleShape, color = if (refLight) Color(0xFFF2E6D9) else tokens.canvas, modifier = Modifier.size(32.dp)) {
                 Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.KeyboardArrowRight, null, tint = tokens.ink, modifier = Modifier.size(20.dp)) }
@@ -1014,8 +1003,8 @@ private fun WeatherStateBanner(
     val (title, body, isError) = when (state) {
         WeatherUiState.FirstEmpty -> Triple("Регион не выбран", "Выберите опорный город в разделе «Места». Данные не подставляются автоматически.", false)
         is WeatherUiState.Loading -> Triple("Чтение данных…", "Цифры появятся только после проверки прогноза.", false)
-        is WeatherUiState.FreshOnline -> Triple("Актуальный прогноз", "Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}", false)
-        is WeatherUiState.ValidCache -> Triple("Актуальный кэш", "Сохранённый прогноз действителен. Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", false)
+        is WeatherUiState.FreshOnline -> Triple("Обновлено", "Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}", false)
+        is WeatherUiState.ValidCache -> Triple("Сохранено", "Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", false)
         is WeatherUiState.StaleOffline -> Triple("Данные устарели (офлайн)", "${state.reason} Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", true)
         is WeatherUiState.OfflineWithoutData -> if (gatewayConfigured) Triple("Нет сети и нет кэша", "Подключитесь к сети для загрузки прогноза или используйте офлайн-дневник.", true) else Triple("Нет сохранённого прогноза", "Онлайн-источник не подключён. Можно использовать офлайн-дневник.", true)
         is WeatherUiState.NoConsent -> if (gatewayConfigured) Triple("Онлайн-загрузка отключена", "Разрешите передачу кода опорного города и сетевого IP шлюзу DALVETER на этот сеанс. GPS не передаётся.", false) else Triple("Онлайн-источник не подключён", "Доступны сохранённые данные и офлайн-дневник.", false)
@@ -1136,7 +1125,7 @@ private fun V155NowHourlyPreview(
                     InteractivePrecipitationChart(points, 0, preview = true)
                     if (points.none { it.temperatureC != null } &&
                         precipitationChartSeries(points) == null)
-                        Text("Температура и осадки не указаны источником.", color = ink,
+                        Text("Температура и осадки недоступны", color = ink,
                             style = MaterialTheme.typography.bodySmall)
                     }
                 }
