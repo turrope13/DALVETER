@@ -1,0 +1,71 @@
+name: DALVETER V156 Home reference candidate
+on:
+  push:
+    branches: ['integration/dalveter-v156-home-reference-20261231']
+    paths: ['.github/workflows/petro-v156-home-reference.yml']
+permissions:
+  contents: read
+jobs:
+  verify-home:
+    if: github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == 'e34afe57a1c33bb80762d2e7e6c53fc731aa8614' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin candidate sources and tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'e34afe57a1c33bb80762d2e7e6c53fc731aa8614'
+          test "$(git rev-parse HEAD^^)" = '2f0675eceda016182853d747c9b1fb29f5e5b046'
+          test "$(git rev-parse e34afe57a1c33bb80762d2e7e6c53fc731aa8614^{tree})" = '9cabead5ea020198d73263666eb9a3a1e7a09c19'
+          test "$(git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort | wc -l)" = 3
+          git checkout --detach 'e34afe57a1c33bb80762d2e7e6c53fc731aa8614'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 998014bba6680e2691897cb793abb0492a35ee96
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = 53b1156cd6cbeff2da8f00de306b118cd822c657
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Home reference and navigation, source isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V156HomeReferenceUiTest' --tests 'ru.dikora.app.ui.V145HomeModernUiTest' --tests 'ru.dikora.app.ui.ReleaseV104VisualUiTest' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest' --tests 'ru.dikora.app.ui.ReleaseV102RootUiTest' --tests 'ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest'
+          python3 - <<'PY'
+          import glob,collections,xml.etree.ElementTree as ET
+          seen=set();counts=collections.Counter()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.attrib['classname'].split('.')[-1],case.attrib['name'])
+                  assert key not in seen and not any(case.find(tag) is not None for tag in ('failure','error','skipped')), key
+                  seen.add(key);counts[key[0]]+=1
+          expected={'V156HomeReferenceUiTest','V145HomeModernUiTest','ReleaseV104VisualUiTest','V154GpsWeatherUiTest','ReleaseV102RootUiTest','ReleaseV102HomeWeatherShellUiTest'}
+          assert set(counts)==expected,counts
+          assert counts['V156HomeReferenceUiTest']==1 and counts['V145HomeModernUiTest']==3 and counts['V154GpsWeatherUiTest']==4 and counts['ReleaseV104VisualUiTest']==1,counts
+          print('V156_HOME_REFERENCE_GREEN',len(seen),'exact cases',dict(counts))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Lint, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.attrib.get('severity') in ('Error','Fatal')]
+          print('V156_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
