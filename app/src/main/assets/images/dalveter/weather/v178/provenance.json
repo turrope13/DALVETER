@@ -1,0 +1,34 @@
+{
+  "assets": {
+    "cloudy.webp": {
+      "sha256": "b7bebf19a8bd70846b929a7961e0f7e6dab3e7719e52c3d2d1d4f844bfe2d563",
+      "bytes": 2550,
+      "origin": "Original procedural vector artwork, DALVETER V178, no third-party imagery",
+      "source_svg": "cloudy.svg"
+    },
+    "clear.webp": {
+      "sha256": "710aa5cc828f0488200655ac7e5b4e3c66597de1b03e28e3365be7306441e714",
+      "bytes": 4148,
+      "origin": "Original procedural vector artwork, DALVETER V178, no third-party imagery",
+      "source_svg": "clear.svg"
+    },
+    "partly_cloudy.webp": {
+      "sha256": "4b22461e53d3083941939fc1c6b9544fe88aaf4d5962b19a144243a8f0a4100b",
+      "bytes": 4356,
+      "origin": "Original procedural vector artwork, DALVETER V178, no third-party imagery",
+      "source_svg": "partly_cloudy.svg"
+    },
+    "precipitation.webp": {
+      "sha256": "4e81cc9091f2ed6670dfe5a6e06848a330bfa0250ea71f46b345ab3d347a3a84",
+      "bytes": 2962,
+      "origin": "Original procedural vector artwork, DALVETER V178, no third-party imagery",
+      "source_svg": "precipitation.svg"
+    },
+    "windy.webp": {
+      "sha256": "1590e90fac3abc7b95ed6cfaef975c7b8be35cbe1f8c61d81ee632db530e2204",
+      "bytes": 1138,
+      "origin": "Original procedural vector artwork, DALVETER V178, no third-party imagery",
+      "source_svg": "windy.svg"
+    }
+  }
+}

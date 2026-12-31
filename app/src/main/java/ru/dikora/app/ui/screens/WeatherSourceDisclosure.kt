@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -23,8 +22,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import ru.dikora.app.data.weather.WeatherForecastPoint
 import ru.dikora.app.data.weather.WeatherConditionClassifier
 import ru.dikora.app.data.weather.WeatherConditionIcon
@@ -133,64 +130,24 @@ internal fun ReferenceWeatherMetricIcon(kind: String, tint: Color, modifier: Mod
     }
 }
 
-/** Original frontal condition glyph; it is displayed only for provider-confirmed metrics. */
+/** Original frontal condition glyphs are pre-rendered lossless assets, only for confirmed metrics. */
 @Composable
 internal fun ReferenceWeatherConditionGlyph(point: WeatherForecastPoint, modifier: Modifier = Modifier) {
     val condition = WeatherConditionClassifier.classify(point)
     if (!condition.confirmedByMetrics) return
-    val semantic = modifier.semantics { contentDescription = condition.label }
-    if (condition.icon == WeatherConditionIcon.WINDY) {
-        ReferenceWeatherMetricIcon("wind", Color(0xFFF9F7F1), semantic)
-        return
+    val glyph = when (condition.icon) {
+        WeatherConditionIcon.CLOUDY -> "cloudy"
+        WeatherConditionIcon.CLEAR -> "clear"
+        WeatherConditionIcon.PARTLY_CLOUDY -> "partly_cloudy"
+        WeatherConditionIcon.PRECIPITATION, WeatherConditionIcon.RAIN, WeatherConditionIcon.SNOW -> "precipitation"
+        WeatherConditionIcon.WINDY -> "windy"
+        WeatherConditionIcon.UNKNOWN -> return
     }
-    Canvas(semantic) {
-        val w = size.width
-        val h = size.height
-        val showSun = condition.icon == WeatherConditionIcon.CLEAR || condition.icon == WeatherConditionIcon.PARTLY_CLOUDY
-        if (showSun) {
-            val center = if (condition.icon == WeatherConditionIcon.CLEAR) Offset(w*.5f,h*.5f) else Offset(w*.70f,h*.28f)
-            val radius = minOf(w,h) * if (condition.icon == WeatherConditionIcon.CLEAR) .24f else .17f
-            drawCircle(brush = Brush.radialGradient(listOf(Color(0xFFFFF3C7),Color(0xFFFFC45C)), center=center, radius=radius), radius=radius, center=center)
-            if (condition.icon == WeatherConditionIcon.CLEAR) {
-                repeat(8) { i ->
-                    val angle = i * kotlin.math.PI / 4
-                    val dx = kotlin.math.cos(angle).toFloat()
-                    val dy = kotlin.math.sin(angle).toFloat()
-                    drawLine(Color(0xFFFFDB7A), Offset(center.x+dx*radius*1.35f,center.y+dy*radius*1.35f),
-                        Offset(center.x+dx*radius*1.72f,center.y+dy*radius*1.72f),
-                        strokeWidth=minOf(w,h)*.035f,cap=StrokeCap.Round)
-                }
-            }
-        }
-        if (condition.icon != WeatherConditionIcon.CLEAR) {
-            val precip = condition.icon == WeatherConditionIcon.PRECIPITATION
-            val offsetY = if (precip) -.12f else 0f
-            val y: (Float) -> Float = { (it+offsetY)*h }
-            val rear = Path().apply {
-                moveTo(w*.37f,y(.64f))
-                cubicTo(w*.32f,y(.53f),w*.39f,y(.36f),w*.50f,y(.35f))
-                cubicTo(w*.51f,y(.10f),w*.82f,y(.08f),w*.86f,y(.39f))
-                cubicTo(w*.98f,y(.40f),w*.99f,y(.67f),w*.84f,y(.71f))
-                lineTo(w*.45f,y(.71f))
-                cubicTo(w*.40f,y(.71f),w*.37f,y(.69f),w*.37f,y(.64f)); close()
-            }
-            drawPath(rear, brush=Brush.verticalGradient(listOf(Color(0xFFF9FAFA),Color(0xFFBBC2C7)),startY=y(.12f).coerceAtLeast(0f),endY=y(.74f)))
-            val front=Path().apply {
-                moveTo(w*.15f,y(.84f))
-                cubicTo(w*.01f,y(.82f),w*.02f,y(.58f),w*.18f,y(.55f))
-                cubicTo(w*.18f,y(.38f),w*.37f,y(.25f),w*.46f,y(.42f))
-                cubicTo(w*.58f,y(.25f),w*.73f,y(.39f),w*.74f,y(.55f))
-                cubicTo(w*.90f,y(.59f),w*.87f,y(.84f),w*.70f,y(.84f))
-                close()
-            }
-            drawPath(front, brush=Brush.verticalGradient(listOf(Color.White,Color(0xFFCDD4D9)),startY=y(.32f).coerceAtLeast(0f),endY=y(.84f)))
-            if (precip) {
-                // A simple amount glyph, not a rain/snow type classification.
-                listOf(.34f,.52f,.70f).forEach { x ->
-                    drawLine(Color(0xFF9DD5ED),Offset(w*x,h*.78f),Offset(w*x,h*.92f),
-                        strokeWidth=minOf(w,h)*.04f,cap=StrokeCap.Round)
-                }
-            }
-        }
-    }
+    ru.dikora.app.ui.theme.DikoraAssetImage(
+        assetPath = "images/dalveter/weather/v178/$glyph.webp",
+        contentDescription = condition.label,
+        modifier = modifier,
+        shape = RoundedCornerShape(0.dp),
+        maxEdge = 192,
+    )
 }
