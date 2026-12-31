@@ -1,6 +1,10 @@
 package ru.dikora.app.ui.screens
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -65,36 +69,92 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
             readError = true
         }
     }
+    var group by rememberSaveable { mutableStateOf<CreditGroup?>(null) }
+    val current = group
+    var entries by remember(current) { mutableStateOf<List<Credit>?>(null) }
+    var loadError by remember(current) { mutableStateOf(false) }
+    LaunchedEffect(current) {
+        if (current != null) {
+            try {
+                entries = withContext(Dispatchers.IO) { assets.loadCredits(current) }
+            } catch (_: IOException) {
+                loadError = true
+            } catch (_: org.json.JSONException) {
+                loadError = true
+            }
+        }
+    }
+    val back: () -> Unit = {
+        when {
+            selected != null -> selected = null
+            current != null -> group = null
+            else -> onDismiss()
+        }
+    }
     AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(selected?.let { licenseTitles[it] } ?: "Лицензии и авторство") },
+        onDismissRequest = back,
+        title = { Text(selected?.let { licenseTitles[it] } ?: current?.title ?: "Лицензии и авторство",
+            style = MaterialTheme.typography.titleMedium) },
         text = {
-            key(selected) {
-                Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val names = available
-                    when {
-                        listError -> Text("Не удалось прочитать список лицензий.")
-                        names == null -> Text("Читаем локальные ресурсы…")
-                        selected == null -> {
-                            Text("Тексты лицензий открытых компонентов, включённых в приложение.")
-                            if (names.isEmpty()) Text("Файлы лицензий не найдены.")
-                            names.forEach { file ->
-                                DikoraSecondaryButton(onClick = { selected = file }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                                    Text(licenseTitles.getValue(file))
-                                }
+            key(current, selected) {
+                val area = Modifier.fillMaxWidth().heightIn(max = 440.dp)
+                when {
+                    selected != null -> Column(area.verticalScroll(rememberScrollState())) {
+                        when {
+                            readError -> Text("Не удалось прочитать файл лицензии.")
+                            body == null -> Text("Читаем текст лицензии…")
+                            else -> androidx.compose.foundation.text.selection.SelectionContainer {
+                                Text(body.orEmpty(), style = MaterialTheme.typography.bodyMedium)
                             }
                         }
-                        readError -> Text("Не удалось прочитать файл лицензии.")
-                        body == null -> Text("Читаем текст лицензии…")
-                        else -> androidx.compose.foundation.text.selection.SelectionContainer {
-                            Text(body.orEmpty(), style = MaterialTheme.typography.bodyMedium)
+                    }
+                    current == null -> Column(area.verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        CreditGroup.entries.forEach { category ->
+                            DikoraSecondaryButton(onClick = { group = category },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                    .testTag("credits-${category.name}")) { Text(category.title) }
+                        }
+                    }
+                    else -> LazyColumn(area.testTag("credit-list"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (listError || loadError) item { Text("Не удалось прочитать часть источников.") }
+                        if (!loadError && entries == null) item { Text("Читаем локальные ресурсы…") }
+                        items(available.orEmpty().filter { licenseGroup(it) == current }) { file ->
+                            DikoraSecondaryButton(onClick = { selected = file },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                                Text(licenseTitles.getValue(file))
+                            }
+                        }
+                        items(entries.orEmpty()) { entry ->
+                            Column {
+                                Text(entry.title, style = MaterialTheme.typography.titleSmall)
+                                Text(entry.note, style = MaterialTheme.typography.bodySmall)
+                                CreditLink("Источник", entry.url)
+                                CreditLink("Лицензия", entry.license)
+                                HorizontalDivider()
+                            }
                         }
                     }
                 }
             }
         },
         confirmButton = { TextButton(modifier = Modifier.heightIn(min = 48.dp), onClick = onDismiss) { Text("Закрыть") } },
-        dismissButton = { if (selected != null) TextButton(modifier = Modifier.heightIn(min = 48.dp), onClick = { selected = null }) { Text("К списку") } }
+        dismissButton = {
+            if (current != null) TextButton(modifier = Modifier.heightIn(min = 48.dp), onClick = back) {
+                Text(if (selected != null) "К списку" else "Назад")
+            }
+        }
     )
+}
+
+@Composable
+private fun CreditLink(label: String, url: String) {
+    if (!url.startsWith("https://")) return
+    val handler = LocalUriHandler.current
+    var failed by remember(url) { mutableStateOf(false) }
+    TextButton(onClick = { failed = runCatching { handler.openUri(url) }.isFailure },
+        modifier = Modifier.heightIn(min = 48.dp)) {
+        Text("$label · ${android.net.Uri.parse(url).host}")
+    }
+    if (failed) androidx.compose.foundation.text.selection.SelectionContainer { Text(url) }
 }

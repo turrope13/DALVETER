@@ -42,10 +42,23 @@ class ReleaseV102SettingsLicensesAccessUiTest {
 
         compose.onNodeWithText("Лицензии и авторство").assertExists()
         val label = "Natural Earth 1:110m — обзорная карта и авторство"
-        compose.waitUntil(20_000) {
-            compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()
+        fun openGroup(name: String) {
+            compose.onNodeWithTag("credits-$name").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         }
-        compose.onNodeWithText("Manrope").assertExists()
+        fun findEntry(text: String) {
+            compose.onNodeWithTag("credit-list").performScrollToNode(hasText(text))
+            compose.onNodeWithText(text).assertExists()
+        }
+        openGroup("FORECAST")
+        findEntry("MET Norway · Locationforecast 2.0")
+        findEntry("Лицензия · creativecommons.org")
+        compose.onNodeWithText("Лицензия · creativecommons.org").assertHasClickAction()
+        compose.onNodeWithText("Назад").performClick()
+        openGroup("TYPE")
+        findEntry("Manrope")
+        compose.onNodeWithText("Назад").performClick()
+        openGroup("MAPS")
+        findEntry(label)
         compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
             .assertHeightIsAtLeast(48.dp).assertHasClickAction().performClick()
 
@@ -55,10 +68,9 @@ class ReleaseV102SettingsLicensesAccessUiTest {
         // Compare the entire original notice, not a subset of selected JSON fields.
         compose.onNodeWithText(raw).assertIsDisplayed().assertTextEquals(raw)
         compose.onNodeWithText("К списку").assertIsDisplayed().performClick()
+        findEntry(label)
+        compose.onNodeWithText("Назад").performClick()
         compose.onNodeWithText("Лицензии и авторство").assertExists()
-        compose.waitUntil(20_000) {
-            compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()
-        }
         compose.onNodeWithText("Закрыть").assertIsDisplayed().performClick()
 
         compose.onNodeWithText("Лицензии и авторство").assertDoesNotExist()
