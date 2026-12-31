@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from photo_policy import safe_https as https, valid_license_url, MAX_PHOTOS_PER_ARTICLE
+from photo_policy import safe_https as https, bundled_license_url, MAX_PHOTOS_PER_ARTICLE
 
 ASSETS = Path(__file__).resolve().parents[2] / "app/src/main/assets"
 PRIORITY = {"SAFETY": 0, "REGULATIONS": 0, "FUNGI": 1, "PLANTS": 1, "GUIDES": 2}
@@ -80,7 +80,7 @@ def audit(catalog, credits, assets):
             referenced.add(path)
             if not all(isinstance(photo.get(k), str) and photo[k].strip() for k in ("author", "license", "description", "transformations")) or not all(https(photo.get(k)) for k in ("sourceUrl", "originalUrl", "licenseUrl")) or photo.get("identityReviewed") is not True:
                 errors.append(f"incomplete photo metadata: {ident}/{path}")
-            if not valid_license_url(photo.get("license"), photo.get("licenseUrl")):
+            if not bundled_license_url(photo.get("license"), photo.get("licenseUrl")):
                 errors.append(f"license does not match allowed terms: {ident}/{path}")
             target = assets / path
             if not target.is_file() or target.is_symlink() or not 16 <= target.stat().st_size <= 500_000 or hashlib.sha256(target.read_bytes()).hexdigest() != digest:

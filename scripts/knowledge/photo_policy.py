@@ -14,6 +14,15 @@ LICENSE_PATHS = {
     "CC-BY-SA-4.0": "/licenses/by-sa/4.0",
     "Public-domain": "/publicdomain/mark/1.0",
 }
+# Existing Android bundles use these exact jurisdiction paths. Do not extend
+# LICENSE_PATHS, which is also the allowlist for the separate import pipeline.
+BUNDLED_LICENSE_PATHS = {
+    **LICENSE_PATHS,
+    "CC-BY-SA-2.0-DE": "/licenses/by-sa/2.0/de",
+    "CC-BY-SA-3.0-DE": "/licenses/by-sa/3.0/de",
+    "CC-BY-SA-3.0-NL": "/licenses/by-sa/3.0/nl",
+    "PUBLIC-DOMAIN": "/publicdomain/mark/1.0",
+}
 MAX_PHOTOS_PER_ARTICLE = 32
 
 def safe_https(value):
@@ -28,12 +37,18 @@ def safe_https(value):
         return False
 
 def valid_license_url(code, value):
-    if not isinstance(code, str) or code not in LICENSE_PATHS or not safe_https(value):
+    return _matches(code, value, LICENSE_PATHS)
+
+def bundled_license_url(code, value):
+    return _matches(code, value, BUNDLED_LICENSE_PATHS) and app_accepts_license(code, value)
+
+def _matches(code, value, paths):
+    if not isinstance(code, str) or code not in paths or not safe_https(value):
         return False
     url = urlsplit(value)
     return (url.hostname == "creativecommons.org"
             and "?" not in value and "#" not in value
-            and re.fullmatch(re.escape(LICENSE_PATHS[code]) + r"(?:/deed\.[a-zA-Z-]+)?/?", url.path) is not None)
+            and re.fullmatch(re.escape(paths[code]) + r"(?:/deed\.[a-zA-Z-]+)?/?", url.path) is not None)
 
 def app_accepts_license(code, value):
     """Same deed rules as KnowledgePhotoMetadata.knowledgeLicenseMatches."""
@@ -48,7 +63,7 @@ def app_accepts_license(code, value):
         return False
     if urlsplit(value).netloc not in ("creativecommons.org", "creativecommons.org:443"):
         return False
-    return valid_license_url(key, value)
+    return _matches(key, value, BUNDLED_LICENSE_PATHS)
 
 def license_findings(catalog, credits):
     """Problems that would hide a photo or break the offline license audit."""
@@ -75,7 +90,7 @@ def license_findings(catalog, credits):
                 continue
             code, url = photo.get("license"), photo.get("licenseUrl")
             label = "cover" if index == 0 else f"gallery {index}"
-            if not valid_license_url(code, url):
+            if not _matches(code, url, BUNDLED_LICENSE_PATHS):
                 findings.append(f"{ident}: {label} license {code!r} does not match {url!r}")
             elif not app_accepts_license(code, url):
                 findings.append(f"{ident}: {label} license would be rejected by the app")

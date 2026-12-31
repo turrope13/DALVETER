@@ -1,0 +1,29 @@
+{
+  "base": "dbb163a364694aff64d8af18142e8fc0a3ca72d8",
+  "checked": "3c3f093cd81a1eafbba50b2739e575ed74ed6b95",
+  "audit_catalog": {
+    "initial": "FAIL 10",
+    "final": "PASS 0 integrity errors"
+  },
+  "editorial": "PASS 8/8",
+  "bundled_deeds": "PASS 2/2",
+  "historical": {
+    "status": "FAIL",
+    "tests": 55,
+    "failed_methods": 8,
+    "failures": [
+      "test_ids_revision_and_photo_safety (test_fauna_review28.FaunaReview28Test.test_ids_revision_and_photo_safety)",
+      "test_taxonomy_scope_not_group_or_unresolved (test_fauna_review28.FaunaReview28Test.test_taxonomy_scope_not_group_or_unresolved)",
+      "test_unreviewed_cards_not_promoted (test_fungi_review30.FungiReview30.test_unreviewed_cards_not_promoted)",
+      "test_cold_water_scoped_source_review32 (test_risk_review29.RiskReview29Test.test_cold_water_scoped_source_review32)",
+      "test_unavailable_official_documents_not_promoted (test_risk_review29.RiskReview29Test.test_unavailable_official_documents_not_promoted)",
+      "test_disjoint_or_disputed_subjects_are_not_used_as_field_illustrations (test_visual36.Visual36.test_disjoint_or_disputed_subjects_are_not_used_as_field_illustrations) (ident='insects-german-wasp')",
+      "test_exact_article_bindings (test_visual36.Visual36.test_exact_article_bindings)",
+      "test_wrong_subject_homonyms_are_quarantined (test_visual36.Visual36.test_wrong_subject_homonyms_are_quarantined) (ident='fish-zander')",
+      "test_wrong_subject_homonyms_are_quarantined (test_visual36.Visual36.test_wrong_subject_homonyms_are_quarantined) (ident='insects-small-tortoiseshell')"
+    ]
+  },
+  "android": "NOT RUN",
+  "lint": "NOT RUN",
+  "release": "HOLD"
+}

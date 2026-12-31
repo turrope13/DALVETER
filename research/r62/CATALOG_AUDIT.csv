@@ -1,0 +1,1001 @@
+id,category,title,scientific,synonyms,archived,bundled_status,photos,flags,review
+fish-perch-eu,FISH,Окунь речной,Perca fluviatilis,Европейский окунь,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-pike,FISH,Щука,Esox lucius,,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-zander,FISH,Судак,Sander lucioperca,,False,PARTIALLY_VERIFIED,3,,manual_review
+bird-mallard,BIRDS,Кряква,Anas platyrhynchos,,False,PARTIALLY_VERIFIED,3,,manual_review
+bird-capercaillie,BIRDS,Глухарь,Tetrao urogallus,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-whooper-swan,BIRDS,Лебедь-кликун,Cygnus cygnus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-moose,MAMMALS,Лось,Alces alces,,False,PARTIALLY_VERIFIED,3,,manual_review
+mammal-red-fox,MAMMALS,Лисица обыкновенная,Vulpes vulpes,,False,PARTIALLY_VERIFIED,3,,manual_review
+mammal-brown-bear,MAMMALS,Бурый медведь: наблюдение с дистанции,Ursus arctos,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-berries-caution,PLANTS,Ягоды: безопасное определение прежде сбора,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plant-conifers,PLANTS,Сосна и ель: первые признаки для наблюдения,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-hoofprints,TRACKS,Копытные следы: что можно и нельзя заключить,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-fox,TRACKS,Следы лисицы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-hare,TRACKS,Заячья дорожка на снегу,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-layering,GEAR,Одежда слоями для переменчивой погоды,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-day-pack,GEAR,Проверка дневного рюкзака,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-first-outing,GUIDES,Первый выход: маршрут и план возврата,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-leave-no-trace,GUIDES,Бережное наблюдение за природой,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+season-finland-overview,SEASONAL,Сезоны природы России: как читать местные признаки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-emergency-plan,SAFETY,Экстренная связь в России,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-cold-water,SAFETY,Холодная вода и риск переохлаждения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-official-check,REGULATIONS,Рыбалка в России: как проверить ограничения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-hunting-official-check,REGULATIONS,Охота в России: как проверить документы и территорию,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+fish-roach,FISH,Плотва,Rutilus rutilus,,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-bream,FISH,Лещ,Abramis brama,,False,PARTIALLY_VERIFIED,3,,manual_review
+bird-common-crane,BIRDS,Серый журавль,Grus grus,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-great-spotted-woodpecker,BIRDS,Большой пёстрый дятел,Dendrocopos major,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-eurasian-lynx,MAMMALS,Рысь,Lynx lynx,,False,PARTIALLY_VERIFIED,3,,manual_review
+mammal-eurasian-beaver,MAMMALS,Обыкновенный бобр,Castor fiber,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-birch,PLANTS,Берёзы,,Betula,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plant-sphagnum,PLANTS,Сфагновые мхи,,Sphagnum,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-beaver-signs,TRACKS,Признаки присутствия бобра,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-nature-observation,GUIDES,Дневник наблюдений природы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-pack-fit,GEAR,Настройка рюкзака,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-footwear,GEAR,Обувь для маршрута,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-offline-navigation,GEAR,Офлайн-навигация,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-route-review,GUIDES,Проверка маршрута перед выходом,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-field-notes,GUIDES,Полевые записи,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+guide-water-planning,GUIDES,Планирование запаса воды,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+season-spring-thaw,SEASONAL,Весенняя распутица,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+season-autumn-daylight,SEASONAL,Осенний световой день,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-trip-review,GUIDES,Разбор завершённого похода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+fish-tench,FISH,Линь,Tinca tinca,,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-ruff,FISH,Ёрш,Gymnocephalus cernua,,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-burbot,FISH,Налим,Lota lota,,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-crucian,FISH,Золотой карась,Carassius carassius,,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-bleak,FISH,Уклейка,Alburnus alburnus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-ide,FISH,Язь,Leuciscus idus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-chub,FISH,Голавль,Squalius cephalus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-rudd,FISH,Краснопёрка,Scardinius erythrophthalmus,,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-whitefish,FISH,Сиги,,Coregonus,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+fish-grayling,FISH,Хариус,Thymallus thymallus,,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-salmon,FISH,Атлантический лосось,Salmo salar,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-trout,FISH,Кумжа,Salmo trutta,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-teal,BIRDS,Чирок-свистунок,Anas crecca,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-goldeneye,BIRDS,Обыкновенный гоголь,Bucephala clangula,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-tufted-duck,BIRDS,Хохлатая чернеть,Aythya fuligula,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-goosander,BIRDS,Большой крохаль,Mergus merganser,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-black-grouse,BIRDS,Тетерев,Lyrurus tetrix,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-hazel-grouse,BIRDS,Рябчик,Tetrastes bonasia,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-willow-ptarmigan,BIRDS,Белая куропатка,Lagopus lagopus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-white-tailed-eagle,BIRDS,Орлан-белохвост,Haliaeetus albicilla,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-osprey,BIRDS,Скопа,Pandion haliaetus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-raven,BIRDS,Ворон,Corvus corax,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-jay,BIRDS,Сойка,Garrulus glandarius,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-magpie,BIRDS,Сорока,Pica pica,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-great-tit,BIRDS,Большая синица,Parus major,,False,PARTIALLY_VERIFIED,3,,manual_review
+birds-blue-tit,BIRDS,Лазоревка,Cyanistes caeruleus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-bullfinch,BIRDS,Снегирь,Pyrrhula pyrrhula,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-blackbird,BIRDS,Чёрный дрозд,Turdus merula,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-fieldfare,BIRDS,Рябинник,Turdus pilaris,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-cuckoo,BIRDS,Обыкновенная кукушка,Cuculus canorus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-tawny-owl,BIRDS,Серая неясыть,Strix aluco,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-great-grey-owl,BIRDS,Бородатая неясыть,Strix nebulosa,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-black-woodpecker,BIRDS,Желна,Dryocopus martius,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-kingfisher,BIRDS,Обыкновенный зимородок,Alcedo atthis,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-wolf,MAMMALS,Волк,Canis lupus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-roe-deer,MAMMALS,Европейская косуля,Capreolus capreolus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-red-deer,MAMMALS,Благородный олень,Cervus elaphus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-wild-boar,MAMMALS,Кабан,Sus scrofa,,False,PARTIALLY_VERIFIED,3,,manual_review
+mammals-mountain-hare,MAMMALS,Заяц-беляк,Lepus timidus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-brown-hare,MAMMALS,Заяц-русак,Lepus europaeus,,False,PARTIALLY_VERIFIED,3,,manual_review
+mammals-squirrel,MAMMALS,Обыкновенная белка,Sciurus vulgaris,,False,PARTIALLY_VERIFIED,3,,manual_review
+mammals-otter,MAMMALS,Выдра,Lutra lutra,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-badger,MAMMALS,Барсук,Meles meles,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-pine-marten,MAMMALS,Лесная куница,Martes martes,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-stoat,MAMMALS,Горностай,Mustela erminea,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-weasel,MAMMALS,Ласка,Mustela nivalis,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-raccoon-dog,MAMMALS,Енотовидная собака,Nyctereutes procyonoides,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-hedgehog,MAMMALS,Европейский ёж,Erinaceus europaeus,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-pine,PLANTS,Сосна обыкновенная,Pinus sylvestris,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-spruce,PLANTS,Ель европейская,Picea abies,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-aspen,PLANTS,Осина,Populus tremula,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-alder,PLANTS,Ольха,,Alnus,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-rowan,PLANTS,Рябина обыкновенная,Sorbus aucuparia,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-juniper,PLANTS,Можжевельник обыкновенный,Juniperus communis,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-willow,PLANTS,Ивы,,Salix,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+plants-bilberry,PLANTS,Черника,Vaccinium myrtillus,,False,PARTIALLY_VERIFIED,0,,manual_review
+plants-lingonberry,PLANTS,Брусника,Vaccinium vitis-idaea,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-cranberry,PLANTS,Клюква,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-cloudberry,PLANTS,Морошка,Rubus chamaemorus,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-heather,PLANTS,Вереск обыкновенный,Calluna vulgaris,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-horsetail,PLANTS,Хвощи,,Equisetum,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-reindeer-lichen,PLANTS,Кустистые лишайники,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-squirrel-signs,TRACKS,Следы белки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-boar-signs,TRACKS,Следы кабана,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-deer-signs,TRACKS,Следы оленевых,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-bird-tracks,TRACKS,Следы птиц,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-woodpecker-signs,TRACKS,Признаки активности дятлов,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-animal-trail,TRACKS,Звериные тропы,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-track-photo,TRACKS,Фотографирование следов,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-track-weather,TRACKS,Влияние погоды на следы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+birds-chaffinch,BIRDS,Зяблик,Fringilla coelebs,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-brambling,BIRDS,Вьюрок,Fringilla montifringilla,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-greenfinch,BIRDS,Зеленушка,Chloris chloris,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-goldfinch,BIRDS,Щегол,Carduelis carduelis,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-siskin,BIRDS,Чиж,Spinus spinus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-waxwing,BIRDS,Свиристель,Bombycilla garrulus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-nuthatch,BIRDS,Поползень,Sitta europaea,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-treecreeper,BIRDS,Обыкновенная пищуха,Certhia familiaris,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-robin,BIRDS,Зарянка,Erithacus rubecula,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-redstart,BIRDS,Обыкновенная горихвостка,Phoenicurus phoenicurus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-wagtail,BIRDS,Белая трясогузка,Motacilla alba,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-starling,BIRDS,Обыкновенный скворец,Sturnus vulgaris,,False,PARTIALLY_VERIFIED,0,,manual_review
+birds-lapwing,BIRDS,Чибис,Vanellus vanellus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-curlew,BIRDS,Большой кроншнеп,Numenius arquata,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-snipe,BIRDS,Бекас,Gallinago gallinago,,False,PARTIALLY_VERIFIED,3,,manual_review
+birds-woodcock,BIRDS,Вальдшнеп,Scolopax rusticola,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-grey-heron,BIRDS,Серая цапля,Ardea cinerea,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-cormorant,BIRDS,Большой баклан,Phalacrocorax carbo,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-common-tern,BIRDS,Речная крачка,Sterna hirundo,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-black-headed-gull,BIRDS,Озёрная чайка,Chroicocephalus ridibundus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-common-gull,BIRDS,Сизая чайка,Larus canus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-eider,BIRDS,Обыкновенная гага,Somateria mollissima,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-mute-swan,BIRDS,Лебедь-шипун,Cygnus olor,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-greylag,BIRDS,Серый гусь,Anser anser,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-barnacle-goose,BIRDS,Белощёкая казарка,Branta leucopsis,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-kestrel,BIRDS,Обыкновенная пустельга,Falco tinnunculus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-sparrowhawk,BIRDS,Перепелятник,Accipiter nisus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-buzzard,BIRDS,Обыкновенный канюк,Buteo buteo,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-eel,FISH,Европейский угорь,Anguilla anguilla,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-smelt,FISH,Европейская корюшка,Osmerus eperlanus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-vendace,FISH,Ряпушка,Coregonus albula,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-stickleback,FISH,Трёхиглая колюшка,Gasterosteus aculeatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-nine-spined,FISH,Девятииглая колюшка,Pungitius pungitius,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-flounder,FISH,Речная камбала,Platichthys flesus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-herring,FISH,Атлантическая сельдь,Clupea harengus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-sprat,FISH,Европейский шпрот,Sprattus sprattus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-gudgeon,FISH,Обыкновенный пескарь,Gobio gobio,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-dace,FISH,Елец,Leuciscus leuciscus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-silver-bream,FISH,Густера,Blicca bjoerkna,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-asp,FISH,Жерех,Leuciscus aspius,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-oak,PLANTS,Дуб черешчатый,Quercus robur,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-maple,PLANTS,Клён остролистный,Acer platanoides,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-lime,PLANTS,Липа мелколистная,Tilia cordata,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-ash,PLANTS,Ясень обыкновенный,Fraxinus excelsior,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-bird-cherry,PLANTS,Черёмуха обыкновенная,Prunus padus,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-hazel,PLANTS,Лещина обыкновенная,Corylus avellana,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-blackcurrant,PLANTS,Смородина чёрная,Ribes nigrum,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-raspberry,PLANTS,Малина обыкновенная,Rubus idaeus,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-wild-strawberry,PLANTS,Земляника лесная,Fragaria vesca,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-wood-sorrel,PLANTS,Кислица обыкновенная,Oxalis acetosella,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-lily-valley,PLANTS,Ландыш майский,Convallaria majalis,Ландыш,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-baneberry,PLANTS,Воронец колосистый,Actaea spicata,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-daphne,PLANTS,Волчеягодник весной — цветки на ветвях,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-nettle,PLANTS,Крапива двудомная,Urtica dioica,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-fireweed,PLANTS,Иван-чай узколистный,Chamaenerion angustifolium,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-meadowsweet,PLANTS,Таволга вязолистная,Filipendula ulmaria,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-yarrow,PLANTS,Тысячелистник обыкновенный,Achillea millefolium,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-dandelion,PLANTS,Одуванчики,,Taraxacum,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-reed,PLANTS,Тростник обыкновенный,Phragmites australis,,False,PARTIALLY_VERIFIED,0,,manual_review
+plants-water-lily,PLANTS,Кувшинки,,Nymphaea,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-yellow-water-lily,PLANTS,Кубышка жёлтая,Nuphar lutea,,False,PARTIALLY_VERIFIED,0,,manual_review
+plants-sundew,PLANTS,Росянки,,Drosera,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-bog-rosemary,PLANTS,Подбел многолистный,Andromeda polifolia,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-clubmoss,PLANTS,Плауны,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-polytrichum,PLANTS,Кукушкин лён,,Polytrichum,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+mammals-mink,MAMMALS,Американская норка,Neovison vison,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-polecat,MAMMALS,Лесной хорёк,Mustela putorius,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-water-vole,MAMMALS,Водяная полёвка,Arvicola amphibius,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-bank-vole,MAMMALS,Рыжая полёвка,Clethrionomys glareolus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-wood-mouse,MAMMALS,Лесная мышь,Apodemus sylvaticus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-shrew,MAMMALS,Обыкновенная бурозубка,Sorex araneus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-mole,MAMMALS,Европейский крот,Talpa europaea,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-bat,MAMMALS,Летучие мыши,,Chiroptera,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+mammals-ringed-seal,MAMMALS,Кольчатая нерпа,Pusa hispida,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-grey-seal,MAMMALS,Серый тюлень,Halichoerus grypus,,False,PARTIALLY_VERIFIED,1,,manual_review
+tracks-snow-track,TRACKS,Следы на снегу,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-mud-track,TRACKS,Следы на влажном грунте,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-feather-find,TRACKS,Найденные перья,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-pellet-find,TRACKS,Погадки птиц,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-bark-rub,TRACKS,Потёртости коры,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-feeding-sign,TRACKS,Следы кормления,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-headlamp,GEAR,Налобный фонарь,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-powerbank,GEAR,Внешний аккумулятор,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-drybag,GEAR,Гермомешок,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-rainwear,GEAR,Дождевая одежда,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-gloves,GEAR,Походные перчатки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-socks,GEAR,Походные носки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-trekking-poles,GEAR,Треккинговые палки,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-sleeping-pad,GEAR,Туристический коврик,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-sleeping-bag,GEAR,Спальный мешок,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-tent,GEAR,Палатка,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-repair-kit,GEAR,Ремонтный комплект,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-compass,GEAR,Компас,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-map-case,GEAR,Защита бумажной карты,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-binoculars,GEAR,Бинокль,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-camera,GEAR,Камера для наблюдений,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-water-container,GEAR,Ёмкость для питьевой воды,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-first-aid-kit,GEAR,Походная аптечка,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-whistle,GEAR,Сигнальный свисток,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-reflective,GEAR,Светоотражающие элементы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-gear-check,GEAR,Проверка снаряжения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-packing-list,GUIDES,Список вещей,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-group-plan,GUIDES,Подготовка группового выхода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-turnaround,GUIDES,Время разворота,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-offline-check,GUIDES,Проверка телефона без сети,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-photo-scale,GUIDES,Масштаб на полевой фотографии,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-photo-light,GUIDES,Свет при наблюдениях,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-birdwatching,GUIDES,Наблюдение за птицами,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-forest-observation,GUIDES,Наблюдение в лесу,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-shore-observation,GUIDES,Наблюдение с берега,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-phenology,GUIDES,Фенологический дневник,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-repeat-observation,GUIDES,Повторные наблюдения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-uncertain-id,GUIDES,Неуверенное определение вида,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-privacy-nature,GUIDES,Приватность природных наблюдений,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-route-alternatives,GUIDES,Запасные маршруты,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-rest-planning,GUIDES,Планирование остановок,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-waste-pack,GUIDES,Возврат отходов,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-gear-drying,GUIDES,Просушка экипировки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-trip-budget,GUIDES,Планирование расходов похода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-field-log-quality,GUIDES,Качество полевых записей,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-map-reading,GUIDES,Чтение топографической карты,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-winter-daylight,SEASONAL,Зимний световой день,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-summer-heat,SEASONAL,Летняя жара,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-autumn-rain,SEASONAL,Осенние дожди,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-spring-birds,SEASONAL,Весенние наблюдения птиц,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-autumn-migration,SEASONAL,Осенние миграции,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-winter-tracks,SEASONAL,Зимние следы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-summer-insects,SEASONAL,Летняя активность насекомых,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-spring-flowering,SEASONAL,Весеннее цветение,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-autumn-leaves,SEASONAL,Осенняя окраска листьев,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-freeze-thaw,SEASONAL,Замерзание и оттаивание,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-lynx-sign,TRACKS,Признаки присутствия рыси,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-wolf-sign,TRACKS,Признаки присутствия волка,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-otter-sign,TRACKS,Признаки присутствия выдры,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-marten-sign,TRACKS,Следы куньих,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-badger-sign,TRACKS,Признаки присутствия барсука,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-nest-observation,TRACKS,Найденное птичье гнездо,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-cone-sign,TRACKS,Обработанные шишки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-track-series,TRACKS,Серия отпечатков,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-track-overlap,TRACKS,Перекрывающиеся следы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-track-sketch,TRACKS,Зарисовка следа,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+plants-silver-birch,PLANTS,Берёза повислая,Betula pendula,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-downy-birch,PLANTS,Берёза пушистая,Betula pubescens,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-grey-alder,PLANTS,Ольха серая,Alnus incana,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-black-alder,PLANTS,Ольха чёрная,Alnus glutinosa,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-goat-willow,PLANTS,Ива козья,Salix caprea,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-buckthorn,PLANTS,Крушина ломкая,Frangula alnus,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-honeysuckle,PLANTS,Жимолость лесная,Lonicera xylosteum,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-twinflower,PLANTS,Линнея северная,Linnaea borealis,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-may-lily,PLANTS,Майник двулистный,Maianthemum bifolium,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-wood-anemone,PLANTS,Ветреница дубравная,Anemone nemorosa,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-hepatica,PLANTS,Печёночница благородная,Hepatica nobilis,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-marsh-marigold,PLANTS,Калужница болотная,Caltha palustris,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-globeflower,PLANTS,Купальница европейская,Trollius europaeus,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-wood-geranium,PLANTS,Герань лесная,Geranium sylvaticum,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-red-clover,PLANTS,Клевер луговой,Trifolium pratense,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-white-clover,PLANTS,Клевер ползучий,Trifolium repens,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-plantain,PLANTS,Подорожник большой,Plantago major,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-coltsfoot,PLANTS,Мать-и-мачеха,Tussilago farfara,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-tansy,PLANTS,Пижма обыкновенная,Tanacetum vulgare,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-mugwort,PLANTS,Полынь обыкновенная,Artemisia vulgaris,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-angelica,PLANTS,Дягили,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-cow-parsley,PLANTS,Купырь лесной,Anthriscus sylvestris,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-water-hemlock,PLANTS,Опасные зонтичные у воды — как избежать отравления,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-bogbean,PLANTS,Вахта трёхлистная,Menyanthes trifoliata,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-marsh-cinquefoil,PLANTS,Сабельник болотный,Comarum palustre,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-timothy,PLANTS,Тимофеевка луговая,Phleum pratense,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-orchard-grass,PLANTS,Ежа сборная,Dactylis glomerata,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-bracken,PLANTS,Орляк обыкновенный,Pteridium aquilinum,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-male-fern,PLANTS,Щитовник мужской,Dryopteris filix-mas,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-lady-fern,PLANTS,Кочедыжник женский,Athyrium filix-femina,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-field-horsetail,PLANTS,Хвощ полевой,Equisetum arvense,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-haircap-moss,PLANTS,Кукушкин лён обыкновенный,Polytrichum commune,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-feather-moss,PLANTS,Плевроциум Шребера,Pleurozium schreberi,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-coal-tit,BIRDS,Московка,Periparus ater,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-crested-tit,BIRDS,Хохлатая синица,Lophophanes cristatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-willow-tit,BIRDS,Пухляк,Poecile montanus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-long-tailed-tit,BIRDS,Ополовник,Aegithalos caudatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-goldcrest,BIRDS,Желтоголовый королёк,Regulus regulus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-wren,BIRDS,Крапивник,Troglodytes troglodytes,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-dunnock,BIRDS,Лесная завирушка,Prunella modularis,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-willow-warbler,BIRDS,Пеночка-весничка,Phylloscopus trochilus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-chiffchaff,BIRDS,Пеночка-теньковка,Phylloscopus collybita,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-wood-warbler,BIRDS,Пеночка-трещотка,Phylloscopus sibilatrix,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-blackcap,BIRDS,Славка-черноголовка,Sylvia atricapilla,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-garden-warbler,BIRDS,Садовая славка,Sylvia borin,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-whitethroat,BIRDS,Серая славка,Curruca communis,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-pied-flycatcher,BIRDS,Мухоловка-пеструшка,Ficedula hypoleuca,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-spotted-flycatcher,BIRDS,Серая мухоловка,Muscicapa striata,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-song-thrush,BIRDS,Певчий дрозд,Turdus philomelos,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-redwing,BIRDS,Белобровик,Turdus iliacus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-mistle-thrush,BIRDS,Дрозд-деряба,Turdus viscivorus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-yellowhammer,BIRDS,Обыкновенная овсянка,Emberiza citrinella,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-reed-bunting,BIRDS,Камышовая овсянка,Emberiza schoeniclus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-tree-pipit,BIRDS,Лесной конёк,Anthus trivialis,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-meadow-pipit,BIRDS,Луговой конёк,Anthus pratensis,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-skylark,BIRDS,Полевой жаворонок,Alauda arvensis,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-barn-swallow,BIRDS,Деревенская ласточка,Hirundo rustica,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-house-martin,BIRDS,Городская ласточка,Delichon urbicum,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-sand-martin,BIRDS,Береговая ласточка,Riparia riparia,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-swift,BIRDS,Чёрный стриж,Apus apus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-wood-pigeon,BIRDS,Вяхирь,Columba palumbus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-stock-dove,BIRDS,Клинтух,Columba oenas,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-hooded-crow,BIRDS,Серая ворона,Corvus cornix,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-jackdaw,BIRDS,Галка,Coloeus monedula,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-rook,BIRDS,Грач,Corvus frugilegus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-nutcracker,BIRDS,Кедровка,Nucifraga caryocatactes,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-crossbill,BIRDS,Клёст-еловик,Loxia curvirostra,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-hawfinch,BIRDS,Дубонос,Coccothraustes coccothraustes,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-house-sparrow,BIRDS,Домовый воробей,Passer domesticus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-tree-sparrow,BIRDS,Полевой воробей,Passer montanus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-little-grebe,BIRDS,Малая поганка,Tachybaptus ruficollis,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-great-crested-grebe,BIRDS,Большая поганка,Podiceps cristatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-coot,BIRDS,Лысуха,Fulica atra,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-moorhen,BIRDS,Камышница,Gallinula chloropus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-water-rail,BIRDS,Водяной пастушок,Rallus aquaticus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-corncrake,BIRDS,Коростель,Crex crex,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-spotted-crake,BIRDS,Погоныш,Porzana porzana,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-red-necked-grebe,BIRDS,Серощекая поганка,Podiceps grisegena,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-slavonian-grebe,BIRDS,Красношейная поганка,Podiceps auritus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-red-throated-diver,BIRDS,Краснозобая гагара,Gavia stellata,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-black-throated-diver,BIRDS,Чернозобая гагара,Gavia arctica,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-pintail,BIRDS,Шилохвость,Anas acuta,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-shoveler,BIRDS,Широконоска,Spatula clypeata,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-wigeon,BIRDS,Свиязь,Mareca penelope,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-gadwall,BIRDS,Серая утка,Mareca strepera,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-pochard,BIRDS,Красноголовый нырок,Aythya ferina,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-scaup,BIRDS,Морская чернеть,Aythya marila,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-long-tailed-duck,BIRDS,Морянка,Clangula hyemalis,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-common-scoter,BIRDS,Синьга,Melanitta nigra,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-velvet-scoter,BIRDS,Турпан,Melanitta fusca,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-red-breasted-merganser,BIRDS,Длинноносый крохаль,Mergus serrator,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-smew,BIRDS,Луток,Mergellus albellus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-shelduck,BIRDS,Пеганка,Tadorna tadorna,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-oystercatcher,BIRDS,Кулик-сорока,Haematopus ostralegus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-ringed-plover,BIRDS,Галстучник,Charadrius hiaticula,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-little-ringed-plover,BIRDS,Малый зуёк,Charadrius dubius,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-golden-plover,BIRDS,Золотистая ржанка,Pluvialis apricaria,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-grey-plover,BIRDS,Тулес,Pluvialis squatarola,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-dunlin,BIRDS,Чернозобик,Calidris alpina,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-little-stint,BIRDS,Кулик-воробей,Calidris minuta,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-ruff,BIRDS,Турухтан,Calidris pugnax,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-common-sandpiper,BIRDS,Перевозчик,Actitis hypoleucos,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-green-sandpiper,BIRDS,Черныш,Tringa ochropus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-wood-sandpiper,BIRDS,Фифи,Tringa glareola,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-redshank,BIRDS,Травник,Tringa totanus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-greenshank,BIRDS,Большой улит,Tringa nebularia,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-whimbrel,BIRDS,Средний кроншнеп,Numenius phaeopus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-bar-tailed-godwit,BIRDS,Малый веретенник,Limosa lapponica,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-black-tailed-godwit,BIRDS,Большой веретенник,Limosa limosa,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-arctic-tern,BIRDS,Полярная крачка,Sterna paradisaea,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-little-tern,BIRDS,Малая крачка,Sternula albifrons,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-herring-gull,BIRDS,Серебристая чайка,Larus argentatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+birds-great-black-backed-gull,BIRDS,Морская чайка,Larus marinus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-harvest-mouse,MAMMALS,Мышь-малютка,Micromys minutus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-yellow-necked-mouse,MAMMALS,Желтогорлая мышь,Apodemus flavicollis,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-field-mouse,MAMMALS,Полевая мышь,Apodemus agrarius,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-house-mouse,MAMMALS,Домовая мышь,Mus musculus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-brown-rat,MAMMALS,Серая крыса,Rattus norvegicus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-field-vole,MAMMALS,Пашенная полёвка,Microtus agrestis,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-common-vole,MAMMALS,Обыкновенная полёвка,Microtus arvalis,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-root-vole,MAMMALS,Полёвка-экономка,Microtus oeconomus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-water-shrew,MAMMALS,Обыкновенная кутора,Neomys fodiens,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-pygmy-shrew,MAMMALS,Малая бурозубка,Sorex minutus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-northern-bat,MAMMALS,Северный кожанок,Eptesicus nilssonii,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-daubenton-bat,MAMMALS,Водяная ночница,Myotis daubentonii,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-brown-long-eared-bat,MAMMALS,Бурый ушан,Plecotus auritus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-common-pipistrelle,MAMMALS,Нетопырь-карлик,Pipistrellus pipistrellus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-noctule,MAMMALS,Рыжая вечерница,Nyctalus noctula,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-harbour-seal,MAMMALS,Обыкновенный тюлень,Phoca vitulina,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-harbour-porpoise,MAMMALS,Морская свинья,Phocoena phocoena,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-wolverine,MAMMALS,Росомаха,Gulo gulo,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-arctic-fox,MAMMALS,Песец,Vulpes lagopus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-reindeer,MAMMALS,Северный олень,Rangifer tarandus,Карибу,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-porcini,FUNGI,Белый гриб,,Боровик|Boletus edulis,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+fungi-birch-bolete,FUNGI,Подберёзовик обыкновенный,Leccinum scabrum,Обабок,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-orange-bolete,FUNGI,Подосиновик красный,Leccinum aurantiacum,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-bay-bolete,FUNGI,Польский гриб,Imleria badia,Boletus badius,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-slippery-jack,FUNGI,Маслёнок обыкновенный,Suillus luteus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-granulated-bolete,FUNGI,Маслёнок зернистый,Suillus granulatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-larch-bolete,FUNGI,Маслёнок лиственничный,Suillus grevillei,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-velvet-bolete,FUNGI,Моховик зелёный,Xerocomus subtomentosus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-bitter-bolete,FUNGI,Жёлчный гриб,Tylopilus felleus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-chanterelle,FUNGI,Лисичка обыкновенная,Cantharellus cibarius,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-false-chanterelle,FUNGI,Ложная лисичка,Hygrophoropsis aurantiaca,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-funnel-chanterelle,FUNGI,Лисичка трубчатая,Craterellus tubaeformis,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-black-trumpet,FUNGI,Вороночник рожковидный,Craterellus cornucopioides,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-hedgehog-fungus,FUNGI,Ежовик жёлтый,Hydnum repandum,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-fly-agaric,FUNGI,Мухомор красный,Amanita muscaria,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-panther-cap,FUNGI,Мухомор пантерный,Amanita pantherina,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-death-cap,FUNGI,Бледная поганка,Amanita phalloides,Мухомор зелёный,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-destroying-angel,FUNGI,Мухомор вонючий,Amanita virosa,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-blusher,FUNGI,Мухомор серо-розовый,Amanita rubescens,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-grisette,FUNGI,Поплавок серый,Amanita vaginata,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-honey-fungus,FUNGI,Опёнок осенний,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+fungi-sulphur-tuft,FUNGI,Ложноопёнок серно-жёлтый,Hypholoma fasciculare,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-brick-tuft,FUNGI,Ложноопёнок кирпично-красный,Hypholoma lateritium,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-funeral-bell,FUNGI,Галерина окаймлённая,Galerina marginata,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-oyster,FUNGI,Вёшенка обыкновенная,Pleurotus ostreatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-birch-polypore,FUNGI,Берёзовый трутовик,Fomitopsis betulina,,False,PARTIALLY_VERIFIED,0,,manual_review
+fungi-tinder,FUNGI,Трутовик настоящий,Fomes fomentarius,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-red-belted,FUNGI,Трутовик окаймлённый,Fomitopsis pinicola,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-turkey-tail,FUNGI,Траметес разноцветный,Trametes versicolor,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-artist-conk,FUNGI,Трутовик плоский,Ganoderma applanatum,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-chaga,FUNGI,Чага,Inonotus obliquus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-puffball,FUNGI,Дождевик жемчужный,Lycoperdon perlatum,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-earthball,FUNGI,Ложнодождевик обыкновенный,Scleroderma citrinum,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-stinkhorn,FUNGI,Весёлка обыкновенная,Phallus impudicus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-morel,FUNGI,Сморчок настоящий,Morchella esculenta,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-false-morel,FUNGI,Строчок обыкновенный,Gyromitra esculenta,,False,PARTIALLY_VERIFIED,0,,manual_review
+fungi-scarlet-cup,FUNGI,Саркосцифа алая,Sarcoscypha coccinea,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-orange-peel,FUNGI,Алеврия оранжевая,Aleuria aurantia,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-jelly-ear,FUNGI,Аурикулярия уховидная,Auricularia auricula-judae,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-yellow-jelly,FUNGI,Дрожалка оранжевая,Tremella mesenterica,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-inkcap,FUNGI,Навозник белый,Coprinus comatus,,False,PARTIALLY_VERIFIED,0,,manual_review
+fungi-mica-cap,FUNGI,Навозник мерцающий,Coprinellus micaceus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-parasol,FUNGI,Зонтик пёстрый,Macrolepiota procera,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-shaggy-parasol,FUNGI,Зонтик краснеющий,Chlorophyllum rhacodes,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-field-mushroom,FUNGI,Шампиньон обыкновенный,Agaricus campestris,Печерица,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-yellow-stainer,FUNGI,Шампиньон желтокожий,Agaricus xanthodermus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-wood-blewit,FUNGI,Рядовка фиолетовая,Lepista nuda,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-clouded-agaric,FUNGI,Говорушка дымчатая,Clitocybe nebularis,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-woolly-milkcap,FUNGI,Волнушка розовая,Lactarius torminosus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-saffron-milkcap,FUNGI,Рыжик настоящий,Lactarius deliciosus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-brimstone,INSECTS,Лимонница,Gonepteryx rhamni,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-peacock,INSECTS,Павлиний глаз,Aglais io,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-small-tortoiseshell,INSECTS,Крапивница,Aglais urticae,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-red-admiral,INSECTS,Адмирал,Vanessa atalanta,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-painted-lady,INSECTS,Репейница,Vanessa cardui,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-mourning-cloak,INSECTS,Траурница,Nymphalis antiopa,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-comma,INSECTS,Углокрыльница C-белое,Polygonia c-album,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-large-white,INSECTS,Капустница,Pieris brassicae,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-small-white,INSECTS,Репница,Pieris rapae,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-green-veined-white,INSECTS,Брюквенница,Pieris napi,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-orange-tip,INSECTS,Зорька,Anthocharis cardamines,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-swallowtail,INSECTS,Махаон,Papilio machaon,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-common-blue,INSECTS,Голубянка Икар,Polyommatus icarus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-holly-blue,INSECTS,Голубянка крушинная,Celastrina argiolus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-small-copper,INSECTS,Червонец пятнистый,Lycaena phlaeas,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-green-hairstreak,INSECTS,Малинница,Callophrys rubi,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-silver-washed-fritillary,INSECTS,Перламутровка большая,Argynnis paphia,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-dark-green-fritillary,INSECTS,Перламутровка Аглая,Argynnis aglaja,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-speckled-wood,INSECTS,Краеглазка Эгерия,Pararge aegeria,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-ringlet,INSECTS,Глазок цветочный,Aphantopus hyperantus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-meadow-brown,INSECTS,Бархатница волоокая,Maniola jurtina,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-small-heath,INSECTS,Сенница Памфил,Coenonympha pamphilus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-large-skipper,INSECTS,Толстоголовка фавн,Ochlodes sylvanus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-small-skipper,INSECTS,Толстоголовка лесная,Thymelicus sylvestris,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-elephant-hawk,INSECTS,Бражник средний винный,Deilephila elpenor,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-poplar-hawk,INSECTS,Бражник тополёвый,Laothoe populi,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-lime-hawk,INSECTS,Бражник липовый,Mimas tiliae,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-hummingbird-hawk,INSECTS,Языкан обыкновенный,Macroglossum stellatarum,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-emperor-moth,INSECTS,Малый ночной павлиний глаз,Saturnia pavonia,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-garden-tiger,INSECTS,Медведица кайя,Arctia caja,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-seven-spot,INSECTS,Семиточечная божья коровка,Coccinella septempunctata,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-two-spot,INSECTS,Двухточечная божья коровка,Adalia bipunctata,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-harlequin,INSECTS,Божья коровка арлекин,Harmonia axyridis,,False,PARTIALLY_VERIFIED,0,,manual_review
+insects-twenty-two-spot,INSECTS,Двадцатидвухточечная коровка,Psyllobora vigintiduopunctata,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-rose-chafer,INSECTS,Бронзовка золотистая,Cetonia aurata,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-cockchafer,INSECTS,Майский жук западный,Melolontha melolontha,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-garden-chafer,INSECTS,Хрущик садовый,Phyllopertha horticola,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-stag-beetle,INSECTS,Жук-олень,Lucanus cervus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-lesser-stag,INSECTS,Малый жук-олень,Dorcus parallelipipedus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-rhinoceros-beetle,INSECTS,Жук-носорог,Oryctes nasicornis,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-tiger-beetle,INSECTS,Скакун полевой,Cicindela campestris,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-violet-ground,INSECTS,Жужелица фиолетовая,Carabus violaceus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-great-diving,INSECTS,Плавунец окаймлённый,Dytiscus marginalis,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-whirligig,INSECTS,Вертячки,,Gyrinidae,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+insects-burying-beetle,INSECTS,Могильщик погребальный,Nicrophorus vespillo,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-bloody-nosed,INSECTS,Кровяной листоед,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+insects-aspen-leaf,INSECTS,Листоед тополёвый,Chrysomela populi,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-lily-beetle,INSECTS,Трещалка лилейная,Lilioceris lilii,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-musk-beetle,INSECTS,Усач мускусный,Aromia moschata,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-four-spotted,INSECTS,Стрекоза четырёхпятнистая,Libellula quadrimaculata,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-broad-bodied,INSECTS,Стрекоза плоская,Libellula depressa,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-black-tailed,INSECTS,Прямобрюх решётчатый,Orthetrum cancellatum,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-common-darter,INSECTS,Стрекоза обыкновенная,Sympetrum vulgatum,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-ruddy-darter,INSECTS,Стрекоза кроваво-красная,Sympetrum sanguineum,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-black-darter,INSECTS,Стрекоза чёрная,Sympetrum danae,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-brown-hawker,INSECTS,Коромысло большое,Aeshna grandis,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-southern-hawker,INSECTS,Коромысло синее,Aeshna cyanea,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-migrant-hawker,INSECTS,Коромысло рыжеватое,Aeshna isoceles,,False,PARTIALLY_VERIFIED,0,,manual_review
+insects-emperor-dragonfly,INSECTS,Дозорщик-император,Anax imperator,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-banded-demoiselle,INSECTS,Красотка блестящая,Calopteryx splendens,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-beautiful-demoiselle,INSECTS,Красотка-девушка,Calopteryx virgo,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-azure-damselfly,INSECTS,Стрелка лазоревая,Coenagrion puella,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-blue-tailed,INSECTS,Стрелка изящная,Coenagrion pulchellum,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-large-red,INSECTS,Лютка красная,Pyrrhosoma nymphula,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-honeybee,INSECTS,Медоносная пчела,Apis mellifera,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-buff-tailed,INSECTS,Шмель земляной,Bombus terrestris,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-red-tailed,INSECTS,Шмель каменный,Bombus lapidarius,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-tree-bumblebee,INSECTS,Шмель городской,Bombus hypnorum,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-common-wasp,INSECTS,Оса обыкновенная,Vespula vulgaris,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-german-wasp,INSECTS,Оса германская,Vespula germanica,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-hornet,INSECTS,Шершень обыкновенный,Vespa crabro,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-wood-ant,INSECTS,Рыжий лесной муравей,Formica rufa,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-black-ant,INSECTS,Чёрный садовый муравей,Lasius niger,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-red-ant,INSECTS,Мирмика рыжая,Myrmica rubra,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-marmalade-hoverfly,INSECTS,Журчалка перевязанная,Episyrphus balteatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-drone-fly,INSECTS,Ильница цепкая,Eristalis tenax,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-housefly,INSECTS,Комнатная муха,Musca domestica,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-earwig,INSECTS,Уховёртка обыкновенная,Forficula auricularia,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-cross-spider,ARACHNIDS,Крестовик обыкновенный,Araneus diadematus,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-four-spot,ARACHNIDS,Крестовик четырёхпятнистый,Araneus quadratus,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-marbled-orb,ARACHNIDS,Крестовик мраморный,Araneus marmoreus,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-wasp-spider,ARACHNIDS,Аргиопа Брюнниха,Argiope bruennichi,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-bridge-spider,ARACHNIDS,Лариниоидес мостовой,Larinioides sclopetarius,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-nursery-web,ARACHNIDS,Пизаура удивительная,Pisaura mirabilis,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-raft-spider,ARACHNIDS,Доломедес каёмчатый,Dolomedes fimbriatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-wolf-spiders,ARACHNIDS,Пауки-волки,,Lycosidae,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+arachnids-zebra-jumper,ARACHNIDS,Скакун-зебра,Salticus scenicus,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-jumping-spiders,ARACHNIDS,Пауки-скакунчики,,Salticidae,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+arachnids-flower-crab,ARACHNIDS,Паук цветочный,Misumena vatia,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-cellar-spider,ARACHNIDS,Паук-сенокосец домовый,Pholcus phalangioides,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-house-funnel,ARACHNIDS,Домовые воронковые пауки,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+arachnids-water-spider,ARACHNIDS,Паук-серебрянка,Argyroneta aquatica,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-sheet-web,ARACHNIDS,Пауки-линифииды,,Linyphiidae,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+arachnids-harvestman,ARACHNIDS,Сенокосцы,,Opiliones,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+arachnids-shepherd-harvestman,ARACHNIDS,Сенокосец обыкновенный,Phalangium opilio,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-castor-tick,ARACHNIDS,Иксодовый клещ,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+arachnids-taiga-tick,ARACHNIDS,Таёжный клещ,Ixodes persulcatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-ornate-tick,ARACHNIDS,Луговой клещ,Dermacentor reticulatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-velvet-mite,ARACHNIDS,Краснотелковые клещи,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+arachnids-pseudoscorpion,ARACHNIDS,Ложноскорпионы,,Pseudoscorpiones,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+amphibians-common-frog,AMPHIBIANS,Травяная лягушка,Rana temporaria,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-moor-frog,AMPHIBIANS,Остромордая лягушка,Rana arvalis,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-pool-frog,AMPHIBIANS,Прудовая лягушка,Pelophylax lessonae,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-marsh-frog,AMPHIBIANS,Озёрная лягушка,Pelophylax ridibundus,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-edible-frog,AMPHIBIANS,Съедобная лягушка,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+amphibians-common-toad,AMPHIBIANS,Обыкновенная жаба,Bufo bufo,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-natterjack,AMPHIBIANS,Камышовая жаба,Epidalea calamita,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-green-toad,AMPHIBIANS,Зелёная жаба,Bufotes viridis,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-spadefoot,AMPHIBIANS,Обыкновенная чесночница,Pelobates fuscus,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-fire-bellied,AMPHIBIANS,Краснобрюхая жерлянка,Bombina bombina,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-tree-frog,AMPHIBIANS,Обыкновенная квакша,Hyla arborea,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-smooth-newt,AMPHIBIANS,Обыкновенный тритон,Lissotriton vulgaris,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-great-crested,AMPHIBIANS,Гребенчатый тритон,Triturus cristatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-viviparous-lizard,REPTILES,Живородящая ящерица,Zootoca vivipara,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-sand-lizard,REPTILES,Прыткая ящерица,Lacerta agilis,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-slow-worm,REPTILES,Веретеница ломкая,Anguis fragilis,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-eastern-slow-worm,REPTILES,Восточная веретеница,Anguis colchica,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-grass-snake,REPTILES,Обыкновенный уж,Natrix natrix,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-smooth-snake,REPTILES,Медянка обыкновенная,Coronella austriaca,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-adder,REPTILES,Обыкновенная гадюка,Vipera berus,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-pond-turtle,REPTILES,Европейская болотная черепаха,Emys orbicularis,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-red-eared-slider,REPTILES,Красноухая черепаха,Trachemys scripta,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-kaluga,FISH,Калуга,Acipenser dauricus,Huso dauricus|Sinosturio dauricus,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-baikal-golomyanka,FISH,Большая голомянка,Comephorus baikalensis,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-siberian-salamander,AMPHIBIANS,Сибирский углозуб,Salamandrella keyserlingii,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-oriental-fire-bellied,AMPHIBIANS,Дальневосточная жерлянка,Bombina orientalis,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-amur-ratsnake,REPTILES,Амурский полоз,Elaphe schrenckii,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-baikal-seal,MAMMALS,Байкальская нерпа,Pusa sibirica,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-amur-pike,FISH,Амурская щука,Esox reichertii,,False,PARTIALLY_VERIFIED,3,,manual_review
+fish-amur-catfish,FISH,Амурский сом,Silurus asotus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-sakhalin-taimen,FISH,Сахалинский таймень,Parahucho perryi,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-siberian-taimen,FISH,Обыкновенный таймень,Hucho taimen,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-baikal-small-golomyanka,FISH,Малая голомянка,Comephorus dybowskii,,False,PARTIALLY_VERIFIED,0,,manual_review
+fish-amur-sturgeon,FISH,Амурский осётр,Acipenser schrenckii,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-siberian-sturgeon,FISH,Сибирский осётр,Acipenser baerii,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-silver-carp,FISH,Белый толстолобик,Hypophthalmichthys molitrix,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-chum,FISH,Кета,Oncorhynchus keta,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-sockeye,FISH,Нерка,Oncorhynchus nerka,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-pink-salmon,FISH,Горбуша,Oncorhynchus gorbuscha,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-coho,FISH,Кижуч,Oncorhynchus kisutch,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-pollock,FISH,Минтай,Gadus chalcogrammus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-atlantic-cod,FISH,Атлантическая треска,Gadus morhua,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-pacific-cod,FISH,Тихоокеанская треска,Gadus macrocephalus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-navaga,FISH,Северная навага,Eleginus nawaga,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-far-east-navaga,FISH,Дальневосточная навага,Eleginus gracilis,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-halibut,FISH,Белокорый палтус,Hippoglossus hippoglossus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-greenland-halibut,FISH,Чёрный палтус,Reinhardtius hippoglossoides,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-arctic-polar-cod,FISH,Сайка,Boreogadus saida,,False,PARTIALLY_VERIFIED,1,,manual_review
+animal-stellers-sea-lion,MAMMALS,Сивуч,Eumetopias jubatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+animal-spotted-seal,MAMMALS,Ларга,Phoca largha,,False,PARTIALLY_VERIFIED,1,,manual_review
+animal-sea-otter,MAMMALS,Калан,Enhydra lutris,,False,PARTIALLY_VERIFIED,1,,manual_review
+animal-kamchatka-marmot,MAMMALS,Черношапочный сурок,Marmota camtschatica,,False,PARTIALLY_VERIFIED,1,,manual_review
+animal-siberian-musk-deer,MAMMALS,Кабарга,Moschus moschiferus,,False,PARTIALLY_VERIFIED,1,,manual_review
+animal-snow-leopard,GUIDES,Наблюдение за ирбисом,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+animal-amur-lemming,MAMMALS,Амурский лемминг,Lemmus amurensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+bird-stellers-sea-eagle,BIRDS,Белоплечий орлан,Haliaeetus pelagicus,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-red-crowned-crane,BIRDS,Японский журавль,Grus japonensis,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-daurian-crane,BIRDS,Даурский журавль,Grus vipio,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-baikal-teal,BIRDS,Клоктун,Sibirionetta formosa,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-mandarin,BIRDS,Мандаринка,Aix galericulata,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-korean-pine,PLANTS,Сосна корейская,Pinus koraiensis,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-dahurian-larch,PLANTS,Лиственница Гмелина,Larix gmelinii,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-dwarf-siberian-pine,PLANTS,Кедровый стланик,Pinus pumila,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-rhododendron-dauricum,PLANTS,Рододендрон даурский,Rhododendron dauricum,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-siberian-spruce,PLANTS,Ель сибирская,Picea obovata,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-manchurian-walnut,PLANTS,Орех маньчжурский,Juglans mandshurica,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-amur-cork-tree,PLANTS,Бархат амурский,Phellodendron amurense,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-far-eastern-frog,AMPHIBIANS,Дальневосточная лягушка,Rana dybowskii,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-siberian-frog,AMPHIBIANS,Сибирская лягушка,Rana amurensis,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-pallas-pitviper,REPTILES,Щитомордник Палласа,Gloydius halys,,False,PARTIALLY_VERIFIED,1,,manual_review
+reptiles-transcaucasian-ratsnake,REPTILES,Закавказский полоз,Zamenis hohenackeri,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-dybowski-swallowtail,INSECTS,Хвостоносец ксут,Papilio xuthus,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-maack-swallowtail,INSECTS,Хвостоносец Маака,Papilio maackii,,False,PARTIALLY_VERIFIED,1,,manual_review
+guide-park-kivach,GUIDES,Заповедник Кивач: подготовка посещения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-kurshskaya-kosa,GUIDES,Куршская коса: выбор открытой экотропы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-taganay,GUIDES,Таганай: подготовка маршрута и стоянок,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-zuratkul,GUIDES,Зюраткуль: подъезд и начало маршрута,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-krasnoyarsk-stolby,GUIDES,Красноярские Столбы: посещение по тропам,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-losinyi-ostrov,GUIDES,Лосиный остров: городская прогулка на ООПТ,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-valday,GUIDES,Валдай: подготовка посещения озёр и троп,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-samarskaya-luka,GUIDES,Самарская Лука: маршрут с учётом зонирования,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-kenozero,GUIDES,Кенозерье: визит-центр и разрешение,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-kronotsky,GUIDES,Кроноцкий заповедник: согласование экскурсии,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-mchs-route-notification,SAFETY,МЧС: проверка необходимости уведомления о маршруте,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-weather-warning-bulletin,GUIDES,Гидрометцентр: проверка опасных погодных явлений,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-lost-forest-stop,SAFETY,Потеря ориентировки в лесу,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-rescue-location-report,GUIDES,Как описать своё местоположение спасателям,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-ice-thaw,SAFETY,Лёд во время оттепели и весной,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-ice-current-risk,SAFETY,Лёд у течения и впадения рек,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-tick-protective-clothing,GEAR,Одежда для мест обитания клещей,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-tick-attached,SAFETY,Обнаружен присосавшийся клещ,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-mountain-route-weather,GUIDES,Горный маршрут: изменение погоды,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-mchs-return-confirmation,GUIDES,Завершение зарегистрированного маршрута,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-weather-warning-timezone,GUIDES,Часовой пояс погодного предупреждения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-autumn-forest-visibility,GUIDES,Осенний лес: видимость и раннее возвращение,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+mammal-sable,MAMMALS,Соболь,Martes zibellina,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-siberian-chipmunk,MAMMALS,Сибирский бурундук,Eutamias sibiricus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-russian-desman,MAMMALS,Русская выхухоль,Desmana moschata,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-bobak,MAMMALS,Степной сурок (байбак),Marmota bobak,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-siberian-weasel,MAMMALS,Колонок,Mustela sibirica,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-gray-marmot,MAMMALS,Серый сурок,Marmota baibacina,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-tarbagan,MAMMALS,Тарбаган (монгольский сурок),Marmota sibirica,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-common-hamster,MAMMALS,Хомяк обыкновенный,Cricetus cricetus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-roborovski-hamster,MAMMALS,Хомячок Роборовского,Phodopus roborovskii,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-long-tailed-hamster,MAMMALS,Длиннохвостый хомячок,Cricetulus longicaudatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-radde-hamster,MAMMALS,Хомяк Радде,Mesocricetus raddei,,False,PARTIALLY_VERIFIED,0,,manual_review
+mammal-rat-like-hamster,MAMMALS,Крысовидный хомячок,Tscherskia triton,,False,PARTIALLY_VERIFIED,1,,manual_review
+safety-thunderstorm-trip,SAFETY,Гроза: перенос выхода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-autumn-fishing-weather,SAFETY,Осенняя рыбалка: условия отмены выхода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-bright-forest-clothing,GEAR,Заметная одежда для лесного выхода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+mammal-tiger,MAMMALS,Тигр,Panthera tigris,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-leopard,MAMMALS,Леопард,Panthera pardus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-polar-bear,MAMMALS,Белый медведь,Ursus maritimus,,False,PARTIALLY_VERIFIED,1,,manual_review
+guide-park-pribaikalsky,GUIDES,Прибайкальский национальный парк: проверка маршрута,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-reserve-baikalo-lensky,GUIDES,Байкало-Ленский заповедник: организованное посещение,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-zabaikalsky,GUIDES,Забайкальский национальный парк: план посещения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-sochi,GUIDES,Сочинский национальный парк: экологические тропы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-kislovodsky,GUIDES,Кисловодский национальный парк: бережная прогулка,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-bashkiria,GUIDES,Национальный парк Башкирия: оформление посещения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-leopard-land,GUIDES,Земля леопарда: подготовка экскурсии,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-azov-black-sea,REGULATIONS,Азово-Черноморский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-baikal,REGULATIONS,Байкальский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-volga-caspian,REGULATIONS,Волжско-Каспийский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-west-siberia,REGULATIONS,Западно-Сибирский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-northern,REGULATIONS,Северный рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-east-siberia,REGULATIONS,Восточно-Сибирский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-far-east,REGULATIONS,Дальневосточный рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-western,REGULATIONS,Западный рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+fish-weatherfish,FISH,Вьюн обыкновенный,Misgurnus fossilis,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-spined-loach,FISH,Щиповка обыкновенная,Cobitis taenia,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-bitterling-eu,FISH,Горчак европейский,Rhodeus amarus,,False,PARTIALLY_VERIFIED,1,,manual_review
+safety-mushroom-poisoning,SAFETY,Подозрение на отравление грибами,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+bird-white-throated-dipper,BIRDS,Обыкновенная оляпка,Cinclus cinclus,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-eurasian-three-toed-woodpecker,BIRDS,Трёхпалый дятел,Picoides tridactylus,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-eurasian-wryneck,BIRDS,Вертишейка,Jynx torquilla,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-siberian-jay,BIRDS,Кукша,Perisoreus infaustus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-common-minnow,FISH,Гольян обыкновенный,Phoxinus phoxinus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-sunbleak,FISH,Верховка,Leucaspius delineatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-siberian-stone-loach,FISH,Сибирский усатый голец,Barbatula toni,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-horned-puffin,BIRDS,Ипатка,Fratercula corniculata,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-spectacled-guillemot,BIRDS,Очковый чистик,Cepphus carbo,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-grey-tailed-tattler,BIRDS,Сибирский пепельный улит,Tringa brevipes,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-brant-goose,BIRDS,Чёрная казарка,Branta bernicla,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-snow-leopard-irbis,MAMMALS,Снежный барс (ирбис),Panthera uncia,Ирбис|Uncia uncia|Снежный барс,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-siberian-ibex,MAMMALS,Сибирский горный козёл (козерог),Capra sibirica,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-muskox,MAMMALS,Овцебык,Ovibos moschatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-walrus,MAMMALS,Морж,Odobenus rosmarus,,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-daurian-hedgehog,MAMMALS,Даурский ёж,Mesechinus dauuricus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-lenok-sharp-snouted,FISH,Ленок острорылый,Brachymystax lenok,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-nelma,FISH,Нельма,Stenodus leucichthys nelma,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-muksun,FISH,Муксун,Coregonus muksun,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-baikal-omul,FISH,Омуль байкальский,Coregonus migratorius,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-sterlet,FISH,Стерлядь,Acipenser ruthenus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-amur-snakehead,FISH,Змееголов амурский,Channa argus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-satans-bolete,FUNGI,Сатанинский гриб,Rubroboletus satanas,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-scarletina-bolete,FUNGI,Дубовик крапчатый,Neoboletus erythropus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-ugly-milkcap,FUNGI,Груздь чёрный (чернушка),Lactarius necator,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-shaggy-scalycap,FUNGI,Чешуйчатка обыкновенная,Pholiota squarrosa,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-deadly-webcap,FUNGI,Паутинник красноватый,Cortinarius rubellus,Паутинник красивейший,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-chicken-of-the-woods,FUNGI,Трутовик серно-жёлтый,Laetiporus sulphureus,,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-snowy-owl,BIRDS,Белая сова,Bubo scandiacus,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-rhodiola-rosea,PLANTS,Родиола розовая (золотой корень),Rhodiola rosea,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-korean-ginseng,PLANTS,Женьшень обыкновенный,Panax ginseng,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-giant-false-morel,FUNGI,Строчок гигантский,Gyromitra gigas,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-verpa-bohemica,FUNGI,Сморчковая шапочка,Verpa bohemica,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-livid-pinkgill,FUNGI,Энтолома ядовитая (оловянная),Entoloma sinuatum,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-velvet-shank,FUNGI,Фламмулина бархатистоножковая (зимний опёнок),Flammulina velutipes,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-hedgehog-sweet-tooth,FUNGI,Ежовик пёстрый,Sarcodon imbricatus,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-chinook-salmon,FISH,Чавыча,Oncorhynchus tshawytscha,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-dolly-varden-malma,FISH,Мальма (тихоокеанский голец),Salvelinus malma,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-masu-salmon-sima,FISH,Сима (вишнёвый лосось),Oncorhynchus masou,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-arctic-grayling,FISH,Сибирский хариус,Thymallus arcticus,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-herb-paris,PLANTS,Вороний глаз четырёхлистный,Paris quadrifolia,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-mezereon-daphne,PLANTS,Волчье лыко (волчеягодник обыкновенный),Daphne mezereum,Волчье лыко|Волчеягодник обыкновенный,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-water-hemlock-cicuta,PLANTS,Вех ядовитый (цикута),Cicuta virosa,Цикута|Вёх ядовитый,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-red-elderberry,PLANTS,Бузина красная,Sambucus racemosa,,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-marsh-labrador-tea,PLANTS,Багульник болотный,Rhododendron tomentosum,,False,PARTIALLY_VERIFIED,1,,manual_review
+guide-knots-camp-basics,GUIDES,"Базовые походные узлы: булинь, стремя, грейпвайн",,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-fire-in-rain,GUIDES,Костёр в сырую погоду и под дождём,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-navigation-without-gps,GUIDES,Если пропал GPS и потеряны ориентиры,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-water-purification-field,GUIDES,Обеззараживание воды в походе,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-hypothermia-field,SAFETY,Переохлаждение (гипотермия): признаки и помощь на маршруте,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+plants-rushes,PLANTS,Ситники,,Juncus,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+amphibians-alpine-newt,AMPHIBIANS,Альпийский тритон,Ichthyosaura alpestris,,True,NEEDS_VERIFICATION,0,"missing_url,undated",manual_review
+mammal-manul,MAMMALS,Манул,Otocolobus manul,Палласов кот|Felis manul,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-siberian-crane,BIRDS,Стерх,Grus leucogeranus,Белый журавль|Leucogeranus leucogeranus,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-lady-slipper,PLANTS,Башмачок настоящий,Cypripedium calceolus,Венерин башмачок настоящий|Башмачок известняковый,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-amur-sleeper,FISH,Ротан-головешка,Perccottus glenii,Ротан|Головешка,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-austrian-cup,FUNGI,Саркосцифа австрийская,Sarcoscypha austriaca,Австрийская саркосцифа,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-caspian-seal,MAMMALS,Каспийская нерпа,Pusa caspica,Каспийский тюлень,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-harlequin-duck,BIRDS,Каменушка,Histrionicus histrionicus,Утка-каменушка,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-king-eider,BIRDS,Гага-гребенушка,Somateria spectabilis,Гребенушка,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-little-bustard,BIRDS,Стрепет,Tetrax tetrax,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-arctic-char,FISH,Арктический голец,Salvelinus alpinus,Голец арктический,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-tugun,FISH,Тугун,Coregonus tugun,Сосьвинская сельдь,False,PARTIALLY_VERIFIED,0,,manual_review
+plant-dwarf-lily,PLANTS,Лилия карликовая,Lilium pumilum,Лилия тонколистная,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-large-slipper,PLANTS,Башмачок крупноцветковый,Cypripedium macranthos,Венерин башмачок крупноцветковый,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-red-cage,FUNGI,Решёточник красный,Clathrus ruber,Клатрус красный,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-coral-tooth,FUNGI,Ежовик коралловидный,Hericium coralloides,Гериций коралловидный,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-brown-rollrim,FUNGI,Свинушка тонкая,Paxillus involutus,Свинушка,False,PARTIALLY_VERIFIED,1,,manual_review
+mammal-asian-black-bear,MAMMALS,Белогрудый медведь,Ursus thibetanus,Гималайский медведь,False,PARTIALLY_VERIFIED,1,,manual_review
+bird-white-headed-duck,BIRDS,Савка,Oxyura leucocephala,,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-peled,FISH,Пелядь,Coregonus peled,Сырок,False,PARTIALLY_VERIFIED,1,,manual_review
+plant-maryin-root,PLANTS,Пион уклоняющийся,Paeonia anomala,Марьин корень,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-netted-stinkhorn,FUNGI,Сетконоска сдвоенная,Phallus duplicatus,Диктиофора сдвоенная,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2495414,BIRDS,Сизый голубь,Columba livia,,False,PARTIALLY_VERIFIED,1,,manual_review
+ru-gbif-5229167,BIRDS,Чёрный коршун,Milvus migrans,,False,PARTIALLY_VERIFIED,1,,manual_review
+ru-gbif-5231630,BIRDS,Чечётка,Acanthis flammea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5394163,PLANTS,Одуванчик аптечный,Taraxacum officinale,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3113414,PLANTS,Бодяк полевой,Cirsium arvense,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-4408732,BIRDS,Варакушка,Luscinia svecica,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3189866,PLANTS,Клён ясенелистный,Acer negundo,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2498015,BIRDS,Огарь,Tadorna ferruginea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2492521,BIRDS,Луговой чекан,Saxicola rubetra,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3034620,PLANTS,Сныть обыкновенная,Aegopodium podagraria,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5334186,PLANTS,Чистотел большой,Chelidonium majus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2480482,BIRDS,Болотный лунь,Circus aeruginosus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9701857,BIRDS,Жёлтая трясогузка,Motacilla flava,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2926557,PLANTS,Будра плющевидная,Glechoma hederacea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3104179,PLANTS,Трёхрёберник непахучий,Tripleurospermum inodorum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2975287,PLANTS,Горошек мышиный,Vicia cracca,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8104397,BIRDS,Коноплянка,Linaria cannabina,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3642949,PLANTS,Борщевик Сосновского,Heracleum sosnowskyi,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2498017,BIRDS,Белолобый гусь,Anser albifrons,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2492542,BIRDS,Обыкновенный соловей,Luscinia luscinia,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7874883,PLANTS,Вероника дубравная,Veronica chamaedrys,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2494459,BIRDS,Обыкновенная чечевица,Carpodacus erythrinus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7745240,BIRDS,Сорокопут-жулан,Lanius collurio,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2480487,BIRDS,Полевой лунь,Circus cyaneus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5231240,BIRDS,Обыкновенная каменка,Oenanthe oenanthe,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9039392,PLANTS,Подмаренник мягкий,Galium mollugo,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3033339,PLANTS,Лютик ползучий,Ranunculus repens,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-6431455,PLANTS,Вейник наземный,Calamagrostis epigejos,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8011540,PLANTS,Лапчатка серебристая,Potentilla argentea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2493145,BIRDS,Садовая камышовка,Acrocephalus dumetorum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5356704,PLANTS,Чина весенняя,Lathyrus vernus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3053522,PLANTS,Икотник серый,Berteroa incana,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5341297,PLANTS,Черноголовка обыкновенная,Prunella vulgaris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2888605,PLANTS,Калина обыкновенная,Viburnum opulus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2477927,BIRDS,Белоспинный дятел,Dendrocopos leucotos,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3169386,PLANTS,Вербейник обыкновенный,Lysimachia vulgaris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5371818,PLANTS,Дудник лесной,Angelica sylvestris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2928390,PLANTS,Вьюнок полевой,Convolvulus arvensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7313595,PLANTS,Копытень европейский,Asarum europaeum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3146791,PLANTS,Кониза канадская,Erigeron canadensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7795888,PLANTS,Пшеница мягкая,Triticum aestivum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5275149,PLANTS,Щитовник игольчатый,Dryopteris carthusiana,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2891304,PLANTS,Герань луговая,Geranium pratense,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5367246,PLANTS,Лапчатка гусиная,Argentina anserina,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5439925,PLANTS,Медуница тёмная,Pulmonaria obscura,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9063248,PLANTS,Подмаренник настоящий,Galium verum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9752617,BIRDS,Большая белая цапля,Ardea alba,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5375388,PLANTS,Пастушья сумка,Capsella bursa-pastoris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5393080,PLANTS,Лопух войлочный,Arctium tomentosum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3033623,PLANTS,Прострел раскрытый,Pulsatilla patens,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9015784,BIRDS,Малый пёстрый дятел,Dryobates minor,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3121319,PLANTS,Полынь горькая,Artemisia absinthium,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7723078,PLANTS,Бересклет бородавчатый,Euonymus verrucosus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-11071158,PLANTS,Звездчатка жестколистная,Rabelera holostea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2925892,PLANTS,Синяк обыкновенный,Echium vulgare,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2965354,PLANTS,Люцерна серповидная,Medicago falcata,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2888808,PLANTS,Короставник полевой,Knautia arvensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3189486,PLANTS,Зверобой продырявленный,Hypericum perforatum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3128547,PLANTS,Василек луговой,Centaurea jacea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2974786,PLANTS,Горошек заборный,Vicia sepium,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9094061,PLANTS,Чистяк весенний,Ficaria verna,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8848598,PLANTS,Нивяник обыкновенный,Leucanthemum vulgare,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9274012,BIRDS,Чирок-трескунок,Spatula querquedula,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2498027,BIRDS,Гуменник,Anser fabalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5356701,PLANTS,Чина луговая,Lathyrus pratensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5384616,PLANTS,Звездчатка злаковая,Stellaria graminea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3172118,PLANTS,Вероника длиннолистная,Veronica longifolia,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3135329,PLANTS,Ястребинка зонтичная,Hieracium umbellatum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3033266,PLANTS,Ветреница лютичная,Anemone ranunculoides,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7307492,PLANTS,Пустырник пятилопастный,Leonurus quinquelobatus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3083838,PLANTS,Марь белая,Chenopodium album,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2481174,BIRDS,Клуша,Larus fuscus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2490307,BIRDS,Желтоголовая трясогузка,Motacilla citreola,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2478548,BIRDS,Седой дятел,Picus canus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2687929,PLANTS,Хвощ лесной,Equisetum sylvaticum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2927245,PLANTS,Чистец болотный,Stachys palustris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3112801,PLANTS,Бодяк обыкновенный,Cirsium vulgare,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2984535,PLANTS,Хмель обыкновенный,Humulus lupulus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2703670,PLANTS,Кострец безостый,Bromus inermis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3188736,PLANTS,Дербенник иволистный,Lythrum salicaria,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8087525,PLANTS,Василёк шероховатый,Centaurea scabiosa,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2971095,PLANTS,Донник белый,Melilotus albus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2926683,PLANTS,Яснотка белая,Lamium album,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2493129,BIRDS,Камышовка-барсучок,Acrocephalus schoenobaenus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8400458,PLANTS,Земляника зелёная,Fragaria viridis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8073364,PLANTS,Голубика,Vaccinium uliginosum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5846290,BIRDS,Сибирский черноголовый чекан,Saxicola maurus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5739315,BIRDS,Горихвостка-чернушка,Phoenicurus ochruros,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2891782,PLANTS,Недотрога мелкоцветковая,Impatiens parviflora,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8377689,PLANTS,Первоцвет весенний,Primula veris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3050364,PLANTS,Свербига восточная,Bunias orientalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-6109535,PLANTS,Клевер гибридный,Trifolium hybridum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5410564,PLANTS,Колокольчик раскидистый,Campanula patula,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5334208,PLANTS,Хохлатка плотная,Corydalis solida,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2888310,PLANTS,Ортилия однобокая,Orthilia secunda,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2481912,BIRDS,Белый аист,Ciconia ciconia,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3189747,PLANTS,Подорожник средний,Plantago media,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5358812,PLANTS,Клевер средний,Trifolium medium,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3029627,PLANTS,Кровохлёбка лекарственная,Sanguisorba officinalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3169379,PLANTS,Вербейник монетный,Lysimachia nummularia,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2480524,BIRDS,Зимняк,Buteo lagopus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8262702,PLANTS,Пастернак посевной,Pastinaca sativa,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3105813,PLANTS,Осот полевой,Sonchus arvensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2965201,PLANTS,Люцерна хмелевидная,Medicago lupulina,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5290299,PLANTS,Пырей ползучий,Elymus repens,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2964355,PLANTS,Люпин многолистный,Lupinus polyphyllus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5289423,PLANTS,Рогоз широколистный,Typha latifolia,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5357013,PLANTS,Лядвенец рогатый,Lotus corniculatus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8272844,PLANTS,Седмичник европейский,Lysimachia europaea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2865100,PLANTS,Частуха обыкновенная,Alisma plantago-aquatica,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2995209,PLANTS,Ежевика сизая,Rubus caesius,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2932737,PLANTS,Паслен сладко-горький,Solanum dulcamara,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2481035,BIRDS,Чеглок,Falco subbuteo,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2927078,PLANTS,Живучка ползучая,Ajuga reptans,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5369701,PLANTS,Гравилат речной,Geum rivale,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8193111,PLANTS,Донник аптечный,Melilotus officinalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8179794,PLANTS,Пальчатокоренник пятнистый,Dactylorhiza maculata,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3884879,PLANTS,Зопник клубненосный,Phlomoides tuberosa,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5409933,PLANTS,Колокольчик сборный,Campanula glomerata,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7690055,BIRDS,Урагус,Carpodacus sibiricus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5384604,PLANTS,Звездчатка средняя,Stellaria media,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3103791,PLANTS,Ромашка пахучая,Matricaria discoidea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7331666,PLANTS,Иван-да-марья,Melampyrum nemorosum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2770228,PLANTS,Купена душистая,Polygonatum odoratum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9444556,BIRDS,Серый сорокопут,Lanius excubitor,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3046875,PLANTS,Гулявник Лёзеля,Sisymbrium loeselii,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3034393,PLANTS,Синеголовник плоский,Eryngium planum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7622278,PLANTS,Бедренец камнеломка,Pimpinella saxifraga,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3002193,PLANTS,Шиповник иглистый,Rosa acicularis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3001244,PLANTS,Яблоня домашняя,Malus domestica,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8208358,PLANTS,Подорожник ланцетный,Plantago lanceolata,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9172281,PLANTS,Смолевка обыкновенная,Silene vulgaris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2493136,BIRDS,Болотная камышовка,Acrocephalus palustris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2687942,PLANTS,Хвощ луговой,Equisetum pratense,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2481181,BIRDS,Каспийская чайка,Larus cachinnans,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3033129,PLANTS,Василисник малый,Thalictrum minus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-10010617,PLANTS,Девясил британский,Pentanema britannicum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2926612,PLANTS,Душица обыкновенная,Origanum vulgare,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8228544,PLANTS,Осот огородный,Sonchus oleraceus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2687937,PLANTS,Хвощ приречный,Equisetum fluviatile,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5369652,PLANTS,Гравилат городской,Geum urbanum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8059811,PLANTS,Луговик дернистый,Deschampsia cespitosa,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2488949,BIRDS,Обыкновенная иволга,Oriolus oriolus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3140490,PLANTS,Латук компасный,Lactuca serriola,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3133512,PLANTS,Кульбаба осенняя,Scorzoneroides autumnalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2926684,PLANTS,Яснотка крапчатая,Lamium maculatum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8773033,BIRDS,Средний пёстрый дятел,Dendrocoptes medius,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2927192,PLANTS,Мята полевая,Mentha arvensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5385604,PLANTS,Кошачья лапка двудомная,Antennaria dioica,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5331235,PLANTS,Фиалка полевая,Viola arvensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5341478,PLANTS,Зюзник европейский,Lycopus europaeus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5354537,PLANTS,Ракитник русский,Chamaecytisus ruthenicus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5410436,PLANTS,Колокольчик рапунцелевидный,Campanula rapunculoides,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3052680,PLANTS,Ярутка полевая,Thlaspi arvense,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5376075,PLANTS,Чесночница аптечная,Alliaria petiolata,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2650999,PLANTS,Страусник обыкновенный,Matteuccia struthiopteris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5410907,PLANTS,Колокольчик круглолистный,Campanula rotundifolia,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8925249,PLANTS,Водяника чёрная,Empetrum nigrum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3033363,PLANTS,Лютик едкий,Ranunculus acris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2473958,BIRDS,Серая куропатка,Perdix perdix,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7303616,PLANTS,Вяз гладкий,Ulmus laevis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2487843,BIRDS,Черноголовая гаичка,Poecile palustris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7277831,PLANTS,Лютик многоцветковый,Ranunculus polyanthemos,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3189172,PLANTS,Кипрей бархатистый,Epilobium hirsutum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2495696,BIRDS,Кольчатая горлица,Streptopelia decaocto,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5362007,PLANTS,Очиток едкий,Sedum acre,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2480495,BIRDS,Луговой лунь,Circus pygargus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2943190,PLANTS,Карагана древовидная,Caragana arborescens,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5389029,PLANTS,Золотарник канадский,Solidago canadensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2700736,PLANTS,Ожика волосистая,Luzula pilosa,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3093337,PLANTS,Горлюха ястребинковидная,Picris hieracioides,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5369685,PLANTS,Гравилат алеппский,Geum aleppicum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3117449,PLANTS,Мелколепестник однолетний,Erigeron annuus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5372605,PLANTS,Ива пепельная,Salix cinerea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7294644,PLANTS,Нонея русская,Nonea pulla,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2687927,PLANTS,Хвощ зимующий,Equisetum hyemale,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2706056,PLANTS,Ячмень обыкновенный,Hordeum vulgare,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5341303,PLANTS,Пикульник двунадрезанный,Galeopsis bifida,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9213153,PLANTS,Любка двулистная,Platanthera bifolia,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5388602,PLANTS,Крестовник Якова,Jacobaea vulgaris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3170886,PLANTS,Норичник узловатый,Scrophularia nodosa,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2889262,PLANTS,Горец развесистый,Persicaria lapathifolia,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2493084,BIRDS,Зелёная пеночка,Phylloscopus trochiloides,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2480420,BIRDS,Осоед,Pernis apivorus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3085360,PLANTS,Мыльнянка лекарственная,Saponaria officinalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2475443,BIRDS,Золотистая щурка,Merops apiaster,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2927280,PLANTS,Буквица лекарственная,Betonica officinalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3048266,PLANTS,Желтушник левкойный,Erysimum cheiranthoides,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-6109534,PLANTS,Щирица запрокинутая,Amaranthus retroflexus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7276750,PLANTS,Лютик кашубский,Ranunculus cassubicus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2985865,PLANTS,Очитник обыкновенный,Hylotelephium telephium,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5371711,PLANTS,Адонис весенний,Adonis vernalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2753146,PLANTS,Лилия кудреватая,Lilium martagon,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5331268,PLANTS,Фиалка удивительная,Viola mirabilis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5331404,PLANTS,Эхиноцистис лопастный,Echinocystis lobata,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-8998684,PLANTS,Дремлик лесной,Epipactis helleborine,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2702808,PLANTS,Ежовник обыкновенный,Echinochloa crus-galli,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5411475,PLANTS,Колокольчик персиколистный,Campanula persicifolia,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3053168,PLANTS,Жеруха болотная,Rorippa palustris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2882940,PLANTS,Клюква обыкновенная,Vaccinium oxycoccos,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2925815,PLANTS,Чернокорень лекарственный,Cynoglossum officinale,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2493220,BIRDS,Зелёная пересмешка,Hippolais icterina,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7339315,PLANTS,Селезеночник очереднолистный,Chrysosplenium alternifolium,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2705290,PLANTS,Овёс посевной,Avena sativa,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2481119,BIRDS,Черная крачка,Chlidonias niger,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-6364031,PLANTS,Ясколка костенцовая,Cerastium holosteoides,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2888943,PLANTS,Щавель конский,Rumex confertus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5359047,PLANTS,Клевер горный,Trifolium montanum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-9409796,BIRDS,Чёрная ворона,Corvus corone,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3172049,PLANTS,Вероника лекарственная,Veronica officinalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2768885,PLANTS,Спаржа лекарственная,Asparagus officinalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2926759,PLANTS,Шлемник обыкновенный,Scutellaria galericulata,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2480500,BIRDS,Орел-могильник,Aquila heliaca,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2914642,PLANTS,Подмаренник душистый,Galium odoratum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5384501,PLANTS,Мягковолосник водяной,Stellaria aquatica,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2704178,PLANTS,Мятлик луговой,Poa pratensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2888763,PLANTS,Валериана лекарственная,Valeriana officinalis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2497306,BIRDS,Ушастая сова,Asio otus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2869101,PLANTS,Белокрыльник болотный,Calla palustris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5739359,BIRDS,Северная бормотушка,Iduna caligata,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3134857,PLANTS,Бородавник обыкновенный,Lapsana communis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3940423,PLANTS,Хатьма тюрингенская,Malva thuringiaca,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-4486826,INSECTS,Клоп-солдатик,Pyrrhocoris apterus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2727195,PLANTS,Осока волосистая,Carex pilosa,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2482065,BIRDS,Черношейная поганка,Podiceps nigricollis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5289684,PLANTS,Щетинник зеленый,Setaria viridis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5289756,PLANTS,Двукисточник тростниковый,Phalaris arundinacea,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5359246,PLANTS,Клевер пашенный,Trifolium arvense,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3039285,PLANTS,Облепиха крушиновидная,Hippophae rhamnoides,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2730185,PLANTS,Пушица влагалищная,Eriophorum vaginatum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7103891,PLANTS,Ива трехтычинковая,Salix triandra,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2706052,PLANTS,Ячмень гривастый,Hordeum jubatum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5356522,PLANTS,Чина клубневая,Lathyrus tuberosus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3147080,PLANTS,Мелколепестник едкий,Erigeron acris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3034714,PLANTS,Тмин обыкновенный,Carum carvi,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2913130,PLANTS,Подмаренник болотный,Galium palustre,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3113745,PLANTS,Бодяк разнолистный,Cirsium heterophyllum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3033836,PLANTS,Живокость полевая,Delphinium consolida,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2890536,PLANTS,Герань болотная,Geranium palustre,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5298231,PLANTS,Ирис болотный,Iris pseudacorus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-6391461,PLANTS,Горец вьюнковый,Fallopia convolvulus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-7693914,PLANTS,Марьянник луговой,Melampyrum pratense,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3063016,PLANTS,Пролесник многолетний,Mercurialis perennis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5415024,PLANTS,Зубчатка обыкновенная,Odontites vulgaris,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2992051,PLANTS,Княженика арктическая,Rubus arcticus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3002003,PLANTS,Репейничек волосистый,Agrimonia pilosa,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2701599,PLANTS,Ситник сплюснутый,Juncus compressus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2864467,PLANTS,Сусак зонтичный,Butomus umbellatus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2492605,BIRDS,Малая мухоловка,Ficedula parva,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2497509,BIRDS,Длиннохвостая неясыть,Strix uralensis,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2487385,BIRDS,Ремез,Remiz pendulinus,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-3189843,PLANTS,Клён татарский,Acer tataricum,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2704922,PLANTS,Овсяница красная,Festuca rubra,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5390618,PLANTS,Пупавка красильная,Cota tinctoria,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5384781,PLANTS,Смолёвка поникшая,Silene nutans,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5334242,PLANTS,Жимолость татарская,Lonicera tatarica,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5333436,PLANTS,Болотный мирт,Chamaedaphne calyculata,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-2498415,BIRDS,Удод,Upupa epops,,False,PARTIALLY_VERIFIED,0,,manual_review
+ru-gbif-5334269,PLANTS,Жимолость голубая,Lonicera caerulea,,False,PARTIALLY_VERIFIED,0,,manual_review

@@ -1,0 +1,9 @@
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { p ->
+        p.tasks.withType(Test).configureEach {
+            maxParallelForks = 1
+            forkEvery = 1L
+            System.getenv('R62_CLASSES').split(',').each { include "**/${it}.class" }
+        }
+    }
+}

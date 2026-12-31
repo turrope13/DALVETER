@@ -1,0 +1,1001 @@
+id,title,category,latin,gbif,gbif_key,accepted_key,rank,status,name_result,bundled_count,response_count,secondary,secondary_name,secondary_match,secondary_status,secondary_key,flags,disposition
+fish-perch-eu,Окунь речной,FISH,Perca fluviatilis,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Perca%20fluviatilis,Perca fluviatilis,EXACT,ACCEPTED,8140485,PRIMARY_manual | TAXONOMY_manual | no_name_match,HOLD
+fish-pike,Щука,FISH,Esox lucius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Esox%20lucius,Esox lucius,EXACT,ACCEPTED,2346633,literal_only,HOLD
+fish-zander,Судак,FISH,Sander lucioperca,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sander%20lucioperca,Sander lucioperca,EXACT,ACCEPTED,2382155,literal_only | media_check,HOLD
+bird-mallard,Кряква,BIRDS,Anas platyrhynchos,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Anas%20platyrhynchos,Anas platyrhynchos,EXACT,ACCEPTED,9761484,PRIMARY_manual | TAXONOMY_manual | no_name_match,HOLD
+bird-capercaillie,Глухарь,BIRDS,Tetrao urogallus,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Tetrao%20urogallus,Tetrao urogallus,EXACT,ACCEPTED,2473577,PRIMARY_manual | TAXONOMY_manual | no_name_match,HOLD
+bird-whooper-swan,Лебедь-кликун,BIRDS,Cygnus cygnus,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Cygnus%20cygnus,Cygnus cygnus,EXACT,ACCEPTED,2498347,PRIMARY_manual | TAXONOMY_manual | no_name_match | media_check,HOLD
+mammal-moose,Лось,MAMMALS,Alces alces,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Alces%20alces,Alces alces,EXACT,ACCEPTED,2440940,literal_only,HOLD
+mammal-red-fox,Лисица обыкновенная,MAMMALS,Vulpes vulpes,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Vulpes%20vulpes,Vulpes vulpes,EXACT,ACCEPTED,5219243,literal_only,HOLD
+mammal-brown-bear,Бурый медведь: наблюдение с дистанции,MAMMALS,Ursus arctos,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Ursus%20arctos,Ursus arctos,EXACT,ACCEPTED,2433433,literal_only | media_check,HOLD
+plant-berries-caution,Ягоды: безопасное определение прежде сбора,PLANTS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check | specialist,HOLD
+plant-conifers,Сосна и ель: первые признаки для наблюдения,PLANTS,,,,,,,no_name_match,,,,,,,,no_name_match | media_check | specialist,HOLD
+tracks-hoofprints,Копытные следы: что можно и нельзя заключить,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-fox,Следы лисицы,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-hare,Заячья дорожка на снегу,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-layering,Одежда слоями для переменчивой погоды,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-day-pack,Проверка дневного рюкзака,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-first-outing,Первый выход: маршрут и план возврата,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guide-leave-no-trace,Бережное наблюдение за природой,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+season-finland-overview,Сезоны природы России: как читать местные признаки,SEASONAL,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+safety-emergency-plan,Экстренная связь в России,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+safety-cold-water,Холодная вода и риск переохлаждения,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | SAFETY_GUIDANCE_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+rules-fishing-official-check,Рыбалка в России: как проверить ограничения,REGULATIONS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+rules-hunting-official-check,Охота в России: как проверить документы и территорию,REGULATIONS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo | specialist,HOLD
+fish-roach,Плотва,FISH,Rutilus rutilus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Rutilus%20rutilus,Rutilus rutilus,EXACT,ACCEPTED,2359706,literal_only | media_check,HOLD
+fish-bream,Лещ,FISH,Abramis brama,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Abramis%20brama,Abramis brama,EXACT,ACCEPTED,9809222,literal_only | media_check,HOLD
+bird-common-crane,Серый журавль,BIRDS,Grus grus,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Grus%20grus,Grus grus,EXACT,ACCEPTED,2474950,PRIMARY_manual | TAXONOMY_manual | no_name_match,HOLD
+bird-great-spotted-woodpecker,Большой пёстрый дятел,BIRDS,Dendrocopos major,Dendrocopos major,2477968,,SPECIES,ACCEPTED,exact_name_only,,121695,,,,,,media_check,HOLD
+mammal-eurasian-lynx,Рысь,MAMMALS,Lynx lynx,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Lynx%20lynx,Lynx lynx,EXACT,ACCEPTED,2435240,literal_only | media_check,HOLD
+mammal-eurasian-beaver,Обыкновенный бобр,MAMMALS,Castor fiber,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Castor%20fiber,Castor fiber,EXACT,ACCEPTED,4409131,literal_only,HOLD
+plant-birch,Берёзы,PLANTS,,Betula,2875008,,GENUS,ACCEPTED,check_rank,,90703,,,,,,check_rank | media_check | specialist,HOLD
+plant-sphagnum,Сфагновые мхи,PLANTS,,Sphagnum,2668958,,GENUS,ACCEPTED,check_rank,,37516,,,,,,check_rank | media_check | specialist,HOLD
+tracks-beaver-signs,Признаки присутствия бобра,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-nature-observation,Дневник наблюдений природы,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-pack-fit,Настройка рюкзака,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-footwear,Обувь для маршрута,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-offline-navigation,Офлайн-навигация,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-route-review,Проверка маршрута перед выходом,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guide-field-notes,Полевые записи,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check,HOLD
+guide-water-planning,Планирование запаса воды,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+season-spring-thaw,Весенняя распутица,SEASONAL,,,,,,,not_applicable,,,,,,,,PRIMARY_http_500 | SAFETY_GUIDANCE_http_500 | non_taxonomic_scope | no_photo,HOLD
+season-autumn-daylight,Осенний световой день,SEASONAL,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-trip-review,Разбор завершённого похода,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+fish-tench,Линь,FISH,Tinca tinca,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tinca%20tinca,Tinca tinca,EXACT,ACCEPTED,2362524,literal_only,HOLD
+fish-ruff,Ёрш,FISH,Gymnocephalus cernua,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Gymnocephalus%20cernua,Gymnocephalus cernua,EXACT,ACCEPTED,5209574,literal_only,HOLD
+fish-burbot,Налим,FISH,Lota lota,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Lota%20lota,Lota lota,EXACT,ACCEPTED,2415460,literal_only | media_check,HOLD
+fish-crucian,Золотой карась,FISH,Carassius carassius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Carassius%20carassius,Carassius carassius,EXACT,ACCEPTED,2366645,literal_only | media_check,HOLD
+fish-bleak,Уклейка,FISH,Alburnus alburnus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Alburnus%20alburnus,Alburnus alburnus,EXACT,ACCEPTED,2362925,literal_only | media_check,HOLD
+fish-ide,Язь,FISH,Leuciscus idus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Leuciscus%20idus,Leuciscus idus,EXACT,ACCEPTED,4409643,literal_only,HOLD
+fish-chub,Голавль,FISH,Squalius cephalus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Squalius%20cephalus,Squalius cephalus,EXACT,ACCEPTED,2365685,literal_only | media_check,HOLD
+fish-rudd,Краснопёрка,FISH,Scardinius erythrophthalmus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Scardinius%20erythrophthalmus,Scardinius erythrophthalmus,EXACT,ACCEPTED,2362635,literal_only | media_check,HOLD
+fish-whitefish,Сиги,FISH,,Coregonus,2350934,,GENUS,ACCEPTED,check_rank,,14551,,,,,,check_rank | media_check,HOLD
+fish-grayling,Хариус,FISH,Thymallus thymallus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Thymallus%20thymallus,Thymallus thymallus,EXACT,ACCEPTED,5203999,literal_only | media_check,HOLD
+fish-salmon,Атлантический лосось,FISH,Salmo salar,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Salmo%20salar,Salmo salar,EXACT,ACCEPTED,7595433,literal_only | media_check,HOLD
+fish-trout,Кумжа,FISH,Salmo trutta,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Salmo%20trutta,Salmo trutta,EXACT,ACCEPTED,8215487,literal_only | media_check,HOLD
+birds-teal,Чирок-свистунок,BIRDS,Anas crecca,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Anas%20crecca,Anas crecca,EXACT,ACCEPTED,8214667,literal_only | media_check,HOLD
+birds-goldeneye,Обыкновенный гоголь,BIRDS,Bucephala clangula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Bucephala%20clangula,Bucephala clangula,EXACT,ACCEPTED,2498326,literal_only,HOLD
+birds-tufted-duck,Хохлатая чернеть,BIRDS,Aythya fuligula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Aythya%20fuligula,Aythya fuligula,EXACT,ACCEPTED,2498261,literal_only,HOLD
+birds-goosander,Большой крохаль,BIRDS,Mergus merganser,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mergus%20merganser,Mergus merganser,EXACT,ACCEPTED,9537647,literal_only,HOLD
+birds-black-grouse,Тетерев,BIRDS,Lyrurus tetrix,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Lyrurus%20tetrix,Lyrurus tetrix,EXACT,ACCEPTED,2473682,literal_only | media_check,HOLD
+birds-hazel-grouse,Рябчик,BIRDS,Tetrastes bonasia,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tetrastes%20bonasia,Tetrastes bonasia,EXACT,ACCEPTED,2473663,literal_only,HOLD
+birds-willow-ptarmigan,Белая куропатка,BIRDS,Lagopus lagopus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Lagopus%20lagopus,Lagopus lagopus,EXACT,ACCEPTED,2473421,literal_only,HOLD
+birds-white-tailed-eagle,Орлан-белохвост,BIRDS,Haliaeetus albicilla,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Haliaeetus%20albicilla,Haliaeetus albicilla,EXACT,ACCEPTED,2480449,literal_only,HOLD
+birds-osprey,Скопа,BIRDS,Pandion haliaetus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Pandion%20haliaetus,Pandion haliaetus,EXACT,ACCEPTED,2480726,literal_only,HOLD
+birds-raven,Ворон,BIRDS,Corvus corax,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Corvus%20corax,Corvus corax,EXACT,ACCEPTED,2482492,literal_only | media_check,HOLD
+birds-jay,Сойка,BIRDS,Garrulus glandarius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Garrulus%20glandarius,Garrulus glandarius,EXACT,ACCEPTED,5229493,literal_only,HOLD
+birds-magpie,Сорока,BIRDS,Pica pica,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Pica%20pica,Pica pica,EXACT,ACCEPTED,5229490,literal_only,HOLD
+birds-great-tit,Большая синица,BIRDS,Parus major,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Parus%20major,Parus major,EXACT,ACCEPTED,9705453,literal_only,HOLD
+birds-blue-tit,Лазоревка,BIRDS,Cyanistes caeruleus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Cyanistes%20caeruleus,Cyanistes caeruleus,EXACT,ACCEPTED,2487879,literal_only,HOLD
+birds-bullfinch,Снегирь,BIRDS,Pyrrhula pyrrhula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Pyrrhula%20pyrrhula,Pyrrhula pyrrhula,EXACT,ACCEPTED,2494543,literal_only,HOLD
+birds-blackbird,Чёрный дрозд,BIRDS,Turdus merula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Turdus%20merula,Turdus merula,EXACT,ACCEPTED,2490719,literal_only | media_check,HOLD
+birds-fieldfare,Рябинник,BIRDS,Turdus pilaris,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Turdus%20pilaris,Turdus pilaris,EXACT,ACCEPTED,2490737,literal_only,HOLD
+birds-cuckoo,Обыкновенная кукушка,BIRDS,Cuculus canorus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Cuculus%20canorus,Cuculus canorus,EXACT,ACCEPTED,5231918,literal_only,HOLD
+birds-tawny-owl,Серая неясыть,BIRDS,Strix aluco,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Strix%20aluco,Strix aluco,EXACT,ACCEPTED,9282206,literal_only,HOLD
+birds-great-grey-owl,Бородатая неясыть,BIRDS,Strix nebulosa,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Strix%20nebulosa,Strix nebulosa,EXACT,ACCEPTED,2497522,literal_only,HOLD
+birds-black-woodpecker,Желна,BIRDS,Dryocopus martius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Dryocopus%20martius,Dryocopus martius,EXACT,ACCEPTED,2477872,literal_only,HOLD
+birds-kingfisher,Обыкновенный зимородок,BIRDS,Alcedo atthis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Alcedo%20atthis,Alcedo atthis,EXACT,ACCEPTED,2475532,literal_only,HOLD
+mammals-wolf,Волк,MAMMALS,Canis lupus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Canis%20lupus,Canis lupus,EXACT,ACCEPTED,5219173,literal_only,HOLD
+mammals-roe-deer,Европейская косуля,MAMMALS,Capreolus capreolus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Capreolus%20capreolus,Capreolus capreolus,EXACT,ACCEPTED,5220126,literal_only,HOLD
+mammals-red-deer,Благородный олень,MAMMALS,Cervus elaphus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Cervus%20elaphus,Cervus elaphus,EXACT,ACCEPTED,2440958,literal_only,HOLD
+mammals-wild-boar,Кабан,MAMMALS,Sus scrofa,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sus%20scrofa,Sus scrofa,EXACT,ACCEPTED,7705930,literal_only,HOLD
+mammals-mountain-hare,Заяц-беляк,MAMMALS,Lepus timidus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Lepus%20timidus,Lepus timidus,EXACT,ACCEPTED,2436756,literal_only,HOLD
+mammals-brown-hare,Заяц-русак,MAMMALS,Lepus europaeus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Lepus%20europaeus,Lepus europaeus,EXACT,ACCEPTED,7952072,literal_only,HOLD
+mammals-squirrel,Обыкновенная белка,MAMMALS,Sciurus vulgaris,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sciurus%20vulgaris,Sciurus vulgaris,EXACT,ACCEPTED,8211070,literal_only,HOLD
+mammals-otter,Выдра,MAMMALS,Lutra lutra,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Lutra%20lutra,Lutra lutra,EXACT,ACCEPTED,2433753,literal_only,HOLD
+mammals-badger,Барсук,MAMMALS,Meles meles,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Meles%20meles,Meles meles,EXACT,ACCEPTED,2433875,literal_only | media_check,HOLD
+mammals-pine-marten,Лесная куница,MAMMALS,Martes martes,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Martes%20martes,Martes martes,EXACT,ACCEPTED,5218878,literal_only,HOLD
+mammals-stoat,Горностай,MAMMALS,Mustela erminea,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mustela%20erminea,Mustela erminea,EXACT,ACCEPTED,5219019,literal_only | media_check,HOLD
+mammals-weasel,Ласка,MAMMALS,Mustela nivalis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mustela%20nivalis,Mustela nivalis,EXACT,ACCEPTED,5218987,literal_only,HOLD
+mammals-raccoon-dog,Енотовидная собака,MAMMALS,Nyctereutes procyonoides,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Nyctereutes%20procyonoides,Nyctereutes procyonoides,EXACT,ACCEPTED,2434552,literal_only,HOLD
+mammals-hedgehog,Европейский ёж,MAMMALS,Erinaceus europaeus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Erinaceus%20europaeus,Erinaceus europaeus,EXACT,ACCEPTED,5219616,literal_only | media_check,HOLD
+plants-pine,Сосна обыкновенная,PLANTS,Pinus sylvestris,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Pinus%20sylvestris,Pinus sylvestris,EXACT,ACCEPTED,5285637,literal_only | media_check | specialist,HOLD
+plants-spruce,Ель европейская,PLANTS,Picea abies,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Picea%20abies,Picea abies,EXACT,ACCEPTED,5284884,literal_only | media_check | specialist,HOLD
+plants-aspen,Осина,PLANTS,Populus tremula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Populus%20tremula,Populus tremula,EXACT,ACCEPTED,3040249,literal_only | media_check | specialist,HOLD
+plants-alder,Ольха,PLANTS,,Alnus,2876099,,GENUS,ACCEPTED,check_rank,,31318,,,,,,check_rank | media_check | specialist,HOLD
+plants-rowan,Рябина обыкновенная,PLANTS,Sorbus aucuparia,Sorbus aucuparia,3012167,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-juniper,Можжевельник обыкновенный,PLANTS,Juniperus communis,Juniperus communis,2684709,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-willow,Ивы,PLANTS,,Salix,3039576,,GENUS,ACCEPTED,check_rank,,159945,,,,,,check_rank | no_photo | specialist,HOLD
+plants-bilberry,Черника,PLANTS,Vaccinium myrtillus,Vaccinium myrtillus,2882833,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,no_photo | specialist,HOLD
+plants-lingonberry,Брусника,PLANTS,Vaccinium vitis-idaea,Vaccinium vitis-idaea,2882835,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-cranberry,Клюква,PLANTS,,,,,,,literal_only,,,,,,,,literal_only | media_check | specialist,HOLD
+plants-cloudberry,Морошка,PLANTS,Rubus chamaemorus,Rubus chamaemorus,2998290,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-heather,Вереск обыкновенный,PLANTS,Calluna vulgaris,Calluna vulgaris,2882482,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-horsetail,Хвощи,PLANTS,,Equisetum,2687913,,GENUS,ACCEPTED,check_rank,,85261,,,,,,check_rank | media_check | specialist,HOLD
+plants-reindeer-lichen,Кустистые лишайники,PLANTS,,,,,,,no_name_match,,,,,,,,no_name_match | media_check | specialist,HOLD
+tracks-squirrel-signs,Следы белки,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-boar-signs,Следы кабана,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-deer-signs,Следы оленевых,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-bird-tracks,Следы птиц,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-woodpecker-signs,Признаки активности дятлов,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-animal-trail,Звериные тропы,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check,HOLD
+tracks-track-photo,Фотографирование следов,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-track-weather,Влияние погоды на следы,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+birds-chaffinch,Зяблик,BIRDS,Fringilla coelebs,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Fringilla%20coelebs,Fringilla coelebs,EXACT,ACCEPTED,2494422,literal_only,HOLD
+birds-brambling,Вьюрок,BIRDS,Fringilla montifringilla,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Fringilla%20montifringilla,Fringilla montifringilla,EXACT,ACCEPTED,2494441,literal_only,HOLD
+birds-greenfinch,Зеленушка,BIRDS,Chloris chloris,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Chloris%20chloris,,NONE,,,literal_only | check_secondary,HOLD
+birds-goldfinch,Щегол,BIRDS,Carduelis carduelis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Carduelis%20carduelis,Carduelis carduelis,EXACT,ACCEPTED,2494686,literal_only | media_check,HOLD
+birds-siskin,Чиж,BIRDS,Spinus spinus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Spinus%20spinus,Spinus spinus,EXACT,ACCEPTED,6092830,literal_only,HOLD
+birds-waxwing,Свиристель,BIRDS,Bombycilla garrulus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Bombycilla%20garrulus,Bombycilla garrulus,EXACT,ACCEPTED,2484605,literal_only | media_check,HOLD
+birds-nuthatch,Поползень,BIRDS,Sitta europaea,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sitta%20europaea,Sitta europaea,EXACT,ACCEPTED,2484916,literal_only,HOLD
+birds-treecreeper,Обыкновенная пищуха,BIRDS,Certhia familiaris,Certhia familiaris,2487603,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+birds-robin,Зарянка,BIRDS,Erithacus rubecula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Erithacus%20rubecula,Erithacus rubecula,EXACT,ACCEPTED,2492462,literal_only,HOLD
+birds-redstart,Обыкновенная горихвостка,BIRDS,Phoenicurus phoenicurus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Phoenicurus%20phoenicurus,Phoenicurus phoenicurus,EXACT,ACCEPTED,5739317,literal_only | media_check,HOLD
+birds-wagtail,Белая трясогузка,BIRDS,Motacilla alba,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Motacilla%20alba,Motacilla alba,EXACT,ACCEPTED,9687165,literal_only | media_check,HOLD
+birds-starling,Обыкновенный скворец,BIRDS,Sturnus vulgaris,Sturnus vulgaris,9809229,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,no_photo,HOLD
+birds-lapwing,Чибис,BIRDS,Vanellus vanellus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Vanellus%20vanellus,Vanellus vanellus,EXACT,ACCEPTED,2480242,literal_only | media_check,HOLD
+birds-curlew,Большой кроншнеп,BIRDS,Numenius arquata,Numenius arquata,2481792,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+birds-snipe,Бекас,BIRDS,Gallinago gallinago,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Gallinago%20gallinago,Gallinago gallinago,EXACT,ACCEPTED,2481819,literal_only | media_check,HOLD
+birds-woodcock,Вальдшнеп,BIRDS,Scolopax rusticola,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Scolopax%20rusticola,Scolopax rusticola,EXACT,ACCEPTED,2481700,literal_only,HOLD
+birds-grey-heron,Серая цапля,BIRDS,Ardea cinerea,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Ardea%20cinerea,Ardea cinerea,EXACT,ACCEPTED,9797180,literal_only | media_check,HOLD
+birds-cormorant,Большой баклан,BIRDS,Phalacrocorax carbo,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Phalacrocorax%20carbo,Phalacrocorax carbo,EXACT,ACCEPTED,2481890,literal_only,HOLD
+birds-common-tern,Речная крачка,BIRDS,Sterna hirundo,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sterna%20hirundo,Sterna hirundo,EXACT,ACCEPTED,9367409,literal_only | media_check,HOLD
+birds-black-headed-gull,Озёрная чайка,BIRDS,Chroicocephalus ridibundus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Chroicocephalus%20ridibundus,Chroicocephalus ridibundus,EXACT,ACCEPTED,6065824,literal_only,HOLD
+birds-common-gull,Сизая чайка,BIRDS,Larus canus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Larus%20canus,Larus canus,EXACT,ACCEPTED,7982160,literal_only,HOLD
+birds-eider,Обыкновенная гага,BIRDS,Somateria mollissima,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Somateria%20mollissima,Somateria mollissima,EXACT,ACCEPTED,2498352,literal_only,HOLD
+birds-mute-swan,Лебедь-шипун,BIRDS,Cygnus olor,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Cygnus%20olor,Cygnus olor,EXACT,ACCEPTED,2498343,literal_only,HOLD
+birds-greylag,Серый гусь,BIRDS,Anser anser,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Anser%20anser,Anser anser,EXACT,ACCEPTED,2498036,literal_only | media_check,HOLD
+birds-barnacle-goose,Белощёкая казарка,BIRDS,Branta leucopsis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Branta%20leucopsis,Branta leucopsis,EXACT,ACCEPTED,5232464,literal_only | media_check,HOLD
+birds-kestrel,Обыкновенная пустельга,BIRDS,Falco tinnunculus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Falco%20tinnunculus,Falco tinnunculus,EXACT,ACCEPTED,9616058,literal_only | media_check,HOLD
+birds-sparrowhawk,Перепелятник,BIRDS,Accipiter nisus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Accipiter%20nisus,Accipiter nisus,EXACT,ACCEPTED,2480637,literal_only,HOLD
+birds-buzzard,Обыкновенный канюк,BIRDS,Buteo buteo,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Buteo%20buteo,Buteo buteo,EXACT,ACCEPTED,2480537,literal_only,HOLD
+fish-eel,Европейский угорь,FISH,Anguilla anguilla,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Anguilla%20anguilla,Anguilla anguilla,EXACT,ACCEPTED,5212973,literal_only | media_check,HOLD
+fish-smelt,Европейская корюшка,FISH,Osmerus eperlanus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Osmerus%20eperlanus,Osmerus eperlanus,EXACT,ACCEPTED,2410854,literal_only | media_check,HOLD
+fish-vendace,Ряпушка,FISH,Coregonus albula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Coregonus%20albula,Coregonus albula,EXACT,ACCEPTED,2351027,literal_only | media_check,HOLD
+fish-stickleback,Трёхиглая колюшка,FISH,Gasterosteus aculeatus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Gasterosteus%20aculeatus,Gasterosteus aculeatus,EXACT,ACCEPTED,4286327,literal_only | media_check,HOLD
+fish-nine-spined,Девятииглая колюшка,FISH,Pungitius pungitius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Pungitius%20pungitius,Pungitius pungitius,EXACT,ACCEPTED,5739510,literal_only | media_check,HOLD
+fish-flounder,Речная камбала,FISH,Platichthys flesus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Platichthys%20flesus,Platichthys flesus,EXACT,ACCEPTED,2409330,literal_only,HOLD
+fish-herring,Атлантическая сельдь,FISH,Clupea harengus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Clupea%20harengus,Clupea harengus,EXACT,ACCEPTED,8351946,literal_only | media_check,HOLD
+fish-sprat,Европейский шпрот,FISH,Sprattus sprattus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sprattus%20sprattus,Sprattus sprattus,EXACT,ACCEPTED,2413452,literal_only,HOLD
+fish-gudgeon,Обыкновенный пескарь,FISH,Gobio gobio,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Gobio%20gobio,Gobio gobio,EXACT,ACCEPTED,4409628,literal_only | media_check,HOLD
+fish-dace,Елец,FISH,Leuciscus leuciscus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Leuciscus%20leuciscus,Leuciscus leuciscus,EXACT,ACCEPTED,4409641,literal_only | media_check,HOLD
+fish-silver-bream,Густера,FISH,Blicca bjoerkna,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Blicca%20bjoerkna,Blicca bjoerkna,EXACT,ACCEPTED,2359471,literal_only,HOLD
+fish-asp,Жерех,FISH,Leuciscus aspius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Leuciscus%20aspius,Leuciscus aspius,EXACT,ACCEPTED,5851603,literal_only | media_check,HOLD
+plants-oak,Дуб черешчатый,PLANTS,Quercus robur,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Quercus%20robur,Quercus robur,EXACT,ACCEPTED,2878688,literal_only | media_check | specialist,HOLD
+plants-maple,Клён остролистный,PLANTS,Acer platanoides,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Acer%20platanoides,Acer platanoides,EXACT,ACCEPTED,3189846,literal_only | media_check | specialist,HOLD
+plants-lime,Липа мелколистная,PLANTS,Tilia cordata,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tilia%20cordata,Tilia cordata,EXACT,ACCEPTED,3152047,literal_only | specialist,HOLD
+plants-ash,Ясень обыкновенный,PLANTS,Fraxinus excelsior,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Fraxinus%20excelsior,Fraxinus excelsior,EXACT,ACCEPTED,3172358,literal_only | media_check | specialist,HOLD
+plants-bird-cherry,Черёмуха обыкновенная,PLANTS,Prunus padus,Prunus padus,3021037,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-hazel,Лещина обыкновенная,PLANTS,Corylus avellana,Corylus avellana,2875979,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-blackcurrant,Смородина чёрная,PLANTS,Ribes nigrum,Ribes nigrum,2986192,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-raspberry,Малина обыкновенная,PLANTS,Rubus idaeus,Rubus idaeus,2993094,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-wild-strawberry,Земляника лесная,PLANTS,Fragaria vesca,Fragaria vesca,3029817,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-wood-sorrel,Кислица обыкновенная,PLANTS,Oxalis acetosella,Oxalis acetosella,8211958,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-lily-valley,Ландыш майский,PLANTS,Convallaria majalis,Convallaria majalis,7459480,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-baneberry,Воронец колосистый,PLANTS,Actaea spicata,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Actaea%20spicata,Actaea spicata,EXACT,ACCEPTED,5371473,literal_only | media_check | specialist,HOLD
+plants-daphne,Волчеягодник весной — цветки на ветвях,PLANTS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check | specialist,HOLD
+plants-nettle,Крапива двудомная,PLANTS,Urtica dioica,Urtica dioica,7960979,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,specialist,HOLD
+plants-fireweed,Иван-чай узколистный,PLANTS,Chamaenerion angustifolium,Chamaenerion angustifolium,6428353,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-meadowsweet,Таволга вязолистная,PLANTS,Filipendula ulmaria,Filipendula ulmaria,2987999,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-yarrow,Тысячелистник обыкновенный,PLANTS,Achillea millefolium,Achillea millefolium,3120060,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-dandelion,Одуванчики,PLANTS,,Taraxacum,7787708,,GENUS,ACCEPTED,check_rank,,51434,,,,,,check_rank | media_check | specialist,HOLD
+plants-reed,Тростник обыкновенный,PLANTS,Phragmites australis,Phragmites australis,5290149,,SPECIES,ACCEPTED,exact_name_only,,22514,,,,,,no_photo | specialist,HOLD
+plants-water-lily,Кувшинки,PLANTS,,Nymphaea,2882411,,GENUS,ACCEPTED,check_rank,,7366,,,,,,check_rank | media_check | specialist,HOLD
+plants-yellow-water-lily,Кубышка жёлтая,PLANTS,Nuphar lutea,Nuphar lutea,7551339,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,no_photo | specialist,HOLD
+plants-sundew,Росянки,PLANTS,,Drosera,3190721,,GENUS,ACCEPTED,check_rank,,8281,,,,,,check_rank | media_check | specialist,HOLD
+plants-bog-rosemary,Подбел многолистный,PLANTS,Andromeda polifolia,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Andromeda%20polifolia,Andromeda polifolia,EXACT,ACCEPTED,5333413,literal_only | media_check | specialist,HOLD
+plants-clubmoss,Плауны,PLANTS,,,,,,,no_name_match,,,,,,,,no_name_match | media_check | specialist,HOLD
+plants-polytrichum,Кукушкин лён,PLANTS,,Polytrichum,2683053,,GENUS,ACCEPTED,check_rank,,15939,,,,,,check_rank | media_check | specialist,HOLD
+mammals-mink,Американская норка,MAMMALS,Neovison vison,Neovison vison,2433652,5218823,SPECIES,SYNONYM,check_status,,200,,,,,,check_status | media_check,HOLD
+mammals-polecat,Лесной хорёк,MAMMALS,Mustela putorius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mustela%20putorius,Mustela putorius,EXACT,ACCEPTED,5218911,literal_only | media_check,HOLD
+mammals-water-vole,Водяная полёвка,MAMMALS,Arvicola amphibius,Arvicola amphibius,4265185,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-bank-vole,Рыжая полёвка,MAMMALS,Clethrionomys glareolus,Clethrionomys glareolus,2439140,5706764,SPECIES,HOMOTYPIC_SYNONYM,check_status,,6462,,,,,,check_status | media_check,HOLD
+mammals-wood-mouse,Лесная мышь,MAMMALS,Apodemus sylvaticus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Apodemus%20sylvaticus,Apodemus sylvaticus,EXACT,ACCEPTED,2437760,literal_only,HOLD
+mammals-shrew,Обыкновенная бурозубка,MAMMALS,Sorex araneus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sorex%20araneus,Sorex araneus,EXACT,ACCEPTED,8316400,literal_only,HOLD
+mammals-mole,Европейский крот,MAMMALS,Talpa europaea,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Talpa%20europaea,Talpa europaea,EXACT,ACCEPTED,7872906,literal_only | media_check,HOLD
+mammals-bat,Летучие мыши,MAMMALS,,Chiroptera,734,,ORDER,ACCEPTED,check_rank,,9756,,,,,,check_rank | media_check,HOLD
+mammals-ringed-seal,Кольчатая нерпа,MAMMALS,Pusa hispida,Pusa hispida,5219369,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-grey-seal,Серый тюлень,MAMMALS,Halichoerus grypus,Halichoerus grypus,2434806,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,,HOLD
+tracks-snow-track,Следы на снегу,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check,HOLD
+tracks-mud-track,Следы на влажном грунте,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-feather-find,Найденные перья,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-pellet-find,Погадки птиц,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-bark-rub,Потёртости коры,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-feeding-sign,Следы кормления,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-headlamp,Налобный фонарь,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check,HOLD
+gear-powerbank,Внешний аккумулятор,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check,HOLD
+gear-drybag,Гермомешок,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check,HOLD
+gear-rainwear,Дождевая одежда,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-gloves,Походные перчатки,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-socks,Походные носки,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-trekking-poles,Треккинговые палки,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check,HOLD
+gear-sleeping-pad,Туристический коврик,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-sleeping-bag,Спальный мешок,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-tent,Палатка,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | media_check,HOLD
+gear-repair-kit,Ремонтный комплект,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-compass,Компас,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-map-case,Защита бумажной карты,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-binoculars,Бинокль,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-camera,Камера для наблюдений,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-water-container,Ёмкость для питьевой воды,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-first-aid-kit,Походная аптечка,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-whistle,Сигнальный свисток,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-reflective,Светоотражающие элементы,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+gear-gear-check,Проверка снаряжения,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-packing-list,Список вещей,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guides-group-plan,Подготовка группового выхода,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guides-turnaround,Время разворота,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-offline-check,Проверка телефона без сети,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-photo-scale,Масштаб на полевой фотографии,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-photo-light,Свет при наблюдениях,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-birdwatching,Наблюдение за птицами,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-forest-observation,Наблюдение в лесу,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-shore-observation,Наблюдение с берега,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_http_500 | SAFETY_GUIDANCE_http_500 | non_taxonomic_scope | no_photo,HOLD
+guides-phenology,Фенологический дневник,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guides-repeat-observation,Повторные наблюдения,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guides-uncertain-id,Неуверенное определение вида,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_challenge | non_taxonomic_scope | no_photo,HOLD
+guides-privacy-nature,Приватность природных наблюдений,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guides-route-alternatives,Запасные маршруты,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-rest-planning,Планирование остановок,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-waste-pack,Возврат отходов,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-gear-drying,Просушка экипировки,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-trip-budget,Планирование расходов похода,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_http_302 | non_taxonomic_scope | no_photo,HOLD
+guides-field-log-quality,Качество полевых записей,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guides-map-reading,Чтение топографической карты,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+seasonal-winter-daylight,Зимний световой день,SEASONAL,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+seasonal-summer-heat,Летняя жара,SEASONAL,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+seasonal-autumn-rain,Осенние дожди,SEASONAL,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+seasonal-spring-birds,Весенние наблюдения птиц,SEASONAL,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+seasonal-autumn-migration,Осенние миграции,SEASONAL,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+seasonal-winter-tracks,Зимние следы,SEASONAL,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+seasonal-summer-insects,Летняя активность насекомых,SEASONAL,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+seasonal-spring-flowering,Весеннее цветение,SEASONAL,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+seasonal-autumn-leaves,Осенняя окраска листьев,SEASONAL,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+seasonal-freeze-thaw,Замерзание и оттаивание,SEASONAL,,,,,,,not_applicable,,,,,,,,PRIMARY_http_500 | SAFETY_GUIDANCE_http_500 | non_taxonomic_scope | no_photo,HOLD
+tracks-lynx-sign,Признаки присутствия рыси,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-wolf-sign,Признаки присутствия волка,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-otter-sign,Признаки присутствия выдры,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-marten-sign,Следы куньих,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-badger-sign,Признаки присутствия барсука,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-nest-observation,Найденное птичье гнездо,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-cone-sign,Обработанные шишки,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-track-series,Серия отпечатков,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-track-overlap,Перекрывающиеся следы,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+tracks-track-sketch,Зарисовка следа,TRACKS,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+plants-silver-birch,Берёза повислая,PLANTS,Betula pendula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Betula%20pendula,Betula pendula,EXACT,ACCEPTED,5331916,literal_only | specialist,HOLD
+plants-downy-birch,Берёза пушистая,PLANTS,Betula pubescens,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Betula%20pubescens,Betula pubescens,EXACT,ACCEPTED,9118014,literal_only | specialist,HOLD
+plants-grey-alder,Ольха серая,PLANTS,Alnus incana,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Alnus%20incana,Alnus incana,EXACT,ACCEPTED,9148577,literal_only | media_check | specialist,HOLD
+plants-black-alder,Ольха чёрная,PLANTS,Alnus glutinosa,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Alnus%20glutinosa,Alnus glutinosa,EXACT,ACCEPTED,2876213,literal_only | media_check | specialist,HOLD
+plants-goat-willow,Ива козья,PLANTS,Salix caprea,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Salix%20caprea,Salix caprea,EXACT,ACCEPTED,5372952,literal_only | specialist,HOLD
+plants-buckthorn,Крушина ломкая,PLANTS,Frangula alnus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Frangula%20alnus,Frangula alnus,EXACT,ACCEPTED,3039454,literal_only | media_check | specialist,HOLD
+plants-honeysuckle,Жимолость лесная,PLANTS,Lonicera xylosteum,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Lonicera%20xylosteum,Lonicera xylosteum,EXACT,ACCEPTED,5334259,literal_only | media_check | specialist,HOLD
+plants-twinflower,Линнея северная,PLANTS,Linnaea borealis,Linnaea borealis,5334220,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-may-lily,Майник двулистный,PLANTS,Maianthemum bifolium,Maianthemum bifolium,2769317,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-wood-anemone,Ветреница дубравная,PLANTS,Anemone nemorosa,Anemone nemorosa,3033263,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-hepatica,Печёночница благородная,PLANTS,Hepatica nobilis,Hepatica nobilis,5371699,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-marsh-marigold,Калужница болотная,PLANTS,Caltha palustris,Caltha palustris,5371685,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-globeflower,Купальница европейская,PLANTS,Trollius europaeus,Trollius europaeus,3033289,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-wood-geranium,Герань лесная,PLANTS,Geranium sylvaticum,Geranium sylvaticum,2891147,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-red-clover,Клевер луговой,PLANTS,Trifolium pratense,Trifolium pratense,8324121,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-white-clover,Клевер ползучий,PLANTS,Trifolium repens,Trifolium repens,5358748,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-plantain,Подорожник большой,PLANTS,Plantago major,Plantago major,3189767,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-coltsfoot,Мать-и-мачеха,PLANTS,Tussilago farfara,Tussilago farfara,3149879,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,specialist,HOLD
+plants-tansy,Пижма обыкновенная,PLANTS,Tanacetum vulgare,Tanacetum vulgare,3118274,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-mugwort,Полынь обыкновенная,PLANTS,Artemisia vulgaris,Artemisia vulgaris,3120946,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-angelica,Дягили,PLANTS,,,,,,,no_name_match,,,,,,,,PRIMARY_manual | TAXONOMY_manual | no_name_match | media_check | specialist,HOLD
+plants-cow-parsley,Купырь лесной,PLANTS,Anthriscus sylvestris,Anthriscus sylvestris,5371742,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-water-hemlock,Опасные зонтичные у воды — как избежать отравления,PLANTS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | SAFETY_GUIDANCE_manual | non_taxonomic_scope | media_check | specialist,HOLD
+plants-bogbean,Вахта трёхлистная,PLANTS,Menyanthes trifoliata,Menyanthes trifoliata,5341511,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,specialist,HOLD
+plants-marsh-cinquefoil,Сабельник болотный,PLANTS,Comarum palustre,Comarum palustre,3020532,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,specialist,HOLD
+plants-timothy,Тимофеевка луговая,PLANTS,Phleum pratense,Phleum pratense,9014945,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-orchard-grass,Ежа сборная,PLANTS,Dactylis glomerata,Dactylis glomerata,2705308,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-bracken,Орляк обыкновенный,PLANTS,Pteridium aquilinum,Pteridium aquilinum,5275012,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-male-fern,Щитовник мужской,PLANTS,Dryopteris filix-mas,Dryopteris filix-mas,5275132,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-lady-fern,Кочедыжник женский,PLANTS,Athyrium filix-femina,Athyrium filix-femina,5275044,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,specialist,HOLD
+plants-field-horsetail,Хвощ полевой,PLANTS,Equisetum arvense,Equisetum arvense,7924597,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-haircap-moss,Кукушкин лён обыкновенный,PLANTS,Polytrichum commune,Polytrichum commune,2683084,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plants-feather-moss,Плевроциум Шребера,PLANTS,Pleurozium schreberi,Pleurozium schreberi,2679715,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+birds-coal-tit,Московка,BIRDS,Periparus ater,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Periparus%20ater,Periparus ater,EXACT,ACCEPTED,2487871,literal_only,HOLD
+birds-crested-tit,Хохлатая синица,BIRDS,Lophophanes cristatus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Lophophanes%20cristatus,Lophophanes cristatus,EXACT,ACCEPTED,2487883,literal_only,HOLD
+birds-willow-tit,Пухляк,BIRDS,Poecile montanus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Poecile%20montanus,Poecile montanus,EXACT,ACCEPTED,2487866,literal_only,HOLD
+birds-long-tailed-tit,Ополовник,BIRDS,Aegithalos caudatus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Aegithalos%20caudatus,Aegithalos caudatus,EXACT,DOUBTFUL,2495000,literal_only | check_secondary,HOLD
+birds-goldcrest,Желтоголовый королёк,BIRDS,Regulus regulus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Regulus%20regulus,Regulus regulus,EXACT,ACCEPTED,2484596,literal_only,HOLD
+birds-wren,Крапивник,BIRDS,Troglodytes troglodytes,Troglodytes troglodytes,5231438,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+birds-dunnock,Лесная завирушка,BIRDS,Prunella modularis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Prunella%20modularis,Prunella modularis,EXACT,ACCEPTED,5231763,literal_only | media_check,HOLD
+birds-willow-warbler,Пеночка-весничка,BIRDS,Phylloscopus trochilus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Phylloscopus%20trochilus,Phylloscopus trochilus,EXACT,ACCEPTED,2493052,literal_only,HOLD
+birds-chiffchaff,Пеночка-теньковка,BIRDS,Phylloscopus collybita,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Phylloscopus%20collybita,Phylloscopus collybita,EXACT,ACCEPTED,2493091,literal_only,HOLD
+birds-wood-warbler,Пеночка-трещотка,BIRDS,Phylloscopus sibilatrix,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Phylloscopus%20sibilatrix,Phylloscopus sibillatrix,FUZZY,ACCEPTED,8128385,literal_only | check_secondary,HOLD
+birds-blackcap,Славка-черноголовка,BIRDS,Sylvia atricapilla,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sylvia%20atricapilla,Sylvia atricapilla,EXACT,ACCEPTED,2492956,literal_only | media_check,HOLD
+birds-garden-warbler,Садовая славка,BIRDS,Sylvia borin,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sylvia%20borin,Sylvia borin,EXACT,ACCEPTED,2492942,literal_only,HOLD
+birds-whitethroat,Серая славка,BIRDS,Curruca communis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Curruca%20communis,Curruca communis,EXACT,SYNONYM,10507373,literal_only | check_secondary | media_check,HOLD
+birds-pied-flycatcher,Мухоловка-пеструшка,BIRDS,Ficedula hypoleuca,Ficedula hypoleuca,2492606,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+birds-spotted-flycatcher,Серая мухоловка,BIRDS,Muscicapa striata,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Muscicapa%20striata,Muscicapa striata,EXACT,ACCEPTED,2492576,literal_only,HOLD
+birds-song-thrush,Певчий дрозд,BIRDS,Turdus philomelos,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Turdus%20philomelos,Turdus philomelos,EXACT,ACCEPTED,7901064,literal_only,HOLD
+birds-redwing,Белобровик,BIRDS,Turdus iliacus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Turdus%20iliacus,Turdus iliacus,EXACT,ACCEPTED,2490781,literal_only,HOLD
+birds-mistle-thrush,Дрозд-деряба,BIRDS,Turdus viscivorus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Turdus%20viscivorus,Turdus viscivorus,EXACT,ACCEPTED,2490774,literal_only,HOLD
+birds-yellowhammer,Обыкновенная овсянка,BIRDS,Emberiza citrinella,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Emberiza%20citrinella,Emberiza citrinella,EXACT,ACCEPTED,2491534,literal_only,HOLD
+birds-reed-bunting,Камышовая овсянка,BIRDS,Emberiza schoeniclus,Emberiza schoeniclus,2491557,,SPECIES,ACCEPTED,exact_name_only,,35605,,,,,,,HOLD
+birds-tree-pipit,Лесной конёк,BIRDS,Anthus trivialis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Anthus%20trivialis,Anthus trivialis,EXACT,ACCEPTED,2490246,literal_only | media_check,HOLD
+birds-meadow-pipit,Луговой конёк,BIRDS,Anthus pratensis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Anthus%20pratensis,Anthus pratensis,EXACT,ACCEPTED,2490266,literal_only | media_check,HOLD
+birds-skylark,Полевой жаворонок,BIRDS,Alauda arvensis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Alauda%20arvensis,Alauda arvensis,EXACT,ACCEPTED,8077224,literal_only,HOLD
+birds-barn-swallow,Деревенская ласточка,BIRDS,Hirundo rustica,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Hirundo%20rustica,Hirundo rustica,EXACT,ACCEPTED,9515886,literal_only,HOLD
+birds-house-martin,Городская ласточка,BIRDS,Delichon urbicum,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Delichon%20urbicum,Delichon urbicum,EXACT,ACCEPTED,2489214,literal_only,HOLD
+birds-sand-martin,Береговая ласточка,BIRDS,Riparia riparia,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Riparia%20riparia,Riparia riparia,EXACT,ACCEPTED,2489160,literal_only,HOLD
+birds-swift,Чёрный стриж,BIRDS,Apus apus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Apus%20apus,Apus apus,EXACT,ACCEPTED,5228676,literal_only,HOLD
+birds-wood-pigeon,Вяхирь,BIRDS,Columba palumbus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Columba%20palumbus,Columba palumbus,EXACT,ACCEPTED,2495455,literal_only,HOLD
+birds-stock-dove,Клинтух,BIRDS,Columba oenas,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Columba%20oenas,Columba oenas,EXACT,ACCEPTED,2495471,literal_only | media_check,HOLD
+birds-hooded-crow,Серая ворона,BIRDS,Corvus cornix,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Corvus%20cornix,Corvus cornix,EXACT,ACCEPTED,2482515,literal_only | media_check,HOLD
+birds-jackdaw,Галка,BIRDS,Coloeus monedula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Coloeus%20monedula,Coloeus monedula,EXACT,ACCEPTED,6100954,literal_only,HOLD
+birds-rook,Грач,BIRDS,Corvus frugilegus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Corvus%20frugilegus,Corvus frugilegus,EXACT,ACCEPTED,2482513,literal_only | media_check,HOLD
+birds-nutcracker,Кедровка,BIRDS,Nucifraga caryocatactes,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Nucifraga%20caryocatactes,Nucifraga caryocatactes,EXACT,ACCEPTED,2482613,literal_only | media_check,HOLD
+birds-crossbill,Клёст-еловик,BIRDS,Loxia curvirostra,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Loxia%20curvirostra,Loxia curvirostra,EXACT,ACCEPTED,9629160,literal_only,HOLD
+birds-hawfinch,Дубонос,BIRDS,Coccothraustes coccothraustes,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Coccothraustes%20coccothraustes,Coccothraustes coccothraustes,EXACT,ACCEPTED,2494329,literal_only | media_check,HOLD
+birds-house-sparrow,Домовый воробей,BIRDS,Passer domesticus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Passer%20domesticus,Passer domesticus,EXACT,ACCEPTED,5231190,literal_only | media_check,HOLD
+birds-tree-sparrow,Полевой воробей,BIRDS,Passer montanus,Passer montanus,5231198,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,,HOLD
+birds-little-grebe,Малая поганка,BIRDS,Tachybaptus ruficollis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tachybaptus%20ruficollis,Tachybaptus ruficollis,EXACT,ACCEPTED,2482048,literal_only | media_check,HOLD
+birds-great-crested-grebe,Большая поганка,BIRDS,Podiceps cristatus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Podiceps%20cristatus,Podiceps cristatus,EXACT,ACCEPTED,2482054,literal_only | media_check,HOLD
+birds-coot,Лысуха,BIRDS,Fulica atra,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Fulica%20atra,Fulica atra,EXACT,ACCEPTED,2474377,literal_only | media_check,HOLD
+birds-moorhen,Камышница,BIRDS,Gallinula chloropus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Gallinula%20chloropus,Gallinula chloropus,EXACT,ACCEPTED,5228199,literal_only | media_check,HOLD
+birds-water-rail,Водяной пастушок,BIRDS,Rallus aquaticus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Rallus%20aquaticus,Rallus aquaticus,EXACT,ACCEPTED,2474831,literal_only | media_check,HOLD
+birds-corncrake,Коростель,BIRDS,Crex crex,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Crex%20crex,Crex crex,EXACT,ACCEPTED,4408498,literal_only | media_check,HOLD
+birds-spotted-crake,Погоныш,BIRDS,Porzana porzana,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Porzana%20porzana,Porzana porzana,EXACT,ACCEPTED,2474621,literal_only,HOLD
+birds-red-necked-grebe,Серощекая поганка,BIRDS,Podiceps grisegena,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Podiceps%20grisegena,Podiceps grisegena,EXACT,ACCEPTED,2482051,literal_only | media_check,HOLD
+birds-slavonian-grebe,Красношейная поганка,BIRDS,Podiceps auritus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Podiceps%20auritus,Podiceps auritus,EXACT,ACCEPTED,2482059,literal_only | media_check,HOLD
+birds-red-throated-diver,Краснозобая гагара,BIRDS,Gavia stellata,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Gavia%20stellata,Gavia stellata,EXACT,ACCEPTED,2481958,literal_only | media_check,HOLD
+birds-black-throated-diver,Чернозобая гагара,BIRDS,Gavia arctica,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Gavia%20arctica,Gavia arctica,EXACT,ACCEPTED,2481959,literal_only,HOLD
+birds-pintail,Шилохвость,BIRDS,Anas acuta,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Anas%20acuta,Anas acuta,EXACT,ACCEPTED,2498112,literal_only,HOLD
+birds-shoveler,Широконоска,BIRDS,Spatula clypeata,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Spatula%20clypeata,Spatula clypeata,EXACT,ACCEPTED,8332393,literal_only | media_check,HOLD
+birds-wigeon,Свиязь,BIRDS,Mareca penelope,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mareca%20penelope,Mareca penelope,EXACT,ACCEPTED,8000602,literal_only,HOLD
+birds-gadwall,Серая утка,BIRDS,Mareca strepera,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mareca%20strepera,Mareca strepera,EXACT,ACCEPTED,9362027,literal_only,HOLD
+birds-pochard,Красноголовый нырок,BIRDS,Aythya ferina,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Aythya%20ferina,Aythya ferina,EXACT,ACCEPTED,2498255,literal_only,HOLD
+birds-scaup,Морская чернеть,BIRDS,Aythya marila,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Aythya%20marila,Aythya marila,EXACT,ACCEPTED,2498265,literal_only,HOLD
+birds-long-tailed-duck,Морянка,BIRDS,Clangula hyemalis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Clangula%20hyemalis,Clangula hyemalis,EXACT,ACCEPTED,2498273,literal_only,HOLD
+birds-common-scoter,Синьга,BIRDS,Melanitta nigra,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Melanitta%20nigra,Melanitta nigra,EXACT,ACCEPTED,2498247,literal_only,HOLD
+birds-velvet-scoter,Турпан,BIRDS,Melanitta fusca,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Melanitta%20fusca,Melanitta fusca,EXACT,ACCEPTED,2498238,literal_only,HOLD
+birds-red-breasted-merganser,Длинноносый крохаль,BIRDS,Mergus serrator,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mergus%20serrator,Mergus serrator,EXACT,ACCEPTED,2498375,literal_only,HOLD
+birds-smew,Луток,BIRDS,Mergellus albellus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mergellus%20albellus,Mergellus albellus,EXACT,ACCEPTED,2498285,literal_only | media_check,HOLD
+birds-shelduck,Пеганка,BIRDS,Tadorna tadorna,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tadorna%20tadorna,Tadorna tadorna,EXACT,ACCEPTED,2498009,literal_only,HOLD
+birds-oystercatcher,Кулик-сорока,BIRDS,Haematopus ostralegus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Haematopus%20ostralegus,Haematopus ostralegus,EXACT,ACCEPTED,7788295,literal_only,HOLD
+birds-ringed-plover,Галстучник,BIRDS,Charadrius hiaticula,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Charadrius%20hiaticula,Charadrius hiaticula,EXACT,ACCEPTED,9566659,literal_only | media_check,HOLD
+birds-little-ringed-plover,Малый зуёк,BIRDS,Charadrius dubius,Charadrius dubius,7937336,,SPECIES,ACCEPTED,exact_name_only,,3209,,,,,,media_check,HOLD
+birds-golden-plover,Золотистая ржанка,BIRDS,Pluvialis apricaria,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Pluvialis%20apricaria,Pluvialis apricaria,EXACT,ACCEPTED,2480332,literal_only | media_check,HOLD
+birds-grey-plover,Тулес,BIRDS,Pluvialis squatarola,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Pluvialis%20squatarola,Pluvialis squatarola,EXACT,ACCEPTED,2480327,literal_only | media_check,HOLD
+birds-dunlin,Чернозобик,BIRDS,Calidris alpina,Calidris alpina,2481759,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+birds-little-stint,Кулик-воробей,BIRDS,Calidris minuta,Calidris minuta,2481749,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+birds-ruff,Турухтан,BIRDS,Calidris pugnax,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Calidris%20pugnax,Calidris pugnax,EXACT,ACCEPTED,8250742,literal_only | media_check,HOLD
+birds-common-sandpiper,Перевозчик,BIRDS,Actitis hypoleucos,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Actitis%20hypoleucos,Actitis hypoleucos,EXACT,ACCEPTED,2481800,literal_only | media_check,HOLD
+birds-green-sandpiper,Черныш,BIRDS,Tringa ochropus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tringa%20ochropus,Tringa ochropus,EXACT,ACCEPTED,2481728,literal_only,HOLD
+birds-wood-sandpiper,Фифи,BIRDS,Tringa glareola,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tringa%20glareola,Tringa glareola,EXACT,ACCEPTED,2481713,literal_only,HOLD
+birds-redshank,Травник,BIRDS,Tringa totanus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tringa%20totanus,Tringa totanus,EXACT,ACCEPTED,2481714,literal_only | media_check,HOLD
+birds-greenshank,Большой улит,BIRDS,Tringa nebularia,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tringa%20nebularia,Tringa nebularia,EXACT,ACCEPTED,2481726,literal_only | media_check,HOLD
+birds-whimbrel,Средний кроншнеп,BIRDS,Numenius phaeopus,Numenius phaeopus,2481784,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,,HOLD
+birds-bar-tailed-godwit,Малый веретенник,BIRDS,Limosa lapponica,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Limosa%20lapponica,Limosa lapponica,EXACT,ACCEPTED,2481681,literal_only | media_check,HOLD
+birds-black-tailed-godwit,Большой веретенник,BIRDS,Limosa limosa,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Limosa%20limosa,Limosa limosa,EXACT,ACCEPTED,2481685,literal_only | media_check,HOLD
+birds-arctic-tern,Полярная крачка,BIRDS,Sterna paradisaea,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sterna%20paradisaea,Sterna paradisaea,EXACT,ACCEPTED,5229230,literal_only | media_check,HOLD
+birds-little-tern,Малая крачка,BIRDS,Sternula albifrons,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sternula%20albifrons,Sternula albifrons,EXACT,ACCEPTED,5789279,literal_only,HOLD
+birds-herring-gull,Серебристая чайка,BIRDS,Larus argentatus,Larus argentatus,2481139,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+birds-great-black-backed-gull,Морская чайка,BIRDS,Larus marinus,Larus marinus,2481172,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-harvest-mouse,Мышь-малютка,MAMMALS,Micromys minutus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Micromys%20minutus,Micromys minutus,EXACT,ACCEPTED,5219833,literal_only | media_check,HOLD
+mammals-yellow-necked-mouse,Желтогорлая мышь,MAMMALS,Apodemus flavicollis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Apodemus%20flavicollis,Apodemus flavicollis,EXACT,ACCEPTED,2437756,literal_only | media_check,HOLD
+mammals-field-mouse,Полевая мышь,MAMMALS,Apodemus agrarius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Apodemus%20agrarius,Apodemus agrarius,EXACT,ACCEPTED,2437761,literal_only | media_check,HOLD
+mammals-house-mouse,Домовая мышь,MAMMALS,Mus musculus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mus%20musculus,Mus musculus,EXACT,ACCEPTED,7429082,literal_only | media_check,HOLD
+mammals-brown-rat,Серая крыса,MAMMALS,Rattus norvegicus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Rattus%20norvegicus,Rattus norvegicus,EXACT,ACCEPTED,2439261,literal_only,HOLD
+mammals-field-vole,Пашенная полёвка,MAMMALS,Microtus agrestis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Microtus%20agrestis,Microtus agrestis,EXACT,ACCEPTED,2438616,literal_only | media_check,HOLD
+mammals-common-vole,Обыкновенная полёвка,MAMMALS,Microtus arvalis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Microtus%20arvalis,Microtus arvalis,EXACT,ACCEPTED,2438606,literal_only | media_check,HOLD
+mammals-root-vole,Полёвка-экономка,MAMMALS,Microtus oeconomus,Microtus oeconomus,2438635,,SPECIES,ACCEPTED,exact_name_only,,2159,,,,,,media_check,HOLD
+mammals-water-shrew,Обыкновенная кутора,MAMMALS,Neomys fodiens,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Neomys%20fodiens,Neomys fodiens,EXACT,ACCEPTED,2435767,literal_only | media_check,HOLD
+mammals-pygmy-shrew,Малая бурозубка,MAMMALS,Sorex minutus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sorex%20minutus,Sorex minutus,EXACT,ACCEPTED,7571319,literal_only | media_check,HOLD
+mammals-northern-bat,Северный кожанок,MAMMALS,Eptesicus nilssonii,Eptesicus nilssonii,7261816,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-daubenton-bat,Водяная ночница,MAMMALS,Myotis daubentonii,Myotis daubentonii,2432439,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-brown-long-eared-bat,Бурый ушан,MAMMALS,Plecotus auritus,Plecotus auritus,5218507,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-common-pipistrelle,Нетопырь-карлик,MAMMALS,Pipistrellus pipistrellus,Pipistrellus pipistrellus,5218465,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-noctule,Рыжая вечерница,MAMMALS,Nyctalus noctula,Nyctalus noctula,5218524,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-harbour-seal,Обыкновенный тюлень,MAMMALS,Phoca vitulina,Phoca vitulina,2434793,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-harbour-porpoise,Морская свинья,MAMMALS,Phocoena phocoena,Phocoena phocoena,2440669,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammals-wolverine,Росомаха,MAMMALS,Gulo gulo,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Gulo%20gulo,Gulo gulo,EXACT,ACCEPTED,5219073,literal_only | media_check,HOLD
+mammals-arctic-fox,Песец,MAMMALS,Vulpes lagopus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Vulpes%20lagopus,Vulpes lagopus,EXACT,ACCEPTED,5219303,literal_only | media_check,HOLD
+mammals-reindeer,Северный олень,MAMMALS,Rangifer tarandus,Rangifer tarandus,5220114,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+fungi-porcini,Белый гриб,FUNGI,,,,,,,no_name_match,,,,,,,,no_name_match | media_check | specialist,HOLD
+fungi-birch-bolete,Подберёзовик обыкновенный,FUNGI,Leccinum scabrum,Leccinum scabrum,9141390,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-orange-bolete,Подосиновик красный,FUNGI,Leccinum aurantiacum,Leccinum aurantiacum,2524513,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-bay-bolete,Польский гриб,FUNGI,Imleria badia,Imleria badia,7832732,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-slippery-jack,Маслёнок обыкновенный,FUNGI,Suillus luteus,Suillus luteus,7777157,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-granulated-bolete,Маслёнок зернистый,FUNGI,Suillus granulatus,Suillus granulatus,8146046,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-larch-bolete,Маслёнок лиственничный,FUNGI,Suillus grevillei,Suillus grevillei,5239864,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-velvet-bolete,Моховик зелёный,FUNGI,Xerocomus subtomentosus,Xerocomus subtomentosus,2519457,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-bitter-bolete,Жёлчный гриб,FUNGI,Tylopilus felleus,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Tylopilus%20felleus,Tylopilus felleus,EXACT,ACCEPTED,2524910,PRIMARY_manual | TAXONOMY_manual | no_name_match | media_check | specialist,HOLD
+fungi-chanterelle,Лисичка обыкновенная,FUNGI,Cantharellus cibarius,Cantharellus cibarius,5249504,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-false-chanterelle,Ложная лисичка,FUNGI,Hygrophoropsis aurantiaca,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Hygrophoropsis%20aurantiaca,Hygrophoropsis aurantiaca,EXACT,ACCEPTED,2525710,PRIMARY_manual | TAXONOMY_manual | no_name_match | specialist,HOLD
+fungi-funnel-chanterelle,Лисичка трубчатая,FUNGI,Craterellus tubaeformis,Craterellus tubaeformis,2554536,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-black-trumpet,Вороночник рожковидный,FUNGI,Craterellus cornucopioides,Craterellus cornucopioides,2554662,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-hedgehog-fungus,Ежовик жёлтый,FUNGI,Hydnum repandum,Hydnum repandum,2554716,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-fly-agaric,Мухомор красный,FUNGI,Amanita muscaria,Amanita muscaria,8168319,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,PRIMARY_transport_error | SAFETY_GUIDANCE_transport_error | media_check | specialist,HOLD
+fungi-panther-cap,Мухомор пантерный,FUNGI,Amanita pantherina,Amanita pantherina,8961574,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,PRIMARY_transport_error | SAFETY_GUIDANCE_transport_error | media_check | specialist,HOLD
+fungi-death-cap,Бледная поганка,FUNGI,Amanita phalloides,Amanita phalloides,5240325,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,PRIMARY_transport_error | SAFETY_GUIDANCE_transport_error | media_check | specialist,HOLD
+fungi-destroying-angel,Мухомор вонючий,FUNGI,Amanita virosa,Amanita virosa,5240323,,SPECIES,ACCEPTED,exact_name_only,,156,,,,,,media_check | specialist,HOLD
+fungi-blusher,Мухомор серо-розовый,FUNGI,Amanita rubescens,Amanita rubescens,7496350,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-grisette,Поплавок серый,FUNGI,Amanita vaginata,Amanita vaginata,5240306,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-honey-fungus,Опёнок осенний,FUNGI,,,,,,,no_name_match,,,,,,,,no_name_match | media_check | specialist,HOLD
+fungi-sulphur-tuft,Ложноопёнок серно-жёлтый,FUNGI,Hypholoma fasciculare,Hypholoma fasciculare,3293632,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,PRIMARY_transport_error | SAFETY_GUIDANCE_transport_error | media_check | specialist,HOLD
+fungi-brick-tuft,Ложноопёнок кирпично-красный,FUNGI,Hypholoma lateritium,Hypholoma lateritium,2533424,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-funeral-bell,Галерина окаймлённая,FUNGI,Galerina marginata,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Galerina%20marginata,Galerina marginata,EXACT,ACCEPTED,8118872,PRIMARY_manual | TAXONOMY_manual | no_name_match | specialist,HOLD
+fungi-oyster,Вёшенка обыкновенная,FUNGI,Pleurotus ostreatus,Pleurotus ostreatus,2526530,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-birch-polypore,Берёзовый трутовик,FUNGI,Fomitopsis betulina,Fomitopsis betulina,9819973,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,no_photo | specialist,HOLD
+fungi-tinder,Трутовик настоящий,FUNGI,Fomes fomentarius,Fomes fomentarius,8068867,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-red-belted,Трутовик окаймлённый,FUNGI,Fomitopsis pinicola,Fomitopsis pinicola,2542395,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,specialist,HOLD
+fungi-turkey-tail,Траметес разноцветный,FUNGI,Trametes versicolor,Trametes versicolor,2548311,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-artist-conk,Трутовик плоский,FUNGI,Ganoderma applanatum,Ganoderma applanatum,2549834,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-chaga,Чага,FUNGI,Inonotus obliquus,Inonotus obliquus,2521089,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-puffball,Дождевик жемчужный,FUNGI,Lycoperdon perlatum,Lycoperdon perlatum,5243258,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-earthball,Ложнодождевик обыкновенный,FUNGI,Scleroderma citrinum,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Scleroderma%20citrinum,Scleroderma citrinum,EXACT,ACCEPTED,5239982,PRIMARY_manual | TAXONOMY_manual | no_name_match | media_check | specialist,HOLD
+fungi-stinkhorn,Весёлка обыкновенная,FUNGI,Phallus impudicus,Phallus impudicus,3314876,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-morel,Сморчок настоящий,FUNGI,Morchella esculenta,Morchella esculenta,2594602,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-false-morel,Строчок обыкновенный,FUNGI,Gyromitra esculenta,Gyromitra esculenta,5258510,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,PRIMARY_transport_error | SAFETY_GUIDANCE_transport_error | no_photo | specialist,HOLD
+fungi-scarlet-cup,Саркосцифа алая,FUNGI,Sarcoscypha coccinea,Sarcoscypha coccinea,8156721,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-orange-peel,Алеврия оранжевая,FUNGI,Aleuria aurantia,Aleuria aurantia,5258678,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,specialist,HOLD
+fungi-jelly-ear,Аурикулярия уховидная,FUNGI,Auricularia auricula-judae,Auricularia auricula-judae,5249271,,SPECIES,ACCEPTED,exact_name_only,,358,,,,,,media_check | specialist,HOLD
+fungi-yellow-jelly,Дрожалка оранжевая,FUNGI,Tremella mesenterica,Tremella mesenterica,11945016,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-inkcap,Навозник белый,FUNGI,Coprinus comatus,Coprinus comatus,7987658,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,no_photo | specialist,HOLD
+fungi-mica-cap,Навозник мерцающий,FUNGI,Coprinellus micaceus,Coprinellus micaceus,2534578,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-parasol,Зонтик пёстрый,FUNGI,Macrolepiota procera,Macrolepiota procera,8914748,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-shaggy-parasol,Зонтик краснеющий,FUNGI,Chlorophyllum rhacodes,Chlorophyllum rhacodes,5955395,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-field-mushroom,Шампиньон обыкновенный,FUNGI,Agaricus campestris,Agaricus campestris,5243458,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,SAFETY_GUIDANCE_manual | media_check | specialist,HOLD
+fungi-yellow-stainer,Шампиньон желтокожий,FUNGI,Agaricus xanthodermus,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Agaricus%20xanthodermus,Agaricus xanthodermus,EXACT,ACCEPTED,5243412,PRIMARY_manual | TAXONOMY_manual | no_name_match | specialist,HOLD
+fungi-wood-blewit,Рядовка фиолетовая,FUNGI,Lepista nuda,Lepista nuda,5242048,,SPECIES,ACCEPTED,exact_name_only,,55,,,,,,media_check | specialist,HOLD
+fungi-clouded-agaric,Говорушка дымчатая,FUNGI,Clitocybe nebularis,Clitocybe nebularis,2531072,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-woolly-milkcap,Волнушка розовая,FUNGI,Lactarius torminosus,Lactarius torminosus,8122710,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-saffron-milkcap,Рыжик настоящий,FUNGI,Lactarius deliciosus,Lactarius deliciosus,5248629,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+insects-brimstone,Лимонница,INSECTS,Gonepteryx rhamni,Gonepteryx rhamni,1920712,,SPECIES,ACCEPTED,exact_name_only,,7714,,,,,,,HOLD
+insects-peacock,Павлиний глаз,INSECTS,Aglais io,Aglais io,4535827,,SPECIES,ACCEPTED,exact_name_only,,12122,,,,,,media_check,HOLD
+insects-small-tortoiseshell,Крапивница,INSECTS,Aglais urticae,Aglais urticae,1894840,,SPECIES,ACCEPTED,exact_name_only,,13780,,,,,,media_check,HOLD
+insects-red-admiral,Адмирал,INSECTS,Vanessa atalanta,Vanessa atalanta,1898286,,SPECIES,ACCEPTED,exact_name_only,,5330,,,,,,,HOLD
+insects-painted-lady,Репейница,INSECTS,Vanessa cardui,Vanessa cardui,4299368,,SPECIES,ACCEPTED,exact_name_only,,5110,,,,,,,HOLD
+insects-mourning-cloak,Траурница,INSECTS,Nymphalis antiopa,Nymphalis antiopa,5130682,,SPECIES,ACCEPTED,exact_name_only,,3662,,,,,,media_check,HOLD
+insects-comma,Углокрыльница C-белое,INSECTS,Polygonia c-album,Polygonia c-album,1898544,,SPECIES,ACCEPTED,exact_name_only,,7097,,,,,,,HOLD
+insects-large-white,Капустница,INSECTS,Pieris brassicae,Pieris brassicae,1920506,,SPECIES,ACCEPTED,exact_name_only,,1695,,,,,,,HOLD
+insects-small-white,Репница,INSECTS,Pieris rapae,Pieris rapae,1920496,,SPECIES,ACCEPTED,exact_name_only,,3270,,,,,,,HOLD
+insects-green-veined-white,Брюквенница,INSECTS,Pieris napi,Pieris napi,1920494,,SPECIES,ACCEPTED,exact_name_only,,9273,,,,,,media_check,HOLD
+insects-orange-tip,Зорька,INSECTS,Anthocharis cardamines,Anthocharis cardamines,1919712,,SPECIES,ACCEPTED,exact_name_only,,1729,,,,,,,HOLD
+insects-swallowtail,Махаон,INSECTS,Papilio machaon,Papilio machaon,8225376,,SPECIES,ACCEPTED,exact_name_only,,6721,,,,,,media_check,HOLD
+insects-common-blue,Голубянка Икар,INSECTS,Polyommatus icarus,Polyommatus icarus,5140214,,SPECIES,ACCEPTED,exact_name_only,,7455,,,,,,media_check,HOLD
+insects-holly-blue,Голубянка крушинная,INSECTS,Celastrina argiolus,Celastrina argiolus,1925918,,SPECIES,ACCEPTED,exact_name_only,,2502,,,,,,media_check,HOLD
+insects-small-copper,Червонец пятнистый,INSECTS,Lycaena phlaeas,Lycaena phlaeas,1929697,,SPECIES,ACCEPTED,exact_name_only,,1764,,,,,,media_check,HOLD
+insects-green-hairstreak,Малинница,INSECTS,Callophrys rubi,Callophrys rubi,1932411,,SPECIES,ACCEPTED,exact_name_only,,2042,,,,,,media_check,HOLD
+insects-silver-washed-fritillary,Перламутровка большая,INSECTS,Argynnis paphia,Argynnis paphia,1909398,,SPECIES,ACCEPTED,exact_name_only,,5853,,,,,,media_check,HOLD
+insects-dark-green-fritillary,Перламутровка Аглая,INSECTS,Argynnis aglaja,Argynnis aglaja,4535447,6221746,SPECIES,HETEROTYPIC_SYNONYM,check_status,,1482,,,,,,check_status | media_check,HOLD
+insects-speckled-wood,Краеглазка Эгерия,INSECTS,Pararge aegeria,Pararge aegeria,8049830,,SPECIES,ACCEPTED,exact_name_only,,3104,,,,,,media_check,HOLD
+insects-ringlet,Глазок цветочный,INSECTS,Aphantopus hyperantus,Aphantopus hyperantus,1896841,,SPECIES,ACCEPTED,exact_name_only,,4545,,,,,,media_check,HOLD
+insects-meadow-brown,Бархатница волоокая,INSECTS,Maniola jurtina,Maniola jurtina,5135513,,SPECIES,ACCEPTED,exact_name_only,,2464,,,,,,media_check,HOLD
+insects-small-heath,Сенница Памфил,INSECTS,Coenonympha pamphilus,Coenonympha pamphilus,1911461,,SPECIES,ACCEPTED,exact_name_only,,3379,,,,,,,HOLD
+insects-large-skipper,Толстоголовка фавн,INSECTS,Ochlodes sylvanus,Ochlodes sylvanus,1946844,6203686,SPECIES,HETEROTYPIC_SYNONYM,check_status,,3896,,,,,,check_status | media_check,HOLD
+insects-small-skipper,Толстоголовка лесная,INSECTS,Thymelicus sylvestris,Thymelicus sylvestris,8273661,,SPECIES,ACCEPTED,exact_name_only,,559,,,,,,media_check,HOLD
+insects-elephant-hawk,Бражник средний винный,INSECTS,Deilephila elpenor,Deilephila elpenor,1864377,,SPECIES,ACCEPTED,exact_name_only,,2165,,,,,,,HOLD
+insects-poplar-hawk,Бражник тополёвый,INSECTS,Laothoe populi,Laothoe populi,5124007,,SPECIES,ACCEPTED,exact_name_only,,757,,,,,,media_check,HOLD
+insects-lime-hawk,Бражник липовый,INSECTS,Mimas tiliae,Mimas tiliae,5123922,,SPECIES,ACCEPTED,exact_name_only,,1262,,,,,,media_check,HOLD
+insects-hummingbird-hawk,Языкан обыкновенный,INSECTS,Macroglossum stellatarum,Macroglossum stellatarum,1864652,,SPECIES,ACCEPTED,exact_name_only,,926,,,,,,media_check,HOLD
+insects-emperor-moth,Малый ночной павлиний глаз,INSECTS,Saturnia pavonia,Saturnia pavonia,1867820,,SPECIES,ACCEPTED,exact_name_only,,590,,,,,,media_check,HOLD
+insects-garden-tiger,Медведица кайя,INSECTS,Arctia caja,Arctia caja,5115874,,SPECIES,ACCEPTED,exact_name_only,,1917,,,,,,media_check,HOLD
+insects-seven-spot,Семиточечная божья коровка,INSECTS,Coccinella septempunctata,Coccinella septempunctata,4990191,,SPECIES,ACCEPTED,exact_name_only,,11105,,,,,,media_check,HOLD
+insects-two-spot,Двухточечная божья коровка,INSECTS,Adalia bipunctata,Adalia bipunctata,1043097,,SPECIES,ACCEPTED,exact_name_only,,5435,,,,,,media_check,HOLD
+insects-harlequin,Божья коровка арлекин,INSECTS,Harmonia axyridis,Harmonia axyridis,4989904,,SPECIES,ACCEPTED,exact_name_only,,9937,,,,,,no_photo,HOLD
+insects-twenty-two-spot,Двадцатидвухточечная коровка,INSECTS,Psyllobora vigintiduopunctata,Psyllobora vigintiduopunctata,4452252,,SPECIES,ACCEPTED,exact_name_only,,3521,,,,,,media_check,HOLD
+insects-rose-chafer,Бронзовка золотистая,INSECTS,Cetonia aurata,Cetonia aurata,1077829,,SPECIES,ACCEPTED,exact_name_only,,8510,,,,,,media_check,HOLD
+insects-cockchafer,Майский жук западный,INSECTS,Melolontha melolontha,Melolontha melolontha,4990995,,SPECIES,ACCEPTED,exact_name_only,,755,,,,,,,HOLD
+insects-garden-chafer,Хрущик садовый,INSECTS,Phyllopertha horticola,Phyllopertha horticola,4425804,,SPECIES,ACCEPTED,exact_name_only,,1689,,,,,,media_check,HOLD
+insects-stag-beetle,Жук-олень,INSECTS,Lucanus cervus,Lucanus cervus,5743122,,SPECIES,ACCEPTED,exact_name_only,,2014,,,,,,,HOLD
+insects-lesser-stag,Малый жук-олень,INSECTS,Dorcus parallelipipedus,Dorcus parallelipipedus,5743112,,SPECIES,ACCEPTED,exact_name_only,,1377,,,,,,,HOLD
+insects-rhinoceros-beetle,Жук-носорог,INSECTS,Oryctes nasicornis,Oryctes nasicornis,4995700,,SPECIES,ACCEPTED,exact_name_only,,1713,,,,,,media_check,HOLD
+insects-tiger-beetle,Скакун полевой,INSECTS,Cicindela campestris,Cicindela campestris,4480485,,SPECIES,ACCEPTED,exact_name_only,,1628,,,,,,media_check,HOLD
+insects-violet-ground,Жужелица фиолетовая,INSECTS,Carabus violaceus,Carabus violaceus,4470765,,SPECIES,ACCEPTED,exact_name_only,,93,,,,,,media_check,HOLD
+insects-great-diving,Плавунец окаймлённый,INSECTS,Dytiscus marginalis,Dytiscus marginalis,1038064,,SPECIES,ACCEPTED,exact_name_only,,364,,,,,,media_check,HOLD
+insects-whirligig,Вертячки,INSECTS,,Gyrinidae,9646,,FAMILY,ACCEPTED,check_rank,,235,,,,,,check_rank | media_check,HOLD
+insects-burying-beetle,Могильщик погребальный,INSECTS,Nicrophorus vespillo,Nicrophorus vespillo,1039017,,SPECIES,ACCEPTED,exact_name_only,,795,,,,,,media_check,HOLD
+insects-bloody-nosed,Кровяной листоед,INSECTS,,,,,,,no_name_match,,,,,,,,no_name_match | media_check,HOLD
+insects-aspen-leaf,Листоед тополёвый,INSECTS,Chrysomela populi,Chrysomela populi,4459737,,SPECIES,ACCEPTED,exact_name_only,,1315,,,,,,media_check,HOLD
+insects-lily-beetle,Трещалка лилейная,INSECTS,Lilioceris lilii,Lilioceris lilii,1048809,,SPECIES,ACCEPTED,exact_name_only,,657,,,,,,media_check,HOLD
+insects-musk-beetle,Усач мускусный,INSECTS,Aromia moschata,Aromia moschata,5001643,,SPECIES,ACCEPTED,exact_name_only,,972,,,,,,media_check,HOLD
+insects-four-spotted,Стрекоза четырёхпятнистая,INSECTS,Libellula quadrimaculata,Libellula quadrimaculata,1427915,,SPECIES,ACCEPTED,exact_name_only,,6146,,,,,,media_check,HOLD
+insects-broad-bodied,Стрекоза плоская,INSECTS,Libellula depressa,Libellula depressa,1427883,,SPECIES,ACCEPTED,exact_name_only,,1751,,,,,,media_check,HOLD
+insects-black-tailed,Прямобрюх решётчатый,INSECTS,Orthetrum cancellatum,Orthetrum cancellatum,1428686,,SPECIES,ACCEPTED,exact_name_only,,4457,,,,,,media_check,HOLD
+insects-common-darter,Стрекоза обыкновенная,INSECTS,Sympetrum vulgatum,Sympetrum vulgatum,1428311,,SPECIES,ACCEPTED,exact_name_only,,9677,,,,,,media_check,HOLD
+insects-ruddy-darter,Стрекоза кроваво-красная,INSECTS,Sympetrum sanguineum,Sympetrum sanguineum,1428217,,SPECIES,ACCEPTED,exact_name_only,,8895,,,,,,media_check,HOLD
+insects-black-darter,Стрекоза чёрная,INSECTS,Sympetrum danae,Sympetrum danae,1428334,,SPECIES,ACCEPTED,exact_name_only,,5481,,,,,,media_check,HOLD
+insects-brown-hawker,Коромысло большое,INSECTS,Aeshna grandis,Aeshna grandis,1425264,,SPECIES,ACCEPTED,exact_name_only,,2210,,,,,,media_check,HOLD
+insects-southern-hawker,Коромысло синее,INSECTS,Aeshna cyanea,Aeshna cyanea,1425240,,SPECIES,ACCEPTED,exact_name_only,,2520,,,,,,media_check,HOLD
+insects-migrant-hawker,Коромысло рыжеватое,INSECTS,Aeshna isoceles,Aeshna isoceles,4513948,,SPECIES,ACCEPTED,exact_name_only,,36,,,,,,no_photo,HOLD
+insects-emperor-dragonfly,Дозорщик-император,INSECTS,Anax imperator,Anax imperator,5051775,,SPECIES,ACCEPTED,exact_name_only,,1070,,,,,,media_check,HOLD
+insects-banded-demoiselle,Красотка блестящая,INSECTS,Calopteryx splendens,Calopteryx splendens,1427067,,SPECIES,ACCEPTED,exact_name_only,,5511,,,,,,media_check,HOLD
+insects-beautiful-demoiselle,Красотка-девушка,INSECTS,Calopteryx virgo,Calopteryx virgo,1427037,,SPECIES,ACCEPTED,exact_name_only,,1905,,,,,,,HOLD
+insects-azure-damselfly,Стрелка лазоревая,INSECTS,Coenagrion puella,Coenagrion puella,1421964,,SPECIES,ACCEPTED,exact_name_only,,6344,,,,,,,HOLD
+insects-blue-tailed,Стрелка изящная,INSECTS,Coenagrion pulchellum,Coenagrion pulchellum,1421980,,SPECIES,ACCEPTED,exact_name_only,,4434,,,,,,media_check,HOLD
+insects-large-red,Лютка красная,INSECTS,Pyrrhosoma nymphula,Pyrrhosoma nymphula,1423540,,SPECIES,ACCEPTED,exact_name_only,,464,,,,,,,HOLD
+insects-honeybee,Медоносная пчела,INSECTS,Apis mellifera,Apis mellifera,1341976,,SPECIES,ACCEPTED,exact_name_only,,8263,,,,,,media_check,HOLD
+insects-buff-tailed,Шмель земляной,INSECTS,Bombus terrestris,Bombus terrestris,1340503,,SPECIES,ACCEPTED,exact_name_only,,1126,,,,,,media_check,HOLD
+insects-red-tailed,Шмель каменный,INSECTS,Bombus lapidarius,Bombus lapidarius,1340301,,SPECIES,ACCEPTED,exact_name_only,,1836,,,,,,media_check,HOLD
+insects-tree-bumblebee,Шмель городской,INSECTS,Bombus hypnorum,Bombus hypnorum,1340513,,SPECIES,ACCEPTED,exact_name_only,,3327,,,,,,,HOLD
+insects-common-wasp,Оса обыкновенная,INSECTS,Vespula vulgaris,Vespula vulgaris,1311671,,SPECIES,ACCEPTED,exact_name_only,,2164,,,,,,media_check,HOLD
+insects-german-wasp,Оса германская,INSECTS,Vespula germanica,Vespula germanica,1311649,,SPECIES,ACCEPTED,exact_name_only,,1139,,,,,,media_check,HOLD
+insects-hornet,Шершень обыкновенный,INSECTS,Vespa crabro,Vespa crabro,1311527,,SPECIES,ACCEPTED,exact_name_only,,4244,,,,,,,HOLD
+insects-wood-ant,Рыжий лесной муравей,INSECTS,Formica rufa,Formica rufa,1315132,,SPECIES,ACCEPTED,exact_name_only,,1266,,,,,,,HOLD
+insects-black-ant,Чёрный садовый муравей,INSECTS,Lasius niger,Lasius niger,5035785,,SPECIES,ACCEPTED,exact_name_only,,1217,,,,,,,HOLD
+insects-red-ant,Мирмика рыжая,INSECTS,Myrmica rubra,Myrmica rubra,1318874,,SPECIES,ACCEPTED,exact_name_only,,859,,,,,,,HOLD
+insects-marmalade-hoverfly,Журчалка перевязанная,INSECTS,Episyrphus balteatus,Episyrphus balteatus,1536449,,SPECIES,ACCEPTED,exact_name_only,,2086,,,,,,,HOLD
+insects-drone-fly,Ильница цепкая,INSECTS,Eristalis tenax,Eristalis tenax,1541217,,SPECIES,ACCEPTED,exact_name_only,,4221,,,,,,media_check,HOLD
+insects-housefly,Комнатная муха,INSECTS,Musca domestica,Musca domestica,1524843,,SPECIES,ACCEPTED,exact_name_only,,210,,,,,,media_check,HOLD
+insects-earwig,Уховёртка обыкновенная,INSECTS,Forficula auricularia,Forficula auricularia,1419845,,SPECIES,ACCEPTED,exact_name_only,,1658,,,,,,media_check,HOLD
+arachnids-cross-spider,Крестовик обыкновенный,ARACHNIDS,Araneus diadematus,Araneus diadematus,2160133,,SPECIES,ACCEPTED,exact_name_only,,5596,,,,,,,HOLD
+arachnids-four-spot,Крестовик четырёхпятнистый,ARACHNIDS,Araneus quadratus,Araneus quadratus,2159735,,SPECIES,ACCEPTED,exact_name_only,,1650,,,,,,,HOLD
+arachnids-marbled-orb,Крестовик мраморный,ARACHNIDS,Araneus marmoreus,Araneus marmoreus,2159970,,SPECIES,ACCEPTED,exact_name_only,,1858,,,,,,,HOLD
+arachnids-wasp-spider,Аргиопа Брюнниха,ARACHNIDS,Argiope bruennichi,Argiope bruennichi,5170994,,SPECIES,ACCEPTED,exact_name_only,,3027,,,,,,,HOLD
+arachnids-bridge-spider,Лариниоидес мостовой,ARACHNIDS,Larinioides sclopetarius,Larinioides sclopetarius,2159209,,SPECIES,ACCEPTED,exact_name_only,,26,,,,,,,HOLD
+arachnids-nursery-web,Пизаура удивительная,ARACHNIDS,Pisaura mirabilis,Pisaura mirabilis,2150764,,SPECIES,ACCEPTED,exact_name_only,,1457,,,,,,,HOLD
+arachnids-raft-spider,Доломедес каёмчатый,ARACHNIDS,Dolomedes fimbriatus,Dolomedes fimbriatus,2150955,,SPECIES,ACCEPTED,exact_name_only,,306,,,,,,media_check,HOLD
+arachnids-wolf-spiders,Пауки-волки,ARACHNIDS,,Lycosidae,3417,,FAMILY,ACCEPTED,check_rank,,15679,,,,,,check_rank | media_check,HOLD
+arachnids-zebra-jumper,Скакун-зебра,ARACHNIDS,Salticus scenicus,Salticus scenicus,2172595,,SPECIES,ACCEPTED,exact_name_only,,748,,,,,,,HOLD
+arachnids-jumping-spiders,Пауки-скакунчики,ARACHNIDS,,Salticidae,5644,,FAMILY,ACCEPTED,check_rank,,9550,,,,,,check_rank | media_check,HOLD
+arachnids-flower-crab,Паук цветочный,ARACHNIDS,Misumena vatia,Misumena vatia,2165951,,SPECIES,ACCEPTED,exact_name_only,,4720,,,,,,media_check,HOLD
+arachnids-cellar-spider,Паук-сенокосец домовый,ARACHNIDS,Pholcus phalangioides,Pholcus phalangioides,2149937,,SPECIES,ACCEPTED,exact_name_only,,137,,,,,,,HOLD
+arachnids-house-funnel,Домовые воронковые пауки,ARACHNIDS,,,,,,,no_name_match,,,,,,,,no_name_match | media_check,HOLD
+arachnids-water-spider,Паук-серебрянка,ARACHNIDS,Argyroneta aquatica,Argyroneta aquatica,2179068,,SPECIES,ACCEPTED,exact_name_only,,92,,,,,,media_check,HOLD
+arachnids-sheet-web,Пауки-линифииды,ARACHNIDS,,Linyphiidae,3415,,FAMILY,ACCEPTED,check_rank,,39642,,,,,,check_rank | media_check,HOLD
+arachnids-harvestman,Сенокосцы,ARACHNIDS,,Opiliones,907,,ORDER,ACCEPTED,check_rank,,8114,,,,,,check_rank | media_check,HOLD
+arachnids-shepherd-harvestman,Сенокосец обыкновенный,ARACHNIDS,Phalangium opilio,Phalangium opilio,5776654,,SPECIES,ACCEPTED,exact_name_only,,1628,,,,,,media_check,HOLD
+arachnids-castor-tick,Иксодовый клещ,ARACHNIDS,,,,,,,no_name_match,,,,,,,,no_name_match | media_check,HOLD
+arachnids-taiga-tick,Таёжный клещ,ARACHNIDS,Ixodes persulcatus,Ixodes persulcatus,2182352,,SPECIES,ACCEPTED,exact_name_only,,1718,,,,,,media_check,HOLD
+arachnids-ornate-tick,Луговой клещ,ARACHNIDS,Dermacentor reticulatus,Dermacentor reticulatus,2183432,,SPECIES,ACCEPTED,exact_name_only,,1722,,,,,,,HOLD
+arachnids-velvet-mite,Краснотелковые клещи,ARACHNIDS,,,,,,,no_name_match,,,,,,,,no_name_match | media_check,HOLD
+arachnids-pseudoscorpion,Ложноскорпионы,ARACHNIDS,,Pseudoscorpiones,1161,,ORDER,ACCEPTED,check_rank,,179,,,,,,check_rank | media_check,HOLD
+amphibians-common-frog,Травяная лягушка,AMPHIBIANS,Rana temporaria,Rana temporaria,2426805,,SPECIES,ACCEPTED,exact_name_only,,13436,,,,,,,HOLD
+amphibians-moor-frog,Остромордая лягушка,AMPHIBIANS,Rana arvalis,Rana arvalis,2426789,,SPECIES,ACCEPTED,exact_name_only,,16986,,,,,,media_check,HOLD
+amphibians-pool-frog,Прудовая лягушка,AMPHIBIANS,Pelophylax lessonae,Pelophylax lessonae,2426654,,SPECIES,ACCEPTED,exact_name_only,,3337,,,,,,media_check,HOLD
+amphibians-marsh-frog,Озёрная лягушка,AMPHIBIANS,Pelophylax ridibundus,Pelophylax ridibundus,2426661,,SPECIES,ACCEPTED,exact_name_only,,12448,,,,,,media_check,HOLD
+amphibians-edible-frog,Съедобная лягушка,AMPHIBIANS,,,,,,,no_name_match,,,,,,,,PRIMARY_challenge | TAXONOMY_challenge | no_name_match | media_check,HOLD
+amphibians-common-toad,Обыкновенная жаба,AMPHIBIANS,Bufo bufo,Bufo bufo,5217160,,SPECIES,ACCEPTED,exact_name_only,,12336,,,,,,media_check,HOLD
+amphibians-natterjack,Камышовая жаба,AMPHIBIANS,Epidalea calamita,Epidalea calamita,2422507,,SPECIES,ACCEPTED,exact_name_only,,13,,,,,,media_check,HOLD
+amphibians-green-toad,Зелёная жаба,AMPHIBIANS,Bufotes viridis,Bufotes viridis,9529916,,SPECIES,ACCEPTED,exact_name_only,,5160,,,,,,media_check,HOLD
+amphibians-spadefoot,Обыкновенная чесночница,AMPHIBIANS,Pelobates fuscus,Pelobates fuscus,2430567,,SPECIES,ACCEPTED,exact_name_only,,2007,,,,,,media_check,HOLD
+amphibians-fire-bellied,Краснобрюхая жерлянка,AMPHIBIANS,Bombina bombina,Bombina bombina,2423443,,SPECIES,ACCEPTED,exact_name_only,,2029,,,,,,media_check,HOLD
+amphibians-tree-frog,Обыкновенная квакша,AMPHIBIANS,Hyla arborea,Hyla arborea,2427573,,SPECIES,ACCEPTED,exact_name_only,,330,,,,,,media_check,HOLD
+amphibians-smooth-newt,Обыкновенный тритон,AMPHIBIANS,Lissotriton vulgaris,Lissotriton vulgaris,5218405,,SPECIES,ACCEPTED,exact_name_only,,4084,,,,,,media_check,HOLD
+amphibians-great-crested,Гребенчатый тритон,AMPHIBIANS,Triturus cristatus,Triturus cristatus,2431885,,SPECIES,ACCEPTED,exact_name_only,,1967,,,,,,media_check,HOLD
+reptiles-viviparous-lizard,Живородящая ящерица,REPTILES,Zootoca vivipara,Zootoca vivipara,9702100,,SPECIES,ACCEPTED,exact_name_only,,8467,,,,,,media_check,HOLD
+reptiles-sand-lizard,Прыткая ящерица,REPTILES,Lacerta agilis,Lacerta agilis,6159223,,SPECIES,ACCEPTED,exact_name_only,,9575,,,,,,media_check,HOLD
+reptiles-slow-worm,Веретеница ломкая,REPTILES,Anguis fragilis,Anguis fragilis,2468095,,SPECIES,ACCEPTED,exact_name_only,,139,,,,,,media_check,HOLD
+reptiles-eastern-slow-worm,Восточная веретеница,REPTILES,Anguis colchica,Anguis colchica,8356845,,SPECIES,ACCEPTED,exact_name_only,,2954,,,,,,,HOLD
+reptiles-grass-snake,Обыкновенный уж,REPTILES,Natrix natrix,Natrix natrix,6161347,,SPECIES,ACCEPTED,exact_name_only,,10575,,,,,,media_check,HOLD
+reptiles-smooth-snake,Медянка обыкновенная,REPTILES,Coronella austriaca,Coronella austriaca,5959617,,SPECIES,ACCEPTED,exact_name_only,,938,,,,,,media_check,HOLD
+reptiles-adder,Обыкновенная гадюка,REPTILES,Vipera berus,Vipera berus,5960862,,SPECIES,ACCEPTED,exact_name_only,,4603,,,,,,media_check,HOLD
+reptiles-pond-turtle,Европейская болотная черепаха,REPTILES,Emys orbicularis,Emys orbicularis,8909809,,SPECIES,ACCEPTED,exact_name_only,,1326,,,,,,,HOLD
+reptiles-red-eared-slider,Красноухая черепаха,REPTILES,Trachemys scripta,Trachemys scripta,2443002,,SPECIES,ACCEPTED,exact_name_only,,1122,,,,,,media_check,HOLD
+fish-kaluga,Калуга,FISH,Acipenser dauricus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Acipenser%20dauricus,Acipenser dauricus,EXACT,SYNONYM,2402102,literal_only | check_secondary | media_check,HOLD
+fish-baikal-golomyanka,Большая голомянка,FISH,Comephorus baikalensis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Comephorus%20baikalensis,Comephorus baikalensis,EXACT,ACCEPTED,2334860,literal_only,HOLD
+amphibians-siberian-salamander,Сибирский углозуб,AMPHIBIANS,Salamandrella keyserlingii,Salamandrella keyserlingii,5218334,,SPECIES,ACCEPTED,exact_name_only,,3160,,,,,,,HOLD
+amphibians-oriental-fire-bellied,Дальневосточная жерлянка,AMPHIBIANS,Bombina orientalis,Bombina orientalis,2423441,,SPECIES,ACCEPTED,exact_name_only,,441,,,,,,media_check,HOLD
+reptiles-amur-ratsnake,Амурский полоз,REPTILES,Elaphe schrenckii,Elaphe schrenckii,2458438,,SPECIES,ACCEPTED,exact_name_only,,318,,,,,,media_check,HOLD
+mammal-baikal-seal,Байкальская нерпа,MAMMALS,Pusa sibirica,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Pusa%20sibirica,Pusa sibirica,EXACT,ACCEPTED,5219368,literal_only,HOLD
+fish-amur-pike,Амурская щука,FISH,Esox reichertii,Esox reichertii,2346630,,SPECIES,ACCEPTED,exact_name_only,,44,,,,,,media_check,HOLD
+fish-amur-catfish,Амурский сом,FISH,Silurus asotus,Silurus asotus,2337594,,SPECIES,ACCEPTED,exact_name_only,,30,,,,,,media_check,HOLD
+fish-sakhalin-taimen,Сахалинский таймень,FISH,Parahucho perryi,Parahucho perryi,2351406,,SPECIES,ACCEPTED,exact_name_only,,29,,,,,,,HOLD
+fish-siberian-taimen,Обыкновенный таймень,FISH,Hucho taimen,Hucho taimen,2351408,,SPECIES,ACCEPTED,exact_name_only,,84,,,,,,media_check,HOLD
+fish-baikal-small-golomyanka,Малая голомянка,FISH,Comephorus dybowskii,Comephorus dybowskii,2334857,,SPECIES,ACCEPTED,exact_name_only,,49,,,,,,no_photo,HOLD
+fish-amur-sturgeon,Амурский осётр,FISH,Acipenser schrenckii,Acipenser schrenckii,2402124,,SPECIES,ACCEPTED,exact_name_only,,4,,,,,,media_check,HOLD
+fish-siberian-sturgeon,Сибирский осётр,FISH,Acipenser baerii,Acipenser baerii,4287131,,SPECIES,ACCEPTED,exact_name_only,,14,,,,,,media_check,HOLD
+fish-silver-carp,Белый толстолобик,FISH,Hypophthalmichthys molitrix,Hypophthalmichthys molitrix,2362473,,SPECIES,ACCEPTED,exact_name_only,,55,,,,,,media_check,HOLD
+fish-chum,Кета,FISH,Oncorhynchus keta,Oncorhynchus keta,5204014,,SPECIES,ACCEPTED,exact_name_only,,141,,,,,,media_check,HOLD
+fish-sockeye,Нерка,FISH,Oncorhynchus nerka,Oncorhynchus nerka,5204039,,SPECIES,ACCEPTED,exact_name_only,,161,,,,,,media_check,HOLD
+fish-pink-salmon,Горбуша,FISH,Oncorhynchus gorbuscha,Oncorhynchus gorbuscha,5204037,,SPECIES,ACCEPTED,exact_name_only,,750,,,,,,media_check,HOLD
+fish-coho,Кижуч,FISH,Oncorhynchus kisutch,Oncorhynchus kisutch,5204034,,SPECIES,ACCEPTED,exact_name_only,,244,,,,,,media_check,HOLD
+fish-pollock,Минтай,FISH,Gadus chalcogrammus,Gadus chalcogrammus,2415769,,SPECIES,ACCEPTED,exact_name_only,,199,,,,,,media_check,HOLD
+fish-atlantic-cod,Атлантическая треска,FISH,Gadus morhua,Gadus morhua,8084280,,SPECIES,ACCEPTED,exact_name_only,,19056,,,,,,,HOLD
+fish-pacific-cod,Тихоокеанская треска,FISH,Gadus macrocephalus,Gadus macrocephalus,2415853,,SPECIES,ACCEPTED,exact_name_only,,32,,,,,,,HOLD
+fish-navaga,Северная навага,FISH,Eleginus nawaga,Eleginus nawaga,5214950,,SPECIES,ACCEPTED,exact_name_only,,28,,,,,,media_check,HOLD
+fish-far-east-navaga,Дальневосточная навага,FISH,Eleginus gracilis,Eleginus gracilis,5214948,,SPECIES,ACCEPTED,exact_name_only,,92,,,,,,media_check,HOLD
+fish-halibut,Белокорый палтус,FISH,Hippoglossus hippoglossus,Hippoglossus hippoglossus,2409218,,SPECIES,ACCEPTED,exact_name_only,,7,,,,,,media_check,HOLD
+fish-greenland-halibut,Чёрный палтус,FISH,Reinhardtius hippoglossoides,Reinhardtius hippoglossoides,2409383,,SPECIES,ACCEPTED,exact_name_only,,367,,,,,,media_check,HOLD
+fish-arctic-polar-cod,Сайка,FISH,Boreogadus saida,Boreogadus saida,2415752,,SPECIES,ACCEPTED,exact_name_only,,1996,,,,,,media_check,HOLD
+animal-stellers-sea-lion,Сивуч,MAMMALS,Eumetopias jubatus,Eumetopias jubatus,2433462,,SPECIES,ACCEPTED,exact_name_only,,365,,,,,,,HOLD
+animal-spotted-seal,Ларга,MAMMALS,Phoca largha,Phoca largha,2434791,,SPECIES,ACCEPTED,exact_name_only,,515,,,,,,,HOLD
+animal-sea-otter,Калан,MAMMALS,Enhydra lutris,Enhydra lutris,2433670,,SPECIES,ACCEPTED,exact_name_only,,165,,,,,,media_check,HOLD
+animal-kamchatka-marmot,Черношапочный сурок,MAMMALS,Marmota camtschatica,Marmota camtschatica,2437376,,SPECIES,ACCEPTED,exact_name_only,,89,,,,,,media_check,HOLD
+animal-siberian-musk-deer,Кабарга,MAMMALS,Moschus moschiferus,Moschus moschiferus,2440988,,SPECIES,ACCEPTED,exact_name_only,,71,,,,,,,HOLD
+animal-snow-leopard,Наблюдение за ирбисом,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_challenge | non_taxonomic_scope | no_photo,HOLD
+animal-amur-lemming,Амурский лемминг,MAMMALS,Lemmus amurensis,Lemmus amurensis,5219839,,SPECIES,ACCEPTED,exact_name_only,,9,,,,,,no_photo,HOLD
+bird-stellers-sea-eagle,Белоплечий орлан,BIRDS,Haliaeetus pelagicus,Haliaeetus pelagicus,2480445,,SPECIES,ACCEPTED,exact_name_only,,1244,,,,,,,HOLD
+bird-red-crowned-crane,Японский журавль,BIRDS,Grus japonensis,Grus japonensis,2474944,,SPECIES,ACCEPTED,exact_name_only,,667,,,,,,,HOLD
+bird-daurian-crane,Даурский журавль,BIRDS,Grus vipio,Grus vipio,2474942,,SPECIES,ACCEPTED,exact_name_only,,790,,,,,,media_check,HOLD
+bird-baikal-teal,Клоктун,BIRDS,Sibirionetta formosa,Sibirionetta formosa,9235549,,SPECIES,ACCEPTED,exact_name_only,,346,,,,,,media_check,HOLD
+bird-mandarin,Мандаринка,BIRDS,Aix galericulata,Aix galericulata,2498388,,SPECIES,ACCEPTED,exact_name_only,,3074,,,,,,media_check,HOLD
+plant-korean-pine,Сосна корейская,PLANTS,Pinus koraiensis,Pinus koraiensis,5284979,,SPECIES,ACCEPTED,exact_name_only,,596,,,,,,media_check | specialist,HOLD
+plant-dahurian-larch,Лиственница Гмелина,PLANTS,Larix gmelinii,Larix gmelinii,2686170,,SPECIES,ACCEPTED,exact_name_only,,5219,,,,,,media_check | specialist,HOLD
+plant-dwarf-siberian-pine,Кедровый стланик,PLANTS,Pinus pumila,Pinus pumila,5285355,,SPECIES,ACCEPTED,exact_name_only,,3563,,,,,,specialist,HOLD
+plant-rhododendron-dauricum,Рододендрон даурский,PLANTS,Rhododendron dauricum,Rhododendron dauricum,7327670,,SPECIES,ACCEPTED,exact_name_only,,3253,,,,,,specialist,HOLD
+plant-siberian-spruce,Ель сибирская,PLANTS,Picea obovata,Picea obovata,5284765,,SPECIES,ACCEPTED,exact_name_only,,9207,,,,,,specialist,HOLD
+plant-manchurian-walnut,Орех маньчжурский,PLANTS,Juglans mandshurica,Juglans mandshurica,4205640,,SPECIES,ACCEPTED,exact_name_only,,2261,,,,,,media_check | specialist,HOLD
+plant-amur-cork-tree,Бархат амурский,PLANTS,Phellodendron amurense,Phellodendron amurense,3190154,,SPECIES,ACCEPTED,exact_name_only,,1419,,,,,,specialist,HOLD
+amphibians-far-eastern-frog,Дальневосточная лягушка,AMPHIBIANS,Rana dybowskii,Rana dybowskii,2426803,,SPECIES,ACCEPTED,exact_name_only,,1645,,,,,,media_check,HOLD
+amphibians-siberian-frog,Сибирская лягушка,AMPHIBIANS,Rana amurensis,Rana amurensis,2426773,,SPECIES,ACCEPTED,exact_name_only,,1776,,,,,,,HOLD
+reptiles-pallas-pitviper,Щитомордник Палласа,REPTILES,Gloydius halys,Gloydius halys,8544034,,SPECIES,ACCEPTED,exact_name_only,,199,,,,,,media_check,HOLD
+reptiles-transcaucasian-ratsnake,Закавказский полоз,REPTILES,Zamenis hohenackeri,Zamenis hohenackeri,2458535,,SPECIES,ACCEPTED,exact_name_only,,11,,,,,,,HOLD
+insects-dybowski-swallowtail,Хвостоносец ксут,INSECTS,Papilio xuthus,Papilio xuthus,1937819,,SPECIES,ACCEPTED,exact_name_only,,113,,,,,,,HOLD
+insects-maack-swallowtail,Хвостоносец Маака,INSECTS,Papilio maackii,Papilio maackii,1938168,,SPECIES,ACCEPTED,exact_name_only,,614,,,,,,,HOLD
+guide-park-kivach,Заповедник Кивач: подготовка посещения,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_challenge | non_taxonomic_scope | no_photo,HOLD
+guide-park-kurshskaya-kosa,Куршская коса: выбор открытой экотропы,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-taganay,Таганай: подготовка маршрута и стоянок,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-zuratkul,Зюраткуль: подъезд и начало маршрута,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-krasnoyarsk-stolby,Красноярские Столбы: посещение по тропам,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-losinyi-ostrov,Лосиный остров: городская прогулка на ООПТ,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-valday,Валдай: подготовка посещения озёр и троп,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-samarskaya-luka,Самарская Лука: маршрут с учётом зонирования,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-kenozero,Кенозерье: визит-центр и разрешение,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-kronotsky,Кроноцкий заповедник: согласование экскурсии,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+safety-mchs-route-notification,МЧС: проверка необходимости уведомления о маршруте,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+guide-weather-warning-bulletin,Гидрометцентр: проверка опасных погодных явлений,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+safety-lost-forest-stop,Потеря ориентировки в лесу,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+guide-rescue-location-report,Как описать своё местоположение спасателям,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+safety-ice-thaw,Лёд во время оттепели и весной,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+safety-ice-current-risk,Лёд у течения и впадения рек,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+gear-tick-protective-clothing,Одежда для мест обитания клещей,GEAR,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+safety-tick-attached,Обнаружен присосавшийся клещ,SAFETY,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo | specialist,HOLD
+guide-mountain-route-weather,Горный маршрут: изменение погоды,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guide-mchs-return-confirmation,Завершение зарегистрированного маршрута,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guide-weather-warning-timezone,Часовой пояс погодного предупреждения,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+guide-autumn-forest-visibility,Осенний лес: видимость и раннее возвращение,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+mammal-sable,Соболь,MAMMALS,Martes zibellina,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Martes%20zibellina,Martes zibellina,EXACT,ACCEPTED,5218826,PRIMARY_http_403 | TAXONOMY_http_403 | no_name_match | media_check,HOLD
+mammal-siberian-chipmunk,Сибирский бурундук,MAMMALS,Eutamias sibiricus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Eutamias%20sibiricus,Eutamias sibiricus,EXACT,SYNONYM,10602587,literal_only | check_secondary | media_check,HOLD
+mammal-russian-desman,Русская выхухоль,MAMMALS,Desmana moschata,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Desmana%20moschata,Desmana moschata,EXACT,ACCEPTED,2436117,literal_only | media_check,HOLD
+mammal-bobak,Степной сурок (байбак),MAMMALS,Marmota bobak,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Marmota%20bobak,Marmota bobak,EXACT,ACCEPTED,2437375,literal_only | media_check,HOLD
+mammal-siberian-weasel,Колонок,MAMMALS,Mustela sibirica,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mustela%20sibirica,Mustela sibirica,EXACT,ACCEPTED,5218972,literal_only | media_check,HOLD
+mammal-gray-marmot,Серый сурок,MAMMALS,Marmota baibacina,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Marmota%20baibacina,Marmota baibacina,EXACT,ACCEPTED,8911743,literal_only,HOLD
+mammal-tarbagan,Тарбаган (монгольский сурок),MAMMALS,Marmota sibirica,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Marmota%20sibirica,Marmota sibirica,EXACT,ACCEPTED,2437372,literal_only | media_check,HOLD
+mammal-common-hamster,Хомяк обыкновенный,MAMMALS,Cricetus cricetus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Cricetus%20cricetus,Cricetus cricetus,EXACT,ACCEPTED,2438704,literal_only | media_check,HOLD
+mammal-roborovski-hamster,Хомячок Роборовского,MAMMALS,Phodopus roborovskii,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Phodopus%20roborovskii,Phodopus roborovskii,EXACT,ACCEPTED,2437846,literal_only,HOLD
+mammal-long-tailed-hamster,Длиннохвостый хомячок,MAMMALS,Cricetulus longicaudatus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Cricetulus%20longicaudatus,Cricetulus longicaudatus,EXACT,ACCEPTED,2438769,literal_only | media_check,HOLD
+mammal-radde-hamster,Хомяк Радде,MAMMALS,Mesocricetus raddei,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Mesocricetus%20raddei,Mesocricetus raddei,EXACT,ACCEPTED,2438481,literal_only | no_photo,HOLD
+mammal-rat-like-hamster,Крысовидный хомячок,MAMMALS,Tscherskia triton,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tscherskia%20triton,Tscherskia triton,EXACT,ACCEPTED,2438828,literal_only,HOLD
+safety-thunderstorm-trip,Гроза: перенос выхода,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+safety-autumn-fishing-weather,Осенняя рыбалка: условия отмены выхода,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | SAFETY_GUIDANCE_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+gear-bright-forest-clothing,Заметная одежда для лесного выхода,GEAR,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo,HOLD
+mammal-tiger,Тигр,MAMMALS,Panthera tigris,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Panthera%20tigris,Panthera tigris,EXACT,ACCEPTED,5219416,literal_only | media_check,HOLD
+mammal-leopard,Леопард,MAMMALS,Panthera pardus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Panthera%20pardus,Panthera pardus,EXACT,ACCEPTED,5219436,literal_only | media_check,HOLD
+mammal-polar-bear,Белый медведь,MAMMALS,Ursus maritimus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Ursus%20maritimus,Ursus maritimus,EXACT,ACCEPTED,2433451,literal_only,HOLD
+guide-park-pribaikalsky,Прибайкальский национальный парк: проверка маршрута,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-reserve-baikalo-lensky,Байкало-Ленский заповедник: организованное посещение,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-zabaikalsky,Забайкальский национальный парк: план посещения,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-sochi,Сочинский национальный парк: экологические тропы,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-kislovodsky,Кисловодский национальный парк: бережная прогулка,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-park-bashkiria,Национальный парк Башкирия: оформление посещения,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_challenge | non_taxonomic_scope | no_photo,HOLD
+guide-park-leopard-land,Земля леопарда: подготовка экскурсии,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+rules-fishing-basin-azov-black-sea,Азово-Черноморский рыбохозяйственный бассейн: поиск правил,REGULATIONS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+rules-fishing-basin-baikal,Байкальский рыбохозяйственный бассейн: поиск правил,REGULATIONS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+rules-fishing-basin-volga-caspian,Волжско-Каспийский рыбохозяйственный бассейн: поиск правил,REGULATIONS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+rules-fishing-basin-west-siberia,Западно-Сибирский рыбохозяйственный бассейн: поиск правил,REGULATIONS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+rules-fishing-basin-northern,Северный рыбохозяйственный бассейн: поиск правил,REGULATIONS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+rules-fishing-basin-east-siberia,Восточно-Сибирский рыбохозяйственный бассейн: поиск правил,REGULATIONS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+rules-fishing-basin-far-east,Дальневосточный рыбохозяйственный бассейн: поиск правил,REGULATIONS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+rules-fishing-basin-western,Западный рыбохозяйственный бассейн: поиск правил,REGULATIONS,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+fish-weatherfish,Вьюн обыкновенный,FISH,Misgurnus fossilis,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Misgurnus%20fossilis,Misgurnus fossilis,EXACT,ACCEPTED,2367936,literal_only | media_check,HOLD
+fish-spined-loach,Щиповка обыкновенная,FISH,Cobitis taenia,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Cobitis%20taenia,Cobitis taenia,EXACT,ACCEPTED,2368185,literal_only | media_check,HOLD
+fish-bitterling-eu,Горчак европейский,FISH,Rhodeus amarus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Rhodeus%20amarus,Rhodeus amarus,EXACT,ACCEPTED,2360842,literal_only | media_check,HOLD
+safety-mushroom-poisoning,Подозрение на отравление грибами,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | SAFETY_GUIDANCE_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+bird-white-throated-dipper,Обыкновенная оляпка,BIRDS,Cinclus cinclus,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Cinclus%20cinclus,Cinclus cinclus,EXACT,ACCEPTED,2495093,PRIMARY_manual | TAXONOMY_manual | RUSSIAN_OCCURRENCES_manual | no_name_match | regional_document_only | media_check,HOLD
+bird-eurasian-three-toed-woodpecker,Трёхпалый дятел,BIRDS,Picoides tridactylus,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Picoides%20tridactylus,Picoides tridactylus,EXACT,ACCEPTED,2477804,PRIMARY_challenge | TAXONOMY_challenge | RUSSIAN_OCCURRENCES_challenge | no_name_match | regional_document_only | media_check,HOLD
+bird-eurasian-wryneck,Вертишейка,BIRDS,Jynx torquilla,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Jynx%20torquilla,Jynx torquilla,EXACT,ACCEPTED,8012314,literal_only | regional_document_only | media_check,HOLD
+bird-siberian-jay,Кукша,BIRDS,Perisoreus infaustus,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Perisoreus%20infaustus,Perisoreus infaustus,EXACT,ACCEPTED,2482449,PRIMARY_transport_error | TAXONOMY_transport_error | RUSSIAN_OCCURRENCES_transport_error | no_name_match | regional_document_only | media_check,HOLD
+fish-common-minnow,Гольян обыкновенный,FISH,Phoxinus phoxinus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Phoxinus%20phoxinus,Phoxinus phoxinus,EXACT,ACCEPTED,4409653,literal_only | regional_document_only | media_check,HOLD
+fish-sunbleak,Верховка,FISH,Leucaspius delineatus,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Leucaspius%20delineatus,Leucaspius delineatus,EXACT,ACCEPTED,2362881,literal_only | regional_document_only | media_check,HOLD
+fish-siberian-stone-loach,Сибирский усатый голец,FISH,Barbatula toni,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Barbatula%20toni,Barbatula toni,EXACT,ACCEPTED,5204872,literal_only | regional_document_only,HOLD
+bird-horned-puffin,Ипатка,BIRDS,Fratercula corniculata,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Fratercula%20corniculata,Fratercula corniculata,EXACT,ACCEPTED,2481359,PRIMARY_transport_error | TAXONOMY_transport_error | RUSSIAN_OCCURRENCES_transport_error | no_name_match | regional_document_only | media_check,HOLD
+bird-spectacled-guillemot,Очковый чистик,BIRDS,Cepphus carbo,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Cepphus%20carbo,Cepphus carbo,EXACT,ACCEPTED,2481318,literal_only | regional_document_only | media_check,HOLD
+bird-grey-tailed-tattler,Сибирский пепельный улит,BIRDS,Tringa brevipes,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tringa%20brevipes,Tringa brevipes,EXACT,ACCEPTED,2481722,literal_only | regional_document_only | media_check,HOLD
+bird-brant-goose,Чёрная казарка,BIRDS,Branta bernicla,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Branta%20bernicla,Branta bernicla,EXACT,ACCEPTED,5232446,literal_only | regional_document_only | media_check,HOLD
+mammal-snow-leopard-irbis,Снежный барс (ирбис),MAMMALS,Panthera uncia,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Panthera%20uncia,Panthera uncia,EXACT,SYNONYM,5787213,PRIMARY_challenge | TAXONOMY_challenge | no_name_match | check_secondary | media_check,HOLD
+mammal-siberian-ibex,Сибирский горный козёл (козерог),MAMMALS,Capra sibirica,Capra sibirica,2441052,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammal-muskox,Овцебык,MAMMALS,Ovibos moschatus,Ovibos moschatus,2441108,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammal-walrus,Морж,MAMMALS,Odobenus rosmarus,Odobenus rosmarus,5218819,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+mammal-daurian-hedgehog,Даурский ёж,MAMMALS,Mesechinus dauuricus,Mesechinus dauuricus,2437143,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+fish-lenok-sharp-snouted,Ленок острорылый,FISH,Brachymystax lenok,Brachymystax lenok,2351356,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+fish-nelma,Нельма,FISH,Stenodus leucichthys nelma,Stenodus leucichthys nelma,6169611,2351351,SUBSPECIES,SYNONYM,check_status,,25,,,,,,check_status | media_check,HOLD
+fish-muksun,Муксун,FISH,Coregonus muksun,Coregonus muksun,2351196,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+fish-baikal-omul,Омуль байкальский,FISH,Coregonus migratorius,Coregonus migratorius,2350989,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+fish-sterlet,Стерлядь,FISH,Acipenser ruthenus,Acipenser ruthenus,2402168,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+fish-amur-snakehead,Змееголов амурский,FISH,Channa argus,Channa argus,4284921,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+fungi-satans-bolete,Сатанинский гриб,FUNGI,Rubroboletus satanas,Rubroboletus satanas,7722553,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-scarletina-bolete,Дубовик крапчатый,FUNGI,Neoboletus erythropus,Neoboletus erythropus,9723190,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-ugly-milkcap,Груздь чёрный (чернушка),FUNGI,Lactarius necator,Lactarius necator,5248670,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-shaggy-scalycap,Чешуйчатка обыкновенная,FUNGI,Pholiota squarrosa,Pholiota squarrosa,2534205,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-deadly-webcap,Паутинник красноватый,FUNGI,Cortinarius rubellus,Cortinarius rubellus,2528663,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,PRIMARY_transport_error | media_check | specialist,HOLD
+fungi-chicken-of-the-woods,Трутовик серно-жёлтый,FUNGI,Laetiporus sulphureus,Laetiporus sulphureus,9072021,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+bird-snowy-owl,Белая сова,BIRDS,Bubo scandiacus,Bubo scandiacus,5959143,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+plant-rhodiola-rosea,Родиола розовая (золотой корень),PLANTS,Rhodiola rosea,Rhodiola rosea,2985688,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,specialist,HOLD
+plant-korean-ginseng,Женьшень обыкновенный,PLANTS,Panax ginseng,Panax ginseng,5372262,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-giant-false-morel,Строчок гигантский,FUNGI,Gyromitra gigas,Gyromitra gigas,12197740,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-verpa-bohemica,Сморчковая шапочка,FUNGI,Verpa bohemica,Verpa bohemica,5259057,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-livid-pinkgill,Энтолома ядовитая (оловянная),FUNGI,Entoloma sinuatum,Entoloma sinuatum,2539308,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-velvet-shank,Фламмулина бархатистоножковая (зимний опёнок),FUNGI,Flammulina velutipes,Flammulina velutipes,3341441,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fungi-hedgehog-sweet-tooth,Ежовик пёстрый,FUNGI,Sarcodon imbricatus,Sarcodon imbricatus,5238865,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+fish-chinook-salmon,Чавыча,FISH,Oncorhynchus tshawytscha,Oncorhynchus tshawytscha,5204024,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,,HOLD
+fish-dolly-varden-malma,Мальма (тихоокеанский голец),FISH,Salvelinus malma,Salvelinus malma,4284020,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+fish-masu-salmon-sima,Сима (вишнёвый лосось),FISH,Oncorhynchus masou,Oncorhynchus masou,5711979,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+fish-arctic-grayling,Сибирский хариус,FISH,Thymallus arcticus,Thymallus arcticus,5711974,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check,HOLD
+plant-herb-paris,Вороний глаз четырёхлистный,PLANTS,Paris quadrifolia,Paris quadrifolia,5295911,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plant-mezereon-daphne,Волчье лыко (волчеягодник обыкновенный),PLANTS,Daphne mezereum,Daphne mezereum,5420852,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plant-water-hemlock-cicuta,Вех ядовитый (цикута),PLANTS,Cicuta virosa,Cicuta virosa,5371864,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plant-red-elderberry,Бузина красная,PLANTS,Sambucus racemosa,Sambucus racemosa,2888723,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+plant-marsh-labrador-tea,Багульник болотный,PLANTS,Rhododendron tomentosum,Rhododendron tomentosum,6400569,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
+guide-knots-camp-basics,"Базовые походные узлы: булинь, стремя, грейпвайн",GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+guide-fire-in-rain,Костёр в сырую погоду и под дождём,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | SAFETY_GUIDANCE_manual | non_taxonomic_scope | no_photo,HOLD
+guide-navigation-without-gps,Если пропал GPS и потеряны ориентиры,GUIDES,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | SAFETY_GUIDANCE_manual | non_taxonomic_scope | no_photo,HOLD
+guide-water-purification-field,Обеззараживание воды в походе,GUIDES,,,,,,,not_applicable,,,,,,,,non_taxonomic_scope | no_photo,HOLD
+safety-hypothermia-field,Переохлаждение (гипотермия): признаки и помощь на маршруте,SAFETY,,,,,,,not_applicable,,,,,,,,PRIMARY_manual | non_taxonomic_scope | no_photo | specialist,HOLD
+plants-rushes,Ситники,PLANTS,,Juncus,2701072,,GENUS,ACCEPTED,check_rank,,48459,,,,,,check_rank | media_check | specialist,HOLD
+amphibians-alpine-newt,Альпийский тритон,AMPHIBIANS,Ichthyosaura alpestris,,,,,,not_applicable,,,,,,,,PRIMARY_NO_RESULT | no_photo,ARCHIVE
+mammal-manul,Манул,MAMMALS,Otocolobus manul,Otocolobus manul,5219399,2435023,SPECIES,SYNONYM,check_status,,394,,,,,,check_status,HOLD
+bird-siberian-crane,Стерх,BIRDS,Grus leucogeranus,Grus leucogeranus,2474961,,SPECIES,ACCEPTED,exact_name_only,,61,,,,,,,HOLD
+plant-lady-slipper,Башмачок настоящий,PLANTS,Cypripedium calceolus,Cypripedium calceolus,2820517,,SPECIES,ACCEPTED,exact_name_only,,5606,,,,,,specialist,HOLD
+fish-amur-sleeper,Ротан-головешка,FISH,Perccottus glenii,Perccottus glenii,2390064,,SPECIES,ACCEPTED,exact_name_only,,1321,,,,,,,HOLD
+fungi-austrian-cup,Саркосцифа австрийская,FUNGI,Sarcoscypha austriaca,Sarcoscypha austriaca,8689016,,SPECIES,ACCEPTED,exact_name_only,,2638,,,,,,PRIMARY_manual | specialist,HOLD
+mammal-caspian-seal,Каспийская нерпа,MAMMALS,Pusa caspica,Pusa caspica,9816634,,SPECIES,ACCEPTED,exact_name_only,,56,,,,,,media_check,HOLD
+bird-harlequin-duck,Каменушка,BIRDS,Histrionicus histrionicus,Histrionicus histrionicus,2498224,,SPECIES,ACCEPTED,exact_name_only,,2443,,,,,,media_check,HOLD
+bird-king-eider,Гага-гребенушка,BIRDS,Somateria spectabilis,Somateria spectabilis,2498350,,SPECIES,ACCEPTED,exact_name_only,,8240,,,,,,media_check,HOLD
+bird-little-bustard,Стрепет,BIRDS,Tetrax tetrax,Tetrax tetrax,5228228,,SPECIES,ACCEPTED,exact_name_only,,1303,,,,,,media_check,HOLD
+fish-arctic-char,Арктический голец,FISH,Salvelinus alpinus,Salvelinus alpinus,4284021,,SPECIES,ACCEPTED,exact_name_only,,1221,,,,,,PRIMARY_manual | media_check,HOLD
+fish-tugun,Тугун,FISH,Coregonus tugun,Coregonus tugun,4284014,,SPECIES,ACCEPTED,exact_name_only,,94,,,,,,PRIMARY_manual | no_photo,HOLD
+plant-dwarf-lily,Лилия карликовая,PLANTS,Lilium pumilum,Lilium pumilum,7675947,,SPECIES,ACCEPTED,exact_name_only,,1529,,,,,,PRIMARY_manual | media_check | specialist,HOLD
+plant-large-slipper,Башмачок крупноцветковый,PLANTS,Cypripedium macranthos,Cypripedium macranthos,2820423,,SPECIES,ACCEPTED,exact_name_only,,3731,,,,,,media_check | specialist,HOLD
+fungi-red-cage,Решёточник красный,FUNGI,Clathrus ruber,Clathrus ruber,5239476,,SPECIES,ACCEPTED,exact_name_only,,107,,,,,,media_check | specialist,HOLD
+fungi-coral-tooth,Ежовик коралловидный,FUNGI,Hericium coralloides,Hericium coralloides,5248532,,SPECIES,ACCEPTED,exact_name_only,,2012,,,,,,PRIMARY_challenge | media_check | specialist,HOLD
+fungi-brown-rollrim,Свинушка тонкая,FUNGI,Paxillus involutus,Paxillus involutus,5240002,,SPECIES,ACCEPTED,exact_name_only,,1798,,,,,,media_check | specialist,HOLD
+mammal-asian-black-bear,Белогрудый медведь,MAMMALS,Ursus thibetanus,Ursus thibetanus,9335699,,SPECIES,ACCEPTED,exact_name_only,,42,,,,,,,HOLD
+bird-white-headed-duck,Савка,BIRDS,Oxyura leucocephala,Oxyura leucocephala,2498302,,SPECIES,ACCEPTED,exact_name_only,,1149,,,,,,media_check,HOLD
+fish-peled,Пелядь,FISH,Coregonus peled,Coregonus peled,2351136,,SPECIES,ACCEPTED,exact_name_only,,26,,,,,,PRIMARY_challenge | media_check,HOLD
+plant-maryin-root,Пион уклоняющийся,PLANTS,Paeonia anomala,Paeonia anomala,7316516,,SPECIES,ACCEPTED,exact_name_only,,4197,,,,,,media_check | specialist,HOLD
+fungi-netted-stinkhorn,Сетконоска сдвоенная,FUNGI,Phallus duplicatus,Phallus duplicatus,3314906,2524108,SPECIES,SYNONYM,check_status,,7,,,,,,check_status | no_photo | specialist,HOLD
+ru-gbif-2495414,Сизый голубь,BIRDS,Columba livia,Columba livia,2495414,,SPECIES,ACCEPTED,exact_name_only,136033,136033,,,,,,,HOLD
+ru-gbif-5229167,Чёрный коршун,BIRDS,Milvus migrans,Milvus migrans,5229167,,SPECIES,ACCEPTED,exact_name_only,72376,72376,,,,,,media_check,HOLD
+ru-gbif-5231630,Чечётка,BIRDS,Acanthis flammea,Acanthis flammea,5231630,,SPECIES,ACCEPTED,exact_name_only,36775,36777,,,,,,refresh_count | no_photo,HOLD
+ru-gbif-5394163,Одуванчик аптечный,PLANTS,Taraxacum officinale,Taraxacum officinale,5394163,,SPECIES,ACCEPTED,exact_name_only,38498,38498,,,,,,no_photo | specialist,HOLD
+ru-gbif-3113414,Бодяк полевой,PLANTS,Cirsium arvense,Cirsium arvense,3113414,,SPECIES,ACCEPTED,exact_name_only,36060,36060,,,,,,no_photo | specialist,HOLD
+ru-gbif-4408732,Варакушка,BIRDS,Luscinia svecica,Luscinia svecica,4408732,,SPECIES,ACCEPTED,exact_name_only,36055,36055,,,,,,no_photo,HOLD
+ru-gbif-3189866,Клён ясенелистный,PLANTS,Acer negundo,Acer negundo,3189866,,SPECIES,ACCEPTED,exact_name_only,34428,34428,,,,,,no_photo | specialist,HOLD
+ru-gbif-2498015,Огарь,BIRDS,Tadorna ferruginea,Tadorna ferruginea,2498015,,SPECIES,ACCEPTED,exact_name_only,34103,34103,,,,,,no_photo,HOLD
+ru-gbif-2492521,Луговой чекан,BIRDS,Saxicola rubetra,Saxicola rubetra,2492521,,SPECIES,ACCEPTED,exact_name_only,33001,33001,,,,,,no_photo,HOLD
+ru-gbif-3034620,Сныть обыкновенная,PLANTS,Aegopodium podagraria,Aegopodium podagraria,3034620,,SPECIES,ACCEPTED,exact_name_only,32633,32633,,,,,,no_photo | specialist,HOLD
+ru-gbif-5334186,Чистотел большой,PLANTS,Chelidonium majus,Chelidonium majus,5334186,,SPECIES,ACCEPTED,exact_name_only,32446,32446,,,,,,no_photo | specialist,HOLD
+ru-gbif-2480482,Болотный лунь,BIRDS,Circus aeruginosus,Circus aeruginosus,2480482,,SPECIES,ACCEPTED,exact_name_only,32389,32389,,,,,,no_photo,HOLD
+ru-gbif-9701857,Жёлтая трясогузка,BIRDS,Motacilla flava,Motacilla flava,9701857,,SPECIES,ACCEPTED,exact_name_only,31633,31633,,,,,,no_photo,HOLD
+ru-gbif-2926557,Будра плющевидная,PLANTS,Glechoma hederacea,Glechoma hederacea,2926557,,SPECIES,ACCEPTED,exact_name_only,31460,31533,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3104179,Трёхрёберник непахучий,PLANTS,Tripleurospermum inodorum,Tripleurospermum inodorum,3104179,,SPECIES,ACCEPTED,exact_name_only,30876,30876,,,,,,no_photo | specialist,HOLD
+ru-gbif-2975287,Горошек мышиный,PLANTS,Vicia cracca,Vicia cracca,2975287,,SPECIES,ACCEPTED,exact_name_only,30599,30599,,,,,,no_photo | specialist,HOLD
+ru-gbif-8104397,Коноплянка,BIRDS,Linaria cannabina,Linaria cannabina,8104397,,SPECIES,ACCEPTED,exact_name_only,29666,29666,,,,,,no_photo,HOLD
+ru-gbif-3642949,Борщевик Сосновского,PLANTS,Heracleum sosnowskyi,Heracleum sosnowskyi,3642949,,SPECIES,ACCEPTED,exact_name_only,30130,30135,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2498017,Белолобый гусь,BIRDS,Anser albifrons,Anser albifrons,2498017,,SPECIES,ACCEPTED,exact_name_only,28967,28967,,,,,,no_photo,HOLD
+ru-gbif-2492542,Обыкновенный соловей,BIRDS,Luscinia luscinia,Luscinia luscinia,2492542,,SPECIES,ACCEPTED,exact_name_only,28372,28372,,,,,,no_photo,HOLD
+ru-gbif-7874883,Вероника дубравная,PLANTS,Veronica chamaedrys,Veronica chamaedrys,7874883,,SPECIES,ACCEPTED,exact_name_only,28115,28186,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2494459,Обыкновенная чечевица,BIRDS,Carpodacus erythrinus,Carpodacus erythrinus,2494459,,SPECIES,ACCEPTED,exact_name_only,27439,27442,,,,,,refresh_count | no_photo,HOLD
+ru-gbif-7745240,Сорокопут-жулан,BIRDS,Lanius collurio,Lanius collurio,7745240,,SPECIES,ACCEPTED,exact_name_only,25652,25652,,,,,,no_photo,HOLD
+ru-gbif-2480487,Полевой лунь,BIRDS,Circus cyaneus,Circus cyaneus,2480487,,SPECIES,ACCEPTED,exact_name_only,25382,25382,,,,,,no_photo,HOLD
+ru-gbif-5231240,Обыкновенная каменка,BIRDS,Oenanthe oenanthe,Oenanthe oenanthe,5231240,,SPECIES,ACCEPTED,exact_name_only,23770,23770,,,,,,no_photo,HOLD
+ru-gbif-9039392,Подмаренник мягкий,PLANTS,Galium mollugo,Galium mollugo,9039392,,SPECIES,ACCEPTED,exact_name_only,23575,23575,,,,,,no_photo | specialist,HOLD
+ru-gbif-3033339,Лютик ползучий,PLANTS,Ranunculus repens,Ranunculus repens,3033339,,SPECIES,ACCEPTED,exact_name_only,23374,23374,,,,,,no_photo | specialist,HOLD
+ru-gbif-6431455,Вейник наземный,PLANTS,Calamagrostis epigejos,Calamagrostis epigejos,6431455,,SPECIES,ACCEPTED,exact_name_only,22696,22696,,,,,,no_photo | specialist,HOLD
+ru-gbif-8011540,Лапчатка серебристая,PLANTS,Potentilla argentea,Potentilla argentea,8011540,,SPECIES,ACCEPTED,exact_name_only,22087,22087,,,,,,no_photo | specialist,HOLD
+ru-gbif-2493145,Садовая камышовка,BIRDS,Acrocephalus dumetorum,Acrocephalus dumetorum,2493145,,SPECIES,ACCEPTED,exact_name_only,22032,22032,,,,,,no_photo,HOLD
+ru-gbif-5356704,Чина весенняя,PLANTS,Lathyrus vernus,Lathyrus vernus,5356704,,SPECIES,ACCEPTED,exact_name_only,21707,21707,,,,,,no_photo | specialist,HOLD
+ru-gbif-3053522,Икотник серый,PLANTS,Berteroa incana,Berteroa incana,3053522,,SPECIES,ACCEPTED,exact_name_only,21452,21452,,,,,,no_photo | specialist,HOLD
+ru-gbif-5341297,Черноголовка обыкновенная,PLANTS,Prunella vulgaris,Prunella vulgaris,5341297,,SPECIES,ACCEPTED,exact_name_only,21061,21174,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2888605,Калина обыкновенная,PLANTS,Viburnum opulus,Viburnum opulus,2888605,,SPECIES,ACCEPTED,exact_name_only,20722,20722,,,,,,no_photo | specialist,HOLD
+ru-gbif-2477927,Белоспинный дятел,BIRDS,Dendrocopos leucotos,Dendrocopos leucotos,2477927,,SPECIES,ACCEPTED,exact_name_only,20707,20707,,,,,,no_photo,HOLD
+ru-gbif-3169386,Вербейник обыкновенный,PLANTS,Lysimachia vulgaris,Lysimachia vulgaris,3169386,,SPECIES,ACCEPTED,exact_name_only,20534,20534,,,,,,no_photo | specialist,HOLD
+ru-gbif-5371818,Дудник лесной,PLANTS,Angelica sylvestris,Angelica sylvestris,5371818,,SPECIES,ACCEPTED,exact_name_only,20288,20288,,,,,,no_photo | specialist,HOLD
+ru-gbif-2928390,Вьюнок полевой,PLANTS,Convolvulus arvensis,Convolvulus arvensis,2928390,,SPECIES,ACCEPTED,exact_name_only,20209,20211,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-7313595,Копытень европейский,PLANTS,Asarum europaeum,Asarum europaeum,7313595,,SPECIES,ACCEPTED,exact_name_only,19885,19885,,,,,,no_photo | specialist,HOLD
+ru-gbif-3146791,Кониза канадская,PLANTS,Erigeron canadensis,Erigeron canadensis,3146791,,SPECIES,ACCEPTED,exact_name_only,19790,19790,,,,,,no_photo | specialist,HOLD
+ru-gbif-7795888,Пшеница мягкая,PLANTS,Triticum aestivum,Triticum aestivum,7795888,,SPECIES,ACCEPTED,exact_name_only,19821,19821,,,,,,no_photo | specialist,HOLD
+ru-gbif-5275149,Щитовник игольчатый,PLANTS,Dryopteris carthusiana,Dryopteris carthusiana,5275149,,SPECIES,ACCEPTED,exact_name_only,19596,19597,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2891304,Герань луговая,PLANTS,Geranium pratense,Geranium pratense,2891304,,SPECIES,ACCEPTED,exact_name_only,19563,19565,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5367246,Лапчатка гусиная,PLANTS,Argentina anserina,Argentina anserina,5367246,,SPECIES,ACCEPTED,exact_name_only,19515,19515,,,,,,no_photo | specialist,HOLD
+ru-gbif-5439925,Медуница тёмная,PLANTS,Pulmonaria obscura,Pulmonaria obscura,5439925,,SPECIES,ACCEPTED,exact_name_only,19457,19457,,,,,,no_photo | specialist,HOLD
+ru-gbif-9063248,Подмаренник настоящий,PLANTS,Galium verum,Galium verum,9063248,,SPECIES,ACCEPTED,exact_name_only,19410,19412,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-9752617,Большая белая цапля,BIRDS,Ardea alba,Ardea alba,9752617,,SPECIES,ACCEPTED,exact_name_only,19589,19589,,,,,,no_photo,HOLD
+ru-gbif-5375388,Пастушья сумка,PLANTS,Capsella bursa-pastoris,Capsella bursa-pastoris,5375388,,SPECIES,ACCEPTED,exact_name_only,19362,19362,,,,,,no_photo | specialist,HOLD
+ru-gbif-5393080,Лопух войлочный,PLANTS,Arctium tomentosum,Arctium tomentosum,5393080,,SPECIES,ACCEPTED,exact_name_only,19262,19262,,,,,,no_photo | specialist,HOLD
+ru-gbif-3033623,Прострел раскрытый,PLANTS,Pulsatilla patens,Pulsatilla patens,3033623,,SPECIES,ACCEPTED,exact_name_only,19191,19191,,,,,,no_photo | specialist,HOLD
+ru-gbif-9015784,Малый пёстрый дятел,BIRDS,Dryobates minor,Dryobates minor,9015784,,SPECIES,ACCEPTED,exact_name_only,19061,19061,,,,,,no_photo,HOLD
+ru-gbif-3121319,Полынь горькая,PLANTS,Artemisia absinthium,Artemisia absinthium,3121319,,SPECIES,ACCEPTED,exact_name_only,19167,19167,,,,,,no_photo | specialist,HOLD
+ru-gbif-7723078,Бересклет бородавчатый,PLANTS,Euonymus verrucosus,Euonymus verrucosus,7723078,,SPECIES,ACCEPTED,exact_name_only,18821,18821,,,,,,no_photo | specialist,HOLD
+ru-gbif-11071158,Звездчатка жестколистная,PLANTS,Rabelera holostea,Rabelera holostea,11071158,,SPECIES,ACCEPTED,exact_name_only,18858,18860,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2925892,Синяк обыкновенный,PLANTS,Echium vulgare,Echium vulgare,2925892,,SPECIES,ACCEPTED,exact_name_only,18681,18681,,,,,,no_photo | specialist,HOLD
+ru-gbif-2965354,Люцерна серповидная,PLANTS,Medicago falcata,Medicago falcata,2965354,,SPECIES,ACCEPTED,exact_name_only,18590,18590,,,,,,no_photo | specialist,HOLD
+ru-gbif-2888808,Короставник полевой,PLANTS,Knautia arvensis,Knautia arvensis,2888808,,SPECIES,ACCEPTED,exact_name_only,18430,18430,,,,,,no_photo | specialist,HOLD
+ru-gbif-3189486,Зверобой продырявленный,PLANTS,Hypericum perforatum,Hypericum perforatum,3189486,,SPECIES,ACCEPTED,exact_name_only,18260,18261,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3128547,Василек луговой,PLANTS,Centaurea jacea,Centaurea jacea,3128547,,SPECIES,ACCEPTED,exact_name_only,18156,18156,,,,,,no_photo | specialist,HOLD
+ru-gbif-2974786,Горошек заборный,PLANTS,Vicia sepium,Vicia sepium,2974786,,SPECIES,ACCEPTED,exact_name_only,18013,18013,,,,,,no_photo | specialist,HOLD
+ru-gbif-9094061,Чистяк весенний,PLANTS,Ficaria verna,Ficaria verna,9094061,,SPECIES,ACCEPTED,exact_name_only,17979,17979,,,,,,no_photo | specialist,HOLD
+ru-gbif-8848598,Нивяник обыкновенный,PLANTS,Leucanthemum vulgare,Leucanthemum vulgare,8848598,,SPECIES,ACCEPTED,exact_name_only,17952,17952,,,,,,no_photo | specialist,HOLD
+ru-gbif-9274012,Чирок-трескунок,BIRDS,Spatula querquedula,Spatula querquedula,9274012,,SPECIES,ACCEPTED,exact_name_only,17932,17932,,,,,,no_photo,HOLD
+ru-gbif-2498027,Гуменник,BIRDS,Anser fabalis,Anser fabalis,2498027,,SPECIES,ACCEPTED,exact_name_only,17812,17812,,,,,,no_photo,HOLD
+ru-gbif-5356701,Чина луговая,PLANTS,Lathyrus pratensis,Lathyrus pratensis,5356701,,SPECIES,ACCEPTED,exact_name_only,17573,17574,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5384616,Звездчатка злаковая,PLANTS,Stellaria graminea,Stellaria graminea,5384616,,SPECIES,ACCEPTED,exact_name_only,17403,17403,,,,,,no_photo | specialist,HOLD
+ru-gbif-3172118,Вероника длиннолистная,PLANTS,Veronica longifolia,Veronica longifolia,3172118,,SPECIES,ACCEPTED,exact_name_only,17335,17335,,,,,,no_photo | specialist,HOLD
+ru-gbif-3135329,Ястребинка зонтичная,PLANTS,Hieracium umbellatum,Hieracium umbellatum,3135329,,SPECIES,ACCEPTED,exact_name_only,17374,17374,,,,,,no_photo | specialist,HOLD
+ru-gbif-3033266,Ветреница лютичная,PLANTS,Anemone ranunculoides,Anemone ranunculoides,3033266,,SPECIES,ACCEPTED,exact_name_only,17213,17213,,,,,,no_photo | specialist,HOLD
+ru-gbif-7307492,Пустырник пятилопастный,PLANTS,Leonurus quinquelobatus,Leonurus quinquelobatus,7307492,,SPECIES,ACCEPTED,exact_name_only,17172,17227,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3083838,Марь белая,PLANTS,Chenopodium album,Chenopodium album,3083838,,SPECIES,ACCEPTED,exact_name_only,17110,17110,,,,,,no_photo | specialist,HOLD
+ru-gbif-2481174,Клуша,BIRDS,Larus fuscus,Larus fuscus,2481174,,SPECIES,ACCEPTED,exact_name_only,17224,17224,,,,,,no_photo,HOLD
+ru-gbif-2490307,Желтоголовая трясогузка,BIRDS,Motacilla citreola,Motacilla citreola,2490307,,SPECIES,ACCEPTED,exact_name_only,17283,17283,,,,,,no_photo,HOLD
+ru-gbif-2478548,Седой дятел,BIRDS,Picus canus,Picus canus,2478548,,SPECIES,ACCEPTED,exact_name_only,16992,16992,,,,,,no_photo,HOLD
+ru-gbif-2687929,Хвощ лесной,PLANTS,Equisetum sylvaticum,Equisetum sylvaticum,2687929,,SPECIES,ACCEPTED,exact_name_only,16861,16861,,,,,,no_photo | specialist,HOLD
+ru-gbif-2927245,Чистец болотный,PLANTS,Stachys palustris,Stachys palustris,2927245,,SPECIES,ACCEPTED,exact_name_only,16686,16779,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3112801,Бодяк обыкновенный,PLANTS,Cirsium vulgare,Cirsium vulgare,3112801,,SPECIES,ACCEPTED,exact_name_only,16687,16687,,,,,,no_photo | specialist,HOLD
+ru-gbif-2984535,Хмель обыкновенный,PLANTS,Humulus lupulus,Humulus lupulus,2984535,,SPECIES,ACCEPTED,exact_name_only,16493,16493,,,,,,no_photo | specialist,HOLD
+ru-gbif-2703670,Кострец безостый,PLANTS,Bromus inermis,Bromus inermis,2703670,,SPECIES,ACCEPTED,exact_name_only,16385,16389,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3188736,Дербенник иволистный,PLANTS,Lythrum salicaria,Lythrum salicaria,3188736,,SPECIES,ACCEPTED,exact_name_only,15988,15988,,,,,,no_photo | specialist,HOLD
+ru-gbif-8087525,Василёк шероховатый,PLANTS,Centaurea scabiosa,Centaurea scabiosa,8087525,,SPECIES,ACCEPTED,exact_name_only,15976,15976,,,,,,no_photo | specialist,HOLD
+ru-gbif-2971095,Донник белый,PLANTS,Melilotus albus,Melilotus albus,2971095,,SPECIES,ACCEPTED,exact_name_only,15883,15883,,,,,,no_photo | specialist,HOLD
+ru-gbif-2926683,Яснотка белая,PLANTS,Lamium album,Lamium album,2926683,,SPECIES,ACCEPTED,exact_name_only,15872,15903,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2493129,Камышовка-барсучок,BIRDS,Acrocephalus schoenobaenus,Acrocephalus schoenobaenus,2493129,,SPECIES,ACCEPTED,exact_name_only,15857,15858,,,,,,refresh_count | no_photo,HOLD
+ru-gbif-8400458,Земляника зелёная,PLANTS,Fragaria viridis,Fragaria viridis,8400458,,SPECIES,ACCEPTED,exact_name_only,15730,15730,,,,,,no_photo | specialist,HOLD
+ru-gbif-8073364,Голубика,PLANTS,Vaccinium uliginosum,Vaccinium uliginosum,8073364,,SPECIES,ACCEPTED,exact_name_only,15393,15393,,,,,,no_photo | specialist,HOLD
+ru-gbif-5846290,Сибирский черноголовый чекан,BIRDS,Saxicola maurus,Saxicola maurus,5846290,,SPECIES,ACCEPTED,exact_name_only,15485,15485,,,,,,no_photo,HOLD
+ru-gbif-5739315,Горихвостка-чернушка,BIRDS,Phoenicurus ochruros,Phoenicurus ochruros,5739315,,SPECIES,ACCEPTED,exact_name_only,15566,15566,,,,,,no_photo,HOLD
+ru-gbif-2891782,Недотрога мелкоцветковая,PLANTS,Impatiens parviflora,Impatiens parviflora,2891782,,SPECIES,ACCEPTED,exact_name_only,15344,15344,,,,,,no_photo | specialist,HOLD
+ru-gbif-8377689,Первоцвет весенний,PLANTS,Primula veris,Primula veris,8377689,,SPECIES,ACCEPTED,exact_name_only,15255,15257,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3050364,Свербига восточная,PLANTS,Bunias orientalis,Bunias orientalis,3050364,,SPECIES,ACCEPTED,exact_name_only,14918,14918,,,,,,no_photo | specialist,HOLD
+ru-gbif-6109535,Клевер гибридный,PLANTS,Trifolium hybridum,Trifolium hybridum,6109535,,SPECIES,ACCEPTED,exact_name_only,14806,14806,,,,,,no_photo | specialist,HOLD
+ru-gbif-5410564,Колокольчик раскидистый,PLANTS,Campanula patula,Campanula patula,5410564,,SPECIES,ACCEPTED,exact_name_only,14829,14829,,,,,,no_photo | specialist,HOLD
+ru-gbif-5334208,Хохлатка плотная,PLANTS,Corydalis solida,Corydalis solida,5334208,,SPECIES,ACCEPTED,exact_name_only,14714,14714,,,,,,no_photo | specialist,HOLD
+ru-gbif-2888310,Ортилия однобокая,PLANTS,Orthilia secunda,Orthilia secunda,2888310,,SPECIES,ACCEPTED,exact_name_only,14707,14707,,,,,,no_photo | specialist,HOLD
+ru-gbif-2481912,Белый аист,BIRDS,Ciconia ciconia,Ciconia ciconia,2481912,,SPECIES,ACCEPTED,exact_name_only,14812,14812,,,,,,no_photo,HOLD
+ru-gbif-3189747,Подорожник средний,PLANTS,Plantago media,Plantago media,3189747,,SPECIES,ACCEPTED,exact_name_only,14399,14399,,,,,,no_photo | specialist,HOLD
+ru-gbif-5358812,Клевер средний,PLANTS,Trifolium medium,Trifolium medium,5358812,,SPECIES,ACCEPTED,exact_name_only,14384,14384,,,,,,no_photo | specialist,HOLD
+ru-gbif-3029627,Кровохлёбка лекарственная,PLANTS,Sanguisorba officinalis,Sanguisorba officinalis,3029627,,SPECIES,ACCEPTED,exact_name_only,14357,14357,,,,,,no_photo | specialist,HOLD
+ru-gbif-3169379,Вербейник монетный,PLANTS,Lysimachia nummularia,Lysimachia nummularia,3169379,,SPECIES,ACCEPTED,exact_name_only,14139,14139,,,,,,no_photo | specialist,HOLD
+ru-gbif-2480524,Зимняк,BIRDS,Buteo lagopus,Buteo lagopus,2480524,,SPECIES,ACCEPTED,exact_name_only,14279,14279,,,,,,no_photo,HOLD
+ru-gbif-8262702,Пастернак посевной,PLANTS,Pastinaca sativa,Pastinaca sativa,8262702,,SPECIES,ACCEPTED,exact_name_only,14098,14099,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3105813,Осот полевой,PLANTS,Sonchus arvensis,Sonchus arvensis,3105813,,SPECIES,ACCEPTED,exact_name_only,14066,14066,,,,,,no_photo | specialist,HOLD
+ru-gbif-2965201,Люцерна хмелевидная,PLANTS,Medicago lupulina,Medicago lupulina,2965201,,SPECIES,ACCEPTED,exact_name_only,13979,13979,,,,,,no_photo | specialist,HOLD
+ru-gbif-5290299,Пырей ползучий,PLANTS,Elymus repens,Elymus repens,5290299,,SPECIES,ACCEPTED,exact_name_only,13864,13865,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2964355,Люпин многолистный,PLANTS,Lupinus polyphyllus,Lupinus polyphyllus,2964355,,SPECIES,ACCEPTED,exact_name_only,13984,13984,,,,,,no_photo | specialist,HOLD
+ru-gbif-5289423,Рогоз широколистный,PLANTS,Typha latifolia,Typha latifolia,5289423,,SPECIES,ACCEPTED,exact_name_only,13797,13797,,,,,,no_photo | specialist,HOLD
+ru-gbif-5357013,Лядвенец рогатый,PLANTS,Lotus corniculatus,Lotus corniculatus,5357013,,SPECIES,ACCEPTED,exact_name_only,13740,13741,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-8272844,Седмичник европейский,PLANTS,Lysimachia europaea,Lysimachia europaea,8272844,,SPECIES,ACCEPTED,exact_name_only,13728,13728,,,,,,no_photo | specialist,HOLD
+ru-gbif-2865100,Частуха обыкновенная,PLANTS,Alisma plantago-aquatica,Alisma plantago-aquatica,2865100,,SPECIES,ACCEPTED,exact_name_only,13700,13700,,,,,,no_photo | specialist,HOLD
+ru-gbif-2995209,Ежевика сизая,PLANTS,Rubus caesius,Rubus caesius,2995209,,SPECIES,ACCEPTED,exact_name_only,13611,13611,,,,,,no_photo | specialist,HOLD
+ru-gbif-2932737,Паслен сладко-горький,PLANTS,Solanum dulcamara,Solanum dulcamara,2932737,,SPECIES,ACCEPTED,exact_name_only,13592,13671,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2481035,Чеглок,BIRDS,Falco subbuteo,Falco subbuteo,2481035,,SPECIES,ACCEPTED,exact_name_only,13292,13292,,,,,,no_photo,HOLD
+ru-gbif-2927078,Живучка ползучая,PLANTS,Ajuga reptans,Ajuga reptans,2927078,,SPECIES,ACCEPTED,exact_name_only,13306,13397,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5369701,Гравилат речной,PLANTS,Geum rivale,Geum rivale,5369701,,SPECIES,ACCEPTED,exact_name_only,13053,13053,,,,,,no_photo | specialist,HOLD
+ru-gbif-8193111,Донник аптечный,PLANTS,Melilotus officinalis,Melilotus officinalis,8193111,,SPECIES,ACCEPTED,exact_name_only,13118,13118,,,,,,no_photo | specialist,HOLD
+ru-gbif-8179794,Пальчатокоренник пятнистый,PLANTS,Dactylorhiza maculata,Dactylorhiza maculata,8179794,,SPECIES,ACCEPTED,exact_name_only,13008,13015,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3884879,Зопник клубненосный,PLANTS,Phlomoides tuberosa,Phlomoides tuberosa,3884879,,SPECIES,ACCEPTED,exact_name_only,12940,12942,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5409933,Колокольчик сборный,PLANTS,Campanula glomerata,Campanula glomerata,5409933,,SPECIES,ACCEPTED,exact_name_only,12700,12700,,,,,,no_photo | specialist,HOLD
+ru-gbif-7690055,Урагус,BIRDS,Carpodacus sibiricus,Carpodacus sibiricus,7690055,,SPECIES,ACCEPTED,exact_name_only,12750,12750,,,,,,no_photo,HOLD
+ru-gbif-5384604,Звездчатка средняя,PLANTS,Stellaria media,Stellaria media,5384604,,SPECIES,ACCEPTED,exact_name_only,12462,12462,,,,,,no_photo | specialist,HOLD
+ru-gbif-3103791,Ромашка пахучая,PLANTS,Matricaria discoidea,Matricaria discoidea,3103791,,SPECIES,ACCEPTED,exact_name_only,12472,12472,,,,,,no_photo | specialist,HOLD
+ru-gbif-7331666,Иван-да-марья,PLANTS,Melampyrum nemorosum,Melampyrum nemorosum,7331666,,SPECIES,ACCEPTED,exact_name_only,12396,12396,,,,,,no_photo | specialist,HOLD
+ru-gbif-2770228,Купена душистая,PLANTS,Polygonatum odoratum,Polygonatum odoratum,2770228,,SPECIES,ACCEPTED,exact_name_only,12344,12344,,,,,,no_photo | specialist,HOLD
+ru-gbif-9444556,Серый сорокопут,BIRDS,Lanius excubitor,Lanius excubitor,9444556,,SPECIES,ACCEPTED,exact_name_only,12450,12450,,,,,,no_photo,HOLD
+ru-gbif-3046875,Гулявник Лёзеля,PLANTS,Sisymbrium loeselii,Sisymbrium loeselii,3046875,,SPECIES,ACCEPTED,exact_name_only,12243,12245,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3034393,Синеголовник плоский,PLANTS,Eryngium planum,Eryngium planum,3034393,,SPECIES,ACCEPTED,exact_name_only,12025,12025,,,,,,no_photo | specialist,HOLD
+ru-gbif-7622278,Бедренец камнеломка,PLANTS,Pimpinella saxifraga,Pimpinella saxifraga,7622278,,SPECIES,ACCEPTED,exact_name_only,12117,12118,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3002193,Шиповник иглистый,PLANTS,Rosa acicularis,Rosa acicularis,3002193,,SPECIES,ACCEPTED,exact_name_only,11899,11903,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3001244,Яблоня домашняя,PLANTS,Malus domestica,Malus domestica,3001244,,SPECIES,ACCEPTED,exact_name_only,11922,11923,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-8208358,Подорожник ланцетный,PLANTS,Plantago lanceolata,Plantago lanceolata,8208358,,SPECIES,ACCEPTED,exact_name_only,11870,11870,,,,,,no_photo | specialist,HOLD
+ru-gbif-9172281,Смолевка обыкновенная,PLANTS,Silene vulgaris,Silene vulgaris,9172281,,SPECIES,ACCEPTED,exact_name_only,11867,11867,,,,,,no_photo | specialist,HOLD
+ru-gbif-2493136,Болотная камышовка,BIRDS,Acrocephalus palustris,Acrocephalus palustris,2493136,,SPECIES,ACCEPTED,exact_name_only,11924,11924,,,,,,no_photo,HOLD
+ru-gbif-2687942,Хвощ луговой,PLANTS,Equisetum pratense,Equisetum pratense,2687942,,SPECIES,ACCEPTED,exact_name_only,11734,11735,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2481181,Каспийская чайка,BIRDS,Larus cachinnans,Larus cachinnans,2481181,,SPECIES,ACCEPTED,exact_name_only,11955,11955,,,,,,no_photo,HOLD
+ru-gbif-3033129,Василисник малый,PLANTS,Thalictrum minus,Thalictrum minus,3033129,,SPECIES,ACCEPTED,exact_name_only,11703,11704,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-10010617,Девясил британский,PLANTS,Pentanema britannicum,Pentanema britannicum,10010617,,SPECIES,ACCEPTED,exact_name_only,11691,11691,,,,,,no_photo | specialist,HOLD
+ru-gbif-2926612,Душица обыкновенная,PLANTS,Origanum vulgare,Origanum vulgare,2926612,,SPECIES,ACCEPTED,exact_name_only,11629,11749,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-8228544,Осот огородный,PLANTS,Sonchus oleraceus,Sonchus oleraceus,8228544,,SPECIES,ACCEPTED,exact_name_only,11574,11574,,,,,,no_photo | specialist,HOLD
+ru-gbif-2687937,Хвощ приречный,PLANTS,Equisetum fluviatile,Equisetum fluviatile,2687937,,SPECIES,ACCEPTED,exact_name_only,11456,11456,,,,,,no_photo | specialist,HOLD
+ru-gbif-5369652,Гравилат городской,PLANTS,Geum urbanum,Geum urbanum,5369652,,SPECIES,ACCEPTED,exact_name_only,11473,11473,,,,,,no_photo | specialist,HOLD
+ru-gbif-8059811,Луговик дернистый,PLANTS,Deschampsia cespitosa,Deschampsia cespitosa,8059811,,SPECIES,ACCEPTED,exact_name_only,11433,11436,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2488949,Обыкновенная иволга,BIRDS,Oriolus oriolus,Oriolus oriolus,2488949,,SPECIES,ACCEPTED,exact_name_only,11451,11451,,,,,,no_photo,HOLD
+ru-gbif-3140490,Латук компасный,PLANTS,Lactuca serriola,Lactuca serriola,3140490,,SPECIES,ACCEPTED,exact_name_only,11432,11432,,,,,,no_photo | specialist,HOLD
+ru-gbif-3133512,Кульбаба осенняя,PLANTS,Scorzoneroides autumnalis,Scorzoneroides autumnalis,3133512,,SPECIES,ACCEPTED,exact_name_only,11378,11378,,,,,,no_photo | specialist,HOLD
+ru-gbif-2926684,Яснотка крапчатая,PLANTS,Lamium maculatum,Lamium maculatum,2926684,,SPECIES,ACCEPTED,exact_name_only,11405,11407,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-8773033,Средний пёстрый дятел,BIRDS,Dendrocoptes medius,Dendrocoptes medius,8773033,,SPECIES,ACCEPTED,exact_name_only,11514,11514,,,,,,no_photo,HOLD
+ru-gbif-2927192,Мята полевая,PLANTS,Mentha arvensis,Mentha arvensis,2927192,,SPECIES,ACCEPTED,exact_name_only,11335,11473,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5385604,Кошачья лапка двудомная,PLANTS,Antennaria dioica,Antennaria dioica,5385604,,SPECIES,ACCEPTED,exact_name_only,11214,11214,,,,,,no_photo | specialist,HOLD
+ru-gbif-5331235,Фиалка полевая,PLANTS,Viola arvensis,Viola arvensis,5331235,,SPECIES,ACCEPTED,exact_name_only,11322,11322,,,,,,no_photo | specialist,HOLD
+ru-gbif-5341478,Зюзник европейский,PLANTS,Lycopus europaeus,Lycopus europaeus,5341478,,SPECIES,ACCEPTED,exact_name_only,11226,11285,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5354537,Ракитник русский,PLANTS,Chamaecytisus ruthenicus,Chamaecytisus ruthenicus,5354537,,SPECIES,ACCEPTED,exact_name_only,11189,11189,,,,,,no_photo | specialist,HOLD
+ru-gbif-5410436,Колокольчик рапунцелевидный,PLANTS,Campanula rapunculoides,Campanula rapunculoides,5410436,,SPECIES,ACCEPTED,exact_name_only,11209,11209,,,,,,no_photo | specialist,HOLD
+ru-gbif-3052680,Ярутка полевая,PLANTS,Thlaspi arvense,Thlaspi arvense,3052680,,SPECIES,ACCEPTED,exact_name_only,11092,11092,,,,,,no_photo | specialist,HOLD
+ru-gbif-5376075,Чесночница аптечная,PLANTS,Alliaria petiolata,Alliaria petiolata,5376075,,SPECIES,ACCEPTED,exact_name_only,11124,11124,,,,,,no_photo | specialist,HOLD
+ru-gbif-2650999,Страусник обыкновенный,PLANTS,Matteuccia struthiopteris,Matteuccia struthiopteris,2650999,,SPECIES,ACCEPTED,exact_name_only,11029,11029,,,,,,no_photo | specialist,HOLD
+ru-gbif-5410907,Колокольчик круглолистный,PLANTS,Campanula rotundifolia,Campanula rotundifolia,5410907,,SPECIES,ACCEPTED,exact_name_only,10956,10956,,,,,,no_photo | specialist,HOLD
+ru-gbif-8925249,Водяника чёрная,PLANTS,Empetrum nigrum,Empetrum nigrum,8925249,,SPECIES,ACCEPTED,exact_name_only,10852,10853,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3033363,Лютик едкий,PLANTS,Ranunculus acris,Ranunculus acris,3033363,,SPECIES,ACCEPTED,exact_name_only,10802,10802,,,,,,no_photo | specialist,HOLD
+ru-gbif-2473958,Серая куропатка,BIRDS,Perdix perdix,Perdix perdix,2473958,,SPECIES,ACCEPTED,exact_name_only,10967,10967,,,,,,no_photo,HOLD
+ru-gbif-7303616,Вяз гладкий,PLANTS,Ulmus laevis,Ulmus laevis,7303616,,SPECIES,ACCEPTED,exact_name_only,10639,10643,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2487843,Черноголовая гаичка,BIRDS,Poecile palustris,Poecile palustris,2487843,,SPECIES,ACCEPTED,exact_name_only,10680,10680,,,,,,no_photo,HOLD
+ru-gbif-7277831,Лютик многоцветковый,PLANTS,Ranunculus polyanthemos,Ranunculus polyanthemos,7277831,,SPECIES,ACCEPTED,exact_name_only,10562,10565,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3189172,Кипрей бархатистый,PLANTS,Epilobium hirsutum,Epilobium hirsutum,3189172,,SPECIES,ACCEPTED,exact_name_only,10572,10572,,,,,,no_photo | specialist,HOLD
+ru-gbif-2495696,Кольчатая горлица,BIRDS,Streptopelia decaocto,Streptopelia decaocto,2495696,,SPECIES,ACCEPTED,exact_name_only,10640,10640,,,,,,no_photo,HOLD
+ru-gbif-5362007,Очиток едкий,PLANTS,Sedum acre,Sedum acre,5362007,,SPECIES,ACCEPTED,exact_name_only,10493,10494,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2480495,Луговой лунь,BIRDS,Circus pygargus,Circus pygargus,2480495,,SPECIES,ACCEPTED,exact_name_only,10547,10547,,,,,,no_photo,HOLD
+ru-gbif-2943190,Карагана древовидная,PLANTS,Caragana arborescens,Caragana arborescens,2943190,,SPECIES,ACCEPTED,exact_name_only,10469,10469,,,,,,no_photo | specialist,HOLD
+ru-gbif-5389029,Золотарник канадский,PLANTS,Solidago canadensis,Solidago canadensis,5389029,,SPECIES,ACCEPTED,exact_name_only,10538,10538,,,,,,no_photo | specialist,HOLD
+ru-gbif-2700736,Ожика волосистая,PLANTS,Luzula pilosa,Luzula pilosa,2700736,,SPECIES,ACCEPTED,exact_name_only,10405,10405,,,,,,no_photo | specialist,HOLD
+ru-gbif-3093337,Горлюха ястребинковидная,PLANTS,Picris hieracioides,Picris hieracioides,3093337,,SPECIES,ACCEPTED,exact_name_only,10405,10405,,,,,,no_photo | specialist,HOLD
+ru-gbif-5369685,Гравилат алеппский,PLANTS,Geum aleppicum,Geum aleppicum,5369685,,SPECIES,ACCEPTED,exact_name_only,10333,10334,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3117449,Мелколепестник однолетний,PLANTS,Erigeron annuus,Erigeron annuus,3117449,,SPECIES,ACCEPTED,exact_name_only,10361,10361,,,,,,no_photo | specialist,HOLD
+ru-gbif-5372605,Ива пепельная,PLANTS,Salix cinerea,Salix cinerea,5372605,,SPECIES,ACCEPTED,exact_name_only,10178,10178,,,,,,no_photo | specialist,HOLD
+ru-gbif-7294644,Нонея русская,PLANTS,Nonea pulla,Nonea pulla,7294644,,SPECIES,ACCEPTED,exact_name_only,9929,9929,,,,,,no_photo | specialist,HOLD
+ru-gbif-2687927,Хвощ зимующий,PLANTS,Equisetum hyemale,Equisetum hyemale,2687927,,SPECIES,ACCEPTED,exact_name_only,9939,9939,,,,,,no_photo | specialist,HOLD
+ru-gbif-2706056,Ячмень обыкновенный,PLANTS,Hordeum vulgare,Hordeum vulgare,2706056,,SPECIES,ACCEPTED,exact_name_only,10332,10332,,,,,,no_photo | specialist,HOLD
+ru-gbif-5341303,Пикульник двунадрезанный,PLANTS,Galeopsis bifida,Galeopsis bifida,5341303,,SPECIES,ACCEPTED,exact_name_only,9810,9889,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-9213153,Любка двулистная,PLANTS,Platanthera bifolia,Platanthera bifolia,9213153,,SPECIES,ACCEPTED,exact_name_only,9791,9792,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5388602,Крестовник Якова,PLANTS,Jacobaea vulgaris,Jacobaea vulgaris,5388602,,SPECIES,ACCEPTED,exact_name_only,9852,9852,,,,,,no_photo | specialist,HOLD
+ru-gbif-3170886,Норичник узловатый,PLANTS,Scrophularia nodosa,Scrophularia nodosa,3170886,,SPECIES,ACCEPTED,exact_name_only,9781,9842,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2889262,Горец развесистый,PLANTS,Persicaria lapathifolia,Persicaria lapathifolia,2889262,,SPECIES,ACCEPTED,exact_name_only,9725,9726,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2493084,Зелёная пеночка,BIRDS,Phylloscopus trochiloides,Phylloscopus trochiloides,2493084,,SPECIES,ACCEPTED,exact_name_only,9779,9780,,,,,,refresh_count | no_photo,HOLD
+ru-gbif-2480420,Осоед,BIRDS,Pernis apivorus,Pernis apivorus,2480420,,SPECIES,ACCEPTED,exact_name_only,9677,9677,,,,,,no_photo,HOLD
+ru-gbif-3085360,Мыльнянка лекарственная,PLANTS,Saponaria officinalis,Saponaria officinalis,3085360,,SPECIES,ACCEPTED,exact_name_only,9627,9627,,,,,,no_photo | specialist,HOLD
+ru-gbif-2475443,Золотистая щурка,BIRDS,Merops apiaster,Merops apiaster,2475443,,SPECIES,ACCEPTED,exact_name_only,9768,9768,,,,,,no_photo,HOLD
+ru-gbif-2927280,Буквица лекарственная,PLANTS,Betonica officinalis,Betonica officinalis,2927280,,SPECIES,ACCEPTED,exact_name_only,9572,9698,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3048266,Желтушник левкойный,PLANTS,Erysimum cheiranthoides,Erysimum cheiranthoides,3048266,,SPECIES,ACCEPTED,exact_name_only,9513,9513,,,,,,no_photo | specialist,HOLD
+ru-gbif-6109534,Щирица запрокинутая,PLANTS,Amaranthus retroflexus,Amaranthus retroflexus,6109534,,SPECIES,ACCEPTED,exact_name_only,9481,9482,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-7276750,Лютик кашубский,PLANTS,Ranunculus cassubicus,Ranunculus cassubicus,7276750,,SPECIES,ACCEPTED,exact_name_only,9437,9438,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2985865,Очитник обыкновенный,PLANTS,Hylotelephium telephium,Hylotelephium telephium,2985865,,SPECIES,ACCEPTED,exact_name_only,9354,9355,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5371711,Адонис весенний,PLANTS,Adonis vernalis,Adonis vernalis,5371711,,SPECIES,ACCEPTED,exact_name_only,9276,9276,,,,,,no_photo | specialist,HOLD
+ru-gbif-2753146,Лилия кудреватая,PLANTS,Lilium martagon,Lilium martagon,2753146,,SPECIES,ACCEPTED,exact_name_only,9110,9110,,,,,,no_photo | specialist,HOLD
+ru-gbif-5331268,Фиалка удивительная,PLANTS,Viola mirabilis,Viola mirabilis,5331268,,SPECIES,ACCEPTED,exact_name_only,9104,9109,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5331404,Эхиноцистис лопастный,PLANTS,Echinocystis lobata,Echinocystis lobata,5331404,,SPECIES,ACCEPTED,exact_name_only,9223,9223,,,,,,no_photo | specialist,HOLD
+ru-gbif-8998684,Дремлик лесной,PLANTS,Epipactis helleborine,Epipactis helleborine,8998684,,SPECIES,ACCEPTED,exact_name_only,9053,9053,,,,,,no_photo | specialist,HOLD
+ru-gbif-2702808,Ежовник обыкновенный,PLANTS,Echinochloa crus-galli,Echinochloa crus-galli,2702808,,SPECIES,ACCEPTED,exact_name_only,8979,8979,,,,,,no_photo | specialist,HOLD
+ru-gbif-5411475,Колокольчик персиколистный,PLANTS,Campanula persicifolia,Campanula persicifolia,5411475,,SPECIES,ACCEPTED,exact_name_only,8992,8992,,,,,,no_photo | specialist,HOLD
+ru-gbif-3053168,Жеруха болотная,PLANTS,Rorippa palustris,Rorippa palustris,3053168,,SPECIES,ACCEPTED,exact_name_only,8876,8876,,,,,,no_photo | specialist,HOLD
+ru-gbif-2882940,Клюква обыкновенная,PLANTS,Vaccinium oxycoccos,Vaccinium oxycoccos,2882940,,SPECIES,ACCEPTED,exact_name_only,8831,8831,,,,,,no_photo | specialist,HOLD
+ru-gbif-2925815,Чернокорень лекарственный,PLANTS,Cynoglossum officinale,Cynoglossum officinale,2925815,,SPECIES,ACCEPTED,exact_name_only,8836,8855,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2493220,Зелёная пересмешка,BIRDS,Hippolais icterina,Hippolais icterina,2493220,,SPECIES,ACCEPTED,exact_name_only,8951,8951,,,,,,no_photo,HOLD
+ru-gbif-7339315,Селезеночник очереднолистный,PLANTS,Chrysosplenium alternifolium,Chrysosplenium alternifolium,7339315,,SPECIES,ACCEPTED,exact_name_only,8795,8797,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2705290,Овёс посевной,PLANTS,Avena sativa,Avena sativa,2705290,,SPECIES,ACCEPTED,exact_name_only,9406,9406,,,,,,no_photo | specialist,HOLD
+ru-gbif-2481119,Черная крачка,BIRDS,Chlidonias niger,Chlidonias niger,2481119,,SPECIES,ACCEPTED,exact_name_only,8917,8917,,,,,,no_photo,HOLD
+ru-gbif-6364031,Ясколка костенцовая,PLANTS,Cerastium holosteoides,Cerastium holosteoides,6364031,,SPECIES,ACCEPTED,exact_name_only,8602,8602,,,,,,no_photo | specialist,HOLD
+ru-gbif-2888943,Щавель конский,PLANTS,Rumex confertus,Rumex confertus,2888943,,SPECIES,ACCEPTED,exact_name_only,8597,8597,,,,,,no_photo | specialist,HOLD
+ru-gbif-5359047,Клевер горный,PLANTS,Trifolium montanum,Trifolium montanum,5359047,,SPECIES,ACCEPTED,exact_name_only,8571,8571,,,,,,no_photo | specialist,HOLD
+ru-gbif-9409796,Чёрная ворона,BIRDS,Corvus corone,Corvus corone,9409796,,SPECIES,ACCEPTED,exact_name_only,8665,8665,,,,,,no_photo,HOLD
+ru-gbif-3172049,Вероника лекарственная,PLANTS,Veronica officinalis,Veronica officinalis,3172049,,SPECIES,ACCEPTED,exact_name_only,8519,8519,,,,,,no_photo | specialist,HOLD
+ru-gbif-2768885,Спаржа лекарственная,PLANTS,Asparagus officinalis,Asparagus officinalis,2768885,,SPECIES,ACCEPTED,exact_name_only,8438,8438,,,,,,no_photo | specialist,HOLD
+ru-gbif-2926759,Шлемник обыкновенный,PLANTS,Scutellaria galericulata,Scutellaria galericulata,2926759,,SPECIES,ACCEPTED,exact_name_only,8360,8435,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2480500,Орел-могильник,BIRDS,Aquila heliaca,Aquila heliaca,2480500,,SPECIES,ACCEPTED,exact_name_only,8356,8356,,,,,,no_photo,HOLD
+ru-gbif-2914642,Подмаренник душистый,PLANTS,Galium odoratum,Galium odoratum,2914642,,SPECIES,ACCEPTED,exact_name_only,8310,8310,,,,,,no_photo | specialist,HOLD
+ru-gbif-5384501,Мягковолосник водяной,PLANTS,Stellaria aquatica,Stellaria aquatica,5384501,,SPECIES,ACCEPTED,exact_name_only,8313,8314,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2704178,Мятлик луговой,PLANTS,Poa pratensis,Poa pratensis,2704178,,SPECIES,ACCEPTED,exact_name_only,8259,8259,,,,,,no_photo | specialist,HOLD
+ru-gbif-2888763,Валериана лекарственная,PLANTS,Valeriana officinalis,Valeriana officinalis,2888763,,SPECIES,ACCEPTED,exact_name_only,8269,8269,,,,,,no_photo | specialist,HOLD
+ru-gbif-2497306,Ушастая сова,BIRDS,Asio otus,Asio otus,2497306,,SPECIES,ACCEPTED,exact_name_only,8404,8404,,,,,,no_photo,HOLD
+ru-gbif-2869101,Белокрыльник болотный,PLANTS,Calla palustris,Calla palustris,2869101,,SPECIES,ACCEPTED,exact_name_only,8210,8210,,,,,,no_photo | specialist,HOLD
+ru-gbif-5739359,Северная бормотушка,BIRDS,Iduna caligata,Iduna caligata,5739359,,SPECIES,ACCEPTED,exact_name_only,8384,8384,,,,,,no_photo,HOLD
+ru-gbif-3134857,Бородавник обыкновенный,PLANTS,Lapsana communis,Lapsana communis,3134857,,SPECIES,ACCEPTED,exact_name_only,8210,8210,,,,,,no_photo | specialist,HOLD
+ru-gbif-3940423,Хатьма тюрингенская,PLANTS,Malva thuringiaca,Malva thuringiaca,3940423,,SPECIES,ACCEPTED,exact_name_only,8242,8242,,,,,,no_photo | specialist,HOLD
+ru-gbif-4486826,Клоп-солдатик,INSECTS,Pyrrhocoris apterus,Pyrrhocoris apterus,4486826,,SPECIES,ACCEPTED,exact_name_only,8238,8238,,,,,,no_photo,HOLD
+ru-gbif-2727195,Осока волосистая,PLANTS,Carex pilosa,Carex pilosa,2727195,,SPECIES,ACCEPTED,exact_name_only,8121,8121,,,,,,no_photo | specialist,HOLD
+ru-gbif-2482065,Черношейная поганка,BIRDS,Podiceps nigricollis,Podiceps nigricollis,2482065,,SPECIES,ACCEPTED,exact_name_only,8317,8317,,,,,,no_photo,HOLD
+ru-gbif-5289684,Щетинник зеленый,PLANTS,Setaria viridis,Setaria viridis,5289684,,SPECIES,ACCEPTED,exact_name_only,8049,8050,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5289756,Двукисточник тростниковый,PLANTS,Phalaris arundinacea,Phalaris arundinacea,5289756,,SPECIES,ACCEPTED,exact_name_only,8042,8042,,,,,,no_photo | specialist,HOLD
+ru-gbif-5359246,Клевер пашенный,PLANTS,Trifolium arvense,Trifolium arvense,5359246,,SPECIES,ACCEPTED,exact_name_only,8026,8027,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-3039285,Облепиха крушиновидная,PLANTS,Hippophae rhamnoides,Hippophae rhamnoides,3039285,,SPECIES,ACCEPTED,exact_name_only,8027,8027,,,,,,no_photo | specialist,HOLD
+ru-gbif-2730185,Пушица влагалищная,PLANTS,Eriophorum vaginatum,Eriophorum vaginatum,2730185,,SPECIES,ACCEPTED,exact_name_only,7905,7906,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-7103891,Ива трехтычинковая,PLANTS,Salix triandra,Salix triandra,7103891,,SPECIES,ACCEPTED,exact_name_only,7894,7894,,,,,,no_photo | specialist,HOLD
+ru-gbif-2706052,Ячмень гривастый,PLANTS,Hordeum jubatum,Hordeum jubatum,2706052,,SPECIES,ACCEPTED,exact_name_only,7865,7865,,,,,,no_photo | specialist,HOLD
+ru-gbif-5356522,Чина клубневая,PLANTS,Lathyrus tuberosus,Lathyrus tuberosus,5356522,,SPECIES,ACCEPTED,exact_name_only,7889,7889,,,,,,no_photo | specialist,HOLD
+ru-gbif-3147080,Мелколепестник едкий,PLANTS,Erigeron acris,Erigeron acris,3147080,,SPECIES,ACCEPTED,exact_name_only,7831,7831,,,,,,no_photo | specialist,HOLD
+ru-gbif-3034714,Тмин обыкновенный,PLANTS,Carum carvi,Carum carvi,3034714,,SPECIES,ACCEPTED,exact_name_only,7744,7744,,,,,,no_photo | specialist,HOLD
+ru-gbif-2913130,Подмаренник болотный,PLANTS,Galium palustre,Galium palustre,2913130,,SPECIES,ACCEPTED,exact_name_only,7714,7714,,,,,,no_photo | specialist,HOLD
+ru-gbif-3113745,Бодяк разнолистный,PLANTS,Cirsium heterophyllum,Cirsium heterophyllum,3113745,,SPECIES,ACCEPTED,exact_name_only,7693,7693,,,,,,no_photo | specialist,HOLD
+ru-gbif-3033836,Живокость полевая,PLANTS,Delphinium consolida,Delphinium consolida,3033836,,SPECIES,ACCEPTED,exact_name_only,7723,7723,,,,,,no_photo | specialist,HOLD
+ru-gbif-2890536,Герань болотная,PLANTS,Geranium palustre,Geranium palustre,2890536,,SPECIES,ACCEPTED,exact_name_only,7662,7667,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5298231,Ирис болотный,PLANTS,Iris pseudacorus,Iris pseudacorus,5298231,,SPECIES,ACCEPTED,exact_name_only,7699,7699,,,,,,no_photo | specialist,HOLD
+ru-gbif-6391461,Горец вьюнковый,PLANTS,Fallopia convolvulus,Fallopia convolvulus,6391461,,SPECIES,ACCEPTED,exact_name_only,7629,7629,,,,,,no_photo | specialist,HOLD
+ru-gbif-7693914,Марьянник луговой,PLANTS,Melampyrum pratense,Melampyrum pratense,7693914,,SPECIES,ACCEPTED,exact_name_only,7646,7646,,,,,,no_photo | specialist,HOLD
+ru-gbif-3063016,Пролесник многолетний,PLANTS,Mercurialis perennis,Mercurialis perennis,3063016,,SPECIES,ACCEPTED,exact_name_only,7612,7612,,,,,,no_photo | specialist,HOLD
+ru-gbif-5415024,Зубчатка обыкновенная,PLANTS,Odontites vulgaris,Odontites vulgaris,5415024,,SPECIES,ACCEPTED,exact_name_only,7601,7601,,,,,,no_photo | specialist,HOLD
+ru-gbif-2992051,Княженика арктическая,PLANTS,Rubus arcticus,Rubus arcticus,2992051,,SPECIES,ACCEPTED,exact_name_only,7548,7548,,,,,,no_photo | specialist,HOLD
+ru-gbif-3002003,Репейничек волосистый,PLANTS,Agrimonia pilosa,Agrimonia pilosa,3002003,,SPECIES,ACCEPTED,exact_name_only,7503,7503,,,,,,no_photo | specialist,HOLD
+ru-gbif-2701599,Ситник сплюснутый,PLANTS,Juncus compressus,Juncus compressus,2701599,,SPECIES,ACCEPTED,exact_name_only,7559,7560,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-2864467,Сусак зонтичный,PLANTS,Butomus umbellatus,Butomus umbellatus,2864467,,SPECIES,ACCEPTED,exact_name_only,7466,7466,,,,,,no_photo | specialist,HOLD
+ru-gbif-2492605,Малая мухоловка,BIRDS,Ficedula parva,Ficedula parva,2492605,,SPECIES,ACCEPTED,exact_name_only,7458,7458,,,,,,no_photo,HOLD
+ru-gbif-2497509,Длиннохвостая неясыть,BIRDS,Strix uralensis,Strix uralensis,2497509,,SPECIES,ACCEPTED,exact_name_only,7515,7515,,,,,,no_photo,HOLD
+ru-gbif-2487385,Ремез,BIRDS,Remiz pendulinus,Remiz pendulinus,2487385,,SPECIES,ACCEPTED,exact_name_only,7589,7589,,,,,,no_photo,HOLD
+ru-gbif-3189843,Клён татарский,PLANTS,Acer tataricum,Acer tataricum,3189843,,SPECIES,ACCEPTED,exact_name_only,7366,7366,,,,,,no_photo | specialist,HOLD
+ru-gbif-2704922,Овсяница красная,PLANTS,Festuca rubra,Festuca rubra,2704922,,SPECIES,ACCEPTED,exact_name_only,7348,7349,,,,,,refresh_count | no_photo | specialist,HOLD
+ru-gbif-5390618,Пупавка красильная,PLANTS,Cota tinctoria,Cota tinctoria,5390618,,SPECIES,ACCEPTED,exact_name_only,7275,7275,,,,,,no_photo | specialist,HOLD
+ru-gbif-5384781,Смолёвка поникшая,PLANTS,Silene nutans,Silene nutans,5384781,,SPECIES,ACCEPTED,exact_name_only,7188,7188,,,,,,no_photo | specialist,HOLD
+ru-gbif-5334242,Жимолость татарская,PLANTS,Lonicera tatarica,Lonicera tatarica,5334242,,SPECIES,ACCEPTED,exact_name_only,7190,7190,,,,,,no_photo | specialist,HOLD
+ru-gbif-5333436,Болотный мирт,PLANTS,Chamaedaphne calyculata,Chamaedaphne calyculata,5333436,,SPECIES,ACCEPTED,exact_name_only,7174,7174,,,,,,no_photo | specialist,HOLD
+ru-gbif-2498415,Удод,BIRDS,Upupa epops,Upupa epops,2498415,,SPECIES,ACCEPTED,exact_name_only,7418,7418,,,,,,no_photo,HOLD
+ru-gbif-5334269,Жимолость голубая,PLANTS,Lonicera caerulea,Lonicera caerulea,5334269,,SPECIES,ACCEPTED,exact_name_only,7078,7078,,,,,,no_photo | specialist,HOLD
