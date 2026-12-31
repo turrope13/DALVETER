@@ -1,0 +1,82 @@
+name: DALVETER V148 real weather receipt lab
+on:
+  push:
+    branches: ['integration/dalveter-v148-live-weather-receipt-20261231']
+    paths: ['.github/workflows/petro-v148-live-weather-receipt.yml']
+permissions:
+  contents: read
+jobs:
+  verify-v148:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '122381c3039c39b2d13be56d8765c4962dbbe699' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced == false && github.event.deleted == false &&
+      github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v148-live-weather-receipt]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact test-only source and receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=122381c3039c39b2d13be56d8765c4962dbbe699
+          BASE=431c91b20a452cf65e6574b0a852c48dfb88e5d8
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = "$BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = b277afd435289c7055da6b0fa904546fa46fff8b
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-v148-live-weather-receipt.yml
+          git diff --name-status "$BASE" "$SOURCE" | LC_ALL=C sort > "$RUNNER_TEMP/actual"
+          cat > "$RUNNER_TEMP/expected" <<'FILES'
+          A	app/src/test/java/ru/dikora/app/data/weather/V148ActualWeatherReceiptTest.kt
+          A	app/src/test/resources/v148/README_CAPTURE.md
+          A	app/src/test/resources/v148/gateway-kolomna-envelope.json
+          FILES
+          cmp "$RUNNER_TEMP/actual" "$RUNNER_TEMP/expected"
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V148ActualWeatherReceiptTest.kt)" = 8ea023aea13c00b093b2cba1a24ed0f1d5afae02
+          test "$(git rev-parse HEAD:app/src/test/resources/v148/README_CAPTURE.md)" = 5c2625551bbc3055374a3385cfe9a558ef4e4fc6
+          printf 'ad29f80b9af3ca97ba51cfbe7e880c3b611fa5c5193660184c0971686c6e9b32  %s\n' app/src/test/resources/v148/gateway-kolomna-envelope.json | sha256sum --check
+          test ! -e app/src/main/assets/v148
+          echo V148_REAL_RECEIPT_SOURCE_PASS testOnly1
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Android decoder and durable cache from real gateway receipt without network
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V148ActualWeatherReceiptTest'
+          python3 - <<'PYTEST'
+          import glob,xml.etree.ElementTree as ET
+          expected={'realGatewayPayloadDecodesAndPersistsWithoutInventedMetrics','realPayloadForDifferentRegionIsNotPersisted'}
+          got=set()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  assert case.attrib['classname']=='ru.dikora.app.data.weather.V148ActualWeatherReceiptTest'
+                  assert case.attrib['name'] not in got
+                  assert not any(case.find(tag) is not None for tag in ('failure','error','skipped')),case.attrib
+                  got.add(case.attrib['name'])
+          assert got==expected,(got,expected)
+          print('V148_REAL_RECEIPT_ANDROID_GREEN exact2 pass2 noPackaging1 capturedWeather1 networkInTest0')
+          PYTEST
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
