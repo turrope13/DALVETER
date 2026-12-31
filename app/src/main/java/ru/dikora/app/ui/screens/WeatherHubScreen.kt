@@ -100,7 +100,7 @@ internal fun WeatherHubScreen(
     val surfaces = rememberDalveterSurfaces()
     val referenceLight = surfaces.isLight && LocalDalveterAppearanceSettings.current.basePalette in
         setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
-    val canvas = if (referenceLight) Color(0xFFFAF1E9) else tokens.canvas
+    val canvas = if (referenceLight) Color(0xFFFCF2EC) else tokens.canvas
     // At large system text sizes keep the original compact header and let the existing
     // Places tab provide region selection; doubling the masthead hides actual weather content.
     val showReferenceChrome = LocalDensity.current.fontScale < 1.5f
@@ -643,7 +643,7 @@ private fun WeatherHubForecastCredit(forecast: WeatherForecast, creditInBanner: 
 /** One explicit time basis for the selected reference city and every displayed metric. */
 @Composable
 private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone, denseReference: Boolean = false, embeddedState: WeatherUiState? = null) {
-    val panel = Color(0xFF102E23)
+    val panel = Color(0xFF0A2918)
     val ink = Color(0xFFF9F7F1)
     val muted = Color(0xFFD8E5DC)
     fun located(value: Double) = fmt(value).replace('.', ',')
@@ -654,14 +654,14 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
         color = panel,
     ) {
         Box(Modifier.fillMaxWidth()) {
-            Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(0.72f).height(138.dp)) {
-                DikoraAssetImage("images/dalveter/v145/weather-hero.webp", contentDescription = null,
+            Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(0.86f).height(146.dp)) {
+                DikoraAssetImage("images/dalveter/v214/weather-hero-reference.webp", contentDescription = null,
                     modifier = Modifier.matchParentSize().testTag("v158-current-weather-photo"),
                     shape = RoundedCornerShape(topEnd = 20.dp), maxEdge = 1024)
                 Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
-                    0f to panel, 0.62f to panel.copy(alpha = 0.48f), 1f to panel.copy(alpha = 0.30f))))
+                    0f to panel, 0.45f to panel.copy(alpha = 0.20f), 1f to Color.Transparent)))
                 Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-                    0f to panel.copy(alpha = 0.40f), 0.24f to Color.Transparent, 0.50f to Color.Transparent, 1f to panel)))
+                    0f to Color.Transparent, 0.46f to Color.Transparent, 1f to panel)))
             }
             Column(Modifier.padding(if (denseReference) 10.dp else 14.dp), verticalArrangement = Arrangement.spacedBy(if (denseReference) 3.dp else 8.dp)) {
             if (denseReference) {
@@ -672,10 +672,12 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                 }
                 if (embeddedForecast != null) {
                     Surface(Modifier.testTag("weather-state-banner"), color = Color(0xFF315643), shape = RoundedCornerShape(18.dp)) {
-                        Column(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                        Row(Modifier.padding(horizontal = 10.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
                             Text(if (embeddedState is WeatherUiState.ValidCache) "Актуальный кэш" else "Актуальный прогноз",
-                                style = MaterialTheme.typography.labelMedium, color = ink, fontWeight = FontWeight.Bold)
-                            Text("Получено ${WeatherRegionTimezones.formatFull(embeddedForecast.fetchedAt, zone)}", style = meta, color = muted)
+                                style = meta, color = ink, fontWeight = FontWeight.Bold)
+                            Text("· ${WeatherRegionTimezones.formatFull(embeddedForecast.fetchedAt, zone)}", style = meta, color = muted,
+                                modifier = Modifier.clearAndSetSemantics { text = AnnotatedString("Получено ${WeatherRegionTimezones.formatFull(embeddedForecast.fetchedAt, zone)}") })
                         }
                     }
                 } else {
@@ -692,15 +694,21 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                 Column(Modifier.weight(1f)) {
                     point.temperatureC?.let {
                         val spacious = LocalDensity.current.fontScale < 1.5f
-                        val larger = embeddedState != null && "${located(it)} °C".length <= 8
-                        Text("${located(it)} °C", style = if (spacious) MaterialTheme.typography.displaySmall.copy(fontSize = if (larger) 54.sp else 48.sp, lineHeight = if (larger) 59.sp else 53.sp)
+                        val length = "${located(it)} °C".length
+                        val larger = embeddedState != null && length <= 8
+                        Text("${located(it)} °C", style = if (spacious) MaterialTheme.typography.displaySmall.copy(fontSize = if (larger && length <= 5) 60.sp else if (larger) 54.sp else 48.sp, lineHeight = if (larger && length <= 5) 64.sp else if (larger) 59.sp else 53.sp)
                             else MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = ink)
                     }
                     val condition = WeatherConditionClassifier.classify(point)
                     if (!denseReference && condition.confirmedByMetrics) Text(condition.label, style = MaterialTheme.typography.bodyMedium, color = muted)
-                    if (denseReference) point.feelsLikeC?.let {
-                        Text("Ощущается: ${located(it)} °C", modifier = Modifier.testTag("v146-detail-metric-feels"),
-                            style = meta, color = muted)
+                    if (denseReference) {
+                        point.feelsLikeC?.let {
+                            Text("Ощущается: ${located(it)} °C", modifier = Modifier.testTag("v146-detail-metric-feels"),
+                                style = if (embeddedState != null) MaterialTheme.typography.titleSmall else meta, color = muted)
+                        }
+                        if (embeddedState != null && point.feelsLikeC == null) {
+                            Text("Ощущается —", style = MaterialTheme.typography.titleSmall, color = muted)
+                        }
                     }
                 }
                 // Graphics only where actual measurements support the condition.
@@ -738,7 +746,11 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                 val primaryOrder = listOf("wind", "precip1", "pressure")
                 val secondaryOrder = listOf("humidity", "gust")
                 val primary = primaryOrder.mapNotNull { key -> metrics.firstOrNull { it.first == key } }
-                val secondary = secondaryOrder.mapNotNull { key -> metrics.firstOrNull { it.first == key } }
+                val secondary = secondaryOrder.mapNotNull { key ->
+                    metrics.firstOrNull { it.first == key } ?: if (embeddedState != null && !compact) {
+                        key to if (key == "gust") "Порывы ветра: нет данных" else "Влажность: нет данных"
+                    } else null
+                }
                 val other = metrics.filterNot { it.first in primaryOrder || it.first in secondaryOrder }
                 val rows = if (compact) metrics.chunked(1) else buildList {
                     if (primary.isNotEmpty()) add(primary)
@@ -753,6 +765,9 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                             row.forEachIndexed { column, (key, label) ->
                                 if (column > 0) Box(Modifier.width(1.dp).height(if (denseReference) 30.dp else 40.dp).background(muted.copy(alpha = 0.30f)))
                                 Box(Modifier.weight(1f).testTag("v146-detail-metric-$key")
+                                    .then(if (embeddedState != null && key in secondaryOrder) Modifier.clearAndSetSemantics {
+                                        text = AnnotatedString(label)
+                                    } else Modifier)
                                     .padding(horizontal = if (denseReference) 4.dp else 6.dp, vertical = if (denseReference) 1.dp else if (compact) 8.dp else 4.dp)) {
                                     if (!compact && key in primaryOrder && label.contains(": ")) {
                                         Column(Modifier.fillMaxWidth().clearAndSetSemantics { text = AnnotatedString(label) },
@@ -782,7 +797,7 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                                             ReferenceWeatherMetricIcon(if (key == "gust") "wind" else "humidity", ink, Modifier.size(20.dp))
                                             if (embeddedState != null && label.contains(": ")) {
                                                 Column(Modifier.weight(1f)) {
-                                                    Text(label.substringBefore(": "), style = meta, color = muted)
+                                                    Text(if (key == "gust") "Порывы ветра" else label.substringBefore(": "), style = meta, color = muted)
                                                     Text(label.substringAfter(": "), style = MaterialTheme.typography.titleSmall, color = ink, fontWeight = FontWeight.Bold)
                                                 }
                                             } else Text(label, style = MaterialTheme.typography.labelMedium, color = ink, fontWeight = FontWeight.SemiBold)
@@ -852,7 +867,7 @@ private fun V146WeatherDetailLink(title: String, tag: String, open: () -> Unit) 
     }
     val refLight = rememberDalveterSurfaces().isLight && LocalDalveterAppearanceSettings.current.basePalette in setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
     Surface(Modifier.fillMaxWidth().testTag(tag).clickable(role = Role.Button, onClick = open),
-        shape = RoundedCornerShape(16.dp), color = if (refLight) Color(0xFFFAF1E9) else tokens.panel, border = BorderStroke(1.dp, tokens.hairline)) {
+        shape = RoundedCornerShape(16.dp), color = if (refLight) Color(0xFFFCF2EC) else tokens.panel, border = BorderStroke(1.dp, tokens.hairline)) {
         val denseLink = LocalDensity.current.fontScale < 1.5f
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 10.dp, vertical = if (denseLink) 3.dp else 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -963,7 +978,7 @@ private fun V155NowHourlyPreview(
     zone: WeatherRegionTimezones.ResolvedZone,
 ) {
     val ink = Color(0xFFF9F7F1)
-    val panel = Color(0xFF102E23)
+    val panel = Color(0xFF0A2918)
     val timeFormat = DateTimeFormatter.ofPattern("HH:mm", Locale("ru"))
     fun timeLabel(p: WeatherForecastPoint) = Instant.ofEpochMilli(p.time).atZone(zone.zoneId).format(timeFormat)
     Surface(Modifier.fillMaxWidth().testTag("v155-now-hourly-preview"),
@@ -985,7 +1000,7 @@ private fun V155NowHourlyPreview(
                     }
                 } else {
                     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(start = 64.dp)) {
                         points.forEachIndexed { index, p ->
                             Column(Modifier.weight(1f).testTag("v155-now-hourly-row-$index"),
                                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -1027,7 +1042,7 @@ private fun InteractiveTemperatureChart(
     val maxT = series.maxOf { it.third }
     val range = (maxT - minT).coerceAtLeast(1.0)
     val lineColor = if (preview) Color(0xFFFF665C) else MaterialTheme.colorScheme.primary
-    val bg = if (preview) Color(0xFF102E23) else MaterialTheme.colorScheme.surfaceVariant
+    val bg = if (preview) Color(0xFF0A2918) else MaterialTheme.colorScheme.surfaceVariant
     val labelColor = if (preview) Color(0xFFF9F7F1) else MaterialTheme.colorScheme.onSurfaceVariant
     val grid = if (preview) Color(0xFF496454) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
 
@@ -1046,11 +1061,11 @@ private fun InteractiveTemperatureChart(
                 },
         ) {
             drawRect(bg)
-            val padX = 12.dp.toPx()
+            val padX = if (preview) 0f else 12.dp.toPx()
             val padY = if (preview) 6.dp.toPx() else 10.dp.toPx()
             val w = size.width - padX * 2
             val h = size.height - padY * 2
-            listOf(0f, 0.5f, 1f).forEach { f ->
+            (if (preview) listOf(0f, 1f/3f, 2f/3f, 1f) else listOf(0f, 0.5f, 1f)).forEach { f ->
                 val y = padY + h * f
                 drawLine(grid, Offset(padX, y), Offset(size.width - padX, y), strokeWidth = 1.dp.toPx())
             }
@@ -1062,7 +1077,8 @@ private fun InteractiveTemperatureChart(
             val segments = mutableListOf<MutableList<Offset>>()
             val baseStep = (series[1].second - series[0].second).coerceAtLeast(60_000L)
             series.forEach { (idx, millis, temp) ->
-                val x = padX + w * ((millis - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
+                val x = if (preview) size.width * (idx + 0.5f) / points.size.coerceAtLeast(1)
+                    else padX + w * ((millis - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
                 val y = padY + h * (1f - ((temp - minT) / range).toFloat())
                 val gap = idx - prevIndex > 1 || (prevTime != Long.MIN_VALUE && millis - prevTime > baseStep * 3)
                 if (gap || prevIndex < 0) {
@@ -1093,8 +1109,8 @@ private fun InteractiveTemperatureChart(
                 }
             }
             drawPath(path, color = lineColor, style = Stroke(width = if (preview) 2.dp.toPx() else 3.dp.toPx(), cap = StrokeCap.Round))
-            if (preview) series.forEach { (_, millis, temp) ->
-                val x = padX + w * ((millis - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
+            if (preview) series.forEach { (idx, _, temp) ->
+                val x = size.width * (idx + 0.5f) / points.size.coerceAtLeast(1)
                 val y = padY + h * (1f - ((temp - minT) / range).toFloat())
                 drawCircle(lineColor, radius = 3.8.dp.toPx(), center = Offset(x,y))
                 drawCircle(Color(0xFFF9F7F1), radius = 2.3.dp.toPx(), center = Offset(x,y))
@@ -1103,10 +1119,10 @@ private fun InteractiveTemperatureChart(
         }
         if (preview) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.width(34.dp).height(54.dp).padding(vertical = 4.dp),
+                Column(Modifier.width(64.dp).height(54.dp).padding(end = 4.dp, vertical = 4.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.End) {
-                    listOf(minT + range, minT + range * 0.5, minT).forEach { tick ->
+                    listOf(minT + range, minT + range * 2.0/3.0, minT + range / 3.0, minT).forEach { tick ->
                         Text("${fmt(tick).replace('.', ',')}°", style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
                             color = labelColor, maxLines = 1)
                     }
@@ -1149,7 +1165,7 @@ private fun InteractivePrecipitationChart(
         append(". Пропуски не заполняются")
     }
     val barColor = if (preview) Color(0xFF9DD5ED) else MaterialTheme.colorScheme.tertiary
-    val bg = if (preview) Color(0xFF102E23) else MaterialTheme.colorScheme.surfaceVariant
+    val bg = if (preview) Color(0xFF0A2918) else MaterialTheme.colorScheme.surfaceVariant
     val labelColor = if (preview) Color(0xFFF9F7F1) else MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.fillMaxWidth().testTag(if (preview) "v155-now-precip-chart" else "weather-precip-chart")) {
         if (preview) {
@@ -1159,7 +1175,7 @@ private fun InteractivePrecipitationChart(
                 Text("Максимум по точкам: $maximumLabel мм", style = labelStyle, color = labelColor,
                     modifier = Modifier.testTag("v155-now-precip-chart-max"))
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            Row(Modifier.fillMaxWidth().padding(start = 64.dp)) {
                 points.indices.forEach { index ->
                     val amount = chart.points.firstOrNull { it.index == index }?.amountMm
                     Text(amount?.let { weatherSixHourPrecipitationAmount(it) } ?: "—", color = labelColor,
@@ -1180,12 +1196,13 @@ private fun InteractivePrecipitationChart(
             )
         }
         Canvas(
-            Modifier.fillMaxWidth().height(if (preview) 28.dp else 72.dp).semantics {
+            Modifier.fillMaxWidth().then(if (preview) Modifier.padding(start = 64.dp) else Modifier)
+                .height(if (preview) 28.dp else 72.dp).semantics {
                 contentDescription = description
             },
         ) {
             drawRect(bg)
-            val padX = 12.dp.toPx()
+            val padX = if (preview) 0f else 12.dp.toPx()
             val padY = if (preview) 4.dp.toPx() else 8.dp.toPx()
             val w = size.width - padX * 2
             val h = size.height - padY * 2
@@ -1194,7 +1211,8 @@ private fun InteractivePrecipitationChart(
             val tMin = chart.points.first().timeMs
             val span = (chart.points.last().timeMs - tMin).coerceAtLeast(1L)
             chart.points.forEach { point ->
-                val x = padX + w * ((point.timeMs - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
+                val x = if (preview) size.width * (point.index + 0.5f) / points.size.coerceAtLeast(1)
+                    else padX + w * ((point.timeMs - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
                 val width = if (preview) minOf(28.dp.toPx(), w/(chart.points.size.coerceAtLeast(1)*1.6f)) else if (point.index == selectedIndex) 4.dp.toPx() else 2.dp.toPx()
                 if (point.amountMm == 0.0) {
                     // A known zero gets a baseline dot; an absent point has no glyph.

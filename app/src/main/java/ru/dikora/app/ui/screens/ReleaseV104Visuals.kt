@@ -77,7 +77,7 @@ internal fun ReleaseV104WeatherHero(
 ) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
-    val heroPanel = Color(0xFF102E23)
+    val heroPanel = Color(0xFF0C2318)
     val heroInk = Color(0xFFF9F7F1)
     val heroMuted = Color(0xFFD8E5DC)
     val heroWarning = Color(0xFFFFC5B7)
@@ -97,19 +97,19 @@ internal fun ReleaseV104WeatherHero(
         shadowElevation = 0.dp,
     ) {
         Box(Modifier.fillMaxWidth().testTag("v104-editorial-weather-hero")) {
-            Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(0.72f).height(138.dp)) {
+            Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(0.86f).height(146.dp)) {
                 DikoraAssetImage(
-                    assetPath = "images/dalveter/v145/weather-hero.webp",
+                    assetPath = "images/dalveter/v214/weather-hero-reference.webp",
                     contentDescription = null,
                     modifier = Modifier.matchParentSize().testTag("v103-home-outdoor-photo"),
                     shape = topShape,
                     maxEdge = 1024,
                 )
                 Box(Modifier.matchParentSize().background(
-                    Brush.horizontalGradient(0f to heroPanel, 0.62f to heroPanel.copy(alpha = 0.48f), 1f to heroPanel.copy(alpha = 0.30f)),
+                    Brush.horizontalGradient(0f to heroPanel, 0.45f to heroPanel.copy(alpha = 0.20f), 1f to Color.Transparent),
                 ))
                 Box(Modifier.matchParentSize().background(
-                    Brush.verticalGradient(0f to heroPanel.copy(alpha = 0.40f), 0.24f to Color.Transparent, 0.50f to Color.Transparent, 1f to heroPanel),
+                    Brush.verticalGradient(0f to Color.Transparent, 0.46f to Color.Transparent, 1f to heroPanel),
                 ))
             }
             Column(Modifier.fillMaxWidth()) {
@@ -248,7 +248,7 @@ internal fun ReleaseV104WeatherHero(
                     val wide = maxWidth >= 300.dp && LocalDensity.current.fontScale < 1.5f
                     val showCondition = wide && !stale && sample?.temperatureC != null && condition?.confirmedByMetrics == true && condition.label.length <= 22
                     val style = if (sample?.temperatureC != null && !stale && wide)
-                        MaterialTheme.typography.displaySmall.copy(fontSize = if (status.length <= 8 && referencePill) 54.sp else 50.sp, lineHeight = if (status.length <= 8 && referencePill) 59.sp else 55.sp)
+                        MaterialTheme.typography.displaySmall.copy(fontSize = if (status.length <= 5 && referencePill) 60.sp else if (status.length <= 8 && referencePill) 54.sp else 50.sp, lineHeight = if (status.length <= 5 && referencePill) 64.sp else if (status.length <= 8 && referencePill) 59.sp else 55.sp)
                     else if (sample?.temperatureC != null && !stale) MaterialTheme.typography.displaySmall
                     else MaterialTheme.typography.titleMedium
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -257,8 +257,13 @@ internal fun ReleaseV104WeatherHero(
                             Text(text = status, style = style, fontWeight = FontWeight.Black,
                                 color = if (stale || weatherUiState is WeatherUiState.ClockError) heroWarning else heroInk,
                                 modifier = Modifier.testTag("release-v2-weather-status"))
-                            if (wide && !stale) sample?.feelsLikeC?.let { Text("Ощущается: ${homeWeatherNumber(it)} °C",
-                                style = metadataStyle, color = heroMuted) }
+                            if (wide && !stale) {
+                                sample?.feelsLikeC?.let { Text("Ощущается: ${homeWeatherNumber(it)} °C",
+                                    style = if (referenceActions) MaterialTheme.typography.titleSmall else metadataStyle, color = heroMuted) }
+                                if (referenceActions && sample != null && sample.feelsLikeC == null) {
+                                    Text("Ощущается —", style = MaterialTheme.typography.titleSmall, color = heroMuted)
+                                }
+                            }
                         }
                         if (showCondition && condition != null) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -272,13 +277,16 @@ internal fun ReleaseV104WeatherHero(
                     }
                 }
                 if (sample != null) {
-                    Text(
-                        text = if (stale) "Последние сохранённые значения (не текущая погода)"
+                    val caption = if (stale) "Последние сохранённые значения (не текущая погода)"
                         else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
-                        else "Ближайший расчёт прогноза (не датчик)",
-                        style = metadataStyle,
-                        color = heroMuted,
-                    )
+                        else "Ближайший расчёт прогноза (не датчик)"
+                    if (referenceActions) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(caption, modifier = Modifier.weight(1f), style = metadataStyle, color = heroMuted)
+                            Text("Фото: иллюстрация", style = metadataStyle, color = heroMuted)
+                        }
+                    } else Text(caption, style = metadataStyle, color = heroMuted)
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val denseValue = maxWidth >= 300.dp && LocalDensity.current.fontScale < 1.5f && !stale
                         if (!denseValue) sample.feelsLikeC?.let { Text("Ощущается: ${homeWeatherNumber(it)} °C",
@@ -391,7 +399,7 @@ internal fun ReleaseV104WeatherHero(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             TextButton(
                                 onClick = onOpenWeather,
-                                modifier = Modifier.weight(1.05f).heightIn(min = 48.dp).testTag("v105-open-weather"),
+                                modifier = Modifier.weight(1.85f).heightIn(min = 48.dp).testTag("v105-open-weather"),
                                 shape = RoundedCornerShape(8.dp),
                                 contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp),
                             ) {
@@ -404,11 +412,11 @@ internal fun ReleaseV104WeatherHero(
                                 }
                             }
                             WeatherSourceDisclosure(
-                                summary = "$sourceShort · Фото: иллюстрация",
+                                summary = sourceShort,
                                 fullText = "${point}Получено $received (${zone.basis.label}) · $credit · Фото: иллюстрация",
                                 tag = "release-v2-weather-source", foreground = heroMuted,
                                 isMet = forecast.sourceName == MET_SOURCE_NAME,
-                                modifier = Modifier.weight(1f), summaryStyle = metadataStyle,
+                                modifier = Modifier.weight(0.70f), summaryStyle = metadataStyle,
                             )
                         }
                     }

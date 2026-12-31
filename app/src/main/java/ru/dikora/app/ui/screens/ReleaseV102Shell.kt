@@ -125,7 +125,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
     val appearance = LocalDalveterAppearanceSettings.current
     val referenceDock = appearance.basePalette in setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS) &&
         appearance.iconStyle == AppearanceIconStyle.OUTLINE
-    val dockColor = if (referenceDock && surfaces.isLight) Color(0xFFFAF1E9) else surfaces.dockSurface
+    val dockColor = if (referenceDock && surfaces.isLight) Color(0xFFFCF2EC) else surfaces.dockSurface
     Surface(
         color = dockColor,
         tonalElevation = 0.dp,

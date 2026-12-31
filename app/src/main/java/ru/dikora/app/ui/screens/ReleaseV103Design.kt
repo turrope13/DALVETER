@@ -41,7 +41,7 @@ internal fun ReleaseV103Masthead(denseWeather: Boolean = false) {
     val tokens = surfaces.swiss
     val reference = LocalDalveterAppearanceSettings.current.basePalette in
         setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
-    val mastheadColor = if (reference && surfaces.isLight) Color(0xFFFAF1E9) else tokens.panel
+    val mastheadColor = if (reference && surfaces.isLight) Color(0xFFFCF2EC) else tokens.panel
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("v103-brand-masthead"),
         color = mastheadColor,

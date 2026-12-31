@@ -1,0 +1,12 @@
+{
+  "asset": "weather-hero-reference.webp",
+  "description": "Original generated landscape illustration, recreated to match the user-provided DALVETER visual reference; not a photograph of the selected weather location",
+  "origin": "OpenAI image generation, 2026-12-31, user supplied visual references",
+  "reference_home_sha256": "df0054a56313c1c17efb8e35849348397f7824ae7e64c5f0dd48705e3d76c649",
+  "reference_weather_sha256": "485c3c63322e4f61c45315a044aa89f8d9be96e7ec97c206a9433abfbd49bd0f",
+  "generated_png_sha256": "1ea8fb6fa3dffa03a109915f178aed1ea20c9b5efeecfba099a13fcadb2b07cb",
+  "webp_sha256": "e9030622703451576407967f9199cd5a313cf7c4b2bbb52c2f12c979331162ff",
+  "dimensions": [1024, 683],
+  "attribution_ui": "Фото: иллюстрация",
+  "no_weather_data_or_external_network": true
+}

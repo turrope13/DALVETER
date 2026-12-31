@@ -167,7 +167,7 @@ internal fun ReleaseV2HomeScreen(
     val tokens = surfaces.swiss
     val referenceLight = surfaces.isLight && LocalDalveterAppearanceSettings.current.basePalette in
         setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
-    val canvas = if (referenceLight) Color(0xFFFAF1E9) else surfaces.canvas
+    val canvas = if (referenceLight) Color(0xFFFCF2EC) else surfaces.canvas
     val feed = if (referenceLight) Color(0xFFFFF8F2) else surfaces.cardElevated
     val categoryInk = if (referenceLight) Color(0xFF194B2A) else tokens.accentText
     var openError by remember { mutableStateOf(false) }
@@ -193,7 +193,7 @@ internal fun ReleaseV2HomeScreen(
         onOpenPreparation?.let { open -> ReleaseV104TripCard(open) }
 
         Column(Modifier.padding(horizontal = if (dense) 6.dp else 0.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text("Новости и изменения", style = MaterialTheme.typography.headlineSmall,
+            Text("Новости и изменения", style = if (dense) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Black, color = tokens.ink,
                 modifier = Modifier.semantics { heading() })
             val checkedDate = RELEASE_V2_NEWS_EDITION.split('-').reversed().joinToString(".")
@@ -222,7 +222,7 @@ internal fun ReleaseV2HomeScreen(
             color = feed,
             modifier = Modifier.fillMaxWidth().testTag("v145-news-feed"),
         ) {
-            Column(Modifier.padding(horizontal = 10.dp)) {
+            Column(Modifier.padding(start = if (dense) 14.dp else 10.dp, end = 10.dp)) {
                 visibleNews.forEachIndexed { index, news ->
                     if (index > 0) HorizontalDivider(color = tokens.hairline, thickness = DalveterStroke.hairline)
                     Column(Modifier.fillMaxWidth().testTag("release-v2-news-${news.id}")) {
@@ -235,18 +235,18 @@ internal fun ReleaseV2HomeScreen(
                                 openError = runCatching { if (openNewsUrl != null) openNewsUrl(news.url) else uriHandler.openUri(news.url) }.isFailure
                             }
                             Row(
-                                Modifier.fillMaxWidth().heightIn(min = if (referenceRow) 92.dp else 48.dp)
+                                Modifier.fillMaxWidth().heightIn(min = if (referenceRow) 96.dp else 48.dp)
                                     .testTag("v145-news-row-${news.id}")
                                     .clickable(role = Role.Button, onClickLabel = if (expanded) "Свернуть подробности" else "Подробнее") {
                                         expandedNews = if (expanded) null else news.id
                                     }.padding(vertical = if (dense && !compact) 3.dp else 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(if (dense && !compact) 8.dp else 10.dp),
+                                horizontalArrangement = Arrangement.spacedBy(if (dense && !compact) 10.dp else 10.dp),
                             ) {
                                 if (!compact) DikoraAssetImage(
                                     assetPath = "images/dalveter/v145/news/${news.illustrationId}.webp",
                                     contentDescription = null,
-                                    modifier = Modifier.size(80.dp).testTag("v145-news-photo-${news.id}"),
+                                    modifier = Modifier.size(84.dp).testTag("v145-news-photo-${news.id}"),
                                     shape = RoundedCornerShape(12.dp), maxEdge = 256,
                                 )
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (dense && !compact) 1.dp else 3.dp)) {
