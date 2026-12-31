@@ -7,6 +7,15 @@ def screen(name):
     return (ui / "screens" / (name + ".kt")).read_text()
 
 class ReferenceContracts(unittest.TestCase):
+    def test_offline_metadata_can_wrap(self):
+        entry = screen("OfflineCenterScreen").split("fun OfflineEntryCard")[1].split("fun OfflineInsightCard")[0]
+        self.assertTrue("FlowRow(" in entry)
+
+    def test_shared_dialogs(self):
+        for name in ("DalveterLicensesDialog", "AppearanceScreen", "BackupCenterSection"):
+            with self.subTest(name=name):
+                self.assertTrue("ReferenceDialog(" in screen(name))
+
     def test_equal_nested_thumbnails(self):
         for name in ("ReleaseV109NatureLibrary", "ReleaseV1Shell"):
             with self.subTest(name=name):

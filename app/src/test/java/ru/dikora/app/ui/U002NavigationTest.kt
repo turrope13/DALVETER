@@ -1,5 +1,7 @@
 package ru.dikora.app.ui
 
+import ru.dikora.app.data.knowledge.*
+import ru.dikora.app.ui.screens.ReferenceFavoriteAction
 import android.app.Application
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.*
@@ -41,4 +43,32 @@ class U002NavigationTest {
     @Test
     @Config(qualifiers = "ru-rRU-sw320dp-w320dp-h844dp-mdpi", fontScale = 2f)
     fun largeTextFishAndBack() = exercise()
+
+    @Test
+    fun favoriteRoundTripPreservesNote() {
+        assumeTrue(BuildConfig.DALVETER_RELEASE_NEXT)
+        val context = compose.activity.applicationContext
+        val assets = AssetKnowledgeCatalogProvider(context)
+        val id = assets.load().getOrThrow().articles.first {
+            it.category == KnowledgeCategory.FISH && !it.isArchived
+        }.id
+        fun open() = KnowledgeRepository(SharedPreferencesKnowledgeCatalogStorage(context),
+            SharedPreferencesKnowledgePersonalStorage(context), assets)
+        val repository = open()
+        val note = "Заметка для проверки"
+        repository.saveNote(id, note).getOrThrow()
+        compose.setContent { ReferenceFavoriteAction(repository, id) }
+        val action = compose.onNodeWithTag("u002-favorite-action")
+        fun waitFor(label: String) {
+            compose.waitUntil(15000) { compose.onAllNodesWithText(label).fetchSemanticsNodes().size == 1 }
+        }
+        action.assertHeightIsAtLeast(48.dp).performClick()
+        waitFor("Добавить в избранное")
+        action.performClick()
+        waitFor("Удалить из избранного")
+        check(open().loadPersonalRecord(id).getOrThrow().let { it.isFavorite && it.note == note })
+        action.performClick()
+        waitFor("Добавить в избранное")
+        check(open().loadPersonalRecord(id).getOrThrow().let { !it.isFavorite && it.note == note })
+    }
 }
