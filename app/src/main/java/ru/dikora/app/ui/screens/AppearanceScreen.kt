@@ -729,13 +729,13 @@ private fun AppearanceChoiceGroup(
     Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         choices.forEach { (key, label) ->
             val active = key == selected
-            val shape = DikoraTokens.controlRadius
+            val shape = referenceShape()
             val background = if (active) colors.primaryContainer else colors.surface
             val foreground = if (active) colors.onPrimaryContainer else colors.onSurface
             Row(
                 Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)
                     .dvTestTag("$tag-$key").clip(shape).background(background)
-                    .border(1.dp, colors.outlineVariant, shape)
+                    .border(1.dp, if (active) colors.primary else colors.outlineVariant, shape)
                     .selectable(active, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(key) })
                     .padding(horizontal = 12.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -758,7 +758,7 @@ private fun AppearanceHeading(title: String, detail: String) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if(tokens!=null) Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.hairline))
         Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold, color = tokens?.accentText ?: colors.onBackground)
+            fontWeight = FontWeight.ExtraBold, color = tokens?.ink ?: colors.onBackground)
         Text(detail, style = MaterialTheme.typography.bodyMedium, color = tokens?.mutedInk ?: colors.onSurfaceVariant)
     }
 }
