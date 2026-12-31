@@ -271,6 +271,9 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
     companion object {
         private val uncertainStores = mutableSetOf<String>()
         const val PREFERENCES_NAME = "dikora_weather"
+        internal const val GPS_FORECAST_PREFERENCES_NAME = "dikora_weather_gps_forecast"
+        /** Isolated disposable coarse-cell forecast; never replace the normal WEATHER store. */
+        internal fun gpsForecastCache(context: Context) = SharedPreferencesWeatherStorage(context, GPS_FORECAST_PREFERENCES_NAME)
         internal fun cityPilot(context: Context) = SharedPreferencesWeatherStorage(context, "dalveter_met_city_pilot")
         private const val SNAPSHOT_KEY = "weather_v1"
         private const val SCHEMA_VERSION = 1

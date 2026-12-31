@@ -150,6 +150,18 @@ internal class WeatherGatewayTransport(
         check()
         require(WeatherGatewayDecoder.centerFor(regionId) != null) { "Регион вне allowlist" }
         val target = URI(base.scheme, null, base.host, base.port, base.path, "regionId=$regionId", null)
+        return request(target, check)
+    }
+
+    /** Separate fixed endpoint on the same verified host. Only canonical coarse cells can reach it. */
+    fun getGpsCell(cell: WeatherGpsCell, check: () -> Unit): WeatherGatewayHttpResult {
+        check()
+        val target = URI(base.scheme, null, base.host, base.port, "/v2/weather/gps",
+            "lat=${cell.latitudeKey}&lon=${cell.longitudeKey}", null)
+        return request(target, check)
+    }
+
+    private fun request(target: URI, check: () -> Unit): WeatherGatewayHttpResult {
         val deadline = System.nanoTime() + 15_000_000_000L
         fun permitted() {
             check()
