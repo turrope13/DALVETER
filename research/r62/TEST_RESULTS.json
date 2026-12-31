@@ -1,0 +1,244 @@
+{
+  "code": "93ea186088edb599647749191b007e09bfee7d43",
+  "initial": {
+    "ru.dikora.app.data.knowledge.KnowledgeIntegrityCatalogTest": {
+      "existingCatalogDoesNotReadBundle": "PASS",
+      "corruptStoredCatalogDoesNotMasqueradeAsBundle": "PASS",
+      "absentCatalogUsesBundleWithoutWriting": "PASS",
+      "missingBundleRemainsFailure": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest": {
+      "licenseMustMatchExactSupportedDeedVersion": "PASS",
+      "licenseUrlLengthFollowsSourceLimit": "PASS",
+      "galleryCapPreservesOrderAndCountsEveryOmittedRow": "PASS",
+      "everyBundledGalleryPassesByteVerification": "PASS",
+      "bundledVisualsAndPinsDecodeOffline": "PASS",
+      "coverMustBelongToRequestedArticleAndMatchItsDigest": "PASS",
+      "allBundledPhotosHaveMatchingReviewedAttribution": "PASS",
+      "invalidGalleryRowsCannotHideValidAttributedCover": "PASS",
+      "sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities": "PASS",
+      "byteVerificationFailureHidesCoverOrAdditionalPhoto": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest": {
+      "publicOfflineFallbackRetainsCatalogWarningsWithoutPersonalAccess": "PASS",
+      "publicUpgradePreservesRetiredArticlesWithoutReadingTheirPersonalHistory": "PASS",
+      "cancellationOfPublicCatalogReadNeverOpensPersonalStore": "PASS",
+      "privateStoreFailureCannotPreventPublicCatalogRead": "PASS",
+      "publicCatalogNeverReadsOrIncludesPersonalNotesAndFlags": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest": {
+      "v119SixThirdPhotosKeepOriginalOrderAndExactCredits": "PASS",
+      "v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos": "PASS",
+      "v120ThreeCommonSpeciesHaveTwoAdditionalDistinctVerifiedPhotos": "PASS",
+      "v122RuffCrucianAndGreatTitHaveTwoAdditionalDistinctVerifiedPhotos": "PASS",
+      "v107SixSpeciesHaveRealAdditionalVerifiedPhotos": "PASS",
+      "everyR59CoverResolvesOfflineThroughProductionGallery": "PASS",
+      "v108AdditionalFishGalleriesHaveVerifiedDistinctImages": "PASS",
+      "v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgeRepositoryTest": {
+      "offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded": "PASS",
+      "russianCatalogFacetsAndPhotosAreConsistent": "PASS",
+      "searchRanksTitlesAndSupportsReorderedRussianWords": "PASS",
+      "stableIdsDoNotChangeAcrossContentUpdate": "PASS",
+      "favoriteAndPersonalNoteAreStoredAndCanBeReopened": "PASS",
+      "catalogAndRetiredPersonalRecordsUseOnePersonalRead": "PASS",
+      "identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords": "PASS",
+      "catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes": "PASS",
+      "syntheticCatalogSizesSupportCombinedSearch": "PASS",
+      "damagedPersonalStorageDoesNotPreventOfflineReading": "PASS",
+      "corruptedCatalogueAndPersonalDataAreNotOverwritten": "PASS",
+      "catalogueUpdatePreservesStableIdsAndPersonalData": "PASS",
+      "searchSortsStableIdsAndChecksCancellationDuringRanking": "PASS",
+      "duplicateCatalogUpdatePreservesExistingArticles": "PASS",
+      "stableArticleOrderUsesIdForEquivalentRussianTitles": "PASS",
+      "searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks": "PASS",
+      "openingArticleAddsItToRecentlyViewed": "PASS",
+      "personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp": "PASS",
+      "failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData": "PASS",
+      "catalogueCacheInvalidatesAcrossInstancesAndCorruption": "PASS",
+      "openingArticleDoesNotReloadWholeCatalogueForHistory": "PASS",
+      "damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite": "PASS",
+      "confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead": "PASS",
+      "firstLaunchCacheWriteFailureKeepsBundledArticlesReadable": "PASS",
+      "unreadableBundleWarnsWhenStoredCatalogRemainsReadable": "PASS",
+      "searchIncludesStructuredRussianRegionsAndSubjects": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgeRussianSearchRegressionTest": {
+      "newInflectionRecallIsLimitedToCompleteSpeciesNamesNotBodyOrPrivateNotes": "PASS",
+      "exactNamesAndAliasesKeepOriginalPriorityAndPunctuationStaysEmpty": "PASS",
+      "curatedInflectionsReachRealCatalogNamesWithoutConflatingMooseAndSalmon": "PASS",
+      "inflectionFallbackPropagatesCancellation": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest": {
+      "punctuationOnlyQueryDoesNotShowEveryArticle": "PASS",
+      "identicalRelevanceUsesStableExistingOrdering": "PASS",
+      "exactScientificNameBeatsIncidentalMention": "PASS",
+      "reorderedTermsAndUnicodeStillMatchAcrossFields": "PASS",
+      "russianStressMarksDoNotHideExactTitleOrChangeRanking": "PASS",
+      "punctuationAndCanonicalUnicodeMatchScientificAndRussianNames": "PASS",
+      "stableIdSearchAcceptsHyphenAndSpaceVariants": "PASS",
+      "stressWithYoAndHyphenRetainsExistingScopedFilters": "PASS",
+      "structuredSubjectBeatsBodyMention": "PASS",
+      "bodyScanningHonorsCancellation": "PASS",
+      "bodyTermsCanMatchDifferentFieldsAndMissingTermRejects": "PASS",
+      "wholeTitleWordBeatsSubstringWithoutLosingRecall": "PASS",
+      "stressNormalizationPreservesOtherMarksAndRussianShortI": "PASS",
+      "wholeBodyWordOutranksSubstringAndUnmatchedArticle": "PASS"
+    },
+    "ru.dikora.app.ui.R62IndexTest": {
+      "normalLightFavoriteAndNote": "FAIL",
+      "typoDoesNotConflateNames": "PASS",
+      "narrowDarkGroupsAndEmptyResults": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV102RootUiTest": {
+      "newTopLevelDestinationsAndIndependentReferenceTabs": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV102RussianSpeciesSearchUiTest": {
+      "activeReferenceOpensAnimalAndFishDetailsFromInflectedNames": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest": {
+      "singleVerifiedAssetHidesPaginationButRetainsAttribution": "PASS",
+      "threeVerifiedAssetsSwipeGeometryAndCurrentAttributionAtLargeFont": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV109NatureLibraryUiTest": {
+      "activeNatureLibraryShowsExactReviewedCountsAndValidatedThumbnailAtNative320dp200Percent": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV109NatureLibraryUxA11yUiTest": {
+      "activeNatureLibraryExposesHeadingsWarningsTargetsAndSearchAtNative320dp200Percent": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV109NatureReviewTest": {
+      "exactReviewedEditionAndProjectedContent": "PASS",
+      "hiddenBodyIsNotReturnedAndUnreviewedEditionRejected": "PASS"
+    }
+  },
+  "isolated": {
+    "ru.dikora.app.ui.R62IndexTest": {
+      "normalLightFavoriteAndNote": "PASS",
+      "typoDoesNotConflateNames": "PASS",
+      "narrowDarkGroupsAndEmptyResults": "PASS"
+    }
+  },
+  "combined": {
+    "ru.dikora.app.data.knowledge.KnowledgeIntegrityCatalogTest": {
+      "existingCatalogDoesNotReadBundle": "PASS",
+      "corruptStoredCatalogDoesNotMasqueradeAsBundle": "PASS",
+      "absentCatalogUsesBundleWithoutWriting": "PASS",
+      "missingBundleRemainsFailure": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest": {
+      "licenseMustMatchExactSupportedDeedVersion": "PASS",
+      "licenseUrlLengthFollowsSourceLimit": "PASS",
+      "galleryCapPreservesOrderAndCountsEveryOmittedRow": "PASS",
+      "everyBundledGalleryPassesByteVerification": "PASS",
+      "bundledVisualsAndPinsDecodeOffline": "PASS",
+      "coverMustBelongToRequestedArticleAndMatchItsDigest": "PASS",
+      "allBundledPhotosHaveMatchingReviewedAttribution": "PASS",
+      "invalidGalleryRowsCannotHideValidAttributedCover": "PASS",
+      "sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities": "PASS",
+      "byteVerificationFailureHidesCoverOrAdditionalPhoto": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest": {
+      "publicOfflineFallbackRetainsCatalogWarningsWithoutPersonalAccess": "PASS",
+      "publicUpgradePreservesRetiredArticlesWithoutReadingTheirPersonalHistory": "PASS",
+      "cancellationOfPublicCatalogReadNeverOpensPersonalStore": "PASS",
+      "privateStoreFailureCannotPreventPublicCatalogRead": "PASS",
+      "publicCatalogNeverReadsOrIncludesPersonalNotesAndFlags": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest": {
+      "v119SixThirdPhotosKeepOriginalOrderAndExactCredits": "PASS",
+      "v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos": "PASS",
+      "v120ThreeCommonSpeciesHaveTwoAdditionalDistinctVerifiedPhotos": "PASS",
+      "v122RuffCrucianAndGreatTitHaveTwoAdditionalDistinctVerifiedPhotos": "PASS",
+      "v107SixSpeciesHaveRealAdditionalVerifiedPhotos": "PASS",
+      "everyR59CoverResolvesOfflineThroughProductionGallery": "PASS",
+      "v108AdditionalFishGalleriesHaveVerifiedDistinctImages": "PASS",
+      "v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgeRepositoryTest": {
+      "offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded": "PASS",
+      "russianCatalogFacetsAndPhotosAreConsistent": "PASS",
+      "searchRanksTitlesAndSupportsReorderedRussianWords": "PASS",
+      "stableIdsDoNotChangeAcrossContentUpdate": "PASS",
+      "favoriteAndPersonalNoteAreStoredAndCanBeReopened": "PASS",
+      "catalogAndRetiredPersonalRecordsUseOnePersonalRead": "PASS",
+      "identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords": "PASS",
+      "catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes": "PASS",
+      "syntheticCatalogSizesSupportCombinedSearch": "PASS",
+      "damagedPersonalStorageDoesNotPreventOfflineReading": "PASS",
+      "corruptedCatalogueAndPersonalDataAreNotOverwritten": "PASS",
+      "catalogueUpdatePreservesStableIdsAndPersonalData": "PASS",
+      "searchSortsStableIdsAndChecksCancellationDuringRanking": "PASS",
+      "duplicateCatalogUpdatePreservesExistingArticles": "PASS",
+      "stableArticleOrderUsesIdForEquivalentRussianTitles": "PASS",
+      "searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks": "PASS",
+      "openingArticleAddsItToRecentlyViewed": "PASS",
+      "personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp": "PASS",
+      "failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData": "PASS",
+      "catalogueCacheInvalidatesAcrossInstancesAndCorruption": "PASS",
+      "openingArticleDoesNotReloadWholeCatalogueForHistory": "PASS",
+      "damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite": "PASS",
+      "confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead": "PASS",
+      "firstLaunchCacheWriteFailureKeepsBundledArticlesReadable": "PASS",
+      "unreadableBundleWarnsWhenStoredCatalogRemainsReadable": "PASS",
+      "searchIncludesStructuredRussianRegionsAndSubjects": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgeRussianSearchRegressionTest": {
+      "newInflectionRecallIsLimitedToCompleteSpeciesNamesNotBodyOrPrivateNotes": "PASS",
+      "exactNamesAndAliasesKeepOriginalPriorityAndPunctuationStaysEmpty": "PASS",
+      "curatedInflectionsReachRealCatalogNamesWithoutConflatingMooseAndSalmon": "PASS",
+      "inflectionFallbackPropagatesCancellation": "PASS"
+    },
+    "ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest": {
+      "punctuationOnlyQueryDoesNotShowEveryArticle": "PASS",
+      "identicalRelevanceUsesStableExistingOrdering": "PASS",
+      "exactScientificNameBeatsIncidentalMention": "PASS",
+      "reorderedTermsAndUnicodeStillMatchAcrossFields": "PASS",
+      "russianStressMarksDoNotHideExactTitleOrChangeRanking": "PASS",
+      "punctuationAndCanonicalUnicodeMatchScientificAndRussianNames": "PASS",
+      "stableIdSearchAcceptsHyphenAndSpaceVariants": "PASS",
+      "stressWithYoAndHyphenRetainsExistingScopedFilters": "PASS",
+      "structuredSubjectBeatsBodyMention": "PASS",
+      "bodyScanningHonorsCancellation": "PASS",
+      "bodyTermsCanMatchDifferentFieldsAndMissingTermRejects": "PASS",
+      "wholeTitleWordBeatsSubstringWithoutLosingRecall": "PASS",
+      "stressNormalizationPreservesOtherMarksAndRussianShortI": "PASS",
+      "wholeBodyWordOutranksSubstringAndUnmatchedArticle": "PASS"
+    },
+    "ru.dikora.app.ui.R62IndexTest": {
+      "normalLightFavoriteAndNote": "PASS",
+      "typoDoesNotConflateNames": "PASS",
+      "narrowDarkGroupsAndEmptyResults": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV102RootUiTest": {
+      "newTopLevelDestinationsAndIndependentReferenceTabs": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV102RussianSpeciesSearchUiTest": {
+      "activeReferenceOpensAnimalAndFishDetailsFromInflectedNames": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest": {
+      "singleVerifiedAssetHidesPaginationButRetainsAttribution": "PASS",
+      "threeVerifiedAssetsSwipeGeometryAndCurrentAttributionAtLargeFont": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV109NatureLibraryUiTest": {
+      "activeNatureLibraryShowsExactReviewedCountsAndValidatedThumbnailAtNative320dp200Percent": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV109NatureLibraryUxA11yUiTest": {
+      "activeNatureLibraryExposesHeadingsWarningsTargetsAndSearchAtNative320dp200Percent": "PASS"
+    },
+    "ru.dikora.app.ui.ReleaseV109NatureReviewTest": {
+      "exactReviewedEditionAndProjectedContent": "PASS",
+      "hiddenBodyIsNotReturnedAndUnreviewedEditionRejected": "PASS"
+    }
+  },
+  "lintDebug": {
+    "status": "PASS",
+    "counts": {
+      "Warning": 56,
+      "Information": 32
+    }
+  },
+  "full677": "NOT RUN",
+  "device": "NOT RUN",
+  "ci": "NOT RUN"
+}
