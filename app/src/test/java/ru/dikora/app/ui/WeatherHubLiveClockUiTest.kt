@@ -61,7 +61,7 @@ class WeatherHubLiveClockUiTest {
         compose.onNodeWithText("Ошибка системных часов").assertExists()
         compose.onNodeWithTag("weather-now-caption").assertDoesNotExist()
         compose.onNodeWithTag("weather-hub-tab-hourly").performClick()
-        compose.onNodeWithText("Нет почасовых точек от источника.").assertExists()
+        compose.onNodeWithText("Пока нет почасовых данных").assertExists()
         compose.onNodeWithTag("weather-hub-tab-now").performClick()
         compose.onNodeWithTag("weather-now-caption").assertDoesNotExist()
         compose.runOnIdle { clock.longValue = receipt }
