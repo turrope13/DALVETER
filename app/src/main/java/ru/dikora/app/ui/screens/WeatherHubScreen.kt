@@ -93,6 +93,9 @@ internal fun WeatherHubScreen(
     val referenceLight = surfaces.isLight && LocalDalveterAppearanceSettings.current.basePalette in
         setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
     val canvas = if (referenceLight) Color(0xFFFAF1E9) else tokens.canvas
+    // At large system text sizes keep the original compact header and let the existing
+    // Places tab provide region selection; doubling the masthead hides actual weather content.
+    val showReferenceChrome = LocalDensity.current.fontScale < 1.5f
     var activeTab by rememberSaveable { mutableStateOf(WeatherHubTab.NOW) }
     var regionSearch by rememberSaveable { mutableStateOf("") }
     var selectedHourIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -128,11 +131,12 @@ internal fun WeatherHubScreen(
             .background(canvas)
             .testTag("weather-hub-screen"),
     ) {
-        ReleaseV103Masthead()
+        if (showReferenceChrome) ReleaseV103Masthead()
         // Header
         Row(
             Modifier
                 .fillMaxWidth()
+                .then(if (showReferenceChrome) Modifier else Modifier.statusBarsPadding())
                 .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -145,7 +149,7 @@ internal fun WeatherHubScreen(
             Column(Modifier.weight(1f)) {
                 Text(
                     "Погода",
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = if (showReferenceChrome) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Black,
                     color = tokens.ink,
                     modifier = Modifier.semantics { heading() },
@@ -166,11 +170,13 @@ internal fun WeatherHubScreen(
             }
         }
 
-        TextButton(onClick = { activeTab = WeatherHubTab.PLACES },
-            modifier = Modifier.align(Alignment.End).padding(end = 8.dp).heightIn(min = 48.dp)
-                .testTag("v158-weather-region-selector")) {
-            Text("Регион", color = tokens.accentText, fontWeight = FontWeight.SemiBold)
-            Icon(Icons.Rounded.KeyboardArrowRight, contentDescription = null, tint = tokens.accentText)
+        if (showReferenceChrome) {
+            TextButton(onClick = { activeTab = WeatherHubTab.PLACES },
+                modifier = Modifier.align(Alignment.End).padding(end = 8.dp).heightIn(min = 48.dp)
+                    .testTag("v158-weather-region-selector")) {
+                Text("Регион", color = tokens.accentText, fontWeight = FontWeight.SemiBold)
+                Icon(Icons.Rounded.KeyboardArrowRight, contentDescription = null, tint = tokens.accentText)
+            }
         }
 
         // All internal destinations must remain reachable at 320dp / 200% font.
