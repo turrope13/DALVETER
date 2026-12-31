@@ -22,7 +22,9 @@ def norm(s):
 
 def path(s):
     u=urlparse(s)
-    return (u.hostname or '')+u.path.rstrip('/')
+    if u.hostname != 'creativecommons.org' or u.query or u.fragment:
+        return s
+    return 'creativecommons.org'+re.sub(r'/deed\.[A-Za-z-]+$','',u.path.rstrip('/'))
 
 def status(m):
     if not m: return 'NO_RESULT'

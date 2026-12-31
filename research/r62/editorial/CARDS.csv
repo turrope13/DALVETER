@@ -1,6 +1,6 @@
 id,title,category,latin,gbif,gbif_key,accepted_key,rank,status,name_result,bundled_count,response_count,secondary,secondary_name,secondary_match,secondary_status,secondary_key,flags,disposition
 fish-perch-eu,Окунь речной,FISH,Perca fluviatilis,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Perca%20fluviatilis,Perca fluviatilis,EXACT,ACCEPTED,8140485,PRIMARY_manual | TAXONOMY_manual | no_name_match,HOLD
-fish-pike,Щука,FISH,Esox lucius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Esox%20lucius,Esox lucius,EXACT,ACCEPTED,2346633,literal_only | media_check,HOLD
+fish-pike,Щука,FISH,Esox lucius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Esox%20lucius,Esox lucius,EXACT,ACCEPTED,2346633,literal_only,HOLD
 fish-zander,Судак,FISH,Sander lucioperca,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Sander%20lucioperca,Sander lucioperca,EXACT,ACCEPTED,2382155,literal_only | media_check,HOLD
 bird-mallard,Кряква,BIRDS,Anas platyrhynchos,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Anas%20platyrhynchos,Anas platyrhynchos,EXACT,ACCEPTED,9761484,PRIMARY_manual | TAXONOMY_manual | no_name_match,HOLD
 bird-capercaillie,Глухарь,BIRDS,Tetrao urogallus,,,,,,no_name_match,,,https://api.gbif.org/v1/species/match?name=Tetrao%20urogallus,Tetrao urogallus,EXACT,ACCEPTED,2473577,PRIMARY_manual | TAXONOMY_manual | no_name_match,HOLD
@@ -153,7 +153,7 @@ fish-silver-bream,Густера,FISH,Blicca bjoerkna,,,,,,literal_only,,,https:
 fish-asp,Жерех,FISH,Leuciscus aspius,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Leuciscus%20aspius,Leuciscus aspius,EXACT,ACCEPTED,5851603,literal_only | media_check,HOLD
 plants-oak,Дуб черешчатый,PLANTS,Quercus robur,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Quercus%20robur,Quercus robur,EXACT,ACCEPTED,2878688,literal_only | media_check | specialist,HOLD
 plants-maple,Клён остролистный,PLANTS,Acer platanoides,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Acer%20platanoides,Acer platanoides,EXACT,ACCEPTED,3189846,literal_only | media_check | specialist,HOLD
-plants-lime,Липа мелколистная,PLANTS,Tilia cordata,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tilia%20cordata,Tilia cordata,EXACT,ACCEPTED,3152047,literal_only | media_check | specialist,HOLD
+plants-lime,Липа мелколистная,PLANTS,Tilia cordata,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Tilia%20cordata,Tilia cordata,EXACT,ACCEPTED,3152047,literal_only | specialist,HOLD
 plants-ash,Ясень обыкновенный,PLANTS,Fraxinus excelsior,,,,,,literal_only,,,https://api.gbif.org/v1/species/match?name=Fraxinus%20excelsior,Fraxinus excelsior,EXACT,ACCEPTED,3172358,literal_only | media_check | specialist,HOLD
 plants-bird-cherry,Черёмуха обыкновенная,PLANTS,Prunus padus,Prunus padus,3021037,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
 plants-hazel,Лещина обыкновенная,PLANTS,Corylus avellana,Corylus avellana,2875979,,SPECIES,ACCEPTED,exact_name_only,,,,,,,,media_check | specialist,HOLD
@@ -521,7 +521,7 @@ arachnids-bridge-spider,Лариниоидес мостовой,ARACHNIDS,Larini
 arachnids-nursery-web,Пизаура удивительная,ARACHNIDS,Pisaura mirabilis,Pisaura mirabilis,2150764,,SPECIES,ACCEPTED,exact_name_only,,1457,,,,,,,HOLD
 arachnids-raft-spider,Доломедес каёмчатый,ARACHNIDS,Dolomedes fimbriatus,Dolomedes fimbriatus,2150955,,SPECIES,ACCEPTED,exact_name_only,,306,,,,,,media_check,HOLD
 arachnids-wolf-spiders,Пауки-волки,ARACHNIDS,,Lycosidae,3417,,FAMILY,ACCEPTED,check_rank,,15679,,,,,,check_rank | media_check,HOLD
-arachnids-zebra-jumper,Скакун-зебра,ARACHNIDS,Salticus scenicus,Salticus scenicus,2172595,,SPECIES,ACCEPTED,exact_name_only,,748,,,,,,media_check,HOLD
+arachnids-zebra-jumper,Скакун-зебра,ARACHNIDS,Salticus scenicus,Salticus scenicus,2172595,,SPECIES,ACCEPTED,exact_name_only,,748,,,,,,,HOLD
 arachnids-jumping-spiders,Пауки-скакунчики,ARACHNIDS,,Salticidae,5644,,FAMILY,ACCEPTED,check_rank,,9550,,,,,,check_rank | media_check,HOLD
 arachnids-flower-crab,Паук цветочный,ARACHNIDS,Misumena vatia,Misumena vatia,2165951,,SPECIES,ACCEPTED,exact_name_only,,4720,,,,,,media_check,HOLD
 arachnids-cellar-spider,Паук-сенокосец домовый,ARACHNIDS,Pholcus phalangioides,Pholcus phalangioides,2149937,,SPECIES,ACCEPTED,exact_name_only,,137,,,,,,,HOLD

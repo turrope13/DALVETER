@@ -55,3 +55,10 @@ class ReviewTest(unittest.TestCase):
         rows={r['id']:r for r in table('CARDS')}
         self.assertNotEqual('exact_name_only',rows['plant-birch']['name_result'])
         self.assertEqual('HOLD',rows['bird-great-spotted-woodpecker']['disposition'])
+
+    def test_deed_locale_is_not_a_jurisdiction(self):
+        from review import path
+        base='https://creativecommons.org/licenses/by-sa/3.0'
+        self.assertEqual(path(base+'/nl'),path(base+'/nl/deed.en'))
+        self.assertNotEqual(path(base+'/nl'),path(base+'/de/deed.en'))
+        self.assertNotEqual(path(base),path(base+'/nl/deed.en'))
