@@ -1,0 +1,80 @@
+name: DALVETER V146 approved Weather baseline
+on:
+  push:
+    branches: ['integration/dalveter-v146-weather-modern-red-20261231']
+    paths: ['.github/workflows/petro-v146-weather-modern-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '8403721a002d99f8b0fb08bba3af5f77ed17212d' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced == false && github.event.deleted == false &&
+      github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v146-weather-modern-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify baseline source and isolated lab diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=8403721a002d99f8b0fb08bba3af5f77ed17212d
+          BASE=c34299ccd792f5b91e152b1aecc319011339d686
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = "$BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 5ded8d945faf8471a9102ae7b8c602a083b5787c
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-v146-weather-modern-red.yml
+          test "$(git diff --name-only "$BASE" "$SOURCE")" = app/src/test/java/ru/dikora/app/ui/V146WeatherModernUiTest.kt
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V146WeatherModernUiTest.kt)" = 6fddc01824e56d7ce11b47ecd5512f6c9b563579
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Prove expected missing approved Weather grid without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --rerun --tests 'ru.dikora.app.ui.V146WeatherModernUiTest'
+          result=$?
+          set -e
+          test "$result" -ne 0
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          expected={'currentWeatherUsesEqualMetricCellsAndActualSourceValues':'V146_DETAIL_MUST_HAVE_METRIC_GRID','compactCurrentWeatherStackKeepsKnownMetricsAndDetailTabs':'V146_DETAIL_MUST_HAVE_COMPACT_STACK'}
+          cases={}
+          for path in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(path).getroot().findall('testcase'):
+                  assert c.attrib['classname']=='ru.dikora.app.ui.V146WeatherModernUiTest'
+                  name=c.attrib['name']
+                  assert name not in cases and name in expected
+                  assert c.find('error') is None and c.find('skipped') is None
+                  cases[name]=c.find('failure')
+          assert set(cases)==set(expected)
+          for name,marker in expected.items():
+              failure=cases[name]
+              assert failure is not None and marker in failure.attrib.get('message',''),(name,failure.attrib if failure is not None else None)
+              assert 'AssertionError' in failure.attrib.get('type','')
+          print('V146_WEATHER_BASELINE_EXPECTED_RED exact2 intendedFailure2 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
