@@ -143,7 +143,20 @@ internal fun ReleaseV104WeatherHero(
                     else -> "Нет источника"
                 }
                 val compactSource = dense && forecast != null && sample != null && !stale
-                if (compactSource && forecast != null) {
+                val referencePill = compactSource && gpsWeather == null && !gpsLocating
+                if (referencePill) {
+                    Surface(shape = RoundedCornerShape(18.dp), color = Color(0xFF315643)) {
+                        FlowRow(Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                            horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                            Text(chip, color = heroInk, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                            Text("Погода", style = metadataStyle, color = heroMuted)
+                            weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
+                                Text(center.label, style = metadataStyle, color = heroMuted,
+                                    modifier = Modifier.testTag("release-v2-weather-region"))
+                            }
+                        }
+                    }
+                } else if (compactSource && forecast != null) {
                     val zone = gpsWeather?.zone ?: WeatherRegionTimezones.resolve(weatherRegionId)
                     val received = WeatherRegionTimezones.formatFull(forecast.fetchedAt, zone)
                     val point = sample?.let { "Точка: ${WeatherRegionTimezones.formatFull(it.time, zone)} · " }.orEmpty()
@@ -224,7 +237,7 @@ internal fun ReleaseV104WeatherHero(
                     val wide = maxWidth >= 300.dp && LocalDensity.current.fontScale < 1.5f
                     val showCondition = wide && !stale && sample?.temperatureC != null && condition?.confirmedByMetrics == true && condition.label.length <= 22
                     val style = if (sample?.temperatureC != null && !stale && wide)
-                        MaterialTheme.typography.displaySmall.copy(fontSize = 50.sp, lineHeight = 55.sp)
+                        MaterialTheme.typography.displaySmall.copy(fontSize = if (status.length <= 8 && referencePill) 54.sp else 50.sp, lineHeight = if (status.length <= 8 && referencePill) 59.sp else 55.sp)
                     else if (sample?.temperatureC != null && !stale) MaterialTheme.typography.displaySmall
                     else MaterialTheme.typography.titleMedium
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -239,8 +252,10 @@ internal fun ReleaseV104WeatherHero(
                         if (showCondition && condition != null) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 modifier = Modifier.weight(0.72f)) {
-                                sample?.let { ReferenceWeatherConditionGlyph(it, Modifier.size(42.dp)) }
-                                Text(condition.label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = heroInk)
+                                sample?.let { ReferenceWeatherConditionGlyph(it, Modifier.size(if (referencePill) 53.dp else 42.dp)) }
+                                Text(condition.label, modifier = Modifier.weight(1f),
+                                    style = if (referencePill) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelMedium,
+                                    fontWeight = if (referencePill) FontWeight.SemiBold else FontWeight.Normal, color = heroInk)
                             }
                         }
                     }
@@ -290,19 +305,30 @@ internal fun ReleaseV104WeatherHero(
                                                 if (index > 0) Box(Modifier.width(1.dp).height(34.dp)
                                                     .background(heroMuted.copy(alpha = 0.28f)))
                                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                    val kind = when (label) {
+                                                        "Ветер" -> "wind"
+                                                        "Осадки за 1 ч" -> "precip"
+                                                        else -> "pressure"
+                                                    }
+                                                    if (referencePill) {
+                                                        Row(verticalAlignment = Alignment.CenterVertically,
+                                                            horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                                                            ReferenceWeatherMetricIcon(kind, heroInk, Modifier.size(22.dp))
+                                                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                                Text(label, style = metadataStyle, color = heroMuted, minLines = 2)
+                                                                Text(value, style = MaterialTheme.typography.titleSmall, color = heroInk, fontWeight = FontWeight.Bold)
+                                                            }
+                                                        }
+                                                    } else {
                                                     Row(verticalAlignment = Alignment.CenterVertically,
                                                         horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                                        val kind = when (label) {
-                                                            "Ветер" -> "wind"
-                                                            "Осадки за 1 ч" -> "precip"
-                                                            else -> "pressure"
-                                                        }
                                                         ReferenceWeatherMetricIcon(kind, heroInk, Modifier.size(16.dp))
                                                         Text(label, style = metadataStyle,
                                                             color = heroMuted, minLines = 2)
                                                     }
                                                     Text(value, style = if (dense) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
                                                         color = heroInk, fontWeight = FontWeight.Bold)
+                                                    }
                                                 }
                                             }
                                         }
@@ -333,8 +359,9 @@ internal fun ReleaseV104WeatherHero(
                     val credit = listOf(forecast.sourceName, forecast.attribution).filter(String::isNotBlank).distinct()
                         .joinToString(" · ")
                     val sourceShort = if (forecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else forecast.sourceName
-                    if (!compactSource) WeatherSourceDisclosure(
-                        summary = if (dense && !stale) "Получено $received · $sourceShort" else "${point}Получено $received · $sourceShort",
+                    if (referencePill || !compactSource) WeatherSourceDisclosure(
+                        summary = if (referencePill) "$sourceShort · Получено $received · Фото: иллюстрация"
+                            else if (dense && !stale) "Получено $received · $sourceShort" else "${point}Получено $received · $sourceShort",
                         fullText = "${point}Получено $received (${zone.basis.label}) · $credit",
                         tag = "release-v2-weather-source", foreground = heroMuted,
                         isMet = forecast.sourceName == MET_SOURCE_NAME,

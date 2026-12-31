@@ -65,6 +65,9 @@ import ru.dikora.app.ui.theme.DalveterStatusChip
 import ru.dikora.app.ui.theme.DalveterStroke
 import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 
+internal enum class ReleaseV2NewsScope { FEDERAL, REGIONAL }
+internal enum class ReleaseV2NewsPriority(val rank: Int) { RULES(3), SERVICE(2), ADVISORY(1) }
+
 internal data class ReleaseV2OfficialNews(
     val id: String,
     val publishedOn: String,
@@ -73,9 +76,19 @@ internal data class ReleaseV2OfficialNews(
     val summary: String,
     val source: String,
     val url: String,
-)
+    val scope: ReleaseV2NewsScope,
+    val priority: ReleaseV2NewsPriority,
+    val regionIds: Set<String> = emptySet(),
+    val illustrationId: String = id,
+    val checkedOn: String = RELEASE_V2_NEWS_CHECKED,
+) {
+    init {
+        require((scope == ReleaseV2NewsScope.FEDERAL) == regionIds.isEmpty())
+    }
+}
 
 internal const val RELEASE_V2_NEWS_CHECKED = "2026-12-29"
+internal const val RELEASE_V2_NEWS_EDITION = "2026-12-31"
 
 /** Fixed editorial snapshot, not an exhaustive news feed or current legal determination. */
 internal val releaseV2OfficialNews = listOf(
@@ -84,26 +97,57 @@ internal val releaseV2OfficialNews = listOf(
         "Проверка соблюдения правил охоты",
         "В Володарском районе прошли совместные проверки соблюдения правил охоты и документов. Это сообщение о контроле, а не новый нормативный акт.",
         "Росгвардия", "https://30.rosguard.gov.ru/News/Article/v-oxotnichix-ugodyax-volodarskogo-rajona-proshli-rejdy-rosgvardii-i-sluzhby-prirodopolzovaniya",
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-AST"),
     ),
     ReleaseV2OfficialNews(
         "digital-atlas", "2026-12-23", "Рыбалка · Справочные сервисы",
         "Цифровые правила рыболовства",
         "Ведомство сообщило об оцифровке правил в 14 регионах. На 2027 год запланировано расширение ещё на 20 регионов; данные атласа не встроены в DALVETER.",
         "Росрыболовство", "https://fish.gov.ru/news/2026/12/23/itogi-goda-pochti-100-rossijskogo-vylova-fiksiruetsya-v-elektronnom-vide/",
+        ReleaseV2NewsScope.FEDERAL, ReleaseV2NewsPriority.SERVICE, checkedOn = RELEASE_V2_NEWS_EDITION,
+    ),
+    ReleaseV2OfficialNews(
+        "moscow-oblast-waterways", "2026-12-08", "Рыбалка · Московская область",
+        "Проверки состояния водоёмов",
+        "Ведомство сообщило об обращениях жителей по состоянию рек Подмосковья и соблюдению правил. Поручено провести проверки; изложенные в обращениях факты ещё не подтверждены. Это не новый нормативный акт.",
+        "Росрыболовство", "https://fish.gov.ru/territorialnye-upravleniya/2026/12/08/rukovoditel-moskovsko-okskogo-territorialnogo-upravleniya-provel-lichnyj-priem-grazhdan-v-priemnoj-prezidenta-rossijskoj-federaczii/",
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-MOS"),
+        illustrationId = "astrakhan-checks", checkedOn = RELEASE_V2_NEWS_EDITION,
     ),
     ReleaseV2OfficialNews(
         "far-east-rules", "2026-12-03", "Рыбалка · Дальний Восток",
         "Изменения правил рыболовства",
         "Ведомство сообщило об утверждённых изменениях, вступающих в силу поэтапно с 11 декабря 2026 года и 1 марта 2027 года. Перед выездом уточняйте действующий акт и конкретный водоём.",
         "Росрыболовство", "https://fish.gov.ru/news/2026/12/03/bolshe-vozmozhnostej-dlya-rybakov-pri-sohranenii-rybnyh-zapasov/",
+        // Only the recreational regions explicitly named by the source, not a guessed whole basin.
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.RULES, setOf("RU-PRI", "RU-KHA", "RU-SAK"),
+        checkedOn = RELEASE_V2_NEWS_EDITION,
     ),
     ReleaseV2OfficialNews(
         "hunt-legal-education", "2026-11-09", "Охота · Правовая справка",
         "Ответственность за незаконную охоту",
         "Прокуратура Татарстана опубликовала разъяснение законодательства об охотничьих ресурсах и ответственности за нарушения. Это разъяснение, а не полный перечень актуальных правил.",
         "Прокуратура Республики Татарстан", "https://epp.genproc.gov.ru/ru/proc_16/activity/legal-education/explain/e8716762/",
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-TA"), checkedOn = RELEASE_V2_NEWS_EDITION,
+    ),
+    ReleaseV2OfficialNews(
+        "federal-fishing-compliance", "2026-08-18", "Рыбалка · Правовая справка",
+        "Соблюдение правил рыболовства",
+        "Росрыболовство опубликовало итоги контроля за первое полугодие и напомнило, что ограничения различаются по региону, конкретному водоёму и периоду. Это информационное сообщение, не изменение правил.",
+        "Росрыболовство", "https://fish.gov.ru/news/2026/08/18/v-rossii-snizhaetsya-chislo-narushenij-v-sfere-rybolovstva/",
+        ReleaseV2NewsScope.FEDERAL, ReleaseV2NewsPriority.ADVISORY, illustrationId = "far-east-rules",
+        checkedOn = RELEASE_V2_NEWS_EDITION,
     ),
 )
+
+/** Profile-selected geography only. The originating agency's federal status is not geographic scope. */
+internal fun releaseV2NewsForRegion(
+    regionId: String?,
+    entries: List<ReleaseV2OfficialNews> = releaseV2OfficialNews,
+): List<ReleaseV2OfficialNews> = entries
+    .filter { it.scope == ReleaseV2NewsScope.FEDERAL || (regionId != null && regionId in it.regionIds) }
+    .sortedWith(compareBy<ReleaseV2OfficialNews> { it.scope.ordinal }
+        .thenByDescending { it.priority.rank }.thenByDescending { it.publishedOn }.thenBy { it.id })
 
 @Composable
 internal fun ReleaseV2HomeScreen(
@@ -116,6 +160,7 @@ internal fun ReleaseV2HomeScreen(
     weatherNowMs: Long = System.currentTimeMillis(),
     gpsWeather: GpsWeatherPresentation? = null,
     gpsLocating: Boolean = false,
+    newsRegionId: String? = null,
 ) {
     val uriHandler = LocalUriHandler.current
     val surfaces = rememberDalveterSurfaces()
@@ -126,7 +171,8 @@ internal fun ReleaseV2HomeScreen(
     val feed = if (referenceLight) Color(0xFFFFF8F2) else surfaces.cardElevated
     val categoryInk = if (referenceLight) Color(0xFF194B2A) else tokens.accentText
     var openError by remember { mutableStateOf(false) }
-    var expandedNews by rememberSaveable { mutableStateOf<String?>(null) }
+    var expandedNews by rememberSaveable(newsRegionId) { mutableStateOf<String?>(null) }
+    val visibleNews = remember(newsRegionId) { releaseV2NewsForRegion(newsRegionId) }
     val dense = LocalDensity.current.fontScale < 1.5f
     val editorialMeta = if (dense) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp) else MaterialTheme.typography.bodySmall
 
@@ -150,20 +196,19 @@ internal fun ReleaseV2HomeScreen(
             Text("Новости и изменения", style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Black, color = tokens.ink,
                 modifier = Modifier.semantics { heading() })
-            val checkedDate = RELEASE_V2_NEWS_CHECKED.split('-').reversed().joinToString(".")
-            val fullSnapshot = "Проверено $checkedDate · Встроенная подборка, не обновляется автоматически."
+            val checkedDate = RELEASE_V2_NEWS_EDITION.split('-').reversed().joinToString(".")
+            val fullSnapshot = "Подборка от $checkedDate · Встроенная подборка, не обновляется автоматически."
             if (dense) {
-                Text("Проверено $checkedDate · офлайн-подборка", style = editorialMeta, color = tokens.mutedInk,
-                    modifier = Modifier.testTag("release-v2-news-snapshot").clearAndSetSemantics { text = AnnotatedString(fullSnapshot) })
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Не обновляется автоматически", style = editorialMeta, color = tokens.mutedInk,
-                        modifier = Modifier.weight(1f))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.width(3.dp).height(14.dp).background(tokens.accent, RoundedCornerShape(2.dp)))
+                    Text("Офлайн-подборка · $checkedDate", style = editorialMeta, color = tokens.mutedInk,
+                        modifier = Modifier.weight(1f).testTag("release-v2-news-snapshot").clearAndSetSemantics { text = AnnotatedString(fullSnapshot) })
                     Text("Фото: иллюстрации", style = editorialMeta, color = tokens.mutedInk,
                         modifier = Modifier.clearAndSetSemantics { text = AnnotatedString("Фото: иллюстрации, не материалы событий") })
                 }
             } else {
                 Text(
-                    text = "Проверено ${RELEASE_V2_NEWS_CHECKED.split('-').reversed().joinToString(".")} · Встроенная подборка, не обновляется автоматически.",
+                    text = fullSnapshot,
                     style = editorialMeta,
                     color = tokens.mutedInk,
                     modifier = Modifier.testTag("release-v2-news-snapshot"),
@@ -178,7 +223,7 @@ internal fun ReleaseV2HomeScreen(
             modifier = Modifier.fillMaxWidth().testTag("v145-news-feed"),
         ) {
             Column(Modifier.padding(horizontal = 10.dp)) {
-                releaseV2OfficialNews.forEachIndexed { index, news ->
+                visibleNews.forEachIndexed { index, news ->
                     if (index > 0) HorizontalDivider(color = tokens.hairline, thickness = DalveterStroke.hairline)
                     Column(Modifier.fillMaxWidth().testTag("release-v2-news-${news.id}")) {
                         val expanded = expandedNews == news.id
@@ -199,15 +244,18 @@ internal fun ReleaseV2HomeScreen(
                                 horizontalArrangement = Arrangement.spacedBy(if (dense && !compact) 8.dp else 10.dp),
                             ) {
                                 if (!compact) DikoraAssetImage(
-                                    assetPath = "images/dalveter/v145/news/${news.id}.webp",
+                                    assetPath = "images/dalveter/v145/news/${news.illustrationId}.webp",
                                     contentDescription = null,
                                     modifier = Modifier.size(80.dp).testTag("v145-news-photo-${news.id}"),
                                     shape = RoundedCornerShape(12.dp), maxEdge = 256,
                                 )
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (dense && !compact) 1.dp else 3.dp)) {
-                                    Text(news.category, style = if (dense && !compact) editorialMeta else MaterialTheme.typography.labelMedium,
+                                    Text(if (news.scope == ReleaseV2NewsScope.FEDERAL)
+                                        news.category.substringBefore(" · ").replace("Рыбалка", "Рыболовство") + " · Федеральные"
+                                        else news.category.replace("Рыбалка", "Рыболовство"),
+                                        style = if (dense && !compact) editorialMeta else MaterialTheme.typography.labelMedium,
                                         color = categoryInk, fontWeight = FontWeight.SemiBold)
-                                    Text(news.title, style = if (dense && !compact) MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, lineHeight = 18.sp) else MaterialTheme.typography.titleMedium,
+                                    Text(news.title, style = if (dense && !compact) MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp, lineHeight = 19.sp) else MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold, color = tokens.ink)
                                     if (referenceRow) {
                                         Text(sourceLabel, style = editorialMeta, color = tokens.accentText)
@@ -242,14 +290,24 @@ internal fun ReleaseV2HomeScreen(
                                 } else chevron()
                             }
                         }
-                        if (expanded) Text(news.summary, modifier = Modifier.padding(vertical = 4.dp)
-                            .testTag("v145-news-detail-${news.id}"), style = MaterialTheme.typography.bodyMedium, color = tokens.mutedInk)
+                        if (expanded) {
+                            Text(news.summary, modifier = Modifier.padding(vertical = 4.dp)
+                                .testTag("v145-news-detail-${news.id}"), style = MaterialTheme.typography.bodyMedium, color = tokens.mutedInk)
+                            Text("Источник проверен ${news.checkedOn.split('-').reversed().joinToString(".")}",
+                                style = editorialMeta, color = tokens.mutedInk)
+                        }
 
                     }
                 }
             }
         }
 
+        if (visibleNews.none { it.scope == ReleaseV2NewsScope.REGIONAL }) {
+            Text(if (newsRegionId == null) "Выберите регион в настройках, чтобы видеть местные новости."
+                else "Для выбранного региона в этой подборке нет местных новостей. Это не означает, что изменений нет.",
+                modifier = Modifier.testTag("v190-regional-news-empty"), style = editorialMeta, color = tokens.mutedInk)
+        }
+        if (dense) Text("Встроенная подборка, не обновляется автоматически.", style = editorialMeta, color = tokens.mutedInk)
         if (openError) {
             Text(
                 text = "Не удалось открыть источник. Проверьте подключение к интернету.",

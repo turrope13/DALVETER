@@ -233,6 +233,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                         onOpenWeather = { weatherEpoch.incrementAndGet(); weatherOpen = true },
                         weatherUiState = state,
                         weatherRegionId = region,
+                        newsRegionId = settings.homeRegionId,
                         weatherNowMs = homeNow,
                         gpsWeather = gpsUi.presentation(homeNow),
                         gpsLocating = gpsUi.locating,

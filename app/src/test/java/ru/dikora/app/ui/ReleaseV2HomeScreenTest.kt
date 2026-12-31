@@ -24,10 +24,10 @@ class ReleaseV2HomeScreenTest {
 
     @Test fun curatedNewsHasOrderedUniqueTrustedSources() {
         val rows = releaseV2OfficialNews
-        assertEquals(4, rows.size)
+        assertEquals(6, rows.size)
         assertEquals(rows.size, rows.map { it.id }.distinct().size)
         assertEquals(rows.map { it.publishedOn }.sortedDescending(), rows.map { it.publishedOn })
-        assertTrue(rows.all { it.publishedOn <= RELEASE_V2_NEWS_CHECKED && it.url.startsWith("https://") })
+        assertTrue(rows.all { it.publishedOn <= it.checkedOn && it.url.startsWith("https://") })
         assertTrue(rows.any { it.category.startsWith("Охота") })
         assertTrue(rows.any { it.category.startsWith("Рыбалка") })
         assertTrue(rows.all { java.net.URI(it.url).host.let { host -> host == "fish.gov.ru" || host == "30.rosguard.gov.ru" || host == "epp.genproc.gov.ru" } })
@@ -35,7 +35,7 @@ class ReleaseV2HomeScreenTest {
 
     @Test fun homeShowsHonestWeatherAndOpensOnlyExplicitSource() {
         val opened = mutableListOf<String>()
-        compose.setContent { MaterialTheme { ReleaseV2HomeScreen(openNewsUrl = { opened.add(it) }) } }
+        compose.setContent { MaterialTheme { ReleaseV2HomeScreen(openNewsUrl = { opened.add(it) }, newsRegionId = "RU-AST") } }
         compose.onNodeWithTag("release-v2-weather-status").assertTextEquals("Источник прогноза не подключён")
         compose.onNodeWithTag("release-v2-news-snapshot").assertTextContains("не обновляется автоматически", substring = true)
         compose.runOnIdle { assertTrue(opened.isEmpty()) }

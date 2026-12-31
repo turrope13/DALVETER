@@ -39,15 +39,15 @@ class V169ReferenceDensityUiTest {
     @Test fun homeHeroAndThreeNewsRowsFitReferenceViewport() {
         compose.setContent {
             DikoraAppearanceTheme(darkTheme=false,appearance=AppearanceSettings()) {
-                ReleaseV2HomeScreen(onOpenWeather={},weatherUiState=state(),weatherRegionId="RU-TA",weatherNowMs=now)
+                ReleaseV2HomeScreen(onOpenWeather={},weatherUiState=state(),weatherRegionId="RU-TA",weatherNowMs=now,newsRegionId="RU-TA")
             }
         }
         val hero=compose.onNodeWithTag("v104-editorial-weather-hero").getUnclippedBoundsInRoot()
         assertTrue("V169_HOME_DENSITY heroHeight=${(hero.bottom-hero.top).value}",hero.bottom-hero.top<=280.dp)
-        val third=compose.onNodeWithTag("v145-news-row-far-east-rules").getUnclippedBoundsInRoot()
+        val third=compose.onNodeWithTag("v145-news-row-hunt-legal-education").getUnclippedBoundsInRoot()
         assertTrue("V169_HOME_THREE_NEWS thirdBottom=${third.bottom.value}",third.bottom<=735.dp)
         compose.onNodeWithTag("release-v2-weather-source").assertHasClickAction().assertHeightIsAtLeast(48.dp)
-        compose.onNodeWithTag("release-v2-news-far-east-rules-source").assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("release-v2-news-hunt-legal-education-source").assertHasClickAction().assertHeightIsAtLeast(48.dp)
     }
     @Test fun detailShowsCompactCurrentAndHourlyPreviewWithoutFirstScroll() {
         compose.setContent {

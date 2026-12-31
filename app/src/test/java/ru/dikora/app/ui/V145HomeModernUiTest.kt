@@ -40,7 +40,7 @@ class V145HomeModernUiTest {
 
     @Test fun newsRowsOpenLocalDetailsButOnlyExplicitSourceOpensUrl() {
         val opened = mutableListOf<String>()
-        compose.setContent { MaterialTheme { ReleaseV2HomeScreen(openNewsUrl = { opened.add(it) }) } }
+        compose.setContent { MaterialTheme { ReleaseV2HomeScreen(openNewsUrl = { opened.add(it) }, newsRegionId = "RU-AST") } }
         val news = releaseV2OfficialNews.first()
         val tag = "v145-news-row-${news.id}"
         assertTrue("V145_NEWS_MUST_HAVE_COMPACT_ROW", compose.onAllNodesWithTag(tag).fetchSemanticsNodes().size == 1)
@@ -52,7 +52,8 @@ class V145HomeModernUiTest {
         compose.onNodeWithTag(tag).performScrollTo().performClick()
         compose.onNodeWithText(news.summary).assertDoesNotExist()
         compose.onNodeWithTag("release-v2-news-snapshot").assertTextContains("не обновляется автоматически", substring = true)
-        compose.onNodeWithTag("release-v2-news-hunt-legal-education").assertExists()
+        compose.onNodeWithTag("release-v2-news-hunt-legal-education").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-news-digital-atlas").assertExists()
     }
 
     @Test @Config(qualifiers = "ru-rRU-w320dp-h640dp-mdpi", fontScale = 2.0f)

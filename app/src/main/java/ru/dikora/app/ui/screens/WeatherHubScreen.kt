@@ -671,23 +671,17 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                     else -> null
                 }
                 if (embeddedForecast != null) {
-                    Surface(Modifier.fillMaxWidth().testTag("weather-state-banner"), color = Color(0xFF254637), shape = RoundedCornerShape(18.dp)) {
-                        Row(Modifier.padding(horizontal = 8.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                            Text(if (embeddedState is WeatherUiState.ValidCache) "Актуальный кэш" else "Актуальный прогноз", style = meta, color = ink, fontWeight = FontWeight.Bold)
-                            Text("Получено ${WeatherRegionTimezones.formatFull(embeddedForecast.fetchedAt, zone)}", style = meta, color = muted, modifier = Modifier.weight(1f))
+                    Surface(Modifier.testTag("weather-state-banner"), color = Color(0xFF315643), shape = RoundedCornerShape(18.dp)) {
+                        Column(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                            Text(if (embeddedState is WeatherUiState.ValidCache) "Актуальный кэш" else "Актуальный прогноз",
+                                style = MaterialTheme.typography.labelMedium, color = ink, fontWeight = FontWeight.Bold)
+                            Text("Получено ${WeatherRegionTimezones.formatFull(embeddedForecast.fetchedAt, zone)}", style = meta, color = muted)
                         }
                     }
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(WeatherRegionTimezones.formatFull(point.time, zone), style = meta, color = muted)
-                    Text("Фото: иллюстрация", style = meta, color = muted)
-                }
-                if (embeddedForecast != null) {
-                    val shortSource = if (embeddedForecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else embeddedForecast.sourceName
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(shortSource, style = meta, color = muted, modifier = Modifier.weight(0.9f))
-                        Text("Расчёт прогноза · не датчик", style = meta, color = muted, modifier = Modifier.weight(1.1f)
-                            .testTag("weather-now-caption").clearAndSetSemantics { text = AnnotatedString("Ближайший расчёт прогноза (не датчик)") })
+                } else {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text(WeatherRegionTimezones.formatFull(point.time, zone), style = meta, color = muted)
+                        Text("Фото: иллюстрация", style = meta, color = muted)
                     }
                 }
             } else {
@@ -698,7 +692,8 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                 Column(Modifier.weight(1f)) {
                     point.temperatureC?.let {
                         val spacious = LocalDensity.current.fontScale < 1.5f
-                        Text("${located(it)} °C", style = if (spacious) MaterialTheme.typography.displaySmall.copy(fontSize = 48.sp, lineHeight = 53.sp)
+                        val larger = embeddedState != null && "${located(it)} °C".length <= 8
+                        Text("${located(it)} °C", style = if (spacious) MaterialTheme.typography.displaySmall.copy(fontSize = if (larger) 54.sp else 48.sp, lineHeight = if (larger) 59.sp else 53.sp)
                             else MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = ink)
                     }
                     val condition = WeatherConditionClassifier.classify(point)
@@ -717,12 +712,23 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                 val condition = WeatherConditionClassifier.classify(point)
                 if (denseReference && condition.confirmedByMetrics) {
                     Row(Modifier.weight(0.7f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        ReferenceWeatherConditionGlyph(point, Modifier.size(42.dp))
-                        Text(condition.label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = muted)
+                        ReferenceWeatherConditionGlyph(point, Modifier.size(if (embeddedState != null) 53.dp else 42.dp))
+                        Text(condition.label, modifier = Modifier.weight(1f),
+                            style = if (embeddedState != null) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelMedium,
+                            fontWeight = if (embeddedState != null) FontWeight.SemiBold else FontWeight.Normal, color = ink)
                     }
                 } else if (graphic != null && LocalDensity.current.fontScale < 1.5f) {
                     DikoraAssetImage("images/dalveter/weather/v1/$graphic.webp", contentDescription = null,
                         modifier = Modifier.size(56.dp), shape = RoundedCornerShape(8.dp), maxEdge = 192)
+                }
+            }
+            if (embeddedState != null) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Расчёт: ${WeatherRegionTimezones.formatFull(point.time, zone)} · не датчик", style = meta, color = muted,
+                        modifier = Modifier.weight(1f).testTag("weather-now-caption").clearAndSetSemantics {
+                            text = AnnotatedString("Ближайший расчёт прогноза (не датчик)")
+                        })
+                    Text("Фото: иллюстрация", style = meta, color = muted)
                 }
             }
             val metrics = weatherNowMetrics(point, zone).filterNot { denseReference && it.first !in setOf("wind","pressure","precip1","humidity","gust") }
@@ -752,18 +758,34 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                                         Column(Modifier.fillMaxWidth().clearAndSetSemantics { text = AnnotatedString(label) },
                                             verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                             val displayLabel = if (key == "pressure") "Давление (ур. моря)" else label.substringBefore(": ")
-                                            Row(verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                                                ReferenceWeatherMetricIcon(if (key == "precip1") "precip" else key, ink, Modifier.size(18.dp))
-                                                Text(displayLabel, style = meta, color = muted, minLines = 2)
+                                            if (embeddedState != null) {
+                                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                                                    ReferenceWeatherMetricIcon(if (key == "precip1") "precip" else key, ink, Modifier.size(22.dp))
+                                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                        Text(displayLabel, style = meta, color = muted, minLines = 2)
+                                                        Text(label.substringAfter(": "), color = ink, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                                                    }
+                                                }
+                                            } else {
+                                                Row(verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                                                    ReferenceWeatherMetricIcon(if (key == "precip1") "precip" else key, ink, Modifier.size(18.dp))
+                                                    Text(displayLabel, style = meta, color = muted, minLines = 2)
+                                                }
+                                                Text(label.substringAfter(": "), color = ink, fontWeight = FontWeight.Bold,
+                                                    style = if (denseReference) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium)
                                             }
-                                            Text(label.substringAfter(": "), color = ink, fontWeight = FontWeight.Bold,
-                                                style = if (denseReference) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium)
                                         }
                                     } else if (denseReference && key in secondaryOrder) {
-                                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                        Row(Modifier.fillMaxWidth().then(if (embeddedState != null) Modifier.clearAndSetSemantics { text = AnnotatedString(label) } else Modifier),
+                                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                                             ReferenceWeatherMetricIcon(if (key == "gust") "wind" else "humidity", ink, Modifier.size(20.dp))
-                                            Text(label, style = MaterialTheme.typography.labelMedium, color = ink, fontWeight = FontWeight.SemiBold)
+                                            if (embeddedState != null && label.contains(": ")) {
+                                                Column(Modifier.weight(1f)) {
+                                                    Text(label.substringBefore(": "), style = meta, color = muted)
+                                                    Text(label.substringAfter(": "), style = MaterialTheme.typography.titleSmall, color = ink, fontWeight = FontWeight.Bold)
+                                                }
+                                            } else Text(label, style = MaterialTheme.typography.labelMedium, color = ink, fontWeight = FontWeight.SemiBold)
                                         }
                                     } else Text(label, style = if (denseReference) MaterialTheme.typography.labelMedium else if (compact || key in secondaryOrder)
                                         MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelMedium,
