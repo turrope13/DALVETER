@@ -1,0 +1,516 @@
+name: DALVETER V187 reference weather capture with supported renderer and process receipt
+'on':
+  push:
+    branches:
+    - integration/dalveter-v187-weather-visual-lab-20261231
+    paths:
+    - .github/workflows/petro-v187-weather-visual-lab.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  visual:
+    if: github.run_attempt == 1 && github.event_name == 'push' && github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.triggering_actor == 'turrope13' && github.event.before == '088241fff981003f3fe0f1246f9f02f4391b8de0' && github.event.after == github.sha && github.event.forced == false && github.event.deleted == false && github.event.created == false && startsWith(github.event.head_commit.message, '[v187-weather-visual-lab]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - name: Verify exact accepted source and pinned toolkit
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = 088241fff981003f3fe0f1246f9f02f4391b8de0
+        test "$(git rev-parse '088241fff981003f3fe0f1246f9f02f4391b8de0^{tree}')" = 3d428c022d1838c662134b3c4c8bfd9dee7d6a74
+        test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v187-weather-visual-lab.yml
+        git checkout --detach 088241fff981003f3fe0f1246f9f02f4391b8de0
+        echo V187_VISUAL_CANDIDATE_SOURCE_ONLY_NOT_RELEASE
+        test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+        grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        root="$RUNNER_TEMP/pilot-toolkit"
+        mkdir -p "$root"/{jdk,sdk/platforms,sdk/build-tools}
+        original_sdk="${ANDROID_HOME:?}"
+        echo "ORIGINAL_ANDROID_HOME=$original_sdk" >> "$GITHUB_ENV"
+        cd "$root"
+        curl -fsSL --retry 2 --max-time 180 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz' -o jdk.tar.gz
+        echo '0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  jdk.tar.gz' | sha256sum -c -
+        curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/platform-35_r02.zip' -o platform.zip
+        echo '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform.zip' | sha256sum -c -
+        curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/build-tools_r34-linux.zip' -o build-tools.zip
+        echo 'e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  build-tools.zip' | sha256sum -c -
+        echo 'd6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9  build-tools.zip' | sha1sum -c -
+        test "$(git hash-object build-tools.zip)" = e534f1d50e9ad6d40bd43896bcdcaf054c5089ea
+        tar -xzf jdk.tar.gz -C jdk --strip-components=1
+        unzip -q platform.zip -d sdk/platforms
+        unzip -q build-tools.zip -d sdk/build-tools
+        mv sdk/build-tools/android-14 sdk/build-tools/34.0.0
+        test "$(sha256sum sdk/platforms/android-35/android.jar | cut -d' ' -f1)" = 4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b
+        grep -Fx 'Pkg.Revision=34.0.0' sdk/build-tools/34.0.0/source.properties
+        cp -a "$original_sdk/licenses" sdk/licenses
+        echo "JAVA_HOME=$root/jdk" >> "$GITHUB_ENV"
+        echo "ANDROID_HOME=$root/sdk" >> "$GITHUB_ENV"
+        echo "ANDROID_SDK_ROOT=$root/sdk" >> "$GITHUB_ENV"
+        echo "$root/jdk/bin" >> "$GITHUB_PATH"
+        echo "BUILD_TOOLS_EVIDENCE=Google original ZIP, exact official AOSP Git blob, independently corroborated SHA256; F-Droid signature expired, NOT release-grade authentication"
+    - name: Build internal visual render APK only
+      shell: bash
+      run: |
+        set -euo pipefail
+        bash gradlew --no-daemon --no-parallel --max-workers=2 -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= :app:assembleDebug
+        test -s app/build/outputs/apk/debug/app-debug.apk
+        apk=app/build/outputs/apk/debug/app-debug.apk
+        "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$apk"
+        "$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$apk" > "$RUNNER_TEMP/visual-badging-all.txt"
+        head -1 "$RUNNER_TEMP/visual-badging-all.txt" > "$RUNNER_TEMP/visual-badging.txt"
+        grep -Fq "name='ru.dikora.app.v1preview'" "$RUNNER_TEMP/visual-badging.txt"
+        mkdir -p "$RUNNER_TEMP/pilot-evidence"
+        sha256sum "$apk" > "$RUNNER_TEMP/pilot-evidence/apk-sha256.txt"
+        cp "$RUNNER_TEMP/visual-badging.txt" "$RUNNER_TEMP/pilot-evidence/"
+        printf 'source=%s\ntree=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse HEAD^{tree})" > "$RUNNER_TEMP/pilot-evidence/source.txt"
+    - name: Obtain one public Moscow forecast and export a validated temporary cache
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p app/src/test/resources/v187-visual
+        python3 - <<'PY'
+        import sys,pathlib,json,os,time,hashlib
+        gateway=pathlib.Path('research/weather-gemini-v2/gateway').resolve()
+        sys.path.insert(0,str(gateway))
+        from weather_cache import WeatherCache,met_fetch
+        centers=json.loads((gateway/'centers.json').read_text())
+        # Public reference city RU-MOW; 1 call only, no user GPS or repeated request.
+        calls=[]
+        def fetch(region,center,modified):
+            assert region=='RU-MOW' and not calls
+            calls.append(region)
+            return met_fetch(region,center,modified)
+        cache=WeatherCache(pathlib.Path(os.environ['RUNNER_TEMP'])/'v187-visual-weather.sqlite',centers,fetch)
+        # Earlier exact public Moscow request at 09:40:13 UTC; more than the required 3h have elapsed.
+        assert time.time() > 1798710013 + 3*3600
+        status,payload=cache.get('RU-MOW')
+        assert status==200 and len(calls)==1, (status,len(calls))
+        raw=json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
+        receipt=pathlib.Path('app/src/test/resources/v187-visual/receipt.json')
+        receipt.write_bytes(raw)
+        assert payload['receivedAt']>0 and payload['expiresAt']>int(time.time()*1000)+180000
+        evidence=pathlib.Path(os.environ['RUNNER_TEMP'])/'pilot-evidence'/'weather-receipt.txt'
+        (evidence.parent/'public-weather-envelope.json').write_bytes(raw)
+        evidence.write_text('Public city RU-MOW Moscow; actual MET forecast retrieved by isolated test gateway. App renders validated local cache; no live app backend.\n'+json.dumps({k:payload[k] for k in ('receivedAt','expiresAt','locationLabel','sourceName','attribution')},ensure_ascii=False)+'\nsha256='+hashlib.sha256(raw).hexdigest()+'\n',encoding='utf-8')
+        print('V187_ONE_PUBLIC_CITY_RECEIPT status200 upstreamCalls1 noUserGps1')
+        PY
+        cat > app/src/test/java/ru/dikora/app/data/weather/V187VisualWeatherExportTest.kt <<'KOTLIN'
+        package ru.dikora.app.data.weather
+        import android.content.Context
+        import androidx.test.core.app.ApplicationProvider
+        import org.junit.Assert.*
+        import org.junit.Test
+        import org.junit.runner.RunWith
+        import org.robolectric.RobolectricTestRunner
+        import org.robolectric.annotation.Config
+        import java.io.File
+        @RunWith(RobolectricTestRunner::class)
+        @Config(sdk = [34])
+        class V187VisualWeatherExportTest {
+            @Test fun exportOnlyDecodedPublicForecastForDisposableEmulator() {
+                val ctx = ApplicationProvider.getApplicationContext<Context>()
+                val prefs = ctx.getSharedPreferences(SharedPreferencesWeatherStorage.PREFERENCES_NAME, Context.MODE_PRIVATE)
+                assertTrue(prefs.edit().clear().commit())
+                val raw = requireNotNull(javaClass.getResourceAsStream("/v187-visual/receipt.json")).bufferedReader(Charsets.UTF_8).use { it.readText() }
+                val storage = SharedPreferencesWeatherStorage(ctx)
+                val now = System.currentTimeMillis()
+                val bridge = WeatherGatewayRepositoryBridge(storage, { region, check ->
+                    check(); assertEquals("RU-MOW", region); WeatherGatewayHttpResult.Ok(raw)
+                }, { now })
+                val fresh = bridge.refreshRegion("RU-MOW", { true }, { true })
+                assertTrue(fresh.toString(), fresh is WeatherUiState.FreshOnline)
+                val read = readOfflineWeatherRegion(SharedPreferencesWeatherStorage(ctx), "RU-MOW", now)
+                assertTrue(read.toString(), read is WeatherUiState.ValidCache)
+                val file = File(requireNotNull(System.getenv("RUNNER_TEMP")), "v187-visual-weather.json")
+                file.writeText(requireNotNull(prefs.getString("weather_v1", null)), Charsets.UTF_8)
+            }
+        }
+        KOTLIN
+        bash gradlew --no-daemon --no-parallel --max-workers=1 -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V187VisualWeatherExportTest.exportOnlyDecodedPublicForecastForDisposableEmulator'
+        test -s "$RUNNER_TEMP/v187-visual-weather.json"
+        git diff --exit-code -- app/src/main
+        test -z "$(git status --porcelain -- app/src/main)"
+    - name: Capture actual API35 local cache candidate, not live server
+      shell: bash
+      run: |
+        set -euo pipefail
+        sdk="$ORIGINAL_ANDROID_HOME"
+        export ANDROID_HOME="$sdk" ANDROID_SDK_ROOT="$sdk" ANDROID_AVD_HOME="$RUNNER_TEMP/pilot-avd"
+        export PATH="$sdk/emulator:$sdk/platform-tools:$sdk/cmdline-tools/latest/bin:$PATH"
+        test -c /dev/kvm
+        if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+        if [[ ! -x "$sdk/emulator/emulator" || ! -x "$sdk/platform-tools/adb" || ! -f "$sdk/system-images/android-35/google_apis/x86_64/system.img" ]]; then
+          sdkmanager --sdk_root="$sdk" --install 'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+        fi
+        mkdir -p "$ANDROID_AVD_HOME"
+        printf 'no\n' | avdmanager create avd --force --name dalveter-v1 --package 'system-images;android-35;google_apis;x86_64'
+        # The previous wm-size override did NOT alter the actual 1080x1920 framebuffer.
+        # Set the AVD's physical panel before boot; then independently inspect actual PNG geometry.
+        python3 - <<'PYAVD'
+        import os,pathlib
+        root=pathlib.Path(os.environ['ANDROID_AVD_HOME'])
+        cfg=root/'dalveter-v1.avd'/'config.ini'
+        assert cfg.is_file(),cfg
+        values={'hw.lcd.width':'1080','hw.lcd.height':'2304','hw.lcd.density':'440','skin.name':'1080x2304','skin.path':'_no_skin','showDeviceFrame':'no'}
+        rows=[line for line in cfg.read_text().splitlines() if line.split('=',1)[0].strip() not in values]
+        cfg.write_text('\n'.join(rows+[k+'='+v for k,v in values.items()])+'\n')
+        print('V187_AVD_CONFIG',values)
+        PYAVD
+        # Use the supported software renderer (Android documentation deprecates swiftshader_indirect).
+        mkdir -p "$RUNNER_TEMP/pilot-evidence/diagnostics"
+        emulator -version | head -8 > "$RUNNER_TEMP/pilot-evidence/diagnostics/emulator-version.txt" || true
+        nohup emulator -avd dalveter-v1 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -feature -Vulkan -accel on -memory 4096 -cores 2 > "$RUNNER_TEMP/pilot-emulator.log" 2>&1 < /dev/null &
+        emu_pid=$!
+        echo "$emu_pid" > "$RUNNER_TEMP/pilot-evidence/diagnostics/emulator-pid.txt"
+        cleanup_capture() {
+          local original_status=$?
+          set +e
+          ev="$RUNNER_TEMP/pilot-evidence/diagnostics"
+          if kill -0 "$emu_pid" 2>/dev/null; then echo alive > "$ev/emulator-status.txt"; else echo exited > "$ev/emulator-status.txt"; fi
+          tail -n 150 "$RUNNER_TEMP/pilot-emulator.log" > "$ev/emulator-tail.txt"
+          free -m > "$ev/memory.txt"
+          timeout 8 adb devices -l > "$ev/adb-devices.txt" 2>&1
+          timeout 12 adb emu kill || true
+          exit "$original_status"
+        }
+        trap cleanup_capture EXIT
+        adb start-server
+        deadline=$((SECONDS+360))
+        while (( SECONDS < deadline )); do
+          if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+          sleep 5
+        done
+        test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+        test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+        adb shell input keyevent 82
+        adb shell wm size reset
+        adb shell wm density reset
+        adb shell wm size
+        adb shell wm density
+        adb exec-out screencap -p > "$RUNNER_TEMP/pilot-evidence/framebuffer-check.png"
+        python3 - <<'PYDIM'
+        import struct, pathlib, os
+        p=pathlib.Path(os.environ['RUNNER_TEMP'])/'pilot-evidence'/'framebuffer-check.png'
+        raw=p.read_bytes()
+        assert raw.startswith(b'\x89PNG\r\n\x1a\n')
+        w,h=struct.unpack('>II',raw[16:24])
+        assert w>0 and h>w, (w,h)
+        p.unlink()
+        (p.parent/'framebuffer.txt').write_text(f'actual framebuffer={w}x{h}; target=1080x2304; tallMatch={int((w,h)==(1080,2304))}\n')
+        print('V187_REAL_FRAMEBUFFER',w,h,flush=True)
+        PYDIM
+        adb shell settings put global window_animation_scale 0
+        adb shell settings put global transition_animation_scale 0
+        adb shell settings put global animator_duration_scale 0
+        adb shell svc wifi disable
+        adb shell svc data disable
+        adb install app/build/outputs/apk/debug/app-debug.apk
+        python3 - <<'PYSEED'
+        import os,pathlib,subprocess,xml.etree.ElementTree as ET
+        package='ru.dikora.app.v1preview'
+        snapshot=(pathlib.Path(os.environ['RUNNER_TEMP'])/'v187-visual-weather.json').read_text()
+        xml=ET.Element('map');ET.SubElement(xml,'string',name='weather_v1').text=snapshot
+        local=ET.Element('map');ET.SubElement(local,'string',name='home_region_id_v1').text='RU-MOW'
+        ET.SubElement(local,'boolean',name='welcome_complete',value='true')
+        ET.SubElement(local,'boolean',name='dark_theme',value='false')
+        subprocess.run(['adb','shell','run-as',package,'mkdir','-p','shared_prefs'],check=True)
+        for name,doc in [('dikora_weather.xml',xml),('dikora_local.xml',local)]:
+            subprocess.run(['adb','exec-in','run-as',package,'tee','shared_prefs/'+name],
+                input=ET.tostring(doc,encoding='utf-8',xml_declaration=True),stdout=subprocess.DEVNULL,check=True)
+        PYSEED
+        adb shell am start -W -n ru.dikora.app.v1preview/ru.dikora.app.MainActivity
+        python3 - "$RUNNER_TEMP/pilot-evidence/smoke.txt" <<'PYCODE'
+        import contextlib,json,re,sqlite3,subprocess,sys,tempfile,time,uuid,xml.etree.ElementTree as ET
+        from pathlib import Path
+        package='ru.dikora.app.v1preview'
+        tabs={'Главная','Карта','Сообщество','Справочник','Настройки'}
+        screen_dir=Path(sys.argv[1]).parent/'screens'
+        screen_dir.mkdir()
+        diagnostics=screen_dir.parent/'diagnostics'
+        diagnostics.mkdir(exist_ok=True)
+        def adb(*args,timeout=20):
+            return subprocess.run(['adb',*args],check=True,capture_output=True,timeout=timeout).stdout
+        node_parents={}
+        def nodes():
+            try:
+                adb('shell','uiautomator','dump','--compressed','/data/local/tmp/dv-v1.xml',timeout=20)
+            except subprocess.SubprocessError:
+                adb('shell','uiautomator','dump','/data/local/tmp/dv-v1.xml',timeout=20)
+            xml=adb('exec-out','cat','/data/local/tmp/dv-v1.xml')
+            tree=ET.fromstring(xml)
+            node_parents.clear()
+            node_parents.update({child:parent for parent in tree.iter() for child in parent})
+            return [n for n in tree.iter('node') if n.get('package')==package]
+        def labels(rows):
+            return {v for n in rows for v in (n.get('text',''),n.get('content-desc',''))}
+        def wait(predicate,description):
+            deadline=time.monotonic()+70
+            while time.monotonic()<deadline:
+                try:
+                    rows=nodes()
+                    if predicate(rows): return rows
+                except (subprocess.SubprocessError,ET.ParseError): pass
+                time.sleep(2)
+            for name,args in [('focus.txt',('shell','dumpsys','window')),('android-runtime.txt',('logcat','-d','-s','AndroidRuntime:E'))]:
+                try:
+                    raw=adb(*args,timeout=12).decode(errors='replace')
+                    if name=='focus.txt': raw='\n'.join(x for x in raw.splitlines() if 'mCurrentFocus' in x or 'mFocusedApp' in x)
+                    (diagnostics/name).write_text(raw[-18000:])
+                except Exception as e:
+                    (diagnostics/(name+'.error')).write_text(str(e)[:300])
+            try:
+                capture('failure-screen')
+            except Exception as e:
+                (diagnostics/'failure-screen.error').write_text(str(e)[:300])
+            try:
+                rows=nodes()
+                relevant=[(n.get('text',''),n.get('content-desc',''),n.get('clickable'),n.get('enabled'),n.get('bounds'),[(a.get('clickable'),a.get('enabled'),a.get('bounds')) for a in ancestors(n)[:4]]) for n in rows if any(v in tabs for v in (n.get('text',''),n.get('content-desc','')))]
+                print('V187_DOCK_DIAGNOSTIC',repr(relevant)[:8000],flush=True)
+                (diagnostics/'visible-labels.txt').write_text(repr(sorted(labels(rows)))[:12000])
+            except Exception as e:
+                print('V187_DIAGNOSTIC_UNAVAILABLE',str(e)[:200],flush=True)
+            raise AssertionError('Visible UI missing: '+description)
+        def normalized(v): return ' '.join(v.split())
+        def has(rows,label):
+            return any(normalized(label) in normalized(v) for v in labels(rows))
+        def tap(rows,label,bottom=False,partial=False):
+            choices=[]
+            for node in rows:
+                vals=tuple(normalized(v) for v in (node.get('text',''),node.get('content-desc','')))
+                exact=label in vals
+                if not exact and not (partial and any(label in v for v in vals)): continue
+                b=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',node.get('bounds',''))
+                if b:
+                    x1,y1,x2,y2=map(int,b.groups())
+                    if x2>x1 and y2>y1: choices.append((exact,y2,(x1+x2)//2,(y1+y2)//2))
+            assert choices,'No visible control: '+label
+            exacts=[c for c in choices if c[0]] or choices
+            _,_,x,y=(max(exacts,key=lambda c:c[1]) if bottom else min(exacts,key=lambda c:c[1]))
+            adb('shell','input','tap',str(x),str(y))
+        def screenshot_bytes():
+            try:
+                raw=adb('exec-out','screencap','-p',timeout=20)
+            except subprocess.SubprocessError as first:
+                (diagnostics/'capture-fallback.txt').write_text(str(first)[:300])
+                adb('shell','screencap','-p','/data/local/tmp/dv-v1-shot.png',timeout=20)
+                raw=adb('exec-out','cat','/data/local/tmp/dv-v1-shot.png',timeout=20)
+            assert raw.startswith(b'\x89PNG\r\n\x1a\n') and 1000<len(raw)<10*1024*1024
+            return raw
+        def capture(name):
+            (screen_dir/(name+'.png')).write_bytes(screenshot_bytes())
+        def dimensions():
+            import struct
+            raw=screenshot_bytes()
+            # Preserve the very first successful actual frame; no second screenshot before checking app state.
+            f=diagnostics/'post-launch.png'
+            if not f.exists(): f.write_bytes(raw)
+            return struct.unpack('>II',raw[16:24])
+        def swipe_content(rows,up=False):
+            width,height=dimensions()
+            bounds=[]
+            for n in rows:
+                if n.get('scrollable')!='true': continue
+                b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+                if len(b)==4:
+                    x1,y1,x2,y2=b
+                    if y2-y1>=height*0.18: bounds.append((y2-y1,x1,y1,x2,y2))
+            if bounds:
+                _,x1,y1,x2,y2=max(bounds)
+                x=(x1+x2)//2; start=int(y1+(y2-y1)*0.82); end=int(y1+(y2-y1)*0.24)
+            else:
+                x=width//2; start=int(height*0.65); end=int(height*0.30)
+            if up: start,end=end,start
+            adb('shell','input','swipe',str(x),str(start),str(x),str(end),'350')
+        def scroll(rows,label,up=False):
+            for i in range(7):
+                if has(rows,label): return rows
+                swipe_content(rows,up)
+                time.sleep(.8)
+                rows=nodes()
+            print('V114_SCROLL_LABELS',label,repr(sorted(labels(rows)))[:1600])
+            assert has(rows,label), 'unreachable '+label
+            return rows
+        def bounds(n):
+            b=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',n.get('bounds',''))
+            return tuple(map(int,b.groups())) if b else None
+        def exact(rows,label):
+            return [n for n in rows if label in tuple(normalized(n.get(k,'')) for k in ('text','content-desc')) and bounds(n)]
+        def ancestors(n):
+            out=[]
+            while n in node_parents:
+                n=node_parents[n];out.append(n)
+            return out
+        viewport=dimensions()
+        assert viewport[0]>=720 and viewport[1]>viewport[0],viewport
+        print('V187_VIEWPORT',viewport,flush=True)
+        def visible_button(rows,label,bottom=False):
+            found=[]
+            for n in exact(rows,label):
+                for a in [n]+ancestors(n):
+                    b=bounds(a)
+                    if a.get('package')!=package or a.get('clickable')!='true' or a.get('enabled')!='true' or not b: continue
+                    x1,y1,x2,y2=b
+                    width,height=viewport
+                    # Dock may extend to the true bottom edge when edge-to-edge is active.
+                    # Require an actual enabled clickable 48dp target in the bottom fifth;
+                    # ordinary controls still require the previous geometry contract.
+                    valid=(0<=x1<x2<=width and 80<=y1<y2<=height and x2-x1>=70 and y2-y1>=70)
+                    if bottom: valid=valid and y1>=height*0.78 and y2>=height*0.85 and x2-x1>=132 and y2-y1>=132
+                    else: valid=valid and y2<=height-40
+                    if valid:
+                        if not any(bounds(z)==b for z in found): found.append(a)
+                        break
+            if len(found)==1: return found[0]
+            if bottom and found:
+                # The actual tab is aligned with all other visible tab targets.
+                valid=[]
+                for candidate in found:
+                    b=bounds(candidate)
+                    peers=[n for other in tabs-{label} for n in exact(rows,other) if bounds(n) and bounds(n)[1]>=b[1]-30 and bounds(n)[3]<=b[3]+30]
+                    if len({v for n in peers for v in (n.get('text',''),n.get('content-desc',''))}&(tabs-{label}))==4:
+                        valid.append(candidate)
+                if len(valid)==1: return valid[0]
+            return None
+        def click_exact(label,bottom=False):
+            rows=wait(lambda r: visible_button(r,label,bottom) is not None, 'unique enabled '+label)
+            x1,y1,x2,y2=bounds(visible_button(rows,label,bottom))
+            adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
+        def home_empty(rows):
+            return tabs<=labels(rows) and has(rows,'Погода') and has(rows,'Москва') and has(rows,'Кэш') and has(rows,'Ближайший расчёт прогноза (не датчик)') and not has(rows,'Источник прогноза не подключён') and not has(rows,'Устарело')
+        def check_home(theme):
+            rows=wait(home_empty,'settled offline Home '+theme)
+            assert not has(rows,'Подготовка к выезду')
+            print('V187_HOME_FIRST_VIEWPORT',theme,'newsTitlesVisible='+str(sum(has(rows,x) for x in ('Проверка соблюдения правил охоты','Цифровые правила рыболовства','Изменения правил рыболовства'))),flush=True)
+            capture('home-'+theme+'-top')
+            rows=scroll(rows,'Подробный прогноз')
+            click_exact('Подробный прогноз')
+            rows=wait(lambda r:has(r,'Погода') and has(r,'Москва') and has(r,'Сейчас') and has(r,'По часам') and has(r,'На неделю'),'weather detail '+theme)
+            print('V187_WEATHER_FIRST_VIEWPORT',theme,'temperatureChartVisible='+str(int(has(rows,'Температура, °C'))),'weeklyVisible='+str(int(has(rows,'Прогноз на неделю'))),'moonVisible='+str(int(has(rows,'Фазы Луны'))),flush=True)
+            capture('weather-'+theme)
+            rows=scroll(rows,'Температура, °C')
+            capture('weather-'+theme+'-hourly')
+            rows=scroll(rows,'Фазы Луны')
+            capture('weather-'+theme+'-links')
+            adb('shell','input','keyevent','4')
+            rows=wait(home_empty,'Home after weather '+theme)
+            rows=scroll(rows,'Новости и изменения')
+            assert has(rows,'Новости и изменения')
+            swipe_content(rows)
+            time.sleep(.8)
+            rows=nodes()
+            # Capture actual news region, not only a thumbnail or generated mockup.
+            capture('home-'+theme+'-news')
+            return rows
+        check_home('light')
+        click_exact('Настройки',True)
+        rows=wait(lambda r:tabs<=labels(r) and has(r,'Гость · локальный профиль'),'settings')
+        rows=scroll(rows,'Тёмная тема')
+        def dark_switch(rows):
+            hits=exact(rows,'Тёмная тема')
+            if len(hits)!=1:return None
+            label=hits[0]; n=next((x for x in [label]+ancestors(label) if x.get('clickable')=='true'),None)
+            if n is None or n.get('package')!=package or n.get('enabled')!='true' or n.get('checkable')!='true' or n.get('checked') not in ('false','true'):return None
+            b=bounds(n);lb=bounds(label)
+            if not b or not lb:return None
+            x1,y1,x2,y2=b; lx1,ly1,lx2,ly2=lb
+            if not(0<=x1<=lx1<lx2<=x2<=viewport[0] and 110<=y1<=ly1<ly2<=y2<=int(viewport[1]*.94) and x2-x1>=130 and y2-y1>=130):return None
+            values={normalized(v.get(k,'')) for v in n.iter('node') for k in ('text','content-desc') if normalized(v.get(k,''))}
+            if values!={'Тёмная тема'} or any(v is not n and v.get('clickable')=='true' for v in n.iter('node')):return None
+            return n
+        def dark_ready(rows,enabled):
+            n=dark_switch(rows)
+            return n is not None and n.get('checked')==str(enabled).lower()
+        for _ in range(3):
+            if dark_ready(rows,False): break
+            swipe_content(rows)
+            time.sleep(.8)
+            rows=nodes()
+        rows=wait(lambda r:dark_ready(r,False),'initial light switch')
+        n=dark_switch(rows);x1,y1,x2,y2=bounds(n);adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
+        wait(lambda r:dark_ready(r,True),'confirmed dark switch')
+        adb('shell','am','force-stop',package)
+        raw=adb('exec-out','run-as',package,'cat','shared_prefs/dikora_local.xml')
+        pref=ET.fromstring(raw); dark_rows=[e for e in pref if e.get('name')=='dark_theme']
+        assert len(dark_rows)==1 and dark_rows[0].tag=='boolean' and dark_rows[0].get('value')=='true'
+        del raw,pref,dark_rows
+        adb('shell','am','start','-W','-n',package+'/ru.dikora.app.MainActivity')
+        check_home('dark')
+        expected={'home-light-top.png','home-light-news.png','weather-light.png','weather-light-hourly.png','weather-light-links.png','home-dark-top.png','home-dark-news.png','weather-dark.png','weather-dark-hourly.png','weather-dark-links.png'}
+        assert {p.name for p in screen_dir.glob('*.png')}==expected
+        import struct
+        for p in screen_dir.glob('*.png'):
+            raw=p.read_bytes()
+            assert struct.unpack('>II',raw[16:24])==viewport,(p.name,raw[16:24])
+        Path(sys.argv[1]).write_text('V187_CANDIDATE_VISUAL_PASS tenFrames=10 api35=1 publicMoscowActualCache=1 physicalPhone=0 noLiveAppBackend=1 darkPersisted=1 noApkDelivery=1 framebuffer=%dx%d tallMatch=%d\n' % (*viewport,int(viewport==(1080,2304))))
+        print('V187_CANDIDATE_VISUAL_PASS tenFrames=10 api35=1 publicMoscowActualCache=1 physicalPhone=0 noLiveAppBackend=1 darkPersisted=1 framebuffer=%dx%d tallMatch=%d' % (*viewport,int(viewport==(1080,2304))),flush=True)
+
+        PYCODE
+    - name: Encrypt screenshots only (including failed capture diagnostics)
+      if: always()
+      shell: bash
+      run: |
+        set -euo pipefail
+        ev="$RUNNER_TEMP/pilot-evidence"
+        if [[ ! -s "$ev/source.txt" || ! -s "$ev/weather-receipt.txt" ]]; then echo V187_NO_EVIDENCE_TO_ENCRYPT; exit 0; fi
+        if [[ ! -s "$ev/smoke.txt" ]]; then printf '%s\n' 'V187_CANDIDATE_VISUAL_FAIL partial evidence only; not accepted' > "$ev/smoke.txt"; fi
+        mkdir -p "$ev/screens" "$ev/diagnostics"
+        test -f "$ev/framebuffer.txt" || printf '%s\n' 'framebuffer not reached' > "$ev/framebuffer.txt"
+        cert="$RUNNER_TEMP/recipient-cert.pem"
+        cat > "$cert" <<'CERT'
+        -----BEGIN CERTIFICATE-----
+        MIIEPTCCAqWgAwIBAgIUanI+hdezqnPspk9PEoOgjO+KpVkwDQYJKoZIhvcNAQEL
+        BQAwLjEsMCoGA1UEAwwjREFMVkVURVIgUHJldmlldyBBcnRpZmFjdCBSZWNpcGll
+        bnQwHhcNMjYxMjMwMTAyNzU4WhcNMjcxMjMwMTAyNzU4WjAuMSwwKgYDVQQDDCNE
+        QUxWRVRFUiBQcmV2aWV3IEFydGlmYWN0IFJlY2lwaWVudDCCAaIwDQYJKoZIhvcN
+        AQEBBQADggGPADCCAYoCggGBAK+NsUZV3XJysqHIN7TZnunPxn9FM4tqNbJUuJz0
+        MjAlKH2CbXxfFfVjzS/6knHHbBr/xicrYcVHM0cLgiaq7M+b5YiMyfCUyGiGXQX5
+        1JiyP/aqU+x5uwWI03cxjTiVjPdrXVBJutALAFRD8khj2/fTjj0erirDxQRgS7MU
+        qbC2pQBN0syg5Sz5K5rS+kcWvrwPKfyrk52LSkzT5Jfk/l/rMs9NWADsYo4uFf/K
+        AsqGTXq3JJhS2eeR+b+/97+wPTKk0WBYnXa5XiHlbmPqGZbtOqXLuArVnqg305sQ
+        lNYbEhouXvnlWOg8kVzxlElXbJkNBn86F0ocazwH4p+kxA29PVwyH6tsMaH06G7K
+        rXT2djLxEBQUblAlpelPdYIYZ36nRIRPIiFJlt8NxI8+5X9dSgfA7u6lkdQ9aJIU
+        0i7LK13X5u4H+WNNkHgi97fRISa8tvpLyR/B63EdCRkHjZcqD5liFyQZbsdjyAs9
+        hvfmL9VXH7/ChqdRhbLHQbyGdQIDAQABo1MwUTAdBgNVHQ4EFgQUXUAOUWK7hKaP
+        nIf/7UX2119m/TcwHwYDVR0jBBgwFoAUXUAOUWK7hKaPnIf/7UX2119m/TcwDwYD
+        VR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAfTMUNk5/PSLnWg59vzL4
+        hqL0CPor4gqDMH8DD9MHmtp9eJ0KVnL/8Z7sXkNCJjqTCgQfwswEkRikOga/HmC/
+        MUS0zLPqiWd76UBAX2sQqPMASuIzz4Nak4gHPS26HV6RWXTcL39WSJjIEAt41XUS
+        ASaQnpufTnOAX8I8lymp0PfgbkOSFe2NEyZuJ8DP/QSNcPmerpuHRCpAebU9wTnF
+        +fF1TAYqwt/jy7M6JvkD8lNaqW9p8swMxyDx8n3OvD2D/TMjeUUoZuGtV+xCaeLF
+        dsty61TXvplT/OVYL9e3w330B8b6a3v5qTnQlnPFY5NztE/q4GGeVJYHKfOwCaIA
+        1LTSzlFs4bHQlBsJv9nDVfHb/tTJkzVLOJLfyOEx/1iOAGXO5uEB7hoCWalyuVHs
+        ZcnFLvSuhP2F+RkUvFARuulWMGK77ZRrRkbAybGDZ68jQVmMlFzx4JenMgqbNX7A
+        fijQAMqbV2yUHJr/3oDCUmAvJ2rpef5ZHuNrG4xAmN3+
+        -----END CERTIFICATE-----
+        CERT
+        test "$(openssl x509 -in "$cert" -noout -fingerprint -sha256 | cut -d= -f2)" = '37:59:7D:00:9F:F3:C7:C7:68:65:9D:AE:50:B6:58:87:AD:13:8A:21:1C:B8:53:66:7D:CC:E9:C4:AD:85:C9:64'
+        openssl x509 -in "$cert" -checkend 0 -noout
+
+        mkdir -p "$RUNNER_TEMP/v187-visual-cms"
+        (cd "$ev"; zip -q -r "$RUNNER_TEMP/v187-visual.zip" source.txt apk-sha256.txt visual-badging.txt smoke.txt weather-receipt.txt public-weather-envelope.json framebuffer.txt screens diagnostics)
+        openssl cms -encrypt -aes-256-gcm -binary -in "$RUNNER_TEMP/v187-visual.zip" -outform DER -out "$RUNNER_TEMP/v187-visual-cms/capture.zip.cms" "$cert"
+        (cd "$RUNNER_TEMP/v187-visual-cms"; sha256sum capture.zip.cms > cms-sha256.txt)
+    - name: Upload encrypted visual evidence only
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: dalveter-v187-visual-cms
+        path: ${{ runner.temp }}/v187-visual-cms/
+        retention-days: 1
+        if-no-files-found: warn
+    - name: Cleanup raw visual build and captures
+      if: always()
+      shell: bash
+      run: |-
+        rm -f app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/v187-visual.zip"
+        rm -rf "$RUNNER_TEMP/pilot-evidence/screens"
