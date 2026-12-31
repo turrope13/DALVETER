@@ -1,0 +1,115 @@
+name: DALVETER V253 unchanged union preparation isolation replay
+on:
+  push:
+    branches: ['integration/dalveter-v253-union-isolated-preparation-replay-20270101']
+    paths: ['.github/workflows/petro-v253-union-isolated-preparation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '8fe065c9dd836a3bb898953dbaceb388c21ea8ff' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged union and prior actual group timeout
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 8fe065c9dd836a3bb898953dbaceb388c21ea8ff
+          test "$(git rev-parse 'HEAD^^{tree}')" = 4220af45b3daa706f9710247f2e1d317019b4bde
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53056702613" | jq -e '.head_sha=="77a431ed23a4a9519632164d126916de343aa6d8" and .conclusion=="failure"' >/dev/null
+          git checkout --detach 8fe065c9dd836a3bb898953dbaceb388c21ea8ff
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          cat >/tmp/v253-isolated.txt <<'EOF'
+          ru.dikora.app.ui.ReleaseV1PreparationUiTest|renameConflictKeepsDraftAndRequiresExplicitRefresh
+          EOF
+          cat >/tmp/v253-other.txt <<'EOF'
+          ru.dikora.app.ui.ReleaseV102RootUiTest|newTopLevelDestinationsAndIndependentReferenceTabs
+          ru.dikora.app.ui.ReleaseV103DesignUiTest|swissIdentityAndActionsRemainConsistent
+          ru.dikora.app.ui.ReleaseV1PreparationUiTest|addCheckReopenAndDeleteAreVisible
+          ru.dikora.app.ui.ReleaseV1PreparationUiTest|renameMarkedItemAndReopenPreservesProgressAndOrder
+          ru.dikora.app.ui.U001JourneyTest|destinations
+          ru.dikora.app.ui.U001JourneyTest|journal
+          ru.dikora.app.ui.U001JourneyTest|moreScreens
+          ru.dikora.app.ui.U001JourneyTest|preparation
+          ru.dikora.app.ui.U001MatrixTest|landscapeBack
+          ru.dikora.app.ui.U001MatrixTest|w320x1dark
+          ru.dikora.app.ui.U001MatrixTest|w320x1light
+          ru.dikora.app.ui.U001MatrixTest|w320x2dark
+          ru.dikora.app.ui.U001MatrixTest|w320x2light
+          ru.dikora.app.ui.U001MatrixTest|w390x1dark
+          ru.dikora.app.ui.U001MatrixTest|w390x1light
+          ru.dikora.app.ui.U001MatrixTest|w390x2dark
+          ru.dikora.app.ui.U001MatrixTest|w390x2light
+          ru.dikora.app.ui.U001MatrixTest|w600x1dark
+          ru.dikora.app.ui.U001MatrixTest|w600x1light
+          ru.dikora.app.ui.U001MatrixTest|w600x2dark
+          ru.dikora.app.ui.U001MatrixTest|w600x2light
+          ru.dikora.app.ui.V190RegionalNewsUiTest|actualAstrakhanProfileShowsFederalBeforeMatchingRegionalItem
+          ru.dikora.app.ui.V190RegionalNewsUiTest|actualTatarstanProfileDoesNotMixAstrakhanOrFarEast
+          ru.dikora.app.ui.V190RegionalNewsUiTest|noProfileRegionShowsFederalOnlyWithoutForeignRegionalNews
+          ru.dikora.app.ui.V192NewsPolicyTest|everyEntryHasConsistentScopeEvidenceAndDatedSource
+          ru.dikora.app.ui.V192NewsPolicyTest|regionIdsMatchExactSubjectsAndNeverInferWholeBasinOrMoscowCity
+          ru.dikora.app.ui.V192NewsPolicyTest|scopeThenEditorialImportanceThenDateThenIdControlsOrder
+          ru.dikora.app.ui.V192NewsRegionSwitchUiTest|changingProfileRefreshesNewsIndependentlyOfWeatherRegion
+          EOF
+          cat >/tmp/v253-validate.py <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          expected={tuple(line.strip().split('|',1)) for line in open(sys.argv[1],encoding='utf-8') if line.strip()}
+          actual=set()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(f).getroot().findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in actual,key
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+                  actual.add(key)
+          assert actual==expected,(len(actual),len(expected),sorted(actual-expected),sorted(expected-actual))
+          print('V253_GREEN '+sys.argv[1]+' exact'+str(len(actual))+' noPackaging1')
+          PY
+      - name: Exact timeout method in two independent Gradle invocations
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in 1 2; do
+            rm -rf app/build/test-results/testDebugUnitTest
+            bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV1PreparationUiTest.renameConflictKeepsDraftAndRequiresExplicitRefresh'
+            python3 /tmp/v253-validate.py /tmp/v253-isolated.txt
+            echo "V253_ISOLATED_ATTEMPT_$n PASS"
+          done
+          test ! -d app/build/outputs/apk
+      - name: Other exact 28 navigation and news identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          while IFS='|' read -r cls method; do args+=(--tests "$cls.$method"); done < /tmp/v253-other.txt
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest "${args[@]}"
+          python3 /tmp/v253-validate.py /tmp/v253-other.txt
+          test ! -d app/build/outputs/apk
+      - name: Lint identical union, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V253_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V253_CONTROLLED_REPLAY exact29 prior142 noPackaging1
