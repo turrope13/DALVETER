@@ -135,6 +135,6 @@ internal fun ReferenceDialog(
 
 @Composable
 internal fun ReferenceGridRow(content: @Composable RowScope.() -> Unit) {
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+    Row(Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(DalveterSpacing.sm), content = content)
 }

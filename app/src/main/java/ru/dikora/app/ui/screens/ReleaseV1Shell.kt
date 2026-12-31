@@ -614,7 +614,7 @@ internal fun ReleaseV102SpeciesBrowser(
                         LocalDensity.current.fontScale <= 1.3f
                     ) {
                         Box(Modifier.weight(1f).fillMaxWidth().testTag("v104-species-grid")) {
-                            // Equalise each pair after measuring its actual translated text.
+                            // Keep equal image widths. Let wrapped metadata determine each card height.
                             LazyColumn(
                                 state = gridState,
                                 modifier = Modifier.fillMaxSize().testTag("release-v1-species-list"),
@@ -631,7 +631,7 @@ internal fun ReleaseV102SpeciesBrowser(
                                                     tab == ReleaseV1Tab.ANIMALS && regionKey != null && regionalHuntingReferenceState(article.id, regionKey) ==
                                                         RegionalHuntingReferenceState.HAS_NOTICE
                                                 }
-                                                ReleaseV104SpeciesPhotoCard(article, notice, Modifier.weight(1f).fillMaxHeight()) {
+                                                ReleaseV104SpeciesPhotoCard(article, notice, Modifier.weight(1f)) {
                                                     articleId = article.id
                                                 }
                                             }
