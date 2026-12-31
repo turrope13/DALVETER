@@ -94,7 +94,10 @@ class ReleaseV112CombinedNavigationLockUiTest {
             assertTrue(raw.all.isEmpty())
             assertTrue(routes.load().getOrThrow().isEmpty())
             assertEquals(draft.id.toString(), memory.get().single().id)
-            tab("HOME").performClick()
+            tab("HOME").performClick().assertIsSelected()
+            compose.onNodeWithTag("v102-open-preparation").assertDoesNotExist()
+            tab("MAP").performClick().assertIsSelected()
+            compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performClick()
             compose.onNodeWithTag("v102-open-preparation").performScrollTo().performClick()
             compose.onNodeWithTag("v1-preparation-scroll").performScrollToNode(hasTestTag("v111-journal-open"))
             compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("v111-journal-open") and isEnabled()).fetchSemanticsNodes().size == 1 }

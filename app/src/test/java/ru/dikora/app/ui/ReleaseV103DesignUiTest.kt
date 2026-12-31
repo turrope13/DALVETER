@@ -32,10 +32,12 @@ class ReleaseV103DesignUiTest {
         }
         brand()
         compose.onNodeWithTag("v103-home-outdoor-photo").assertExists()
-        compose.onNodeWithTag("v102-open-preparation").assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("v102-open-preparation").assertDoesNotExist()
         compose.onNodeWithTag("release-v102-tab-MAP").performClick().assertIsSelected()
         brand()
         compose.onNodeWithText("Офлайн-обзор · Natural Earth · не для навигации").assertExists()
+        compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performClick()
+        compose.onNodeWithTag("v102-open-preparation").performScrollTo().assertHasClickAction().assertHeightIsAtLeast(48.dp)
         compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick().assertIsSelected()
         brand()
         listOf("ANIMALS", "FISH", "GENERAL").forEach {

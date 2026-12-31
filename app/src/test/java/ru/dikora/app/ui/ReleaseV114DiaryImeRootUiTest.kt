@@ -35,6 +35,8 @@ class ReleaseV114DiaryImeRootUiTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun openDiary() {
+        compose.onNodeWithTag("release-v102-tab-MAP").performTouchInput { click() }.assertIsSelected()
+        compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performTouchInput { click() }
         compose.onNodeWithTag("v102-open-preparation").performScrollTo().performTouchInput { click() }
         val preparation = compose.onNodeWithTag("v1-preparation-scroll").assertExists()
         preparation.performScrollToNode(hasTestTag("v111-journal-open"))
@@ -136,6 +138,8 @@ class ReleaseV114DiaryImeRootUiTest {
         compose.onNodeWithTag("v1-preparation-scroll").assertExists()
         compose.runOnIdle { assertEquals(originalMode, compose.activity.window.attributes.softInputMode) }
         compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("map-tools-back").assertExists()
+        compose.onNodeWithTag("release-v102-tab-HOME").performTouchInput { click() }.assertIsSelected()
         compose.onNodeWithTag("v104-editorial-weather-hero").assertExists()
         // The route destination acquires the same temporary policy and restores it independently.
         compose.onNodeWithTag("release-v102-tab-MAP").performTouchInput { click() }
