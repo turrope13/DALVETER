@@ -1,6 +1,9 @@
 package ru.dikora.app
 
 import android.content.Context
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.Dispatchers
@@ -44,7 +47,8 @@ import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryOverride: GearRepository? = null,
     routeStoreOverride: RouteStore? = null, routeWriterOverride: LocalRouteWriter? = null,
     routeImeInsetsOverride: WindowInsets? = null, weatherNowOverride: Long? = null,
-    weatherGatewayFetchOverride: ((String, () -> Unit) -> WeatherGatewayHttpResult)? = null) {
+    weatherGatewayFetchOverride: ((String, () -> Unit) -> WeatherGatewayHttpResult)? = null,
+    gpsTestHooks: V154GpsTestHooks? = null) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
@@ -83,18 +87,34 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     val weatherRepository = remember(appContext, weatherStorage) {
         WeatherRepository(weatherStorage, WeatherPhotoStore(appContext))
     }
-    val weatherBridge = remember(weatherStorage, weatherGatewayFetchOverride, weatherNowOverride) {
+    val weatherTransport = remember {
         val host = BuildConfig.DALVETER_WEATHER_GATEWAY_HOST
-        val transport = if (host.isBlank()) null else WeatherGatewayTransport("https://$host/v1/weather", host)
-        val fetch = weatherGatewayFetchOverride ?: transport?.let { t ->
+        if (host.isBlank()) null else WeatherGatewayTransport("https://$host/v1/weather", host)
+    }
+    val weatherBridge = remember(weatherStorage, weatherGatewayFetchOverride, weatherNowOverride, weatherTransport) {
+        val fetch = weatherGatewayFetchOverride ?: weatherTransport?.let { t ->
             { region: String, check: () -> Unit -> t.get(region, check) }
         }
         fetch?.let { WeatherGatewayRepositoryBridge(weatherStorage, it) { weatherNowOverride ?: System.currentTimeMillis() } }
     }
-    // Consent is deliberately session-only in this pilot. No GPS is accessed or sent here.
+    val gpsBridge = remember(appContext, gpsTestHooks, weatherTransport, weatherNowOverride) {
+        val fetch = gpsTestHooks?.fetchCell ?: weatherTransport?.let { t ->
+            { cell: WeatherGpsCell, check: () -> Unit -> t.getGpsCell(cell, check) }
+        }
+        fetch?.let { WeatherGpsGatewayBridge(SharedPreferencesWeatherStorage.gpsForecastCache(appContext), it) {
+            weatherNowOverride ?: System.currentTimeMillis()
+        } }
+    }
+    // Region and approximate GPS transfer are distinct session-only choices.
     var weatherConsent by remember { mutableStateOf(false) }
+    var gpsConsent by remember { mutableStateOf(false) }
+    var gpsPermissionTick by remember { mutableIntStateOf(0) }
+    val gpsSession = remember { V154GpsSession() }
     var weatherCancelled by remember(weatherRegion) { mutableStateOf(false) }
     val weatherEpoch = remember { AtomicLong(0L) }
+    val gpsPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        gpsSession.invalidate(); weatherEpoch.incrementAndGet(); gpsPermissionTick++
+    }
     BackHandler(enabled = weatherOpen) {
         weatherEpoch.incrementAndGet()
         if (weatherDiaryOpen) {
@@ -128,26 +148,46 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                     }
                 }
                 val now = weatherNowOverride ?: clock
+                val gpsUi = rememberV154GpsUi(appContext, gpsBridge, gpsTestHooks, gpsSession, gpsConsent,
+                    region, weatherCancelled, weatherRetry, gpsPermissionTick) { weatherEpoch.incrementAndGet() }
+                val gpsPresentation = gpsUi.presentation(now)
                 val state by if (weatherBridge == null) {
                     produceState<WeatherUiState>(WeatherUiState.Loading(region?.let(MetRegionCenters::find)), region, weatherRetry) {
                         value = withContext(Dispatchers.IO) {
                             readOfflineWeatherRegion(weatherStorage, region, now)
                         }
                     }
-                } else rememberV149RegionWeather(weatherStorage, weatherBridge, region, weatherConsent,
-                    weatherCancelled, weatherRetry, weatherEpoch, weatherNowOverride)
+                } else key(gpsUi.regionNetworkAllowed) {
+                    rememberV149RegionWeather(weatherStorage, weatherBridge, region, weatherConsent && gpsUi.regionNetworkAllowed,
+                        weatherCancelled, weatherRetry, weatherEpoch, weatherNowOverride)
+                }
                 WeatherHubScreen(
                     uiState = state,
                     nowMs = now,
                     selectedRegionId = weatherRegion,
                     consentGranted = weatherConsent,
                     gatewayConfigured = weatherBridge != null,
-                    onSelectRegion = { weatherEpoch.incrementAndGet(); weatherCancelled = false; weatherRegion = it },
+                    onSelectRegion = {
+                        gpsSession.toggle(false); gpsConsent = false; weatherEpoch.incrementAndGet()
+                        weatherCancelled = false; weatherRegion = it
+                    },
                     onToggleConsent = { weatherEpoch.incrementAndGet(); weatherCancelled = false; weatherConsent = it },
-                    onRefresh = { weatherEpoch.incrementAndGet(); weatherCancelled = false; weatherRetry++ },
-                    onCancelRefresh = { weatherEpoch.incrementAndGet(); weatherCancelled = true },
-                    onOpenDiary = { weatherEpoch.incrementAndGet(); weatherDiaryOpen = true },
+                    onRefresh = { gpsSession.invalidate(); weatherEpoch.incrementAndGet(); weatherCancelled = false; weatherRetry++ },
+                    onCancelRefresh = { gpsSession.invalidate(); weatherEpoch.incrementAndGet(); weatherCancelled = true },
+                    onOpenDiary = { gpsSession.invalidate(); weatherEpoch.incrementAndGet(); weatherDiaryOpen = true },
                     onBack = { weatherEpoch.incrementAndGet(); weatherOpen = false },
+                    gpsWeather = gpsPresentation,
+                    gpsConfigured = gpsBridge != null,
+                    gpsConsent = gpsConsent,
+                    gpsLocating = gpsUi.locating,
+                    gpsDeviceReady = gpsUi.deviceReady,
+                    onToggleGpsConsent = { enabled ->
+                        gpsSession.toggle(enabled); gpsConsent = enabled
+                        weatherEpoch.incrementAndGet(); weatherCancelled = false; weatherRetry++
+                        if (enabled && gpsTestHooks == null && !readV154GpsDevice(appContext).permission) {
+                            gpsPermissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+                        }
+                    },
                 )
             }
         } else ReleaseV102Shell(
@@ -171,6 +211,8 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                 // Reset the mounted snapshot on region changes/retry, not just its IO task.
                 key(weatherRegion, weatherRetry, weatherConsent, weatherCancelled, weatherBridge) {
                     val region = weatherRegion
+                    val gpsUi = rememberV154GpsUi(appContext, gpsBridge, gpsTestHooks, gpsSession, gpsConsent,
+                        region, weatherCancelled, weatherRetry, gpsPermissionTick) { weatherEpoch.incrementAndGet() }
                     val cached by if (weatherBridge == null) {
                         produceState<WeatherUiState>(
                             if (region == null) WeatherUiState.FirstEmpty
@@ -180,8 +222,10 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                                 readOfflineWeatherRegion(weatherStorage, region, homeNow)
                             }
                         }
-                    } else rememberV149RegionWeather(weatherStorage, weatherBridge, region, weatherConsent,
-                        weatherCancelled, weatherRetry, weatherEpoch, weatherNowOverride)
+                    } else key(gpsUi.regionNetworkAllowed) {
+                        rememberV149RegionWeather(weatherStorage, weatherBridge, region, weatherConsent && gpsUi.regionNetworkAllowed,
+                            weatherCancelled, weatherRetry, weatherEpoch, weatherNowOverride)
+                    }
                     val state = remember(cached, region, homeNow) {
                         revalidateMountedWeatherState(cached, region, homeNow)
                     }
@@ -190,6 +234,8 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                         weatherUiState = state,
                         weatherRegionId = region,
                         weatherNowMs = homeNow,
+                        gpsWeather = gpsUi.presentation(homeNow),
+                        gpsLocating = gpsUi.locating,
                     )
                 }
             },

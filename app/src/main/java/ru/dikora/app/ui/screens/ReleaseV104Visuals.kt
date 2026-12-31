@@ -31,6 +31,7 @@ import ru.dikora.app.data.weather.MET_SOURCE_NAME
 import ru.dikora.app.data.weather.MetRegionCenters
 import ru.dikora.app.data.weather.WeatherRegionTimezones
 import ru.dikora.app.data.weather.WeatherUiState
+import ru.dikora.app.data.weather.GpsWeatherPresentation
 import ru.dikora.app.data.weather.forecastPointHasData
 import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSpacing
@@ -68,6 +69,8 @@ internal fun ReleaseV104WeatherHero(
     weatherUiState: WeatherUiState? = null,
     weatherRegionId: String? = null,
     weatherNowMs: Long = System.currentTimeMillis(),
+    gpsWeather: GpsWeatherPresentation? = null,
+    gpsLocating: Boolean = false,
 ) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
@@ -121,14 +124,14 @@ internal fun ReleaseV104WeatherHero(
                     .padding(horizontal = DalveterSpacing.md, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
-                val forecast = when (weatherUiState) {
+                val forecast = if (gpsWeather != null) gpsWeather.forecast else when (weatherUiState) {
                     is WeatherUiState.FreshOnline -> weatherUiState.forecast
                     is WeatherUiState.ValidCache -> weatherUiState.forecast
                     is WeatherUiState.StaleOffline -> weatherUiState.forecast
                     is WeatherUiState.PartialForecast -> weatherUiState.forecast
                     else -> null
                 }
-                val sample = when (weatherUiState) {
+                val sample = if (gpsWeather != null) gpsWeather.sample else when (weatherUiState) {
                     is WeatherUiState.FreshOnline -> weatherUiState.sample.point
                     is WeatherUiState.ValidCache -> weatherUiState.sample.point
                     // Same historical sample boundary as the verified weather hub:
@@ -137,8 +140,10 @@ internal fun ReleaseV104WeatherHero(
                         .lastOrNull { it.time <= weatherNowMs && forecastPointHasData(it) }
                     else -> null
                 }
-                val stale = weatherUiState is WeatherUiState.StaleOffline
-                val chip = when (weatherUiState) {
+                val stale = if (gpsWeather != null) gpsWeather.stale else weatherUiState is WeatherUiState.StaleOffline
+                val chip = if (gpsWeather != null) {
+                    when { gpsWeather.stale -> "Устарело"; gpsWeather.savedOnly -> "Кэш"; else -> "GPS" }
+                } else when (weatherUiState) {
                     is WeatherUiState.Loading -> "Офлайн"
                     is WeatherUiState.FreshOnline -> "Прогноз"
                     is WeatherUiState.ValidCache -> "Кэш"
@@ -173,7 +178,10 @@ internal fun ReleaseV104WeatherHero(
                         )
                     }
                 }
-                weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
+                if (gpsWeather != null) {
+                    Text(gpsWeather.label, style = MaterialTheme.typography.bodySmall, color = heroMuted,
+                        modifier = Modifier.testTag("release-v2-weather-gps-location"))
+                } else weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
                     Text(
                         text = center.label,
                         style = MaterialTheme.typography.bodySmall,
@@ -181,6 +189,9 @@ internal fun ReleaseV104WeatherHero(
                         modifier = Modifier.testTag("release-v2-weather-region"),
                     )
                 }
+                if (gpsLocating) Text("Определяем приблизительную геопозицию…",
+                    style = MaterialTheme.typography.labelSmall, color = heroMuted,
+                    modifier = Modifier.testTag("release-v2-weather-gps-locating"))
                 val status = when {
                     sample != null -> {
                         val temperature = sample.temperatureC?.let { "${homeWeatherNumber(it)} °C" }
@@ -188,6 +199,7 @@ internal fun ReleaseV104WeatherHero(
                         if (stale) "$temperature · не текущая погода" else temperature
                     }
                     stale -> "Сохранённые данные устарели · не текущая погода"
+                    gpsWeather != null -> "Нет ближайшей подтверждённой точки"
                     weatherUiState is WeatherUiState.Loading -> "Источник прогноза не подключён"
                     weatherUiState is WeatherUiState.PartialForecast -> weatherUiState.detail
                     weatherUiState is WeatherUiState.ClockError -> weatherUiState.detail
@@ -206,6 +218,7 @@ internal fun ReleaseV104WeatherHero(
                 if (sample != null) {
                     Text(
                         text = if (stale) "Последние сохранённые значения (не текущая погода)"
+                        else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
                         else "Ближайший расчёт прогноза (не датчик)",
                         style = MaterialTheme.typography.bodySmall,
                         color = heroMuted,
@@ -269,7 +282,7 @@ internal fun ReleaseV104WeatherHero(
                     )
                 }
                 if (forecast != null) {
-                    val zone = WeatherRegionTimezones.resolve(weatherRegionId)
+                    val zone = gpsWeather?.zone ?: WeatherRegionTimezones.resolve(weatherRegionId)
                     val received = WeatherRegionTimezones.formatFull(forecast.fetchedAt, zone)
                     val point = sample?.let { "Точка: ${WeatherRegionTimezones.formatFull(it.time, zone)} · " }.orEmpty()
                     val credit = listOf(forecast.sourceName, forecast.attribution).filter(String::isNotBlank).distinct()

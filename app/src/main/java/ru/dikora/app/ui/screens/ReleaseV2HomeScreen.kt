@@ -46,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.weather.WeatherUiState
+import ru.dikora.app.data.weather.GpsWeatherPresentation
 import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterNoticeCard
 import ru.dikora.app.ui.theme.DalveterRadius
@@ -104,6 +105,8 @@ internal fun ReleaseV2HomeScreen(
     weatherUiState: WeatherUiState? = null,
     weatherRegionId: String? = null,
     weatherNowMs: Long = System.currentTimeMillis(),
+    gpsWeather: GpsWeatherPresentation? = null,
+    gpsLocating: Boolean = false,
 ) {
     val uriHandler = LocalUriHandler.current
     val surfaces = rememberDalveterSurfaces()
@@ -121,7 +124,7 @@ internal fun ReleaseV2HomeScreen(
     ) {
         ru.dikora.app.ui.theme.DalveterSectionHeader("Главная", badge = "Офлайн-режим")
 
-        ReleaseV104WeatherHero(onOpenWeather, weatherUiState, weatherRegionId, weatherNowMs)
+        ReleaseV104WeatherHero(onOpenWeather, weatherUiState, weatherRegionId, weatherNowMs, gpsWeather, gpsLocating)
 
         onOpenPreparation?.let { open -> ReleaseV104TripCard(open) }
 

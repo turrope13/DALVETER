@@ -73,6 +73,12 @@ internal fun WeatherHubScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     gatewayConfigured: Boolean = false,
+    gpsWeather: GpsWeatherPresentation? = null,
+    gpsConfigured: Boolean = false,
+    gpsConsent: Boolean = false,
+    gpsLocating: Boolean = false,
+    gpsDeviceReady: Boolean = false,
+    onToggleGpsConsent: (Boolean) -> Unit = {},
 ) {
     val tokens = resolveDalveterSwissPresentation(
         MaterialTheme.colorScheme,
@@ -81,7 +87,7 @@ internal fun WeatherHubScreen(
     var activeTab by rememberSaveable { mutableStateOf(WeatherHubTab.NOW) }
     var regionSearch by rememberSaveable { mutableStateOf("") }
     var selectedHourIndex by rememberSaveable { mutableIntStateOf(0) }
-    val resolvedZone = remember(selectedRegionId) { WeatherRegionTimezones.resolve(selectedRegionId) }
+    val resolvedZone = gpsWeather?.zone ?: remember(selectedRegionId) { WeatherRegionTimezones.resolve(selectedRegionId) }
     val center = remember(selectedRegionId) { selectedRegionId?.let(MetRegionCenters::find) }
     val displayState = remember(uiState, selectedRegionId, nowMs) {
         revalidateMountedWeatherState(uiState, selectedRegionId, nowMs)
@@ -136,7 +142,7 @@ internal fun WeatherHubScreen(
                     modifier = Modifier.semantics { heading() },
                 )
                 Text(
-                    center?.let { "${it.label} · опорный город (${resolvedZone.basis.label})" }
+                    gpsWeather?.label ?: center?.let { "${it.label} · опорный город (${resolvedZone.basis.label})" }
                         ?: "Регион не выбран",
                     style = MaterialTheme.typography.labelMedium,
                     color = tokens.mutedInk,
@@ -144,7 +150,7 @@ internal fun WeatherHubScreen(
             }
             IconButton(
                 onClick = onRefresh,
-                enabled = center != null && displayState !is WeatherUiState.Loading,
+                enabled = (gpsConfigured && gpsConsent && !gpsLocating) || (center != null && displayState !is WeatherUiState.Loading),
                 modifier = Modifier.size(48.dp).background(tokens.panel, CircleShape).testTag("weather-hub-refresh"),
             ) {
                 Icon(Icons.Rounded.Refresh, contentDescription = if (gatewayConfigured) "Обновить прогноз" else "Перечитать локальные данные", tint = tokens.accentText)
@@ -194,7 +200,27 @@ internal fun WeatherHubScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            WeatherStateBanner(
+            if (gpsLocating) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Определяем приблизительную геопозицию…", modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
+                    TextButton(onClick = onCancelRefresh, modifier = Modifier.heightIn(min = 48.dp).testTag("weather-gps-cancel")) { Text("Отмена") }
+                }
+            }
+            if (gpsWeather != null) {
+                val status = when {
+                    gpsWeather.stale -> "Сохранённый прогноз устарел"
+                    gpsWeather.savedOnly -> "Последние сохранённые данные"
+                    else -> "Прогноз по приблизительной геопозиции"
+                }
+                Card(Modifier.fillMaxWidth().testTag("weather-gps-state-banner")) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(status, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("Получено ${WeatherRegionTimezones.formatFull(gpsWeather.forecast.fetchedAt, resolvedZone)} · ${resolvedZone.basis.label}",
+                            style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            } else WeatherStateBanner(
                 state = displayState,
                 resolvedZone = resolvedZone,
                 gatewayConfigured = gatewayConfigured,
@@ -204,7 +230,7 @@ internal fun WeatherHubScreen(
                 onOpenPlaces = { activeTab = WeatherHubTab.PLACES },
             )
 
-            val activeForecast: WeatherForecast? = when (displayState) {
+            val activeForecast: WeatherForecast? = if (gpsWeather != null) gpsWeather.forecast else when (displayState) {
                 is WeatherUiState.FreshOnline -> displayState.forecast
                 is WeatherUiState.ValidCache -> displayState.forecast
                 is WeatherUiState.StaleOffline -> displayState.forecast
@@ -214,7 +240,7 @@ internal fun WeatherHubScreen(
 
             when (activeTab) {
                 WeatherHubTab.NOW -> {
-                    val sample: WeatherForecastPoint? = when (displayState) {
+                    val sample: WeatherForecastPoint? = if (gpsWeather != null) gpsWeather.sample else when (displayState) {
                         is WeatherUiState.FreshOnline -> displayState.sample.point
                         is WeatherUiState.ValidCache -> displayState.sample.point
                         is WeatherUiState.StaleOffline -> displayState.forecast.hourly
@@ -222,16 +248,17 @@ internal fun WeatherHubScreen(
                         else -> null
                     }
                     if (sample != null) {
-                        val isStale = displayState is WeatherUiState.StaleOffline
+                        val isStale = if (gpsWeather != null) gpsWeather.stale else displayState is WeatherUiState.StaleOffline
                         Text(
                             if (isStale) "Последние сохранённые значения (не текущая погода)"
+                            else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
                             else "Ближайший расчёт прогноза (не датчик)",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = if (isStale) MaterialTheme.colorScheme.error else tokens.ink,
                             modifier = Modifier.testTag("weather-now-caption"),
                         )
-                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
+                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
                         WeatherHubNowCard(sample, resolvedZone)
                         val hints = WeatherConditionClassifier.neutralOutdoorHints(sample)
                         Surface(
@@ -253,7 +280,7 @@ internal fun WeatherHubScreen(
                             }
                         }
                     } else {
-                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
+                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
                     }
                     if (sample != null) {
                         V146WeatherDetailLink("По часам", "v146-open-hourly") { activeTab = WeatherHubTab.HOURLY }
@@ -262,9 +289,9 @@ internal fun WeatherHubScreen(
                     V146WeatherDetailLink("Фазы Луны", "weather-hub-moon-open") { moonOpen = true }
                 }
                 WeatherHubTab.HOURLY -> {
-                    val hourly = activeForecast?.hourly.orEmpty().filter(::forecastPointHasData)
+                    val hourly = activeForecast?.hourly.orEmpty().filter { forecastPointHasData(it) && (gpsWeather?.stale != true || it.time <= nowMs) }
                     if (hourly.isEmpty()) {
-                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
+                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
                         Text("Нет почасовых точек от источника.", color = tokens.mutedInk)
                     } else {
                         val fontScale = LocalDensity.current.fontScale
@@ -295,7 +322,7 @@ internal fun WeatherHubScreen(
                                 )
                             }
                         }
-                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
+                        activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
                         hourly.take(48).forEachIndexed { idx, pt ->
                             val timeLabel = WeatherRegionTimezones.formatFull(pt.time, resolvedZone)
                             Surface(
@@ -327,9 +354,9 @@ internal fun WeatherHubScreen(
                     }
                 }
                 WeatherHubTab.WEEKLY -> {
-                    activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = displayState is WeatherUiState.FreshOnline) }
-                    val loc = center?.location()
-                    val outlook = if (activeForecast != null && loc != null) {
+                    activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
+                    val loc = if (gpsWeather != null) gpsWeather.cell.location(gpsWeather.forecast.fetchedAt) else center?.location()
+                    val outlook = if (activeForecast != null && loc != null && gpsWeather?.stale != true) {
                         activeForecast.outlook(loc, nowMs, resolvedZone.zoneId)
                     } else null
                     if (outlook == null) {
@@ -410,6 +437,20 @@ internal fun WeatherHubScreen(
                             onCheckedChange = onToggleConsent,
                             modifier = Modifier.testTag("weather-consent-switch"),
                         )
+                    }
+                    if (gpsConfigured) {
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Погода по GPS", fontWeight = FontWeight.Bold, color = tokens.ink)
+                                Text("Приблизительная ячейка около 1 км и сетевой IP передаются шлюзу DALVETER на время сеанса. Точные координаты не отправляются.",
+                                    style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+                                Text(if (gpsLocating) "Определяем геопозицию…" else if (gpsDeviceReady) "GPS доступен" else "GPS или точное разрешение недоступны; используется регион.",
+                                    style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+                            }
+                            Switch(checked = gpsConsent, onCheckedChange = onToggleGpsConsent,
+                                modifier = Modifier.testTag("weather-gps-consent-switch"))
+                        }
                     }
                     val allCenters = remember {
                         MetRegionCenters.regionIds()
