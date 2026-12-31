@@ -156,11 +156,15 @@ class WeatherHubScreenComposeTest {
         compose.onNodeWithTag("weather-banner-cancel").assertDoesNotExist()
         compose.onNodeWithTag("weather-hub-refresh").assertIsNotEnabled()
         compose.runOnIdle { state.value = WeatherUiState.OfflineWithoutData(center) }
+        compose.onNodeWithText("Пока нет данных").assertExists()
+        compose.onNodeWithTag("weather-state-info").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         compose.onNodeWithText("Нет сохранённого прогноза").assertExists()
         compose.onNodeWithText("Нет сети и нет кэша").assertDoesNotExist()
         compose.onNodeWithTag("weather-banner-retry").performScrollTo().assertHeightIsAtLeast(48.dp).assertTextEquals("Перечитать данные").performClick()
         compose.runOnIdle { assertEquals(1, refreshes); state.value = WeatherUiState.NoConsent(center) }
         compose.onNodeWithTag("weather-banner-consent").assertDoesNotExist()
+        compose.onNodeWithText("Пока нет данных").assertExists()
+        compose.onNodeWithTag("weather-state-info").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         compose.onNodeWithText("Онлайн-источник не подключён").assertExists()
         compose.runOnIdle { assertEquals(0, consents); assertEquals(0, cancels); configured.value = true }
         compose.onNodeWithTag("weather-banner-consent").performScrollTo().performClick()

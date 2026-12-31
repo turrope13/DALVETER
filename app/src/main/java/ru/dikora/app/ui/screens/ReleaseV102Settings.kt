@@ -268,7 +268,7 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v102-settings-licenses"),
                 enabled = !state.saving,
             ) {
-                Text("Лицензии и источники")
+                Text("Источники и лицензии")
             }
 
             if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())

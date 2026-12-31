@@ -4,6 +4,15 @@
   "policy": "Every entry: idea source (open-ui tag/entry id) + own Compose implementation + design-system mapping. No copied assets.",
   "components": [
     {
+      "id": "dv-weather-w003",
+      "status": "IMPLEMENTED",
+      "open_ui_refs": ["tag-swipe-378dced1", "tag-empty-state-0a800927"],
+      "idea": "Scroll one time axis for all series. Selection changes only on a deliberate tap. Keep empty-state details expandable.",
+      "dalveter_use": ["WeatherHubScreen", "DalveterLicensesDialog"],
+      "tokens": "Swiss presentation, MaterialTheme typography, DikoraSecondaryButton",
+      "a11y": "Selectable timestamp rows, no automatic animation, text alternatives and large-type fallback"
+    },
+    {
       "id": "dv-bottom-sheet",
       "status": "PLANNED",
       "open_ui_refs": ["tag-bottom-sheet-9110fe09 (371)"],
