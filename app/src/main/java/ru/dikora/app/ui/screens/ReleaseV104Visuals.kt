@@ -117,8 +117,8 @@ internal fun ReleaseV104WeatherHero(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = DalveterSpacing.md, vertical = if (dense) 5.dp else 8.dp),
-                verticalArrangement = Arrangement.spacedBy(if (dense) 2.dp else 3.dp),
+                    .padding(horizontal = DalveterSpacing.md, vertical = if (referenceActions) 3.dp else if (dense) 5.dp else 8.dp),
+                verticalArrangement = Arrangement.spacedBy(if (referenceActions) 1.dp else if (dense) 2.dp else 3.dp),
             ) {
                 val forecast = if (gpsWeather != null) gpsWeather.forecast else when (weatherUiState) {
                     is WeatherUiState.FreshOnline -> weatherUiState.forecast
@@ -162,8 +162,9 @@ internal fun ReleaseV104WeatherHero(
                             }
                             if (referenceActions && forecast != null) {
                                 val zone = WeatherRegionTimezones.resolve(weatherRegionId)
-                                Text("Получено ${WeatherRegionTimezones.formatFull(forecast.fetchedAt, zone)}",
-                                    style = metadataStyle, color = heroMuted)
+                                val received = WeatherRegionTimezones.formatFull(forecast.fetchedAt, zone)
+                                Text("· $received", style = metadataStyle, color = heroMuted,
+                                    modifier = Modifier.clearAndSetSemantics { text = AnnotatedString("Получено $received") })
                             }
                         }
                     }
