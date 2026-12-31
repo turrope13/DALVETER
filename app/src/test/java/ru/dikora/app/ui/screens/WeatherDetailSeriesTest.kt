@@ -37,6 +37,29 @@ class WeatherDetailSeriesTest {
         }
     }
 
+    @Test fun narrowReferenceAxisLabelsAreDistinctAndEncloseSamples() {
+        val scale = requireNotNull(referenceTemperatureAxis(1.1, 1.3))
+        assertEquals(listOf("1,4", "1,3", "1,2", "1,1"), scale.ticksDescending.map(::weatherNumber))
+        assertTrue(scale.minimum <= 1.1 && scale.maximum >= 1.3)
+    }
+
+    @Test fun broadReferenceAxisMatchesTwoDegreeGrid() {
+        val scale = requireNotNull(referenceTemperatureAxis(-12.0, -6.0))
+        assertEquals(listOf("-6", "-8", "-10", "-12"), scale.ticksDescending.map(::weatherNumber))
+    }
+
+    @Test fun constantTemperatureIsInsideReadableAxis() {
+        val scale = requireNotNull(referenceTemperatureAxis(-8.0, -8.0))
+        assertTrue(scale.minimum < -8.0 && scale.maximum > -8.0)
+        assertEquals(4, scale.ticksDescending.map(::weatherNumber).toSet().size)
+    }
+
+    @Test fun fractionalNegativeAxisEnclosesSamplesWithoutDuplicateLabels() {
+        val scale = requireNotNull(referenceTemperatureAxis(-1.3, -1.1))
+        assertTrue(scale.minimum <= -1.3 && scale.maximum >= -1.1)
+        assertEquals(4, scale.ticksDescending.map(::weatherNumber).toSet().size)
+    }
+
     @Test fun RussianNumbers() {
         assertEquals("-12,5", weatherNumber(-12.5))
         assertEquals("0", weatherNumber(-0.0))
