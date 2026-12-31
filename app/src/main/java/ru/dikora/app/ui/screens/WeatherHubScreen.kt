@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -99,6 +100,7 @@ internal fun WeatherHubScreen(
     // At large system text sizes keep the original compact header and let the existing
     // Places tab provide region selection; doubling the masthead hides actual weather content.
     val showReferenceChrome = LocalDensity.current.fontScale < 1.5f
+    val denseReferenceNow = showReferenceChrome && LocalConfiguration.current.screenWidthDp >= 360
     var activeTab by rememberSaveable { mutableStateOf(WeatherHubTab.NOW) }
     var regionSearch by rememberSaveable { mutableStateOf("") }
     var selectedHourIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -295,12 +297,13 @@ internal fun WeatherHubScreen(
                     }
                     if (sample != null) {
                         val isStale = if (gpsWeather != null) gpsWeather.stale else displayState is WeatherUiState.StaleOffline
-                        if (!isStale && showReferenceChrome) WeatherHubNowCard(sample, resolvedZone)
+                        if (!isStale && showReferenceChrome) WeatherHubNowCard(sample, resolvedZone, denseReference = denseReferenceNow)
                         Text(
                             if (isStale) "Последние сохранённые значения (не текущая погода)"
                             else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
                             else "Ближайший расчёт прогноза (не датчик)",
-                            style = if (showReferenceChrome) MaterialTheme.typography.labelMedium else MaterialTheme.typography.titleSmall,
+                            style = if (denseReferenceNow && !isStale) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp)
+                            else if (showReferenceChrome) MaterialTheme.typography.labelMedium else MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = if (isStale) MaterialTheme.colorScheme.error else tokens.ink,
                             modifier = Modifier.testTag("weather-now-caption"),
@@ -321,6 +324,9 @@ internal fun WeatherHubScreen(
                     }
                     V146WeatherDetailLink("Фазы Луны", "weather-hub-moon-open") { moonOpen = true }
                     if (sample != null) {
+                        if (denseReferenceNow && !(gpsWeather?.stale ?: (displayState is WeatherUiState.StaleOffline))) {
+                            WeatherHubExtraMetrics(sample, resolvedZone)
+                        }
                         val hints = WeatherConditionClassifier.neutralOutdoorHints(sample)
                         Surface(
                             Modifier.fillMaxWidth(),
@@ -589,7 +595,7 @@ private fun WeatherHubForecastCredit(forecast: WeatherForecast, creditInBanner: 
     if (forecast.sourceName == MET_SOURCE_NAME) {
         Text(
             "Штормовые предупреждения этим источником не передаются.",
-            style = MaterialTheme.typography.labelSmall,
+            style = if (LocalDensity.current.fontScale < 1.5f) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp) else MaterialTheme.typography.labelSmall,
             color = tokens.mutedInk,
             modifier = Modifier.testTag("weather-forecast-warning"),
         )
@@ -598,11 +604,12 @@ private fun WeatherHubForecastCredit(forecast: WeatherForecast, creditInBanner: 
 
 /** One explicit time basis for the selected reference city and every displayed metric. */
 @Composable
-private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone) {
+private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone, denseReference: Boolean = false) {
     val panel = Color(0xFF102E23)
     val ink = Color(0xFFF9F7F1)
     val muted = Color(0xFFD8E5DC)
     fun located(value: Double) = fmt(value).replace('.', ',')
+    val meta = if (denseReference) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp) else MaterialTheme.typography.labelSmall
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("v146-detail-current-panel"),
         shape = RoundedCornerShape(20.dp),
@@ -618,10 +625,17 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                 Box(Modifier.matchParentSize().background(Brush.verticalGradient(
                     0f to Color.Transparent, 0.35f to Color.Transparent, 1f to panel)))
             }
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Фото: иллюстрация", style = MaterialTheme.typography.labelSmall, color = muted)
-            Text(WeatherRegionTimezones.formatFull(point.time, zone), style = MaterialTheme.typography.labelLarge, color = muted)
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.padding(if (denseReference) 10.dp else 14.dp), verticalArrangement = Arrangement.spacedBy(if (denseReference) 3.dp else 8.dp)) {
+            if (denseReference) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text(WeatherRegionTimezones.formatFull(point.time, zone), style = meta, color = muted)
+                    Text("Фото: иллюстрация", style = meta, color = muted)
+                }
+            } else {
+                Text("Фото: иллюстрация", style = MaterialTheme.typography.labelSmall, color = muted)
+                Text(WeatherRegionTimezones.formatFull(point.time, zone), style = MaterialTheme.typography.labelLarge, color = muted)
+            }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (denseReference) 6.dp else 12.dp)) {
                 Column(Modifier.weight(1f)) {
                     point.temperatureC?.let {
                         val spacious = LocalDensity.current.fontScale < 1.5f
@@ -629,7 +643,11 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                             else MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = ink)
                     }
                     val condition = WeatherConditionClassifier.classify(point)
-                    if (condition.confirmedByMetrics) Text(condition.label, style = MaterialTheme.typography.bodyMedium, color = muted)
+                    if (!denseReference && condition.confirmedByMetrics) Text(condition.label, style = MaterialTheme.typography.bodyMedium, color = muted)
+                    if (denseReference) point.feelsLikeC?.let {
+                        Text("Ощущается: ${located(it)} °C", modifier = Modifier.testTag("v146-detail-metric-feels"),
+                            style = meta, color = muted)
+                    }
                 }
                 // Graphics only where actual measurements support the condition.
                 val graphic = when (WeatherConditionClassifier.classify(point).icon) {
@@ -637,26 +655,20 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                     WeatherConditionIcon.CLOUDY -> "cloudy"
                     else -> null
                 }
-                if (graphic != null && LocalDensity.current.fontScale < 1.5f) {
+                val condition = WeatherConditionClassifier.classify(point)
+                if (denseReference && condition.confirmedByMetrics) {
+                    Row(Modifier.weight(0.7f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        if (graphic != null) DikoraAssetImage("images/dalveter/weather/v1/$graphic.webp", contentDescription = null,
+                            modifier = Modifier.size(38.dp), shape = RoundedCornerShape(8.dp), maxEdge = 192)
+                        Text(condition.label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = muted)
+                    }
+                } else if (graphic != null && LocalDensity.current.fontScale < 1.5f) {
                     DikoraAssetImage("images/dalveter/weather/v1/$graphic.webp", contentDescription = null,
                         modifier = Modifier.size(56.dp), shape = RoundedCornerShape(8.dp), maxEdge = 192)
                 }
             }
-            val metrics = buildList<Pair<String, String>> {
-                point.feelsLikeC?.let { add("feels" to "Ощущается: ${located(it)} °C") }
-                point.windSpeedMps?.let { add("wind" to "Ветер: ${located(it)} м/с") }
-                point.windDirectionDegrees?.let { add("direction" to "Направление, откуда дует: $it°") }
-                point.windGustMps?.let { add("gust" to "Порывы: ${located(it)} м/с") }
-                point.pressureHpa?.let { add("pressure" to "Давление на уровне моря: ${located(it)} гПа") }
-                point.humidityPercent?.let { add("humidity" to "Влажность: $it%") }
-                point.cloudCoverPercent?.let { add("cloud" to "Облачность: $it%") }
-                point.visibilityKm?.let { add("visibility" to "Видимость: ${located(it)} км") }
-                point.precipitationProbabilityPercent?.let { add("probability" to "Вероятность осадков за 1 ч: $it%") }
-                point.precipitationMm?.let { add("precip1" to "Осадки за 1 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
-                point.precipitationNext6hMm?.let { add("precip6" to "Осадки за следующие 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
-                point.sunriseAt?.let { add("sunrise" to "Восход: ${WeatherRegionTimezones.formatFull(it, zone)}") }
-                point.sunsetAt?.let { add("sunset" to "Закат: ${WeatherRegionTimezones.formatFull(it, zone)}") }
-            }
+            val metrics = weatherNowMetrics(point, zone).filterNot { denseReference && it.first !in setOf("wind","pressure","precip1","humidity","gust") }
+            /* V169: the remaining measured values are rendered in WeatherHubExtraMetrics after the hourly preview. */
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val compact = maxWidth < 285.dp || LocalDensity.current.fontScale >= 1.5f
                 val primaryOrder = listOf("wind", "precip1", "pressure")
@@ -670,14 +682,14 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                     addAll(other.chunked(2))
                 }
                 Column(Modifier.fillMaxWidth().testTag(if (compact) "v146-detail-metrics-stack" else "v146-detail-metrics-grid"),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    verticalArrangement = Arrangement.spacedBy(if (denseReference) 2.dp else 6.dp)) {
                     rows.forEachIndexed { index, row ->
                         if (index > 0) HorizontalDivider(color = muted.copy(alpha = 0.30f))
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             row.forEachIndexed { column, (key, label) ->
-                                if (column > 0) Box(Modifier.width(1.dp).height(40.dp).background(muted.copy(alpha = 0.30f)))
+                                if (column > 0) Box(Modifier.width(1.dp).height(if (denseReference) 30.dp else 40.dp).background(muted.copy(alpha = 0.30f)))
                                 Box(Modifier.weight(1f).testTag("v146-detail-metric-$key")
-                                    .padding(horizontal = 6.dp, vertical = if (compact) 8.dp else 4.dp)) {
+                                    .padding(horizontal = if (denseReference) 4.dp else 6.dp, vertical = if (denseReference) 1.dp else if (compact) 8.dp else 4.dp)) {
                                     if (!compact && key in primaryOrder && label.contains(": ")) {
                                         Column(Modifier.fillMaxWidth().clearAndSetSemantics { text = AnnotatedString(label) },
                                             verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -685,12 +697,12 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                                             Row(verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                                                 ReferenceWeatherMetricIcon(if (key == "precip1") "precip" else key, ink, Modifier.size(18.dp))
-                                                Text(displayLabel, style = MaterialTheme.typography.labelSmall, color = muted, minLines = 2)
+                                                Text(displayLabel, style = meta, color = muted, minLines = 2)
                                             }
                                             Text(label.substringAfter(": "), color = ink, fontWeight = FontWeight.Bold,
-                                                style = MaterialTheme.typography.titleMedium)
+                                                style = if (denseReference) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium)
                                         }
-                                    } else Text(label, style = if (compact || key in secondaryOrder)
+                                    } else Text(label, style = if (denseReference) MaterialTheme.typography.labelMedium else if (compact || key in secondaryOrder)
                                         MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelMedium,
                                         color = ink, fontWeight = if (key in secondaryOrder) FontWeight.SemiBold else FontWeight.Normal)
                                 }
@@ -699,6 +711,42 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                     }
                 }
             }
+            }
+        }
+    }
+}
+
+private fun weatherNowMetrics(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone): List<Pair<String, String>> {
+    fun located(value: Double) = fmt(value).replace('.', ',')
+    return buildList {
+        point.feelsLikeC?.let { add("feels" to "Ощущается: ${located(it)} °C") }
+        point.windSpeedMps?.let { add("wind" to "Ветер: ${located(it)} м/с") }
+        point.windDirectionDegrees?.let { add("direction" to "Направление, откуда дует: $it°") }
+        point.windGustMps?.let { add("gust" to "Порывы: ${located(it)} м/с") }
+        point.pressureHpa?.let { add("pressure" to "Давление на уровне моря: ${located(it)} гПа") }
+        point.humidityPercent?.let { add("humidity" to "Влажность: $it%") }
+        point.cloudCoverPercent?.let { add("cloud" to "Облачность: $it%") }
+        point.visibilityKm?.let { add("visibility" to "Видимость: ${located(it)} км") }
+        point.precipitationProbabilityPercent?.let { add("probability" to "Вероятность осадков за 1 ч: $it%") }
+        point.precipitationMm?.let { add("precip1" to "Осадки за 1 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+        point.precipitationNext6hMm?.let { add("precip6" to "Осадки за следующие 6 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
+        point.sunriseAt?.let { add("sunrise" to "Восход: ${WeatherRegionTimezones.formatFull(it, zone)}") }
+        point.sunsetAt?.let { add("sunset" to "Закат: ${WeatherRegionTimezones.formatFull(it, zone)}") }
+
+    }
+}
+
+@Composable
+private fun WeatherHubExtraMetrics(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone) {
+    val extras = weatherNowMetrics(point, zone).filterNot { it.first in setOf("feels","wind","pressure","precip1","humidity","gust") }
+    if (extras.isEmpty()) return
+    val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
+    Surface(Modifier.fillMaxWidth().testTag("v169-extra-weather-metrics"),
+        shape = RoundedCornerShape(14.dp), color = tokens.panel, border = BorderStroke(1.dp, tokens.hairline)) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Другие показатели", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = tokens.ink)
+            extras.forEach { (key, label) ->
+                Text(label, modifier = Modifier.testTag("v146-detail-metric-$key"), style = MaterialTheme.typography.bodySmall, color = tokens.ink)
             }
         }
     }

@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import ru.dikora.app.data.weather.WeatherUiState
 import ru.dikora.app.data.weather.GpsWeatherPresentation
 import ru.dikora.app.ui.theme.DalveterEditorialCard
@@ -122,6 +123,8 @@ internal fun ReleaseV2HomeScreen(
     val categoryInk = if (referenceLight) Color(0xFF194B2A) else tokens.accentText
     var openError by remember { mutableStateOf(false) }
     var expandedNews by rememberSaveable { mutableStateOf<String?>(null) }
+    val dense = LocalDensity.current.fontScale < 1.5f
+    val editorialMeta = if (dense) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp) else MaterialTheme.typography.bodySmall
 
     Column(
         modifier
@@ -130,7 +133,7 @@ internal fun ReleaseV2HomeScreen(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = DalveterSpacing.screenHorizontal, vertical = DalveterSpacing.sm)
             .testTag("release-v2-home"),
-        verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
+        verticalArrangement = Arrangement.spacedBy(if (dense) 6.dp else DalveterSpacing.sm),
     ) {
         Text("Главная", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black,
             color = tokens.ink, modifier = Modifier.semantics { heading() })
@@ -145,11 +148,11 @@ internal fun ReleaseV2HomeScreen(
                 modifier = Modifier.semantics { heading() })
             Text(
                 text = "Проверено ${RELEASE_V2_NEWS_CHECKED.split('-').reversed().joinToString(".")} · Встроенная подборка, не обновляется автоматически.",
-                style = MaterialTheme.typography.bodySmall,
+                style = editorialMeta,
                 color = tokens.mutedInk,
                 modifier = Modifier.testTag("release-v2-news-snapshot"),
             )
-            Text("Фото: иллюстрации, не материалы событий", style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+            Text("Фото: иллюстрации, не материалы событий", style = if (dense) editorialMeta else MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
         }
 
         Surface(
@@ -169,20 +172,20 @@ internal fun ReleaseV2HomeScreen(
                                     .testTag("v145-news-row-${news.id}")
                                     .clickable(role = Role.Button, onClickLabel = if (expanded) "Свернуть подробности" else "Подробнее") {
                                         expandedNews = if (expanded) null else news.id
-                                    }.padding(vertical = 8.dp),
+                                    }.padding(vertical = if (dense && !compact) 3.dp else 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                horizontalArrangement = Arrangement.spacedBy(if (dense && !compact) 8.dp else 10.dp),
                             ) {
                                 if (!compact) DikoraAssetImage(
                                     assetPath = "images/dalveter/v145/news/${news.id}.webp",
                                     contentDescription = null,
-                                    modifier = Modifier.size(80.dp).testTag("v145-news-photo-${news.id}"),
+                                    modifier = Modifier.size(72.dp).testTag("v145-news-photo-${news.id}"),
                                     shape = RoundedCornerShape(12.dp), maxEdge = 256,
                                 )
-                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                    Text(news.category, style = MaterialTheme.typography.labelMedium,
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (dense && !compact) 1.dp else 3.dp)) {
+                                    Text(news.category, style = if (dense && !compact) editorialMeta else MaterialTheme.typography.labelMedium,
                                         color = categoryInk, fontWeight = FontWeight.SemiBold)
-                                    Text(news.title, style = MaterialTheme.typography.titleMedium,
+                                    Text(news.title, style = if (dense && !compact) MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp, lineHeight = 18.sp) else MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold, color = tokens.ink)
                                     TextButton(
                                         onClick = {
@@ -195,7 +198,7 @@ internal fun ReleaseV2HomeScreen(
                                         contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
                                     ) {
                                         Text("${news.source} · ${news.publishedOn.split('-').reversed().joinToString(".")}",
-                                            modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
+                                            modifier = Modifier.weight(1f), style = if (dense && !compact) editorialMeta else MaterialTheme.typography.bodySmall,
                                             color = tokens.accentText)
                                         Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = "Открыть источник",
                                             tint = tokens.accentText, modifier = Modifier.size(14.dp))
