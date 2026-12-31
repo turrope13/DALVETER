@@ -420,7 +420,7 @@ internal fun WeatherHubScreen(
                                                 label = { Text(option.title) }, modifier = Modifier.heightIn(min = 48.dp))
                                         }
                                     }
-                                    val plotWidth = maxOf(maxWidth, (hourly.size * 68).dp)
+                                    val plotWidth = maxOf(this@BoxWithConstraints.maxWidth, (hourly.size * 68).dp)
                                     Column(Modifier.horizontalScroll(chartScroll).width(plotWidth)) {
                                         Row(Modifier.fillMaxWidth()) {
                                             hourly.forEachIndexed { index, pt ->
