@@ -1,0 +1,179 @@
+name: DALVETER R62 independent donor validation
+on:
+  push:
+    branches: ['integration/dalveter-r62-independent-review-20261231']
+    paths: ['.github/workflows/petro-r62-independent-review.yml']
+permissions:
+  contents: read
+jobs:
+  verify-r62:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '93ea186088edb599647749191b007e09bfee7d43' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced == false && github.event.deleted == false &&
+      github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[r62-independent-review]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify baseline source and isolated lab diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=93ea186088edb599647749191b007e09bfee7d43
+          BASE=c34299ccd792f5b91e152b1aecc319011339d686
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          git merge-base --is-ancestor "$BASE" "$SOURCE"
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-r62-independent-review.yml
+          git checkout --detach "$SOURCE"
+          test "$(git diff --name-only "$BASE" "$SOURCE" -- app/src/main | paste -sd, -)" = "app/src/main/java/ru/dikora/app/ReleaseV102App.kt,app/src/main/java/ru/dikora/app/ui/screens/R62Index.kt,app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureLibrary.kt"
+          test "$(git diff --name-only "$BASE" "$SOURCE" -- app/build.gradle.kts gradle/libs.versions.toml)" = ""
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = fcf7a2114fc102c06100232612da41a5637e79ce
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/R62Index.kt)" = 4bce876735ef7e9b72a0e6ae94610ae9590f1abd
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureLibrary.kt)" = 888ee8d2526dcb435b751bd7ba9bb399bc47f83a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/R62IndexTest.kt)" = 03dad6a3ea10e43220259c0204693da55b5b1f26
+          echo R62_SOURCE_HASHES_4_PASS
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Execute exact 82 independent test identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --rerun \
+            --tests ru.dikora.app.data.knowledge.KnowledgeIntegrityCatalogTest.absentCatalogUsesBundleWithoutWriting \
+            --tests ru.dikora.app.data.knowledge.KnowledgeIntegrityCatalogTest.corruptStoredCatalogDoesNotMasqueradeAsBundle \
+            --tests ru.dikora.app.data.knowledge.KnowledgeIntegrityCatalogTest.existingCatalogDoesNotReadBundle \
+            --tests ru.dikora.app.data.knowledge.KnowledgeIntegrityCatalogTest.missingBundleRemainsFailure \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.allBundledPhotosHaveMatchingReviewedAttribution \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.bundledVisualsAndPinsDecodeOffline \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.byteVerificationFailureHidesCoverOrAdditionalPhoto \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.coverMustBelongToRequestedArticleAndMatchItsDigest \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.everyBundledGalleryPassesByteVerification \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.galleryCapPreservesOrderAndCountsEveryOmittedRow \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.invalidGalleryRowsCannotHideValidAttributedCover \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.licenseMustMatchExactSupportedDeedVersion \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.licenseUrlLengthFollowsSourceLimit \
+            --tests ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities \
+            --tests ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest.cancellationOfPublicCatalogReadNeverOpensPersonalStore \
+            --tests ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest.privateStoreFailureCannotPreventPublicCatalogRead \
+            --tests ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest.publicCatalogNeverReadsOrIncludesPersonalNotesAndFlags \
+            --tests ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest.publicOfflineFallbackRetainsCatalogWarningsWithoutPersonalAccess \
+            --tests ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest.publicUpgradePreservesRetiredArticlesWithoutReadingTheirPersonalHistory \
+            --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest.everyR59CoverResolvesOfflineThroughProductionGallery \
+            --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest.v107SixSpeciesHaveRealAdditionalVerifiedPhotos \
+            --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest.v108AdditionalFishGalleriesHaveVerifiedDistinctImages \
+            --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest.v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos \
+            --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest.v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos \
+            --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest.v119SixThirdPhotosKeepOriginalOrderAndExactCredits \
+            --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest.v120ThreeCommonSpeciesHaveTwoAdditionalDistinctVerifiedPhotos \
+            --tests ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest.v122RuffCrucianAndGreatTitHaveTwoAdditionalDistinctVerifiedPhotos \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.catalogAndRetiredPersonalRecordsUseOnePersonalRead \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.catalogueCacheInvalidatesAcrossInstancesAndCorruption \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.catalogueUpdatePreservesStableIdsAndPersonalData \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.corruptedCatalogueAndPersonalDataAreNotOverwritten \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.damagedPersonalStorageDoesNotPreventOfflineReading \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.duplicateCatalogUpdatePreservesExistingArticles \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.favoriteAndPersonalNoteAreStoredAndCanBeReopened \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.firstLaunchCacheWriteFailureKeepsBundledArticlesReadable \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.openingArticleAddsItToRecentlyViewed \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.openingArticleDoesNotReloadWholeCatalogueForHistory \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.russianCatalogFacetsAndPhotosAreConsistent \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.searchIncludesStructuredRussianRegionsAndSubjects \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.searchRanksTitlesAndSupportsReorderedRussianWords \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.searchSortsStableIdsAndChecksCancellationDuringRanking \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.stableArticleOrderUsesIdForEquivalentRussianTitles \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.stableIdsDoNotChangeAcrossContentUpdate \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.syntheticCatalogSizesSupportCombinedSearch \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRepositoryTest.unreadableBundleWarnsWhenStoredCatalogRemainsReadable \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRussianSearchRegressionTest.curatedInflectionsReachRealCatalogNamesWithoutConflatingMooseAndSalmon \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRussianSearchRegressionTest.exactNamesAndAliasesKeepOriginalPriorityAndPunctuationStaysEmpty \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRussianSearchRegressionTest.inflectionFallbackPropagatesCancellation \
+            --tests ru.dikora.app.data.knowledge.KnowledgeRussianSearchRegressionTest.newInflectionRecallIsLimitedToCompleteSpeciesNamesNotBodyOrPrivateNotes \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.bodyScanningHonorsCancellation \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.bodyTermsCanMatchDifferentFieldsAndMissingTermRejects \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.exactScientificNameBeatsIncidentalMention \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.identicalRelevanceUsesStableExistingOrdering \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.punctuationAndCanonicalUnicodeMatchScientificAndRussianNames \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.punctuationOnlyQueryDoesNotShowEveryArticle \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.reorderedTermsAndUnicodeStillMatchAcrossFields \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.russianStressMarksDoNotHideExactTitleOrChangeRanking \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.stableIdSearchAcceptsHyphenAndSpaceVariants \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.stressNormalizationPreservesOtherMarksAndRussianShortI \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.stressWithYoAndHyphenRetainsExistingScopedFilters \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.structuredSubjectBeatsBodyMention \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.wholeBodyWordOutranksSubstringAndUnmatchedArticle \
+            --tests ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest.wholeTitleWordBeatsSubstringWithoutLosingRecall \
+            --tests ru.dikora.app.ui.R62IndexTest.narrowDarkGroupsAndEmptyResults \
+            --tests ru.dikora.app.ui.R62IndexTest.normalLightFavoriteAndNote \
+            --tests ru.dikora.app.ui.R62IndexTest.typoDoesNotConflateNames \
+            --tests ru.dikora.app.ui.ReleaseV102RootUiTest.newTopLevelDestinationsAndIndependentReferenceTabs \
+            --tests ru.dikora.app.ui.ReleaseV102RussianSpeciesSearchUiTest.activeReferenceOpensAnimalAndFishDetailsFromInflectedNames \
+            --tests ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest.singleVerifiedAssetHidesPaginationButRetainsAttribution \
+            --tests ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest.threeVerifiedAssetsSwipeGeometryAndCurrentAttributionAtLargeFont \
+            --tests ru.dikora.app.ui.ReleaseV109NatureLibraryUiTest.activeNatureLibraryShowsExactReviewedCountsAndValidatedThumbnailAtNative320dp200Percent \
+            --tests ru.dikora.app.ui.ReleaseV109NatureLibraryUxA11yUiTest.activeNatureLibraryExposesHeadingsWarningsTargetsAndSearchAtNative320dp200Percent \
+            --tests ru.dikora.app.ui.ReleaseV109NatureReviewTest.exactReviewedEditionAndProjectedContent \
+            --tests ru.dikora.app.ui.ReleaseV109NatureReviewTest.hiddenBodyIsNotReturnedAndUnreviewedEditionRejected
+          python3 - <<'PY'
+          import glob,json,xml.etree.ElementTree as ET
+          expected=json.loads('{"ru.dikora.app.data.knowledge.KnowledgeIntegrityCatalogTest": ["absentCatalogUsesBundleWithoutWriting", "corruptStoredCatalogDoesNotMasqueradeAsBundle", "existingCatalogDoesNotReadBundle", "missingBundleRemainsFailure"], "ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest": ["allBundledPhotosHaveMatchingReviewedAttribution", "bundledVisualsAndPinsDecodeOffline", "byteVerificationFailureHidesCoverOrAdditionalPhoto", "coverMustBelongToRequestedArticleAndMatchItsDigest", "everyBundledGalleryPassesByteVerification", "galleryCapPreservesOrderAndCountsEveryOmittedRow", "invalidGalleryRowsCannotHideValidAttributedCover", "licenseMustMatchExactSupportedDeedVersion", "licenseUrlLengthFollowsSourceLimit", "sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities"], "ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest": ["cancellationOfPublicCatalogReadNeverOpensPersonalStore", "privateStoreFailureCannotPreventPublicCatalogRead", "publicCatalogNeverReadsOrIncludesPersonalNotesAndFlags", "publicOfflineFallbackRetainsCatalogWarningsWithoutPersonalAccess", "publicUpgradePreservesRetiredArticlesWithoutReadingTheirPersonalHistory"], "ru.dikora.app.data.knowledge.KnowledgeR59BundledPhotosTest": ["everyR59CoverResolvesOfflineThroughProductionGallery", "v107SixSpeciesHaveRealAdditionalVerifiedPhotos", "v108AdditionalFishGalleriesHaveVerifiedDistinctImages", "v110ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos", "v111ThreeSpeciesHaveThreeVerifiedDistinctGalleryPhotos", "v119SixThirdPhotosKeepOriginalOrderAndExactCredits", "v120ThreeCommonSpeciesHaveTwoAdditionalDistinctVerifiedPhotos", "v122RuffCrucianAndGreatTitHaveTwoAdditionalDistinctVerifiedPhotos"], "ru.dikora.app.data.knowledge.KnowledgeRepositoryTest": ["catalogAndRetiredPersonalRecordsUseOnePersonalRead", "catalogueCacheInvalidatesAcrossInstancesAndCorruption", "catalogueUpdatePreservesStableIdsAndPersonalData", "catalogueUpgradeKeepsBundledArchiveFlagsAndPersonalNotes", "confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead", "corruptedCatalogueAndPersonalDataAreNotOverwritten", "damagedNumericCatalogAndPersonalFieldsAreRejectedWithoutOverwrite", "damagedPersonalStorageDoesNotPreventOfflineReading", "duplicateCatalogUpdatePreservesExistingArticles", "failedBundledUpgradeReportsOldRevisionAndPreservesPersonalData", "favoriteAndPersonalNoteAreStoredAndCanBeReopened", "firstLaunchCacheWriteFailureKeepsBundledArticlesReadable", "identifierMatchesCanonicalUnicodeWithoutTreatingSubstringsAsWords", "offlineIdentifierExplainsKnownAndUnknownTraitsAndComparisonIsBounded", "openingArticleAddsItToRecentlyViewed", "openingArticleDoesNotReloadWholeCatalogueForHistory", "personalStorageReopenKeepsOfflineBookmarkAndRecentTimestamp", "russianCatalogFacetsAndPhotosAreConsistent", "searchFindsTitlesAndFullArticleContent_andCategoryFilterWorks", "searchIncludesStructuredRussianRegionsAndSubjects", "searchRanksTitlesAndSupportsReorderedRussianWords", "searchSortsStableIdsAndChecksCancellationDuringRanking", "stableArticleOrderUsesIdForEquivalentRussianTitles", "stableIdsDoNotChangeAcrossContentUpdate", "syntheticCatalogSizesSupportCombinedSearch", "unreadableBundleWarnsWhenStoredCatalogRemainsReadable"], "ru.dikora.app.data.knowledge.KnowledgeRussianSearchRegressionTest": ["curatedInflectionsReachRealCatalogNamesWithoutConflatingMooseAndSalmon", "exactNamesAndAliasesKeepOriginalPriorityAndPunctuationStaysEmpty", "inflectionFallbackPropagatesCancellation", "newInflectionRecallIsLimitedToCompleteSpeciesNamesNotBodyOrPrivateNotes"], "ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest": ["bodyScanningHonorsCancellation", "bodyTermsCanMatchDifferentFieldsAndMissingTermRejects", "exactScientificNameBeatsIncidentalMention", "identicalRelevanceUsesStableExistingOrdering", "punctuationAndCanonicalUnicodeMatchScientificAndRussianNames", "punctuationOnlyQueryDoesNotShowEveryArticle", "reorderedTermsAndUnicodeStillMatchAcrossFields", "russianStressMarksDoNotHideExactTitleOrChangeRanking", "stableIdSearchAcceptsHyphenAndSpaceVariants", "stressNormalizationPreservesOtherMarksAndRussianShortI", "stressWithYoAndHyphenRetainsExistingScopedFilters", "structuredSubjectBeatsBodyMention", "wholeBodyWordOutranksSubstringAndUnmatchedArticle", "wholeTitleWordBeatsSubstringWithoutLosingRecall"], "ru.dikora.app.ui.R62IndexTest": ["narrowDarkGroupsAndEmptyResults", "normalLightFavoriteAndNote", "typoDoesNotConflateNames"], "ru.dikora.app.ui.ReleaseV102RootUiTest": ["newTopLevelDestinationsAndIndependentReferenceTabs"], "ru.dikora.app.ui.ReleaseV102RussianSpeciesSearchUiTest": ["activeReferenceOpensAnimalAndFishDetailsFromInflectedNames"], "ru.dikora.app.ui.ReleaseV107SpeciesGalleryUiTest": ["singleVerifiedAssetHidesPaginationButRetainsAttribution", "threeVerifiedAssetsSwipeGeometryAndCurrentAttributionAtLargeFont"], "ru.dikora.app.ui.ReleaseV109NatureLibraryUiTest": ["activeNatureLibraryShowsExactReviewedCountsAndValidatedThumbnailAtNative320dp200Percent"], "ru.dikora.app.ui.ReleaseV109NatureLibraryUxA11yUiTest": ["activeNatureLibraryExposesHeadingsWarningsTargetsAndSearchAtNative320dp200Percent"], "ru.dikora.app.ui.ReleaseV109NatureReviewTest": ["exactReviewedEditionAndProjectedContent", "hiddenBodyIsNotReturnedAndUnreviewedEditionRejected"]}')
+          want={(k,n) for k,ns in expected.items() for n in ns}
+          got=set()
+          for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(p).getroot().findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in got and key in want
+                  assert not any(c.find(x) is not None for x in ('failure','error','skipped'))
+                  got.add(key)
+          assert got==want
+          print('R62_INDEPENDENT_GREEN exact82 pass82 classes14 noPackaging1')
+          PY
+      - name: Repeat isolated R62 class twice without weakening assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in 1 2; do
+            bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --rerun --tests 'ru.dikora.app.ui.R62IndexTest'
+            python3 - <<'PY'
+          import glob,xml.etree.ElementTree as ET
+          cases=[c for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml') for c in ET.parse(p).getroot().findall('testcase')]
+          assert len(cases)==3 and all(c.attrib['classname']=='ru.dikora.app.ui.R62IndexTest' and not any(c.find(x) is not None for x in ('failure','error','skipped')) for c in cases)
+          print('R62_COLD_CLASS_GREEN exact3 pass3')
+          PY
+          done
+      - name: Lint without packaging
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not any(x.attrib.get('severity','').lower() in ('error','fatal') for x in issues)
+          print('R62_INDEPENDENT_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
