@@ -1,0 +1,63 @@
+name: DALVETER V213 favorite identity isolation GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v213-favorite-identity-green-20261231']
+    paths: ['.github/workflows/petro-v213-favorite-identity-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-green:
+    if: github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == 'fbee312d6e12cafa15dbfde223aa2a3b70f614e7' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin unchanged production and test contract
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'fbee312d6e12cafa15dbfde223aa2a3b70f614e7'
+          test "$(git rev-parse HEAD^^)" = '65b21e7b15b1fb4ef5b1c7aadf7e1d66925146df'
+          test "$(git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort)" = "$(printf '%s\n' app/src/main/java/ru/dikora/app/ui/screens/ReferenceFavorites.kt app/src/test/java/ru/dikora/app/ui/V213FavoriteRoundTripUiTest.kt)"
+          test "$(git rev-parse HEAD^:app/src/main/java/ru/dikora/app/ui/screens/ReferenceFavorites.kt)" = e50b8c0b82bcba27bc0ae3ec972119d43cc11292
+          test "$(git rev-parse HEAD^:app/src/test/java/ru/dikora/app/ui/V213FavoriteRoundTripUiTest.kt)" = 82dfd48e955831494480119e1b4b49ad0919f213
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53009725069" | jq -e '.head_sha=="4f6fea3d41ed6e66231398bf93fd67ca57d6b965" and .conclusion=="success"' >/dev/null
+          git checkout --detach 'fbee312d6e12cafa15dbfde223aa2a3b70f614e7'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V211FavoriteIdentityUiTest.kt)" = ef200c10fccbbe5ff4e3a5ddb21944539e813f97
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = '0ba659b482b74d0f8e597deafb6599b09580d43b'
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+
+      - name: Verify two identity regressions and durable note-preserving favorite roundtrip
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V211FavoriteIdentityUiTest' --tests 'ru.dikora.app.ui.V213FavoriteRoundTripUiTest'
+          python3 - <<'PY'
+          import glob,xml.etree.ElementTree as ET
+          expected={('ru.dikora.app.ui.V211FavoriteIdentityUiTest','failedReadCannotLeakWarningToAnotherArticle'),('ru.dikora.app.ui.V211FavoriteIdentityUiTest','pendingReadDoesNotLockAnotherArticle'),('ru.dikora.app.ui.V213FavoriteRoundTripUiTest','favoriteRoundTripPreservesNote')}
+          seen=set()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(f).getroot().findall('testcase'):
+                  k=c.attrib['classname'],c.attrib['name']
+                  assert k not in seen and not any(c.find(t) is not None for t in ('failure','error','skipped')),k
+                  seen.add(k)
+          assert seen==expected,(seen-expected,expected-seen)
+          print('V213_FAVORITE_IDENTITY_GREEN exact3 pass3 noActiveRoute1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
