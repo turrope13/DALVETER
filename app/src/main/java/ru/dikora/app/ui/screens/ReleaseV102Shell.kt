@@ -76,7 +76,7 @@ private fun ReleaseV102IconBadge(tab: ReleaseV102Tab, selected: Boolean) {
             ReleaseV102Tab.REFERENCE -> Icons.AutoMirrored.Outlined.MenuBook
             ReleaseV102Tab.SETTINGS -> Icons.Outlined.Settings
         }
-        Icon(vector, contentDescription = null, modifier = Modifier.size(26.dp)
+        Icon(vector, contentDescription = null, modifier = Modifier.size(24.dp)
             .testTag("v104-rendered-icon-" + tab.name),
             tint = if (selected) tokens.actionInk else tokens.iconInk)
         return
@@ -129,7 +129,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
     Surface(
         color = dockColor,
         tonalElevation = 0.dp,
-        shadowElevation = surfaces.dockShadow,
+        shadowElevation = if (referenceDock) 0.dp else surfaces.dockShadow,
     ) {
         Column(Modifier.fillMaxWidth()) {
             HorizontalDivider(color = tokens.hairline, thickness = DalveterStroke.hairline)
@@ -144,7 +144,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                 val density = LocalDensity.current
                 val measurer = rememberTextMeasurer()
                 val style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 10.5.sp,
+                    fontSize = 11.sp,
                     lineHeight = 14.sp,
                     textAlign = TextAlign.Center,
                 )
@@ -182,12 +182,12 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                                 BoxWithConstraints(
                                     Modifier
                                         .weight(if (equalCells) 1f else required.getValue(item).value)
-                                        .heightIn(min = if (compact) 48.dp else if (referenceDock) 58.dp else 66.dp)
+                                        .heightIn(min = if (compact) 48.dp else if (referenceDock) 60.dp else 66.dp)
                                         .background(
                                             if (referenceDock && item == selected) tokens.actionFill
                                             else if (compact && item == selected) tokens.accent.copy(alpha = 0.12f)
                                             else Color.Transparent,
-                                            RoundedCornerShape(if (referenceDock) 18.dp else 14.dp),
+                                            RoundedCornerShape(if (referenceDock) 16.dp else 14.dp),
                                         )
                                         .selectable(selected = item == selected, enabled = enabled, role = Role.Tab, onClick = { onSelect(item) })
                                         .padding(horizontal = 2.dp, vertical = 5.dp)
@@ -213,7 +213,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         verticalArrangement = Arrangement.spacedBy(3.dp),
                                     ) {
-                                        if (!compact) ReleaseV102IconBadge(item, item == selected)
+                                        if (!compact || referenceDock) ReleaseV102IconBadge(item, item == selected)
                                         Text(
                                             text = item.label,
                                             modifier = Modifier.fillMaxWidth().heightIn(min = minHeight),
