@@ -514,7 +514,8 @@ internal fun WeatherHubScreen(
                 WeatherHubTab.WEEKLY -> {
                     activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
                     val loc = if (gpsWeather != null) gpsWeather.cell.location(gpsWeather.forecast.fetchedAt) else center?.location()
-                    val outlook = if (activeForecast != null && loc != null && gpsWeather?.stale != true && displayState !is WeatherUiState.StaleOffline) {
+                    val historical = gpsWeather?.stale ?: (displayState is WeatherUiState.StaleOffline)
+                    val outlook = if (activeForecast != null && loc != null && !historical) {
                         activeForecast.outlook(loc, nowMs, resolvedZone.zoneId)
                     } else null
                     if (outlook == null) {
