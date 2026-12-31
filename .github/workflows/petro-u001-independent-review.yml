@@ -1,0 +1,110 @@
+name: DALVETER U001 independent review
+on:
+  push:
+    branches: ['integration/dalveter-u001-independent-review-20261231']
+    paths: ['.github/workflows/petro-u001-independent-review.yml']
+permissions:
+  contents: read
+jobs:
+  u001-review:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c70db2b3e1d9f168e120c5343f8e27afdb78c739' && github.event.after == github.sha &&
+      github.event.created == false && github.event.forced == false && github.event.deleted == false &&
+      startsWith(github.event.head_commit.message, '[u001-independent-review]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Exact donor identity
+        id: admit
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=c70db2b3e1d9f168e120c5343f8e27afdb78c739
+          BASE=c2f42eb4907f59075339c835a798dba760a05e2d
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git merge-base "$BASE" "$SOURCE")" = "$BASE"
+          test "$(git rev-list --count "$BASE..$SOURCE")" -eq 5
+          test "$(git diff --name-only "$BASE" "$SOURCE" | wc -l)" -eq 18
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-u001-independent-review.yml
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/map/V1FieldMapScreen.kt)" = e88fba97b134ecf5b22bf0e9aa5f13289373be5a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = f0608342e3bbeca16cbf3e5595b58eb7c962364e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = 4f03e0fb7d5c63d20801d10479ca27c70246199b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt)" = 33307f8338734ec2eea32eb4cc8afbf414ae8542
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/MapFieldTools.kt)" = 610a23dec81feb59131d1f897208c261ec22cd23
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Settings.kt)" = d957cc987bd811bcf68d0c454aea091c83eb5844
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt)" = a703aa5b2bd011f5abab9b4cba50c047d5f5b955
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = fec1383467af3d811d050fde2049d02cdd3e7804
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV110OrdinaryGearScreen.kt)" = eede80a8213d259e802dbc4e773cd883eddca2ab
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt)" = 0b9c4e153dcc3cefef0cb5ec09463b6b4099d5b8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1PreparationScreen.kt)" = aa7f841f867230b566d6b10846567118744439bc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1Shell.kt)" = ee732db54e578dbaf3dc51f6822a67bc8a8a5fec
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = 548b840a122d8f0dcfef6e28c19c45f6624b853d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterActionGrid.kt)" = 623973500577719cdd29c42e294010cc65a478cf
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterDesignTokens.kt)" = 840880f4b7591fd459be0682f1ec7bd129f93a7c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/U001JourneyTest.kt)" = 94af7ab8e4c40ba81bc1a7ab24619de81e2370ee
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/U001MatrixTest.kt)" = 5d38d9f0991e5038fd99a09c4fb777424c654731
+          test "$(git rev-parse HEAD:gradle/u001.init.gradle)" = 068c65ea6428be38633491e4a98668ede7aabdbe
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = 2a98317bc4987ab9502f2b8adf5a26052100e0c3
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo U001_SOURCE_HASHES_18_PASS
+      - name: Exact 17 U001 donor tests without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/u001.init.gradle \
+            :app:testDebugUnitTest --rerun --tests 'ru.dikora.app.ui.U001JourneyTest' --tests 'ru.dikora.app.ui.U001MatrixTest'
+          python3 - <<'PY'
+          import hashlib,glob,json,xml.etree.ElementTree as ET
+          expected={(k,m) for k,v in json.loads("{\"ru.dikora.app.ui.U001JourneyTest\":[\"destinations\",\"preparation\",\"moreScreens\",\"journal\"],\"ru.dikora.app.ui.U001MatrixTest\":[\"w320x1light\",\"w320x1dark\",\"w320x2light\",\"w320x2dark\",\"w390x1light\",\"w390x1dark\",\"w390x2light\",\"w390x2dark\",\"w600x1light\",\"w600x1dark\",\"w600x2light\",\"w600x2dark\",\"landscapeBack\"]}").items() for m in v}
+          assert len(expected)==17
+          ids=set()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  k=(case.attrib['classname'],case.attrib['name']); assert k not in ids,k
+                  assert not any(case.find(tag) is not None for tag in ('failure','error','skipped')),k
+                  ids.add(k)
+          assert ids==expected,(ids-expected,expected-ids)
+          digest=hashlib.sha256(('\n'.join(c+'#'+n for c,n in sorted(ids))+'\n').encode()).hexdigest()
+          print('U001_ANDROID_CASE_IDS_SHA256 '+digest)
+          print('U001_INDEPENDENT_ANDROID_GREEN exact17 pass17 classes2 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Android lint without packaging
+        if: ${{ always() && steps.admit.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          items=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not any(i.get('severity') in ('Error','Fatal') for i in items)
+          print('U001_INDEPENDENT_LINT_GREEN error0 fatal0 total='+str(len(items)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
