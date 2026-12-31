@@ -1,6 +1,16 @@
 package ru.dikora.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import ru.dikora.app.ui.theme.DikoraAssetImage
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -98,6 +109,7 @@ internal fun ReleaseV2HomeScreen(
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
     var openError by remember { mutableStateOf(false) }
+    var expandedNews by rememberSaveable { mutableStateOf<String?>(null) }
 
     Column(
         modifier
@@ -124,61 +136,69 @@ internal fun ReleaseV2HomeScreen(
                 color = tokens.mutedInk,
                 modifier = Modifier.testTag("release-v2-news-snapshot"),
             )
+            Text("Фото: иллюстрации, не материалы событий", style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
         }
 
-        releaseV2OfficialNews.forEachIndexed { index, news ->
-            DalveterEditorialCard(
-                modifier = Modifier.testTag("release-v2-news-${news.id}"),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(DalveterSpacing.sm),
-                elevated = index == 0,
-                accentRailColor = if (index == 0) tokens.accent else null,
-            ) {
-                Text(
-                    text = "${news.category} · ${news.publishedOn.split('-').reversed().joinToString(".")}",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = tokens.accentText,
-                )
-                Text(
-                    text = news.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = tokens.ink,
-                )
-                Text(
-                    text = news.summary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = tokens.mutedInk,
-                )
-                Surface(
-                    shape = RoundedCornerShape(DalveterRadius.control),
-                    color = surfaces.cardSubtle,
-                    border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
-                ) {
-                    TextButton(
-                        onClick = {
-                            openError = runCatching {
-                                if (openNewsUrl != null) openNewsUrl(news.url) else uriHandler.openUri(news.url)
-                            }.isFailure
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("release-v2-news-${news.id}-source"),
-                    ) {
-                        Text(
-                            text = "${news.source}: открыть источник",
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = tokens.ink,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                            contentDescription = null,
-                            tint = tokens.accentText,
-                            modifier = Modifier.size(16.dp),
-                        )
+        Surface(
+            shape = RoundedCornerShape(DalveterRadius.card),
+            color = surfaces.cardElevated,
+            modifier = Modifier.fillMaxWidth().testTag("v145-news-feed"),
+        ) {
+            Column(Modifier.padding(horizontal = 10.dp)) {
+                releaseV2OfficialNews.forEachIndexed { index, news ->
+                    if (index > 0) HorizontalDivider(color = tokens.hairline, thickness = DalveterStroke.hairline)
+                    Column(Modifier.fillMaxWidth().testTag("release-v2-news-${news.id}")) {
+                        val expanded = expandedNews == news.id
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            val compact = maxWidth < 300.dp || LocalDensity.current.fontScale >= 1.5f
+                            Row(
+                                Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                    .testTag("v145-news-row-${news.id}")
+                                    .clickable(role = Role.Button, onClickLabel = if (expanded) "Свернуть подробности" else "Подробнее") {
+                                        expandedNews = if (expanded) null else news.id
+                                    }.padding(vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                if (!compact) DikoraAssetImage(
+                                    assetPath = "images/dalveter/v145/news/${news.id}.webp",
+                                    contentDescription = null,
+                                    modifier = Modifier.size(72.dp).testTag("v145-news-photo-${news.id}"),
+                                    shape = RoundedCornerShape(12.dp), maxEdge = 256,
+                                )
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    Text(news.category, style = MaterialTheme.typography.labelMedium,
+                                        color = tokens.accentText, fontWeight = FontWeight.SemiBold)
+                                    Text(news.title, style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold, color = tokens.ink)
+                                    TextButton(
+                                        onClick = {
+                                            openError = runCatching {
+                                                if (openNewsUrl != null) openNewsUrl(news.url) else uriHandler.openUri(news.url)
+                                            }.isFailure
+                                        },
+                                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                            .testTag("release-v2-news-${news.id}-source"),
+                                        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+                                    ) {
+                                        Text("${news.source} · ${news.publishedOn.split('-').reversed().joinToString(".")}",
+                                            modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
+                                            color = tokens.accentText)
+                                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = "Открыть источник",
+                                            tint = tokens.accentText, modifier = Modifier.size(14.dp))
+                                    }
+                                }
+                                Surface(shape = CircleShape, color = surfaces.cardSubtle, modifier = Modifier.size(34.dp)) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Icon(Icons.Rounded.KeyboardArrowRight, contentDescription = null,
+                                            tint = tokens.ink, modifier = Modifier.size(20.dp))
+                                    }
+                                }
+                            }
+                        }
+                        if (expanded) Text(news.summary, modifier = Modifier.padding(vertical = 4.dp)
+                            .testTag("v145-news-detail-${news.id}"), style = MaterialTheme.typography.bodyMedium, color = tokens.mutedInk)
+
                     }
                 }
             }

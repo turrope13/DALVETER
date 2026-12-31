@@ -46,7 +46,11 @@ internal fun MapToolsCard(open: () -> Unit) {
 }
 
 @Composable
-internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit) {
+internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit) =
+    MapFieldTools(page, navigate, null)
+
+@Composable
+internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit, onOpenPreparation: (() -> Unit)?) {
     key(page) {
         Column(
             Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp)
@@ -69,6 +73,7 @@ internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit) 
                         },
                         enabled = true,
                     )
+                    onOpenPreparation?.let { ReleaseV104TripCard(it) }
                     Text("Компас и барометр зависят от датчиков устройства. Координаты вводятся вручную.",
                         style = MaterialTheme.typography.bodyMedium)
                 }

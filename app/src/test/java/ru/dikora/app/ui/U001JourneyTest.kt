@@ -75,7 +75,9 @@ class U001JourneyTest {
     @Test fun preparation() {
         assumeTrue(BuildConfig.DALVETER_RELEASE_NEXT)
         compose.setContent { DikoraApp() }
-        compose.onNodeWithText("Подготовка к выезду").performClick()
+        compose.onNodeWithTag("release-v102-tab-MAP").performClick().assertIsSelected()
+        compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performClick()
+        compose.onNodeWithTag("v102-open-preparation").performScrollTo().performClick()
         compose.onNodeWithTag("v1-preparation-scroll").assertExists()
         shot("PREP")
         compose.onNodeWithTag("v110-gear-open").performClick()
@@ -104,7 +106,9 @@ class U001JourneyTest {
     @Test fun journal() {
         assumeTrue(BuildConfig.DALVETER_RELEASE_NEXT)
         compose.setContent { DikoraApp() }
-        compose.onNodeWithTag("v102-open-preparation").performClick()
+        compose.onNodeWithTag("release-v102-tab-MAP").performClick().assertIsSelected()
+        compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performClick()
+        compose.onNodeWithTag("v102-open-preparation").performScrollTo().performClick()
         compose.onNodeWithTag("v1-preparation-scroll").performScrollToNode(hasTestTag("v111-journal-open"))
         compose.onNodeWithTag("v111-journal-open").assertIsEnabled().performClick()
         compose.onNodeWithTag("v111-journal-list").assertExists()

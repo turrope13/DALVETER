@@ -1,0 +1,47 @@
+[
+  {
+    "id": "astrakhan-checks",
+    "asset": "images/dalveter/v145/news/astrakhan-checks.webp",
+    "sha256": "cb6fd5631fcc48b457b085a2d3aa82cf7bd4f5777baf9c3e3bd8874eb544014a",
+    "bytes": 19976,
+    "origin": "Original AI-generated decorative illustration by OpenAI ImageGen for DALVETER, 2026-12-31",
+    "original_sha256": "be19f9365db687db510b6db77eb10eb0978bacce7ceaec21690ba7007165be62",
+    "purpose": "Generic category illustration; not a photograph of event, species identification, or evidence of news"
+  },
+  {
+    "id": "digital-atlas",
+    "asset": "images/dalveter/v145/news/digital-atlas.webp",
+    "sha256": "a59d3ac760306d5980326443bcf6f78ee2808338650adae4a9c3703fcd22c929",
+    "bytes": 9366,
+    "origin": "Original AI-generated decorative illustration by OpenAI ImageGen for DALVETER, 2026-12-31",
+    "original_sha256": "ea6a5e6f53369d8ff59622a51ea31dfbe9e8809f645d29aeafaf3f2cd882487e",
+    "purpose": "Generic category illustration; not a photograph of event, species identification, or evidence of news"
+  },
+  {
+    "id": "far-east-rules",
+    "asset": "images/dalveter/v145/news/far-east-rules.webp",
+    "sha256": "211fd51d3edf4459c1dcda326fc16313ee9a92271e03cab94271740366bb3fbc",
+    "bytes": 12338,
+    "origin": "Original AI-generated decorative illustration by OpenAI ImageGen for DALVETER, 2026-12-31",
+    "original_sha256": "e8edd2345fbb304bd67de2c3f9ce581e4802589628dd0aef9ec96daa9760c236",
+    "purpose": "Generic category illustration; not a photograph of event, species identification, or evidence of news"
+  },
+  {
+    "id": "hunt-legal-education",
+    "asset": "images/dalveter/v145/news/hunt-legal-education.webp",
+    "sha256": "333afd525dafcdaafb8b77b2225a09f2943e8155b0010ff5cc95e6835d288d4e",
+    "bytes": 17620,
+    "origin": "Original AI-generated decorative illustration by OpenAI ImageGen for DALVETER, 2026-12-31",
+    "original_sha256": "3c389a8452ebd90e7c2339ff2d19f8406d34bd7687d630ae148d1f5b583e4be9",
+    "purpose": "Generic category illustration; not a photograph of event, species identification, or evidence of news"
+  },
+  {
+    "id": "weather-hero",
+    "asset": "images/dalveter/v145/weather-hero.webp",
+    "sha256": "b58e5aef44a71103cec39f7c1b48b7d159ff43fcb5cd41e6899eb8b515d84f05",
+    "bytes": 50998,
+    "origin": "Original AI-generated decorative illustration by OpenAI ImageGen for DALVETER, 2026-12-31",
+    "original_sha256": "c97d8eec9a00a150f23a735b225c8239bd59ce74ecdca325cbace79ba52835f0",
+    "purpose": "Generic atmospheric landscape, not forecast or current weather observation"
+  }
+]

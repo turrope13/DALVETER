@@ -30,12 +30,15 @@ class ReleaseV104VisualUiTest {
         compose.setContent { DikoraApp() }
         compose.onNodeWithTag("v104-editorial-weather-hero").assertIsDisplayed()
         compose.onNodeWithText("Источник прогноза не подключён").assertIsDisplayed()
-        compose.onNodeWithTag("v102-open-preparation").assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("v102-open-preparation").assertDoesNotExist()
         compose.onNodeWithText("Новости и изменения").assertIsDisplayed()
         compose.onNodeWithText("Проверка соблюдения правил охоты").assertIsDisplayed()
         for (tab in listOf("HOME", "MAP", "COMMUNITY", "REFERENCE", "SETTINGS")) {
             compose.onNodeWithTag("v104-rendered-icon-$tab", useUnmergedTree = true).assertExists()
         }
+        compose.onNodeWithTag("release-v102-tab-MAP").performClick().assertIsSelected()
+        compose.onNodeWithTag("map-tools-open").performScrollTo().performClick()
+        compose.onNodeWithTag("v102-open-preparation").performScrollTo().assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(48.dp)
         compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick().assertIsSelected()
         compose.onNodeWithTag("release-v106-reference-hub").assertIsDisplayed()
         compose.onNodeWithTag("release-v102-reference-ANIMALS").performClick()

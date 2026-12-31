@@ -338,7 +338,7 @@ internal fun ReleaseV102Shell(
     BackHandler(enabled = tab != ReleaseV102Tab.HOME || preparing) {
         if (navigationLock?.value == true) return@BackHandler
         when {
-            tab == ReleaseV102Tab.HOME && preparing -> preparing = false
+            preparing && (tab == ReleaseV102Tab.HOME || tab == ReleaseV102Tab.MAP) -> preparing = false
             tab == ReleaseV102Tab.MAP && mapTool != null -> mapTool = mapTool?.parent()
             tab == ReleaseV102Tab.MAP && grounds -> grounds = false
             tab == ReleaseV102Tab.MAP && routes -> routes = false
@@ -361,7 +361,7 @@ internal fun ReleaseV102Shell(
                     // Pocket Casts pattern: tapping the active tab resets its inner stack to root
                     when (item) {
                         ReleaseV102Tab.HOME -> preparing = false
-                        ReleaseV102Tab.MAP -> grounds = false
+                        ReleaseV102Tab.MAP -> { grounds = false; preparing = false }
                         ReleaseV102Tab.REFERENCE -> referenceSection = null
                         else -> Unit
                     }
@@ -385,7 +385,11 @@ internal fun ReleaseV102Shell(
                             preparationContent { if (navigationLock?.value != true) preparing = false }
                         }
                     } else holder.SaveableStateProvider("home") { homeContent { preparing = true } }
-                    ReleaseV102Tab.MAP -> if (routes) holder.SaveableStateProvider("routes") {
+                    ReleaseV102Tab.MAP -> if (preparing) holder.SaveableStateProvider("preparation") {
+                        Box(Modifier.fillMaxSize().consumeWindowInsets(padding)) {
+                            preparationContent { if (navigationLock?.value != true) preparing = false }
+                        }
+                    } else if (routes) holder.SaveableStateProvider("routes") {
                         // This Box is already inset by Scaffold's padding above. Tell the route
                         // editor's IME modifier which portion has already been consumed.
                         Box(Modifier.fillMaxSize().consumeWindowInsets(padding)) {
@@ -396,7 +400,9 @@ internal fun ReleaseV102Shell(
                     } else {
                         val page = mapTool
                         if (page != null) {
-                            MapFieldTools(page) { mapTool = it }
+                            MapFieldTools(page, { mapTool = it }, {
+                                if (navigationLock?.value != true) preparing = true
+                            })
                         } else holder.SaveableStateProvider("map") {
                             mapContent({ grounds = true }, { mapTool = MapToolPage.MENU },
                                 { if (navigationLock?.value != true) routes = true })

@@ -31,11 +31,15 @@ class ReleaseV111LocalJournalRootUiTest {
         assertTrue("Run with -PdalveterReleaseNext=true; do not skip this contract", BuildConfig.DALVETER_RELEASE_NEXT)
         compose.setContent { DikoraApp() }
         assertFiveTabs()
+        compose.onNodeWithTag("release-v102-tab-MAP").performClick().assertIsSelected()
+        compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performClick()
         compose.onNodeWithTag("v102-open-preparation").performScrollTo().performClick()
         val prep = compose.onNodeWithTag("v1-preparation-scroll").assertExists()
         prep.performScrollToNode(hasTestTag("v110-gear-open"))
         compose.onNodeWithTag("v110-gear-open").assertIsDisplayed().assertHasClickAction().assertHeightIsAtLeast(48.dp)
         back()
+        compose.onNodeWithTag("map-tools-back").assertExists()
+        compose.onNodeWithTag("release-v102-tab-HOME").performClick().assertIsSelected()
         compose.onNodeWithTag("v104-editorial-weather-hero").assertExists()
         assertFiveTabs()
     }
@@ -101,6 +105,8 @@ class ReleaseV111LocalJournalRootUiTest {
         back()
         compose.onNodeWithTag("v1-preparation-scroll").assertExists()
         back()
+        compose.onNodeWithTag("map-tools-back").assertExists()
+        compose.onNodeWithTag("release-v102-tab-HOME").performClick().assertIsSelected()
         compose.onNodeWithTag("v104-editorial-weather-hero").assertExists()
         assertFiveTabs()
         openDiary()
@@ -127,6 +133,8 @@ class ReleaseV111LocalJournalRootUiTest {
     }
 
     private fun openDiary() {
+        compose.onNodeWithTag("release-v102-tab-MAP").performClick().assertIsSelected()
+        compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performClick()
         compose.onNodeWithTag("v102-open-preparation").performScrollTo().performClick()
         val prep = compose.onNodeWithTag("v1-preparation-scroll").assertExists()
         prep.performScrollToNode(hasTestTag("v111-journal-open"))

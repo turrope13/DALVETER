@@ -129,7 +129,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
         } else ReleaseV102Shell(
             profileRegionId = settings.homeRegionId,
             navigationLock = shellNavigationLock,
-            homeContent = { openPreparation ->
+            homeContent = { _ ->
                 // Local cache only, exactly as in the weather hub. Tick only while this
                 // destination is mounted and resumed; never refresh or send region/GPS data.
                 val homeNow = if (weatherNowOverride != null) weatherNowOverride else {
@@ -160,7 +160,6 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                     }
                     ReleaseV2HomeScreen(
                         onOpenWeather = { weatherOpen = true },
-                        onOpenPreparation = openPreparation,
                         weatherUiState = state,
                         weatherRegionId = region,
                         weatherNowMs = homeNow,
@@ -228,7 +227,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                         onBack = { if (!gearWriteBusy.value) gearOpen = false })
                 } else Column(Modifier.fillMaxSize()) {
                     Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        DalveterBackAction(label = "На главную", onClick = close)
+                        DalveterBackAction(label = "К инструментам", onClick = close)
                     }
                     Box(Modifier.fillMaxWidth().weight(1f)) {
                         ReleaseV1PreparationScreen(

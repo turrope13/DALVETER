@@ -44,6 +44,8 @@ class ReleaseV110OrdinaryGearGuardUiTest {
     private fun open(app: Context, storage: GearStorage) {
         val repository = GearRepository(storage, InternalGearPhotoStorage(app))
         compose.setContent { ReleaseV102App(app, LocalStore(app), gearRepositoryOverride = repository) }
+        compose.onNodeWithTag("release-v102-tab-MAP").performClick().assertIsSelected()
+        compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performClick()
         compose.onNodeWithTag("v102-open-preparation").performScrollTo().performClick()
         compose.onNodeWithTag("v1-preparation-scroll").performScrollToNode(hasTestTag("v110-gear-open"))
         compose.onNodeWithTag("v110-gear-open").performClick()

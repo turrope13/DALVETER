@@ -54,6 +54,8 @@ class ReleaseV110OrdinaryGearRootUiTest {
             for (tab in listOf("HOME", "MAP", "COMMUNITY", "REFERENCE", "SETTINGS")) {
                 compose.onNodeWithTag("release-v102-tab-$tab").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
             }
+            compose.onNodeWithTag("release-v102-tab-MAP").performClick().assertIsSelected()
+            compose.onNodeWithTag("map-tools-open").performScrollTo().assertHasClickAction().performClick()
             compose.onNodeWithTag("v102-open-preparation").performScrollTo().performClick()
             val checklist = compose.onNodeWithTag("v1-preparation-scroll")
             checklist.performScrollToNode(hasTestTag("v110-gear-open"))
@@ -92,6 +94,8 @@ class ReleaseV110OrdinaryGearRootUiTest {
             compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
             compose.onNodeWithTag("v1-preparation-scroll").assertExists()
             compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+            compose.onNodeWithTag("map-tools-back").assertExists()
+            compose.onNodeWithTag("release-v102-tab-HOME").performClick().assertIsSelected()
             compose.onNodeWithTag("v104-editorial-weather-hero").assertExists()
             for (tab in listOf("HOME", "MAP", "COMMUNITY", "REFERENCE", "SETTINGS")) {
                 compose.onNodeWithTag("release-v102-tab-$tab").assertExists()
