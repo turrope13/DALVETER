@@ -340,10 +340,10 @@ class WeatherCache:
                     "SELECT last_reserved, blocked_until FROM global_rate WHERE id=1"
                 ).fetchone()
                 total = con.execute(
-                    "SELECT COUNT(*) FROM cache WHERE raw IS NOT NULL"
+                    "SELECT COUNT(*) FROM cache WHERE region GLOB 'RU-*' AND raw IS NOT NULL"
                 ).fetchone()[0]
                 fresh = con.execute(
-                    "SELECT COUNT(*) FROM cache WHERE raw IS NOT NULL AND fetched <= ? AND expires > ?",
+                    "SELECT COUNT(*) FROM cache WHERE region GLOB 'RU-*' AND raw IS NOT NULL AND fetched <= ? AND expires > ?",
                     (now, now),
                 ).fetchone()[0]
             return 200, {
@@ -416,6 +416,10 @@ class WeatherCache:
                 self._inflight.pop(region, None)
             leader.event.set()
 
+    def _admit_reservation(self, con, region: str, row, now: int) -> bool:
+        """Fixed city allowlist needs no extra quota; optional cell lab may bound rows here."""
+        return True
+
     def _get_leader(self, region: str) -> tuple[int, dict]:
         now = self.clock()
         try:
@@ -429,6 +433,8 @@ class WeatherCache:
                     "SELECT last_reserved, blocked_until FROM global_rate WHERE id=1"
                 ).fetchone()
                 if now < max(last + GLOBAL_MIN_INTERVAL_MS, blocked, row["next_allowed"] if row else 0):
+                    return 503, UNAVAILABLE
+                if not self._admit_reservation(con, region, row, now):
                     return 503, UNAVAILABLE
                 reservation = now + MIN_INTERVAL
                 con.execute(
