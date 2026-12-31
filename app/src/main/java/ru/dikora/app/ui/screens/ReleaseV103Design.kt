@@ -64,15 +64,15 @@ internal fun ReleaseV103Masthead() {
                 ) {
                     Text(
                         text = "DALVETER",
-                        fontSize = if (compact) 20.sp else if (reference) 30.sp else 24.sp,
-                        lineHeight = if (compact) 26.sp else if (reference) 36.sp else 30.sp,
+                        fontSize = if (compact) 20.sp else if (reference) 27.sp else 24.sp,
+                        lineHeight = if (compact) 26.sp else if (reference) 33.sp else 30.sp,
                         letterSpacing = if (compact) 0.5.sp else 0.9.sp,
                         fontWeight = FontWeight.Black,
                         color = tokens.ink,
                         maxLines = 1,
                         softWrap = false,
                     )
-                    Canvas(Modifier.size(if (compact) 22.dp else if (reference) 34.dp else 28.dp, if (compact) 16.dp else if (reference) 24.dp else 20.dp)) {
+                    Canvas(Modifier.size(if (compact) 22.dp else if (reference) 31.dp else 28.dp, if (compact) 16.dp else if (reference) 22.dp else 20.dp)) {
                         val mark = Path().apply {
                             moveTo(0f, size.height)
                             lineTo(size.width * .25f, size.height * .33f)

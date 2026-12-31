@@ -141,47 +141,28 @@ internal fun ReleaseV104WeatherHero(
                     is WeatherUiState.ClockError -> "Ошибка часов"
                     else -> "Нет источника"
                 }
-                Surface(shape = RoundedCornerShape(18.dp), color = Color(0xE6254637)) {
-                    Text("Иллюстрация · не прогноз", style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold, color = heroInk,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
-                }
+                Text("Фото: иллюстрация", style = MaterialTheme.typography.labelSmall,
+                    color = heroMuted)
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Text(
-                        text = "Погода",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = heroInk,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = Color(0xFF254637),
-                        border = BorderStroke(DalveterStroke.hairline, heroMuted.copy(alpha = 0.30f)),
-                    ) {
-                        Text(
-                            text = chip,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (stale || weatherUiState is WeatherUiState.ClockError) heroWarning
-                            else heroMuted,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                        )
+                    Text("Погода", style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold, color = heroInk)
+                    if (gpsWeather != null) {
+                        Text(gpsWeather.label, style = MaterialTheme.typography.labelMedium, color = heroMuted,
+                            modifier = Modifier.testTag("release-v2-weather-gps-location"))
+                    } else weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
+                        Text(center.label, style = MaterialTheme.typography.labelMedium, color = heroMuted,
+                            modifier = Modifier.testTag("release-v2-weather-region"))
                     }
-                }
-                if (gpsWeather != null) {
-                    Text(gpsWeather.label, style = MaterialTheme.typography.bodySmall, color = heroMuted,
-                        modifier = Modifier.testTag("release-v2-weather-gps-location"))
-                } else weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
-                    Text(
-                        text = center.label,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = heroMuted,
-                        modifier = Modifier.testTag("release-v2-weather-region"),
-                    )
+                    Surface(shape = RoundedCornerShape(18.dp), color = Color(0xFF254637),
+                        border = BorderStroke(DalveterStroke.hairline, heroMuted.copy(alpha = 0.30f))) {
+                        Text(chip, style = MaterialTheme.typography.labelSmall,
+                            color = if (stale || weatherUiState is WeatherUiState.ClockError) heroWarning else heroMuted,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+                    }
                 }
                 if (gpsLocating) Text("Определяем приблизительную геопозицию…",
                     style = MaterialTheme.typography.labelSmall, color = heroMuted,
@@ -235,11 +216,11 @@ internal fun ReleaseV104WeatherHero(
                         text = if (stale) "Последние сохранённые значения (не текущая погода)"
                         else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
                         else "Ближайший расчёт прогноза (не датчик)",
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.labelSmall,
                         color = heroMuted,
                     )
                     sample.feelsLikeC?.let { Text("Ощущается: ${homeWeatherNumber(it)} °C",
-                        style = MaterialTheme.typography.bodyMedium, color = heroMuted) }
+                        style = MaterialTheme.typography.labelMedium, color = heroMuted) }
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val inline = maxWidth >= 300.dp && LocalDensity.current.fontScale < 1.5f &&
                             !stale && sample.temperatureC != null && condition?.confirmedByMetrics == true && condition.label.length <= 22
@@ -268,19 +249,29 @@ internal fun ReleaseV104WeatherHero(
                                 val grid = prominent.isNotEmpty() && maxWidth >= 280.dp && LocalDensity.current.fontScale < 1.5f
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     if (grid) {
-                                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            prominent.forEach { (label, value) ->
+                                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                            prominent.forEachIndexed { index, (label, value) ->
+                                                if (index > 0) Box(Modifier.width(1.dp).height(42.dp)
+                                                    .background(heroMuted.copy(alpha = 0.28f)))
                                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                    Text(label, style = MaterialTheme.typography.labelSmall, color = heroMuted)
-                                                    Text(value, style = MaterialTheme.typography.titleMedium, color = heroInk, fontWeight = FontWeight.Bold)
+                                                    Row(verticalAlignment = Alignment.CenterVertically,
+                                                        horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                        val kind = when (label) {
+                                                            "Ветер" -> "wind"
+                                                            "Осадки за 1 ч" -> "precip"
+                                                            else -> "pressure"
+                                                        }
+                                                        ReferenceWeatherMetricIcon(kind, heroInk, Modifier.size(18.dp))
+                                                        Text(label, style = MaterialTheme.typography.labelSmall,
+                                                            color = heroMuted, minLines = 2)
+                                                    }
+                                                    Text(value, style = MaterialTheme.typography.titleMedium,
+                                                        color = heroInk, fontWeight = FontWeight.Bold)
                                                 }
                                             }
                                         }
-                                    }
-                                    val rest = if (grid) metrics.split(" · ").filterNot {
-                                        it.startsWith("ветер ") || it.startsWith("давление на уровне моря ") || it.startsWith("следующий 1 ч:")
-                                    }.joinToString(" · ") else metrics
-                                    if (rest.isNotBlank()) Text(rest, style = MaterialTheme.typography.bodySmall, color = heroMuted)
+                                    } else Text(metrics, style = MaterialTheme.typography.bodySmall, color = heroMuted)
                                 }
                             }
                         }
@@ -306,11 +297,12 @@ internal fun ReleaseV104WeatherHero(
                     val point = sample?.let { "Точка: ${WeatherRegionTimezones.formatFull(it.time, zone)} · " }.orEmpty()
                     val credit = listOf(forecast.sourceName, forecast.attribution).filter(String::isNotBlank).distinct()
                         .joinToString(" · ")
-                    Text(
-                        text = "${point}Получено $received (${zone.basis.label}) · $credit",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = heroMuted,
-                        modifier = Modifier.testTag("release-v2-weather-source"),
+                    val sourceShort = if (forecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else forecast.sourceName
+                    WeatherSourceDisclosure(
+                        summary = "${point}Получено $received · $sourceShort",
+                        fullText = "${point}Получено $received (${zone.basis.label}) · $credit",
+                        tag = "release-v2-weather-source", foreground = heroMuted,
+                        isMet = forecast.sourceName == MET_SOURCE_NAME,
                     )
                     if (forecast.sourceName == MET_SOURCE_NAME) Text(
                         text = "Штормовые предупреждения этим источником не передаются.",

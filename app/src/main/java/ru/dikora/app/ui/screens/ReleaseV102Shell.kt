@@ -182,7 +182,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                                 BoxWithConstraints(
                                     Modifier
                                         .weight(if (equalCells) 1f else required.getValue(item).value)
-                                        .heightIn(min = if (compact) 48.dp else 66.dp)
+                                        .heightIn(min = if (compact) 48.dp else if (referenceDock) 58.dp else 66.dp)
                                         .background(
                                             if (referenceDock && item == selected) tokens.actionFill
                                             else if (compact && item == selected) tokens.accent.copy(alpha = 0.12f)
