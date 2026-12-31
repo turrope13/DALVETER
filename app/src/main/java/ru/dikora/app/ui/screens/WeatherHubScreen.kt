@@ -855,11 +855,11 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                                 if (column > 0) Box(Modifier.width(1.dp).height(if (denseReference) 30.dp else 40.dp).background(muted.copy(alpha = 0.30f)))
                                 Box(Modifier.weight(1f).testTag("v146-detail-metric-$key")
                                     .then(if (embeddedState != null && key in secondaryOrder) Modifier.clearAndSetSemantics {
-                                        text = AnnotatedString(label)
+                                        text = AnnotatedString(label.replace(": —", ": нет данных"))
                                     } else Modifier)
                                     .padding(horizontal = if (denseReference) 4.dp else 6.dp, vertical = if (denseReference) 1.dp else if (compact) 8.dp else 4.dp)) {
                                     if (!compact && key in primaryOrder && label.contains(": ")) {
-                                        Column(Modifier.fillMaxWidth().clearAndSetSemantics { text = AnnotatedString(label) },
+                                        Column(Modifier.fillMaxWidth().clearAndSetSemantics { text = AnnotatedString(label.replace(": —", ": нет данных")) },
                                             verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                             val displayLabel = if (key == "pressure") "Давление (ур. моря)" else label.substringBefore(": ")
                                             if (embeddedState != null) {
@@ -881,7 +881,7 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                                             }
                                         }
                                     } else if (denseReference && key in secondaryOrder) {
-                                        Row(Modifier.fillMaxWidth().then(if (embeddedState != null) Modifier.clearAndSetSemantics { text = AnnotatedString(label) } else Modifier),
+                                        Row(Modifier.fillMaxWidth().then(if (embeddedState != null) Modifier.clearAndSetSemantics { text = AnnotatedString(label.replace(": —", ": нет данных")) } else Modifier),
                                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                                             ReferenceWeatherMetricIcon(if (key == "gust") "wind" else "humidity", ink, Modifier.size(20.dp))
                                             if (embeddedState != null && label.contains(": ")) {
