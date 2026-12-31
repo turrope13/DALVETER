@@ -1,5 +1,8 @@
 package ru.dikora.app.ui.theme
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -7,6 +10,9 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.font.Font
@@ -601,6 +607,31 @@ internal fun resolveDalveterAppearanceScheme(
 internal val LocalDalveterAppearanceSettings =
     androidx.compose.runtime.staticCompositionLocalOf { ru.dikora.app.data.appearance.AppearanceSettings() }
 
+private tailrec fun Context.appearanceActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> if (baseContext === this) null else baseContext.appearanceActivity()
+    else -> null
+}
+
+/** Apply icon contrast only to the current app window, independent of OS theme. */
+@Composable
+private fun AppearanceSystemBars(darkTheme: Boolean) {
+    val view = LocalView.current
+    if (view.isInEditMode) return
+    val activity = view.context.appearanceActivity() ?: return
+    DisposableEffect(activity, view, darkTheme) {
+        val insets = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
+        val oldStatus = insets.isAppearanceLightStatusBars
+        val oldNavigation = insets.isAppearanceLightNavigationBars
+        insets.isAppearanceLightStatusBars = !darkTheme
+        insets.isAppearanceLightNavigationBars = !darkTheme
+        onDispose {
+            insets.isAppearanceLightStatusBars = oldStatus
+            insets.isAppearanceLightNavigationBars = oldNavigation
+        }
+    }
+}
+
 /** Appearance is isolated to the non-map app shell; the legacy map theme below is exact. */
 @Composable
 internal fun DikoraAppearanceTheme(
@@ -608,6 +639,7 @@ internal fun DikoraAppearanceTheme(
     appearance: ru.dikora.app.data.appearance.AppearanceSettings,
     content: @Composable () -> Unit
 ) {
+    AppearanceSystemBars(darkTheme)
     val scheme = androidx.compose.runtime.remember(appearance, darkTheme) {
         resolveDalveterAppearanceScheme(appearance, darkTheme)
     }
