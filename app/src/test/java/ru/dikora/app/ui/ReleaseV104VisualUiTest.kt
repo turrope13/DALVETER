@@ -32,7 +32,8 @@ class ReleaseV104VisualUiTest {
         compose.onNodeWithText("Источник прогноза не подключён").assertIsDisplayed()
         compose.onNodeWithTag("v102-open-preparation").assertDoesNotExist()
         compose.onNodeWithText("Новости и изменения").assertIsDisplayed()
-        compose.onNodeWithText("Проверка соблюдения правил охоты").assertIsDisplayed()
+        compose.onNodeWithText("Цифровые правила рыболовства").assertIsDisplayed()
+        compose.onNodeWithText("Проверка соблюдения правил охоты").assertDoesNotExist()
         for (tab in listOf("HOME", "MAP", "COMMUNITY", "REFERENCE", "SETTINGS")) {
             compose.onNodeWithTag("v104-rendered-icon-$tab", useUnmergedTree = true).assertExists()
         }
