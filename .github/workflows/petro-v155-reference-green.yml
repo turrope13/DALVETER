@@ -1,0 +1,71 @@
+name: DALVETER V155 weather reference candidate
+on:
+  push:
+    branches: ['integration/dalveter-v155-reference-green-20261231']
+    paths: ['.github/workflows/petro-v155-reference-green.yml']
+permissions:
+  contents: read
+jobs:
+  verify-home:
+    if: github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == 'f8e1685ecd7774129f7554f6a3df484296015421' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin candidate sources and tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'f8e1685ecd7774129f7554f6a3df484296015421'
+          test "$(git rev-parse HEAD^^)" = '6cc912a98671bb41c98bdb6a27555b512d7d92c9'
+          test "$(git rev-parse f8e1685ecd7774129f7554f6a3df484296015421^{tree})" = 'df3343eb2699020a2fa898262abeebb759313385'
+          test "$(git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort | wc -l)" = 2
+          git checkout --detach 'f8e1685ecd7774129f7554f6a3df484296015421'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = d6f5f15e5321f1bd7a27843cdd56914f78b2e89d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V155ReferenceWeatherUiTest.kt)" = a7ae9093fa6070c935a79b5137e534445fd9048f
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Weather reference, layout and GPS regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V155ReferenceWeatherUiTest' --tests 'ru.dikora.app.ui.V146WeatherModernUiTest' --tests 'ru.dikora.app.ui.WeatherHubChartLayoutTest' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest' --tests 'ru.dikora.app.ui.WeatherHubScreenComposeTest' --tests 'ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest'
+          python3 - <<'PY'
+          import glob,collections,xml.etree.ElementTree as ET
+          seen=set();counts=collections.Counter()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.attrib['classname'].split('.')[-1],case.attrib['name'])
+                  assert key not in seen and not any(case.find(tag) is not None for tag in ('failure','error','skipped')), key
+                  seen.add(key);counts[key[0]]+=1
+          expected={'V155ReferenceWeatherUiTest','V146WeatherModernUiTest','WeatherHubChartLayoutTest','V154GpsWeatherUiTest','WeatherHubScreenComposeTest','ReleaseV102HomeWeatherShellUiTest'}
+          assert set(counts)==expected,counts
+          assert dict(counts)=={'V155ReferenceWeatherUiTest':1,'V146WeatherModernUiTest':2,'WeatherHubChartLayoutTest':5,'V154GpsWeatherUiTest':4,'WeatherHubScreenComposeTest':3,'ReleaseV102HomeWeatherShellUiTest':5},counts
+          print('V155_WEATHER_REFERENCE_GREEN',len(seen),'exact cases',dict(counts))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - name: Lint, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.attrib.get('severity') in ('Error','Fatal')]
+          print('V155_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
