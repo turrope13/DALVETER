@@ -1160,7 +1160,9 @@ private fun InteractiveTemperatureChart(
     if (series.isEmpty()) return
     val minT = series.minOf { it.third }
     val maxT = series.maxOf { it.third }
-    val range = (maxT - minT).takeIf { it > 0.0 } ?: 1.0
+    val referenceAxis = if (preview) referenceTemperatureAxis(minT, maxT) else null
+    val scaleMin = referenceAxis?.minimum ?: minT
+    val range = referenceAxis?.let { it.maximum - it.minimum } ?: ((maxT - minT).takeIf { it > 0.0 } ?: 1.0)
     val lineColor = Color(0xFFFF665C)
     val bg = if (preview) Color(0xFF0A2918) else MaterialTheme.colorScheme.surfaceVariant
     val labelColor = if (preview) Color(0xFFF9F7F1) else MaterialTheme.colorScheme.onSurfaceVariant
@@ -1195,7 +1197,7 @@ private fun InteractiveTemperatureChart(
             val segments = mutableListOf<MutableList<Offset>>()
             series.forEach { (idx, millis, temp) ->
                 val x = size.width * slotCenter(idx, points.size)
-                val y = padY + h * (1f - ((temp - minT) / range).toFloat())
+                val y = padY + h * (1f - ((temp - scaleMin) / range).toFloat())
                 val gap = prevIndex < 0 || !joinSamples(idx - prevIndex, millis - prevTime)
                 if (gap) {
                     path.moveTo(x, y)
@@ -1227,7 +1229,7 @@ private fun InteractiveTemperatureChart(
             drawPath(path, color = lineColor, style = Stroke(width = if (preview) 2.dp.toPx() else 3.dp.toPx(), cap = StrokeCap.Round))
             series.forEach { (idx, _, temp) ->
                 val x = size.width * slotCenter(idx, points.size)
-                val y = padY + h * (1f - ((temp - minT) / range).toFloat())
+                val y = padY + h * (1f - ((temp - scaleMin) / range).toFloat())
                 drawCircle(lineColor, radius = 3.8.dp.toPx(), center = Offset(x,y))
                 drawCircle(Color(0xFFF9F7F1), radius = 2.3.dp.toPx(), center = Offset(x,y))
             }
@@ -1238,7 +1240,7 @@ private fun InteractiveTemperatureChart(
                 Column(Modifier.width(64.dp).height(54.dp).padding(top = 4.dp, bottom = 4.dp, end = 4.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.End) {
-                    listOf(minT + range, minT + range * 2.0/3.0, minT + range / 3.0, minT).forEach { tick ->
+                    (referenceAxis?.ticksDescending ?: listOf(minT + range, minT + range * 2.0/3.0, minT + range / 3.0, minT)).forEach { tick ->
                         Text("${fmt(tick).replace('.', ',')}°", style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
                             color = labelColor, maxLines = 1)
                     }
