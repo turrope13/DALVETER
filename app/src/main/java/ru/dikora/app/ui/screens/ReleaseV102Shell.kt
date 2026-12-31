@@ -44,7 +44,6 @@ import ru.dikora.app.data.profile.HomeRegionCatalog
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.DalveterBackAction
 import ru.dikora.app.ui.theme.DalveterCategoryStackCard
-import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterNoticeCard
 import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSpacing
@@ -260,13 +259,7 @@ internal fun ReleaseV106ReferenceHub(
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(
-                text = "Справочник",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.ExtraBold,
-                color = tokens.ink,
-                modifier = Modifier.semantics { heading() },
-            )
+            ReferenceHeading("Справочник")
             Surface(
                 shape = RoundedCornerShape(DalveterRadius.chip),
                 color = if (profileRegion != null) surfaces.accentSoft else surfaces.cardSubtle,
@@ -490,13 +483,7 @@ internal fun ReleaseV102GeneralReference(onBack: (() -> Unit)? = null) {
                 modifier = Modifier.testTag("release-v106-reference-back"),
             )
         }
-        Text(
-            text = "Баллистика: общая теория и безопасность",
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-            fontWeight = FontWeight.ExtraBold,
-            color = tokens.ink,
-        )
+        ReferenceHeading("Баллистика: общая теория и безопасность")
         DalveterStatusChip(text = "Общее образование · без расчётов", accent = true)
 
         val topics = listOf(
@@ -507,7 +494,7 @@ internal fun ReleaseV102GeneralReference(onBack: (() -> Unit)? = null) {
             "Безопасный выезд" to "Проверьте правила территории, предупреждения об опасной погоде, связь, аптечку и план возвращения. При чрезвычайной ситуации — 112.",
         )
         topics.forEach { (heading, description) ->
-            DalveterEditorialCard(elevated = true) {
+            ReferenceCard(elevated = true) {
                 Text(
                     text = heading,
                     style = MaterialTheme.typography.titleLarge,
