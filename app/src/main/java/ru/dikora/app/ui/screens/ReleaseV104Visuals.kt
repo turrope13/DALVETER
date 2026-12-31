@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import ru.dikora.app.data.weather.WeatherConditionClassifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -84,6 +85,11 @@ internal fun ReleaseV104WeatherHero(
     val topShape = RoundedCornerShape(topStart = DalveterRadius.hero, topEnd = DalveterRadius.hero)
     val dense = LocalDensity.current.fontScale < 1.5f
     val metadataStyle = if (dense) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp) else MaterialTheme.typography.labelSmall
+    // Keep two distinct 48dp actions, but share one row in the standard-width reference card.
+    // Narrow layouts, GPS, no-source and stale states keep the original standalone controls.
+    val referenceActions = dense && LocalConfiguration.current.screenWidthDp >= 360 &&
+        gpsWeather == null && !gpsLocating && onOpenWeather != null &&
+        (weatherUiState is WeatherUiState.ValidCache || weatherUiState is WeatherUiState.FreshOnline)
     Surface(
         modifier = Modifier.fillMaxWidth().testTag("release-v2-weather"),
         shape = frame,
@@ -153,6 +159,11 @@ internal fun ReleaseV104WeatherHero(
                             weatherRegionId?.let(MetRegionCenters::find)?.let { center ->
                                 Text(center.label, style = metadataStyle, color = heroMuted,
                                     modifier = Modifier.testTag("release-v2-weather-region"))
+                            }
+                            if (referenceActions && forecast != null) {
+                                val zone = WeatherRegionTimezones.resolve(weatherRegionId)
+                                Text("Получено ${WeatherRegionTimezones.formatFull(forecast.fetchedAt, zone)}",
+                                    style = metadataStyle, color = heroMuted)
                             }
                         }
                     }
@@ -359,7 +370,7 @@ internal fun ReleaseV104WeatherHero(
                     val credit = listOf(forecast.sourceName, forecast.attribution).filter(String::isNotBlank).distinct()
                         .joinToString(" · ")
                     val sourceShort = if (forecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else forecast.sourceName
-                    if (referencePill || !compactSource) WeatherSourceDisclosure(
+                    if (!referenceActions && (referencePill || !compactSource)) WeatherSourceDisclosure(
                         summary = if (referencePill) "$sourceShort · Получено $received · Фото: иллюстрация"
                             else if (dense && !stale) "Получено $received · $sourceShort" else "${point}Получено $received · $sourceShort",
                         fullText = "${point}Получено $received (${zone.basis.label}) · $credit",
@@ -374,9 +385,35 @@ internal fun ReleaseV104WeatherHero(
                             text = AnnotatedString("Штормовые предупреждения этим источником не передаются.")
                         } else Modifier,
                     )
+                    if (referenceActions && onOpenWeather != null) {
+                        HorizontalDivider(color = heroMuted.copy(alpha = 0.30f), thickness = DalveterStroke.hairline)
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TextButton(
+                                onClick = onOpenWeather,
+                                modifier = Modifier.weight(1.05f).heightIn(min = 48.dp).testTag("v105-open-weather"),
+                                contentPadding = PaddingValues(horizontal = 0.dp, vertical = 2.dp),
+                            ) {
+                                Text("Подробный прогноз", fontWeight = FontWeight.SemiBold, color = heroInk,
+                                    style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                                Surface(shape = CircleShape, color = heroInk, modifier = Modifier.size(26.dp)) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, tint = heroPanel, modifier = Modifier.size(17.dp))
+                                    }
+                                }
+                            }
+                            WeatherSourceDisclosure(
+                                summary = "$sourceShort · Фото: иллюстрация",
+                                fullText = "${point}Получено $received (${zone.basis.label}) · $credit · Фото: иллюстрация",
+                                tag = "release-v2-weather-source", foreground = heroMuted,
+                                isMet = forecast.sourceName == MET_SOURCE_NAME,
+                                modifier = Modifier.weight(1f), summaryStyle = metadataStyle,
+                            )
+                        }
+                    }
                 }
             }
-            onOpenWeather?.let { open ->
+            if (!referenceActions) onOpenWeather?.let { open ->
                 HorizontalDivider(color = heroMuted.copy(alpha = 0.30f), thickness = DalveterStroke.hairline)
                 TextButton(
                     onClick = open,
