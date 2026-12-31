@@ -1,0 +1,65 @@
+name: DALVETER V155 reference contract and preparation replay
+on:
+  push:
+    branches: ['integration/dalveter-v155-reference-red-20261231']
+    paths: ['.github/workflows/petro-v155-reference-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.event.repository.private == false && github.actor == 'turrope13' && github.event.before == '6cc912a98671bb41c98bdb6a27555b512d7d92c9' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin source and tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '6cc912a98671bb41c98bdb6a27555b512d7d92c9'
+          test "$(git rev-parse HEAD^^)" = '2f0675eceda016182853d747c9b1fb29f5e5b046'
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/test/java/ru/dikora/app/ui/V155ReferenceWeatherUiTest.kt
+          git checkout --detach '6cc912a98671bb41c98bdb6a27555b512d7d92c9'
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Run existing preparation tests and new visual RED contract
+        shell: bash
+        run: |
+          set -eu
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV1PreparationUiTest' --tests 'ru.dikora.app.ui.V155ReferenceWeatherUiTest'
+          rc=$?
+          set -e
+          test "$rc" -ne 0
+          python3 - <<'PY'
+          import glob,xml.etree.ElementTree as ET
+          seen={}
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.attrib['classname'].split('.')[-1],case.attrib['name'])
+                  assert key not in seen
+                  seen[key]=case
+          expected={('ReleaseV1PreparationUiTest', n) for n in ('addCheckReopenAndDeleteAreVisible','renameMarkedItemAndReopenPreservesProgressAndOrder','renameConflictKeepsDraftAndRequiresExplicitRefresh')}|{('V155ReferenceWeatherUiTest','nowHasInlineHourlyPreviewBeforeWeeklyAndMoon')}
+          assert seen.keys()==expected,seen.keys()
+          target=seen[('V155ReferenceWeatherUiTest','nowHasInlineHourlyPreviewBeforeWeeklyAndMoon')]
+          failure=target.find('failure')
+          assert failure is not None and 'v155-now-hourly-preview' in (failure.attrib.get('message','')+' '+(failure.text or '')), 'Expected specific missing inline forecast UI, not unrelated error'
+          for key,case in seen.items():
+              if key[0]=='ReleaseV1PreparationUiTest':
+                  errors=[c for c in case if c.tag in ('failure','error','skipped')]
+                  print('V155_PREPARATION_REPLAY',key[1], 'PASS' if not errors else 'FAIL', (errors[0].attrib.get('message','').replace('\n',' ')[:350] if errors else ''))
+          print('V155_EXPECTED_VISUAL_RED missingInlinePreview1 exact4 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
