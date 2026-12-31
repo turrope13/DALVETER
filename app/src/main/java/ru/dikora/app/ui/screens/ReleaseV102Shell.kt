@@ -143,7 +143,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                 val density = LocalDensity.current
                 val measurer = rememberTextMeasurer()
                 val style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 11.sp,
+                    fontSize = if (density.fontScale >= 1.5f) 10.5.sp else 11.sp,
                     lineHeight = 14.sp,
                     textAlign = TextAlign.Center,
                 )
@@ -212,7 +212,7 @@ private fun ReleaseV102BottomBar(selected: ReleaseV102Tab, enabled: Boolean = tr
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         verticalArrangement = Arrangement.spacedBy(3.dp),
                                     ) {
-                                        if (!compact || referenceDock) ReleaseV102IconBadge(item, item == selected)
+                                        if (!compact) ReleaseV102IconBadge(item, item == selected)
                                         Text(
                                             text = item.label,
                                             modifier = Modifier.fillMaxWidth().heightIn(min = minHeight),
