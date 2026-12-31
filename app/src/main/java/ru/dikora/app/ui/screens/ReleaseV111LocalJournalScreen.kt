@@ -256,8 +256,11 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
             contentPadding = PaddingValues(vertical = 8.dp)) {
             item {
                 OutlinedButton(onClick = { back() }, enabled = !busy, modifier = control) { Text("К подготовке") }
-                Text("Личный дневник", style = MaterialTheme.typography.headlineSmall)
-                Text("Только на устройстве. Новый выезд — обычная прогулка.")
+                ru.dikora.app.ui.theme.DalveterSectionHeader(
+                    "Личный дневник",
+                    modifier = Modifier.padding(vertical = 8.dp),
+                    subtitle = "Только на устройстве. Новый выезд — обычная прогулка.",
+                )
                 Status()
             }
             if (current != null) {
@@ -268,7 +271,7 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
                         Text("Новая прогулка")
                     }
                     if (!diaryMayCreate(current)) Text("Новый выезд недоступен, пока есть открытая или неоднозначная запись.")
-                    if (!reading && current.isEmpty()) Text("Дневник пока пуст.")
+                    if (!reading && current.isEmpty()) ru.dikora.app.ui.theme.DalveterNoticeCard(text = "Дневник пока пуст.")
                 }
                 items(current.filter { row -> row.id.isNotBlank() }.groupBy { it.id }.values.mapNotNull { it.singleOrNull() }, key = { it.id }) { row ->
                     OutlinedButton(onClick = { if (!navigationLock.value && !reading) selected = row.id }, enabled = !busy && !reading,

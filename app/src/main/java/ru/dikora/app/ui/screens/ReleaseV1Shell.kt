@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -312,7 +311,7 @@ internal fun ReleaseV1SpeciesDetail(
                 .verticalScroll(rememberScrollState())
                 .padding(vertical = DalveterSpacing.xs)
                 .testTag("release-v1-detail"),
-            verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
+            verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
         ) {
             DalveterBackAction(
                 label = "К списку",
@@ -480,7 +479,7 @@ internal fun ReleaseV102SpeciesBrowser(
     var query by rememberSaveable(tab.name) { mutableStateOf("") }
     var articleId by rememberSaveable(tab.name) { mutableStateOf<String?>(null) }
     var retry by remember { mutableIntStateOf(0) }
-    val gridState = rememberLazyGridState()
+    val gridState = rememberLazyListState()
     val listState = rememberLazyListState()
     val catalog by produceState<KnowledgeLoadResult?>(null, repository, retry) {
         value = null
@@ -504,7 +503,7 @@ internal fun ReleaseV102SpeciesBrowser(
             Text(
                 text = tab.label,
                 modifier = Modifier.padding(top = if (onBack == null) 8.dp else 0.dp).semantics { heading() },
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.ExtraBold,
                 color = tokens.ink,
             )
@@ -586,22 +585,32 @@ internal fun ReleaseV102SpeciesBrowser(
                         LocalDensity.current.fontScale <= 1.3f
                     ) {
                         Box(Modifier.weight(1f).fillMaxWidth().testTag("v104-species-grid")) {
-                            androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
-                                columns = androidx.compose.foundation.lazy.grid.GridCells.Fixed(2),
+                            // Equalise each pair after measuring its actual translated text.
+                            LazyColumn(
                                 state = gridState,
                                 modifier = Modifier.fillMaxSize().testTag("release-v1-species-list"),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
                                 contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
                             ) {
-                                items(count = rows.size, key = { index -> rows[index].article.id }) { index ->
-                                    val entryArticle = rows[index].article
-                                    val hasNotice = if (tab == ReleaseV1Tab.ANIMALS && regionKey != null) {
-                                        remember(entryArticle.id, regionKey) {
-                                            regionalHuntingReferenceState(entryArticle.id, regionKey) == RegionalHuntingReferenceState.HAS_NOTICE
+                                items(count = (rows.size + 1) / 2, key = { rows[it * 2].article.id }) { index ->
+                                    Row(
+                                        Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                                        horizontalArrangement = Arrangement.spacedBy(DalveterSpacing.sm),
+                                    ) {
+                                        repeat(2) { offset ->
+                                            val article = rows.getOrNull(index * 2 + offset)?.article
+                                            if (article == null) Spacer(Modifier.weight(1f))
+                                            else androidx.compose.runtime.key(article.id) {
+                                                val notice = remember(article.id, regionKey, tab) {
+                                                    tab == ReleaseV1Tab.ANIMALS && regionKey != null && regionalHuntingReferenceState(article.id, regionKey) ==
+                                                        RegionalHuntingReferenceState.HAS_NOTICE
+                                                }
+                                                ReleaseV104SpeciesPhotoCard(article, notice, Modifier.weight(1f).fillMaxHeight()) {
+                                                    articleId = article.id
+                                                }
+                                            }
                                         }
-                                    } else false
-                                    ReleaseV104SpeciesPhotoCard(entryArticle, hasNotice) { articleId = entryArticle.id }
+                                    }
                                 }
                             }
                         }
