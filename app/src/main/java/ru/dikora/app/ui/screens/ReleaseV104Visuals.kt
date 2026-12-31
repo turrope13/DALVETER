@@ -9,8 +9,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -62,7 +67,7 @@ internal fun ReleaseV104RenderedIcon(name: String, modifier: Modifier = Modifier
 /**
  * Reference hero: an atmospheric right-side landscape fades into the solid green panel.
  * Text stays on a high-contrast scrim; forecast values still come exclusively from the validated state.
- * Preserves exact weather contract ("Источник прогноза не подключён") and keeps compact height
+ * Uses a concise empty-state title with the real reason available on demand, while preserving compact height
  * so the first news item remains visible above the fold on 390x844 dp.
  */
 @Composable
@@ -137,6 +142,23 @@ internal fun ReleaseV104WeatherHero(
                     else -> null
                 }
                 val stale = if (gpsWeather != null) gpsWeather.stale else weatherUiState is WeatherUiState.StaleOffline
+                // A missing forecast is not an invented number. Move verbose operational
+                // reasons behind one explicit accessible information action on Home.
+                val noDataReason = if (forecast == null) when (weatherUiState) {
+                    is WeatherUiState.Loading, is WeatherUiState.ClockError -> null
+                    is WeatherUiState.ProviderUnavailable -> weatherUiState.detail
+                    is WeatherUiState.OfflineWithoutData -> "Нет сети и сохранённого прогноза для выбранного региона."
+                    is WeatherUiState.NoConsent -> "Онлайн-прогноз отключён. Разрешение на загрузку можно дать в разделе «Места»."
+                    is WeatherUiState.UnknownLocation -> weatherUiState.message
+                    is WeatherUiState.DeniedGps -> "Геопозиция не разрешена. Выберите регион в разделе «Места»."
+                    is WeatherUiState.ChangedLocationPending -> "Регион изменён. Прежний запрос отменён."
+                    is WeatherUiState.RateLimited -> "Источник временно ограничил запросы. Повторите позже."
+                    is WeatherUiState.InvalidSchema -> "Ответ источника не прошёл проверку целостности."
+                    is WeatherUiState.Cancelled -> "Обновление отменено."
+                    WeatherUiState.FirstEmpty -> "Выберите регион в разделе «Места»."
+                    else -> "Источник прогноза не подключён."
+                } else null
+                var showNoDataInfo by rememberSaveable(noDataReason) { mutableStateOf(false) }
                 val chip = if (gpsWeather != null) {
                     when { gpsWeather.stale -> "Устарело"; gpsWeather.savedOnly -> "Кэш"; else -> "GPS" }
                 } else when (weatherUiState) {
@@ -217,7 +239,7 @@ internal fun ReleaseV104WeatherHero(
                             Text(center.label, style = MaterialTheme.typography.labelMedium, color = heroMuted,
                                 modifier = Modifier.testTag("release-v2-weather-region"))
                         }
-                        Surface(shape = RoundedCornerShape(18.dp), color = Color(0xFF254637),
+                        if (forecast != null || weatherUiState is WeatherUiState.ClockError) Surface(shape = RoundedCornerShape(18.dp), color = Color(0xFF254637),
                             border = BorderStroke(DalveterStroke.hairline, heroMuted.copy(alpha = 0.30f))) {
                             Text(chip, style = MaterialTheme.typography.labelSmall,
                                 color = if (stale || weatherUiState is WeatherUiState.ClockError) heroWarning else heroMuted,
@@ -237,12 +259,11 @@ internal fun ReleaseV104WeatherHero(
                     }
                     stale -> "Сохранённые данные устарели · не текущая погода"
                     gpsWeather != null -> "Нет ближайшей подтверждённой точки"
-                    weatherUiState is WeatherUiState.Loading -> "Источник прогноза не подключён"
+                    weatherUiState is WeatherUiState.Loading -> "Загрузка прогноза…"
                     weatherUiState is WeatherUiState.PartialForecast -> weatherUiState.detail
                     weatherUiState is WeatherUiState.ClockError -> weatherUiState.detail
                     weatherUiState is WeatherUiState.NoConsent -> "Разрешите онлайн-прогноз"
-                    weatherUiState is WeatherUiState.UnknownLocation -> weatherUiState.message
-                    else -> "Источник прогноза не подключён"
+                    else -> "Пока нет данных"
                 }
                 val condition = sample?.let(WeatherConditionClassifier::classify)
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -275,8 +296,19 @@ internal fun ReleaseV104WeatherHero(
                                     fontWeight = if (referencePill) FontWeight.SemiBold else FontWeight.Normal, color = heroInk)
                             }
                         }
+                        if (noDataReason != null) {
+                            IconButton(onClick = { showNoDataInfo = true }, modifier = Modifier.size(48.dp).testTag("release-v2-weather-status-info")) {
+                                Icon(Icons.Rounded.Info, contentDescription = "Почему нет данных", tint = heroMuted)
+                            }
+                        }
                     }
                 }
+                if (showNoDataInfo && noDataReason != null) AlertDialog(
+                    onDismissRequest = { showNoDataInfo = false },
+                    title = { Text("Погода") },
+                    text = { Text(noDataReason) },
+                    confirmButton = { TextButton(onClick = { showNoDataInfo = false }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Закрыть") } },
+                )
                 if (sample != null) {
                     val caption = if (stale) "Последние сохранённые значения (не текущая погода)"
                         else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
@@ -358,19 +390,8 @@ internal fun ReleaseV104WeatherHero(
                         }
                     }
                 } else if (weatherUiState is WeatherUiState.Loading) {
-                    Text(
-                        text = "Чтение сохранённых данных…",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = heroMuted,
-                        modifier = Modifier.testTag("release-v2-weather-loading"),
-                    )
-                } else if (forecast == null) {
-                    Text(
-                        text = (weatherUiState as? WeatherUiState.ProviderUnavailable)?.detail
-                            ?: "Температура, ветер, осадки: нет данных.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = heroMuted,
-                    )
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth().testTag("release-v2-weather-loading"),
+                        color = heroInk, trackColor = heroMuted.copy(alpha = 0.22f))
                 }
                 if (forecast != null) {
                     val zone = gpsWeather?.zone ?: WeatherRegionTimezones.resolve(weatherRegionId)

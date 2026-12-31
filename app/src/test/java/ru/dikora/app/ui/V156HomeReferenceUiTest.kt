@@ -28,7 +28,7 @@ class V156HomeReferenceUiTest {
         val photo = compose.onNodeWithTag("v103-home-outdoor-photo", useUnmergedTree = true)
         val state = compose.onNodeWithTag("release-v2-weather-status")
         photo.assertExists()
-        state.assertTextEquals("Источник прогноза не подключён").assertIsDisplayed()
+        state.assertTextEquals("Пока нет данных").assertIsDisplayed()
         val p = photo.getUnclippedBoundsInRoot()
         val t = state.getUnclippedBoundsInRoot()
         assertTrue("Reference: weather photo and status share one vertical band", p.top < t.bottom && p.bottom > t.top)

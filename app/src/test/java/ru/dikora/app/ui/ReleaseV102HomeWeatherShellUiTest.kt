@@ -110,7 +110,7 @@ class ReleaseV102HomeWeatherShellUiTest {
 
     @Test fun emptyCacheCompletesActualLocalReadAndOpensHub() {
         open("RU-MOW")
-        waitStatus("Источник прогноза не подключён")
+        waitStatus("Пока нет данных")
         noForecastFields()
         compose.onNodeWithTag("v105-open-weather").performScrollTo().assertIsDisplayed()
             .assertHeightIsAtLeast(48.dp).assertHasClickAction().performClick()
@@ -156,7 +156,7 @@ class ReleaseV102HomeWeatherShellUiTest {
 
     @Test fun actualPickerChangesRegionWithoutShowingCachedForeignValues() {
         open("RU-MOW", decoded("RU-PRI", 12.0))
-        waitStatus("Источник прогноза не подключён")
+        waitStatus("Пока нет данных")
         noForecastFields()
         compose.onNodeWithTag("v105-open-weather").performScrollTo().performClick()
         compose.onNodeWithTag("weather-hub-tab-places").assertIsDisplayed().performClick()

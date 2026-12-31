@@ -29,7 +29,11 @@ class ReleaseV104VisualUiTest {
         assumeTrue(BuildConfig.DALVETER_RELEASE_NEXT)
         compose.setContent { DikoraApp() }
         compose.onNodeWithTag("v104-editorial-weather-hero").assertIsDisplayed()
-        compose.onNodeWithText("Источник прогноза не подключён").assertIsDisplayed()
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag("release-v2-weather-loading").fetchSemanticsNodes().isEmpty() &&
+                compose.onAllNodes(hasTestTag("release-v2-weather-status") and hasText("Пока нет данных")).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("release-v2-weather-status").assertTextEquals("Пока нет данных").assertIsDisplayed()
         compose.onNodeWithTag("v102-open-preparation").assertDoesNotExist()
         compose.onNodeWithText("Новости и изменения").assertIsDisplayed()
         compose.onNodeWithText("Цифровые правила рыболовства").assertIsDisplayed()

@@ -36,7 +36,7 @@ class ReleaseV2HomeScreenTest {
     @Test fun homeShowsHonestWeatherAndOpensOnlyExplicitSource() {
         val opened = mutableListOf<String>()
         compose.setContent { MaterialTheme { ReleaseV2HomeScreen(openNewsUrl = { opened.add(it) }, newsRegionId = "RU-AST") } }
-        compose.onNodeWithTag("release-v2-weather-status").assertTextEquals("Источник прогноза не подключён")
+        compose.onNodeWithTag("release-v2-weather-status").assertTextEquals("Пока нет данных")
         compose.onNodeWithTag("release-v2-news-snapshot").assertTextContains("не обновляется автоматически", substring = true)
         compose.runOnIdle { assertTrue(opened.isEmpty()) }
         compose.onNodeWithTag("release-v2-news-astrakhan-checks-source").performScrollTo().performClick()

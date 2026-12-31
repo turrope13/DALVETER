@@ -63,7 +63,7 @@ class V145HomeModernUiTest {
         assertEquals(2.0f, config.fontScale, 0.001f)
         var opened = 0
         compose.setContent { MaterialTheme { ReleaseV2HomeScreen(onOpenWeather = { opened++ }) } }
-        compose.onNodeWithTag("release-v2-weather-status").assertTextEquals("Источник прогноза не подключён")
+        compose.onNodeWithTag("release-v2-weather-status").assertTextEquals("Пока нет данных")
         compose.onNodeWithTag("release-v2-weather-metrics").assertDoesNotExist()
         assertTrue("V145_WEATHER_MUST_SHOW_DETAIL_LABEL", compose.onAllNodes(hasTestTag("v105-open-weather") and hasText("Подробный прогноз")).fetchSemanticsNodes().size == 1)
         compose.onNodeWithTag("v105-open-weather").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
