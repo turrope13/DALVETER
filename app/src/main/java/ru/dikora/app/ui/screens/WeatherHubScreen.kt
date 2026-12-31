@@ -5,6 +5,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.style.TextAlign
+import ru.dikora.app.data.appearance.AppearanceBasePalette
+import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -84,6 +89,10 @@ internal fun WeatherHubScreen(
         MaterialTheme.colorScheme,
         LocalDalveterAppearanceSettings.current,
     )
+    val surfaces = rememberDalveterSurfaces()
+    val referenceLight = surfaces.isLight && LocalDalveterAppearanceSettings.current.basePalette in
+        setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
+    val canvas = if (referenceLight) Color(0xFFFAF1E9) else tokens.canvas
     var activeTab by rememberSaveable { mutableStateOf(WeatherHubTab.NOW) }
     var regionSearch by rememberSaveable { mutableStateOf("") }
     var selectedHourIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -116,14 +125,14 @@ internal fun WeatherHubScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(tokens.canvas)
+            .background(canvas)
             .testTag("weather-hub-screen"),
     ) {
+        ReleaseV103Masthead()
         // Header
         Row(
             Modifier
                 .fillMaxWidth()
-                .statusBarsPadding()
                 .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -136,7 +145,7 @@ internal fun WeatherHubScreen(
             Column(Modifier.weight(1f)) {
                 Text(
                     "Погода",
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Black,
                     color = tokens.ink,
                     modifier = Modifier.semantics { heading() },
@@ -155,6 +164,13 @@ internal fun WeatherHubScreen(
             ) {
                 Icon(Icons.Rounded.Refresh, contentDescription = if (gatewayConfigured) "Обновить прогноз" else "Перечитать локальные данные", tint = tokens.accentText)
             }
+        }
+
+        TextButton(onClick = { activeTab = WeatherHubTab.PLACES },
+            modifier = Modifier.align(Alignment.End).padding(end = 8.dp).heightIn(min = 48.dp)
+                .testTag("v158-weather-region-selector")) {
+            Text("Регион", color = tokens.accentText, fontWeight = FontWeight.SemiBold)
+            Icon(Icons.Rounded.KeyboardArrowRight, contentDescription = null, tint = tokens.accentText)
         }
 
         // All internal destinations must remain reachable at 320dp / 200% font.
@@ -183,10 +199,27 @@ internal fun WeatherHubScreen(
                 ) { tabs() }
             } else {
                 Row(
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 4.dp).testTag("weather-hub-tabs"),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) { tabs() }
+                    Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).testTag("weather-hub-tabs"),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    WeatherHubTab.entries.forEach { tab ->
+                        val selected = activeTab == tab
+                        Surface(
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp).selectable(
+                                selected = selected, role = Role.Tab, onClick = { activeTab = tab },
+                            ).testTag("weather-hub-tab-${tab.name.lowercase(Locale.ROOT)}"),
+                            shape = RoundedCornerShape(24.dp),
+                            color = if (selected) tokens.selectionFill else canvas,
+                            border = if (selected) null else BorderStroke(1.dp, tokens.strongRule),
+                        ) {
+                            Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 3.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
+                                Text(tab.title, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (selected) tokens.selectionInk else tokens.ink)
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -562,18 +595,35 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
         shape = RoundedCornerShape(20.dp),
         color = panel,
     ) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.fillMaxWidth()) {
+            Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(0.72f).height(138.dp)) {
+                DikoraAssetImage("images/dalveter/v145/weather-hero.webp", contentDescription = null,
+                    modifier = Modifier.matchParentSize().testTag("v158-current-weather-photo"),
+                    shape = RoundedCornerShape(topEnd = 20.dp), maxEdge = 1024)
+                Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
+                    0f to panel, 0.62f to panel.copy(alpha = 0.52f), 1f to panel.copy(alpha = 0.45f))))
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                    0f to Color.Transparent, 0.35f to Color.Transparent, 1f to panel)))
+            }
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Иллюстрация · не прогноз", style = MaterialTheme.typography.labelSmall,
+                color = ink, modifier = Modifier.background(Color(0xE6254637), RoundedCornerShape(18.dp))
+                    .padding(horizontal = 10.dp, vertical = 5.dp))
             Text(WeatherRegionTimezones.formatFull(point.time, zone), style = MaterialTheme.typography.labelLarge, color = muted)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.weight(1f)) {
-                    point.temperatureC?.let { Text("${located(it)} °C", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = ink) }
+                    point.temperatureC?.let {
+                        val spacious = LocalDensity.current.fontScale < 1.5f
+                        Text("${located(it)} °C", style = if (spacious) MaterialTheme.typography.displaySmall.copy(fontSize = 48.sp, lineHeight = 53.sp)
+                            else MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = ink)
+                    }
                     val condition = WeatherConditionClassifier.classify(point)
                     if (condition.confirmedByMetrics) Text(condition.label, style = MaterialTheme.typography.bodyMedium, color = muted)
                 }
                 // Graphics only where actual measurements support the condition.
-                val graphic = when {
-                    point.windSpeedMps?.let { it >= 10.0 } == true -> "wind"
-                    point.cloudCoverPercent?.let { it >= 66 } == true -> "cloudy"
+                val graphic = when (WeatherConditionClassifier.classify(point).icon) {
+                    WeatherConditionIcon.WINDY -> "wind"
+                    WeatherConditionIcon.CLOUDY -> "cloudy"
                     else -> null
                 }
                 if (graphic != null && LocalDensity.current.fontScale < 1.5f) {
@@ -597,22 +647,33 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                 point.sunsetAt?.let { add("sunset" to "Закат: ${WeatherRegionTimezones.formatFull(it, zone)}") }
             }
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val compact = maxWidth < 280.dp || LocalDensity.current.fontScale >= 1.5f
-                val columns = if (compact) 1 else if (maxWidth >= 500.dp) 3 else 2
+                val compact = maxWidth < 285.dp || LocalDensity.current.fontScale >= 1.5f
+                val primaryOrder = listOf("wind", "precip1", "pressure")
+                val secondaryOrder = listOf("humidity", "gust")
+                val primary = primaryOrder.mapNotNull { key -> metrics.firstOrNull { it.first == key } }
+                val secondary = secondaryOrder.mapNotNull { key -> metrics.firstOrNull { it.first == key } }
+                val other = metrics.filterNot { it.first in primaryOrder || it.first in secondaryOrder }
+                val rows = if (compact) metrics.chunked(1) else buildList {
+                    if (primary.isNotEmpty()) add(primary)
+                    if (secondary.isNotEmpty()) add(secondary)
+                    addAll(other.chunked(2))
+                }
                 Column(Modifier.fillMaxWidth().testTag(if (compact) "v146-detail-metrics-stack" else "v146-detail-metrics-grid"),
                     verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    metrics.chunked(columns).forEach { row ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            row.forEach { (key, label) ->
-                                Box(Modifier.weight(1f).testTag("v146-detail-metric-$key")
-                                    .background(Color(0xFF254637), RoundedCornerShape(12.dp)).padding(9.dp)) {
-                                    Text(label, style = MaterialTheme.typography.bodyMedium, color = ink)
+                    rows.forEachIndexed { index, row ->
+                        if (index > 0) HorizontalDivider(color = muted.copy(alpha = 0.30f))
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            row.forEachIndexed { column, (key, label) ->
+                                if (column > 0) Box(Modifier.width(1.dp).height(40.dp).background(muted.copy(alpha = 0.30f)))
+                                Box(Modifier.weight(1f).testTag("v146-detail-metric-$key").padding(horizontal = 6.dp, vertical = 8.dp)) {
+                                    Text(label, style = MaterialTheme.typography.bodyMedium, color = ink,
+                                        fontWeight = FontWeight.SemiBold)
                                 }
                             }
-                            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                         }
                     }
                 }
+            }
             }
         }
     }
@@ -625,7 +686,20 @@ private fun V146WeatherDetailLink(title: String, tag: String, open: () -> Unit) 
         shape = RoundedCornerShape(16.dp), color = tokens.panel, border = BorderStroke(1.dp, tokens.hairline)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, color = tokens.ink, modifier = Modifier.weight(1f))
+            val artwork = when (tag) {
+                "v146-open-weekly" -> "images/dalveter/v145/news/astrakhan-checks.webp"
+                "weather-hub-moon-open" -> "images/dalveter/v158/moon-illustration.webp"
+                else -> null
+            }
+            if (artwork != null && LocalDensity.current.fontScale < 1.5f) {
+                DikoraAssetImage(artwork, contentDescription = null, modifier = Modifier.size(72.dp, 52.dp),
+                    shape = RoundedCornerShape(10.dp), maxEdge = 256)
+            }
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = tokens.ink)
+                if (artwork != null) Text(if (tag == "v146-open-weekly") "Обзор прогноза на 7 дней · иллюстрация"
+                    else "Лунный календарь · иллюстрация", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+            }
             Surface(shape = CircleShape, color = tokens.canvas, modifier = Modifier.size(32.dp)) {
                 Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.KeyboardArrowRight, null, tint = tokens.ink, modifier = Modifier.size(20.dp)) }
             }
