@@ -421,7 +421,8 @@ internal fun WeatherHubScreen(
                                         }
                                     }
                                     val plotWidth = maxOf(this@BoxWithConstraints.maxWidth, (hourly.size * 68).dp)
-                                    Column(Modifier.horizontalScroll(chartScroll).width(plotWidth)) {
+                                    Column(Modifier.horizontalScroll(chartScroll).width(plotWidth),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Row(Modifier.fillMaxWidth()) {
                                             hourly.forEachIndexed { index, pt ->
                                                 Column(Modifier.weight(1f).heightIn(min = 48.dp)
@@ -861,7 +862,7 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                                     if (!compact && key in primaryOrder && label.contains(": ")) {
                                         Column(Modifier.fillMaxWidth().clearAndSetSemantics { text = AnnotatedString(label.replace(": —", ": нет данных")) },
                                             verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                            val displayLabel = if (key == "pressure") "Давление (ур. моря)" else label.substringBefore(": ")
+                                            val displayLabel = if (key == "pressure") "Давление" else label.substringBefore(": ")
                                             if (embeddedState != null) {
                                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                                                     ReferenceWeatherMetricIcon(if (key == "precip1") "precip" else key, ink, Modifier.size(22.dp))
@@ -948,7 +949,7 @@ private fun V146WeatherDetailLink(title: String, tag: String, open: () -> Unit) 
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(tag).clickable(role = Role.Button, onClick = open)
             .padding(horizontal = 5.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = tokens.ink, modifier = Modifier.weight(1f))
-            Surface(shape = CircleShape, color = tokens.canvas, modifier = Modifier.size(28.dp)) {
+            Surface(shape = CircleShape, color = if (rememberDalveterSurfaces().isLight) Color(0xFFF2E6D9) else tokens.canvas, modifier = Modifier.size(28.dp)) {
                 Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.KeyboardArrowRight, null, tint = tokens.ink, modifier = Modifier.size(19.dp)) }
             }
         }
@@ -971,10 +972,10 @@ private fun V146WeatherDetailLink(title: String, tag: String, open: () -> Unit) 
             }
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = tokens.ink)
-                if (artwork != null) Text(if (tag == "v146-open-weekly") "Обзор прогноза на 7 дней · иллюстрация"
+                if (artwork != null) Text(if (tag == "v146-open-weekly") "До 7 дней · иллюстрация"
                     else "Лунный календарь · иллюстрация", style = if (denseLink) MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp) else MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
             }
-            Surface(shape = CircleShape, color = tokens.canvas, modifier = Modifier.size(32.dp)) {
+            Surface(shape = CircleShape, color = if (refLight) Color(0xFFF2E6D9) else tokens.canvas, modifier = Modifier.size(32.dp)) {
                 Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.KeyboardArrowRight, null, tint = tokens.ink, modifier = Modifier.size(20.dp)) }
             }
         }
