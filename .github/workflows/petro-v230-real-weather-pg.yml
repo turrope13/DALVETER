@@ -1,0 +1,107 @@
+name: DALVETER V230 one live public-region MET request through durable PG
+on:
+  push:
+    branches: ['integration/dalveter-v230-real-weather-pg-20261231']
+    paths: ['.github/workflows/petro-v230-real-weather-pg.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-live-weather:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '51a63006d84495034e9a27f014b9c8aafd01a147' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weather_test
+          POSTGRES_PASSWORD: local_ci_only_not_a_secret
+          POSTGRES_DB: weather_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U weather_test -d weather_test" --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin already verified weather backend and actual request window
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 51a63006d84495034e9a27f014b9c8aafd01a147
+          test "$(git rev-parse 'HEAD^^{tree}')" = de06f304642c3f55cd4a33d0307e4e34f229ec04
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v230-real-weather-pg.yml
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164224045359" | jq -e '.run_id==53036106283 and .head_sha=="4e7391814f5116c69b7e72e572a7ce20349127a3" and .name=="verify-postgres" and .conclusion=="success"' >/dev/null
+          git checkout --detach 51a63006d84495034e9a27f014b9c8aafd01a147
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/weather_cache.py)" = 72187b2fa3f0bba9a062f8e9f89e903efdf3b1c1
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/centers.json)" = 3687458ba2e13a8d97e92816909dec73ef4df550
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/postgres_weather.py)" = 809ff4380037a8092896627fbcdfd0d83e29b1d0
+          # Previous RU-AST public-city request receipt was 16:34 UTC; provider Expires 17:04 UTC.
+          # Do not repeat before the 3-hour interval and provider expiry. One explicit user-requested lab check.
+          python3 - <<'PY'
+          import time
+          assert int(time.time()*1000)>=max(1798734859850+3*3600000,1798736683000)
+          PY
+      - name: One real MET HTTPS fetch and two durable local cache readbacks
+        shell: bash
+        env:
+          DALVETER_TEST_DATABASE_URL: postgresql://weather_test:local_ci_only_not_a_secret@127.0.0.1:5432/weather_test
+        run: |
+          set -euo pipefail
+          cd research/weather-gemini-v2/gateway
+          python3 -m venv "$RUNNER_TEMP/v230-venv"
+          p="$RUNNER_TEMP/v230-venv/bin/python"
+          "$p" -m pip install --disable-pip-version-check -r requirements-postgres.txt
+          "$p" - <<'PY'
+          import threading,urllib.request,urllib.error,datetime,os,time,json,hashlib
+          from pathlib import Path
+          from postgres_weather import PostgresWeatherCache, BoundedHTTPServer, load_centers
+          from weather_cache import handler_factory,met_fetch
+          dsn=os.environ['DALVETER_TEST_DATABASE_URL']
+          region='RU-AST'
+          calls=[]
+          def one_fetch(r, center, modified):
+              assert r==region and not calls and modified is None
+              calls.append(r)
+              return met_fetch(r,center,modified)
+          def serve_get(cache):
+              server=BoundedHTTPServer(('127.0.0.1',0),handler_factory(cache))
+              th=threading.Thread(target=server.serve_forever,daemon=True);th.start()
+              try:
+                  url=f'http://127.0.0.1:{server.server_port}/v1/weather?regionId={region}'
+                  with urllib.request.urlopen(url,timeout=45) as res:
+                      assert res.status==200
+                      raw=res.read(2*1024*1024+1)
+                  assert 1<len(raw)<=2*1024*1024
+                  return json.loads(raw)
+              finally:
+                  server.shutdown();server.server_close();th.join(timeout=3)
+          cache=PostgresWeatherCache(dsn,load_centers(),one_fetch)
+          first=serve_get(cache)
+          assert len(calls)==1 and first['regionId']==region and first['freshness']=='CURRENT'
+          now=int(time.time()*1000)
+          assert 0<first['receivedAt']<=now<first['expiresAt']
+          assert first['sourceName']=='MET Norway Locationforecast 2.0'
+          assert len(first['forecast']['properties']['timeseries'])>0
+          second=serve_get(cache)
+          third=serve_get(PostgresWeatherCache(dsn,load_centers(),one_fetch))
+          assert first==second==third and len(calls)==1
+          raw=json.dumps(first,ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()
+          sha=hashlib.sha256(raw).hexdigest()
+          # Public reference city only. Logs contain no user GPS/IP, token or DB credentials.
+          print('V230_REAL_MET_PG_PASS region='+region+' upstreamCalls=1 cacheReadbacks=2 bytes='+str(len(raw))+' points='+str(len(first['forecast']['properties']['timeseries']))+' sha256='+sha+' receivedAt='+str(first['receivedAt'])+' expiresAt='+str(first['expiresAt'])+' livePublicEndpoint=0 physicalPhone=0',flush=True)
+          receipt={'region':region,'source':first['sourceName'],'attribution':first['attribution'],'receivedAt':first['receivedAt'],'expiresAt':first['expiresAt'],'sha256':sha,'upstreamCalls':1,'cacheReadbacks':2,'publicEndpoint':False,'physicalPhone':False}
+          root=Path(os.environ['RUNNER_TEMP'])/'v230-receipts';root.mkdir()
+          (root/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2))
+          PY
+      - name: Upload source-bound receipt only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v230-weather-receipt
+          path: ${{ runner.temp }}/v230-receipts/receipt.json
+          retention-days: 1
+          if-no-files-found: error
