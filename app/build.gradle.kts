@@ -1,3 +1,6 @@
+import java.util.Locale
+import java.net.URI
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -27,12 +30,12 @@ val nativeAiEnabled = providers.gradleProperty("dalveterNativeAi").map {
 val weatherGatewayHost = providers.gradleProperty("dalveterWeatherGatewayHost").orElse("").get()
 require(weatherGatewayHost.isEmpty() || (
     weatherGatewayHost.length <= 253 &&
-    weatherGatewayHost == weatherGatewayHost.lowercase(java.util.Locale.ROOT) &&
+    weatherGatewayHost == weatherGatewayHost.lowercase(Locale.ROOT) &&
     weatherGatewayHost.split('.').size >= 2 &&
     weatherGatewayHost.split('.').all { it.matches(Regex("[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")) } &&
     weatherGatewayHost.substringAfterLast('.').matches(Regex("[a-z]{2,63}")) &&
     weatherGatewayHost != "api.met.no" &&
-    java.net.URI("https://$weatherGatewayHost/v1/weather").host == weatherGatewayHost
+    URI("https://$weatherGatewayHost/v1/weather").host == weatherGatewayHost
 )) { "dalveterWeatherGatewayHost must be the verified HTTPS gateway DNS hostname" }
 
 // Emulator-only ABI selection is opt-in. ARM64 remains the default device ABI.
