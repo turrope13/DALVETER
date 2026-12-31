@@ -31,7 +31,6 @@ import kotlinx.coroutines.withContext
 import ru.dikora.app.data.gear.ReleaseV1PreparationItem
 import ru.dikora.app.data.gear.ReleaseV1PreparationStore
 import ru.dikora.app.data.gear.ReleaseV1PreparationTemplates
-import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterElevation
 import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSpacing
@@ -92,7 +91,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
         verticalArrangement = Arrangement.spacedBy(DalveterSpacing.md),
     ) {
         item {
-            DalveterEditorialCard(elevated = true) {
+            ReferenceCard(elevated = true) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -163,7 +162,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
         if (busy) item { CircularProgressIndicator() }
         problem?.let { message ->
             item {
-                DalveterEditorialCard {
+                ReferenceCard {
                     Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                     Button(
                         onClick = { scope.launch { refresh() } },
@@ -181,7 +180,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
         }
         if (ready) {
             item {
-                DalveterEditorialCard(elevated = true) {
+                ReferenceCard(elevated = true) {
                     OutlinedTextField(
                         value = draft,
                         onValueChange = { draft = it.take(ReleaseV1PreparationStore.MAX_TITLE + 1) },
@@ -208,7 +207,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
             }
             if (checklist.isEmpty()) {
                 item {
-                    DalveterEditorialCard {
+                    ReferenceCard {
                         Column(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
@@ -289,7 +288,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
                 }
             }
             item {
-                DalveterEditorialCard {
+                ReferenceCard {
                     OutlinedButton(
                         onClick = { templatesExpanded = !templatesExpanded },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v1-preparation-templates"),
@@ -317,7 +316,7 @@ fun ReleaseV1PreparationScreen(modifier: Modifier = Modifier, onOpenGear: (() ->
         val conflict = ready && current?.title != editingOriginal
         val invalidEdit = editingDraft.length > ReleaseV1PreparationStore.MAX_TITLE ||
             editingDraft.any { it.isISOControl() }
-        AlertDialog(
+        ReferenceDialog(
             onDismissRequest = { if (!busy) editingId = null },
             title = { Text("Переименовать") },
             text = {
