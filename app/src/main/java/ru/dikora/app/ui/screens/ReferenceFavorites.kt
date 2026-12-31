@@ -13,7 +13,7 @@ import ru.dikora.app.data.knowledge.KnowledgeRepository
 
 /** Reading the public catalog never opens personal storage. Keep notes out of UI state. */
 @Composable
-internal fun ReferenceFavoriteAction(repository: KnowledgeRepository, id: String) {
+internal fun ReferenceFavoriteAction(repository: KnowledgeRepository, id: String) = key(repository, id) {
     var favorite by remember(repository, id) { mutableStateOf<Boolean?>(null) }
     var busy by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
