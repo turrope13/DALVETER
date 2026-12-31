@@ -1119,7 +1119,7 @@ private fun InteractiveTemperatureChart(
         }
         if (preview) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.width(64.dp).height(54.dp).padding(end = 4.dp, vertical = 4.dp),
+                Column(Modifier.width(64.dp).height(54.dp).padding(top = 4.dp, bottom = 4.dp, end = 4.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.End) {
                     listOf(minT + range, minT + range * 2.0/3.0, minT + range / 3.0, minT).forEach { tick ->
