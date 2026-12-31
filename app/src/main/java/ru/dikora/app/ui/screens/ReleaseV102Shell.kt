@@ -461,7 +461,10 @@ internal fun ReleaseV102Shell(
                 CurrentPage()
             } else {
                 ReleaseV103PageTheme {
-                    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { CurrentPage() }
+                    val warm = tab != ReleaseV102Tab.HOME && rememberDalveterSurfaces().isLight &&
+                        LocalDalveterAppearanceSettings.current.basePalette in setOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.SWISS)
+                    val canvas = if (warm) Color(0xFFFCF2EC) else MaterialTheme.colorScheme.background
+                    Box(Modifier.fillMaxSize().background(canvas)) { CurrentPage() }
                 }
             }
         }

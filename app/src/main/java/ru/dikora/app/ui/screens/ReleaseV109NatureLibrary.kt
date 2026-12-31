@@ -59,8 +59,7 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
     if (loaded == null || category == null) {
         Column(page.verticalScroll(categoriesScroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             DalveterBackAction("Справочник", { back() }, Modifier.testTag("nature-hub-back"))
-            Text(ReleaseV102Reference.NATURE.label, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-            Text("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.", style = MaterialTheme.typography.bodyMedium)
+            ReferenceHeading(ReleaseV102Reference.NATURE.label)
             when {
                 catalog == null -> Text("Загрузка каталога…")
                 loaded == null -> {
@@ -75,12 +74,17 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
                     }
                     natureCategories.forEach { item ->
                         val label = if (item == KnowledgeCategory.SEASONAL) "Сезонные наблюдения" else item.label
-                        OutlinedButton({ categoryName = item.name }, control.testTag("nature-${item.name}")) {
-                            Text("$label · ${counts[item] ?: 0}")
+                        ReferenceCard(control.testTag("nature-${item.name}"), onClick = { categoryName = item.name },
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("$label · ${counts[item] ?: 0}", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                                if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.3f) ReferenceArrow()
+                            }
                         }
                     }
                 }
             }
+            ReferenceNotice("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.")
         }
         return
     }
@@ -127,24 +131,12 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
             item { Text(if (category == KnowledgeCategory.SEASONAL) "Сезонные наблюдения" else category.label, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium) }
             if (category != KnowledgeCategory.SEASONAL) item { Text("Только для наблюдений. Не определяйте съедобность по карточкам.", style = MaterialTheme.typography.bodySmall) }
             when {
-                matches.isEmpty() -> item { Text("Ничего не найдено") }
+                matches.isEmpty() -> item { ReferenceEmpty("Ничего не найдено") }
                 else -> items(matches, key = { it.article.id }) { entry ->
                     val id = entry.article.id
-                    OutlinedButton({ articleId = id }, control.testTag("nature-item-$id")) {
-                        Row(
-                            Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            entry.article.imageAssetPath?.takeIf { it.isNotBlank() }?.let { path ->
-                                KnowledgeAssetImage(
-                                    id,
-                                    path,
-                                    Modifier.size(48.dp).testTag("nature-thumbnail-$id"),
-                                )
-                            }
-                            Text(entry.article.title, modifier = Modifier.weight(1f))
-                        }
+                    ReferencePhotoRow(id, entry.article.imageAssetPath, control.testTag("nature-item-$id"),
+                        onClick = { articleId = id }, photoModifier = Modifier.testTag("nature-thumbnail-$id")) {
+                        Text(entry.article.title, style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }

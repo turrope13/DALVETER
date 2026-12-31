@@ -211,8 +211,8 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
         Column(Modifier.fillMaxSize().windowInsetsPadding(imeInsets)
             .verticalScroll(rememberScrollState()).padding(horizontal = DalveterSpacing.screenHorizontal)
             .testTag("v111-journal-editor"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Новая прогулка", style = MaterialTheme.typography.headlineSmall)
-            Text("Личные записи хранятся на устройстве.")
+            ReferenceHeading("Новая прогулка")
+            ReferenceNotice("Личные записи хранятся на устройстве.")
             OutlinedTextField(title, { if (!navigationLock.value && draftId == owner) {
                 title = it; notifyDirty()
             } },
@@ -242,10 +242,12 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
         Column(page.verticalScroll(rememberScrollState()).testTag("v111-journal-detail"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { back() }, enabled = !busy, modifier = control) { Text("К дневнику") }
             Status()
-            Text(item.title, style = MaterialTheme.typography.headlineSmall)
-            Text("${item.kind.label} · ${item.status.label}")
-            Text("Начало: ${java.text.SimpleDateFormat("dd.MM.yyyy, HH:mm", java.util.Locale("ru", "RU")).format(java.util.Date(item.startedAt))}")
-            Text(item.note.orEmpty().ifBlank { "Без заметки" }, modifier = Modifier.testTag("v111-journal-note"))
+            ReferenceCard {
+                Text(item.title, style = MaterialTheme.typography.headlineSmall)
+                Text("${item.kind.label} · ${item.status.label}")
+                Text("Начало: ${java.text.SimpleDateFormat("dd.MM.yyyy, HH:mm", java.util.Locale("ru", "RU")).format(java.util.Date(item.startedAt))}")
+                Text(item.note.orEmpty().ifBlank { "Без заметки" }, modifier = Modifier.testTag("v111-journal-note"))
+            }
             if (diaryMayFinish(current.orEmpty(), item)) {
                 Button(onClick = { if (!navigationLock.value && !reading && !writer.uncertain.value) confirmFinish = item },
                     enabled = !locked, modifier = control.testTag("v111-journal-finish")) { Text("Завершить прогулку") }
@@ -271,19 +273,23 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
                         Text("Новая прогулка")
                     }
                     if (!diaryMayCreate(current)) Text("Новый выезд недоступен, пока есть открытая или неоднозначная запись.")
-                    if (!reading && current.isEmpty()) ru.dikora.app.ui.theme.DalveterNoticeCard(text = "Дневник пока пуст.")
+                    if (!reading && current.isEmpty()) ReferenceEmpty("Дневник пока пуст.")
                 }
                 items(current.filter { row -> row.id.isNotBlank() }.groupBy { it.id }.values.mapNotNull { it.singleOrNull() }, key = { it.id }) { row ->
                     OutlinedButton(onClick = { if (!navigationLock.value && !reading) selected = row.id }, enabled = !busy && !reading,
                         modifier = control.testTag("v111-journal-item-${row.id}")) {
-                        Column { Text(row.title); Text(row.status.label, style = MaterialTheme.typography.bodySmall) }
+                        Column(Modifier.weight(1f)) {
+                            Text(row.title, style = MaterialTheme.typography.titleMedium)
+                            Text(row.status.label, style = MaterialTheme.typography.bodySmall)
+                        }
+                        ReferenceArrow()
                     }
                 }
             }
         }
     }
     if (discardConfirm && draftId != null && !busy) {
-        AlertDialog(
+        ReferenceDialog(
             onDismissRequest = { discardConfirm = false },
             modifier = Modifier.testTag("v114-journal-discard-dialog"),
             title = { Text("Закрыть черновик?") },
@@ -304,7 +310,7 @@ internal fun ReleaseV111LocalJournalScreen(repository: JournalRepository, writer
         )
     }
     confirmFinish?.let { expected ->
-        AlertDialog(onDismissRequest = { if (!navigationLock.value) confirmFinish = null }, title = { Text("Завершить прогулку?") },
+        ReferenceDialog(onDismissRequest = { if (!navigationLock.value) confirmFinish = null }, title = { Text("Завершить прогулку?") },
             text = { Text("Запись останется в личном дневнике.") }, confirmButton = {
                 TextButton(onClick = {
                     if (!navigationLock.value && !reading && !writer.uncertain.value && current?.let { diaryMayFinish(it, expected) } == true &&

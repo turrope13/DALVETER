@@ -31,7 +31,7 @@ internal fun MapToolsCard(open: () -> Unit) {
         modifier = Modifier.fillMaxWidth()
             .testTag("map-tools-open").clickable(role = Role.Button, onClick = open),
         color = surfaces.cardElevated,
-        shape = RoundedCornerShape(DalveterRadius.control),
+        shape = referenceShape(),
         border = BorderStroke(DalveterStroke.contour, surfaces.cardContour),
     ) {
         Row(
@@ -40,7 +40,8 @@ internal fun MapToolsCard(open: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Icons.Rounded.Explore, null, tint = surfaces.swiss.accentText)
-            Text(MapToolPage.MENU.title, style = MaterialTheme.typography.titleSmall, color = surfaces.swiss.ink)
+            Text(MapToolPage.MENU.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = surfaces.swiss.ink)
+            ReferenceArrow()
         }
     }
 }
@@ -62,7 +63,7 @@ internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit, 
                 onClick = { navigate(page.parent()) },
                 modifier = Modifier.fillMaxWidth().testTag("map-tools-back"),
             )
-            ru.dikora.app.ui.theme.DalveterSectionHeader(page.title)
+            ReferenceHeading(page.title)
             when (page) {
                 MapToolPage.MENU -> {
                     ru.dikora.app.ui.theme.DalveterActionGrid(
@@ -74,8 +75,7 @@ internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit, 
                         enabled = true,
                     )
                     onOpenPreparation?.let { ReleaseV104TripCard(it) }
-                    Text("Компас и барометр зависят от датчиков устройства. Координаты вводятся вручную.",
-                        style = MaterialTheme.typography.bodyMedium)
+                    ReferenceNotice("Компас и барометр зависят от датчиков устройства. Координаты вводятся вручную.")
                 }
                 MapToolPage.COMPASS -> FieldCompassPanel(embeddedInDirectTool = true)
                 MapToolPage.PRESSURE -> FieldBarometerPanel(compactLabels = true)

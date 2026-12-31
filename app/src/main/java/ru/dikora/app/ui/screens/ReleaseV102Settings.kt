@@ -30,7 +30,6 @@ import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.data.appearance.AppearancePreferences
 import ru.dikora.app.data.appearance.AppearanceSettings
-import ru.dikora.app.ui.theme.DalveterEditorialCard
 import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSpacing
 import ru.dikora.app.ui.theme.DalveterStatusChip
@@ -151,7 +150,7 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
         ) {
             ru.dikora.app.ui.theme.DalveterSectionHeader("Настройки", badge = "Локально")
 
-            DalveterEditorialCard(
+            ReferenceCard(
                 modifier = Modifier.testTag("v104-profile-card"),
                 elevated = true,
             ) {
@@ -198,7 +197,7 @@ internal fun ReleaseV102SettingsScreen(state: ReleaseV102SettingsState) {
                 )
             }
 
-            DalveterEditorialCard(elevated = true) {
+            ReferenceCard(elevated = true) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
