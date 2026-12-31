@@ -1,0 +1,88 @@
+name: DALVETER V151 GPS-cell protocol lab
+on:
+  push:
+    branches: ['integration/dalveter-v151-gps-cell-lab-20261231']
+    paths: ['.github/workflows/petro-v151-gps-cell-lab.yml']
+permissions:
+  contents: read
+jobs:
+  verify-v151:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0ea0be6415cb3db545fdc0285708ddb6eb2d2633' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced == false && github.event.deleted == false &&
+      github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[v151-gps-cell-lab]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact GPS-cell lab source
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=0ea0be6415cb3db545fdc0285708ddb6eb2d2633
+          BASE=a610254c3870366df8e7cd207c80140c34a2f7c0
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE^")" = "$BASE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = 74c46696a991ab5cbd42dbf3238b1eca4466ed3a
+          test "$(git diff --name-only "$SOURCE" HEAD)" = .github/workflows/petro-v151-gps-cell-lab.yml
+          git diff --name-status "$BASE" "$SOURCE" | LC_ALL=C sort > "$RUNNER_TEMP/actual"
+          cat > "$RUNNER_TEMP/expected" <<'FILES'
+          A	app/src/main/java/ru/dikora/app/data/weather/WeatherGpsCell.kt
+          A	app/src/test/java/ru/dikora/app/data/weather/WeatherGpsCellTest.kt
+          FILES
+          cmp "$RUNNER_TEMP/actual" "$RUNNER_TEMP/expected"
+          git checkout --detach "$SOURCE"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGpsCell.kt)" = ee26b62659b0bb9d6d4bb4373d1a57d3be882f3a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherGpsCellTest.kt)" = aa4dbe2f7b69559b0c3266e11516a74e0625ebb5
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/weather_cache.py)" = 72187b2fa3f0bba9a062f8e9f89e903efdf3b1c1
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/gps_weather_cell.py)" = b724930a158465a37248ecb35f4c058b0613e9b6
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/test_gps_weather_cell.py)" = 821c32c44c791cb91428bf720be2caa88cd210bb
+          echo V151_SOURCE_PASS gpsLabOnly1
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Python offline gateway and cell regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/weather-gemini-v2/gateway
+          python3 -m unittest -q test_weather_cache.py test_petro_gateway_boundary.py test_gps_weather_cell.py
+      - name: Kotlin coordinate, identity and region fallback contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.WeatherGpsCellTest' --tests 'ru.dikora.app.data.weather.WeatherGatewayContractTest'
+          python3 - <<'PYTEST'
+          import glob,xml.etree.ElementTree as ET
+          expected={'ru.dikora.app.data.weather.WeatherGpsCellTest':{'canonicalCellsNeverIncludeRawGps','v3CellIsBoundToCoordinatesAndSourceWithMissingMetricsPreserved','gpsSelectionRequiresAllPermissionsAndFreshCellOtherwiseSelectedRegion'},'ru.dikora.app.data.weather.WeatherGatewayContractTest':{'decodesValidV2EnvelopeAndPreservesSixHourPrecipWithoutInventingHourly','rejectsUnknownSchemaTruncatedJsonFutureReceiptAndCoordinateMismatch','all83RegionsHaveValidIanaTimezones','transportRejectsDirectMetPlainHttpAndQueryStrings','classifierNeverInventsSunOrRainWhenMetricsAbsent','v2RejectsForeignMetadataConflictingAliasesAndExpiredCurrentFlag','precipitationAmountDoesNotEstablishSnowOrRainType'}}
+          got=set()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for case in ET.parse(f).getroot().findall('testcase'):
+                  key=(case.attrib['classname'],case.attrib['name'])
+                  assert key not in got and case.attrib['name'] in expected[case.attrib['classname']]
+                  assert not any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                  got.add(key)
+          assert got=={(c,n) for c,ns in expected.items() for n in ns},got
+          print('V151_GPS_CELL_GREEN exact10 pass10 noPackaging1 noLiveGps1')
+          PYTEST
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
