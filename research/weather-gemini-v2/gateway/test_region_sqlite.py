@@ -2,6 +2,7 @@ import pathlib
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from region_sqlite import RegionSqliteCache
 from test_weather_cache import CENTER, Clock, NOW, HOUR, http_dt, make_forecast
 from weather_cache import UpstreamResult
@@ -44,7 +45,7 @@ class RegionHistoryTest(unittest.TestCase):
         self.fail=True
         self.assertEqual(self.cache.get('RU-TA')[0],503)
         self.assertEqual(self.cache.get('RU-INVALID')[0],400)
-        with sqlite3.connect(self.path) as con:
+        with closing(sqlite3.connect(self.path)) as con, con:
             con.execute('UPDATE cache SET raw=? WHERE region=?',(b'{bad-json','RU-MOW'))
         self.reopen(); self.assertEqual(self.cache.get('RU-MOW')[0],503)
     def test_clock_rollback_never_converts_future_receipt_to_history(self):
@@ -63,7 +64,7 @@ class RegionHistoryTest(unittest.TestCase):
         self.cache=RegionSqliteCache(self.path,CENTER,backwards,self.clock)
         status,_=self.cache.get('RU-MOW')
         self.assertEqual(status,503,'V236_CLOCK_ROLLBACK_INFLIGHT')
-        with sqlite3.connect(self.path) as con:
+        with closing(sqlite3.connect(self.path)) as con, con:
             self.assertIsNone(con.execute('SELECT raw FROM cache WHERE region=?',('RU-MOW',)).fetchone()[0])
     def test_loopback_stale_contract_and_allowlist(self):
         import json,threading,urllib.request,urllib.error
