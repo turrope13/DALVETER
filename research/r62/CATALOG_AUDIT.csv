@@ -8,39 +8,39 @@ bird-whooper-swan,BIRDS,Лебедь-кликун,Cygnus cygnus,,False,PARTIALLY
 mammal-moose,MAMMALS,Лось,Alces alces,,False,PARTIALLY_VERIFIED,3,,manual_review
 mammal-red-fox,MAMMALS,Лисица обыкновенная,Vulpes vulpes,,False,PARTIALLY_VERIFIED,3,,manual_review
 mammal-brown-bear,MAMMALS,Бурый медведь: наблюдение с дистанции,Ursus arctos,,False,PARTIALLY_VERIFIED,1,,manual_review
-plant-berries-caution,PLANTS,Ягоды: безопасное определение прежде сбора,,,False,PARTIALLY_VERIFIED,1,,manual_review
-plant-conifers,PLANTS,Сосна и ель: первые признаки для наблюдения,,,False,PARTIALLY_VERIFIED,1,,manual_review
-tracks-hoofprints,TRACKS,Копытные следы: что можно и нельзя заключить,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-fox,TRACKS,Следы лисицы,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-hare,TRACKS,Заячья дорожка на снегу,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-layering,GEAR,Одежда слоями для переменчивой погоды,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-day-pack,GEAR,Проверка дневного рюкзака,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-first-outing,GUIDES,Первый выход: маршрут и план возврата,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-leave-no-trace,GUIDES,Бережное наблюдение за природой,,,False,PARTIALLY_VERIFIED,0,,manual_review
-season-finland-overview,SEASONAL,Сезоны природы России: как читать местные признаки,,,False,PARTIALLY_VERIFIED,0,,manual_review
-safety-emergency-plan,SAFETY,Экстренная связь в России,,,False,PARTIALLY_VERIFIED,0,,manual_review
-safety-cold-water,SAFETY,Холодная вода и риск переохлаждения,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-fishing-official-check,REGULATIONS,Рыбалка в России: как проверить ограничения,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-hunting-official-check,REGULATIONS,Охота в России: как проверить документы и территорию,,,False,PARTIALLY_VERIFIED,0,,manual_review
+plant-berries-caution,PLANTS,Ягоды: безопасное определение прежде сбора,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plant-conifers,PLANTS,Сосна и ель: первые признаки для наблюдения,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-hoofprints,TRACKS,Копытные следы: что можно и нельзя заключить,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-fox,TRACKS,Следы лисицы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-hare,TRACKS,Заячья дорожка на снегу,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-layering,GEAR,Одежда слоями для переменчивой погоды,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-day-pack,GEAR,Проверка дневного рюкзака,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-first-outing,GUIDES,Первый выход: маршрут и план возврата,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-leave-no-trace,GUIDES,Бережное наблюдение за природой,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+season-finland-overview,SEASONAL,Сезоны природы России: как читать местные признаки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-emergency-plan,SAFETY,Экстренная связь в России,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-cold-water,SAFETY,Холодная вода и риск переохлаждения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-official-check,REGULATIONS,Рыбалка в России: как проверить ограничения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-hunting-official-check,REGULATIONS,Охота в России: как проверить документы и территорию,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 fish-roach,FISH,Плотва,Rutilus rutilus,,False,PARTIALLY_VERIFIED,3,,manual_review
 fish-bream,FISH,Лещ,Abramis brama,,False,PARTIALLY_VERIFIED,3,,manual_review
 bird-common-crane,BIRDS,Серый журавль,Grus grus,,False,PARTIALLY_VERIFIED,1,,manual_review
 bird-great-spotted-woodpecker,BIRDS,Большой пёстрый дятел,Dendrocopos major,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammal-eurasian-lynx,MAMMALS,Рысь,Lynx lynx,,False,PARTIALLY_VERIFIED,3,,manual_review
 mammal-eurasian-beaver,MAMMALS,Обыкновенный бобр,Castor fiber,,False,PARTIALLY_VERIFIED,1,,manual_review
-plant-birch,PLANTS,Берёзы,,Betula,False,PARTIALLY_VERIFIED,1,,manual_review
-plant-sphagnum,PLANTS,Сфагновые мхи,,Sphagnum,False,PARTIALLY_VERIFIED,1,,manual_review
-tracks-beaver-signs,TRACKS,Признаки присутствия бобра,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-nature-observation,GUIDES,Дневник наблюдений природы,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-pack-fit,GEAR,Настройка рюкзака,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-footwear,GEAR,Обувь для маршрута,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-offline-navigation,GEAR,Офлайн-навигация,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-route-review,GUIDES,Проверка маршрута перед выходом,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-field-notes,GUIDES,Полевые записи,,,False,PARTIALLY_VERIFIED,1,,manual_review
-guide-water-planning,GUIDES,Планирование запаса воды,,,False,PARTIALLY_VERIFIED,0,,manual_review
-season-spring-thaw,SEASONAL,Весенняя распутица,,,False,PARTIALLY_VERIFIED,0,,manual_review
-season-autumn-daylight,SEASONAL,Осенний световой день,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-trip-review,GUIDES,Разбор завершённого похода,,,False,PARTIALLY_VERIFIED,0,,manual_review
+plant-birch,PLANTS,Берёзы,,Betula,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plant-sphagnum,PLANTS,Сфагновые мхи,,Sphagnum,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-beaver-signs,TRACKS,Признаки присутствия бобра,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-nature-observation,GUIDES,Дневник наблюдений природы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-pack-fit,GEAR,Настройка рюкзака,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-footwear,GEAR,Обувь для маршрута,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-offline-navigation,GEAR,Офлайн-навигация,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-route-review,GUIDES,Проверка маршрута перед выходом,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-field-notes,GUIDES,Полевые записи,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+guide-water-planning,GUIDES,Планирование запаса воды,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+season-spring-thaw,SEASONAL,Весенняя распутица,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+season-autumn-daylight,SEASONAL,Осенний световой день,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-trip-review,GUIDES,Разбор завершённого похода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 fish-tench,FISH,Линь,Tinca tinca,,False,PARTIALLY_VERIFIED,3,,manual_review
 fish-ruff,FISH,Ёрш,Gymnocephalus cernua,,False,PARTIALLY_VERIFIED,3,,manual_review
 fish-burbot,FISH,Налим,Lota lota,,False,PARTIALLY_VERIFIED,3,,manual_review
@@ -49,7 +49,7 @@ fish-bleak,FISH,Уклейка,Alburnus alburnus,,False,PARTIALLY_VERIFIED,1,,ma
 fish-ide,FISH,Язь,Leuciscus idus,,False,PARTIALLY_VERIFIED,1,,manual_review
 fish-chub,FISH,Голавль,Squalius cephalus,,False,PARTIALLY_VERIFIED,1,,manual_review
 fish-rudd,FISH,Краснопёрка,Scardinius erythrophthalmus,,False,PARTIALLY_VERIFIED,3,,manual_review
-fish-whitefish,FISH,Сиги,,Coregonus,False,PARTIALLY_VERIFIED,1,,manual_review
+fish-whitefish,FISH,Сиги,,Coregonus,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 fish-grayling,FISH,Хариус,Thymallus thymallus,,False,PARTIALLY_VERIFIED,3,,manual_review
 fish-salmon,FISH,Атлантический лосось,Salmo salar,,False,PARTIALLY_VERIFIED,1,,manual_review
 fish-trout,FISH,Кумжа,Salmo trutta,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -92,25 +92,25 @@ mammals-hedgehog,MAMMALS,Европейский ёж,Erinaceus europaeus,,False,
 plants-pine,PLANTS,Сосна обыкновенная,Pinus sylvestris,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-spruce,PLANTS,Ель европейская,Picea abies,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-aspen,PLANTS,Осина,Populus tremula,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-alder,PLANTS,Ольха,,Alnus,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-alder,PLANTS,Ольха,,Alnus,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 plants-rowan,PLANTS,Рябина обыкновенная,Sorbus aucuparia,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-juniper,PLANTS,Можжевельник обыкновенный,Juniperus communis,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-willow,PLANTS,Ивы,,Salix,False,PARTIALLY_VERIFIED,0,,manual_review
+plants-willow,PLANTS,Ивы,,Salix,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 plants-bilberry,PLANTS,Черника,Vaccinium myrtillus,,False,PARTIALLY_VERIFIED,0,,manual_review
 plants-lingonberry,PLANTS,Брусника,Vaccinium vitis-idaea,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-cranberry,PLANTS,Клюква,,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-cranberry,PLANTS,Клюква,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 plants-cloudberry,PLANTS,Морошка,Rubus chamaemorus,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-heather,PLANTS,Вереск обыкновенный,Calluna vulgaris,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-horsetail,PLANTS,Хвощи,,Equisetum,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-reindeer-lichen,PLANTS,Кустистые лишайники,,,False,PARTIALLY_VERIFIED,1,,manual_review
-tracks-squirrel-signs,TRACKS,Следы белки,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-boar-signs,TRACKS,Следы кабана,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-deer-signs,TRACKS,Следы оленевых,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-bird-tracks,TRACKS,Следы птиц,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-woodpecker-signs,TRACKS,Признаки активности дятлов,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-animal-trail,TRACKS,Звериные тропы,,,False,PARTIALLY_VERIFIED,1,,manual_review
-tracks-track-photo,TRACKS,Фотографирование следов,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-track-weather,TRACKS,Влияние погоды на следы,,,False,PARTIALLY_VERIFIED,0,,manual_review
+plants-horsetail,PLANTS,Хвощи,,Equisetum,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-reindeer-lichen,PLANTS,Кустистые лишайники,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-squirrel-signs,TRACKS,Следы белки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-boar-signs,TRACKS,Следы кабана,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-deer-signs,TRACKS,Следы оленевых,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-bird-tracks,TRACKS,Следы птиц,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-woodpecker-signs,TRACKS,Признаки активности дятлов,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-animal-trail,TRACKS,Звериные тропы,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-track-photo,TRACKS,Фотографирование следов,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-track-weather,TRACKS,Влияние погоды на следы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 birds-chaffinch,BIRDS,Зяблик,Fringilla coelebs,,False,PARTIALLY_VERIFIED,1,,manual_review
 birds-brambling,BIRDS,Вьюрок,Fringilla montifringilla,,False,PARTIALLY_VERIFIED,1,,manual_review
 birds-greenfinch,BIRDS,Зеленушка,Chloris chloris,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -163,19 +163,19 @@ plants-wild-strawberry,PLANTS,Земляника лесная,Fragaria vesca,,Fa
 plants-wood-sorrel,PLANTS,Кислица обыкновенная,Oxalis acetosella,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-lily-valley,PLANTS,Ландыш майский,Convallaria majalis,Ландыш,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-baneberry,PLANTS,Воронец колосистый,Actaea spicata,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-daphne,PLANTS,Волчеягодник весной — цветки на ветвях,,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-daphne,PLANTS,Волчеягодник весной — цветки на ветвях,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 plants-nettle,PLANTS,Крапива двудомная,Urtica dioica,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-fireweed,PLANTS,Иван-чай узколистный,Chamaenerion angustifolium,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-meadowsweet,PLANTS,Таволга вязолистная,Filipendula ulmaria,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-yarrow,PLANTS,Тысячелистник обыкновенный,Achillea millefolium,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-dandelion,PLANTS,Одуванчики,,Taraxacum,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-dandelion,PLANTS,Одуванчики,,Taraxacum,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 plants-reed,PLANTS,Тростник обыкновенный,Phragmites australis,,False,PARTIALLY_VERIFIED,0,,manual_review
-plants-water-lily,PLANTS,Кувшинки,,Nymphaea,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-water-lily,PLANTS,Кувшинки,,Nymphaea,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 plants-yellow-water-lily,PLANTS,Кубышка жёлтая,Nuphar lutea,,False,PARTIALLY_VERIFIED,0,,manual_review
-plants-sundew,PLANTS,Росянки,,Drosera,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-sundew,PLANTS,Росянки,,Drosera,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 plants-bog-rosemary,PLANTS,Подбел многолистный,Andromeda polifolia,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-clubmoss,PLANTS,Плауны,,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-polytrichum,PLANTS,Кукушкин лён,,Polytrichum,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-clubmoss,PLANTS,Плауны,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+plants-polytrichum,PLANTS,Кукушкин лён,,Polytrichum,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 mammals-mink,MAMMALS,Американская норка,Neovison vison,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammals-polecat,MAMMALS,Лесной хорёк,Mustela putorius,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammals-water-vole,MAMMALS,Водяная полёвка,Arvicola amphibius,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -183,75 +183,75 @@ mammals-bank-vole,MAMMALS,Рыжая полёвка,Clethrionomys glareolus,,Fal
 mammals-wood-mouse,MAMMALS,Лесная мышь,Apodemus sylvaticus,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammals-shrew,MAMMALS,Обыкновенная бурозубка,Sorex araneus,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammals-mole,MAMMALS,Европейский крот,Talpa europaea,,False,PARTIALLY_VERIFIED,1,,manual_review
-mammals-bat,MAMMALS,Летучие мыши,,Chiroptera,False,PARTIALLY_VERIFIED,1,,manual_review
+mammals-bat,MAMMALS,Летучие мыши,,Chiroptera,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 mammals-ringed-seal,MAMMALS,Кольчатая нерпа,Pusa hispida,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammals-grey-seal,MAMMALS,Серый тюлень,Halichoerus grypus,,False,PARTIALLY_VERIFIED,1,,manual_review
-tracks-snow-track,TRACKS,Следы на снегу,,,False,PARTIALLY_VERIFIED,1,,manual_review
-tracks-mud-track,TRACKS,Следы на влажном грунте,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-feather-find,TRACKS,Найденные перья,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-pellet-find,TRACKS,Погадки птиц,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-bark-rub,TRACKS,Потёртости коры,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-feeding-sign,TRACKS,Следы кормления,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-headlamp,GEAR,Налобный фонарь,,,False,PARTIALLY_VERIFIED,1,,manual_review
-gear-powerbank,GEAR,Внешний аккумулятор,,,False,PARTIALLY_VERIFIED,1,,manual_review
-gear-drybag,GEAR,Гермомешок,,,False,PARTIALLY_VERIFIED,1,,manual_review
-gear-rainwear,GEAR,Дождевая одежда,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-gloves,GEAR,Походные перчатки,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-socks,GEAR,Походные носки,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-trekking-poles,GEAR,Треккинговые палки,,,False,PARTIALLY_VERIFIED,1,,manual_review
-gear-sleeping-pad,GEAR,Туристический коврик,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-sleeping-bag,GEAR,Спальный мешок,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-tent,GEAR,Палатка,,,False,PARTIALLY_VERIFIED,1,,manual_review
-gear-repair-kit,GEAR,Ремонтный комплект,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-compass,GEAR,Компас,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-map-case,GEAR,Защита бумажной карты,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-binoculars,GEAR,Бинокль,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-camera,GEAR,Камера для наблюдений,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-water-container,GEAR,Ёмкость для питьевой воды,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-first-aid-kit,GEAR,Походная аптечка,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-whistle,GEAR,Сигнальный свисток,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-reflective,GEAR,Светоотражающие элементы,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-gear-check,GEAR,Проверка снаряжения,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-packing-list,GUIDES,Список вещей,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-group-plan,GUIDES,Подготовка группового выхода,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-turnaround,GUIDES,Время разворота,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-offline-check,GUIDES,Проверка телефона без сети,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-photo-scale,GUIDES,Масштаб на полевой фотографии,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-photo-light,GUIDES,Свет при наблюдениях,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-birdwatching,GUIDES,Наблюдение за птицами,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-forest-observation,GUIDES,Наблюдение в лесу,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-shore-observation,GUIDES,Наблюдение с берега,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-phenology,GUIDES,Фенологический дневник,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-repeat-observation,GUIDES,Повторные наблюдения,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-uncertain-id,GUIDES,Неуверенное определение вида,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-privacy-nature,GUIDES,Приватность природных наблюдений,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-route-alternatives,GUIDES,Запасные маршруты,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-rest-planning,GUIDES,Планирование остановок,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-waste-pack,GUIDES,Возврат отходов,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-gear-drying,GUIDES,Просушка экипировки,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-trip-budget,GUIDES,Планирование расходов похода,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-field-log-quality,GUIDES,Качество полевых записей,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guides-map-reading,GUIDES,Чтение топографической карты,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-winter-daylight,SEASONAL,Зимний световой день,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-summer-heat,SEASONAL,Летняя жара,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-autumn-rain,SEASONAL,Осенние дожди,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-spring-birds,SEASONAL,Весенние наблюдения птиц,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-autumn-migration,SEASONAL,Осенние миграции,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-winter-tracks,SEASONAL,Зимние следы,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-summer-insects,SEASONAL,Летняя активность насекомых,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-spring-flowering,SEASONAL,Весеннее цветение,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-autumn-leaves,SEASONAL,Осенняя окраска листьев,,,False,PARTIALLY_VERIFIED,0,,manual_review
-seasonal-freeze-thaw,SEASONAL,Замерзание и оттаивание,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-lynx-sign,TRACKS,Признаки присутствия рыси,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-wolf-sign,TRACKS,Признаки присутствия волка,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-otter-sign,TRACKS,Признаки присутствия выдры,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-marten-sign,TRACKS,Следы куньих,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-badger-sign,TRACKS,Признаки присутствия барсука,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-nest-observation,TRACKS,Найденное птичье гнездо,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-cone-sign,TRACKS,Обработанные шишки,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-track-series,TRACKS,Серия отпечатков,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-track-overlap,TRACKS,Перекрывающиеся следы,,,False,PARTIALLY_VERIFIED,0,,manual_review
-tracks-track-sketch,TRACKS,Зарисовка следа,,,False,PARTIALLY_VERIFIED,0,,manual_review
+tracks-snow-track,TRACKS,Следы на снегу,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+tracks-mud-track,TRACKS,Следы на влажном грунте,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-feather-find,TRACKS,Найденные перья,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-pellet-find,TRACKS,Погадки птиц,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-bark-rub,TRACKS,Потёртости коры,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-feeding-sign,TRACKS,Следы кормления,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-headlamp,GEAR,Налобный фонарь,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-powerbank,GEAR,Внешний аккумулятор,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-drybag,GEAR,Гермомешок,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-rainwear,GEAR,Дождевая одежда,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-gloves,GEAR,Походные перчатки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-socks,GEAR,Походные носки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-trekking-poles,GEAR,Треккинговые палки,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-sleeping-pad,GEAR,Туристический коврик,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-sleeping-bag,GEAR,Спальный мешок,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-tent,GEAR,Палатка,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+gear-repair-kit,GEAR,Ремонтный комплект,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-compass,GEAR,Компас,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-map-case,GEAR,Защита бумажной карты,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-binoculars,GEAR,Бинокль,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-camera,GEAR,Камера для наблюдений,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-water-container,GEAR,Ёмкость для питьевой воды,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-first-aid-kit,GEAR,Походная аптечка,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-whistle,GEAR,Сигнальный свисток,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-reflective,GEAR,Светоотражающие элементы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-gear-check,GEAR,Проверка снаряжения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-packing-list,GUIDES,Список вещей,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-group-plan,GUIDES,Подготовка группового выхода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-turnaround,GUIDES,Время разворота,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-offline-check,GUIDES,Проверка телефона без сети,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-photo-scale,GUIDES,Масштаб на полевой фотографии,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-photo-light,GUIDES,Свет при наблюдениях,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-birdwatching,GUIDES,Наблюдение за птицами,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-forest-observation,GUIDES,Наблюдение в лесу,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-shore-observation,GUIDES,Наблюдение с берега,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-phenology,GUIDES,Фенологический дневник,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-repeat-observation,GUIDES,Повторные наблюдения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-uncertain-id,GUIDES,Неуверенное определение вида,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-privacy-nature,GUIDES,Приватность природных наблюдений,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-route-alternatives,GUIDES,Запасные маршруты,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-rest-planning,GUIDES,Планирование остановок,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-waste-pack,GUIDES,Возврат отходов,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-gear-drying,GUIDES,Просушка экипировки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-trip-budget,GUIDES,Планирование расходов похода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-field-log-quality,GUIDES,Качество полевых записей,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guides-map-reading,GUIDES,Чтение топографической карты,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-winter-daylight,SEASONAL,Зимний световой день,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-summer-heat,SEASONAL,Летняя жара,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-autumn-rain,SEASONAL,Осенние дожди,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-spring-birds,SEASONAL,Весенние наблюдения птиц,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-autumn-migration,SEASONAL,Осенние миграции,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-winter-tracks,SEASONAL,Зимние следы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-summer-insects,SEASONAL,Летняя активность насекомых,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-spring-flowering,SEASONAL,Весеннее цветение,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-autumn-leaves,SEASONAL,Осенняя окраска листьев,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+seasonal-freeze-thaw,SEASONAL,Замерзание и оттаивание,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-lynx-sign,TRACKS,Признаки присутствия рыси,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-wolf-sign,TRACKS,Признаки присутствия волка,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-otter-sign,TRACKS,Признаки присутствия выдры,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-marten-sign,TRACKS,Следы куньих,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-badger-sign,TRACKS,Признаки присутствия барсука,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-nest-observation,TRACKS,Найденное птичье гнездо,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-cone-sign,TRACKS,Обработанные шишки,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-track-series,TRACKS,Серия отпечатков,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-track-overlap,TRACKS,Перекрывающиеся следы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+tracks-track-sketch,TRACKS,Зарисовка следа,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 plants-silver-birch,PLANTS,Берёза повислая,Betula pendula,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-downy-birch,PLANTS,Берёза пушистая,Betula pubescens,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-grey-alder,PLANTS,Ольха серая,Alnus incana,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -272,9 +272,9 @@ plants-plantain,PLANTS,Подорожник большой,Plantago major,,False
 plants-coltsfoot,PLANTS,Мать-и-мачеха,Tussilago farfara,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-tansy,PLANTS,Пижма обыкновенная,Tanacetum vulgare,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-mugwort,PLANTS,Полынь обыкновенная,Artemisia vulgaris,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-angelica,PLANTS,Дягили,,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-angelica,PLANTS,Дягили,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 plants-cow-parsley,PLANTS,Купырь лесной,Anthriscus sylvestris,,False,PARTIALLY_VERIFIED,1,,manual_review
-plants-water-hemlock,PLANTS,Опасные зонтичные у воды — как избежать отравления,,,False,PARTIALLY_VERIFIED,1,,manual_review
+plants-water-hemlock,PLANTS,Опасные зонтичные у воды — как избежать отравления,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 plants-bogbean,PLANTS,Вахта трёхлистная,Menyanthes trifoliata,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-marsh-cinquefoil,PLANTS,Сабельник болотный,Comarum palustre,,False,PARTIALLY_VERIFIED,1,,manual_review
 plants-timothy,PLANTS,Тимофеевка луговая,Phleum pratense,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -385,7 +385,7 @@ mammals-harbour-porpoise,MAMMALS,Морская свинья,Phocoena phocoena,,
 mammals-wolverine,MAMMALS,Росомаха,Gulo gulo,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammals-arctic-fox,MAMMALS,Песец,Vulpes lagopus,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammals-reindeer,MAMMALS,Северный олень,Rangifer tarandus,Карибу,False,PARTIALLY_VERIFIED,1,,manual_review
-fungi-porcini,FUNGI,Белый гриб,,Боровик|Boletus edulis,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-porcini,FUNGI,Белый гриб,,Боровик|Boletus edulis,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 fungi-birch-bolete,FUNGI,Подберёзовик обыкновенный,Leccinum scabrum,Обабок,False,PARTIALLY_VERIFIED,1,,manual_review
 fungi-orange-bolete,FUNGI,Подосиновик красный,Leccinum aurantiacum,,False,PARTIALLY_VERIFIED,1,,manual_review
 fungi-bay-bolete,FUNGI,Польский гриб,Imleria badia,Boletus badius,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -405,7 +405,7 @@ fungi-death-cap,FUNGI,Бледная поганка,Amanita phalloides,Мухо�
 fungi-destroying-angel,FUNGI,Мухомор вонючий,Amanita virosa,,False,PARTIALLY_VERIFIED,1,,manual_review
 fungi-blusher,FUNGI,Мухомор серо-розовый,Amanita rubescens,,False,PARTIALLY_VERIFIED,1,,manual_review
 fungi-grisette,FUNGI,Поплавок серый,Amanita vaginata,,False,PARTIALLY_VERIFIED,1,,manual_review
-fungi-honey-fungus,FUNGI,Опёнок осенний,,,False,PARTIALLY_VERIFIED,1,,manual_review
+fungi-honey-fungus,FUNGI,Опёнок осенний,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 fungi-sulphur-tuft,FUNGI,Ложноопёнок серно-жёлтый,Hypholoma fasciculare,,False,PARTIALLY_VERIFIED,1,,manual_review
 fungi-brick-tuft,FUNGI,Ложноопёнок кирпично-красный,Hypholoma lateritium,,False,PARTIALLY_VERIFIED,1,,manual_review
 fungi-funeral-bell,FUNGI,Галерина окаймлённая,Galerina marginata,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -478,9 +478,9 @@ insects-rhinoceros-beetle,INSECTS,Жук-носорог,Oryctes nasicornis,,Fals
 insects-tiger-beetle,INSECTS,Скакун полевой,Cicindela campestris,,False,PARTIALLY_VERIFIED,1,,manual_review
 insects-violet-ground,INSECTS,Жужелица фиолетовая,Carabus violaceus,,False,PARTIALLY_VERIFIED,1,,manual_review
 insects-great-diving,INSECTS,Плавунец окаймлённый,Dytiscus marginalis,,False,PARTIALLY_VERIFIED,1,,manual_review
-insects-whirligig,INSECTS,Вертячки,,Gyrinidae,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-whirligig,INSECTS,Вертячки,,Gyrinidae,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 insects-burying-beetle,INSECTS,Могильщик погребальный,Nicrophorus vespillo,,False,PARTIALLY_VERIFIED,1,,manual_review
-insects-bloody-nosed,INSECTS,Кровяной листоед,,,False,PARTIALLY_VERIFIED,1,,manual_review
+insects-bloody-nosed,INSECTS,Кровяной листоед,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 insects-aspen-leaf,INSECTS,Листоед тополёвый,Chrysomela populi,,False,PARTIALLY_VERIFIED,1,,manual_review
 insects-lily-beetle,INSECTS,Трещалка лилейная,Lilioceris lilii,,False,PARTIALLY_VERIFIED,1,,manual_review
 insects-musk-beetle,INSECTS,Усач мускусный,Aromia moschata,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -520,26 +520,26 @@ arachnids-wasp-spider,ARACHNIDS,Аргиопа Брюнниха,Argiope bruennic
 arachnids-bridge-spider,ARACHNIDS,Лариниоидес мостовой,Larinioides sclopetarius,,False,PARTIALLY_VERIFIED,1,,manual_review
 arachnids-nursery-web,ARACHNIDS,Пизаура удивительная,Pisaura mirabilis,,False,PARTIALLY_VERIFIED,1,,manual_review
 arachnids-raft-spider,ARACHNIDS,Доломедес каёмчатый,Dolomedes fimbriatus,,False,PARTIALLY_VERIFIED,1,,manual_review
-arachnids-wolf-spiders,ARACHNIDS,Пауки-волки,,Lycosidae,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-wolf-spiders,ARACHNIDS,Пауки-волки,,Lycosidae,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 arachnids-zebra-jumper,ARACHNIDS,Скакун-зебра,Salticus scenicus,,False,PARTIALLY_VERIFIED,1,,manual_review
-arachnids-jumping-spiders,ARACHNIDS,Пауки-скакунчики,,Salticidae,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-jumping-spiders,ARACHNIDS,Пауки-скакунчики,,Salticidae,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 arachnids-flower-crab,ARACHNIDS,Паук цветочный,Misumena vatia,,False,PARTIALLY_VERIFIED,1,,manual_review
 arachnids-cellar-spider,ARACHNIDS,Паук-сенокосец домовый,Pholcus phalangioides,,False,PARTIALLY_VERIFIED,1,,manual_review
-arachnids-house-funnel,ARACHNIDS,Домовые воронковые пауки,,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-house-funnel,ARACHNIDS,Домовые воронковые пауки,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 arachnids-water-spider,ARACHNIDS,Паук-серебрянка,Argyroneta aquatica,,False,PARTIALLY_VERIFIED,1,,manual_review
-arachnids-sheet-web,ARACHNIDS,Пауки-линифииды,,Linyphiidae,False,PARTIALLY_VERIFIED,1,,manual_review
-arachnids-harvestman,ARACHNIDS,Сенокосцы,,Opiliones,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-sheet-web,ARACHNIDS,Пауки-линифииды,,Linyphiidae,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+arachnids-harvestman,ARACHNIDS,Сенокосцы,,Opiliones,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 arachnids-shepherd-harvestman,ARACHNIDS,Сенокосец обыкновенный,Phalangium opilio,,False,PARTIALLY_VERIFIED,1,,manual_review
-arachnids-castor-tick,ARACHNIDS,Иксодовый клещ,,,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-castor-tick,ARACHNIDS,Иксодовый клещ,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 arachnids-taiga-tick,ARACHNIDS,Таёжный клещ,Ixodes persulcatus,,False,PARTIALLY_VERIFIED,1,,manual_review
 arachnids-ornate-tick,ARACHNIDS,Луговой клещ,Dermacentor reticulatus,,False,PARTIALLY_VERIFIED,1,,manual_review
-arachnids-velvet-mite,ARACHNIDS,Краснотелковые клещи,,,False,PARTIALLY_VERIFIED,1,,manual_review
-arachnids-pseudoscorpion,ARACHNIDS,Ложноскорпионы,,Pseudoscorpiones,False,PARTIALLY_VERIFIED,1,,manual_review
+arachnids-velvet-mite,ARACHNIDS,Краснотелковые клещи,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
+arachnids-pseudoscorpion,ARACHNIDS,Ложноскорпионы,,Pseudoscorpiones,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 amphibians-common-frog,AMPHIBIANS,Травяная лягушка,Rana temporaria,,False,PARTIALLY_VERIFIED,1,,manual_review
 amphibians-moor-frog,AMPHIBIANS,Остромордая лягушка,Rana arvalis,,False,PARTIALLY_VERIFIED,1,,manual_review
 amphibians-pool-frog,AMPHIBIANS,Прудовая лягушка,Pelophylax lessonae,,False,PARTIALLY_VERIFIED,1,,manual_review
 amphibians-marsh-frog,AMPHIBIANS,Озёрная лягушка,Pelophylax ridibundus,,False,PARTIALLY_VERIFIED,1,,manual_review
-amphibians-edible-frog,AMPHIBIANS,Съедобная лягушка,,,False,PARTIALLY_VERIFIED,1,,manual_review
+amphibians-edible-frog,AMPHIBIANS,Съедобная лягушка,,,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 amphibians-common-toad,AMPHIBIANS,Обыкновенная жаба,Bufo bufo,,False,PARTIALLY_VERIFIED,1,,manual_review
 amphibians-natterjack,AMPHIBIANS,Камышовая жаба,Epidalea calamita,,False,PARTIALLY_VERIFIED,1,,manual_review
 amphibians-green-toad,AMPHIBIANS,Зелёная жаба,Bufotes viridis,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -588,7 +588,7 @@ animal-spotted-seal,MAMMALS,Ларга,Phoca largha,,False,PARTIALLY_VERIFIED,1,
 animal-sea-otter,MAMMALS,Калан,Enhydra lutris,,False,PARTIALLY_VERIFIED,1,,manual_review
 animal-kamchatka-marmot,MAMMALS,Черношапочный сурок,Marmota camtschatica,,False,PARTIALLY_VERIFIED,1,,manual_review
 animal-siberian-musk-deer,MAMMALS,Кабарга,Moschus moschiferus,,False,PARTIALLY_VERIFIED,1,,manual_review
-animal-snow-leopard,GUIDES,Наблюдение за ирбисом,,,False,PARTIALLY_VERIFIED,0,,manual_review
+animal-snow-leopard,GUIDES,Наблюдение за ирбисом,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 animal-amur-lemming,MAMMALS,Амурский лемминг,Lemmus amurensis,,False,PARTIALLY_VERIFIED,0,,manual_review
 bird-stellers-sea-eagle,BIRDS,Белоплечий орлан,Haliaeetus pelagicus,,False,PARTIALLY_VERIFIED,1,,manual_review
 bird-red-crowned-crane,BIRDS,Японский журавль,Grus japonensis,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -608,28 +608,28 @@ reptiles-pallas-pitviper,REPTILES,Щитомордник Палласа,Gloydius
 reptiles-transcaucasian-ratsnake,REPTILES,Закавказский полоз,Zamenis hohenackeri,,False,PARTIALLY_VERIFIED,1,,manual_review
 insects-dybowski-swallowtail,INSECTS,Хвостоносец ксут,Papilio xuthus,,False,PARTIALLY_VERIFIED,1,,manual_review
 insects-maack-swallowtail,INSECTS,Хвостоносец Маака,Papilio maackii,,False,PARTIALLY_VERIFIED,1,,manual_review
-guide-park-kivach,GUIDES,Заповедник Кивач: подготовка посещения,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-kurshskaya-kosa,GUIDES,Куршская коса: выбор открытой экотропы,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-taganay,GUIDES,Таганай: подготовка маршрута и стоянок,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-zuratkul,GUIDES,Зюраткуль: подъезд и начало маршрута,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-krasnoyarsk-stolby,GUIDES,Красноярские Столбы: посещение по тропам,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-losinyi-ostrov,GUIDES,Лосиный остров: городская прогулка на ООПТ,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-valday,GUIDES,Валдай: подготовка посещения озёр и троп,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-samarskaya-luka,GUIDES,Самарская Лука: маршрут с учётом зонирования,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-kenozero,GUIDES,Кенозерье: визит-центр и разрешение,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-kronotsky,GUIDES,Кроноцкий заповедник: согласование экскурсии,,,False,PARTIALLY_VERIFIED,0,,manual_review
-safety-mchs-route-notification,SAFETY,МЧС: проверка необходимости уведомления о маршруте,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-weather-warning-bulletin,GUIDES,Гидрометцентр: проверка опасных погодных явлений,,,False,PARTIALLY_VERIFIED,0,,manual_review
-safety-lost-forest-stop,SAFETY,Потеря ориентировки в лесу,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-rescue-location-report,GUIDES,Как описать своё местоположение спасателям,,,False,PARTIALLY_VERIFIED,0,,manual_review
-safety-ice-thaw,SAFETY,Лёд во время оттепели и весной,,,False,PARTIALLY_VERIFIED,0,,manual_review
-safety-ice-current-risk,SAFETY,Лёд у течения и впадения рек,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-tick-protective-clothing,GEAR,Одежда для мест обитания клещей,,,False,PARTIALLY_VERIFIED,0,,manual_review
-safety-tick-attached,SAFETY,Обнаружен присосавшийся клещ,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-mountain-route-weather,GUIDES,Горный маршрут: изменение погоды,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-mchs-return-confirmation,GUIDES,Завершение зарегистрированного маршрута,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-weather-warning-timezone,GUIDES,Часовой пояс погодного предупреждения,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-autumn-forest-visibility,GUIDES,Осенний лес: видимость и раннее возвращение,,,False,PARTIALLY_VERIFIED,0,,manual_review
+guide-park-kivach,GUIDES,Заповедник Кивач: подготовка посещения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-kurshskaya-kosa,GUIDES,Куршская коса: выбор открытой экотропы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-taganay,GUIDES,Таганай: подготовка маршрута и стоянок,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-zuratkul,GUIDES,Зюраткуль: подъезд и начало маршрута,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-krasnoyarsk-stolby,GUIDES,Красноярские Столбы: посещение по тропам,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-losinyi-ostrov,GUIDES,Лосиный остров: городская прогулка на ООПТ,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-valday,GUIDES,Валдай: подготовка посещения озёр и троп,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-samarskaya-luka,GUIDES,Самарская Лука: маршрут с учётом зонирования,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-kenozero,GUIDES,Кенозерье: визит-центр и разрешение,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-kronotsky,GUIDES,Кроноцкий заповедник: согласование экскурсии,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-mchs-route-notification,SAFETY,МЧС: проверка необходимости уведомления о маршруте,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-weather-warning-bulletin,GUIDES,Гидрометцентр: проверка опасных погодных явлений,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-lost-forest-stop,SAFETY,Потеря ориентировки в лесу,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-rescue-location-report,GUIDES,Как описать своё местоположение спасателям,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-ice-thaw,SAFETY,Лёд во время оттепели и весной,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-ice-current-risk,SAFETY,Лёд у течения и впадения рек,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-tick-protective-clothing,GEAR,Одежда для мест обитания клещей,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-tick-attached,SAFETY,Обнаружен присосавшийся клещ,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-mountain-route-weather,GUIDES,Горный маршрут: изменение погоды,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-mchs-return-confirmation,GUIDES,Завершение зарегистрированного маршрута,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-weather-warning-timezone,GUIDES,Часовой пояс погодного предупреждения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-autumn-forest-visibility,GUIDES,Осенний лес: видимость и раннее возвращение,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 mammal-sable,MAMMALS,Соболь,Martes zibellina,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammal-siberian-chipmunk,MAMMALS,Сибирский бурундук,Eutamias sibiricus,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammal-russian-desman,MAMMALS,Русская выхухоль,Desmana moschata,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -642,31 +642,31 @@ mammal-roborovski-hamster,MAMMALS,Хомячок Роборовского,Phodop
 mammal-long-tailed-hamster,MAMMALS,Длиннохвостый хомячок,Cricetulus longicaudatus,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammal-radde-hamster,MAMMALS,Хомяк Радде,Mesocricetus raddei,,False,PARTIALLY_VERIFIED,0,,manual_review
 mammal-rat-like-hamster,MAMMALS,Крысовидный хомячок,Tscherskia triton,,False,PARTIALLY_VERIFIED,1,,manual_review
-safety-thunderstorm-trip,SAFETY,Гроза: перенос выхода,,,False,PARTIALLY_VERIFIED,0,,manual_review
-safety-autumn-fishing-weather,SAFETY,Осенняя рыбалка: условия отмены выхода,,,False,PARTIALLY_VERIFIED,0,,manual_review
-gear-bright-forest-clothing,GEAR,Заметная одежда для лесного выхода,,,False,PARTIALLY_VERIFIED,0,,manual_review
+safety-thunderstorm-trip,SAFETY,Гроза: перенос выхода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-autumn-fishing-weather,SAFETY,Осенняя рыбалка: условия отмены выхода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+gear-bright-forest-clothing,GEAR,Заметная одежда для лесного выхода,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 mammal-tiger,MAMMALS,Тигр,Panthera tigris,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammal-leopard,MAMMALS,Леопард,Panthera pardus,,False,PARTIALLY_VERIFIED,1,,manual_review
 mammal-polar-bear,MAMMALS,Белый медведь,Ursus maritimus,,False,PARTIALLY_VERIFIED,1,,manual_review
-guide-park-pribaikalsky,GUIDES,Прибайкальский национальный парк: проверка маршрута,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-reserve-baikalo-lensky,GUIDES,Байкало-Ленский заповедник: организованное посещение,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-zabaikalsky,GUIDES,Забайкальский национальный парк: план посещения,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-sochi,GUIDES,Сочинский национальный парк: экологические тропы,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-kislovodsky,GUIDES,Кисловодский национальный парк: бережная прогулка,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-bashkiria,GUIDES,Национальный парк Башкирия: оформление посещения,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-park-leopard-land,GUIDES,Земля леопарда: подготовка экскурсии,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-fishing-basin-azov-black-sea,REGULATIONS,Азово-Черноморский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-fishing-basin-baikal,REGULATIONS,Байкальский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-fishing-basin-volga-caspian,REGULATIONS,Волжско-Каспийский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-fishing-basin-west-siberia,REGULATIONS,Западно-Сибирский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-fishing-basin-northern,REGULATIONS,Северный рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-fishing-basin-east-siberia,REGULATIONS,Восточно-Сибирский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-fishing-basin-far-east,REGULATIONS,Дальневосточный рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,,manual_review
-rules-fishing-basin-western,REGULATIONS,Западный рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,,manual_review
+guide-park-pribaikalsky,GUIDES,Прибайкальский национальный парк: проверка маршрута,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-reserve-baikalo-lensky,GUIDES,Байкало-Ленский заповедник: организованное посещение,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-zabaikalsky,GUIDES,Забайкальский национальный парк: план посещения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-sochi,GUIDES,Сочинский национальный парк: экологические тропы,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-kislovodsky,GUIDES,Кисловодский национальный парк: бережная прогулка,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-bashkiria,GUIDES,Национальный парк Башкирия: оформление посещения,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-park-leopard-land,GUIDES,Земля леопарда: подготовка экскурсии,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-azov-black-sea,REGULATIONS,Азово-Черноморский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-baikal,REGULATIONS,Байкальский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-volga-caspian,REGULATIONS,Волжско-Каспийский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-west-siberia,REGULATIONS,Западно-Сибирский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-northern,REGULATIONS,Северный рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-east-siberia,REGULATIONS,Восточно-Сибирский рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-far-east,REGULATIONS,Дальневосточный рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+rules-fishing-basin-western,REGULATIONS,Западный рыбохозяйственный бассейн: поиск правил,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 fish-weatherfish,FISH,Вьюн обыкновенный,Misgurnus fossilis,,False,PARTIALLY_VERIFIED,1,,manual_review
 fish-spined-loach,FISH,Щиповка обыкновенная,Cobitis taenia,,False,PARTIALLY_VERIFIED,1,,manual_review
 fish-bitterling-eu,FISH,Горчак европейский,Rhodeus amarus,,False,PARTIALLY_VERIFIED,1,,manual_review
-safety-mushroom-poisoning,SAFETY,Подозрение на отравление грибами,,,False,PARTIALLY_VERIFIED,0,,manual_review
+safety-mushroom-poisoning,SAFETY,Подозрение на отравление грибами,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
 bird-white-throated-dipper,BIRDS,Обыкновенная оляпка,Cinclus cinclus,,False,PARTIALLY_VERIFIED,1,,manual_review
 bird-eurasian-three-toed-woodpecker,BIRDS,Трёхпалый дятел,Picoides tridactylus,,False,PARTIALLY_VERIFIED,1,,manual_review
 bird-eurasian-wryneck,BIRDS,Вертишейка,Jynx torquilla,,False,PARTIALLY_VERIFIED,1,,manual_review
@@ -712,12 +712,12 @@ plant-mezereon-daphne,PLANTS,Волчье лыко (волчеягодник о�
 plant-water-hemlock-cicuta,PLANTS,Вех ядовитый (цикута),Cicuta virosa,Цикута|Вёх ядовитый,False,PARTIALLY_VERIFIED,1,,manual_review
 plant-red-elderberry,PLANTS,Бузина красная,Sambucus racemosa,,False,PARTIALLY_VERIFIED,1,,manual_review
 plant-marsh-labrador-tea,PLANTS,Багульник болотный,Rhododendron tomentosum,,False,PARTIALLY_VERIFIED,1,,manual_review
-guide-knots-camp-basics,GUIDES,"Базовые походные узлы: булинь, стремя, грейпвайн",,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-fire-in-rain,GUIDES,Костёр в сырую погоду и под дождём,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-navigation-without-gps,GUIDES,Если пропал GPS и потеряны ориентиры,,,False,PARTIALLY_VERIFIED,0,,manual_review
-guide-water-purification-field,GUIDES,Обеззараживание воды в походе,,,False,PARTIALLY_VERIFIED,0,,manual_review
-safety-hypothermia-field,SAFETY,Переохлаждение (гипотермия): признаки и помощь на маршруте,,,False,PARTIALLY_VERIFIED,0,,manual_review
-plants-rushes,PLANTS,Ситники,,Juncus,False,PARTIALLY_VERIFIED,1,,manual_review
+guide-knots-camp-basics,GUIDES,"Базовые походные узлы: булинь, стремя, грейпвайн",,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-fire-in-rain,GUIDES,Костёр в сырую погоду и под дождём,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-navigation-without-gps,GUIDES,Если пропал GPS и потеряны ориентиры,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+guide-water-purification-field,GUIDES,Обеззараживание воды в походе,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+safety-hypothermia-field,SAFETY,Переохлаждение (гипотермия): признаки и помощь на маршруте,,,False,PARTIALLY_VERIFIED,0,no_scientific_name,manual_review
+plants-rushes,PLANTS,Ситники,,Juncus,False,PARTIALLY_VERIFIED,1,no_scientific_name,manual_review
 amphibians-alpine-newt,AMPHIBIANS,Альпийский тритон,Ichthyosaura alpestris,,True,NEEDS_VERIFICATION,0,"missing_url,undated",manual_review
 mammal-manul,MAMMALS,Манул,Otocolobus manul,Палласов кот|Felis manul,False,PARTIALLY_VERIFIED,1,,manual_review
 bird-siberian-crane,BIRDS,Стерх,Grus leucogeranus,Белый журавль|Leucogeranus leucogeranus,False,PARTIALLY_VERIFIED,1,,manual_review

@@ -2,7 +2,7 @@
 from collections import Counter
 import csv, json, hashlib, subprocess, re
 from pathlib import Path
-from datetime import date
+from datetime import datetime, timezone
 base = "c34299ccd792f5b91e152b1aecc319011339d686"
 root = Path("app/src/main/assets")
 out = Path(__file__).parent
@@ -28,6 +28,7 @@ for a in rows:
     sci = a.get("scientificName")
     if not re.search("[а-я]",norm(a["title"])): flags.append("check_ru")
     if names[norm(a["title"])]>1: flags.append("duplicate_title")
+    if not sci: flags.append("no_scientific_name")
     if sci and latin[norm(sci)]>1: flags.append("shared_scientific_name")
     if not a.get("sourceUrl"): flags.append("missing_url")
     if not a.get("verifiedAt"): flags.append("undated")
@@ -42,13 +43,18 @@ for a in rows:
         photos.append([key,n,p["assetPath"],p["sha256"],valid,hashes[p["sha256"]],p.get("identityReviewed"),p.get("author"),p.get("sourceUrl"),p.get("license"),p.get("licenseUrl"),"metadata_only" if ok else "HOLD"])
     if not series: photos.append([key,0,*[""]*9,"absent"])
     cards.append([key,a["category"],a["title"],sci,"|".join(a.get("synonyms") or []),a["isArchived"],a["sourceStatus"],len(series),",".join(sorted(set(flags))),"manual_review"])
-    sources.append([key,"catalog",a.get("sourceTitle"),a.get("sourceUrl"),a.get("verifiedAt"),"unconfirmed","HOLD"])
+    checked = datetime.fromtimestamp(a["verifiedAt"]/1000, timezone.utc).date() if a.get("verifiedAt") else ""
+    sources.append([key,"catalog",a.get("sourceTitle"),a.get("sourceUrl"),checked,"unconfirmed","HOLD"])
+    if key == "bird-great-spotted-woodpecker":
+        assert sci == "Dendrocopos major" and a["sourceUrl"] == "https://api.gbif.org/v1/species/2477968"
+        sources.append([key,"canonicalName only, Dendrocopos major","GBIF Backbone Taxonomy doi:10.48580/d477p",
+                        a["sourceUrl"],"2026-12-31","http://creativecommons.org/licenses/by/4.0/legalcode","name_match_only"])
     for e in a.get("evidence") or []:
         sources.append([key,e["kind"],"",e.get("sourceUrl"),e.get("checkedOn"),"unconfirmed","HOLD"])
 for name,header,items in [
  ("CATALOG_AUDIT","id category title scientific synonyms archived bundled_status photos flags review",cards),
  ("PHOTO_AUDIT","id position asset sha256 matches uses identity_in_metadata author url license terms rights",photos),
- ("SOURCE_MATRIX","id scope publisher_or_title url bundled_date_or_epoch_ms license current_use",sources)]:
+ ("SOURCE_MATRIX","id scope publisher_or_title url checked_date license current_use",sources)]:
     with (out/(name+".csv")).open("w",newline="") as f:
         w=csv.writer(f,lineterminator="\n")
         w.writerow(header.split())
