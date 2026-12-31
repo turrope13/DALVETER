@@ -451,6 +451,9 @@ class WeatherCache:
                 return 503, UNAVAILABLE
 
             received = self.clock()
+            # A backward clock jump cannot create a new valid receipt.
+            if received < now:
+                return 503, UNAVAILABLE
             if reply.status in (429, 503):
                 delay = MS_HOUR if reply.status == 429 else 5 * 60_000
                 try:
