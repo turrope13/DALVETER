@@ -1,8 +1,17 @@
 {
   "catalog": "dalveter-compose-adaptations",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "policy": "Every entry: idea source (open-ui tag/entry id) + own Compose implementation + design-system mapping. No copied assets.",
   "components": [
+    {
+      "id": "dv-u002-reference",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "open_ui_refs": ["tag-quick-actions-c40810f5", "tag-empty-state-0a800927", "tag-carousel-f1f842e1"],
+      "idea": "Group controls by task, retain attributed gallery and provide explicit empty results",
+      "dalveter_use": ["ReferenceHeading", "ReferenceCard", "ReferencePhotoRow", "ReferenceArrow", "ReferenceFilter", "ReferenceGridRow", "ReferenceNotice", "ReferenceEmpty", "ReferenceDialog", "ReferenceFavoriteAction", "ReleaseV102BottomBar"],
+      "tokens": "DalveterSurfaces, Swiss ink and hairline, user card shape, Material typography",
+      "a11y": "Heading semantics, 48dp actions, check mark and selection semantics, no new animation"
+    },
     {
       "id": "dv-bottom-sheet",
       "status": "PLANNED",
