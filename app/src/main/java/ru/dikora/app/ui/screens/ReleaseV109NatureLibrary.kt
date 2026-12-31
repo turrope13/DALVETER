@@ -29,8 +29,13 @@ internal val natureCategories = setOf(
 )
 
 @Composable
-internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
+internal fun ReleaseV109NatureLibrary(repository: KnowledgeRepository, onBack: () -> Unit) {
     val context = LocalContext.current.applicationContext
+    var index by rememberSaveable { mutableStateOf(false) }
+    if (index) {
+        R62Index(repository) { index = false }
+        return
+    }
     val provider = remember(context) { AssetKnowledgeCatalogProvider(context) }
     var categoryName by rememberSaveable { mutableStateOf<String?>(null) }
     var articleId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -69,6 +74,7 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
                 }
 
                 else -> {
+                    Button({ index = true }, control.testTag("r62-open")) { Text("Указатель, избранное и заметки") }
                     val counts = remember(loaded) {
                         knowledgeBrowseScope(loaded, natureCategories, availableOfflineOnly = true)
                             .groupingBy { it.article.category }.eachCount()

@@ -208,7 +208,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                         onBack = onBackToHub,
                     ) { article -> ReleaseV1FishingRules(article, settings.homeRegionId) }
                     ReleaseV102Reference.GENERAL -> ReleaseV102GeneralReference(onBack = onBackToHub)
-                    ReleaseV102Reference.NATURE -> ReleaseV109NatureLibrary(onBackToHub)
+                    ReleaseV102Reference.NATURE -> ReleaseV109NatureLibrary(repository, onBackToHub)
                 }
             },
             settingsContent = { ReleaseV102SettingsScreen(settings) },
