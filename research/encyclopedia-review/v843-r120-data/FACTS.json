@@ -1,0 +1,331 @@
+{
+  "revision": 120,
+  "facts": [
+    [
+      "amphibians-common-frog",
+      "Rana temporaria",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Окраска сильно меняется; обычно гладкая кожа, тёмное пятно за глазом и вытянутые задние конечности с поперечными полосами.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-frog"
+    ],
+    [
+      "amphibians-common-frog",
+      "Rana temporaria",
+      "AMPHIBIANS",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: 8–13 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-frog"
+    ],
+    [
+      "amphibians-common-frog",
+      "Rana temporaria",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "Размножается в воде; вне периода размножения обитает также во влажных травянистых и лесных местах.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-frog"
+    ],
+    [
+      "amphibians-marsh-frog",
+      "Pelophylax ridibundus",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Крупная лягушка с округлой мордой, зелёной или оливковой кожей и неправильными тёмными пятнами. Сходные виды требуют дополнительной проверки.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/marsh-frog"
+    ],
+    [
+      "amphibians-marsh-frog",
+      "Pelophylax ridibundus",
+      "AMPHIBIANS",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: до 15 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/marsh-frog"
+    ],
+    [
+      "amphibians-marsh-frog",
+      "Pelophylax ridibundus",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "Тесно связана с водоёмами; использует стоячие и медленно текущие воды, в том числе слабосолоноватые.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/marsh-frog"
+    ],
+    [
+      "amphibians-common-toad",
+      "Bufo bufo",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Кожа бугристая, чаще оливково-бурая; глаза медного оттенка, задние конечности сравнительно короткие.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-toad"
+    ],
+    [
+      "amphibians-common-toad",
+      "Bufo bufo",
+      "AMPHIBIANS",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: 8–13 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-toad"
+    ],
+    [
+      "amphibians-common-toad",
+      "Bufo bufo",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "Размножается в водоёмах; в другие периоды встречается также в травянистых и лесных местообитаниях.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-toad"
+    ],
+    [
+      "amphibians-natterjack",
+      "Epidalea calamita",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Оливковая окраска и тонкая жёлтая полоса вдоль спины; обычно передвигается коротким бегом.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/natterjack-toad"
+    ],
+    [
+      "amphibians-natterjack",
+      "Epidalea calamita",
+      "AMPHIBIANS",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: 6–8 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/natterjack-toad"
+    ],
+    [
+      "amphibians-natterjack",
+      "Epidalea calamita",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "В британском справочнике отмечены песчаные открытые местообитания с мелководными временными водоёмами.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/natterjack-toad"
+    ],
+    [
+      "amphibians-smooth-newt",
+      "Lissotriton vulgaris",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Серовато-бурая окраска, оранжеватый низ с тёмными пятнами; у самцов в брачный период развивается гребень.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/smooth-newt"
+    ],
+    [
+      "amphibians-smooth-newt",
+      "Lissotriton vulgaris",
+      "AMPHIBIANS",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: 7–11 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/smooth-newt"
+    ],
+    [
+      "amphibians-smooth-newt",
+      "Lissotriton vulgaris",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "Для размножения использует водоёмы; вне этого периода может обитать в лесах, сырых зарослях и травянистых участках.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/smooth-newt"
+    ],
+    [
+      "amphibians-great-crested",
+      "Triturus cristatus",
+      "AMPHIBIANS",
+      "NATURE_MORPHOLOGY",
+      "Тёмная бугристая кожа, пятнистые бока, оранжевый низ; у самцов в брачный период развит волнистый гребень.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/great-crested-newt"
+    ],
+    [
+      "amphibians-great-crested",
+      "Triturus cristatus",
+      "AMPHIBIANS",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: до 17 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/great-crested-newt"
+    ],
+    [
+      "amphibians-great-crested",
+      "Triturus cristatus",
+      "AMPHIBIANS",
+      "REPTILE_HABITAT",
+      "Размножается в водоёмах; остальную часть года использует также наземные влажные местообитания.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/great-crested-newt"
+    ],
+    [
+      "reptiles-viviparous-lizard",
+      "Zootoca vivipara",
+      "REPTILES",
+      "NATURE_MORPHOLOGY",
+      "Окраска изменчива, чаще серовато-бурая с рядами пятен или продольными полосами.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/common-lizard"
+    ],
+    [
+      "reptiles-viviparous-lizard",
+      "Zootoca vivipara",
+      "REPTILES",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: 10–15 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/common-lizard"
+    ],
+    [
+      "reptiles-viviparous-lizard",
+      "Zootoca vivipara",
+      "REPTILES",
+      "REPTILE_HABITAT",
+      "В справочнике отмечены травянистые участки, верещатники и лесные опушки.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/common-lizard"
+    ],
+    [
+      "reptiles-sand-lizard",
+      "Lacerta agilis",
+      "REPTILES",
+      "NATURE_MORPHOLOGY",
+      "У самок буроватый верх с рядами тёмных пятен; у самцов могут быть ярко-зелёные бока, особенно в брачный период.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/sand-lizard"
+    ],
+    [
+      "reptiles-sand-lizard",
+      "Lacerta agilis",
+      "REPTILES",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: около 20 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/sand-lizard"
+    ],
+    [
+      "reptiles-sand-lizard",
+      "Lacerta agilis",
+      "REPTILES",
+      "REPTILE_HABITAT",
+      "В британском справочнике отмечены песчаные открытые местообитания.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/sand-lizard"
+    ],
+    [
+      "reptiles-slow-worm",
+      "Anguis fragilis",
+      "REPTILES",
+      "NATURE_MORPHOLOGY",
+      "Безногая ящерица с гладкой серовато-золотистой чешуёй; окраска самцов и самок может различаться.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/slow-worm"
+    ],
+    [
+      "reptiles-slow-worm",
+      "Anguis fragilis",
+      "REPTILES",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: 40–50 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/slow-worm"
+    ],
+    [
+      "reptiles-slow-worm",
+      "Anguis fragilis",
+      "REPTILES",
+      "REPTILE_HABITAT",
+      "В британском справочнике отмечены травянистые участки, кустарники и лесные опушки.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/slow-worm"
+    ],
+    [
+      "reptiles-smooth-snake",
+      "Coronella austriaca",
+      "REPTILES",
+      "NATURE_MORPHOLOGY",
+      "Тело сравнительно стройное, окраска обычно серая или бурая с тёмным рисунком. По одному внешнему признаку безопасно определять змею нельзя.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/smooth-snake"
+    ],
+    [
+      "reptiles-smooth-snake",
+      "Coronella austriaca",
+      "REPTILES",
+      "NATURE_SIZE",
+      "Длина по британскому справочнику: 50–70 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/smooth-snake"
+    ],
+    [
+      "reptiles-smooth-snake",
+      "Coronella austriaca",
+      "REPTILES",
+      "REPTILE_HABITAT",
+      "В британском справочнике отмечены открытые песчаные верещатники.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/smooth-snake"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "amphibians-common-frog",
+      "scientificName": "Rana temporaria",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-frog"
+      ]
+    },
+    {
+      "id": "amphibians-marsh-frog",
+      "scientificName": "Pelophylax ridibundus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/marsh-frog"
+      ]
+    },
+    {
+      "id": "amphibians-common-toad",
+      "scientificName": "Bufo bufo",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-toad"
+      ]
+    },
+    {
+      "id": "amphibians-natterjack",
+      "scientificName": "Epidalea calamita",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/natterjack-toad"
+      ]
+    },
+    {
+      "id": "amphibians-smooth-newt",
+      "scientificName": "Lissotriton vulgaris",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/smooth-newt"
+      ]
+    },
+    {
+      "id": "amphibians-great-crested",
+      "scientificName": "Triturus cristatus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/amphibians/great-crested-newt"
+      ]
+    },
+    {
+      "id": "reptiles-viviparous-lizard",
+      "scientificName": "Zootoca vivipara",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/common-lizard"
+      ]
+    },
+    {
+      "id": "reptiles-sand-lizard",
+      "scientificName": "Lacerta agilis",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/sand-lizard"
+      ]
+    },
+    {
+      "id": "reptiles-slow-worm",
+      "scientificName": "Anguis fragilis",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/slow-worm"
+      ]
+    },
+    {
+      "id": "reptiles-smooth-snake",
+      "scientificName": "Coronella austriaca",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/reptiles/smooth-snake"
+      ]
+    }
+  ],
+  "photoRecords": 965,
+  "factsTotal": 1050,
+  "duplicateSummaryRecords": 0,
+  "scope": "Species-specific morphology, British field guide reference length and scoped habitat from The Wildlife Trusts; no local distribution, season, hazard or legal claims."
+}
