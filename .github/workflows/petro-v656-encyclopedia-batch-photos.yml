@@ -1,0 +1,105 @@
+name: DALVETER V656 bounded batch public taxon photo metadata, sources and previews
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v656-batch-photos-20270101']
+    paths: ['.github/workflows/petro-v656-encyclopedia-batch-photos.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Query 40 exact public GBIF IDs, then bounded Commons source revisions and previews
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,ssl,urllib.request,urllib.parse,hashlib,pathlib,re,os,time,html.parser
+          from collections import defaultdict
+          targets=json.loads('[{"id": "animal-amur-lemming", "scientificName": "Lemmus amurensis", "articleRevision": 55, "gbif": "5219839", "category": "MAMMALS"}, {"id": "fish-baikal-small-golomyanka", "scientificName": "Comephorus dybowskii", "articleRevision": 55, "gbif": "2334857", "category": "FISH"}, {"id": "fish-tugun", "scientificName": "Coregonus tugun", "articleRevision": 56, "gbif": "4284014", "category": "FISH"}, {"id": "fungi-birch-polypore", "scientificName": "Fomitopsis betulina", "articleRevision": 55, "gbif": "9819973", "category": "FUNGI"}, {"id": "fungi-false-morel", "scientificName": "Gyromitra esculenta", "articleRevision": 57, "gbif": "5258510", "category": "FUNGI"}, {"id": "fungi-inkcap", "scientificName": "Coprinus comatus", "articleRevision": 55, "gbif": "7987658", "category": "FUNGI"}, {"id": "fungi-netted-stinkhorn", "scientificName": "Phallus duplicatus", "articleRevision": 57, "gbif": "3314906", "category": "FUNGI"}, {"id": "insects-harlequin", "scientificName": "Harmonia axyridis", "articleRevision": 56, "gbif": "4989904", "category": "INSECTS"}, {"id": "insects-migrant-hawker", "scientificName": "Aeshna isoceles", "articleRevision": 56, "gbif": "4513948", "category": "INSECTS"}, {"id": "ru-gbif-2494459", "scientificName": "Carpodacus erythrinus", "articleRevision": 83, "gbif": "2494459", "category": "BIRDS"}, {"id": "ru-gbif-9015784", "scientificName": "Dryobates minor", "articleRevision": 83, "gbif": "9015784", "category": "BIRDS"}, {"id": "ru-gbif-9274012", "scientificName": "Spatula querquedula", "articleRevision": 83, "gbif": "9274012", "category": "BIRDS"}, {"id": "ru-gbif-2492605", "scientificName": "Ficedula parva", "articleRevision": 58, "gbif": "2492605", "category": "BIRDS"}, {"id": "ru-gbif-2497509", "scientificName": "Strix uralensis", "articleRevision": 58, "gbif": "2497509", "category": "BIRDS"}, {"id": "ru-gbif-2487385", "scientificName": "Remiz pendulinus", "articleRevision": 58, "gbif": "2487385", "category": "BIRDS"}, {"id": "ru-gbif-5394163", "scientificName": "Taraxacum officinale", "articleRevision": 58, "gbif": "5394163", "category": "PLANTS"}, {"id": "ru-gbif-5334186", "scientificName": "Chelidonium majus", "articleRevision": 58, "gbif": "5334186", "category": "PLANTS"}, {"id": "ru-gbif-8011540", "scientificName": "Potentilla argentea", "articleRevision": 58, "gbif": "8011540", "category": "PLANTS"}, {"id": "ru-gbif-5371818", "scientificName": "Angelica sylvestris", "articleRevision": 58, "gbif": "5371818", "category": "PLANTS"}, {"id": "ru-gbif-3146791", "scientificName": "Erigeron canadensis", "articleRevision": 58, "gbif": "3146791", "category": "PLANTS"}, {"id": "ru-gbif-7795888", "scientificName": "Triticum aestivum", "articleRevision": 58, "gbif": "7795888", "category": "PLANTS"}, {"id": "ru-gbif-5439925", "scientificName": "Pulmonaria obscura", "articleRevision": 58, "gbif": "5439925", "category": "PLANTS"}, {"id": "ru-gbif-5375388", "scientificName": "Capsella bursa-pastoris", "articleRevision": 58, "gbif": "5375388", "category": "PLANTS"}, {"id": "ru-gbif-9094061", "scientificName": "Ficaria verna", "articleRevision": 58, "gbif": "9094061", "category": "PLANTS"}, {"id": "ru-gbif-7307492", "scientificName": "Leonurus quinquelobatus", "articleRevision": 58, "gbif": "7307492", "category": "PLANTS"}, {"id": "ru-gbif-2984535", "scientificName": "Humulus lupulus", "articleRevision": 58, "gbif": "2984535", "category": "PLANTS"}, {"id": "ru-gbif-3189747", "scientificName": "Plantago media", "articleRevision": 78, "gbif": "3189747", "category": "PLANTS"}, {"id": "ru-gbif-5358812", "scientificName": "Trifolium medium", "articleRevision": 78, "gbif": "5358812", "category": "PLANTS"}, {"id": "ru-gbif-3029627", "scientificName": "Sanguisorba officinalis", "articleRevision": 58, "gbif": "3029627", "category": "PLANTS"}, {"id": "ru-gbif-3169379", "scientificName": "Lysimachia nummularia", "articleRevision": 78, "gbif": "3169379", "category": "PLANTS"}, {"id": "ru-gbif-8262702", "scientificName": "Pastinaca sativa", "articleRevision": 58, "gbif": "8262702", "category": "PLANTS"}, {"id": "ru-gbif-3105813", "scientificName": "Sonchus arvensis", "articleRevision": 58, "gbif": "3105813", "category": "PLANTS"}, {"id": "ru-gbif-2965201", "scientificName": "Medicago lupulina", "articleRevision": 58, "gbif": "2965201", "category": "PLANTS"}, {"id": "ru-gbif-5290299", "scientificName": "Elymus repens", "articleRevision": 58, "gbif": "5290299", "category": "PLANTS"}, {"id": "ru-gbif-2964355", "scientificName": "Lupinus polyphyllus", "articleRevision": 58, "gbif": "2964355", "category": "PLANTS"}, {"id": "ru-gbif-5357013", "scientificName": "Lotus corniculatus", "articleRevision": 58, "gbif": "5357013", "category": "PLANTS"}, {"id": "ru-gbif-8272844", "scientificName": "Lysimachia europaea", "articleRevision": 78, "gbif": "8272844", "category": "PLANTS"}, {"id": "ru-gbif-2865100", "scientificName": "Alisma plantago-aquatica", "articleRevision": 58, "gbif": "2865100", "category": "PLANTS"}, {"id": "ru-gbif-2932737", "scientificName": "Solanum dulcamara", "articleRevision": 58, "gbif": "2932737", "category": "PLANTS"}, {"id": "ru-gbif-2927078", "scientificName": "Ajuga reptans", "articleRevision": 58, "gbif": "2927078", "category": "PLANTS"}]')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          ua='DALVETERPhotoAudit/1.2 (https://github.com/turrope13/DALVETER)'
+          def request_json(endpoint,params,accept,limit):
+              req=urllib.request.Request(endpoint+'?'+urllib.parse.urlencode(params),headers={'User-Agent':ua,'Accept':accept,'Accept-Encoding':'identity'})
+              with opener.open(req,timeout=45) as r:
+                  assert r.status==200 and r.headers.get_content_type() in ('application/json','application/sparql-results+json')
+                  b=r.read(limit+1)
+              assert len(b)<=limit
+              o=json.loads(b);assert 'error' not in o and 'continue' not in o,o.get('error')
+              return o,b
+          class TextParser(html.parser.HTMLParser):
+              def __init__(self):super().__init__(convert_charrefs=True);self.parts=[]
+              def handle_data(self,d):self.parts.append(d)
+          def plain(s):
+              p=TextParser();p.feed(s);return ' '.join(' '.join(p.parts).split())
+          by={x['gbif']:x for x in targets}
+          values=' '.join('('+json.dumps(x['gbif'])+' '+json.dumps(x['scientificName'],ensure_ascii=False)+')' for x in targets)
+          query='SELECT DISTINCT ?gbif ?name ?taxon ?image WHERE { VALUES (?gbif ?name) { '+values+' } ?taxon wdt:P846 ?gbif; wdt:P225 ?name; wdt:P18 ?image. } LIMIT 100'
+          o,raw=request_json('https://query.wikidata.org/sparql',{'query':query,'format':'json'},'application/sparql-results+json',1024*1024)
+          candidate=defaultdict(list)
+          for row in o['results']['bindings']:
+              t=by[row['gbif']['value']];assert row['name']['value']==t['scientificName']
+              qid=row['taxon']['value'];assert re.fullmatch(r'http://www.wikidata.org/entity/Q[0-9]+',qid)
+              u=urllib.parse.urlsplit(row['image']['value']);assert u.hostname=='commons.wikimedia.org' and u.path.startswith('/wiki/Special:FilePath/')
+              f=urllib.parse.unquote(u.path.removeprefix('/wiki/Special:FilePath/')).replace('_',' ')
+              if f.lower().endswith(('.jpg','.jpeg')) and len(f)<240 and '|' not in f:
+                  candidate['File:'+f].append({'article':t,'entity':qid})
+          candidate={k:v for k,v in candidate.items() if len({x['article']['id'] for x in v})==1}
+          names=sorted(candidate)[:50]
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v656-receipt';p.mkdir();(p/'preview').mkdir()
+          (p/'wdqs.json').write_bytes(raw)
+          (p/'targets.json').write_text(json.dumps(targets,ensure_ascii=False,indent=2))
+          meta=[];previews=[];total=0
+          if names:
+              time.sleep(7)
+              q={'action':'query','format':'json','formatversion':'2','prop':'imageinfo|revisions','titles':'|'.join(names),'iiprop':'url|size|sha1|mime|extmetadata','iiurlwidth':'768','iiextmetadatafilter':'Artist|LicenseShortName|LicenseUrl|ImageDescription|AttributionRequired|Restrictions','rvprop':'ids|timestamp|content|sha1','rvslots':'main','maxlag':'5'}
+              m,mb=request_json('https://commons.wikimedia.org/w/api.php',q,'application/json',5*1024*1024)
+              (p/'commons.json').write_bytes(mb)
+              count=defaultdict(int)
+              for page in m['query']['pages']:
+                  if page.get('missing') or page['title'] not in candidate:continue
+                  row=page['imageinfo'][0]; rev=page['revisions'][0];a=candidate[page['title']][0]['article'];taxon=a['scientificName']
+                  if row.get('mime')!='image/jpeg' or min(row.get('width',0),row.get('height',0))<800 or max(row['width'],row['height'])<1500 or row.get('size',0)>16*1024*1024:continue
+                  info=row.get('extmetadata',{})
+                  def val(key):return plain(info.get(key,{}).get('value',''))
+                  license=val('LicenseUrl').replace('http://creativecommons.org/','https://creativecommons.org/').replace('/deed.en','').rstrip('/')+'/'
+                  author=val('Artist');description=val('ImageDescription');wikitext=rev['slots']['main']['content']
+                  if license not in ['https://creativecommons.org/licenses/'+k+'/'+v+'/' for k in ('by','by-sa') for v in ('2.0','2.5','3.0','4.0')]+['https://creativecommons.org/publicdomain/zero/1.0/']:continue
+                  if not author or val('Restrictions') or not (taxon.casefold() in description.casefold() or taxon.casefold() in page['title'].casefold()) or taxon.casefold() not in wikitext.casefold():continue
+                  if any(k in page['title'].lower() for k in ('illustration','drawing','diagram','herbarium','specimen','stamp','map','collage',' icon','logo')):continue
+                  if count[a['id']]>=2:continue
+                  thumb=urllib.parse.urlsplit(row.get('thumburl',''))
+                  if thumb.scheme!='https' or thumb.hostname not in ('upload.wikimedia.org','thumb.wikimedia.org') or not thumb.path.startswith('/wikipedia/commons/thumb/'):continue
+                  orig=urllib.parse.urlsplit(row['url'])
+                  if orig.scheme!='https' or orig.hostname!='upload.wikimedia.org' or not orig.path.startswith('/wikipedia/commons/'):continue
+                  count[a['id']]+=1
+                  meta.append({'article_id':a['id'],'scientific_name':taxon,'article_revision':a['articleRevision'],'title':page['title'],'author':author,'license_url':license,'source_oldid':rev['revid'],'original_url_candidate':row['url'],'size_bytes_metadata':row['size'],'width_px':row['width'],'height_px':row['height'],'sha1_metadata_unverified':row['sha1'],'thumburl':row['thumburl'],'sourceRevisionSha1':rev['sha1'],'candidateIndex':len(meta)+1,'state':'HOLD_METADATA_ONLY'})
+              (p/'candidates.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2))
+              for c in meta:
+                  time.sleep(7);rec={'candidateIndex':c['candidateIndex'],'source_oldid':c['source_oldid']}
+                  try:
+                      u=c['thumburl'];req=urllib.request.Request(u,headers={'User-Agent':ua,'Accept-Encoding':'identity','Accept':'image/jpeg,image/webp,image/png'})
+                      with opener.open(req,timeout=25) as r:
+                          typ=r.headers.get_content_type();b=r.read(2*1024*1024+1)
+                      assert 0<len(b)<=2*1024*1024 and typ in ('image/jpeg','image/webp','image/png')
+                      assert {'image/jpeg':b.startswith(b'\xff\xd8'),'image/webp':b.startswith(b'RIFF') and b[8:12]==b'WEBP','image/png':b.startswith(b'\x89PNG\r\n\x1a\n')}[typ]
+                      if total+len(b)>24*1024*1024:break
+                      total+=len(b);n='preview-%02d.'%c['candidateIndex']+{'image/jpeg':'jpg','image/webp':'webp','image/png':'png'}[typ];(p/'preview'/n).write_bytes(b);rec.update(state='THUMBNAIL_BYTES_ONLY',file=n,bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+                  except Exception as e:
+                      rec.update(state='STOP_THUMBNAIL_ERROR_NO_RETRY',error=type(e).__name__);previews.append(rec);break
+                  previews.append(rec)
+          (p/'preview-receipts.json').write_text(json.dumps({'receipts':previews,'totalBytes':total,'admitted':0},indent=2))
+          print('V656_BATCH_WDQS',len(targets),len(o['results']['bindings']),len(candidate),len(meta),'PREVIEWS',sum(q.get('state')=='THUMBNAIL_BYTES_ONLY' for q in previews),'NO_ADMISSION')
+          PYCODE
+      - name: Preserve preliminary public metadata and previews
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v656-taxon-source-previews
+          path: ${{ runner.temp }}/v656-receipt/
+          retention-days: 1
+          if-no-files-found: error
