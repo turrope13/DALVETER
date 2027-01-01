@@ -37,11 +37,11 @@ class ReleaseV109NatureLibraryUiTest {
             .assertIsDisplayed().performClick()
         compose.onNodeWithText("Природа и библиотека").performScrollTo()
             .assertIsDisplayed().assert(heading)
-        compose.onNodeWithText("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.")
-            .performScrollTo().assertIsDisplayed()
         compose.waitUntil(60_000) {
             compose.onAllNodesWithTag("nature-FUNGI").fetchSemanticsNodes().isNotEmpty()
         }
+        compose.onNodeWithText("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.")
+            .performScrollTo().assertIsDisplayed()
         val counts = mapOf(KnowledgeCategory.PLANTS to 6, KnowledgeCategory.FUNGI to 6, KnowledgeCategory.SEASONAL to 13)
         counts.forEach { (category, count) ->
             val label = if (category == KnowledgeCategory.SEASONAL) "Сезонные наблюдения" else category.label
