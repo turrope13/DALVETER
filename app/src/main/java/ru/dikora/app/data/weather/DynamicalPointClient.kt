@@ -9,7 +9,18 @@ internal class DynamicalPointClient(
     fun getGps(cell: WeatherGpsCell, check: () -> Unit): WeatherGatewayHttpResult {
         check()
         require(cell.kind == WeatherGpsCellKind.GFS)
-        return WeatherGatewayHttpResult.Unavailable(503)
+        val started = clock()
+        return when (val admission = gate.reserveGps(started, check)) {
+            DynamicalAdmission.Allowed -> {
+                check()
+                val response = transport.getGps(cell, started, check)
+                if (response is WeatherGatewayHttpResult.RateLimited)
+                    gate.deferGps(clock(), response.retryAfterHeader)
+                response
+            }
+            is DynamicalAdmission.Wait -> WeatherGatewayHttpResult.RateLimited(admission.retryAfterSeconds.toString())
+            DynamicalAdmission.Unavailable -> WeatherGatewayHttpResult.Unavailable(503)
+        }
     }
 
     fun get(regionId: String, check: () -> Unit): WeatherGatewayHttpResult {
