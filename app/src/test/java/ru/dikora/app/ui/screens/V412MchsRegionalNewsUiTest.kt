@@ -74,7 +74,7 @@ class V412MchsRegionalNewsUiTest {
     @Test fun unsupportedProfileDoesNotReadOrRefreshRegionalSourceEvenIfProvidedFake() {
         val federal=Access(snapshot("Центральная публикация",federalUrl))
         val regional=Access(snapshot("Публикация Татарстана",regionalUrl))
-        var region by mutableStateOf<String?>("RU-MOS")
+        var region by mutableStateOf<String?>("RU-TVE")
         compose.setContent {
             DikoraTheme(darkTheme=false) {
                 MchsNewsHubRoute(region,federal,regional,onBack={})
@@ -99,7 +99,7 @@ class V412MchsRegionalNewsUiTest {
         compose.waitUntil(5_000){federal.fetches.get()==1}
         compose.onNodeWithTag("mchs-news-regional-tab").performClick()
         compose.waitUntil(5_000){regional.fetches.get()==1}
-        compose.runOnIdle { region="RU-MOS" }
+        compose.runOnIdle { region="RU-TVE" }
         compose.waitUntil(5_000){regional.gate.get()?.invoke()==false}
         compose.onNodeWithTag("mchs-news-regional-tab").assertIsNotEnabled()
         compose.onNodeWithTag("mchs-news-item-$regionalUrl").assertDoesNotExist()

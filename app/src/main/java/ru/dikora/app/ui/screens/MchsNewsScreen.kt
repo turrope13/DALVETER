@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -45,6 +46,8 @@ private val mchsNewsTimeFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm",
 private fun mchsNewsTime(millis: Long): String =
     mchsNewsTimeFormat.format(Instant.ofEpochMilli(millis)) + " МСК"
 
+private data class MchsNewsSelection(val source: MchsNewsSource, val refreshOnMount: Boolean)
+
 /** Central publisher first; selected regional publisher is mounted only by explicit selection. */
 @Composable
 internal fun MchsNewsHubRoute(
@@ -53,25 +56,23 @@ internal fun MchsNewsHubRoute(
     regionalAccess: MchsNewsAccess?,
     onBack: () -> Unit,
 ) {
-    val regionSource = MchsNewsSource.forSelectedRegion(selectedRegionId)
-    val regionalAvailable = regionSource == MchsNewsSource.TATARSTAN && regionalAccess != null
-    var selected by remember { mutableStateOf(MchsNewsSource.FEDERAL) }
-    val active = if (selected == MchsNewsSource.TATARSTAN && !regionalAvailable)
-        MchsNewsSource.FEDERAL else selected
-    // A profile change can unmount a region but must never trigger an implicit request.
-    val explicitMount = selected == active
-    LaunchedEffect(regionalAvailable) {
-        if (!regionalAvailable) selected = MchsNewsSource.FEDERAL
-    }
-    val access = if (active == MchsNewsSource.TATARSTAN && regionalAccess != null)
+    val regionalSource = MchsNewsSource.forSelectedRegion(selectedRegionId).takeIf { regionalAccess != null }
+    var selected by remember { mutableStateOf(MchsNewsSelection(MchsNewsSource.FEDERAL, true)) }
+    // A changed profile invalidates the old publisher immediately. Retain the cached-only
+    // intent in state when normalizing; recomposition cannot turn fallback into an explicit fetch.
+    val active = selected.takeIf { it.source == MchsNewsSource.FEDERAL || it.source == regionalSource }
+        ?: MchsNewsSelection(MchsNewsSource.FEDERAL, false)
+    SideEffect { if (selected != active) selected = active }
+    val access = if (active.source != MchsNewsSource.FEDERAL && regionalAccess != null)
         regionalAccess else federalAccess
-    key(active) {
+    key(active.source) {
         MchsNewsRoute(
-            access = access, onBack = onBack, source = active,
-            shouldRefreshOnMount = explicitMount,
-            selectedRegionId = selectedRegionId, regionalAvailable = regionalAvailable,
+            access = access, onBack = onBack, source = active.source,
+            shouldRefreshOnMount = active.refreshOnMount,
+            selectedRegionId = selectedRegionId, regionalSource = regionalSource,
             onSelectSource = { target ->
-                if (target == MchsNewsSource.FEDERAL || regionalAvailable) selected = target
+                if (target == MchsNewsSource.FEDERAL || target == regionalSource)
+                    selected = MchsNewsSelection(target, true)
             },
         )
     }
@@ -85,7 +86,7 @@ internal fun MchsNewsRoute(
     source: MchsNewsSource = MchsNewsSource.FEDERAL,
     shouldRefreshOnMount: Boolean = true,
     selectedRegionId: String? = null,
-    regionalAvailable: Boolean = false,
+    regionalSource: MchsNewsSource? = null,
     onSelectSource: ((MchsNewsSource) -> Unit)? = null,
 ) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -167,14 +168,14 @@ internal fun MchsNewsRoute(
     BackHandler(onBack = close)
     val switchSource: ((MchsNewsSource) -> Unit)? = onSelectSource?.let { select ->
         { target ->
-            if (target != source && (target == MchsNewsSource.FEDERAL || regionalAvailable)) {
+            if (target != source && (target == MchsNewsSource.FEDERAL || target == regionalSource)) {
                 stop()
                 select(target)
             }
         }
     }
     MchsNewsScreen(state = state, loading = loading, onRefresh = { refresh() }, onBack = close,
-        source = source, selectedRegionId = selectedRegionId, regionalAvailable = regionalAvailable,
+        source = source, selectedRegionId = selectedRegionId, regionalSource = regionalSource,
         onSelectSource = switchSource)
 }
 
@@ -187,7 +188,7 @@ internal fun MchsNewsScreen(
     openSource: ((String) -> Unit)? = null,
     source: MchsNewsSource = MchsNewsSource.FEDERAL,
     selectedRegionId: String? = null,
-    regionalAvailable: Boolean = false,
+    regionalSource: MchsNewsSource? = null,
     onSelectSource: ((MchsNewsSource) -> Unit)? = null,
 ) {
     val surfaces = rememberDalveterSurfaces()
@@ -227,22 +228,38 @@ internal fun MchsNewsScreen(
             Text("Лента МЧС", style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Black, color = tokens.ink, modifier = Modifier.semantics { heading() })
             onSelectSource?.let { select ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(
-                        selected = source == MchsNewsSource.FEDERAL,
-                        onClick = { select(MchsNewsSource.FEDERAL) },
-                        label = { Text("Центральная") },
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("mchs-news-federal-tab"),
-                    )
-                    FilterChip(
-                        selected = source == MchsNewsSource.TATARSTAN,
-                        enabled = regionalAvailable,
-                        onClick = { select(MchsNewsSource.TATARSTAN) },
-                        label = { Text(if (regionalAvailable) "Татарстан" else "Мой регион") },
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("mchs-news-regional-tab"),
-                    )
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val narrow = maxWidth < 320.dp || LocalDensity.current.fontScale >= 1.3f
+                    val federalChip: @Composable (Modifier) -> Unit = { modifier ->
+                        FilterChip(
+                            selected = source == MchsNewsSource.FEDERAL,
+                            onClick = { select(MchsNewsSource.FEDERAL) },
+                            label = { Text("Центральная") },
+                            modifier = modifier.heightIn(min = 48.dp).testTag("mchs-news-federal-tab"),
+                        )
+                    }
+                    val regionalChip: @Composable (Modifier) -> Unit = { modifier ->
+                        FilterChip(
+                            selected = regionalSource != null && source == regionalSource,
+                            enabled = regionalSource != null,
+                            onClick = { regionalSource?.let(select) },
+                            label = { Text(regionalSource?.regionDisplayName ?: "Мой регион") },
+                            modifier = modifier.heightIn(min = 48.dp).testTag("mchs-news-regional-tab"),
+                        )
+                    }
+                    if (narrow) {
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            federalChip(Modifier.fillMaxWidth())
+                            regionalChip(Modifier.fillMaxWidth())
+                        }
+                    } else {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            federalChip(Modifier.weight(1f))
+                            regionalChip(Modifier.weight(1f))
+                        }
+                    }
                 }
-                if (!regionalAvailable) Text(
+                if (regionalSource == null) Text(
                     if (selectedRegionId == null) "Выберите регион в настройках."
                     else "Для выбранного региона лента МЧС пока недоступна.",
                     style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk,
