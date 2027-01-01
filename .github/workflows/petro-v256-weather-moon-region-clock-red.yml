@@ -1,0 +1,58 @@
+name: DALVETER V256 moon selected region time red
+on:
+  push:
+    branches: ['integration/dalveter-v256-weather-moon-region-clock-red-20270101']
+    paths: ['.github/workflows/petro-v256-weather-moon-region-clock-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'c0fe36dda2c21176c4420133a5d226bc10a3400f' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact compact weather and moon test-only delta
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = c0fe36dda2c21176c4420133a5d226bc10a3400f
+          test "$(git rev-parse HEAD^^)" = e51fac3c35668007ca34aebac228d448f7783024
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/test/java/ru/dikora/app/ui/V256WeatherMoonRegionClockUiTest.kt
+          git checkout --detach c0fe36dda2c21176c4420133a5d226bc10a3400f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V256WeatherMoonRegionClockUiTest.kt)" = 08436cbff4e136e453f27ceb682aaf14bd719008
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = 8dbdc5baca85e5afda02d8f16bc84dfab5233aec
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = 9535ab4b05357510af0c162d24e8c345389c9294
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Require actual targeted assertion failure, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest'
+          gradle_rc=$?
+          set -e
+          python3 - "$gradle_rc" <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          actual=[c for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml') for c in ET.parse(p).getroot().findall('testcase')]
+          assert len(actual)==1,len(actual)
+          c=actual[0]
+          assert c.attrib['classname']=='ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest'
+          assert c.attrib['name']=='moonDefaultsToSelectedRegionClockAndAllowsManualZone'
+          f=c.find('failure')
+          assert int(sys.argv[1])!=0 and f is not None, 'Expected actual targeted red, not pass or compilation failure'
+          assert c.find('error') is None and c.find('skipped') is None
+          assert 'V256_MOON_SELECTED_REGION_ZONE' in (f.get('message','')+(f.text or '')),f.get('message')
+          print('V256_EXPECTED_RED exact1 actualAssertion1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
