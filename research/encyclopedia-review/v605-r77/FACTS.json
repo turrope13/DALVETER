@@ -1,0 +1,426 @@
+{
+  "revision": 77,
+  "facts": [
+    [
+      "ru-gbif-3113414",
+      "Cirsium arvense",
+      "NATURE_MORPHOLOGY",
+      "Ветвистый стебель без колючих продольных крыльев; ползучее корневище, лиловатые цветки.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1557"
+    ],
+    [
+      "ru-gbif-3113414",
+      "Cirsium arvense",
+      "NATURE_SIZE",
+      "Высота в определителе 30–150 см.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1557"
+    ],
+    [
+      "ru-gbif-3113414",
+      "Cirsium arvense",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава с подземными побегами.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1557"
+    ],
+    [
+      "ru-gbif-9039392",
+      "Galium mollugo",
+      "NATURE_MORPHOLOGY",
+      "Четырёхгранный стебель, тонкие узкие листья с заострением; рыхлые плодовые соцветия.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=2555"
+    ],
+    [
+      "ru-gbif-9039392",
+      "Galium mollugo",
+      "NATURE_SIZE",
+      "В определителе: 30–100 см, цветки менее 2 мм.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=2555"
+    ],
+    [
+      "ru-gbif-9039392",
+      "Galium mollugo",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=2555"
+    ],
+    [
+      "ru-gbif-3033339",
+      "Ranunculus repens",
+      "NATURE_MORPHOLOGY",
+      "Листья тройчатые с рассечёнными долями; цветоножки с продольными бороздками.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=4768"
+    ],
+    [
+      "ru-gbif-3033339",
+      "Ranunculus repens",
+      "NATURE_SIZE",
+      "Чаще 30–40 см; цветок около 2–3 см в диаметре.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=4768"
+    ],
+    [
+      "ru-gbif-3033339",
+      "Ranunculus repens",
+      "PLANT_TOXICITY",
+      "true",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/lyutik"
+    ],
+    [
+      "ru-gbif-2891304",
+      "Geranium pratense",
+      "NATURE_MORPHOLOGY",
+      "Листовая пластинка глубоко разделена на семь ещё сильнее рассечённых частей; на цветоножках железистые волоски.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=2685"
+    ],
+    [
+      "ru-gbif-2891304",
+      "Geranium pratense",
+      "NATURE_SIZE",
+      "20–80 см; длина лепестков 15–22 мм.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=2685"
+    ],
+    [
+      "ru-gbif-2891304",
+      "Geranium pratense",
+      "PLANT_GROWTH_FORM",
+      "Многолетнее травянистое растение.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=2685"
+    ],
+    [
+      "ru-gbif-3128547",
+      "Centaurea jacea",
+      "NATURE_MORPHOLOGY",
+      "Нижние листья яйцевидные или ланцетные, чаще цельные, иногда с редкими зубцами.",
+      "https://www.infoflora.ch/en/flora/centaurea-jacea.html"
+    ],
+    [
+      "ru-gbif-3128547",
+      "Centaurea jacea",
+      "NATURE_SIZE",
+      "10–60 см по ботаническому определителю.",
+      "https://www.infoflora.ch/en/flora/centaurea-jacea.html"
+    ],
+    [
+      "ru-gbif-3112801",
+      "Cirsium vulgare",
+      "NATURE_MORPHOLOGY",
+      "Стебель с колючими крыльями; жёсткие лопасти листьев заканчиваются мощными шипами.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1579"
+    ],
+    [
+      "ru-gbif-3112801",
+      "Cirsium vulgare",
+      "NATURE_SIZE",
+      "Высота обычно 50–150 см, у крупных растений больше.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1579"
+    ],
+    [
+      "ru-gbif-3112801",
+      "Cirsium vulgare",
+      "PLANT_GROWTH_FORM",
+      "Двулетняя трава.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1579"
+    ],
+    [
+      "ru-gbif-8087525",
+      "Centaurea scabiosa",
+      "NATURE_MORPHOLOGY",
+      "Шероховатый угловатый стебель; обёртка корзинки пёстрая, с тёмными придатками.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1390"
+    ],
+    [
+      "ru-gbif-8087525",
+      "Centaurea scabiosa",
+      "NATURE_SIZE",
+      "Чаще 30–120 см; ширина обёртки корзинки 35–50 мм.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1390"
+    ],
+    [
+      "ru-gbif-8087525",
+      "Centaurea scabiosa",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1390"
+    ],
+    [
+      "ru-gbif-2971095",
+      "Melilotus albus",
+      "NATURE_MORPHOLOGY",
+      "Лист состоит из трёх листочков, средний на более длинном черешке; бобы сетчато-морщинистые.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=3653"
+    ],
+    [
+      "ru-gbif-2971095",
+      "Melilotus albus",
+      "NATURE_SIZE",
+      "30–150 см; венчик около 4–5 мм.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=3653"
+    ],
+    [
+      "ru-gbif-8193111",
+      "Melilotus officinalis",
+      "NATURE_MORPHOLOGY",
+      "Прямостоячий ветвистый стебель; зрелые бобы бурые, поперечно-морщинистые.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=3660"
+    ],
+    [
+      "ru-gbif-8193111",
+      "Melilotus officinalis",
+      "NATURE_SIZE",
+      "Чаще 30–100 см; длина кисти 4–10 см.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=3660"
+    ],
+    [
+      "ru-gbif-3033363",
+      "Ranunculus acris",
+      "NATURE_MORPHOLOGY",
+      "Стебли могут быть с прижатыми волосками или голыми; чашелистики прилегают к лепесткам.",
+      "https://www.infoflora.ch/en/flora/ranunculus-acris.html"
+    ],
+    [
+      "ru-gbif-3033363",
+      "Ranunculus acris",
+      "NATURE_SIZE",
+      "30–100 см, цветок 2–3 см в диаметре.",
+      "https://www.infoflora.ch/en/flora/ranunculus-acris.html"
+    ],
+    [
+      "ru-gbif-3033363",
+      "Ranunculus acris",
+      "PLANT_TOXICITY",
+      "true",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/lyutik"
+    ],
+    [
+      "ru-gbif-7277831",
+      "Ranunculus polyanthemos",
+      "NATURE_MORPHOLOGY",
+      "Основание стебля обычно с отстоящими волосками; листья глубоко рассечены.",
+      "https://www.park-kosa.ru/KurshKosa_Gubareva_A5_maket_12_SM.pdf#page=69"
+    ],
+    [
+      "ru-gbif-7277831",
+      "Ranunculus polyanthemos",
+      "NATURE_SIZE",
+      "30–80 см; цветки диаметром 2–3 см.",
+      "https://www.park-kosa.ru/KurshKosa_Gubareva_A5_maket_12_SM.pdf#page=69"
+    ],
+    [
+      "ru-gbif-7277831",
+      "Ranunculus polyanthemos",
+      "PLANT_HABITAT",
+      "В описании Куршской косы — луга, поляны и края древесно-кустарниковых зарослей.",
+      "https://www.park-kosa.ru/KurshKosa_Gubareva_A5_maket_12_SM.pdf#page=69"
+    ],
+    [
+      "ru-gbif-7277831",
+      "Ranunculus polyanthemos",
+      "PLANT_TOXICITY",
+      "true",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/lyutik"
+    ],
+    [
+      "ru-gbif-2913130",
+      "Galium palustre",
+      "NATURE_MORPHOLOGY",
+      "Обычно по четыре туповатых листа в мутовке; мелкие белые цветки с красными тычинками.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=7350"
+    ],
+    [
+      "ru-gbif-2913130",
+      "Galium palustre",
+      "NATURE_SIZE",
+      "15–40 см, иногда до 60 см; диаметр цветка около 3,5 мм.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=7350"
+    ],
+    [
+      "ru-gbif-3113745",
+      "Cirsium heterophyllum",
+      "NATURE_MORPHOLOGY",
+      "Листья от цельных до рассечённых; стебель без колючих продольных крыльев, корзинки пурпурные.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1569"
+    ],
+    [
+      "ru-gbif-3113745",
+      "Cirsium heterophyllum",
+      "NATURE_SIZE",
+      "Обычно 50–100 см, отдельные растения выше.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1569"
+    ],
+    [
+      "ru-gbif-3113745",
+      "Cirsium heterophyllum",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=1569"
+    ],
+    [
+      "ru-gbif-2890536",
+      "Geranium palustre",
+      "NATURE_MORPHOLOGY",
+      "Листья разделены на 5–7 туповатых лопастей; стебель без железистого опушения.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=2681"
+    ],
+    [
+      "ru-gbif-2890536",
+      "Geranium palustre",
+      "NATURE_SIZE",
+      "30–80 см; длина лепестков 14–18 мм.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=2681"
+    ],
+    [
+      "ru-gbif-2890536",
+      "Geranium palustre",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава.",
+      "https://www.floraweb.de/php/artenhome.php?name-use-id=2681"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-3113414",
+      "scientificName": "Cirsium arvense",
+      "oldSummary": "Растение из рода Cirsium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Бодяк с многочисленными корзинками и колючими краями листьев.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=1557"
+      ]
+    },
+    {
+      "id": "ru-gbif-9039392",
+      "scientificName": "Galium mollugo",
+      "oldSummary": "Растение из рода Galium. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Ветвистый подмаренник с очень мелкими белыми цветками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=2555"
+      ]
+    },
+    {
+      "id": "ru-gbif-3033339",
+      "scientificName": "Ranunculus repens",
+      "oldSummary": "Растение из рода Ranunculus. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Жёлтые цветки и стелющиеся побеги, укореняющиеся в узлах.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/lyutik",
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=4768"
+      ]
+    },
+    {
+      "id": "ru-gbif-2891304",
+      "scientificName": "Geranium pratense",
+      "oldSummary": "Растение из рода Geranium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Герань с чаще всего сине-лиловыми крупными цветками.",
+      "oldRevision": 67,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=2685"
+      ]
+    },
+    {
+      "id": "ru-gbif-3128547",
+      "scientificName": "Centaurea jacea",
+      "oldSummary": "Растение из рода Centaurea. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Василёк с коричневыми округлыми придатками обёртки корзинки.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/centaurea-jacea.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-3112801",
+      "scientificName": "Cirsium vulgare",
+      "oldSummary": "Растение из рода Cirsium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Колючий бодяк с крупными, обычно одиночными корзинками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=1579"
+      ]
+    },
+    {
+      "id": "ru-gbif-8087525",
+      "scientificName": "Centaurea scabiosa",
+      "oldSummary": "Растение из рода Centaurea. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Василёк с крупной корзинкой и перистораздельными листьями.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=1390"
+      ]
+    },
+    {
+      "id": "ru-gbif-2971095",
+      "scientificName": "Melilotus albus",
+      "oldSummary": "Растение из рода Melilotus. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Ветвистый донник с мелкими белыми цветками в кистях.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=3653"
+      ]
+    },
+    {
+      "id": "ru-gbif-8193111",
+      "scientificName": "Melilotus officinalis",
+      "oldSummary": "Растение из рода Melilotus. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Донник с жёлтыми цветками, собранными в удлинённые кисти.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=3660"
+      ]
+    },
+    {
+      "id": "ru-gbif-3033363",
+      "scientificName": "Ranunculus acris",
+      "oldSummary": "Растение из рода Ranunculus. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Ветвистый лютик с ярко-жёлтыми цветками и округлыми цветоножками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/lyutik",
+        "https://www.infoflora.ch/en/flora/ranunculus-acris.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-7277831",
+      "scientificName": "Ranunculus polyanthemos",
+      "oldSummary": "Растение из рода Ranunculus. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Лютик с прямостоячим стеблем и многочисленными золотистыми цветками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/lyutik",
+        "https://www.park-kosa.ru/KurshKosa_Gubareva_A5_maket_12_SM.pdf#page=69"
+      ]
+    },
+    {
+      "id": "ru-gbif-2913130",
+      "scientificName": "Galium palustre",
+      "oldSummary": "Растение из рода Galium. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Подмаренник с тонкими лежачими или приподнимающимися стеблями.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=7350"
+      ]
+    },
+    {
+      "id": "ru-gbif-3113745",
+      "scientificName": "Cirsium heterophyllum",
+      "oldSummary": "Растение из рода Cirsium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "У листьев контрастная зелёная верхняя и беловойлочная нижняя сторона.",
+      "oldRevision": 68,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=1569"
+      ]
+    },
+    {
+      "id": "ru-gbif-2890536",
+      "scientificName": "Geranium palustre",
+      "oldSummary": "Растение из рода Geranium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Герань с яркими пурпурными цветками, собранными попарно.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?name-use-id=2681"
+      ]
+    }
+  ],
+  "photoRecords": 710,
+  "factsTotal": 507,
+  "duplicateSummaryRecords": 24
+}
