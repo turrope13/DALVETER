@@ -1,0 +1,1 @@
+R105 repair: retain one exact evidence row per kind without weakening validator; 39 exact practical-guide source receipts now in narrowly scoped registry. All 17 bodies unchanged, 904 photos unchanged. Pending source gate.
