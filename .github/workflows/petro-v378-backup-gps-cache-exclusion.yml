@@ -1,0 +1,43 @@
+name: DALVETER V378 separate GPS forecast caches excluded from local archive
+on:
+  push:
+    branches: ['integration/dalveter-v378-backup-gps-cache-exclusion-20270101']
+    paths: ['.github/workflows/petro-v378-backup-gps-cache-exclusion.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '1285cc99cd2adceaa324e471d445d006e34b3513' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged local archive implementation and synthetic marker test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 1285cc99cd2adceaa324e471d445d006e34b3513
+          git checkout --detach 1285cc99cd2adceaa324e471d445d006e34b3513
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/V378BackupGpsCacheExclusionTest.kt)" = b780fbbfab2d3d85097c430b312baf7faea3e496
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = ca9753016bb9b4db245351a079604173554e7d60
+      - name: Synthetic local archive cannot read either GPS forecast cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.backup.V378BackupGpsCacheExclusionTest
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='1' and root.get('failures')=='0' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          assert root.find('testcase').get('name')=='archiveDoesNotReadOrContainEitherGpsForecastCache'
+          print('V378_GPS_CACHES_EXCLUDED_GREEN exact1 syntheticOnly1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
