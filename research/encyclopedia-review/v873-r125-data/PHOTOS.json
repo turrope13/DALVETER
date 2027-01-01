@@ -1,0 +1,325 @@
+{
+  "revision": 125,
+  "photos": 993,
+  "covers": 807,
+  "factsTotal": 1074,
+  "photoCounts": {
+    "3": 78,
+    "2": 30,
+    "1": 699,
+    "0": 201
+  },
+  "photoRecords": [
+    {
+      "key": "cover-00",
+      "articleId": "ru-gbif-6364031",
+      "sourceRevision": 1211730775,
+      "sourceWikitextSha256": "93101f83e30b13e272d869aff864412136685f15cc37dc43d0b2f8051fe672f7",
+      "originalSHA1": "2cabbe3cf20257413bdaa01486ca127c7a744624",
+      "originalSHA256VerifiedOnPC": "f0b2c68aee4bef12e90144493fc9d1979d596e32788442e8bb71ce66b872f2e4",
+      "originalBytesVerifiedOnPC": 3416956,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7710ebcbd91aca167bcd80244c699c9385c8e26e8b78ba7fa0f504ceea74a4e7",
+      "bytes": 418924,
+      "dimensions": [
+        1600,
+        1145
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7710ebcbd91aca167bcd80244c699c9385c8e26e8b78ba7fa0f504ceea74a4e7.webp",
+        "sha256": "7710ebcbd91aca167bcd80244c699c9385c8e26e8b78ba7fa0f504ceea74a4e7",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cerastium_holosteoides_kz08.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Cerastium_holosteoides_kz08.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ясколка костенцовая: общий вид цветущих побегов среди травы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-02",
+      "articleId": "ru-gbif-2888943",
+      "sourceRevision": 1122526878,
+      "sourceWikitextSha256": "4173b09cc64b2795a8f1c80efbbedadf3d3eef5ec505c6de87c7d882572f1f5c",
+      "originalSHA1": "f576960ff7e960608da219ceffc49c39f86504c9",
+      "originalSHA256VerifiedOnPC": "aee7c654327734c548c631d0191a02cb92fae8ac914fd0865d306a5961683071",
+      "originalBytesVerifiedOnPC": 2666733,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f5f7da9ea228f5de3c33164c89e64072403a7575c6c23754089497c2b7db2a64",
+      "bytes": 440910,
+      "dimensions": [
+        1348,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f5f7da9ea228f5de3c33164c89e64072403a7575c6c23754089497c2b7db2a64.webp",
+        "sha256": "f5f7da9ea228f5de3c33164c89e64072403a7575c6c23754089497c2b7db2a64",
+        "author": "Семен Воловник / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rumex_confertus_Polygonaceae.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Rumex_confertus_Polygonaceae.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Щавель конский: широкие листья и соцветия крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/c47ea0a166b15bf216da4f8bbf591e944775f8f1966c690382adcdcb136cc87a.webp",
+            "sha256": "c47ea0a166b15bf216da4f8bbf591e944775f8f1966c690382adcdcb136cc87a",
+            "author": "阿橋 HQ / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%AF%86%E7%94%9F%E9%85%B8%E6%A8%A1_Rumex_confertus_-%E8%8F%AF%E6%B2%99%E5%A4%A7%E5%AD%B8%E6%A4%8D%E7%89%A9%E5%9C%92_Warsaw_University_Botanic_Garden-_(36323599041).jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/%E5%AF%86%E7%94%9F%E9%85%B8%E6%A8%A1_Rumex_confertus_-%E8%8F%AF%E6%B2%99%E5%A4%A7%E5%AD%B8%E6%A4%8D%E7%89%A9%E5%9C%92_Warsaw_University_Botanic_Garden-_%2836323599041%29.jpg",
+            "license": "CC-BY-SA-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "description": "Щавель конский: соцветие растения в ботаническом саду.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-03",
+      "articleId": "ru-gbif-2888943",
+      "sourceRevision": 1026021492,
+      "sourceWikitextSha256": "d361610d9b3de73de28a8988934f8e4a1859f7f7237b775aab904c83ecaf6c9d",
+      "originalSHA1": "3d51caf5b2c214af989b00a6e51aaee97cd56c01",
+      "originalSHA256VerifiedOnPC": "a5fbc24c972dc40d2d98cb75a45400d0580505884bbb8fb66fd2551924b647ad",
+      "originalBytesVerifiedOnPC": 252495,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "c47ea0a166b15bf216da4f8bbf591e944775f8f1966c690382adcdcb136cc87a",
+      "bytes": 266618,
+      "dimensions": [
+        1188,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c47ea0a166b15bf216da4f8bbf591e944775f8f1966c690382adcdcb136cc87a.webp",
+        "sha256": "c47ea0a166b15bf216da4f8bbf591e944775f8f1966c690382adcdcb136cc87a",
+        "author": "阿橋 HQ / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%AF%86%E7%94%9F%E9%85%B8%E6%A8%A1_Rumex_confertus_-%E8%8F%AF%E6%B2%99%E5%A4%A7%E5%AD%B8%E6%A4%8D%E7%89%A9%E5%9C%92_Warsaw_University_Botanic_Garden-_(36323599041).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/%E5%AF%86%E7%94%9F%E9%85%B8%E6%A8%A1_Rumex_confertus_-%E8%8F%AF%E6%B2%99%E5%A4%A7%E5%AD%B8%E6%A4%8D%E7%89%A9%E5%9C%92_Warsaw_University_Botanic_Garden-_%2836323599041%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Щавель конский: соцветие растения в ботаническом саду.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-04",
+      "articleId": "ru-gbif-2914642",
+      "sourceRevision": 1291137261,
+      "sourceWikitextSha256": "7f0c5a4d85b787dd50b284187f3ade3d64855318fa849eabf9fb4a8db3d55309",
+      "originalSHA1": "ffb3fc637069b76023a6b45dae1cd7c3b9ca7f99",
+      "originalSHA256VerifiedOnPC": "27dbd2b8b9fdba7db6d193293d1fc79c5761607240a940a5ee2467b737f40250",
+      "originalBytesVerifiedOnPC": 6036294,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "09230a1758a493cf933f24eec1eef737c975c253c3df3d543db465323ac4b676",
+      "bytes": 467156,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/09230a1758a493cf933f24eec1eef737c975c253c3df3d543db465323ac4b676.webp",
+        "sha256": "09230a1758a493cf933f24eec1eef737c975c253c3df3d543db465323ac4b676",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galium_odoratum_Przytulia_wonna_2024-05-01_Wle%C5%84_03.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Galium_odoratum_Przytulia_wonna_2024-05-01_Wle%C5%84_03.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Подмаренник душистый: белые цветки и листья у основания дерева.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-06",
+      "articleId": "ru-gbif-5384501",
+      "sourceRevision": 1321480779,
+      "sourceWikitextSha256": "678f05028505cd29cd80f73a439ac7adee77deff55105241b3caf19439859ec0",
+      "originalSHA1": "f62518bc8d633e179bf857a1470cd5e40f3d052b",
+      "originalSHA256VerifiedOnPC": "6c786fd5f1b7733a0d7955633dd9b4186ce64f27bead37da2a83abd97eac07ee",
+      "originalBytesVerifiedOnPC": 2755013,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "4ad2c86c05e981d550c5f309f9ebd57cd76b4314ad76e48763f595d78d620bb6",
+      "bytes": 70082,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4ad2c86c05e981d550c5f309f9ebd57cd76b4314ad76e48763f595d78d620bb6.webp",
+        "sha256": "4ad2c86c05e981d550c5f309f9ebd57cd76b4314ad76e48763f595d78d620bb6",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stellaria_aquatica_sl15.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Stellaria_aquatica_sl15.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Мягковолосник водяной: цветущий побег, листья и плоды на фоне неба.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-11",
+      "articleId": "ru-gbif-3940423",
+      "sourceRevision": 1269401916,
+      "sourceWikitextSha256": "7c274b4c3970a4284edc2c7ea3b6db4f61a15d180136f9cda8b53114b7439c99",
+      "originalSHA1": "86a2ff2cc63bab4354ecc5ee493c8a3cbf1383a1",
+      "originalSHA256VerifiedOnPC": "f56557c15b46f91bf30cf7d7cb345b7f8b41436c9f9306e36cd5839acd6c4749",
+      "originalBytesVerifiedOnPC": 5703958,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ceee9f61ba601fc32efab31b623f2a7733ecba743e4549cbd591d170a949c94a",
+      "bytes": 139776,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ceee9f61ba601fc32efab31b623f2a7733ecba743e4549cbd591d170a949c94a.webp",
+        "sha256": "ceee9f61ba601fc32efab31b623f2a7733ecba743e4549cbd591d170a949c94a",
+        "author": "C T Johansson / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malva_thuringiaca-IMG_5609.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Malva_thuringiaca-IMG_5609.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Хатьма тюрингенская: цветок и бутоны растения в ботаническом саду.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-13",
+      "articleId": "ru-gbif-2727195",
+      "sourceRevision": 1114133477,
+      "sourceWikitextSha256": "7551803136bc1540d90c577729a7d1fe0a00fc2828d96eae76f3c0d2d8147377",
+      "originalSHA1": "b6b3cb29230816f999ccadee5994b70d7e405b99",
+      "originalSHA256VerifiedOnPC": "4be72ec729e52d4e6d173bf53b3e63d3071bd4ee42a7fb8a58a7445473c1c493",
+      "originalBytesVerifiedOnPC": 1543033,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ff92f81f202d145f6794e0f4e291273918fc11937ae53da5e667c41c4681d14d",
+      "bytes": 148464,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ff92f81f202d145f6794e0f4e291273918fc11937ae53da5e667c41c4681d14d.webp",
+        "sha256": "ff92f81f202d145f6794e0f4e291273918fc11937ae53da5e667c41c4681d14d",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carex_pilosa_sl18.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Carex_pilosa_sl18.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Осока волосистая: цветущие соцветия крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/3016de57329d1ba6b4b8de18ad17d746e6d21297a51974095c416b4afeff037f.webp",
+            "sha256": "3016de57329d1ba6b4b8de18ad17d746e6d21297a51974095c416b4afeff037f",
+            "author": "Stefan.lefnaer / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carex_pilosa_sl9.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Carex_pilosa_sl9.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Осока волосистая: мужские колоски, другой снимок.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-12",
+      "articleId": "ru-gbif-2727195",
+      "sourceRevision": 1114133823,
+      "sourceWikitextSha256": "41ab33040bb5a94e481cb84cbe145082c80dc926b81d8a1f185caa881896fb0a",
+      "originalSHA1": "9a4557fca286f01e8edd07811a319b46ba794073",
+      "originalSHA256VerifiedOnPC": "57f9e9b151cb246ec606ac90ac71799c2fe9c685993d3d87667e0d9ab24992b8",
+      "originalBytesVerifiedOnPC": 1531348,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "3016de57329d1ba6b4b8de18ad17d746e6d21297a51974095c416b4afeff037f",
+      "bytes": 146094,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3016de57329d1ba6b4b8de18ad17d746e6d21297a51974095c416b4afeff037f.webp",
+        "sha256": "3016de57329d1ba6b4b8de18ad17d746e6d21297a51974095c416b4afeff037f",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carex_pilosa_sl9.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Carex_pilosa_sl9.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Осока волосистая: мужские колоски, другой снимок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-15",
+      "articleId": "ru-gbif-5289684",
+      "sourceRevision": 960321009,
+      "sourceWikitextSha256": "63998e1cb34a23007a5926d785cdaa322abe2b061f41ab9e705b5ba1b452434d",
+      "originalSHA1": "0d86f1f15103570491b56940351ac4d1d87692f1",
+      "originalSHA256VerifiedOnPC": "50883402284f7b84c57e0be57c8a2add62ae7ec112cb45fa21978da2a299fc5b",
+      "originalBytesVerifiedOnPC": 4525628,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "060a48aad0f7c8f179ee9bc1a643dd1163b4fda7180aec3b74e9a09e6ecd90f0",
+      "bytes": 497088,
+      "dimensions": [
+        1600,
+        1143
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/060a48aad0f7c8f179ee9bc1a643dd1163b4fda7180aec3b74e9a09e6ecd90f0.webp",
+        "sha256": "060a48aad0f7c8f179ee9bc1a643dd1163b4fda7180aec3b74e9a09e6ecd90f0",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Setaria_viridis_kz04.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Setaria_viridis_kz04.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Щетинник зелёный: общий вид растения с листьями и соцветиями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-18",
+      "articleId": "ru-gbif-5359246",
+      "sourceRevision": 1294111677,
+      "sourceWikitextSha256": "400d4b0caabf3b9f2d41c6dd1bfdbb4f5bc68a4c5968b7bd7233174018b37f56",
+      "originalSHA1": "5f825cbfdcd1e247005733fee12beeda4184c6dd",
+      "originalSHA256VerifiedOnPC": "227b90401bd657b857f257ca483d4ba1e8870fcfeb4e2eb7bd7099ce10f06856",
+      "originalBytesVerifiedOnPC": 8233837,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e1495c3ef7d468e1729b0b421dd0541eac80c128e392c93a0c18ca56a7b4464d",
+      "bytes": 172358,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e1495c3ef7d468e1729b0b421dd0541eac80c128e392c93a0c18ca56a7b4464d.webp",
+        "sha256": "e1495c3ef7d468e1729b0b421dd0541eac80c128e392c93a0c18ca56a7b4464d",
+        "author": "Rüdiger Stehn from Kiel, Deutschland / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hasenklee_(Trifolium_arvense)_(08)_(36861195865).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Hasenklee_%28Trifolium_arvense%29_%2808%29_%2836861195865%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Клевер пашенный: опушённые соцветия крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {
+    "cover-10": "HOLD: у файла Geograph только ссылка на structured data, явная лицензия не перепроверена"
+  }
+}
