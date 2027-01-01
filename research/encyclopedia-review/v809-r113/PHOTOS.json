@@ -1,0 +1,149 @@
+{
+  "revision": 113,
+  "photos": 931,
+  "covers": 774,
+  "factsTotal": 939,
+  "photoCounts": {
+    "3": 67,
+    "2": 23,
+    "1": 684,
+    "0": 234
+  },
+  "photoRecords": [
+    {
+      "key": "gear-05",
+      "articleId": "gear-fishing-lure-types",
+      "sourceRevision": 1265539901,
+      "sourceWikitextSha256": "f49f1b6c48bdbcff79f83dae60c8591ba0ec5f36bb26ebca44ef1381936cbc3c",
+      "originalSHA1": "d19af198cc1769439b7d8e89806f1753786b44e4",
+      "originalSHA256VerifiedOnPC": "c93107a5e2c13a3dc9e189160fd1561a8c65e9fb6d9fd6320d118cfcb0f524f3",
+      "originalBytesVerifiedOnPC": 1806905,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d860d94c7a58063c936c3899abc6b483f5969c6d7ef123a6d0df1dd5330c9d6c",
+      "bytes": 131412,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d860d94c7a58063c936c3899abc6b483f5969c6d7ef123a6d0df1dd5330c9d6c.webp",
+        "sha256": "d860d94c7a58063c936c3899abc6b483f5969c6d7ef123a6d0df1dd5330c9d6c",
+        "author": "Stalane / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GT_Poppers_-_Fishing_Lures_by_Robert_Stone.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/GT_Poppers_-_Fishing_Lures_by_Robert_Stone.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Три рыболовных поппера разных расцветок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/5e2d07a6b7a353afd1e5b62b0d036bf5509c071b35c5e0f20918d7cce502aec3.webp",
+            "sha256": "5e2d07a6b7a353afd1e5b62b0d036bf5509c071b35c5e0f20918d7cce502aec3",
+            "author": "Entheta / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abufiskedrag3.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Abufiskedrag3.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Коллекция рыболовных приманок разных форм в витрине.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      },
+      "subjectTerm": "fishing lures",
+      "objectAndSourceReviewed": true
+    },
+    {
+      "key": "gear-07",
+      "articleId": "gear-fishing-lure-types",
+      "sourceRevision": 1004735399,
+      "sourceWikitextSha256": "30af3ed571cdb3747a35e470ffe2848bab619177b75e84a6c7234a23a4890707",
+      "originalSHA1": "7e37d2644192c3c619764de0a50dad02e83db795",
+      "originalSHA256VerifiedOnPC": "b3bedade85f80cba20f514e3c7e6ebe30be770c5a7cc18e6bdc4a4e5c5122f0f",
+      "originalBytesVerifiedOnPC": 652468,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "5e2d07a6b7a353afd1e5b62b0d036bf5509c071b35c5e0f20918d7cce502aec3",
+      "bytes": 327108,
+      "dimensions": [
+        1128,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/5e2d07a6b7a353afd1e5b62b0d036bf5509c071b35c5e0f20918d7cce502aec3.webp",
+        "sha256": "5e2d07a6b7a353afd1e5b62b0d036bf5509c071b35c5e0f20918d7cce502aec3",
+        "author": "Entheta / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abufiskedrag3.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Abufiskedrag3.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Коллекция рыболовных приманок разных форм в витрине.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "subjectTerm": "fishing lures",
+      "objectAndSourceReviewed": true
+    },
+    {
+      "key": "gear-09",
+      "articleId": "gear-fishing-line-leader",
+      "sourceRevision": 1254245688,
+      "sourceWikitextSha256": "1b81fa2c22b2cb1aee9b1b39e72f110e3f8a79ce6730849b2f59129101620541",
+      "originalSHA1": "c4b49bec42d9e9bd431068064887ef42c829d8e0",
+      "originalSHA256VerifiedOnPC": "2dd6e622c7fdc7df999b49c6e0cf01ad3b644fa95da75806ea859d3ca244f670",
+      "originalBytesVerifiedOnPC": 4690230,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "423c1f21d47ce205f58723f4c8666c1f4d2a8b668545b92f7df5248ddbeaadeb",
+      "bytes": 275412,
+      "dimensions": [
+        1600,
+        1280
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/423c1f21d47ce205f58723f4c8666c1f4d2a8b668545b92f7df5248ddbeaadeb.webp",
+        "sha256": "423c1f21d47ce205f58723f4c8666c1f4d2a8b668545b92f7df5248ddbeaadeb",
+        "author": "George Chernilevsky / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing_lines_2025_G1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Fishing_lines_2025_G1.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Две катушки разноцветной плетёной рыболовной лески.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "subjectTerm": "fishing lines",
+      "objectAndSourceReviewed": true
+    },
+    {
+      "key": "gear-03",
+      "articleId": "gear-fishing-rod-reel",
+      "sourceRevision": 1253750149,
+      "sourceWikitextSha256": "0163113f68954cbb7eeb2cd1611eb4de3d76a30ff5cb75bacef6fc1ae00cd613",
+      "originalSHA1": "f43f878255ae7a96d190cd147a36be0e693d0e9c",
+      "originalSHA256VerifiedOnPC": "b0b043b338ae3d313911160cd717d1a97dc39dccb57d4401a50350a8b1ca7d7d",
+      "originalBytesVerifiedOnPC": 8326869,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "59f623287e50fbcd9f69dd778fabb1cd713bdb37be207028f5ddff63ef3a016d",
+      "bytes": 136630,
+      "dimensions": [
+        1600,
+        1064
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/59f623287e50fbcd9f69dd778fabb1cd713bdb37be207028f5ddff63ef3a016d.webp",
+        "sha256": "59f623287e50fbcd9f69dd778fabb1cd713bdb37be207028f5ddff63ef3a016d",
+        "author": "Moheen Reeyad / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing_rod_%26_reel,_Mahamaya_Lake_(01).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Fishing_rod_%26_reel%2C_Mahamaya_Lake_%2801%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Удилище с безынерционной катушкой крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "subjectTerm": "fishing rod",
+      "objectAndSourceReviewed": true
+    }
+  ],
+  "heldKeys": {}
+}
