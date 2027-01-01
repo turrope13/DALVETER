@@ -314,11 +314,11 @@ internal fun ReleaseV2HomeScreen(
                                 openErrorId = if (runCatching { if (openNewsUrl != null) openNewsUrl(news.url) else uriHandler.openUri(news.url) }.isFailure) news.id else null
                             }
                             Row(
-                                Modifier.fillMaxWidth().heightIn(min = if (referenceRow) 96.dp else 48.dp)
+                                Modifier.fillMaxWidth().heightIn(min = if (referenceRow) 88.dp else 48.dp)
                                     .testTag("v145-news-row-${news.id}")
                                     .clickable(role = Role.Button, onClickLabel = if (expanded) "Свернуть подробности" else "Подробнее") {
                                         expandedNews = if (expanded) null else news.id
-                                    }.padding(vertical = if (dense && !compact) 3.dp else 8.dp),
+                                    }.padding(vertical = if (dense && !compact) 2.dp else 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(if (dense && !compact) 10.dp else 10.dp),
                             ) {
