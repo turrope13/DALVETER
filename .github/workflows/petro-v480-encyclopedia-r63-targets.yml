@@ -1,0 +1,134 @@
+name: PETRO V480 corrected exact R63 trait-boundary target revision
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '73c477e91c21bf066a37e053c06c14b6d755a049' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Materialize exact 25 source data and test files in disposable checkout
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = 73c477e91c21bf066a37e053c06c14b6d755a049
+        test "$(git rev-parse HEAD^^)" = 642974979660a46414b93d63bd2ac3d8e2ea795e
+        test "$(git rev-parse HEAD^^^)" = 7461bad2419a50dbe49c2873782624dbe73365d2
+        test "$(git diff --name-only HEAD^^^ HEAD^^)" = research/encyclopedia-review/v469-overlay.b64
+        cp research/encyclopedia-review/v469-overlay.b64 "$RUNNER_TEMP/v469-overlay.b64"
+        test "$(git diff --name-only HEAD^^ HEAD^)" = .github/workflows/petro-v469-encyclopedia-r63-union.yml
+        test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v480-encyclopedia-r63-targets.yml
+        git checkout --detach 7461bad2419a50dbe49c2873782624dbe73365d2
+        test "$(git rev-parse HEAD^{tree})" = bfdfb01c926a58975caa80037e2bb618d2d0b70f
+        test "$(git hash-object app/src/main/assets/knowledge/catalog-v1.json)" = 2a98317bc4987ab9502f2b8adf5a26052100e0c3
+        test "$(git hash-object app/src/main/assets/knowledge/photo-credits.json)" = 28c4dea407a539f50942f48a64e9b2b219b135dc
+        python3 - <<'PY'
+        import base64,hashlib,io,pathlib,zipfile,subprocess,os
+        raw=base64.b64decode((pathlib.Path(os.environ['RUNNER_TEMP'])/'v469-overlay.b64').read_bytes(),validate=True);assert hashlib.sha256(raw).hexdigest()=='899c4bcad9a07e232e997a0797d34ac9cbe4a819537d11a1a627ac5dd1e695e0'
+        expect={'app/src/main/assets/knowledge/photo-credits.json': '6a49edfdd75056939a445a61327556257d3a994c6456db765e9d38bf6c8afce2', 'app/src/main/assets/knowledge/catalog-v1.json': 'cb1cffeaddb77818184c6caac98637ff93e8bd9dbae776503e0104e8c1ef2833', 'app/src/main/assets/knowledge/photos/fbffb2db76c8e5aba92a97d893c1378bb82cc14a1b2f14c479a08e58d638939f.webp': 'fbffb2db76c8e5aba92a97d893c1378bb82cc14a1b2f14c479a08e58d638939f', 'app/src/main/assets/knowledge/photos/f6021f42a2d3cca27ad710dc7e1ff2716621eca05cd8505588dd13be153ebbf5.webp': 'f6021f42a2d3cca27ad710dc7e1ff2716621eca05cd8505588dd13be153ebbf5', 'app/src/main/assets/knowledge/photos/b138495411c25aa5f9510edcabc03643b2c05ffb7220b9ff83251e6a3debbfed.webp': 'b138495411c25aa5f9510edcabc03643b2c05ffb7220b9ff83251e6a3debbfed', 'app/src/main/assets/knowledge/photos/c05f343cacb1861420d381c8086e317857d3438b195c2316c96f4c6acf4cd9ee.webp': 'c05f343cacb1861420d381c8086e317857d3438b195c2316c96f4c6acf4cd9ee', 'app/src/main/assets/knowledge/photos/d5151b96ccff32a427b6b22baf7dab141f4b33579be1cd1f69beb66cb6df8e26.webp': 'd5151b96ccff32a427b6b22baf7dab141f4b33579be1cd1f69beb66cb6df8e26', 'app/src/main/java/ru/dikora/app/ReleaseV102App.kt': '90a1d74fde34c288efab2ccdd1d257329758274340840e012652b04ef1a823e4', 'app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaA002Screen.kt': '44fdb86bd9c2697a5e803671eb2374268bcdfda80a740da7b3ff30bbb4909a50', 'app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt': '78ee202880e26653f6bfb3f4ded4a6ef6921334bcef10e2058501c2cac132c1e', 'app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaA002OfficialReference.kt': '5cd2c21719000fd9cd0c9506d675416d0a548746a379cd6770712b6169033ab8', 'app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaPersonalMaterials.kt': '2f996db903d2eaa14d4f4a61dd025790da90aa9d0d916d04ce9f831727f7a10f', 'app/src/main/java/ru/dikora/app/data/knowledge/EncyclopediaA002Presentation.kt': 'c09392a86cd36e9166b5791ac8c02097fe90dede88dce14acc06f67f26162031', 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt': 'ee269d2cfe1d507d2f9ea08222305adfd325f4c0726f02b4b1ea4a112a8554f8', 'app/src/main/java/ru/dikora/app/data/knowledge/EncyclopediaA002Models.kt': '170070aae6c557406aab859a8ca82e2a039ed814178f8a19c3c1ba9701f86520', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaPersonalMaterialsV446Test.kt': 'b3dd92c6f20caafb75d399cbcbe9bd6aee33a7f78999d225c44462ce4116d6ed', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaA002OfficialReferenceV450Test.kt': 'afc52c69a27df24f06c90b5df98603cb9c4fc01eb5c7139c12246521eea336aa', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaA002UiTest.kt': '720e4432172236ceef9684d6093ed3f2b324c56e0e00e703d48104fb2ddea483', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeVerifiedDomainTraitContractV432Test.kt': '516f391d812454c8f305b31ebc7e4f513e736d57267c0150b97e2770e29d48be', 'app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt': 'b95b4b98d294cc6fe3d5b87984077a197c663cebdd250756f819d96729dddc8a', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt': '6b52c46302ef9042e59648920e48612c3c87e9b78a1d9e1ac4461f7d6bf10b4d', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt': 'efab1083a7fec69cd1fb7e9bcf3f5e3956de51a8289a65a1b4c923dfcac7590e', 'app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002PresentationV438Test.kt': 'a93106f2192578cb6fb8c6c477519fffeed31d6db17ff9d0274cd00c3103c3a3', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfilesTest.kt': 'fb838171c4fc75f6038df029ec8765f9735d807b8bd60b85cadde54fa44d0dff', 'scripts/knowledge/test_encyclopedia_a002_routes.py': '3b78c16f318e125731bf92200e6372653803441b7c4c66a8696698c3ea36d05c'}
+        asset_json={'app/src/main/assets/knowledge/catalog-v1.json', 'app/src/main/assets/knowledge/photo-credits.json'}
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            assert set(z.namelist())==(set(expect)-asset_json)|{'V465-R63-data.patch'}
+            tmp=pathlib.Path(os.environ['RUNNER_TEMP'])/'v469-r63.patch'
+            tmp.write_bytes(z.read('V465-R63-data.patch'))
+            subprocess.run(['git','apply','--check',str(tmp)],check=True)
+            subprocess.run(['git','apply',str(tmp)],check=True)
+            for name,digest in expect.items():
+                if name not in asset_json:
+                    data=z.read(name);assert hashlib.sha256(data).hexdigest()==digest
+                    p=pathlib.Path(name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+                assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+        subprocess.run(['git','add','--',*expect],check=True)
+        actual=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+        assert set(actual)==set(expect),actual
+        print('V469_EXACT_FILES_25')
+        PY
+        git diff --cached --check
+    - name: Pin intentional catalog edition R63, preserve every trait/mismatch assertion
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 - <<'PY'
+        import pathlib,hashlib
+        p=pathlib.Path('app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt')
+        raw=p.read_bytes()
+        assert hashlib.sha256(raw).hexdigest()=="6b52c46302ef9042e59648920e48612c3c87e9b78a1d9e1ac4461f7d6bf10b4d"
+        assert raw.count(b'assertEquals(62, it.revision)')==1
+        raw=raw.replace(b'assertEquals(62, it.revision)',b'assertEquals(63, it.revision)')
+        assert hashlib.sha256(raw).hexdigest()=="a5b346d84a5b5bc8ae011b00f51e048945a1748cfc5f88d28882021391618abf"
+        p.write_bytes(raw)
+        print('V480_EXACT_R63_REVISION_ASSERTION_ONLY')
+        PY
+        git diff --check
+    - name: Independently verify R63 identities and all 638 exact photo bytes
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 -m unittest scripts/knowledge/test_encyclopedia_a002_routes.py -v
+        python3 - <<'PY'
+        import json,hashlib,pathlib
+        a=pathlib.Path('app/src/main/assets/knowledge')
+        cat=json.loads((a/'catalog-v1.json').read_bytes());credits=json.loads((a/'photo-credits.json').read_bytes())
+        assert cat['revision']==63 and len(credits)==596 and len(cat['articles'])==1009
+        ids={r['id'] for r in cat['articles'] if not r['isArchived']};assert len(ids)==1008
+        assert sum(r['sourceStatus']=='PARTIALLY_VERIFIED' for r in cat['articles'] if not r['isArchived'])==999
+        assert sum(r['sourceStatus']=='REFERENCE' for r in cat['articles'] if not r['isArchived'])==9
+        paths={x['assetPath']:x['sha256'] for aid,r in credits.items() if aid in ids for x in (r,*r.get('gallery',[]))}
+        assert len(paths)==638
+        for p,h in paths.items():
+            raw=(pathlib.Path('app/src/main/assets')/p).read_bytes()
+            assert 16<=len(raw)<=500000 and raw[:4]==b'RIFF' and raw[8:12]==b'WEBP' and hashlib.sha256(raw).hexdigest()==h
+        print('V480_R63_638_PHOTO_BYTES_EXACT_596_COVERS_1008_ACTIVE')
+        PY
+    - name: Run 43 targeted model and UI tests
+      shell: bash
+      run: |
+        set -euo pipefail
+        rm -rf app/build/test-results/testDebugUnitTest
+        set +e
+        bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.knowledge.KnowledgeDomainEvidenceBoundaryV432Test --tests ru.dikora.app.data.knowledge.KnowledgeVerifiedDomainTraitContractV432Test --tests ru.dikora.app.data.knowledge.KnowledgeDomainProfilesTest --tests ru.dikora.app.data.knowledge.EncyclopediaA002ModelsTest --tests ru.dikora.app.data.knowledge.EncyclopediaA002PresentationV438Test --tests ru.dikora.app.ui.screens.EncyclopediaA002UiTest --tests ru.dikora.app.ui.screens.EncyclopediaPersonalMaterialsV446Test --tests ru.dikora.app.ui.screens.EncyclopediaA002OfficialReferenceV450Test --tests ru.dikora.app.data.knowledge.KnowledgeR62PhotoIdentityV454Test
+        status=$?
+        set -e
+        echo V480_GRADLE_EXIT=$status
+        python3 - <<'PY'
+        import xml.etree.ElementTree as ET
+        from pathlib import Path
+        expect={'KnowledgeDomainEvidenceBoundaryV432Test': 9, 'KnowledgeVerifiedDomainTraitContractV432Test': 3, 'KnowledgeDomainProfilesTest': 5, 'EncyclopediaA002ModelsTest': 5, 'EncyclopediaA002PresentationV438Test': 6, 'EncyclopediaA002UiTest': 7, 'EncyclopediaPersonalMaterialsV446Test': 5, 'EncyclopediaA002OfficialReferenceV450Test': 1, 'KnowledgeR62PhotoIdentityV454Test': 2};actual={};fails=0
+        for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+            r=ET.parse(p).getroot();name=r.get('name').split('.')[-1]
+            actual[name]=int(r.get('tests'));fails+=sum(int(r.get(k,0)) for k in ('failures','errors','skipped'))
+            print('V480_XML',name,r.attrib)
+            for test in r.findall('testcase'):
+                if test.find('failure') is not None: print('V480_FAIL',test.get('name'),test.find('failure').get('message'))
+        assert actual==expect,actual
+        assert fails==0,fails
+        PY
+        test "$status" = 0
+    - name: Lint, no packaging
+      if: always() && !cancelled()
+      shell: bash
+      run: |
+        set -euo pipefail
+        test -f app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaA002OfficialReference.kt
+        bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:lintDebug
+        python3 - <<'PY'
+        import xml.etree.ElementTree as ET
+        issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+        assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+        print('V480_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+        PY
+        test ! -d app/build/outputs/apk
+        test ! -d app/build/outputs/bundle
+        echo V480_NO_PACKAGING noIntegration1 FULL_REGRESSION_NOT_RUN
+'on':
+  push:
+    branches:
+    - review/petro-encyclopedia-v480-r63-targets-20270101
+    paths:
+    - .github/workflows/petro-v480-encyclopedia-r63-targets.yml
