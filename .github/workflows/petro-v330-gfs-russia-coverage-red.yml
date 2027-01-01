@@ -1,0 +1,61 @@
+name: DALVETER V330 local Russia weather coverage RED
+on:
+  push:
+    branches: ['integration/dalveter-v330-gfs-russia-coverage-red-20270101']
+    paths: ['.github/workflows/petro-v330-gfs-russia-coverage-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '44ade7a9eebe5d4286c8f7987606ed783459b107' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin test-first and exact public source derivative, no network location
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 44ade7a9eebe5d4286c8f7987606ed783459b107
+          test "$(git rev-parse HEAD^^)" = 22f7eb847a24663ef50b2eb6e8d3d10af4433a3c
+          test "$(git rev-parse HEAD^^^)" = dc793e1a93c3714d4311d9a244454c351ee5fcd8
+          test "$(git rev-parse HEAD^^^^)" = 7bcc60862b1b7534fc2df5c5ead690b74f6948c9
+          git checkout --detach 44ade7a9eebe5d4286c8f7987606ed783459b107
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V330GfsRussiaCoverageTest.kt)" = d3958cd8c7dd4314c9d37078dc716ef919438e95
+          test "$(git rev-parse HEAD:app/src/main/assets/weather/ru_gfs_polygon_v1.b64)" = 625a48ff91de251e7cef68ac4d345f206130445a
+          test "$(git rev-parse HEAD:app/src/main/assets/weather/ru_gfs_polygon_v1.json)" = 29f669db443ae4ec83951b821ca3a2839493bdc9
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GfsRussiaCoverage.kt)" = 1a9a2e6bd4665ae13a35b5051077458e6eb8d85d
+          python3 - <<'PY'
+          import base64,hashlib,pathlib
+          p=pathlib.Path('app/src/main/assets/weather/ru_gfs_polygon_v1.b64')
+          raw=p.read_bytes()
+          assert len(raw)==80029 and hashlib.sha256(raw).hexdigest()=='479da809c2231f7a6d1686f3b166c119f4ecb73cfeca0832dec81485efcde5a5'
+          data=base64.b64decode(raw.strip(),validate=True)
+          assert len(data)==60020 and hashlib.sha256(data).hexdigest()=='6b67e6b0f4637f33b2620e0bc218f4baabc4240e02302d26fa90cc470d18b9ec'
+          print('V330_EXACT_COVERAGE_ASSET noUserGps1 nonLegal1')
+          PY
+      - name: Exact four tests, require intended missing-coverage RED only
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V330GfsRussiaCoverageTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='4' and root.get('failures')=='3' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          failed={c.get('name') for c in root.findall('testcase') if c.find('failure') is not None}
+          assert failed=={'exactPublicAssetSupportsInteriorAndRejectsForeignExamples','exactReferenceCenterAuditKeepsCoastalFallbackHonest','datelineCanonicalAndInvalidCoordinateFailClosed'},failed
+          assert all(c.find('failure').get('type')=='java.lang.AssertionError' for c in root.findall('testcase') if c.get('name') in failed)
+          assert sys.argv[1]!='0'
+          print('V330_EXPECTED_RED exact4 failed3 expectedAssertions1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
