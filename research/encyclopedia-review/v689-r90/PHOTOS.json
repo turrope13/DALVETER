@@ -1,0 +1,164 @@
+{
+  "revision": 90,
+  "photos": 814,
+  "covers": 713,
+  "factsTotal": 737,
+  "photoCounts": {
+    "3": 43,
+    "1": 655,
+    "0": 295,
+    "2": 15
+  },
+  "photoRecords": [
+    {
+      "key": "gear-05",
+      "articleId": "gear-footwear",
+      "objectAndSourceReviewed": true,
+      "subjectTerm": "hiking boots",
+      "visualReviewed": true,
+      "sourceRevision": 1198747784,
+      "sourceWikitextSha256": "ea2c579554bef8905b7028ec06a3335a706ae429207a4b454c0d53a4012b881c",
+      "originalSHA1": "139b344ea7a1a6ee3bdaa79875ce351ba0b7aa1b",
+      "originalSHA256": "40c1df04ce55eb113a405ea417177cdeca3d4f3c01b6ccf6b95cfc2b94dbe7cd",
+      "newSHA256": "93a8f27d0917bbcf4c3b01919bef4ea00efc911dc0aae940f6c5720e6d3e8f9e",
+      "bytes": 407442,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/93a8f27d0917bbcf4c3b01919bef4ea00efc911dc0aae940f6c5720e6d3e8f9e.webp",
+        "sha256": "93a8f27d0917bbcf4c3b01919bef4ea00efc911dc0aae940f6c5720e6d3e8f9e",
+        "author": "ajay_suresh / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiking_Boots_(51079648778).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Hiking_Boots_%2851079648778%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Туристические ботинки, пример высокого голенища и рельефной подошвы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-03",
+      "articleId": "gear-binoculars",
+      "objectAndSourceReviewed": true,
+      "subjectTerm": "binoculars",
+      "visualReviewed": true,
+      "sourceRevision": 1322547508,
+      "sourceWikitextSha256": "48e164a1a5c6cb397a74c2838187c4d269cd94b32c6a120a37f6369761e1467e",
+      "originalSHA1": "b3c721bfdff75b9d6b1bd4288468c860a8703710",
+      "originalSHA256": "41a0a75e19ef80840d54f1c968ba9c13069dc39921fbd58068809f9baa1862c1",
+      "newSHA256": "712d166d2df3e622cb8ea022ac69fa2082af9c339e98c7df62fc36ff7e2d4ad5",
+      "bytes": 136314,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/712d166d2df3e622cb8ea022ac69fa2082af9c339e98c7df62fc36ff7e2d4ad5.webp",
+        "sha256": "712d166d2df3e622cb8ea022ac69fa2082af9c339e98c7df62fc36ff7e2d4ad5",
+        "author": "Francis Flinch / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Optolyth_Alpin_7%C3%9742_binoculars.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Optolyth_Alpin_7%C3%9742_binoculars.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Бинокль с ремнём и защитной крышкой окуляров; пример устройства.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-09",
+      "articleId": "gear-rainwear",
+      "objectAndSourceReviewed": true,
+      "subjectTerm": "hooded rain jacket (historic museum example)",
+      "visualReviewed": true,
+      "sourceRevision": 1004356508,
+      "sourceWikitextSha256": "17f65b5adae0d8aebf4bc0af7c42a246ca7cb35e9d0f1665acdcfaab8b34ad8f",
+      "originalSHA1": "ecc0b9b73785fe2ce923c47bccad2d8d11697899",
+      "originalSHA256": "da3e0ffa79309dde435e84286d6816400ac543b52de250402134d759e2ad2ad8",
+      "newSHA256": "36e5761bf0629cc8bbaa101e8d1ca8f197bc0017e0ce5a1f6f79652d05f6e4e8",
+      "bytes": 86278,
+      "dimensions": [
+        1060,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/36e5761bf0629cc8bbaa101e8d1ca8f197bc0017e0ce5a1f6f79652d05f6e4e8.webp",
+        "sha256": "36e5761bf0629cc8bbaa101e8d1ca8f197bc0017e0ce5a1f6f79652d05f6e4e8",
+        "author": "Joe Mabel / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Early_Gore-Tex_hooded_rain_jacket.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Early_Gore-Tex_hooded_rain_jacket.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Музейный образец: дождевая куртка с капюшоном, около 1976 года.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-13",
+      "articleId": "gear-water-container",
+      "objectAndSourceReviewed": true,
+      "subjectTerm": "metal water bottle",
+      "visualReviewed": true,
+      "sourceRevision": 1304847768,
+      "sourceWikitextSha256": "e095c66334bb13e5883334e22d31f45c3e7c8e5783225dbb3140b39788f105f9",
+      "originalSHA1": "3bfe0daa797bf04a6d1ffebbbab2fb1cedf20789",
+      "originalSHA256": "28ca533140c213f65a3e247e85f176b390787f795abb5bd468a262c400aa3686",
+      "newSHA256": "85606e7e9ee7ad8762f74dee097cd7df54703b50baf0c1da1dc51e75598aee62",
+      "bytes": 55270,
+      "dimensions": [
+        1488,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/85606e7e9ee7ad8762f74dee097cd7df54703b50baf0c1da1dc51e75598aee62.webp",
+        "sha256": "85606e7e9ee7ad8762f74dee097cd7df54703b50baf0c1da1dc51e75598aee62",
+        "author": "Montclair Film / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montclair_Film_Festival_Water_Bottle.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Montclair_Film_Festival_Water_Bottle.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Металлическая бутылка с завинчивающейся крышкой, пример ёмкости для воды.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-17",
+      "articleId": "gear-camera",
+      "objectAndSourceReviewed": true,
+      "subjectTerm": "digital camera",
+      "visualReviewed": true,
+      "sourceRevision": 849844659,
+      "sourceWikitextSha256": "a305cc143424bc277e2645dcde0cf9c9ac09ac15db934b9ce31fd1e4b69a204d",
+      "originalSHA1": "9e9fbff4432a8f3d6cd36f200dbfea9875ca062b",
+      "originalSHA256": "c9afcb0c01df4699e6ff5baec498a7a4ee8998070d3d155de4a2c96fb904e845",
+      "newSHA256": "298d632dcfe151bea0a3aca8026e236fbca9d431404e919df933ac4c3e7dbffc",
+      "bytes": 233002,
+      "dimensions": [
+        1600,
+        1130
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/298d632dcfe151bea0a3aca8026e236fbca9d431404e919df933ac4c3e7dbffc.webp",
+        "sha256": "298d632dcfe151bea0a3aca8026e236fbca9d431404e919df933ac4c3e7dbffc",
+        "author": "Stu's Images / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casio_Exilim_EX-P600_Digital_Camera.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Casio_Exilim_EX-P600_Digital_Camera.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Компактная цифровая камера, пример снаряжения для наблюдений.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}

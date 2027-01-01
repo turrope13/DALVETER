@@ -1,0 +1,1 @@
+R90: five visually reviewed exact licensed outdoor-gear photographs, 814 photos/713 covers, 737 facts. Illustrative examples of objects, no endorsements or taxonomic claims. Source CI pending, no APK or merge.
