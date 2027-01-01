@@ -369,7 +369,7 @@ fun PlacesScreen(
         }
     }
     val mapNetworkPreferences = remember(context) { context.applicationContext.getSharedPreferences("map_network", 0) }
-    var allowOnlineMap by rememberSaveable { mutableStateOf(mapNetworkPreferences.getBoolean("enabled", networkMapsEnabled)) }
+    var allowOnlineMap by rememberSaveable { mutableStateOf(!mapOnly && mapNetworkPreferences.getBoolean("enabled", networkMapsEnabled)) }
     val defaultOnlineProvider = remember { OnlineRasterBasemapProvider() }
     val hasSelectedOffline = mapCatalog.requestedActiveMapId != null
     val canRetryMapSource = !importingMap && (catalogReadState == MapSourceReadState.FAILED ||
@@ -696,7 +696,7 @@ fun PlacesScreen(
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp)) {
                     FilterChip(selected = showMapOverview, onClick = { showMapOverview = true }, label = { Text("Карта") })
                     TextButton(onClick = { showRoutes = true }, enabled = loadResult is PlaceLoadResult.Success) { Text("Маршруты") }
-                    TextButton(onClick = { showConnectDevices = true }) { Text("Устройства") }
+                    if (!mapOnly) TextButton(onClick = { showConnectDevices = true }) { Text("Устройства") }
                     FilterChip(selected = !showMapOverview, onClick = { showMapOverview = false }, label = { Text("Сохранённое") })
                 }
             }
@@ -727,7 +727,7 @@ fun PlacesScreen(
                                 foundPlace = foundBundledPlace,
                                 gpsBusy = mapGpsBusy,
                                 onRequestCoordinates = ::requestOrCenterMapGps,
-                                onEnableOnline = { setOnlineMapEnabled(true) },
+                                onEnableOnline = if (mapOnly) null else ({ setOnlineMapEnabled(true) }),
                                 onOpenOfflineMaps = { showMapCatalog = true },
                             )
                         }
@@ -956,7 +956,7 @@ fun PlacesScreen(
                     (mapProvider.availability as? MapBasemapAvailability.Available)?.let { available ->
                         Text(mapSourceSummary(available), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
-                    if (!showStarterOverview) {
+                    if (!mapOnly && !showStarterOverview) {
                         TextButton(onClick = { setOnlineMapEnabled(!allowOnlineMap) }) {
                             Text(if (allowOnlineMap) "Отключить онлайн-карту" else "Включить онлайн-карту")
                         }
@@ -1172,7 +1172,7 @@ fun PlacesScreen(
                     Text("Слои мест и GPS используют локальные данные. Подложка зависит от выбранной карты и разрешения на онлайн-карту.", style = MaterialTheme.typography.bodySmall)
                     TextButton(onClick = { showPlaceLayer = !showPlaceLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showPlaceLayer) "☑" else "☐"} Сохранённые места (${pointsForMap.size})") }
                     TextButton(onClick = { showUserLayer = !showUserLayer }, modifier = Modifier.fillMaxWidth(), enabled = mapUserPosition != null) { Text("${if (showUserLayer) "☑" else "☐"} Текущая GPS-позиция${if (mapUserPosition == null) " · запросите GPS" else ""}") }
-                    TextButton(onClick = { showDogHistoryLayer = !showDogHistoryLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showDogHistoryLayer) "☑" else "☐"} Собаки · GPS и история (только офлайн)") }
+                    if (!mapOnly) TextButton(onClick = { showDogHistoryLayer = !showDogHistoryLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showDogHistoryLayer) "☑" else "☐"} Собаки · GPS и история (только офлайн)") }
                     val pilotSource = if (starterDisplayed) bundledPresentation.currentSource else null
                     val configuredSource = mapSourceSummary(mapProvider.availability)
                     Text("Источник: ${pilotSource ?: configuredSource}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

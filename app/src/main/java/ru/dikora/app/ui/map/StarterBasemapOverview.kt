@@ -30,7 +30,7 @@ import ru.dikora.app.ui.theme.DikoraTokens
 internal fun StarterBasemapOverview(
     gpsBusy: Boolean,
     onRequestCoordinates: () -> Unit,
-    onEnableOnline: () -> Unit,
+    onEnableOnline: (() -> Unit)?,
     onOpenOfflineMaps: () -> Unit,
     foundPlace: BundledPlace? = null,
 ) {
@@ -65,8 +65,8 @@ internal fun StarterBasemapOverview(
                 onClick = onOpenOfflineMaps,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget),
             ) { Text("Открыть локальные карты") }
-            MapOnlinePrivacyNotice()
-            Button(onClick = onEnableOnline, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
+            if (onEnableOnline != null) MapOnlinePrivacyNotice()
+            if (onEnableOnline != null) Button(onClick = onEnableOnline, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
                 Text("Включить подробную онлайн-карту")
             }
             TextButton(

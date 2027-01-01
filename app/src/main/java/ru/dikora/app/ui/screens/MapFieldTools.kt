@@ -105,6 +105,7 @@ internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit, 
                 }
                 MapToolPage.PLACES -> Unit
                 MapToolPage.TRACK -> TrackRecordingPanel()
+                MapToolPage.GPX -> TrackGpxPreviewPanel()
                 MapToolPage.COMPASS -> FieldCompassPanel(embeddedInDirectTool = true)
                 MapToolPage.PRESSURE -> FieldBarometerPanel(compactLabels = true)
                 MapToolPage.COORDINATES -> FieldCoordinateConverter(compactLabels = true)

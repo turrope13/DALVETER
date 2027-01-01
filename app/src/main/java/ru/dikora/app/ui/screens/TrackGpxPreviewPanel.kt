@@ -27,7 +27,7 @@ internal fun TrackGpxPreviewPanel() {
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var page by remember { mutableIntStateOf(0) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null && !busy) {
             busy = true; result = null; error = null; page = 0
             scope.launch {
@@ -46,7 +46,7 @@ internal fun TrackGpxPreviewPanel() {
         }
     }
     Text("Предпросмотр геометрии GPX 1.1. До 4 МиБ, 100 треков и 10 000 точек.", style = MaterialTheme.typography.bodyMedium)
-    OutlinedButton(onClick = { picker.launch("*/*") }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+    OutlinedButton(onClick = { picker.launch(arrayOf("*/*")) }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         Text(if (busy) "Чтение…" else "Выбрать файл GPX")
     }
     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
