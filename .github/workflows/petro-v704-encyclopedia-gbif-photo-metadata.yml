@@ -1,0 +1,79 @@
+name: DALVETER V704 bounded GBIF difficult-species public media metadata only
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v704-gbif-photo-metadata-20270101']
+    paths: ['.github/workflows/petro-v704-encyclopedia-gbif-photo-metadata.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Query five exact difficult taxa once, retain only individually licensed photo metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib,re,ssl,time,urllib.request,urllib.parse,urllib.error
+          subjects={'animal-amur-lemming':'Lemmus amurensis','mammal-radde-hamster':'Mesocricetus raddei','fish-baikal-small-golomyanka':'Comephorus dybowskii','fish-tugun':'Coregonus tugun','fish-amur-sturgeon':'Acipenser schrenckii'}
+          def licensed(v):
+              if not isinstance(v,str):return None
+              u=v.strip().lower().replace('http://','https://',1).rstrip('/')
+              u=u.removesuffix('/legalcode')
+              allowed={f'https://creativecommons.org/licenses/{kind}/{ver}':f'CC-{kind.upper()}-{ver}' for kind in ('by','by-sa') for ver in ('2.0','2.5','3.0','4.0')}
+              allowed['https://creativecommons.org/publicdomain/zero/1.0']='CC0-1.0'
+              return (allowed[u],u+'/') if u in allowed else None
+          def safe_url(v):
+              if not isinstance(v,str) or len(v)>1000:return None
+              u=urllib.parse.urlsplit(v)
+              if u.scheme!='https' or not u.hostname or u.username or u.password or u.port not in (443,None) or u.query or u.fragment:return None
+              if not re.fullmatch(r'[a-z0-9.-]+',u.hostname) or u.hostname in ('localhost','127.0.0.1') or re.fullmatch(r'[0-9.]+',u.hostname):return None
+              return v
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          results=[];candidates=[]
+          for aid,taxon in subjects.items():
+              time.sleep(7)
+              query={'scientificName':taxon,'mediaType':'StillImage','limit':'40','offset':'0'}
+              req=urllib.request.Request('https://api.gbif.org/v1/occurrence/search?'+urllib.parse.urlencode(query),headers={'User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)','Accept':'application/json','Accept-Encoding':'identity'})
+              try:
+                  with opener.open(req,timeout=25) as response:
+                      assert response.status==200 and response.headers.get_content_type()=='application/json'
+                      raw=response.read(12*1024*1024+1)
+                  assert len(raw)<=12*1024*1024
+                  d=json.loads(raw);accepted=[];exact=0;seen=set()
+                  for o in d.get('results',[])[:40]:
+                      if o.get('species')!=taxon or o.get('taxonRank')!='SPECIES':continue
+                      exact+=1
+                      for m in o.get('media',[]):
+                          lic=licensed(m.get('license'));url=safe_url(m.get('identifier'))
+                          author=m.get('creator') or m.get('rightsHolder')
+                          if lic is None or url is None or not isinstance(author,str) or not 1<=len(author.strip())<=200 or m.get('type')!='StillImage' or url in seen:continue
+                          if m.get('format') not in ('image/jpeg','image/png','image/webp'):continue
+                          # Data-source mapping, not observation locations, dates, observer IDs or coordinates.
+                          dataset=o.get('datasetKey')
+                          if not isinstance(dataset,str) or not re.fullmatch(r'[0-9a-f-]{36}',dataset):continue
+                          accepted.append({'articleId':aid,'scientificName':taxon,'datasetKey':dataset,'datasetSource':'https://www.gbif.org/dataset/'+dataset,'basisOfRecord':o.get('basisOfRecord'),'mediaSource':safe_url(m.get('references')),'originalCandidate':url,'author':author.strip(),'license':lic[0],'licenseUrl':lic[1],'format':m['format'],'status':'HOLD_PROVIDER_EXACT_LICENSE_AND_VISUAL_CHECK'})
+                          seen.add(url)
+                          if len(accepted)>=4:break
+                      if len(accepted)>=4:break
+                  candidates+=accepted;results.append({'articleId':aid,'scientificName':taxon,'apiTotal':d.get('count'),'exactRecords':exact,'candidates':len(accepted),'status':'METADATA_ONLY'})
+              except urllib.error.HTTPError as ex:
+                  results.append({'articleId':aid,'status':'STOP_HTTP_NO_RETRY','code':ex.code});break
+              except Exception as ex:
+                  results.append({'articleId':aid,'status':'STOP_ERROR_NO_RETRY','type':type(ex).__name__});break
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v704-photos';p.mkdir()
+          (p/'candidate-metadata.json').write_text(json.dumps({'requested':len(subjects),'results':results,'candidates':candidates,'visualReviewed':0,'admitted':0},indent=2,ensure_ascii=False))
+          print('V704_SMALL_METADATA_ONLY',len(results),len(candidates),'LOCATION_FIELDS_OMITTED','NO_ADMISSION')
+          PY
+      - name: Preserve sanitized metadata only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v704-gbif-photo-metadata
+          path: ${{ runner.temp }}/v704-photos/
+          retention-days: 1
+          if-no-files-found: error
