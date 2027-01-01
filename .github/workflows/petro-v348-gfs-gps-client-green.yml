@@ -1,0 +1,65 @@
+name: DALVETER V348 GPS client dispatch gate GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v348-gfs-gps-client-green-20270101']
+    paths: ['.github/workflows/petro-v348-gfs-gps-client-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '6d7d3e752ba77d26dbb04967f8f23cc428376880' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual client RED and transport GREEN
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 6d7d3e752ba77d26dbb04967f8f23cc428376880
+          test "$(git rev-parse HEAD^^)" = 05cb7d67b4d0ae88ac88fdbfb4d89a049d497823
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/main/java/ru/dikora/app/data/weather/DynamicalPointClient.kt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53104473504" | jq -e '.head_sha=="bc9b693f6f5fdadef663337ccb4c3157707827e3" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53103619442" | jq -e '.head_sha=="7da4625afb5a6c04dea1af25fe3cf8f897f62e41" and .conclusion=="success"' >/dev/null
+          git checkout --detach 6d7d3e752ba77d26dbb04967f8f23cc428376880
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalPointClient.kt)" = 2e7037e6a925f195684fe1f6df4e42bf6f96414f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V344GfsGpsClientTest.kt)" = 9659f0986c0ac4236ae6d6796fda6a2904c60d15
+      - name: Eight exact client and transport gate tests, fake network only
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V344GfsGpsClientTest --tests ru.dikora.app.data.weather.V339GfsGpsTransportGateTest
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'V344GfsGpsClientTest':3,'V339GfsGpsTransportGateTest':5}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,actual
+          print('V348_GPS_CLIENT_GREEN exact8 fakeHttps1 noUserGps1 noPackaging1')
+          PY
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V348_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
