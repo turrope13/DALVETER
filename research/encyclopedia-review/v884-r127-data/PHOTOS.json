@@ -1,0 +1,221 @@
+{
+  "revision": 127,
+  "photos": 1004,
+  "covers": 813,
+  "factsTotal": 1074,
+  "photoCounts": {
+    "3": 80,
+    "2": 31,
+    "1": 702,
+    "0": 195
+  },
+  "photoRecords": [
+    {
+      "key": "cover-00",
+      "articleId": "guide-park-valday",
+      "subjectTerm": "Valdaysky National Park",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1269497663,
+      "sourceWikitextSha256": "99c7530aaf812d1a304994637c502737d95731e6967c2a3fcb214a89e04e3406",
+      "originalSHA1": "2711a575a8a724f54d3371da9ec20a07218cc3ce",
+      "originalSHA256VerifiedOnPC": "48268dff7eea55cec281dbf218277526aca3c74fe8615f374a2cde3859ed1523",
+      "originalBytesVerifiedOnPC": 1016225,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "c351559842da0cb3ff48a9506735405f0c19091cb208d526c75c9b896fa74e55",
+      "bytes": 492806,
+      "dimensions": [
+        1152,
+        1151
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c351559842da0cb3ff48a9506735405f0c19091cb208d526c75c9b896fa74e55.webp",
+        "sha256": "c351559842da0cb3ff48a9506735405f0c19091cb208d526c75c9b896fa74e55",
+        "author": "Panoramio member: Николай Максимович / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Uzhin.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Lake_Uzhin.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Озеро Ужин в Валдайском национальном парке. Архивный снимок, не подтверждение текущего режима посещения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/8c90ed52eee94b4e2ca36ab862e98d209e2031b7f2f7e45e6fbfef6bbf640c42.webp",
+            "sha256": "8c90ed52eee94b4e2ca36ab862e98d209e2031b7f2f7e45e6fbfef6bbf640c42",
+            "author": "Ji-Elle / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valday-Abri_au_parc_national.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Valday-Abri_au_parc_national.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Укрытие для отдыха в лесу Валдайского национального парка. Архивный снимок; открытие и состояние проверяйте отдельно.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 84; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/184a2a71718156fb0e0ec1b3519688ce8c7888ed5515bb5f193b3eedce29d2c5.webp",
+            "sha256": "184a2a71718156fb0e0ec1b3519688ce8c7888ed5515bb5f193b3eedce29d2c5",
+            "author": "Vsatinet / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D0%BB%D0%B4%D0%B0%D0%B9,_%D0%BB%D0%B5%D1%81%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/%D0%92%D0%B0%D0%BB%D0%B4%D0%B0%D0%B9%2C_%D0%BB%D0%B5%D1%81%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Зимняя лесная дорога в Валдайском национальном парке. Снимок прежних лет, не указание текущей доступности маршрута.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-03",
+      "articleId": "guide-park-valday",
+      "subjectTerm": "parc national",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1152218184,
+      "sourceWikitextSha256": "f134e8703ae30b73c42f6d96f0766683ddec778709ee24bce8efd656811e7b16",
+      "originalSHA1": "218ade9f7039e297cc99f98de54f7613f8cb4df3",
+      "originalSHA256VerifiedOnPC": "4d0ae6ce0340680f07c67b37100c49ff433be37c98966aa458bd30892071c026",
+      "originalBytesVerifiedOnPC": 7199467,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "8c90ed52eee94b4e2ca36ab862e98d209e2031b7f2f7e45e6fbfef6bbf640c42",
+      "bytes": 476766,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/8c90ed52eee94b4e2ca36ab862e98d209e2031b7f2f7e45e6fbfef6bbf640c42.webp",
+        "sha256": "8c90ed52eee94b4e2ca36ab862e98d209e2031b7f2f7e45e6fbfef6bbf640c42",
+        "author": "Ji-Elle / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valday-Abri_au_parc_national.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Valday-Abri_au_parc_national.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Укрытие для отдыха в лесу Валдайского национального парка. Архивный снимок; открытие и состояние проверяйте отдельно.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 84; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-05",
+      "articleId": "guide-park-valday",
+      "subjectTerm": "Валдайский",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1029489783,
+      "sourceWikitextSha256": "d32e89fc86f348b13faf70ee85ae0d5ca01aa8bd682c31993f8f1c1bc1b31f75",
+      "originalSHA1": "89419156e404b66bdb3a007b4bb47a30644bcde8",
+      "originalSHA256VerifiedOnPC": "da45e4fc01710977839718fffbdf4a2941e911da8c23531a4e75c7ca19fdd831",
+      "originalBytesVerifiedOnPC": 1868869,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "184a2a71718156fb0e0ec1b3519688ce8c7888ed5515bb5f193b3eedce29d2c5",
+      "bytes": 481070,
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/184a2a71718156fb0e0ec1b3519688ce8c7888ed5515bb5f193b3eedce29d2c5.webp",
+        "sha256": "184a2a71718156fb0e0ec1b3519688ce8c7888ed5515bb5f193b3eedce29d2c5",
+        "author": "Vsatinet / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D0%BB%D0%B4%D0%B0%D0%B9,_%D0%BB%D0%B5%D1%81%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/%D0%92%D0%B0%D0%BB%D0%B4%D0%B0%D0%B9%2C_%D0%BB%D0%B5%D1%81%D0%BD%D0%B0%D1%8F_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Зимняя лесная дорога в Валдайском национальном парке. Снимок прежних лет, не указание текущей доступности маршрута.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-01",
+      "articleId": "guide-park-kurshskaya-kosa",
+      "subjectTerm": "Куршская коса",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1289052844,
+      "sourceWikitextSha256": "26db88a96f9bcf05a93858015877f5087cce28c4b56bba411f75dafa86f57f59",
+      "originalSHA1": "517b258bd6d2bacd65a6c25f6ca3fec1bdbdc62d",
+      "originalSHA256VerifiedOnPC": "7e36f8bf11f1dabb117befa895851da6d105998a99962533a0098e016cef3abe",
+      "originalBytesVerifiedOnPC": 13063676,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "eedfa478290990b47f9734f5c34f4bf08c67871347cd4c57bb295ec796d33ea8",
+      "bytes": 479162,
+      "dimensions": [
+        1068,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/eedfa478290990b47f9734f5c34f4bf08c67871347cd4c57bb295ec796d33ea8.webp",
+        "sha256": "eedfa478290990b47f9734f5c34f4bf08c67871347cd4c57bb295ec796d33ea8",
+        "author": "Iriles / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%83%D1%80%D1%88%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BE%D1%81%D0%B0_%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82_%D0%92%D1%8B%D1%81%D0%BE%D1%82%D0%B0_%D0%AD%D1%84%D0%B0.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/%D0%9A%D1%83%D1%80%D1%88%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BE%D1%81%D0%B0_%D0%9C%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82_%D0%92%D1%8B%D1%81%D0%BE%D1%82%D0%B0_%D0%AD%D1%84%D0%B0.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Деревянный настил на маршруте Высота Эфа в национальном парке Куршская коса. Архивный снимок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 84; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-07",
+      "articleId": "guide-park-kurshskaya-kosa",
+      "subjectTerm": "Куршская коса",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1289052433,
+      "sourceWikitextSha256": "5bfa2805a743d17dc5cc4711878861402ff7907c72514a1e578060238b22befe",
+      "originalSHA1": "672c732e8235eb2e13c346cfc09a27a6bc901024",
+      "originalSHA256VerifiedOnPC": "251316b9c5d2788c5f9a84bc728a005cf79441917528dcc09ee38a252a0b1e4d",
+      "originalBytesVerifiedOnPC": 3418340,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "885cd42b52a52140ac169cbbaa0f4678ef3a45a04ec6f76d81b5af6ed1311ae6",
+      "bytes": 229022,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/885cd42b52a52140ac169cbbaa0f4678ef3a45a04ec6f76d81b5af6ed1311ae6.webp",
+        "sha256": "885cd42b52a52140ac169cbbaa0f4678ef3a45a04ec6f76d81b5af6ed1311ae6",
+        "author": "Infectedmashka / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%94%D1%8E%D0%BD%D1%8B_%D0%B2%D1%8B%D1%81%D0%BE%D1%82%D1%8B_%D0%AD%D1%84%D0%B0.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/%D0%94%D1%8E%D0%BD%D1%8B_%D0%B2%D1%8B%D1%81%D0%BE%D1%82%D1%8B_%D0%AD%D1%84%D0%B0.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Дюны на Высоте Эфа в национальном парке Куршская коса. Архивное фото; выход на дюны не следует считать разрешённым.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-04",
+      "articleId": "guide-leave-no-trace",
+      "subjectTerm": "Экотропа",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 939512188,
+      "sourceWikitextSha256": "42a4d81da6d548a6f0ecf2e8f7718741358044bf8e4904204d17a0d2cf447d87",
+      "originalSHA1": "b93ab17a2a92b8b98376a20026e690f30ea96460",
+      "originalSHA256VerifiedOnPC": "2066257409ebe15e16d87b520fc1d00b472748524410e58b8ac4ffc155e15c8a",
+      "originalBytesVerifiedOnPC": 12439266,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "641ba950e3a6dc452afd1c9eed3f7e3f805ad75d777d360610d7fcce48c701c4",
+      "bytes": 498252,
+      "dimensions": [
+        853,
+        1280
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/641ba950e3a6dc452afd1c9eed3f7e3f805ad75d777d360610d7fcce48c701c4.webp",
+        "sha256": "641ba950e3a6dc452afd1c9eed3f7e3f805ad75d777d360610d7fcce48c701c4",
+        "author": "MajorMN / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%BA%D0%BE%D1%82%D1%80%D0%BE%D0%BF%D0%B0,_%D0%95%D1%80%D0%B5%D0%BC%D0%B5%D0%B5%D0%B2_%D0%BC%D0%BE%D1%81%D1%82.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/%D0%AD%D0%BA%D0%BE%D1%82%D1%80%D0%BE%D0%BF%D0%B0%2C_%D0%95%D1%80%D0%B5%D0%BC%D0%B5%D0%B5%D0%B2_%D0%BC%D0%BE%D1%81%D1%82.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Оборудованный мост на экотропе у Комаровского берега: пример прохождения по подготовленному настилу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}
