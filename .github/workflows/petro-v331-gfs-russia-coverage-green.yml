@@ -1,0 +1,62 @@
+name: DALVETER V331 verified local Russia forecast coverage GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v331-gfs-russia-coverage-green-20270101']
+    paths: ['.github/workflows/petro-v331-gfs-russia-coverage-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '72a856d03b1e445232557ee5a61747b32f7ff493' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual RED, exact asset and single implementation change
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 72a856d03b1e445232557ee5a61747b32f7ff493
+          test "$(git rev-parse HEAD^^)" = 44ade7a9eebe5d4286c8f7987606ed783459b107
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/main/java/ru/dikora/app/data/weather/GfsRussiaCoverage.kt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53096034377" | jq -e '.head_sha=="19ff5ec58239eb3dfc2732864ae2491bea9fdba2" and .conclusion=="success"' >/dev/null
+          git checkout --detach 72a856d03b1e445232557ee5a61747b32f7ff493
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V330GfsRussiaCoverageTest.kt)" = d3958cd8c7dd4314c9d37078dc716ef919438e95
+          test "$(git rev-parse HEAD:app/src/main/assets/weather/ru_gfs_polygon_v1.b64)" = 625a48ff91de251e7cef68ac4d345f206130445a
+          test "$(git rev-parse HEAD:app/src/main/assets/weather/ru_gfs_polygon_v1.json)" = 29f669db443ae4ec83951b821ca3a2839493bdc9
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GfsRussiaCoverage.kt)" = 8dcde571b38d82a48f9349960a184372e36b9d12
+      - name: Exact four real asset and local coverage tests, no user location
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V330GfsRussiaCoverageTest
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='4' and root.get('failures')=='0' and root.get('errors')=='0' and root.get('skipped')=='0'
+          assert {c.get('name') for c in root.findall('testcase')}=={'exactPublicAssetSupportsInteriorAndRejectsForeignExamples','exactReferenceCenterAuditKeepsCoastalFallbackHonest','datelineCanonicalAndInvalidCoordinateFailClosed','alteredOrTruncatedAssetNeverLoads'}
+          print('V331_LOCAL_COVERAGE_GREEN exact4 publicCenters82of83 approximateNonLegal1 noUserGps1 noPackaging1')
+          PY
+      - name: Lint, no GPS entry point or package
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V331_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
