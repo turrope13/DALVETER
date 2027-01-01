@@ -68,7 +68,7 @@ internal data class V154GpsUi(
 @Composable
 internal fun rememberV154GpsUi(
     app: Context,
-    bridge: WeatherGpsGatewayBridge?,
+    bridge: GpsForecastBridge?,
     testHooks: V154GpsTestHooks?,
     session: V154GpsSession,
     consent: Boolean,
@@ -142,7 +142,7 @@ internal fun rememberV154GpsUi(
                         withTimeoutOrNull(30_000L) {
                             if (testHooks != null) testHooks.acquireCell() else {
                                 val fix = GpsLocationProvider(app).requestSingleFix()
-                                WeatherGpsCell.fromCoordinates(fix.latitude, fix.longitude)
+                                bridge.cellForCoordinates(fix.latitude, fix.longitude)
                             }
                         }
                     } catch (cancelled: kotlinx.coroutines.CancellationException) {
