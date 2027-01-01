@@ -1,0 +1,1 @@
+R113 candidate: 4 verified licensed photos for three fishing tackle reference cards; exact original bytes verified on home PC and normalized images independently reviewed. Source statuses unchanged. No APK.
