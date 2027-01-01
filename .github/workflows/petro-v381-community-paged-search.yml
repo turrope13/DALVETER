@@ -1,0 +1,87 @@
+name: DALVETER V381 local community reference search GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v381-community-paged-search-20270101']
+    paths: ['.github/workflows/petro-v381-community-paged-search.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'f8f7f5f7358d49f401188b2f97790be8d573b825' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual missing-search RED and one source edit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f8f7f5f7358d49f401188b2f97790be8d573b825
+          test "$(git diff --name-only 880df479a8a69c3cc2b45ebbcdaad46da99c5d26 HEAD^ | wc -l)" = 2
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53108424698" | jq -e '.head_sha=="3bc5b150056cb08515ee0408f4de9ca104fbd011" and .conclusion=="success"' >/dev/null
+          git checkout --detach f8f7f5f7358d49f401188b2f97790be8d573b825
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = 10fba8637bb15ce5c3d14777c5d072f3aaeb25c2
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V366CommunityReferenceSearchUiTest.kt)" = afc676a5b0cff271a22a3d920cbcdc8ed23b6458
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V381CommunityReferencePaginationUiTest.kt)" = ff5817b8bc5e19ab46da38e07d9908346e53e53a
+          cat >/tmp/v381-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={k:int(v) for k,v in (a.split(':') for a in sys.argv[1:])}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,(expected,actual)
+          print('V381_GROUP_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+      - name: Actual local draft public reference picker, cancel and selected ID
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V366CommunityReferenceSearchUiTest
+          python3 /tmp/v381-verify.py V366CommunityReferenceSearchUiTest:1
+      - name: Paginated last reference and cancellation on original draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V381CommunityReferencePaginationUiTest
+          python3 /tmp/v381-verify.py V381CommunityReferencePaginationUiTest:1
+      - name: Original public references and local community metrics
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.CommunityExpressiveUiTest --tests ru.dikora.app.ui.ReleaseV102CommunityReferencesTest --tests ru.dikora.app.ui.CommunityReadyDraftsUiTest
+          python3 /tmp/v381-verify.py CommunityExpressiveUiTest:1 ReleaseV102CommunityReferencesTest:1 CommunityReadyDraftsUiTest:1
+      - name: Existing guarded local draft save claims
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest
+          python3 /tmp/v381-verify.py CommunityBackgroundSaveClaimsUiTest:4
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V381_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V381_LOCAL_REFERENCE_SEARCH_GREEN exact9 noNetwork1 localDraftOnly1 noPackaging1
