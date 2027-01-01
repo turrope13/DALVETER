@@ -1,0 +1,59 @@
+name: DALVETER V279 explicit guarded GFS bridge red
+on:
+  push:
+    branches: ['integration/dalveter-v279-gfs-guarded-bridge-red-20270101']
+    paths: ['.github/workflows/petro-v279-gfs-guarded-bridge-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '5b963ce186d8e0692e6381087c713da02997a28e' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact two-file GFS bridge boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 5b963ce186d8e0692e6381087c713da02997a28e
+          test "$(git rev-parse HEAD^^)" = 7cd115def19a73cadef5e6a4dbad19721d34affe
+          diff -u <(printf '%s\n' 'app/src/main/java/ru/dikora/app/data/weather/GfsRegionGatewayBridge.kt' 'app/src/test/java/ru/dikora/app/data/weather/V279GfsGuardedBridgeTest.kt' | LC_ALL=C sort) <(git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort)
+          git checkout --detach 5b963ce186d8e0692e6381087c713da02997a28e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GfsRegionGatewayBridge.kt)" = 3a27617133d27bd3a752047a01ad1e8a5e199339
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V279GfsGuardedBridgeTest.kt)" = 29f68ebd4109b628bb4e719d6d4dd527f14c4e16
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GfsGatewayDecoder.kt)" = bcf97916dc67cf2e1b0a07714ec8566ea790cc69
+          test "$(git rev-parse HEAD:app/src/test/resources/v273/gfs-kirov-horizon-envelope-v3.json)" = 6615b248c8bcf5c1ecc5a0d94a994b570756c3fd
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Require actual targeted assertion failure, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V279GfsGuardedBridgeTest'
+          gradle_rc=$?
+          set -e
+          python3 - "$gradle_rc" <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          actual=[c for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml') for c in ET.parse(p).getroot().findall('testcase')]
+          assert len(actual)==1,len(actual)
+          c=actual[0]
+          assert c.attrib['classname']=='ru.dikora.app.data.weather.V279GfsGuardedBridgeTest'
+          assert c.attrib['name']=='explicitGfsBridgeCommitsActualPublicRegionWithoutMetImpersonation'
+          f=c.find('failure')
+          assert int(sys.argv[1])!=0 and f is not None, 'Expected actual targeted red, not pass or compilation failure'
+          assert c.find('error') is None and c.find('skipped') is None
+          assert 'V279_GFS_GUARDED_BRIDGE' in (f.get('message','')+(f.text or '')),f.get('message')
+          print('V279_EXPECTED_RED exact1 actualAssertion1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
