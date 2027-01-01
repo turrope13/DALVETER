@@ -1,0 +1,46 @@
+name: DALVETER V327 configured region-only gateway variant regression
+on:
+  push:
+    branches: ['integration/dalveter-v327-gateway-central-credits-test-20270101']
+    paths: ['.github/workflows/petro-v327-gateway-central-credits-test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'f9b9550186823da89dcfd1eecda245071eac2aca' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged product and correct special test build variant
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f9b9550186823da89dcfd1eecda245071eac2aca
+          git checkout --detach f9b9550186823da89dcfd1eecda245071eac2aca
+          test "$(git rev-parse HEAD^)" = d9910bbb84e57e3213b9bc98f4b31574307166a1
+          test "$(git rev-parse HEAD^^)" = e6e7ff18993f27d1fb52f9cc9c918b94120140fa
+          test -z "$(git diff --name-only e6e7ff18993f27d1fb52f9cc9c918b94120140fa HEAD -- app/src/main app/build.gradle.kts)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V231WeatherCapabilityUiTest.kt)" = 30c6e20790a790ac7b49ca746b75d44dd8c84f1e
+          grep -Fq 'assertEquals("weather-test.example", BuildConfig.DALVETER_WEATHER_GATEWAY_HOST)' app/src/test/java/ru/dikora/app/ui/V231WeatherCapabilityUiTest.kt
+      - name: Verify configured gateway with injected transport only, no real upstream calls
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost=weather-test.example -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V231WeatherCapabilityUiTest
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='1' and root.get('failures')=='0' and root.get('errors')=='0' and root.get('skipped')=='0'
+          assert root.find('testcase').get('name')=='regionOnlyGatewayOffersWorkingRegionButNoGpsConsent'
+          print('V327_CONFIGURED_REGION_VARIANT_GREEN exact1 injectedTransport1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
