@@ -57,7 +57,13 @@ class V231WeatherCapabilityUiTest {
         compose.waitUntil(20_000){calls.get()==1 && (SharedPreferencesWeatherStorage(app).load() as? WeatherLoadResult.Success)?.forecasts?.size==1}
         compose.onNodeWithTag("weather-hub-back").performClick()
         compose.waitUntil(20_000){compose.onAllNodesWithTag("release-v2-weather-metrics").fetchSemanticsNodes().isNotEmpty()}
-        compose.onNodeWithTag("release-v2-weather-source").performScrollTo().assertIsDisplayed()
+        // Source attribution now lives in Settings; the compact Home retains receipt and metrics.
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-receipt").performScrollTo().assertIsDisplayed()
+            .assertTextContains("Получено",substring=true)
+        val saved=(SharedPreferencesWeatherStorage(app).load() as WeatherLoadResult.Success).forecasts.single()
+        assertTrue(saved.sourceName.contains("MET Norway"))
+        assertNotNull(saved.metCache)
         assertEquals(1,calls.get())
     }
 }
