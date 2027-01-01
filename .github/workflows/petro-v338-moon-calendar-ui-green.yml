@@ -1,0 +1,74 @@
+name: DALVETER V338 Moon weather calendar UI GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v338-moon-calendar-ui-green-20270101']
+    paths: ['.github/workflows/petro-v338-moon-calendar-ui-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'c6804d5623743f58699f93265e1655b407f02ffe' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual missing-calendar RED and exact three weather UI files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = c6804d5623743f58699f93265e1655b407f02ffe
+          test "$(git rev-parse HEAD^^^^)" = db6b6cc83bde37f494830e80edfe9ac3c8cb34d6
+          test "$(git diff --name-only HEAD^^^^ HEAD^ | sort | wc -l)" = 3
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53101292523" | jq -e '.head_sha=="d5a9c875ce87307e9dfe9c34c3c6bb4208a1587f" and .conclusion=="success"' >/dev/null
+          git checkout --detach c6804d5623743f58699f93265e1655b407f02ffe
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherMoonCalendarPanel.kt)" = 58a08ca94b5e7867de79b657e75f22c9d7dad48f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = 5994c12e2b5209e622a788320d407ef51aea3b5c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = ad0619862445118ed22cfed64b9110ac14c8e039
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V336WeatherMoonCalendarUiTest.kt)" = 61cd766e404221e4be894ee2919972fb0861c54c
+          cat >/tmp/v338-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected=set(sys.argv[1:]); actual=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for c in ET.parse(f).getroot().findall('testcase'):
+                  key=c.get('classname')+'.'+c.get('name')
+                  assert key not in actual
+                  actual.add(key)
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+          assert expected==actual,(expected-actual,actual-expected)
+          print('V338_GROUP_GREEN exact'+str(len(actual))+' noPackaging1')
+          PY
+      - name: Exact seven calendar and original approximation data methods
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V332WeatherMoonCalendarTest --tests ru.dikora.app.data.weather.OfflineAstronomyMoonTest
+          python3 /tmp/v338-verify.py ru.dikora.app.data.weather.V332WeatherMoonCalendarTest.mondayFirstJanuaryGridContainsEveryRealDateOnce ru.dikora.app.data.weather.V332WeatherMoonCalendarTest.leapMonthAndCivilTimezoneAtUtcMidnightRemainCorrect ru.dikora.app.data.weather.V332WeatherMoonCalendarTest.phasesUseSameApproximationAtLocalNoonAndActualInstantToday ru.dikora.app.data.weather.V332WeatherMoonCalendarTest.unsupportedCalendarRangeNeverInventsDates ru.dikora.app.data.weather.OfflineAstronomyMoonTest.illuminationUsesTheSameYearGateAsPhase ru.dikora.app.data.weather.OfflineAstronomyMoonTest.newMoonIsDarkAndFullMoonIsBright ru.dikora.app.data.weather.OfflineAstronomyMoonTest.oppositeDatelineLongitudesAreNotTheSameSolarDate
+      - name: Actual weather Moon route grid/list plus five old astronomy UI tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V336WeatherMoonCalendarUiTest --tests ru.dikora.app.ui.OfflineAstronomyDateModeTest --tests ru.dikora.app.ui.OfflineAstronomyPanelTest --tests ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest
+          python3 /tmp/v338-verify.py ru.dikora.app.ui.V336WeatherMoonCalendarUiTest.regionCivilMonthGridSelectsRealDateAndMovesAcrossYear ru.dikora.app.ui.V336WeatherMoonCalendarUiTest.narrowLargeTextUsesAccessibleCalendarListWithoutLosingDates ru.dikora.app.ui.OfflineAstronomyDateModeTest.explicitUtcUsesCalendarDateWhileDefaultKeepsSolarDate ru.dikora.app.ui.OfflineAstronomyDateModeTest.polarUnknownTimeStillHasNoNumericSunriseAndMoonRemainsAvailable ru.dikora.app.ui.OfflineAstronomyPanelTest.selectTimezoneAndDate ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest.moonDefaultsToSelectedRegionClockAndAllowsManualZone ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest.moonUsesResolvedRegionZoneMissingFromStandaloneDefaults
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V338_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V338_CALENDAR_ROUTE_GREEN exact14 noPackaging1
