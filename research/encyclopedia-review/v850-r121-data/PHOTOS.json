@@ -1,0 +1,269 @@
+{
+  "revision": 121,
+  "photos": 973,
+  "covers": 798,
+  "factsTotal": 1050,
+  "photoCounts": {
+    "3": 69,
+    "2": 37,
+    "1": 692,
+    "0": 210
+  },
+  "photoRecords": [
+    {
+      "key": "cover-01",
+      "articleId": "ru-gbif-5846290",
+      "sourceRevision": 1319011316,
+      "sourceWikitextSha256": "8b0f3a0c203a31981cc24d03a741b87c03308461df62cae5e76ea881607d3d5f",
+      "originalSHA1": "1472ae5051d6d652bd708b80e5c80d63b73c18b6",
+      "originalSHA256VerifiedOnPC": "1e0f7f159ac65657a62e3e1d0da6ae8de2f5cd06a2b546f26282c9c865838f4b",
+      "originalBytesVerifiedOnPC": 7830735,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "04de47249b205704a8bcddbf618b2d71debd5ba438c359b106a666b91645683c",
+      "bytes": 120952,
+      "dimensions": [
+        1280,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/04de47249b205704a8bcddbf618b2d71debd5ba438c359b106a666b91645683c.webp",
+        "sha256": "04de47249b205704a8bcddbf618b2d71debd5ba438c359b106a666b91645683c",
+        "author": "JyotiPN / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siberian_stonechat_(Saxicola_maurus)_in_Jorhat,_Assam_DSC_3962.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Siberian_stonechat_%28Saxicola_maurus%29_in_Jorhat%2C_Assam_DSC_3962.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Сибирский черноголовый чекан на ветке, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-05",
+      "articleId": "ru-gbif-7690055",
+      "sourceRevision": 1132395609,
+      "sourceWikitextSha256": "c3a489afe5be5c9a4e2bf513edd1f04f3c677e94314b4f19a5a134ded13ac528",
+      "originalSHA1": "c186da218b5d203f559abc3613a29f7d36c6a443",
+      "originalSHA256VerifiedOnPC": "8ae88ca1c31a2f0f5b594bbb5b4069018d8f79bdfda8822786868308ecdb9f8d",
+      "originalBytesVerifiedOnPC": 3239063,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "dc56e2b3cc41f7eae209fbe96450286ad197893fdd2fd25a061a5211bfaf62bc",
+      "bytes": 464124,
+      "dimensions": [
+        1599,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dc56e2b3cc41f7eae209fbe96450286ad197893fdd2fd25a061a5211bfaf62bc.webp",
+        "sha256": "dc56e2b3cc41f7eae209fbe96450286ad197893fdd2fd25a061a5211bfaf62bc",
+        "author": "Fedotova Elena (fedotova_elena) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carpodacus_sibiricus_from_iNaturalist_photo_241751677.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Carpodacus_sibiricus_from_iNaturalist_photo_241751677.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Урагус с розовым оперением и длинным хвостом, фотография из России.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/0d7f97771f327b6d64d2c2916174a6572e480f162d72a7586ae55d29c8bae588.webp",
+            "sha256": "0d7f97771f327b6d64d2c2916174a6572e480f162d72a7586ae55d29c8bae588",
+            "author": "ITÔ, Hiroki (hirokiit) / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carpodacus_sibiricus_from_iNaturalist_photo_475505438.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Carpodacus_sibiricus_from_iNaturalist_photo_475505438.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Урагус на тонкой ветке, другой экземпляр и ракурс.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-04",
+      "articleId": "ru-gbif-7690055",
+      "sourceRevision": 1132395876,
+      "sourceWikitextSha256": "0630b81adcaee54c0d042caac965dc300a3493f65d8cec0ff4776e4b0f6d6447",
+      "originalSHA1": "96dae0b2b89652e10daddacf33cd187bc0a3c056",
+      "originalSHA256VerifiedOnPC": "ee4b40872fa955c703e2a3e4b936bcb443fb9bbebd41d03f64d410aab41e8cf6",
+      "originalBytesVerifiedOnPC": 491212,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "0d7f97771f327b6d64d2c2916174a6572e480f162d72a7586ae55d29c8bae588",
+      "bytes": 84030,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0d7f97771f327b6d64d2c2916174a6572e480f162d72a7586ae55d29c8bae588.webp",
+        "sha256": "0d7f97771f327b6d64d2c2916174a6572e480f162d72a7586ae55d29c8bae588",
+        "author": "ITÔ, Hiroki (hirokiit) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carpodacus_sibiricus_from_iNaturalist_photo_475505438.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Carpodacus_sibiricus_from_iNaturalist_photo_475505438.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Урагус на тонкой ветке, другой экземпляр и ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-10",
+      "articleId": "ru-gbif-8773033",
+      "sourceRevision": 1328209376,
+      "sourceWikitextSha256": "3104419361581c1d5e4c9284ab7512e7c074c2c6348497f08263ea44ab12fe16",
+      "originalSHA1": "fd8845f994f2b0acd1777dba001feb715aa7dadd",
+      "originalSHA256VerifiedOnPC": "d29ac5c7da77c78177cd4bd2caeef1a19af3f5625c7a2fad0c95ce4d35f74627",
+      "originalBytesVerifiedOnPC": 2593172,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f89d4d21dbd903c7a0fedf25ba5062b9754897d6e9f8f21a82eab9f8cd0e21c8",
+      "bytes": 459954,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f89d4d21dbd903c7a0fedf25ba5062b9754897d6e9f8f21a82eab9f8cd0e21c8.webp",
+        "sha256": "f89d4d21dbd903c7a0fedf25ba5062b9754897d6e9f8f21a82eab9f8cd0e21c8",
+        "author": "Charles J. Sharp / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Middle_spotted_woodpecker_(Dendrocoptes_medius_medius)_male.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Middle_spotted_woodpecker_%28Dendrocoptes_medius_medius%29_male.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Средний пёстрый дятел: самец номинативного подвида Dendrocoptes medius medius на стволе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-11",
+      "articleId": "ru-gbif-2487843",
+      "sourceRevision": 1194188673,
+      "sourceWikitextSha256": "6445a927a028e3ada37149e53440ffbd18808bf7a643af4700ce0f023a504bb5",
+      "originalSHA1": "3a178dd6337ed9c906e4320177acb078e3bff917",
+      "originalSHA256VerifiedOnPC": "3f5889a06a8bd5e66dbfe8d678498299864598a1c2b9b95a42c144d0745f0b48",
+      "originalBytesVerifiedOnPC": 3020003,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "2f2cfdfaf221e278d7d9f5b1b61d1338437fbfd4a0830b11e1622965bd156dd7",
+      "bytes": 96788,
+      "dimensions": [
+        1600,
+        1047
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2f2cfdfaf221e278d7d9f5b1b61d1338437fbfd4a0830b11e1622965bd156dd7.webp",
+        "sha256": "2f2cfdfaf221e278d7d9f5b1b61d1338437fbfd4a0830b11e1622965bd156dd7",
+        "author": "Pierre-Marie Epiney / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%A9sange_nonnette_Poecile_palustris_aDSC_2259a_(51082155626).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/M%C3%A9sange_nonnette_Poecile_palustris_aDSC_2259a_%2851082155626%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Черноголовая гаичка на ветке, видны голова и тёмная шапочка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-13",
+      "articleId": "ru-gbif-2493084",
+      "sourceRevision": 1284882764,
+      "sourceWikitextSha256": "92c898fdca1d80af300f2cd89ecefd9366b3ec5d758687680e5da4c55556aa82",
+      "originalSHA1": "035fd01ba6b74c8ad66a9bf98ccd05a1efeaf923",
+      "originalSHA256VerifiedOnPC": "5266259f4f37eb84e1734c782624d780c527a8d13e193f1f19cd91fd2ce81108",
+      "originalBytesVerifiedOnPC": 1465980,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "a6f95a615cf5b7b520fae3b5e23a516c5220ac8edc0b33d2020ada65a5903281",
+      "bytes": 149750,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a6f95a615cf5b7b520fae3b5e23a516c5220ac8edc0b33d2020ada65a5903281.webp",
+        "sha256": "a6f95a615cf5b7b520fae3b5e23a516c5220ac8edc0b33d2020ada65a5903281",
+        "author": "Birds of Gilgit-Baltistan from Aliabad, Hunza, Pakistan / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greenish_Warbler_(Phylloscopus_trochiloides)_(54026392549).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Greenish_Warbler_%28Phylloscopus_trochiloides%29_%2854026392549%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Зелёная пеночка на ветке, вид сбоку. Авторская подпись сохранена.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/38c33b4ecae8f6dcd3c26a77944d0e548d0bb77ca53a802c2668c9abfeb63aaa.webp",
+            "sha256": "38c33b4ecae8f6dcd3c26a77944d0e548d0bb77ca53a802c2668c9abfeb63aaa",
+            "author": "Birds of Gilgit-Baltistan from Aliabad, Hunza, Pakistan / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greenish_Warbler_(Phylloscopus_trochiloides)_(54006319905).jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Greenish_Warbler_%28Phylloscopus_trochiloides%29_%2854006319905%29.jpg",
+            "license": "CC-BY-SA-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "description": "Зелёная пеночка: другой снимок, светлая надбровная полоса и профиль. Авторская подпись сохранена.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-14",
+      "articleId": "ru-gbif-2493084",
+      "sourceRevision": 1284882756,
+      "sourceWikitextSha256": "1214d57e4ac43de4b5853432564eaad985e7eceea075e8d72f6d5df5bcea42f1",
+      "originalSHA1": "78ec47e06e9ca503a747a81bf9da1462049cc918",
+      "originalSHA256VerifiedOnPC": "388f777673de1d18862a48caf1645480e713e2be76a1d257be0ceca7d7b5451c",
+      "originalBytesVerifiedOnPC": 1565324,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "38c33b4ecae8f6dcd3c26a77944d0e548d0bb77ca53a802c2668c9abfeb63aaa",
+      "bytes": 175516,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/38c33b4ecae8f6dcd3c26a77944d0e548d0bb77ca53a802c2668c9abfeb63aaa.webp",
+        "sha256": "38c33b4ecae8f6dcd3c26a77944d0e548d0bb77ca53a802c2668c9abfeb63aaa",
+        "author": "Birds of Gilgit-Baltistan from Aliabad, Hunza, Pakistan / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greenish_Warbler_(Phylloscopus_trochiloides)_(54006319905).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Greenish_Warbler_%28Phylloscopus_trochiloides%29_%2854006319905%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Зелёная пеночка: другой снимок, светлая надбровная полоса и профиль. Авторская подпись сохранена.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-18",
+      "articleId": "ru-gbif-2481119",
+      "sourceRevision": 922910251,
+      "sourceWikitextSha256": "77d55cdb8f2067d706d040dfe7b3ed04bf50047c634dd589410e20f9fbdd0808",
+      "originalSHA1": "800cb508661f658112e88313b5d42464eafcf986",
+      "originalSHA256VerifiedOnPC": "87187bf20146bf452a515923bb38176b03f2fe0b79cfd61052c62adfeba7b747",
+      "originalBytesVerifiedOnPC": 1703572,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "51285a64c5d994235e84d50b707440086ebf139c11e78f36daf852007e868e2a",
+      "bytes": 210158,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/51285a64c5d994235e84d50b707440086ebf139c11e78f36daf852007e868e2a.webp",
+        "sha256": "51285a64c5d994235e84d50b707440086ebf139c11e78f36daf852007e868e2a",
+        "author": "MPF / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chlidonias_niger,_Big_Waters,_Northumberland_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Chlidonias_niger%2C_Big_Waters%2C_Northumberland_1.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Черная крачка: взрослая птица в летнем оперении у воды.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {
+    "cover-09": "HOLD: исходная страница и метаданные содержат различающуюся версию лицензии"
+  }
+}
