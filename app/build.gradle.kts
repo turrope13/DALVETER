@@ -82,7 +82,7 @@ ksp {
 android {
     buildTypes {
         getByName("debug") {
-            applicationIdSuffix = if (releaseNext) ".v1preview" else if (releaseV1) ".v1pilot" else ".acceptancepilot"
+            applicationIdSuffix = if (releaseNext) ".weatherpreview" else if (releaseV1) ".v1pilot" else ".acceptancepilot"
         }
         getByName("release") {
             isMinifyEnabled = true
@@ -101,8 +101,8 @@ android {
         applicationId = "ru.dikora.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = if (releaseNext) 22 else if (releaseV1) 4 else 2
-        versionName = if (releaseNext) "1.0.19" else if (releaseV1) "1.0.1" else "1.1.0"
+        versionCode = if (releaseNext) 30 else if (releaseV1) 4 else 2
+        versionName = if (releaseNext) "1.0.27" else if (releaseV1) "1.0.1" else "1.1.0"
         buildConfigField("boolean", "DALVETER_RELEASE_V1", releaseV1.toString())
         buildConfigField("boolean", "DALVETER_RELEASE_NEXT", releaseNext.toString())
         buildConfigField("String", "DALVETER_WEATHER_GATEWAY_HOST", "\"$weatherGatewayHost\"")
