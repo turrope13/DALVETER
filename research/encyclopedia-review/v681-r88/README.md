@@ -1,0 +1,1 @@
+R88: 36 newly source-checked descriptive botanical facts and 15 unique captions; 737 total facts, unchanged 798 photos/700 covers. Exact safety and legal boundaries remain, source CI pending, no APK or merge.

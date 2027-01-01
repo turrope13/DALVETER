@@ -1,0 +1,412 @@
+{
+  "revision": 88,
+  "facts": [
+    [
+      "ru-gbif-3169386",
+      "Lysimachia vulgaris",
+      "NATURE_MORPHOLOGY",
+      "Стебель опушённый, листья вытянутые или широкоовальные; плоды округлые, сухие.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/verbejnik"
+    ],
+    [
+      "ru-gbif-3169386",
+      "Lysimachia vulgaris",
+      "NATURE_SIZE",
+      "Высота прямостоячих побегов 50–120 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/verbejnik"
+    ],
+    [
+      "ru-gbif-3169386",
+      "Lysimachia vulgaris",
+      "PLANT_HABITAT",
+      "Влажные луга и берега водоёмов в описании флоры Татарстана.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/verbejnik"
+    ],
+    [
+      "ru-gbif-5371818",
+      "Angelica sylvestris",
+      "PLANT_HABITAT",
+      "Лесные поляны и вырубки, по описанию флоры Татарстана.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/dudnik"
+    ],
+    [
+      "ru-gbif-5275149",
+      "Dryopteris carthusiana",
+      "NATURE_MORPHOLOGY",
+      "Пластинка продолговатая и сильно рассечённая у основания; черешок несёт чешуйки.",
+      "https://gobotany.nativeplanttrust.org/species/dryopteris/carthusiana/"
+    ],
+    [
+      "ru-gbif-5275149",
+      "Dryopteris carthusiana",
+      "PLANT_GROWTH_FORM",
+      "Многолетний наземный папоротник; размножается спорами.",
+      "https://gobotany.nativeplanttrust.org/species/dryopteris/carthusiana/"
+    ],
+    [
+      "ru-gbif-9063248",
+      "Galium verum",
+      "NATURE_MORPHOLOGY",
+      "Узкие листья расположены мутовками; венчики плоские, с расправленными долями.",
+      "https://gobotany.nativeplanttrust.org/species/galium/verum/"
+    ],
+    [
+      "ru-gbif-9063248",
+      "Galium verum",
+      "NATURE_SIZE",
+      "В определителе диаметр венчика около 2–3,5 мм.",
+      "https://gobotany.nativeplanttrust.org/species/galium/verum/"
+    ],
+    [
+      "ru-gbif-5375388",
+      "Capsella bursa-pastoris",
+      "NATURE_MORPHOLOGY",
+      "Мелкие цветки образуют кисть, которая вытягивается по мере развития; плоды напоминают маленькие сумочки.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/pastushya-sumka"
+    ],
+    [
+      "ru-gbif-5375388",
+      "Capsella bursa-pastoris",
+      "PLANT_GROWTH_FORM",
+      "Однолетняя трава; существуют яровые и зимующие формы.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/pastushya-sumka"
+    ],
+    [
+      "ru-gbif-5375388",
+      "Capsella bursa-pastoris",
+      "PLANT_HABITAT",
+      "Поля, огороды и пустыри, по описанию Татарстана.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/pastushya-sumka"
+    ],
+    [
+      "ru-gbif-5393080",
+      "Arctium tomentosum",
+      "NATURE_MORPHOLOGY",
+      "Листочки обёртки покрыты спутанными волосками под загнутыми крючковатыми концами.",
+      "https://gobotany.nativeplanttrust.org/species/arctium/tomentosum/"
+    ],
+    [
+      "ru-gbif-5393080",
+      "Arctium tomentosum",
+      "NATURE_SIZE",
+      "Ширина обёртки отдельной корзинки в определителе 15–25 мм.",
+      "https://gobotany.nativeplanttrust.org/species/arctium/tomentosum/"
+    ],
+    [
+      "ru-gbif-5393080",
+      "Arctium tomentosum",
+      "PLANT_GROWTH_FORM",
+      "Двулетняя трава с утолщённым стержневым корнем.",
+      "https://gobotany.nativeplanttrust.org/species/arctium/tomentosum/"
+    ],
+    [
+      "ru-gbif-2925892",
+      "Echium vulgare",
+      "NATURE_MORPHOLOGY",
+      "Стебель покрыт острыми волосками, которые способны раздражать кожу.",
+      "https://gobotany.nativeplanttrust.org/species/echium/vulgare/"
+    ],
+    [
+      "ru-gbif-2925892",
+      "Echium vulgare",
+      "NATURE_SIZE",
+      "Нижние ветви соцветия в определителе длиной 2,5–6 см.",
+      "https://gobotany.nativeplanttrust.org/species/echium/vulgare/"
+    ],
+    [
+      "ru-gbif-2965354",
+      "Medicago falcata",
+      "NATURE_MORPHOLOGY",
+      "Зрелые бобы обычно изгибаются как серп; у близких гибридных форм возможна спиральная закрутка.",
+      "https://gobotany.nativeplanttrust.org/species/medicago/falcata/"
+    ],
+    [
+      "ru-gbif-2965354",
+      "Medicago falcata",
+      "PLANT_GROWTH_FORM",
+      "Травянистое растение без усиков.",
+      "https://gobotany.nativeplanttrust.org/species/medicago/falcata/"
+    ],
+    [
+      "ru-gbif-3189486",
+      "Hypericum perforatum",
+      "NATURE_MORPHOLOGY",
+      "На просвет листовые пластинки выглядят усеянными крошечными отверстиями; стебель ветвится в верхней части.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zveroboj"
+    ],
+    [
+      "ru-gbif-3189486",
+      "Hypericum perforatum",
+      "PLANT_HABITAT",
+      "Лесные поляны, луга и кустарниковые участки, по описанию флоры Татарстана.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zveroboj"
+    ],
+    [
+      "ru-gbif-2974786",
+      "Vicia sepium",
+      "NATURE_MORPHOLOGY",
+      "Сухой плод состоит из двух створок, раскрывающихся при созревании; края листовых пластинок без шипов.",
+      "https://gobotany.nativeplanttrust.org/species/vicia/sepium/"
+    ],
+    [
+      "ru-gbif-2974786",
+      "Vicia sepium",
+      "PLANT_GROWTH_FORM",
+      "Трава с подземным корневищем.",
+      "https://gobotany.nativeplanttrust.org/species/vicia/sepium/"
+    ],
+    [
+      "ru-gbif-8848598",
+      "Leucanthemum vulgare",
+      "NATURE_MORPHOLOGY",
+      "Стебель несёт одну или несколько цветочных корзинок; нижние листья лопастные.",
+      "https://gobotany.nativeplanttrust.org/species/leucanthemum/vulgare/"
+    ],
+    [
+      "ru-gbif-8848598",
+      "Leucanthemum vulgare",
+      "PLANT_GROWTH_FORM",
+      "Многолетник с подземным корневищем.",
+      "https://gobotany.nativeplanttrust.org/species/leucanthemum/vulgare/"
+    ],
+    [
+      "ru-gbif-3188736",
+      "Lythrum salicaria",
+      "NATURE_MORPHOLOGY",
+      "Прямой опушённый стебель может ветвиться вверху; листья вытянутые.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/derbennik"
+    ],
+    [
+      "ru-gbif-3188736",
+      "Lythrum salicaria",
+      "NATURE_SIZE",
+      "В региональном описании указана высота 60–125 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/derbennik"
+    ],
+    [
+      "ru-gbif-3188736",
+      "Lythrum salicaria",
+      "PLANT_HABITAT",
+      "Сырые луга, берега и болота в Татарстане.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/derbennik"
+    ],
+    [
+      "ru-gbif-8377689",
+      "Primula veris",
+      "NATURE_MORPHOLOGY",
+      "Листья морщинистые с мягким опушением; цветки собраны на верхушке цветоноса.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/pervocvet"
+    ],
+    [
+      "ru-gbif-8377689",
+      "Primula veris",
+      "NATURE_SIZE",
+      "В описании двух местных первоцветов указан диапазон высоты 15–30 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/pervocvet"
+    ],
+    [
+      "ru-gbif-8377689",
+      "Primula veris",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава с коротким корневищем.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/pervocvet"
+    ],
+    [
+      "ru-gbif-5298231",
+      "Iris pseudacorus",
+      "NATURE_MORPHOLOGY",
+      "На цветущем стебле присутствуют листья; созревшие семена находятся в сухой раскрывающейся коробочке.",
+      "https://gobotany.nativeplanttrust.org/species/iris/pseudacorus/"
+    ],
+    [
+      "ru-gbif-5298231",
+      "Iris pseudacorus",
+      "PLANT_HABITAT",
+      "Края болот, речные и озёрные берега.",
+      "https://gobotany.nativeplanttrust.org/species/iris/pseudacorus/"
+    ],
+    [
+      "ru-gbif-5298231",
+      "Iris pseudacorus",
+      "PLANT_GROWTH_FORM",
+      "Корневищное растение.",
+      "https://gobotany.nativeplanttrust.org/species/iris/pseudacorus/"
+    ],
+    [
+      "ru-gbif-5334242",
+      "Lonicera tatarica",
+      "NATURE_MORPHOLOGY",
+      "Цветки располагаются в пазухах листьев, зрелый плод округлый, окраска от жёлтой до красной.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zhimolost"
+    ],
+    [
+      "ru-gbif-5334242",
+      "Lonicera tatarica",
+      "NATURE_SIZE",
+      "В региональном описании жимолостей высота 90–250 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zhimolost"
+    ],
+    [
+      "ru-gbif-5334242",
+      "Lonicera tatarica",
+      "PLANT_HABITAT",
+      "Остепнённые склоны в региональном описании; вид происходит из Сибири.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zhimolost"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-3169386",
+      "scientificName": "Lysimachia vulgaris",
+      "oldSummary": "Растение из рода Lysimachia. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Вербейник обыкновенный — высокая трава с жёлтыми цветками в метёлке.",
+      "oldRevision": 68,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/verbejnik"
+      ]
+    },
+    {
+      "id": "ru-gbif-5371818",
+      "scientificName": "Angelica sylvestris",
+      "oldSummary": "Растение из рода Angelica. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Дудник лесной — зонтичное растение лесных полян.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/dudnik"
+      ]
+    },
+    {
+      "id": "ru-gbif-5275149",
+      "scientificName": "Dryopteris carthusiana",
+      "oldSummary": "Растение из рода Dryopteris. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Щитовник игольчатый — папоротник с многократно разделёнными вайями.",
+      "oldRevision": 79,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/dryopteris/carthusiana/"
+      ]
+    },
+    {
+      "id": "ru-gbif-9063248",
+      "scientificName": "Galium verum",
+      "oldSummary": "Растение из рода Galium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Подмаренник настоящий — травянистое растение с многочисленными мелкими жёлтыми цветками.",
+      "oldRevision": 80,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/galium/verum/"
+      ]
+    },
+    {
+      "id": "ru-gbif-5375388",
+      "scientificName": "Capsella bursa-pastoris",
+      "oldSummary": "Растение из рода Capsella. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Пастушья сумка — небольшая трава с характерными плоскими треугольными плодами.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/pastushya-sumka"
+      ]
+    },
+    {
+      "id": "ru-gbif-5393080",
+      "scientificName": "Arctium tomentosum",
+      "oldSummary": "Растение из рода Arctium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Лопух войлочный отличается паутинистым опушением вокруг соцветий.",
+      "oldRevision": 80,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/arctium/tomentosum/"
+      ]
+    },
+    {
+      "id": "ru-gbif-2925892",
+      "scientificName": "Echium vulgare",
+      "oldSummary": "Растение из рода Echium. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Синяк обыкновенный — трава с яркими цветками и жёстким колючим опушением.",
+      "oldRevision": 79,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/echium/vulgare/"
+      ]
+    },
+    {
+      "id": "ru-gbif-2965354",
+      "scientificName": "Medicago falcata",
+      "oldSummary": "Растение из рода Medicago. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Люцерна серповидная — жёлтоцветковая трава с изогнутыми плодами.",
+      "oldRevision": 80,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/medicago/falcata/"
+      ]
+    },
+    {
+      "id": "ru-gbif-3189486",
+      "scientificName": "Hypericum perforatum",
+      "oldSummary": "Растение из рода Hypericum. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Зверобой продырявленный — трава с золотистыми цветками и точечными железками на листьях.",
+      "oldRevision": 79,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/zveroboj"
+      ]
+    },
+    {
+      "id": "ru-gbif-2974786",
+      "scientificName": "Vicia sepium",
+      "oldSummary": "Растение из рода Vicia. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Горошек заборный — травянистый вид с плодами-бобами.",
+      "oldRevision": 80,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/vicia/sepium/"
+      ]
+    },
+    {
+      "id": "ru-gbif-8848598",
+      "scientificName": "Leucanthemum vulgare",
+      "oldSummary": "Растение из рода Leucanthemum. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Нивяник обыкновенный — многолетняя трава с белыми краевыми цветками и жёлтым центром корзинки.",
+      "oldRevision": 67,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/leucanthemum/vulgare/"
+      ]
+    },
+    {
+      "id": "ru-gbif-3188736",
+      "scientificName": "Lythrum salicaria",
+      "oldSummary": "Растение из рода Lythrum. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Дербенник иволистный — высокая трава с розово-пурпурными колосовидными соцветиями.",
+      "oldRevision": 67,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/derbennik"
+      ]
+    },
+    {
+      "id": "ru-gbif-8377689",
+      "scientificName": "Primula veris",
+      "oldSummary": "Растение из рода Primula. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Первоцвет весенний — невысокая трава с прикорневой розеткой и жёлтыми цветками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/pervocvet"
+      ]
+    },
+    {
+      "id": "ru-gbif-5298231",
+      "scientificName": "Iris pseudacorus",
+      "oldSummary": "Растение из рода Iris. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Ирис болотный — крупноцветковый жёлтый ирис сырых мест.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/iris/pseudacorus/"
+      ]
+    },
+    {
+      "id": "ru-gbif-5334242",
+      "scientificName": "Lonicera tatarica",
+      "oldSummary": "Растение из рода Lonicera. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Жимолость татарская — кустарник с парными цветками и красно-жёлтыми ягодами.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/zhimolost"
+      ]
+    }
+  ],
+  "photoRecords": 798,
+  "factsTotal": 737,
+  "duplicateSummaryRecords": 0
+}
