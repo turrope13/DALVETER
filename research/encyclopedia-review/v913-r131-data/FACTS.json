@@ -1,0 +1,332 @@
+{
+  "revision": 131,
+  "facts": [
+    [
+      "insects-seven-spot",
+      "Coccinella septempunctata",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Обычно красные надкрылья с семью чёрными пятнами; по краям чёрной переднеспинки светлые отметины. Число пятен может варьировать.",
+      "https://coleoptera.org.uk/species/coccinella-septempunctata"
+    ],
+    [
+      "insects-seven-spot",
+      "Coccinella septempunctata",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина взрослого жука в справочнике: 5–8 мм.",
+      "https://coleoptera.org.uk/species/coccinella-septempunctata"
+    ],
+    [
+      "insects-seven-spot",
+      "Coccinella septempunctata",
+      "INSECTS",
+      "INSECT_DIET",
+      "Основной корм — тля.",
+      "https://coleoptera.org.uk/species/coccinella-septempunctata"
+    ],
+    [
+      "insects-two-spot",
+      "Adalia bipunctata",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Окраска изменчива: обычная красная форма с двумя чёрными пятнами, бывают чёрные формы с красными пятнами. Ноги чёрные.",
+      "https://coleoptera.org.uk/species/adalia-bipunctata"
+    ],
+    [
+      "insects-two-spot",
+      "Adalia bipunctata",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина взрослого жука 4–5 мм по справочнику.",
+      "https://coleoptera.org.uk/species/adalia-bipunctata"
+    ],
+    [
+      "insects-two-spot",
+      "Adalia bipunctata",
+      "INSECTS",
+      "INSECT_DIET",
+      "Питается тлёй.",
+      "https://coleoptera.org.uk/species/adalia-bipunctata"
+    ],
+    [
+      "insects-harlequin",
+      "Harmonia axyridis",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Надкрылья могут быть от жёлто-оранжевых до чёрных, пятна очень изменчивы; переднеспинка часто светлая с тёмным рисунком.",
+      "https://coleoptera.org.uk/species/harmonia-axyridis"
+    ],
+    [
+      "insects-harlequin",
+      "Harmonia axyridis",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина 5–8 мм в видовом справочнике.",
+      "https://coleoptera.org.uk/species/harmonia-axyridis"
+    ],
+    [
+      "insects-harlequin",
+      "Harmonia axyridis",
+      "INSECTS",
+      "INSECT_DIET",
+      "В рационе тли, кокциды (щитовки и родственные насекомые) и другие божьи коровки.",
+      "https://coleoptera.org.uk/species/harmonia-axyridis"
+    ],
+    [
+      "insects-twenty-two-spot",
+      "Psyllobora vigintiduopunctata",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Ярко-жёлтые надкрылья с 22 округлыми чёрными пятнами, обычно не сливающимися между собой.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/22-spot-ladybird"
+    ],
+    [
+      "insects-twenty-two-spot",
+      "Psyllobora vigintiduopunctata",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина 3–4 мм по британскому справочнику.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/22-spot-ladybird"
+    ],
+    [
+      "insects-twenty-two-spot",
+      "Psyllobora vigintiduopunctata",
+      "INSECTS",
+      "INSECT_DIET",
+      "Питается грибным налётом мучнистой росы на растениях.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/22-spot-ladybird"
+    ],
+    [
+      "insects-rose-chafer",
+      "Cetonia aurata",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Широкое тело с металлическим медно-зелёным блеском; на надкрыльях короткие светлые штрихи.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/rose-chafer"
+    ],
+    [
+      "insects-rose-chafer",
+      "Cetonia aurata",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина 1,7–2,0 см по справочнику.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/rose-chafer"
+    ],
+    [
+      "insects-rose-chafer",
+      "Cetonia aurata",
+      "INSECTS",
+      "INSECT_DIET",
+      "Взрослые питаются цветками, личинки — разлагающимися растительными остатками и корнями.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/rose-chafer"
+    ],
+    [
+      "insects-cockchafer",
+      "Melolontha melolontha",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Крупный бурый жук с рыжеватыми надкрыльями, веерообразными усиками и заострённым концом брюшка.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/common-cockchafer"
+    ],
+    [
+      "insects-cockchafer",
+      "Melolontha melolontha",
+      "INSECTS",
+      "NATURE_SIZE",
+      "В справочнике приведена длина около 3,5 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/common-cockchafer"
+    ],
+    [
+      "insects-cockchafer",
+      "Melolontha melolontha",
+      "INSECTS",
+      "INSECT_DIET",
+      "Взрослые объедают листья; почвенные личинки питаются корнями растений.",
+      "https://www.nhm.ac.uk/discover/how-to-identify-cockchafer-may-bug.html"
+    ],
+    [
+      "insects-stag-beetle",
+      "Lucanus cervus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У самца крупные роговидные челюсти и буро-красные надкрылья; у самки челюсти заметно меньше.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/stag-beetle"
+    ],
+    [
+      "insects-stag-beetle",
+      "Lucanus cervus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Британская сводка приводит длину 5–7,5 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/stag-beetle"
+    ],
+    [
+      "insects-stag-beetle",
+      "Lucanus cervus",
+      "INSECTS",
+      "INSECT_DIET",
+      "Личинки питаются разлагающейся древесиной. Регулярность питания взрослых не установлена.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/stag-beetle"
+    ],
+    [
+      "insects-lesser-stag",
+      "Dorcus parallelipipedus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Чёрные надкрылья, выраженные челюсти и булавовидные усики; самки большого жука-оленя обычно имеют бурые надкрылья.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/lesser-stag-beetle"
+    ],
+    [
+      "insects-lesser-stag",
+      "Dorcus parallelipipedus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина до 3 см по справочному описанию.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/lesser-stag-beetle"
+    ],
+    [
+      "insects-lesser-stag",
+      "Dorcus parallelipipedus",
+      "INSECTS",
+      "INSECT_DIET",
+      "Личинки развиваются и питаются в гниющей древесине.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/lesser-stag-beetle"
+    ],
+    [
+      "insects-tiger-beetle",
+      "Cicindela campestris",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Зелёный металлический блеск тела, светлые пятна на надкрыльях, бронзово-фиолетовые ноги.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/green-tiger-beetle"
+    ],
+    [
+      "insects-tiger-beetle",
+      "Cicindela campestris",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина 1–1,5 см по справочнику.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/green-tiger-beetle"
+    ],
+    [
+      "insects-tiger-beetle",
+      "Cicindela campestris",
+      "INSECTS",
+      "INSECT_DIET",
+      "Хищный жук; кормом служат мелкие беспозвоночные, в том числе пауки, муравьи и гусеницы.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/green-tiger-beetle"
+    ],
+    [
+      "insects-great-diving",
+      "Dytiscus marginalis",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Тёмно-зелёное почти чёрное тело с жёлтой каймой переднеспинки и надкрылий. У самок надкрылья могут быть бороздчатыми.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/great-diving-beetle"
+    ],
+    [
+      "insects-great-diving",
+      "Dytiscus marginalis",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Пример длины в справочнике — около 3 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/great-diving-beetle"
+    ],
+    [
+      "insects-great-diving",
+      "Dytiscus marginalis",
+      "INSECTS",
+      "INSECT_DIET",
+      "Питается водными беспозвоночными, головастиками и мелкой рыбой.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/great-diving-beetle"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "insects-seven-spot",
+      "scientificName": "Coccinella septempunctata",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://coleoptera.org.uk/species/coccinella-septempunctata"
+      ]
+    },
+    {
+      "id": "insects-two-spot",
+      "scientificName": "Adalia bipunctata",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://coleoptera.org.uk/species/adalia-bipunctata"
+      ]
+    },
+    {
+      "id": "insects-harlequin",
+      "scientificName": "Harmonia axyridis",
+      "oldRevision": 106,
+      "sourceUrls": [
+        "https://coleoptera.org.uk/species/harmonia-axyridis"
+      ]
+    },
+    {
+      "id": "insects-twenty-two-spot",
+      "scientificName": "Psyllobora vigintiduopunctata",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/22-spot-ladybird"
+      ]
+    },
+    {
+      "id": "insects-rose-chafer",
+      "scientificName": "Cetonia aurata",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/rose-chafer"
+      ]
+    },
+    {
+      "id": "insects-cockchafer",
+      "scientificName": "Melolontha melolontha",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.nhm.ac.uk/discover/how-to-identify-cockchafer-may-bug.html",
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/common-cockchafer"
+      ]
+    },
+    {
+      "id": "insects-stag-beetle",
+      "scientificName": "Lucanus cervus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/stag-beetle"
+      ]
+    },
+    {
+      "id": "insects-lesser-stag",
+      "scientificName": "Dorcus parallelipipedus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/lesser-stag-beetle"
+      ]
+    },
+    {
+      "id": "insects-tiger-beetle",
+      "scientificName": "Cicindela campestris",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/green-tiger-beetle"
+      ]
+    },
+    {
+      "id": "insects-great-diving",
+      "scientificName": "Dytiscus marginalis",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/great-diving-beetle"
+      ]
+    }
+  ],
+  "photoRecords": 1015,
+  "factsTotal": 1141,
+  "duplicateSummaryRecords": 0,
+  "scope": "Species-specific beetle morphology, scoped reference body dimensions and diet; no regional occurrence, risk, collecting, pest control or legal claims."
+}
