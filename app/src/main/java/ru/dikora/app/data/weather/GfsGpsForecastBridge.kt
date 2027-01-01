@@ -8,11 +8,11 @@ internal class GfsGpsForecastBridge(
     private val storage: WeatherStorage,
     private val fetch: (WeatherGpsCell, () -> Unit) -> WeatherGatewayHttpResult,
     private val clock: () -> Long = System::currentTimeMillis,
-) {
+) : GpsForecastBridge {
     private data class Saved(val cell: WeatherGpsCell, val forecast: WeatherForecast)
 
     /** Raw coordinates are evaluated in memory only, without persistence or dispatch. */
-    fun cellForCoordinates(latitude: Double, longitude: Double): WeatherGpsCell? {
+    override fun cellForCoordinates(latitude: Double, longitude: Double): WeatherGpsCell? {
         if (coverage?.contains(latitude, longitude) != true) return null
         return WeatherGpsCell.fromGfsCoordinates(latitude, longitude)?.takeIf(::covered)
     }
@@ -49,7 +49,7 @@ internal class GfsGpsForecastBridge(
     private fun available(saved: Saved, savedOnly: Boolean): GpsWeatherResult.Available =
         GpsWeatherResult.Available(saved.cell, saved.forecast, savedOnly, saved.forecast.gfsCache?.modelRunAt)
 
-    fun lastSaved(): GpsWeatherResult {
+    override fun lastSaved(): GpsWeatherResult {
         val saved = read().getOrElse { return GpsWeatherResult.Unavailable("Не удалось прочитать GPS-кэш") }
             ?: return GpsWeatherResult.Unavailable("Нет сохранённого прогноза по геопозиции")
         if (!forecastCacheUsable(saved.forecast, clock()))
@@ -57,8 +57,8 @@ internal class GfsGpsForecastBridge(
         return available(saved, true)
     }
 
-    fun refresh(cell: WeatherGpsCell, isConsentGranted: () -> Boolean, isSelectionStillCurrent: () -> Boolean,
-                checkCancellation: () -> Unit = {}): GpsWeatherResult {
+    override fun refresh(cell: WeatherGpsCell, isConsentGranted: () -> Boolean, isSelectionStillCurrent: () -> Boolean,
+                checkCancellation: () -> Unit): GpsWeatherResult {
         checkCancellation()
         if (!covered(cell)) return GpsWeatherResult.Unavailable("Геопозиция вне зоны покрытия")
         val now = clock()
