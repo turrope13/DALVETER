@@ -293,6 +293,7 @@ internal fun V1FieldMapScreen(
                 border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
             ) {
                 Column(Modifier.padding(DalveterSpacing.xs), verticalArrangement = Arrangement.spacedBy(DalveterSpacing.xxs)) {
+                    var gps by remember { mutableStateOf<Pair<Float, Float>?>(null) }
                     val groundFraction = selectedGround?.coordinates?.let(::v1OverviewFraction)
                     Box(
                         Modifier
@@ -333,6 +334,17 @@ internal fun V1FieldMapScreen(
                                 }
                             }
                         }
+                        gps?.let { (x, y) ->
+                            val (vx, vy) = overviewViewportFraction(overviewCamera, x, y)
+                            val color = MaterialTheme.colorScheme.tertiary
+                            val halo = MaterialTheme.colorScheme.surface
+                            if (vx in 0f..1f && vy in 0f..1f) Canvas(Modifier.matchParentSize().testTag("m001-position")) {
+                                val point = Offset(size.width * vx, size.height * vy)
+                                drawCircle(halo, 9.dp.toPx(), point)
+                                drawCircle(color, 6.dp.toPx(), point)
+                                drawCircle(halo, 2.dp.toPx(), point)
+                            }
+                        }
                     }
                     Text(
                         text = "Кадр обзора ×${overviewFrameLabel(overviewCamera.scale)} · не навигация",
@@ -340,6 +352,11 @@ internal fun V1FieldMapScreen(
                         color = tokens.mutedInk,
                         modifier = Modifier.testTag("overview-scale"),
                     )
+                    Text("↑ Север · масштаб изображения", style = MaterialTheme.typography.labelMedium)
+                    OverviewLocation { point ->
+                        gps = point
+                        if (point != null) moveOverview(overviewCamera(4f, point.first, point.second))
+                    }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(
                             onClick = { moveOverview(overviewZoomed(overviewCamera, 2f)) },
