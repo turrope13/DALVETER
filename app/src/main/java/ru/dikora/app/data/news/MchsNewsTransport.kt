@@ -19,6 +19,7 @@ internal sealed interface MchsNewsHttpResult {
 internal class MchsNewsTransport(
     private val open: (URL) -> HttpsURLConnection = { it.openConnection() as HttpsURLConnection },
     private val maxBytes: Int = MCHS_NEWS_MAX_BYTES,
+    private val source: MchsNewsSource = MchsNewsSource.FEDERAL,
 ) {
     init { require(maxBytes in 1..MCHS_NEWS_MAX_BYTES) }
 
@@ -31,7 +32,7 @@ internal class MchsNewsTransport(
         permitted()
         // The feed is anonymous. Never modify a shared handler or let it supply user cookies.
         if (CookieHandler.getDefault() != null) throw IOException("Анонимный запрос не подтверждён.")
-        val conn = open(URL(MCHS_PUBLIC_NEWS_FEED))
+        val conn = open(URL(source.feedUrl))
         try {
             conn.instanceFollowRedirects = false
             conn.connectTimeout = 8_000
@@ -81,3 +82,4 @@ internal class MchsNewsTransport(
         }
     }
 }
+

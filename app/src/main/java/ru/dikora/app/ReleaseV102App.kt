@@ -21,6 +21,7 @@ import kotlinx.coroutines.withContext
 import ru.dikora.app.data.weather.*
 import ru.dikora.app.data.news.MchsNewsAccess
 import ru.dikora.app.data.news.MchsNewsRepository
+import ru.dikora.app.data.news.MchsNewsSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -53,7 +54,8 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     gpsTestHooks: V154GpsTestHooks? = null,
     directGfsTestTransport: DynamicalPointTransport? = null,
     directGfsGpsTestEnabled: Boolean = false,
-    mchsNewsAccessOverride: MchsNewsAccess? = null) {
+    mchsNewsAccessOverride: MchsNewsAccess? = null,
+    mchsRegionalAccessOverride: MchsNewsAccess? = null) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
@@ -222,7 +224,14 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
             val access = remember(appContext, mchsNewsAccessOverride) {
                 mchsNewsAccessOverride ?: MchsNewsRepository(appContext)
             }
-            MchsNewsRoute(access, onBack = { mchsNewsOpen = false })
+            val profileRegion = settings.homeRegionId
+            val regionSource = MchsNewsSource.forSelectedRegion(profileRegion)
+            val regionalAccess = remember(appContext, regionSource, mchsRegionalAccessOverride) {
+                regionSource?.let { source ->
+                    mchsRegionalAccessOverride ?: MchsNewsRepository(appContext, source = source)
+                }
+            }
+            MchsNewsHubRoute(profileRegion, access, regionalAccess, onBack = { mchsNewsOpen = false })
         } else ReleaseV102Shell(
             profileRegionId = settings.homeRegionId,
             navigationLock = shellNavigationLock,

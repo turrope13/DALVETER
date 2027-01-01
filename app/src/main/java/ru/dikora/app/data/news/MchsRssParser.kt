@@ -29,7 +29,7 @@ internal object MchsRssParser {
     private val unsafeDeclaration = Regex("<!\\s*(DOCTYPE|ENTITY)", RegexOption.IGNORE_CASE)
     private val space = Regex("\\s+")
 
-    fun parse(bytes: ByteArray, nowMs: Long): MchsRssParse = try {
+    fun parse(bytes: ByteArray, nowMs: Long, source: MchsNewsSource = MchsNewsSource.FEDERAL): MchsRssParse = try {
         require(bytes.isNotEmpty() && bytes.size <= MAX_BYTES && nowMs > 0) { "Не подтверждён размер или время получения." }
         val html = Charsets.UTF_8.newDecoder()
             .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
@@ -59,7 +59,7 @@ internal object MchsRssParser {
                     }
                 }
                 XmlPullParser.END_TAG -> if (parser.depth==2 && parser.name=="channel") inChannel=false else if (itemDepth>0 && parser.depth==itemDepth && parser.name=="item") {
-                    val candidate=admit(title,link,pubDate,nowMs)
+                    val candidate=admit(title,link,pubDate,nowMs,source)
                     if(candidate==null) withheld++ else {
                         val old=out[candidate.url]
                         require(old==null || old==candidate) { "Противоречивый дубль." }
@@ -77,12 +77,12 @@ internal object MchsRssParser {
         MchsRssParse.Rejected("Лента не прошла проверку формата и источника.")
     }
 
-    private fun admit(title: String?, url: String?, pubDate: String?, nowMs: Long): MchsNewsCandidate? = runCatching {
+    private fun admit(title: String?, url: String?, pubDate: String?, nowMs: Long, source: MchsNewsSource): MchsNewsCandidate? = runCatching {
         require(title!=null && url!=null && pubDate!=null)
         val label=title.trim().replace(space," ")
         require(label.length in 1..400 && label.none { it.isISOControl() || Character.getType(it)==Character.FORMAT.toInt() })
         val canonical=url.trim()
-        require(isMchsNewsArticleUrl(canonical))
+        require(isMchsNewsArticleUrl(canonical,source))
         val time=ZonedDateTime.parse(pubDate.trim(),DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli()
         require(time>0 && time<=nowMs+600_000L)
         MchsNewsCandidate(label,canonical,time)
@@ -90,10 +90,10 @@ internal object MchsRssParser {
 }
 
 /** Explicit link-opening guard, same strict allowlist as the parser. */
-internal fun isMchsNewsArticleUrl(url: String): Boolean = runCatching {
+internal fun isMchsNewsArticleUrl(url: String, source: MchsNewsSource = MchsNewsSource.FEDERAL): Boolean = runCatching {
     val p = URI(url)
-    p.scheme == "https" && p.host == "mchs.gov.ru" && p.rawAuthority == "mchs.gov.ru" &&
+    p.scheme == "https" && p.host == source.host && p.rawAuthority == source.host &&
         p.port == -1 && p.rawUserInfo == null && p.rawQuery == null && p.rawFragment == null &&
-        p.rawPath == p.path && Regex("/deyatelnost/press-centr/(aktualno|novosti|vnimanie|vse-novosti)/[0-9]{5,12}/?").matches(p.path)
+        p.rawPath == p.path && source.acceptsArticlePath(p.path)
 }.getOrDefault(false)
 

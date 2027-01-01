@@ -26,6 +26,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import ru.dikora.app.data.news.MchsNewsAccess
 import ru.dikora.app.data.news.MchsNewsState
+import ru.dikora.app.data.news.MchsNewsSource
 import ru.dikora.app.data.news.MchsNewsStatus
 import ru.dikora.app.data.news.isMchsNewsArticleUrl
 import ru.dikora.app.ui.theme.DalveterRadius
@@ -44,9 +45,49 @@ private val mchsNewsTimeFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm",
 private fun mchsNewsTime(millis: Long): String =
     mchsNewsTimeFormat.format(Instant.ofEpochMilli(millis)) + " МСК"
 
-/** Mounted only on the explicit Home entry. No worker, GPS, or resume-triggered requests. */
+/** Central publisher first; selected regional publisher is mounted only by explicit selection. */
 @Composable
-internal fun MchsNewsRoute(access: MchsNewsAccess, onBack: () -> Unit) {
+internal fun MchsNewsHubRoute(
+    selectedRegionId: String?,
+    federalAccess: MchsNewsAccess,
+    regionalAccess: MchsNewsAccess?,
+    onBack: () -> Unit,
+) {
+    val regionSource = MchsNewsSource.forSelectedRegion(selectedRegionId)
+    val regionalAvailable = regionSource == MchsNewsSource.TATARSTAN && regionalAccess != null
+    var selected by remember { mutableStateOf(MchsNewsSource.FEDERAL) }
+    val active = if (selected == MchsNewsSource.TATARSTAN && !regionalAvailable)
+        MchsNewsSource.FEDERAL else selected
+    // A profile change can unmount a region but must never trigger an implicit request.
+    val explicitMount = selected == active
+    LaunchedEffect(regionalAvailable) {
+        if (!regionalAvailable) selected = MchsNewsSource.FEDERAL
+    }
+    val access = if (active == MchsNewsSource.TATARSTAN && regionalAccess != null)
+        regionalAccess else federalAccess
+    key(active) {
+        MchsNewsRoute(
+            access = access, onBack = onBack, source = active,
+            shouldRefreshOnMount = explicitMount,
+            selectedRegionId = selectedRegionId, regionalAvailable = regionalAvailable,
+            onSelectSource = { target ->
+                if (target == MchsNewsSource.FEDERAL || regionalAvailable) selected = target
+            },
+        )
+    }
+}
+
+/** Mounted only on the explicit Home entry or explicit source selection. No worker, GPS, or resume-triggered requests. */
+@Composable
+internal fun MchsNewsRoute(
+    access: MchsNewsAccess,
+    onBack: () -> Unit,
+    source: MchsNewsSource = MchsNewsSource.FEDERAL,
+    shouldRefreshOnMount: Boolean = true,
+    selectedRegionId: String? = null,
+    regionalAvailable: Boolean = false,
+    onSelectSource: ((MchsNewsSource) -> Unit)? = null,
+) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     val allowed = remember(lifecycle) {
@@ -115,7 +156,7 @@ internal fun MchsNewsRoute(access: MchsNewsAccess, onBack: () -> Unit) {
         if (generation.get() == ticket) {
             state = cached
             loading = false
-            refresh()
+            if (shouldRefreshOnMount) refresh()
         }
     }
 
@@ -124,7 +165,17 @@ internal fun MchsNewsRoute(access: MchsNewsAccess, onBack: () -> Unit) {
         onBack()
     }
     BackHandler(onBack = close)
-    MchsNewsScreen(state = state, loading = loading, onRefresh = { refresh() }, onBack = close)
+    val switchSource: ((MchsNewsSource) -> Unit)? = onSelectSource?.let { select ->
+        { target ->
+            if (target != source && (target == MchsNewsSource.FEDERAL || regionalAvailable)) {
+                stop()
+                select(target)
+            }
+        }
+    }
+    MchsNewsScreen(state = state, loading = loading, onRefresh = { refresh() }, onBack = close,
+        source = source, selectedRegionId = selectedRegionId, regionalAvailable = regionalAvailable,
+        onSelectSource = switchSource)
 }
 
 @Composable
@@ -134,6 +185,10 @@ internal fun MchsNewsScreen(
     onRefresh: () -> Unit,
     onBack: () -> Unit,
     openSource: ((String) -> Unit)? = null,
+    source: MchsNewsSource = MchsNewsSource.FEDERAL,
+    selectedRegionId: String? = null,
+    regionalAvailable: Boolean = false,
+    onSelectSource: ((MchsNewsSource) -> Unit)? = null,
 ) {
     val surfaces = rememberDalveterSurfaces()
     val tokens = surfaces.swiss
@@ -171,7 +226,31 @@ internal fun MchsNewsScreen(
             }
             Text("Лента МЧС", style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Black, color = tokens.ink, modifier = Modifier.semantics { heading() })
-            Text("Общая лента ведомства · не экстренные оповещения",
+            onSelectSource?.let { select ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = source == MchsNewsSource.FEDERAL,
+                        onClick = { select(MchsNewsSource.FEDERAL) },
+                        label = { Text("Центральная") },
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("mchs-news-federal-tab"),
+                    )
+                    FilterChip(
+                        selected = source == MchsNewsSource.TATARSTAN,
+                        enabled = regionalAvailable,
+                        onClick = { select(MchsNewsSource.TATARSTAN) },
+                        label = { Text(if (regionalAvailable) "Татарстан" else "Мой регион") },
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("mchs-news-regional-tab"),
+                    )
+                }
+                if (!regionalAvailable) Text(
+                    if (selectedRegionId == null) "Выберите регион в настройках."
+                    else "Для выбранного региона лента МЧС пока недоступна.",
+                    style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk,
+                    modifier = Modifier.testTag("mchs-news-regional-unavailable"))
+            }
+            Text(source.publisherName, style = MaterialTheme.typography.titleSmall, color = tokens.ink,
+                modifier = Modifier.testTag("mchs-news-publisher"))
+            Text("Лента издателя · не экстренные оповещения",
                 style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
             Text(statusText, modifier = Modifier.testTag("mchs-news-status"),
                 style = MaterialTheme.typography.bodyMedium, color = tokens.ink)
@@ -199,7 +278,7 @@ internal fun MchsNewsScreen(
                 Surface(
                     onClick = {
                         // Validate again at the external navigation boundary.
-                        sourceErrorUrl = if (isMchsNewsArticleUrl(item.url) && runCatching {
+                        sourceErrorUrl = if (isMchsNewsArticleUrl(item.url, source) && runCatching {
                                 if (openSource != null) openSource(item.url) else uriHandler.openUri(item.url)
                             }.isSuccess) null else item.url
                     },
@@ -211,7 +290,7 @@ internal fun MchsNewsScreen(
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(item.title, style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold, color = tokens.ink)
-                            Text("МЧС России · " + mchsNewsTime(item.publishedAtMs),
+                            Text(source.publisherName + " · " + mchsNewsTime(item.publishedAtMs),
                                 style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
                             Text("Открыть источник", style = MaterialTheme.typography.labelMedium, color = tokens.accentText)
                         }

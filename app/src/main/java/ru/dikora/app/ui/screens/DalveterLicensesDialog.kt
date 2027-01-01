@@ -115,7 +115,8 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("МЧС России · официальные сообщения (RSS)", style = MaterialTheme.typography.titleSmall)
                         Text("Заголовки и даты публикаций приводятся с указанием ведомства и ссылкой на оригинал. Лента не заменяет экстренные оповещения.", style = MaterialTheme.typography.bodySmall)
-                        CreditLink("Официальная RSS-лента", "https://mchs.gov.ru/deyatelnost/press-centr/vse-novosti/rss")
+                        CreditLink("Центральная RSS-лента", "https://mchs.gov.ru/deyatelnost/press-centr/vse-novosti/rss")
+                        CreditLink("RSS Главного управления МЧС России по Республике Татарстан", "https://16.mchs.gov.ru/deyatelnost/press-centr/vse-novosti/rss")
                         CreditLink("Условия использования МЧС России", "https://mchs.gov.ru/chek-listy/informaciya-o-sayte/ob-ispolzovanii-informacii-sayta-i-obrabotke-personalnyh-dannyh")
                         CreditLink("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
                     }

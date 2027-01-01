@@ -48,7 +48,8 @@ internal class MchsNewsGate(
     private val preferences: SharedPreferences,
     private val namespace: String = PREFERENCES_NAME,
 ) {
-    constructor(context: Context) : this(context.applicationContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE))
+    constructor(context: Context, source: MchsNewsSource = MchsNewsSource.FEDERAL) : this(
+        context.applicationContext.getSharedPreferences(source.gateName, Context.MODE_PRIVATE), source.gateName)
 
     companion object {
         const val PREFERENCES_NAME = "dalveter_mchs_news_gate_v1"
@@ -103,8 +104,9 @@ internal class MchsNewsGate(
 }
 
 /** Private bounded RSS envelope. On every read, revalidate with the same parser and recorded check time. */
-internal class MchsNewsCache(private val file: File) {
-    constructor(context: Context) : this(File(context.applicationContext.filesDir, FILE_NAME))
+internal class MchsNewsCache(private val file: File, private val source: MchsNewsSource = MchsNewsSource.FEDERAL) {
+    constructor(context: Context, source: MchsNewsSource = MchsNewsSource.FEDERAL) : this(
+        File(context.applicationContext.filesDir, source.cacheFileName), source)
     companion object {
         const val FILE_NAME = "mchs_news_v1.bin"
         private const val MAGIC = 0x4D434853
@@ -116,7 +118,7 @@ internal class MchsNewsCache(private val file: File) {
     private fun parse(bytes: ByteArray, checked: Long): MchsNewsSnapshot {
         if (checked !in 1..Long.MAX_VALUE-600_000L || bytes.size !in 1..MCHS_NEWS_MAX_BYTES)
             throw IOException("Недопустимый снимок ленты.")
-        val result = MchsRssParser.parse(bytes,checked) as? MchsRssParse.Accepted
+        val result = MchsRssParser.parse(bytes,checked,source) as? MchsRssParse.Accepted
             ?: throw IOException("Лента не прошла проверку.")
         if (result.candidates.isEmpty()) throw IOException("Лента пуста.")
         return MchsNewsSnapshot(result.candidates,checked,result.withheld)
@@ -168,11 +170,15 @@ internal class MchsNewsCache(private val file: File) {
 /** Only explicit user refresh can call this public publisher; cached reads require no network. */
 internal class MchsNewsRepository(
     context: Context,
-    private val fetch: (() -> Unit) -> MchsNewsHttpResult = MchsNewsTransport()::get,
+    fetch: ((() -> Unit) -> MchsNewsHttpResult)? = null,
     private val now: () -> Long = System::currentTimeMillis,
-    private val gate: MchsNewsGate = MchsNewsGate(context),
-    private val cache: MchsNewsCache = MchsNewsCache(context),
+    gate: MchsNewsGate? = null,
+    cache: MchsNewsCache? = null,
+    private val source: MchsNewsSource = MchsNewsSource.FEDERAL,
 ) : MchsNewsAccess {
+    private val fetch = fetch ?: MchsNewsTransport(source=source)::get
+    private val gate = gate ?: MchsNewsGate(context,source)
+    private val cache = cache ?: MchsNewsCache(context,source)
 
     override suspend fun readCached(): MchsNewsState = withContext(Dispatchers.IO) {
         val prior = cache.read()
@@ -206,7 +212,7 @@ internal class MchsNewsRepository(
             if (response !is MchsNewsHttpResult.Ok) return@withContext result(MchsNewsStatus.UNAVAILABLE)
             val checked = now()
             if (checked !in 1..Long.MAX_VALUE-600_000L) return@withContext result(MchsNewsStatus.REJECTED)
-            val parsed = MchsRssParser.parse(response.body,checked)
+            val parsed = MchsRssParser.parse(response.body,checked,source)
             if (parsed !is MchsRssParse.Accepted || parsed.candidates.isEmpty())
                 return@withContext result(MchsNewsStatus.REJECTED)
             check()
@@ -219,3 +225,4 @@ internal class MchsNewsRepository(
         }
     }
 }
+
