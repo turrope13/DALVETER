@@ -362,12 +362,14 @@ internal fun V1FieldMapScreen(
                             onClick = { moveOverview(overviewZoomed(overviewCamera, 2f)) },
                             enabled = overviewCamera.scale < OVERVIEW_MAX_SCALE - 0.01f,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-zoom-in"),
-                        ) { Text("Крупнее") }
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(2.dp),
+                        ) { Text("Крупнее", style = MaterialTheme.typography.labelMedium) }
                         TextButton(
                             onClick = { moveOverview(overviewZoomed(overviewCamera, 0.5f)) },
                             enabled = overviewCamera.scale > OVERVIEW_MIN_SCALE + 0.01f,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-zoom-out"),
-                        ) { Text("Мельче") }
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(2.dp),
+                        ) { Text("Мельче", style = MaterialTheme.typography.labelMedium) }
                     }
                     TextButton(
                         onClick = { moveOverview(OverviewCamera.Home) },

@@ -15,6 +15,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -90,8 +92,10 @@ internal fun OverviewLocation(onPoint: (Pair<Float, Float>?) -> Unit) {
             !allowed() -> permission.launch(arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION))
             lifecycle.currentState == Lifecycle.State.RESUMED -> requesting = true
         }
-    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("m001-locate")) {
-        Text(if (requesting) "Отменить запрос GPS" else "Моё местоположение")
+    }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("m001-locate").semantics {
+        if (!requesting) contentDescription = "Моё местоположение"
+    }) {
+        Text(if (requesting) "Отменить запрос GPS" else "Моё положение")
     }
     if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodyMedium)
 }
