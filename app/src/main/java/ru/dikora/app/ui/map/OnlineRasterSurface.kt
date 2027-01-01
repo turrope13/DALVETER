@@ -1,7 +1,6 @@
 package ru.dikora.app.ui.map
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
@@ -136,7 +135,8 @@ internal fun OnlineRasterSurface(
             }
         }.pointerInput(z, local) {
             var accumulatedZoom = 1f
-            detectTransformGestures(panZoomLock = true) { centroid, pan, zoomChange, _ ->
+            mapGestures({ true }) { centroid, pan, zoomChange, first ->
+                if (first) accumulatedZoom = 1f
                 val location = OnlineMapProjection.unproject(
                     OnlineMapProjection.Pixel(center.x - pan.x, center.y - pan.y), z)
                 center = OnlineMapProjection.project(location.latitude, location.longitude, z)
@@ -150,7 +150,7 @@ internal fun OnlineRasterSurface(
                             centroid.y + pan.y - this.size.height / 2.0)
                         latestCallback(focus.latitude, focus.longitude)
                         latestZoom(next)
-                        return@detectTransformGestures
+                        return@mapGestures
                     }
                 }
                 latestCallback(location.latitude, location.longitude)

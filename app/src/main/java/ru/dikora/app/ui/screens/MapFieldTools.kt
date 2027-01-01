@@ -11,6 +11,16 @@ import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import ru.dikora.app.data.InternalPlacePhotoStorage
+import ru.dikora.app.data.JournalPlaceVisitHistorySource
+import ru.dikora.app.data.LocalPlaceRepository
+import ru.dikora.app.data.LocalStore
+import ru.dikora.app.data.PlaceVisitStore
+import ru.dikora.app.data.journal.InternalJournalPhotoStore
+import ru.dikora.app.data.journal.JournalDatabase
+import ru.dikora.app.data.journal.JournalRepository
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -51,6 +61,22 @@ internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit) 
 
 @Composable
 internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit, onOpenPreparation: (() -> Unit)?) {
+    if (page == MapToolPage.PLACES) {
+        // PlacesScreen owns its LazyColumn. Never nest it in the scrolling tool menu.
+        val app = LocalContext.current.applicationContext
+        val visits = remember(app) { PlaceVisitStore(app) }
+        val places = remember(app) { LocalPlaceRepository(LocalStore(app), InternalPlacePhotoStorage(app)) }
+        val history = remember(visits) {
+            JournalPlaceVisitHistorySource(JournalRepository(JournalDatabase.get(app), InternalJournalPhotoStore(app), visits))
+        }
+        Column(Modifier.fillMaxSize()) {
+            DalveterBackAction(label = "К инструментам", onClick = { navigate(page.parent()) },
+                modifier = Modifier.fillMaxWidth().testTag("map-tools-back"))
+            PlacesScreen(repository = places, historySource = history, placeVisitStore = visits,
+                onOpenOuting = {}, mapOnly = true, networkMapsEnabled = false)
+        }
+        return
+    }
     key(page) {
         Column(
             Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp)
@@ -77,6 +103,9 @@ internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit, 
                     Text("Компас и барометр зависят от датчиков устройства. Координаты вводятся вручную.",
                         style = MaterialTheme.typography.bodyMedium)
                 }
+                MapToolPage.PLACES -> Unit
+                MapToolPage.TRACK -> TrackRecordingPanel()
+                MapToolPage.GPX -> TrackGpxPreviewPanel()
                 MapToolPage.COMPASS -> FieldCompassPanel(embeddedInDirectTool = true)
                 MapToolPage.PRESSURE -> FieldBarometerPanel(compactLabels = true)
                 MapToolPage.COORDINATES -> FieldCoordinateConverter(compactLabels = true)

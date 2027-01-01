@@ -35,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -292,13 +293,22 @@ internal fun V1FieldMapScreen(
                 border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
             ) {
                 Column(Modifier.padding(DalveterSpacing.xs), verticalArrangement = Arrangement.spacedBy(DalveterSpacing.xxs)) {
+                    var gps by remember { mutableStateOf<Pair<Float, Float>?>(null) }
                     val groundFraction = selectedGround?.coordinates?.let(::v1OverviewFraction)
                     Box(
                         Modifier
                             .fillMaxWidth()
                             .aspectRatio(2f)
                             .clip(RoundedCornerShape(DalveterRadius.control))
-                            .testTag("overview-viewport"),
+                            .testTag("overview-viewport")
+                            .pointerInput(Unit) {
+                                mapGestures({ overviewScale > 1f }) { anchor, pan, zoom, _ ->
+                                    moveOverview(overviewGesture(
+                                        OverviewCamera(overviewScale, overviewFocusX, overviewFocusY),
+                                        size.width, size.height, anchor.x, anchor.y, pan.x, pan.y, zoom,
+                                    ))
+                                }
+                            },
                     ) {
                         Image(
                             painter = painterResource(R.drawable.dv_starter_basemap),
@@ -324,6 +334,17 @@ internal fun V1FieldMapScreen(
                                 }
                             }
                         }
+                        gps?.let { (x, y) ->
+                            val (vx, vy) = overviewViewportFraction(overviewCamera, x, y)
+                            val color = MaterialTheme.colorScheme.tertiary
+                            val halo = MaterialTheme.colorScheme.surface
+                            if (vx in 0f..1f && vy in 0f..1f) Canvas(Modifier.matchParentSize().testTag("m001-position")) {
+                                val point = Offset(size.width * vx, size.height * vy)
+                                drawCircle(halo, 9.dp.toPx(), point)
+                                drawCircle(color, 6.dp.toPx(), point)
+                                drawCircle(halo, 2.dp.toPx(), point)
+                            }
+                        }
                     }
                     Text(
                         text = "Кадр обзора ×${overviewFrameLabel(overviewCamera.scale)} · не навигация",
@@ -331,17 +352,24 @@ internal fun V1FieldMapScreen(
                         color = tokens.mutedInk,
                         modifier = Modifier.testTag("overview-scale"),
                     )
+                    Text("↑ Север · масштаб изображения", style = MaterialTheme.typography.labelMedium)
+                    OverviewLocation { point ->
+                        gps = point
+                        if (point != null) moveOverview(overviewCamera(4f, point.first, point.second))
+                    }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(
                             onClick = { moveOverview(overviewZoomed(overviewCamera, 2f)) },
                             enabled = overviewCamera.scale < OVERVIEW_MAX_SCALE - 0.01f,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-zoom-in"),
-                        ) { Text("Крупнее") }
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(2.dp),
+                        ) { Text("Крупнее", style = MaterialTheme.typography.labelMedium) }
                         TextButton(
                             onClick = { moveOverview(overviewZoomed(overviewCamera, 0.5f)) },
                             enabled = overviewCamera.scale > OVERVIEW_MIN_SCALE + 0.01f,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("overview-zoom-out"),
-                        ) { Text("Мельче") }
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(2.dp),
+                        ) { Text("Мельче", style = MaterialTheme.typography.labelMedium) }
                     }
                     TextButton(
                         onClick = { moveOverview(OverviewCamera.Home) },

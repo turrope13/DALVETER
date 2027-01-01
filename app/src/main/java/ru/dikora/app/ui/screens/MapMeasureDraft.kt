@@ -18,3 +18,9 @@ internal data class MapMeasureDraft(
     fun close() = if (canClose) copy(closed = true) else this
     fun undo() = copy(points = points.dropLast(1), closed = closed && points.size > 3)
 }
+
+internal fun MapMeasureDraft.area(checkCancellation: () -> Unit = {}): ru.dikora.app.data.map.RouteAreaResult =
+    ru.dikora.app.data.map.measureRouteArea(
+        points.mapIndexed { i, point -> ru.dikora.app.data.map.RouteStop(i.toString(), "", point) },
+        closed, checkCancellation,
+    )

@@ -282,7 +282,9 @@ class OfflineMapCatalog(context: Context) {
         } finally { lease.close() }
     }
 
-    suspend fun import(uri: Uri): OfflineMapImportResult = withContext(Dispatchers.IO) {
+    suspend fun import(
+        uri: Uri, onProgress: (Long, Long?) -> Unit = { _, _ -> },
+    ): OfflineMapImportResult = withContext(Dispatchers.IO) {
         val restoreLease = LocalRestoreWriteBarrier.instance.tryWriter() ?: return@withContext OfflineMapImportResult.Rejected("Операция временно заблокирована.")
         try {
             val displayName = queryDisplayName(uri)
@@ -316,7 +318,8 @@ class OfflineMapCatalog(context: Context) {
                     input.use { source ->
                         val ctx = coroutineContext
                         FileOutputStream(temp).use { target ->
-                            val result = copyMapCandidate(source, target, maxImportBytes, availableBeforeCopy, declaredSize) { ctx.ensureActive() }
+                            val result = copyMapCandidateWithProgress(source, target, maxImportBytes, availableBeforeCopy,
+                                declaredSize, onProgress = { onProgress(it, declaredSize) }) { ctx.ensureActive() }
                             target.fd.sync()
                             result
                         }

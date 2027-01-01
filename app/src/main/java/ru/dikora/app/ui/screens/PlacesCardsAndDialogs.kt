@@ -355,6 +355,7 @@ internal fun PlaceDetailSheetContent(
     placeVisitStore: PlaceVisitStore,
     outings: List<PlaceVisitHistoryOuting>,
     livePlaceIds: Set<String>,
+    mapOnly: Boolean = false,
     onOpenOuting: (String) -> Unit,
     onCreateOutingAtPlace: () -> Unit,
     onOpenWeather: () -> Unit,
@@ -456,11 +457,11 @@ internal fun PlaceDetailSheetContent(
                         }
                     }
                 } else Text("Фотографий нет. Добавь их через редактирование места.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                TextButton(onClick = onCreateOutingAtPlace, enabled = place.id in livePlaceIds, modifier = Modifier.fillMaxWidth()) {
+                if (!mapOnly) TextButton(onClick = onCreateOutingAtPlace, enabled = place.id in livePlaceIds, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Rounded.Add, contentDescription = null)
                     Text("  Начать выезд с этим местом")
                 }
-                TextButton(onClick = onOpenWeather, modifier = Modifier.fillMaxWidth()) {
+                if (!mapOnly) TextButton(onClick = onOpenWeather, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Rounded.Cloud, contentDescription = null)
                     Text("  Погодная история для этого места")
                 }
@@ -485,7 +486,7 @@ internal fun PlaceDetailSheetContent(
                     } else {
                         visitHistory.forEach { outing ->
                             Card(
-                                onClick = { onOpenOuting(outing.id) },
+                                onClick = { onOpenOuting(outing.id) }, enabled = !mapOnly,
                                 modifier = Modifier.fillMaxWidth().padding(top = 7.dp),
                                 shape = DikoraTokens.controlRadius,
                                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -494,10 +495,10 @@ internal fun PlaceDetailSheetContent(
                                     Text(formatPlaceDate(outing.startedAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                                     Text(outing.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                                     Text(outing.kindLabel, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    Text("Открыть выезд", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                    if (!mapOnly) Text("Открыть выезд", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                                 }
                             }
-                            TextButton(onClick = { onOpenFieldMode(outing.id) }, modifier = Modifier.fillMaxWidth()) {
+                            if (!mapOnly) TextButton(onClick = { onOpenFieldMode(outing.id) }, modifier = Modifier.fillMaxWidth()) {
                                 Text("Открыть связанную поездку в FIELD MODE")
                             }
                         }
@@ -572,6 +573,49 @@ internal fun PlaceEditorDialog(
     val newPhotoUris = remember { mutableStateListOf<Uri>() }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
+
+    var pendingMove by remember(initial?.id) { mutableStateOf<CoordinateInputResult.Valid?>(null) }
+    fun saveConfirmed(coordinates: PlaceCoordinates?) {
+        if (loading) return
+        loading = true
+        scope.launch {
+            val result = repository.savePlace(
+                PlaceDraft(
+                    id = initial?.id,
+                    name = name,
+                    description = description,
+                    category = category,
+                    latitude = coordinates?.latitude,
+                    longitude = coordinates?.longitude,
+                    createdAt = initial?.createdAt,
+                    photoFileNames = retainedPhotos.toList(),
+                    isFavorite = favorite,
+                    isPrivate = true
+                ),
+                newPhotoUris.toList()
+            )
+            loading = false
+            result.onSuccess(onSaved).onFailure {
+                errorMessage = it.message ?: "Не удалось сохранить место."
+            }
+        }
+    }
+
+    pendingMove?.let { change ->
+        AlertDialog(
+            onDismissRequest = { pendingMove = null },
+            title = { Text("Изменить положение места?") },
+            text = { Text(change.coordinates?.let { "Новые координаты: ${it.latitude}, ${it.longitude}" }
+                ?: "Координаты будут удалены. Место останется в списке.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingMove = null
+                    saveConfirmed(change.coordinates)
+                }) { Text("Подтвердить") }
+            },
+            dismissButton = { TextButton(onClick = { pendingMove = null }) { Text("Отмена") } },
+        )
+    }
 
     fun requestGps() {
         if (loading) return
@@ -719,28 +763,10 @@ internal fun PlaceEditorDialog(
                         errorMessage = coordinateResult.message
                     } else {
                         val coordinates = (coordinateResult as CoordinateInputResult.Valid).coordinates
-                        loading = true
-                        scope.launch {
-                            val result = repository.savePlace(
-                                PlaceDraft(
-                                    id = initial?.id,
-                                    name = name,
-                                    description = description,
-                                    category = category,
-                                    latitude = coordinates?.latitude,
-                                    longitude = coordinates?.longitude,
-                                    createdAt = initial?.createdAt,
-                                    photoFileNames = retainedPhotos.toList(),
-                                    isFavorite = favorite,
-                                    isPrivate = true
-                                ),
-                                newPhotoUris.toList()
-                            )
-                            loading = false
-                            result.onSuccess(onSaved).onFailure {
-                                errorMessage = it.message ?: "Не удалось сохранить место."
-                            }
-                        }
+                        if (initial != null && (initial.latitude != coordinates?.latitude ||
+                                initial.longitude != coordinates?.longitude)) {
+                            pendingMove = coordinateResult
+                        } else saveConfirmed(coordinates)
                     }
                 }
             ) { Text(if (loading) "Сохраняем…" else "Сохранить") }

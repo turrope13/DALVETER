@@ -118,3 +118,13 @@ class PersonalTrackRecorder(private val maxPoints: Int = 10_000) {
         const val MIN_INTERVAL = 5_000_000_000L
     }
 }
+
+/** Screen-only sanity check for terrestrial fixes. Never infer speed across a recording gap. */
+internal fun implausibleLiveLeg(previous: PersonalTrackFix?, next: PersonalTrackFix): Boolean {
+    if (previous == null) return false
+    val dt = next.elapsedNanos - previous.elapsedNanos
+    if (dt !in 1L..60_000_000_000L) return false
+    val meters = OfflineGeodesy.leg(previous.coordinates, next.coordinates)?.meters ?: return true
+    val lowerBound = meters - previous.accuracyMeters - next.accuracyMeters
+    return lowerBound > 120.0 * (dt / 1e9)
+}

@@ -129,6 +129,7 @@ import ru.dikora.app.data.CoordinateDisplayFormat
 import ru.dikora.app.data.CoordinateInputResult
 import ru.dikora.app.data.CoordinateValidator
 import ru.dikora.app.data.map.OfflineGeodesy
+import ru.dikora.app.data.map.RouteAreaResult
 import ru.dikora.app.data.PlaceCoordinateFormatter
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.GpsFixPolicy
@@ -217,6 +218,7 @@ fun PlacesScreen(
     onlineBasemapProvider: MapBasemapProvider? = null,
     networkMapsEnabled: Boolean = false,
     homeRegionId: String? = null,
+    mapOnly: Boolean = false,
 ) {
     val outings by remember(historySource) { historySource.observeOutings() }.collectAsState(initial = emptyList())
     var visitLinks by remember(placeVisitStore) { mutableStateOf<PlaceVisitLoadResult?>(null) }
@@ -263,12 +265,13 @@ fun PlacesScreen(
     var mapPendingDeletion by remember { mutableStateOf<OfflineMapCatalogEntry?>(null) }
     var mapPendingActivation by remember { mutableStateOf<OfflineMapCatalogEntry?>(null) }
     var mapPendingVerification by remember { mutableStateOf<OfflineMapCatalogEntry?>(null) }
-    var showMapCatalog by remember { mutableStateOf(false) }
+    var showMapCatalog by rememberSaveable { mutableStateOf(false) }
     var showLayerControls by remember { mutableStateOf(false) }
     var nearbyOrigin by remember { mutableStateOf<PlaceCoordinates?>(null) }
     var nearbyOriginLabel by remember { mutableStateOf("") }
     var showPlaceLayer by rememberSaveable { mutableStateOf(true) }
     var showUserLayer by rememberSaveable { mutableStateOf(true) }
+    var capturedNanos by remember { mutableStateOf(0L) }
     var mapUserPosition by remember { mutableStateOf<MapUserPosition?>(null) }
     var mapGpsMessage by remember { mutableStateOf<String?>(null) }
     var mapRendererMessage by remember { mutableStateOf<String?>(null) }
@@ -301,12 +304,20 @@ fun PlacesScreen(
             }
         }
     }
+    var copyJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var copyProgress by remember { mutableStateOf("") }
     val mapFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) scope.launch {
+        if (uri != null && !importingMap) scope.launch {
+            copyJob = coroutineContext[kotlinx.coroutines.Job]
+            copyProgress = "Подготовка файла…"
+            mapImportMessage = null
             importingMap = true
             try {
-                when (val result = offlineMapCatalog.import(uri)) {
+                when (val result = offlineMapCatalog.import(uri) { bytes, total ->
+                    copyProgress = formatMapBytes(bytes) + (total?.let { " из " + formatMapBytes(it) } ?: "")
+                }) {
                     is OfflineMapImportResult.Imported -> {
+                        copyJob = null
                         refreshMapCatalog()
                         mapImportMessage = "Проверяем ${result.entry.displayName} движком Mapsforge…"
                         when (val checked = offlineMapCatalog.verify(result.entry.id)) {
@@ -318,10 +329,17 @@ fun PlacesScreen(
                 }
                 refreshMapCatalog()
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                mapImportMessage = "Импорт прерван. Активная карта не изменена."
+                scope.launch {
+                    try { refreshMapCatalog() }
+                    catch (e: CancellationException) { throw e }
+                    catch (_: Exception) { mapImportMessage = "Обновите каталог после отмены." }
+                }
                 throw cancelled
             } catch (failure: Exception) {
                 mapImportMessage = failure.message ?: "Не удалось прочитать каталог карт."
             } finally {
+                copyJob = null
                 importingMap = false
             }
         }
@@ -353,7 +371,7 @@ fun PlacesScreen(
         }
     }
     val mapNetworkPreferences = remember(context) { context.applicationContext.getSharedPreferences("map_network", 0) }
-    var allowOnlineMap by rememberSaveable { mutableStateOf(mapNetworkPreferences.getBoolean("enabled", networkMapsEnabled)) }
+    var allowOnlineMap by rememberSaveable { mutableStateOf(!mapOnly && mapNetworkPreferences.getBoolean("enabled", networkMapsEnabled)) }
     val defaultOnlineProvider = remember { OnlineRasterBasemapProvider() }
     val hasSelectedOffline = mapCatalog.requestedActiveMapId != null
     val canRetryMapSource = !importingMap && (catalogReadState == MapSourceReadState.FAILED ||
@@ -456,14 +474,21 @@ fun PlacesScreen(
                     mapGpsMessage = "Точность хуже допустимых ±100 м; позиция не принята."
                 } else {
                     val position = MapUserPosition(PlaceCoordinates(fix.latitude, fix.longitude), fix.accuracy, fix.time)
+                    capturedNanos = fix.elapsedRealtimeNanos
                     mapUserPosition = position
                     val fixDetails = buildString {
                         append("Разовый GPS-фикс от ")
                         append(SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(fix.time)))
-                        if (fix.hasAccuracy()) append(" · ±${fix.accuracy.toInt()} м")
-                        if (fix.hasAltitude()) append(" · высота ${"%.0f".format(fix.altitude)} м")
-                        if (fix.hasSpeed() && fix.speed > 0.5f) append(" · ${"%.1f".format(fix.speed * 3.6f)} км/ч")
-                        if (fix.hasBearing()) append(" · курс ${"%.0f".format(fix.bearing)}°")
+                        append(" · ±${kotlin.math.ceil(fix.accuracy).toInt()} м")
+                        if (fix.hasAltitude() && fix.altitude.isFinite() && fix.hasVerticalAccuracy() &&
+                            fix.verticalAccuracyMeters.isFinite() && fix.verticalAccuracyMeters > 0f) {
+                            append(" · высота над эллипсоидом ${"%.0f".format(fix.altitude)} ±${kotlin.math.ceil(fix.verticalAccuracyMeters).toInt()} м")
+                        }
+                        if (fix.hasSpeed() && fix.speed.isFinite() && fix.speed in 0f..120f &&
+                            fix.hasSpeedAccuracy() && fix.speedAccuracyMetersPerSecond.isFinite() &&
+                            fix.speedAccuracyMetersPerSecond > 0f && fix.speed > fix.speedAccuracyMetersPerSecond) {
+                            append(" · ${"%.1f".format(fix.speed * 3.6)} ±${"%.1f".format(fix.speedAccuracyMetersPerSecond * 3.6)} км/ч")
+                        } else append(" · скорость не определена")
                         append("; не отслеживается")
                     }
                     mapGpsMessage = fixDetails
@@ -499,9 +524,21 @@ fun PlacesScreen(
         }
     }
 
+    fun freshPosition() = GpsFixPolicy.isFreshRouteFix(capturedNanos, android.os.SystemClock.elapsedRealtimeNanos()) &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    LaunchedEffect(mapUserPosition, capturedNanos) {
+        val shown = mapUserPosition ?: return@LaunchedEffect
+        while (freshPosition()) kotlinx.coroutines.delay(1_000)
+        if (mapUserPosition === shown) {
+            mapUserPosition = null
+            mapGpsMessage = "Срок действия позиции истёк или доступ отозван. Запросите GPS снова."
+        }
+    }
+
     fun requestOrCenterMapGps() {
         val position = mapUserPosition
-        if (position != null) {
+        if (position != null && freshPosition()) {
             centerMapAt(position.coordinates)
         } else {
             val fineGranted = ContextCompat.checkSelfPermission(
@@ -620,6 +657,13 @@ fun PlacesScreen(
     }
     var measurement by remember { mutableStateOf(MapMeasureDraft()) }
     val measurePoints = measurement.points
+    val contour = measurement
+    var contourArea by remember(contour) { mutableStateOf<RouteAreaResult?>(null) }
+    LaunchedEffect(contour) {
+        if (contour.closed) contourArea = withContext(Dispatchers.Default) {
+            contour.area { coroutineContext.ensureActive() }
+        }
+    }
     val mapRequest = MapViewRequest(
         externalZoomControls = true,
         points = pointsForMap.filter { showPlaceLayer },
@@ -680,7 +724,7 @@ fun PlacesScreen(
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp)) {
                     FilterChip(selected = showMapOverview, onClick = { showMapOverview = true }, label = { Text("Карта") })
                     TextButton(onClick = { showRoutes = true }, enabled = loadResult is PlaceLoadResult.Success) { Text("Маршруты") }
-                    TextButton(onClick = { showConnectDevices = true }) { Text("Устройства") }
+                    if (!mapOnly) TextButton(onClick = { showConnectDevices = true }) { Text("Устройства") }
                     FilterChip(selected = !showMapOverview, onClick = { showMapOverview = false }, label = { Text("Сохранённое") })
                 }
             }
@@ -711,7 +755,7 @@ fun PlacesScreen(
                                 foundPlace = foundBundledPlace,
                                 gpsBusy = mapGpsBusy,
                                 onRequestCoordinates = ::requestOrCenterMapGps,
-                                onEnableOnline = { setOnlineMapEnabled(true) },
+                                onEnableOnline = if (mapOnly) null else ({ setOnlineMapEnabled(true) }),
                                 onOpenOfflineMaps = { showMapCatalog = true },
                             )
                         }
@@ -735,11 +779,18 @@ fun PlacesScreen(
                             measureSummary = when {
                                 measurePoints.size < 2 -> "Измерение: коснитесь карты, чтобы добавить точки"
                                 measurement.closed && measurePoints.size >= 3 -> {
-                                    val area = OfflineGeodesy.polygonAreaMeters2(measurePoints)
-                                    val perimeter = OfflineGeodesy.closedPerimeterMeters(measurePoints)
-                                    "Контур: ${measurePoints.size} точек · площадь " +
-                                        (area?.let { formatArea(it) } ?: "—") +
-                                        " · периметр " + (perimeter?.let { formatMapDistance(it) } ?: "—")
+                                    when (val result = contourArea) {
+                                        null -> "Проверка контура…"
+                                        is RouteAreaResult.Measured ->
+                                            "Контур: ${measurePoints.size} точек · площадь ${formatArea(result.squareMeters)} · периметр ${formatMapDistance(result.perimeterMeters)}"
+                                        is RouteAreaResult.Unavailable -> when (result.reason) {
+                                            RouteAreaResult.Reason.SELF_INTERSECTION -> "Контур пересекает себя. Измените порядок точек."
+                                            RouteAreaResult.Reason.DUPLICATE -> "Удалите повторяющиеся точки."
+                                            RouteAreaResult.Reason.TOO_LARGE -> "Между вершинами должно быть не более 100 км."
+                                            RouteAreaResult.Reason.POINT_COUNT -> "Нужно от 3 до 500 вершин."
+                                            else -> "Проверьте координаты и форму контура."
+                                        }
+                                    }
                                 }
                                 else -> {
                                     val total = OfflineGeodesy.waypointDistance(measurePoints)
@@ -931,7 +982,7 @@ fun PlacesScreen(
                     Text(
                         when {
                             mapGpsMessage != null -> mapGpsMessage.orEmpty()
-                            mapUserPosition != null -> "Текущая GPS-позиция · ±${mapUserPosition!!.accuracyMeters.toInt()} м · ${pointsForMap.size} сохранённых точек"
+                            mapUserPosition != null -> "Последняя GPS-позиция · ±${kotlin.math.ceil(mapUserPosition!!.accuracyMeters).toInt()} м · ${pointsForMap.size} сохранённых точек"
                             else -> "${pointsForMap.size} мест с координатами · нет фонового отслеживания"
                         },
                         style = MaterialTheme.typography.bodySmall,
@@ -940,7 +991,7 @@ fun PlacesScreen(
                     (mapProvider.availability as? MapBasemapAvailability.Available)?.let { available ->
                         Text(mapSourceSummary(available), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
-                    if (!showStarterOverview) {
+                    if (!mapOnly && !showStarterOverview) {
                         TextButton(onClick = { setOnlineMapEnabled(!allowOnlineMap) }) {
                             Text(if (allowOnlineMap) "Отключить онлайн-карту" else "Включить онлайн-карту")
                         }
@@ -1155,8 +1206,8 @@ fun PlacesScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Слои мест и GPS используют локальные данные. Подложка зависит от выбранной карты и разрешения на онлайн-карту.", style = MaterialTheme.typography.bodySmall)
                     TextButton(onClick = { showPlaceLayer = !showPlaceLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showPlaceLayer) "☑" else "☐"} Сохранённые места (${pointsForMap.size})") }
-                    TextButton(onClick = { showUserLayer = !showUserLayer }, modifier = Modifier.fillMaxWidth(), enabled = mapUserPosition != null) { Text("${if (showUserLayer) "☑" else "☐"} Текущая GPS-позиция${if (mapUserPosition == null) " · запросите GPS" else ""}") }
-                    TextButton(onClick = { showDogHistoryLayer = !showDogHistoryLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showDogHistoryLayer) "☑" else "☐"} Собаки · GPS и история (только офлайн)") }
+                    TextButton(onClick = { showUserLayer = !showUserLayer }, modifier = Modifier.fillMaxWidth(), enabled = mapUserPosition != null) { Text("${if (showUserLayer) "☑" else "☐"} Последняя GPS-позиция${if (mapUserPosition == null) " · запросите GPS" else ""}") }
+                    if (!mapOnly) TextButton(onClick = { showDogHistoryLayer = !showDogHistoryLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showDogHistoryLayer) "☑" else "☐"} Собаки · GPS и история (только офлайн)") }
                     val pilotSource = if (starterDisplayed) bundledPresentation.currentSource else null
                     val configuredSource = mapSourceSummary(mapProvider.availability)
                     Text("Источник: ${pilotSource ?: configuredSource}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1169,7 +1220,7 @@ fun PlacesScreen(
             confirmButton = { TextButton(onClick = { showLayerControls = false }) { Text("Готово") } }
         )
     }
-    var rasterUri by remember { mutableStateOf<android.net.Uri?>(null) }
+    var rasterUri by rememberSaveable { mutableStateOf<android.net.Uri?>(null) }
     val rasterPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             showMapCatalog = false
@@ -1191,6 +1242,15 @@ fun PlacesScreen(
             title = { Text("Локальный каталог карт") },
             text = {
                 Column(Modifier.heightIn(max = dialogContentMaxHeight(520.dp)).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    mapImportMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    if (copyJob != null) {
+                        Text(copyProgress)
+                        OutlinedButton(onClick = { copyJob?.cancel() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                            Text("Отменить импорт")
+                        }
+                    }
+                    Text("Используйте только карты, на которые у вас есть права. Лицензия файла автоматически не проверяется.",
+                        style = MaterialTheme.typography.bodySmall)
                     OutlinedButton(onClick = { rasterPicker.launch(arrayOf("*/*")) }, enabled = !importingMap) {
                         Text("Открыть MBTiles офлайн")
                     }
@@ -1394,6 +1454,7 @@ fun PlacesScreen(
             placeVisitStore = placeVisitStore,
             outings = outings,
             livePlaceIds = uniqueLivePlaceIds,
+            mapOnly = mapOnly,
             onOpenOuting = onOpenOuting,
             onCreateOutingAtPlace = { onCreateOutingAtPlace(place.id) },
             onOpenWeather = { onOpenWeather(place.id) },

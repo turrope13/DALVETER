@@ -40,6 +40,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.collectAsState
+import ru.dikora.app.data.map.implausibleLiveLeg
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -78,6 +83,10 @@ internal fun TrackRecordingPanel(
     val owner = remember(context) { context.connectLifecycleOwner() }
     val folder = remember(context) { File(context.noBackupFilesDir, "personal-tracks") }
     val scope = rememberCoroutineScope()
+    val paused = remember { MutableStateFlow(false) }
+    val onPause by paused.collectAsState()
+    var waiting by remember { mutableStateOf<Job?>(null) }
+    var interruption by remember { mutableIntStateOf(0) }
     var active by remember { mutableStateOf<Job?>(null) }
     var message by remember { mutableStateOf("") }
     var reload by remember { mutableIntStateOf(0) }
@@ -176,6 +185,7 @@ internal fun TrackRecordingPanel(
             permission.launch(arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION))
             return
         }
+        paused.value = false
         val task = scope.launch(start = CoroutineStart.LAZY) {
             val recordingLease = PersonalTrackSession.tryAcquireRecordingLease()
             if (recordingLease == null) {
@@ -193,10 +203,35 @@ internal fun TrackRecordingPanel(
                     if (ContextCompat.checkSelfPermission(context, ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
                         throw SecurityException("Fine location permission revoked")
                 }
+                var boundary = interruption
+                var previous: PersonalTrackFix? = null
                 while (isActive) {
+                    if (boundary != interruption || paused.value) {
+                        boundary = interruption
+                        val current = session
+                        if (current != null) withContext(Dispatchers.IO) { current.pause() }
+                        previous = null
+                        message = "Пауза. Новые точки не записываются."
+                        paused.first { !it }
+                        verifyForegroundAccess()
+                        if (current != null) withContext(Dispatchers.IO) { current.resume() }
+                        message = "Ожидаем свежую позицию GPS…"
+                        continue
+                    }
                     verifyForegroundAccess()
                     val requestedAt = SystemClock.elapsedRealtimeNanos()
-                    val fix = nextFix?.invoke() ?: gps.requestSingleFix()
+                    val pending = async { nextFix?.invoke() ?: gps.requestSingleFix() }
+                    waiting = pending
+                    val fix = try {
+                        pending.await()
+                    } catch (e: CancellationException) {
+                        ensureActive()
+                        if (boundary != interruption) continue
+                        throw e
+                    } finally {
+                        waiting = null
+                    }
+                    if (boundary != interruption) continue
                     ensureActive()
                     verifyForegroundAccess()
                     val observation = PersonalTrackFix(PlaceCoordinates(fix.latitude, fix.longitude), fix.elapsedRealtimeNanos, fix.accuracy)
@@ -207,6 +242,11 @@ internal fun TrackRecordingPanel(
                         message = "GPS-фикс устарел или некорректен. Ожидаем свежий сигнал."
                         session?.markGap()
                     } else {
+                        if (implausibleLiveLeg(previous, observation)) {
+                            message = "Скачок GPS. Точка пропущена."
+                            delay(TRACK_POLL_INTERVAL_MS)
+                            continue
+                        }
                         val status = withContext(Dispatchers.IO) {
                             ensureActive()
                             val now = SystemClock.elapsedRealtimeNanos()
@@ -237,11 +277,14 @@ internal fun TrackRecordingPanel(
                             message = "GPS-фикс устарел. Ожидаем свежий сигнал."
                         } else {
                             val snapshot = status.snapshot
-                            message = "Сохранено точек: ${status.savedPointCount}. Примерно ${snapshot.estimatedMeters.toLong()} м."
+                            previous = snapshot.segments.lastOrNull()?.lastOrNull()
+                            message = "Сохранено точек: ${status.savedPointCount}. Примерно ${snapshot.estimatedMeters.toLong()} м. Последний сигнал ±${kotlin.math.ceil(fix.accuracy).toInt()} м."
                             if (snapshot.full) { result = "Достигнут предел точек. Трек сохранён."; break }
                         }
                     }
-                    delay(TRACK_POLL_INTERVAL_MS)
+                    if (boundary == interruption) {
+                        kotlinx.coroutines.withTimeoutOrNull(TRACK_POLL_INTERVAL_MS) { paused.first { it } }
+                    }
                 }
             } catch (e: CancellationException) { throw e }
             catch (_: SecurityException) { result = "Запись остановлена. Проверьте разрешение геолокации." }
@@ -252,7 +295,7 @@ internal fun TrackRecordingPanel(
                     try {
                         withContext(Dispatchers.IO) {
                             val current = session
-                            if (current != null && current.status().state == PersonalTrackSessionState.ACTIVE) {
+                            if (current != null && current.status().state in setOf(PersonalTrackSessionState.ACTIVE, PersonalTrackSessionState.PAUSED)) {
                                 try { current.finish() }
                                 catch (_: Exception) { result = "Ошибка сохранения. Проверьте последнюю доступную копию." }
                             }
@@ -310,6 +353,14 @@ internal fun TrackRecordingPanel(
     else if (exportReceipt.isNotBlank()) Text(exportReceipt)
     val button = Modifier.fillMaxWidth().heightIn(min = 48.dp)
     if (active != null) {
+        Text(if (onPause) "Трек на паузе" else "Запись GPS активна")
+        OutlinedButton(onClick = {
+            if (!paused.value) {
+                interruption++
+                waiting?.cancel()
+            }
+            paused.value = !paused.value
+        }, modifier = button) { Text(if (onPause) "Продолжить запись" else "Пауза") }
         Button(onClick = { active?.cancel() }, modifier = button) { Text("Остановить запись") }
     } else {
         Button(onClick = { start(TrackRequest(null, null, SystemClock.elapsedRealtimeNanos())) },
@@ -323,7 +374,14 @@ internal fun TrackRecordingPanel(
             if (index < files.lastIndex) TextButton({ choose(files[index + 1].id) }, button, enabled = idle) { Text("Старее") }
             if (reviewed != null) {
                 val snapshot = reviewed.snapshot
+                val seconds = remember(snapshot) {
+                    snapshot.segments.sumOf { segment ->
+                        if (segment.size < 2) 0L else segment.last().elapsedNanos - segment.first().elapsedNanos
+                    } / 1_000_000_000L
+                }
                 Text("Точек: ${snapshot.pointCount} · сегментов: ${snapshot.segments.size} · около ${snapshot.estimatedMeters.toLong()} м")
+                Text(if (seconds > 0) "Между точками без разрывов: ${seconds / 60} мин ${seconds % 60} с"
+                    else "Недостаточно точек для оценки времени.")
                 OutlinedButton(onClick = {
                     deletion = TrackDeletion(selected.id, reviewed.revision, snapshot.pointCount)
                 }, enabled = idle, modifier = button) { Text("Удалить локальный трек") }
