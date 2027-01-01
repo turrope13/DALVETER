@@ -1,0 +1,65 @@
+name: DALVETER V295 direct guarded cache red
+on:
+  push:
+    branches: ['integration/dalveter-v295-direct-guarded-bridge-red-20270101']
+    paths: ['.github/workflows/petro-v295-direct-guarded-bridge-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '6cf86c55567369b4c9be5ca50945606738178f5e' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin direct bridge stub, exact decoder, and actual public receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 6cf86c55567369b4c9be5ca50945606738178f5e
+          test "$(git rev-parse HEAD^^)" = 85b87c658be46b5a7591d25fb802879a983280a8
+          diff -u <(printf '%s\n' 'app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt' 'app/src/test/java/ru/dikora/app/data/weather/V295DynamicalGuardedBridgeTest.kt' | LC_ALL=C sort) <(git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort)
+          git checkout --detach 6cf86c55567369b4c9be5ca50945606738178f5e
+          test "$(git rev-parse HEAD^{tree})" = 475098809765a5c792754759cb84e0212d9b4751
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt)" = 51e85dc3d9f8eac82c1295976948e22562833374
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V295DynamicalGuardedBridgeTest.kt)" = 30f101a2e39960ad0acfdc23037df6d68f5028e7
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalPointDecoder.kt)" = 87b957c03e359f5a52f31b90894d22dc5bd21ab5
+          test "$(git rev-parse HEAD:app/src/test/resources/v286/gfs-point-kirov-v285.json)" = 742e3df033165a95ceaa8698e62d1190e4970ef3
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Require actual targeted missing direct bridge red and guard passes
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V295DynamicalGuardedBridgeTest'
+          gradle_rc=$?
+          set -e
+          python3 - "$gradle_rc" <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          actual=[c for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml') for c in ET.parse(p).getroot().findall('testcase')]
+          expected={'directPointReceiptUsesGuardedRegionCacheAndNoExtraRequest':'V295_DIRECT_GUARDED_RECEIPT',
+                    'directPointNeverWritesAfterRevocationOrRegionSwitch':None,
+                    'directPointCannotSubstituteAnotherRegionOrPassThroughMetRoute':None}
+          assert len(actual)==3,len(actual)
+          assert set(c.attrib['name'] for c in actual)==set(expected)
+          assert int(sys.argv[1])!=0
+          for c in actual:
+              assert c.attrib['classname']=='ru.dikora.app.data.weather.V295DynamicalGuardedBridgeTest'
+              f=c.find('failure')
+              token=expected[c.attrib['name']]
+              if token: assert f is not None and token in (f.get('message','')+(f.text or '')),(c.attrib['name'],None if f is None else f.get('message'))
+              else: assert f is None,(c.attrib['name'],None if f is None else f.get('message'))
+              assert c.find('error') is None and c.find('skipped') is None
+          print('V295_EXPECTED_RED exact3 actualAssertion1 guardPass2 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
