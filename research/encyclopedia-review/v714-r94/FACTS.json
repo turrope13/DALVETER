@@ -1,0 +1,411 @@
+{
+  "revision": 94,
+  "facts": [
+    [
+      "ru-gbif-2481174",
+      "Larus fuscus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых характерна тёмно-серая спина, оттенок оперения различается между формами вида.",
+      "https://www.bto.org/learn/about-birds/birdfacts/lesser-black-backed-gull"
+    ],
+    [
+      "ru-gbif-2481174",
+      "Larus fuscus",
+      "BIRDS",
+      "BIRD_HABITAT",
+      "Морские побережья и городские пространства — примеры среды в орнитологической сводке.",
+      "https://www.bto.org/learn/about-birds/birdfacts/lesser-black-backed-gull"
+    ],
+    [
+      "ru-gbif-5739315",
+      "Phoenicurus ochruros",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослого самца серый верх и тёмная передняя часть головы и груди, у самки окраска буровато-серая.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=148"
+    ],
+    [
+      "ru-gbif-5739315",
+      "Phoenicurus ochruros",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Немного мельче воробья.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=148"
+    ],
+    [
+      "ru-gbif-5739315",
+      "Phoenicurus ochruros",
+      "BIRDS",
+      "BIRD_HABITAT",
+      "Встречается также в городских ландшафтах с каменными постройками.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=148"
+    ],
+    [
+      "ru-gbif-8179794",
+      "Dactylorhiza maculata",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Цветки небольшие, у орхидей этого рода нижний лепесток образует губу со шпорцем; на листьях возможны тёмные пятна.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/palchatokorennik"
+    ],
+    [
+      "ru-gbif-8179794",
+      "Dactylorhiza maculata",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя травянистая орхидея.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/palchatokorennik"
+    ],
+    [
+      "ru-gbif-3884879",
+      "Phlomoides tuberosa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебель четырёхгранный, нижние листья сердцевидные на черешках; плод представляет собой небольшой орешек.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zopnik"
+    ],
+    [
+      "ru-gbif-3884879",
+      "Phlomoides tuberosa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота побегов примерно 70–120 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zopnik"
+    ],
+    [
+      "ru-gbif-3884879",
+      "Phlomoides tuberosa",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Многолетнее клубнеобразующее растение (в источнике под прежним названием вида).",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zopnik"
+    ],
+    [
+      "ru-gbif-5384604",
+      "Stellaria media",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Лепестки очень небольшие; сухой плод раскрывается шестью створками.",
+      "https://gobotany.nativeplanttrust.org/species/stellaria/media/"
+    ],
+    [
+      "ru-gbif-5384604",
+      "Stellaria media",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В определителе длина лепестков 1–4 мм, коробочки — 3–5 мм.",
+      "https://gobotany.nativeplanttrust.org/species/stellaria/media/"
+    ],
+    [
+      "ru-gbif-5384604",
+      "Stellaria media",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Однолетняя травянистая звездчатка.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zvezdchatka"
+    ],
+    [
+      "ru-gbif-3103791",
+      "Matricaria discoidea",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья рассечены; в отличие от многих похожих ромашек, у корзинки нет заметного ряда язычковых цветков.",
+      "https://gobotany.nativeplanttrust.org/species/matricaria/discoidea/"
+    ],
+    [
+      "ru-gbif-3103791",
+      "Matricaria discoidea",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "Открытые места с нарушенным почвенным покровом; например обочины и дворы.",
+      "https://gobotany.nativeplanttrust.org/species/matricaria/discoidea/"
+    ],
+    [
+      "ru-gbif-3046875",
+      "Sisymbrium loeselii",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Нижняя часть растения опушена; плод представляет собой удлинённый стручок, который при созревании раскрывается.",
+      "https://gobotany.nativeplanttrust.org/species/sisymbrium/loeselii/"
+    ],
+    [
+      "ru-gbif-3046875",
+      "Sisymbrium loeselii",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина лепестков по определителю 6–8 мм.",
+      "https://gobotany.nativeplanttrust.org/species/sisymbrium/loeselii/"
+    ],
+    [
+      "ru-gbif-3046875",
+      "Sisymbrium loeselii",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Однолетняя трава.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/gulyavnik"
+    ],
+    [
+      "ru-gbif-3034393",
+      "Eryngium planum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Соцветия окружены заметными листочками обёртки с острыми зубцами; верхние листья обычно сидячие.",
+      "https://gobotany.nativeplanttrust.org/species/eryngium/planum/"
+    ],
+    [
+      "ru-gbif-3034393",
+      "Eryngium planum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В региональной сводке высота примерно 20–60 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/sinegolovnik"
+    ],
+    [
+      "ru-gbif-3034393",
+      "Eryngium planum",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/sinegolovnik"
+    ],
+    [
+      "ru-gbif-7622278",
+      "Pimpinella saxifraga",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Цветки с пятью лепестками; листья перистосложные.",
+      "https://gobotany.nativeplanttrust.org/species/pimpinella/saxifraga/"
+    ],
+    [
+      "ru-gbif-7622278",
+      "Pimpinella saxifraga",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Многолетнее травянистое растение.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/bedrenec"
+    ],
+    [
+      "ru-gbif-3002193",
+      "Rosa acicularis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "После цветения чашелистики могут сохраняться на плоде и направлены вверх или сближены.",
+      "https://gobotany.nativeplanttrust.org/species/rosa/acicularis/"
+    ],
+    [
+      "ru-gbif-3002193",
+      "Rosa acicularis",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Листопадный кустарник.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/shipovnik"
+    ],
+    [
+      "ru-gbif-2493220",
+      "Hippolais icterina",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Сверху оперение зеленоватое, снизу жёлтое; над глазом тонкая светлая полоска.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=138"
+    ],
+    [
+      "ru-gbif-2493220",
+      "Hippolais icterina",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По общей величине близка к воробью.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=138"
+    ],
+    [
+      "ru-gbif-5739359",
+      "Iduna caligata",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "В описании регионального атласа под прежним родовым названием отмечены серо-бурый верх и неяркая светлая надглазная полоска.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=136"
+    ],
+    [
+      "ru-gbif-5739359",
+      "Iduna caligata",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Мельче воробья.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=136"
+    ],
+    [
+      "ru-gbif-2492605",
+      "Ficedula parva",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Спина буровато-серая, нижняя сторона светлая; на тёмном хвосте имеются белые участки.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=146"
+    ],
+    [
+      "ru-gbif-2492605",
+      "Ficedula parva",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Размер меньше воробья.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=146"
+    ],
+    [
+      "ru-gbif-2492605",
+      "Ficedula parva",
+      "BIRDS",
+      "BIRD_DIET",
+      "Питается насекомыми.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=146"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-2481174",
+      "scientificName": "Larus fuscus",
+      "oldSummary": "Птица из рода Larus. Больше всего российских записей с указанным месяцем приходится на апрель.",
+      "newSummary": "Клуша — крупная чайка с тёмной спиной и жёлтыми ногами.",
+      "oldRevision": 84,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/lesser-black-backed-gull"
+      ]
+    },
+    {
+      "id": "ru-gbif-5739315",
+      "scientificName": "Phoenicurus ochruros",
+      "oldSummary": "Птица из рода Phoenicurus. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Горихвостка-чернушка — мелкая птица с рыжим хвостом и тёмным горлом у самца.",
+      "oldRevision": 84,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=148"
+      ]
+    },
+    {
+      "id": "ru-gbif-8179794",
+      "scientificName": "Dactylorhiza maculata",
+      "oldSummary": "Растение из рода Dactylorhiza. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Пальчатокоренник пятнистый — орхидея с плотным соцветием лиловых цветков.",
+      "oldRevision": 92,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/palchatokorennik"
+      ]
+    },
+    {
+      "id": "ru-gbif-3884879",
+      "scientificName": "Phlomoides tuberosa",
+      "oldSummary": "Растение из рода Phlomoides. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Зопник клубненосный — высокая трава с ярусами розовых или фиолетовых цветков.",
+      "oldRevision": 92,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/zopnik"
+      ]
+    },
+    {
+      "id": "ru-gbif-5384604",
+      "scientificName": "Stellaria media",
+      "oldSummary": "Растение из рода Stellaria. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Звездчатка средняя, или мокрица, — мелкая трава с белыми звездчатыми цветками.",
+      "oldRevision": 92,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/stellaria/media/",
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/zvezdchatka"
+      ]
+    },
+    {
+      "id": "ru-gbif-3103791",
+      "scientificName": "Matricaria discoidea",
+      "oldSummary": "Растение из рода Matricaria. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Ромашка пахучая — трава с зеленовато-жёлтыми корзинками без крупных белых краевых цветков.",
+      "oldRevision": 92,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/matricaria/discoidea/"
+      ]
+    },
+    {
+      "id": "ru-gbif-3046875",
+      "scientificName": "Sisymbrium loeselii",
+      "oldSummary": "Растение из рода Sisymbrium. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Гулявник Лёзеля — ветвистая трава с жёлтыми цветками и длинными узкими плодами.",
+      "oldRevision": 92,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/sisymbrium/loeselii/",
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/gulyavnik"
+      ]
+    },
+    {
+      "id": "ru-gbif-3034393",
+      "scientificName": "Eryngium planum",
+      "oldSummary": "Растение из рода Eryngium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Синеголовник плоский — синеватое растение с мелкими цветками, собранными в округлые головки.",
+      "oldRevision": 92,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/eryngium/planum/",
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/sinegolovnik"
+      ]
+    },
+    {
+      "id": "ru-gbif-7622278",
+      "scientificName": "Pimpinella saxifraga",
+      "oldSummary": "Растение из рода Pimpinella. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Бедренец камнеломка — трава с мелкими светлыми цветками в составе сложного зонтика.",
+      "oldRevision": 92,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/pimpinella/saxifraga/",
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/bedrenec"
+      ]
+    },
+    {
+      "id": "ru-gbif-3002193",
+      "scientificName": "Rosa acicularis",
+      "oldSummary": "Растение из рода Rosa. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Шиповник иглистый — кустарник с розовыми цветками и колючими побегами.",
+      "oldRevision": 92,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/rosa/acicularis/",
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/shipovnik"
+      ]
+    },
+    {
+      "id": "ru-gbif-2493220",
+      "scientificName": "Hippolais icterina",
+      "oldSummary": "Птица из рода Hippolais. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Зелёная пересмешка — небольшая зеленовато-жёлтая птица с изменчивой песней.",
+      "oldRevision": 84,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=138"
+      ]
+    },
+    {
+      "id": "ru-gbif-5739359",
+      "scientificName": "Iduna caligata",
+      "oldSummary": "Птица из рода Iduna. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Северная бормотушка — мелкая серо-бурая птица с беловатой нижней стороной тела.",
+      "oldRevision": 84,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=136"
+      ]
+    },
+    {
+      "id": "ru-gbif-2492605",
+      "scientificName": "Ficedula parva",
+      "oldSummary": "Птица из рода Ficedula. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Малая мухоловка — мелкая птица, у взрослого самца обычно рыжее горло.",
+      "oldRevision": 87,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=146"
+      ]
+    }
+  ],
+  "photoRecords": 825,
+  "factsTotal": 830,
+  "duplicateSummaryRecords": 0,
+  "synonymEvidence": {
+    "Phlomoides tuberosa": {
+      "sourceName": "Phlomis tuberosa",
+      "url": "https://www.gbif.org/taxon/4GJ33"
+    },
+    "Iduna caligata": {
+      "sourceName": "Hippolais caligata",
+      "url": "https://www.gbif.org/taxon/6MT97"
+    }
+  }
+}

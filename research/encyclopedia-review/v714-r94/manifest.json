@@ -1,0 +1,43 @@
+{
+  "revision": 94,
+  "baseRevision": 93,
+  "baseCommit": "d046aed209e3d99b1049968c667c72370a6bc6ec",
+  "sha256": "66cbacc0361894a02221c9743ef1a9bc6d94a9ddcd6ae12f1aac4b090133873e",
+  "size": 390742,
+  "oldSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "4f639384bc24dbab0082fc542455cdf3bdabbf34571506c78e9abdf2eb6bc895",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "7ecdd7ed40b2864cf27ac826ddf5b77daf2f577c37381c612f0b0249e205d61b",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "0e1ce74b264c28fad87d5e501d852252dc5959b2a44a21d925d675f149c9945b",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "1e8f97290f2bba754092a2e41e540eabdd62ad153340d2cc78d24b4a299ecd18",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "0b4c684904255d833d0941890d60456223b7c4eb78f997ed06500eed81cfba84",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "498f94210af109622e0a3ba76049f60ddc98741ec555850f06b1688e2acd262a",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "af0a7786543144927f6b1853b5680e906322176153617894c105bb09dee45659",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "ac11c8e8aff622452e7b341416212f4fb3dd2153ea87e8c618e8a042ec94255a",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "30e275d6645596cd5d8b3502da48d1c6d8d7a36daf72a0720187c3201c71b3d2",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "dad591617f38b2d1c5bf558a5873a561def581e8bc1ee5ddd0fa96e6cad48c67",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "95ff5d9dcd5f37a6b62b266553702e87cd3ff4347b8bad374a616457ab1bd382",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "479fc62ae5675798a77b9dcf4d8bdffe00e0487058a5e2007fb46e59eb119e54"
+  },
+  "newSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "b836754a72648343c7d908b2f61dda2293ccba2f67dbe2c071f42dfc9ce3d395",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "1c91468949a984d0b1267e2cd123f4beac49913032fd0999136370a3035d1be7",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "1aee4aab3ffe1ca275c067a5ef03c687a924f1e2975a3b2cd19e037f21ea85eb",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "1506e228737b6acf4812d07c70fee2da9b55adc6eb274193813f006db40369ae",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "b28b581cb41bc6b23e8c34c686d205e2f8d46d6eccd6f6586e79829807d846c1",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "49548433b7c3eadb0aa9d86568fe55dab802835b856ddc4d375eb942e93a86ef",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "527e34dcfa66b06ae797a55df2363161878079f46f9010d1dd84f3d7a037c72e",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "2d47c71f06997d92f21a04326139cd658267cf315f0f3fde260e1b01e0bd26c4",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "d6679e618d81a045f08d1f2de74189152fe6540b87796f4b4d0e0f5e124e7402",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "56658431a901ea865dc30a5920d493a35b6a7a5c11885a9cb0ee9b7df3303817",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "ba1c92b4904149ba6c6faafcb77397669976175a4adbcfa5891ad43d650db914",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "db20a3929e60d12407d6ac6c9e8cb81b419bf0426b46028eaa818b6e5b0a2d2c"
+  },
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 390742,
+      "sha256": "66cbacc0361894a02221c9743ef1a9bc6d94a9ddcd6ae12f1aac4b090133873e",
+      "gitBlob": "cf37b967ddd4f5febc6f991e2d27675240b7d857"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+R94: 32 source-checked educational facts and thirteen specific summaries (plants and birds), exact synonym evidence for two; 830 total facts, unchanged 825 photos/724 covers. Source CI pending, no APK or merge.
