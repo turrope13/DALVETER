@@ -1,0 +1,366 @@
+{
+  "revision": 92,
+  "photos": 825,
+  "covers": 724,
+  "factsTotal": 763,
+  "photoCounts": {
+    "3": 43,
+    "1": 666,
+    "0": 284,
+    "2": 15
+  },
+  "photoRecords": [
+    {
+      "key": "plant-00",
+      "articleId": "ru-gbif-5369701",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1272452772,
+      "sourceWikitextSha256": "508f31fbecf901f19dbb0086fc195eb6dfa769c6788bede47deff136c10ec643",
+      "originalSHA1": "c2060a7c35538697c1afd1a090b9826adcf98ca8",
+      "originalSHA256VerifiedOnPC": "3ed961bc5b66fe5bf008437bd32ee2ee307017b3acb572bfa4cbe593ff07b064",
+      "originalBytesVerifiedOnPC": 1525996,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "a19a98dfd350b86d43326ebf95de3e1f16576a1d64f66f6be433e68318c2a4da",
+      "bytes": 251534,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/a19a98dfd350b86d43326ebf95de3e1f16576a1d64f66f6be433e68318c2a4da.webp",
+        "sha256": "a19a98dfd350b86d43326ebf95de3e1f16576a1d64f66f6be433e68318c2a4da",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geum_rivale_Kuklik_zwis%C5%82y_2023-05-05_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Geum_rivale_Kuklik_zwis%C5%82y_2023-05-05_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Гравилат речной: листья и поникающие цветки, экземпляр в ботаническом саду.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-03",
+      "articleId": "ru-gbif-8193111",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1211711715,
+      "sourceWikitextSha256": "4ac75f71a26823087a45fb1814610340cd295a146a8e4e1d77d7bc79416b65cb",
+      "originalSHA1": "371a585d4e43a75be49e185dafa3a152628e932d",
+      "originalSHA256VerifiedOnPC": "cc47449c33f6eddf7d8979b93caa1c1c548c11aa90cb9d2a110a94c201dbb2f9",
+      "originalBytesVerifiedOnPC": 2760048,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "53ffa44238d3bbdb07ecd1b28b1402da2043366ba0f3fc699204bf4631bd0516",
+      "bytes": 277826,
+      "dimensions": [
+        1143,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/53ffa44238d3bbdb07ecd1b28b1402da2043366ba0f3fc699204bf4631bd0516.webp",
+        "sha256": "53ffa44238d3bbdb07ecd1b28b1402da2043366ba0f3fc699204bf4631bd0516",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melilotus_officinalis_kz05.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Melilotus_officinalis_kz05.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Донник аптечный: растение с жёлтыми кистями цветков.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-04",
+      "articleId": "ru-gbif-8179794",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1272504088,
+      "sourceWikitextSha256": "b0c444ff35410f69071e5ecd0b8d66102a439c57b0ed10e723ee67a3a37f68d9",
+      "originalSHA1": "065943487d9424f9b6ce3a10d5114ee0beb2f0fe",
+      "originalSHA256VerifiedOnPC": "aa770835ecbdfe4a9e87c7170ad611f21734c36d7790e2e4fdd297eebc133e8d",
+      "originalBytesVerifiedOnPC": 7962478,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "5abe706e235330da5771d5dd0bce0fd3849d97adfca87a2d702a11eb1f780baf",
+      "bytes": 279064,
+      "dimensions": [
+        1551,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/5abe706e235330da5771d5dd0bce0fd3849d97adfca87a2d702a11eb1f780baf.webp",
+        "sha256": "5abe706e235330da5771d5dd0bce0fd3849d97adfca87a2d702a11eb1f780baf",
+        "author": "Dominicus Johannes Bergsma / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gevlekte_orchis._Orchis_(Dactylorhiza_maculata_subsp._Maculata)_05.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Gevlekte_orchis._Orchis_%28Dactylorhiza_maculata_subsp._Maculata%29_05.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пальчатокоренник пятнистый: цветущее соцветие, крупный план.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-07",
+      "articleId": "ru-gbif-3884879",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1056541966,
+      "sourceWikitextSha256": "c1c58ec6894247af68285cd6195153f63f34270bc7452da9852dc7824425fa8f",
+      "originalSHA1": "da805494dca46e304bec359a2d1e78c3792a1b6f",
+      "originalSHA256VerifiedOnPC": "2e770cdd5e7489eabf828f2655dbe57f64657939c45c619b24afcdcdc1ad7c9f",
+      "originalBytesVerifiedOnPC": 4394776,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "a554b07ce492d79f71d17a45adde4479c441b4d0d7956ea4ed953fef9f482913",
+      "bytes": 244998,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/a554b07ce492d79f71d17a45adde4479c441b4d0d7956ea4ed953fef9f482913.webp",
+        "sha256": "a554b07ce492d79f71d17a45adde4479c441b4d0d7956ea4ed953fef9f482913",
+        "author": "Salicyna / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phlomoides_tuberosa_2016-07-19_2816.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Phlomoides_tuberosa_2016-07-19_2816.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Зопник клубненосный после цветения: листья и сухие соцветия, ботанический сад.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-09",
+      "articleId": "ru-gbif-5409933",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 846822126,
+      "sourceWikitextSha256": "0795c33f1c62fdb25358efa304a93a185a11bc156549c845c4e95652adf80318",
+      "originalSHA1": "869f5669db333c366e8e7497d771f8c49944b371",
+      "originalSHA256VerifiedOnPC": "e3f9db4e960ef859279bf7ac83368040d7ece89faa7fccd9700943b0d3de87bf",
+      "originalBytesVerifiedOnPC": 7099455,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "6373f27b52ff95e9bf9fb9be3587c57f3b4d197de397834a55eb9fba1ed87a70",
+      "bytes": 204012,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/6373f27b52ff95e9bf9fb9be3587c57f3b4d197de397834a55eb9fba1ed87a70.webp",
+        "sha256": "6373f27b52ff95e9bf9fb9be3587c57f3b4d197de397834a55eb9fba1ed87a70",
+        "author": "Uoaei1 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Campanula_glomerata_Mitterbach_01.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Campanula_glomerata_Mitterbach_01.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Колокольчик сборный: группа фиолетовых цветков, крупный план.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-11",
+      "articleId": "ru-gbif-5384604",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1140144311,
+      "sourceWikitextSha256": "f866412bf92dab0d972db685cf40a2ec79f70b2225e919158a3ff5c94c465b90",
+      "originalSHA1": "72f4308ed99ea1b75b1d3b768aa1fc790ffe1bda",
+      "originalSHA256VerifiedOnPC": "e7209179c162ba2aefafc2936233bca104d4f01811fd053c5737c5131de2e71f",
+      "originalBytesVerifiedOnPC": 808813,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "9c4376e50bc1ade356e7c37a9dcd99d3378308e2ad332ee4aad85a2ad0224396",
+      "bytes": 73522,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/9c4376e50bc1ade356e7c37a9dcd99d3378308e2ad332ee4aad85a2ad0224396.webp",
+        "sha256": "9c4376e50bc1ade356e7c37a9dcd99d3378308e2ad332ee4aad85a2ad0224396",
+        "author": "Sun Jiao (Interaccoonale) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stellaria_media-IMG_20170213_112325.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Stellaria_media-IMG_20170213_112325.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Звездчатка средняя: цветок и листья, макросъёмка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-12",
+      "articleId": "ru-gbif-3103791",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1213405570,
+      "sourceWikitextSha256": "8366e54dd7fb454ed311c9d2daef4da02e812efd86da8fcd727ffecd98c86a32",
+      "originalSHA1": "026b9a22e92718a75b0637503a404fa80d0959fe",
+      "originalSHA256VerifiedOnPC": "bfd4886791b1368d2addf797494b3e042f91fdf8a29caf97cf088394019a8a8c",
+      "originalBytesVerifiedOnPC": 3005294,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "76fa176efc1f076941f6178598f0666387bf9ad5be9ce50434b8a05aaca94306",
+      "bytes": 217462,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/76fa176efc1f076941f6178598f0666387bf9ad5be9ce50434b8a05aaca94306.webp",
+        "sha256": "76fa176efc1f076941f6178598f0666387bf9ad5be9ce50434b8a05aaca94306",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matricaria_discoidea_kz11.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Matricaria_discoidea_kz11.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ромашка пахучая: растение целиком на открытом грунте.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-18",
+      "articleId": "ru-gbif-3046875",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1325917897,
+      "sourceWikitextSha256": "2f44cd87375b4cee369e0e881ed89fcb81cd1faf45ad5a60c08ac9730bb8ca41",
+      "originalSHA1": "1373a23f5300f84d65c2df5638fedca2254612ef",
+      "originalSHA256VerifiedOnPC": "e60336dc6c3fc8fe49d3556ed48ecbcea3fc33beb5718ad829c8820ed6dadb14",
+      "originalBytesVerifiedOnPC": 3197734,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "cf54a85c1c8cc563ef0a834c7137b1ed2bae63cf5888e883ab1bc04b700ea4bb",
+      "bytes": 359494,
+      "dimensions": [
+        1066,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/cf54a85c1c8cc563ef0a834c7137b1ed2bae63cf5888e883ab1bc04b700ea4bb.webp",
+        "sha256": "cf54a85c1c8cc563ef0a834c7137b1ed2bae63cf5888e883ab1bc04b700ea4bb",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sisymbrium_loeselii_kz12.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Sisymbrium_loeselii_kz12.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Гулявник Лёзеля: целое растение со светло-жёлтыми цветками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-20",
+      "articleId": "ru-gbif-3034393",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1319615164,
+      "sourceWikitextSha256": "5fc574d91973ed483abdc44eda047ed502e70bae6f4a0a134010c60c5f14d676",
+      "originalSHA1": "d724230675a3a338e0bc0a997470346c1ea67ba5",
+      "originalSHA256VerifiedOnPC": "4d12b3fbe67016c84073e851a38cd1e0d8e3f908d049337e46df129c094658e0",
+      "originalBytesVerifiedOnPC": 4742628,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7bc96e020f21f5d61a415d193f71ae76830a890b6ff51efa5b92266a6f79a991",
+      "bytes": 480742,
+      "dimensions": [
+        1600,
+        1065
+      ],
+      "quality": 89,
+      "credit": {
+        "assetPath": "knowledge/photos/7bc96e020f21f5d61a415d193f71ae76830a890b6ff51efa5b92266a6f79a991.webp",
+        "sha256": "7bc96e020f21f5d61a415d193f71ae76830a890b6ff51efa5b92266a6f79a991",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eryngium_planum_kz23.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eryngium_planum_kz23.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Синеголовник плоский: синие соцветия, экземпляр в дендрарии.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-23",
+      "articleId": "ru-gbif-7622278",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1324958899,
+      "sourceWikitextSha256": "84fae0e163549db241f032691a096fa66577b8cfea238430c6f451747d70544a",
+      "originalSHA1": "fa7fa2636beb2333984f41a5bea04fd8b5fb8c6b",
+      "originalSHA256VerifiedOnPC": "7da6b6e7fc489665962feb17cb37ea18728b6dd2559ec6d9918bde15666339bf",
+      "originalBytesVerifiedOnPC": 3328557,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "11d21aeaac2c1a5ce82495765d9c6706b33bc4fbd0e5419c71daef6d1938669c",
+      "bytes": 221288,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/11d21aeaac2c1a5ce82495765d9c6706b33bc4fbd0e5419c71daef6d1938669c.webp",
+        "sha256": "11d21aeaac2c1a5ce82495765d9c6706b33bc4fbd0e5419c71daef6d1938669c",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pimpinella_saxifraga_subsp._saxifraga_sl18.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Pimpinella_saxifraga_subsp._saxifraga_sl18.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Бедренец камнеломка: строение соцветия-зонтика, крупный план.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-24",
+      "articleId": "ru-gbif-3002193",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 966570325,
+      "sourceWikitextSha256": "c7b2db890d04f2e8128f054c271e6d40d77cc68d24ea397c8e9ebbf67258decf",
+      "originalSHA1": "3feb79741fd96def907fa4c2ba2fd606693ca719",
+      "originalSHA256VerifiedOnPC": "a01b1939dab28128349ce797ee3a893420afa10ec4f9a0b31fec38a77c428056",
+      "originalBytesVerifiedOnPC": 2186368,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ea05de65a1b638c964a641604a835e84b8710b52b6fc849b42e849b448cf7990",
+      "bytes": 230870,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ea05de65a1b638c964a641604a835e84b8710b52b6fc849b42e849b448cf7990.webp",
+        "sha256": "ea05de65a1b638c964a641604a835e84b8710b52b6fc849b42e849b448cf7990",
+        "author": "Salicyna / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rosa_acicularis_subsp._acicularis_var._fennica_2019-06-06_8678.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Rosa_acicularis_subsp._acicularis_var._fennica_2019-06-06_8678.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Шиповник иглистый: листья и ветви садового ботанического экземпляра.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}

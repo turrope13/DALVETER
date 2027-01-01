@@ -1,0 +1,1 @@
+R92: 11 new primary photographs for previously unillustrated plants; source originals were checked for SHA1/size and dimensions on home PC; independently verified and visually reviewed normalized derivatives. 825 photographs/724 covers, 763 facts. Source CI pending, no APK or merge.
