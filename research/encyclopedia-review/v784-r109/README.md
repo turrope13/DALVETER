@@ -1,0 +1,1 @@
+R109 candidate: six first covers for exact previously uncovered plant taxa, originals verified on HOME-PC and normalized images independently inspected. 916 photos / 760 covers, 67 three-photo galleries; 920 typed traits unchanged from R108. No APK.

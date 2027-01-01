@@ -1,0 +1,183 @@
+{
+  "revision": 109,
+  "photos": 916,
+  "covers": 760,
+  "factsTotal": 920,
+  "photoCounts": {
+    "3": 67,
+    "2": 22,
+    "1": 671,
+    "0": 248
+  },
+  "photoRecords": [
+    {
+      "key": "cover-07",
+      "articleId": "ru-gbif-3170886",
+      "sourceRevision": 1291433812,
+      "sourceWikitextSha256": "358342d0e647000de8172cb2b0021af48799bff1c5026751057c9b83dd84d452",
+      "originalSHA1": "f3480e4eb5c795d76dfd2a6076b58c125459c3d5",
+      "originalSHA256VerifiedOnPC": "f87a116f5a3eaf14828c4ecc3a8fbab292eba262f26b666755114faf7366df3a",
+      "originalBytesVerifiedOnPC": 2823363,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ec6ecf474e207b4e8fd99fba04c30538f156aaab1407f20bf5b6f1e3d1337941",
+      "bytes": 172218,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ec6ecf474e207b4e8fd99fba04c30538f156aaab1407f20bf5b6f1e3d1337941.webp",
+        "sha256": "ec6ecf474e207b4e8fd99fba04c30538f156aaab1407f20bf5b6f1e3d1337941",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scrophularia_nodosa_Tr%C4%99downik_bulwiasty_2019-06-27_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Scrophularia_nodosa_Tr%C4%99downik_bulwiasty_2019-06-27_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Соцветие норичника узловатого с мелкими цветками и бутонами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-04",
+      "articleId": "ru-gbif-5341303",
+      "sourceRevision": 965581232,
+      "sourceWikitextSha256": "ec96bd0f1f928c8c7f98a4059f5780ce5fc443b3dc363dbcb573209ad520fdc5",
+      "originalSHA1": "60acba39ae5e906d4fb9abbcbdfc97e8cae1a968",
+      "originalSHA256VerifiedOnPC": "0e30586e7596a54e488a31b35dfd01266c7168d3169582b9aead66c946faf51b",
+      "originalBytesVerifiedOnPC": 3463399,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "21064f6773d4092a55dc8f457d4e56217c0f4aa24667902d5701443212a1e8ac",
+      "bytes": 230548,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/21064f6773d4092a55dc8f457d4e56217c0f4aa24667902d5701443212a1e8ac.webp",
+        "sha256": "21064f6773d4092a55dc8f457d4e56217c0f4aa24667902d5701443212a1e8ac",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galeopsis_bifida_sl4.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Galeopsis_bifida_sl4.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пикульник двунадрезанный: листья и цветки на побеге.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-06",
+      "articleId": "ru-gbif-5388602",
+      "sourceRevision": 930817365,
+      "sourceWikitextSha256": "717ca3fd8d6146f128d45a40afabe977ab9e60f9c76f9f311d69c8bda10ae101",
+      "originalSHA1": "5f1dc84c5f997f6aed8ec08219ba525c94d96159",
+      "originalSHA256VerifiedOnPC": "0e1ea7073a3b9938e34a894bd3735d535684ff994d906a6c2037934522baf892",
+      "originalBytesVerifiedOnPC": 3621724,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "918318eb5ad7ef841d6c30ce3ea221a06aa048ab1380c9d80a62b61612b63664",
+      "bytes": 164304,
+      "dimensions": [
+        1600,
+        1069
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/918318eb5ad7ef841d6c30ce3ea221a06aa048ab1380c9d80a62b61612b63664.webp",
+        "sha256": "918318eb5ad7ef841d6c30ce3ea221a06aa048ab1380c9d80a62b61612b63664",
+        "author": "Flocci Nivis / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200701_Jacobaea_vulgaris.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/20200701_Jacobaea_vulgaris.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Жёлтые соцветия крестовника Якова крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-05",
+      "articleId": "ru-gbif-9213153",
+      "sourceRevision": 1292157075,
+      "sourceWikitextSha256": "cec596ab76baef87896fc17f50c5ead0e03e723e624c348977bf6f85909b0d01",
+      "originalSHA1": "9d6c002033546d99d433ccbf6239e840b74f5ec5",
+      "originalSHA256VerifiedOnPC": "7ea140f9d8202f61189011a6383ba11420b90f787f13795689c84a7daf931858",
+      "originalBytesVerifiedOnPC": 8753973,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d82cfc7b13fa2470a95a21e15536cce89c90da0b6a1de75c583d0a41986f4591",
+      "bytes": 72802,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d82cfc7b13fa2470a95a21e15536cce89c90da0b6a1de75c583d0a41986f4591.webp",
+        "sha256": "d82cfc7b13fa2470a95a21e15536cce89c90da0b6a1de75c583d0a41986f4591",
+        "author": "Ivar Leidus / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Platanthera_bifolia_-_kahelehine_k%C3%A4okeel.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Platanthera_bifolia_-_kahelehine_k%C3%A4okeel.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Соцветие любки двулистной, отдельные беловатые цветки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-02",
+      "articleId": "ru-gbif-2687927",
+      "sourceRevision": 1165851228,
+      "sourceWikitextSha256": "679d1e169ccc12519c58348ce22ceda814d2f23128257547a1cdbf94b9c80d20",
+      "originalSHA1": "c9e8071ce64106ea06f6780b324ac39c07a3db03",
+      "originalSHA256VerifiedOnPC": "01440dab871df9f5f1fa0c20924a5b630f56999d6c1d316873498531ab23fa6a",
+      "originalBytesVerifiedOnPC": 9486417,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f76bef64967ce77584011cfc7b8dc4ef26bc1924c057fdf328d43cdb8d13fd6c",
+      "bytes": 378436,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f76bef64967ce77584011cfc7b8dc4ef26bc1924c057fdf328d43cdb8d13fd6c.webp",
+        "sha256": "f76bef64967ce77584011cfc7b8dc4ef26bc1924c057fdf328d43cdb8d13fd6c",
+        "author": "Diego Delso / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Equiseto_de_invierno_(Equisetum_hyemale),_jard%C3%ADn_bot%C3%A1nico_alpino-%C3%A1rtico,_Troms%C3%B8,_Noruega,_2019-09-04,_DD_81.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Equiseto_de_invierno_%28Equisetum_hyemale%29%2C_jard%C3%ADn_bot%C3%A1nico_alpino-%C3%A1rtico%2C_Troms%C3%B8%2C_Noruega%2C_2019-09-04%2C_DD_81.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Стебли хвоща зимующего; экземпляр в ботаническом саду.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-01",
+      "articleId": "ru-gbif-7294644",
+      "sourceRevision": 1313641771,
+      "sourceWikitextSha256": "25e39f79230717113890d61d55759e0826dd224b75f90afa367c22f2372801be",
+      "originalSHA1": "d613d69cf1ec66f58476271c8bfcc118215ccd8e",
+      "originalSHA256VerifiedOnPC": "3ff92196abc3f29650432d720c80febdaed91a48979e951cb51166a792743615",
+      "originalBytesVerifiedOnPC": 12582538,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d18e3c67be64da77ab0f6f087f8a971ce46e260d21a7e4d1edff6e590191aab1",
+      "bytes": 361710,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d18e3c67be64da77ab0f6f087f8a971ce46e260d21a7e4d1edff6e590191aab1.webp",
+        "sha256": "d18e3c67be64da77ab0f6f087f8a971ce46e260d21a7e4d1edff6e590191aab1",
+        "author": "T. Kebert / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nonea_pulla_TK_2022-05-06_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Nonea_pulla_TK_2022-05-06_1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Цветущая нонея русская, листья и тёмные цветки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}
