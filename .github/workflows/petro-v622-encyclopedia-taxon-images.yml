@@ -1,0 +1,73 @@
+name: DALVETER V622 bounded taxon ID batch discover candidate photographs, no admission
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v622-taxon-images-20270101']
+    paths: ['.github/workflows/petro-v622-encyclopedia-taxon-images.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Query 40 exact public GBIF IDs, then bounded Commons photo metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,ssl,urllib.request,urllib.parse,hashlib,pathlib,re,os
+          from collections import defaultdict
+          targets=json.loads('[{"id": "ru-gbif-5231630", "gbif": "5231630", "scientificName": "Acanthis flammea", "category": "BIRDS", "articleRevision": 58}, {"id": "ru-gbif-2480482", "gbif": "2480482", "scientificName": "Circus aeruginosus", "category": "BIRDS", "articleRevision": 76}, {"id": "ru-gbif-9701857", "gbif": "9701857", "scientificName": "Motacilla flava", "category": "BIRDS", "articleRevision": 76}, {"id": "ru-gbif-8104397", "gbif": "8104397", "scientificName": "Linaria cannabina", "category": "BIRDS", "articleRevision": 58}, {"id": "ru-gbif-2494459", "gbif": "2494459", "scientificName": "Carpodacus erythrinus", "category": "BIRDS", "articleRevision": 58}, {"id": "ru-gbif-2480487", "gbif": "2480487", "scientificName": "Circus cyaneus", "category": "BIRDS", "articleRevision": 76}, {"id": "ru-gbif-5231240", "gbif": "5231240", "scientificName": "Oenanthe oenanthe", "category": "BIRDS", "articleRevision": 58}, {"id": "ru-gbif-2493145", "gbif": "2493145", "scientificName": "Acrocephalus dumetorum", "category": "BIRDS", "articleRevision": 76}, {"id": "ru-gbif-9752617", "gbif": "9752617", "scientificName": "Ardea alba", "category": "BIRDS", "articleRevision": 58}, {"id": "ru-gbif-9015784", "gbif": "9015784", "scientificName": "Dryobates minor", "category": "BIRDS", "articleRevision": 58}, {"id": "ru-gbif-9274012", "gbif": "9274012", "scientificName": "Spatula querquedula", "category": "BIRDS", "articleRevision": 58}, {"id": "ru-gbif-2498027", "gbif": "2498027", "scientificName": "Anser fabalis", "category": "BIRDS", "articleRevision": 58}, {"id": "ru-gbif-5394163", "gbif": "5394163", "scientificName": "Taraxacum officinale", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-3113414", "gbif": "3113414", "scientificName": "Cirsium arvense", "category": "PLANTS", "articleRevision": 77}, {"id": "ru-gbif-5334186", "gbif": "5334186", "scientificName": "Chelidonium majus", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-3642949", "gbif": "3642949", "scientificName": "Heracleum sosnowskyi", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-9039392", "gbif": "9039392", "scientificName": "Galium mollugo", "category": "PLANTS", "articleRevision": 77}, {"id": "ru-gbif-3033339", "gbif": "3033339", "scientificName": "Ranunculus repens", "category": "PLANTS", "articleRevision": 77}, {"id": "ru-gbif-8011540", "gbif": "8011540", "scientificName": "Potentilla argentea", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-5356704", "gbif": "5356704", "scientificName": "Lathyrus vernus", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-5341297", "gbif": "5341297", "scientificName": "Prunella vulgaris", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-5371818", "gbif": "5371818", "scientificName": "Angelica sylvestris", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-2928390", "gbif": "2928390", "scientificName": "Convolvulus arvensis", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-5367246", "gbif": "5367246", "scientificName": "Argentina anserina", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-4486826", "gbif": "4486826", "scientificName": "Pyrrhocoris apterus", "category": "INSECTS", "articleRevision": 58}, {"id": "ru-gbif-5394163", "gbif": "5394163", "scientificName": "Taraxacum officinale", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-3113414", "gbif": "3113414", "scientificName": "Cirsium arvense", "category": "PLANTS", "articleRevision": 77}, {"id": "ru-gbif-5334186", "gbif": "5334186", "scientificName": "Chelidonium majus", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-3642949", "gbif": "3642949", "scientificName": "Heracleum sosnowskyi", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-9039392", "gbif": "9039392", "scientificName": "Galium mollugo", "category": "PLANTS", "articleRevision": 77}, {"id": "ru-gbif-3033339", "gbif": "3033339", "scientificName": "Ranunculus repens", "category": "PLANTS", "articleRevision": 77}, {"id": "ru-gbif-8011540", "gbif": "8011540", "scientificName": "Potentilla argentea", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-5356704", "gbif": "5356704", "scientificName": "Lathyrus vernus", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-5341297", "gbif": "5341297", "scientificName": "Prunella vulgaris", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-5371818", "gbif": "5371818", "scientificName": "Angelica sylvestris", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-2928390", "gbif": "2928390", "scientificName": "Convolvulus arvensis", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-5367246", "gbif": "5367246", "scientificName": "Argentina anserina", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-5375388", "gbif": "5375388", "scientificName": "Capsella bursa-pastoris", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-3033623", "gbif": "3033623", "scientificName": "Pulsatilla patens", "category": "PLANTS", "articleRevision": 58}, {"id": "ru-gbif-3121319", "gbif": "3121319", "scientificName": "Artemisia absinthium", "category": "PLANTS", "articleRevision": 58}]')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          ua='DALVETERPhotoAudit/1.2 (https://github.com/turrope13/DALVETER)'
+          def request_json(endpoint,params,accept,limit):
+              req=urllib.request.Request(endpoint+'?'+urllib.parse.urlencode(params),headers={'User-Agent':ua,'Accept':accept,'Accept-Encoding':'identity'})
+              with opener.open(req,timeout=45) as r:
+                  assert r.status==200 and r.headers.get_content_type() in ('application/json','application/sparql-results+json')
+                  b=r.read(limit+1)
+              assert len(b)<=limit
+              o=json.loads(b);assert 'error' not in o and 'continue' not in o,o.get('error')
+              return o,b
+          by={x['gbif']:x for x in targets}
+          values=' '.join('('+json.dumps(x['gbif'])+' '+json.dumps(x['scientificName'],ensure_ascii=False)+')' for x in targets)
+          query='SELECT DISTINCT ?gbif ?name ?taxon ?image WHERE { VALUES (?gbif ?name) { '+values+' } ?taxon wdt:P846 ?gbif; wdt:P225 ?name; wdt:P18 ?image. } LIMIT 100'
+          o,raw=request_json('https://query.wikidata.org/sparql',{'query':query,'format':'json'},'application/sparql-results+json',1024*1024)
+          candidate=defaultdict(list)
+          for row in o['results']['bindings']:
+              t=by[row['gbif']['value']];assert row['name']['value']==t['scientificName']
+              qid=row['taxon']['value'];assert re.fullmatch(r'http://www.wikidata.org/entity/Q[0-9]+',qid)
+              u=urllib.parse.urlsplit(row['image']['value']);assert u.hostname=='commons.wikimedia.org' and u.path.startswith('/wiki/Special:FilePath/')
+              f=urllib.parse.unquote(u.path.removeprefix('/wiki/Special:FilePath/')).replace('_',' ')
+              if f.lower().endswith(('.jpg','.jpeg')) and len(f)<240 and '|' not in f:
+                  candidate['File:'+f].append({'article':t,'entity':qid})
+          # A single shared title across different taxon entities is withheld; no duplicate identity.
+          candidate={k:v for k,v in candidate.items() if len({x['article']['id'] for x in v})==1}
+          names=sorted(candidate)[:50]
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v622-metadata';p.mkdir()
+          (p/'wdqs.json').write_bytes(raw)
+          (p/'targets.json').write_text(json.dumps(targets,ensure_ascii=False,indent=2))
+          if names:
+              q={'action':'query','format':'json','formatversion':'2','prop':'imageinfo|revisions','titles':'|'.join(names),'iiprop':'url|size|sha1|mime|extmetadata','iiextmetadatafilter':'Artist|LicenseShortName|LicenseUrl|ImageDescription|AttributionRequired','rvprop':'ids|timestamp','maxlag':'5'}
+              m,mb=request_json('https://commons.wikimedia.org/w/api.php',q,'application/json',4*1024*1024)
+              (p/'commons.json').write_bytes(mb)
+              meta=[]
+              for page in m['query']['pages']:
+                  if page.get('missing') or page['title'] not in candidate:continue
+                  row=page['imageinfo'][0]; rev=page['revisions'][0]
+                  if row.get('mime')!='image/jpeg' or min(row.get('width',0),row.get('height',0))<800 or row.get('size',0)>16*1024*1024:continue
+                  meta.append({'title':page['title'],'candidate':candidate[page['title']],'imageinfo':row,'sourceRevision':rev,'state':'HOLD_METADATA_ONLY'})
+              (p/'candidates.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2))
+          else: meta=[]
+          print('V622_BATCH_WDQS',len(targets),len(o['results']['bindings']),len(candidate),len(meta),'NO_ADMISSION')
+          PYCODE
+      - name: Preserve preliminary public metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v622-taxon-photo-metadata
+          path: ${{ runner.temp }}/v622-metadata/
+          retention-days: 1
+          if-no-files-found: error
