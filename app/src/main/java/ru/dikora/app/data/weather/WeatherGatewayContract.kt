@@ -256,6 +256,13 @@ internal class WeatherGatewayRepositoryBridge private constructor(
     ) : this(storage, fetch, Provider.MET, clock)
 
     companion object {
+        /** Direct public point decoder is not enabled yet; boundary under test. */
+        fun forDynamicalPoint(
+            storage: WeatherStorage,
+            fetch: (regionId: String, check: () -> Unit) -> WeatherGatewayHttpResult,
+            clock: () -> Long,
+        ): WeatherGatewayRepositoryBridge = WeatherGatewayRepositoryBridge(storage, fetch, clock)
+
         /** Opt-in GFS decoder; existing MET callers remain strict and unchanged. */
         fun forGfs(
             storage: WeatherStorage,
