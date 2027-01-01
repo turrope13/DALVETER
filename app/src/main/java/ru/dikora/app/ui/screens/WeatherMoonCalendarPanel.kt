@@ -138,7 +138,7 @@ internal fun WeatherMoonCalendarPanel(
             }
         }
         Text("Календарь фаз", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
-            modifier = Modifier.semantics { heading() })
+            color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.semantics { heading() })
         Card(shape = RoundedCornerShape(22.dp), modifier=Modifier.fillMaxWidth(),
             colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface)) {
             Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement=Arrangement.spacedBy(8.dp)) {
