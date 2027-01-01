@@ -1,0 +1,1 @@
+R111 candidate: 19 reviewed bird facts, 8 refreshed summaries and one independently reviewed gear cover with exact PC original receipt. No APK. Photo credits remain separate from legal/source verification.

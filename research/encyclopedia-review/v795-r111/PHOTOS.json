@@ -1,0 +1,43 @@
+{
+  "revision": 111,
+  "photos": 917,
+  "covers": 761,
+  "factsTotal": 939,
+  "photoCounts": {
+    "3": 67,
+    "2": 22,
+    "1": 672,
+    "0": 247
+  },
+  "photoRecords": [
+    {
+      "key": "gear-01",
+      "articleId": "gear-fishing-float-weights",
+      "sourceRevision": 1124405113,
+      "sourceWikitextSha256": "d5b7c9d7e71999d5336cb2f41820eb51773189f0903571a2c76965c192d4750c",
+      "originalSHA1": "31202f2a81fda818e94dc068ef393b64992ba74a",
+      "originalSHA256VerifiedOnPC": "0b36dab084204f08ebb2dc83bc0b4c4a31655f24b20fef072a1b6c583a65c122",
+      "originalBytesVerifiedOnPC": 7427478,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e69d4a79a41acf201624d7e9afc3fce974ebc172f28b9cfc78ff016f14aeb542",
+      "bytes": 415256,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e69d4a79a41acf201624d7e9afc3fce974ebc172f28b9cfc78ff016f14aeb542.webp",
+        "sha256": "e69d4a79a41acf201624d7e9afc3fce974ebc172f28b9cfc78ff016f14aeb542",
+        "author": "Santeri Viinamäki / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing_float.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Fishing_float.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Рыболовный поплавок с бело-красным корпусом и тёмной антенной.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}

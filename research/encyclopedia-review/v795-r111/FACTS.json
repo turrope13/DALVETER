@@ -1,0 +1,251 @@
+{
+  "revision": 110,
+  "facts": [
+    [
+      "birds-cuckoo",
+      "Cuculus canorus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У типичной серой формы голубовато-серые голова и спина, светлое брюшко с тёмными полосами, заострённые крылья.",
+      "https://www.rspb.org.uk/birds-and-wildlife/cuckoo"
+    ],
+    [
+      "birds-cuckoo",
+      "Cuculus canorus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочная масса взрослой птицы по выборке BTO — около 114 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/cuckoo"
+    ],
+    [
+      "birds-cuckoo",
+      "Cuculus canorus",
+      "BIRDS",
+      "BIRD_DIET",
+      "В британских исследованиях рациона отмечены крупные гусеницы бабочек.",
+      "https://www.bto.org/learn/about-birds/birdfacts/cuckoo"
+    ],
+    [
+      "birds-tawny-owl",
+      "Strix aluco",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Пёстрая бурая окраска, без выступающих перьевых ушек, с широкими крыльями и коротким хвостом.",
+      "https://www.rspb.org.uk/birds-and-wildlife/tawny-owl"
+    ],
+    [
+      "birds-tawny-owl",
+      "Strix aluco",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочная масса взрослой птицы по выборке BTO — около 474 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/tawny-owl"
+    ],
+    [
+      "birds-kingfisher",
+      "Alcedo atthis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "На щеке заметно оранжевое пятно; клюв самца чёрный, у самки нижняя часть обычно с оранжеватым оттенком.",
+      "https://www.rspb.org.uk/birds-and-wildlife/kingfisher"
+    ],
+    [
+      "birds-kingfisher",
+      "Alcedo atthis",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочная масса взрослой птицы по выборке BTO — около 39 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/kingfisher"
+    ],
+    [
+      "birds-kingfisher",
+      "Alcedo atthis",
+      "BIRDS",
+      "BIRD_DIET",
+      "Основной корм — мелкая рыба.",
+      "https://www.rspb.org.uk/birds-and-wildlife/kingfisher"
+    ],
+    [
+      "birds-brambling",
+      "Fringilla montifringilla",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца в летнем оперении тёмная голова; низ светлый, грудь рыже-оранжевая.",
+      "https://www.rspb.org.uk/birds-and-wildlife/brambling"
+    ],
+    [
+      "birds-brambling",
+      "Fringilla montifringilla",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочная масса взрослой птицы по выборке BTO — около 24,5 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/brambling"
+    ],
+    [
+      "birds-redstart",
+      "Phoenicurus phoenicurus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослого самца серый верх и тёмное лицо; самки и молодые птицы окрашены преимущественно в бурые тона, хвост рыжеватый.",
+      "https://www.rspb.org.uk/birds-and-wildlife/redstart"
+    ],
+    [
+      "birds-redstart",
+      "Phoenicurus phoenicurus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочная масса взрослой птицы по выборке BTO — около 14 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/redstart"
+    ],
+    [
+      "birds-grey-heron",
+      "Ardea cinerea",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Оперение сочетает серые, белые и чёрные участки. В покое шея может быть вытянута или сложена.",
+      "https://www.rspb.org.uk/birds-and-wildlife/grey-heron"
+    ],
+    [
+      "birds-grey-heron",
+      "Ardea cinerea",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочная масса взрослой птицы по выборке BTO — около 1,5 кг.",
+      "https://www.bto.org/learn/about-birds/birdfacts/grey-heron"
+    ],
+    [
+      "birds-common-tern",
+      "Sterna hirundo",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Сверху серебристо-серая, снизу светлая; у клюва заметен тёмный кончик.",
+      "https://www.rspb.org.uk/birds-and-wildlife/common-tern"
+    ],
+    [
+      "birds-common-tern",
+      "Sterna hirundo",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочная масса взрослой птицы по выборке BTO — около 128 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/common-tern"
+    ],
+    [
+      "birds-common-tern",
+      "Sterna hirundo",
+      "BIRDS",
+      "BIRD_DIET",
+      "В рационе присутствует рыба.",
+      "https://www.rspb.org.uk/birds-and-wildlife/common-tern"
+    ],
+    [
+      "birds-black-headed-gull",
+      "Chroicocephalus ridibundus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "В брачном наряде голова шоколадно-бурая; в остальное время светлая, с темноватым пятном возле глаза.",
+      "https://www.rspb.org.uk/birds-and-wildlife/black-headed-gull"
+    ],
+    [
+      "birds-black-headed-gull",
+      "Chroicocephalus ridibundus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочная масса взрослой птицы по выборке BTO — около 289 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/black-headed-gull"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "birds-cuckoo",
+      "scientificName": "Cuculus canorus",
+      "oldSummary": "Длинный хвост и поперечные полосы снизу; голос помогает наблюдению.",
+      "newSummary": "Кукушка — птица размером примерно с голубя, с удлинённым хвостом и характерным поперечным рисунком на нижней части тела.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/cuckoo",
+        "https://www.rspb.org.uk/birds-and-wildlife/cuckoo"
+      ]
+    },
+    {
+      "id": "birds-tawny-owl",
+      "scientificName": "Strix aluco",
+      "oldSummary": "Округлая голова без ушных пучков; окраска варьирует.",
+      "newSummary": "Серая неясыть — сова с округлой головой и тёмными глазами.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/tawny-owl",
+        "https://www.rspb.org.uk/birds-and-wildlife/tawny-owl"
+      ]
+    },
+    {
+      "id": "birds-kingfisher",
+      "scientificName": "Alcedo atthis",
+      "oldSummary": "Яркая синяя спина, рыжая нижняя сторона и длинный клюв.",
+      "newSummary": "Зимородок — небольшая птица с ярко-голубой спиной, рыжим низом и длинным клювом.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/kingfisher",
+        "https://www.rspb.org.uk/birds-and-wildlife/kingfisher"
+      ]
+    },
+    {
+      "id": "birds-brambling",
+      "scientificName": "Fringilla montifringilla",
+      "oldSummary": "Оранжевые участки груди и светлое надхвостье.",
+      "newSummary": "Вьюрок похож по размеру на зяблика; заметны оранжевая грудь и белое надхвостье.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/brambling",
+        "https://www.rspb.org.uk/birds-and-wildlife/brambling"
+      ]
+    },
+    {
+      "id": "birds-redstart",
+      "scientificName": "Phoenicurus phoenicurus",
+      "oldSummary": "Рыжий хвост, часто заметный при движении.",
+      "newSummary": "Обыкновенная горихвостка отличается ярким рыжим хвостом.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/redstart",
+        "https://www.rspb.org.uk/birds-and-wildlife/redstart"
+      ]
+    },
+    {
+      "id": "birds-grey-heron",
+      "scientificName": "Ardea cinerea",
+      "oldSummary": "Длинные ноги, длинный клюв; в полёте шея сложена.",
+      "newSummary": "Серая цапля — высокая птица с вытянутой шеей, длинными ногами и клювом.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/grey-heron",
+        "https://www.rspb.org.uk/birds-and-wildlife/grey-heron"
+      ]
+    },
+    {
+      "id": "birds-common-tern",
+      "scientificName": "Sterna hirundo",
+      "oldSummary": "Узкие крылья, раздвоенный хвост и чёрная шапочка.",
+      "newSummary": "Речная крачка — светлая птица с длинным хвостом и изящной формой крыла.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/common-tern",
+        "https://www.rspb.org.uk/birds-and-wildlife/common-tern"
+      ]
+    },
+    {
+      "id": "birds-black-headed-gull",
+      "scientificName": "Chroicocephalus ridibundus",
+      "oldSummary": "У взрослых летом тёмная голова, зимой заметно ушное пятно.",
+      "newSummary": "Озёрная чайка — небольшая чайка с красным клювом и меняющейся по сезону окраской головы.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/black-headed-gull",
+        "https://www.rspb.org.uk/birds-and-wildlife/black-headed-gull"
+      ]
+    }
+  ],
+  "photoRecords": 916,
+  "factsTotal": 939,
+  "duplicateSummaryRecords": 0,
+  "scope": "Educational morphology, reference size in BTO sample and general diet; no local distribution, seasonal dates, legal or population claims."
+}
