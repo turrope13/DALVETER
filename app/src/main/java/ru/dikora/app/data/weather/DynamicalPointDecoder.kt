@@ -56,6 +56,12 @@ internal object DynamicalPointDecoder {
         }
     }
 
+    // Test-first seam, deliberately fails closed until the GPS model validator is implemented.
+    @Suppress("UNUSED_PARAMETER")
+    fun decodeGps(cell: WeatherGpsCell, body: String, receivedAt: Long, check: () -> Unit = {}): WeatherForecast {
+        throw IllegalArgumentException("GPS GFS ещё не подключён")
+    }
+
     fun decode(
         regionId: String, expectedQueryId: String, body: String, receivedAt: Long,
         check: () -> Unit = {},
