@@ -247,7 +247,7 @@ internal class WeatherGatewayRepositoryBridge private constructor(
     private val provider: Provider,
     private val clock: () -> Long,
 ) {
-    private enum class Provider { MET, GFS }
+    private enum class Provider { MET, GFS, DYNAMICAL_POINT }
 
     constructor(
         storage: WeatherStorage,
@@ -256,12 +256,12 @@ internal class WeatherGatewayRepositoryBridge private constructor(
     ) : this(storage, fetch, Provider.MET, clock)
 
     companion object {
-        /** Direct public point decoder is not enabled yet; boundary under test. */
+        /** Explicit public-source point decoder, sharing the guarded regional cache transaction. */
         fun forDynamicalPoint(
             storage: WeatherStorage,
             fetch: (regionId: String, check: () -> Unit) -> WeatherGatewayHttpResult,
             clock: () -> Long,
-        ): WeatherGatewayRepositoryBridge = WeatherGatewayRepositoryBridge(storage, fetch, clock)
+        ): WeatherGatewayRepositoryBridge = WeatherGatewayRepositoryBridge(storage, fetch, Provider.DYNAMICAL_POINT, clock)
 
         /** Opt-in GFS decoder; existing MET callers remain strict and unchanged. */
         fun forGfs(
@@ -335,8 +335,10 @@ internal class WeatherGatewayRepositoryBridge private constructor(
                     val nowAfter = clock()
                     val decoded = when (provider) {
                         Provider.MET -> WeatherGatewayDecoder.decode(regionId, response.body, nowAfter, ::checkPermitted)
-                        Provider.GFS -> {
-                            val forecast = GfsGatewayDecoder.decode(regionId, response.body, nowAfter, ::checkPermitted)
+                        Provider.GFS, Provider.DYNAMICAL_POINT -> {
+                            val forecast = if (provider == Provider.GFS)
+                                GfsGatewayDecoder.decode(regionId, response.body, nowAfter, ::checkPermitted)
+                            else DynamicalPointDecoder.decode(regionId, "DALVETER_REGION_$regionId", response.body, nowAfter, ::checkPermitted)
                             WeatherGatewayDecoder.DecodedGatewayForecast(
                                 regionId = regionId,
                                 locationLabel = center.label,
