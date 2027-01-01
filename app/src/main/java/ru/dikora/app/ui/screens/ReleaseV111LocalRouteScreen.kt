@@ -27,6 +27,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
+import ru.dikora.app.data.CoordinateInputResult
+import ru.dikora.app.data.CoordinateValidator
+import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.map.RouteStore
 import ru.dikora.app.data.map.RouteStop
 import ru.dikora.app.data.map.SavedRoute
@@ -186,14 +189,22 @@ internal fun ReleaseV111LocalRouteScreen(
     var discardConfirm by remember { mutableStateOf(false) }
     var title by remember { mutableStateOf("") }
     var stopName by remember { mutableStateOf("") }
+    var stopLatitude by remember { mutableStateOf("") }
+    var stopLongitude by remember { mutableStateOf("") }
+    var showStopCoordinates by remember { mutableStateOf(false) }
     var stops by remember { mutableStateOf<List<RouteStop>>(emptyList()) }
     val busy = writer.busy.value
     val locked = navigationLock.value
 
+    fun hasPendingStop(): Boolean = stopName.isNotBlank() || stopLatitude.isNotBlank() || stopLongitude.isNotBlank()
+    fun clearStopCoordinates() {
+        stopLatitude = ""; stopLongitude = ""; showStopCoordinates = false
+    }
     fun dirty(): Boolean {
         val original = draft?.baseline
         return draft != null && (title != original?.title.orEmpty() ||
-            stops != original?.stops.orEmpty() || stopName.isNotEmpty())
+            stops != original?.stops.orEmpty() || stopName.isNotEmpty() ||
+            stopLatitude.isNotEmpty() || stopLongitude.isNotEmpty())
     }
     fun notifyDirty() { onDraftDirtyChanged(dirty()) }
     fun hideKeyboard() {
@@ -206,6 +217,7 @@ internal fun ReleaseV111LocalRouteScreen(
         draft = null
         title = ""
         stopName = ""
+        clearStopCoordinates()
         stops = emptyList()
         notifyDirty()
     }
@@ -233,6 +245,7 @@ internal fun ReleaseV111LocalRouteScreen(
         draft = LocalRouteDraft(item?.id ?: UUID.randomUUID().toString(), item)
         title = item?.title.orEmpty()
         stopName = ""
+        clearStopCoordinates()
         stops = item?.stops.orEmpty().toList()
         notifyDirty()
     }
@@ -251,8 +264,13 @@ internal fun ReleaseV111LocalRouteScreen(
 
     fun append(owner: LocalRouteDraft) {
         if (navigationLock.value || submitted != null || draft !== owner || !validRouteText(stopName) || stops.size >= 500) return
-        stops = stops + RouteStop(UUID.randomUUID().toString(), stopName.trim(), null)
+        val parsed = CoordinateValidator.parse(stopLatitude, stopLongitude) as? CoordinateInputResult.Valid ?: return
+        val coordinates = parsed.coordinates?.let {
+            PlaceCoordinates(if (it.latitude == 0.0) 0.0 else it.latitude, if (it.longitude == 0.0) 0.0 else it.longitude)
+        }
+        stops = stops + RouteStop(UUID.randomUUID().toString(), stopName.trim(), coordinates)
         stopName = ""
+        clearStopCoordinates()
         notifyDirty()
         // The real Add action has accepted the point. Collapse the IME without Back.
         hideKeyboard()
@@ -260,7 +278,7 @@ internal fun ReleaseV111LocalRouteScreen(
     fun save(owner: LocalRouteDraft) {
         if (navigationLock.value || submitted != null || draft !== owner || reading || snapshot == null ||
             !validRouteTitle(title, owner.baseline) || (owner.baseline == null && stops.isEmpty()) ||
-            stopName.isNotBlank()) return
+            hasPendingStop()) return
         val candidateTitle = if (title == owner.baseline?.title) title else title.trim()
         val candidate = SavedRoute(owner.id, candidateTitle, stops.toList(), owner.baseline?.returnToStart ?: false)
         if (writer.start(store, candidate, owner.baseline)) {
@@ -306,12 +324,45 @@ internal fun ReleaseV111LocalRouteScreen(
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { hideKeyboard() }),
                 modifier = Modifier.fillMaxWidth().testTag("v111-route-stop-name"))
-            OutlinedButton(onClick = { append(editing) }, enabled = !editorLocked && validRouteText(stopName) && stops.size < 500,
+            val coordinateResult = remember(stopLatitude, stopLongitude) { CoordinateValidator.parse(stopLatitude, stopLongitude) }
+            OutlinedButton(onClick = {
+                if (!navigationLock.value && submitted == null && draft === editing) {
+                    if (!showStopCoordinates) showStopCoordinates = true
+                    else if (stopLatitude.isBlank() && stopLongitude.isBlank()) { clearStopCoordinates(); notifyDirty() }
+                }
+            }, enabled = !editorLocked && stops.size < 500 &&
+                (!showStopCoordinates || (stopLatitude.isBlank() && stopLongitude.isBlank())),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-coordinates-toggle")) {
+                Text(if (showStopCoordinates) "Скрыть координаты" else "Координаты (необязательно)")
+            }
+            if (showStopCoordinates) {
+                val invalid = coordinateResult is CoordinateInputResult.Invalid
+                OutlinedTextField(stopLatitude, { if (!navigationLock.value && submitted == null && draft === editing) {
+                    stopLatitude = CoordinateValidator.boundedEditorInput(it); notifyDirty()
+                } }, enabled = !editorLocked && stops.size < 500, singleLine = true,
+                    label = { Text("Широта") }, isError = invalid,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { hideKeyboard() }),
+                    modifier = Modifier.fillMaxWidth().testTag("v111-route-stop-latitude"))
+                OutlinedTextField(stopLongitude, { if (!navigationLock.value && submitted == null && draft === editing) {
+                    stopLongitude = CoordinateValidator.boundedEditorInput(it); notifyDirty()
+                } }, enabled = !editorLocked && stops.size < 500, singleLine = true,
+                    label = { Text("Долгота") }, isError = invalid,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { hideKeyboard() }),
+                    modifier = Modifier.fillMaxWidth().testTag("v111-route-stop-longitude"))
+                Text("Обе координаты или ничего; десятичные градусы", style = MaterialTheme.typography.bodySmall)
+                (coordinateResult as? CoordinateInputResult.Invalid)?.let {
+                    Text(it.message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            OutlinedButton(onClick = { append(editing) }, enabled = !editorLocked && validRouteText(stopName) &&
+                coordinateResult is CoordinateInputResult.Valid && stops.size < 500,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-add-stop")) { Text("Добавить точку") }
             if (stops.size >= 500) Text("Достигнут предел: 500 точек.")
-            if (stopName.isNotBlank()) Text("Добавьте введённую точку перед сохранением.")
+            if (hasPendingStop()) Text("Добавьте введённую точку перед сохранением.")
             Button(onClick = { save(editing) }, enabled = !editorLocked && validRouteTitle(title, editing.baseline) &&
-                (editing.baseline != null || stops.isNotEmpty()) && stopName.isBlank(),
+                (editing.baseline != null || stops.isNotEmpty()) && !hasPendingStop(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-save")) { Text("Сохранить") }
             OutlinedButton(onClick = { back() }, enabled = !editorLocked,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-editor-back")) { Text("К списку") }
