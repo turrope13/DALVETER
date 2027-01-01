@@ -1,0 +1,71 @@
+name: DALVETER V710 museum specimen exact catalog linkage and licensed candidate metadata
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v710-nhm-specimen-metadata-20270101']
+    paths: ['.github/workflows/petro-v710-encyclopedia-nhm-specimen-metadata.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Resolve six museum photo references to specimen IDs, retain only catalog metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib,re,ssl,time,urllib.request,urllib.parse,urllib.error
+          candidates=[{'articleId': 'fish-baikal-small-golomyanka', 'scientificName': 'Comephorus dybowskii', 'datasetKey': '7e380070-f762-11e1-a439-00145eb45e9a', 'datasetSource': 'https://www.gbif.org/dataset/7e380070-f762-11e1-a439-00145eb45e9a', 'basisOfRecord': 'PRESERVED_SPECIMEN', 'mediaSource': None, 'originalCandidate': 'https://data.nhm.ac.uk/media/ca1ec850-20a0-4fd7-a8d1-1e05cdb6a103', 'author': 'The Trustees of the Natural History Museum, London', 'license': 'CC-BY-4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by/4.0/', 'format': 'image/jpeg', 'status': 'HOLD_PROVIDER_EXACT_LICENSE_AND_VISUAL_CHECK'}, {'articleId': 'fish-baikal-small-golomyanka', 'scientificName': 'Comephorus dybowskii', 'datasetKey': '7e380070-f762-11e1-a439-00145eb45e9a', 'datasetSource': 'https://www.gbif.org/dataset/7e380070-f762-11e1-a439-00145eb45e9a', 'basisOfRecord': 'PRESERVED_SPECIMEN', 'mediaSource': None, 'originalCandidate': 'https://data.nhm.ac.uk/media/a7a07f70-84da-414a-a158-fc91e5f0e8e8', 'author': 'The Trustees of the Natural History Museum, London', 'license': 'CC-BY-4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by/4.0/', 'format': 'image/jpeg', 'status': 'HOLD_PROVIDER_EXACT_LICENSE_AND_VISUAL_CHECK'}, {'articleId': 'fish-tugun', 'scientificName': 'Coregonus tugun', 'datasetKey': '7e380070-f762-11e1-a439-00145eb45e9a', 'datasetSource': 'https://www.gbif.org/dataset/7e380070-f762-11e1-a439-00145eb45e9a', 'basisOfRecord': 'PRESERVED_SPECIMEN', 'mediaSource': None, 'originalCandidate': 'https://data.nhm.ac.uk/media/a3606f43-eb70-44db-aaee-569fc0a4431c', 'author': 'The Trustees of the Natural History Museum, London', 'license': 'CC-BY-4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by/4.0/', 'format': 'image/jpeg', 'status': 'HOLD_PROVIDER_EXACT_LICENSE_AND_VISUAL_CHECK'}, {'articleId': 'fish-tugun', 'scientificName': 'Coregonus tugun', 'datasetKey': '7e380070-f762-11e1-a439-00145eb45e9a', 'datasetSource': 'https://www.gbif.org/dataset/7e380070-f762-11e1-a439-00145eb45e9a', 'basisOfRecord': 'PRESERVED_SPECIMEN', 'mediaSource': None, 'originalCandidate': 'https://data.nhm.ac.uk/media/55aa41aa-2560-46d3-8afd-e66e4ad38b9d', 'author': 'The Trustees of the Natural History Museum, London', 'license': 'CC-BY-4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by/4.0/', 'format': 'image/jpeg', 'status': 'HOLD_PROVIDER_EXACT_LICENSE_AND_VISUAL_CHECK'}, {'articleId': 'fish-amur-sturgeon', 'scientificName': 'Acipenser schrenckii', 'datasetKey': '7e380070-f762-11e1-a439-00145eb45e9a', 'datasetSource': 'https://www.gbif.org/dataset/7e380070-f762-11e1-a439-00145eb45e9a', 'basisOfRecord': 'PRESERVED_SPECIMEN', 'mediaSource': None, 'originalCandidate': 'https://data.nhm.ac.uk/media/ecefa28b-2980-4a65-9551-d1f267188b0f', 'author': 'James Maclaine', 'license': 'CC-BY-4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by/4.0/', 'format': 'image/jpeg', 'status': 'HOLD_PROVIDER_EXACT_LICENSE_AND_VISUAL_CHECK'}, {'articleId': 'fish-amur-sturgeon', 'scientificName': 'Acipenser schrenckii', 'datasetKey': '7e380070-f762-11e1-a439-00145eb45e9a', 'datasetSource': 'https://www.gbif.org/dataset/7e380070-f762-11e1-a439-00145eb45e9a', 'basisOfRecord': 'PRESERVED_SPECIMEN', 'mediaSource': None, 'originalCandidate': 'https://data.nhm.ac.uk/media/810fafa5-b3dd-45f1-87dd-99e412e01fed', 'author': 'The Trustees of the Natural History Museum, London', 'license': 'CC-BY-4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by/4.0/', 'format': 'image/jpeg', 'status': 'HOLD_PROVIDER_EXACT_LICENSE_AND_VISUAL_CHECK'}]
+          expected={c['originalCandidate']:c for c in candidates}
+          taxa=sorted({x['scientificName'] for x in candidates})
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          matched=[];results=[]
+          for taxon in taxa:
+              time.sleep(7)
+              q={'scientificName':taxon,'datasetKey':'7e380070-f762-11e1-a439-00145eb45e9a','mediaType':'StillImage','limit':'20'}
+              req=urllib.request.Request('https://api.gbif.org/v1/occurrence/search?'+urllib.parse.urlencode(q),headers={'User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)','Accept':'application/json','Accept-Encoding':'identity'})
+              try:
+                  with opener.open(req,timeout=25) as response:
+                      assert response.status==200 and response.headers.get_content_type()=='application/json'
+                      raw=response.read(12*1024*1024+1)
+                  assert len(raw)<=12*1024*1024
+                  d=json.loads(raw);rows=[]
+                  for o in d.get('results',[])[:20]:
+                      if o.get('species')!=taxon or o.get('taxonRank')!='SPECIES' or o.get('basisOfRecord')!='PRESERVED_SPECIMEN' or o.get('datasetKey')!='7e380070-f762-11e1-a439-00145eb45e9a':continue
+                      for m in o.get('media',[]):
+                          u=m.get('identifier')
+                          if u not in expected:continue
+                          c=expected[u]
+                          creator=m.get('creator') or m.get('rightsHolder')
+                          lic=(m.get('license') or '').replace('http://','https://',1).rstrip('/').removesuffix('/legalcode')
+                          if c['scientificName']!=taxon or creator!=c['author'] or lic!='https://creativecommons.org/licenses/by/4.0':continue
+                          # Save catalog references only, no collection location, coordinate, field date, collector or sampling information.
+                          specimen=o.get('occurrenceID','')
+                          m1=re.fullmatch(r'https?://data\.nhm\.ac\.uk/(?:object|specimen)/([0-9a-f-]{36})',specimen)
+                          if m1:specimen='https://data.nhm.ac.uk/object/'+m1.group(1)
+                          else:specimen=None
+                          number=o.get('catalogNumber')
+                          if not isinstance(number,str) or len(number)>120:number=None
+                          row={**c,'gbifKey':o.get('key'),'museumSpecimenSource':specimen,'catalogNumber':number,'museumLicenseEvidence':'https://data.nhm.ac.uk/en/about/citation','museumDatasetDOI':'https://doi.org/10.5519/0002965','status':'HOLD_ORIGINAL_VISUAL_AND_PROVIDER_REFERENCE_CHECK'}
+                          rows.append(row);matched.append(row)
+                  results.append({'taxon':taxon,'exactMatches':len(rows),'status':'METADATA_ONLY'})
+              except urllib.error.HTTPError as ex:
+                  results.append({'taxon':taxon,'status':'STOP_HTTP_NO_RETRY','code':ex.code});break
+              except Exception as ex:
+                  results.append({'taxon':taxon,'status':'STOP_ERROR_NO_RETRY','type':type(ex).__name__});break
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v710-metadata';p.mkdir()
+          (p/'candidate-metadata.json').write_text(json.dumps({'requested':len(candidates),'results':results,'matches':matched,'visualReviewed':0,'admitted':0},indent=2,ensure_ascii=False))
+          print('V710_CATALOG_REFERENCES_ONLY',len(matched),'NO_ADMISSION')
+          PY
+      - name: Preserve catalog-linked candidate metadata only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v710-nhm-catalog-metadata
+          path: ${{ runner.temp }}/v710-metadata/
+          retention-days: 1
+          if-no-files-found: error
