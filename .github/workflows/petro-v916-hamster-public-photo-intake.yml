@@ -1,0 +1,68 @@
+name: DALVETER V916 bounded CC BY scientific monograph photograph evidence for rare hamster
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v916-hamster-photo-intake-20270102']
+    paths: ['.github/workflows/petro-v916-hamster-public-photo-intake.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch publisher CC BY PDF once and extract only figure 88 photographs as candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v pdfimages
+          command -v pdftotext
+          command -v pdfinfo
+          python3 - <<'PYCODE'
+          import hashlib,json,pathlib,os,urllib.request,urllib.parse,ssl,subprocess,re,time
+          url='https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564'
+          class SameHostRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  u=urllib.parse.urlsplit(newurl);assert u.scheme=='https' and u.hostname=='press.um.si' and not u.username and not u.password and u.port in (None,443)
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(SameHostRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])/'v916-hamster-source';temp.mkdir()
+          pdf=temp/'monograph.pdf';cap=85*1024*1024;started=time.monotonic();n=0;h=hashlib.sha256()
+          req=urllib.request.Request(url,headers={'User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)','Accept-Encoding':'identity','Accept':'application/pdf'})
+          with opener.open(req,timeout=40) as res,pdf.open('xb') as f:
+              assert res.status==200 and res.headers.get_content_type() in ('application/pdf','application/octet-stream')
+              while True:
+                  b=res.read(1024*1024)
+                  if not b:break
+                  n+=len(b);assert n<=cap and time.monotonic()-started<180;h.update(b);f.write(b)
+          assert n>1024*1024 and pdf.open('rb').read(5)==b'%PDF-'
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'v916-candidate-receipt';out.mkdir()
+          def run(*cmd):return subprocess.check_output(cmd,text=True,timeout=45)
+          license=run('pdftotext','-f','5','-l','5',str(pdf),'-')
+          page=run('pdftotext','-f','134','-l','134',str(pdf),'-')
+          both=' '.join(license.split()).casefold();fig=' '.join(page.split()).casefold()
+          assert 'creative commons attribution 4.0 international license' in both and 'commercial use' in both and 'any third-party material in this book is published under the book’s creative commons licence unless indicated otherwise' in both.replace("'","’")
+          assert 'figure 88' in fig and 'mesocricetus raddei raddei' in fig and 'surov' in fig and 'yarov' in fig
+          # Never assume permission for a photograph separately excluded in its caption.
+          at=fig.index('figure 88');caption=fig[at:at+750];assert not any(x in caption for x in ('all rights reserved','used with permission','not covered','permission required','non-commercial'))
+          images=run('pdfimages','-f','134','-l','134','-list',str(pdf))
+          (out/'pdfimages-list.txt').write_text(images)
+          (out/'license-page.txt').write_text(license)
+          (out/'figure-page.txt').write_text(page)
+          subprocess.run(['pdfimages','-f','134','-l','134','-j',str(pdf),str(out/'figure88')],check=True,timeout=60)
+          files=[]
+          for p in sorted(out.glob('figure88-*')):
+              data=p.read_bytes();assert 0<len(data)<=12*1024*1024
+              files.append({'file':p.name,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+          assert len(files)>=2 and sum(x['size'] for x in files)<=24*1024*1024
+          (out/'receipt.json').write_text(json.dumps({'title':'True Hamsters (Cricetinae) of the Palaearctic Region','DOI':'10.18690/um.fnm.1.2025','publisher':'University of Maribor Press','source':url,'sourcePdfSha256':h.hexdigest(),'sourcePdfBytes':n,'licensePage':5,'figurePage':134,'caption':'Figure 88; photos courtesy of A. V. Surov (top) and Yu. Yarovemko (bottom); confirm actual exact spelling from PDF','license':'CC-BY-4.0, third-party material included unless otherwise indicated; review exact caption','files':files,'admitted':False},indent=2))
+          print('V916_EXACT_PUBLISHER_PDF_CANDIDATES',len(files),'NO_ADMISSION',flush=True)
+          PYCODE
+      - name: Preserve only figure candidates and license evidence, not the book
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v916-rare-hamster-figure-evidence
+          path: ${{ runner.temp }}/v916-candidate-receipt/
+          retention-days: 1
+          if-no-files-found: error
