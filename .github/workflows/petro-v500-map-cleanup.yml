@@ -1,0 +1,334 @@
+name: PETRO V500 map 36 legacy identities preserve pre-existing encyclopedia overlay
+'on':
+  push:
+    branches:
+    - review/petro-encyclopedia-v500-map-cleanup-20270101
+    paths:
+    - .github/workflows/petro-v500-map-cleanup.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  map_regression:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'd846601b2f8a7acf01bf6884e2207ddc39c63911' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+    - name: Checkout exact SHA
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+        submodules: false
+        lfs: false
+    - name: Materialize exact encyclopedia candidate, no other changes
+      id: pinned_source
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = d846601b2f8a7acf01bf6884e2207ddc39c63911
+        test "$(git rev-parse HEAD^^)" = 7461bad2419a50dbe49c2873782624dbe73365d2
+        test "$(git diff --name-only HEAD^^ HEAD^)" = research/encyclopedia-review/v484-overlay.b64
+        cp research/encyclopedia-review/v484-overlay.b64 "$RUNNER_TEMP/v500-overlay.b64"
+        test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v500-map-cleanup.yml
+        git checkout --detach 7461bad2419a50dbe49c2873782624dbe73365d2
+        test "$(git rev-parse HEAD^{tree})" = bfdfb01c926a58975caa80037e2bb618d2d0b70f
+        test "$(git hash-object app/src/main/assets/knowledge/catalog-v1.json)" = 2a98317bc4987ab9502f2b8adf5a26052100e0c3
+        test "$(git hash-object app/src/main/assets/knowledge/photo-credits.json)" = 28c4dea407a539f50942f48a64e9b2b219b135dc
+        python3 - <<'PY'
+        import base64,hashlib,io,pathlib,zipfile,subprocess,os
+        raw=base64.b64decode((pathlib.Path(os.environ['RUNNER_TEMP'])/'v500-overlay.b64').read_bytes(),validate=True);assert hashlib.sha256(raw).hexdigest()=='c17e14d9c68fb3697ed2ab42440cd0af9854c7909177e6de027f50098a3426f5'
+        expect={'app/src/main/assets/knowledge/photo-credits.json': '6a49edfdd75056939a445a61327556257d3a994c6456db765e9d38bf6c8afce2', 'app/src/main/assets/knowledge/catalog-v1.json': 'cb1cffeaddb77818184c6caac98637ff93e8bd9dbae776503e0104e8c1ef2833', 'app/src/main/assets/knowledge/photos/fbffb2db76c8e5aba92a97d893c1378bb82cc14a1b2f14c479a08e58d638939f.webp': 'fbffb2db76c8e5aba92a97d893c1378bb82cc14a1b2f14c479a08e58d638939f', 'app/src/main/assets/knowledge/photos/f6021f42a2d3cca27ad710dc7e1ff2716621eca05cd8505588dd13be153ebbf5.webp': 'f6021f42a2d3cca27ad710dc7e1ff2716621eca05cd8505588dd13be153ebbf5', 'app/src/main/assets/knowledge/photos/b138495411c25aa5f9510edcabc03643b2c05ffb7220b9ff83251e6a3debbfed.webp': 'b138495411c25aa5f9510edcabc03643b2c05ffb7220b9ff83251e6a3debbfed', 'app/src/main/assets/knowledge/photos/c05f343cacb1861420d381c8086e317857d3438b195c2316c96f4c6acf4cd9ee.webp': 'c05f343cacb1861420d381c8086e317857d3438b195c2316c96f4c6acf4cd9ee', 'app/src/main/assets/knowledge/photos/d5151b96ccff32a427b6b22baf7dab141f4b33579be1cd1f69beb66cb6df8e26.webp': 'd5151b96ccff32a427b6b22baf7dab141f4b33579be1cd1f69beb66cb6df8e26', 'app/src/main/java/ru/dikora/app/ReleaseV102App.kt': '90a1d74fde34c288efab2ccdd1d257329758274340840e012652b04ef1a823e4', 'app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaA002Screen.kt': 'c91fe171ac264086d530cd63c65447711644dd4b8ba0e83998b932ac6ebf0993', 'app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt': '6b20c010c1d3a6fce9c239a87b6e5a16966e351651aae4cda71e0b6ec5f136a1', 'app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt': '0f30d8670941960e8420699dc69f01fd7acca1cbdad48d77736680acc938d556', 'app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaA002OfficialReference.kt': '5cd2c21719000fd9cd0c9506d675416d0a548746a379cd6770712b6169033ab8', 'app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaPersonalMaterials.kt': '2f996db903d2eaa14d4f4a61dd025790da90aa9d0d916d04ce9f831727f7a10f', 'app/src/main/java/ru/dikora/app/data/knowledge/EncyclopediaA002Presentation.kt': '1387dd1ce2004a4abcc436733b2c9934320cc5302a7d93d85f8d6f75f0393c06', 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt': 'a7df460389c178eb0136291fafa28adf12fd5d033fb45e1be33763f9fff1fea4', 'app/src/main/java/ru/dikora/app/data/knowledge/EncyclopediaA002Models.kt': 'f015365bc8cdc4d8323d05d8da9db26dc336507d34e27599fe2acf72b6547f38', 'app/src/test/java/ru/dikora/app/ui/ReleaseV102SpeciesPhotoUiTest.kt': 'ba821a6369319ac43cd24d117bf393fb1bf53f53b14ec50c30d6f92587c5aea2', 'app/src/test/java/ru/dikora/app/ui/U001MatrixTest.kt': '40028019f774672a9e89eb0bdac7d5f68942e1bf1a1d9d31c3a350cafafaa513', 'app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt': 'b13d272b08cd81c1e01f6740943468409801fc6944befb37e8e8f63d940768b5', 'app/src/test/java/ru/dikora/app/ui/ReleaseV104VisualUiTest.kt': 'afddb4230dc15926323c3100b340256d80a70896955b8e89e7d451ba9d5d4928', 'app/src/test/java/ru/dikora/app/ui/ReleaseV103DesignUiTest.kt': '92f6d76bab655ad4e474bbdad8cac345ddd52a94d993d1d8bbefdf7d57bbcc57', 'app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureLibraryUxA11yUiTest.kt': '6ad802b55236765791146b1ecacb659c8f58b8307b7f3a5cf7c60e95a0d3424d', 'app/src/test/java/ru/dikora/app/ui/ReleaseV106ReferenceAndLayoutUiTest.kt': '5226b9fed2aa904c3a91548dd0ab44550827f758164d10b40be7f19a58d99d1c', 'app/src/test/java/ru/dikora/app/ui/ReleaseV102RussianSpeciesSearchUiTest.kt': '8a2d917feee9f909d47083561131091d1401161572ead9139719ae5c7515f396', 'app/src/test/java/ru/dikora/app/ui/ReleaseV102RootUiTest.kt': '0822b2fd6ae19261002fc50bad5c012ca9673981021cc4052226a896c3485c4f', 'app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureLibraryUiTest.kt': '25170ecf708723352fac213d3e3919a9098df6514b7b2405a5ce61e8304c1d59', 'app/src/test/java/ru/dikora/app/ui/U001JourneyTest.kt': '079c35adfa7ceea4228c07833c4d02a893e5e082d6ce1fbcfad3b7b4be3c53c9', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaShellV457Test.kt': '777b4650a06178c57efc2a4bc68a3b14081616820e4498e01b00df79e15df5ca', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaPersonalMaterialsV446Test.kt': 'b3dd92c6f20caafb75d399cbcbe9bd6aee33a7f78999d225c44462ce4116d6ed', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaA002OfficialReferenceV450Test.kt': 'afc52c69a27df24f06c90b5df98603cb9c4fc01eb5c7139c12246521eea336aa', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaA002UiTest.kt': '720e4432172236ceef9684d6093ed3f2b324c56e0e00e703d48104fb2ddea483', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeVerifiedDomainTraitContractV432Test.kt': '516f391d812454c8f305b31ebc7e4f513e736d57267c0150b97e2770e29d48be', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt': 'beb9d0778f1988a9eef80e676a4f536ebd7319d489562faeb553308e72f21541', 'app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt': '785c7024d790382f9ebc681fbed3b8d7086dd8b403cc2065c7c42dff73c4a866', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt': 'c3038ba82e5b18d1e522461f5c3b9263d3809dda0a7e2c129fa69e28af37bc06', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt': 'efab1083a7fec69cd1fb7e9bcf3f5e3956de51a8289a65a1b4c923dfcac7590e', 'app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002PresentationV438Test.kt': '97c6679c539f345bc546475c90f92ed058d8c1aca0804a1c50e71bf46ecb16e8', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt': '1f7c6a838d09511ba09e80906292a62eee77f1d699232118d560525cc1c8a306', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfilesTest.kt': 'fb838171c4fc75f6038df029ec8765f9735d807b8bd60b85cadde54fa44d0dff', 'scripts/knowledge/test_encyclopedia_a002_routes.py': 'c8f50c7a0d69ae740c7e07868f7e8de3476809ecd8e730f5f325d3f3f40e0437'}
+        asset_json={'app/src/main/assets/knowledge/catalog-v1.json', 'app/src/main/assets/knowledge/photo-credits.json'}
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            assert set(z.namelist())==(set(expect)-asset_json)|{'V465-R63-data.patch'}
+            tmp=pathlib.Path(os.environ['RUNNER_TEMP'])/'v500-data.patch'
+            tmp.write_bytes(z.read('V465-R63-data.patch'))
+            subprocess.run(['git','apply','--check',str(tmp)],check=True)
+            subprocess.run(['git','apply',str(tmp)],check=True)
+            for name,digest in expect.items():
+                if name not in asset_json:
+                    data=z.read(name);assert hashlib.sha256(data).hexdigest()==digest
+                    p=pathlib.Path(name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+                assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+        subprocess.run(['git','add','--',*expect],check=True)
+        actual=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+        assert set(actual)==set(expect),actual
+        print('V500_EXACT_FILES_40')
+        PY
+        git diff --cached --check
+
+        if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+        printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+        grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        test -x "$JAVA_HOME_17_X64/bin/java"
+        test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+        echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+        echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+        echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-encyclopedia-full" >> "$GITHUB_ENV"
+    - name: Verify exact original approved 719 method baseline and prior evidence
+      id: pinned_upstream
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164183780541" | jq -e '.run_id==53023967746 and .head_sha=="6ba4c25ebcc7fa6e3337a032eebe3c7927f83728" and .conclusion=="success" and ([.steps[]|select(.name=="Require exact aggregate 719 test identities" and .conclusion=="success")]|length)==1' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/contents/.github/workflows/petro-v224-full-reference-aggregate.yml?ref=6ba4c25ebcc7fa6e3337a032eebe3c7927f83728" | jq -e '.sha=="30e4a96022bc64641fd75832778c7a620a69d798"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164369132495" | jq -e '.run_id==53080584063 and .head_sha=="fbe3f970488079dac781e195fb4a9305b46e3f7a" and ([.steps[]|select(.number>=4 and .number<=9 and .conclusion=="success")]|length)==6' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53082322644" | jq -e '.head_sha=="867851d0e99006eec9c3f338a3385c8b60058f71" and .conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53085157023" | jq -e '.head_sha=="8d83004003d4ed4d9bf61d08d1f2ad752204b270" and .conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53088040196" | jq -e '.head_sha=="75596b3fbdca2f739d680a66b3ea6e62538148e0" and .conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53081323505" | jq -e '.head_sha=="6ce4f531e2d01c8a31bea9e98c872b5554d94033" and .conclusion=="failure"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53089506142" | jq -e '.conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53106866569" | jq -e '.head_sha=="ffade88cc2fbfda9dcd7f1f747ad945375b3bd9d" and .conclusion=="success"' >/dev/null
+        echo V370_V355_76_GREEN_PREVIOUS_719_GREEN
+        echo V370_MIXED_SUITE_FAILURE_RETAINED_APPLICABLE_719_REPLAY
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53108720906" | jq -e '.conclusion=="failure"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53114276942" | jq -e '.conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53114239297" | jq -e '.conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53114558080" | jq -e '.conclusion=="success"' >/dev/null
+        echo V422_PRIOR_FAILURE_RETAINED_CORRECTED_WEATHER_NEWS_TARGETS_GREEN
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53117036821" | jq -e '.conclusion=="failure"' >/dev/null
+         gh api "repos/$GITHUB_REPOSITORY/actions/runs/53119339477" | jq -e '.conclusion=="failure"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53119215940" | jq -e '.conclusion=="success"' >/dev/null
+        echo V422_PRIOR_FULL_FAILURE_RETAINED_NO_WEAKENING
+    - name: Run exact map-only 36 identities (3 already in diary)
+      if: success() && steps.pinned_source.outcome == 'success' && steps.pinned_upstream.outcome == 'success'
+      shell: bash
+      run: |
+        set -euo pipefail
+        rm -rf app/build/test-results/testDebugUnitTest
+        # Old test-only overlays remain isolated from the exact permanent physical asset.
+        # The production world asset is never created, modified, or deleted by this trap.
+        production_asset=app/src/main/assets/map/world-overview/general-world-110m-v1.mbtiles
+        production_notice=app/src/main/assets/licenses/natural-earth-physical-world-110m-v1.json
+        test -f "$production_asset" && test ! -L "$production_asset"
+        test -f "$production_notice" && test ! -L "$production_notice"
+        prod_asset_inode=$(stat -c '%d:%i' "$production_asset")
+        prod_notice_inode=$(stat -c '%d:%i' "$production_notice")
+        overlay_dir=app/src/main/assets/map/general-overview
+        overlay_asset="$overlay_dir/natural-earth-50m-v1.mbtiles"
+        overlay_notice=app/src/main/assets/licenses/natural-earth-general-overview-v1.json
+        physical_asset="$overlay_dir/physical-110m-test-v1.mbtiles"
+        physical_notice=app/src/main/assets/licenses/natural-earth-physical-110m-test-v1.json
+        test ! -e "$physical_notice" && test ! -L "$physical_notice"
+        test ! -e "$overlay_dir" && test ! -L "$overlay_dir"
+        test ! -e "$overlay_notice" && test ! -L "$overlay_notice"
+        initial_status_digest=$(git status --porcelain=v1 -z --untracked-files=all | sha256sum | cut -d' ' -f1)
+        initial_index_digest=$(git diff --cached --binary | sha256sum | cut -d' ' -f1)
+        git diff --quiet
+        asset_inode=''; notice_inode=''; physical_inode=''; physical_notice_inode=''; dir_owned=0
+        cleanup_overlay() {
+          rc=$?
+          trap - EXIT
+          set +e
+          if test -n "$asset_inode"; then
+            if test -f "$overlay_asset" && test ! -L "$overlay_asset" && test "$(stat -c '%d:%i' "$overlay_asset")" = "$asset_inode"; then rm -- "$overlay_asset" || rc=1
+            else rc=1; fi
+          fi
+          if test -n "$notice_inode"; then
+            if test -f "$overlay_notice" && test ! -L "$overlay_notice" && test "$(stat -c '%d:%i' "$overlay_notice")" = "$notice_inode"; then rm -- "$overlay_notice" || rc=1
+            else rc=1; fi
+          fi
+          if test -n "$physical_inode"; then
+            if test -f "$physical_asset" && test ! -L "$physical_asset" && test "$(stat -c '%d:%i' "$physical_asset")" = "$physical_inode"; then rm -- "$physical_asset" || rc=1
+            else rc=1; fi
+          fi
+          if test -n "$physical_notice_inode"; then
+            if test -f "$physical_notice" && test ! -L "$physical_notice" && test "$(stat -c '%d:%i' "$physical_notice")" = "$physical_notice_inode"; then rm -- "$physical_notice" || rc=1
+            else rc=1; fi
+          fi
+          if test "$dir_owned" -eq 1; then rmdir -- "$overlay_dir" || rc=1; fi
+          test ! -e "$overlay_asset" && test ! -e "$overlay_notice" && test ! -e "$physical_asset" && test ! -e "$physical_notice" || rc=1
+          test "$(git status --porcelain=v1 -z --untracked-files=all | sha256sum | cut -d' ' -f1)" = "$initial_status_digest" || rc=1
+          test "$(git diff --cached --binary | sha256sum | cut -d' ' -f1)" = "$initial_index_digest" || rc=1
+          git diff --quiet || rc=1
+          test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle || rc=1
+          test "$(stat -c '%d:%i' "$production_asset")" = "$prod_asset_inode" || rc=1
+          test "$(stat -c '%d:%i' "$production_notice")" = "$prod_notice_inode" || rc=1
+          printf 'dc65f6353c8b18f3a1f36857329d3a6c722ef79559fbbadec14e88f32377ffee  %s\n' "$production_asset" | sha256sum --check || rc=1
+          printf '19cc1702426d5ba3f35bb6570ca0cd379e842debfac117a91f503a61c1de0295  %s\n' "$production_notice" | sha256sum --check || rc=1
+          printf 'V113_TEST_OVERLAY_CLEANUP rc=%s permanentPhysicalAsset=1 permanentC004Asset=0\n' "$rc"
+          exit "$rc"
+        }
+        trap cleanup_overlay EXIT
+        mkdir -- "$overlay_dir"; dir_owned=1
+        (set -o noclobber; : > "$overlay_asset")
+        asset_inode=$(stat -c '%d:%i' "$overlay_asset")
+        cat app/src/test/resources/c005/C004-overview.part-{00,01,02,03,04,05} > "$overlay_asset"
+        printf 'e57cccee65c6609ff2882a37b3da9945cba87b8db0e8b1325e47945fcaa8b1d9  %s\n' "$overlay_asset" | sha256sum --check
+        test "$(stat -c '%s' "$overlay_asset")" = 3186688
+        (set -o noclobber; : > "$overlay_notice")
+        notice_inode=$(stat -c '%d:%i' "$overlay_notice")
+        cat app/src/test/resources/c005/general-overview-provenance-v1.json > "$overlay_notice"
+        printf '696ca26e287f9beb77e1322540dcd5c8d5f65b21b213494109b563f5da775e91  %s\n' "$overlay_notice" | sha256sum --check
+        (set -o noclobber; : > "$physical_asset")
+        physical_inode=$(stat -c '%d:%i' "$physical_asset")
+        cat app/src/test/resources/c008/general-world-110m-v1.part-{00,01,02,03} > "$physical_asset"
+        printf 'dc65f6353c8b18f3a1f36857329d3a6c722ef79559fbbadec14e88f32377ffee  %s\n' "$physical_asset" | sha256sum --check
+        test "$(stat -c '%s' "$physical_asset")" = 1695744
+        (set -o noclobber; : > "$physical_notice")
+        physical_notice_inode=$(stat -c '%d:%i' "$physical_notice")
+        cat app/src/test/resources/c008/general-world-110m-v1.provenance.json > "$physical_notice"
+        printf '8660f5f81772e7c7b78bff388743675a0d71d3873afb1eac26dc7620899ec3f2  %s\n' "$physical_notice" | sha256sum --check
+        echo V113_BOTH_TEST_EDITION_OVERLAYS_PINNED
+        cat >"$RUNNER_TEMP/v1-isolation.init.gradle" <<'EOF'
+        gradle.projectsEvaluated {
+            gradle.rootProject.allprojects { p ->
+                p.tasks.withType(Test).configureEach {
+                    forkEvery = 1L
+                    maxParallelForks = 1
+                    systemProperty "dalveter.testOnlyOverviewAssets", "true"
+                    systemProperty "dalveter.testOnlyPhysicalOverviewAssets", "true"
+                }
+            }
+        }
+        EOF
+        args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+           -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+           -PdalveterReleaseV1=true -PdalveterReleaseNext=true
+           -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+           -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/v1-isolation.init.gradle" :app:testDebugUnitTest)
+        bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/v1-dry.log" 2>&1
+        grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/v1-dry.log"
+        if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/v1-dry.log"; then exit 1; fi
+        # Fail once before all test-group invocations if the source cannot compile.
+        compile_args=("${args[@]:0:${#args[@]}-1}" :app:compileDebugUnitTestKotlin)
+        rc=0
+        bash gradlew "${compile_args[@]}" > "$RUNNER_TEMP/v112-compile.log" 2>&1 || rc=$?
+        grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v112-compile.log" | tail -15 || true
+        grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v112-compile.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+        test "$rc" = 0
+        echo V113_ASSET_OVERLAY_COMPILE_ONCE_PASS
+        # 36 unique map identities; the three ordinary V1FieldMapScreenTest methods already ran in diary.
+        # Each class has its own Gradle invocation and fresh test JVM.
+        # Every class still gets a fresh test JVM (forkEvery=1). No retries.
+        mkdir -p "$RUNNER_TEMP/v112-xml"
+        cat > "$RUNNER_TEMP/v112-groups.txt" <<'GROUPS'
+        C005OverviewFixtureTest 3 ru.dikora.app.ui.map.C005OverviewFixtureTest
+        C006OverviewSessionLifecycleTest 3 ru.dikora.app.ui.map.C006OverviewSessionLifecycleTest
+        C006OverviewActualReaderLifecycleTest 2 ru.dikora.app.ui.map.C006OverviewActualReaderLifecycleTest
+        MbTilesReaderTest 4 ru.dikora.app.ui.map.MbTilesReaderTest
+        C007OverviewNoNetworkTest 3 ru.dikora.app.ui.map.C007OverviewNoNetworkTest
+        PinnedOverviewStoreTest 7 ru.dikora.app.ui.map.PinnedOverviewStoreTest
+        BundledGeneralOverviewCandidateTest 2 ru.dikora.app.ui.map.BundledGeneralOverviewCandidateTest
+        PinnedReproducibleOverviewEditionTest 6 ru.dikora.app.ui.map.PinnedReproducibleOverviewEditionTest
+        ReleaseV113WorldOverviewUiTest 2 ru.dikora.app.ui.ReleaseV113WorldOverviewUiTest
+        ReleaseV113WorldOverviewFailureUiTest 1 ru.dikora.app.ui.ReleaseV113WorldOverviewFailureUiTest
+        ReleaseV116WorldCacheBoundaryUiTest 3 ru.dikora.app.ui.ReleaseV116WorldCacheBoundaryUiTest
+        GROUPS
+        failures=0
+        group_count=0
+        expected_total=0
+        while read -r group expected_methods class_list; do
+          group_count=$((group_count+1))
+          expected_total=$((expected_total+expected_methods))
+          # Clear only runner-generated test output between distinct immutable filters.
+          rm -rf app/build/test-results/testDebugUnitTest
+          filters=()
+          read -ra classes <<< "$class_list"
+          for cls in "${classes[@]}"; do filters+=(--tests "$cls"); done
+          echo "V112_GROUP_BEGIN $group classes=${#classes[@]} methods=$expected_methods"
+          rc=0
+          bash gradlew "${args[@]}" "${filters[@]}" > "$RUNNER_TEMP/v112-$group.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v112-$group.log" | tail -15 || true
+          grep -E '^e: file:///.*\.kt:[0-9]+:[0-9]+ ' "$RUNNER_TEMP/v112-$group.log" | sed -E 's#^e: file:///[^ ]*/([^/ ]+\.kt:)#KOTLIN_DIAG \1#' | cut -c1-300 | head -300 || true
+          group_ok=1
+          if ! python3 - "$expected_methods" "$class_list" <<'PY'
+        import sys,xml.etree.ElementTree as ET
+        from pathlib import Path
+        records=[]
+        for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+            records.extend((c.get('classname'),c.get('name')) for c in ET.parse(f).getroot().findall('testcase'))
+        expected_classes=set(sys.argv[2].split())
+        assert len(records)==int(sys.argv[1]) and len(records)==len(set(records)), len(records)
+        assert {c for c,m in records}==expected_classes, {c for c,m in records}
+        print('V112_GROUP_XML exactClasses='+str(len(expected_classes))+' exactCount='+str(len(records)))
+        PY
+          then group_ok=0; fi
+          shopt -s nullglob
+          for report in app/build/test-results/testDebugUnitTest/TEST-*.xml; do
+            destination="$RUNNER_TEMP/v112-xml/${report##*/}"
+            if test -e "$destination"; then echo 'V112_GROUP_DUPLICATE_XML'; group_ok=0
+            else cp "$report" "$destination"; fi
+          done
+          shopt -u nullglob
+          echo "V112_GROUP_END $group gradleExit=$rc exactXml=$group_ok"
+          if test "$rc" -ne 0 || test "$group_ok" -ne 1; then failures=$((failures+1)); fi
+        done < "$RUNNER_TEMP/v112-groups.txt"
+        test "$group_count" -eq 11
+        test "$expected_total" -eq 36
+        echo "V112_ISOLATED_GROUPS total=$group_count failed=$failures methodsExpected=$expected_total"
+        test "$failures" -eq 0
+    - name: Require exact 36 new map test identities and no failures or skips
+      if: success() && steps.pinned_source.outcome == 'success' && steps.pinned_upstream.outcome == 'success'
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 - <<'PY'
+        import os,re,xml.etree.ElementTree as ET
+        from pathlib import Path
+        expected={'ru.dikora.app.ui.map.C005OverviewFixtureTest': 3, 'ru.dikora.app.ui.map.C006OverviewSessionLifecycleTest': 3, 'ru.dikora.app.ui.map.C006OverviewActualReaderLifecycleTest': 2, 'ru.dikora.app.ui.map.MbTilesReaderTest': 4, 'ru.dikora.app.ui.map.C007OverviewNoNetworkTest': 3, 'ru.dikora.app.ui.map.PinnedOverviewStoreTest': 7, 'ru.dikora.app.ui.map.BundledGeneralOverviewCandidateTest': 2, 'ru.dikora.app.ui.map.PinnedReproducibleOverviewEditionTest': 6, 'ru.dikora.app.ui.ReleaseV113WorldOverviewUiTest': 2, 'ru.dikora.app.ui.ReleaseV113WorldOverviewFailureUiTest': 1, 'ru.dikora.app.ui.ReleaseV116WorldCacheBoundaryUiTest': 3}
+        seen={}; bad=0; ids=set()
+        for f in (Path(os.environ['RUNNER_TEMP'])/'v112-xml').glob('TEST-*.xml'):
+            root=ET.parse(f).getroot()
+            for marker in (root.findtext('system-out') or '').splitlines():
+                if marker.startswith(('V109_MOON_DIRECT_OK','V102_COMPACT_OK','RELEASE_V102_ROOT_OK')): print(marker[:500])
+            for case in root.findall('testcase'):
+                key=case.get('classname'),case.get('name')
+                assert key not in ids, key
+                ids.add(key); seen[key[0]]=seen.get(key[0],0)+1
+                failed=any(case.find(tag) is not None for tag in ('failure','error','skipped'))
+                print('V102_CASE',*key,'FAIL_OR_SKIP' if failed else 'PASS')
+                if failed:
+                    witness=next(case.find(tag) for tag in ('failure','error','skipped') if case.find(tag) is not None)
+                    print('V102_CASE_DETAIL',*key,witness.get('type',''),str(witness.get('message',''))[:1000])
+                    frames=re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose|androidx\.test|org\.robolectric)\.[A-Za-z0-9_$.<>]{1,200}\([A-Za-z0-9_.$]{1,160}\.(?:kt|java):[0-9]{1,6}\))',witness.text or '')
+                    for frame in list(dict.fromkeys(frames[:6]+[x for x in frames if x.startswith('ru.dikora.app.')][:8])): print('V102_CASE_FRAME',frame)
+                bad+=failed
+        assert seen==expected,(seen,expected)
+        assert bad==0,bad
+        expected_ids={'ru.dikora.app.ui.map.C005OverviewFixtureTest': ['exactPinnedCopyReadOnlySQLiteAndAndroidDecoder', 'starterThenExplicitLocalViewBackAndCleanup', 'truncatedInputReturnsActualStarterNoPartialFileNoAutoRetry'], 'ru.dikora.app.ui.map.C006OverviewSessionLifecycleTest': ['activeReadDrainsBeforeOneCloseAndLateReadDenied', 'cancellationDoesNotCloseUnderNonCooperativeIo', 'closeFailureIsStickyAndNoReadReopens'], 'ru.dikora.app.ui.map.C006OverviewActualReaderLifecycleTest': ['gatedRealReadOnlyReaderDrainsActiveReadAndClosesExactlyOnce', 'closedLegacyReaderReferenceCannotReadAfterDatabaseClose'], 'ru.dikora.app.ui.map.MbTilesReaderTest': ['tmsIsInvertedAndSizeIsBounded', 'cacheCleanupKeepsActiveFilesAndUnrelatedData', 'xyzKeepsRow', 'vectorAndUnknownSchemeAreRejected'], 'ru.dikora.app.ui.map.C007OverviewNoNetworkTest': ['firstOpenAndExplicitLocalOverviewWithDeniedPermissions', 'corruptLocalInputReturnsStarterWithoutOnlineFallback', 'explicitProviderControlIsObservableWithoutActualNetwork'], 'ru.dikora.app.ui.map.PinnedOverviewStoreTest': ['exactPinnedRealSqliteReturnsBoundedTileBytesAndRejectsEscapedClosedSession', 'truncatedOversizedAndWrongDigestInputsCloseSourceAndReleaseOwnedCopy', 'fixedPathAndSymlinkConflictsFailBeforeInputAndNeverDeleteForeignFiles', 'directoryFileLockRejectsSameCacheButAllowsIndependentCacheAndReopens', 'closeDrainsAdmittedReadRejectsQueuedAndLateReadsEvenWhenCloseCallerCancelled', 'cancellationDuringCopyNeverPublishesAndReleasesFileLock', 'replacedPartIsNotDeletedAsOwnedOnClose'], 'ru.dikora.app.ui.map.BundledGeneralOverviewCandidateTest': ['exactCandidateProvenancePreservesSourceAndMissingRenderInputs', 'actualAssetManagerOverlayDecodesThroughPrivatePinnedScopeAndCleansUp'], 'ru.dikora.app.ui.map.PinnedReproducibleOverviewEditionTest': ['exactNewEditionProvenanceAndTransportAreImmutable', 'exactPhysicalEditionMetadataNativeDecoderAndClosedSession', 'bothCrossEditionInputsAndSameSizeMetadataMutationFailClosed', 'samePrivateCacheHasIndependentEditionLocksAndNoCrossDeletion', 'physicalEditionDrainsActiveAndRejectsLateReadsDuringClose', 'actualAssetManagerPhysicalOverlayUsesOnlyExplicitEditionAndCleansUp'], 'ru.dikora.app.ui.ReleaseV113WorldOverviewUiTest': ['optionalWorldOverviewShowsRealLocalImageThenClosesAndReopensWithoutOnlineConsent', 'originalStarterAndDirectoryRemainAvailableWithoutPreviewOrNetwork'], 'ru.dikora.app.ui.ReleaseV113WorldOverviewFailureUiTest': ['existingForeignClaimIsPreservedAndOnlyExplicitRetryCanOpen'], 'ru.dikora.app.ui.ReleaseV116WorldCacheBoundaryUiTest': ['androidAncestorAliasLoadsRealPinnedImageAndReopensWithoutOwnedFiles', 'cacheLeafSymlinkFailsClosedWithoutTouchingForeignDirectory', 'unrelatedCanonicalCacheFailsClosedWithoutTouchingForeignDirectory']}
+        assert ids=={(cls,method) for cls,methods in expected_ids.items() for method in methods},(ids,expected_ids)
+        assert len(ids)==36
+        print('V126_MAP_ONLY_GREEN exact36 pass36 classes11 isolatedGroups11 diaryOverlap3 fixedZ0Only1 permanentPhysicalAsset1 permanentC004Asset0 noPackaging1 noPhysicalAcceptance1')
+        PY
+        test ! -d app/build/outputs/apk
+        test ! -d app/build/outputs/bundle
+    - name: Exact map_regression identity receipt, no raw XML upload
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 - <<'PYRECEIPT'
+        import json,os,xml.etree.ElementTree as ET
+        from pathlib import Path
+        seen=set(); t=Path(os.environ['RUNNER_TEMP'])
+        for folder,count in [('v112-xml', 36)]:
+            local=set(); directory=t/folder
+            assert directory.is_dir(),folder
+            for f in directory.glob('TEST-*.xml'):
+                for case in ET.parse(f).getroot().findall('testcase'):
+                    k=(case.get('classname'),case.get('name'))
+                    assert all(k) and k not in seen and k not in local,(folder,k)
+                    assert all(case.find(x) is None for x in ('failure','error','skipped')),(folder,k)
+                    local.add(k)
+            assert len(local)==count,(folder,len(local),count)
+            seen.update(local)
+        assert len(seen)==36
+        receipt={'overlay':'c17e14d9c68fb3697ed2ab42440cd0af9854c7909177e6de027f50098a3426f5','source':'7461bad2419a50dbe49c2873782624dbe73365d2','shard':'map_regression','identities':sorted([c+'#'+m for c,m in seen])}
+        (t/'v422-map_regression.json').write_text(json.dumps(receipt,sort_keys=True,separators=(',',':')))
+        print('V422_SHARD_GREEN map_regression exact36')
+        PYRECEIPT
+        test ! -d app/build/outputs/apk
+        test ! -d app/build/outputs/bundle
+    - name: Upload minimal identity receipt
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: v422-map_regression
+        path: ${{ runner.temp }}/v422-map_regression.json
+        retention-days: 1
+        if-no-files-found: error
