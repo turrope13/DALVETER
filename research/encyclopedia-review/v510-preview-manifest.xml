@@ -1,0 +1,28 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Preview only: lower-priority library manifests must not add permissions. -->
+    <uses-permission tools:node="removeAll" />
+    <uses-permission-sdk-23 tools:node="removeAll" />
+    <permission android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" tools:node="remove" />
+    <!-- Standalone launcher, no original activities, services, receivers or startup providers. -->
+    <application
+        tools:node="replace"
+        android:allowBackup="false"
+        android:allowTaskReparenting="false"
+        android:taskAffinity=""
+        android:icon="@drawable/ic_dikora"
+        android:label="DALVETER · Энциклопедия"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.Dikora">
+        <activity android:name="androidx.compose.ui.tooling.PreviewActivity" tools:node="remove" />
+        <activity android:name="androidx.activity.ComponentActivity" tools:node="remove" />
+        <activity android:name=".EncyclopediaInterfacePreview" android:exported="true"
+            android:taskAffinity="" android:allowTaskReparenting="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
