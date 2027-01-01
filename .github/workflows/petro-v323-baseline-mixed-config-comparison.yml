@@ -1,0 +1,57 @@
+name: DALVETER V323 baseline mixed-configuration failure comparison (diagnostic only)
+on:
+  push:
+    branches: ['integration/dalveter-v323-baseline-mixed-config-comparison-20270101']
+    paths: ['.github/workflows/petro-v323-baseline-mixed-config-comparison.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '168c9f7d27a28b47109583b223f397c62dfdb303' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin previously accepted 1.0.25 source and unchanged six tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 168c9f7d27a28b47109583b223f397c62dfdb303
+          git checkout --detach 168c9f7d27a28b47109583b223f397c62dfdb303
+          test "$(git rev-parse HEAD^{tree})" = f7c0817e0b4b46bd228d8733d8f69cf2605ca7f1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/DalveterLaunchTest.kt)" = 38374cf193764c82dbf425438e15d3bf7872b7eb
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHomeFirstViewportUiTest.kt)" = 86d5625cd2df5601b355c1cb5f58d6731bccee7e
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt)" = 9ee365f465c11b6aa8beda7c194cda44efba5443
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt)" = 8df915b2e3bc8e8b25bb05db73787e5479f73cc2
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiSyntheticPilotAttributionRootUiTest.kt)" = e6db095be97aaf22d5115265f04c9c17806bcd74
+          echo V323_EXACT_BASELINE6_UNCHANGED_TESTS
+      - name: Reproduce six selected mixed NEXT regressions on old source, report rather than hide failure
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.DalveterLaunchTest.screenshotWeather' --tests 'ru.dikora.app.DalveterLaunchTest.homeMenuShowsGroupedNavigationToolsAndSystemSections' --tests 'ru.dikora.app.ui.SwissHomeFirstViewportUiTest.canonicalGlassOffFirstViewport' --tests 'ru.dikora.app.ui.HomeThreeBlocksUiTest.weatherActionAndBackWorkWithDoubleFont' --tests 'ru.dikora.app.ui.DalveterWeatherSectionsPremiumCaptureTest.premiumWeatherSectionsPearlLight' --tests 'ru.dikora.app.ui.AiSyntheticPilotAttributionRootUiTest.actualRemoteRootNormal' || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected=set(["ru.dikora.app.DalveterLaunchTest#screenshotWeather","ru.dikora.app.DalveterLaunchTest#homeMenuShowsGroupedNavigationToolsAndSystemSections","ru.dikora.app.ui.SwissHomeFirstViewportUiTest#canonicalGlassOffFirstViewport","ru.dikora.app.ui.HomeThreeBlocksUiTest#weatherActionAndBackWorkWithDoubleFont","ru.dikora.app.ui.DalveterWeatherSectionsPremiumCaptureTest#premiumWeatherSectionsPearlLight","ru.dikora.app.ui.AiSyntheticPilotAttributionRootUiTest#actualRemoteRootNormal"])
+          cases={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for c in ET.parse(f).getroot().findall('testcase'):
+                  key=c.get('classname')+'#'+c.get('name')
+                  assert key not in cases
+                  fail=c.find('failure')
+                  error=c.find('error')
+                  skip=c.find('skipped')
+                  cases[key]='failure' if fail is not None or error is not None else 'skip' if skip is not None else 'pass'
+                  print('V323_BASELINE_CASE',key,cases[key],(fail.get('type','') if fail is not None else ''))
+          assert set(cases)==expected,(set(cases)-expected,expected-set(cases))
+          print('V323_BASELINE_COMPARISON exact6 failed='+str(sum(v=='failure' for v in cases.values()))+' passed='+str(sum(v=='pass' for v in cases.values()))+' skipped='+str(sum(v=='skip' for v in cases.values()))+' gradleExit='+sys.argv[1]+' diagnosticOnly1 noPackaging1')
+          assert all(v=='failure' for v in cases.values()) and sys.argv[1]!='0'
+          PY
+          test ! -d app/build/outputs/apk
