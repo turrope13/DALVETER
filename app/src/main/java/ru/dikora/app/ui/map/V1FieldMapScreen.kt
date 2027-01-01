@@ -110,6 +110,7 @@ internal fun V1FieldMapScreen(
 ) {
     // Network consent applies only while this map view is open.
     var online by remember { mutableStateOf(false) }
+    var showOfflineMaps by rememberSaveable { mutableStateOf(false) }
     var rendererError by remember(selectedGround, online) { mutableStateOf("") }
     var overviewScale by rememberSaveable { mutableFloatStateOf(OverviewCamera.Home.scale) }
     var overviewFocusX by rememberSaveable { mutableFloatStateOf(OverviewCamera.Home.focusX) }
@@ -125,6 +126,11 @@ internal fun V1FieldMapScreen(
     val tokens = surfaces.swiss
     val availability = onlineProvider.availability as? MapBasemapAvailability.Available
     val canShowOnline = online && availability?.offlineCapable == false
+
+    if (showOfflineMaps) {
+        V1OfflineMapScreen(onBack = { showOfflineMaps = false })
+        return
+    }
 
     Column(
         modifier = Modifier
@@ -420,6 +426,21 @@ internal fun V1FieldMapScreen(
             PhysicalWorldOverviewCard()
         }
 
+        Surface(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                .testTag("v1-offline-maps-open").clickable(role = Role.Button) {
+                    online = false; rendererError = ""; showOfflineMaps = true
+                },
+            shape = RoundedCornerShape(DalveterRadius.card),
+            color = surfaces.cardElevated,
+            border = BorderStroke(DalveterStroke.hairline, tokens.hairline),
+        ) {
+            Column(Modifier.padding(16.dp)) {
+                Text("Офлайн-карты", style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold, color = tokens.ink)
+                Text("Импорт и просмотр локальных .map", style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
+            }
+        }
         onOpenTools?.let { MapToolsCard(it) }
         DalveterNoticeCard(
             text = "Точки хозяйств справочные. Уточняйте границы, режим территории и разрешения по официальным источникам.",
