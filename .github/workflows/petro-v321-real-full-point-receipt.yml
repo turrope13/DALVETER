@@ -1,0 +1,58 @@
+name: DALVETER V321 exact real full point response decoder regression
+on:
+  push:
+    branches: ['integration/dalveter-v321-real-full-point-receipt-20270101']
+    paths: ['.github/workflows/petro-v321-real-full-point-receipt.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7b3a7602730531e40fc15d0e62bbec4d5d4a11b2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact unchanged app source, real receipt and test only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 7b3a7602730531e40fc15d0e62bbec4d5d4a11b2
+          test "$(git rev-parse HEAD^^)" = c3518868430ea4a6b1e8c0e70b4dfdac24167351
+          test "$(git rev-parse HEAD^^^)" = e6e7ff18993f27d1fb52f9cc9c918b94120140fa
+          git checkout --detach 7b3a7602730531e40fc15d0e62bbec4d5d4a11b2
+          test "$(git diff --name-only e6e7ff18993f27d1fb52f9cc9c918b94120140fa HEAD | wc -l)" = 2
+          test -z "$(git diff --name-only e6e7ff18993f27d1fb52f9cc9c918b94120140fa HEAD -- app/src/main app/build.gradle.kts)"
+          test "$(git rev-parse HEAD:app/src/test/resources/v321/gfs-point-kirov-v311.json)" = a151f16ab07a8d4c51fbe9e2f4b8945dcd915337
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V321DynamicalFullPointReceiptTest.kt)" = 27f540414509787110ca2370cd9f322b23099888
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalPointDecoder.kt)" = 87b957c03e359f5a52f31b90894d22dc5bd21ab5
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('app/src/test/resources/v321/gfs-point-kirov-v311.json')
+          d=json.loads(p.read_bytes())['results'][0]; f=d['forecasts'][0]
+          assert d['queryId']=='DALVETER_REGION_RU-KIR' and d['dataProduct']=={'id':'noaa-gfs-forecast','version':'0.2.7'}
+          assert len(f['validTimes'])==130 and len(d['variables'])==7
+          assert all(len(a)==130 and all(x is not None for x in a) for a in f['data'].values())
+          print('V321_EXACT_PUBLIC_RECEIPT 130points 910values noUserGPS1 noLiveNetwork1')
+          PY
+      - name: Verify the exact three regression methods, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V321DynamicalFullPointReceiptTest
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='3' and root.get('failures')=='0' and root.get('errors')=='0' and root.get('skipped')=='0'
+          cases=root.findall('testcase')
+          assert {c.get('name') for c in cases}=={'exactPublicFullHorizonDecodesWithIdentityAndTimeResolution','exactPrecipitationIntervalsAndUnsupportedFieldsRemainHonest','actualFullReceiptFailsClosedOnWrongRegionQueryOrExpiredModel'}
+          print('V321_FULL_REAL_POINT_DECODER_GREEN exact3 130points 910values noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
