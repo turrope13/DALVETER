@@ -49,10 +49,24 @@ internal object GfsGatewayDecoder {
     internal fun decodeEnvelope(
         regionId: String, root: Map<String, Any?>, now: Long, check: () -> Unit = {},
     ): WeatherForecast {
+        val center = requireNotNull(MetRegionCenters.find(regionId)) { "Регион GFS не поддерживается" }
+        return decodeTargetEnvelope(regionId, center.location(), false, root, now, check)
+    }
+
+    /** Internal typed GPS target: unlike region references, only its exact public model grid is valid. */
+    internal fun decodeGpsEnvelope(
+        cell: WeatherGpsCell, root: Map<String, Any?>, now: Long, check: () -> Unit = {},
+    ): WeatherForecast {
+        require(cell.kind == WeatherGpsCellKind.GFS)
+        return decodeTargetEnvelope(cell.id, cell.location(now), true, root, now, check)
+    }
+
+    private fun decodeTargetEnvelope(
+        regionId: String, location: WeatherLocation, exactGrid: Boolean,
+        root: Map<String, Any?>, now: Long, check: () -> Unit,
+    ): WeatherForecast {
         check()
         require(now in 1..Long.MAX_VALUE - 16 * DAY_MS) { "Некорректное системное время" }
-        val center = requireNotNull(MetRegionCenters.find(regionId)) { "Регион GFS не поддерживается" }
-        val location = center.location()
         val key = requireNotNull(location.metCoordinates())
         require(root.keys == envelopeFields && root["schemaVersion"] == 3L &&
             root["providerId"] == GFS_PROVIDER_ID && root["regionId"] == regionId &&
@@ -68,6 +82,7 @@ internal object GfsGatewayDecoder {
         val lon = number(reference["longitude"], -180.0..180.0)
         require(abs(lat - requireNotNull(location.latitude)) <= 1e-6 &&
             abs(lon - requireNotNull(location.longitude)) <= 1e-6) { "Несовпадение опорного города GFS" }
+        if (exactGrid) require(lat == location.latitude && lon == location.longitude)
         val gridLat = number(grid["latitude"], -90.0..90.0)
         val gridLon = number(grid["longitude"], -180.0..179.75)
         require(number(grid["resolutionDegrees"], 0.25..0.25) == 0.25 &&
@@ -75,6 +90,8 @@ internal object GfsGatewayDecoder {
             abs((gridLon - lon + 540.0) % 360.0 - 180.0) <= 0.126 &&
             abs(gridLat * 4 - kotlin.math.round(gridLat * 4)) <= 1e-8 &&
             abs(gridLon * 4 - kotlin.math.round(gridLon * 4)) <= 1e-8) { "Несовпадение ближайшей ячейки GFS" }
+
+        if (exactGrid) require(gridLat == lat && gridLon == lon) { "Несовпадение точной ячейки GFS" }
 
         val modelRun = long(root["sourceTime"])
         val received = long(root["receivedAt"])
