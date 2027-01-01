@@ -66,11 +66,22 @@ data class WeatherForecastPoint(
     val sunriseAt: Long? = null,
     val sunsetAt: Long? = null,
     /** Accumulation over [time, time + 6h). May overlap hourly amounts. */
-    val precipitationNext6hMm: Double? = null
+    val precipitationNext6hMm: Double? = null,
+    /** GFS reports a preceding model interval average, not instantaneous cloud cover. */
+    val cloudCoverPreviousIntervalPercent: Double? = null
 )
 
 /** Optional transport metadata, stored in the same record as the forecast. */
 data class MetCacheMetadata(val latitudeKey: String, val longitudeKey: String, val lastModified: String?)
+
+/** A distinct public GFS grid forecast, bound to the same selected reference city. */
+data class GfsCacheMetadata(
+    val latitudeKey: String,
+    val longitudeKey: String,
+    val gridLatitude: Double,
+    val gridLongitude: Double,
+    val modelRunAt: Long,
+)
 
 data class WeatherForecast(
     val locationId: String,
@@ -81,10 +92,14 @@ data class WeatherForecast(
     val current: WeatherForecastPoint? = null,
     val hourly: List<WeatherForecastPoint> = emptyList(),
     val daily: List<WeatherForecastPoint> = emptyList(),
-    val metCache: MetCacheMetadata? = null
+    val metCache: MetCacheMetadata? = null,
+    val gfsCache: GfsCacheMetadata? = null
 ) {
     fun status(now: Long = System.currentTimeMillis()): WeatherDataStatus =
-        if (fetchedAt <= 0L || fetchedAt > now || validUntil == null || validUntil <= fetchedAt || validUntil <= now || (metCache != null && hourly.none { it.time >= now && forecastPointHasData(it) })) WeatherDataStatus.STALE else WeatherDataStatus.CURRENT
+        if (fetchedAt <= 0L || fetchedAt > now || validUntil == null || validUntil <= fetchedAt || validUntil <= now ||
+            ((gfsCache != null || sourceName == GFS_SOURCE_NAME) && !gfsProvenanceValid()) ||
+            ((metCache != null || gfsCache != null) && hourly.none { it.time >= now && forecastPointHasData(it) })
+        ) WeatherDataStatus.STALE else WeatherDataStatus.CURRENT
 }
 
 /** Why a refresh could not supply new data. This does not change cache freshness. */
@@ -142,7 +157,7 @@ internal fun forecastPointHasData(p: WeatherForecastPoint): Boolean =
     p.temperatureC != null || p.feelsLikeC != null || p.precipitationProbabilityPercent != null ||
     p.precipitationMm != null || p.windSpeedMps != null || p.windDirectionDegrees != null ||
     p.windGustMps != null || p.humidityPercent != null || p.pressureHpa != null ||
-    p.cloudCoverPercent != null || p.visibilityKm != null || p.sunriseAt != null || p.sunsetAt != null || p.precipitationNext6hMm != null
+    p.cloudCoverPercent != null || p.cloudCoverPreviousIntervalPercent != null || p.visibilityKm != null || p.sunriseAt != null || p.sunsetAt != null || p.precipitationNext6hMm != null
 
 
 /** Request and local read paths must use the same provider coordinate precision. */
@@ -156,9 +171,44 @@ internal fun WeatherLocation.metCoordinates(): Pair<String, String>? {
 }
 
 internal const val MET_SOURCE_NAME = "MET Norway Locationforecast 2.0"
+internal const val GFS_SOURCE_NAME = "NOAA GFS · dynamical.org"
+internal const val GFS_ATTRIBUTION = "NOAA NWS NCEP GFS data processed by dynamical.org from NOAA Open Data Dissemination archives."
+internal const val GFS_PROVIDER_ID = "noaa_gfs_dynamical"
+internal const val GFS_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
+internal const val GFS_SOURCE_URL = "https://dynamical.org/catalog/noaa-gfs-forecast/"
+internal const val GFS_HOUR_MS = 3_600_000L
+
+internal fun WeatherForecast.gfsProvenanceValid(): Boolean {
+    val meta = gfsCache ?: return false
+    val expiry = validUntil ?: return false
+    val lat = meta.latitudeKey.toDoubleOrNull() ?: return false
+    val lon = meta.longitudeKey.toDoubleOrNull() ?: return false
+    if (sourceName != GFS_SOURCE_NAME || attribution != GFS_ATTRIBUTION || metCache != null ||
+        locationId.isBlank() || current != null || daily.isNotEmpty() || hourly.size !in 2..200 ||
+        fetchedAt !in 1..Long.MAX_VALUE - 18 * GFS_HOUR_MS ||
+        meta.modelRunAt !in 1..fetchedAt || fetchedAt - meta.modelRunAt >= 18 * GFS_HOUR_MS ||
+        expiry != minOf(fetchedAt + 3 * GFS_HOUR_MS, meta.modelRunAt + 18 * GFS_HOUR_MS) ||
+        lat !in -90.0..90.0 || lon !in -180.0..180.0 ||
+        meta.gridLatitude !in -90.0..90.0 || meta.gridLongitude !in -180.0..179.75 ||
+        kotlin.math.abs(meta.gridLatitude - lat) > 0.126 ||
+        kotlin.math.abs((meta.gridLongitude - lon + 540.0) % 360.0 - 180.0) > 0.126 ||
+        kotlin.math.abs(meta.gridLatitude * 4 - kotlin.math.round(meta.gridLatitude * 4)) > 1e-8 ||
+        kotlin.math.abs(meta.gridLongitude * 4 - kotlin.math.round(meta.gridLongitude * 4)) > 1e-8
+    ) return false
+    return hourly.all {
+        it.temperatureC != null && it.pressureHpa != null && it.humidityPercent != null && it.windSpeedMps != null &&
+            it.cloudCoverPreviousIntervalPercent?.let { v -> v.isFinite() && v in 0.0..100.0 } == true &&
+            it.cloudCoverPercent == null && it.windGustMps == null && it.feelsLikeC == null &&
+            it.precipitationProbabilityPercent == null && it.visibilityKm == null && it.sunriseAt == null && it.sunsetAt == null
+    }
+}
 
 internal fun WeatherForecast.belongsTo(owner: WeatherLocation): Boolean {
     if (locationId.isBlank() || owner.id != locationId || owner.name.isBlank()) return false
+    if (gfsCache != null || sourceName == GFS_SOURCE_NAME) {
+        val meta = gfsCache ?: return false
+        return gfsProvenanceValid() && owner.metCoordinates() == (meta.latitudeKey to meta.longitudeKey)
+    }
     val meta = metCache ?: return sourceName != MET_SOURCE_NAME
     return sourceName == MET_SOURCE_NAME && owner.metCoordinates() == (meta.latitudeKey to meta.longitudeKey)
 }

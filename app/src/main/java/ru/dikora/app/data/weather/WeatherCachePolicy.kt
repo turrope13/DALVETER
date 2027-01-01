@@ -2,6 +2,7 @@ package ru.dikora.app.data.weather
 
 /** Reject structurally empty and malformed payloads without deleting legacy storage. */
 internal fun forecastPayloadUsable(f: WeatherForecast): Boolean {
+    if ((f.gfsCache != null || f.sourceName == GFS_SOURCE_NAME) && !f.gfsProvenanceValid()) return false
     if (f.hourly.size > 500 || f.daily.size > 500) return false
     val total = f.hourly.size + f.daily.size + if (f.current == null) 0 else 1
     if (total !in 1..500) return false
@@ -16,6 +17,7 @@ internal fun forecastPayloadUsable(f: WeatherForecast): Boolean {
             valid(p.precipitationMm, 0.0..1000.0) && valid(p.pressureHpa, 100.0..1200.0) &&
             valid(p.visibilityKm, 0.0..1000.0) &&
             percent(p.precipitationProbabilityPercent) && percent(p.humidityPercent) && percent(p.cloudCoverPercent) &&
+            valid(p.cloudCoverPreviousIntervalPercent, 0.0..100.0) &&
             (p.windDirectionDegrees == null || p.windDirectionDegrees in 0..359) &&
             (p.sunriseAt == null || p.sunriseAt > 0L) && (p.sunsetAt == null || p.sunsetAt > 0L))) return false
         if (!hasData && forecastPointHasData(p)) hasData = true

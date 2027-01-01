@@ -163,12 +163,20 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
             metCache = if (!has("metCache") || isNull("metCache")) null else
                 (optJSONObject("metCache") ?: throw JSONException("Метаданные MET повреждены.")).let {
                     MetCacheMetadata(it.requiredString("latitudeKey"), it.requiredString("longitudeKey"), it.optionalString("lastModified"))
+                },
+            gfsCache = if (!has("gfsCache") || isNull("gfsCache")) null else
+                (optJSONObject("gfsCache") ?: throw JSONException("Метаданные GFS повреждены.")).let {
+                    GfsCacheMetadata(it.requiredString("latitudeKey"), it.requiredString("longitudeKey"),
+                        it.optionalDouble("gridLatitude") ?: throw JSONException("Широта сетки GFS отсутствует."),
+                        it.optionalDouble("gridLongitude") ?: throw JSONException("Долгота сетки GFS отсутствует."),
+                        it.requiredLong("modelRunAt"))
                 }
         )
     }
 
     private fun JSONObject.toForecastPoint(): WeatherForecastPoint = WeatherForecastPoint(
         precipitationNext6hMm = optionalDouble("precipitationNext6hMm"),
+        cloudCoverPreviousIntervalPercent = optionalDouble("cloudCoverPreviousIntervalPercent"),
         time = requiredLong("time"), temperatureC = optionalDouble("temperatureC"), feelsLikeC = optionalDouble("feelsLikeC"),
         precipitationProbabilityPercent = optionalInt("precipitationProbabilityPercent"), precipitationMm = optionalDouble("precipitationMm"),
         windSpeedMps = optionalDouble("windSpeedMps"), windDirectionDegrees = optionalInt("windDirectionDegrees"),
@@ -185,9 +193,13 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
         .put("daily", JSONArray().apply { daily.forEach { put(it.toJson()) } })
         .apply { metCache?.let { put("metCache", JSONObject().put("latitudeKey", it.latitudeKey)
             .put("longitudeKey", it.longitudeKey).put("lastModified", it.lastModified ?: JSONObject.NULL)) } }
+        .apply { gfsCache?.let { put("gfsCache", JSONObject().put("latitudeKey", it.latitudeKey)
+            .put("longitudeKey", it.longitudeKey).put("gridLatitude", it.gridLatitude)
+            .put("gridLongitude", it.gridLongitude).put("modelRunAt", it.modelRunAt)) } }
 
     private fun WeatherForecastPoint.toJson() = JSONObject()
         .apply { precipitationNext6hMm?.let { put("precipitationNext6hMm", it) } }
+        .apply { cloudCoverPreviousIntervalPercent?.let { put("cloudCoverPreviousIntervalPercent", it) } }
         .put("time", time).put("temperatureC", temperatureC ?: JSONObject.NULL).put("feelsLikeC", feelsLikeC ?: JSONObject.NULL)
         .put("precipitationProbabilityPercent", precipitationProbabilityPercent ?: JSONObject.NULL).put("precipitationMm", precipitationMm ?: JSONObject.NULL)
         .put("windSpeedMps", windSpeedMps ?: JSONObject.NULL).put("windDirectionDegrees", windDirectionDegrees ?: JSONObject.NULL)
@@ -230,6 +242,12 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
         }
         snapshot.forecasts.forEach { forecast ->
             require(forecast.metCache == null || snapshot.locations.singleOrNull { it.id == forecast.locationId }?.let { MetCacheTransaction.cached(it, forecast) } != null) { "Метаданные MET не соответствуют прогнозу или месту." }
+            if (forecast.gfsCache != null || forecast.sourceName == GFS_SOURCE_NAME) {
+                val owner = snapshot.locations.singleOrNull { it.id == forecast.locationId }
+                require(owner != null && forecast.belongsTo(owner) && forecastPayloadUsable(forecast)) {
+                    "Метаданные GFS не соответствуют прогнозу или месту."
+                }
+            }
             require(forecast.locationId.isNotBlank() && snapshot.locations.any { it.id == forecast.locationId }) { "Кэш прогноза ссылается на отсутствующее погодное место." }
             require(forecast.fetchedAt > 0L && (forecast.validUntil == null || forecast.validUntil > 0L)) { "Время получения прогноза повреждено." }
             require(forecast.sourceName.isNotBlank() && forecast.sourceName.length <= 200 && forecast.attribution.length <= 1000) { "Источник прогноза указан неверно." }
@@ -243,6 +261,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
                 require(listOfNotNull(point.windSpeedMps, point.windGustMps).all { it.isFinite() && it >= 0.0 }) { "Скорость ветра прогноза указана неверно." }
                 require(listOfNotNull(point.precipitationMm, point.pressureHpa, point.visibilityKm).all { it.isFinite() && it >= 0.0 }) { "Числовое поле прогноза указано неверно." }
                 require(listOfNotNull(point.precipitationProbabilityPercent, point.humidityPercent, point.cloudCoverPercent).all { it in 0..100 }) { "Процентное поле прогноза указано неверно." }
+                require(point.cloudCoverPreviousIntervalPercent?.let { it.isFinite() && it in 0.0..100.0 } != false) { "Средняя облачность за интервал указана неверно." }
                 require(point.windDirectionDegrees == null || point.windDirectionDegrees in 0..359) { "Направление ветра прогноза указано неверно." }
             }
         }
@@ -299,7 +318,8 @@ private fun normalizeWeatherSnapshotZeros(snapshot: WeatherSnapshot): WeatherSna
         windGustMps = windGustMps.zeroNormalized(),
         pressureHpa = pressureHpa.zeroNormalized(),
         visibilityKm = visibilityKm.zeroNormalized(),
-        precipitationNext6hMm = precipitationNext6hMm.zeroNormalized()
+        precipitationNext6hMm = precipitationNext6hMm.zeroNormalized(),
+        cloudCoverPreviousIntervalPercent = cloudCoverPreviousIntervalPercent.zeroNormalized()
     )
     return snapshot.copy(
         locations = snapshot.locations.map {
