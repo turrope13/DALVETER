@@ -80,6 +80,7 @@ internal fun MapFieldTools(page: MapToolPage, navigate: (MapToolPage?) -> Unit, 
                 MapToolPage.COMPASS -> FieldCompassPanel(embeddedInDirectTool = true)
                 MapToolPage.PRESSURE -> FieldBarometerPanel(compactLabels = true)
                 MapToolPage.COORDINATES -> FieldCoordinateConverter(compactLabels = true)
+                MapToolPage.PLANNING -> FieldCalculatorsPanel(planningOnly = true)
             }
         }
     }
