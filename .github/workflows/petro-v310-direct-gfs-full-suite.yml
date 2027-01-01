@@ -1,0 +1,81 @@
+name: DALVETER V310 full regression suite for direct weather candidate
+on:
+  push:
+    branches: ['integration/dalveter-v310-direct-gfs-full-suite-20270101']
+    paths: ['.github/workflows/petro-v310-direct-gfs-full-suite.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'e6e7ff18993f27d1fb52f9cc9c918b94120140fa' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact candidate, no source changes or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e6e7ff18993f27d1fb52f9cc9c918b94120140fa
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v310-direct-gfs-full-suite.yml
+          git checkout --detach e6e7ff18993f27d1fb52f9cc9c918b94120140fa
+          test "$(git rev-parse HEAD^{tree})" = f1ba3b42682e4c7df5e986f551ca52ff862b5883
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = bb1d5b7db2edcf151e92ee8caf8ec5414cdf659d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = 5393e468035eee3c66e9dae77e7b5ab877d16f54
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalPointClient.kt)" = e40944544c02ce525738a05fb34311da96c3941a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V300DirectGfsAppUiTest.kt)" = 894f6cb6b15b68bdc557c44fb896f212ff49d1fa
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV102SettingsLicensesAccessUiTest.kt)" = f95fc84b45c35f504f01114bab0b7deff80ddcb6
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Full unfiltered default NEXT unit and Robolectric suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest
+          gradle_rc=$?
+          set -e
+          python3 - "$gradle_rc" <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          files=sorted(glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'))
+          seen=set(); failures=[]; skipped=[]; passed=set()
+          for f in files:
+              rt=ET.parse(f).getroot()
+              for c in rt.findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in seen, ('duplicate',key)
+                  seen.add(key)
+                  if c.find('failure') is not None or c.find('error') is not None:
+                      failures.append(key)
+                  elif c.find('skipped') is not None:
+                      skipped.append(key)
+                  else:
+                      passed.add(key)
+          required={
+            ('ru.dikora.app.ui.V300DirectGfsAppUiTest','directWeatherRequiresConsentThenLoadsAndReusesActualRegionOnHome'),
+            ('ru.dikora.app.ui.V298GfsHomePrecisionUiTest','realGfsHomeUsesReadableTenthsWithoutChangingStoredPrecision'),
+            ('ru.dikora.app.data.weather.V296GfsAverageConditionTest','actualModelAverageCloudShowsExplicitAverageNotInstantWeather'),
+            ('ru.dikora.app.data.weather.V295DynamicalGuardedBridgeTest','directPointReceiptUsesGuardedRegionCacheAndNoExtraRequest'),
+            ('ru.dikora.app.data.weather.V294DynamicalAdmissionTest','reservationIsDurableBeforeNetworkAndBlocksRapidRegionSwitch'),
+            ('ru.dikora.app.data.weather.V293DynamicalPointTransportTest','directRequestUsesFixedPublicRegionAndBoundedForecastWindow'),
+            ('ru.dikora.app.data.weather.V286DynamicalPointDecoderTest','realPointApiDataNormalizesToSameModelWithoutInventedMetrics'),
+            ('ru.dikora.app.ui.V281GfsPresentationUiTest','gfsCreditIsCentralAndRealForecastRemainsVisible'),
+            ('ru.dikora.app.data.weather.V279GfsGuardedBridgeTest','explicitGfsBridgeCommitsActualPublicRegionWithoutMetImpersonation')}
+          for k in failures: print('V310_FAIL '+k[0]+'#'+k[1])
+          for k in skipped: print('V310_SKIP '+k[0]+'#'+k[1])
+          print('V310_FULL_RESULT total='+str(len(seen))+' passed='+str(len(passed))+' failed='+str(len(failures))+' skipped='+str(len(skipped))+' classes='+str(len(set(a for a,b in seen)))+' gradleExit='+sys.argv[1]+' noPackaging1')
+          assert len(seen)>=700, ('unexpectedly narrow suite',len(seen))
+          assert not failures and int(sys.argv[1])==0, ('failed suite',failures)
+          assert required <= passed, ('missing critical direct-weather coverage',required-passed)
+          print('V310_FULL_GREEN total='+str(len(seen))+' passed='+str(len(passed))+' skipped='+str(len(skipped))+' noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
