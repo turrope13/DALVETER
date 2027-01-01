@@ -1,0 +1,66 @@
+name: DALVETER V347 MET GPS provider guards GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v347-met-gps-provider-guard-green-20270101']
+    paths: ['.github/workflows/petro-v347-met-gps-provider-guard-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'dcaabcc89c5e021a02177e5f9ab5075846d53113' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual provider guard RED and exact three source boundaries
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = dcaabcc89c5e021a02177e5f9ab5075846d53113
+          test "$(git rev-parse HEAD^^^^)" = b38a3de48fe0639e515b50868c44571b9ff98722
+          test "$(git diff --name-only HEAD^^^^ HEAD^ | sort | wc -l)" = 3
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53104378604" | jq -e '.head_sha=="3da95451161d168c1399ca4b793938c1e4e82137" and .conclusion=="success"' >/dev/null
+          git checkout --detach dcaabcc89c5e021a02177e5f9ab5075846d53113
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGpsCell.kt)" = 8a30bb56013feb6350bec553635018fdb006b625
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt)" = b4ac9790c37ef5eab4f1b9cc887d6a686861f6d1
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGpsGatewayBridge.kt)" = b49e9aab7a74c724d11bdd40f3fa8eecf7108926
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V343MetGpsProviderGuardTest.kt)" = fc9a76a8e2f38beb95a5fadbd16cd98afd224992
+      - name: Exact thirteen provider boundary and original GPS regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V343MetGpsProviderGuardTest --tests ru.dikora.app.data.weather.WeatherGpsCellTest --tests ru.dikora.app.data.weather.WeatherGpsStorageTest --tests ru.dikora.app.data.weather.V328GfsGpsCellTest
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'V343MetGpsProviderGuardTest':3,'WeatherGpsCellTest':3,'WeatherGpsStorageTest':3,'V328GfsGpsCellTest':4}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,actual
+          print('V347_MET_PROVIDER_GUARD_GREEN exact13 fakeHttps1 noUserGps1 noPackaging1')
+          PY
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V347_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
