@@ -8,6 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -1120,14 +1122,16 @@ private fun CommunityPrivacyReviewDialog(
 @Composable
 private fun CommunityReferencePicker(label: String, kind: CommunityReferenceKind, selectedId: String?, references: List<CommunityReference>, onSelect: (String?) -> Unit) {
     var expanded by remember(kind) { mutableStateOf(false) }
+    var query by remember(kind) { mutableStateOf("") }
     val allKindReferences = references.filter { it.kind == kind }
     val available = allKindReferences.filter { it.canSelect || it.id == selectedId }
     val selected = allKindReferences.singleOrNull { it.id == selectedId }
+    val searchable = kind == CommunityReferenceKind.KNOWLEDGE_ARTICLE
     Box {
-        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { query = ""; expanded = true }, modifier = Modifier.fillMaxWidth()) {
             Text(if (selectedId == null) "$label · не выбрано" else "$label · ${selected?.title ?: "ссылка пока недоступна"}", maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        if (!searchable) DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(text = { Text("Не связывать") }, onClick = { onSelect(null); expanded = false })
             available.forEach { item ->
                 DropdownMenuItem(text = {
@@ -1139,6 +1143,43 @@ private fun CommunityReferencePicker(label: String, kind: CommunityReferenceKind
             }
             if (available.isEmpty()) DropdownMenuItem(text = { Text("Доступных записей нет") }, enabled = false, onClick = { expanded = false })
         }
+    }
+    if (expanded && searchable) {
+        fun normalize(value: String) = value.trim().lowercase(Locale.ROOT).replace('ё', 'е')
+        val term = normalize(query)
+        val matching = remember(available, term) {
+            if (term.isEmpty()) available else available.filter { normalize(it.title).contains(term) }
+        }
+        AlertDialog(
+            onDismissRequest = { expanded = false },
+            title = { Text("Выбор материала") },
+            text = {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(query, { query = it.take(128) },
+                        label = { Text("Поиск по названию") }, singleLine = true,
+                        modifier = Modifier.fillMaxWidth().testTag("community-reference-search-${kind.name}"))
+                    Text("Найдено: ${matching.size} из ${available.size}", style = MaterialTheme.typography.labelMedium)
+                    when {
+                        available.isEmpty() -> Text("Доступных записей нет")
+                        matching.isEmpty() -> Text("Ничего не найдено")
+                        else -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
+                            items(matching) { item ->
+                                DropdownMenuItem(text = {
+                                    Column {
+                                        Text(item.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                        if (item.detail.isNotBlank()) Text(item.detail, style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                    }
+                                }, enabled = item.canSelect, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                    onClick = { onSelect(item.id); expanded = false })
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { expanded = false }) { Text("Закрыть выбор") } },
+            dismissButton = { TextButton(onClick = { onSelect(null); expanded = false }) { Text("Не связывать") } },
+        )
     }
 }
 
