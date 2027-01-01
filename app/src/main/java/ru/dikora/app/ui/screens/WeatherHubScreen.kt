@@ -140,7 +140,7 @@ internal fun WeatherHubScreen(
                 style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
             OfflineAstronomyPanel(null, AstronomyPanelMode.MOON,
                 initialZone = resolvedZone.zoneId.takeIf { gpsWeather != null || center != null },
-                nowProvider = { Instant.ofEpochMilli(nowMs) })
+                nowProvider = { Instant.ofEpochMilli(nowMs) }, useWeatherCalendar = true)
         }
         return
     }
