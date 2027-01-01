@@ -1,0 +1,49 @@
+name: DALVETER V332 monthly civil moon calendar RED
+on:
+  push:
+    branches: ['integration/dalveter-v332-moon-month-calendar-red-20270101']
+    paths: ['.github/workflows/petro-v332-moon-month-calendar-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '890de2e6534608e7af1d5c0b95433c0c217b374a' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin test-first and exact empty calendar seam
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 890de2e6534608e7af1d5c0b95433c0c217b374a
+          test "$(git rev-parse HEAD^^)" = dc7ffac4ec44a427d13316b94804b1ce89b96068
+          test "$(git rev-parse HEAD^^^)" = f9b9550186823da89dcfd1eecda245071eac2aca
+          git checkout --detach 890de2e6534608e7af1d5c0b95433c0c217b374a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V332WeatherMoonCalendarTest.kt)" = a3168a739306311f60c5a368e04012dd3f274967
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherMoonCalendar.kt)" = f70e9943ad5ffb64a36675ef7212469fab54be0b
+      - name: Exact four tests, prove missing calendar RED assertions, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V332WeatherMoonCalendarTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='4' and root.get('failures')=='3' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          failed={c.get('name') for c in root.findall('testcase') if c.find('failure') is not None}
+          assert failed=={'mondayFirstJanuaryGridContainsEveryRealDateOnce','leapMonthAndCivilTimezoneAtUtcMidnightRemainCorrect','phasesUseSameApproximationAtLocalNoonAndActualInstantToday'},failed
+          assert all(c.find('failure').get('type')=='java.lang.AssertionError' for c in root.findall('testcase') if c.get('name') in failed)
+          assert sys.argv[1]!='0'
+          print('V332_EXPECTED_RED exact4 failed3 expectedAssertions1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
