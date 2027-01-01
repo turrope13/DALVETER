@@ -8,8 +8,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -65,6 +63,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -1123,12 +1122,13 @@ private fun CommunityPrivacyReviewDialog(
 private fun CommunityReferencePicker(label: String, kind: CommunityReferenceKind, selectedId: String?, references: List<CommunityReference>, onSelect: (String?) -> Unit) {
     var expanded by remember(kind) { mutableStateOf(false) }
     var query by remember(kind) { mutableStateOf("") }
+    var page by remember(kind) { mutableIntStateOf(0) }
     val allKindReferences = references.filter { it.kind == kind }
     val available = allKindReferences.filter { it.canSelect || it.id == selectedId }
     val selected = allKindReferences.singleOrNull { it.id == selectedId }
     val searchable = kind == CommunityReferenceKind.KNOWLEDGE_ARTICLE
     Box {
-        OutlinedButton(onClick = { query = ""; expanded = true }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { query = ""; page = 0; expanded = true }, modifier = Modifier.fillMaxWidth()) {
             Text(if (selectedId == null) "$label · не выбрано" else "$label · ${selected?.title ?: "ссылка пока недоступна"}", maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (!searchable) DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -1150,30 +1150,43 @@ private fun CommunityReferencePicker(label: String, kind: CommunityReferenceKind
         val matching = remember(available, term) {
             if (term.isEmpty()) available else available.filter { normalize(it.title).contains(term) }
         }
+        val pageSize = 12
+        val pageCount = ((matching.size + pageSize - 1) / pageSize).coerceAtLeast(1)
+        val displayedPage = page.coerceIn(0, pageCount - 1)
+        val pageRows = matching.drop(displayedPage * pageSize).take(pageSize)
         AlertDialog(
             onDismissRequest = { expanded = false },
             title = { Text("Выбор материала") },
             text = {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(query, { query = it.take(128) },
+                    OutlinedTextField(query, { query = it.take(128); page = 0 },
                         label = { Text("Поиск по названию") }, singleLine = true,
                         modifier = Modifier.fillMaxWidth().testTag("community-reference-search-${kind.name}"))
                     Text("Найдено: ${matching.size} из ${available.size}", style = MaterialTheme.typography.labelMedium)
                     when {
                         available.isEmpty() -> Text("Доступных записей нет")
                         matching.isEmpty() -> Text("Ничего не найдено")
-                        else -> LazyColumn(Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
-                            items(matching) { item ->
-                                DropdownMenuItem(text = {
-                                    Column {
-                                        Text(item.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                        if (item.detail.isNotBlank()) Text(item.detail, style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                    }
-                                }, enabled = item.canSelect, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                                    onClick = { onSelect(item.id); expanded = false })
+                        else -> key(term, displayedPage) {
+                            Column(Modifier.fillMaxWidth().heightIn(max = 280.dp).verticalScroll(rememberScrollState())) {
+                                pageRows.forEach { item ->
+                                    DropdownMenuItem(text = {
+                                        Column {
+                                            Text(item.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                            if (item.detail.isNotBlank()) Text(item.detail, style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                        }
+                                    }, enabled = item.canSelect, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                        onClick = { onSelect(item.id); expanded = false })
+                                }
                             }
                         }
+                    }
+                    if (pageCount > 1) Row(Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { page = displayedPage - 1 }, enabled = displayedPage > 0, modifier = Modifier.testTag("community-reference-page-prev")) { Text("Назад") }
+                        Text("Страница ${displayedPage + 1} из $pageCount", style = MaterialTheme.typography.labelMedium)
+                        TextButton(onClick = { page = displayedPage + 1 }, enabled = displayedPage < pageCount - 1, modifier = Modifier.testTag("community-reference-page-next")) { Text("Далее") }
                     }
                 }
             },
