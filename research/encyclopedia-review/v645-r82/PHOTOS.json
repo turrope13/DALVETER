@@ -1,0 +1,724 @@
+{
+  "revision": 82,
+  "photos": 751,
+  "covers": 669,
+  "factsTotal": 632,
+  "photoCounts": {
+    "3": 39,
+    "1": 626,
+    "0": 339,
+    "2": 4
+  },
+  "photoRecords": [
+    {
+      "key": "gallery-01",
+      "articleId": "fish-ide",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1076313122,
+      "sourceWikitextSha256": "2b5b4682e04c656e4efbc8beefd8a3c6432b850b71070e44c90bda9a02e0bec2",
+      "originalSHA1": "1f38009f3e837cc202ef6d1031d6fd7a6859142f",
+      "originalSHA256": "aa7b5bc95cc4b219b177553706217d895daebb17a5ff48b72723b9fbd851cb73",
+      "newSHA256": "a747751fc4077fbfe940c8bb751f6f94547e2ed8afbd9cae817fe471e15cd8e6",
+      "bytes": 176916,
+      "dimensions": [
+        1600,
+        988
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/a747751fc4077fbfe940c8bb751f6f94547e2ed8afbd9cae817fe471e15cd8e6.webp",
+        "sha256": "a747751fc4077fbfe940c8bb751f6f94547e2ed8afbd9cae817fe471e15cd8e6",
+        "author": "Piet Spaans / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LeuciscusIdusWater.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/LeuciscusIdusWater.JPG",
+        "license": "CC-BY-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "description": "Язь: боковой вид под водой, деталь головы и чешуи; дополнительная фотография.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-02",
+      "articleId": "ru-gbif-2975287",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 819619664,
+      "sourceWikitextSha256": "295fbd54ffab392a61c2d7ba420a6c83f417bfa06ef1c014075e57fe7f481771",
+      "originalSHA1": "5a794bc8672a420274853867ac3a8462eb0701e4",
+      "originalSHA256": "45d69759ed9285e7bf77dd4c4c0375a7fd3f430a3ae4099a09ad209a9f3fb5e0",
+      "newSHA256": "ec51dfdafda8bf40502ec44e1ac9b3108b7fe2b3155227833260b5788d136347",
+      "bytes": 495064,
+      "dimensions": [
+        1600,
+        1060
+      ],
+      "quality": 86,
+      "credit": {
+        "assetPath": "knowledge/photos/ec51dfdafda8bf40502ec44e1ac9b3108b7fe2b3155227833260b5788d136347.webp",
+        "sha256": "ec51dfdafda8bf40502ec44e1ac9b3108b7fe2b3155227833260b5788d136347",
+        "author": "El Grafo / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bayreuth_2012_-_Vicia_cracca_02.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Bayreuth_2012_-_Vicia_cracca_02.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Горошек мышиный: общий вид нескольких цветущих побегов и листьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-03",
+      "articleId": "ru-gbif-2478548",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1144254222,
+      "sourceWikitextSha256": "b97b84df24f91c52b437ff4b3f8db02521f5a85c9ea4057dc5dc7f1cb1c1d8fc",
+      "originalSHA1": "181e90f53cb0db7b36006098e5e9582e81f47e02",
+      "originalSHA256": "c9fded263d476f8d2789c22bfe16ea717bb1a3425ea175a425529e1d0b11a581",
+      "newSHA256": "cb8f82bf302b00e3232c5466aa5c33499d1cf6c7b093a73c37cb7b0299b14ecc",
+      "bytes": 232116,
+      "dimensions": [
+        1600,
+        1460
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/cb8f82bf302b00e3232c5466aa5c33499d1cf6c7b093a73c37cb7b0299b14ecc.webp",
+        "sha256": "cb8f82bf302b00e3232c5466aa5c33499d1cf6c7b093a73c37cb7b0299b14ecc",
+        "author": "Krishna Prajapati / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grey-headed_woodpecker_(Picus_canus)_39.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Grey-headed_woodpecker_%28Picus_canus%29_39.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Седой дятел: птица на стволе, боковой вид оперения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-04",
+      "articleId": "ru-gbif-2488949",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 636916752,
+      "sourceWikitextSha256": "d9dc7798a0e28e8ac0e23467cfa8322e38b3c356471f52eca1acc6f50fcf3eec",
+      "originalSHA1": "a0a6fd58d94fccf954c2573a94f47f72655b0f62",
+      "originalSHA256": "f721a84ca512f7d2ac7320812d38f4231cdb58404f7e4f2cd199ad88e9bc10aa",
+      "newSHA256": "80a3feedf10f2e535ec578bb962289fb8be17e34fd61de2d20b185d01ac58cce",
+      "bytes": 292142,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/80a3feedf10f2e535ec578bb962289fb8be17e34fd61de2d20b185d01ac58cce.webp",
+        "sha256": "80a3feedf10f2e535ec578bb962289fb8be17e34fd61de2d20b185d01ac58cce",
+        "author": "dog_funtom / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oriolus_oriolus_from_behind_looking_right.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Oriolus_oriolus_from_behind_looking_right.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Обыкновенная иволга: взрослый самец с ярким жёлтым и чёрным оперением.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-21",
+      "articleId": "ru-gbif-9752617",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1179171143,
+      "sourceWikitextSha256": "a44b057d88c179804d82656ba0244a0acea23002cab943e440a3c6b3f5078765",
+      "originalSHA1": "7b71f6e7fee9c0d58d91f2efea1ae532acf9ee5a",
+      "originalSHA256": "65b62f751177c7e6e17db96f797e20adc1abe41d7fb56841c70ad140c902afbf",
+      "newSHA256": "21e70a4e906622da26c096bbfa4c9b091028ebd765f89f274f18fa800fc52429",
+      "bytes": 484066,
+      "dimensions": [
+        1440,
+        960
+      ],
+      "quality": 86,
+      "credit": {
+        "assetPath": "knowledge/photos/21e70a4e906622da26c096bbfa4c9b091028ebd765f89f274f18fa800fc52429.webp",
+        "sha256": "21e70a4e906622da26c096bbfa4c9b091028ebd765f89f274f18fa800fc52429",
+        "author": "Bernard DUPONT from FRANCE / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Egret_%28Ardea_alba%29_%2825562005404%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Great_Egret_%28Ardea_alba%29_%2825562005404%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Большая белая цапля: общий боковой вид птицы в воде.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-13",
+      "articleId": "ru-gbif-8104397",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1114063012,
+      "sourceWikitextSha256": "ad09e43b2ccfd62a79e8a21173a843b9f7822300f55ed9e079cd694182cd7159",
+      "originalSHA1": "edc48a85828e5b19c5d31e7a68e21f8d9a19ef59",
+      "originalSHA256": "522a521866e198ab8cc0234b99ed3921e6daebaf7f3a9788dc4358574d14a2d2",
+      "newSHA256": "c7ad163ce7a64aa131b973e77fdc0cd06d9c8ca6dc03cf24a316a2d065af9ed2",
+      "bytes": 267192,
+      "dimensions": [
+        1600,
+        1329
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/c7ad163ce7a64aa131b973e77fdc0cd06d9c8ca6dc03cf24a316a2d065af9ed2.webp",
+        "sha256": "c7ad163ce7a64aa131b973e77fdc0cd06d9c8ca6dc03cf24a316a2d065af9ed2",
+        "author": "Joe Pell / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carduelis_cannabina_-England_-male-8.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Carduelis_cannabina_-England_-male-8.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Коноплянка: взрослый самец, боковой вид оперения и клюва.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-07",
+      "articleId": "ru-gbif-3121319",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1066312250,
+      "sourceWikitextSha256": "e7c298d796750d6133e4840e7486ad54f7644163b795a1159301c0deabc1cc5e",
+      "originalSHA1": "3758de32d9f29626714634779f9ef62080c6a343",
+      "originalSHA256": "33812b15109d7eb8da92f22777c7ab9dfc967207b6709ecf5122c96dd7e493cd",
+      "newSHA256": "fcda40fe08a25f5e6713ed7c8c47465c5f241e5919e7af87ba2f326e174f314a",
+      "bytes": 479066,
+      "dimensions": [
+        960,
+        1280
+      ],
+      "quality": 85,
+      "credit": {
+        "assetPath": "knowledge/photos/fcda40fe08a25f5e6713ed7c8c47465c5f241e5919e7af87ba2f326e174f314a.webp",
+        "sha256": "fcda40fe08a25f5e6713ed7c8c47465c5f241e5919e7af87ba2f326e174f314a",
+        "author": "David Monniaux / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Artemisia_absinthium_P1210748.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Artemisia_absinthium_P1210748.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Полынь горькая: общий вид растения с серебристо-зелёными листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-15",
+      "articleId": "ru-gbif-5341297",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1163508296,
+      "sourceWikitextSha256": "13140aac50aa556850c7473ceb7350c5952eb2105f5efe15af23096bab06ec6a",
+      "originalSHA1": "f4d43480292acac0da7b996ff6e994cb4d0ac890",
+      "originalSHA256": "e4a37e40e232181bd23b045a005bc3c0a9abe8a6b71c575e4fbd199b7ff96d10",
+      "newSHA256": "9c2796a5f3c5e6f78a3edab46953eecadd9b33967c41d7ae6b510333ca0b6089",
+      "bytes": 82352,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/9c2796a5f3c5e6f78a3edab46953eecadd9b33967c41d7ae6b510333ca0b6089.webp",
+        "sha256": "9c2796a5f3c5e6f78a3edab46953eecadd9b33967c41d7ae6b510333ca0b6089",
+        "author": "Ivar Leidus / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prunella_vulgaris_-_harilik_k%C3%A4bihein.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Prunella_vulgaris_-_harilik_k%C3%A4bihein.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Черноголовка обыкновенная: крупный вид цветущего побега.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-19",
+      "articleId": "ru-gbif-5231240",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1224588134,
+      "sourceWikitextSha256": "70d39454f08cc39603094a42e581c925b54a601edc9ac3a20057addaf4437824",
+      "originalSHA1": "869823783714645bc1e2f6024e3319dbd6ce017b",
+      "originalSHA256": "8760a53f795adc3a5ffe66ef6985545efa1c54db08a926606c42793a13740ca0",
+      "newSHA256": "09290d4afd8a3206c912d02395f99f318900ea88e7888412e677c81d2af30e9a",
+      "bytes": 139292,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/09290d4afd8a3206c912d02395f99f318900ea88e7888412e677c81d2af30e9a.webp",
+        "sha256": "09290d4afd8a3206c912d02395f99f318900ea88e7888412e677c81d2af30e9a",
+        "author": "Andreas Trepte / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_wheatear_Oenanthe_oenanthe.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Northern_wheatear_Oenanthe_oenanthe.jpg",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "description": "Обыкновенная каменка: самка, боковой вид.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-22",
+      "articleId": "ru-gbif-2928390",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1218751483,
+      "sourceWikitextSha256": "839b29b6d935c148e351cd8b21064931e5502dd0366f128cbd7db8a8511dc45d",
+      "originalSHA1": "061d3d4c69765304df9b8d13a70bbea374d07689",
+      "originalSHA256": "97a0cf1049ad4e5dd38a93dc5e118f56e573309104217b8dcc957d503f9342ea",
+      "newSHA256": "128b866ea17c7cd7d1ed2ed21726d4a76db90dd923a043ce06cb38db62ac8f0f",
+      "bytes": 189596,
+      "dimensions": [
+        1600,
+        1152
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/128b866ea17c7cd7d1ed2ed21726d4a76db90dd923a043ce06cb38db62ac8f0f.webp",
+        "sha256": "128b866ea17c7cd7d1ed2ed21726d4a76db90dd923a043ce06cb38db62ac8f0f",
+        "author": "Svklimkin / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Convolvulus_arvensis_11.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Convolvulus_arvensis_11.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Вьюнок полевой: два раскрывшихся розоватых цветка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/03ed0915b829e0f9a049170458f0d60a869b65f7b7f2152e200b8a1077ca362b.webp",
+            "sha256": "03ed0915b829e0f9a049170458f0d60a869b65f7b7f2152e200b8a1077ca362b",
+            "author": "W. Bulach / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_2050_Ackerwinde_%28Convolvulus_arvensis%29.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/00_2050_Ackerwinde_%28Convolvulus_arvensis%29.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Вьюнок полевой: белые цветки, листья и вьющиеся стебли.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "batch-28",
+      "articleId": "ru-gbif-2928390",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 735464415,
+      "sourceWikitextSha256": "7429b4c6ec5f950e6051ba93117f686a79c745ec9d0922c331f4198c39b2821a",
+      "originalSHA1": "bf99270015b8c8d9e3f677252d116110fa74ee0f",
+      "originalSHA256": "3798ae95c4520644f4c00a87c68353ce6192416dddac187da7e045f07d1f9311",
+      "newSHA256": "03ed0915b829e0f9a049170458f0d60a869b65f7b7f2152e200b8a1077ca362b",
+      "bytes": 498388,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 88,
+      "credit": {
+        "assetPath": "knowledge/photos/03ed0915b829e0f9a049170458f0d60a869b65f7b7f2152e200b8a1077ca362b.webp",
+        "sha256": "03ed0915b829e0f9a049170458f0d60a869b65f7b7f2152e200b8a1077ca362b",
+        "author": "W. Bulach / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_2050_Ackerwinde_%28Convolvulus_arvensis%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/00_2050_Ackerwinde_%28Convolvulus_arvensis%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Вьюнок полевой: белые цветки, листья и вьющиеся стебли.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-14",
+      "articleId": "ru-gbif-3033623",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1290459478,
+      "sourceWikitextSha256": "7163a15893d9a4c9cf973e9257b01c032a3fa2062c8d125c5ba9bea59a6284de",
+      "originalSHA1": "95ad0ddbc4f66a8c3f5b38392964e6db986828cf",
+      "originalSHA256": "458120e0e30c2fe3e9e5e38bb5c6fc1e507654a6d16bb2326fa4b743f9225723",
+      "newSHA256": "95db1b6033b494b3df1c7b7748242b935d60b56a18a548ae22035933ff59796f",
+      "bytes": 348100,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/95db1b6033b494b3df1c7b7748242b935d60b56a18a548ae22035933ff59796f.webp",
+        "sha256": "95db1b6033b494b3df1c7b7748242b935d60b56a18a548ae22035933ff59796f",
+        "author": "Funkervogt / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koniklec_otev%C5%99en%C3%BD_%28Pulsatilla_patens%29.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Koniklec_otev%C5%99en%C3%BD_%28Pulsatilla_patens%29.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Прострел раскрытый: группа цветков с жёлтыми тычинками и опушёнными стеблями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-23",
+      "articleId": "ru-gbif-9701857",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1312273885,
+      "sourceWikitextSha256": "4ff846e39f724c27d442f1bbb552e516535612219ba1727a1320d911219fe42e",
+      "originalSHA1": "9d3d836aaa5f9b1ef3951880ebdaaffde429ae60",
+      "originalSHA256": "bd0c0a7acefb18dccd8adbe7318b69daa288df06735e325624030fb86fb742be",
+      "newSHA256": "a770f500d7a1e01d252d21a8b930ed7a03ad110a483113d4c9e9aa341a4fb7fd",
+      "bytes": 205958,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/a770f500d7a1e01d252d21a8b930ed7a03ad110a483113d4c9e9aa341a4fb7fd.webp",
+        "sha256": "a770f500d7a1e01d252d21a8b930ed7a03ad110a483113d4c9e9aa341a4fb7fd",
+        "author": "Kathy2408 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schafstelze_-_Auenlandschaft_Hohenrode_HA_222_Landkreis_Schaumburg.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Schafstelze_-_Auenlandschaft_Hohenrode_HA_222_Landkreis_Schaumburg.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Жёлтая трясогузка: птица на ветке, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-16",
+      "articleId": "ru-gbif-5231630",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1175940561,
+      "sourceWikitextSha256": "7c30bf0c7fc45fcbdaa33148550f2853bf6282d02a483c2f6ebb49899d788c13",
+      "originalSHA1": "f6d591b92387868a1ded8aed32fa81bb96f7fc85",
+      "originalSHA256": "eaf19bd6352e665d06074cbed9b849ff7af9aebdea91e0f5453563a99ef7a3bb",
+      "newSHA256": "07ced316abc5f207b4a05842b10a1f2ed32fc48ece866f34d1aca6bf96d54e35",
+      "bytes": 257446,
+      "dimensions": [
+        1600,
+        938
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/07ced316abc5f207b4a05842b10a1f2ed32fc48ece866f34d1aca6bf96d54e35.webp",
+        "sha256": "07ced316abc5f207b4a05842b10a1f2ed32fc48ece866f34d1aca6bf96d54e35",
+        "author": "Jyrki Salmi from Finland / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acanthis_flammea%2C_Kotka%2C_Finland_2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Acanthis_flammea%2C_Kotka%2C_Finland_2.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Обыкновенная чечётка: крупный боковой вид, заметны полосатое оперение и красное пятно на темени.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-32",
+      "articleId": "ru-gbif-4486826",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1021380792,
+      "sourceWikitextSha256": "abb26c391e9e7f0e7dee1d29176836f105d52035322ced362ac00636a5dd2fcb",
+      "originalSHA1": "e45fd08866d4d7a95fe4b5dcfc1b284e3287f435",
+      "originalSHA256": "62b2adce80fa220017d1d0d4646e0f0154deacdaa7a5fbad35fa9176b259c8ed",
+      "newSHA256": "5b694aaf0d78d9e67d0669c0c5068c66f0a0ca3f2c9d0adea127ce5015984887",
+      "bytes": 493618,
+      "dimensions": [
+        1600,
+        1374
+      ],
+      "quality": 88,
+      "credit": {
+        "assetPath": "knowledge/photos/5b694aaf0d78d9e67d0669c0c5068c66f0a0ca3f2c9d0adea127ce5015984887.webp",
+        "sha256": "5b694aaf0d78d9e67d0669c0c5068c66f0a0ca3f2c9d0adea127ce5015984887",
+        "author": "hedera.baltica from Wrocław, Poland / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Firebugs_%2852509971860%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Firebugs_%2852509971860%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Клоп-солдатик: взрослая особь и нимфа, различия рисунка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-26",
+      "articleId": "ru-gbif-3113414",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1009864338,
+      "sourceWikitextSha256": "a96a959fa0ae105162e27ea50a4ca8ea4c31218ed89e44fba8629823c0d4fd1c",
+      "originalSHA1": "9e1bdae26ec30bd155334844ccf3f0d4b12490f6",
+      "originalSHA256": "2f71ed623b26c40e5dbe1953005354331575c93457a8df563d2643a2e7550751",
+      "newSHA256": "4d065f1dd033abed0be9f16a75490a85f8bfcc7df1f88749e5b65c54aac437b9",
+      "bytes": 478592,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/4d065f1dd033abed0be9f16a75490a85f8bfcc7df1f88749e5b65c54aac437b9.webp",
+        "sha256": "4d065f1dd033abed0be9f16a75490a85f8bfcc7df1f88749e5b65c54aac437b9",
+        "author": "AnRo0002 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200701Cirsium_arvense1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/20200701Cirsium_arvense1.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Бодяк полевой: группа цветущих побегов с розоватыми корзинками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-31",
+      "articleId": "ru-gbif-2480487",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1032243038,
+      "sourceWikitextSha256": "a0c6ebd179cf640521a6e99611945d7c9db487bb29c96b7ea80316dc80408c90",
+      "originalSHA1": "016ceab0e194a3effe432858362ba03a582b1795",
+      "originalSHA256": "c37fbaa63046226244c650844fcf44640329e2e2bee31abe95e3c5a8258e9c0d",
+      "newSHA256": "7f6b15bc762bb22cddf5a153e01816bcdbbc061cbc9d21ec83702b8228b45873",
+      "bytes": 100504,
+      "dimensions": [
+        1600,
+        1070
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/7f6b15bc762bb22cddf5a153e01816bcdbbc061cbc9d21ec83702b8228b45873.webp",
+        "sha256": "7f6b15bc762bb22cddf5a153e01816bcdbbc061cbc9d21ec83702b8228b45873",
+        "author": "Александр Чегодаев / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circus_cyaneus_265961899.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Circus_cyaneus_265961899.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Полевой лунь: птица в полёте, вид крыла и оперения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-38",
+      "articleId": "ru-gbif-2493145",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1320325550,
+      "sourceWikitextSha256": "50673ac9e5e87b5571487fb0582b80fb0581750b94e2de48fbd7b48263fd6440",
+      "originalSHA1": "e903760aa8d926534f93954e08ae0d51057cd587",
+      "originalSHA256": "e81d37e5b1000adad1acfcebd54ce65c8856d059b3fad5464cd9195f4fc33a68",
+      "newSHA256": "cd2ae223cb5e94caf21a64c7a3a7bbf6c7ad4f92af2e6463c83475b91ab5e168",
+      "bytes": 75624,
+      "dimensions": [
+        1600,
+        1144
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/cd2ae223cb5e94caf21a64c7a3a7bbf6c7ad4f92af2e6463c83475b91ab5e168.webp",
+        "sha256": "cd2ae223cb5e94caf21a64c7a3a7bbf6c7ad4f92af2e6463c83475b91ab5e168",
+        "author": "Tisha Mukherjee / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blyth%27s_Reed_Warbler_in_Baruipur_December_2024_by_Tisha_Mukherjee_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Blyth%27s_Reed_Warbler_in_Baruipur_December_2024_by_Tisha_Mukherjee_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Садовая камышовка: боковой вид птицы и клюва.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-11",
+      "articleId": "ru-gbif-9039392",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1119817133,
+      "sourceWikitextSha256": "34ff3950bb5492464ce06aa1616918529abea5b4c850460c981432e9db95779d",
+      "originalSHA1": "494f529255827efac589d087ac90831cf505b2d7",
+      "originalSHA256": "d0914599024497841af016635cdc8dbe7851bd36ae188e65a40c7ea5c0b344b4",
+      "newSHA256": "200b5a3b48b90d2eec1feb0c4227d1cc1a43ca61d9d834fa27895a5777e2c2cb",
+      "bytes": 261128,
+      "dimensions": [
+        1201,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/200b5a3b48b90d2eec1feb0c4227d1cc1a43ca61d9d834fa27895a5777e2c2cb.webp",
+        "sha256": "200b5a3b48b90d2eec1feb0c4227d1cc1a43ca61d9d834fa27895a5777e2c2cb",
+        "author": "H. Zell / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galium_mollugo_002.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Galium_mollugo_002.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Подмаренник мягкий: крупный вид белых цветков и бутонов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-27",
+      "articleId": "ru-gbif-2480482",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 886273391,
+      "sourceWikitextSha256": "179787e84089e6a5f6592ba4fd9e84fa9d0c253f0dde36a8b20bc4d68ccf9f9b",
+      "originalSHA1": "ae557722baa2dcd687f5be736fa3a9474983d957",
+      "originalSHA256": "e1c7d304dbab69b2b522f69ef2e0f5494fc47117e13c63d9b13944f7fb8ae3ae",
+      "newSHA256": "20fcc68b66caed1c18f56e383c4a41566281e029c1f0857e973f1bc1fd810892",
+      "bytes": 83232,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/20fcc68b66caed1c18f56e383c4a41566281e029c1f0857e973f1bc1fd810892.webp",
+        "sha256": "20fcc68b66caed1c18f56e383c4a41566281e029c1f0857e973f1bc1fd810892",
+        "author": "Pierre-Marie Epiney / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Busard_des_roseaux_Circus_aeruginosus_DSC_3073-p_%2848841507981%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Busard_des_roseaux_Circus_aeruginosus_DSC_3073-p_%2848841507981%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Болотный лунь: птица в полёте, вид крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-34",
+      "articleId": "ru-gbif-3642949",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1162423274,
+      "sourceWikitextSha256": "c9830ee0dc9a00102c5f526abe140cfd204ccc697a85b0effa232ec86f6378a9",
+      "originalSHA1": "9c371f7f9876127739686e7d65d9e4839f640f59",
+      "originalSHA256": "b0d09e0b9f64cfb450be59a5c4fd2bf3fdb65e4b0faa2fa7419f9604377e8b7e",
+      "newSHA256": "ae1b2e6bd6c68964794f443855fd922ad1813f0434986075a4fb2f45a456e1f3",
+      "bytes": 453838,
+      "dimensions": [
+        1600,
+        1065
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ae1b2e6bd6c68964794f443855fd922ad1813f0434986075a4fb2f45a456e1f3.webp",
+        "sha256": "ae1b2e6bd6c68964794f443855fd922ad1813f0434986075a4fb2f45a456e1f3",
+        "author": "Sam Thomas / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heracleum_sosnowskyi%2C_Truso_Gorge%2C_Georgia_%2852330857616%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Heracleum_sosnowskyi%2C_Truso_Gorge%2C_Georgia_%2852330857616%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Борщевик Сосновского: общий вид крупных листьев и белых зонтиков. Не прикасаться.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-33",
+      "articleId": "ru-gbif-2498027",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 986888968,
+      "sourceWikitextSha256": "bdd85d19be7dcb33440eb35fd1513fa53432ca9bb2916e3172f207d2868b937f",
+      "originalSHA1": "79efa6e33ab3a26d2f7ccdb1a1c21eb24da547c4",
+      "originalSHA256": "ef6957c43b46ef98cbc5a4093af3fa043aec06ef79f36cc68c635268ad8b02f6",
+      "newSHA256": "d17119754e149a96d52f0ae6913eb89b1e4935fd66eef7e5f1d64c7cf41d62ac",
+      "bytes": 496716,
+      "dimensions": [
+        1600,
+        1065
+      ],
+      "quality": 84,
+      "credit": {
+        "assetPath": "knowledge/photos/d17119754e149a96d52f0ae6913eb89b1e4935fd66eef7e5f1d64c7cf41d62ac.webp",
+        "sha256": "d17119754e149a96d52f0ae6913eb89b1e4935fd66eef7e5f1d64c7cf41d62ac",
+        "author": "Hobbyfotowiki / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anser_fabalis_fabalis_%28Taiga_Bean_Goose%29%2C_Naturschutzgebiet_Schellbruch%2C_L%C3%BCbeck%2C_Germany.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Anser_fabalis_fabalis_%28Taiga_Bean_Goose%29%2C_Naturschutzgebiet_Schellbruch%2C_L%C3%BCbeck%2C_Germany.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Гуменник: общий боковой вид птицы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 84; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-29",
+      "articleId": "ru-gbif-5367246",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1037880133,
+      "sourceWikitextSha256": "7ba1ede2c22ce2c46e2a1be12fc4869aa52f73739441012d7b9e07d5f74f2bef",
+      "originalSHA1": "024ded546daa00d7430f1a6089c3fb7a0adeb026",
+      "originalSHA256": "2b3583836e35f42b08bf048b45e28ce2e6a5b9ed1af959289daf539ad592ec2d",
+      "newSHA256": "6c099c1d3816a502ddbbd64334e40f6abade21c150593ae5f34fc32f49d53b55",
+      "bytes": 127852,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/6c099c1d3816a502ddbbd64334e40f6abade21c150593ae5f34fc32f49d53b55.webp",
+        "sha256": "6c099c1d3816a502ddbbd64334e40f6abade21c150593ae5f34fc32f49d53b55",
+        "author": "Kyle Nessen / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Argentina_anserina_14541485.jpeg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Argentina_anserina_14541485.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Лапчатка гусиная: крупный вид жёлтого цветка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-05",
+      "articleId": "ru-gbif-5356704",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1052858162,
+      "sourceWikitextSha256": "58d724bd6db3d7cc8144d80c11c469bbf3b239651993283765aaaa3bf8c2252c",
+      "originalSHA1": "d62af8efc22e7d437da51ba81320fd4f310fcc59",
+      "originalSHA256": "0891a9d4e564edb96ae7edf4ab67cc160ad5512534f7de3caa5b4658b388b3f4",
+      "newSHA256": "3364b6acb7e99b107cb5d5aff2a6950b8065aba38aab87bf69c21462c44b544e",
+      "bytes": 448956,
+      "dimensions": [
+        1500,
+        1000
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/3364b6acb7e99b107cb5d5aff2a6950b8065aba38aab87bf69c21462c44b544e.webp",
+        "sha256": "3364b6acb7e99b107cb5d5aff2a6950b8065aba38aab87bf69c21462c44b544e",
+        "author": "Prazak / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lathyrus_vernus.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Lathyrus_vernus.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Чина весенняя: цветущие побеги с листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}
