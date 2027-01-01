@@ -46,6 +46,13 @@ class ReleaseV102SettingsLicensesAccessUiTest {
             compose.onNodeWithTag("credits-$name").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
         }
         fun findEntry(text: String) {
+            // The grouped credits are read on Dispatchers.IO. Wait for the actual list,
+            // not merely the dialog composition, before testing scroll reachability.
+            compose.waitUntil(20_000) {
+                compose.onAllNodesWithTag("credit-list").fetchSemanticsNodes().isNotEmpty() &&
+                    compose.onAllNodesWithText("Читаем локальные ресурсы…").fetchSemanticsNodes().isEmpty()
+            }
+            compose.onAllNodesWithText("Не удалось прочитать часть источников.").assertCountEquals(0)
             compose.onNodeWithTag("credit-list").performScrollToNode(hasText(text))
             compose.onNodeWithText(text).assertExists()
         }
