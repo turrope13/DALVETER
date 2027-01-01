@@ -1,0 +1,430 @@
+{
+  "revision": 101,
+  "photos": 887,
+  "covers": 754,
+  "factsTotal": 878,
+  "photoCounts": {
+    "3": 47,
+    "2": 39,
+    "1": 668,
+    "0": 254
+  },
+  "photoRecords": [
+    {
+      "key": "wildlife-33",
+      "articleId": "birds-fieldfare",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1252311407,
+      "sourceWikitextSha256": "9ded176148ae753db2a4b6a7acb98bccc5b0c638a5d516d489a9cd9bccf4302c",
+      "originalSHA1": "6f65b1a9c28e615d6c506863bb1639b7edbd8154",
+      "originalSHA256VerifiedOnPC": "df60b1f628a2d31e26e6b6727e8acb3b4a40aa85b149b7d1883a709ba6c8ca8b",
+      "originalBytesVerifiedOnPC": 1224631,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "9a2babfc48b3f8cfc8105e5b63648d041bf2e640857da208733b66cb0db8fedd",
+      "bytes": 307216,
+      "dimensions": [
+        1600,
+        1381
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/9a2babfc48b3f8cfc8105e5b63648d041bf2e640857da208733b66cb0db8fedd.webp",
+        "sha256": "9a2babfc48b3f8cfc8105e5b63648d041bf2e640857da208733b66cb0db8fedd",
+        "author": "gailhampshire from Cradley, Malvern, U.K / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fieldfare._Turdus_pilaris._-_Flickr_-_gailhampshire.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Fieldfare._Turdus_pilaris._-_Flickr_-_gailhampshire.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Рябинник на ветке; вид спереди и сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-10",
+      "articleId": "birds-goldeneye",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1131088086,
+      "sourceWikitextSha256": "e84b809eb46faa2c0d25ff714d510b8d3cf364601b63030c65d51b930e39d266",
+      "originalSHA1": "a3b9ed80b2b0f4cc9565d659c6aacf1459e61fe9",
+      "originalSHA256VerifiedOnPC": "c9000e0cffe9cf1d652da5eafe559a35cb331b2753e4e9e2c798fbfaf41112ac",
+      "originalBytesVerifiedOnPC": 1418084,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e9afddd468731ee04257f1828868ecba031c74016e4af13cd7945d5eb03ebd8d",
+      "bytes": 301816,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/e9afddd468731ee04257f1828868ecba031c74016e4af13cd7945d5eb03ebd8d.webp",
+        "sha256": "e9afddd468731ee04257f1828868ecba031c74016e4af13cd7945d5eb03ebd8d",
+        "author": "Gzen92 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garrot_%C3%A0_%C5%93il_d%27or_(Bucephala_clangula).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Garrot_%C3%A0_%C5%93il_d%27or_%28Bucephala_clangula%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Обыкновенный гоголь на мелководье.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-15",
+      "articleId": "birds-goosander",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1232578130,
+      "sourceWikitextSha256": "b1d4b4398924910a38cf18ec1b3c61d85fc1dd16734aaf70add28552e7b208b6",
+      "originalSHA1": "f51fd14729cebc01aec56016618abc2b26acc4b4",
+      "originalSHA256VerifiedOnPC": "b5da76e862729452df1be39430f287714ea5dd57e81e4982d58398c1a363268b",
+      "originalBytesVerifiedOnPC": 2993708,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f67a9f3a39e497511c95afcbeb22221c3450a0605d6382762c413e402ff2e042",
+      "bytes": 189220,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/f67a9f3a39e497511c95afcbeb22221c3450a0605d6382762c413e402ff2e042.webp",
+        "sha256": "f67a9f3a39e497511c95afcbeb22221c3450a0605d6382762c413e402ff2e042",
+        "author": "Kalispera Dell / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mergus_merganser_arrived_in_Dresden_Park_114995019.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Mergus_merganser_arrived_in_Dresden_Park_114995019.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Самец большого крохаля на воде.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-12",
+      "articleId": "birds-tufted-duck",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1256559811,
+      "sourceWikitextSha256": "229e2b2385af7893e8763fd8c07e8670f96115e322440279e2234998d16d66c4",
+      "originalSHA1": "01c902a7dc37ebc8e4463a3f067986644dd32648",
+      "originalSHA256VerifiedOnPC": "9cbebb1a788169125e8d45b1bd46396286eaef5aa67b94b3ed4ad9008deeae38",
+      "originalBytesVerifiedOnPC": 3329782,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1610b9cc8147e88639c693734409e20f29e4e3675796a4e14427e298962a49f6",
+      "bytes": 101566,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/1610b9cc8147e88639c693734409e20f29e4e3675796a4e14427e298962a49f6.webp",
+        "sha256": "1610b9cc8147e88639c693734409e20f29e4e3675796a4e14427e298962a49f6",
+        "author": "Alexis Lours / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aythya_fuligula_(male)_2022_03_20.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Aythya_fuligula_%28male%29_2022_03_20.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Самец хохлатой чернети.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-09",
+      "articleId": "birds-teal",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1031541213,
+      "sourceWikitextSha256": "1691ec2957bc62c477d9a1107c5582911303d190443b067106a8e45ab6bdd7e8",
+      "originalSHA1": "1eed8c0922398f496dc1ee53064b9bd6580fc505",
+      "originalSHA256VerifiedOnPC": "aff6491e993bfbcfce2be2ee5096dd74dfae929a69898b09c6d1869e720a6072",
+      "originalBytesVerifiedOnPC": 3419892,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1d54c50452ec4dd0536cc5893c60de8709b3649a4f53dc2c9a69c7d4f4d25c26",
+      "bytes": 120212,
+      "dimensions": [
+        1600,
+        811
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/1d54c50452ec4dd0536cc5893c60de8709b3649a4f53dc2c9a69c7d4f4d25c26.webp",
+        "sha256": "1d54c50452ec4dd0536cc5893c60de8709b3649a4f53dc2c9a69c7d4f4d25c26",
+        "author": "Pierre-Marie Epiney / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couple_de_sarcelles_d%27hiver_Anas_crecca,_aDSC_1521_(50997235559).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Couple_de_sarcelles_d%27hiver_Anas_crecca%2C_aDSC_1521_%2850997235559%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Самец и самка чирка-свистунка на воде.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-13",
+      "articleId": "birds-tufted-duck",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1256559816,
+      "sourceWikitextSha256": "22d5854f2f41293c6f50f9f273049f6563e5bcb7dc3e9c7fb23370f67f01e964",
+      "originalSHA1": "648a1b41184fa9db1d550ff3139e883f46802247",
+      "originalSHA256VerifiedOnPC": "2a1a7957116ec25c8329571442e2bb8c38d1d79993d0e919a8d86255ff2826e6",
+      "originalBytesVerifiedOnPC": 3585987,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "94a0bfb6d34edbdfc945b892216f0eabf88d0a5904f6d403d1bf112ea458bb9e",
+      "bytes": 118812,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/94a0bfb6d34edbdfc945b892216f0eabf88d0a5904f6d403d1bf112ea458bb9e.webp",
+        "sha256": "94a0bfb6d34edbdfc945b892216f0eabf88d0a5904f6d403d1bf112ea458bb9e",
+        "author": "Alexis Lours / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aythya_fuligula_2022_03_20.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Aythya_fuligula_2022_03_20.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Самка хохлатой чернети.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-17",
+      "articleId": "birds-black-grouse",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 932840402,
+      "sourceWikitextSha256": "78b2013e54f86381ffb2490ec5b8efa63a02cf03ed2108ce64e9fb3e84e832d3",
+      "originalSHA1": "07f33ecd13c1214bf11d9b25cc06b6a3ec27f527",
+      "originalSHA256VerifiedOnPC": "0e13e8f14c115d429fef6e067bd2c60957a8fb4338dc513a6a74c5199a7416ed",
+      "originalBytesVerifiedOnPC": 3809070,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "c5a8060013f9e97730fafc8f0142e69b8fa535cfa314d69fdad4ff8244912cb3",
+      "bytes": 412678,
+      "dimensions": [
+        1600,
+        1068
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/c5a8060013f9e97730fafc8f0142e69b8fa535cfa314d69fdad4ff8244912cb3.webp",
+        "sha256": "c5a8060013f9e97730fafc8f0142e69b8fa535cfa314d69fdad4ff8244912cb3",
+        "author": "Pierre-Marie Epiney / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T%C3%A9tras_lyre_Lyrurus_tetrix_DSC_1354_(52888947808).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/T%C3%A9tras_lyre_Lyrurus_tetrix_DSC_1354_%2852888947808%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Два взрослых самца тетерева; различимы белые участки крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-08",
+      "articleId": "birds-teal",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1234680564,
+      "sourceWikitextSha256": "49aa6a5e137a3233f818c115af2a4c2e92a403bc993a8e467fad4fbeab8a8538",
+      "originalSHA1": "99fc78d7ccd46265011da2238d0c5d5091318bc9",
+      "originalSHA256VerifiedOnPC": "414863477446ef5d55b0e224527d3675a52c34f5db6a080c05ce43eca1e9f380",
+      "originalBytesVerifiedOnPC": 4174702,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "8184766800c6b8635bfa857da26d4183514b55c9e486f1aaf7a6787cd65bac40",
+      "bytes": 56724,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/8184766800c6b8635bfa857da26d4183514b55c9e486f1aaf7a6787cd65bac40.webp",
+        "sha256": "8184766800c6b8635bfa857da26d4183514b55c9e486f1aaf7a6787cd65bac40",
+        "author": "Dr. Raju Kasambe / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Common_Teal_male_Anas_crecca_by_Dr._Raju_Kasambe_DSCN3226_(21).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Eurasian_Common_Teal_male_Anas_crecca_by_Dr._Raju_Kasambe_DSCN3226_%2821%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чирок-свистунок, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-06",
+      "articleId": "bird-great-spotted-woodpecker",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1200901847,
+      "sourceWikitextSha256": "88dc45797e1ab5c1112921140379eacdff204ac44f6930eed3de70a0d9d57abb",
+      "originalSHA1": "9c185ac0d1bbc8a804bfc2e0287c45fe3f69bce6",
+      "originalSHA256VerifiedOnPC": "593c8cadc9cb77be6a583ada769d96f570ad8e47cd95f54874b868262dea2190",
+      "originalBytesVerifiedOnPC": 4757265,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e151afd1f5dc8add8a1a06ce5c1ff008a66921e3c1aed44a581fea6f24e70694",
+      "bytes": 270980,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/e151afd1f5dc8add8a1a06ce5c1ff008a66921e3c1aed44a581fea6f24e70694.webp",
+        "sha256": "e151afd1f5dc8add8a1a06ce5c1ff008a66921e3c1aed44a581fea6f24e70694",
+        "author": "Sillerkiil / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dendrocopos_major_Great_Spotted_Woodpecker_juvenile,_in_K%C3%B5rvemaa,_Estonia_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Dendrocopos_major_Great_Spotted_Woodpecker_juvenile%2C_in_K%C3%B5rvemaa%2C_Estonia_1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Молодой большой пёстрый дятел на земле.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-16",
+      "articleId": "birds-black-grouse",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 977116200,
+      "sourceWikitextSha256": "675d51f3226aec8e7845aa859bb9da92a8348359f6ac6a48ab83687d44787e4d",
+      "originalSHA1": "9f9c104d2f9fe340f843a57ed810bbd15942ac93",
+      "originalSHA256VerifiedOnPC": "c1cbe62a291e478cdc53fb45645b5e1370fe8f8c20141e58322ad3bdc53b8bf2",
+      "originalBytesVerifiedOnPC": 5650201,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ee688699e0ce9379308c2b22c74440d900e87bdf92f814e738c0827bfd3957b7",
+      "bytes": 333004,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ee688699e0ce9379308c2b22c74440d900e87bdf92f814e738c0827bfd3957b7.webp",
+        "sha256": "ee688699e0ce9379308c2b22c74440d900e87bdf92f814e738c0827bfd3957b7",
+        "author": "Pierre-Marie Epiney / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T%C3%A9tras_lyre_Lyrurus_tetrix_DSC_1328_(52888501166).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/T%C3%A9tras_lyre_Lyrurus_tetrix_DSC_1328_%2852888501166%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Самец тетерева, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-01",
+      "articleId": "bird-capercaillie",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1191845979,
+      "sourceWikitextSha256": "9e4e2b101d8b0d19c120a76042bd62756e9f33dd845c5f7e07bac9caa0f61fc8",
+      "originalSHA1": "0e51ecff185211a1ebde484071de8956596b0620",
+      "originalSHA256VerifiedOnPC": "47b072b75a4d6ed57776b00a964a5de7ed3d94748ba3e7959b6d47c9a05ebe1d",
+      "originalBytesVerifiedOnPC": 5676798,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f1bca8d84652d981d991b420c72a6db70bd55386ed0dfe74039a6a3bb9a84833",
+      "bytes": 361730,
+      "dimensions": [
+        1600,
+        1455
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/f1bca8d84652d981d991b420c72a6db70bd55386ed0dfe74039a6a3bb9a84833.webp",
+        "sha256": "f1bca8d84652d981d991b420c72a6db70bd55386ed0dfe74039a6a3bb9a84833",
+        "author": "Jaan Künnap / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metsis_ehk_m%C3%B5tus_(Tetrao_urogallus),_Euroopa_suurim_kanaline_2012.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Metsis_ehk_m%C3%B5tus_%28Tetrao_urogallus%29%2C_Euroopa_suurim_kanaline_2012.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Самец глухаря с расправленным хвостом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-22",
+      "articleId": "birds-raven",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1152020007,
+      "sourceWikitextSha256": "962f80d69d9b6a7ee6f9d53dddea8134d0ac5ad8803f37d74ee8fee5ff6c5660",
+      "originalSHA1": "a2c29eab4242c5ce6dd6d3021de1277047d45afe",
+      "originalSHA256VerifiedOnPC": "652cdc933a06b30d2f410ac1c64967462a5772c3a15347a86db2db7c24c21942",
+      "originalBytesVerifiedOnPC": 6612811,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "5e3b86dc526b3c2a713942b7c63ac1658445aa8133b49d7dc5dbcf46d759b5a5",
+      "bytes": 221920,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/5e3b86dc526b3c2a713942b7c63ac1658445aa8133b49d7dc5dbcf46d759b5a5.webp",
+        "sha256": "5e3b86dc526b3c2a713942b7c63ac1658445aa8133b49d7dc5dbcf46d759b5a5",
+        "author": "Grendelkhan / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corvus_corax_group_near_puddle_at_Bonny_Doon_Beach.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Corvus_corax_group_near_puddle_at_Bonny_Doon_Beach.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Группа воронов на берегу у воды.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-07",
+      "articleId": "bird-great-spotted-woodpecker",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1284082061,
+      "sourceWikitextSha256": "4c1ac2c95ee563c6ee47c5e9b4b1bf8547496cda04c7c68b55f228fc2a8abe22",
+      "originalSHA1": "c57c02e388452f3fe32dd12e4bb6f7ed3d97711c",
+      "originalSHA256VerifiedOnPC": "411518cf332cae428f6db4a282bd0cef3327979aa92c9596a744c0edc8700602",
+      "originalBytesVerifiedOnPC": 7407706,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "b7632999afa8c517d6e27fbb147e9e3db2e3a1188419135322a2300e25c46427",
+      "bytes": 160356,
+      "dimensions": [
+        1143,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/b7632999afa8c517d6e27fbb147e9e3db2e3a1188419135322a2300e25c46427.webp",
+        "sha256": "b7632999afa8c517d6e27fbb147e9e3db2e3a1188419135322a2300e25c46427",
+        "author": "cazalegg / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Spotted_Woodpecker_-_Dendrocopos_major_-_Juvenile5.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Great_Spotted_Woodpecker_-_Dendrocopos_major_-_Juvenile5.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Молодой большой пёстрый дятел на ветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}

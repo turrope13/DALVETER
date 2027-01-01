@@ -1,0 +1,1 @@
+R101 candidate: 13 distinct licensed bird gallery photos, 9 exact species, 4 completed three-photo galleries. Original bytes individually verified on PC, independently normalized visual and existing-cover comparisons; dHash 16..45 and male/female visually distinct. R100 base, 878 facts preserved. No APK.
