@@ -1,0 +1,52 @@
+name: DALVETER V694 exact authoritative Commons file revision provenance only
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v694-photo-revisions-20270101']
+    paths: ['.github/workflows/petro-v694-encyclopedia-photo-revisions.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Query 34 pinned MediaWiki file revisions in a single bounded request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,pathlib,os,urllib.request,urllib.parse,ssl,hashlib
+          expected=json.loads('{"1272452772": "Geum rivale Kuklik zwis\\u0142y 2023-05-05 02.jpg", "1211711715": "Melilotus officinalis kz05.jpg", "1272504088": "Gevlekte orchis. Orchis (Dactylorhiza maculata subsp. Maculata) 05.jpg", "1056541966": "Phlomoides tuberosa 2016-07-19 2816.jpg", "846822126": "Campanula glomerata Mitterbach 01.JPG", "1140144311": "Stellaria media-IMG 20170213 112325.jpg", "1213405570": "Matricaria discoidea kz11.jpg", "1162516599": "Melampyrum nemorosum - harilik h\\u00e4rghein.jpg", "1302872176": "20260516 Polygonatum odoratum.jpg", "1325917897": "Sisymbrium loeselii kz12.jpg", "1319615164": "Eryngium planum kz23.jpg", "1324958899": "Pimpinella saxifraga subsp. saxifraga sl18.jpg", "966570325": "Rosa acicularis subsp. acicularis var. fennica 2019-06-06 8678.jpg", "1315717018": "Malus domestica Mitterbach 20221027 02.jpg", "1277674099": "(MHNT) Andrena subopaca on Plantago lanceolata.jpg", "1284458097": "Nenzing-Nenzinger Himmel-maidenstears (Silene vulgaris)-02ASD.jpg", "1045365333": "Equisetum pratense JdeM 01.jpg", "1188734615": "Thalictrum minus var. chionophyllum 5.JPG", "1252057576": "Fleurs d\'Origan (Origanum vulgare).jpg", "1226209565": "Sonchus oleraceus kz06.jpg", "1231720377": "Equisetum fluviatile kz11.jpg", "1272453636": "Geum urbanum 2017-04-23 8586.jpg", "1120854515": "Deschampsia cespitosa - 8615263234.jpg", "1272452890": "Geum rivale kz05.jpg", "1287101346": "Campanula glomerata - kerakellukas.jpg", "956932681": "Stellaria media (L.) Vill. (51950522917).jpg", "1249885216": "Fatra 2023 P398 Mala Fatra Melampyrum nemorosum flower.jpg", "1325338180": "Polygonatum odoratum Kokoryczka wonna 2022-05-03 03.jpg", "1293865550": "Korina 2016-06-01 Sisymbrium loeselii 4.jpg", "1232436179": "Eryngium planum kz28.jpg", "1311627575": "Silene vulgaris in Aspen (91171).jpg", "1231721749": "Equisetum pratense kz05.jpg", "1193353288": "Sonchus oleraceus inflorescence 7th Brigade Park Chermside L1030042.jpg", "1201814054": "Deschampsia cespitosa 3223 - Flickr - andrey zharkikh.jpg"}')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          q={'action':'query','format':'json','formatversion':'2','prop':'revisions','revids':'|'.join(expected),'rvprop':'ids|content|sha1|timestamp','rvslots':'main','maxlag':'5'}
+          url='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(q)
+          req=urllib.request.Request(url,headers={'Accept':'application/json','Accept-Encoding':'identity','User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)'})
+          with opener.open(req,timeout=45) as r:
+              assert r.status==200 and r.headers.get_content_type()=='application/json'
+              raw=r.read(2*1024*1024+1)
+          assert len(raw)<=2*1024*1024
+          obj=json.loads(raw);assert 'error' not in obj and 'continue' not in obj,obj.get('error')
+          seen={}
+          for page in obj['query']['pages']:
+              assert page['ns']==6 and page['title'].startswith('File:')
+              for rev in page['revisions']:
+                  rid=str(rev['revid']);assert rid in expected and rid not in seen;assert page['title'].removeprefix('File:').replace('_',' ')==expected[rid].replace('_',' '),(page['title'],expected[rid])
+                  content=rev['slots']['main']['content'];assert isinstance(content,str) and content
+                  seen[rid]={'title':page['title'],'timestamp':rev['timestamp'],'revisionSha1':rev['sha1'],'wikitextSha256':hashlib.sha256(content.encode()).hexdigest()}
+          assert set(seen)==set(expected),(len(seen),len(expected))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v694-receipt';p.mkdir()
+          (p/'commons-exact-revisions.json').write_bytes(raw)
+          (p/'receipt.json').write_text(json.dumps({'count':len(seen),'rawSha256':hashlib.sha256(raw).hexdigest(),'rows':seen},indent=2,ensure_ascii=False))
+          print('V694_EXACT_REVISION_BYTES',len(seen),len(raw),hashlib.sha256(raw).hexdigest(),'NO_ADMISSION')
+          PYCODE
+      - name: Preserve exact public source revision evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v694-commons-exact-revisions
+          path: ${{ runner.temp }}/v694-receipt/
+          retention-days: 1
+          if-no-files-found: error
