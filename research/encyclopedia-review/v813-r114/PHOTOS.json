@@ -1,0 +1,325 @@
+{
+  "revision": 114,
+  "photos": 940,
+  "covers": 780,
+  "factsTotal": 939,
+  "photoCounts": {
+    "3": 68,
+    "2": 24,
+    "1": 688,
+    "0": 228
+  },
+  "photoRecords": [
+    {
+      "key": "gear-10",
+      "articleId": "gear-whistle",
+      "subjectTerm": "emergency whistle",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1180225403,
+      "sourceWikitextSha256": "c12c549d9001d9ce635a8a6e5bc09a4e8f58d8278077586f6150f524160e9fa0",
+      "originalSHA1": "f3f7972a57b4685d1be0ef9ebcde3050c881efe1",
+      "originalSHA256VerifiedOnPC": "13eadbfe709872c200d9df9a92120b949fda4fa9f1fc0bd4c032912b11e9f467",
+      "originalBytesVerifiedOnPC": 4524179,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f40b6c6b36152e6fb5dcad04ebcca20f9c34c6f343b6857f57917470cab0fc9c",
+      "bytes": 484394,
+      "dimensions": [
+        1152,
+        864
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f40b6c6b36152e6fb5dcad04ebcca20f9c34c6f343b6857f57917470cab0fc9c.webp",
+        "sha256": "f40b6c6b36152e6fb5dcad04ebcca20f9c34c6f343b6857f57917470cab0fc9c",
+        "author": "Olgierd Rudak / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BCB_Distress_emergency_whistle_orange_(2026-02-25).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/BCB_Distress_emergency_whistle_orange_%282026-02-25%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Оранжевый сигнальный свисток: два ракурса.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/f14c65cd1da582f5875766e8401ac441fb4e0d45e0fa3400db9ded365dd4d50c.webp",
+            "sha256": "f14c65cd1da582f5875766e8401ac441fb4e0d45e0fa3400db9ded365dd4d50c",
+            "author": "Olgierd (Creative Commons licensed only) / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_rucksack_bucke_--_equipped_with_an_emergency_whistle_(50706158857).jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/A_rucksack_bucke_--_equipped_with_an_emergency_whistle_%2850706158857%29.jpg",
+            "license": "CC-BY-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "description": "Сигнальный свисток, встроенный в пряжку рюкзака.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/d3584854e8e25853992ed2a2fed93470015656ad87dcbe705dd99295de9708b0.webp",
+            "sha256": "d3584854e8e25853992ed2a2fed93470015656ad87dcbe705dd99295de9708b0",
+            "author": "Infrogmation / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metal_whistles_on_lanyards.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Metal_whistles_on_lanyards.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Металлические свистки на темляках; сверху сигнальный свисток.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gear-05",
+      "articleId": "gear-whistle",
+      "subjectTerm": "emergency whistle",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 894780867,
+      "sourceWikitextSha256": "708759aac4049a125d52e4e40fc31e5394d95387c244661e53d280ff6171dbc8",
+      "originalSHA1": "6d0eed77c1cb2ecf8ca3a17b3d17e617600f5550",
+      "originalSHA256VerifiedOnPC": "4621341a66579d32a00fe18f51f5d27ef59508637111794e8c67f0c0a99085e4",
+      "originalBytesVerifiedOnPC": 1402223,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f14c65cd1da582f5875766e8401ac441fb4e0d45e0fa3400db9ded365dd4d50c",
+      "bytes": 492478,
+      "dimensions": [
+        1600,
+        1202
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f14c65cd1da582f5875766e8401ac441fb4e0d45e0fa3400db9ded365dd4d50c.webp",
+        "sha256": "f14c65cd1da582f5875766e8401ac441fb4e0d45e0fa3400db9ded365dd4d50c",
+        "author": "Olgierd (Creative Commons licensed only) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_rucksack_bucke_--_equipped_with_an_emergency_whistle_(50706158857).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/A_rucksack_bucke_--_equipped_with_an_emergency_whistle_%2850706158857%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Сигнальный свисток, встроенный в пряжку рюкзака.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-09",
+      "articleId": "gear-whistle",
+      "subjectTerm": "emergency whistle",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1219113090,
+      "sourceWikitextSha256": "cd3bae973318577e4fd8d44759adbe0a2fbf272362eb28d089e91e2f85aa9f62",
+      "originalSHA1": "7daca9ad3155a72d6df61b0e45dbec284e2b59de",
+      "originalSHA256VerifiedOnPC": "12c97b39dca969d3a686e4b6aadd827103122576dca930e544d38c58c5eca76b",
+      "originalBytesVerifiedOnPC": 11262881,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d3584854e8e25853992ed2a2fed93470015656ad87dcbe705dd99295de9708b0",
+      "bytes": 200546,
+      "dimensions": [
+        1142,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d3584854e8e25853992ed2a2fed93470015656ad87dcbe705dd99295de9708b0.webp",
+        "sha256": "d3584854e8e25853992ed2a2fed93470015656ad87dcbe705dd99295de9708b0",
+        "author": "Infrogmation / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Metal_whistles_on_lanyards.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Metal_whistles_on_lanyards.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Металлические свистки на темляках; сверху сигнальный свисток.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-02",
+      "articleId": "gear-sleeping-pad",
+      "subjectTerm": "Isomatten",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1015444062,
+      "sourceWikitextSha256": "b8f5a7ebbada31843c519624ee0ba90eaaa2926eed0eca204cb1ede4f987c1e8",
+      "originalSHA1": "a2811998609d26155b8499b765c02bfb7d3bba94",
+      "originalSHA256VerifiedOnPC": "faa00f426a59d3e312a7e2e74b6d5ad35dff1ad8718b26472376223edc37ed6c",
+      "originalBytesVerifiedOnPC": 2297922,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "8de3a3647153485ac1b348bedcb91cd52ab1f49095696ea8a14d18781d41faf8",
+      "bytes": 338684,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/8de3a3647153485ac1b348bedcb91cd52ab1f49095696ea8a14d18781d41faf8.webp",
+        "sha256": "8de3a3647153485ac1b348bedcb91cd52ab1f49095696ea8a14d18781d41faf8",
+        "author": "Superbass / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isomatten_selbstaufblasend.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Isomatten_selbstaufblasend.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Самонадувающиеся туристические коврики разных форм.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/97d95004155104544db060eca1765924243813a687b37e65f84eb7cca34a6a47.webp",
+            "sha256": "97d95004155104544db060eca1765924243813a687b37e65f84eb7cca34a6a47",
+            "author": "Mike Burns / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_person_adjusting_a_sleeping_bag_inside_a_tent.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/A_person_adjusting_a_sleeping_bag_inside_a_tent.jpg",
+            "license": "CC-BY-SA-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "description": "Размещение коврика и спального мешка внутри палатки.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gear-06",
+      "articleId": "gear-sleeping-pad",
+      "subjectTerm": "sleeping pad",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1267679339,
+      "sourceWikitextSha256": "121af2f46f8f5011c9aa2276377010af0ff8bbc65117df2e066d64c1f7b185e9",
+      "originalSHA1": "4ba686a0e88b5150e13ad2753184cbec48cfa598",
+      "originalSHA256VerifiedOnPC": "ffc9c34f7d9b9dbb49d84e1953becb3c2bc9d021aefc35ab43b16df70978df9b",
+      "originalBytesVerifiedOnPC": 2219096,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "97d95004155104544db060eca1765924243813a687b37e65f84eb7cca34a6a47",
+      "bytes": 442776,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/97d95004155104544db060eca1765924243813a687b37e65f84eb7cca34a6a47.webp",
+        "sha256": "97d95004155104544db060eca1765924243813a687b37e65f84eb7cca34a6a47",
+        "author": "Mike Burns / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_person_adjusting_a_sleeping_bag_inside_a_tent.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/A_person_adjusting_a_sleeping_bag_inside_a_tent.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Размещение коврика и спального мешка внутри палатки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-11",
+      "articleId": "gear-first-aid-kit",
+      "subjectTerm": "first-aid kit",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1229187958,
+      "sourceWikitextSha256": "5ed3e2a466a91b8fae08fa09d90f6b75d5a20a6c4c9474f342dfd34fee51048a",
+      "originalSHA1": "12e0fffb77b403154ca2cd700021edd9cdf6a4ae",
+      "originalSHA256VerifiedOnPC": "4cd90fe4e844b1f9d39a91145fcca0492fe291dd02fb811438e645ddc23e8dc7",
+      "originalBytesVerifiedOnPC": 2727618,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "44c0adc2ab9fdbfef941f00719a94a34bf4b4d4b9556b66e51405c89aed45c96",
+      "bytes": 327956,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/44c0adc2ab9fdbfef941f00719a94a34bf4b4d4b9556b66e51405c89aed45c96.webp",
+        "sha256": "44c0adc2ab9fdbfef941f00719a94a34bf4b4d4b9556b66e51405c89aed45c96",
+        "author": "Renée Kools / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:First-aid_travel_kit_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/First-aid_travel_kit_1.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Компактная походная аптечка в закрытом футляре, пример комплекта.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-04",
+      "articleId": "gear-gear-check",
+      "subjectTerm": "hiking equipment",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 996215873,
+      "sourceWikitextSha256": "477afbc2c72c91479ca21aab43bb881e01b226624c2aecf28242546d7671c926",
+      "originalSHA1": "98603df16e7607a2860fc6d1cc401f7209a49f83",
+      "originalSHA256VerifiedOnPC": "c644e69d5a819aaf6af57da0ed2b843bbeaae7e73c23576f8d53de49850f7d48",
+      "originalBytesVerifiedOnPC": 2838043,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "b1968fa2cacd83054613b1112aa549ede42e621db3b295207173c9eafdc2d7a1",
+      "bytes": 132724,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b1968fa2cacd83054613b1112aa549ede42e621db3b295207173c9eafdc2d7a1.webp",
+        "sha256": "b1968fa2cacd83054613b1112aa549ede42e621db3b295207173c9eafdc2d7a1",
+        "author": "SGrabarczuk (WMF) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_backpack_with_trekking_poles_and_shoes.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/A_backpack_with_trekking_poles_and_shoes.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Подготовленные к выходу рюкзак, треккинговые палки и обувь.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-08",
+      "articleId": "gear-day-pack",
+      "subjectTerm": "backpack",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1318387501,
+      "sourceWikitextSha256": "7ba89c0385623b6c15a0482bfdad8fe7c7bc1ebf31392e9618d8a32d9ba00f68",
+      "originalSHA1": "0b47dd54168cf678f173f3de5f1cd18bf9bb723a",
+      "originalSHA256VerifiedOnPC": "a7b3569e2d5d329be70660296502a9f3a343c3f02fe8221ad474b1a5b1c9948e",
+      "originalBytesVerifiedOnPC": 4146652,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "8df4a651e1b5bf69cf12c9765ec9ea79184ab591c18c31ebc7142771fb6d1ceb",
+      "bytes": 474332,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/8df4a651e1b5bf69cf12c9765ec9ea79184ab591c18c31ebc7142771fb6d1ceb.webp",
+        "sha256": "8df4a651e1b5bf69cf12c9765ec9ea79184ab591c18c31ebc7142771fb6d1ceb",
+        "author": "Tal Coreth / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cairn_sur_le_Tour_du_Mont_Blanc.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Cairn_sur_le_Tour_du_Mont_Blanc.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Походный рюкзак на привале в горах.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-07",
+      "articleId": "gear-sleeping-bag",
+      "subjectTerm": "sleeping bag",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1267683858,
+      "sourceWikitextSha256": "b40003f4e11b6ef43a09cfd29b3fc731e48bf63ce82006d998ca9a44e09c8ba1",
+      "originalSHA1": "b654ac15bc80a29ab0ce32f47b5ddfbff3f7fdfa",
+      "originalSHA256VerifiedOnPC": "b6bc019693079e2f838d0829e1b64fb9a82e9ff57d4d0487c8567fc4d27811e7",
+      "originalBytesVerifiedOnPC": 5059353,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "fa13df2c7004ec2f4d2245e427dabd567671124fccc96a137771c403d54eecc8",
+      "bytes": 497538,
+      "dimensions": [
+        1440,
+        810
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fa13df2c7004ec2f4d2245e427dabd567671124fccc96a137771c403d54eecc8.webp",
+        "sha256": "fa13df2c7004ec2f4d2245e427dabd567671124fccc96a137771c403d54eecc8",
+        "author": "Steve Bittinger / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tent,_sleeping_bag,_and_backpack.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Tent%2C_sleeping_bag%2C_and_backpack.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Спальный мешок и коврик внутри палатки, рядом рюкзак.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}

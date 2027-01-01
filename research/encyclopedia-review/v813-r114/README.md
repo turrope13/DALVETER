@@ -1,0 +1,1 @@
+R114 candidate: nine licensed hiking equipment photographs for six cards, exact original and independent normalized review. Three photo-only guide revisions preserve exact reviewed supplementary evidence; all other practical guides remain R105. No APK.
