@@ -43,6 +43,15 @@ internal class DynamicalRequestGate(context: Context) {
         return ok
     }
 
+    @Suppress("UNUSED_PARAMETER")
+    fun reserveGps(now: Long, check: () -> Unit): DynamicalAdmission {
+        check()
+        return DynamicalAdmission.Unavailable
+    }
+
+    @Suppress("UNUSED_PARAMETER")
+    fun deferGps(now: Long, retryAfterRaw: String?): Boolean = false
+
     fun reserve(regionId: String, now: Long, check: () -> Unit): DynamicalAdmission {
         check()
         if (!valid(regionId,now)) return DynamicalAdmission.Unavailable
