@@ -1,0 +1,119 @@
+name: DALVETER V385 isolated exact V382 fresh backup descriptor API35 retry
+on:
+  push:
+    branches: ['integration/dalveter-v385-actual-backup-fd-isolated-instrumentation-20270101']
+    paths: ['.github/workflows/petro-v385-actual-backup-fd-isolated-instrumentation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '0954b4247b461a74a7833db3b0e80d6d4a118832' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Require unchanged production helper and two test-only modifications
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = 0954b4247b461a74a7833db3b0e80d6d4a118832
+        test "$(git diff --name-only a5b98de7473cc274714e743060204fa455903d39 HEAD^ | wc -l)" = 2
+        git checkout --detach 0954b4247b461a74a7833db3b0e80d6d4a118832
+        test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupFreshDocument.kt)" = 578682210a4a9e85ae41a6c2fd1dcd352b4b69ac
+        test "$(git rev-parse HEAD:app/build.gradle.kts)" = 10bdad0d8cd56029cd5af073750b827956da2100
+        test "$(git rev-parse HEAD:app/src/androidTest/java/ru/dikora/app/data/backup/FreshBackupDescriptorInstrumentation.kt)" = 956e15acc7c8559908d6e29496b6307c3846e4e1
+        test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = 498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17
+        grep -Fx 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        root="$RUNNER_TEMP/pilot-toolkit"
+        mkdir -p "$root"/{jdk,sdk/platforms,sdk/build-tools}
+        original_sdk="${ANDROID_HOME:?}"
+        echo "ORIGINAL_ANDROID_HOME=$original_sdk" >> "$GITHUB_ENV"
+        cd "$root"
+        curl -fsSL --retry 2 --max-time 180 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz' -o jdk.tar.gz
+        echo '0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  jdk.tar.gz' | sha256sum -c -
+        curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/platform-35_r02.zip' -o platform.zip
+        echo '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform.zip' | sha256sum -c -
+        curl -fsSL --retry 2 --max-time 180 'https://dl.google.com/android/repository/build-tools_r34-linux.zip' -o build-tools.zip
+        echo 'e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f  build-tools.zip' | sha256sum -c -
+        echo 'd6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9  build-tools.zip' | sha1sum -c -
+        test "$(git hash-object build-tools.zip)" = e534f1d50e9ad6d40bd43896bcdcaf054c5089ea
+        tar -xzf jdk.tar.gz -C jdk --strip-components=1
+        unzip -q platform.zip -d sdk/platforms
+        unzip -q build-tools.zip -d sdk/build-tools
+        mv sdk/build-tools/android-14 sdk/build-tools/34.0.0
+        test "$(sha256sum sdk/platforms/android-35/android.jar | cut -d' ' -f1)" = 4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b
+        grep -Fx 'Pkg.Revision=34.0.0' sdk/build-tools/34.0.0/source.properties
+        cp -a "$original_sdk/licenses" sdk/licenses
+        echo "JAVA_HOME=$root/jdk" >> "$GITHUB_ENV"
+        echo "ANDROID_HOME=$root/sdk" >> "$GITHUB_ENV"
+        echo "ANDROID_SDK_ROOT=$root/sdk" >> "$GITHUB_ENV"
+        echo "$root/jdk/bin" >> "$GITHUB_PATH"
+        echo "BUILD_TOOLS_EVIDENCE=Google original ZIP, exact official AOSP Git blob, independently corroborated SHA256; F-Droid signature expired, NOT release-grade authentication"
+    - name: Internal instrumentation APKs only
+      shell: bash
+      run: |
+        set -euo pipefail
+        # Existing unrelated AndroidTestCase relies on optional legacy platform library.
+        # Isolate the exact pre-existing codec device test for this narrow instrumentation run only.
+        old=app/src/androidTest/java/ru/dikora/app/data/export/ExportImageDeviceCodecTest.kt
+        test "$(git hash-object "$old")" = 5a826e7bf750ad74e4bf49c8e109990007ef4fe8
+        moved="$RUNNER_TEMP/ExportImageDeviceCodecTest.kt"
+        test ! -e "$moved"
+        mv "$old" "$moved"
+        trap 'mv "$moved" "$old"' EXIT
+        echo V385_LEGACY_CODEC_ANDROID_TEST_NOT_RUN isolatedDescriptorTestOnly1
+        bash gradlew --no-daemon --no-parallel --max-workers=2 -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false :app:assembleDebug :app:assembleDebugAndroidTest
+        test -s app/build/outputs/apk/debug/app-debug.apk
+        test -s app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+        for apk in app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk; do
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$apk" | grep -E '^(package:|instrumentation:)'
+        done
+        bash gradlew --stop || true
+    - name: Real kernel descriptor tests with isolated cache, no network
+      shell: bash
+      run: |
+        set -euo pipefail
+        sdk="$ORIGINAL_ANDROID_HOME"
+        export ANDROID_HOME="$sdk" ANDROID_SDK_ROOT="$sdk" ANDROID_AVD_HOME="$RUNNER_TEMP/backup-avd"
+        export PATH="$sdk/emulator:$sdk/platform-tools:$sdk/cmdline-tools/latest/bin:$PATH"
+        test -c /dev/kvm
+        if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+        if [[ ! -x "$sdk/emulator/emulator" || ! -x "$sdk/platform-tools/adb" || ! -f "$sdk/system-images/android-35/google_apis/x86_64/system.img" ]]; then
+          sdkmanager --sdk_root="$sdk" --install 'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+        fi
+        mkdir -p "$ANDROID_AVD_HOME"
+        printf 'no\n' | avdmanager create avd --force --name dalveter-backup --package 'system-images;android-35;google_apis;x86_64'
+        nohup emulator -avd dalveter-backup -no-window -no-audio -no-boot-anim -no-snapshot -gpu software -feature -Vulkan -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/backup-emulator.log" 2>&1 < /dev/null &
+        emu_pid=$!
+        trap 'adb emu kill || true; kill "$emu_pid" || true' EXIT
+        timeout 180 adb wait-for-device
+        for i in $(seq 1 120); do
+          if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]]; then break; fi
+          sleep 2
+        done
+        test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+        test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+        adb shell svc wifi disable
+        adb shell svc data disable
+        adb install app/build/outputs/apk/debug/app-debug.apk
+        adb install app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+        adb shell pm list instrumentation | tr -d '\r' | tee "$RUNNER_TEMP/instrumentations.txt"
+        grep -Fx 'instrumentation:ru.dikora.app.v1preview.test/ru.dikora.app.data.backup.FreshBackupDescriptorInstrumentation (target=ru.dikora.app.v1preview)' "$RUNNER_TEMP/instrumentations.txt"
+        timeout 120 adb shell am instrument -w -r ru.dikora.app.v1preview.test/ru.dikora.app.data.backup.FreshBackupDescriptorInstrumentation | tr -d '\r' | tee "$RUNNER_TEMP/backup-fd-result.txt"
+        grep -Fx 'V382_FRESH_FD_ANDROID15_GREEN exact4 realKernelAppend1 noUserData1 noRestore1' "$RUNNER_TEMP/backup-fd-result.txt"
+        grep -Fx 'INSTRUMENTATION_CODE: -1' "$RUNNER_TEMP/backup-fd-result.txt"
+        ! grep -F 'V382_FRESH_FD_FAIL' "$RUNNER_TEMP/backup-fd-result.txt"
+        adb uninstall ru.dikora.app.v1preview.test
+        adb uninstall ru.dikora.app.v1preview
+        echo V382_REAL_ANDROID15_FD_VERIFIED noUserFiles1 noPublicApk1
+    - name: Delete internal APK outputs
+      if: always()
+      shell: bash
+      run: rm -rf app/build/outputs/apk
