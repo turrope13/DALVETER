@@ -31,6 +31,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -41,6 +43,7 @@ import ru.dikora.app.data.weather.WeatherRegionTimezones
 import ru.dikora.app.data.weather.WeatherUiState
 import ru.dikora.app.data.weather.GpsWeatherPresentation
 import ru.dikora.app.data.weather.forecastPointHasData
+import ru.dikora.app.data.weather.gfsCalculatedWindChillC
 import ru.dikora.app.ui.theme.DalveterRadius
 import ru.dikora.app.ui.theme.DalveterSpacing
 import ru.dikora.app.ui.theme.DalveterStroke
@@ -142,6 +145,9 @@ internal fun ReleaseV104WeatherHero(
                     else -> null
                 }
                 val stale = if (gpsWeather != null) gpsWeather.stale else weatherUiState is WeatherUiState.StaleOffline
+                val calculatedWindChill = remember(forecast, sample, stale) {
+                    if (stale) null else gfsCalculatedWindChillC(forecast, sample)
+                }
                 // A missing forecast is not an invented number. Move verbose operational
                 // reasons behind one explicit accessible information action on Home.
                 val noDataReason = if (forecast == null) when (weatherUiState) {
@@ -283,7 +289,10 @@ internal fun ReleaseV104WeatherHero(
                             if (wide && !stale) {
                                 sample?.feelsLikeC?.let { Text("Ощущается: ${homeWeatherNumber(it)} °C",
                                     style = if (referenceActions) MaterialTheme.typography.titleSmall else metadataStyle, color = heroMuted) }
-                                if (referenceActions && sample != null && sample.feelsLikeC == null) {
+                                calculatedWindChill?.let { Text("Ощущается ≈ $it °C",
+                                    modifier = Modifier.testTag("weather-calculated-windchill").semantics { contentDescription = "Ощущается примерно $it градусов, локальный расчёт охлаждения ветром" },
+                                    style = if (referenceActions) MaterialTheme.typography.titleSmall else metadataStyle, color = heroMuted) }
+                                if (referenceActions && sample != null && sample.feelsLikeC == null && calculatedWindChill == null) {
                                     Text("Ощущается —", style = MaterialTheme.typography.titleSmall, color = heroMuted)
                                 }
                             }
@@ -321,8 +330,13 @@ internal fun ReleaseV104WeatherHero(
                         modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(caption) })
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val denseValue = maxWidth >= 300.dp && LocalDensity.current.fontScale < 1.5f && !stale
-                        if (!denseValue) sample.feelsLikeC?.let { Text("Ощущается: ${homeWeatherNumber(it)} °C",
-                            style = MaterialTheme.typography.labelMedium, color = heroMuted) }
+                        if (!denseValue) {
+                            sample.feelsLikeC?.let { Text("Ощущается: ${homeWeatherNumber(it)} °C",
+                                style = MaterialTheme.typography.labelMedium, color = heroMuted) }
+                            calculatedWindChill?.let { Text("Ощущается ≈ $it °C",
+                                modifier = Modifier.testTag("weather-calculated-windchill").semantics { contentDescription = "Ощущается примерно $it градусов, локальный расчёт охлаждения ветром" },
+                                style = MaterialTheme.typography.labelMedium, color = heroMuted) }
+                        }
                         val inline = maxWidth >= 300.dp && LocalDensity.current.fontScale < 1.5f &&
                             !stale && sample.temperatureC != null && condition?.confirmedByMetrics == true && condition.label.length <= 22
                         if (!inline && condition?.confirmedByMetrics == true)
