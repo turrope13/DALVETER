@@ -1,0 +1,36 @@
+name: PETRO V435 encyclopedia gallery metadata and bytes
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v435-photo-bytes-20270101']
+    paths: ['.github/workflows/petro-v435-encyclopedia-photo-bytes.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Audit exact immutable catalogue photo inventory and bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 7461bad2419a50dbe49c2873782624dbe73365d2
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v435-encyclopedia-photo-bytes.yml
+          git checkout --detach 7461bad2419a50dbe49c2873782624dbe73365d2
+          test "$(git rev-parse HEAD^{tree})" = bfdfb01c926a58975caa80037e2bb618d2d0b70f
+          python3 - <<'PY'
+          import os,pathlib,base64,zlib,hashlib
+          d=pathlib.Path(os.environ['RUNNER_TEMP'])
+          for name,encoded,sha in [('audit_photos.py', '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', 'c808c970fac49a836c5a86cf888271cfc7e0fbd297d7c2791a7f8d322c55af80'), ('verify_photo_bytes.py', 'eNp9k29r2zAQxt/7U6h5I6u4ztJ/jHQepKNlhUHDknWMEIIin+1bHclIStts9LvvZDtshTC/sXT36Hfn5+TBYPAAFosdk8pvZc3WOw+OGc18BQxeKMpUBerRbP0V04apWuLGMbmmAFNba0F70nmwmk7XqECrALDMNaCQlpiTBP0uHQwGEW4aYz376YxOWCN9VeM6YZV03cLtXMKUqWtQHo12kTXGZ70undI7Jkkqbfm0GC1FJJ0D77KgGnLZNENn1XAjUQ+7DI+U9LI2ZRYqprWRuYvjLjfkj9o815CXMOxVJ0+jNAi5SC3IfNWaEQsRKQs5UqH/U5rKeHPSaw+DMHfZb7vgmPMlK8gly1CzvvyCS+tR1eAoiQXZ7VnQuolVFT4BnXmNghnEaEgcGgie8OWYtq6SpxeXPVZinnTovhv0sKEOApZyIUOttNImbGKbHNu0BB/zUpL9dseTxVKI19ZimlgNOm5Liyy7PDuL1jLPFsuoBVA4ybEE5wOqVe3rjSNWZL1TIRHtv6tI0a0KrIE0jGApTQ90HrdFEr5B51CXXIgrZej66C1EzMrnrHhjaIsLrVFKfBhdhnu33368eBeeQ3SHv4DQ7en+7qWdfe3JtIKX7nticZR1q/EBSiX3EDq1GJ8vj7I1/3p3e8tDHyH2fjw6baPfb66n/ACD/NtIHzCNRU3uP5yfXawmn+bfJl9W08/38/vV9Y/5zYx+MfqdPF2B5O8kEk7ALkALYoRpBOPDGCgyZh30OMTEfpLBfUq+KfhPpdV0Mpt1QwyDJvlUqkdZ0jRGXER/AHyxap0=', 'da622e89a3b4e7fa7c04c18fecc480a07a16ca896d616bbcd8dee9cfe1bb521d')]:
+              b=zlib.decompress(base64.b64decode(encoded));assert hashlib.sha256(b).hexdigest()==sha
+              (d/name).write_bytes(b)
+          PY
+          python3 "$RUNNER_TEMP/audit_photos.py" app/src/main/assets/knowledge/catalog-v1.json app/src/main/assets/knowledge/photo-credits.json "$RUNNER_TEMP"
+          python3 "$RUNNER_TEMP/verify_photo_bytes.py" .
+          test -z "$(git status --porcelain)"
+          echo V435_STATIC_AND_BYTE_CHECK_PASS noPackaging1 noIntegration1 CURRENT_EXTERNAL_LICENSE_NOT_VERIFIED
