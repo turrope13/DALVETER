@@ -45,4 +45,18 @@ class V256WeatherMoonRegionClockUiTest {
         compose.onNodeWithText("Часовой пояс · Время UTC").assertExists()
         compose.onNodeWithText("Фаза Луны:",substring=true).performScrollTo().assertIsDisplayed()
     }
+
+    @Test fun moonUsesResolvedRegionZoneMissingFromStandaloneDefaults() {
+        val center = MetRegionCenters.find("RU-KIR")!!
+        val now = Instant.parse("2026-12-30T22:30:00Z").toEpochMilli()
+        compose.setContent {
+            MaterialTheme {
+                WeatherHubScreen(uiState=WeatherUiState.OfflineWithoutData(center),selectedRegionId=center.regionId,
+                    consentGranted=false,nowMs=now,onSelectRegion={},onToggleConsent={},onRefresh={},onBack={})
+            }
+        }
+        compose.onNodeWithTag("weather-hub-moon-open").performScrollTo().performClick()
+        compose.onNodeWithText("Часовой пояс · Киров").assertExists()
+        compose.onNodeWithText("Дата · 2026-12-31").performScrollTo().assertIsDisplayed()
+    }
 }

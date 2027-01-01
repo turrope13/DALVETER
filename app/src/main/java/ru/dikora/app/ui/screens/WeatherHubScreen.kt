@@ -137,7 +137,9 @@ internal fun WeatherHubScreen(
             ) { Text("Назад к погоде") }
             Text("Фазы Луны", modifier = Modifier.semantics { heading() },
                 style = MaterialTheme.typography.titleLarge, color = tokens.ink)
-            OfflineAstronomyPanel(null, AstronomyPanelMode.MOON)
+            OfflineAstronomyPanel(null, AstronomyPanelMode.MOON,
+                initialZone = resolvedZone.zoneId.takeIf { gpsWeather != null || center != null },
+                nowProvider = { Instant.ofEpochMilli(nowMs) })
         }
         return
     }

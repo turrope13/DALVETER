@@ -389,6 +389,17 @@ internal fun OfflineAstronomyPanel(
     mode: AstronomyPanelMode,
     nowProvider: () -> Instant = Instant::now,
 ) {
+    OfflineAstronomyPanel(location, mode, initialZone = null, nowProvider = nowProvider)
+}
+
+/** A caller with a resolved weather location may initialize the standalone civil calendar. */
+@Composable
+internal fun OfflineAstronomyPanel(
+    location: WeatherLocation?,
+    mode: AstronomyPanelMode,
+    initialZone: ZoneId?,
+    nowProvider: () -> Instant = Instant::now,
+) {
     // Preserve the exact existing Round3 combined Weather presentation; standalone modes keep their accepted direct layout.
     if (mode == AstronomyPanelMode.BOTH) {
         OfflineAstronomyPanel(location, nowProvider)
@@ -401,20 +412,39 @@ internal fun OfflineAstronomyPanel(
     }
     val lat = location?.latitude
     val lon = location?.longitude
-    val zones = remember(mode) {
-        listOf("UTC" to (if (mode == AstronomyPanelMode.MOON) "Время UTC" else "Солнечная дата (время UTC)"), "Europe/Kaliningrad" to "Калининград", "Europe/Moscow" to "Москва",
+    val zones = remember(mode, initialZone?.id) {
+        val standard = listOf("UTC" to (if (mode == AstronomyPanelMode.MOON) "Время UTC" else "Солнечная дата (время UTC)"), "Europe/Kaliningrad" to "Калининград", "Europe/Moscow" to "Москва",
             "Europe/Samara" to "Самара", "Asia/Yekaterinburg" to "Екатеринбург", "Asia/Omsk" to "Омск",
             "Asia/Krasnoyarsk" to "Красноярск", "Asia/Irkutsk" to "Иркутск", "Asia/Yakutsk" to "Якутск",
             "Asia/Vladivostok" to "Владивосток", "Asia/Magadan" to "Магадан",
             "Asia/Kamchatka" to "Камчатка", "Asia/Anadyr" to "Анадырь", "UTC" to "UTC")
+        val initialId = initialZone?.id
+        if (initialId == null || standard.any { it.first == initialId }) standard
+        else standard + (initialId to when (initialId) {
+            "Europe/Astrakhan" -> "Астрахань"
+            "Europe/Kirov" -> "Киров"
+            "Europe/Saratov" -> "Саратов"
+            "Europe/Ulyanovsk" -> "Ульяновск"
+            "Europe/Volgograd" -> "Волгоград"
+            "Asia/Barnaul" -> "Барнаул"
+            "Asia/Chita" -> "Чита"
+            "Asia/Novokuznetsk" -> "Новокузнецк"
+            "Asia/Novosibirsk" -> "Новосибирск"
+            "Asia/Sakhalin" -> "Сахалин"
+            "Asia/Srednekolymsk" -> "Среднеколымск"
+            "Asia/Tomsk" -> "Томск"
+            else -> initialId
+        })
     }
-    var selected by rememberSaveable(location?.id) { mutableIntStateOf(0) }
-    var shift by rememberSaveable(location?.id) { mutableIntStateOf(0) }
-    var choosing by remember { mutableStateOf(false) }
+    var selected by rememberSaveable(location?.id, mode.name, initialZone?.id) {
+        mutableIntStateOf(zones.indexOfFirst { it.first == initialZone?.id }.coerceAtLeast(0))
+    }
+    var shift by rememberSaveable(location?.id, mode.name, initialZone?.id) { mutableIntStateOf(0) }
+    var choosing by remember(mode, initialZone?.id) { mutableStateOf(false) }
     // Standalone Moon's first selector means civil UTC, even when a caller supplies a saved longitude.
     // Only the standalone Sun mode may use local mean solar dates.
     val solarDateMode = selected == 0 && showsSun
-    val zone = remember(selected) { ZoneId.of(zones[selected].first) }
+    val zone = remember(selected, zones) { ZoneId.of(zones[selected].first) }
     val civilDate = now.atZone(zone).toLocalDate().plusDays(shift.toLong())
     val date = if (showsSun) lon?.let { if (solarDateMode) localMeanSolarDate(now, it)?.plusDays(shift.toLong())
         else solarDateForCivilDay(civilDate, it, zone) } else null
