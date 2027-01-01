@@ -1,0 +1,45 @@
+name: DALVETER V367 offline map catalog route RED
+on:
+  push:
+    branches: ['integration/dalveter-v367-offline-map-catalog-route-red-20270101']
+    paths: ['.github/workflows/petro-v367-offline-map-catalog-route-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '734ee83554dd2899199df8eaeb7e0e1a29059fc7' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged map overview and exact local fixture test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 734ee83554dd2899199df8eaeb7e0e1a29059fc7
+          git checkout --detach 734ee83554dd2899199df8eaeb7e0e1a29059fc7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V367OfflineCatalogRouteUiTest.kt)" = 27c8b03d16e163d6446c6ddd48e1428093af17fc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/map/V1FieldMapScreen.kt)" = e88fba97b134ecf5b22bf0e9aa5f13289373be5a
+      - name: Two actual missing offline catalog route assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V367OfflineCatalogRouteUiTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='2' and root.get('failures')=='2' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          assert all(c.find('failure').get('type')=='java.lang.AssertionError' and 'Offline catalog route absent' in c.find('failure').get('message','') for c in root.findall('testcase'))
+          assert sys.argv[1]!='0'
+          print('V367_EXPECTED_RED exact2 missingOfflineCatalog1 zeroNetwork1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
