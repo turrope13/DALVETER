@@ -19,6 +19,9 @@ internal data class WeatherGpsCell private constructor(val latitudeKey: String, 
         latitude = latitudeKey.toDouble(), longitude = longitudeKey.toDouble(), lastUsedAt = lastUsedAt)
 
     companion object {
+        // RED API seam: no production callsite, no GPS transmission.
+        fun fromGfsCoordinates(latitude: Double, longitude: Double): WeatherGpsCell? = null
+
         fun fromCoordinates(latitude: Double, longitude: Double): WeatherGpsCell? {
             if (!latitude.isFinite() || !longitude.isFinite() || latitude !in -90.0..90.0 || longitude !in -180.0..180.0) return null
             fun key(value: Double): String {
