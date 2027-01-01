@@ -1,0 +1,536 @@
+{
+  "revision": 98,
+  "photos": 868,
+  "covers": 749,
+  "factsTotal": 854,
+  "photoCounts": {
+    "3": 43,
+    "1": 673,
+    "0": 259,
+    "2": 33
+  },
+  "photoRecords": [
+    {
+      "key": "nextplant-05",
+      "articleId": "ru-gbif-2926684",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1302873260,
+      "sourceWikitextSha256": "6cf40a49b3b158ebcf96032dde72014e8e2e9b8097c6abd6c19aa4765fbd1d54",
+      "originalSHA1": "1216f18c451bf24d45100fc34468dd369e9fb2d8",
+      "originalSHA256VerifiedOnPC": "1e68920601e9f66ff11792f0da56b529af2188ad0e0491b357d033d39449dda3",
+      "originalBytesVerifiedOnPC": 11695466,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "8f12c9fbfdcdbc50bd7af64bc680d3cff9df00a9ebe3a1376830d606a4c2256b",
+      "bytes": 307522,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/8f12c9fbfdcdbc50bd7af64bc680d3cff9df00a9ebe3a1376830d606a4c2256b.webp",
+        "sha256": "8f12c9fbfdcdbc50bd7af64bc680d3cff9df00a9ebe3a1376830d606a4c2256b",
+        "author": "Flocci Nivis / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260614_Lamium_maculatum_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/20260614_Lamium_maculatum_01.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Цветущие побеги яснотки пятнистой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-35",
+      "articleId": "ru-gbif-5362007",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1255025537,
+      "sourceWikitextSha256": "b1db2e3780cf4e5591001c6c08bdcbd2343fd21e895c5769ab65cb1c498af874",
+      "originalSHA1": "59371c08d1198f3fc52aa5124e5357f7b2c6d902",
+      "originalSHA256VerifiedOnPC": "4a2ee759520c5506caaf5ade41e720edbeb00520e63d32f502c7c94d9d14a593",
+      "originalBytesVerifiedOnPC": 11727415,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "aa6c7bbd56477383f27b9cd1df3fd78433922c6087930ccc010f49136efd5ab9",
+      "bytes": 493748,
+      "dimensions": [
+        1280,
+        1280
+      ],
+      "quality": 84,
+      "credit": {
+        "assetPath": "knowledge/photos/aa6c7bbd56477383f27b9cd1df3fd78433922c6087930ccc010f49136efd5ab9.webp",
+        "sha256": "aa6c7bbd56477383f27b9cd1df3fd78433922c6087930ccc010f49136efd5ab9",
+        "author": "JackyM59 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orpin_%C3%A2cre_(Sedum_acre).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Orpin_%C3%A2cre_%28Sedum_acre%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Цветущий очиток едкий.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 84; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/90ca0b20f8c7f6f0fc19327d2a91d24a69ad625962103ca9e03db0f86e4567bf.webp",
+            "sha256": "90ca0b20f8c7f6f0fc19327d2a91d24a69ad625962103ca9e03db0f86e4567bf",
+            "author": "T. Kebert / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sedum_acre_TK_2021-05-09_1.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Sedum_acre_TK_2021-05-09_1.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Зелёные побеги очитка едкого без цветков.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "nextplant-06",
+      "articleId": "ru-gbif-2927192",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1306013977,
+      "sourceWikitextSha256": "03ac4199758aec12f6f7ed0b515ba4a0b91fc870895133187e1c06f590e01b28",
+      "originalSHA1": "1a69d59cc93380c220134eba96d33391f50fd18e",
+      "originalSHA256VerifiedOnPC": "e8539fa3da75c54dd0bb7d74677f1ea686a8071017248d3b67ca69f9aee23dd8",
+      "originalBytesVerifiedOnPC": 13503466,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "3e7478a6443dda2fedb41d27c906f64ff72f264299c6efb784abd7762c55e996",
+      "bytes": 140380,
+      "dimensions": [
+        1141,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/3e7478a6443dda2fedb41d27c906f64ff72f264299c6efb784abd7762c55e996.webp",
+        "sha256": "3e7478a6443dda2fedb41d27c906f64ff72f264299c6efb784abd7762c55e996",
+        "author": "Ivar Leidus / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mentha_arvensis_-_p%C3%B5ldm%C3%BCnt_Keila.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Mentha_arvensis_-_p%C3%B5ldm%C3%BCnt_Keila.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Стебель, листья и соцветия мяты полевой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1602cd07d66918a9f4309cafa7de77fb9bf465826d9ca6b5cfc8faef78d4c054.webp",
+            "sha256": "1602cd07d66918a9f4309cafa7de77fb9bf465826d9ca6b5cfc8faef78d4c054",
+            "author": "Stefan.lefnaer / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mentha_arvensis_sl18.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Mentha_arvensis_sl18.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Подземная часть мяты полевой.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "nextplant-38",
+      "articleId": "ru-gbif-5389029",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1276581784,
+      "sourceWikitextSha256": "7ed460f3b5a86b7398fd6e84342e2ce3fe8b63f80bbc163f51a2802a24cfab86",
+      "originalSHA1": "99691e597d076d7d0686d04e0382eb4dce0aac7a",
+      "originalSHA256VerifiedOnPC": "213a2107c5bbc5ad59c7f755db62185a7f44f2117d05a87f1f60c2edb0ff0a8e",
+      "originalBytesVerifiedOnPC": 16761421,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1956d184c282f6e03ef4c65835368861ea2a22b1abd5acdf229010c2ee2ba5e9",
+      "bytes": 487426,
+      "dimensions": [
+        1280,
+        1113
+      ],
+      "quality": 87,
+      "credit": {
+        "assetPath": "knowledge/photos/1956d184c282f6e03ef4c65835368861ea2a22b1abd5acdf229010c2ee2ba5e9.webp",
+        "sha256": "1956d184c282f6e03ef4c65835368861ea2a22b1abd5acdf229010c2ee2ba5e9",
+        "author": "Didier Descouens / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:(MHNT)_Solidago_canadensis_%27Little_lemon%27_-_Les_Martels,_Giroussens_Tarn.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/%28MHNT%29_Solidago_canadensis_%27Little_lemon%27_-_Les_Martels%2C_Giroussens_Tarn.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Соцветия золотарника канадского.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/719fe92fbdb2e84d0d0a6ca2e0e3ffae81305554f22a6e14e7c7c90516caff13.webp",
+            "sha256": "719fe92fbdb2e84d0d0a6ca2e0e3ffae81305554f22a6e14e7c7c90516caff13",
+            "author": "George Chernilevsky / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Solidago_canadensis_ripe_2026_G2.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Solidago_canadensis_ripe_2026_G2.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Отцветшие соцветия золотарника канадского.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "nextplant-03",
+      "articleId": "ru-gbif-3133512",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1034984830,
+      "sourceWikitextSha256": "9135d670b2d5af88a38a14e745097b84892082a067912faa74f96e0d7a32143a",
+      "originalSHA1": "9346406cc75f69e8dd44cd3748dd33d3239b084e",
+      "originalSHA256VerifiedOnPC": "4a35b9c4f6c3966a400cc109c86a9f0f78900ee32bf55f392cf9561988322dae",
+      "originalBytesVerifiedOnPC": 694991,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7380da6b89ef56a9e87a9439292397ecdc31621c42324938b65bbb1dee0ecd60",
+      "bytes": 90494,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/7380da6b89ef56a9e87a9439292397ecdc31621c42324938b65bbb1dee0ecd60.webp",
+        "sha256": "7380da6b89ef56a9e87a9439292397ecdc31621c42324938b65bbb1dee0ecd60",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scorzoneroides_autumnalis_sl15.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Scorzoneroides_autumnalis_sl15.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Корзинки кульбабы осенней сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-41",
+      "articleId": "ru-gbif-2700736",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1257575132,
+      "sourceWikitextSha256": "d452d3edc998258ca098890699077416c730b0c6e26f6b5b4a717a85ff36a17a",
+      "originalSHA1": "fca8efcf2b6b7fac60b9fa0860c8e4a637528d04",
+      "originalSHA256VerifiedOnPC": "809979383aa2a6381cd7ab52396984fa01a98e1a74d2e2cc3b80ef26d325fdc4",
+      "originalBytesVerifiedOnPC": 2742246,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "cdc149f05070413e2ae6f27d77121e51a06527f0af786897ff28fbcb83b510c1",
+      "bytes": 68694,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/cdc149f05070413e2ae6f27d77121e51a06527f0af786897ff28fbcb83b510c1.webp",
+        "sha256": "cdc149f05070413e2ae6f27d77121e51a06527f0af786897ff28fbcb83b510c1",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luzula_pilosa_sl22.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Luzula_pilosa_sl22.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Плодоносящее соцветие ожики волосистой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-07",
+      "articleId": "ru-gbif-2927192",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1122102430,
+      "sourceWikitextSha256": "2ccfc1eb10f7294e2572f0547c9d6686a60ca17bd86ee5c9bfe404baede51ffb",
+      "originalSHA1": "db867d87dff3ea4f82c2bc8af311bf2b4f86a487",
+      "originalSHA256VerifiedOnPC": "23504323dd9b502a682b64a5f780d85e7dcf3d397d824dd8d53999aa472d1ab5",
+      "originalBytesVerifiedOnPC": 3710976,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1602cd07d66918a9f4309cafa7de77fb9bf465826d9ca6b5cfc8faef78d4c054",
+      "bytes": 239472,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/1602cd07d66918a9f4309cafa7de77fb9bf465826d9ca6b5cfc8faef78d4c054.webp",
+        "sha256": "1602cd07d66918a9f4309cafa7de77fb9bf465826d9ca6b5cfc8faef78d4c054",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mentha_arvensis_sl18.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Mentha_arvensis_sl18.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Подземная часть мяты полевой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-14",
+      "articleId": "ru-gbif-5354537",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1080229616,
+      "sourceWikitextSha256": "550c569113b0de595bc034c4eb3ced690537f5ae55f7563ad3c5ebf159956ae2",
+      "originalSHA1": "001bfca29d14d2fc5eaa99e01cccdb3314f0073b",
+      "originalSHA256VerifiedOnPC": "32677a2a38e90bbda0733ee9e94793104549ff1f08174afc5b779ed7e9520b63",
+      "originalBytesVerifiedOnPC": 3956827,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "6c5319280855cfb65981a517d9610bc0fd5e128b83980ad90720cae7e3349717",
+      "bytes": 453306,
+      "dimensions": [
+        1143,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/6c5319280855cfb65981a517d9610bc0fd5e128b83980ad90720cae7e3349717.webp",
+        "sha256": "6c5319280855cfb65981a517d9610bc0fd5e128b83980ad90720cae7e3349717",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chamaecytisus_ruthenicus_kz01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Chamaecytisus_ruthenicus_kz01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Общий вид цветущего ракитника русского.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-32",
+      "articleId": "ru-gbif-3189172",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1231500232,
+      "sourceWikitextSha256": "8d9f9fa1fbacc00d1e0ab856a08aab45ac7452646301a4e484f0834aa4ce2c99",
+      "originalSHA1": "483f8e79d69c6759be045ad1ffd7e31879b0ee67",
+      "originalSHA256VerifiedOnPC": "e7bb7ecc35b1a4b265bfb577efbdea5a8e3923d1cc61ab51b0b4bea2316ea4d1",
+      "originalBytesVerifiedOnPC": 3961202,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "b97888d540cefba19b468578fe872e0f1c8cea960d2b63253793ea52561cb2bb",
+      "bytes": 487988,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 87,
+      "credit": {
+        "assetPath": "knowledge/photos/b97888d540cefba19b468578fe872e0f1c8cea960d2b63253793ea52561cb2bb.webp",
+        "sha256": "b97888d540cefba19b468578fe872e0f1c8cea960d2b63253793ea52561cb2bb",
+        "author": "Salicyna / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epilobium_hirsutum_2017-04-23_8595.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Epilobium_hirsutum_2017-04-23_8595.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Молодой побег кипрея бархатистого с корневой системой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-17",
+      "articleId": "ru-gbif-5410436",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1111771089,
+      "sourceWikitextSha256": "7000abfb4ce9943b1632352953131b613706b8533e9543940c80650d6408531e",
+      "originalSHA1": "252c01e64be36a63bc9f0e5c201453a08dbb16b9",
+      "originalSHA256VerifiedOnPC": "3a129a7863b5c0afd414a59ca8d4fa8b2ea3ec36853d1d5b2bf55fecdb9ab67c",
+      "originalBytesVerifiedOnPC": 5044939,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "514f403dda497c121d4331ebae0fb2f6c6aa7f67963ecceed99b8e14a78e0905",
+      "bytes": 117864,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/514f403dda497c121d4331ebae0fb2f6c6aa7f67963ecceed99b8e14a78e0905.webp",
+        "sha256": "514f403dda497c121d4331ebae0fb2f6c6aa7f67963ecceed99b8e14a78e0905",
+        "author": "AfroBrazilian / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Campanula_rapunculoides_03.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Campanula_rapunculoides_03.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Листья колокольчика рапунцелевидного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-44",
+      "articleId": "ru-gbif-5369685",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1272451229,
+      "sourceWikitextSha256": "f52c5f0a84be6d4b0e802317900d99cab2080300dc31cb75f8541c64171b4f65",
+      "originalSHA1": "52f66601a07b6d31a3f3ce560cdd5cafb1727101",
+      "originalSHA256VerifiedOnPC": "b366944fc4a42691c750f3260eb6002d6a294a079f7f0bd89834e9172168be21",
+      "originalBytesVerifiedOnPC": 7097906,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "4c145e4da1b57c1bd61c6c9331e9bd844e2b28b8449c403691e40db81f8a3706",
+      "bytes": 183740,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/4c145e4da1b57c1bd61c6c9331e9bd844e2b28b8449c403691e40db81f8a3706.webp",
+        "sha256": "4c145e4da1b57c1bd61c6c9331e9bd844e2b28b8449c403691e40db81f8a3706",
+        "author": "Qwert1234 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geum_aleppicum_5.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Geum_aleppicum_5.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Плодоносящая головка гравилата алеппского.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-22",
+      "articleId": "ru-gbif-2650999",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1246265429,
+      "sourceWikitextSha256": "557feea23822de9d17416907e128483d0e383b7386b3a37e5f9f563b4fe5aa79",
+      "originalSHA1": "fbae7c726f4cf1e1942f498d7fc3f5a7806dd614",
+      "originalSHA256VerifiedOnPC": "d1087469bd88d82e6f828f38f06c52f02a1aade17efbafb09cd9f8d0a997c2e1",
+      "originalBytesVerifiedOnPC": 7104594,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "01170577921037278ab3e29c04a25941796b9170aa962a54d3109c1a634d4c94",
+      "bytes": 280588,
+      "dimensions": [
+        1600,
+        1280
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/01170577921037278ab3e29c04a25941796b9170aa962a54d3109c1a634d4c94.webp",
+        "sha256": "01170577921037278ab3e29c04a25941796b9170aa962a54d3109c1a634d4c94",
+        "author": "Ryan Hodnett / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ostrich_Fern_(Matteuccie_Foug%C3%A8re-%C3%A0-l%27Autruche)_(Matteuccia_struthiopteris)_-_Montreal,_Quebec_2026-05-10_(02).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Ostrich_Fern_%28Matteuccie_Foug%C3%A8re-%C3%A0-l%27Autruche%29_%28Matteuccia_struthiopteris%29_-_Montreal%2C_Quebec_2026-05-10_%2802%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Разворачивающаяся молодая вайя страусника обыкновенного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-39",
+      "articleId": "ru-gbif-5389029",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1307597516,
+      "sourceWikitextSha256": "c5ca971165374b504ad23531751cc8816226408e6f5a02e8477f759ee7e10199",
+      "originalSHA1": "8303f4a63c59d9d3a3874ec7f9be912eb0e5683a",
+      "originalSHA256VerifiedOnPC": "e31874f5edb8f4036bb8c8987c8ac0e122ca83cb4ea53cfc0f92d4ec41d3682e",
+      "originalBytesVerifiedOnPC": 8332065,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "719fe92fbdb2e84d0d0a6ca2e0e3ffae81305554f22a6e14e7c7c90516caff13",
+      "bytes": 342468,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/719fe92fbdb2e84d0d0a6ca2e0e3ffae81305554f22a6e14e7c7c90516caff13.webp",
+        "sha256": "719fe92fbdb2e84d0d0a6ca2e0e3ffae81305554f22a6e14e7c7c90516caff13",
+        "author": "George Chernilevsky / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Solidago_canadensis_ripe_2026_G2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Solidago_canadensis_ripe_2026_G2.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Отцветшие соцветия золотарника канадского.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-08",
+      "articleId": "ru-gbif-5385604",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1212078879,
+      "sourceWikitextSha256": "8d20246eae0e494d97b1e557229c99306a422922b49d1f40f0121ee7905b1c86",
+      "originalSHA1": "923a47579f4b87bee45132fedea1f67075cc87c9",
+      "originalSHA256VerifiedOnPC": "f614e5a0dece3e956575256a68dd05b5c60afbe65f673ac48c91cfd1af3e78a5",
+      "originalBytesVerifiedOnPC": 11692397,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "aac4d9fa5eaecee7b57e64654949001b822b7cb279e7804ed6e20284706f0f44",
+      "bytes": 111062,
+      "dimensions": [
+        1168,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/aac4d9fa5eaecee7b57e64654949001b822b7cb279e7804ed6e20284706f0f44.webp",
+        "sha256": "aac4d9fa5eaecee7b57e64654949001b822b7cb279e7804ed6e20284706f0f44",
+        "author": "NTNU Vitenskapsmuseet / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vanlig_kattefot_Antennaria_dioica_(8386407302).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Vanlig_kattefot_Antennaria_dioica_%288386407302%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Крупный план светлых соцветий кошачьей лапки двудомной.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-34",
+      "articleId": "ru-gbif-5362007",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1313639530,
+      "sourceWikitextSha256": "ac193ee5050ce4cd23940e07e37aff042eebb85ac3b7a83e2659e0151016e0c6",
+      "originalSHA1": "5cc3edeb834bd791f616e161f0f583192435f802",
+      "originalSHA256VerifiedOnPC": "762422f8f87135045c69c4a430b48b9151ac008e9f115db7e4469783eacb3873",
+      "originalBytesVerifiedOnPC": 15170705,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "90ca0b20f8c7f6f0fc19327d2a91d24a69ad625962103ca9e03db0f86e4567bf",
+      "bytes": 487162,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 86,
+      "credit": {
+        "assetPath": "knowledge/photos/90ca0b20f8c7f6f0fc19327d2a91d24a69ad625962103ca9e03db0f86e4567bf.webp",
+        "sha256": "90ca0b20f8c7f6f0fc19327d2a91d24a69ad625962103ca9e03db0f86e4567bf",
+        "author": "T. Kebert / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sedum_acre_TK_2021-05-09_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Sedum_acre_TK_2021-05-09_1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Зелёные побеги очитка едкого без цветков.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}

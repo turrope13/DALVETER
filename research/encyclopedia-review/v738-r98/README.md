@@ -1,0 +1,1 @@
+R98 candidate: 15 distinct original-source licensed botanical photographs (4 new covers and 11 gallery additions), normalized visual review; raw bytes individually verified on PC. R97 base, 854 facts total. No APK.
