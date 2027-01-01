@@ -1,0 +1,65 @@
+name: DALVETER V569 bounded public licensed image source network fallback
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v569-public-photo-fallback-20270101']
+    paths: ['.github/workflows/petro-v569-encyclopedia-public-photo-fallback.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch two public individually licensed originals, exact byte limits and SHA1
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import hashlib, ssl, time, urllib.request, json, pathlib, os
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          ctx=ssl.create_default_context()
+          assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          d=pathlib.Path(os.environ['RUNNER_TEMP'])/'v569-photo-intake';d.mkdir(exist_ok=True)
+          items=json.loads('[{"article_id": "ru-gbif-2498017", "scientific_name": "Anser albifrons", "article_revision": 58, "source_page": "https://commons.wikimedia.org/wiki/File:Greater_White-fronted_Goose_in_Gajoldoba_February_2026_by_Tisha_Mukherjee_01.jpg", "filename": "Greater White-fronted Goose in Gajoldoba February 2026 by Tisha Mukherjee 01.jpg", "author": "Tisha Mukherjee", "license": "CC-BY-SA-4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "original_url_candidate": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Greater_White-fronted_Goose_in_Gajoldoba_February_2026_by_Tisha_Mukherjee_01.jpg", "size_bytes_metadata": 1158773, "sha1_metadata_unverified": "bc1082d480cbdcf05464fd8cd81435bef20506ff", "width_px": 3185, "height_px": 2131, "descriptionEvidence": "Greater White-fronted Goose ( Anser albifrons , Anatidae , Anseriformes ) in Gajoldoba , West Bengal, India.", "identityReviewed": false, "status": "HOLD_PENDING_DOWNLOAD_VISUAL", "article_title": "\\u0411\\u0435\\u043b\\u043e\\u043b\\u043e\\u0431\\u044b\\u0439 \\u0433\\u0443\\u0441\\u044c", "source_metadata_article_revision": 58, "source_oldid": 1220799629, "source_revision_url": "https://commons.wikimedia.org/w/index.php?title=File:Greater_White-fronted_Goose_in_Gajoldoba_February_2026_by_Tisha_Mukherjee_01.jpg&oldid=1220799629", "group": "g1", "file_key": "bird-01", "existing_photos": 0, "sourcePageReview": "Exact named taxon, author, CC license and source revision checked; thumbnail viewed, original not yet viewed"}, {"article_id": "ru-gbif-2492542", "scientific_name": "Luscinia luscinia", "article_revision": 58, "source_page": "https://commons.wikimedia.org/wiki/File:Luscinia_luscinia_Hartlepool_1.jpg", "filename": "Luscinia luscinia Hartlepool 1.jpg", "author": "MPF", "license": "CC-BY-SA-3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "original_url_candidate": "https://upload.wikimedia.org/wikipedia/commons/4/47/Luscinia_luscinia_Hartlepool_1.jpg", "size_bytes_metadata": 3782464, "sha1_metadata_unverified": "88ac2bcc501e36ccdd2d3c3d1a9d6cb2df2c6ee4", "width_px": 2515, "height_px": 1956, "descriptionEvidence": "Thrush Nightingale Luscinia luscinia , Hartlepool Headland, Co Durham, UK", "identityReviewed": false, "status": "HOLD_PENDING_DOWNLOAD_VISUAL", "article_title": "\\u041e\\u0431\\u044b\\u043a\\u043d\\u043e\\u0432\\u0435\\u043d\\u043d\\u044b\\u0439 \\u0441\\u043e\\u043b\\u043e\\u0432\\u0435\\u0439", "source_metadata_article_revision": 58, "source_oldid": 1291344988, "source_revision_url": "https://commons.wikimedia.org/w/index.php?title=File:Luscinia_luscinia_Hartlepool_1.jpg&oldid=1291344988", "group": "g1", "file_key": "bird-04", "existing_photos": 0, "sourcePageReview": "Exact named taxon, author, CC license and source revision checked; thumbnail viewed, original not yet viewed"}]')
+          results=[]
+          for r in items:
+              time.sleep(7)
+              record={'article_id':r['article_id'],'file_key':r['file_key'],'source':r['source_page'],'license':r['license'],'author':r['author'],'status':'HOLD'}
+              try:
+                  url=r['original_url_candidate']
+                  assert url.startswith('https://upload.wikimedia.org/wikipedia/commons/')
+                  expected_size=int(r['size_bytes_metadata']);assert 0<expected_size<=16*1024*1024
+                  request=urllib.request.Request(url,headers={'Accept':'image/jpeg','Accept-Encoding':'identity','User-Agent':'DALVETERPhotoAudit/1.0 (https://github.com/turrope13/DALVETER)'})
+                  with opener.open(request,timeout=25) as res:
+                      assert res.status==200 and res.headers.get_content_type()=='image/jpeg'
+                      raw=res.read(expected_size+1)
+                  actual=hashlib.sha1(raw).hexdigest()
+                  record.update(bytes=len(raw),actualSha1=actual,sha256=hashlib.sha256(raw).hexdigest())
+                  assert len(raw)==expected_size and actual==r['sha1_metadata_unverified'] and raw[:2]==b'\xff\xd8'
+                  (d/r['group']).mkdir(exist_ok=True)
+                  ((d/r['group'])/(r['file_key']+'.jpg')).write_bytes(raw)
+                  record['status']='EXACT_ORIGINAL_BYTES_LICENSE_METADATA_ONLY_VISUAL_PENDING'
+              except Exception as ex:
+                  record['errorType']=type(ex).__name__
+                  reason=getattr(ex,'reason',ex)
+                  record['networkCauseType']=type(reason).__name__
+                  record['networkErrno']=getattr(reason,'errno',None)
+                  if isinstance(ex,urllib.error.HTTPError): record['httpStatus']=ex.code
+                  record['status']='STOP_ON_ERROR_NO_RETRY'
+                  results.append(record);print('V569_RECEIPT '+json.dumps(record,ensure_ascii=True),flush=True)
+                  break
+              results.append(record);print('V569_RECEIPT '+json.dumps(record,ensure_ascii=True),flush=True)
+          for row in items: (d/row['group']).mkdir(exist_ok=True)
+          (d/'receipt.json').write_text(json.dumps({'sources':items,'results':results},ensure_ascii=True,indent=2),encoding='utf-8')
+          print('V569_PC_COMPLETE photoFiles='+str(sum(x['status'].startswith('EXACT_') for x in results))+' visualPending1 noProductChanges1',flush=True)
+          PYCODE
+      - name: Preserve source candidates and receipt (not product admission)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v569-bird-intake
+          path: ${{ runner.temp }}/v569-photo-intake/
+          retention-days: 1
+          if-no-files-found: error
