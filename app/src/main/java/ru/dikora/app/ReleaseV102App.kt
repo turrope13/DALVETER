@@ -75,8 +75,9 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     } }
     val routeDraftDirty = remember { mutableStateOf(false) }
     val diaryDraftDirty = remember { mutableStateOf(false) }
+    val gearDraftDirty = remember { mutableStateOf(false) }
     val shellNavigationLock = remember(navigationLock) { derivedStateOf {
-        navigationLock.value || routeDraftDirty.value || diaryDraftDirty.value
+        navigationLock.value || routeDraftDirty.value || diaryDraftDirty.value || gearDraftDirty.value
     } }
     val gearNotice = rememberSaveable { mutableStateOf<String?>(null) }
     var selectedGround by remember { mutableStateOf<V1MapGroundSelection?>(null) }
@@ -313,6 +314,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                     }
                 } else if (gearOpen) {
                     ReleaseV110OrdinaryGearScreen(gearRepository, gearWriteBusy, gearNotice,
+                        onDraftDirtyChanged = { gearDraftDirty.value = it },
                         onBack = { if (!gearWriteBusy.value) gearOpen = false })
                 } else Column(Modifier.fillMaxSize()) {
                     Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
