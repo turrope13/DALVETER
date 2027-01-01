@@ -1,0 +1,48 @@
+name: DALVETER V357 gear unsaved draft RED
+on:
+  push:
+    branches: ['integration/dalveter-v357-gear-draft-discard-red-20270101']
+    paths: ['.github/workflows/petro-v357-gear-draft-discard-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '2d90c8095b61f9ff0083230917d4f5aa012fd8ee' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged editor and exact regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 2d90c8095b61f9ff0083230917d4f5aa012fd8ee
+          git checkout --detach 2d90c8095b61f9ff0083230917d4f5aa012fd8ee
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V357GearDraftDiscardUiTest.kt)" = 875a7583255c6963a36fe6db95bf4a7340ba913c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV110OrdinaryGearScreen.kt)" = eede80a8213d259e802dbc4e773cd883eddca2ab
+      - name: Require actual missing discard confirmation while clean cancel passes
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V357GearDraftDiscardUiTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='2' and root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          c=next(c for c in root.findall('testcase') if c.find('failure') is not None)
+          f=c.find('failure')
+          assert c.get('name')=='cancelDirtyNewGearRequiresExplicitDiscardAndKeepsDraftOnContinue'
+          assert f.get('type')=='java.lang.AssertionError' and 'v110-gear-discard-dialog' in f.get('message',''),f.attrib
+          assert sys.argv[1]!='0'
+          print('V357_EXPECTED_RED exact2 failed1 missingDiscardDialog1 cleanCancelPass1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
