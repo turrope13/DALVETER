@@ -49,7 +49,8 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     routeImeInsetsOverride: WindowInsets? = null, weatherNowOverride: Long? = null,
     weatherGatewayFetchOverride: ((String, () -> Unit) -> WeatherGatewayHttpResult)? = null,
     gpsTestHooks: V154GpsTestHooks? = null,
-    directGfsTestTransport: DynamicalPointTransport? = null) {
+    directGfsTestTransport: DynamicalPointTransport? = null,
+    @Suppress("UNUSED_PARAMETER") directGfsGpsTestEnabled: Boolean = false) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
