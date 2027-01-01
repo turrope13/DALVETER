@@ -1,0 +1,450 @@
+{
+  "revision": 85,
+  "facts": [
+    [
+      "ru-gbif-5394163",
+      "Taraxacum officinale",
+      "NATURE_MORPHOLOGY",
+      "Листья собраны в прикорневую розетку, цветоносы без листьев; плоды снабжены хохолком.",
+      "https://gobotany.nativeplanttrust.org/species/taraxacum/officinale/"
+    ],
+    [
+      "ru-gbif-5394163",
+      "Taraxacum officinale",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава со стержневым корнем.",
+      "https://gobotany.nativeplanttrust.org/species/taraxacum/officinale/"
+    ],
+    [
+      "ru-gbif-3189866",
+      "Acer negundo",
+      "NATURE_MORPHOLOGY",
+      "Листья перистосложные, обычно из нескольких листочков; сухой плод разделяется на крылатые части.",
+      "https://gobotany.nativeplanttrust.org/species/acer/negundo/"
+    ],
+    [
+      "ru-gbif-3189866",
+      "Acer negundo",
+      "PLANT_GROWTH_FORM",
+      "Быстрорастущее листопадное дерево.",
+      "https://gobotany.nativeplanttrust.org/species/acer/negundo/"
+    ],
+    [
+      "ru-gbif-3034620",
+      "Aegopodium podagraria",
+      "NATURE_MORPHOLOGY",
+      "Нижние листья крупные, на длинных черешках и дважды разделены натрое; верхние листья проще.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/snyt"
+    ],
+    [
+      "ru-gbif-3034620",
+      "Aegopodium podagraria",
+      "NATURE_SIZE",
+      "Высота побегов обычно 60–100 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/snyt"
+    ],
+    [
+      "ru-gbif-3034620",
+      "Aegopodium podagraria",
+      "PLANT_GROWTH_FORM",
+      "Многолетнее растение с длинным ползучим корневищем.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/snyt"
+    ],
+    [
+      "ru-gbif-5334186",
+      "Chelidonium majus",
+      "NATURE_MORPHOLOGY",
+      "Листья разделены на доли, снизу сизоватые; сухие плоды напоминают узкие стручки.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/chistotel"
+    ],
+    [
+      "ru-gbif-5334186",
+      "Chelidonium majus",
+      "NATURE_SIZE",
+      "Высота стеблей 30–90 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/chistotel"
+    ],
+    [
+      "ru-gbif-5334186",
+      "Chelidonium majus",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя прямостоячая трава.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/chistotel"
+    ],
+    [
+      "ru-gbif-5334186",
+      "Chelidonium majus",
+      "PLANT_TOXICITY",
+      "true",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/chistotel"
+    ],
+    [
+      "ru-gbif-2926557",
+      "Glechoma hederacea",
+      "NATURE_MORPHOLOGY",
+      "Узлы длинных побегов укореняются, цветоносные веточки приподняты; стебель может быть слегка опушён.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/budra"
+    ],
+    [
+      "ru-gbif-2926557",
+      "Glechoma hederacea",
+      "NATURE_SIZE",
+      "Высота приподнятых побегов до 40 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/budra"
+    ],
+    [
+      "ru-gbif-2926557",
+      "Glechoma hederacea",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя почвопокровная трава.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/budra"
+    ],
+    [
+      "ru-gbif-3104179",
+      "Tripleurospermum inodorum",
+      "NATURE_MORPHOLOGY",
+      "Корзинки состоят из срединных трубчатых и краевых язычковых цветков, сегменты листьев узкие, почти нитевидные.",
+      "https://gobotany.nativeplanttrust.org/species/tripleurospermum/inodorum/"
+    ],
+    [
+      "ru-gbif-3104179",
+      "Tripleurospermum inodorum",
+      "NATURE_SIZE",
+      "В определителе размер корзинки 3–4 см, длина конечных долей листа 4–20 мм.",
+      "https://gobotany.nativeplanttrust.org/species/tripleurospermum/inodorum/"
+    ],
+    [
+      "ru-gbif-2975287",
+      "Vicia cracca",
+      "NATURE_MORPHOLOGY",
+      "Сложные листья заканчиваются разветвлёнными усиками; цветки преимущественно обращены в одну сторону кисти.",
+      "https://gobotany.nativeplanttrust.org/species/vicia/cracca/"
+    ],
+    [
+      "ru-gbif-2975287",
+      "Vicia cracca",
+      "NATURE_SIZE",
+      "Побеги способны подниматься примерно до метра по соседним растениям.",
+      "https://gobotany.nativeplanttrust.org/species/vicia/cracca/"
+    ],
+    [
+      "ru-gbif-2975287",
+      "Vicia cracca",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя лазящая трава.",
+      "https://gobotany.nativeplanttrust.org/species/vicia/cracca/"
+    ],
+    [
+      "ru-gbif-7874883",
+      "Veronica chamaedrys",
+      "NATURE_MORPHOLOGY",
+      "На округлом стебле заметны две продольные полоски волосков; соцветия на цветоносах в пазухах листьев.",
+      "https://www.floraweb.de/php/artenhome.php?suchnr=6249"
+    ],
+    [
+      "ru-gbif-7874883",
+      "Veronica chamaedrys",
+      "NATURE_SIZE",
+      "Высота 10–30 см, диаметр раскрытого цветка около 1 см.",
+      "https://www.floraweb.de/php/artenhome.php?suchnr=6249"
+    ],
+    [
+      "ru-gbif-7874883",
+      "Veronica chamaedrys",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава с подземным корневищем.",
+      "https://gobotany.nativeplanttrust.org/species/veronica/chamaedrys/"
+    ],
+    [
+      "ru-gbif-6431455",
+      "Calamagrostis epigejos",
+      "NATURE_MORPHOLOGY",
+      "У зрелых колосков белые волоски возле основания цветочной чешуи обычно длиннее самой чешуи.",
+      "https://gobotany.nativeplanttrust.org/species/calamagrostis/epigejos/"
+    ],
+    [
+      "ru-gbif-6431455",
+      "Calamagrostis epigejos",
+      "NATURE_SIZE",
+      "По европейскому определителю высота стебля 80–150 см.",
+      "https://www.floraweb.de/php/artenhome.php?suchnr=971"
+    ],
+    [
+      "ru-gbif-6431455",
+      "Calamagrostis epigejos",
+      "PLANT_GROWTH_FORM",
+      "Многолетний злак.",
+      "https://gobotany.nativeplanttrust.org/species/calamagrostis/epigejos/"
+    ],
+    [
+      "ru-gbif-8011540",
+      "Potentilla argentea",
+      "NATURE_MORPHOLOGY",
+      "Листочки зубчатые, края часто загнуты вниз; нижняя сторона заметно волосистая.",
+      "https://gobotany.nativeplanttrust.org/species/potentilla/argentea/"
+    ],
+    [
+      "ru-gbif-8011540",
+      "Potentilla argentea",
+      "NATURE_SIZE",
+      "Длина конечных листочков в определителе 7–30 мм.",
+      "https://gobotany.nativeplanttrust.org/species/potentilla/argentea/"
+    ],
+    [
+      "ru-gbif-8011540",
+      "Potentilla argentea",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя травянистая лапчатка.",
+      "https://gobotany.nativeplanttrust.org/species/potentilla/argentea/"
+    ],
+    [
+      "ru-gbif-5356704",
+      "Lathyrus vernus",
+      "NATURE_MORPHOLOGY",
+      "Листья обычно имеют 3–4 пары заострённых листочков, конечных усиков нет.",
+      "https://www.floraweb.de/php/artenhome.php?suchnr=3320"
+    ],
+    [
+      "ru-gbif-5356704",
+      "Lathyrus vernus",
+      "NATURE_SIZE",
+      "Обычно 20–30 см, отдельные побеги достигают 60 см.",
+      "https://www.floraweb.de/php/artenhome.php?suchnr=3320"
+    ],
+    [
+      "ru-gbif-5356704",
+      "Lathyrus vernus",
+      "PLANT_HABITAT",
+      "Лиственные и смешанные леса.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/china"
+    ],
+    [
+      "ru-gbif-3053522",
+      "Berteroa incana",
+      "NATURE_MORPHOLOGY",
+      "Белые лепестки рассечены почти до середины; овальные стручочки волосистые.",
+      "https://www.floraweb.de/php/artenhome.php?suchnr=819"
+    ],
+    [
+      "ru-gbif-3053522",
+      "Berteroa incana",
+      "NATURE_SIZE",
+      "Высота побегов 20–65 см.",
+      "https://www.floraweb.de/php/artenhome.php?suchnr=819"
+    ],
+    [
+      "ru-gbif-5341297",
+      "Prunella vulgaris",
+      "NATURE_MORPHOLOGY",
+      "Стебель четырёхгранный, листья супротивные, венчики чаще фиолетовые, двугубые.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/chernogolovka"
+    ],
+    [
+      "ru-gbif-5341297",
+      "Prunella vulgaris",
+      "NATURE_SIZE",
+      "Обычно 15–35 см высотой.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/chernogolovka"
+    ],
+    [
+      "ru-gbif-5341297",
+      "Prunella vulgaris",
+      "PLANT_GROWTH_FORM",
+      "Многолетняя трава с ползучим корневищем.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/chernogolovka"
+    ],
+    [
+      "ru-gbif-2928390",
+      "Convolvulus arvensis",
+      "NATURE_MORPHOLOGY",
+      "Небольшие прицветники расположены заметно ниже чашечки цветка; плод — сухая коробочка.",
+      "https://gobotany.nativeplanttrust.org/species/convolvulus/arvensis/"
+    ],
+    [
+      "ru-gbif-2928390",
+      "Convolvulus arvensis",
+      "NATURE_SIZE",
+      "В определителе длина венчика 15–25 мм, плода 5–8 мм.",
+      "https://gobotany.nativeplanttrust.org/species/convolvulus/arvensis/"
+    ],
+    [
+      "ru-gbif-2928390",
+      "Convolvulus arvensis",
+      "PLANT_GROWTH_FORM",
+      "Травянистое растение со стелющимися или лазящими побегами.",
+      "https://gobotany.nativeplanttrust.org/species/convolvulus/arvensis/"
+    ],
+    [
+      "ru-gbif-3146791",
+      "Erigeron canadensis",
+      "NATURE_MORPHOLOGY",
+      "Краевые цветки короткие, светлые; листья очередные, продолговатые.",
+      "https://gobotany.nativeplanttrust.org/species/erigeron/canadensis/"
+    ],
+    [
+      "ru-gbif-3146791",
+      "Erigeron canadensis",
+      "PLANT_HABITAT",
+      "Открытые нарушенные почвы, поля, обочины.",
+      "https://gobotany.nativeplanttrust.org/species/erigeron/canadensis/"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-5394163",
+      "scientificName": "Taraxacum officinale",
+      "oldSummary": "Растение из рода Taraxacum. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Одуванчик лекарственный — многолетняя трава с жёлтыми цветочными корзинками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/taraxacum/officinale/"
+      ]
+    },
+    {
+      "id": "ru-gbif-3189866",
+      "scientificName": "Acer negundo",
+      "oldSummary": "Растение из рода Acer. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "У клёна ясенелистного сложные листья, напоминающие листья ясеня.",
+      "oldRevision": 67,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/acer/negundo/"
+      ]
+    },
+    {
+      "id": "ru-gbif-3034620",
+      "scientificName": "Aegopodium podagraria",
+      "oldSummary": "Растение из рода Aegopodium. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Сныть обыкновенная — корневищная трава с белыми сложными зонтиками.",
+      "oldRevision": 67,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/snyt"
+      ]
+    },
+    {
+      "id": "ru-gbif-5334186",
+      "scientificName": "Chelidonium majus",
+      "oldSummary": "Растение из рода Chelidonium. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Чистотел большой — ядовитая трава с жёлтыми цветками и оранжевым соком.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/chistotel"
+      ]
+    },
+    {
+      "id": "ru-gbif-2926557",
+      "scientificName": "Glechoma hederacea",
+      "oldSummary": "Растение из рода Glechoma. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Будра плющевидная — невысокая ползучая трава с округлыми листьями.",
+      "oldRevision": 67,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/budra"
+      ]
+    },
+    {
+      "id": "ru-gbif-3104179",
+      "scientificName": "Tripleurospermum inodorum",
+      "oldSummary": "Растение из рода Tripleurospermum. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Трёхрёберник непахучий — растение с мелкорассечёнными листьями и ромашковидными корзинками.",
+      "oldRevision": 76,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/tripleurospermum/inodorum/"
+      ]
+    },
+    {
+      "id": "ru-gbif-2975287",
+      "scientificName": "Vicia cracca",
+      "oldSummary": "Растение из рода Vicia. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Горошек мышиный — вьющаяся трава с фиолетовыми цветками в длинных кистях.",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/vicia/cracca/"
+      ]
+    },
+    {
+      "id": "ru-gbif-7874883",
+      "scientificName": "Veronica chamaedrys",
+      "oldSummary": "Растение из рода Veronica. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Вероника дубравная узнаваема по небольшим голубым цветкам и зубчатым листьям.",
+      "oldRevision": 67,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/veronica/chamaedrys/",
+        "https://www.floraweb.de/php/artenhome.php?suchnr=6249"
+      ]
+    },
+    {
+      "id": "ru-gbif-6431455",
+      "scientificName": "Calamagrostis epigejos",
+      "oldSummary": "Растение из рода Calamagrostis. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Вейник наземный — высокий злак с разветвлённым соцветием-метёлкой.",
+      "oldRevision": 76,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/calamagrostis/epigejos/",
+        "https://www.floraweb.de/php/artenhome.php?suchnr=971"
+      ]
+    },
+    {
+      "id": "ru-gbif-8011540",
+      "scientificName": "Potentilla argentea",
+      "oldSummary": "Растение из рода Potentilla. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Лапчатка серебристая — невысокая трава с опушённой нижней стороной рассечённых листьев.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/potentilla/argentea/"
+      ]
+    },
+    {
+      "id": "ru-gbif-5356704",
+      "scientificName": "Lathyrus vernus",
+      "oldSummary": "Растение из рода Lathyrus. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Чина весенняя — лесная трава с фиолетово-пурпурными цветками, меняющими оттенок.",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/china",
+        "https://www.floraweb.de/php/artenhome.php?suchnr=3320"
+      ]
+    },
+    {
+      "id": "ru-gbif-3053522",
+      "scientificName": "Berteroa incana",
+      "oldSummary": "Растение из рода Berteroa. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Икотник серо-зелёный — трава с мелкими белыми цветками.",
+      "oldRevision": 76,
+      "sourceUrls": [
+        "https://www.floraweb.de/php/artenhome.php?suchnr=819"
+      ]
+    },
+    {
+      "id": "ru-gbif-5341297",
+      "scientificName": "Prunella vulgaris",
+      "oldSummary": "Растение из рода Prunella. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Черноголовка обыкновенная — низкая трава с плотными верхушечными соцветиями.",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/chernogolovka"
+      ]
+    },
+    {
+      "id": "ru-gbif-2928390",
+      "scientificName": "Convolvulus arvensis",
+      "oldSummary": "Растение из рода Convolvulus. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Вьюнок полевой — трава с вьющимися побегами и белыми либо розоватыми воронковидными цветками.",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/convolvulus/arvensis/"
+      ]
+    },
+    {
+      "id": "ru-gbif-3146791",
+      "scientificName": "Erigeron canadensis",
+      "oldSummary": "Растение из рода Erigeron. Больше всего российских записей с указанным месяцем приходится на август.",
+      "newSummary": "Мелколепестник канадский — растение с множеством маленьких цветочных корзинок.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/erigeron/canadensis/"
+      ]
+    }
+  ],
+  "photoRecords": 774,
+  "factsTotal": 701,
+  "duplicateSummaryRecords": 0
+}

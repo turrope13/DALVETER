@@ -1,0 +1,1 @@
+R85: 41 exact independently reviewed descriptive botanical facts for 15 generic plant summaries; 701 exact facts across 239 articles, 774 photos,687 covers. No medicinal/edibility or local occurrence claims. Source verification pending, no APK, no merge.

@@ -1,0 +1,43 @@
+{
+  "revision": 85,
+  "baseRevision": 84,
+  "baseCommit": "67099c4a214c76dc732c3217ea3e5e16a73bb2e9",
+  "sha256": "7497d076b22574d58c870c83a7013afa99ad779e4d4e96ea2a6b59ea3f195c01",
+  "size": 364614,
+  "oldSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "9b64c39abe8d8a564620b5c985426eb8781d3db233d4ffb2bb608c1b8f28380b",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "b72b045503c1ccde2d735c87549bcf0885bd48b26e91b7492e2b91e510de57b2",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "96a5dd43baecec71bdca9a8fe1ca0507e3dfca5bc241e3076a3aae35fe4ebc70",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "449bb7041ecfe51afbf329abbe871eb0d7151242ec9ae06ddee701da2863a5b5",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "0cca9ad7dc04936e274d448b405202c604872d06567324dfbe88d2ef14805390",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "dc611be5a551f30913876c4866be7d1f2aca2e82f77a86dcbc55be1a8ec882dd",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "16f780900a4fe1d2ec7cda2893ff000ad7a353143753d43fd594459dcc437c0d",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "3122df38b82c71c2b4c9a048e06fd229fe183a217a4f4927cfd67d9e3ea89049",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "441c84be7bfdff6ed0173c097cd228513ed1efe7699cf16f1504cd4627be5060",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "3541f75adc0e704b869c29f1defbec8d3f91a7c7c857d14e72c8bcd7bedffddc",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "14cd70c24957d0d58145d4caccf83cac55373b389e81475e8ef132d74b0af760",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "ccd671bba189ccdc74146ede8b3313f5597b97510420c7ce08b8b6105ef1c77a"
+  },
+  "newSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "ff7597c1cc47251a62394709bdca3e4fdd87a1a8f7f2a2933ca17c62a627b9c0",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "79ba8fe9ac53164868782a6a5ea77e393d4ae3cc1d69fefffcb21442fdc41f6c",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "1b73512456826691fceee03e5e68b029848117b157c162eb7320f9ddadc38ac1",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "14a211a8f99a7002aabaedd08c1b4671188c1e8d80a5fec86c925ffa708f055c",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "6f2e173a3556dcc9cda90375735c368dc1d3568840399bc5d5b5fa12110ec3e7",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "bede8b59013a6a9854241e02f6ff104efd83eea1657c3b7ca068532750cf1b4a",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "5e9009241721cf742bf1fc10cc03a3192c9105a7657b17f6542114e5a8af3480",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "09bc2a26103e3b6a886e4359ae5377e581319cdc5f47d9aebfebdeecef208322",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "ace2df4163f08e0d0a7a6300e468230a91ab0eec958ed7e2ccbfb550a8efc17a",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "fc14b3739a3e75b68314c3792ed603e7734c097b01d0ada5042f562943d43679",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "e50c2d62e4cdd9351ae9570cfe799336f7b741e6e5d7cbd518774383da4952a2",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "99406c531f688751bbbe6db3a086fa7d09694cad7b3f15525b47cd85a3d97af0"
+  },
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 364614,
+      "sha256": "7497d076b22574d58c870c83a7013afa99ad779e4d4e96ea2a6b59ea3f195c01",
+      "gitBlob": "56c7969abc33c54a6e9a79ea53ade119237eb474"
+    }
+  ]
+}
