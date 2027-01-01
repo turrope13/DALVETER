@@ -1,0 +1,353 @@
+{
+  "revision": 76,
+  "facts": [
+    [
+      "ru-gbif-2492521",
+      "Saxicola rubetra",
+      "NATURE_SIZE",
+      "Меньше воробья.",
+      "https://site.kizhi.karelia.ru/nature/ptitsyi/48"
+    ],
+    [
+      "ru-gbif-2492521",
+      "Saxicola rubetra",
+      "NATURE_MORPHOLOGY",
+      "Бурый верх с пестринами, светлые отметины у основания хвоста; у самца контрастнее рисунок головы.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=59"
+    ],
+    [
+      "ru-gbif-2492521",
+      "Saxicola rubetra",
+      "BIRD_HABITAT",
+      "Луговые открытые ландшафты.",
+      "https://site.kizhi.karelia.ru/nature/ptitsyi/48"
+    ],
+    [
+      "ru-gbif-2480482",
+      "Circus aeruginosus",
+      "NATURE_MORPHOLOGY",
+      "Голова заметно светлее основной окраски верха.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/luni"
+    ],
+    [
+      "ru-gbif-2480482",
+      "Circus aeruginosus",
+      "NATURE_SIZE",
+      "48–56 см; размах крыльев 110–142 см.",
+      "https://www.ebirds.ru/vid/76.htm"
+    ],
+    [
+      "ru-gbif-2480482",
+      "Circus aeruginosus",
+      "BIRD_HABITAT",
+      "Влажные безлесные участки и заросшие водно-болотные угодья.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/luni"
+    ],
+    [
+      "ru-gbif-9701857",
+      "Motacilla flava",
+      "NATURE_MORPHOLOGY",
+      "В описании Алтайского заповедника: у самца голова сероватая, у самки окраска менее контрастная; часто светлая бровь.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=26"
+    ],
+    [
+      "ru-gbif-9701857",
+      "Motacilla flava",
+      "NATURE_SIZE",
+      "Немного мельче белой трясогузки; хвост относительно короткий.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=26"
+    ],
+    [
+      "ru-gbif-9701857",
+      "Motacilla flava",
+      "BIRD_HABITAT",
+      "В Татарстане отмечается в сырых лугах, поймах и болотистой растительности.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/tryasoguzki"
+    ],
+    [
+      "ru-gbif-2480487",
+      "Circus cyaneus",
+      "NATURE_MORPHOLOGY",
+      "Белое надхвостье, широкие закруглённые крылья; самка буроватая, хвост полосатый.",
+      "https://www.ebirds.ru/vid/73.htm"
+    ],
+    [
+      "ru-gbif-2480487",
+      "Circus cyaneus",
+      "NATURE_SIZE",
+      "43–56 см; размах крыльев 97–122 см.",
+      "https://www.ebirds.ru/vid/73.htm"
+    ],
+    [
+      "ru-gbif-2480487",
+      "Circus cyaneus",
+      "BIRD_HABITAT",
+      "Открытые ландшафты от степей до тундры.",
+      "https://www.ebirds.ru/vid/73.htm"
+    ],
+    [
+      "ru-gbif-2480487",
+      "Circus cyaneus",
+      "BIRD_DIET",
+      "Преимущественно небольшие грызуны, также насекомые и птицы.",
+      "https://www.ebirds.ru/vid/73.htm"
+    ],
+    [
+      "ru-gbif-2493145",
+      "Acrocephalus dumetorum",
+      "NATURE_MORPHOLOGY",
+      "Над глазом выделяется светлая бровь, продолжающаяся за глазом.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=71"
+    ],
+    [
+      "ru-gbif-2493145",
+      "Acrocephalus dumetorum",
+      "NATURE_SIZE",
+      "Меньше воробья.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=71"
+    ],
+    [
+      "ru-gbif-2493145",
+      "Acrocephalus dumetorum",
+      "BIRD_HABITAT",
+      "В Татарстане отмечается в пойменных лиственных лесах, парках, садах и зарастающих вырубках.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/kamyshevki"
+    ],
+    [
+      "ru-gbif-2490307",
+      "Motacilla citreola",
+      "NATURE_MORPHOLOGY",
+      "Самка бледнее: серая спина, жёлтая бровь, светлые края перьев крыла.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=27"
+    ],
+    [
+      "ru-gbif-2490307",
+      "Motacilla citreola",
+      "NATURE_SIZE",
+      "Немного мельче воробья.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=27"
+    ],
+    [
+      "ru-gbif-2490307",
+      "Motacilla citreola",
+      "BIRD_HABITAT",
+      "По наблюдениям на Алтае встречается на берегах водоёмов и в высокогорных открытых ландшафтах.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=27"
+    ],
+    [
+      "ru-gbif-2493129",
+      "Acrocephalus schoenobaenus",
+      "NATURE_MORPHOLOGY",
+      "На буроватом верху продольные тёмные пестрины, низ преимущественно светлый.",
+      "https://www.ebirds.ru/vid/311.htm"
+    ],
+    [
+      "ru-gbif-2493129",
+      "Acrocephalus schoenobaenus",
+      "NATURE_SIZE",
+      "12–15 см, 9–13 г; размах 19–23 см.",
+      "https://www.ebirds.ru/vid/311.htm"
+    ],
+    [
+      "ru-gbif-2493129",
+      "Acrocephalus schoenobaenus",
+      "BIRD_HABITAT",
+      "Осоковые болота и другие участки с густой околоводной растительностью.",
+      "https://www.ebirds.ru/vid/311.htm"
+    ],
+    [
+      "ru-gbif-2493129",
+      "Acrocephalus schoenobaenus",
+      "BIRD_DIET",
+      "Мелкие насекомые и другие беспозвоночные.",
+      "https://www.ebirds.ru/vid/311.htm"
+    ],
+    [
+      "ru-gbif-5846290",
+      "Saxicola maurus",
+      "NATURE_SIZE",
+      "По величине немного уступает воробью.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=59"
+    ],
+    [
+      "ru-gbif-5846290",
+      "Saxicola maurus",
+      "NATURE_MORPHOLOGY",
+      "Светлая поясница, тёмный хвост; у самки рыжевато-бурые тона.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=59"
+    ],
+    [
+      "ru-gbif-5846290",
+      "Saxicola maurus",
+      "BIRD_HABITAT",
+      "По наблюдениям на Алтае — луговые участки, редколесья и тундростепь.",
+      "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=60"
+    ],
+    [
+      "ru-gbif-2493136",
+      "Acrocephalus palustris",
+      "NATURE_MORPHOLOGY",
+      "Светлая бровь менее заметна, чем у садовой камышовки; светлое глазное кольцо выражено лучше.",
+      "https://www.ebirds.ru/vid/315.htm"
+    ],
+    [
+      "ru-gbif-2493136",
+      "Acrocephalus palustris",
+      "NATURE_SIZE",
+      "12–14,5 см, 11–16 г; размах 18–21 см.",
+      "https://www.ebirds.ru/vid/315.htm"
+    ],
+    [
+      "ru-gbif-2493136",
+      "Acrocephalus palustris",
+      "BIRD_HABITAT",
+      "Высокотравье и кустарники в поймах, на влажных и более сухих участках.",
+      "https://www.ebirds.ru/vid/315.htm"
+    ],
+    [
+      "ru-gbif-2493136",
+      "Acrocephalus palustris",
+      "BIRD_DIET",
+      "Насекомые; редкое употребление плодов.",
+      "https://www.ebirds.ru/vid/315.htm"
+    ],
+    [
+      "ru-gbif-2480495",
+      "Circus pygargus",
+      "NATURE_MORPHOLOGY",
+      "На крыле взрослого самца заметна тёмная полоса; самка буро-пёстрая.",
+      "https://www.ebirds.ru/vid/75.htm"
+    ],
+    [
+      "ru-gbif-2480495",
+      "Circus pygargus",
+      "NATURE_SIZE",
+      "41–52 см; размах крыльев 97–120 см.",
+      "https://www.ebirds.ru/vid/75.htm"
+    ],
+    [
+      "ru-gbif-2480495",
+      "Circus pygargus",
+      "BIRD_HABITAT",
+      "Луга, поля, вырубки и другие открытые участки.",
+      "https://www.ebirds.ru/vid/75.htm"
+    ],
+    [
+      "ru-gbif-2480495",
+      "Circus pygargus",
+      "BIRD_DIET",
+      "Мелкие и средние грызуны, птицы, насекомые.",
+      "https://www.ebirds.ru/vid/75.htm"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-2492521",
+      "scientificName": "Saxicola rubetra",
+      "oldSummary": "Птица из рода Saxicola. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Мелкая птица с выраженной светлой бровью и рыжеватой грудью.",
+      "oldRevision": 64,
+      "sourceUrls": [
+        "https://site.kizhi.karelia.ru/nature/ptitsyi/48",
+        "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=59"
+      ]
+    },
+    {
+      "id": "ru-gbif-2480482",
+      "scientificName": "Circus aeruginosus",
+      "oldSummary": "Птица из рода Circus. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Крупный лунь с преимущественно коричневым верхом.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/luni",
+        "https://www.ebirds.ru/vid/76.htm"
+      ]
+    },
+    {
+      "id": "ru-gbif-9701857",
+      "scientificName": "Motacilla flava",
+      "oldSummary": "Птица из рода Motacilla. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Трясогузка с оливковой спиной и жёлтой нижней стороной тела.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/tryasoguzki",
+        "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=26"
+      ]
+    },
+    {
+      "id": "ru-gbif-2480487",
+      "scientificName": "Circus cyaneus",
+      "oldSummary": "Птица из рода Circus. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "У взрослого самца сизый верх резко переходит в светлое брюшко.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.ebirds.ru/vid/73.htm"
+      ]
+    },
+    {
+      "id": "ru-gbif-2493145",
+      "scientificName": "Acrocephalus dumetorum",
+      "oldSummary": "Птица из рода Acrocephalus. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Небольшая камышовка с однотонной тёмно-бурой спиной.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/kamyshevki",
+        "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=71"
+      ]
+    },
+    {
+      "id": "ru-gbif-2490307",
+      "scientificName": "Motacilla citreola",
+      "oldSummary": "Птица из рода Motacilla. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "У самца в брачном наряде ярко-жёлтая голова и жёлтый низ тела.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=27"
+      ]
+    },
+    {
+      "id": "ru-gbif-2493129",
+      "scientificName": "Acrocephalus schoenobaenus",
+      "oldSummary": "Птица из рода Acrocephalus. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Пёстрая камышовка: на голове контрастная светлая бровь.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.ebirds.ru/vid/311.htm"
+      ]
+    },
+    {
+      "id": "ru-gbif-5846290",
+      "scientificName": "Saxicola maurus",
+      "oldSummary": "Птица из рода Saxicola. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "У самца контрастный чёрно-белый рисунок головы и рыжая грудь.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=59",
+        "https://www.altzapovednik.ru/info/nauka/trudy/mitrofanov-2023.aspx#page=60"
+      ]
+    },
+    {
+      "id": "ru-gbif-2493136",
+      "scientificName": "Acrocephalus palustris",
+      "oldSummary": "Птица из рода Acrocephalus. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Камышовка без выраженных пестрин на спине, со сложной песней.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.ebirds.ru/vid/315.htm"
+      ]
+    },
+    {
+      "id": "ru-gbif-2480495",
+      "scientificName": "Circus pygargus",
+      "oldSummary": "Птица из рода Circus. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Более лёгкий и узкокрылый лунь; у самца рыжеватые пестрины на брюшке.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.ebirds.ru/vid/75.htm"
+      ]
+    }
+  ],
+  "photoRecords": 705,
+  "factsTotal": 468,
+  "duplicateSummaryRecords": 38
+}

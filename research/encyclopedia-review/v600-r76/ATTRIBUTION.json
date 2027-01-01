@@ -1,0 +1,163 @@
+{
+  "revision": 76,
+  "photos": 710,
+  "coverArticles": 634,
+  "factsTotal": 468,
+  "counts": {
+    "3": 35,
+    "1": 593,
+    "0": 374,
+    "2": 6
+  },
+  "records": [
+    {
+      "key": "plant-cover-01",
+      "articleId": "ru-gbif-3104179",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 806654094,
+      "originalSHA1": "fabbd7d3bdb0b594df19e6d82d5d9a791cc2dcf1",
+      "newSHA256": "30db420cc43010805e14a652ab3cb63abfd7b6cde8c5ff78278680bb981be7b2",
+      "bytes": 491826,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/30db420cc43010805e14a652ab3cb63abfd7b6cde8c5ff78278680bb981be7b2.webp",
+        "sha256": "30db420cc43010805e14a652ab3cb63abfd7b6cde8c5ff78278680bb981be7b2",
+        "author": "Konrad Sobolak / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atlas_roslin_pl_Rumianek_pospolity_3832_7384.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Atlas_roslin_pl_Rumianek_pospolity_3832_7384.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Трёхрёберник непахучий, цветущие растения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-cover-03",
+      "articleId": "ru-gbif-2975287",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 765038805,
+      "originalSHA1": "661909f65e0244c9a5d0c6ca9c12d81cc25ab2ed",
+      "newSHA256": "dc2d019cb52fd589ec3601afd495b4506075d65dff662e89cccb088f2daf7e50",
+      "bytes": 176960,
+      "dimensions": [
+        1600,
+        1068
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/dc2d019cb52fd589ec3601afd495b4506075d65dff662e89cccb088f2daf7e50.webp",
+        "sha256": "dc2d019cb52fd589ec3601afd495b4506075d65dff662e89cccb088f2daf7e50",
+        "author": "Flocci Nivis / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210627_Vicia_cracca.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/20210627_Vicia_cracca.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Горошек мышиный, крупный план фиолетовых цветков.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/fc38cbaab34e53473136007d8fdb7e07918773934327d9712c754a76fa6c1ed7.webp",
+            "sha256": "fc38cbaab34e53473136007d8fdb7e07918773934327d9712c754a76fa6c1ed7",
+            "author": "Øyvind Holmstad / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:63_Grytheng-foto_02.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/63_Grytheng-foto_02.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Горошек мышиный, общий вид цветков и перистых листьев.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "plant-cover-02",
+      "articleId": "ru-gbif-2975287",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 769691276,
+      "originalSHA1": "0004591cd6864603799d6394887d496f79ce154a",
+      "newSHA256": "fc38cbaab34e53473136007d8fdb7e07918773934327d9712c754a76fa6c1ed7",
+      "bytes": 154588,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/fc38cbaab34e53473136007d8fdb7e07918773934327d9712c754a76fa6c1ed7.webp",
+        "sha256": "fc38cbaab34e53473136007d8fdb7e07918773934327d9712c754a76fa6c1ed7",
+        "author": "Øyvind Holmstad / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:63_Grytheng-foto_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/63_Grytheng-foto_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Горошек мышиный, общий вид цветков и перистых листьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-cover-04",
+      "articleId": "ru-gbif-6431455",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 734429713,
+      "originalSHA1": "80ace3f1f59bf194960d8d363e488c252868cb9d",
+      "newSHA256": "d1bd0ad3fbeaa3ce9febaa8017db3a013659c337b161907397d07bdb08ba0ac4",
+      "bytes": 496380,
+      "dimensions": [
+        1280,
+        853
+      ],
+      "quality": 86,
+      "credit": {
+        "assetPath": "knowledge/photos/d1bd0ad3fbeaa3ce9febaa8017db3a013659c337b161907397d07bdb08ba0ac4.webp",
+        "sha256": "d1bd0ad3fbeaa3ce9febaa8017db3a013659c337b161907397d07bdb08ba0ac4",
+        "author": "Hladac / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:(ms)_Calamagrostis_epigejos_7.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/%28ms%29_Calamagrostis_epigejos_7.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Вейник наземный, общий вид группы цветущих растений.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-cover-05",
+      "articleId": "ru-gbif-3053522",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1291499267,
+      "originalSHA1": "c52e24b7e95004c920d3a0ac222580253e5a33fa",
+      "newSHA256": "0fd2c63b959ad60f836330db3f90e97a51f4d495de7239aa39ad7ab09b80c328",
+      "bytes": 282998,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/0fd2c63b959ad60f836330db3f90e97a51f4d495de7239aa39ad7ab09b80c328.webp",
+        "sha256": "0fd2c63b959ad60f836330db3f90e97a51f4d495de7239aa39ad7ab09b80c328",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berteroa_incana_Pyleniec_pospolity_2022-09-11_So%C5%82tysowice_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Berteroa_incana_Pyleniec_pospolity_2022-09-11_So%C5%82tysowice_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Икотник серый, общий вид соцветий и листьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}
