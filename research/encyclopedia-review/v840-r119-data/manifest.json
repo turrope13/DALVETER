@@ -1,0 +1,69 @@
+{
+  "revision": 119,
+  "baseRevision": 118,
+  "baseCommit": "5df948034680f8a90337b6039e65e8aa6c32fc89",
+  "sha256": "5cdd8347ef38f7cc8e1de96f3badc7ba8364cc280b9bd0bf2745357e85341a7d",
+  "size": 2736700,
+  "oldSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "b6b029db1f47f250047851ee8b2c45c268a4fbb21eb0797b055a2e95d84d9db2",
+    "app/src/main/assets/knowledge/photo-credits.json": "33030c0c6ebecfbea7a4ef1b0715184c30e88ab099ea88996f36b4b02b107d71",
+    "app/src/main/assets/knowledge/photos/21b6bd1e281b0b0647d5468f7eaad31376ece0da449278cb845047fea2f9e43f.webp": null,
+    "app/src/main/assets/knowledge/photos/3beb6895f29585d992ee123fbf70b988c2eb75b71e39fb3efd0e97f7a3e9869d.webp": null,
+    "app/src/main/assets/knowledge/photos/4da12f243c26e9fd9f4767c01e5b946ed9a84c4eb59ac56cee515806f915dc6e.webp": null,
+    "app/src/main/assets/knowledge/photos/67b3a43d133c099b6bdc6ed0fbdd787d33f51ae79b807bef4fcb584fcb8cd7d8.webp": null,
+    "app/src/main/assets/knowledge/photos/79e3d92f14e87f1e84ebd0079e499793007f96e30057101d6de8610e3bd28ac5.webp": null,
+    "app/src/main/assets/knowledge/photos/ee7a7777f6371822152cce0b45e1978a4cb0c44dae41e46555669fe7a5071bab.webp": null,
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "c429f9b4dcd2d56651a1b04598a3f83d21eb04e559316c0187dab78155a43cbe",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "5071248d18dc869422932ebf9fb20450859ddff7bcb7464066067aab1c044282",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "72135a14a8ada76f210d7a150493f68967751af0c7e3b770e8ad044dfee7ad98",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "d4d2a29d0004a7de78bdabff38ed041975aa4f33a714cab596d3453e3f5d5da5",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "6609de22ebbbd66b523e345ce3429705735942b5ba1e268bc6d4e295ccd65b77",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "35135907dcb1f65f236dc697eab429cbf75b70d3eed5e88fd6cd5c62f62bd06d",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "8cc1f795834ee5320d2d2464b80799fa23af2ecd6c26686f7fe390f96e947dbf",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "1ba3c0366e8ebd62c94ecf0937e6dca854a8e03ce69242c4aa603b15b65d2f4c",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "e07bf77f9223c3a0b6132e55fe21ef480d1c7c87b7ca9e80fdb1ee7bdf26d727",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "82d5597bfb116a839acb78c8f424885b4f2a85f27dca573ebebdbc677283ba27"
+  },
+  "newSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "d07021d8c9ca716074b7b8eb22da46bbbd4c6851e086767e27b016566330d703",
+    "app/src/main/assets/knowledge/photo-credits.json": "5b17e5e058f1c63f93abba559c27e4db698566dc7f4c5a61e11372d754d95861",
+    "app/src/main/assets/knowledge/photos/21b6bd1e281b0b0647d5468f7eaad31376ece0da449278cb845047fea2f9e43f.webp": "21b6bd1e281b0b0647d5468f7eaad31376ece0da449278cb845047fea2f9e43f",
+    "app/src/main/assets/knowledge/photos/3beb6895f29585d992ee123fbf70b988c2eb75b71e39fb3efd0e97f7a3e9869d.webp": "3beb6895f29585d992ee123fbf70b988c2eb75b71e39fb3efd0e97f7a3e9869d",
+    "app/src/main/assets/knowledge/photos/4da12f243c26e9fd9f4767c01e5b946ed9a84c4eb59ac56cee515806f915dc6e.webp": "4da12f243c26e9fd9f4767c01e5b946ed9a84c4eb59ac56cee515806f915dc6e",
+    "app/src/main/assets/knowledge/photos/67b3a43d133c099b6bdc6ed0fbdd787d33f51ae79b807bef4fcb584fcb8cd7d8.webp": "67b3a43d133c099b6bdc6ed0fbdd787d33f51ae79b807bef4fcb584fcb8cd7d8",
+    "app/src/main/assets/knowledge/photos/79e3d92f14e87f1e84ebd0079e499793007f96e30057101d6de8610e3bd28ac5.webp": "79e3d92f14e87f1e84ebd0079e499793007f96e30057101d6de8610e3bd28ac5",
+    "app/src/main/assets/knowledge/photos/ee7a7777f6371822152cce0b45e1978a4cb0c44dae41e46555669fe7a5071bab.webp": "ee7a7777f6371822152cce0b45e1978a4cb0c44dae41e46555669fe7a5071bab",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "47ada9fe123aded815f776aec711194caddfa27227f34f0492f6d2e25f1235f2",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "cc8fd93a8b5d36291e5a6fb89543111cb19efdc075965ff4b65ec7a2be5889e4",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "6116e8fe13c1368e6cd7eafd4b9200b569f954d7802d497e5837ac0d74e5cb4e",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "78190843977a4f81730755c3df83f3209dbba0520e720704b53a504764b70c3e",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "1df3f6ec636710172c0bf5f8538fd7b3703104a72f0e89c6d3861c2180b98add",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "8f37be31e7c97d3b9b09cc53fc56d25c0c3197d01470e6d05090cb26922828c0",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "9f5b01562f77b47a4bae2a286c7c36ad19e8bedc57aaaf77e8e3d52eab602751",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "03612f03d6205a625a1c2dcae2590206ca18ba0e07c1e9857cc763da171daa30",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "66559619317e276db0a77a6460b432cad30d2bd0daa65b75c1ae19101d710bbb",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "0f9e93fcb11807a6cd11232f193706666e97070d4060354c9eec7d57827f44cd"
+  },
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 700000,
+      "sha256": "e6d9b66d0cff16348585b96c2c223a2f2875ad4f1aee488fa1a3a9bfc9b7e1a5"
+    },
+    {
+      "name": "part-01.bin",
+      "size": 700000,
+      "sha256": "2f51e5eb87894cb50a92bddfcb146c9d9e69d44b324dd4bd7870f53a87be973f"
+    },
+    {
+      "name": "part-02.bin",
+      "size": 700000,
+      "sha256": "3fbe7d548b60c009d421919ad2a96e0229d4b0377eefaa5a4bcfdc2cbf3e2e7a"
+    },
+    {
+      "name": "part-03.bin",
+      "size": 636700,
+      "sha256": "a2cfaa84635a2f07955cd4489809007dfee96530ba544861005462ae077b3d22"
+    }
+  ]
+}

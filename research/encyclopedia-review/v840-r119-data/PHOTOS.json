@@ -1,0 +1,235 @@
+{
+  "revision": 119,
+  "photos": 965,
+  "covers": 792,
+  "factsTotal": 1020,
+  "photoCounts": {
+    "3": 69,
+    "2": 35,
+    "1": 688,
+    "0": 216
+  },
+  "photoRecords": [
+    {
+      "key": "gear-00",
+      "articleId": "gear-compass",
+      "subjectTerm": "baseplate compass",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 735880359,
+      "sourceWikitextSha256": "a039a2667bbf929559e5041c4f5a43346ce5e59a1236569a0974210cc0073609",
+      "originalSHA1": "aa4e5707581ba73e8f5687a9114dba4580104215",
+      "originalSHA256VerifiedOnPC": "a74d2bfa947a500ca05edc432ed9acbf503a88452b6acd478256bba98e171d46",
+      "originalBytesVerifiedOnPC": 980734,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "21b6bd1e281b0b0647d5468f7eaad31376ece0da449278cb845047fea2f9e43f",
+      "bytes": 124316,
+      "dimensions": [
+        1600,
+        1068
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/21b6bd1e281b0b0647d5468f7eaad31376ece0da449278cb845047fea2f9e43f.webp",
+        "sha256": "21b6bd1e281b0b0647d5468f7eaad31376ece0da449278cb845047fea2f9e43f",
+        "author": "Sun Ladder / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:01Compass_baseplate_2010-03-09.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/01Compass_baseplate_2010-03-09.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Планшетный компас: прозрачная основа, шкалы и магнитная стрелка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/79e3d92f14e87f1e84ebd0079e499793007f96e30057101d6de8610e3bd28ac5.webp",
+            "sha256": "79e3d92f14e87f1e84ebd0079e499793007f96e30057101d6de8610e3bd28ac5",
+            "author": "Markscheider / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:FPM_compass_Sport4_1.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/FPM_compass_Sport4_1.jpg",
+            "license": "CC-BY-3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "description": "Другой планшетный компас, вид сверху с фиксированным шнуром.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gear-01",
+      "articleId": "gear-compass",
+      "subjectTerm": "baseplate compass",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1239824269,
+      "sourceWikitextSha256": "c827f46017ffa3b51445e73afc69b356d97782b723588e4ebaca8702df138868",
+      "originalSHA1": "de7ce890cd7ebd2de82d910825dbb0b9b1ce3d9a",
+      "originalSHA256VerifiedOnPC": "a7394e8fbd04baf50c0cbf3a9bb91e3cda3b0e1bb81145b54cc6b8e69a680f49",
+      "originalBytesVerifiedOnPC": 358171,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "79e3d92f14e87f1e84ebd0079e499793007f96e30057101d6de8610e3bd28ac5",
+      "bytes": 151684,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/79e3d92f14e87f1e84ebd0079e499793007f96e30057101d6de8610e3bd28ac5.webp",
+        "sha256": "79e3d92f14e87f1e84ebd0079e499793007f96e30057101d6de8610e3bd28ac5",
+        "author": "Markscheider / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FPM_compass_Sport4_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/FPM_compass_Sport4_1.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Другой планшетный компас, вид сверху с фиксированным шнуром.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-04",
+      "articleId": "gear-socks",
+      "subjectTerm": "woollen socks",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 995801414,
+      "sourceWikitextSha256": "5ddd19ebed485d7701b77b3d423c76e5148a5e64c2537c41bb451e8ae6d52760",
+      "originalSHA1": "e5ec72e22aa7092b55f46288ad2cf23ab4a2ff2e",
+      "originalSHA256VerifiedOnPC": "5635a9ea2669f72f649e3238ab1f224e5d4f8792fc6ccc70c228b0f43fd39bec",
+      "originalBytesVerifiedOnPC": 2667209,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "4da12f243c26e9fd9f4767c01e5b946ed9a84c4eb59ac56cee515806f915dc6e",
+      "bytes": 482206,
+      "dimensions": [
+        1152,
+        1009
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4da12f243c26e9fd9f4767c01e5b946ed9a84c4eb59ac56cee515806f915dc6e.webp",
+        "sha256": "4da12f243c26e9fd9f4767c01e5b946ed9a84c4eb59ac56cee515806f915dc6e",
+        "author": "Peterdownunder / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hand_knitted_socks.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Hand_knitted_socks.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример вязаных шерстяных носков; фото не подтверждает технические характеристики походной модели.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-06",
+      "articleId": "gear-gloves",
+      "subjectTerm": "gloves",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1125950470,
+      "sourceWikitextSha256": "ef50eb87497ae40b8f552498280bb467563da172cc719e0238a64eb70db62f3e",
+      "originalSHA1": "21ed29d80ba6d254560219d4ec7c9d8c36769cdb",
+      "originalSHA256VerifiedOnPC": "9bd3180f12766482d3ba1f1a67308f1cd1f6288e3231e50c195552d079aa76ac",
+      "originalBytesVerifiedOnPC": 8407040,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "3beb6895f29585d992ee123fbf70b988c2eb75b71e39fb3efd0e97f7a3e9869d",
+      "bytes": 489316,
+      "dimensions": [
+        1600,
+        1201
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3beb6895f29585d992ee123fbf70b988c2eb75b71e39fb3efd0e97f7a3e9869d.webp",
+        "sha256": "3beb6895f29585d992ee123fbf70b988c2eb75b71e39fb3efd0e97f7a3e9869d",
+        "author": "el cajon yacht club / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leather_gloves_out_hiking_P1000951.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Leather_gloves_out_hiking_P1000951.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Кожаные рабочие перчатки, использованные в походе; тыльная сторона.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/67b3a43d133c099b6bdc6ed0fbdd787d33f51ae79b807bef4fcb584fcb8cd7d8.webp",
+            "sha256": "67b3a43d133c099b6bdc6ed0fbdd787d33f51ae79b807bef4fcb584fcb8cd7d8",
+            "author": "el cajon yacht club / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leather_gloves_out_hiking_P1000952.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Leather_gloves_out_hiking_P1000952.jpg",
+            "license": "CC-BY-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "description": "Та же пара кожаных перчаток, вид со стороны ладоней.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/ee7a7777f6371822152cce0b45e1978a4cb0c44dae41e46555669fe7a5071bab.webp",
+            "sha256": "ee7a7777f6371822152cce0b45e1978a4cb0c44dae41e46555669fe7a5071bab",
+            "author": "el cajon yacht club / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cowhide_leather_gloves_P1000271.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Cowhide_leather_gloves_P1000271.jpg",
+            "license": "CC-BY-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "description": "Кожаные перчатки, промокшие во время похода под дождём.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gear-07",
+      "articleId": "gear-gloves",
+      "subjectTerm": "gloves",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1164047550,
+      "sourceWikitextSha256": "61ed19d3a073a35e66b2e47283ee8ee77f4d6ddd3a736bc98bd92595a0f71010",
+      "originalSHA1": "d99c01f49bf6b4415152605163564f7cac6083bc",
+      "originalSHA256VerifiedOnPC": "a04387b5cbdff20f022b75ffe4e3460c3dc52d55c16663e6a1706844f9860ae2",
+      "originalBytesVerifiedOnPC": 8001536,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "67b3a43d133c099b6bdc6ed0fbdd787d33f51ae79b807bef4fcb584fcb8cd7d8",
+      "bytes": 479404,
+      "dimensions": [
+        1600,
+        1201
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/67b3a43d133c099b6bdc6ed0fbdd787d33f51ae79b807bef4fcb584fcb8cd7d8.webp",
+        "sha256": "67b3a43d133c099b6bdc6ed0fbdd787d33f51ae79b807bef4fcb584fcb8cd7d8",
+        "author": "el cajon yacht club / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leather_gloves_out_hiking_P1000952.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Leather_gloves_out_hiking_P1000952.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Та же пара кожаных перчаток, вид со стороны ладоней.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-05",
+      "articleId": "gear-gloves",
+      "subjectTerm": "gloves",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 882895910,
+      "sourceWikitextSha256": "e5ea1432480ac2b093940bfc6151b344fef2568ddd8bc6132a4e266b1853cab5",
+      "originalSHA1": "3fbe2e55f5058ccb08129bfdb4e4b20bf20cd513",
+      "originalSHA256VerifiedOnPC": "b0ed765c7b00857f5ff4bfd30691851dd7717313551fa0b72e29c17f155c7886",
+      "originalBytesVerifiedOnPC": 9103360,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ee7a7777f6371822152cce0b45e1978a4cb0c44dae41e46555669fe7a5071bab",
+      "bytes": 494014,
+      "dimensions": [
+        1600,
+        1201
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ee7a7777f6371822152cce0b45e1978a4cb0c44dae41e46555669fe7a5071bab.webp",
+        "sha256": "ee7a7777f6371822152cce0b45e1978a4cb0c44dae41e46555669fe7a5071bab",
+        "author": "el cajon yacht club / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cowhide_leather_gloves_P1000271.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Cowhide_leather_gloves_P1000271.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Кожаные перчатки, промокшие во время похода под дождём.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}
