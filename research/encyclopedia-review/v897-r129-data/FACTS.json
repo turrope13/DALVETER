@@ -1,0 +1,253 @@
+{
+  "revision": 129,
+  "facts": [
+    [
+      "birds-white-tailed-eagle",
+      "Haliaeetus albicilla",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослой птицы короткий белый хвост клином, длинные широкие крылья и массивный жёлтый клюв.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/orlan-belohvost"
+    ],
+    [
+      "birds-white-tailed-eagle",
+      "Haliaeetus albicilla",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По справочнику длина тела до 1 м, размах до 2,5 м, масса 3–6,5 кг.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/orlan-belohvost"
+    ],
+    [
+      "birds-white-tailed-eagle",
+      "Haliaeetus albicilla",
+      "BIRDS",
+      "BIRD_DIET",
+      "Рыба, другие животные, включая птиц и млекопитающих, а также падаль.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/orlan-belohvost"
+    ],
+    [
+      "birds-osprey",
+      "Pandion haliaetus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Тёмный верх тела, светлые голова и низ, грудь с пестринами; хвост сравнительно короткий.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/skopa"
+    ],
+    [
+      "birds-osprey",
+      "Pandion haliaetus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина около 60 см. В справочнике масса самца около 1,5 кг, самки — 2 кг.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/skopa"
+    ],
+    [
+      "birds-osprey",
+      "Pandion haliaetus",
+      "BIRDS",
+      "BIRD_DIET",
+      "В рационе преобладает рыба. При её недостатке возможен другой животный корм.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/skopa"
+    ],
+    [
+      "birds-black-woodpecker",
+      "Dryocopus martius",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Густое чёрное оперение и светлый мощный клюв; у самца красный верх головы, у самки красный участок на затылке.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=108"
+    ],
+    [
+      "birds-black-woodpecker",
+      "Dryocopus martius",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Крупнейший дятел по региональному атласу; величиной примерно с ворону.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=108"
+    ],
+    [
+      "birds-lapwing",
+      "Vanellus vanellus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "На голове тонкий чёрный хохол, спина зеленеет металлическим отливом, низ тела белый; крылья широкие.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/chibis"
+    ],
+    [
+      "birds-lapwing",
+      "Vanellus vanellus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Около 30 см в длину, вес 190–230 г по справочнику.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/chibis"
+    ],
+    [
+      "birds-lapwing",
+      "Vanellus vanellus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Разнообразные беспозвоночные: насекомые, их личинки, черви и моллюски.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/chibis"
+    ],
+    [
+      "birds-snipe",
+      "Gallinago gallinago",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Бурое пёстрое оперение с продольными полосами спины, светлое брюшко; клюв длинный и прямой.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=78"
+    ],
+    [
+      "birds-snipe",
+      "Gallinago gallinago",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По атласу величиной примерно со скворца.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=78"
+    ],
+    [
+      "birds-woodcock",
+      "Scolopax rusticola",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Округлое туловище, прямой удлинённый клюв; спина рыжевато-бурая, светлый низ с поперечным рисунком.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/valdshnep"
+    ],
+    [
+      "birds-woodcock",
+      "Scolopax rusticola",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина до 35 см, масса около 400 г по справочному описанию.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/valdshnep"
+    ],
+    [
+      "birds-woodcock",
+      "Scolopax rusticola",
+      "BIRDS",
+      "BIRD_DIET",
+      "Черви и насекомые, в том числе их личинки.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/valdshnep"
+    ],
+    [
+      "birds-cormorant",
+      "Phalacrocorax carbo",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Тёмное оперение с бронзовым оттенком на спине; хвост удлинённый, у горла и щёк светлые перья.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=6"
+    ],
+    [
+      "birds-cormorant",
+      "Phalacrocorax carbo",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По региональному атласу размером примерно с гуся.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=6"
+    ],
+    [
+      "birds-cormorant",
+      "Phalacrocorax carbo",
+      "BIRDS",
+      "BIRD_DIET",
+      "Питается рыбой.",
+      "https://www.rspb.org.uk/birds-and-wildlife/cormorant"
+    ],
+    [
+      "birds-common-gull",
+      "Larus canus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослой птицы белая голова и низ, серые крылья, чёрные вершины крыльев со светлыми отметинами.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=88"
+    ],
+    [
+      "birds-common-gull",
+      "Larus canus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По региональному атласу немного меньше вороны.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=88"
+    ],
+    [
+      "birds-common-gull",
+      "Larus canus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Черви, насекомые, рыба и падаль.",
+      "https://www.rspb.org.uk/birds-and-wildlife/common-gull"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "birds-white-tailed-eagle",
+      "scientificName": "Haliaeetus albicilla",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/orlan-belohvost"
+      ]
+    },
+    {
+      "id": "birds-osprey",
+      "scientificName": "Pandion haliaetus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/skopa"
+      ]
+    },
+    {
+      "id": "birds-black-woodpecker",
+      "scientificName": "Dryocopus martius",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=108"
+      ]
+    },
+    {
+      "id": "birds-lapwing",
+      "scientificName": "Vanellus vanellus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/chibis"
+      ]
+    },
+    {
+      "id": "birds-snipe",
+      "scientificName": "Gallinago gallinago",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=78"
+      ]
+    },
+    {
+      "id": "birds-woodcock",
+      "scientificName": "Scolopax rusticola",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/valdshnep"
+      ]
+    },
+    {
+      "id": "birds-cormorant",
+      "scientificName": "Phalacrocorax carbo",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=6",
+        "https://www.rspb.org.uk/birds-and-wildlife/cormorant"
+      ]
+    },
+    {
+      "id": "birds-common-gull",
+      "scientificName": "Larus canus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=88",
+        "https://www.rspb.org.uk/birds-and-wildlife/common-gull"
+      ]
+    }
+  ],
+  "photoRecords": 1004,
+  "factsTotal": 1111,
+  "duplicateSummaryRecords": 0,
+  "scope": "Species-specific bird morphology, comparative sizes or scoped reference dimensions and diet; no local distribution, access, hunting, activity timings or legal claims."
+}
