@@ -1,0 +1,63 @@
+name: DALVETER V414 unchanged U001 exact17 isolated comparison
+on:
+  push:
+    branches: ['integration/dalveter-v414-u001-isolated-replay-20270101']
+    paths: ['.github/workflows/petro-v414-u001-isolated-replay.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '362f5b969a7346d2b9411f8cff40471f291f57d1' && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      matrix:
+        source: ['d89db2a13dd4aa1dbbeda2c29fac00972b937767','362f5b969a7346d2b9411f8cff40471f291f57d1']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      TEST_SOURCE: ${{ matrix.source }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin original U001 test identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 362f5b969a7346d2b9411f8cff40471f291f57d1
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v414-u001-isolated-replay.yml
+          git checkout --detach "$TEST_SOURCE"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/U001JourneyTest.kt)" = e238e02a6336f38ec1f2ef408aa6d0fd18a9b592
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/U001MatrixTest.kt)" = ef1dbda1ff8c35ee70b1f945e8efb2414a3aaf9d
+      - name: Run exact seventeen methods, preserve any failure
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset U001_CLASSES U001_CAPTURE
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/u001.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.U001JourneyTest' --tests 'ru.dikora.app.ui.U001MatrixTest' >"$RUNNER_TEMP/u001.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/u001.log" | tail -15 || true
+          python3 - <<'PY'
+          import os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={(k,m) for k,v in {'ru.dikora.app.ui.U001JourneyTest':['destinations','preparation','moreScreens','journal'],'ru.dikora.app.ui.U001MatrixTest':['w320x1light','w320x1dark','w320x2light','w320x2dark','w390x1light','w390x1dark','w390x2light','w390x2dark','w600x1light','w600x1dark','w600x2light','w600x2dark','landscapeBack']}.items() for m in v}
+          seen=set();bad=[]
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==2,files
+          for f in files:
+              for row in ET.parse(f).getroot().findall('testcase'):
+                  key=(row.get('classname'),row.get('name'));assert key not in seen;seen.add(key)
+                  err=row.find('failure')
+                  if err is None:err=row.find('error')
+                  if err is not None:
+                      bad.append(key);print('V414_FAILURE source='+os.environ['TEST_SOURCE']+' method='+str(key)+' type='+str(err.get('type'))+' message='+str(err.get('message'))[:220])
+                      for line in (err.text or '').splitlines():
+                          if 'U001JourneyTest.kt:' in line:print(line.strip()[:300])
+                  elif row.find('skipped') is not None:bad.append(key)
+          assert seen==expected,(seen-expected,expected-seen)
+          assert not bad,bad
+          print('V414_EXACT17_GREEN noSourceChanges1 noPackaging1')
+          PY
+          test "$rc" = 0
+          test ! -d app/build/outputs/apk
