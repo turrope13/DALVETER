@@ -1,0 +1,1 @@
+R108 candidate: 24 exact source-scoped plant traits, 8 records from Work reviewed by root and 7 redundant proposals not admitted; 910 photos unchanged, 920 typed traits. Regional size ranges are not national claims. Pending exact data source tests. No APK.

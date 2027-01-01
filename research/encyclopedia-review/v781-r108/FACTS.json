@@ -1,0 +1,267 @@
+{
+  "revision": 108,
+  "facts": [
+    [
+      "plants-nettle",
+      "Urtica dioica",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "В описании флоры Новой Англии листья простые, расположены попарно напротив друг друга, с зубчатым краем.",
+      "https://gobotany.nativeplanttrust.org/species/urtica/dioica/"
+    ],
+    [
+      "plants-nettle",
+      "Urtica dioica",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В описании флоры Новой Англии длина соцветий 30–70 мм, плодов 1–1,4 мм; подвиды отдельно не измерены.",
+      "https://gobotany.nativeplanttrust.org/species/urtica/dioica/"
+    ],
+    [
+      "plants-nettle",
+      "Urtica dioica",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "Во флоре Новой Англии отмечены опушки, леса, поймы и нарушенные человеком участки.",
+      "https://gobotany.nativeplanttrust.org/species/urtica/dioica/"
+    ],
+    [
+      "plants-yellow-water-lily",
+      "Nuphar lutea",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Овальные кожистые листья плавают; жёлтые чашевидные цветки поднимаются на цветоносах над водой.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/yellow-water-lily"
+    ],
+    [
+      "plants-yellow-water-lily",
+      "Nuphar lutea",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По британскому описанию поперечник плавающих листьев достигает 40 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/yellow-water-lily"
+    ],
+    [
+      "plants-yellow-water-lily",
+      "Nuphar lutea",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском справочнике отмечены стоячие и медленно текущие воды: пруды, озёра, каналы.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/yellow-water-lily"
+    ],
+    [
+      "plants-red-clover",
+      "Trifolium pratense",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья обычно тройчатые с беловатым рисунком в форме V на листочках; розово-красные цветки образуют округлые головки.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/red-clover"
+    ],
+    [
+      "plants-red-clover",
+      "Trifolium pratense",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В британском справочнике высота до 40 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/red-clover"
+    ],
+    [
+      "plants-red-clover",
+      "Trifolium pratense",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском описании встречается на лугах, пастбищах, обочинах и газонах.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/red-clover"
+    ],
+    [
+      "plants-white-clover",
+      "Trifolium repens",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Обычно три зелёных листочка с беловатым рисунком; цветки белые или слегка розоватые, в округлых головках.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/white-clover"
+    ],
+    [
+      "plants-white-clover",
+      "Trifolium repens",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По британскому справочнику высота до 40 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/white-clover"
+    ],
+    [
+      "plants-white-clover",
+      "Trifolium repens",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "Британские наблюдения: луга, пастбища, газоны и травянистые обочины.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/white-clover"
+    ],
+    [
+      "plants-mugwort",
+      "Artemisia vulgaris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "По флоре Новой Англии листья чередуются вдоль стебля; край лопастной либо лопастной и зубчатый.",
+      "https://gobotany.nativeplanttrust.org/species/artemisia/vulgaris/"
+    ],
+    [
+      "plants-mugwort",
+      "Artemisia vulgaris",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В описании Новой Англии длина листовых пластинок 2–12 см.",
+      "https://gobotany.nativeplanttrust.org/species/artemisia/vulgaris/"
+    ],
+    [
+      "plants-mugwort",
+      "Artemisia vulgaris",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "По флоре Новой Англии — луга, поля и изменённые человеком местообитания.",
+      "https://gobotany.nativeplanttrust.org/species/artemisia/vulgaris/"
+    ],
+    [
+      "plants-marsh-cinquefoil",
+      "Comarum palustre",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Сложные листья с зубчатыми листочками расположены поочерёдно; у цветка пять лепестков короче чашелистиков.",
+      "https://gobotany.nativeplanttrust.org/species/comarum/palustre/"
+    ],
+    [
+      "plants-marsh-cinquefoil",
+      "Comarum palustre",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По флоре Новой Англии лепестки 2–6 мм, чашелистики 10–15 мм.",
+      "https://gobotany.nativeplanttrust.org/species/comarum/palustre/"
+    ],
+    [
+      "plants-marsh-cinquefoil",
+      "Comarum palustre",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В описании Новой Англии встречается на заболоченных участках, по краям болот и у берегов водоёмов.",
+      "https://gobotany.nativeplanttrust.org/species/comarum/palustre/"
+    ],
+    [
+      "plants-timothy",
+      "Phleum pratense",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Длинное плотное соцветие цилиндрической формы, стебель тонкий, листья плоские серо-зелёные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/grasses-sedges-and-rushes/timothy"
+    ],
+    [
+      "plants-timothy",
+      "Phleum pratense",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Британский справочник приводит высоту до 1 м.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/grasses-sedges-and-rushes/timothy"
+    ],
+    [
+      "plants-timothy",
+      "Phleum pratense",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "По британскому описанию — луга, поля, пустыри, обочины дорог.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/grasses-sedges-and-rushes/timothy"
+    ],
+    [
+      "plants-orchard-grass",
+      "Dactylis glomerata",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Цветки собраны в колоски на ветвях метёлки; в одном колоске несколько цветков.",
+      "https://gobotany.nativeplanttrust.org/species/dactylis/glomerata/"
+    ],
+    [
+      "plants-orchard-grass",
+      "Dactylis glomerata",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По флоре Новой Англии колоски 5–8 мм, длина метёлки 4–20 см.",
+      "https://gobotany.nativeplanttrust.org/species/dactylis/glomerata/"
+    ],
+    [
+      "plants-orchard-grass",
+      "Dactylis glomerata",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В описании Новой Англии встречается на лугах, полях и нарушенных участках.",
+      "https://gobotany.nativeplanttrust.org/species/dactylis/glomerata/"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "plants-nettle",
+      "scientificName": "Urtica dioica",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/urtica/dioica/"
+      ]
+    },
+    {
+      "id": "plants-yellow-water-lily",
+      "scientificName": "Nuphar lutea",
+      "oldRevision": 67,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/yellow-water-lily"
+      ]
+    },
+    {
+      "id": "plants-red-clover",
+      "scientificName": "Trifolium pratense",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/red-clover"
+      ]
+    },
+    {
+      "id": "plants-white-clover",
+      "scientificName": "Trifolium repens",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/white-clover"
+      ]
+    },
+    {
+      "id": "plants-mugwort",
+      "scientificName": "Artemisia vulgaris",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/artemisia/vulgaris/"
+      ]
+    },
+    {
+      "id": "plants-marsh-cinquefoil",
+      "scientificName": "Comarum palustre",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/comarum/palustre/"
+      ]
+    },
+    {
+      "id": "plants-timothy",
+      "scientificName": "Phleum pratense",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/grasses-sedges-and-rushes/timothy"
+      ]
+    },
+    {
+      "id": "plants-orchard-grass",
+      "scientificName": "Dactylis glomerata",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/dactylis/glomerata/"
+      ]
+    }
+  ],
+  "photoRecords": 910,
+  "factsTotal": 920,
+  "duplicateSummaryRecords": 0,
+  "reviewScope": "No collection sites, edibility or medical claims, unverified local range or seasonal dates. Regional dimensions and habitat observations remain scoped."
+}
