@@ -1,0 +1,73 @@
+name: DALVETER V326 isolate applicable weather and backup regressions
+on:
+  push:
+    branches: ['integration/dalveter-v326-weather-backup-isolated-20270101']
+    paths: ['.github/workflows/petro-v326-weather-backup-isolated.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'd9910bbb84e57e3213b9bc98f4b31574307166a1' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged product and existing mixed run failure identities
+        id: pinned
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = d9910bbb84e57e3213b9bc98f4b31574307166a1
+          test "$(git rev-parse HEAD^^)" = e6e7ff18993f27d1fb52f9cc9c918b94120140fa
+          git checkout --detach d9910bbb84e57e3213b9bc98f4b31574307166a1
+          test -z "$(git diff --name-only e6e7ff18993f27d1fb52f9cc9c918b94120140fa HEAD -- app/src/main app/build.gradle.kts)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV106ReferenceAndLayoutUiTest.kt)" = 03a391fbf62ec0d898604ff931de28a83c9b4b7c
+          cat >/tmp/v326-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected=set(sys.argv[1:])
+          actual=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for c in ET.parse(f).getroot().findall('testcase'):
+                  key=c.get('classname')+'.'+c.get('name')
+                  assert key not in actual
+                  actual.add(key)
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+          assert expected==actual,(expected-actual,actual-expected)
+          print('V326_ISOLATED_GROUP_GREEN exact'+str(len(actual)),','.join(sorted(actual)))
+          PY
+      - name: Fresh actual reference route with compact weather no-data status
+        shell: bash
+        run: |
+          set -euo pipefail
+          cls=ru.dikora.app.ui.ReleaseV106ReferenceAndLayoutUiTest.verticalReferenceHubGeometryNavigationAndStatePreservation
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests "$cls"
+          python3 /tmp/v326-verify.py "$cls"
+      - name: Fresh operational backup trio without intentional poison method
+        if: always() && !cancelled() && steps.pinned.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          c=ru.dikora.app.data.backup.BackupArchiveTest
+          methods=("$c.preparedBackupRejectsSameLengthPhotoReplacement" "$c.restoreAllElevenModulesMergeAddNewPreservesExisting" "$c.fullReplacePayloadRecoversPlacesAfterPartialMutation")
+          filters=(); for method in "${methods[@]}"; do filters+=(--tests "$method"); done
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest "${filters[@]}"
+          python3 /tmp/v326-verify.py "${methods[@]}"
+      - name: Fresh weather-specific optional media boundary
+        if: always() && !cancelled() && steps.pinned.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          c=ru.dikora.app.data.backup.BackupOptionalMediaNullBoundaryTest
+          methods=("$c.weatherExportKeepsObservationsWithoutPhotoAndIncludesTheActualPhoto" "$c.weatherMissingRealPhotoStillBlocksExport")
+          filters=(); for method in "${methods[@]}"; do filters+=(--tests "$method"); done
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest "${filters[@]}"
+          python3 /tmp/v326-verify.py "${methods[@]}"
+          test ! -d app/build/outputs/apk
