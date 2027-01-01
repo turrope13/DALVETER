@@ -1,0 +1,504 @@
+{
+  "revision": 95,
+  "photos": 839,
+  "covers": 731,
+  "factsTotal": 830,
+  "photoCounts": {
+    "3": 43,
+    "1": 666,
+    "0": 277,
+    "2": 22
+  },
+  "photoRecords": [
+    {
+      "key": "plant-30",
+      "articleId": "ru-gbif-9172281",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1284458097,
+      "sourceWikitextSha256": "ead4546e8628ca2e637e745031f27f072ce9f4b12867f104ace932b1d4e566d8",
+      "originalSHA1": "9a1dafdd759ba65252ecbad2331912cf4b077f07",
+      "originalSHA256VerifiedOnPC": "be2a5cb77c5662d20d6f741baf744b6af1989fdc2a3b6fcf40b132e31bf08619",
+      "originalBytesVerifiedOnPC": 1495109,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "08f6fb310c27225ea33e268ed2730aee1fa66753698ae7190e1125727912aaaa",
+      "bytes": 306762,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/08f6fb310c27225ea33e268ed2730aee1fa66753698ae7190e1125727912aaaa.webp",
+        "sha256": "08f6fb310c27225ea33e268ed2730aee1fa66753698ae7190e1125727912aaaa",
+        "author": "Asurnipal / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nenzing-Nenzinger_Himmel-maidenstears_(Silene_vulgaris)-02ASD.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Nenzing-Nenzinger_Himmel-maidenstears_%28Silene_vulgaris%29-02ASD.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Цветущие побеги смолёвки обыкновенной.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/ff31635f7c90780b6a44ca9af78709e945cec38c38f26dbf8f15456ec451e919.webp",
+            "sha256": "ff31635f7c90780b6a44ca9af78709e945cec38c38f26dbf8f15456ec451e919",
+            "author": "Rhododendrites / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silene_vulgaris_in_Aspen_(91171).jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Silene_vulgaris_in_Aspen_%2891171%29.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Крупный план цветков смолёвки обыкновенной.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "plant-32",
+      "articleId": "ru-gbif-2687942",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1045365333,
+      "sourceWikitextSha256": "bbb2cd2c8284d2113ba567ea814d025d7cd5a8b05cde23f2b6a0c4316522e984",
+      "originalSHA1": "2122ed791e2a815972ae0c5ced8712a9ace5569b",
+      "originalSHA256VerifiedOnPC": "3d18466a86dc4507fcfccab271268cb06c99dec075fe97c8712f1b0daa11f32f",
+      "originalBytesVerifiedOnPC": 8581032,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1df98acabbf099dd26df2f5fe04e302ba718363e04cdb72de2ef4eac8934ce14",
+      "bytes": 151272,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/1df98acabbf099dd26df2f5fe04e302ba718363e04cdb72de2ef4eac8934ce14.webp",
+        "sha256": "1df98acabbf099dd26df2f5fe04e302ba718363e04cdb72de2ef4eac8934ce14",
+        "author": "Cephas / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Equisetum_pratense_JdeM_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Equisetum_pratense_JdeM_01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Зелёные разветвлённые побеги хвоща лугового.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/30fd65654d8cabdea4537820a03fc416722e6386524aa29b5c9cf1be333a2c17.webp",
+            "sha256": "30fd65654d8cabdea4537820a03fc416722e6386524aa29b5c9cf1be333a2c17",
+            "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Equisetum_pratense_kz05.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Equisetum_pratense_kz05.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Спороносный побег хвоща лугового.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "plant-37",
+      "articleId": "ru-gbif-2926612",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1252057576,
+      "sourceWikitextSha256": "5e8d6f0e65f98c5f39cbcd2dbcb3a413624c7cc82da9091cb9ecdaacdbe5cfc1",
+      "originalSHA1": "2b03a92eccc7808e401a37a71848e3ba55bc087a",
+      "originalSHA256VerifiedOnPC": "f9f4bf114d595f7ec088037f1b25e336765317308be5318c3821d0fd41047b15",
+      "originalBytesVerifiedOnPC": 7594955,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "202f6127b9ca251167e196836d0e2e87d311cbaf38bd0b57745c83c50874b7c3",
+      "bytes": 361412,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/202f6127b9ca251167e196836d0e2e87d311cbaf38bd0b57745c83c50874b7c3.webp",
+        "sha256": "202f6127b9ca251167e196836d0e2e87d311cbaf38bd0b57745c83c50874b7c3",
+        "author": "JackyM59 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fleurs_d%27Origan_(Origanum_vulgare).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Fleurs_d%27Origan_%28Origanum_vulgare%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Соцветия душицы обыкновенной.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-39",
+      "articleId": "ru-gbif-8228544",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1226209565,
+      "sourceWikitextSha256": "818a655c30dd3fcb5aeeafab58a63b81cec4908a9c6d4a7da55635b4b5d3f0fc",
+      "originalSHA1": "68f4036cbce033344de0e32a6f22d35f2269c722",
+      "originalSHA256VerifiedOnPC": "56ac3cb168f49ed684b7c4a4f4ac6e401c345c9f07531f3228dad56f38e96a89",
+      "originalBytesVerifiedOnPC": 3030255,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "cdc4af5eeaa2f86903a8aefcdb1f8e96cb1921f4a8776c69ce85e75a83edbe25",
+      "bytes": 250688,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/cdc4af5eeaa2f86903a8aefcdb1f8e96cb1921f4a8776c69ce85e75a83edbe25.webp",
+        "sha256": "cdc4af5eeaa2f86903a8aefcdb1f8e96cb1921f4a8776c69ce85e75a83edbe25",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonchus_oleraceus_kz06.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Sonchus_oleraceus_kz06.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Общий вид осота огородного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/f3a9a9823dd1a62abf7c4c9c9e8329f2a429a11a75c4b470421baaf0880fcde7.webp",
+            "sha256": "f3a9a9823dd1a62abf7c4c9c9e8329f2a429a11a75c4b470421baaf0880fcde7",
+            "author": "John Robert McPherson / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonchus_oleraceus_inflorescence_7th_Brigade_Park_Chermside_L1030042.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Sonchus_oleraceus_inflorescence_7th_Brigade_Park_Chermside_L1030042.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Цветочная корзинка и листья осота огородного.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "plant-44",
+      "articleId": "ru-gbif-5369652",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1272453636,
+      "sourceWikitextSha256": "40452e30c692ecf36766470c99886380857d06d465ea9c37db979bf56301e5ac",
+      "originalSHA1": "d929e25d1e495bc85afeab92d106dab75773e8d1",
+      "originalSHA256VerifiedOnPC": "9f33d705ec49157541404362523746c25f84a476c72d6c03d636936bda21c33a",
+      "originalBytesVerifiedOnPC": 4199916,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d5ca9b54abcd314c22dabfb71390e43fe02465103d23a70089b6214d52214c8a",
+      "bytes": 497818,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 89,
+      "credit": {
+        "assetPath": "knowledge/photos/d5ca9b54abcd314c22dabfb71390e43fe02465103d23a70089b6214d52214c8a.webp",
+        "sha256": "d5ca9b54abcd314c22dabfb71390e43fe02465103d23a70089b6214d52214c8a",
+        "author": "Salicyna / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geum_urbanum_2017-04-23_8586.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Geum_urbanum_2017-04-23_8586.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Прикорневая розетка гравилата городского.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-01",
+      "articleId": "ru-gbif-5369701",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1272452890,
+      "sourceWikitextSha256": "a77d1f507b32f69c545a8f040601ea7b96173e7a7adc9fad0e68f13573d7a029",
+      "originalSHA1": "b404001302fe1d4b2151bbcc12961ee7e5b4723a",
+      "originalSHA256VerifiedOnPC": "011d024886322aacdafe36026d4e1be4448df83dc1b35a242270133ce3321fe7",
+      "originalBytesVerifiedOnPC": 1938288,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "cdc3e86121a01f4a62156df0dc2c57d440a4efee31d951bbfdcdd213a5eaadb0",
+      "bytes": 283724,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/cdc3e86121a01f4a62156df0dc2c57d440a4efee31d951bbfdcdd213a5eaadb0.webp",
+        "sha256": "cdc3e86121a01f4a62156df0dc2c57d440a4efee31d951bbfdcdd213a5eaadb0",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geum_rivale_kz05.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Geum_rivale_kz05.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Молодые листья гравилата речного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-08",
+      "articleId": "ru-gbif-5409933",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1287101346,
+      "sourceWikitextSha256": "9253f53c9b634643660a00192993334ce91dbf2aa04be988771349c77e977ab4",
+      "originalSHA1": "ea2aff449483132881412166d788a168a859a440",
+      "originalSHA256VerifiedOnPC": "5d79404ba9f401aa710887b862bf5942fbfda56b11cb78780a31804b32bcc5b0",
+      "originalBytesVerifiedOnPC": 7962383,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1fe9485aa775f6d86d84fa83192a38202d6f8d2927a43a49edaf930359d82de0",
+      "bytes": 89844,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/1fe9485aa775f6d86d84fa83192a38202d6f8d2927a43a49edaf930359d82de0.webp",
+        "sha256": "1fe9485aa775f6d86d84fa83192a38202d6f8d2927a43a49edaf930359d82de0",
+        "author": "Ivar Leidus / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Campanula_glomerata_-_kerakellukas.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Campanula_glomerata_-_kerakellukas.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Цветущий побег колокольчика скученного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-10",
+      "articleId": "ru-gbif-5384604",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 956932681,
+      "sourceWikitextSha256": "6a8c81f477e0214385c2cc29d0b3bb7d23901474119f82a46ed3ceaa0ed12f1d",
+      "originalSHA1": "94a238fb685603cde0ff02036e8eb52e80177018",
+      "originalSHA256VerifiedOnPC": "5d33cadbcac607175cf66dfc249dcdeab3b8cada9e91f4490757c92861acb206",
+      "originalBytesVerifiedOnPC": 8739840,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "3515172a6355b78a52b07ee1e30d5f93e135874eaf9007efb9df5af6961fa8d7",
+      "bytes": 178760,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/3515172a6355b78a52b07ee1e30d5f93e135874eaf9007efb9df5af6961fa8d7.webp",
+        "sha256": "3515172a6355b78a52b07ee1e30d5f93e135874eaf9007efb9df5af6961fa8d7",
+        "author": "Dinesh Valke from Thane, India / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stellaria_media_(L.)_Vill._(51950522917).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Stellaria_media_%28L.%29_Vill._%2851950522917%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Побеги и мелкие белые цветки звездчатки средней.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-15",
+      "articleId": "ru-gbif-7331666",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1249885216,
+      "sourceWikitextSha256": "84e9492dc1732aede2ccadf7ce89c904c1eddc1b377c6d3c6318b78f02c9a010",
+      "originalSHA1": "df000444eb9908f48a9e04b983e0c394ae1dd17a",
+      "originalSHA256VerifiedOnPC": "6c4aea8a895ba7f177145bf7445d67b7a3c94f333bf384e8bb4e5eb0e3900064",
+      "originalBytesVerifiedOnPC": 5966713,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "2ed503de2bd976659bb7b0c5a4190b4916e744e69f8bae5f01baa4be03c928f4",
+      "bytes": 122416,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/2ed503de2bd976659bb7b0c5a4190b4916e744e69f8bae5f01baa4be03c928f4.webp",
+        "sha256": "2ed503de2bd976659bb7b0c5a4190b4916e744e69f8bae5f01baa4be03c928f4",
+        "author": "Fallaner / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fatra_2023_P398_Mala_Fatra_Melampyrum_nemorosum_flower.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Fatra_2023_P398_Mala_Fatra_Melampyrum_nemorosum_flower.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Цветки и окрашенные прицветники марьянника дубравного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-17",
+      "articleId": "ru-gbif-2770228",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1325338180,
+      "sourceWikitextSha256": "d463f25fde42058f7d45bb3de167cdd93e5df20fcca07be5cad7b691e4849fa4",
+      "originalSHA1": "f4e581d779f4191b09cc23a86a1abf45354dbabc",
+      "originalSHA256VerifiedOnPC": "f9ecf06f969e8a85b351d9ba22a797dff7483ffef4318c957855335a62cdca91",
+      "originalBytesVerifiedOnPC": 2159266,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "8259a526dfa2b8e0c433ab29bc7d3e76acf493ed3c05b4e38f36230bc744a212",
+      "bytes": 199390,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/8259a526dfa2b8e0c433ab29bc7d3e76acf493ed3c05b4e38f36230bc744a212.webp",
+        "sha256": "8259a526dfa2b8e0c433ab29bc7d3e76acf493ed3c05b4e38f36230bc744a212",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polygonatum_odoratum_Kokoryczka_wonna_2022-05-03_03.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Polygonatum_odoratum_Kokoryczka_wonna_2022-05-03_03.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Листья и поникающие цветки купены душистой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-21",
+      "articleId": "ru-gbif-3034393",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1232436179,
+      "sourceWikitextSha256": "69e0204e3e7e62627f4712757846f7baa1d94b55e7c0bdcb06921a0ab1989efe",
+      "originalSHA1": "63ccca82d3b9bb590e82cf59e3aa0046c87889dd",
+      "originalSHA256VerifiedOnPC": "ac3776ca5ba62bbb30b56088391c116fda5f85e0e3b0d8b51875bd0d6808a02b",
+      "originalBytesVerifiedOnPC": 4948770,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d6c762d1a27905acaf01b10ed4b5953339c981e5b906e1c95557cbe671b98406",
+      "bytes": 481406,
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "quality": 87,
+      "credit": {
+        "assetPath": "knowledge/photos/d6c762d1a27905acaf01b10ed4b5953339c981e5b906e1c95557cbe671b98406.webp",
+        "sha256": "d6c762d1a27905acaf01b10ed4b5953339c981e5b906e1c95557cbe671b98406",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eryngium_planum_kz28.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Eryngium_planum_kz28.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Высохшие плодоносящие побеги синеголовника плосколистного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-31",
+      "articleId": "ru-gbif-9172281",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1311627575,
+      "sourceWikitextSha256": "ac179bd8e8a3fe97b59a14fb3fc35b41700e17ffa85bfa6338efd2eea5071fa5",
+      "originalSHA1": "733da76d135f3c97d7f8b6afffe2b98a3462aba9",
+      "originalSHA256VerifiedOnPC": "276df7a308f7a9a2b1f32e2d670f7abe1866d4617be0e65b8d04f3083f8ba832",
+      "originalBytesVerifiedOnPC": 7445762,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ff31635f7c90780b6a44ca9af78709e945cec38c38f26dbf8f15456ec451e919",
+      "bytes": 87326,
+      "dimensions": [
+        1600,
+        1278
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ff31635f7c90780b6a44ca9af78709e945cec38c38f26dbf8f15456ec451e919.webp",
+        "sha256": "ff31635f7c90780b6a44ca9af78709e945cec38c38f26dbf8f15456ec451e919",
+        "author": "Rhododendrites / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silene_vulgaris_in_Aspen_(91171).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Silene_vulgaris_in_Aspen_%2891171%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Крупный план цветков смолёвки обыкновенной.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-33",
+      "articleId": "ru-gbif-2687942",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1231721749,
+      "sourceWikitextSha256": "cf58e2c52b0a31f423041c5f314dce8909c8440b0d637fd60a1c74184e3c229a",
+      "originalSHA1": "eda185ddb32e8fe6ca64ce816116646246800265",
+      "originalSHA256VerifiedOnPC": "1a4ff9734cd2d42f266369248468469b5d7bcacb4a34ee2c2e06cc680af9e1b1",
+      "originalBytesVerifiedOnPC": 1455318,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "30fd65654d8cabdea4537820a03fc416722e6386524aa29b5c9cf1be333a2c17",
+      "bytes": 122992,
+      "dimensions": [
+        1143,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/30fd65654d8cabdea4537820a03fc416722e6386524aa29b5c9cf1be333a2c17.webp",
+        "sha256": "30fd65654d8cabdea4537820a03fc416722e6386524aa29b5c9cf1be333a2c17",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Equisetum_pratense_kz05.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Equisetum_pratense_kz05.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Спороносный побег хвоща лугового.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-40",
+      "articleId": "ru-gbif-8228544",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1193353288,
+      "sourceWikitextSha256": "d79eb9b98e6a4c8a1f30f626388cf718ce6efffb1a68c6297fd57e547a3fbaa6",
+      "originalSHA1": "5dd9a9e64feb1bafa747fb10dcf6dd19ef06eaab",
+      "originalSHA256VerifiedOnPC": "9b26f25b0cc843efb1036846b0a24ef92f125a3a7985b9653cb32db396089418",
+      "originalBytesVerifiedOnPC": 10619064,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f3a9a9823dd1a62abf7c4c9c9e8329f2a429a11a75c4b470421baaf0880fcde7",
+      "bytes": 261994,
+      "dimensions": [
+        1600,
+        1202
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/f3a9a9823dd1a62abf7c4c9c9e8329f2a429a11a75c4b470421baaf0880fcde7.webp",
+        "sha256": "f3a9a9823dd1a62abf7c4c9c9e8329f2a429a11a75c4b470421baaf0880fcde7",
+        "author": "John Robert McPherson / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonchus_oleraceus_inflorescence_7th_Brigade_Park_Chermside_L1030042.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Sonchus_oleraceus_inflorescence_7th_Brigade_Park_Chermside_L1030042.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Цветочная корзинка и листья осота огородного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}
