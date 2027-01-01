@@ -43,6 +43,7 @@ private val licenseTitles = linkedMapOf(
 internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
     val assets = LocalContext.current.applicationContext.assets
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    var mchsCredits by rememberSaveable { mutableStateOf(false) }
     var available by remember { mutableStateOf<List<String>?>(null) }
     var listError by remember { mutableStateOf(false) }
     var body by remember(selected) { mutableStateOf<String?>(null) }
@@ -87,16 +88,18 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
     val back: () -> Unit = {
         when {
             selected != null -> selected = null
+            mchsCredits -> mchsCredits = false
             current != null -> group = null
             else -> onDismiss()
         }
     }
     AlertDialog(
         onDismissRequest = back,
-        title = { Text(selected?.let { licenseTitles[it] } ?: current?.title ?: "Лицензии и авторство",
+        title = { Text(selected?.let { licenseTitles[it] } ?: current?.title
+            ?: if (mchsCredits) "Лента МЧС" else "Лицензии и авторство",
             style = MaterialTheme.typography.titleMedium) },
         text = {
-            key(current, selected) {
+            key(current, selected, mchsCredits) {
                 val area = Modifier.fillMaxWidth().heightIn(max = 440.dp)
                 when {
                     selected != null -> Column(area.verticalScroll(rememberScrollState())) {
@@ -108,6 +111,14 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
                             }
                         }
                     }
+                    mchsCredits -> Column(area.verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("МЧС России · официальные сообщения (RSS)", style = MaterialTheme.typography.titleSmall)
+                        Text("Заголовки и даты публикаций приводятся с указанием ведомства и ссылкой на оригинал. Лента не заменяет экстренные оповещения.", style = MaterialTheme.typography.bodySmall)
+                        CreditLink("Официальная RSS-лента", "https://mchs.gov.ru/deyatelnost/press-centr/vse-novosti/rss")
+                        CreditLink("Условия использования МЧС России", "https://mchs.gov.ru/chek-listy/informaciya-o-sayte/ob-ispolzovanii-informacii-sayta-i-obrabotke-personalnyh-dannyh")
+                        CreditLink("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
+                    }
                     current == null -> Column(area.verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         CreditGroup.entries.forEach { category ->
@@ -115,6 +126,8 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                     .testTag("credits-${category.name}")) { Text(category.title) }
                         }
+                        DikoraSecondaryButton(onClick = { mchsCredits = true },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("credits-mchs-news")) { Text("Лента МЧС") }
                     }
                     else -> LazyColumn(area.testTag("credit-list"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (listError || loadError) item { Text("Не удалось прочитать часть источников.") }
@@ -149,7 +162,7 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
         },
         confirmButton = { TextButton(modifier = Modifier.heightIn(min = 48.dp), onClick = onDismiss) { Text("Закрыть") } },
         dismissButton = {
-            if (current != null) TextButton(modifier = Modifier.heightIn(min = 48.dp), onClick = back) {
+            if (current != null || mchsCredits) TextButton(modifier = Modifier.heightIn(min = 48.dp), onClick = back) {
                 Text(if (selected != null) "К списку" else "Назад")
             }
         }

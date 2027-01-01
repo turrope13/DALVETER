@@ -215,6 +215,7 @@ internal fun ReleaseV2HomeScreen(
     gpsWeather: GpsWeatherPresentation? = null,
     gpsLocating: Boolean = false,
     newsRegionId: String? = null,
+    onOpenMchsNews: (() -> Unit)? = null,
 ) {
     val uriHandler = LocalUriHandler.current
     val surfaces = rememberDalveterSurfaces()
@@ -371,6 +372,21 @@ internal fun ReleaseV2HomeScreen(
         DalveterNoticeCard(
             text = "Проверяйте действующие нормативные акты и ограничения для выбранного региона.",
         )
+        onOpenMchsNews?.let { open ->
+            Surface(
+                onClick = open,
+                shape = RoundedCornerShape(DalveterRadius.card),
+                color = feed,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("home-open-mchs-news"),
+            ) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Лента МЧС", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold, color = tokens.ink)
+                    Icon(Icons.Rounded.KeyboardArrowRight, contentDescription = null, tint = tokens.ink)
+                }
+            }
+        }
         Spacer(Modifier.height(DalveterSpacing.xs))
     }
 }

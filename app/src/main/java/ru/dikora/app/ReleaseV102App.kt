@@ -19,6 +19,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.weather.*
+import ru.dikora.app.data.news.MchsNewsAccess
+import ru.dikora.app.data.news.MchsNewsRepository
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -50,7 +52,8 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     weatherGatewayFetchOverride: ((String, () -> Unit) -> WeatherGatewayHttpResult)? = null,
     gpsTestHooks: V154GpsTestHooks? = null,
     directGfsTestTransport: DynamicalPointTransport? = null,
-    directGfsGpsTestEnabled: Boolean = false) {
+    directGfsGpsTestEnabled: Boolean = false,
+    mchsNewsAccessOverride: MchsNewsAccess? = null) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
@@ -82,6 +85,8 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     val gearNotice = rememberSaveable { mutableStateOf<String?>(null) }
     var selectedGround by remember { mutableStateOf<V1MapGroundSelection?>(null) }
     var weatherOpen by rememberSaveable { mutableStateOf(false) }
+    // Intentionally not saved: only a new explicit Home action may mount the live feed.
+    var mchsNewsOpen by remember { mutableStateOf(false) }
     var weatherDiaryOpen by rememberSaveable { mutableStateOf(false) }
     var weatherRegion by rememberSaveable(settings.homeRegionId) { mutableStateOf(settings.homeRegionId) }
     var weatherRetry by remember { mutableIntStateOf(0) }
@@ -213,6 +218,11 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                     },
                 )
             }
+        } else if (mchsNewsOpen) {
+            val access = remember(appContext, mchsNewsAccessOverride) {
+                mchsNewsAccessOverride ?: MchsNewsRepository(appContext)
+            }
+            MchsNewsRoute(access, onBack = { mchsNewsOpen = false })
         } else ReleaseV102Shell(
             profileRegionId = settings.homeRegionId,
             navigationLock = shellNavigationLock,
@@ -260,6 +270,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                         weatherNowMs = homeNow,
                         gpsWeather = gpsUi.presentation(homeNow),
                         gpsLocating = gpsUi.locating,
+                        onOpenMchsNews = { mchsNewsOpen = true },
                     )
                 }
             },
