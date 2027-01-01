@@ -1,0 +1,81 @@
+name: DALVETER V329 GFS quarter-grid GPS identity GREEN, original MET regressions
+on:
+  push:
+    branches: ['integration/dalveter-v329-gfs-gps-cell-green-20270101']
+    paths: ['.github/workflows/petro-v329-gfs-gps-cell-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '989141723b2ca13a9fe3b1ed49d206c3a2e70696' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual expected RED and exact implementation only
+        id: pinned
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 989141723b2ca13a9fe3b1ed49d206c3a2e70696
+          test "$(git rev-parse HEAD^^)" = d9f672173867bbef748f9d3a9308a6211199291e
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/main/java/ru/dikora/app/data/weather/WeatherGpsCell.kt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53095124680" | jq -e '.head_sha=="8b1b89804ecb63840e602afc33602c6c7abca7a9" and .conclusion=="success"' >/dev/null
+          git checkout --detach 989141723b2ca13a9fe3b1ed49d206c3a2e70696
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V328GfsGpsCellTest.kt)" = 80630cdd3f6ed4ceedd260c41998e4bf08176e1c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGpsCell.kt)" = a0a1a7bba53b2af4c59b42a937cd661abf3c64e6
+          cat >/tmp/v329-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected=set(sys.argv[1:]); actual=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for c in ET.parse(f).getroot().findall('testcase'):
+                  key=c.get('classname')+'.'+c.get('name')
+                  assert key not in actual
+                  actual.add(key)
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+          assert expected==actual,(expected-actual,actual-expected)
+          print('V329_GROUP_GREEN exact'+str(len(actual))+' noPackaging1')
+          PY
+      - name: Exact new four GFS identity and six original MET data tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V328GfsGpsCellTest --tests ru.dikora.app.data.weather.WeatherGpsCellTest --tests ru.dikora.app.data.weather.WeatherGpsStorageTest
+          python3 /tmp/v329-verify.py 'ru.dikora.app.data.weather.V328GfsGpsCellTest.nearestQuarterCellDropsRawPrecision' 'ru.dikora.app.data.weather.V328GfsGpsCellTest.sameCoordinateDoesNotReuseMetCellIdentity' 'ru.dikora.app.data.weather.V328GfsGpsCellTest.antimeridianAndSignedZeroAreCanonical' 'ru.dikora.app.data.weather.V328GfsGpsCellTest.invalidInputNeverBecomesACell' 'ru.dikora.app.data.weather.WeatherGpsCellTest.canonicalCellsNeverIncludeRawGps' 'ru.dikora.app.data.weather.WeatherGpsCellTest.v3CellIsBoundToCoordinatesAndSourceWithMissingMetricsPreserved' 'ru.dikora.app.data.weather.WeatherGpsCellTest.gpsSelectionRequiresAllPermissionsAndFreshCellOtherwiseSelectedRegion' 'ru.dikora.app.data.weather.WeatherGpsStorageTest.gpsTransportUsesOnlyCanonicalCellAndPinnedOwnerHost' 'ru.dikora.app.data.weather.WeatherGpsStorageTest.gpsOneSlotCacheReopensAndDoesNotMutateRegionOrPersonalWeather' 'ru.dikora.app.data.weather.WeatherGpsStorageTest.revokedOrWrongCellResponseDoesNotReplaceLastSaved'
+      - name: Exact original MET consent interaction in fresh JVM
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.gpsConsentLoadsOneCoarseForecastAndOffRestoresSelectedRegion'
+          python3 /tmp/v329-verify.py 'ru.dikora.app.ui.V154GpsWeatherUiTest.gpsConsentLoadsOneCoarseForecastAndOffRestoresSelectedRegion'
+      - name: Exact other three original MET lifecycle/presentation tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.deniedGpsPermissionDoesNotAcquireOrFetch' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.revokingGpsDuringFetchKeepsDedicatedCacheEmpty' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.presentationNeverRelabelsForeignOrFutureCells'
+          python3 /tmp/v329-verify.py 'ru.dikora.app.ui.V154GpsWeatherUiTest.deniedGpsPermissionDoesNotAcquireOrFetch' 'ru.dikora.app.ui.V154GpsWeatherUiTest.revokingGpsDuringFetchKeepsDedicatedCacheEmpty' 'ru.dikora.app.ui.V154GpsWeatherUiTest.presentationNeverRelabelsForeignOrFutureCells'
+          test ! -d app/build/outputs/apk
+      - name: Lint, no package or GPS callsite
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V329_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V329_COARSE_IDENTITY_GREEN exact14 noGpsCallsite1 noPackaging1
