@@ -56,21 +56,28 @@ internal object DynamicalPointDecoder {
         }
     }
 
-    // Test-first seam, deliberately fails closed until the GPS model validator is implemented.
-    @Suppress("UNUSED_PARAMETER")
-    fun decodeGps(cell: WeatherGpsCell, body: String, receivedAt: Long, check: () -> Unit = {}): WeatherForecast {
-        throw IllegalArgumentException("GPS GFS ещё не подключён")
-    }
-
     fun decode(
         regionId: String, expectedQueryId: String, body: String, receivedAt: Long,
         check: () -> Unit = {},
     ): WeatherForecast {
+        val center = requireNotNull(WeatherGatewayDecoder.centerFor(regionId))
+        return decodeTarget(regionId, center.location(), null, expectedQueryId, body, receivedAt, check)
+    }
+
+    /** Accept only an explicitly typed coarse GFS model cell; not a precise location or region. */
+    fun decodeGps(cell: WeatherGpsCell, body: String, receivedAt: Long, check: () -> Unit = {}): WeatherForecast {
+        check()
+        require(cell.kind == WeatherGpsCellKind.GFS)
+        return decodeTarget(cell.id, cell.location(receivedAt), cell, "DALVETER_GPS_GRID", body, receivedAt, check)
+    }
+
+    private fun decodeTarget(
+        regionId: String, location: WeatherLocation, gpsCell: WeatherGpsCell?, expectedQueryId: String,
+        body: String, receivedAt: Long, check: () -> Unit,
+    ): WeatherForecast {
         check()
         require(receivedAt in 1..Long.MAX_VALUE - 16 * 24 * HOUR)
         require(expectedQueryId.matches(Regex("[A-Za-z0-9_-]{1,128}")))
-        val center = requireNotNull(WeatherGatewayDecoder.centerFor(regionId))
-        val location = center.location()
         val lat = requireNotNull(location.latitude)
         val lon = requireNotNull(location.longitude)
         val root = try {
@@ -93,6 +100,8 @@ internal object DynamicalPointDecoder {
         require(requested.keys == setOf("latitude", "longitude"))
         require(abs(number(requested["latitude"], -90.0, 90.0) - lat) <= 1e-6 &&
             abs(number(requested["longitude"], -180.0, 180.0) - lon) <= 1e-6)
+        if (gpsCell != null) require(number(requested["latitude"], -90.0, 90.0) == lat &&
+            number(requested["longitude"], -180.0, 180.0) == lon)
         val selected = obj(point["selected"])
         require(selected.keys == setOf("latitude", "longitude", "grid"))
         val gridLat = number(selected["latitude"], -90.0, 90.0)
@@ -100,6 +109,7 @@ internal object DynamicalPointDecoder {
         require(abs(gridLat - lat) <= 0.126 && abs((gridLon - lon + 540.0) % 360.0 - 180.0) <= 0.126)
         require(abs(gridLat * 4 - (gridLat * 4).roundToInt()) < 1e-6 &&
             abs(gridLon * 4 - (gridLon * 4).roundToInt()) < 1e-6)
+        if (gpsCell != null) require(gridLat == lat && gridLon == lon)
         val indices = obj(selected["grid"])
         require(indices.keys == setOf("latitudeIndex", "longitudeIndex"))
         require(integer(indices["latitudeIndex"], 0, 720) == ((90.0 - gridLat) * 4).roundToInt() &&
@@ -178,6 +188,7 @@ internal object DynamicalPointDecoder {
             "forecast" to mapOf("kind" to "MODEL_FORECAST", "cloudCoverBasis" to "PREVIOUS_INTERVAL_AVERAGE",
                 "precipitationBasis" to "EXACT_INTERVAL_START", "points" to points),
         )
-        return GfsGatewayDecoder.decodeEnvelope(regionId, envelope, receivedAt, check)
+        return if (gpsCell == null) GfsGatewayDecoder.decodeEnvelope(regionId, envelope, receivedAt, check)
+        else GfsGatewayDecoder.decodeGpsEnvelope(gpsCell, envelope, receivedAt, check)
     }
 }
