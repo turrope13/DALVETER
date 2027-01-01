@@ -1,0 +1,171 @@
+{
+  "revision": 128,
+  "facts": [
+    [
+      "plants-hepatica",
+      "Hepatica nobilis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Почковидные трёхлопастные листья, иногда с серебристым рисунком; одиночные фиолетовые цветки со светлыми тычинками.",
+      "https://www.rhs.org.uk/plants/8645/hepatica-nobilis/details"
+    ],
+    [
+      "plants-hepatica",
+      "Hepatica nobilis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В описании RHS: до 10 см высотой.",
+      "https://www.rhs.org.uk/plants/8645/hepatica-nobilis/details"
+    ],
+    [
+      "plants-hepatica",
+      "Hepatica nobilis",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Травянистый многолетник",
+      "https://www.rhs.org.uk/plants/8645/hepatica-nobilis/details"
+    ],
+    [
+      "plants-globeflower",
+      "Trollius europaeus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья глубоко разделены на 3–5 долей, края зубчатые. Цветки лимонно-жёлтые, шаровидные, 3–5 см в диаметре.",
+      "https://www.rhs.org.uk/plants/18449/trollius-europaeus/details"
+    ],
+    [
+      "plants-globeflower",
+      "Trollius europaeus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В описании RHS: кустистый травянистый многолетник высотой до 80 см.",
+      "https://www.rhs.org.uk/plants/18449/trollius-europaeus/details"
+    ],
+    [
+      "plants-globeflower",
+      "Trollius europaeus",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Травянистый многолетник",
+      "https://www.rhs.org.uk/plants/18449/trollius-europaeus/details"
+    ],
+    [
+      "plants-wood-geranium",
+      "Geranium sylvaticum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья рассечённые и зубчатые; цветки чаще сине-фиолетовые со светлой серединой.",
+      "https://www.rhs.org.uk/plants/97052/geranium-sylvaticum/details"
+    ],
+    [
+      "plants-wood-geranium",
+      "Geranium sylvaticum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В британском справочнике RHS указан диапазон взрослой высоты 50–100 см.",
+      "https://www.rhs.org.uk/plants/97052/geranium-sylvaticum/details"
+    ],
+    [
+      "plants-wood-geranium",
+      "Geranium sylvaticum",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Травянистый многолетник",
+      "https://www.rhs.org.uk/plants/97052/geranium-sylvaticum/details"
+    ],
+    [
+      "plant-korean-pine",
+      "Pinus koraiensis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Хвоя собрана пучками по пять, длиной около 13 см. Кора серо-бурая и у старых деревьев темнеет и отслаивается.",
+      "https://www.rhs.org.uk/plants/13092/pinus-koraiensis/details"
+    ],
+    [
+      "plant-korean-pine",
+      "Pinus koraiensis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В описании RHS: взрослое дерево может достигать 30 м в высоту, ствол — 1,5 м в диаметре.",
+      "https://www.rhs.org.uk/plants/13092/pinus-koraiensis/details"
+    ],
+    [
+      "plant-korean-pine",
+      "Pinus koraiensis",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.rhs.org.uk/plants/13092/pinus-koraiensis/details"
+    ],
+    [
+      "plant-rhododendron-dauricum",
+      "Rhododendron dauricum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Эллиптические листья длиной 2–3 см с тёмным верхом и бурой чешуйчатой нижней стороной; розовые воронковидные цветки до 3,5 см шириной.",
+      "https://www.rhs.org.uk/plants/15130/rhododendron-dauricum/details"
+    ],
+    [
+      "plant-rhododendron-dauricum",
+      "Rhododendron dauricum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В описании RHS кустарник до 2 м высотой.",
+      "https://www.rhs.org.uk/plants/15130/rhododendron-dauricum/details"
+    ],
+    [
+      "plant-rhododendron-dauricum",
+      "Rhododendron dauricum",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.rhs.org.uk/plants/15130/rhododendron-dauricum/details"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "plants-hepatica",
+      "scientificName": "Hepatica nobilis",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/8645/hepatica-nobilis/details"
+      ]
+    },
+    {
+      "id": "plants-globeflower",
+      "scientificName": "Trollius europaeus",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/18449/trollius-europaeus/details"
+      ]
+    },
+    {
+      "id": "plants-wood-geranium",
+      "scientificName": "Geranium sylvaticum",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/97052/geranium-sylvaticum/details"
+      ]
+    },
+    {
+      "id": "plant-korean-pine",
+      "scientificName": "Pinus koraiensis",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/13092/pinus-koraiensis/details"
+      ]
+    },
+    {
+      "id": "plant-rhododendron-dauricum",
+      "scientificName": "Rhododendron dauricum",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/15130/rhododendron-dauricum/details"
+      ]
+    }
+  ],
+  "photoRecords": 1004,
+  "factsTotal": 1089,
+  "duplicateSummaryRecords": 0,
+  "scope": "Species-specific plant morphology, RHS reference dimensions and growth forms; no local distribution, seasonal dates, consumption, medicine, hazard or legal claims."
+}
