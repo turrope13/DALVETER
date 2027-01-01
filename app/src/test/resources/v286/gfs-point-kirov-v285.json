@@ -1,0 +1,111 @@
+{
+  "results": [
+    {
+      "dataProduct": {
+        "id": "noaa-gfs-forecast",
+        "version": "0.2.7"
+      },
+      "forecasts": [
+        {
+          "data": {
+            "precipitation_surface": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "pressure_reduced_to_mean_sea_level": [
+              103168,
+              103232,
+              103232,
+              103232
+            ],
+            "relative_humidity_2m": [
+              93,
+              93,
+              93,
+              93
+            ],
+            "temperature_2m": [
+              -8.25,
+              -8,
+              -7.84375,
+              -7.78125
+            ],
+            "total_cloud_cover_atmosphere": [
+              100,
+              100,
+              100,
+              100
+            ],
+            "wind_u_10m": [
+              -1.015625,
+              -1.09375,
+              -1.203125,
+              -1.109375
+            ],
+            "wind_v_10m": [
+              2.96875,
+              3,
+              3.09375,
+              3.09375
+            ]
+          },
+          "initTime": "2026-12-31T18:00:00Z",
+          "leadTimeHours": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "validTimes": [
+            "2027-01-01T01:00:00Z",
+            "2027-01-01T02:00:00Z",
+            "2027-01-01T03:00:00Z",
+            "2027-01-01T04:00:00Z"
+          ]
+        }
+      ],
+      "point": {
+        "method": "nearest",
+        "requested": {
+          "latitude": 58.59,
+          "longitude": 49.6699
+        },
+        "selected": {
+          "grid": {
+            "latitudeIndex": 126,
+            "longitudeIndex": 919
+          },
+          "latitude": 58.5,
+          "longitude": 49.75
+        }
+      },
+      "queryId": "DALVETER_PUBLIC_KIROV_MODEL_COMPARISON",
+      "snapshotId": "TA3CAJYYJSFDH0V1DZMG",
+      "variables": {
+        "precipitation_surface": {
+          "unit": "kg m-2 s-1"
+        },
+        "pressure_reduced_to_mean_sea_level": {
+          "unit": "Pa"
+        },
+        "relative_humidity_2m": {
+          "unit": "percent"
+        },
+        "temperature_2m": {
+          "unit": "degree_Celsius"
+        },
+        "total_cloud_cover_atmosphere": {
+          "unit": "percent"
+        },
+        "wind_u_10m": {
+          "unit": "m s-1"
+        },
+        "wind_v_10m": {
+          "unit": "m s-1"
+        }
+      }
+    }
+  ]
+}

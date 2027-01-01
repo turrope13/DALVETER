@@ -38,6 +38,16 @@ internal object WeatherConditionClassifier {
                 else -> WeatherConditionSummary(WeatherConditionIcon.CLOUDY, "Облачно", true)
             }
         }
+        // GFS provides a preceding model interval's average, not instantaneous cloud cover.
+        // Keep the basis explicit even when the familiar weather glyph is useful.
+        val averageCloud = point.cloudCoverPreviousIntervalPercent
+        if (averageCloud != null && averageCloud.isFinite() && averageCloud in 0.0..100.0) {
+            return when {
+                averageCloud <= 20.0 -> WeatherConditionSummary(WeatherConditionIcon.CLEAR, "Мало облаков в среднем", true)
+                averageCloud <= 65.0 -> WeatherConditionSummary(WeatherConditionIcon.PARTLY_CLOUDY, "Переменно в среднем", true)
+                else -> WeatherConditionSummary(WeatherConditionIcon.CLOUDY, "Облачно в среднем", true)
+            }
+        }
         if (wind != null && wind >= 10.0) {
             return WeatherConditionSummary(WeatherConditionIcon.WINDY, "Ветрено", true)
         }
