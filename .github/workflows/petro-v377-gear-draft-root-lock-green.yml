@@ -1,0 +1,48 @@
+name: DALVETER V377 actual dirty gear shell lock GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v377-gear-draft-root-lock-green-20270101']
+    paths: ['.github/workflows/petro-v377-gear-draft-root-lock-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '385a4ee4a11eeb5bf85937871f50c4086960866f' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual dirty dock RED, exact source and test
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 385a4ee4a11eeb5bf85937871f50c4086960866f
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53108976525" | jq -e '.head_sha=="ebcd8e175eb1155dfaa4d525e3eb432c09fca235" and .conclusion=="success"' >/dev/null
+          git checkout --detach 385a4ee4a11eeb5bf85937871f50c4086960866f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = 44f00bbfe147b888d2854eccd0e7970aad81145a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV110OrdinaryGearScreen.kt)" = bd98c12b1f4993299d395ddbce8c06153e3ec6e4
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V363GearDraftShellLockUiTest.kt)" = 24e935919ad776342324761a70698480cb972317
+      - name: Actual shell dirty lock and continue or discard without persistence
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V363GearDraftShellLockUiTest
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='1' and root.get('failures')=='0' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          assert root.find('testcase').get('name')=='dirtyGearDraftBlocksDockUntilExplicitDiscard'
+          print('V377_GEAR_SHELL_LOCK_GREEN exact1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
