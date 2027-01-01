@@ -1,0 +1,75 @@
+{
+  "revision": 124,
+  "photos": 983,
+  "covers": 799,
+  "factsTotal": 1074,
+  "photoCounts": {
+    "3": 78,
+    "2": 28,
+    "1": 693,
+    "0": 209
+  },
+  "photoRecords": [
+    {
+      "key": "gallery-02",
+      "articleId": "ru-gbif-3189843",
+      "sourceRevision": 829080582,
+      "sourceWikitextSha256": "a019f271acdeaf5addbce23c6872e72afcf4c9de74bcab2e64a27288a27244ee",
+      "originalSHA1": "85bf4aef929a028e68cbbbca87c0983a0622e09d",
+      "originalSHA256VerifiedOnPC": "718a1bf448cd8362f6cddb6b766adb706bba968ca9eaa25a424a5c731d547c78",
+      "originalBytesVerifiedOnPC": 3907552,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "58b8c962f29fe6179a18d7704c7a6a71fd525ddb92f1fa183fcebc423efb91c2",
+      "bytes": 147786,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/58b8c962f29fe6179a18d7704c7a6a71fd525ddb92f1fa183fcebc423efb91c2.webp",
+        "sha256": "58b8c962f29fe6179a18d7704c7a6a71fd525ddb92f1fa183fcebc423efb91c2",
+        "author": "Katrin Schneider / korina.info / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korina_2017-08-12_Acer_tataricum_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Korina_2017-08-12_Acer_tataricum_1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Клён татарский: зелёные листья и парные крылатки, плодоносящая ветвь.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "licenseReconciliation": "Rendered file page lines 123,129,137,146 explicitly author Katrin Schneider / korina.info, CC-BY-SA-4.0; exact pinned source uses korina.info license template.",
+      "priorApiLicense": "CC-BY-SA-4.0"
+    },
+    {
+      "key": "cover-09",
+      "articleId": "ru-gbif-2481181",
+      "sourceRevision": 922636742,
+      "sourceWikitextSha256": "59ee7b99c40072a2c65c65bae95783b92a0335013a4c537f060cd0ca34a6181b",
+      "originalSHA1": "cd02bc20a5594f326de082482b0e4f897a586745",
+      "originalSHA256VerifiedOnPC": "aedff6771c173e72b16e4644e5312ec5946a048d6f9ba2d0fecfd2a0ef96b81c",
+      "originalBytesVerifiedOnPC": 5383879,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "413b93083bd240a246840743d6c0f8738110191fb2ac2dfc8e108a898436fcec",
+      "bytes": 53898,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/413b93083bd240a246840743d6c0f8738110191fb2ac2dfc8e108a898436fcec.webp",
+        "sha256": "413b93083bd240a246840743d6c0f8738110191fb2ac2dfc8e108a898436fcec",
+        "author": "Wadco2 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larus_cachinnans_in_flight_underside_left_wing.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Larus_cachinnans_in_flight_underside_left_wing.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Каспийская чайка в полёте: вид снизу и сбоку, одно крыло частично вне исходного кадра.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "licenseReconciliation": "Rendered exact file page lines 121,124,142,151 explicitly author Wadco2, CC-BY-SA-4.0; pinned source self CC-BY-SA-4.0; old API extmetadata 3.0 contradicted, use rendered and pinned 4.0.",
+      "priorApiLicense": "CC-BY-SA-4.0"
+    }
+  ],
+  "heldKeys": {}
+}
