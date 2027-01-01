@@ -264,7 +264,7 @@ fun PlacesScreen(
     var mapPendingDeletion by remember { mutableStateOf<OfflineMapCatalogEntry?>(null) }
     var mapPendingActivation by remember { mutableStateOf<OfflineMapCatalogEntry?>(null) }
     var mapPendingVerification by remember { mutableStateOf<OfflineMapCatalogEntry?>(null) }
-    var showMapCatalog by remember { mutableStateOf(false) }
+    var showMapCatalog by rememberSaveable { mutableStateOf(false) }
     var showLayerControls by remember { mutableStateOf(false) }
     var nearbyOrigin by remember { mutableStateOf<PlaceCoordinates?>(null) }
     var nearbyOriginLabel by remember { mutableStateOf("") }
@@ -302,12 +302,20 @@ fun PlacesScreen(
             }
         }
     }
+    var copyJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var copyProgress by remember { mutableStateOf("") }
     val mapFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) scope.launch {
+        if (uri != null && !importingMap) scope.launch {
+            copyJob = coroutineContext[kotlinx.coroutines.Job]
+            copyProgress = "Подготовка файла…"
+            mapImportMessage = null
             importingMap = true
             try {
-                when (val result = offlineMapCatalog.import(uri)) {
+                when (val result = offlineMapCatalog.import(uri) { bytes, total ->
+                    copyProgress = formatMapBytes(bytes) + (total?.let { " из " + formatMapBytes(it) } ?: "")
+                }) {
                     is OfflineMapImportResult.Imported -> {
+                        copyJob = null
                         refreshMapCatalog()
                         mapImportMessage = "Проверяем ${result.entry.displayName} движком Mapsforge…"
                         when (val checked = offlineMapCatalog.verify(result.entry.id)) {
@@ -319,10 +327,17 @@ fun PlacesScreen(
                 }
                 refreshMapCatalog()
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                mapImportMessage = "Импорт прерван. Активная карта не изменена."
+                scope.launch {
+                    try { refreshMapCatalog() }
+                    catch (e: CancellationException) { throw e }
+                    catch (_: Exception) { mapImportMessage = "Обновите каталог после отмены." }
+                }
                 throw cancelled
             } catch (failure: Exception) {
                 mapImportMessage = failure.message ?: "Не удалось прочитать каталог карт."
             } finally {
+                copyJob = null
                 importingMap = false
             }
         }
@@ -1170,7 +1185,7 @@ fun PlacesScreen(
             confirmButton = { TextButton(onClick = { showLayerControls = false }) { Text("Готово") } }
         )
     }
-    var rasterUri by remember { mutableStateOf<android.net.Uri?>(null) }
+    var rasterUri by rememberSaveable { mutableStateOf<android.net.Uri?>(null) }
     val rasterPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             showMapCatalog = false
@@ -1192,6 +1207,15 @@ fun PlacesScreen(
             title = { Text("Локальный каталог карт") },
             text = {
                 Column(Modifier.heightIn(max = dialogContentMaxHeight(520.dp)).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    mapImportMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    if (copyJob != null) {
+                        Text(copyProgress)
+                        OutlinedButton(onClick = { copyJob?.cancel() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                            Text("Отменить импорт")
+                        }
+                    }
+                    Text("Используйте только карты, на которые у вас есть права. Лицензия файла автоматически не проверяется.",
+                        style = MaterialTheme.typography.bodySmall)
                     OutlinedButton(onClick = { rasterPicker.launch(arrayOf("*/*")) }, enabled = !importingMap) {
                         Text("Открыть MBTiles офлайн")
                     }
