@@ -1,0 +1,1 @@
+R87: 14 exact visually reviewed original photos, 13 new covers, 798 photos/700 covers, 701 exact facts; precise ninth confirmed toxic species test expectation updated with all negative cases retained. Source verification pending, no APK, no merge.
