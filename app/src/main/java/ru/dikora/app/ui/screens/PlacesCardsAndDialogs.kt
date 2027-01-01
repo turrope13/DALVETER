@@ -574,6 +574,49 @@ internal fun PlaceEditorDialog(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var loading by remember { mutableStateOf(false) }
 
+    var pendingMove by remember(initial?.id) { mutableStateOf<CoordinateInputResult.Valid?>(null) }
+    fun saveConfirmed(coordinates: PlaceCoordinates?) {
+        if (loading) return
+        loading = true
+        scope.launch {
+            val result = repository.savePlace(
+                PlaceDraft(
+                    id = initial?.id,
+                    name = name,
+                    description = description,
+                    category = category,
+                    latitude = coordinates?.latitude,
+                    longitude = coordinates?.longitude,
+                    createdAt = initial?.createdAt,
+                    photoFileNames = retainedPhotos.toList(),
+                    isFavorite = favorite,
+                    isPrivate = true
+                ),
+                newPhotoUris.toList()
+            )
+            loading = false
+            result.onSuccess(onSaved).onFailure {
+                errorMessage = it.message ?: "Не удалось сохранить место."
+            }
+        }
+    }
+
+    pendingMove?.let { change ->
+        AlertDialog(
+            onDismissRequest = { pendingMove = null },
+            title = { Text("Изменить положение места?") },
+            text = { Text(change.coordinates?.let { "Новые координаты: ${it.latitude}, ${it.longitude}" }
+                ?: "Координаты будут удалены. Место останется в списке.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingMove = null
+                    saveConfirmed(change.coordinates)
+                }) { Text("Подтвердить") }
+            },
+            dismissButton = { TextButton(onClick = { pendingMove = null }) { Text("Отмена") } },
+        )
+    }
+
     fun requestGps() {
         if (loading) return
         loading = true
@@ -720,28 +763,10 @@ internal fun PlaceEditorDialog(
                         errorMessage = coordinateResult.message
                     } else {
                         val coordinates = (coordinateResult as CoordinateInputResult.Valid).coordinates
-                        loading = true
-                        scope.launch {
-                            val result = repository.savePlace(
-                                PlaceDraft(
-                                    id = initial?.id,
-                                    name = name,
-                                    description = description,
-                                    category = category,
-                                    latitude = coordinates?.latitude,
-                                    longitude = coordinates?.longitude,
-                                    createdAt = initial?.createdAt,
-                                    photoFileNames = retainedPhotos.toList(),
-                                    isFavorite = favorite,
-                                    isPrivate = true
-                                ),
-                                newPhotoUris.toList()
-                            )
-                            loading = false
-                            result.onSuccess(onSaved).onFailure {
-                                errorMessage = it.message ?: "Не удалось сохранить место."
-                            }
-                        }
+                        if (initial != null && (initial.latitude != coordinates?.latitude ||
+                                initial.longitude != coordinates?.longitude)) {
+                            pendingMove = coordinateResult
+                        } else saveConfirmed(coordinates)
                     }
                 }
             ) { Text(if (loading) "Сохраняем…" else "Сохранить") }
