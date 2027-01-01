@@ -1,0 +1,1 @@
+R79: 12 fish articles with 33 additional source-scoped facts; eight new individually verified licensed photographs of plants, originals checked by SHA1 and visually; 718 photos, 642 covered articles, 588 domain facts across 197 species. No exact duplicate active summaries. Candidate pending source tests, no APK, no merge.

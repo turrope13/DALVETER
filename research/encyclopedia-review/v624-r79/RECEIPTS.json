@@ -1,0 +1,604 @@
+{
+  "revision": 79,
+  "photos": 718,
+  "covers": 642,
+  "factsTotal": 588,
+  "photoCounts": {
+    "3": 35,
+    "1": 601,
+    "0": 366,
+    "2": 6
+  },
+  "photoRecords": [
+    {
+      "key": "plant-review-07",
+      "articleId": "ru-gbif-5275149",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1213757663,
+      "sourceWikitextSha256": "7dd3a1aada5caff993d6a481176256cde3b7054d66d9288589588503aebd56b2",
+      "originalSHA1": "17f2142b3677b84b95ffbe8e0db41f04c22b69c1",
+      "originalSHA256": "e03a6e036814822b1af891f123602dfff3271095e8b7e305cfc1af0e0171020e",
+      "newSHA256": "81f383aec7f72db4474f210d7a027930ae3bc2c60a3078255e48ead49b44b7c7",
+      "bytes": 376436,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/81f383aec7f72db4474f210d7a027930ae3bc2c60a3078255e48ead49b44b7c7.webp",
+        "sha256": "81f383aec7f72db4474f210d7a027930ae3bc2c60a3078255e48ead49b44b7c7",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dryopteris_carthusiana_(s._str.)_sl16.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Dryopteris_carthusiana_%28s._str.%29_sl16.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Крупный план верхней стороны листа щитовника картузианского.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-16",
+      "articleId": "ru-gbif-2925892",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1223141247,
+      "sourceWikitextSha256": "d30a6936a3ff4384a8a098f12de993468494281827a765d6e80707840c5f0f81",
+      "originalSHA1": "88a1ac9ead12dbf8963814d7623316920a9a5776",
+      "originalSHA256": "c2a2ecfb8abafee9aabe1e675c637406c1d48eeff382402ec9802c5a60f965bc",
+      "newSHA256": "0405c5ebb58243c3ec4c5625198dedc490beaf7b9986ffb55e8fa6358f022059",
+      "bytes": 362020,
+      "dimensions": [
+        1054,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/0405c5ebb58243c3ec4c5625198dedc490beaf7b9986ffb55e8fa6358f022059.webp",
+        "sha256": "0405c5ebb58243c3ec4c5625198dedc490beaf7b9986ffb55e8fa6358f022059",
+        "author": "Krzysztof Ziarnek (Kenraiz) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Echium_kz1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Echium_kz1.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Синяк обыкновенный, общий вид цветущего растения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-19",
+      "articleId": "ru-gbif-2888808",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1215669946,
+      "sourceWikitextSha256": "01c37cc7be63c25bff8d617dce86b07d3cc79b27b31b8d7b9fd41015cf1003c6",
+      "originalSHA1": "ae72c0b701defd52db2b5ff48fa8c3c3385e9401",
+      "originalSHA256": "842f43e83eaf2ae729a4118ca407c69abb1a8542f0e2ae2898f0f372d2ad2ba6",
+      "newSHA256": "3659f07a9bacaff5f1d5f641ee7e76774633510f235c771816dda82cf1aa2e4d",
+      "bytes": 112948,
+      "dimensions": [
+        1600,
+        1070
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/3659f07a9bacaff5f1d5f641ee7e76774633510f235c771816dda82cf1aa2e4d.webp",
+        "sha256": "3659f07a9bacaff5f1d5f641ee7e76774633510f235c771816dda82cf1aa2e4d",
+        "author": "Flocci Nivis / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200531Knautia_arvensis9.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/20200531Knautia_arvensis9.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Короставник полевой, цветущая головка и плодовая головка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-21",
+      "articleId": "ru-gbif-3189486",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1129991231,
+      "sourceWikitextSha256": "7b7a25f3537ff3350946602e7de66d05961b2a654b9da53c8072cc0680f67777",
+      "originalSHA1": "8dc95c89e8a535114758460d459e23225a636e15",
+      "originalSHA256": "9f6c290f53e8b21428b2a8b269735b3ae1da70974d749dd37019d0a68c014219",
+      "newSHA256": "22ed2d99eb8d502ddc4d2d618cf305a9d66035843f75c0ac53cfd6a78552705a",
+      "bytes": 287514,
+      "dimensions": [
+        1071,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/22ed2d99eb8d502ddc4d2d618cf305a9d66035843f75c0ac53cfd6a78552705a.webp",
+        "sha256": "22ed2d99eb8d502ddc4d2d618cf305a9d66035843f75c0ac53cfd6a78552705a",
+        "author": "Olivier Pichard / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hypericum_perforatum_carriere-fossoy_02_23062008_08.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Hypericum_perforatum_carriere-fossoy_02_23062008_08.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Зверобой продырявленный, общий вид цветущих побегов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-22",
+      "articleId": "ru-gbif-3128547",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1068400972,
+      "sourceWikitextSha256": "aa4ba2bc1242bcbc9f07b9d55f9835bcd55d2f1130c8c93e5d2fa9d0394dca26",
+      "originalSHA1": "545e81cf5b47670b94acdf03f6a89b174afbdc08",
+      "originalSHA256": "c7bc741da0973ca01a0052095dc1d423e353d925d8ab3209e64931e406af2b48",
+      "newSHA256": "9132d57e50c399e58cf9c6ecb1c06f0b4776c38288bf5e8fcff83c42228fdf01",
+      "bytes": 398168,
+      "dimensions": [
+        1068,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/9132d57e50c399e58cf9c6ecb1c06f0b4776c38288bf5e8fcff83c42228fdf01.webp",
+        "sha256": "9132d57e50c399e58cf9c6ecb1c06f0b4776c38288bf5e8fcff83c42228fdf01",
+        "author": "Flocci Nivis / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20210703_Centaurea_jacea_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/20210703_Centaurea_jacea_02.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Василёк луговой, цветущие растения на лугу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-27",
+      "articleId": "ru-gbif-5356701",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1287066423,
+      "sourceWikitextSha256": "49629b3eac0b7ea122ae916c218f09db441804fd9b74716ea4a6ab0268c2bef3",
+      "originalSHA1": "ce7e2d4212608de1b4d6f530f304e42de1b8d418",
+      "originalSHA256": "35956e8bd01e556fc9b72a63ccd6f082711ad412182837347d58379e322a1ec3",
+      "newSHA256": "5c2e6bd358b265c18d69c1593bbcf25ec74318c95207d1f67ffb7ef22c9e0e7c",
+      "bytes": 454008,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/5c2e6bd358b265c18d69c1593bbcf25ec74318c95207d1f67ffb7ef22c9e0e7c.webp",
+        "sha256": "5c2e6bd358b265c18d69c1593bbcf25ec74318c95207d1f67ffb7ef22c9e0e7c",
+        "author": "Bjoertvedt / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gulskolm01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Gulskolm01.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Чина луговая, жёлтые цветки и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-31",
+      "articleId": "ru-gbif-3172118",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1125006715,
+      "sourceWikitextSha256": "7114c4ea4dc6d15d2326055b16d9226e26426c745987b27e75d3e6aa4b95c299",
+      "originalSHA1": "3bc506ba906fb48397a5c71a9a5fd7326f17d499",
+      "originalSHA256": "235b2c713b9b7458485a0757aed609d08b8facd48e82085c1bb9e358016cc555",
+      "newSHA256": "8b2578a29eec5f13a845bb064a676fc41543575710ac4fa27f6ab0c37de5f1a8",
+      "bytes": 137922,
+      "dimensions": [
+        1196,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/8b2578a29eec5f13a845bb064a676fc41543575710ac4fa27f6ab0c37de5f1a8.webp",
+        "sha256": "8b2578a29eec5f13a845bb064a676fc41543575710ac4fa27f6ab0c37de5f1a8",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veronica_longifolia_kz01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Veronica_longifolia_kz01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Вероника длиннолистная, крупный план верхушки с листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-39",
+      "articleId": "ru-gbif-2703670",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 958530081,
+      "sourceWikitextSha256": "a4d26a4bab82138b0725f15c10de69bb23e864aa02998a7a127ed8844224a5a0",
+      "originalSHA1": "508b088a8a2c360bdc6b1b8511bd14b0a91602bf",
+      "originalSHA256": "76f358e0036b046718279060bc5c0e6caec1b9b4864fd6192fdbd269ec844815",
+      "newSHA256": "274cd0e09349c71139912f1d9aa8f282abf517b20ffde32e162df22f2ff1b177",
+      "bytes": 117476,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/274cd0e09349c71139912f1d9aa8f282abf517b20ffde32e162df22f2ff1b177.webp",
+        "sha256": "274cd0e09349c71139912f1d9aa8f282abf517b20ffde32e162df22f2ff1b177",
+        "author": "Andrey Zharkikh from Salt Lake City, USA / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016.06.18_10.14.19_IMG_6720_-_Flickr_-_andrey_zharkikh.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/2016.06.18_10.14.19_IMG_6720_-_Flickr_-_andrey_zharkikh.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Кострец безостый, крупный план цветущего соцветия.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "fishFacts": [
+    [
+      "fish-amur-pike",
+      "Esox reichertii",
+      "NATURE_SIZE",
+      "В ихтиологическом обзоре приводятся длина до 115 см и масса около 25 кг.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=11"
+    ],
+    [
+      "fish-amur-pike",
+      "Esox reichertii",
+      "FISH_WATER",
+      "Пресные водоёмы бассейна Амура, включая медленно текущие воды.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=11"
+    ],
+    [
+      "fish-amur-catfish",
+      "Silurus asotus",
+      "NATURE_MORPHOLOGY",
+      "Спина тёмно-зелёная, брюхо светлое; верхние усики заметно длиннее нижних.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=11"
+    ],
+    [
+      "fish-amur-catfish",
+      "Silurus asotus",
+      "NATURE_SIZE",
+      "В научном описании выборки из бассейна Амура отмечены рыбы длиной около метра, массой до 12 кг.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=11"
+    ],
+    [
+      "fish-amur-catfish",
+      "Silurus asotus",
+      "FISH_DIET",
+      "Хищная рыба; основная добыча — более мелкие рыбы.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=11"
+    ],
+    [
+      "fish-sakhalin-taimen",
+      "Parahucho perryi",
+      "NATURE_MORPHOLOGY",
+      "У морской формы серебристые бока; брачная окраска может включать красноватые оттенки, поперечные полосы и малиновую кайму плавников.",
+      "https://www.museumimb.ru/vid47.html"
+    ],
+    [
+      "fish-sakhalin-taimen",
+      "Parahucho perryi",
+      "NATURE_SIZE",
+      "По музейному описанию нередко встречаются особи короче 75 см и легче 5 кг; известны рыбы свыше метра.",
+      "https://www.museumimb.ru/vid47.html"
+    ],
+    [
+      "fish-sakhalin-taimen",
+      "Parahucho perryi",
+      "FISH_DIET",
+      "Молодь поедает личинок водных насекомых, взрослые особи преимущественно питаются рыбами.",
+      "https://www.museumimb.ru/vid47.html"
+    ],
+    [
+      "fish-siberian-taimen",
+      "Hucho taimen",
+      "NATURE_MORPHOLOGY",
+      "Удлинённое тело, уплощённая голова и широкий рот; рисунок у взрослых и молодых рыб заметно различается.",
+      "https://ipae.uran.ru/sites/default/files/publications/ipae/1544_2024_RedBook_KHMAO.pdf#page=84"
+    ],
+    [
+      "fish-siberian-taimen",
+      "Hucho taimen",
+      "NATURE_SIZE",
+      "В региональной Красной книге научное описание допускает длину более 1,5 м.",
+      "https://ipae.uran.ru/sites/default/files/publications/ipae/1544_2024_RedBook_KHMAO.pdf#page=84"
+    ],
+    [
+      "fish-siberian-taimen",
+      "Hucho taimen",
+      "FISH_DIET",
+      "Молодые питаются донными организмами и мелкими рыбами; в пище взрослых преобладает рыба.",
+      "https://ez.chita.ru/encycl/concepts/?id=2717"
+    ],
+    [
+      "fish-siberian-sturgeon",
+      "Acipenser baerii",
+      "NATURE_MORPHOLOGY",
+      "Пять рядов костных пластинок на вытянутом теле; голова треугольная, сверху и сбоку защищена щитками.",
+      "https://www.ibpn.ru/acipenser-baerii"
+    ],
+    [
+      "fish-siberian-sturgeon",
+      "Acipenser baerii",
+      "NATURE_SIZE",
+      "Рост сильно различается; в описании колымской популяции приведён пример рыбы 124 см, 9,6 кг в возрасте 37 лет.",
+      "https://www.ibpn.ru/acipenser-baerii"
+    ],
+    [
+      "fish-siberian-sturgeon",
+      "Acipenser baerii",
+      "FISH_DIET",
+      "В сибирских водах питается преимущественно донными беспозвоночными — личинками комаров-звонцов, ракообразными и многощетинковыми червями.",
+      "https://www.fao.org/fishery/aqspecies/2879/en/en"
+    ],
+    [
+      "fish-silver-carp",
+      "Hypophthalmichthys molitrix",
+      "NATURE_MORPHOLOGY",
+      "Голова без чешуи, на теле чешуя очень мелкая; брюшной киль простирается вперёд за основание брюшных плавников.",
+      "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=549"
+    ],
+    [
+      "fish-silver-carp",
+      "Hypophthalmichthys molitrix",
+      "NATURE_SIZE",
+      "В справочнике USGS приводятся длина до 1 м и масса до 27 кг.",
+      "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=549"
+    ],
+    [
+      "fish-navaga",
+      "Eleginus nawaga",
+      "NATURE_MORPHOLOGY",
+      "Три спинных и два анальных плавника; серо-бурая спина с тёмными пятнами.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&epi=141&id=109154"
+    ],
+    [
+      "fish-navaga",
+      "Eleginus nawaga",
+      "NATURE_SIZE",
+      "Обычно 15–23 см стандартной длины без хвостового плавника; до 42 см.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&epi=141&id=109154"
+    ],
+    [
+      "fish-navaga",
+      "Eleginus nawaga",
+      "FISH_DIET",
+      "Поедает бокоплавов, мизид и мелкую рыбу.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&epi=141&id=109154"
+    ],
+    [
+      "fish-far-east-navaga",
+      "Eleginus gracilis",
+      "NATURE_MORPHOLOGY",
+      "Тело сужается к хвосту; нижняя челюсть выступает, спинные и анальные плавники разделены заметными промежутками.",
+      "https://www.museumimb.ru/vid53.html"
+    ],
+    [
+      "fish-far-east-navaga",
+      "Eleginus gracilis",
+      "NATURE_SIZE",
+      "Музей ННЦМБ указывает длину до 53 см, массу до 1,3 кг.",
+      "https://www.museumimb.ru/vid53.html"
+    ],
+    [
+      "fish-far-east-navaga",
+      "Eleginus gracilis",
+      "FISH_DIET",
+      "В рацион входят морские черви, ракообразные, икра и молодь рыб.",
+      "https://www.museumimb.ru/vid53.html"
+    ],
+    [
+      "fish-arctic-polar-cod",
+      "Boreogadus saida",
+      "NATURE_MORPHOLOGY",
+      "Чешуя мелкая, не перекрывающая соседние чешуйки; на теле и голове встречаются мелкие костные шипики. Брюхо серебристое.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109150"
+    ],
+    [
+      "fish-arctic-polar-cod",
+      "Boreogadus saida",
+      "NATURE_SIZE",
+      "В определителе обычная стандартная длина 12–16 см (без хвостового плавника), максимум 32 см.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109150"
+    ],
+    [
+      "fish-arctic-polar-cod",
+      "Boreogadus saida",
+      "FISH_DIET",
+      "Питается планктонными ракообразными, в том числе веслоногими и бокоплавами.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109150"
+    ],
+    [
+      "fish-siberian-stone-loach",
+      "Barbatula toni",
+      "NATURE_MORPHOLOGY",
+      "Тело продолговатое, с очень мелкой чешуёй.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=10"
+    ],
+    [
+      "fish-siberian-stone-loach",
+      "Barbatula toni",
+      "NATURE_SIZE",
+      "В научном обзоре описана длина не более 14 см.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=10"
+    ],
+    [
+      "fish-amur-sleeper",
+      "Perccottus glenii",
+      "NATURE_MORPHOLOGY",
+      "Окраска сильно меняется, от тёмно-зелёной до почти чёрной.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=13"
+    ],
+    [
+      "fish-amur-sleeper",
+      "Perccottus glenii",
+      "NATURE_SIZE",
+      "В ихтиологическом описании указана длина до 25 см.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=13"
+    ],
+    [
+      "fish-amur-sleeper",
+      "Perccottus glenii",
+      "FISH_WATER",
+      "Пресная вода; вид способен выдерживать дефицит растворённого кислорода.",
+      "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=13"
+    ],
+    [
+      "fish-peled",
+      "Coregonus peled",
+      "NATURE_MORPHOLOGY",
+      "За затылком заметен подъём спины; рот конечный или нижний, верхняя челюсть немного выступает.",
+      "https://tsuren.editorum.ru/en/storage/download/50627#page=8"
+    ],
+    [
+      "fish-peled",
+      "Coregonus peled",
+      "NATURE_SIZE",
+      "В опубликованном обзоре приводятся длина до 58 см и масса порядка 2,7 кг.",
+      "https://tsuren.editorum.ru/en/storage/download/50627#page=8"
+    ],
+    [
+      "fish-peled",
+      "Coregonus peled",
+      "FISH_DIET",
+      "Основу рациона обычно составляют мелкие планктонные рачки; в отдельных водоёмах добавляются донные беспозвоночные.",
+      "https://pskovniro.wixsite.com/pskovskieryby/coregonus-peled"
+    ]
+  ],
+  "fishChanges": [
+    {
+      "id": "fish-amur-pike",
+      "scientificName": "Esox reichertii",
+      "oldSummary": "Пресноводная рыба бассейна Амура.",
+      "newSummary": "Амурская щука — крупная пресноводная хищная рыба.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=11"
+      ]
+    },
+    {
+      "id": "fish-amur-catfish",
+      "scientificName": "Silurus asotus",
+      "oldSummary": "Пресноводный сом востока России.",
+      "newSummary": "У амурского сома две пары усиков и уплощённая голова.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=11"
+      ]
+    },
+    {
+      "id": "fish-sakhalin-taimen",
+      "scientificName": "Parahucho perryi",
+      "oldSummary": "Крупная лососевая рыба Дальнего Востока.",
+      "newSummary": "Сахалинский таймень — лососёвая рыба с относительно крупной чешуёй.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.museumimb.ru/vid47.html"
+      ]
+    },
+    {
+      "id": "fish-siberian-taimen",
+      "scientificName": "Hucho taimen",
+      "oldSummary": "Лососевая рыба холодных проточных вод.",
+      "newSummary": "Крупный пресноводный лососёвый с тёмными точками и крестовидными пятнами.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://ez.chita.ru/encycl/concepts/?id=2717",
+        "https://ipae.uran.ru/sites/default/files/publications/ipae/1544_2024_RedBook_KHMAO.pdf#page=84"
+      ]
+    },
+    {
+      "id": "fish-siberian-sturgeon",
+      "scientificName": "Acipenser baerii",
+      "oldSummary": "Осетровая рыба сибирских речных систем.",
+      "newSummary": "Сибирский осётр с костными жучками, расположенными продольными рядами.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.fao.org/fishery/aqspecies/2879/en/en",
+        "https://www.ibpn.ru/acipenser-baerii"
+      ]
+    },
+    {
+      "id": "fish-silver-carp",
+      "scientificName": "Hypophthalmichthys molitrix",
+      "oldSummary": "Пресноводная рыба с низко расположенными глазами.",
+      "newSummary": "Высокотелая серебристая рыба с необычно низко расположенными глазами.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=549"
+      ]
+    },
+    {
+      "id": "fish-navaga",
+      "scientificName": "Eleginus nawaga",
+      "oldSummary": "Прибрежная тресковая рыба северных морей.",
+      "newSummary": "Небольшая северная тресковая рыба с серебристым брюшком.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&epi=141&id=109154"
+      ]
+    },
+    {
+      "id": "fish-far-east-navaga",
+      "scientificName": "Eleginus gracilis",
+      "oldSummary": "Морская рыба северо-западной части Тихого океана.",
+      "newSummary": "Дальневосточная навага с маленьким усиком на подбородке.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.museumimb.ru/vid53.html"
+      ]
+    },
+    {
+      "id": "fish-arctic-polar-cod",
+      "scientificName": "Boreogadus saida",
+      "oldSummary": "Мелкая тресковая рыба арктических морей.",
+      "newSummary": "Мелкая арктическая тресковая рыба с тремя спинными плавниками.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109150"
+      ]
+    },
+    {
+      "id": "fish-siberian-stone-loach",
+      "scientificName": "Barbatula toni",
+      "oldSummary": "Вытянутая пятнистая пресноводная рыба с шестью усиками вокруг рта.",
+      "newSummary": "Мелкий вытянутый голец с тремя парами усиков у рта.",
+      "oldRevision": 47,
+      "sourceUrls": [
+        "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=10"
+      ]
+    },
+    {
+      "id": "fish-amur-sleeper",
+      "scientificName": "Perccottus glenii",
+      "oldSummary": "Пресноводная рыба с большой головой, широким ртом и двумя спинными плавниками.",
+      "newSummary": "Ротан — небольшая рыба с крупной головой и мощным ртом.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://biosoil.ru/storage/entities/fscpublication/2330/de0585e9-48e1-40f8-a21a-6ef3e2fa8fcd.pdf#page=13"
+      ]
+    },
+    {
+      "id": "fish-peled",
+      "scientificName": "Coregonus peled",
+      "oldSummary": "Серебристая рыба семейства лососёвых с жировым плавником.",
+      "newSummary": "Сиговая рыба с относительно высоким, сжатым с боков телом.",
+      "oldRevision": 57,
+      "sourceUrls": [
+        "https://pskovniro.wixsite.com/pskovskieryby/coregonus-peled",
+        "https://tsuren.editorum.ru/en/storage/download/50627#page=8"
+      ]
+    }
+  ]
+}
