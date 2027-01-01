@@ -4,8 +4,14 @@ import java.io.IOException
 import java.math.BigDecimal
 import java.math.RoundingMode
 
+internal enum class WeatherGpsCellKind { MET, GFS }
+
 /** Weather model cell, not a stored precise GPS fix. Call only after separate permission and consent. */
-internal data class WeatherGpsCell private constructor(val latitudeKey: String, val longitudeKey: String) {
+internal data class WeatherGpsCell private constructor(
+    val latitudeKey: String,
+    val longitudeKey: String,
+    val kind: WeatherGpsCellKind = WeatherGpsCellKind.MET,
+) {
     init {
         fun canonical(key: String, min: Double, max: Double, inclusiveMax: Boolean): Boolean {
             if (!key.matches(Regex("-?(?:0|[1-9][0-9]{0,2})\\.[0-9]{2}")) || key == "-0.00") return false
@@ -13,14 +19,26 @@ internal data class WeatherGpsCell private constructor(val latitudeKey: String, 
             return value >= min && if (inclusiveMax) value <= max else value < max
         }
         require(canonical(latitudeKey, -90.0, 90.0, true) && canonical(longitudeKey, -180.0, 180.0, false))
+        if (kind == WeatherGpsCellKind.GFS) {
+            require(latitudeKey.toDouble()*4.0 % 1.0 == 0.0 && longitudeKey.toDouble()*4.0 % 1.0 == 0.0)
+        }
     }
-    val id: String get() = "met_gps_cell_${latitudeKey}_${longitudeKey}"
+    val id: String get() = (if (kind == WeatherGpsCellKind.GFS) "gfs" else "met") + "_gps_cell_${latitudeKey}_${longitudeKey}"
     fun location(lastUsedAt: Long) = WeatherLocation(id = id, name = "Приблизительная геопозиция",
         latitude = latitudeKey.toDouble(), longitude = longitudeKey.toDouble(), lastUsedAt = lastUsedAt)
 
     companion object {
-        // RED API seam: no production callsite, no GPS transmission.
-        fun fromGfsCoordinates(latitude: Double, longitude: Double): WeatherGpsCell? = null
+        /** Nearest public model grid, not a precise fix. No network or persistence here. */
+        fun fromGfsCoordinates(latitude: Double, longitude: Double): WeatherGpsCell? {
+            if (!latitude.isFinite() || !longitude.isFinite() || latitude !in -90.0..90.0 || longitude !in -180.0..180.0) return null
+            fun quarter(value: Double): Int = BigDecimal.valueOf(value).multiply(BigDecimal.valueOf(4L))
+                .setScale(0, RoundingMode.HALF_UP).intValueExact()
+            fun key(index: Int): String = BigDecimal.valueOf(index.toLong())
+                .divide(BigDecimal.valueOf(4L)).setScale(2).toPlainString()
+            val latQuarter = quarter(latitude)
+            val lonQuarter = quarter(longitude).let { if (it == 720) -720 else it }
+            return WeatherGpsCell(key(latQuarter), key(lonQuarter), WeatherGpsCellKind.GFS)
+        }
 
         fun fromCoordinates(latitude: Double, longitude: Double): WeatherGpsCell? {
             if (!latitude.isFinite() || !longitude.isFinite() || latitude !in -90.0..90.0 || longitude !in -180.0..180.0) return null
