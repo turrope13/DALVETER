@@ -1,0 +1,184 @@
+{
+  "revision": 102,
+  "photos": 892,
+  "covers": 754,
+  "factsTotal": 878,
+  "photoCounts": {
+    "3": 49,
+    "2": 40,
+    "1": 665,
+    "0": 254
+  },
+  "photoRecords": [
+    {
+      "key": "wildlife-26",
+      "articleId": "birds-magpie",
+      "subjectTerm": null,
+      "sourceScope": null,
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1247336834,
+      "sourceWikitextSha256": "056f2bc4bbedd4e0e26b95e7856d30ec130f534c0a57d90a86df5288b0eacb39",
+      "originalSHA1": "b7695e838b9d7dda18f4ca5b54142a0433ca35c7",
+      "originalSHA256VerifiedOnPC": "32a82b710b4df58de3a0fb5d420bf174243063b64216430c2be803265e4b7146",
+      "originalBytesVerifiedOnPC": 7648563,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d0d568332ab6978543224f3a5497fc9651952d30bfa26c3d899ceae003843534",
+      "bytes": 91250,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/d0d568332ab6978543224f3a5497fc9651952d30bfa26c3d899ceae003843534.webp",
+        "sha256": "d0d568332ab6978543224f3a5497fc9651952d30bfa26c3d899ceae003843534",
+        "author": "Diego Delso / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Urraca_(Pica_pica),_Almuradiel,_Ciudad_Real,_Espa%C3%B1a,_2021-12-19,_DD_17.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Urraca_%28Pica_pica%29%2C_Almuradiel%2C_Ciudad_Real%2C_Espa%C3%B1a%2C_2021-12-19%2C_DD_17.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Обыкновенная сорока, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-25",
+      "articleId": "birds-magpie",
+      "subjectTerm": null,
+      "sourceScope": null,
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1247336841,
+      "sourceWikitextSha256": "faf106a6c48b3269e036ab50e50bcecf61aad2e62492176ad7712ec945501cfe",
+      "originalSHA1": "870702d66e7eba916781e889952a8d10522c6e33",
+      "originalSHA256VerifiedOnPC": "85d50534d02fcdd0ba5f19b6a0d21e1189963790c70ea8f044dd7d689e74fa05",
+      "originalBytesVerifiedOnPC": 9644001,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ba8516696244eda3b9d92ed31f4b0ae8af372cd265a86f850d1a848cdc296f71",
+      "bytes": 89732,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ba8516696244eda3b9d92ed31f4b0ae8af372cd265a86f850d1a848cdc296f71.webp",
+        "sha256": "ba8516696244eda3b9d92ed31f4b0ae8af372cd265a86f850d1a848cdc296f71",
+        "author": "Diego Delso / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Urraca_(Pica_pica),_Almuradiel,_Ciudad_Real,_Espa%C3%B1a,_2021-12-19,_DD_19.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Urraca_%28Pica_pica%29%2C_Almuradiel%2C_Ciudad_Real%2C_Espa%C3%B1a%2C_2021-12-19%2C_DD_19.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Обыкновенная сорока, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-32",
+      "articleId": "birds-blackbird",
+      "subjectTerm": null,
+      "sourceScope": null,
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1226234231,
+      "sourceWikitextSha256": "1971791023ecd8ae50a8b34cc58da1d1663453d7e6f1baa212047b84fd6b85f9",
+      "originalSHA1": "e929e4a21f685baca8e35de4e35a83d6a0635f10",
+      "originalSHA256VerifiedOnPC": "c1bd81ba64fabcccfd623c7debfa1d0163efed4485dc34c740948bf978049eff",
+      "originalBytesVerifiedOnPC": 10955111,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "6aebd0ad4b9013eab42eed312990dbfeaea4edd1f4867702efc9c6c714683ff0",
+      "bytes": 238550,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/6aebd0ad4b9013eab42eed312990dbfeaea4edd1f4867702efc9c6c714683ff0.webp",
+        "sha256": "6aebd0ad4b9013eab42eed312990dbfeaea4edd1f4867702efc9c6c714683ff0",
+        "author": "Musicaline / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turdus_merula_1294.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Turdus_merula_1294.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чёрный дрозд, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "wildlife-14",
+      "articleId": "birds-goosander",
+      "subjectTerm": null,
+      "sourceScope": null,
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1233442961,
+      "sourceWikitextSha256": "3135272f664ab2a6c1351769291381a6c8ef5e7dd7bd6cab9378e2a3cb179701",
+      "originalSHA1": "250f6fb5751c3834f6819d93134532c4df9b2a7f",
+      "originalSHA256VerifiedOnPC": "efc88ee50c87faa26c4ca8b4e012cd42a1c4d220b6b2c3925e4dfc4bfaccd3a5",
+      "originalBytesVerifiedOnPC": 15526405,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d1501728f99ace44a67400a3e658d3ec76a9424866ddd824533ed767e2a66e23",
+      "bytes": 231358,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/d1501728f99ace44a67400a3e658d3ec76a9424866ddd824533ed767e2a66e23.webp",
+        "sha256": "d1501728f99ace44a67400a3e658d3ec76a9424866ddd824533ed767e2a66e23",
+        "author": "Terragio67 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_of_a_Mergus_merganser_merganser_(female)_-_Geneva_lake_-_GT_2025.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Head_of_a_Mergus_merganser_merganser_%28female%29_-_Geneva_lake_-_GT_2025.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Крупный план головы самки большого крохаля.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-05",
+      "articleId": "guide-park-zuratkul",
+      "subjectTerm": "Zyuratkul",
+      "sourceScope": "Historical scenic photo only; not access, current conditions, permit or location of wildlife.",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 588547524,
+      "sourceWikitextSha256": "32768978e48bc75c33d8d291177f24f0f43f046ebd6b91023b11e9cc9451cbff",
+      "originalSHA1": "d7400df3828a78930ce44a1ecd0121ecc66573d8",
+      "originalSHA256VerifiedOnPC": "d08fccaac5f891afa763ca1f2d889e0d833661b0b383c9b1476cbbca769915a5",
+      "originalBytesVerifiedOnPC": 15654059,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e1f8867e18e159f9c09688afe390a098b74e5520ffad107056a424141de51efe",
+      "bytes": 496892,
+      "dimensions": [
+        1600,
+        1068
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/e1f8867e18e159f9c09688afe390a098b74e5520ffad107056a424141de51efe.webp",
+        "sha256": "e1f8867e18e159f9c09688afe390a098b74e5520ffad107056a424141de51efe",
+        "author": "MikhailAzarov / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rocky_rocks_at_the_top_of_the_Zyuratkul_mountain_range.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Rocky_rocks_at_the_top_of_the_Zyuratkul_mountain_range.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Архивный снимок 2016 г.: скальные обнажения хребта Зюраткуль.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+R102 candidate: five distinct licensed bird/park gallery additions, two more complete three-photo galleries. Original bytes individually verified on PC, independently normalized visual and existing-cover comparisons. R101 base, 878 facts preserved. No APK.
