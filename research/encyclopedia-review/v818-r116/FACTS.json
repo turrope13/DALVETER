@@ -1,0 +1,523 @@
+{
+  "revision": 115,
+  "facts": [
+    [
+      "insects-brimstone",
+      "Gonepteryx rhamni",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Самец лимонно-жёлтый, самка зеленовато-белая; крылья с выраженными жилками и оранжевыми пятнышками.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/brimstone"
+    ],
+    [
+      "insects-brimstone",
+      "Gonepteryx rhamni",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 6–7,4 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/brimstone"
+    ],
+    [
+      "insects-brimstone",
+      "Gonepteryx rhamni",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы развиваются на крушине и жостере.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/brimstone"
+    ],
+    [
+      "insects-peacock",
+      "Aglais io",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "На красноватом верхе каждого крыла расположен крупный глазчатый рисунок; низ тёмно-бурый.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/peacock"
+    ],
+    [
+      "insects-peacock",
+      "Aglais io",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 6,3–7,5 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/peacock"
+    ],
+    [
+      "insects-peacock",
+      "Aglais io",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Основное кормовое растение гусениц — крапива двудомная.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/peacock"
+    ],
+    [
+      "insects-small-tortoiseshell",
+      "Aglais urticae",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "На рыже-оранжевом фоне чёрно-жёлтые отметины передних крыльев и ряд голубых пятен вдоль края.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-tortoiseshell"
+    ],
+    [
+      "insects-small-tortoiseshell",
+      "Aglais urticae",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 4,5–6,2 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-tortoiseshell"
+    ],
+    [
+      "insects-small-tortoiseshell",
+      "Aglais urticae",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы кормятся на крапиве двудомной.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-tortoiseshell"
+    ],
+    [
+      "insects-red-admiral",
+      "Vanessa atalanta",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Основной фон верхней стороны чёрный; широкие красные перевязи и белые пятна у вершин передних крыльев.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/red-admiral"
+    ],
+    [
+      "insects-red-admiral",
+      "Vanessa atalanta",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 6,4–7,8 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/red-admiral"
+    ],
+    [
+      "insects-red-admiral",
+      "Vanessa atalanta",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы развиваются на крапиве двудомной.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/red-admiral"
+    ],
+    [
+      "insects-painted-lady",
+      "Vanessa cardui",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Вершины передних крыльев чёрные с белыми пятнами; остальная поверхность рыжевато-оранжевая с тёмным рисунком.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/painted-lady"
+    ],
+    [
+      "insects-painted-lady",
+      "Vanessa cardui",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 5,8–7,4 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/painted-lady"
+    ],
+    [
+      "insects-painted-lady",
+      "Vanessa cardui",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы используют чертополохи, мальвы и синяк.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/painted-lady"
+    ],
+    [
+      "insects-comma",
+      "Polygonia c-album",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Рваный контур оранжевых крыльев с бурыми пятнами; светлая дугообразная отметина на тёмном низе.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/comma"
+    ],
+    [
+      "insects-comma",
+      "Polygonia c-album",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 5–6,4 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/comma"
+    ],
+    [
+      "insects-comma",
+      "Polygonia c-album",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются крапивой, вязами и ивами.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/comma"
+    ],
+    [
+      "insects-large-white",
+      "Pieris brassicae",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Крупные чёрные участки на вершинах передних крыльев; у самок по два чёрных пятна и штрих на каждом переднем крыле.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/large-white"
+    ],
+    [
+      "insects-large-white",
+      "Pieris brassicae",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 5,8–6,3 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/large-white"
+    ],
+    [
+      "insects-large-white",
+      "Pieris brassicae",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются растениями семейства капустных.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/large-white"
+    ],
+    [
+      "insects-small-white",
+      "Pieris rapae",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Тёмная окраска вершины переднего крыла занимает меньшую площадь, чем у капустницы; низ задних крыльев однородно желтоватый.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-white"
+    ],
+    [
+      "insects-small-white",
+      "Pieris rapae",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 3,8–5,7 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-white"
+    ],
+    [
+      "insects-small-white",
+      "Pieris rapae",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы используют капустные, в том числе чесночницу и культурные капусты.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-white"
+    ],
+    [
+      "insects-green-veined-white",
+      "Pieris napi",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Низ задних крыльев с контрастным серо-зеленоватым рисунком вдоль жилок; сверху белые крылья с тёмными отметинами.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/green-veined-white"
+    ],
+    [
+      "insects-green-veined-white",
+      "Pieris napi",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 4–5,2 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/green-veined-white"
+    ],
+    [
+      "insects-green-veined-white",
+      "Pieris napi",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются капустными, включая сердечник и гулявник.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/green-veined-white"
+    ],
+    [
+      "insects-orange-tip",
+      "Anthocharis cardamines",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У самок оранжевых пятен нет, вершины передних крыльев тёмные; низ задних крыльев у обоих полов мраморно-пятнистый.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/orange-tip"
+    ],
+    [
+      "insects-orange-tip",
+      "Anthocharis cardamines",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 4–5,2 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/orange-tip"
+    ],
+    [
+      "insects-orange-tip",
+      "Anthocharis cardamines",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Кормовые растения гусениц — чесночница, сердечник и гулявник.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/orange-tip"
+    ],
+    [
+      "insects-common-blue",
+      "Polyommatus icarus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Самки чаще бурые с голубоватым напылением у основания; на нижней стороне задних крыльев заметны оранжевые пятна.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/common-blue"
+    ],
+    [
+      "insects-common-blue",
+      "Polyommatus icarus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 2,9–3,6 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/common-blue"
+    ],
+    [
+      "insects-common-blue",
+      "Polyommatus icarus",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются клевером, стальником, лядвенцем и другими бобовыми.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/common-blue"
+    ],
+    [
+      "insects-holly-blue",
+      "Celastrina argiolus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У самок тёмная кайма крыльев шире; серебристый низ несёт мелкие чёрные точки, без характерных оранжевых пятен икара.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/holly-blue"
+    ],
+    [
+      "insects-holly-blue",
+      "Celastrina argiolus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 2,6–3,4 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/holly-blue"
+    ],
+    [
+      "insects-holly-blue",
+      "Celastrina argiolus",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы используют разные кустарники и лианы, в британском справочнике отмечены плющ и падуб.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/holly-blue"
+    ],
+    [
+      "insects-small-copper",
+      "Lycaena phlaeas",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Передние крылья оранжевые с тёмными пятнами и широкой бурой каймой; задние бурые с оранжевой полосой.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-copper"
+    ],
+    [
+      "insects-small-copper",
+      "Lycaena phlaeas",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 2,6–3,6 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-copper"
+    ],
+    [
+      "insects-small-copper",
+      "Lycaena phlaeas",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются щавелем обыкновенным и щавельком.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-copper"
+    ],
+    [
+      "insects-green-hairstreak",
+      "Callophrys rubi",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Верх крыльев бурый, а низ ярко-зелёный с прерывистой светлой полоской; в покое крылья сложены.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/green-hairstreak"
+    ],
+    [
+      "insects-green-hairstreak",
+      "Callophrys rubi",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 2,7–3,4 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/green-hairstreak"
+    ],
+    [
+      "insects-green-hairstreak",
+      "Callophrys rubi",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы используют различные растения, в том числе чернику, утёсник и ракитник.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/green-hairstreak"
+    ],
+    [
+      "insects-speckled-wood",
+      "Pararge aegeria",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "На бурых крыльях светлые пятна и глазки: обычно по одному на переднем и по три на заднем крыле.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/speckled-wood"
+    ],
+    [
+      "insects-speckled-wood",
+      "Pararge aegeria",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 4,6–5,6 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/speckled-wood"
+    ],
+    [
+      "insects-speckled-wood",
+      "Pararge aegeria",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются злаками, в том числе ежой сборной.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/speckled-wood"
+    ],
+    [
+      "insects-meadow-brown",
+      "Maniola jurtina",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "На бурых передних крыльях рыжеватые участки и глазчатое пятно с одной светлой точкой.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/meadow-brown"
+    ],
+    [
+      "insects-meadow-brown",
+      "Maniola jurtina",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 4–6 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/meadow-brown"
+    ],
+    [
+      "insects-meadow-brown",
+      "Maniola jurtina",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются злаками, включая овсяницы, полевицы и мятлики.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/meadow-brown"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "insects-brimstone",
+      "scientificName": "Gonepteryx rhamni",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/brimstone"
+      ]
+    },
+    {
+      "id": "insects-peacock",
+      "scientificName": "Aglais io",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/peacock"
+      ]
+    },
+    {
+      "id": "insects-small-tortoiseshell",
+      "scientificName": "Aglais urticae",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-tortoiseshell"
+      ]
+    },
+    {
+      "id": "insects-red-admiral",
+      "scientificName": "Vanessa atalanta",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/red-admiral"
+      ]
+    },
+    {
+      "id": "insects-painted-lady",
+      "scientificName": "Vanessa cardui",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/painted-lady"
+      ]
+    },
+    {
+      "id": "insects-comma",
+      "scientificName": "Polygonia c-album",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/comma"
+      ]
+    },
+    {
+      "id": "insects-large-white",
+      "scientificName": "Pieris brassicae",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/large-white"
+      ]
+    },
+    {
+      "id": "insects-small-white",
+      "scientificName": "Pieris rapae",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-white"
+      ]
+    },
+    {
+      "id": "insects-green-veined-white",
+      "scientificName": "Pieris napi",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/green-veined-white"
+      ]
+    },
+    {
+      "id": "insects-orange-tip",
+      "scientificName": "Anthocharis cardamines",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/orange-tip"
+      ]
+    },
+    {
+      "id": "insects-common-blue",
+      "scientificName": "Polyommatus icarus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/common-blue"
+      ]
+    },
+    {
+      "id": "insects-holly-blue",
+      "scientificName": "Celastrina argiolus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/holly-blue"
+      ]
+    },
+    {
+      "id": "insects-small-copper",
+      "scientificName": "Lycaena phlaeas",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-copper"
+      ]
+    },
+    {
+      "id": "insects-green-hairstreak",
+      "scientificName": "Callophrys rubi",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/green-hairstreak"
+      ]
+    },
+    {
+      "id": "insects-speckled-wood",
+      "scientificName": "Pararge aegeria",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/speckled-wood"
+      ]
+    },
+    {
+      "id": "insects-meadow-brown",
+      "scientificName": "Maniola jurtina",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/meadow-brown"
+      ]
+    }
+  ],
+  "photoRecords": 940,
+  "factsTotal": 987,
+  "duplicateSummaryRecords": 0,
+  "scope": "Species-specific morphology, British field guide reference wingspan and larval diet verified from The Wildlife Trusts; no local distribution, seasonal dates, hazard or legal claims."
+}

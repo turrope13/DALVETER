@@ -1,0 +1,165 @@
+{
+  "revision": 116,
+  "photos": 945,
+  "covers": 780,
+  "factsTotal": 987,
+  "photoCounts": {
+    "3": 68,
+    "2": 29,
+    "1": 683,
+    "0": 228
+  },
+  "photoRecords": [
+    {
+      "key": "gallery-02",
+      "articleId": "ru-gbif-3048266",
+      "sourceRevision": 1232440530,
+      "sourceWikitextSha256": "d1dfa2b09041f60702d912d686bdee1842ed4ce119b96242f37f539bc566a0f8",
+      "originalSHA1": "362892bd11196c7237673f4ba1425d4fc0d564a7",
+      "originalSHA256VerifiedOnPC": "b90f20311a0a83b07084f1fe233c8bfe1c2c0c71ab07e983c0aa2877cde83ef5",
+      "originalBytesVerifiedOnPC": 2959122,
+      "primaryCoverPreserved": "knowledge/photos/f5ee069aa03d1427b7fb1928862a83f9fb16025485eef77926f92a9b6cc67501.webp",
+      "coverDistanceDHash": 38,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "b9db0aaae0d1729452a4acf85d6ac09dbb0a1384a6745e4f41b6225de3de3291",
+      "bytes": 303168,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b9db0aaae0d1729452a4acf85d6ac09dbb0a1384a6745e4f41b6225de3de3291.webp",
+        "sha256": "b9db0aaae0d1729452a4acf85d6ac09dbb0a1384a6745e4f41b6225de3de3291",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erysimum_cheiranthoides_kz20.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Erysimum_cheiranthoides_kz20.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Желтушник левкойный: целое цветущее растение среди травы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-05",
+      "articleId": "ru-gbif-6109534",
+      "sourceRevision": 1203267028,
+      "sourceWikitextSha256": "a1fc37b6ce1045bdeb69d96ca35d3208320e6b51cf98ca3ea6f4292fd5dcd944",
+      "originalSHA1": "0072b51862fa956a966f0ca25a4ff82e963c5b7a",
+      "originalSHA256VerifiedOnPC": "2fc6bbcabb9536e165aa8740117ca425b245116a39d1768b7e64d15a14af22d4",
+      "originalBytesVerifiedOnPC": 3130306,
+      "primaryCoverPreserved": "knowledge/photos/0880659c02c94b26e27b2133e574d995a762d9906560f13955dd116633187673.webp",
+      "coverDistanceDHash": 26,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "4abfcc3d2e582fa84610779b0d40d5f747f7805cfa7bf7a4a2f8bbd625f82611",
+      "bytes": 475702,
+      "dimensions": [
+        1143,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4abfcc3d2e582fa84610779b0d40d5f747f7805cfa7bf7a4a2f8bbd625f82611.webp",
+        "sha256": "4abfcc3d2e582fa84610779b0d40d5f747f7805cfa7bf7a4a2f8bbd625f82611",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amaranthus_retroflexus_kz12.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Amaranthus_retroflexus_kz12.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Щирица запрокинутая: общий вид растения с развитым соцветием.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-17",
+      "articleId": "ru-gbif-3053168",
+      "sourceRevision": 1190018340,
+      "sourceWikitextSha256": "a65846b4a83a7c227a0b0655a3719163a2e5f4f4912ecff7f48db4ab5747ee5c",
+      "originalSHA1": "5802edbb7dd262143d01c2e899b2784da9ddd4a9",
+      "originalSHA256VerifiedOnPC": "fb54c328b7724e8a824a9a3d566aef1932d5e5a0e110c4ff2bec7b0ef935c7c2",
+      "originalBytesVerifiedOnPC": 3276520,
+      "primaryCoverPreserved": "knowledge/photos/c3de956acd8a660a4b2772aea61a4aa8f556be6befccb7bf3fa09999c5949dc8.webp",
+      "coverDistanceDHash": 23,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d3f65b829cf75b7e5f078999192bf4f323dabdf2081cf87b8ed1f0080a2f1398",
+      "bytes": 166502,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d3f65b829cf75b7e5f078999192bf4f323dabdf2081cf87b8ed1f0080a2f1398.webp",
+        "sha256": "d3f65b829cf75b7e5f078999192bf4f323dabdf2081cf87b8ed1f0080a2f1398",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rorippa_palustris_sl24.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Rorippa_palustris_sl24.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Жеруха болотная: целое растение на влажном участке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-20",
+      "articleId": "ru-gbif-2925815",
+      "sourceRevision": 1217373323,
+      "sourceWikitextSha256": "4979f27be2837e2b01b266c5c71c2fdd8078c8ecf33a4a991f3001121c9e0f8f",
+      "originalSHA1": "009c7ab2241fc117a225270db77cb4c44850fc74",
+      "originalSHA256VerifiedOnPC": "02272efb54c026cf41f842d099c7143711bd9a8380f7fe06f618455ff6d0d17f",
+      "originalBytesVerifiedOnPC": 3541557,
+      "primaryCoverPreserved": "knowledge/photos/adf85f46b0e8105314a82a7671ae921323a015fa6a4b5cc896d1742fdec589ba.webp",
+      "coverDistanceDHash": 33,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "535b5942fafd293670719fd46de1de3063b7d5fd99ccc5fab5045bb401a775f1",
+      "bytes": 296688,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/535b5942fafd293670719fd46de1de3063b7d5fd99ccc5fab5045bb401a775f1.webp",
+        "sha256": "535b5942fafd293670719fd46de1de3063b7d5fd99ccc5fab5045bb401a775f1",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cynoglossum_officinale_kz23.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Cynoglossum_officinale_kz23.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чернокорень лекарственный: цветущие побеги и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-13",
+      "articleId": "ru-gbif-2702808",
+      "sourceRevision": 807680915,
+      "sourceWikitextSha256": "e82e017bebd9735b2b01970c3e1685090ef21255343282358112e77067d77ee1",
+      "originalSHA1": "fb14396fb29c781d11bb43df7c85ab385af1c487",
+      "originalSHA256VerifiedOnPC": "d64db861a583c20231d9434d82a27b9738a96d78b403d5a2bb61d2e63bb7718b",
+      "originalBytesVerifiedOnPC": 5430999,
+      "primaryCoverPreserved": "knowledge/photos/9688fd4aa86fc0315745061d8a153569ea123859cbdc79b12dcd8b101b1d513f.webp",
+      "coverDistanceDHash": 33,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "48e968acc0dd4194a0302793bde6ae337434cc202150df0ead63ec66742ca89c",
+      "bytes": 294716,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/48e968acc0dd4194a0302793bde6ae337434cc202150df0ead63ec66742ca89c.webp",
+        "sha256": "48e968acc0dd4194a0302793bde6ae337434cc202150df0ead63ec66742ca89c",
+        "author": "Slimguy / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_08_11_Echinochloa_crus-galli.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/2016_08_11_Echinochloa_crus-galli.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ежовник обыкновенный: соцветия крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}

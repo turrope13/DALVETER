@@ -1,0 +1,1 @@
+R116 candidate: R115 adds 48 source-scoped traits across 16 exact butterfly species (morphology, wingspan and larval diet); display in encyclopedia rows with exact trait source. R116 adds five independent second gallery images. No APK.
