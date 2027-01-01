@@ -1,0 +1,47 @@
+name: DALVETER V372 gear draft root dock lock RED receipt correction
+on:
+  push:
+    branches: ['integration/dalveter-v372-gear-shell-lock-red-message-fix-20270101']
+    paths: ['.github/workflows/petro-v372-gear-draft-shell-lock-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'ba3c094baf45d8815e3fe94d74b2570d0b03448a' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged shell and actual root route test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = ba3c094baf45d8815e3fe94d74b2570d0b03448a
+          git checkout --detach ba3c094baf45d8815e3fe94d74b2570d0b03448a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V363GearDraftShellLockUiTest.kt)" = 24e935919ad776342324761a70698480cb972317
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = 5393e468035eee3c66e9dae77e7b5ab877d16f54
+      - name: Require actual enabled dock while gear draft dirty
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V363GearDraftShellLockUiTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='1' and root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          f=root.find('testcase/failure')
+          msg=f.get('message','')
+          assert f.get('type')=='java.lang.AssertionError' and 'release-v102-tab-HOME' in msg and ('assertIsNotEnabled' in msg or 'Disabled' in msg or 'is not enabled' in msg),f.attrib
+          assert sys.argv[1]!='0'
+          print('V372_EXPECTED_RED exact1 dirtyDockEnabled1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
