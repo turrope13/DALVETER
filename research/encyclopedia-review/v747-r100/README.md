@@ -1,0 +1,1 @@
+R100 candidate: six exact historical Russian park photographs (five new covers and one gallery addition), no current access claims, direct source revisions, independently reviewed normalized photos; raw bytes individually verified on PC. R99 base, 878 facts total. No APK.

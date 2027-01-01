@@ -1,0 +1,232 @@
+{
+  "revision": 100,
+  "photos": 874,
+  "covers": 754,
+  "factsTotal": 878,
+  "photoCounts": {
+    "3": 43,
+    "1": 677,
+    "0": 254,
+    "2": 34
+  },
+  "photoRecords": [
+    {
+      "key": "park-13",
+      "articleId": "guide-park-pribaikalsky",
+      "subjectTerm": "Pribaikalsky National Park",
+      "sourceScope": "Historical scenic photo only; not access, current conditions, permit or location of wildlife.",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1132026637,
+      "sourceWikitextSha256": "9c8f4390b04983ba31f9b03e722c01463f7ef18a1fcc3389a7c1d138b793fc5d",
+      "originalSHA1": "bb58b5cc7e9e02bbc12d9c20e559da9cce947799",
+      "originalSHA256VerifiedOnPC": "ac4e81490ffbbdfa71b91424996605906ceb7b6ae59f8c3c155382ce8988d6c6",
+      "originalBytesVerifiedOnPC": 7482860,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "a899100994e78694903fe9a7b97428afa1165d6df51b09ce21011b0a9e3b02e4",
+      "bytes": 475842,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 87,
+      "credit": {
+        "assetPath": "knowledge/photos/a899100994e78694903fe9a7b97428afa1165d6df51b09ce21011b0a9e3b02e4.webp",
+        "sha256": "a899100994e78694903fe9a7b97428afa1165d6df51b09ce21011b0a9e3b02e4",
+        "author": "amanderson2 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_cliffs_of_Pribaikalsky_National_Park_Lake_Baikal_Russia_(14378390259).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/View_from_cliffs_of_Pribaikalsky_National_Park_Lake_Baikal_Russia_%2814378390259%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Архивный снимок 2014 г.: берег Байкала в Прибайкальском национальном парке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/c6a7b29e31a5a7de00fe9a65d3ce6ae13a9356a7f897dc78b8e23ba5e8677345.webp",
+            "sha256": "c6a7b29e31a5a7de00fe9a65d3ce6ae13a9356a7f897dc78b8e23ba5e8677345",
+            "author": "amanderson2 / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lots_of_ferns_on_the_Great_Baikal_Trail_Pribaikalsky_National_Park_Siberia_Russia_(14541639766).jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Lots_of_ferns_on_the_Great_Baikal_Trail_Pribaikalsky_National_Park_Siberia_Russia_%2814541639766%29.jpg",
+            "license": "CC-BY-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "description": "Архивный снимок 2014 г.: лесная растительность Прибайкальского национального парка.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1152 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "park-10",
+      "articleId": "guide-park-samarskaya-luka",
+      "subjectTerm": "Samarskaya Luka",
+      "sourceScope": "Historical scenic photo only; not access, current conditions, permit or location of wildlife.",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1125814569,
+      "sourceWikitextSha256": "d1968ea32ce7d22b77e14856438bf0cb677e867f11c1c86e143369fc762faf76",
+      "originalSHA1": "d6f85e9273db763b2af30d5ba423d62f04e89e01",
+      "originalSHA256VerifiedOnPC": "5326abae4b70a98b982733bf31f7c83953b06c54a99a7e94ec520e8a3a424496",
+      "originalBytesVerifiedOnPC": 8256317,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f0e813b8dea2ba138019704ef807d4e690ce0028bc1d0812eabadd36fe60065d",
+      "bytes": 486686,
+      "dimensions": [
+        1280,
+        960
+      ],
+      "quality": 85,
+      "credit": {
+        "assetPath": "knowledge/photos/f0e813b8dea2ba138019704ef807d4e690ce0028bc1d0812eabadd36fe60065d.webp",
+        "sha256": "f0e813b8dea2ba138019704ef807d4e690ce0028bc1d0812eabadd36fe60065d",
+        "author": "ShinePhantom / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samarskaya_Luka_National_Park_20200630-171244.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Samarskaya_Luka_National_Park_20200630-171244.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Архивный снимок 2020 г.: площадка отдыха в национальном парке «Самарская Лука». Не подтверждает её нынешнюю доступность.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-02",
+      "articleId": "guide-park-taganay",
+      "subjectTerm": "Taganay",
+      "sourceScope": "Historical scenic photo only; not access, current conditions, permit or location of wildlife.",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1317037172,
+      "sourceWikitextSha256": "2e6b53dfb6d65300387bece54d0d17ebbc83c59392d5a2191a224a0a6d21ea12",
+      "originalSHA1": "ecc975cbab306aca4c3d60ef14369c49f1cb6e48",
+      "originalSHA256VerifiedOnPC": "ad61fe312e49a968cf33ebb14da0214bdd05adff9bd3e8ebbcdc636c437c669f",
+      "originalBytesVerifiedOnPC": 8698549,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "0ea9a4e7714f70230a871d7fcb29b936f201554a9f4a1765c0b3461ad7ee7401",
+      "bytes": 69670,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/0ea9a4e7714f70230a871d7fcb29b936f201554a9f4a1765c0b3461ad7ee7401.webp",
+        "sha256": "0ea9a4e7714f70230a871d7fcb29b936f201554a9f4a1765c0b3461ad7ee7401",
+        "author": "Pavel Marianov from London, United Kingdom / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taganay_National_Park_2_(20076503759).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Taganay_National_Park_2_%2820076503759%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Архивный снимок 2015 г.: горный пейзаж национального парка «Таганай».",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-04",
+      "articleId": "guide-park-zuratkul",
+      "subjectTerm": "Zyuratkul",
+      "sourceScope": "Historical scenic photo only; not access, current conditions, permit or location of wildlife.",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1302924244,
+      "sourceWikitextSha256": "cfe478458b70e27357d5354ac4b9ca03ca37be5e084fbc07694b86c0b61b6335",
+      "originalSHA1": "8558102c9fa24504b46bf4e0679038e2d8458e28",
+      "originalSHA256VerifiedOnPC": "ff2ada432f8205be0e4986b8120a39c64a61e4f8769fab9c7548114fcfdaacaf",
+      "originalBytesVerifiedOnPC": 14613762,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "a9b2740ab82a6d3351ab15742e3d66857cd31c728e050c4a86e32ecc67a665ff",
+      "bytes": 359442,
+      "dimensions": [
+        1600,
+        1068
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/a9b2740ab82a6d3351ab15742e3d66857cd31c728e050c4a86e32ecc67a665ff.webp",
+        "sha256": "a9b2740ab82a6d3351ab15742e3d66857cd31c728e050c4a86e32ecc67a665ff",
+        "author": "MikhailAzarov / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_lake_Zyuratkul_from_the_Zyuratkul_mountain_range.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/View_of_lake_Zyuratkul_from_the_Zyuratkul_mountain_range.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Архивный снимок 2016 г.: вид на озеро Зюраткуль и лесистые склоны.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-08",
+      "articleId": "guide-park-losinyi-ostrov",
+      "subjectTerm": "Losiny Ostrov",
+      "sourceScope": "Historical scenic photo only; not access, current conditions, permit or location of wildlife.",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1199213525,
+      "sourceWikitextSha256": "b2e289ad7f74dcdb14d3c30dad0081114a28e557eb1b51e8fb050c3a74024103",
+      "originalSHA1": "0ffa06bdf49d4dc2c3f5834079611d816047a3d4",
+      "originalSHA256VerifiedOnPC": "f94ec2175e5248f00e16f48e882c62d4e7c8396b3334a3dd9aee2346e359d232",
+      "originalBytesVerifiedOnPC": 15105893,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "511c491a0ac6d4c28722556fd33bbc771a77f0ffe8198e7a74023db0c53afda3",
+      "bytes": 474056,
+      "dimensions": [
+        1600,
+        1068
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/511c491a0ac6d4c28722556fd33bbc771a77f0ffe8198e7a74023db0c53afda3.webp",
+        "sha256": "511c491a0ac6d4c28722556fd33bbc771a77f0ffe8198e7a74023db0c53afda3",
+        "author": "Горбунова М.С. / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:October_in_Losiny_Ostrov_5.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/October_in_Losiny_Ostrov_5.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Архивный снимок 2019 г.: осенний лес «Лосиного острова».",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "park-12",
+      "articleId": "guide-park-pribaikalsky",
+      "subjectTerm": "Pribaikalsky National Park",
+      "sourceScope": "Historical scenic photo only; not access, current conditions, permit or location of wildlife.",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1200747193,
+      "sourceWikitextSha256": "c0cf9094f1f39e1ded7e8440d12686780ab071086ca7545a0769669e0585fbed",
+      "originalSHA1": "ba492b08ce1fbe90502b590c70a4c061983809c0",
+      "originalSHA256VerifiedOnPC": "9cc9564bad6a3a4c37af3c5759a8a8889b235b477cba623e097256253448e383",
+      "originalBytesVerifiedOnPC": 6528969,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "c6a7b29e31a5a7de00fe9a65d3ce6ae13a9356a7f897dc78b8e23ba5e8677345",
+      "bytes": 498862,
+      "dimensions": [
+        1152,
+        1033
+      ],
+      "quality": 88,
+      "credit": {
+        "assetPath": "knowledge/photos/c6a7b29e31a5a7de00fe9a65d3ce6ae13a9356a7f897dc78b8e23ba5e8677345.webp",
+        "sha256": "c6a7b29e31a5a7de00fe9a65d3ce6ae13a9356a7f897dc78b8e23ba5e8677345",
+        "author": "amanderson2 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lots_of_ferns_on_the_Great_Baikal_Trail_Pribaikalsky_National_Park_Siberia_Russia_(14541639766).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Lots_of_ferns_on_the_Great_Baikal_Trail_Pribaikalsky_National_Park_Siberia_Russia_%2814541639766%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Архивный снимок 2014 г.: лесная растительность Прибайкальского национального парка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}
