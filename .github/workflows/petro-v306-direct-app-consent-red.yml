@@ -1,0 +1,62 @@
+name: DALVETER V306 direct weather app consent red
+on:
+  push:
+    branches: ['integration/dalveter-v306-direct-app-consent-red-20270101']
+    paths: ['.github/workflows/petro-v306-direct-app-consent-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'fa0c65865af2b97f8cf81c23cbdced023e943616' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact direct UI hook and actual model fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = fa0c65865af2b97f8cf81c23cbdced023e943616
+          test "$(git rev-parse HEAD^^)" = 62a7cd2e0e5ca7726ecffdc3734de8da3fd176aa
+          diff -u <(printf '%s\n' 'app/src/main/java/ru/dikora/app/ReleaseV102App.kt' 'app/src/test/java/ru/dikora/app/ui/V300DirectGfsAppUiTest.kt' | LC_ALL=C sort) <(git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort)
+          git checkout --detach fa0c65865af2b97f8cf81c23cbdced023e943616
+          test "$(git rev-parse HEAD^{tree})" = 846cb577efb534e6e341fdd889d47ebe3ee255b6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = 24be38f3a5b1308f848b05d46465abc2352aaacc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V300DirectGfsAppUiTest.kt)" = 894f6cb6b15b68bdc557c44fb896f212ff49d1fa
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt)" = 4e7785d4ea42b7d480d870501f48535233353981
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalPointTransport.kt)" = dccb21c38007fdfc8472a2507aef8e6b135bc875
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalRequestGate.kt)" = 1b181dfc0bd088b3abb828f505e70ba82f85a397
+          test "$(git rev-parse HEAD:app/src/test/resources/v286/gfs-point-kirov-v285.json)" = 742e3df033165a95ceaa8698e62d1190e4970ef3
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Require actual missing direct app consent red
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V300DirectGfsAppUiTest'
+          gradle_rc=$?
+          set -e
+          python3 - "$gradle_rc" <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          actual=[c for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml') for c in ET.parse(p).getroot().findall('testcase')]
+          assert len(actual)==1,len(actual)
+          c=actual[0]
+          assert c.attrib['classname']=='ru.dikora.app.ui.V300DirectGfsAppUiTest'
+          assert c.attrib['name']=='directWeatherRequiresConsentThenLoadsAndReusesActualRegionOnHome'
+          f=c.find('failure')
+          assert int(sys.argv[1])!=0 and f is not None
+          assert 'V300_DIRECT_CONSENT_AVAILABLE' in (f.get('message','')+(f.text or ''))
+          assert c.find('error') is None and c.find('skipped') is None
+          print('V306_EXPECTED_RED exact1 actualAssertion1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
