@@ -270,6 +270,7 @@ fun PlacesScreen(
     var nearbyOriginLabel by remember { mutableStateOf("") }
     var showPlaceLayer by rememberSaveable { mutableStateOf(true) }
     var showUserLayer by rememberSaveable { mutableStateOf(true) }
+    var capturedNanos by remember { mutableStateOf(0L) }
     var mapUserPosition by remember { mutableStateOf<MapUserPosition?>(null) }
     var mapGpsMessage by remember { mutableStateOf<String?>(null) }
     var mapRendererMessage by remember { mutableStateOf<String?>(null) }
@@ -472,14 +473,21 @@ fun PlacesScreen(
                     mapGpsMessage = "Точность хуже допустимых ±100 м; позиция не принята."
                 } else {
                     val position = MapUserPosition(PlaceCoordinates(fix.latitude, fix.longitude), fix.accuracy, fix.time)
+                    capturedNanos = fix.elapsedRealtimeNanos
                     mapUserPosition = position
                     val fixDetails = buildString {
                         append("Разовый GPS-фикс от ")
                         append(SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(fix.time)))
-                        if (fix.hasAccuracy()) append(" · ±${fix.accuracy.toInt()} м")
-                        if (fix.hasAltitude()) append(" · высота ${"%.0f".format(fix.altitude)} м")
-                        if (fix.hasSpeed() && fix.speed > 0.5f) append(" · ${"%.1f".format(fix.speed * 3.6f)} км/ч")
-                        if (fix.hasBearing()) append(" · курс ${"%.0f".format(fix.bearing)}°")
+                        append(" · ±${kotlin.math.ceil(fix.accuracy).toInt()} м")
+                        if (fix.hasAltitude() && fix.altitude.isFinite() && fix.hasVerticalAccuracy() &&
+                            fix.verticalAccuracyMeters.isFinite() && fix.verticalAccuracyMeters > 0f) {
+                            append(" · высота над эллипсоидом ${"%.0f".format(fix.altitude)} ±${kotlin.math.ceil(fix.verticalAccuracyMeters).toInt()} м")
+                        }
+                        if (fix.hasSpeed() && fix.speed.isFinite() && fix.speed in 0f..120f &&
+                            fix.hasSpeedAccuracy() && fix.speedAccuracyMetersPerSecond.isFinite() &&
+                            fix.speedAccuracyMetersPerSecond > 0f && fix.speed > fix.speedAccuracyMetersPerSecond) {
+                            append(" · ${"%.1f".format(fix.speed * 3.6)} ±${"%.1f".format(fix.speedAccuracyMetersPerSecond * 3.6)} км/ч")
+                        } else append(" · скорость не определена")
                         append("; не отслеживается")
                     }
                     mapGpsMessage = fixDetails
@@ -515,9 +523,21 @@ fun PlacesScreen(
         }
     }
 
+    fun freshPosition() = GpsFixPolicy.isFreshRouteFix(capturedNanos, android.os.SystemClock.elapsedRealtimeNanos()) &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    LaunchedEffect(mapUserPosition, capturedNanos) {
+        val shown = mapUserPosition ?: return@LaunchedEffect
+        while (freshPosition()) kotlinx.coroutines.delay(1_000)
+        if (mapUserPosition === shown) {
+            mapUserPosition = null
+            mapGpsMessage = "Срок действия позиции истёк или доступ отозван. Запросите GPS снова."
+        }
+    }
+
     fun requestOrCenterMapGps() {
         val position = mapUserPosition
-        if (position != null) {
+        if (position != null && freshPosition()) {
             centerMapAt(position.coordinates)
         } else {
             val fineGranted = ContextCompat.checkSelfPermission(
@@ -947,7 +967,7 @@ fun PlacesScreen(
                     Text(
                         when {
                             mapGpsMessage != null -> mapGpsMessage.orEmpty()
-                            mapUserPosition != null -> "Текущая GPS-позиция · ±${mapUserPosition!!.accuracyMeters.toInt()} м · ${pointsForMap.size} сохранённых точек"
+                            mapUserPosition != null -> "Последняя GPS-позиция · ±${kotlin.math.ceil(mapUserPosition!!.accuracyMeters).toInt()} м · ${pointsForMap.size} сохранённых точек"
                             else -> "${pointsForMap.size} мест с координатами · нет фонового отслеживания"
                         },
                         style = MaterialTheme.typography.bodySmall,
@@ -1171,7 +1191,7 @@ fun PlacesScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Слои мест и GPS используют локальные данные. Подложка зависит от выбранной карты и разрешения на онлайн-карту.", style = MaterialTheme.typography.bodySmall)
                     TextButton(onClick = { showPlaceLayer = !showPlaceLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showPlaceLayer) "☑" else "☐"} Сохранённые места (${pointsForMap.size})") }
-                    TextButton(onClick = { showUserLayer = !showUserLayer }, modifier = Modifier.fillMaxWidth(), enabled = mapUserPosition != null) { Text("${if (showUserLayer) "☑" else "☐"} Текущая GPS-позиция${if (mapUserPosition == null) " · запросите GPS" else ""}") }
+                    TextButton(onClick = { showUserLayer = !showUserLayer }, modifier = Modifier.fillMaxWidth(), enabled = mapUserPosition != null) { Text("${if (showUserLayer) "☑" else "☐"} Последняя GPS-позиция${if (mapUserPosition == null) " · запросите GPS" else ""}") }
                     if (!mapOnly) TextButton(onClick = { showDogHistoryLayer = !showDogHistoryLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showDogHistoryLayer) "☑" else "☐"} Собаки · GPS и история (только офлайн)") }
                     val pilotSource = if (starterDisplayed) bundledPresentation.currentSource else null
                     val configuredSource = mapSourceSummary(mapProvider.availability)

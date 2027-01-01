@@ -374,7 +374,14 @@ internal fun TrackRecordingPanel(
             if (index < files.lastIndex) TextButton({ choose(files[index + 1].id) }, button, enabled = idle) { Text("Старее") }
             if (reviewed != null) {
                 val snapshot = reviewed.snapshot
+                val seconds = remember(snapshot) {
+                    snapshot.segments.sumOf { segment ->
+                        if (segment.size < 2) 0L else segment.last().elapsedNanos - segment.first().elapsedNanos
+                    } / 1_000_000_000L
+                }
                 Text("Точек: ${snapshot.pointCount} · сегментов: ${snapshot.segments.size} · около ${snapshot.estimatedMeters.toLong()} м")
+                Text(if (seconds > 0) "Между точками без разрывов: ${seconds / 60} мин ${seconds % 60} с"
+                    else "Недостаточно точек для оценки времени.")
                 OutlinedButton(onClick = {
                     deletion = TrackDeletion(selected.id, reviewed.revision, snapshot.pointCount)
                 }, enabled = idle, modifier = button) { Text("Удалить локальный трек") }
