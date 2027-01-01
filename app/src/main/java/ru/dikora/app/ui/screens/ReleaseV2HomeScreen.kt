@@ -67,6 +67,10 @@ import ru.dikora.app.ui.theme.rememberDalveterSurfaces
 
 internal enum class ReleaseV2NewsScope { FEDERAL, REGIONAL }
 internal enum class ReleaseV2NewsPriority(val rank: Int) { RULES(3), SERVICE(2), ADVISORY(1) }
+internal enum class ReleaseV2NewsKind(val label: String) {
+    NOTICE("Сообщение ведомства"), REPORT("Отчёт ведомства"), SAFETY("Справочное предупреждение"),
+    PROPOSAL("Проект · не действующая норма")
+}
 
 internal data class ReleaseV2OfficialNews(
     val id: String,
@@ -81,6 +85,7 @@ internal data class ReleaseV2OfficialNews(
     val regionIds: Set<String> = emptySet(),
     val illustrationId: String = id,
     val checkedOn: String = RELEASE_V2_NEWS_CHECKED,
+    val kind: ReleaseV2NewsKind = ReleaseV2NewsKind.NOTICE,
 ) {
     init {
         require((scope == ReleaseV2NewsScope.FEDERAL) == regionIds.isEmpty())
@@ -88,7 +93,8 @@ internal data class ReleaseV2OfficialNews(
 }
 
 internal const val RELEASE_V2_NEWS_CHECKED = "2026-12-29"
-internal const val RELEASE_V2_NEWS_EDITION = "2026-12-31"
+internal const val RELEASE_V2_NEWS_PRIOR_EDITION = "2026-12-31"
+internal const val RELEASE_V2_NEWS_EDITION = "2027-01-01"
 
 /** Fixed editorial snapshot, not an exhaustive news feed or current legal determination. */
 internal val releaseV2OfficialNews = listOf(
@@ -104,7 +110,7 @@ internal val releaseV2OfficialNews = listOf(
         "Цифровые правила рыболовства",
         "Ведомство сообщило об оцифровке правил в 14 регионах. На 2027 год запланировано расширение ещё на 20 регионов; данные атласа не встроены в DALVETER.",
         "Росрыболовство", "https://fish.gov.ru/news/2026/12/23/itogi-goda-pochti-100-rossijskogo-vylova-fiksiruetsya-v-elektronnom-vide/",
-        ReleaseV2NewsScope.FEDERAL, ReleaseV2NewsPriority.SERVICE, checkedOn = RELEASE_V2_NEWS_EDITION,
+        ReleaseV2NewsScope.FEDERAL, ReleaseV2NewsPriority.SERVICE, checkedOn = RELEASE_V2_NEWS_PRIOR_EDITION,
     ),
     ReleaseV2OfficialNews(
         "moscow-oblast-waterways", "2026-12-08", "Рыбалка · Московская область",
@@ -112,7 +118,7 @@ internal val releaseV2OfficialNews = listOf(
         "Ведомство сообщило об обращениях жителей по состоянию рек Подмосковья и соблюдению правил. Поручено провести проверки; изложенные в обращениях факты ещё не подтверждены. Это не новый нормативный акт.",
         "Росрыболовство", "https://fish.gov.ru/territorialnye-upravleniya/2026/12/08/rukovoditel-moskovsko-okskogo-territorialnogo-upravleniya-provel-lichnyj-priem-grazhdan-v-priemnoj-prezidenta-rossijskoj-federaczii/",
         ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-MOS"),
-        illustrationId = "astrakhan-checks", checkedOn = RELEASE_V2_NEWS_EDITION,
+        illustrationId = "astrakhan-checks", checkedOn = RELEASE_V2_NEWS_PRIOR_EDITION,
     ),
     ReleaseV2OfficialNews(
         "far-east-rules", "2026-12-03", "Рыбалка · Дальний Восток",
@@ -121,14 +127,62 @@ internal val releaseV2OfficialNews = listOf(
         "Росрыболовство", "https://fish.gov.ru/news/2026/12/03/bolshe-vozmozhnostej-dlya-rybakov-pri-sohranenii-rybnyh-zapasov/",
         // Only the recreational regions explicitly named by the source, not a guessed whole basin.
         ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.RULES, setOf("RU-PRI", "RU-KHA", "RU-SAK"),
-        checkedOn = RELEASE_V2_NEWS_EDITION,
+        checkedOn = RELEASE_V2_NEWS_PRIOR_EDITION,
     ),
     ReleaseV2OfficialNews(
         "hunt-legal-education", "2026-11-09", "Охота · Правовая справка",
         "Ответственность за незаконную охоту",
         "Прокуратура Татарстана опубликовала разъяснение законодательства об охотничьих ресурсах и ответственности за нарушения. Это разъяснение, а не полный перечень актуальных правил.",
         "Прокуратура Республики Татарстан", "https://epp.genproc.gov.ru/ru/proc_16/activity/legal-education/explain/e8716762/",
-        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-TA"), checkedOn = RELEASE_V2_NEWS_EDITION,
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-TA"), checkedOn = RELEASE_V2_NEWS_PRIOR_EDITION,
+    ),
+    ReleaseV2OfficialNews(
+        "winter-travel-road-report", "2026-12-24", "Туризм · Дороги",
+        "Отчёт об обновлении дорог к зимнему отдыху",
+        "Минтранс подвёл итоги ремонта подъездов к местам зимнего туризма в ряде субъектов. Это отчёт о работах за год, а не сведения о текущем состоянии дороги.",
+        "Минтранс России", "https://mintrans.gov.ru/press-center/news/13252",
+        ReleaseV2NewsScope.FEDERAL, ReleaseV2NewsPriority.ADVISORY,
+        illustrationId = "astrakhan-checks", checkedOn = RELEASE_V2_NEWS_EDITION, kind = ReleaseV2NewsKind.REPORT,
+    ),
+    ReleaseV2OfficialNews(
+        "north-ossetia-fishing-signs", "2026-12-16", "Рыбалка · Северная Осетия",
+        "Информация о правилах у водоёмов Северной Осетии",
+        "Территориальная рыбоохрана сообщила об установке информационных знаков в местах отдыха и любительской рыбалки. Сообщение не меняет действующие правила и не подтверждает разрешение на улов.",
+        "Северо-Кавказское управление Росрыболовства", "https://sktu.fish.gov.ru/press/regionalnye-novosti/pravila-na-vidu-anshlagi-o-rezhime-rybolovstva-poyavilis-na-vodoemakh/",
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-SE"),
+        illustrationId = "digital-atlas", checkedOn = RELEASE_V2_NEWS_EDITION,
+    ),
+    ReleaseV2OfficialNews(
+        "kaliningrad-fishing-control", "2026-12-04", "Рыбалка · Калининградская область",
+        "Отчёт рыбоохраны о проверках в Калининградской области",
+        "Рыбоохрана сообщила о результатах региональных проверок. Это сведения о контроле на дату публикации, а не изменение норм рыболовства.",
+        "Росрыболовство", "https://fish.gov.ru/territorialnye-upravleniya/2026/12/04/obnaruzhili-i-izyali-bolee-170-kg-ryby/",
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-KGD"),
+        illustrationId = "digital-atlas", checkedOn = RELEASE_V2_NEWS_EDITION, kind = ReleaseV2NewsKind.REPORT,
+    ),
+    ReleaseV2OfficialNews(
+        "irkutsk-ice-crossings", "2026-12-18", "Туризм · Иркутская область",
+        "Проверка ледовых переправ",
+        "Транспортная прокуратура сообщила о проверке ледовых переправ в Иркутской области. Доступ к несанкционированным переправам ограничивали на дату сообщения; текущую обстановку проверяйте отдельно.",
+        "Восточно-Сибирская транспортная прокуратура", "https://epp.genproc.gov.ru/ru/vstp/mass-media/news/regional/e8768443/",
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-IRK"),
+        illustrationId = "astrakhan-checks", checkedOn = RELEASE_V2_NEWS_EDITION, kind = ReleaseV2NewsKind.SAFETY,
+    ),
+    ReleaseV2OfficialNews(
+        "amur-water-safety-proposal", "2026-12-11", "Безопасность · Амурская область",
+        "Проект об ответственности за безопасность детей на воде",
+        "Прокуратура Амурской области сообщила о рассмотрении законопроекта в первом чтении. Предлагаемые нормы не следует считать вступившими в силу.",
+        "Прокуратура Амурской области", "https://epp.genproc.gov.ru/ru/proc_28/mass-media/news/regional/e8759341/",
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-AMU"),
+        illustrationId = "astrakhan-checks", checkedOn = RELEASE_V2_NEWS_EDITION, kind = ReleaseV2NewsKind.PROPOSAL,
+    ),
+    ReleaseV2OfficialNews(
+        "kalmykia-winter-family-safety", "2026-12-02", "Туризм · Калмыкия",
+        "Безопасность семейного зимнего отдыха",
+        "Уполномоченный по правам ребёнка в Калмыкии опубликовал памятку для родителей о рисках катания с горок после регионального мониторинга. Это общая рекомендация, не оценка безопасности конкретного места.",
+        "Уполномоченный по правам ребёнка", "https://deti.gov.ru/Press-Centr/region-news/25900",
+        ReleaseV2NewsScope.REGIONAL, ReleaseV2NewsPriority.ADVISORY, setOf("RU-KL"),
+        illustrationId = "astrakhan-checks", checkedOn = RELEASE_V2_NEWS_EDITION, kind = ReleaseV2NewsKind.SAFETY,
     ),
     ReleaseV2OfficialNews(
         "federal-fishing-compliance", "2026-08-18", "Рыбалка · Правовая справка",
@@ -136,9 +190,9 @@ internal val releaseV2OfficialNews = listOf(
         "Росрыболовство опубликовало итоги контроля за первое полугодие и напомнило, что ограничения различаются по региону, конкретному водоёму и периоду. Это информационное сообщение, не изменение правил.",
         "Росрыболовство", "https://fish.gov.ru/news/2026/08/18/v-rossii-snizhaetsya-chislo-narushenij-v-sfere-rybolovstva/",
         ReleaseV2NewsScope.FEDERAL, ReleaseV2NewsPriority.ADVISORY, illustrationId = "far-east-rules",
-        checkedOn = RELEASE_V2_NEWS_EDITION,
+        checkedOn = RELEASE_V2_NEWS_PRIOR_EDITION,
     ),
-)
+).sortedByDescending { it.publishedOn }
 
 /** Profile-selected geography only. The originating agency's federal status is not geographic scope. */
 internal fun releaseV2NewsForRegion(
@@ -291,6 +345,7 @@ internal fun ReleaseV2HomeScreen(
                             }
                         }
                         if (expanded) {
+                            if (news.kind != ReleaseV2NewsKind.NOTICE) Text(news.kind.label, style = editorialMeta, color = tokens.accentText)
                             Text(news.summary, modifier = Modifier.padding(vertical = 4.dp)
                                 .testTag("v145-news-detail-${news.id}"), style = MaterialTheme.typography.bodyMedium, color = tokens.mutedInk)
                             Text("Источник проверен ${news.checkedOn.split('-').reversed().joinToString(".")}",
