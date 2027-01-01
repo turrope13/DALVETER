@@ -1,0 +1,46 @@
+name: DALVETER V384 ordinary diary draft restoration RED
+on:
+  push:
+    branches: ['integration/dalveter-v384-diary-draft-rotation-red-20270101']
+    paths: ['.github/workflows/petro-v384-diary-draft-rotation-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '28c2a1c3fb5cb87670f749ac96448fbdf4fa4404' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged local diary and new state-restoration test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 28c2a1c3fb5cb87670f749ac96448fbdf4fa4404
+          git checkout --detach 28c2a1c3fb5cb87670f749ac96448fbdf4fa4404
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/V384OrdinaryDiaryDraftRestoreUiTest.kt)" = ed4623c658aa04552998e05d669cbbaf5c3ef18d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt)" = 4539878a77fc6cd0f7c4fdc1d426f620137a4189
+      - name: Require actual unsaved editor lost upon saved-instance restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.V384OrdinaryDiaryDraftRestoreUiTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='1' and root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          f=root.find('testcase/failure')
+          assert f.get('type')=='java.lang.AssertionError' and 'v111-journal-editor' in f.get('message',''),f.attrib
+          assert sys.argv[1]!='0'
+          print('V384_EXPECTED_RED exact1 draftEditorLostOnRestoration1 syntheticLocalOnly1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
