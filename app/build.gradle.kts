@@ -45,6 +45,16 @@ val weatherGatewayGpsEnabled = providers.gradleProperty("dalveterWeatherGatewayG
 }.orElse(false).get()
 require(!weatherGatewayGpsEnabled || weatherGatewayHost.isNotEmpty()) { "GPS weather requires a verified gateway host" }
 
+// Direct public GFS point source is an explicit NEXT pilot mode. It is not owner-gateway hosting,
+// and cannot silently turn on GPS or a different gateway. No public source is enabled by default.
+val weatherDirectGfsEnabled = providers.gradleProperty("dalveterWeatherDirectGfsEnabled").map {
+    require(it == "true" || it == "false") { "dalveterWeatherDirectGfsEnabled must be true or false" }
+    it.toBoolean()
+}.orElse(false).get()
+require(!weatherDirectGfsEnabled || (releaseNext && weatherGatewayHost.isEmpty() && !weatherGatewayGpsEnabled)) {
+    "Direct GFS requires NEXT and an empty owner gateway host with GPS disabled"
+}
+
 // Emulator-only ABI selection is opt-in. ARM64 remains the default device ABI.
 val dalveterNativeAbi = providers.gradleProperty("dalveterNativeAbi").orElse("arm64-v8a").get()
 require(dalveterNativeAbi in setOf("arm64-v8a", "x86_64")) {
@@ -87,6 +97,7 @@ android {
         buildConfigField("boolean", "DALVETER_RELEASE_NEXT", releaseNext.toString())
         buildConfigField("String", "DALVETER_WEATHER_GATEWAY_HOST", "\"$weatherGatewayHost\"")
         buildConfigField("boolean", "DALVETER_WEATHER_GATEWAY_GPS_ENABLED", weatherGatewayGpsEnabled.toString())
+        buildConfigField("boolean", "DALVETER_WEATHER_DIRECT_GFS_ENABLED", weatherDirectGfsEnabled.toString())
 
         if (nativeAiEnabled) ndk {
             abiFilters += listOf(dalveterNativeAbi)

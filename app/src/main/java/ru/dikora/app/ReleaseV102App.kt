@@ -88,23 +88,36 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     val weatherRepository = remember(appContext, weatherStorage) {
         WeatherRepository(weatherStorage, WeatherPhotoStore(appContext))
     }
-    val weatherTransport = remember {
+    val directGfs = BuildConfig.DALVETER_WEATHER_DIRECT_GFS_ENABLED || directGfsTestTransport != null
+    val weatherTransport = remember(directGfs) {
         val host = BuildConfig.DALVETER_WEATHER_GATEWAY_HOST
-        if (host.isBlank()) null else WeatherGatewayTransport("https://$host/v1/weather", host)
+        if (directGfs || host.isBlank()) null else WeatherGatewayTransport("https://$host/v1/weather", host)
     }
-    val weatherBridge = remember(weatherStorage, weatherGatewayFetchOverride, weatherNowOverride, weatherTransport) {
-        val fetch = weatherGatewayFetchOverride ?: weatherTransport?.let { t ->
-            { region: String, check: () -> Unit -> t.get(region, check) }
-        }
-        fetch?.let { WeatherGatewayRepositoryBridge(weatherStorage, it) { weatherNowOverride ?: System.currentTimeMillis() } }
+    val directClient = remember(appContext, directGfs, directGfsTestTransport, weatherNowOverride) {
+        if (!directGfs) null else DynamicalPointClient(
+            DynamicalRequestGate(appContext), directGfsTestTransport ?: DynamicalPointTransport(),
+        ) { weatherNowOverride ?: System.currentTimeMillis() }
     }
-    val gpsBridge = remember(appContext, gpsTestHooks, weatherTransport, weatherNowOverride) {
-        val fetch = gpsTestHooks?.fetchCell ?: weatherTransport?.takeIf { BuildConfig.DALVETER_WEATHER_GATEWAY_GPS_ENABLED }?.let { t ->
-            { cell: WeatherGpsCell, check: () -> Unit -> t.getGpsCell(cell, check) }
+    val weatherBridge = remember(weatherStorage, weatherGatewayFetchOverride, weatherNowOverride, weatherTransport, directClient) {
+        if (directClient != null) WeatherGatewayRepositoryBridge.forDynamicalPoint(
+            weatherStorage, { region, check -> directClient.get(region, check) },
+        ) { weatherNowOverride ?: System.currentTimeMillis() }
+        else {
+            val fetch = weatherGatewayFetchOverride ?: weatherTransport?.let { t ->
+                { region: String, check: () -> Unit -> t.get(region, check) }
+            }
+            fetch?.let { WeatherGatewayRepositoryBridge(weatherStorage, it) { weatherNowOverride ?: System.currentTimeMillis() } }
         }
-        fetch?.let { WeatherGpsGatewayBridge(SharedPreferencesWeatherStorage.gpsForecastCache(appContext), it) {
-            weatherNowOverride ?: System.currentTimeMillis()
-        } }
+    }
+    val gpsBridge = remember(appContext, gpsTestHooks, weatherTransport, weatherNowOverride, directGfs) {
+        if (directGfs) null else {
+            val fetch = gpsTestHooks?.fetchCell ?: weatherTransport?.takeIf { BuildConfig.DALVETER_WEATHER_GATEWAY_GPS_ENABLED }?.let { t ->
+                { cell: WeatherGpsCell, check: () -> Unit -> t.getGpsCell(cell, check) }
+            }
+            fetch?.let { WeatherGpsGatewayBridge(SharedPreferencesWeatherStorage.gpsForecastCache(appContext), it) {
+                weatherNowOverride ?: System.currentTimeMillis()
+            } }
+        }
     }
     // Region and approximate GPS transfer are distinct session-only choices.
     var weatherConsent by remember { mutableStateOf(false) }
@@ -168,6 +181,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
                     selectedRegionId = weatherRegion,
                     consentGranted = weatherConsent,
                     gatewayConfigured = weatherBridge != null,
+                    directPublicSource = directGfs,
                     onSelectRegion = {
                         gpsSession.toggle(false); gpsConsent = false; weatherEpoch.incrementAndGet()
                         weatherCancelled = false; weatherRegion = it

@@ -94,6 +94,7 @@ internal fun WeatherHubScreen(
     gpsConsent: Boolean = false,
     gpsLocating: Boolean = false,
     gpsDeviceReady: Boolean = false,
+    directPublicSource: Boolean = false,
     onToggleGpsConsent: (Boolean) -> Unit = {},
 ) {
     val tokens = resolveDalveterSwissPresentation(
@@ -318,6 +319,7 @@ internal fun WeatherHubScreen(
                 onCancelRefresh = onCancelRefresh,
                 onOpenPlaces = { activeTab = WeatherHubTab.PLACES },
                 compactCurrent = showReferenceChrome,
+                directPublicSource = directPublicSource,
             )
 
             val activeForecast: WeatherForecast? = if (gpsWeather != null) gpsWeather.forecast else when (displayState) {
@@ -648,7 +650,8 @@ internal fun WeatherHubScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text(
-                            if (gatewayConfigured) "Онлайн-прогноз по опорному городу · IP шлюзу DALVETER · без GPS · на этот сеанс" else "Онлайн-источник не подключён",
+                            if (gatewayConfigured && directPublicSource) "Онлайн-прогноз · публичные координаты опорного города и IP в dynamical.org · без GPS · на этот сеанс"
+                            else if (gatewayConfigured) "Онлайн-прогноз по опорному городу · IP шлюзу DALVETER · без GPS · на этот сеанс" else "Онлайн-источник не подключён",
                             style = MaterialTheme.typography.bodyMedium,
                             color = tokens.ink,
                             modifier = Modifier.weight(1f),
@@ -1032,6 +1035,7 @@ private fun WeatherStateBanner(
     onCancelRefresh: () -> Unit,
     onOpenPlaces: () -> Unit,
     compactCurrent: Boolean = false,
+    directPublicSource: Boolean = false,
 ) {
     val (title, body, isError) = when (state) {
         WeatherUiState.FirstEmpty -> Triple("Регион не выбран", "Выберите опорный город в разделе «Места». Данные не подставляются автоматически.", false)
@@ -1040,7 +1044,9 @@ private fun WeatherStateBanner(
         is WeatherUiState.ValidCache -> Triple("Сохранено", "Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", false)
         is WeatherUiState.StaleOffline -> Triple("Данные устарели (офлайн)", "${state.reason} Получено ${WeatherRegionTimezones.formatFull(state.forecast.fetchedAt, resolvedZone)}.", true)
         is WeatherUiState.OfflineWithoutData -> if (gatewayConfigured) Triple("Нет сети и нет кэша", "Подключитесь к сети для загрузки прогноза или используйте офлайн-дневник.", true) else Triple("Нет сохранённого прогноза", "Онлайн-источник не подключён. Можно использовать офлайн-дневник.", true)
-        is WeatherUiState.NoConsent -> if (gatewayConfigured) Triple("Онлайн-загрузка отключена", "Разрешите передачу кода опорного города и сетевого IP шлюзу DALVETER на этот сеанс. GPS не передаётся.", false) else Triple("Онлайн-источник не подключён", "Доступны сохранённые данные и офлайн-дневник.", false)
+        is WeatherUiState.NoConsent -> if (gatewayConfigured) Triple("Онлайн-загрузка отключена",
+            if (directPublicSource) "Разрешите передачу публичных координат опорного города и сетевого IP источнику dynamical.org на этот сеанс. GPS не передаётся."
+            else "Разрешите передачу кода опорного города и сетевого IP шлюзу DALVETER на этот сеанс. GPS не передаётся.", false) else Triple("Онлайн-источник не подключён", "Доступны сохранённые данные и офлайн-дневник.", false)
         is WeatherUiState.DeniedGps -> Triple("Геопозиция не разрешена", "Вы можете использовать прогноз по опорному городу региона без GPS.", false)
         is WeatherUiState.UnknownLocation -> Triple("Место не поддерживается", state.message, true)
         is WeatherUiState.ChangedLocationPending -> Triple("Место изменено", "Предыдущий запрос отменён. Обновите прогноз для нового региона.", false)
