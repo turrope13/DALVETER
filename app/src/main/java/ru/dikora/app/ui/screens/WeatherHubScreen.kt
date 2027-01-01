@@ -668,7 +668,8 @@ internal fun WeatherHubScreen(
                             horizontalArrangement = Arrangement.SpaceBetween) {
                             Column(Modifier.weight(1f)) {
                                 Text("Погода по GPS", fontWeight = FontWeight.Bold, color = tokens.ink)
-                                Text("Приблизительная ячейка около 1 км и сетевой IP передаются шлюзу DALVETER на время сеанса. Точные координаты не отправляются.",
+                                Text(if (directPublicSource) "Ячейка 0,25° (около 28 км по широте) и сетевой IP передаются dynamical.org на этот сеанс. Точные координаты не отправляются."
+                                    else "Приблизительная ячейка около 1 км и сетевой IP передаются шлюзу DALVETER на время сеанса. Точные координаты не отправляются.",
                                     style = MaterialTheme.typography.bodySmall, color = tokens.mutedInk)
                                 Text(if (gpsLocating) "Определяем геопозицию…" else if (gpsDeviceReady) "GPS доступен" else "GPS или точное разрешение недоступны; используется регион.",
                                     style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
