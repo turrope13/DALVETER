@@ -1,0 +1,1 @@
+R112 candidate: ten new first botanical covers, home PC exact original bytes and independent normalized image review; no APK. Existing 939 typed traits preserved with exact affected article revision bindings.
