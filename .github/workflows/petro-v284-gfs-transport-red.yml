@@ -1,0 +1,61 @@
+name: DALVETER V284 explicit GFS HTTPS boundary red
+on:
+  push:
+    branches: ['integration/dalveter-v284-gfs-transport-red-20270101']
+    paths: ['.github/workflows/petro-v284-gfs-transport-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'e4ed23d28402d446c24952ef3b6607638844fd00' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin explicit transport stub and exact tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e4ed23d28402d446c24952ef3b6607638844fd00
+          test "$(git rev-parse HEAD^^)" = a74904249447ceb60567e9514cb33f46e9a635f5
+          diff -u <(printf '%s\n' 'app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt' 'app/src/test/java/ru/dikora/app/data/weather/V284GfsTransportBoundaryTest.kt' | LC_ALL=C sort) <(git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort)
+          git checkout --detach e4ed23d28402d446c24952ef3b6607638844fd00
+          test "$(git rev-parse HEAD^{tree})" = 1de20c4504e129298d7759255f34ba7260ab74ad
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt)" = ce5e4b9e5dec23d1afcc6c5b4211abf1a12d02dc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V284GfsTransportBoundaryTest.kt)" = 5456d2d7a39353f364d31e70abbbaf07b7acd4fd
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Require actual targeted transport red, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V284GfsTransportBoundaryTest'
+          gradle_rc=$?
+          set -e
+          python3 - "$gradle_rc" <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          actual=[c for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml') for c in ET.parse(p).getroot().findall('testcase')]
+          expected={'explicitGfsRouteOnlyUsesPinnedHttpsAndFixedRegionQuery':'V284_GFS_PINNED_ROUTE',
+                    'gfsRouteCannotBeUsedAsMetOrSendGpsOrDirectSource':'V284_GFS_MET_ROUTE_REJECTED',
+                    'gfsHttp202KeepsRetryAfterAndNeverReadsFakeForecast':'V284_GFS_202_ROUTE'}
+          assert len(actual)==3,len(actual)
+          assert set(c.attrib['name'] for c in actual)==set(expected)
+          assert int(sys.argv[1])!=0
+          for c in actual:
+              assert c.attrib['classname']=='ru.dikora.app.data.weather.V284GfsTransportBoundaryTest'
+              f=c.find('failure')
+              assert f is not None and expected[c.attrib['name']] in (f.get('message','')+(f.text or '')),(c.attrib['name'],None if f is None else f.get('message'))
+              assert c.find('error') is None and c.find('skipped') is None
+          print('V284_EXPECTED_RED exact3 actualAssertions3 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
