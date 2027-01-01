@@ -15,6 +15,11 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import ru.dikora.app.data.PlaceCoordinates
+import ru.dikora.app.data.CoordinateInputResult
+import ru.dikora.app.data.CoordinateValidator
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -90,6 +95,55 @@ internal class LocalRouteWriter {
 
 internal val processLocalRouteWriter = LocalRouteWriter()
 private data class LocalRouteDraft(val id: String, val baseline: SavedRoute?)
+// Keep the exact pre-edit revision for saveIfUnchanged. Never restore a submitted request.
+private class RouteFields {
+    var draft by mutableStateOf<LocalRouteDraft?>(null)
+    var submitted by mutableStateOf<LocalRouteDraft?>(null)
+    var title by mutableStateOf("")
+    var stopName by mutableStateOf("")
+    var latitude by mutableStateOf("")
+    var longitude by mutableStateOf("")
+    var stops by mutableStateOf<List<RouteStop>>(emptyList())
+
+    companion object {
+        val saver = listSaver<RouteFields, String>(
+            save = { fields ->
+                val owner = fields.draft
+                if (owner == null || fields.submitted != null) emptyList() else {
+                    val original = owner.baseline
+                    val values = mutableListOf(owner.id, fields.title, fields.stopName, fields.latitude,
+                        fields.longitude, original?.title.orEmpty(), original?.returnToStart.toString(),
+                        (original?.stops?.size ?: -1).toString())
+                    // The local editor only appends. Its original stops are an unchanged prefix.
+                    fields.stops.forEach { point ->
+                        values.add(point.id)
+                        values.add(point.title)
+                        values.add(point.coordinates?.latitude?.toString().orEmpty())
+                        values.add(point.coordinates?.longitude?.toString().orEmpty())
+                    }
+                    // Bound the saved instance state. Never trim a route to make it fit.
+                    if (values.sumOf { it.length.toLong() } <= 100_000L) values else emptyList()
+                }
+            },
+            restore = { values ->
+                RouteFields().apply {
+                    title = values[1]
+                    stopName = values[2]
+                    latitude = values[3]
+                    longitude = values[4]
+                    stops = values.drop(8).chunked(4).map { point ->
+                        RouteStop(point[0], point[1], if (point[2].isEmpty()) null
+                            else PlaceCoordinates(point[2].toDouble(), point[3].toDouble()))
+                    }
+                    val count = values[7].toInt()
+                    draft = LocalRouteDraft(values[0], if (count < 0) null
+                        else SavedRoute(values[0], values[5], stops.take(count), values[6].toBoolean()))
+                }
+            },
+        )
+    }
+}
+
 private fun validRouteText(value: String) = value.isNotBlank() && value.length <= 120 && value.none { it.isISOControl() }
 // An append must not normalize/truncate an unchanged legacy title.
 private fun validRouteTitle(value: String, baseline: SavedRoute?) = value == baseline?.title || validRouteText(value)
@@ -181,19 +235,17 @@ internal fun ReleaseV111LocalRouteScreen(
     var reading by remember { mutableStateOf(true) }
     var readFailed by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
-    var draft by remember { mutableStateOf<LocalRouteDraft?>(null) }
-    var submitted by remember { mutableStateOf<LocalRouteDraft?>(null) }
+    val fields = rememberSaveable(saver = RouteFields.saver) { RouteFields() }
     var discardConfirm by remember { mutableStateOf(false) }
-    var title by remember { mutableStateOf("") }
-    var stopName by remember { mutableStateOf("") }
-    var stops by remember { mutableStateOf<List<RouteStop>>(emptyList()) }
+    var alphabetical by rememberSaveable { mutableStateOf(false) }
     val busy = writer.busy.value
     val locked = navigationLock.value
 
+    fun hasCoordinateInput() = fields.latitude.isNotBlank() || fields.longitude.isNotBlank()
     fun dirty(): Boolean {
-        val original = draft?.baseline
-        return draft != null && (title != original?.title.orEmpty() ||
-            stops != original?.stops.orEmpty() || stopName.isNotEmpty())
+        val original = fields.draft?.baseline
+        return fields.draft != null && (fields.title != original?.title.orEmpty() ||
+            fields.stops != original?.stops.orEmpty() || fields.stopName.isNotEmpty() || hasCoordinateInput())
     }
     fun notifyDirty() { onDraftDirtyChanged(dirty()) }
     fun hideKeyboard() {
@@ -203,14 +255,16 @@ internal fun ReleaseV111LocalRouteScreen(
     fun closeDraft() {
         hideKeyboard()
         discardConfirm = false
-        draft = null
-        title = ""
-        stopName = ""
-        stops = emptyList()
+        fields.draft = null
+        fields.title = ""
+        fields.latitude = ""
+        fields.longitude = ""
+        fields.stopName = ""
+        fields.stops = emptyList()
         notifyDirty()
     }
     val currentDirtyCallback by rememberUpdatedState(onDraftDirtyChanged)
-    DisposableEffect(Unit) { onDispose { currentDirtyCallback(false) } }
+    DisposableEffect(Unit) { notifyDirty(); onDispose { currentDirtyCallback(false) } }
 
     // Re-enter/recreate -> actual data only. No cached empty library on parse failure.
     LaunchedEffect(store, busy, writer.generation.value, refresh) {
@@ -220,25 +274,27 @@ internal fun ReleaseV111LocalRouteScreen(
             snapshot = loaded.getOrNull()
             readFailed = loaded.isFailure
             reading = false
-            if (submitted != null) {
-                submitted = null
+            if (fields.submitted != null) {
+                fields.submitted = null
                 closeDraft()
             }
         }
     }
 
     fun open(item: SavedRoute?) {
-        if (navigationLock.value || reading || snapshot == null || draft != null) return
+        if (navigationLock.value || reading || snapshot == null || fields.draft != null) return
         if (item != null && snapshot?.singleOrNull { it.id == item.id } != item) return
-        draft = LocalRouteDraft(item?.id ?: UUID.randomUUID().toString(), item)
-        title = item?.title.orEmpty()
-        stopName = ""
-        stops = item?.stops.orEmpty().toList()
+        fields.draft = LocalRouteDraft(item?.id ?: UUID.randomUUID().toString(), item)
+        fields.title = item?.title.orEmpty()
+        fields.latitude = ""
+        fields.longitude = ""
+        fields.stopName = ""
+        fields.stops = item?.stops.orEmpty().toList()
         notifyDirty()
     }
     fun back(system: Boolean = false) {
-        if (navigationLock.value || submitted != null) return
-        if (draft == null) { onBack(); return }
+        if (navigationLock.value || fields.submitted != null) return
+        if (fields.draft == null) { onBack(); return }
         // Some platform Back dispatches reach Compose while the IME is still visible.
         // Consume them by clearing focus, never by dropping the unsaved route.
         if (system && imeVisible) { hideKeyboard(); return }
@@ -250,29 +306,32 @@ internal fun ReleaseV111LocalRouteScreen(
     BackHandler { if (discardConfirm) discardConfirm = false else back(system = true) }
 
     fun append(owner: LocalRouteDraft) {
-        if (navigationLock.value || submitted != null || draft !== owner || !validRouteText(stopName) || stops.size >= 500) return
-        stops = stops + RouteStop(UUID.randomUUID().toString(), stopName.trim(), null)
-        stopName = ""
+        if (navigationLock.value || fields.submitted != null || fields.draft !== owner || !validRouteText(fields.stopName) || fields.stops.size >= 500) return
+        val parsed = CoordinateValidator.parse(fields.latitude, fields.longitude) as? CoordinateInputResult.Valid ?: return
+        fields.stops = fields.stops + RouteStop(UUID.randomUUID().toString(), fields.stopName.trim(), parsed.coordinates)
+        fields.latitude = ""
+        fields.longitude = ""
+        fields.stopName = ""
         notifyDirty()
         // The real Add action has accepted the point. Collapse the IME without Back.
         hideKeyboard()
     }
     fun save(owner: LocalRouteDraft) {
-        if (navigationLock.value || submitted != null || draft !== owner || reading || snapshot == null ||
-            !validRouteTitle(title, owner.baseline) || (owner.baseline == null && stops.isEmpty()) ||
-            stopName.isNotBlank()) return
-        val candidateTitle = if (title == owner.baseline?.title) title else title.trim()
-        val candidate = SavedRoute(owner.id, candidateTitle, stops.toList(), owner.baseline?.returnToStart ?: false)
+        if (navigationLock.value || fields.submitted != null || fields.draft !== owner || reading || snapshot == null ||
+            !validRouteTitle(fields.title, owner.baseline) || (owner.baseline == null && fields.stops.isEmpty()) ||
+            (fields.stopName.isNotBlank() || hasCoordinateInput())) return
+        val candidateTitle = if (fields.title == owner.baseline?.title) fields.title else fields.title.trim()
+        val candidate = SavedRoute(owner.id, candidateTitle, fields.stops.toList(), owner.baseline?.returnToStart ?: false)
         if (writer.start(store, candidate, owner.baseline)) {
             // Do not retain/replay even an uncertain request. Reload observed data first.
-            submitted = owner
+            fields.submitted = owner
             reading = true
             hideKeyboard()
         }
     }
 
-    val editing = draft
-    val editorLocked = locked || submitted != null
+    val editing = fields.draft
+    val editorLocked = locked || fields.submitted != null
     if (editing != null) {
         Column(
             Modifier.fillMaxSize().windowInsetsPadding(imeInsets)
@@ -284,34 +343,49 @@ internal fun ReleaseV111LocalRouteScreen(
                 style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                 modifier = Modifier.semantics { heading() })
             Text(ROUTE_GUIDANCE)
-            if (submitted != null) Text("Сохранение…", modifier = Modifier.testTag("v111-route-busy"))
-            OutlinedTextField(title, { if (!navigationLock.value && submitted == null && draft === editing) {
-                title = it; notifyDirty()
+            if (fields.submitted != null) Text("Сохранение…", modifier = Modifier.testTag("v111-route-busy"))
+            OutlinedTextField(fields.title, { if (!navigationLock.value && fields.submitted == null && fields.draft === editing) {
+                fields.title = it; notifyDirty()
             } },
                 enabled = !editorLocked, singleLine = true, label = { Text("Название маршрута") },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { hideKeyboard() }),
                 modifier = Modifier.fillMaxWidth().testTag("v111-route-title"))
-            stops.forEach { point ->
+            if (fields.stops.size >= 2) {
+                val preview = SavedRoute(editing.id, fields.title, fields.stops, editing.baseline?.returnToStart ?: false)
+                val meters = remember(fields.stops, preview.returnToStart) { preview.geometry().completeMeters }
+                Text(meters?.let { "По прямой: ${it.toLong()} м. Тропы и проходимость не проверены." }
+                    ?: "Для полной длины нужны координаты каждой точки.")
+                RoutePreview(preview)
+            }
+            fields.stops.forEach { point ->
                 key(point.id) {
                     Text(point.title, style = MaterialTheme.typography.titleMedium)
                     Text(point.coordinates?.let { "Координаты сохранены: ${it.latitude}, ${it.longitude}" }
                         ?: "Без координат", style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            OutlinedTextField(stopName, { if (!navigationLock.value && submitted == null && draft === editing) {
-                stopName = it; notifyDirty()
+            OutlinedTextField(fields.stopName, { if (!navigationLock.value && fields.submitted == null && fields.draft === editing) {
+                fields.stopName = it; notifyDirty()
             } },
-                enabled = !editorLocked && stops.size < 500, singleLine = true, label = { Text("Название точки") },
+                enabled = !editorLocked && fields.stops.size < 500, singleLine = true, label = { Text("Название точки") },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { hideKeyboard() }),
                 modifier = Modifier.fillMaxWidth().testTag("v111-route-stop-name"))
-            OutlinedButton(onClick = { append(editing) }, enabled = !editorLocked && validRouteText(stopName) && stops.size < 500,
+            val parsed = CoordinateValidator.parse(fields.latitude, fields.longitude)
+            OutlinedTextField(fields.latitude, { fields.latitude = CoordinateValidator.boundedEditorInput(it); notifyDirty() },
+                enabled = !editorLocked, singleLine = true, label = { Text("Широта (необязательно)") },
+                modifier = Modifier.fillMaxWidth().testTag("m001-latitude"))
+            OutlinedTextField(fields.longitude, { fields.longitude = CoordinateValidator.boundedEditorInput(it); notifyDirty() },
+                enabled = !editorLocked, singleLine = true, label = { Text("Долгота (необязательно)") },
+                modifier = Modifier.fillMaxWidth().testTag("m001-longitude"))
+            if (parsed is CoordinateInputResult.Invalid) Text(parsed.message, color = MaterialTheme.colorScheme.error)
+            OutlinedButton(onClick = { append(editing) }, enabled = parsed is CoordinateInputResult.Valid && !editorLocked && validRouteText(fields.stopName) && fields.stops.size < 500,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-add-stop")) { Text("Добавить точку") }
-            if (stops.size >= 500) Text("Достигнут предел: 500 точек.")
-            if (stopName.isNotBlank()) Text("Добавьте введённую точку перед сохранением.")
-            Button(onClick = { save(editing) }, enabled = !editorLocked && validRouteTitle(title, editing.baseline) &&
-                (editing.baseline != null || stops.isNotEmpty()) && stopName.isBlank(),
+            if (fields.stops.size >= 500) Text("Достигнут предел: 500 точек.")
+            if (fields.stopName.isNotBlank() || hasCoordinateInput()) Text("Добавьте введённую точку перед сохранением.")
+            Button(onClick = { save(editing) }, enabled = !editorLocked && validRouteTitle(fields.title, editing.baseline) &&
+                (editing.baseline != null || fields.stops.isNotEmpty()) && fields.stopName.isBlank() && !hasCoordinateInput(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-save")) { Text("Сохранить") }
             OutlinedButton(onClick = { back() }, enabled = !editorLocked,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-editor-back")) { Text("К списку") }
@@ -346,7 +420,12 @@ internal fun ReleaseV111LocalRouteScreen(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v111-route-add")) { Text("Новый маршрут") }
                 }
                 if (snapshot?.isEmpty() == true) item { Text("Пока нет сохранённых маршрутов.") }
-                items(snapshot.orEmpty(), key = { it.id }) { route ->
+                if (snapshot.orEmpty().size > 1) item {
+                    TextButton(onClick = { alphabetical = !alphabetical }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(if (alphabetical) "Вернуть порядок списка" else "По названию")
+                    }
+                }
+                items(if (alphabetical) snapshot.orEmpty().sortedBy { it.title.lowercase() } else snapshot.orEmpty(), key = { it.id }) { route ->
                     DalveterEditorialCard {
                         Text(route.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         Text("Точек: ${route.stops.size} · Без координат: ${route.stops.count { it.coordinates == null }}")
@@ -359,7 +438,7 @@ internal fun ReleaseV111LocalRouteScreen(
             }
         }
     }
-    if (discardConfirm && draft != null && !editorLocked) {
+    if (discardConfirm && fields.draft != null && !editorLocked) {
         AlertDialog(
             onDismissRequest = { discardConfirm = false },
             modifier = Modifier.testTag("v112-route-discard-dialog"),
@@ -367,7 +446,7 @@ internal fun ReleaseV111LocalRouteScreen(
             text = { Text("Изменения не сохранены. Можно продолжить редактирование.") },
             confirmButton = {
                 TextButton(onClick = {
-                    if (!navigationLock.value && submitted == null && discardConfirm) closeDraft()
+                    if (!navigationLock.value && fields.submitted == null && discardConfirm) closeDraft()
                 }, modifier = Modifier.heightIn(min = 48.dp).testTag("v112-route-discard-confirm")) {
                     Text("Не сохранять")
                 }
