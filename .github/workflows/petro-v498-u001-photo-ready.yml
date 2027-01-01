@@ -1,0 +1,223 @@
+name: PETRO V498 exact U001 17 methods real decoded photo proof
+'on':
+  push:
+    branches:
+    - review/petro-encyclopedia-v498-u001-photo-ready-20270101
+    paths:
+    - .github/workflows/petro-v498-u001-photo-ready.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  u001:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'd846601b2f8a7acf01bf6884e2207ddc39c63911' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+    - name: Checkout exact SHA
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+        submodules: false
+        lfs: false
+    - name: Materialize exact encyclopedia candidate, no other changes
+      id: pinned_source
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse HEAD^)" = d846601b2f8a7acf01bf6884e2207ddc39c63911
+        test "$(git rev-parse HEAD^^)" = 7461bad2419a50dbe49c2873782624dbe73365d2
+        test "$(git diff --name-only HEAD^^ HEAD^)" = research/encyclopedia-review/v484-overlay.b64
+        cp research/encyclopedia-review/v484-overlay.b64 "$RUNNER_TEMP/v498-overlay.b64"
+        test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v498-u001-photo-ready.yml
+        git checkout --detach 7461bad2419a50dbe49c2873782624dbe73365d2
+        test "$(git rev-parse HEAD^{tree})" = bfdfb01c926a58975caa80037e2bb618d2d0b70f
+        test "$(git hash-object app/src/main/assets/knowledge/catalog-v1.json)" = 2a98317bc4987ab9502f2b8adf5a26052100e0c3
+        test "$(git hash-object app/src/main/assets/knowledge/photo-credits.json)" = 28c4dea407a539f50942f48a64e9b2b219b135dc
+        python3 - <<'PY'
+        import base64,hashlib,io,pathlib,zipfile,subprocess,os
+        raw=base64.b64decode((pathlib.Path(os.environ['RUNNER_TEMP'])/'v498-overlay.b64').read_bytes(),validate=True);assert hashlib.sha256(raw).hexdigest()=='c17e14d9c68fb3697ed2ab42440cd0af9854c7909177e6de027f50098a3426f5'
+        expect={'app/src/main/assets/knowledge/photo-credits.json': '6a49edfdd75056939a445a61327556257d3a994c6456db765e9d38bf6c8afce2', 'app/src/main/assets/knowledge/catalog-v1.json': 'cb1cffeaddb77818184c6caac98637ff93e8bd9dbae776503e0104e8c1ef2833', 'app/src/main/assets/knowledge/photos/fbffb2db76c8e5aba92a97d893c1378bb82cc14a1b2f14c479a08e58d638939f.webp': 'fbffb2db76c8e5aba92a97d893c1378bb82cc14a1b2f14c479a08e58d638939f', 'app/src/main/assets/knowledge/photos/f6021f42a2d3cca27ad710dc7e1ff2716621eca05cd8505588dd13be153ebbf5.webp': 'f6021f42a2d3cca27ad710dc7e1ff2716621eca05cd8505588dd13be153ebbf5', 'app/src/main/assets/knowledge/photos/b138495411c25aa5f9510edcabc03643b2c05ffb7220b9ff83251e6a3debbfed.webp': 'b138495411c25aa5f9510edcabc03643b2c05ffb7220b9ff83251e6a3debbfed', 'app/src/main/assets/knowledge/photos/c05f343cacb1861420d381c8086e317857d3438b195c2316c96f4c6acf4cd9ee.webp': 'c05f343cacb1861420d381c8086e317857d3438b195c2316c96f4c6acf4cd9ee', 'app/src/main/assets/knowledge/photos/d5151b96ccff32a427b6b22baf7dab141f4b33579be1cd1f69beb66cb6df8e26.webp': 'd5151b96ccff32a427b6b22baf7dab141f4b33579be1cd1f69beb66cb6df8e26', 'app/src/main/java/ru/dikora/app/ReleaseV102App.kt': '90a1d74fde34c288efab2ccdd1d257329758274340840e012652b04ef1a823e4', 'app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaA002Screen.kt': 'c91fe171ac264086d530cd63c65447711644dd4b8ba0e83998b932ac6ebf0993', 'app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt': '6b20c010c1d3a6fce9c239a87b6e5a16966e351651aae4cda71e0b6ec5f136a1', 'app/src/main/java/ru/dikora/app/ui/screens/ReleaseV102Shell.kt': '0f30d8670941960e8420699dc69f01fd7acca1cbdad48d77736680acc938d556', 'app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaA002OfficialReference.kt': '5cd2c21719000fd9cd0c9506d675416d0a548746a379cd6770712b6169033ab8', 'app/src/main/java/ru/dikora/app/ui/screens/EncyclopediaPersonalMaterials.kt': '2f996db903d2eaa14d4f4a61dd025790da90aa9d0d916d04ce9f831727f7a10f', 'app/src/main/java/ru/dikora/app/data/knowledge/EncyclopediaA002Presentation.kt': '1387dd1ce2004a4abcc436733b2c9934320cc5302a7d93d85f8d6f75f0393c06', 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt': 'a7df460389c178eb0136291fafa28adf12fd5d033fb45e1be33763f9fff1fea4', 'app/src/main/java/ru/dikora/app/data/knowledge/EncyclopediaA002Models.kt': 'f015365bc8cdc4d8323d05d8da9db26dc336507d34e27599fe2acf72b6547f38', 'app/src/test/java/ru/dikora/app/ui/ReleaseV102SpeciesPhotoUiTest.kt': 'ba821a6369319ac43cd24d117bf393fb1bf53f53b14ec50c30d6f92587c5aea2', 'app/src/test/java/ru/dikora/app/ui/U001MatrixTest.kt': '40028019f774672a9e89eb0bdac7d5f68942e1bf1a1d9d31c3a350cafafaa513', 'app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt': 'b13d272b08cd81c1e01f6740943468409801fc6944befb37e8e8f63d940768b5', 'app/src/test/java/ru/dikora/app/ui/ReleaseV104VisualUiTest.kt': 'afddb4230dc15926323c3100b340256d80a70896955b8e89e7d451ba9d5d4928', 'app/src/test/java/ru/dikora/app/ui/ReleaseV103DesignUiTest.kt': '92f6d76bab655ad4e474bbdad8cac345ddd52a94d993d1d8bbefdf7d57bbcc57', 'app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureLibraryUxA11yUiTest.kt': '6ad802b55236765791146b1ecacb659c8f58b8307b7f3a5cf7c60e95a0d3424d', 'app/src/test/java/ru/dikora/app/ui/ReleaseV106ReferenceAndLayoutUiTest.kt': '5226b9fed2aa904c3a91548dd0ab44550827f758164d10b40be7f19a58d99d1c', 'app/src/test/java/ru/dikora/app/ui/ReleaseV102RussianSpeciesSearchUiTest.kt': '8a2d917feee9f909d47083561131091d1401161572ead9139719ae5c7515f396', 'app/src/test/java/ru/dikora/app/ui/ReleaseV102RootUiTest.kt': '0822b2fd6ae19261002fc50bad5c012ca9673981021cc4052226a896c3485c4f', 'app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureLibraryUiTest.kt': '25170ecf708723352fac213d3e3919a9098df6514b7b2405a5ce61e8304c1d59', 'app/src/test/java/ru/dikora/app/ui/U001JourneyTest.kt': '079c35adfa7ceea4228c07833c4d02a893e5e082d6ce1fbcfad3b7b4be3c53c9', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaShellV457Test.kt': '777b4650a06178c57efc2a4bc68a3b14081616820e4498e01b00df79e15df5ca', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaPersonalMaterialsV446Test.kt': 'b3dd92c6f20caafb75d399cbcbe9bd6aee33a7f78999d225c44462ce4116d6ed', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaA002OfficialReferenceV450Test.kt': 'afc52c69a27df24f06c90b5df98603cb9c4fc01eb5c7139c12246521eea336aa', 'app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaA002UiTest.kt': '720e4432172236ceef9684d6093ed3f2b324c56e0e00e703d48104fb2ddea483', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeVerifiedDomainTraitContractV432Test.kt': '516f391d812454c8f305b31ebc7e4f513e736d57267c0150b97e2770e29d48be', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt': 'beb9d0778f1988a9eef80e676a4f536ebd7319d489562faeb553308e72f21541', 'app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt': '785c7024d790382f9ebc681fbed3b8d7086dd8b403cc2065c7c42dff73c4a866', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt': 'c3038ba82e5b18d1e522461f5c3b9263d3809dda0a7e2c129fa69e28af37bc06', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt': 'efab1083a7fec69cd1fb7e9bcf3f5e3956de51a8289a65a1b4c923dfcac7590e', 'app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002PresentationV438Test.kt': '97c6679c539f345bc546475c90f92ed058d8c1aca0804a1c50e71bf46ecb16e8', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt': '1f7c6a838d09511ba09e80906292a62eee77f1d699232118d560525cc1c8a306', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfilesTest.kt': 'fb838171c4fc75f6038df029ec8765f9735d807b8bd60b85cadde54fa44d0dff', 'scripts/knowledge/test_encyclopedia_a002_routes.py': 'c8f50c7a0d69ae740c7e07868f7e8de3476809ecd8e730f5f325d3f3f40e0437'}
+        asset_json={'app/src/main/assets/knowledge/catalog-v1.json', 'app/src/main/assets/knowledge/photo-credits.json'}
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            assert set(z.namelist())==(set(expect)-asset_json)|{'V465-R63-data.patch'}
+            tmp=pathlib.Path(os.environ['RUNNER_TEMP'])/'v498-data.patch'
+            tmp.write_bytes(z.read('V465-R63-data.patch'))
+            subprocess.run(['git','apply','--check',str(tmp)],check=True)
+            subprocess.run(['git','apply',str(tmp)],check=True)
+            for name,digest in expect.items():
+                if name not in asset_json:
+                    data=z.read(name);assert hashlib.sha256(data).hexdigest()==digest
+                    p=pathlib.Path(name);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+                assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+        subprocess.run(['git','add','--',*expect],check=True)
+        actual=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+        assert set(actual)==set(expect),actual
+        print('V498_EXACT_FILES_40')
+        PY
+        git diff --cached --check
+
+        if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+        printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+        grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+        test -x "$JAVA_HOME_17_X64/bin/java"
+        test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+        echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+        echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+        echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-encyclopedia-full" >> "$GITHUB_ENV"
+    - name: Use actual Ready image semantics and preserve parent click proof
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 - <<'PY'
+        import pathlib,hashlib,base64
+        p=pathlib.Path('app/src/test/java/ru/dikora/app/ui/U001JourneyTest.kt')
+        assert hashlib.sha256(p.read_bytes()).hexdigest()=="079c35adfa7ceea4228c07833c4d02a893e5e082d6ce1fbcfad3b7b4be3c53c9"
+        data=base64.b64decode("cGFja2FnZSBydS5kaWtvcmEuYXBwLnVpCgppbXBvcnQgYW5kcm9pZC5hcHAuQXBwbGljYXRpb24KaW1wb3J0IGFuZHJvaWR4LmFjdGl2aXR5LkNvbXBvbmVudEFjdGl2aXR5CmltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVpLnRlc3QuKgppbXBvcnQgYW5kcm9pZHguY29tcG9zZS51aS50ZXN0Lmp1bml0NC5jcmVhdGVBbmRyb2lkQ29tcG9zZVJ1bGUKaW1wb3J0IG9yZy5qdW5pdC5Bc3N1bWUuYXNzdW1lVHJ1ZQppbXBvcnQgb3JnLmp1bml0LlJ1bGUKaW1wb3J0IG9yZy5qdW5pdC5UZXN0CmltcG9ydCBvcmcuanVuaXQucnVubmVyLlJ1bldpdGgKaW1wb3J0IG9yZy5yb2JvbGVjdHJpYy5Sb2JvbGVjdHJpY1Rlc3RSdW5uZXIKaW1wb3J0IG9yZy5yb2JvbGVjdHJpYy5hbm5vdGF0aW9uLkNvbmZpZwppbXBvcnQgb3JnLnJvYm9sZWN0cmljLmFubm90YXRpb24uR3JhcGhpY3NNb2RlCmltcG9ydCBydS5kaWtvcmEuYXBwLkJ1aWxkQ29uZmlnCmltcG9ydCBydS5kaWtvcmEuYXBwLkRpa29yYUFwcAoKaW1wb3J0IHJ1LmRpa29yYS5hcHAuZGF0YS5Mb2NhbFN0b3JlCmltcG9ydCBhbmRyb2lkLmdyYXBoaWNzLkJpdG1hcAppbXBvcnQgYW5kcm9pZC5ncmFwaGljcy5DYW52YXMKaW1wb3J0IGphdmEuaW8uRmlsZQppbXBvcnQgYW5kcm9pZHguY29tcG9zZS51aS51bml0LmRwCgpAUnVuV2l0aChSb2JvbGVjdHJpY1Rlc3RSdW5uZXI6OmNsYXNzKQpAR3JhcGhpY3NNb2RlKEdyYXBoaWNzTW9kZS5Nb2RlLk5BVElWRSkKQENvbmZpZyhzZGsgPSBbMzRdLCBhcHBsaWNhdGlvbiA9IEFwcGxpY2F0aW9uOjpjbGFzcywgcXVhbGlmaWVycyA9ICJydS1yUlUtdzM5MGRwLWg4NDRkcC1tZHBpIikKY2xhc3MgVTAwMUpvdXJuZXlUZXN0IHsKICAgIEBnZXQ6UnVsZSB2YWwgY29tcG9zZSA9IGNyZWF0ZUFuZHJvaWRDb21wb3NlUnVsZTxDb21wb25lbnRBY3Rpdml0eT4oKQoKICAgIHByaXZhdGUgZnVuIHNob3QobmFtZTogU3RyaW5nKSB7CiAgICAgICAgY29tcG9zZS53YWl0Rm9ySWRsZSgpCiAgICAgICAgdmFsIG91dCA9IFN5c3RlbS5nZXRQcm9wZXJ0eSgidTAwMS5jYXB0dXJlIikgPzogcmV0dXJuCiAgICAgICAgY29tcG9zZS5ydW5PbklkbGUgewogICAgICAgICAgICB2YWwgdmlldyA9IGNvbXBvc2UuYWN0aXZpdHkud2luZG93LmRlY29yVmlldwogICAgICAgICAgICB2YWwgYml0bWFwID0gQml0bWFwLmNyZWF0ZUJpdG1hcCh2aWV3LndpZHRoLCB2aWV3LmhlaWdodCwgQml0bWFwLkNvbmZpZy5BUkdCXzg4ODgpCiAgICAgICAgICAgIHZpZXcuZHJhdyhDYW52YXMoYml0bWFwKSkKICAgICAgICAgICAgRmlsZShvdXQsICIkbmFtZS5wbmciKS5vdXRwdXRTdHJlYW0oKS51c2UgeyBjaGVjayhiaXRtYXAuY29tcHJlc3MoQml0bWFwLkNvbXByZXNzRm9ybWF0LlBORywgMTAwLCBpdCkpIH0KICAgICAgICAgICAgYml0bWFwLnJlY3ljbGUoKQogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIGZ1biB0YWIoaWQ6IFN0cmluZykgewogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygicmVsZWFzZS12MTAyLXRhYi0kaWQiKS5wZXJmb3JtQ2xpY2soKS5hc3NlcnRJc1NlbGVjdGVkKCkKICAgICAgICBpZiAoaWQgPT0gIlJFRkVSRU5DRSIpIGNvbXBvc2Uud2FpdFVudGlsKDYwXzAwMCkgewogICAgICAgICAgICBjb21wb3NlLm9uQWxsTm9kZXNXaXRoVGFnKCJhMDAyLXJvb3QtZ3JpZCIpLmZldGNoU2VtYW50aWNzTm9kZXMoKS5zaXplID09IDEKICAgICAgICB9CiAgICAgICAgc2hvdChpZCkKICAgIH0KCiAgICBAVGVzdCBmdW4gZGVzdGluYXRpb25zKCkgewogICAgICAgIGFzc3VtZVRydWUoQnVpbGRDb25maWcuREFMVkVURVJfUkVMRUFTRV9ORVhUKQogICAgICAgIExvY2FsU3RvcmUoY29tcG9zZS5hY3Rpdml0eS5hcHBsaWNhdGlvbkNvbnRleHQpLnNhdmVEYXJrVGhlbWUoZmFsc2UpCiAgICAgICAgY29tcG9zZS5zZXRDb250ZW50IHsgRGlrb3JhQXBwKCkgfQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygicmVsZWFzZS12Mi1ob21lIikuYXNzZXJ0RXhpc3RzKCkKICAgICAgICBzaG90KCJIT01FIikKICAgICAgICB0YWIoIk1BUCIpCiAgICAgICAgdGFiKCJDT01NVU5JVFkiKQogICAgICAgIHRhYigiU0VUVElOR1MiKQogICAgICAgIHRhYigiUkVGRVJFTkNFIikKICAgICAgICBmdW4gYXdhaXQodGFnOiBTdHJpbmcpID0gY29tcG9zZS53YWl0VW50aWwoNjBfMDAwKSB7CiAgICAgICAgICAgIGNvbXBvc2Uub25BbGxOb2Rlc1dpdGhUYWcodGFnKS5mZXRjaFNlbWFudGljc05vZGVzKCkuc2l6ZSA9PSAxCiAgICAgICAgfQogICAgICAgIGF3YWl0KCJhMDAyLXJvb3QtZ3JpZCIpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJhMDAyLWh1Yi1jYXJkLUhVTlRJTkciKS5wZXJmb3JtU2Nyb2xsVG8oKS5wZXJmb3JtQ2xpY2soKQogICAgICAgIGF3YWl0KCJhMDAyLWh1Yi1zY3JlZW4tSFVOVElORyIpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJhMDAyLXN1Yi1jYXJkLUhVTlRfQU5JTUFMU19CSVJEUyIpLnBlcmZvcm1TY3JvbGxUbygpLnBlcmZvcm1DbGljaygpCiAgICAgICAgYXdhaXQoImEwMDItbGlzdC1sYXp5IikKICAgICAgICBjb21wb3NlLndhaXRVbnRpbCgyMF8wMDApIHsKICAgICAgICAgICAgY29tcG9zZS5vbkFsbE5vZGVzV2l0aENvbnRlbnREZXNjcmlwdGlvbigi0J/RgNC+0LLQtdGA0Y/QtdC8INC40LvQu9GO0YHRgtGA0LDRhtC40Y4iLCB1c2VVbm1lcmdlZFRyZWUgPSB0cnVlKQogICAgICAgICAgICAgICAgLmZldGNoU2VtYW50aWNzTm9kZXMoKS5pc0VtcHR5KCkKICAgICAgICB9CiAgICAgICAgc2hvdCgiQU5JTUFMUyIpCiAgICAgICAgLy8gVGhlIGdsb2JhbCBzZWFyY2ggd2FzIHJlbW92ZWQgYnkgQTAwMjsgdGhlIGFjdHVhbCBzdGFibGUtSUQgcm93IHJlbWFpbnMgcmVhY2hhYmxlLgogICAgICAgIHZhbCBtb29zZVJvdyA9ICJhMDAyLWFydGljbGUtbWFtbWFsLW1vb3NlIgogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygiYTAwMi1saXN0LWxhenkiKS5wZXJmb3JtU2Nyb2xsVG9Ob2RlKGhhc1Rlc3RUYWcobW9vc2VSb3cpKQogICAgICAgIHZhbCByZXZpZXdlZFRodW1ibmFpbCA9IGhhc0NvbnRlbnREZXNjcmlwdGlvbigi0JjQu9C70Y7RgdGC0YDQsNGG0LjRjyDQuiDQvNCw0YLQtdGA0LjQsNC70YMiKSBhbmQgaGFzQW55QW5jZXN0b3IoaGFzVGVzdFRhZyhtb29zZVJvdykpCiAgICAgICAgY29tcG9zZS53YWl0VW50aWwoMjBfMDAwKSB7IGNvbXBvc2Uub25BbGxOb2RlcyhyZXZpZXdlZFRodW1ibmFpbCwgdXNlVW5tZXJnZWRUcmVlID0gdHJ1ZSkuZmV0Y2hTZW1hbnRpY3NOb2RlcygpLnNpemUgPT0gMSB9CiAgICAgICAgY29tcG9zZS5vbk5vZGUocmV2aWV3ZWRUaHVtYm5haWwsIHVzZVVubWVyZ2VkVHJlZSA9IHRydWUpLmFzc2VydElzRGlzcGxheWVkKCkKICAgICAgICAgICAgLmFzc2VydFdpZHRoSXNBdExlYXN0KDQ4LmRwKS5hc3NlcnRIZWlnaHRJc0F0TGVhc3QoNDguZHApCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKG1vb3NlUm93KS5wZXJmb3JtQ2xpY2soKQogICAgICAgIGF3YWl0KCJhMDAyLWRldGFpbC1tYW1tYWwtbW9vc2UiKQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygiYTAwMi1kZXRhaWwtdGl0bGUiKS5hc3NlcnRUZXh0RXF1YWxzKCLQm9C+0YHRjCIpCiAgICAgICAgYXdhaXQoImEwMDItcGhvdG8tcGFnZXIiKQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygiYTAwMi1waG90by1kb3RzIikuYXNzZXJ0RXhpc3RzKCkKICAgICAgICAvLyBBIG1ldGFkYXRhLW9ubHkgcGFnZXIgb3IgYmxhbmsgcGxhY2Vob2xkZXIgaXMgbm90IHByb29mIG9mIGFjdHVhbCBwaG90byBkZWNvZGluZy4KICAgICAgICB2YWwgcmVhbFBob3RvID0gaGFzVGVzdFRhZygiYTAwMi1waG90by0wLXJlYWR5IikgYW5kIGhhc0NvbnRlbnREZXNjcmlwdGlvbigi0JvQvtGB0YwiKQogICAgICAgIGNvbXBvc2Uud2FpdFVudGlsKDIwXzAwMCkgeyBjb21wb3NlLm9uQWxsTm9kZXMocmVhbFBob3RvLCB1c2VVbm1lcmdlZFRyZWUgPSB0cnVlKS5mZXRjaFNlbWFudGljc05vZGVzKCkuc2l6ZSA9PSAxIH0KICAgICAgICBjb21wb3NlLm9uTm9kZShyZWFsUGhvdG8sIHVzZVVubWVyZ2VkVHJlZSA9IHRydWUpLnBlcmZvcm1TY3JvbGxUbygpLmFzc2VydElzRGlzcGxheWVkKCkKICAgICAgICAvLyBUaGUgUmVhZHkgaW1hZ2UgY2FycmllcyB0aGUgZGVzY3JpcHRpb24sIHdoaWxlIHRoZSBwYXJlbnQgb3ducyB0aGUgY2xpY2thYmxlIGFjdGlvbi4KICAgICAgICBjb21wb3NlLm9uTm9kZVdpdGhUYWcoImEwMDItcGhvdG8tMCIsIHVzZVVubWVyZ2VkVHJlZSA9IHRydWUpLmFzc2VydElzRGlzcGxheWVkKCkuYXNzZXJ0SGFzQ2xpY2tBY3Rpb24oKQogICAgICAgIHNob3QoIkRFVEFJTCIpCiAgICB9CgogICAgQFRlc3QgZnVuIHByZXBhcmF0aW9uKCkgewogICAgICAgIGFzc3VtZVRydWUoQnVpbGRDb25maWcuREFMVkVURVJfUkVMRUFTRV9ORVhUKQogICAgICAgIGNvbXBvc2Uuc2V0Q29udGVudCB7IERpa29yYUFwcCgpIH0KICAgICAgICBjb21wb3NlLm9uTm9kZVdpdGhUYWcoInJlbGVhc2UtdjEwMi10YWItTUFQIikucGVyZm9ybUNsaWNrKCkuYXNzZXJ0SXNTZWxlY3RlZCgpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJtYXAtdG9vbHMtb3BlbiIpLnBlcmZvcm1TY3JvbGxUbygpLmFzc2VydEhhc0NsaWNrQWN0aW9uKCkucGVyZm9ybUNsaWNrKCkKICAgICAgICBjb21wb3NlLm9uTm9kZVdpdGhUYWcoInYxMDItb3Blbi1wcmVwYXJhdGlvbiIpLnBlcmZvcm1TY3JvbGxUbygpLnBlcmZvcm1DbGljaygpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJ2MS1wcmVwYXJhdGlvbi1zY3JvbGwiKS5hc3NlcnRFeGlzdHMoKQogICAgICAgIHNob3QoIlBSRVAiKQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygidjExMC1nZWFyLW9wZW4iKS5wZXJmb3JtQ2xpY2soKQogICAgICAgIGNvbXBvc2Uud2FpdFVudGlsKDIwXzAwMCkgewogICAgICAgICAgICBjb21wb3NlLm9uQWxsTm9kZXNXaXRoVGFnKCJ2MTEwLWdlYXItYWRkIikuZmV0Y2hTZW1hbnRpY3NOb2RlcygpLmlzTm90RW1wdHkoKQogICAgICAgIH0KICAgICAgICBzaG90KCJHRUFSIikKICAgIH0KICAgIEBUZXN0IGZ1biBtb3JlU2NyZWVucygpIHsKICAgICAgICBhc3N1bWVUcnVlKEJ1aWxkQ29uZmlnLkRBTFZFVEVSX1JFTEVBU0VfTkVYVCkKICAgICAgICBjb21wb3NlLnNldENvbnRlbnQgeyBEaWtvcmFBcHAoKSB9CiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJyZWxlYXNlLXYxMDItdGFiLU1BUCIpLnBlcmZvcm1DbGljaygpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJtYXAtdG9vbHMtb3BlbiIpLnBlcmZvcm1TY3JvbGxUbygpLnBlcmZvcm1DbGljaygpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJtYXAtdG9vbHMtYmFjayIpLmFzc2VydElzRGlzcGxheWVkKCkKICAgICAgICBzaG90KCJUT09MUyIpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJtYXAtdG9vbHMtYmFjayIpLnBlcmZvcm1DbGljaygpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJyZWxlYXNlLXYxMDItdGFiLVNFVFRJTkdTIikucGVyZm9ybUNsaWNrKCkKICAgICAgICBjb21wb3NlLm9uTm9kZVdpdGhUYWcoInYxMDItc2V0dGluZ3MtbGljZW5zZXMiKS5wZXJmb3JtU2Nyb2xsVG8oKS5wZXJmb3JtQ2xpY2soKQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRleHQoItCb0LjRhtC10L3Qt9C40Lgg0Lgg0LDQstGC0L7RgNGB0YLQstC+IikuYXNzZXJ0RXhpc3RzKCkKICAgICAgICBjb21wb3NlLm9uTm9kZVdpdGhUZXh0KCLQl9Cw0LrRgNGL0YLRjCIpLnBlcmZvcm1DbGljaygpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJ2MTAyLXNldHRpbmdzLWFwcGVhcmFuY2UiKS5wZXJmb3JtU2Nyb2xsVG8oKS5wZXJmb3JtQ2xpY2soKQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygidjEwMi1zZXR0aW5ncy1hcHBlYXJhbmNlLWVkaXRvciIpLmFzc2VydElzRGlzcGxheWVkKCkKICAgICAgICBzaG90KCJBUFBFQVJBTkNFIikKICAgIH0KCiAgICBAVGVzdCBmdW4gam91cm5hbCgpIHsKICAgICAgICBhc3N1bWVUcnVlKEJ1aWxkQ29uZmlnLkRBTFZFVEVSX1JFTEVBU0VfTkVYVCkKICAgICAgICBjb21wb3NlLnNldENvbnRlbnQgeyBEaWtvcmFBcHAoKSB9CiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJyZWxlYXNlLXYxMDItdGFiLU1BUCIpLnBlcmZvcm1DbGljaygpLmFzc2VydElzU2VsZWN0ZWQoKQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygibWFwLXRvb2xzLW9wZW4iKS5wZXJmb3JtU2Nyb2xsVG8oKS5hc3NlcnRIYXNDbGlja0FjdGlvbigpLnBlcmZvcm1DbGljaygpCiAgICAgICAgY29tcG9zZS5vbk5vZGVXaXRoVGFnKCJ2MTAyLW9wZW4tcHJlcGFyYXRpb24iKS5wZXJmb3JtU2Nyb2xsVG8oKS5wZXJmb3JtQ2xpY2soKQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygidjEtcHJlcGFyYXRpb24tc2Nyb2xsIikucGVyZm9ybVNjcm9sbFRvTm9kZShoYXNUZXN0VGFnKCJ2MTExLWpvdXJuYWwtb3BlbiIpKQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygidjExMS1qb3VybmFsLW9wZW4iKS5hc3NlcnRJc0VuYWJsZWQoKS5wZXJmb3JtQ2xpY2soKQogICAgICAgIGNvbXBvc2Uub25Ob2RlV2l0aFRhZygidjExMS1qb3VybmFsLWxpc3QiKS5hc3NlcnRFeGlzdHMoKQogICAgICAgIGNvbXBvc2Uud2FpdFVudGlsKDIwXzAwMCkgewogICAgICAgICAgICBjb21wb3NlLm9uQWxsTm9kZXNXaXRoVGFnKCJ2MTExLWpvdXJuYWwtYWRkIikuZmV0Y2hTZW1hbnRpY3NOb2RlcygpLmlzTm90RW1wdHkoKQogICAgICAgIH0KICAgICAgICBzaG90KCJKT1VSTkFMIikKICAgIH0KfQo=")
+        assert hashlib.sha256(data).hexdigest()=="fdf010efc557d37173ae5631e4d4ff322bcd3f1f2e7b69fa29dc66b1ec486460"
+        p.write_bytes(data)
+        print('V498_U001_REAL_DECODE_AND_PARENT_CLICK_EXACT')
+        PY
+        git diff --check
+    - name: Verify exact original approved 719 method baseline and prior evidence
+      id: pinned_upstream
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164183780541" | jq -e '.run_id==53023967746 and .head_sha=="6ba4c25ebcc7fa6e3337a032eebe3c7927f83728" and .conclusion=="success" and ([.steps[]|select(.name=="Require exact aggregate 719 test identities" and .conclusion=="success")]|length)==1' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/contents/.github/workflows/petro-v224-full-reference-aggregate.yml?ref=6ba4c25ebcc7fa6e3337a032eebe3c7927f83728" | jq -e '.sha=="30e4a96022bc64641fd75832778c7a620a69d798"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164369132495" | jq -e '.run_id==53080584063 and .head_sha=="fbe3f970488079dac781e195fb4a9305b46e3f7a" and ([.steps[]|select(.number>=4 and .number<=9 and .conclusion=="success")]|length)==6' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53082322644" | jq -e '.head_sha=="867851d0e99006eec9c3f338a3385c8b60058f71" and .conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53085157023" | jq -e '.head_sha=="8d83004003d4ed4d9bf61d08d1f2ad752204b270" and .conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53088040196" | jq -e '.head_sha=="75596b3fbdca2f739d680a66b3ea6e62538148e0" and .conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53081323505" | jq -e '.head_sha=="6ce4f531e2d01c8a31bea9e98c872b5554d94033" and .conclusion=="failure"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53089506142" | jq -e '.conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53106866569" | jq -e '.head_sha=="ffade88cc2fbfda9dcd7f1f747ad945375b3bd9d" and .conclusion=="success"' >/dev/null
+        echo V370_V355_76_GREEN_PREVIOUS_719_GREEN
+        echo V370_MIXED_SUITE_FAILURE_RETAINED_APPLICABLE_719_REPLAY
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53108720906" | jq -e '.conclusion=="failure"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53114276942" | jq -e '.conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53114239297" | jq -e '.conclusion=="success"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53114558080" | jq -e '.conclusion=="success"' >/dev/null
+        echo V422_PRIOR_FAILURE_RETAINED_CORRECTED_WEATHER_NEWS_TARGETS_GREEN
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53117036821" | jq -e '.conclusion=="failure"' >/dev/null
+         gh api "repos/$GITHUB_REPOSITORY/actions/runs/53119339477" | jq -e '.conclusion=="failure"' >/dev/null
+        gh api "repos/$GITHUB_REPOSITORY/actions/runs/53119215940" | jq -e '.conclusion=="success"' >/dev/null
+        echo V422_PRIOR_FULL_FAILURE_RETAINED_NO_WEAKENING
+    - name: Exact U001 17 in independent worker with original asset checks
+      if: success() && steps.pinned_source.outcome == 'success' && steps.pinned_upstream.outcome == 'success'
+      shell: bash
+      run: |
+        set -euo pipefail
+        printf 'cb1cffeaddb77818184c6caac98637ff93e8bd9dbae776503e0104e8c1ef2833  app/src/main/assets/knowledge/catalog-v1.json\n' | sha256sum --check
+        printf '6a49edfdd75056939a445a61327556257d3a994c6456db765e9d38bf6c8afce2  app/src/main/assets/knowledge/photo-credits.json\n' | sha256sum --check
+        printf '2ab6ea87d8199e8973080c17dfd4e295351481986450203553c49c090f188059  app/src/main/assets/knowledge/photos/2ab6ea87d8199e8973080c17dfd4e295351481986450203553c49c090f188059.webp\n' | sha256sum --check
+        printf '329e5425d20381899abb8f917aa5784b2f541ecca40dfc92db8f5e8444198874  app/src/main/assets/knowledge/photos/329e5425d20381899abb8f917aa5784b2f541ecca40dfc92db8f5e8444198874.webp\n' | sha256sum --check
+        printf '5b42ea09135ab3febcc7aa3dced23948948668037d52c24c533217f88c6e8381  app/src/main/assets/knowledge/photos/5b42ea09135ab3febcc7aa3dced23948948668037d52c24c533217f88c6e8381.webp\n' | sha256sum --check
+        printf 'a5cbceb9ec997b55bf3afa3111985d37d7d9fbc77ad6d49c56b5c7b8845af0d9  app/src/main/assets/knowledge/photos/a5cbceb9ec997b55bf3afa3111985d37d7d9fbc77ad6d49c56b5c7b8845af0d9.webp\n' | sha256sum --check
+        printf 'e95564cad24bab96ce364adb57b2a5faad56e02ec712d8dffc1c35533b6aa3c9  app/src/main/assets/knowledge/photos/e95564cad24bab96ce364adb57b2a5faad56e02ec712d8dffc1c35533b6aa3c9.webp\n' | sha256sum --check
+        printf 'e9a1bc349f9929b7ffb0d12e9c1314d5c06a387a4817fcdfdc4982471d69d2cf  app/src/main/assets/knowledge/photos/e9a1bc349f9929b7ffb0d12e9c1314d5c06a387a4817fcdfdc4982471d69d2cf.webp\n' | sha256sum --check
+        printf '45ecf8dcdf97482ae86599225242ac4eb1dd52725187602c690b77450fa08836  app/src/main/assets/knowledge/photos/45ecf8dcdf97482ae86599225242ac4eb1dd52725187602c690b77450fa08836.webp\n' | sha256sum --check
+        printf '56cff1afb5de6745b86c089cfa5717ec506ff575a630b67a42df3fadf5dd71d1  app/src/main/assets/knowledge/photos/56cff1afb5de6745b86c089cfa5717ec506ff575a630b67a42df3fadf5dd71d1.webp\n' | sha256sum --check
+        printf '62becb0fef9491df3bddf0748bc67bb5f320d62f6e2cbfb3445d6df7321395fa  app/src/main/assets/knowledge/photos/62becb0fef9491df3bddf0748bc67bb5f320d62f6e2cbfb3445d6df7321395fa.webp\n' | sha256sum --check
+        printf '65f05fbae531972127ffd21fc1882d5831f33b8f191e2d27517787bb59925496  app/src/main/assets/knowledge/photos/65f05fbae531972127ffd21fc1882d5831f33b8f191e2d27517787bb59925496.webp\n' | sha256sum --check
+        printf '8418c13157335a7cde5f165e4b6df93dfb29f546b1545a516963e9b8e5ada01f  app/src/main/assets/knowledge/photos/8418c13157335a7cde5f165e4b6df93dfb29f546b1545a516963e9b8e5ada01f.webp\n' | sha256sum --check
+        printf '88d2a482d7be61327dc6cb07f9c5aa6b8592fba703afee7f4468ec443fe82eef  app/src/main/assets/knowledge/photos/88d2a482d7be61327dc6cb07f9c5aa6b8592fba703afee7f4468ec443fe82eef.webp\n' | sha256sum --check
+        printf '894b24097480cd9be0b874b1befb5f058a5aa82dd0239688440ce0ce21dcfa97  app/src/main/assets/knowledge/photos/894b24097480cd9be0b874b1befb5f058a5aa82dd0239688440ce0ce21dcfa97.webp\n' | sha256sum --check
+        printf 'b68e9663fc69ae0aa7d836acfd3d9e9a608546fca5a1e567559bdbe0be645166  app/src/main/assets/knowledge/photos/b68e9663fc69ae0aa7d836acfd3d9e9a608546fca5a1e567559bdbe0be645166.webp\n' | sha256sum --check
+        printf 'c360fc902593f988c005534ab34e8266d58d89f0468f01bd1939030fbfb3d245  app/src/main/assets/knowledge/photos/c360fc902593f988c005534ab34e8266d58d89f0468f01bd1939030fbfb3d245.webp\n' | sha256sum --check
+        printf 'e2764b2d223b5347f0476571325875b42a9d808f4843f2206237dd5c96651aa8  app/src/main/assets/knowledge/photos/e2764b2d223b5347f0476571325875b42a9d808f4843f2206237dd5c96651aa8.webp\n' | sha256sum --check
+        printf 'e78b4e6749fbcb6a32c1f7862f0aaf38c443db83cc43dc1ab37f8a30b3979d4c  app/src/main/assets/knowledge/photos/e78b4e6749fbcb6a32c1f7862f0aaf38c443db83cc43dc1ab37f8a30b3979d4c.webp\n' | sha256sum --check
+        printf 'f793a051a7d98550457715d6950ebee616856b95a4853a4227da2c76674e5320  app/src/main/assets/knowledge/photos/f793a051a7d98550457715d6950ebee616856b95a4853a4227da2c76674e5320.webp\n' | sha256sum --check
+        printf 'aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4  app/src/main/assets/knowledge/photos/aaef8b61ce117d02ac70bab204dcb564aebdeefc631075a4899c34fc16b9fca4.webp\n' | sha256sum --check
+        printf '48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291  app/src/main/assets/knowledge/photos/48288b8811f50d4c86a3c71e98c484b97b6a0bd5efe704f7101fdb74b40b1291.webp\n' | sha256sum --check
+        printf '80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed  app/src/main/assets/knowledge/photos/80d8c30592ed64490feb822244a9b3da347feac70588889850372d8760f1eeed.webp\n' | sha256sum --check
+        printf 'fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac  app/src/main/assets/knowledge/photos/fac386b0e8dba69b3fba3a6ac31c49684cd2d1838d163cb17b184134a95699ac.webp\n' | sha256sum --check
+        printf '201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a  app/src/main/assets/knowledge/photos/201567d98e55e773268b012bd83127b5809a98b97193f6dcff3ee71eb6f33e3a.webp\n' | sha256sum --check
+        printf 'd9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9  app/src/main/assets/knowledge/photos/d9a23c08f7171d671a95bdf029b2b0797bf0d4d39c2f9387c406b5329ff44fb9.webp\n' | sha256sum --check
+        printf '07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f  app/src/main/assets/knowledge/photos/07b875c9290f8dd799f2c7ab9ab363fbcb28b3823cecfb683a6c071c80b4ca0f.webp\n' | sha256sum --check
+        printf '100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db  app/src/main/assets/knowledge/photos/100a7c41294d65cd16f2ab15a01dd947a6b6ded9aa78fde8814eaf924bd8f2db.webp\n' | sha256sum --check
+        printf '69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944  app/src/main/assets/knowledge/photos/69fa0d59981ed8344a7a9f6675e49bc9062a493db2fccff5da3c15cd43c88944.webp\n' | sha256sum --check
+        printf '6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784  app/src/main/assets/knowledge/photos/6d31ad0bc2adb2b967cbfa00609e7785aafa19e44e7d2a94ad19ec29d7bdf784.webp\n' | sha256sum --check
+        printf '7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe  app/src/main/assets/knowledge/photos/7a6af304f45c3935c48647d2b8b4a3fb52ce3997e5aa91fbf0212798507b6abe.webp\n' | sha256sum --check
+        printf 'cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a  app/src/main/assets/knowledge/photos/cd2e8a3a0d0f6edd7b0877a0b8747befb33ce426bf4b9adb2321dd27d96c257a.webp\n' | sha256sum --check
+        (cd research/weather-gemini-v2/gateway && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_weather_cache.py test_petro_gateway_boundary.py) 2>&1 | tee "$RUNNER_TEMP/v114-gateway.log"
+        grep -Eq '^Ran 16 tests in [0-9.]+s$' "$RUNNER_TEMP/v114-gateway.log"
+        grep -Fxq 'OK' "$RUNNER_TEMP/v114-gateway.log"
+        ! grep -Eq '(^FAILED|^OK \(skipped=| \.\.\. skipped)' "$RUNNER_TEMP/v114-gateway.log"
+        echo V114_GATEWAY_EXACT16_PASS
+        python3 research/release-v1-coverage/verify_f404abcd.py .
+        printf '52e8789b5d87116d7f556a2f40643746934b62a0e27f59833a873cbed3c412a5  app/src/main/assets/release_v1/hunting_grounds.json\n' | sha256sum --check
+        python3 research/release-v1-grounds/test_catalog.py
+        bash scripts/ci/cache-robolectric-sdks.sh
+        set -euo pipefail
+        unset U001_CLASSES U001_CAPTURE
+        rm -rf app/build/test-results/testDebugUnitTest
+        set +e
+        bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain \
+          -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g \
+          -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true \
+          -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+          -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/u001.init.gradle \
+          :app:testDebugUnitTest --tests 'ru.dikora.app.ui.U001JourneyTest' --tests 'ru.dikora.app.ui.U001MatrixTest'
+        u001_rc=$?
+        set -e
+        mkdir -p "$RUNNER_TEMP/u001-xml"
+        cp app/build/test-results/testDebugUnitTest/TEST-*.xml "$RUNNER_TEMP/u001-xml/"
+        python3 - <<'PY'
+        import hashlib,glob,xml.etree.ElementTree as ET
+        expected={(k,m) for k,v in {'ru.dikora.app.ui.U001JourneyTest': ['destinations', 'preparation', 'moreScreens', 'journal'], 'ru.dikora.app.ui.U001MatrixTest': ['w320x1light', 'w320x1dark', 'w320x2light', 'w320x2dark', 'w390x1light', 'w390x1dark', 'w390x2light', 'w390x2dark', 'w600x1light', 'w600x1dark', 'w600x2light', 'w600x2dark', 'landscapeBack']}.items() for m in v}
+        assert len(expected)==17
+        ids=set()
+        for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+            for case in ET.parse(f).getroot().findall('testcase'):
+                k=(case.attrib['classname'],case.attrib['name']); assert k not in ids,k
+                assert not any(case.find(tag) is not None for tag in ('failure','error','skipped')),k
+                ids.add(k)
+        assert ids==expected,(ids-expected,expected-ids)
+        digest=hashlib.sha256(('\n'.join(c+'#'+n for c,n in sorted(ids))+'\n').encode()).hexdigest()
+        assert digest=='f4f5b75b912ce1a757384bbd3d293527c6583b13b16864fdba0dd6d1083129ac',digest
+        print('V143_R2_ADAPTED_U001_GREEN exact17 pass17 classes2 noPackaging1')
+        PY
+        test "$u001_rc" -eq 0
+        test ! -d app/build/outputs/apk
+        test ! -d app/build/outputs/bundle
+    - name: Exact U001 identity receipt
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 - <<'PYRECEIPT'
+        import json,os,xml.etree.ElementTree as ET
+        from pathlib import Path
+        seen=set(); t=Path(os.environ['RUNNER_TEMP'])
+        for folder,count in [('u001-xml', 17)]:
+            local=set(); directory=t/folder
+            assert directory.is_dir(),folder
+            for f in directory.glob('TEST-*.xml'):
+                for case in ET.parse(f).getroot().findall('testcase'):
+                    k=(case.get('classname'),case.get('name'))
+                    assert all(k) and k not in seen and k not in local,(folder,k)
+                    assert all(case.find(x) is None for x in ('failure','error','skipped')),(folder,k)
+                    local.add(k)
+            assert len(local)==count,(folder,len(local),count)
+            seen.update(local)
+        assert len(seen)==17
+        receipt={'overlay':'c17e14d9c68fb3697ed2ab42440cd0af9854c7909177e6de027f50098a3426f5','source':'7461bad2419a50dbe49c2873782624dbe73365d2','shard':'u001','identities':sorted([c+'#'+m for c,m in seen])}
+        (t/'v422-u001.json').write_text(json.dumps(receipt,sort_keys=True,separators=(',',':')))
+        print('V422_SHARD_GREEN u001 exact17')
+        PYRECEIPT
+        test ! -d app/build/outputs/apk
+        test ! -d app/build/outputs/bundle
+    - name: Upload minimal identity receipt
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: v422-u001
+        path: ${{ runner.temp }}/v422-u001.json
+        retention-days: 1
+        if-no-files-found: error
