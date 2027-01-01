@@ -1,0 +1,52 @@
+name: DALVETER V753 exact authoritative Commons file revision provenance only
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v753-photo-revisions-20270101']
+    paths: ['.github/workflows/petro-v753-encyclopedia-photo-revisions.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Query 21 pinned MediaWiki file revisions in a single bounded request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,pathlib,os,urllib.request,urllib.parse,ssl,hashlib
+          expected=json.loads('{"869771795": "Convolvulus arvensis (Akkerwinde) - Noordwijk, South Holland, NL.jpg", "996286957": "Bunias orientalis kz32.jpg", "1012968318": "Cirsium vulgare Mitterbach 20160709.jpg", "1039445862": "Ajuga reptans Paslieres 2013-05-09 n01.jpg", "1227188019": "Mariquita asi\\u00e1tica multicolor (Harmonia axyridis), Hartelholz, M\\u00fanich, Alemania, 2020-07-12, DD 01-38 FS.jpg", "1151009740": "Coprinus comatus. Siverskiy.jpg", "1096846856": "Geum rivale kz12.jpg", "1142316015": "Campanula glomerata-IMG 3608.jpg", "1140144230": "Stellaria media-IMG 20170314 094859.jpg", "1232436220": "Eryngium planum kz32.jpg", "1231721771": "Equisetum pratense kz08.jpg", "649850536": "Sonchus oleraceus kz02.jpg", "1126413495": "Scorzoneroides autumnalis sl10.jpg", "1284683631": "Antennaria dioica sl19.jpg", "1325135656": "Luzula pilosa kz06.jpg", "1080229618": "Chamaecytisus ruthenicus kz02.jpg", "1243575119": "Matteuccia struthiopteris kz04.jpg", "954528274": "Geum aleppicum 2.JPG", "1209534930": "Campanula rapunculoides kz07.jpg", "1321949102": "Mentha arvensis sl5.jpg", "1307597492": "Solidago canadensis ripe 2026 G1.jpg"}')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          q={'action':'query','format':'json','formatversion':'2','prop':'revisions','revids':'|'.join(expected),'rvprop':'ids|content|sha1|timestamp','rvslots':'main','maxlag':'5'}
+          url='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(q)
+          req=urllib.request.Request(url,headers={'Accept':'application/json','Accept-Encoding':'identity','User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)'})
+          with opener.open(req,timeout=45) as r:
+              assert r.status==200 and r.headers.get_content_type()=='application/json'
+              raw=r.read(2*1024*1024+1)
+          assert len(raw)<=2*1024*1024
+          obj=json.loads(raw);assert 'error' not in obj and 'continue' not in obj,obj.get('error')
+          seen={}
+          for page in obj['query']['pages']:
+              assert page['ns']==6 and page['title'].startswith('File:')
+              for rev in page['revisions']:
+                  rid=str(rev['revid']);assert rid in expected and rid not in seen;assert page['title'].removeprefix('File:').replace('_',' ')==expected[rid].replace('_',' '),(page['title'],expected[rid])
+                  content=rev['slots']['main']['content'];assert isinstance(content,str) and content
+                  seen[rid]={'title':page['title'],'timestamp':rev['timestamp'],'revisionSha1':rev['sha1'],'wikitextSha256':hashlib.sha256(content.encode()).hexdigest()}
+          assert set(seen)==set(expected),(len(seen),len(expected))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v753-receipt';p.mkdir()
+          (p/'commons-exact-revisions.json').write_bytes(raw)
+          (p/'receipt.json').write_text(json.dumps({'count':len(seen),'rawSha256':hashlib.sha256(raw).hexdigest(),'rows':seen},indent=2,ensure_ascii=False))
+          print('V753_EXACT_REVISION_BYTES',len(seen),len(raw),hashlib.sha256(raw).hexdigest(),'NO_ADMISSION')
+          PYCODE
+      - name: Preserve exact public source revision evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v753-commons-exact-revisions
+          path: ${{ runner.temp }}/v753-receipt/
+          retention-days: 1
+          if-no-files-found: error
