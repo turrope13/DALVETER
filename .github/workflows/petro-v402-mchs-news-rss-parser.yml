@@ -1,0 +1,43 @@
+name: DALVETER V402 MChS public feed metadata validation only
+on:
+  push:
+    branches: ['integration/dalveter-v402-mchs-news-rss-parser-20270101']
+    paths: ['.github/workflows/petro-v402-mchs-news-rss-parser.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'c1f8c4981eaad90b006458fd85a99694f5ca0b8d' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin news parser and tests only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = c1f8c4981eaad90b006458fd85a99694f5ca0b8d
+          test "$(git diff --name-only b928b0edb8d5da9391a183e6e2d5098ec9a09531 HEAD^ | wc -l)" = 2
+          git checkout --detach c1f8c4981eaad90b006458fd85a99694f5ca0b8d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/news/MchsRssParser.kt)" = 10b106ccf6615845ba268e2e79e28263fc33e273
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/news/V402MchsRssParserTest.kt)" = b8f892abab239232784d6c402e1ea7cb844b120f
+      - name: Exact RSS parse tests, no network or publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.news.V402MchsRssParserTest
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1
+          r=ET.parse(files[0]).getroot()
+          assert r.get('tests')=='7' and all(r.get(k)=='0' for k in ('failures','errors','skipped')),r.attrib
+          print('V402_RSS_METADATA_PARSER_GREEN exact7 noNetwork1 noLegalClassification1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
