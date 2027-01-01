@@ -47,7 +47,7 @@ class V286DynamicalPointDecoderTest {
             valid.replace("49.75","50.75"),
             valid.replace("TA3CAJYYJSFDH0V1DZMG","?"),
             valid.replace("2027-01-01T04:00:00Z","2027-01-01T05:00:00Z"),
-            valid.replace("10.0","11.0"),
+            valid.replace("            10\n          ]","            11\n          ]"),
             valid.dropLast(10),
         )
         invalid.forEach { bad ->
