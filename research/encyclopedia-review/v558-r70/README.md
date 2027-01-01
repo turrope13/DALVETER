@@ -1,0 +1,3 @@
+# DALVETER R70 data candidate (not an APK or release)
+
+This isolated review branch stores a source-only R70 data overlay, 684 credited image records and 404 scoped reviewed facts in total. It is not integrated into main and has not passed Android tests. The 36 new photographs are licensed independently at the links in `ATTRIBUTION.json`. Each derivative retains the stated source license. No private APK signing material or production credentials are included. Reassemble numbered `part-NN.bin` in listed order and verify each SHA-256 and the full archive SHA-256 in `manifest.json` before extraction. `manifest.json` pins every pre- and post-overlay path hash; do not apply to a different source. UI changes are excluded.
