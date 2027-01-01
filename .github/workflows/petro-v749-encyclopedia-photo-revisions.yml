@@ -1,0 +1,52 @@
+name: DALVETER V749 exact authoritative Commons file revision provenance only
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v749-photo-revisions-20270101']
+    paths: ['.github/workflows/petro-v749-encyclopedia-photo-revisions.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Query 18 pinned MediaWiki file revisions in a single bounded request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,pathlib,os,urllib.request,urllib.parse,ssl,hashlib
+          expected=json.loads('{"1191845979": "Metsis ehk m\\u00f5tus (Tetrao urogallus), Euroopa suurim kanaline 2012.jpg", "1200901847": "Dendrocopos major Great Spotted Woodpecker juvenile, in K\\u00f5rvemaa, Estonia 1.jpg", "1284082061": "Great Spotted Woodpecker - Dendrocopos major - Juvenile5.jpg", "1234680564": "Eurasian Common Teal male Anas crecca by Dr. Raju Kasambe DSCN3226 (21).jpg", "1031541213": "Couple de sarcelles d\'hiver Anas crecca, aDSC 1521 (50997235559).jpg", "1131088086": "Garrot \\u00e0 \\u0153il d\'or (Bucephala clangula).jpg", "1256559811": "Aythya fuligula (male) 2022 03 20.jpg", "1256559816": "Aythya fuligula 2022 03 20.jpg", "1233442961": "Head of a Mergus merganser merganser (female) - Geneva lake - GT 2025.jpg", "1232578130": "Mergus merganser arrived in Dresden Park 114995019.jpg", "977116200": "T\\u00e9tras lyre Lyrurus tetrix DSC 1328 (52888501166).jpg", "932840402": "T\\u00e9tras lyre Lyrurus tetrix DSC 1354 (52888947808).jpg", "1152020007": "Corvus corax group near puddle at Bonny Doon Beach.jpg", "1247336841": "Urraca (Pica pica), Almuradiel, Ciudad Real, Espa\\u00f1a, 2021-12-19, DD 19.jpg", "1247336834": "Urraca (Pica pica), Almuradiel, Ciudad Real, Espa\\u00f1a, 2021-12-19, DD 17.jpg", "1182900941": "Pyrrhula pyrrhula female 1.jpg", "1226234231": "Turdus merula 1294.jpg", "1252311407": "Fieldfare. Turdus pilaris. - Flickr - gailhampshire.jpg"}')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          q={'action':'query','format':'json','formatversion':'2','prop':'revisions','revids':'|'.join(expected),'rvprop':'ids|content|sha1|timestamp','rvslots':'main','maxlag':'5'}
+          url='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(q)
+          req=urllib.request.Request(url,headers={'Accept':'application/json','Accept-Encoding':'identity','User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)'})
+          with opener.open(req,timeout=45) as r:
+              assert r.status==200 and r.headers.get_content_type()=='application/json'
+              raw=r.read(2*1024*1024+1)
+          assert len(raw)<=2*1024*1024
+          obj=json.loads(raw);assert 'error' not in obj and 'continue' not in obj,obj.get('error')
+          seen={}
+          for page in obj['query']['pages']:
+              assert page['ns']==6 and page['title'].startswith('File:')
+              for rev in page['revisions']:
+                  rid=str(rev['revid']);assert rid in expected and rid not in seen;assert page['title'].removeprefix('File:').replace('_',' ')==expected[rid].replace('_',' '),(page['title'],expected[rid])
+                  content=rev['slots']['main']['content'];assert isinstance(content,str) and content
+                  seen[rid]={'title':page['title'],'timestamp':rev['timestamp'],'revisionSha1':rev['sha1'],'wikitextSha256':hashlib.sha256(content.encode()).hexdigest()}
+          assert set(seen)==set(expected),(len(seen),len(expected))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v749-receipt';p.mkdir()
+          (p/'commons-exact-revisions.json').write_bytes(raw)
+          (p/'receipt.json').write_text(json.dumps({'count':len(seen),'rawSha256':hashlib.sha256(raw).hexdigest(),'rows':seen},indent=2,ensure_ascii=False))
+          print('V749_EXACT_REVISION_BYTES',len(seen),len(raw),hashlib.sha256(raw).hexdigest(),'NO_ADMISSION')
+          PYCODE
+      - name: Preserve exact public source revision evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v749-commons-exact-revisions
+          path: ${{ runner.temp }}/v749-receipt/
+          retention-days: 1
+          if-no-files-found: error
