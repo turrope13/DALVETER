@@ -1,0 +1,132 @@
+name: DALVETER V355 direct GFS GPS actual root route GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v355-direct-gfs-gps-root-green-20270101']
+    paths: ['.github/workflows/petro-v355-direct-gfs-gps-root-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'c934e9afca51b2992b36e10fba5ed9fe78523611' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin integrated product source, require actual RED and component verification
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = c934e9afca51b2992b36e10fba5ed9fe78523611
+          test "$(git diff --name-only 8bcb8dff88e6eb93382b19b24f44c64ec132fcf7 HEAD^ | sort | wc -l)" = 7
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53105537535" | jq -e '.head_sha=="ce11db511568c292e941d70ae1b6e73099db2743" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53105048847" | jq -e '.head_sha=="7b1a0de18e1e1c54fec540b36298efdf6a3c68c5" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164446520051" | jq -e '.run_id==53105133611 and .head_sha=="9b2afdb3d2b42f27bee18083545c2c275b647c0d" and ([.steps[]|select(.number==4 and .conclusion=="success")]|length)==1' >/dev/null
+          echo V355_V347_TEST_STEP_GREEN_SEPARATE_LINT_PENDING_NO_RELEASE
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53105188137" | jq -e '.head_sha=="37e1f56b5fb8747d0d473b4060a1565ae4a48c76" and .conclusion=="success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53106383155" | jq -e '.head_sha=="879dc37ab0c4988a468e7d05a49ef50b754413ea" and .conclusion=="success"' >/dev/null
+          git checkout --detach c934e9afca51b2992b36e10fba5ed9fe78523611
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = 7b6c3a751e0b29f13f05f89ea45202ab2fcda5fc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/V154GpsController.kt)" = 7cd5b8edd03418099836cf6fb51d80ece68caee8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GfsGpsForecastBridge.kt)" = f7cb31601f787fd5e0f540690e105ebfbb58ac3a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGpsGatewayBridge.kt)" = f30402266d353ab893246617490afdb984a56c53
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = e2b9a23164b6a5de89b17d4e813e03fb63483d0e
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = c5e83bf83b467a887000d410e876fbfff5bd371b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V349DirectGfsGpsRootUiTest.kt)" = 851b0fbda35025654d20e9e915b6a2a921a66e35
+          cat >/tmp/v355-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={k:int(v) for k,v in (a.split(':') for a in sys.argv[1:])}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,(expected,actual)
+          print('V355_GROUP_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+      - name: Actual direct GPS consent, Home forecast, cache reuse, selected region restoration
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V349DirectGfsGpsRootUiTest.directGpsOptInUsesOnlyGfsCacheAndOffRestoresSelectedRegion'
+          python3 /tmp/v355-verify.py V349DirectGfsGpsRootUiTest:1
+      - name: Direct GPS denied, foreign cell, revoke and disabled flag
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V349DirectGfsGpsRootUiTest.deniedGpsPermissionDoesNotAcquireOrDispatch' --tests 'ru.dikora.app.ui.V349DirectGfsGpsRootUiTest.outOfCoverageCoarseCellFallsBackWithoutDispatch' --tests 'ru.dikora.app.ui.V349DirectGfsGpsRootUiTest.revokingDirectGpsDuringFakeRequestKeepsCacheEmpty' --tests 'ru.dikora.app.ui.V349DirectGfsGpsRootUiTest.directRegionModeWithoutExplicitGpsFlagNeverMountsGps'
+          python3 /tmp/v355-verify.py V349DirectGfsGpsRootUiTest:4
+      - name: Original MET GPS opt-in route
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.gpsConsentLoadsOneCoarseForecastAndOffRestoresSelectedRegion'
+          python3 /tmp/v355-verify.py V154GpsWeatherUiTest:1
+      - name: Original MET GPS denial, revocation and presentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.deniedGpsPermissionDoesNotAcquireOrFetch' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.revokingGpsDuringFetchKeepsDedicatedCacheEmpty' --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.presentationNeverRelabelsForeignOrFutureCells'
+          python3 /tmp/v355-verify.py V154GpsWeatherUiTest:3
+      - name: Original direct region consent remains intact
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V300DirectGfsAppUiTest'
+          python3 /tmp/v355-verify.py V300DirectGfsAppUiTest:1
+      - name: Exact coarse identity, region decoder, public receipt, old direct transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V335GfsGpsPointDecoderTest' --tests 'ru.dikora.app.data.weather.V321DynamicalFullPointReceiptTest' --tests 'ru.dikora.app.data.weather.V328GfsGpsCellTest' --tests 'ru.dikora.app.data.weather.V330GfsRussiaCoverageTest' --tests 'ru.dikora.app.data.weather.V286DynamicalPointDecoderTest' --tests 'ru.dikora.app.data.weather.V293DynamicalPointTransportTest'
+          python3 /tmp/v355-verify.py V335GfsGpsPointDecoderTest:4 V321DynamicalFullPointReceiptTest:3 V328GfsGpsCellTest:4 V330GfsRussiaCoverageTest:4 V286DynamicalPointDecoderTest:2 V293DynamicalPointTransportTest:5
+      - name: Exact cache, provider boundaries, dispatch, legacy MET and regional gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V339GfsGpsTransportGateTest' --tests 'ru.dikora.app.data.weather.V344GfsGpsClientTest' --tests 'ru.dikora.app.data.weather.V342GfsGpsCachePresentationTest' --tests 'ru.dikora.app.data.weather.V343MetGpsProviderGuardTest' --tests 'ru.dikora.app.data.weather.V294DynamicalAdmissionTest' --tests 'ru.dikora.app.data.weather.V295DynamicalGuardedBridgeTest' --tests 'ru.dikora.app.data.weather.WeatherGpsCellTest' --tests 'ru.dikora.app.data.weather.WeatherGpsStorageTest'
+          python3 /tmp/v355-verify.py V339GfsGpsTransportGateTest:5 V344GfsGpsClientTest:3 V342GfsGpsCachePresentationTest:6 V343MetGpsProviderGuardTest:3 V294DynamicalAdmissionTest:4 V295DynamicalGuardedBridgeTest:3 WeatherGpsCellTest:3 WeatherGpsStorageTest:3
+      - name: Exact seven Moon model methods
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V332WeatherMoonCalendarTest' --tests 'ru.dikora.app.data.weather.OfflineAstronomyMoonTest'
+          python3 /tmp/v355-verify.py V332WeatherMoonCalendarTest:4 OfflineAstronomyMoonTest:3
+      - name: Exact seven Moon route and original astronomy UI methods
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V336WeatherMoonCalendarUiTest' --tests 'ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest' --tests 'ru.dikora.app.ui.OfflineAstronomyDateModeTest' --tests 'ru.dikora.app.ui.OfflineAstronomyPanelTest'
+          python3 /tmp/v355-verify.py V336WeatherMoonCalendarUiTest:2 V256WeatherMoonRegionClockUiTest:2 OfflineAstronomyDateModeTest:2 OfflineAstronomyPanelTest:1
+      - name: Lint, no APK and no actual GPS network
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V355_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V355_DIRECT_GPS_ROOT_GREEN exact76 fakeHttps1 noUserGps1 noPackaging1
