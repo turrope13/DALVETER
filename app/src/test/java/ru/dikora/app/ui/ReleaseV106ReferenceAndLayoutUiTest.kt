@@ -58,9 +58,15 @@ class ReleaseV106ReferenceAndLayoutUiTest {
                 .assertWidthIsAtLeast(48.dp)
                 .assertHeightIsAtLeast(48.dp)
         }
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag("release-v2-weather-loading").fetchSemanticsNodes().isEmpty() &&
+                compose.onAllNodesWithTag("release-v2-weather-status").fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag("release-v2-weather-status")
             .assertIsDisplayed()
-            .assertTextEquals("Источник прогноза не подключён")
+            .assertTextEquals("Пока нет данных")
+        compose.onNodeWithTag("release-v2-weather-source").assertDoesNotExist()
+        compose.onNodeWithTag("release-v2-weather-metrics").assertDoesNotExist()
 
         // 1 & 2: Open Reference -> 4 vertical cards strictly top-to-bottom, no auto-open Animals
         compose.onNodeWithTag("release-v102-tab-REFERENCE").performClick().assertIsSelected()
