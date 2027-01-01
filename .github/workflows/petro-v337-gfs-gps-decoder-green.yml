@@ -1,0 +1,66 @@
+name: DALVETER V337 typed GFS GPS decoder GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v337-gfs-gps-decoder-green-20270101']
+    paths: ['.github/workflows/petro-v337-gfs-gps-decoder-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'a3e81daeb9ee98d8fb4096825b5cac67ee4d306c' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual RED and verify two-only decoder changes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a3e81daeb9ee98d8fb4096825b5cac67ee4d306c
+          test "$(git rev-parse HEAD^^^)" = fb4a632dbda6e31f51b7b053b45a46b72930738e
+          test "$(git diff --name-only HEAD^^^ HEAD^ | sort | wc -l)" = 2
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53101154049" | jq -e '.head_sha=="0935c3894b889b36c10183c2b93c58d9dba37f29" and .conclusion=="success"' >/dev/null
+          git checkout --detach a3e81daeb9ee98d8fb4096825b5cac67ee4d306c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalPointDecoder.kt)" = 4115b294c52865e4856bda86a9b51024081b86c3
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GfsGatewayDecoder.kt)" = f39ff21fc2d901959cdadd62624a182a4c952c6f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V335GfsGpsPointDecoderTest.kt)" = 9c00ffd7520b8620f77f96cb944e977d3d2981ee
+          test "$(git rev-parse HEAD:app/src/test/resources/v321/gfs-point-kirov-v311.json)" = a151f16ab07a8d4c51fbe9e2f4b8945dcd915337
+      - name: Exact 15 GPS cell, coverage and historical regional/GPS decoder tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V335GfsGpsPointDecoderTest --tests ru.dikora.app.data.weather.V321DynamicalFullPointReceiptTest --tests ru.dikora.app.data.weather.V328GfsGpsCellTest --tests ru.dikora.app.data.weather.V330GfsRussiaCoverageTest
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={'V335GfsGpsPointDecoderTest':4,'V321DynamicalFullPointReceiptTest':3,'V328GfsGpsCellTest':4,'V330GfsRussiaCoverageTest':4}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,actual
+          print('V337_TYPED_GPS_DECODER_GREEN exact15 historicalIdentityAdapted1 noLiveGps1 noPackaging1')
+          PY
+      - name: Lint, no GPS callsite or APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V337_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
