@@ -1,0 +1,363 @@
+{
+  "revision": 117,
+  "facts": [
+    [
+      "insects-silver-washed-fritillary",
+      "Argynnis paphia",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "На рыжем верхе чёрные пятна и линии; низ задних крыльев зеленоватый с продольными серебристыми полосами. У самцов заметны тёмные полоски передних крыльев.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/silver-washed-fritillary"
+    ],
+    [
+      "insects-silver-washed-fritillary",
+      "Argynnis paphia",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 6,9–8 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/silver-washed-fritillary"
+    ],
+    [
+      "insects-silver-washed-fritillary",
+      "Argynnis paphia",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы развиваются на фиалках, в том числе фиалке собачьей.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/silver-washed-fritillary"
+    ],
+    [
+      "insects-dark-green-fritillary",
+      "Argynnis aglaja",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Верх рыже-оранжевый с чёрным рисунком; на зеленоватом низе заднего крыла располагаются белые перламутровые пятна.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/dark-green-fritillary"
+    ],
+    [
+      "insects-dark-green-fritillary",
+      "Argynnis aglaja",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 5,8–6,8 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/dark-green-fritillary"
+    ],
+    [
+      "insects-dark-green-fritillary",
+      "Argynnis aglaja",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются фиалками.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/dark-green-fritillary"
+    ],
+    [
+      "insects-ringlet",
+      "Aphantopus hyperantus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Бурые, почти шоколадные бархатистые крылья со светлой бахромой. На нижней стороне обычно три глазка на переднем и пять на заднем крыле, рисунок варьирует.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/ringlet"
+    ],
+    [
+      "insects-ringlet",
+      "Aphantopus hyperantus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 4,2–5,2 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/ringlet"
+    ],
+    [
+      "insects-ringlet",
+      "Aphantopus hyperantus",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Кормовые растения гусениц — злаки, включая ежу сборную.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/ringlet"
+    ],
+    [
+      "insects-small-heath",
+      "Coenonympha pamphilus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Верх светло-оранжевый, на переднем крыле один глазок. Нижняя сторона задних крыльев буровато-серая; в покое крылья сложены.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-heath"
+    ],
+    [
+      "insects-small-heath",
+      "Coenonympha pamphilus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 3,3–3,7 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-heath"
+    ],
+    [
+      "insects-small-heath",
+      "Coenonympha pamphilus",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются злаками, например овсяницами и мятликами.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-heath"
+    ],
+    [
+      "insects-large-skipper",
+      "Ochlodes sylvanus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Рыжевато-бурые крылья со светло-оранжевыми пятнами и тёмными краями; у самцов на переднем крыле небольшой чёрный штрих.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/large-skipper"
+    ],
+    [
+      "insects-large-skipper",
+      "Ochlodes sylvanus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 2,9–3,6 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/large-skipper"
+    ],
+    [
+      "insects-large-skipper",
+      "Ochlodes sylvanus",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются злаками, включая ежу сборную и молинию голубую.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/large-skipper"
+    ],
+    [
+      "insects-small-skipper",
+      "Thymelicus sylvestris",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Рыжевато-бурый верх с тёмной каймой и светлой бахромой. Кончики усиков коричневые, а не чёрные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-skipper"
+    ],
+    [
+      "insects-small-skipper",
+      "Thymelicus sylvestris",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 2,7–3,4 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-skipper"
+    ],
+    [
+      "insects-small-skipper",
+      "Thymelicus sylvestris",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются злаками, прежде всего бухарником шерстистым; также используют ежу сборную.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-skipper"
+    ],
+    [
+      "insects-elephant-hawk",
+      "Deilephila elpenor",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Взрослый бражник оливково-золотистый с розовыми полосами. У серо-бурой или зеленоватой гусеницы возле головы заметны крупные глазчатые пятна.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/elephant-hawk-moth"
+    ],
+    [
+      "insects-elephant-hawk",
+      "Deilephila elpenor",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 4,5–6 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/elephant-hawk-moth"
+    ],
+    [
+      "insects-elephant-hawk",
+      "Deilephila elpenor",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы используют кипрей, подмаренник и фуксию.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/elephant-hawk-moth"
+    ],
+    [
+      "insects-lime-hawk",
+      "Mimas tiliae",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Передние крылья розовато-бежевые, с зелёными участками и двумя крупными тёмными пятнами; задний край волнистый.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/lime-hawk-moth"
+    ],
+    [
+      "insects-lime-hawk",
+      "Mimas tiliae",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 4,6–7,8 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/lime-hawk-moth"
+    ],
+    [
+      "insects-lime-hawk",
+      "Mimas tiliae",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются листьями липы, берёзы и вяза.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/lime-hawk-moth"
+    ],
+    [
+      "insects-hummingbird-hawk",
+      "Macroglossum stellatarum",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Передние крылья серо-бурые, задние оранжевые, на брюшке чёрно-белый рисунок. При питании взрослая бабочка зависает у цветка.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/hummingbird-hawk-moth"
+    ],
+    [
+      "insects-hummingbird-hawk",
+      "Macroglossum stellatarum",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 5–5,8 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/hummingbird-hawk-moth"
+    ],
+    [
+      "insects-hummingbird-hawk",
+      "Macroglossum stellatarum",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы развиваются на разных видах подмаренника.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/hummingbird-hawk-moth"
+    ],
+    [
+      "insects-emperor-moth",
+      "Saturnia pavonia",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Серо-бурая опушённая павлиноглазка с крупными глазчатыми пятнами на всех четырёх крыльях; у самцов широкие гребенчатые усики.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/emperor-moth"
+    ],
+    [
+      "insects-emperor-moth",
+      "Saturnia pavonia",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 5,5–8 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/emperor-moth"
+    ],
+    [
+      "insects-emperor-moth",
+      "Saturnia pavonia",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы питаются вереском, ежевикой, тёрном и другими древесными растениями.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/emperor-moth"
+    ],
+    [
+      "insects-garden-tiger",
+      "Arctia caja",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Передние крылья с буро-белым рисунком, задние ярко-красные с крупными тёмными пятнами; тело опушено.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/garden-tiger-moth"
+    ],
+    [
+      "insects-garden-tiger",
+      "Arctia caja",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по британскому справочнику: 5–7,8 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/garden-tiger-moth"
+    ],
+    [
+      "insects-garden-tiger",
+      "Arctia caja",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Гусеницы используют крапиву, щавель и другие травянистые растения.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/garden-tiger-moth"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "insects-silver-washed-fritillary",
+      "scientificName": "Argynnis paphia",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/silver-washed-fritillary"
+      ]
+    },
+    {
+      "id": "insects-dark-green-fritillary",
+      "scientificName": "Argynnis aglaja",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/dark-green-fritillary"
+      ]
+    },
+    {
+      "id": "insects-ringlet",
+      "scientificName": "Aphantopus hyperantus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/ringlet"
+      ]
+    },
+    {
+      "id": "insects-small-heath",
+      "scientificName": "Coenonympha pamphilus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-heath"
+      ]
+    },
+    {
+      "id": "insects-large-skipper",
+      "scientificName": "Ochlodes sylvanus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/large-skipper"
+      ]
+    },
+    {
+      "id": "insects-small-skipper",
+      "scientificName": "Thymelicus sylvestris",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/butterflies/small-skipper"
+      ]
+    },
+    {
+      "id": "insects-elephant-hawk",
+      "scientificName": "Deilephila elpenor",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/elephant-hawk-moth"
+      ]
+    },
+    {
+      "id": "insects-lime-hawk",
+      "scientificName": "Mimas tiliae",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/lime-hawk-moth"
+      ]
+    },
+    {
+      "id": "insects-hummingbird-hawk",
+      "scientificName": "Macroglossum stellatarum",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/hummingbird-hawk-moth"
+      ]
+    },
+    {
+      "id": "insects-emperor-moth",
+      "scientificName": "Saturnia pavonia",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/emperor-moth"
+      ]
+    },
+    {
+      "id": "insects-garden-tiger",
+      "scientificName": "Arctia caja",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/moths/garden-tiger-moth"
+      ]
+    }
+  ],
+  "photoRecords": 945,
+  "factsTotal": 1020,
+  "duplicateSummaryRecords": 0,
+  "scope": "Species-specific morphology, British field guide reference wingspan and larval diet verified from The Wildlife Trusts; no local distribution, seasonal dates, hazard or legal claims."
+}
