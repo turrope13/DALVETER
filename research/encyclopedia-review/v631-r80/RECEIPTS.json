@@ -1,0 +1,291 @@
+{
+  "revision": 80,
+  "photos": 727,
+  "covers": 650,
+  "factsTotal": 588,
+  "photoCounts": {
+    "3": 35,
+    "1": 608,
+    "0": 358,
+    "2": 7
+  },
+  "photoRecords": [
+    {
+      "key": "plant-review-02",
+      "articleId": "ru-gbif-7313595",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 755954260,
+      "sourceWikitextSha256": "6e4df1a37cbe5f281fd69c7f17580553d867b37e5554dce19df7cc1cedb1015a",
+      "originalSHA1": "37af11aaee5b71f01e6be5f88182125bd87f6128",
+      "originalSHA256": "5ad70a803b7ace3aa0565d3d94daf7f34bc698e8b74b5df0f72005f6cc03beea",
+      "newSHA256": "f84fadc1510da4c9aa397fe31dbf63b5c55808c388f11a2177ae75053c3a6c4b",
+      "bytes": 471738,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/f84fadc1510da4c9aa397fe31dbf63b5c55808c388f11a2177ae75053c3a6c4b.webp",
+        "sha256": "f84fadc1510da4c9aa397fe31dbf63b5c55808c388f11a2177ae75053c3a6c4b",
+        "author": "GT1976 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018-03-13_(107)_Asarum_europaeum_at_Haltgraben_in_Frankenfels.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/2018-03-13_%28107%29_Asarum_europaeum_at_Haltgraben_in_Frankenfels.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Копытень европейский, листья на лесной подстилке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-12",
+      "articleId": "ru-gbif-9063248",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 760744468,
+      "sourceWikitextSha256": "28f8ded0f119bbb521f847fcd6ef3cf2a88c058ebba9237f9e15ce0bbb97850a",
+      "originalSHA1": "f14c596f4884b74e2a7654e5c3d71f10027590ea",
+      "originalSHA256": "342c2b087db5453f15b542186da35d69bf1ffda5014acc23252909b833871d8c",
+      "newSHA256": "76041422c996af6250361df55efa08fd1e603dc606b99363fe623404d9039be5",
+      "bytes": 100746,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/76041422c996af6250361df55efa08fd1e603dc606b99363fe623404d9039be5.webp",
+        "sha256": "76041422c996af6250361df55efa08fd1e603dc606b99363fe623404d9039be5",
+        "author": "W. Bulach / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_2380_Echte_Labkraut_(Galium_verum).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/00_2380_Echte_Labkraut_%28Galium_verum%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Подмаренник настоящий, верхушка побега с мутовками узких листьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-13",
+      "articleId": "ru-gbif-5393080",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1080929314,
+      "sourceWikitextSha256": "8f6a2bdc3cff40f91c54e3359e3996ec878896545b98b659361fef989eba0798",
+      "originalSHA1": "c85bbffbbb79cb2c54436fc9d6e388f77b4a8966",
+      "originalSHA256": "f2894dbbdaabf8f2555e233c35c13d1a133ab71ad52eb2f2071cd203a81f372e",
+      "newSHA256": "c8943af4ad8c0e49abe8693135086a20579d64231ed493cbf43bff1e3993f257",
+      "bytes": 150370,
+      "dimensions": [
+        1600,
+        1068
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/c8943af4ad8c0e49abe8693135086a20579d64231ed493cbf43bff1e3993f257.webp",
+        "sha256": "c8943af4ad8c0e49abe8693135086a20579d64231ed493cbf43bff1e3993f257",
+        "author": "Flocci Nivis / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20220702_Arctium_tomentosum_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/20220702_Arctium_tomentosum_01.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лопух паутинистый, крупный план корзинок и листьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-18",
+      "articleId": "ru-gbif-2965354",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1325096028,
+      "sourceWikitextSha256": "d700e7c845fdd5e9a70cae9291e1ff43de3b082283b0d832de64ce7cd9693608",
+      "originalSHA1": "84a9164f1ba1d8f9671d2065dd90aca9999d74c8",
+      "originalSHA256": "82b71b91608c734f0051410203fac1ba89618494c9ea636832d19615e2d132ea",
+      "newSHA256": "2e6d479d0d8ed5c3ae3397d6cc5bdf33951e92b4549ca2867b7b9aafbece1a3a",
+      "bytes": 171432,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/2e6d479d0d8ed5c3ae3397d6cc5bdf33951e92b4549ca2867b7b9aafbece1a3a.webp",
+        "sha256": "2e6d479d0d8ed5c3ae3397d6cc5bdf33951e92b4549ca2867b7b9aafbece1a3a",
+        "author": "Юрий Д.К. / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Efremov._Medicago_falcata1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Efremov._Medicago_falcata1.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Люцерна серповидная, жёлтые цветки и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-23",
+      "articleId": "ru-gbif-2974786",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1018386038,
+      "sourceWikitextSha256": "f8a19f4663926d517eb18b45a84fb083169ca9ef368564f0fe6c3e1d38b32bee",
+      "originalSHA1": "bf5307586e21653b29354fcd4a6f17de0d924b53",
+      "originalSHA256": "0c17eeb5d77d9a875449eaaed52b11511dca57b1a0f4598d37a2ced28fb8af45",
+      "newSHA256": "bf462e524b1d848c36c15d16f10e555279c266da8856b52effd0a867d3bca04e",
+      "bytes": 371916,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/bf462e524b1d848c36c15d16f10e555279c266da8856b52effd0a867d3bca04e.webp",
+        "sha256": "bf462e524b1d848c36c15d16f10e555279c266da8856b52effd0a867d3bca04e",
+        "author": "Salicyna / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vicia_sepium_2019-02-22_5864.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Vicia_sepium_2019-02-22_5864.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Горошек заборный, крупный план парноперистых листьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-28",
+      "articleId": "ru-gbif-5384616",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1200233988,
+      "sourceWikitextSha256": "6425593991ef847b10c3726e32b6f6176258d44c5cfaba79780a42b2c644e8a5",
+      "originalSHA1": "4dc83b5e5c762625f6b6ed9e49b9e0a022307894",
+      "originalSHA256": "c703166107b74fb9e150bc4f7fbf3c30879ad13bdc5ab0d9fb22f3dcb5b6c8a1",
+      "newSHA256": "e02bc90f659c696f998029aac0ef6476eef49566cc39eda7bd9bb84cd092f19a",
+      "bytes": 51856,
+      "dimensions": [
+        1174,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/e02bc90f659c696f998029aac0ef6476eef49566cc39eda7bd9bb84cd092f19a.webp",
+        "sha256": "e02bc90f659c696f998029aac0ef6476eef49566cc39eda7bd9bb84cd092f19a",
+        "author": "Ivar Leidus / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stellaria_graminea_-_oras-t%C3%A4hthein.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Stellaria_graminea_-_oras-t%C3%A4hthein.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Звездчатка злаковая, раскрытый белый цветок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-32",
+      "articleId": "ru-gbif-3135329",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1297797413,
+      "sourceWikitextSha256": "98586699ab9079e75a98de23779eb0b6091ad5141625b339725fa482f76b5019",
+      "originalSHA1": "849400077d4fdbb155d11658a20ea65ff7ca290a",
+      "originalSHA256": "139625f9e8b8b0f23c3b719fd419ff47475fa8462b8b1ac3e958143e94f99928",
+      "newSHA256": "df799030252bd6a0423801e0549ec40b37babd11110068410098d8bac7d14f11",
+      "bytes": 439778,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/df799030252bd6a0423801e0549ec40b37babd11110068410098d8bac7d14f11.webp",
+        "sha256": "df799030252bd6a0423801e0549ec40b37babd11110068410098d8bac7d14f11",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hieracium_umbellatum_Jastrz%C4%99biec_baldaszkowy_2020-06-24_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Hieracium_umbellatum_Jastrz%C4%99biec_baldaszkowy_2020-06-24_01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ястребинка зонтичная, общий вид вегетативного растения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "plant-review-36",
+      "articleId": "ru-gbif-2687929",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1231722438,
+      "sourceWikitextSha256": "ed4e63503b0d6a31e2f5a235b3f2052a080a416a4ddc85b7180823f80f3d5e2d",
+      "originalSHA1": "a033cf71103ce1f5b885e4f9affcfd60ac5ae4de",
+      "originalSHA256": "6f588ba9e0fc5975fb68121af2e79deda3730fddec97438f85fa3634594b8fa6",
+      "newSHA256": "f020fa9d07f6cc6821c67632d74b8a37211017d7ba848c76d3ecfb8f5a0274f2",
+      "bytes": 228174,
+      "dimensions": [
+        1022,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/f020fa9d07f6cc6821c67632d74b8a37211017d7ba848c76d3ecfb8f5a0274f2.webp",
+        "sha256": "f020fa9d07f6cc6821c67632d74b8a37211017d7ba848c76d3ecfb8f5a0274f2",
+        "author": "SStierlitz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Equisetum_sylvaticum_(13).JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Equisetum_sylvaticum_%2813%29.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Хвощ лесной, крупный план спороносного колоска.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/c6d261f4c12ec7c85eee4ef2aa1c45e0d97f73b0e875a430e36f4b5a351111c1.webp",
+            "sha256": "c6d261f4c12ec7c85eee4ef2aa1c45e0d97f73b0e875a430e36f4b5a351111c1",
+            "author": "Trachemys / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Equisetum_ssp..jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Equisetum_ssp..jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Хвощ лесной, общий вид разветвлённого побега.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "plant-review-37",
+      "articleId": "ru-gbif-2687929",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1231722365,
+      "sourceWikitextSha256": "7a04f7839240fd0a677fa7060fc03816e3a22651fe5adde634745c3df09c726e",
+      "originalSHA1": "7d6c4d952f620e69f243ef31d0f61f27320c6d00",
+      "originalSHA256": "7995732848dc22effbf4818e03cd8bba7114c61574390c9e10230b38c6b72e6f",
+      "newSHA256": "c6d261f4c12ec7c85eee4ef2aa1c45e0d97f73b0e875a430e36f4b5a351111c1",
+      "bytes": 494730,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 89,
+      "credit": {
+        "assetPath": "knowledge/photos/c6d261f4c12ec7c85eee4ef2aa1c45e0d97f73b0e875a430e36f4b5a351111c1.webp",
+        "sha256": "c6d261f4c12ec7c85eee4ef2aa1c45e0d97f73b0e875a430e36f4b5a351111c1",
+        "author": "Trachemys / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Equisetum_ssp..jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Equisetum_ssp..jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Хвощ лесной, общий вид разветвлённого побега.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "fishFacts": [],
+  "fishChanges": []
+}

@@ -1,0 +1,1 @@
+R80: nine further licensed plant photos, exact originals and visual review; 727 photographs, 650 articles with covers, 35 with three, 7 with two, 608 with one, 358 with no photo. 588 exact facts retained. Source verification pending, no APK, no merge.
