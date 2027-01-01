@@ -1,0 +1,1 @@
+R89: 11 visually reviewed high-quality exact originals for eight previously unillustrated species, 809 photos/708 covers, 737 facts. No consumption inference or legal claims. Source CI pending, no APK or merge.

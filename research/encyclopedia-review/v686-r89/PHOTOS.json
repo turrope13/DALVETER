@@ -1,0 +1,375 @@
+{
+  "revision": 89,
+  "photos": 809,
+  "covers": 708,
+  "factsTotal": 737,
+  "photoCounts": {
+    "3": 43,
+    "1": 650,
+    "0": 300,
+    "2": 15
+  },
+  "photoRecords": [
+    {
+      "key": "hard-10",
+      "articleId": "ru-gbif-9015784",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1098868718,
+      "sourceWikitextSha256": "bdcf86499d72694eb2467da0df9960bfbc24bb1a57ba565747d0878936831f49",
+      "originalSHA1": "d0e645a544fe0393f40a3c9ab9097f398184e4b1",
+      "originalSHA256": "a15543303125357a7beabdd9fa535021c23f9c250cffaad12b54daf51c272567",
+      "newSHA256": "b435d53eb382a5d6aba5433c3982d15ecba1962320cc20eaafeba50ed8db843a",
+      "bytes": 235400,
+      "dimensions": [
+        1600,
+        1068
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/b435d53eb382a5d6aba5433c3982d15ecba1962320cc20eaafeba50ed8db843a.webp",
+        "sha256": "b435d53eb382a5d6aba5433c3982d15ecba1962320cc20eaafeba50ed8db843a",
+        "author": "RaunoK / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_lesser_spotted_woodpecker_(Dryobates_minor)_-_V%C3%A4ike-kirjur%C3%A4hn.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/The_lesser_spotted_woodpecker_%28Dryobates_minor%29_-_V%C3%A4ike-kirjur%C3%A4hn.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Малый пёстрый дятел на стволе дерева, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "hard-07",
+      "articleId": "insects-harlequin",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1123265263,
+      "sourceWikitextSha256": "dfae8d9034bda67762436eb594c60f8a9197b5c6316b8c8d205760ce3c307e3c",
+      "originalSHA1": "95d40158b2a4c15ec83d01753af968653e1284b6",
+      "originalSHA256": "75ed9f1ca7cb34e44648338e107b8df5a6ae3491105a95d41e352fe12a79b0e2",
+      "newSHA256": "fb78e2bee6f532992c2ed764a42e1d4a87ed413dd6b96c9a7420ec8c575e717c",
+      "bytes": 342786,
+      "dimensions": [
+        1600,
+        1107
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/fb78e2bee6f532992c2ed764a42e1d4a87ed413dd6b96c9a7420ec8c575e717c.webp",
+        "sha256": "fb78e2bee6f532992c2ed764a42e1d4a87ed413dd6b96c9a7420ec8c575e717c",
+        "author": "Diego Delso / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mariquita_asi%C3%A1tica_multicolor_(Harmonia_axyridis),_Hartelholz,_M%C3%BAnich,_Alemania,_2020-06-28,_DD_01-28_FS.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Mariquita_asi%C3%A1tica_multicolor_%28Harmonia_axyridis%29%2C_Hartelholz%2C_M%C3%BAnich%2C_Alemania%2C_2020-06-28%2C_DD_01-28_FS.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Божья коровка арлекин: красно-оранжевая цветовая форма, макрофотография.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/5801a7b4b7033ee7e97893be28bd23cdde3843f978350477063125d4c7436e6e.webp",
+            "sha256": "5801a7b4b7033ee7e97893be28bd23cdde3843f978350477063125d4c7436e6e",
+            "author": "Diego Delso / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mariquita_asi%C3%A1tica_multicolor_(Harmonia_axyridis),_Hartelholz,_M%C3%BAnich,_Alemania,_2020-07-12,_DD_76-112_FS.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Mariquita_asi%C3%A1tica_multicolor_%28Harmonia_axyridis%29%2C_Hartelholz%2C_M%C3%BAnich%2C_Alemania%2C_2020-07-12%2C_DD_76-112_FS.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Божья коровка арлекин: жёлто-оранжевая форма. Макросъёмка неживого экземпляра (совмещение кадров).",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "hard-06",
+      "articleId": "insects-harlequin",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1255880779,
+      "sourceWikitextSha256": "75950000fcdfe3693b006412917cce317f4f42d54d3e1bb0bb6750f0be39c4fb",
+      "originalSHA1": "48766c1ff5786b11340efce1c4bac33d062eef7a",
+      "originalSHA256": "73101e00bd9a44bde40859ab1cd9564140cf40b0750240614f9a20db23c738fc",
+      "newSHA256": "5801a7b4b7033ee7e97893be28bd23cdde3843f978350477063125d4c7436e6e",
+      "bytes": 306882,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/5801a7b4b7033ee7e97893be28bd23cdde3843f978350477063125d4c7436e6e.webp",
+        "sha256": "5801a7b4b7033ee7e97893be28bd23cdde3843f978350477063125d4c7436e6e",
+        "author": "Diego Delso / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mariquita_asi%C3%A1tica_multicolor_(Harmonia_axyridis),_Hartelholz,_M%C3%BAnich,_Alemania,_2020-07-12,_DD_76-112_FS.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Mariquita_asi%C3%A1tica_multicolor_%28Harmonia_axyridis%29%2C_Hartelholz%2C_M%C3%BAnich%2C_Alemania%2C_2020-07-12%2C_DD_76-112_FS.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Божья коровка арлекин: жёлто-оранжевая форма. Макросъёмка неживого экземпляра (совмещение кадров).",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "hard-13",
+      "articleId": "ru-gbif-9274012",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1193044654,
+      "sourceWikitextSha256": "dfba096cadae2a537430413b5579ed6afeb7fade57aa2b5d65df6699a3ade170",
+      "originalSHA1": "795f27f9e2bf78fba347f395432fcd1abb55acb0",
+      "originalSHA256": "54a504e2bc05be9ef85c7241a24a06f40ac33397e0e10176671f8231236b6b34",
+      "newSHA256": "58fe4e11bc4c9ec029a7212851c70d7ef789c7311643b39fad7b33a1d42e4191",
+      "bytes": 192668,
+      "dimensions": [
+        1600,
+        1201
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/58fe4e11bc4c9ec029a7212851c70d7ef789c7311643b39fad7b33a1d42e4191.webp",
+        "sha256": "58fe4e11bc4c9ec029a7212851c70d7ef789c7311643b39fad7b33a1d42e4191",
+        "author": "Dr. Raju Kasambe / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garganey_Spatula_querquedula_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Garganey_Spatula_querquedula_01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чирок-трескунок: оперение самца и белая полоса над глазом, вид сбоку на камне.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/bc389b13e8d2eb24de007dc8e95e27a76c6aad2d7c3317e5afbf14d468362ac3.webp",
+            "sha256": "bc389b13e8d2eb24de007dc8e95e27a76c6aad2d7c3317e5afbf14d468362ac3",
+            "author": "Karthikeyan181189 / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garganey_(Spatula_querquedula)_Coimbatore_DSCN2951.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Garganey_%28Spatula_querquedula%29_Coimbatore_DSCN2951.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Чирок-трескунок: самец на воде, боковой ракурс.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "hard-12",
+      "articleId": "ru-gbif-9274012",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1267449687,
+      "sourceWikitextSha256": "ab871f11b69146b771b125c7768a93ab621e00ff1af69c4f33274e6eb4ef52c5",
+      "originalSHA1": "5588efbf6740275f69e2fa8e0d10f72cdf75d61e",
+      "originalSHA256": "5662889dbad70a84de386348a129c01bc56efbea1eb78d404201c8ff68fa941c",
+      "newSHA256": "bc389b13e8d2eb24de007dc8e95e27a76c6aad2d7c3317e5afbf14d468362ac3",
+      "bytes": 167474,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/bc389b13e8d2eb24de007dc8e95e27a76c6aad2d7c3317e5afbf14d468362ac3.webp",
+        "sha256": "bc389b13e8d2eb24de007dc8e95e27a76c6aad2d7c3317e5afbf14d468362ac3",
+        "author": "Karthikeyan181189 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garganey_(Spatula_querquedula)_Coimbatore_DSCN2951.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Garganey_%28Spatula_querquedula%29_Coimbatore_DSCN2951.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чирок-трескунок: самец на воде, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "hard-04",
+      "articleId": "fungi-inkcap",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1151010115,
+      "sourceWikitextSha256": "03e446f5bb62837e359a2bb803c5def5344aca0dfd3f452e2830f8a5dd22b860",
+      "originalSHA1": "aa6ba99ac46b73b34f2cf1375ed3a5e83ea06541",
+      "originalSHA256": "ce1f68aa439ff1d7d2a734e3085bebf56b544531af0a87173bd62811f146fc91",
+      "newSHA256": "5eb20e0c3c1a1cf0a26fdda81d9176ec4e5136ae63f186fc8fc26652e773c938",
+      "bytes": 114942,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/5eb20e0c3c1a1cf0a26fdda81d9176ec4e5136ae63f186fc8fc26652e773c938.webp",
+        "sha256": "5eb20e0c3c1a1cf0a26fdda81d9176ec4e5136ae63f186fc8fc26652e773c938",
+        "author": "Björn S. / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coprinus_comatus_-_panoramio_-_Bj%C3%B6rn_S._(4).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Coprinus_comatus_-_panoramio_-_Bj%C3%B6rn_S._%284%29.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Навозник белый: молодое плодовое тело, белая чешуйчатая шляпка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/5bec8a247353a90468e3eb6832d6c6a6a70fd3546e792873e45a93af66edc19d.webp",
+            "sha256": "5bec8a247353a90468e3eb6832d6c6a6a70fd3546e792873e45a93af66edc19d",
+            "author": "Agnes Monkelbaan / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geschubde_inktzwam_(Coprinus_comatus)._Locatie,_Paddenstoelenreservaat._11-10-2021._(actm.)_04.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Geschubde_inktzwam_%28Coprinus_comatus%29._Locatie%2C_Paddenstoelenreservaat._11-10-2021._%28actm.%29_04.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Навозник белый: стареющее плодовое тело с потемневшей шляпкой.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "hard-05",
+      "articleId": "fungi-inkcap",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1272361578,
+      "sourceWikitextSha256": "74edcadb1f3178a0a4b71e450b08f47796ead6c5f3d5637bf45173854c25ba3b",
+      "originalSHA1": "aa2814937cbed35328069e007f95387ff9af73eb",
+      "originalSHA256": "5ae3e6ff0c941ab15dc974b1da28b67c4b9de980d280072c30a0b57cc0b08f02",
+      "newSHA256": "5bec8a247353a90468e3eb6832d6c6a6a70fd3546e792873e45a93af66edc19d",
+      "bytes": 345162,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/5bec8a247353a90468e3eb6832d6c6a6a70fd3546e792873e45a93af66edc19d.webp",
+        "sha256": "5bec8a247353a90468e3eb6832d6c6a6a70fd3546e792873e45a93af66edc19d",
+        "author": "Agnes Monkelbaan / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geschubde_inktzwam_(Coprinus_comatus)._Locatie,_Paddenstoelenreservaat._11-10-2021._(actm.)_04.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Geschubde_inktzwam_%28Coprinus_comatus%29._Locatie%2C_Paddenstoelenreservaat._11-10-2021._%28actm.%29_04.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Навозник белый: стареющее плодовое тело с потемневшей шляпкой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "hard-01",
+      "articleId": "fungi-birch-polypore",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1146108714,
+      "sourceWikitextSha256": "31d8c9032e800698f684a661b6a2745a198265b0a56d88bba9811fb84ad121d6",
+      "originalSHA1": "2315a24868e1b39e848249ee66f495749c713e25",
+      "originalSHA256": "a384291ecf0ce6d6e2549fa44b8a9b0ad1f7ba7786bb0e7a57e756e830e64c4d",
+      "newSHA256": "f0c3ab84a336d1c4ae3d56754621c6b2f6fb60782b09cddbe9ef691d5a9caef9",
+      "bytes": 425252,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/f0c3ab84a336d1c4ae3d56754621c6b2f6fb60782b09cddbe9ef691d5a9caef9.webp",
+        "sha256": "f0c3ab84a336d1c4ae3d56754621c6b2f6fb60782b09cddbe9ef691d5a9caef9",
+        "author": "Adrian Tync / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fomitopsis_betulina_Bytom_Poland.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Fomitopsis_betulina_Bytom_Poland.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Берёзовый трутовик на стволе берёзы, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "hard-09",
+      "articleId": "ru-gbif-2494459",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1130964811,
+      "sourceWikitextSha256": "dc30d21b0ce0c086296dce0f22ba7bfb04506e7d1bacfdd47d664e1b3d72622d",
+      "originalSHA1": "a52c681192e7da4b43f4b765615a051fce95ecef",
+      "originalSHA256": "2076720f0274209d48ffa6dba15ca8b111022d6d4b3cf98675aa567dfc17ff72",
+      "newSHA256": "3e54d6673bfbc785f87f7420ebb44e0c638787d30a78db1251eb56c5e0a02037",
+      "bytes": 265996,
+      "dimensions": [
+        1600,
+        1120
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/3e54d6673bfbc785f87f7420ebb44e0c638787d30a78db1251eb56c5e0a02037.webp",
+        "sha256": "3e54d6673bfbc785f87f7420ebb44e0c638787d30a78db1251eb56c5e0a02037",
+        "author": "Dr. Raju Kasambe / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_Rosefinch_Carpodacus_erythrinus_Male_by_Dr_Raju_Kasambe_(1).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Common_Rosefinch_Carpodacus_erythrinus_Male_by_Dr_Raju_Kasambe_%281%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Обыкновенная чечевица: взрослый окрашенный самец, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "hard-02",
+      "articleId": "fungi-false-morel",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1171232455,
+      "sourceWikitextSha256": "4778971a1760db384b3561c17d1e9547b01805562cd73a7b85bf3e8915f3803b",
+      "originalSHA1": "f6ecadbbaaf038d8c18aa048714d16d444e87c15",
+      "originalSHA256": "51501a3e05d5bf884242b8b7d421b0bbb950e11d76c774b0e84afd9f62e125f5",
+      "newSHA256": "fc1e73e0ea8e41c516d34ba65469078f03927be7f95ac93c56f632e9d2ed1a59",
+      "bytes": 376550,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/fc1e73e0ea8e41c516d34ba65469078f03927be7f95ac93c56f632e9d2ed1a59.webp",
+        "sha256": "fc1e73e0ea8e41c516d34ba65469078f03927be7f95ac93c56f632e9d2ed1a59",
+        "author": "Lukas Large from Stourbridge, United Kingdom / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lukas_Large_-_Gyromitra_esculenta_(53590247585).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Lukas_Large_-_Gyromitra_esculenta_%2853590247585%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Строчок обыкновенный: извилистая буро-красная шляпка. Не для определения съедобности.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "hard-14",
+      "articleId": "ru-gbif-2487385",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1234687948,
+      "sourceWikitextSha256": "78f54b4a1d1becc5ba395c067a1526a628677ae3129f8796e2595896b4a29931",
+      "originalSHA1": "ab497424685105699ee9bd219b08a98c985100f2",
+      "originalSHA256": "236bdbeb237c8efd1aea6c986aba155730309339e890a39ad13fc3bd97011744",
+      "newSHA256": "7a11f24675e7fa4574579764604aee855c981f8f06c4a271770ed78ca3a56ca3",
+      "bytes": 235014,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/7a11f24675e7fa4574579764604aee855c981f8f06c4a271770ed78ca3a56ca3.webp",
+        "sha256": "7a11f24675e7fa4574579764604aee855c981f8f06c4a271770ed78ca3a56ca3",
+        "author": "Иван Везенковић / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Penduline-Tit_Remiz_pendulinus.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Eurasian_Penduline-Tit_Remiz_pendulinus.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ремез: взрослое животное на ветке, хорошо видна тёмная маска.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}
