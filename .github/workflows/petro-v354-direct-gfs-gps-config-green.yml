@@ -1,0 +1,56 @@
+name: DALVETER V354 explicit direct GPS BuildConfig GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v354-direct-gfs-gps-config-green-20270101']
+    paths: ['.github/workflows/petro-v354-direct-gfs-gps-config-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'a2567a76624547908635c4a9979d3f20d16ef39b' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin actual absent-config RED and one config-only edit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a2567a76624547908635c4a9979d3f20d16ef39b
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/build.gradle.kts
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53105606567" | jq -e '.head_sha=="d04d1e2c5ab66c88f73f4957d5871fb89103def2" and .conclusion=="success"' >/dev/null
+          git checkout --detach a2567a76624547908635c4a9979d3f20d16ef39b
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = c5e83bf83b467a887000d410e876fbfff5bd371b
+      - name: Direct region alone leaves GPS false; explicit both enables GPS
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle)
+          bash gradlew "${args[@]}" -PdalveterWeatherDirectGfsEnabled=true :app:generateDebugBuildConfig
+          f="$(find app/build/generated -name BuildConfig.java -path '*/debug/*' -print -quit)"
+          test -n "$f"
+          grep -Eq 'DALVETER_WEATHER_DIRECT_GFS_ENABLED *= *true' "$f"
+          grep -Eq 'DALVETER_WEATHER_DIRECT_GFS_GPS_ENABLED *= *false' "$f"
+          bash gradlew "${args[@]}" -PdalveterWeatherDirectGfsEnabled=true -PdalveterWeatherDirectGfsGpsEnabled=true :app:generateDebugBuildConfig
+          grep -Eq 'DALVETER_WEATHER_DIRECT_GFS_ENABLED *= *true' "$f"
+          grep -Eq 'DALVETER_WEATHER_DIRECT_GFS_GPS_ENABLED *= *true' "$f"
+          echo V354_EXPLICIT_FLAG_GREEN defaultOff1 explicitTrue1
+      - name: Reject contradictory and malformed configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle)
+          if bash gradlew "${args[@]}" -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=true :app:generateDebugBuildConfig >/tmp/negative.txt 2>&1; then cat /tmp/negative.txt; exit 1; fi
+          grep -F 'Direct GFS GPS requires explicit direct GFS NEXT mode and no owner gateway GPS' /tmp/negative.txt
+          if bash gradlew "${args[@]}" -PdalveterWeatherDirectGfsEnabled=true -PdalveterWeatherDirectGfsGpsEnabled=invalid :app:generateDebugBuildConfig >/tmp/negative2.txt 2>&1; then cat /tmp/negative2.txt; exit 1; fi
+          grep -F 'dalveterWeatherDirectGfsGpsEnabled must be true or false' /tmp/negative2.txt
+          test ! -d app/build/outputs/apk
+          echo V354_CONFIG_GREEN exact4 defaultOff1 contradictRejected1 invalidRejected1 noPackaging1
