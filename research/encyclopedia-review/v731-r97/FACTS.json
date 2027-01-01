@@ -1,0 +1,303 @@
+{
+  "revision": 97,
+  "facts": [
+    [
+      "ru-gbif-3133512",
+      "Scorzoneroides autumnalis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья простые, собраны у основания; корзинки состоят только из язычковых цветков. При созревании плоды имеют щетинистый хохолок.",
+      "https://gobotany.nativeplanttrust.org/species/scorzoneroides/autumnalis/"
+    ],
+    [
+      "ru-gbif-3133512",
+      "Scorzoneroides autumnalis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина листовых пластинок в определителе 4–35 см.",
+      "https://gobotany.nativeplanttrust.org/species/scorzoneroides/autumnalis/"
+    ],
+    [
+      "ru-gbif-5385604",
+      "Antennaria dioica",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Прикорневые листья лопатчатые, на стебле более узкие; имеются стелющиеся побеги, способные укореняться.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/koshachya-l"
+    ],
+    [
+      "ru-gbif-5385604",
+      "Antennaria dioica",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В ботаническом описании высота 8–20 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/koshachya-l"
+    ],
+    [
+      "ru-gbif-5385604",
+      "Antennaria dioica",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "Сухие луга, сосновые леса и склоны — примеры среды обитания в региональной сводке.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/koshachya-l"
+    ],
+    [
+      "ru-gbif-5341478",
+      "Lycopus europaeus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья расположены парами; плод сухой и при созревании самостоятельно не раскрывается.",
+      "https://gobotany.nativeplanttrust.org/species/lycopus/europaeus/"
+    ],
+    [
+      "ru-gbif-5341478",
+      "Lycopus europaeus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Видовая длина чашечки в определителе 3–4,5 мм, плода — 1–1,4 мм.",
+      "https://gobotany.nativeplanttrust.org/species/lycopus/europaeus/"
+    ],
+    [
+      "ru-gbif-5354537",
+      "Chamaecytisus ruthenicus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Побеги светло-серые от густого опушения, листочки эллиптические, серо-зелёные.",
+      "https://www.binran.ru/files/publications/Serials/derevya-i-kustarniki-botanicheskogo-sada-petra-velikogo/Trees_and_shrubs_of_Peter_the_Great_Botanical_Garden_2-1.pdf#page=285"
+    ],
+    [
+      "ru-gbif-5354537",
+      "Chamaecytisus ruthenicus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По таксономическому описанию высота кустарника до 2 м.",
+      "https://www.binran.ru/files/publications/Serials/derevya-i-kustarniki-botanicheskogo-sada-petra-velikogo/Trees_and_shrubs_of_Peter_the_Great_Botanical_Garden_2-1.pdf#page=285"
+    ],
+    [
+      "ru-gbif-5354537",
+      "Chamaecytisus ruthenicus",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "Степные и лесостепные ландшафты, песчаные почвы и каменистые склоны.",
+      "https://www.binran.ru/files/publications/Serials/derevya-i-kustarniki-botanicheskogo-sada-petra-velikogo/Trees_and_shrubs_of_Peter_the_Great_Botanical_Garden_2-1.pdf#page=285"
+    ],
+    [
+      "ru-gbif-3052680",
+      "Thlaspi arvense",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья простые и расположены поочерёдно; у цветка шесть тычинок. Зрелые сухие плоды раскрываются.",
+      "https://gobotany.nativeplanttrust.org/species/thlaspi/arvense/"
+    ],
+    [
+      "ru-gbif-3052680",
+      "Thlaspi arvense",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Диаметр цветка 3–5 мм, длина плода 6–20 мм.",
+      "https://gobotany.nativeplanttrust.org/species/thlaspi/arvense/"
+    ],
+    [
+      "ru-gbif-2650999",
+      "Matteuccia struthiopteris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Зелёные и спороносные вайи различаются внешним видом; листья развиваются от корневища.",
+      "https://gobotany.nativeplanttrust.org/species/matteuccia/struthiopteris/"
+    ],
+    [
+      "ru-gbif-2650999",
+      "Matteuccia struthiopteris",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина листовой пластинки по определителю 30–130 см.",
+      "https://gobotany.nativeplanttrust.org/species/matteuccia/struthiopteris/"
+    ],
+    [
+      "ru-gbif-3189172",
+      "Epilobium hirsutum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья простые, зубчатые, расположены супротивно; в цветке восемь тычинок. Сухая коробочка раскрывается при созревании.",
+      "https://gobotany.nativeplanttrust.org/species/epilobium/hirsutum/"
+    ],
+    [
+      "ru-gbif-3189172",
+      "Epilobium hirsutum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина плода по определителю 5–8 см.",
+      "https://gobotany.nativeplanttrust.org/species/epilobium/hirsutum/"
+    ],
+    [
+      "ru-gbif-3189172",
+      "Epilobium hirsutum",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "Влажные луга и другие переувлажнённые участки — типы среды, описанные в ботанической сводке.",
+      "https://gobotany.nativeplanttrust.org/species/epilobium/hirsutum/"
+    ],
+    [
+      "ru-gbif-2700736",
+      "Luzula pilosa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья образуют прикорневую розетку; цветки имеют буроватые листочки околоцветника со светлым краем.",
+      "https://www.bayceer.uni-bayreuth.de/zertifizierung_artenkenntnis/de/prog/5001/0/8398/Luzula_pilosa.pdf#page=1"
+    ],
+    [
+      "ru-gbif-2700736",
+      "Luzula pilosa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина листочков околоцветника около 4 мм.",
+      "https://www.bayceer.uni-bayreuth.de/zertifizierung_artenkenntnis/de/prog/5001/0/8398/Luzula_pilosa.pdf#page=1"
+    ],
+    [
+      "ru-gbif-2700736",
+      "Luzula pilosa",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В ботаническом описании отмечены лиственные и смешанные леса с умеренно влажными почвами.",
+      "https://www.bayceer.uni-bayreuth.de/zertifizierung_artenkenntnis/de/prog/5001/0/8398/Luzula_pilosa.pdf#page=1"
+    ],
+    [
+      "ru-gbif-3093337",
+      "Picris hieracioides",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "У корзинок заметны узкие, опушённые листочки обёртки; листья простые, с зубчатым краем. Плоды имеют хохолок.",
+      "https://gobotany.nativeplanttrust.org/species/picris/hieracioides/"
+    ],
+    [
+      "ru-gbif-3093337",
+      "Picris hieracioides",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина листовых пластинок в определителе 5–30 см.",
+      "https://gobotany.nativeplanttrust.org/species/picris/hieracioides/"
+    ],
+    [
+      "ru-gbif-5369685",
+      "Geum aleppicum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья расположены поочерёдно, их пластинки разделены на листочки; лепестки свободные, плод сухой.",
+      "https://gobotany.nativeplanttrust.org/species/geum/aleppicum/"
+    ],
+    [
+      "ru-gbif-5369685",
+      "Geum aleppicum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина отдельного сухого плода по определителю 2,5–5 мм.",
+      "https://gobotany.nativeplanttrust.org/species/geum/aleppicum/"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-3133512",
+      "scientificName": "Scorzoneroides autumnalis",
+      "oldSummary": "Растение из рода Scorzoneroides. Больше всего российских записей с указанным месяцем приходится на август.",
+      "newSummary": "Кульбаба осенняя — растение с жёлтыми цветочными корзинками и прикорневой розеткой.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/scorzoneroides/autumnalis/"
+      ]
+    },
+    {
+      "id": "ru-gbif-5385604",
+      "scientificName": "Antennaria dioica",
+      "oldSummary": "Растение из рода Antennaria. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Кошачья лапка двудомная — низкорослая опушённая трава с плотными группами мелких корзинок.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/koshachya-l"
+      ]
+    },
+    {
+      "id": "ru-gbif-5341478",
+      "scientificName": "Lycopus europaeus",
+      "oldSummary": "Растение из рода Lycopus. Больше всего российских записей с указанным месяцем приходится на август.",
+      "newSummary": "Зюзник европейский — травянистый вид с супротивными зубчатыми листьями и мелкими белыми цветками.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/lycopus/europaeus/"
+      ]
+    },
+    {
+      "id": "ru-gbif-5354537",
+      "scientificName": "Chamaecytisus ruthenicus",
+      "oldSummary": "Растение из рода Chamaecytisus. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Ракитник русский — кустарник с тройчатыми листьями и жёлтыми цветками.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://www.binran.ru/files/publications/Serials/derevya-i-kustarniki-botanicheskogo-sada-petra-velikogo/Trees_and_shrubs_of_Peter_the_Great_Botanical_Garden_2-1.pdf#page=285"
+      ]
+    },
+    {
+      "id": "ru-gbif-3052680",
+      "scientificName": "Thlaspi arvense",
+      "oldSummary": "Растение из рода Thlaspi. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Ярутка полевая — растение с белыми четырёхлепестковыми цветками и сухими плодами.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/thlaspi/arvense/"
+      ]
+    },
+    {
+      "id": "ru-gbif-2650999",
+      "scientificName": "Matteuccia struthiopteris",
+      "oldSummary": "Растение из рода Matteuccia. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Страусник обыкновенный — папоротник с крупными перистыми вайями.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/matteuccia/struthiopteris/"
+      ]
+    },
+    {
+      "id": "ru-gbif-3189172",
+      "scientificName": "Epilobium hirsutum",
+      "oldSummary": "Растение из рода Epilobium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Кипрей бархатистый — растение с розово-пурпурными четырёхлепестковыми цветками.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/epilobium/hirsutum/"
+      ]
+    },
+    {
+      "id": "ru-gbif-2700736",
+      "scientificName": "Luzula pilosa",
+      "oldSummary": "Растение из рода Luzula. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Ожика волосистая — лесное травянистое растение с небольшими буроватыми цветками.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://www.bayceer.uni-bayreuth.de/zertifizierung_artenkenntnis/de/prog/5001/0/8398/Luzula_pilosa.pdf#page=1"
+      ]
+    },
+    {
+      "id": "ru-gbif-3093337",
+      "scientificName": "Picris hieracioides",
+      "oldSummary": "Растение из рода Picris. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Горлюха ястребинковидная — растение с несколькими ярко-жёлтыми цветочными корзинками.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/picris/hieracioides/"
+      ]
+    },
+    {
+      "id": "ru-gbif-5369685",
+      "scientificName": "Geum aleppicum",
+      "oldSummary": "Растение из рода Geum. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Гравилат алеппский — растение с жёлтыми пятичленными цветками и сложными листьями.",
+      "oldRevision": 96,
+      "sourceUrls": [
+        "https://gobotany.nativeplanttrust.org/species/geum/aleppicum/"
+      ]
+    }
+  ],
+  "photoRecords": 853,
+  "factsTotal": 854,
+  "duplicateSummaryRecords": 0,
+  "synonymEvidence": {}
+}

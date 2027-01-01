@@ -1,0 +1,462 @@
+{
+  "revision": 96,
+  "photos": 853,
+  "covers": 745,
+  "factsTotal": 830,
+  "photoCounts": {
+    "3": 43,
+    "1": 680,
+    "0": 263,
+    "2": 22
+  },
+  "photoRecords": [
+    {
+      "key": "nextplant-02",
+      "articleId": "ru-gbif-3133512",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1110939642,
+      "sourceWikitextSha256": "d5a5f4d83ebf7d0bdbf86d7630badd5d35d7c9edcf7056ca5bc3fc135500d836",
+      "originalSHA1": "274c728c51b3cfdf863e3baf876d18648c9fbe05",
+      "originalSHA256VerifiedOnPC": "c0b6dbae7ac46d999493f601ec31a7e04bda3769429b172ff412db56c47b4a4b",
+      "originalBytesVerifiedOnPC": 647579,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "2068710ffbb760cbf9bf0636f8bd5ebc994aa4eae03d64ba503ce12dc75c3b3b",
+      "bytes": 75914,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/2068710ffbb760cbf9bf0636f8bd5ebc994aa4eae03d64ba503ce12dc75c3b3b.webp",
+        "sha256": "2068710ffbb760cbf9bf0636f8bd5ebc994aa4eae03d64ba503ce12dc75c3b3b",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scorzoneroides_autumnalis_sl19.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Scorzoneroides_autumnalis_sl19.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Цветочная корзинка кульбабы осенней.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-09",
+      "articleId": "ru-gbif-5385604",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1284683109,
+      "sourceWikitextSha256": "c4a0ef9b2e4e5a7acd74ef3d47f98f4421925abd5b0cb9084993380630143350",
+      "originalSHA1": "f8214e22601d7b5a7180bcd4195f495b81392ea9",
+      "originalSHA256VerifiedOnPC": "e0cc1dcbd8c1115e8f4d103a140c6d3eabc946f33d40ccd83d19d1163aea16ba",
+      "originalBytesVerifiedOnPC": 798665,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "62e0ce33673b6fb3e59b0e756fb31ce82d792dcd6ebe148f7d3ccd4a8f364feb",
+      "bytes": 162922,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/62e0ce33673b6fb3e59b0e756fb31ce82d792dcd6ebe148f7d3ccd4a8f364feb.webp",
+        "sha256": "62e0ce33673b6fb3e59b0e756fb31ce82d792dcd6ebe148f7d3ccd4a8f364feb",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antennaria_dioica_sl27.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Antennaria_dioica_sl27.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Соцветия кошачьей лапки двудомной.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-40",
+      "articleId": "ru-gbif-2700736",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1261492254,
+      "sourceWikitextSha256": "e203b04748d16bea24d05a79c1626a0c4a8561ad364008831c42ee0690eedc20",
+      "originalSHA1": "8febcebc847de0cc91dea9dd4af4de70f2f59c5a",
+      "originalSHA256VerifiedOnPC": "b339c9fda797d4e6536b5c8117252719c8ac9f366e813e6b14df72ae97dbe1ad",
+      "originalBytesVerifiedOnPC": 1419405,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7f6e34aca041bbaad28323730dda5c04f577f89e9b0e4839509986a8e1832af5",
+      "bytes": 126640,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/7f6e34aca041bbaad28323730dda5c04f577f89e9b0e4839509986a8e1832af5.webp",
+        "sha256": "7f6e34aca041bbaad28323730dda5c04f577f89e9b0e4839509986a8e1832af5",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luzula_pilosa_sl6.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Luzula_pilosa_sl6.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Соцветие и стебель ожики волосистой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-26",
+      "articleId": "ru-gbif-3033363",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1157592659,
+      "sourceWikitextSha256": "6f9ecceefc4c7f16a665987c6e907eb8e7955b484c93df9ce6fde68a3252dec6",
+      "originalSHA1": "41680cb01a88f3b7e2ee2606c4ffe1b4ab0063df",
+      "originalSHA256VerifiedOnPC": "36571d5635a44b2c69db4995adc48d4b7d31bfdf309302750d3d1b0988af2189",
+      "originalBytesVerifiedOnPC": 1540442,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "654c5897ecfa9ac879950e1cd7717af03a55a2846d36a5a6cc1f72803872ce23",
+      "bytes": 86410,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/654c5897ecfa9ac879950e1cd7717af03a55a2846d36a5a6cc1f72803872ce23.webp",
+        "sha256": "654c5897ecfa9ac879950e1cd7717af03a55a2846d36a5a6cc1f72803872ce23",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ranunculus_acris_Jaskier_ostry_2019-05-05_03.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ranunculus_acris_Jaskier_ostry_2019-05-05_03.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Цветущие побеги лютика едкого.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-11",
+      "articleId": "ru-gbif-5331235",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1192666139,
+      "sourceWikitextSha256": "c68de50255a527081f8b5daad5db8fd9bfe1b284f074890526fffa2fc04217a6",
+      "originalSHA1": "53ed916716552dbb790dfe31ca5ef89b66f9c518",
+      "originalSHA256VerifiedOnPC": "02d418bac51ca7f18b2e4855b1c4f0fc9485ae9c537be8e2e44d40524e31a859",
+      "originalBytesVerifiedOnPC": 1593591,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "897e067f3c573011bb9d5c5d45295994bfdcebd798e8bcdaf3c910f0983be010",
+      "bytes": 100426,
+      "dimensions": [
+        1600,
+        1143
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/897e067f3c573011bb9d5c5d45295994bfdcebd798e8bcdaf3c910f0983be010.webp",
+        "sha256": "897e067f3c573011bb9d5c5d45295994bfdcebd798e8bcdaf3c910f0983be010",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Viola_arvensis_kz13.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Viola_arvensis_kz13.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Общий вид и цветок фиалки полевой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-15",
+      "articleId": "ru-gbif-5354537",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1219126885,
+      "sourceWikitextSha256": "0fc19e0f814a58ad12db5e2b95ff529e1ac4b1dc9baaed26379d9c79bf77eb1f",
+      "originalSHA1": "856c331577c2a801eb0b178ea45eb678e2f0e167",
+      "originalSHA256VerifiedOnPC": "0c552ca519c928874a0d5299c584a286453ae5ebe0468d6a5263c34f6fb56c04",
+      "originalBytesVerifiedOnPC": 2461342,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ec38bc8dafd47708fe5b430556f5324b80a052973ffb76717609e0a716cf34cf",
+      "bytes": 105758,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ec38bc8dafd47708fe5b430556f5324b80a052973ffb76717609e0a716cf34cf.webp",
+        "sha256": "ec38bc8dafd47708fe5b430556f5324b80a052973ffb76717609e0a716cf34cf",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chamaecytisus_ruthenicus_Szczodrzeniec_ruski_2024-05-26_03.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Chamaecytisus_ruthenicus_Szczodrzeniec_ruski_2024-05-26_03.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Цветущие побеги ракитника русского.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-18",
+      "articleId": "ru-gbif-3052680",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 904556740,
+      "sourceWikitextSha256": "50d749a91df9969817885a7d52469943994e6725fe5317ccca7a567c395239ce",
+      "originalSHA1": "4d6379689fe1ffc4f5ce89cf2ff98c8ce455dda8",
+      "originalSHA256VerifiedOnPC": "68775472db32da34d9ed1c98e822162df3d3fe152b6b55bf429881a02858ffaa",
+      "originalBytesVerifiedOnPC": 2727379,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "8a5a8e350219fb623e6c542bd21ca3fa8422d5bb95ee0283169561af9e2313b9",
+      "bytes": 179238,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/8a5a8e350219fb623e6c542bd21ca3fa8422d5bb95ee0283169561af9e2313b9.webp",
+        "sha256": "8a5a8e350219fb623e6c542bd21ca3fa8422d5bb95ee0283169561af9e2313b9",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thlaspi_arvense_kz07.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Thlaspi_arvense_kz07.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Побег, листья и соцветия ярутки полевой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-30",
+      "articleId": "ru-gbif-7277831",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1248444929,
+      "sourceWikitextSha256": "ae07d01b581aa5b7f498acc64a935211a2b0a7f51cedcc3768f541d1bf29d0cd",
+      "originalSHA1": "ea19ea7985242bb2e9c0d042e8439938a2cc1c50",
+      "originalSHA256VerifiedOnPC": "c8e96fb3fb03b41d23920e67bfff5ce2dd67e67f0a9698f2f424293c9906d43c",
+      "originalBytesVerifiedOnPC": 2865034,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "97898c0e796cb9ca3d698e8986c34c791c26e5e3c78bb9d6dda1cf7ec23bdbde",
+      "bytes": 315448,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/97898c0e796cb9ca3d698e8986c34c791c26e5e3c78bb9d6dda1cf7ec23bdbde.webp",
+        "sha256": "97898c0e796cb9ca3d698e8986c34c791c26e5e3c78bb9d6dda1cf7ec23bdbde",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ranunculus_polyanthemos_kz02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Ranunculus_polyanthemos_kz02.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Цветущие побеги лютика многоцветкового.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-12",
+      "articleId": "ru-gbif-5341478",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1082590060,
+      "sourceWikitextSha256": "eac0e0bf97107d7552188968c155e75f72e39ffdfb3c6fe8321516e3ec38d43c",
+      "originalSHA1": "9d94169677ca13b9fe826bcd055e1db5e2a04b32",
+      "originalSHA256VerifiedOnPC": "8963d75816e9569cae1ee04ce7071257d27d6a90cfecb1d45280a30c9fb027f2",
+      "originalBytesVerifiedOnPC": 3546792,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "4edc3d6ea9ca19061e491fa630aac802c9387cc15b02d2ad6a7ef308f3ecbb72",
+      "bytes": 137940,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/4edc3d6ea9ca19061e491fa630aac802c9387cc15b02d2ad6a7ef308f3ecbb72.webp",
+        "sha256": "4edc3d6ea9ca19061e491fa630aac802c9387cc15b02d2ad6a7ef308f3ecbb72",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lycopus_europaeus_Karbieniec_pospolity_2016-07-23_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Lycopus_europaeus_Karbieniec_pospolity_2016-07-23_01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Стебель, листья и цветки зюзника европейского.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-42",
+      "articleId": "ru-gbif-3093337",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1277373847,
+      "sourceWikitextSha256": "e809506fa5a2871e14167e827350507b896495a76ecce462d5b8dca12dc1ee70",
+      "originalSHA1": "d435e71183732a0323d53f690f4235c36ccbaad5",
+      "originalSHA256VerifiedOnPC": "920d44cac6dc5409ea5dd9f1c5f87bebfef1824859741f8c17664657273849e3",
+      "originalBytesVerifiedOnPC": 7237120,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1d09f4f6bd4cce00f66ea9d2059072ee71c1f6c4c18d54a7d1e1afc98f4d1876",
+      "bytes": 88416,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/1d09f4f6bd4cce00f66ea9d2059072ee71c1f6c4c18d54a7d1e1afc98f4d1876.webp",
+        "sha256": "1d09f4f6bd4cce00f66ea9d2059072ee71c1f6c4c18d54a7d1e1afc98f4d1876",
+        "author": "Petro Stelte / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Picris-hieracioides-Sitia-Crete-Greece1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Picris-hieracioides-Sitia-Crete-Greece1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Цветочная корзинка горлюхи ястребинковой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-23",
+      "articleId": "ru-gbif-2650999",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1307506454,
+      "sourceWikitextSha256": "eacd821f72c57d89e1a9b0db791a67660abe82b0a3a3adbd8935665397f7daa7",
+      "originalSHA1": "84c82ab5ca62a0465aae2fd8c76d3273c7bdba7f",
+      "originalSHA256VerifiedOnPC": "fc5f58c1c02b1db15422faa05127ef6fb68f1f78985c1f45af3ba2444ade7528",
+      "originalBytesVerifiedOnPC": 7599492,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "a83aaa5f7a82c7b94a6aa21b5cdef4391bf99221a83f910e84214be23963c919",
+      "bytes": 495442,
+      "dimensions": [
+        1152,
+        787
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/a83aaa5f7a82c7b94a6aa21b5cdef4391bf99221a83f910e84214be23963c919.webp",
+        "sha256": "a83aaa5f7a82c7b94a6aa21b5cdef4391bf99221a83f910e84214be23963c919",
+        "author": "Diego Delso / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matteuccia_struthiopteris,_Parque_Adam_Mickiewicz,_Oliwa,_Gdansk,_Polonia,_2013-05-21,_DD_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Matteuccia_struthiopteris%2C_Parque_Adam_Mickiewicz%2C_Oliwa%2C_Gdansk%2C_Polonia%2C_2013-05-21%2C_DD_01.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Зелёные вайи страусника обыкновенного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-45",
+      "articleId": "ru-gbif-5369685",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1272451217,
+      "sourceWikitextSha256": "7134c957f73cccf4911d6fb5060c34ecc30afb76d46eadae815d43d42e4b8935",
+      "originalSHA1": "0fabf27e5cd8e1ef7a50da1357685ee1f451348e",
+      "originalSHA256VerifiedOnPC": "8b2adb1edd23c96a9d74954ff2d9dbfc6bb4ab84ba0523515a1ab0a960289813",
+      "originalBytesVerifiedOnPC": 7772466,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "bb78638fbbc360771c959ab8b4364b69006e0d857723c7ee27d9a73a7817abfb",
+      "bytes": 280422,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/bb78638fbbc360771c959ab8b4364b69006e0d857723c7ee27d9a73a7817abfb.webp",
+        "sha256": "bb78638fbbc360771c959ab8b4364b69006e0d857723c7ee27d9a73a7817abfb",
+        "author": "Qwert1234 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geum_aleppicum_1.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Geum_aleppicum_1.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Листья и цветок гравилата алеппского.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-16",
+      "articleId": "ru-gbif-5410436",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1163450167,
+      "sourceWikitextSha256": "9440a2dbab0f0f1849485b0e8e3e8a9879a9af77acf44485974d6a223bc6bf43",
+      "originalSHA1": "5857cb0d02b61a1154993cb4ae83a408b516e8a2",
+      "originalSHA256VerifiedOnPC": "da9252cb8595a32b688d08deceb83c78198928a59f6d798bdf06b5bf65b09014",
+      "originalBytesVerifiedOnPC": 9462929,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d338299ce5762ee731769faf05b795e83cbf9d73644909907a32fd9ccb3731c3",
+      "bytes": 118292,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/d338299ce5762ee731769faf05b795e83cbf9d73644909907a32fd9ccb3731c3.webp",
+        "sha256": "d338299ce5762ee731769faf05b795e83cbf9d73644909907a32fd9ccb3731c3",
+        "author": "Ivar Leidus / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Campanula_rapunculoides_-_kurekellukas.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Campanula_rapunculoides_-_kurekellukas.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Цветущий побег колокольчика рапунцелевидного.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "nextplant-33",
+      "articleId": "ru-gbif-3189172",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1231500587,
+      "sourceWikitextSha256": "18aacb84e2520f6ad9be0c6fed71113d0c5d05efdb04c0cab69733062c59cfb9",
+      "originalSHA1": "f8a1db65126109b93f2b4c7f9eef6edaed24287f",
+      "originalSHA256VerifiedOnPC": "95b5242cac4cf0a128b2730096e20a8ce9c5038e9509f27582f0506ecd0ffa7c",
+      "originalBytesVerifiedOnPC": 10692645,
+      "originalVisualReviewedIndependently": false,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f39f58a990556e1ca21940f283e4340db7147ec19410338d6d7cf65af0a7b029",
+      "bytes": 292766,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/f39f58a990556e1ca21940f283e4340db7147ec19410338d6d7cf65af0a7b029.webp",
+        "sha256": "f39f58a990556e1ca21940f283e4340db7147ec19410338d6d7cf65af0a7b029",
+        "author": "Donald Hobern from Copenhagen, Denmark / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Epilobium_hirsutum_in_Utterslev_Mose_(19966528789).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Epilobium_hirsutum_in_Utterslev_Mose_%2819966528789%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Соцветия и листья кипрея волосистого.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}

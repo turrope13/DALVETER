@@ -1,0 +1,1 @@
+R97 candidate: R96 14 separately exact audited botanical photographs normalized visual review; raw bytes individually verified on PC. R97 24 independent reviewed descriptive facts and 10 unique summaries. R95 base, 854 facts total. No APK.
