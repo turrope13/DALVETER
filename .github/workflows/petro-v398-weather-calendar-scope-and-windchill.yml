@@ -1,0 +1,135 @@
+name: DALVETER V398 local wind chill and scoped weather lunar calendar regression
+on:
+  push:
+    branches: ['integration/dalveter-v398-weather-calendar-scope-and-windchill-20270101']
+    paths: ['.github/workflows/petro-v398-weather-calendar-scope-and-windchill.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '13b87ced7b03aa5a03e113ea1fc8855a1463bbb1' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual missing calculated metric RED and exact weather UI source changes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 13b87ced7b03aa5a03e113ea1fc8855a1463bbb1
+          test "$(git diff --name-only 1b1b0021119ee66b3e1d395c0d5282be269456e0 HEAD^ | wc -l)" = 7
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53112574061" | jq -e '.head_sha=="23ae04d8bd5347051e3c3b6e520812c7924480bd" and .conclusion=="success"' >/dev/null
+          git checkout --detach 13b87ced7b03aa5a03e113ea1fc8855a1463bbb1
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 336e07f0439cd938faf9a5c494a070dedfbb72f6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = 3edbd967cba66c1b54253435269d2aceefce3551
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt)" = a9021b6a13ed9123d72faade7a4803db86de2f19
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherDerivedMetrics.kt)" = 00a4615dfe626f3d630d3b7cbb08f56926aa80ff
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V394WindChillCalculationTest.kt)" = 727dada942fe53f133e254b44bca91b6a3c7cb6f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V391GfsWindChillPresentationUiTest.kt)" = 5e8a7b6793713056b3ebef3dcd03b5f05600629d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = be3f830fa6200ffe80b371a4ca29f704c7585315
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseWeatherMoonTest.kt)" = e00565a5e8b760d978f9a912c726f09ac3d2ee29
+          cat >/tmp/v398-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={k:int(v) for k,v in (a.split(':') for a in sys.argv[1:])}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,(expected,actual)
+          print('V398_GROUP_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+      - name: Cold wind chill math and fail closed bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V394WindChillCalculationTest
+          python3 /tmp/v398-verify.py V394WindChillCalculationTest:4
+      - name: Actual Home and Weather detail derived value, cache unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V391GfsWindChillPresentationUiTest
+          python3 /tmp/v398-verify.py V391GfsWindChillPresentationUiTest:1
+      - name: Actual old direct regional weather route
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V300DirectGfsAppUiTest
+          python3 /tmp/v398-verify.py V300DirectGfsAppUiTest:1
+      - name: Exact previous GPS consent and Home integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V349DirectGfsGpsRootUiTest.directGpsOptInUsesOnlyGfsCacheAndOffRestoresSelectedRegion
+          python3 /tmp/v398-verify.py V349DirectGfsGpsRootUiTest:1
+      - name: Home and Weather compact typography
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V191ReferenceTypographyUiTest
+          python3 /tmp/v398-verify.py V191ReferenceTypographyUiTest:2
+      - name: Central license access
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.ReleaseV102SettingsLicensesAccessUiTest
+          python3 /tmp/v398-verify.py ReleaseV102SettingsLicensesAccessUiTest:2
+      - name: Direct astronomy UTC civil date and solar boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.DirectAstronomyUtcBoundaryUiTest
+          python3 /tmp/v398-verify.py DirectAstronomyUtcBoundaryUiTest:1
+      - name: Original direct tool geometry on normal and 200 percent fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.SwissDirectToolsVisualReferenceUiTest
+          python3 /tmp/v398-verify.py SwissDirectToolsVisualReferenceUiTest:2
+      - name: Weather lunar route and exact back interaction at 200 percent
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.ReleaseWeatherMoonTest
+          python3 /tmp/v398-verify.py ReleaseWeatherMoonTest:1
+      - name: Dedicated calendar grid list date and regional clock
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V336WeatherMoonCalendarUiTest --tests ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest
+          python3 /tmp/v398-verify.py V336WeatherMoonCalendarUiTest:2 V256WeatherMoonRegionClockUiTest:2
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V398_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V398_WEATHER_CALENDAR_WIND_CHILL_GREEN exact19 historicalModel1 noRawMutation1 noLiveNetwork1 noPackaging1
