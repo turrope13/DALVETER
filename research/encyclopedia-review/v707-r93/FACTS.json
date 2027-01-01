@@ -1,0 +1,411 @@
+{
+  "revision": 93,
+  "facts": [
+    [
+      "bird-common-crane",
+      "Grus grus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Лицевая часть и передняя сторона шеи тёмные, по сторонам головы проходит светлый участок.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/zhuravli"
+    ],
+    [
+      "bird-common-crane",
+      "Grus grus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Высота 115–125 см; размах крыльев может превышать два метра.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/zhuravli"
+    ],
+    [
+      "bird-common-crane",
+      "Grus grus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Питается растительной пищей и небольшими животными, в том числе насекомыми и моллюсками.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/zhuravli"
+    ],
+    [
+      "mammal-eurasian-lynx",
+      "Lynx lynx",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Широкие опушённые лапы распределяют вес на снегу; рисунок пятен на шерсти заметно варьирует.",
+      "https://animaldiversity.org/accounts/Lynx/"
+    ],
+    [
+      "mammal-eurasian-lynx",
+      "Lynx lynx",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Зоологическая сводка приводит длину тела 70–130 см и массу 18–36 кг.",
+      "https://animaldiversity.org/accounts/Lynx_lynx/"
+    ],
+    [
+      "mammal-eurasian-lynx",
+      "Lynx lynx",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Питается различными млекопитающими, включая небольших копытных.",
+      "https://animaldiversity.org/accounts/Lynx_lynx/"
+    ],
+    [
+      "mammals-wild-boar",
+      "Sus scrofa",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Передняя часть тела мощнее задней; поросята имеют продольные светлые полосы, у взрослых окраска темнее.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/kaban"
+    ],
+    [
+      "mammals-wild-boar",
+      "Sus scrofa",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "В региональной сводке отмечены взрослые самцы длиной до 2 м и самки до 1,7 м; это верхние значения, не типичные размеры.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/kaban"
+    ],
+    [
+      "mammals-squirrel",
+      "Sciurus vulgaris",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Задние конечности длиннее передних; окраска меха меняется, зимой шерсть гуще.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/belka-obyknovennaya"
+    ],
+    [
+      "mammals-squirrel",
+      "Sciurus vulgaris",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела до 30 см; хвост 15–20 см.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/belka-obyknovennaya"
+    ],
+    [
+      "mammals-squirrel",
+      "Sciurus vulgaris",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Ест семена хвойных, орехи, жёлуди, ягоды и грибы.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/belka-obyknovennaya"
+    ],
+    [
+      "mammals-otter",
+      "Lutra lutra",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Между пальцами есть перепонки; плотный мех удерживает слой воздуха, уши и ноздри закрываются при нырянии.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/vydra"
+    ],
+    [
+      "mammals-otter",
+      "Lutra lutra",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела до 85 см, хвост около 45 см — примеры из региональной энциклопедии.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/vydra"
+    ],
+    [
+      "mammals-otter",
+      "Lutra lutra",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Основу рациона составляет рыба, также встречаются ракообразные и земноводные.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/vydra"
+    ],
+    [
+      "mammals-badger",
+      "Meles meles",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Тело плотное, ноги короткие и сильные; между тёмными полосами лица проходит светлая полоса.",
+      "https://animaldiversity.org/accounts/Meles_meles/"
+    ],
+    [
+      "mammals-badger",
+      "Meles meles",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина головы и туловища по зоологической сводке 56–90 см.",
+      "https://animaldiversity.org/accounts/Meles_meles/"
+    ],
+    [
+      "mammals-badger",
+      "Meles meles",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Всеяден: ест почвенных беспозвоночных, насекомых, плоды и другие доступные корма.",
+      "https://animaldiversity.org/accounts/Meles_meles/"
+    ],
+    [
+      "mammals-pine-marten",
+      "Martes martes",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Хвост помогает балансировать при передвижении, передние лапы сильные и с развитыми когтями.",
+      "https://animaldiversity.org/accounts/Martes_martes/"
+    ],
+    [
+      "mammals-pine-marten",
+      "Martes martes",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина головы с телом 45–58 см, хвоста 16–28 см по зоологической сводке.",
+      "https://animaldiversity.org/accounts/Martes_martes/"
+    ],
+    [
+      "mammals-pine-marten",
+      "Martes martes",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Предпочитает животную пищу, значительную часть рациона составляют небольшие млекопитающие.",
+      "https://animaldiversity.org/accounts/Martes_martes/"
+    ],
+    [
+      "mammals-stoat",
+      "Mustela erminea",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Туловище вытянуто, лапы короткие; зимний мех в холодном климате белеет.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/gornostaj"
+    ],
+    [
+      "mammals-stoat",
+      "Mustela erminea",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина туловища в региональной сводке 17–32 см, хвоста 6–12 см.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/gornostaj"
+    ],
+    [
+      "mammals-stoat",
+      "Mustela erminea",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Питается преимущественно небольшими грызунами и другими мелкими животными.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/gornostaj"
+    ],
+    [
+      "mammals-weasel",
+      "Mustela nivalis",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Ушки небольшие и округлые, летняя шерсть сверху бурая, снизу светлая; в холодном климате белеет.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/laska"
+    ],
+    [
+      "mammals-weasel",
+      "Mustela nivalis",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "В справочнике длина тела 15–26 см и масса 40–100 г.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/laska"
+    ],
+    [
+      "mammals-weasel",
+      "Mustela nivalis",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Основные корма — мелкие грызуны, особенно полёвки.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/laska"
+    ],
+    [
+      "mammals-polecat",
+      "Mustela putorius",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Голова вытянутая, уши широкие и закруглённые, конечности короткие.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/horki"
+    ],
+    [
+      "mammals-polecat",
+      "Mustela putorius",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина туловища 29–48 см, хвоста 10–15 см в региональном описании.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/horki"
+    ],
+    [
+      "mammals-polecat",
+      "Mustela putorius",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Ест преимущественно мелких млекопитающих и птиц.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/horki"
+    ],
+    [
+      "plants-buckthorn",
+      "Frangula alnus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Молодая кора красновато-бурая с мелкими светлыми отметинками; плоды меняют окраску от красноватой к почти чёрной.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/krushina"
+    ],
+    [
+      "plants-buckthorn",
+      "Frangula alnus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В региональной сводке высота кустарника 1,5–4 м.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/krushina"
+    ],
+    [
+      "plants-buckthorn",
+      "Frangula alnus",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Листопадный кустарник или небольшое дерево.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/krushina"
+    ],
+    [
+      "plants-honeysuckle",
+      "Lonicera xylosteum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Плод шаровидный, листовые пластинки обычно небольшие и вытянутые.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zhimolost"
+    ],
+    [
+      "plants-honeysuckle",
+      "Lonicera xylosteum",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "Обычный тип среды — нижний кустарниковый ярус лиственного или смешанного леса.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zhimolost"
+    ],
+    [
+      "plants-honeysuckle",
+      "Lonicera xylosteum",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Кустарник.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/zhimolost"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "bird-common-crane",
+      "scientificName": "Grus grus",
+      "oldSummary": "Grus grus — крупная птица открытых и заболоченных мест.",
+      "newSummary": "Серый журавль — высокая длинноногая птица с серым оперением и контрастной головой.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/zhuravli"
+      ]
+    },
+    {
+      "id": "mammal-eurasian-lynx",
+      "scientificName": "Lynx lynx",
+      "oldSummary": "Lynx lynx — скрытный лесной хищник.",
+      "newSummary": "Рысь — длинноногая кошка с коротким хвостом и кисточками на ушах.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Lynx/",
+        "https://animaldiversity.org/accounts/Lynx_lynx/"
+      ]
+    },
+    {
+      "id": "mammals-wild-boar",
+      "scientificName": "Sus scrofa",
+      "oldSummary": "Массивное тело, длинное рыло и щетина; не приближайся к выводкам.",
+      "newSummary": "Кабан — массивное животное с длинным рылом и жёсткой щетиной. Не приближайся к выводкам.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/kaban"
+      ]
+    },
+    {
+      "id": "mammals-squirrel",
+      "scientificName": "Sciurus vulgaris",
+      "oldSummary": "Пушистый хвост и цепкие лапы; цвет шерсти изменчив.",
+      "newSummary": "Обыкновенная белка — древесный грызун с пышным хвостом и кисточками на ушах.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/belka-obyknovennaya"
+      ]
+    },
+    {
+      "id": "mammals-otter",
+      "scientificName": "Lutra lutra",
+      "oldSummary": "Вытянутое тело и толстый у основания хвост; наблюдай у воды издали.",
+      "newSummary": "Выдра — полуводное млекопитающее с гибким телом и сильным хвостом; наблюдай издалека.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/vydra"
+      ]
+    },
+    {
+      "id": "mammals-badger",
+      "scientificName": "Meles meles",
+      "oldSummary": "Массивное тело и продольные тёмные полосы на светлой голове.",
+      "newSummary": "Барсук — приземистый зверь с серой шерстью и двумя тёмными полосами на светлой голове.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Meles_meles/"
+      ]
+    },
+    {
+      "id": "mammals-pine-marten",
+      "scientificName": "Martes martes",
+      "oldSummary": "Гибкое тело, пушистый хвост и светлое горловое пятно.",
+      "newSummary": "Лесная куница — ловкий зверь с бурым мехом и выраженным светлым пятном на горле.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Martes_martes/"
+      ]
+    },
+    {
+      "id": "mammals-stoat",
+      "scientificName": "Mustela erminea",
+      "oldSummary": "Удлинённое тело и чёрный кончик хвоста даже при зимней смене окраски.",
+      "newSummary": "Горностай — небольшой представитель куньих; кончик хвоста тёмный и летом, и зимой.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/gornostaj"
+      ]
+    },
+    {
+      "id": "mammals-weasel",
+      "scientificName": "Mustela nivalis",
+      "oldSummary": "Мелкий куньий зверь с коротким хвостом; размеры варьируют.",
+      "newSummary": "Ласка — очень маленький зверь с тонким гибким телом и короткими лапами.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/laska"
+      ]
+    },
+    {
+      "id": "mammals-polecat",
+      "scientificName": "Mustela putorius",
+      "oldSummary": "Тёмное тело и контрастный рисунок морды.",
+      "newSummary": "Лесной хорёк — небольшой тёмный зверь семейства куньих с вытянутым телом.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/horki"
+      ]
+    },
+    {
+      "id": "plants-buckthorn",
+      "scientificName": "Frangula alnus",
+      "oldSummary": "Frangula alnus — кустарник или дерево. Название сверено по ботаническому каталогу; для определения экземпляра нужна отдельная проверка.",
+      "newSummary": "Крушина ломкая — кустарник с блестящими листьями и мелкими округлыми плодами.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/krushina"
+      ]
+    },
+    {
+      "id": "plants-honeysuckle",
+      "scientificName": "Lonicera xylosteum",
+      "oldSummary": "Lonicera xylosteum — растение. Название сверено по ботаническому каталогу; для определения экземпляра нужна отдельная проверка.",
+      "newSummary": "Жимолость лесная — кустарник с округлыми тёмно-красными плодами. Не пробуй неопознанные ягоды.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/zhimolost"
+      ]
+    }
+  ],
+  "photoRecords": 825,
+  "factsTotal": 798,
+  "duplicateSummaryRecords": 0
+}

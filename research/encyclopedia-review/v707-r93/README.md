@@ -1,0 +1,1 @@
+R93: 35 independently source-checked educational facts and twelve clear Russian summaries for mammals, bird and plants; 798 total facts, unchanged 825 photos/724 covers. No sensitive locations, harvest, legal or edibility inference. Source CI pending, no APK or merge.
