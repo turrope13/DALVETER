@@ -1,0 +1,81 @@
+name: DALVETER V364 reviewed Nature active public catalog GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v364-nature-active-catalog-green-20270101']
+    paths: ['.github/workflows/petro-v364-nature-active-catalog-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '118f8004d67dc05872117f1a41528ade03356197' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual stale-reviewed route RED and exact narrow donor
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 118f8004d67dc05872117f1a41528ade03356197
+          test "$(git diff --name-only e613dab556a0e21f849a16427cfbcad81cf2456b HEAD^ | sort | wc -l)" = 5
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53107313562" | jq -e '.head_sha=="4980a07023e40ed6be8af194d5280cf005c5a200" and .conclusion=="success"' >/dev/null
+          git checkout --detach 118f8004d67dc05872117f1a41528ade03356197
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureLibrary.kt)" = 55ffe2d37658c8d6ae7d55feff147d5351eb161c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt)" = a112b9ad77b90214af1a51e490301fe5d933beb0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureCurrentCatalogTest.kt)" = 50edc6b10d7d7bde03526f1f4e28c14e93cffc01
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureCurrentCatalogUiTest.kt)" = 5eecad6835f6c502d73d2c4005831ba158014004
+          cat >/tmp/v364-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={k:int(v) for k,v in (a.split(':') for a in sys.argv[1:])}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,(expected,actual)
+          print('V364_GROUP_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+      - name: Current catalogue eligibility and unchanged immutable original review
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.ReleaseV109NatureCurrentCatalogTest --tests ru.dikora.app.ui.ReleaseV109NatureReviewTest
+          python3 /tmp/v364-verify.py ReleaseV109NatureCurrentCatalogTest:3 ReleaseV109NatureReviewTest:2
+      - name: Actual synthetic revised public catalog route
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.ReleaseV109NatureCurrentCatalogUiTest
+          python3 /tmp/v364-verify.py ReleaseV109NatureCurrentCatalogUiTest:1
+      - name: Preserve original two Nature route and accessibility tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.ReleaseV109NatureLibraryUiTest --tests ru.dikora.app.ui.ReleaseV109NatureLibraryUxA11yUiTest
+          python3 /tmp/v364-verify.py ReleaseV109NatureLibraryUiTest:1 ReleaseV109NatureLibraryUxA11yUiTest:1
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V364_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V364_NATURE_REVIEW_ELIGIBILITY_GREEN exact8 noNewArticleContent1 noPackaging1
