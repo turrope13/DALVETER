@@ -12,15 +12,17 @@ internal sealed interface DynamicalAdmission {
 
 /**
  * Durable admission for a public-point request. Stores only a public region code and deadlines,
- * not GPS, identifiers, responses, or consent. Reserve before dispatch; failed requests still
+ * and one GPS deadline, not coordinates, device identifiers, responses, or consent. Reserve before dispatch; failed requests still
  * consume the local interval. Valid forecasts are independently cached by the guarded repository.
  */
 internal class DynamicalRequestGate(context: Context) {
     companion object {
         const val PREFERENCES_NAME = "dalveter_dynamical_request_gate"
         private const val GLOBAL_KEY = "globalNextAllowedAt"
+        private const val GPS_KEY = "gpsNextAllowedAt"
         private const val GLOBAL_INTERVAL_MS = 15_000L
         private const val REGION_INTERVAL_MS = 300_000L
+        private const val GPS_INTERVAL_MS = 3 * GFS_HOUR_MS
         private val LOCK = Any()
         private var uncertain = false
     }
@@ -43,21 +45,22 @@ internal class DynamicalRequestGate(context: Context) {
         return ok
     }
 
-    @Suppress("UNUSED_PARAMETER")
-    fun reserveGps(now: Long, check: () -> Unit): DynamicalAdmission {
-        check()
-        return DynamicalAdmission.Unavailable
-    }
-
-    @Suppress("UNUSED_PARAMETER")
-    fun deferGps(now: Long, retryAfterRaw: String?): Boolean = false
-
     fun reserve(regionId: String, now: Long, check: () -> Unit): DynamicalAdmission {
         check()
         if (!valid(regionId,now)) return DynamicalAdmission.Unavailable
+        return reserveKey(regionKey(regionId), now, REGION_INTERVAL_MS, check)
+    }
+
+    /** One GPS deadline across all cells; deliberately no cell identity in admission storage. */
+    fun reserveGps(now: Long, check: () -> Unit): DynamicalAdmission {
+        check()
+        if (now !in 1..Long.MAX_VALUE - GPS_INTERVAL_MS) return DynamicalAdmission.Unavailable
+        return reserveKey(GPS_KEY, now, GPS_INTERVAL_MS, check)
+    }
+
+    private fun reserveKey(key: String, now: Long, interval: Long, check: () -> Unit): DynamicalAdmission {
         return synchronized(LOCK) {
             if (uncertain) return@synchronized DynamicalAdmission.Unavailable
-            val key = regionKey(regionId)
             val global = read(GLOBAL_KEY) ?: return@synchronized DynamicalAdmission.Unavailable
             val regional = read(key) ?: return@synchronized DynamicalAdmission.Unavailable
             val deadline = maxOf(global,regional)
@@ -66,7 +69,7 @@ internal class DynamicalRequestGate(context: Context) {
                 return@synchronized DynamicalAdmission.Wait(remaining / 1000L + if (remaining % 1000L == 0L) 0L else 1L)
             }
             check()
-            if (commit(key,now + GLOBAL_INTERVAL_MS,now + REGION_INTERVAL_MS))
+            if (commit(key,now + GLOBAL_INTERVAL_MS,now + interval))
                 DynamicalAdmission.Allowed else DynamicalAdmission.Unavailable
         }
     }
@@ -74,9 +77,17 @@ internal class DynamicalRequestGate(context: Context) {
     /** Respect a provider backoff across all region requests; never shorten existing deadlines. */
     fun defer(regionId: String, now: Long, retryAfterRaw: String?): Boolean {
         if (!valid(regionId,now)) return false
+        return deferKey(regionKey(regionId), now, retryAfterRaw, REGION_INTERVAL_MS)
+    }
+
+    fun deferGps(now: Long, retryAfterRaw: String?): Boolean {
+        if (now !in 1..Long.MAX_VALUE - GPS_INTERVAL_MS) return false
+        return deferKey(GPS_KEY, now, retryAfterRaw, GPS_INTERVAL_MS)
+    }
+
+    private fun deferKey(key: String, now: Long, retryAfterRaw: String?, interval: Long): Boolean {
         return synchronized(LOCK) {
             if (uncertain) return@synchronized false
-            val key = regionKey(regionId)
             val global = read(GLOBAL_KEY) ?: return@synchronized false
             val regional = read(key) ?: return@synchronized false
             val raw = retryAfterRaw?.trim()?.takeIf { it.length in 1..80 }
@@ -86,7 +97,7 @@ internal class DynamicalRequestGate(context: Context) {
                 } ?: Long.MAX_VALUE
             } else {
                 raw?.let { runCatching { ZonedDateTime.parse(it,DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() }.getOrNull() }
-                    ?.takeIf { it >= now } ?: (now + REGION_INTERVAL_MS)
+                    ?.takeIf { it >= now } ?: (now + interval)
             }
             val until = maxOf(now + GLOBAL_INTERVAL_MS,deadline)
             commit(key,maxOf(global,until),maxOf(regional,until))
