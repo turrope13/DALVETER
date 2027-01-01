@@ -6,6 +6,12 @@ internal class DynamicalPointClient(
     private val transport: DynamicalPointTransport,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
+    fun getGps(cell: WeatherGpsCell, check: () -> Unit): WeatherGatewayHttpResult {
+        check()
+        require(cell.kind == WeatherGpsCellKind.GFS)
+        return WeatherGatewayHttpResult.Unavailable(503)
+    }
+
     fun get(regionId: String, check: () -> Unit): WeatherGatewayHttpResult {
         check()
         val started = clock()
