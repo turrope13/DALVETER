@@ -1,0 +1,298 @@
+name: DALVETER V304 readable Home model precision
+on:
+  push:
+    branches: ['integration/dalveter-v304-gfs-home-precision-green-20270101']
+    paths: ['.github/workflows/petro-v304-gfs-home-precision-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'ba32749f0ddd2888fdc340a1c230541e2ebb2fcf' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin one display formatting change and actual prior red
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = ba32749f0ddd2888fdc340a1c230541e2ebb2fcf
+          test "$(git rev-parse HEAD^^)" = ac2b153f6ae91e4401ab9750e695567f3633293e
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53077388330" | jq -e '.head_sha=="c6c180cf403dc26d6fa0a778bf6f5e899199d3f1" and .conclusion=="success"' >/dev/null
+          git checkout --detach ba32749f0ddd2888fdc340a1c230541e2ebb2fcf
+          test "$(git rev-parse HEAD^{tree})" = 99181797db482cc837cc8ddce98b265b03b0ac65
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V298GfsHomePrecisionUiTest.kt)" = 50ca8d537f19c4ae70eaaf06c9f1840332f90256
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherDetailSeries.kt)" = 7a768db202cefbbdff6a4e5d52412f358ef5f4ba
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherGatewayContract.kt)" = 2b6eae87764a91f1d9cff49f6f0019559f664d17
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V281GfsPresentationUiTest.kt)" = f7ecd1b94314b03063c820b2a2e8799c6f55c767
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 60a1190e0c93a3197a08ed1c8639a9cc15b68751
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherHubScreen.kt)" = 83f42c6647d620aef0eadf746fb3155aeb9bd3ee
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V263HourlyControlsUiTest.kt)" = 5c8b517d5b2020efb058b61458fc9acb526dac24
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GfsGatewayDecoder.kt)" = bcf97916dc67cf2e1b0a07714ec8566ea790cc69
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt)" = e57bfe06de83192863e07c7baeab53292f6fcc7a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt)" = a4d30a5917c5473a86e4b0a2791e73be0476578d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = bc85b644b64d53bbd7427f233b326e24136e81e9
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V273GfsGatewayDecoderTest.kt)" = f6e403cd953cef249e60c59b6611c83e91cafba0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V275GfsStorageTest.kt)" = b894058bb540e0f35c3a22459911daf42878c200
+          test "$(git rev-parse HEAD:app/src/test/resources/v273/gfs-kirov-horizon-envelope-v3.json)" = 6615b248c8bcf5c1ecc5a0d94a994b570756c3fd
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = 5985bcfc2ee4f43c8ec68f1168e0b01f4dac2df0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V256WeatherMoonRegionClockUiTest.kt)" = 67537c34cf7238e3d4dd9f94ab18c3d12bedbba2
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/OfflineAstronomyPanelTest.kt)" = 80f9ae39296c5b2ba2d6aff944b48b5d0bd5cd05
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/OfflineAstronomyDateModeTest.kt)" = 3efac8638e3ec00f469d5116342ed3aa28de62a9
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV102HomeWeatherShellUiTest.kt)" = 3ab8f4bb6b57f38a0783e56fa39ee392a5a629e7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V146WeatherModernUiTest.kt)" = d0a2827656d8849255035e4d1c84f61d05ae1966
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V149WeatherConnectionUiTest.kt)" = 210f9374d64cb54a94c087e6d2aef784a357bafd
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V154GpsWeatherUiTest.kt)" = c97bd2af5d1e25c14d4e2b32d9d477b915bd4419
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V163CompactVisualUiTest.kt)" = a0199754d819f10099fd233381845d25111cdbcc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V169ReferenceDensityUiTest.kt)" = 78a8aac1e1691e1674c650c865af86596883dc88
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V182ReferenceViewportUiTest.kt)" = c00a5200d67bc9b3cc4974b23d61e743f21c388c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V191ReferenceTypographyUiTest.kt)" = 9bc877ccdca41f60c6b13c5816470c78b4a115d1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V201HomeButtonUiTest.kt)" = 9ff408d3fab98b2407117fd0181bc018cb9a4a72
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V212ReferenceAlignmentUiTest.kt)" = adb31804372dee47da12d46518e46caa2e455dfe
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V238HomeNoDataUiTest.kt)" = cf0323b1f63b7c47bb2e91e1e8f908568fa14ede
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V246GpsWeeklyPriorityUiTest.kt)" = 7389ade68efb2fb2dd345121d2234fd3262e1477
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherHubChartLayoutTest.kt)" = 3f3c1fbb4eeecdfc8030835db25ff532a3ba1622
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherHubLiveClockUiTest.kt)" = 9ecc5b30c49032d86d4cedb1eb2751f8aa7dd13a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherHubScreenComposeTest.kt)" = 0c1bb19d90e410a7da24a6222ca444afb0586df7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V251WeatherCentralCreditsUiTest.kt)" = 85f5912004e3cae94e9009e8c29db39254f327ef
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherCredits.kt)" = 6ec2a8c0ed257bf25f40b6da188aef4c241e82c9
+          test "$(git rev-parse HEAD:research/weather-gemini-v2/gateway/region_sqlite.py)" = 9834694ea7b7c2100328911021cc20a4b6ffcf9d
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          cat > /tmp/v304-data.txt <<'EOF'
+          ru.dikora.app.data.weather.V281GfsPreparationTest|queuedPublicRegionIsPreparingNotErrorOrInventedData
+          ru.dikora.app.data.weather.V281GfsPreparationTest|consentAndSelectionRemainGuardedForGfs
+          ru.dikora.app.data.weather.V281GfsPreparationTest|metAndGfsSchemasDoNotCrossAndWrongRegionCannotPersist
+          ru.dikora.app.data.weather.V279GfsGuardedBridgeTest|explicitGfsBridgeCommitsActualPublicRegionWithoutMetImpersonation
+          ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest|canonicalWeatherMediaMergeRejectedBeforeAccess
+          ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest|canonicalWeatherMediaReplaceRejectedBeforeAccess
+          ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest|danglingWeatherReferenceMergeRejectedWithoutWrites
+          ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest|danglingWeatherReferenceReplaceRejectedWithoutWrites
+          ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest|sameIdAndExistingVerifiedReferenceCanRestoreMetadataWithoutMediaWrite
+          ru.dikora.app.data.backup.C007WeatherPhotoPreflightTest|sameOwnerWithTruncatedJpegCannotRestoreMetadata
+          ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest|canonicalWeatherPhotoRestoreCannotReportDanglingSuccess
+          ru.dikora.app.data.backup.C007WeatherPortablePhotoApplyTest|metadataOnlyWeatherExportCanApplyToIndependentStore
+          ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest|networkLossAfterTransformCannotPersist
+          ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest|noRevocationCommitsValidSyntheticMet
+          ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest|revokeAfterTransformCannotPersist
+          ru.dikora.app.data.weather.MetCityConsentCommitBoundaryTest|revokeBeforeTransformCannotPersist
+          ru.dikora.app.data.weather.OfflineAstronomyMoonTest|illuminationUsesTheSameYearGateAsPhase
+          ru.dikora.app.data.weather.OfflineAstronomyMoonTest|newMoonIsDarkAndFullMoonIsBright
+          ru.dikora.app.data.weather.OfflineAstronomyMoonTest|oppositeDatelineLongitudesAreNotTheSameSolarDate
+          ru.dikora.app.data.weather.V148ActualWeatherReceiptTest|realGatewayPayloadDecodesAndPersistsWithoutInventedMetrics
+          ru.dikora.app.data.weather.V148ActualWeatherReceiptTest|realPayloadForDifferentRegionIsNotPersisted
+          ru.dikora.app.data.weather.V228WeatherStaleGatewayTest|explicitExpiredReceiptIsStoredAsHistoryOnEmptyInstall
+          ru.dikora.app.data.weather.V228WeatherStaleGatewayTest|inconsistentFreshnessForeignLocationAndOldReceiptRejected
+          ru.dikora.app.data.weather.V228WeatherStaleGatewayTest|revokedHistoricalResponseCannotPersist
+          ru.dikora.app.data.weather.V228WeatherStaleGatewayTest|usableCurrentCacheNeverFetchesHistoricalResponse
+          ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest|revocationInsideStorageTransactionCannotPersistNewForecast
+          ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest|unchangedConsentAllowsOtherwiseIdenticalNewForecast
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|ambiguousMapLocationsCannotBeSaved
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|cancellationDoesNotBecomeAnErrorFallbackOrSaveLateProviderData
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|changedRegionWhileOfflineCancelsPendingRefresh
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|conflictingAndStaleForecastCannotReplaceCurrentCache
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|corruptedMetMetadataDoesNotOverwriteSnapshot
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|corruptedMetadataNeverAuthorizesPhotoDeletion
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|delayedForecastCannotOverwriteNewerCacheOrChangedLocation
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|delayedResponseCannotReplaceConcurrentCommitWithEarlierReceipt
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|exceptionAfterReopenKeepsStaleCacheAndDoesNotExposeTransportDetails
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|exhaustedWeatherVersionsNeverWrapOrDecrease
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|forecastForAnotherLocationIsRejectedAndCacheIsIdentified
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|freshCacheIsReusedUntilExactExpiryThenOfflineFallbackPreservesTimestamps
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|malformedForecastArrayAndSchemaArePreserved
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|metValidatorPersistsWithForecastAndIsRemovedWithPlace
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|newObservationCannotClaimAbsentPhoto
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|newObservationCannotClaimDirectoryAsPhoto
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|noCacheReturnsOriginalFailureAndDoesNotCreateForecast
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|rejectedSaveReturnsExplicitErrorWithUnchangedLastGoodForecast
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|renamedMapPlaceWithoutCoordinatesInvalidatesOnlyItsOwnForecast
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|selectionRoundTripInvalidatesInFlightResultButKeepsFavoriteAndPhoto
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|sharedPhotoSurvivesReplacementAndLastReferenceControlsDeletion
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|sixHourRainSurvivesReopeningWithoutCreatingHourlyRain
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|staleObservationCannotOverwriteOrRecreateDeletedRecord
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|unchangedObservationKeepsRevisionAcrossRepositoryReopen
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|validatedNetworkRefreshesOnceThenReusesCache
+          ru.dikora.app.data.weather.WeatherDataIntegrityTest|weatherPhotoDeletionRejectsDirectoriesAndInvalidNames
+          ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest|consentRevocationMidFlightPreventsDurableCommit
+          ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest|rateLimitedFallsBackToStaleCacheWithoutOverwriting
+          ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest|regionSwitchABAPreventsStaleCommitAndPreservesFavorites
+          ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest|revalidationExtendsOnlyExpiryWithoutReplacingReceiptOrData
+          ru.dikora.app.data.weather.WeatherGatewayCommitBoundaryTest|revoked429ResponseDoesNotReturnOldSelection
+          ru.dikora.app.data.weather.WeatherGatewayContractTest|all83RegionsHaveValidIanaTimezones
+          ru.dikora.app.data.weather.WeatherGatewayContractTest|classifierNeverInventsSunOrRainWhenMetricsAbsent
+          ru.dikora.app.data.weather.WeatherGatewayContractTest|decodesValidV2EnvelopeAndPreservesSixHourPrecipWithoutInventingHourly
+          ru.dikora.app.data.weather.WeatherGatewayContractTest|precipitationAmountDoesNotEstablishSnowOrRainType
+          ru.dikora.app.data.weather.WeatherGatewayContractTest|rejectsUnknownSchemaTruncatedJsonFutureReceiptAndCoordinateMismatch
+          ru.dikora.app.data.weather.WeatherGatewayContractTest|transportRejectsDirectMetPlainHttpAndQueryStrings
+          ru.dikora.app.data.weather.WeatherGatewayContractTest|v2RejectsForeignMetadataConflictingAliasesAndExpiredCurrentFlag
+          ru.dikora.app.data.weather.WeatherGatewayRealStorageRegressionTest|gatewayCancellationAfterResponsePreservesReopenedSnapshot
+          ru.dikora.app.data.weather.WeatherGatewayRealStorageRegressionTest|gatewayRoundTripPreservesSimultaneousTraceAndSixHourAmountAndReusesCache
+          ru.dikora.app.data.weather.WeatherGpsCellTest|canonicalCellsNeverIncludeRawGps
+          ru.dikora.app.data.weather.WeatherGpsCellTest|gpsSelectionRequiresAllPermissionsAndFreshCellOtherwiseSelectedRegion
+          ru.dikora.app.data.weather.WeatherGpsCellTest|v3CellIsBoundToCoordinatesAndSourceWithMissingMetricsPreserved
+          ru.dikora.app.data.weather.WeatherGpsStorageTest|gpsOneSlotCacheReopensAndDoesNotMutateRegionOrPersonalWeather
+          ru.dikora.app.data.weather.WeatherGpsStorageTest|gpsTransportUsesOnlyCanonicalCellAndPinnedOwnerHost
+          ru.dikora.app.data.weather.WeatherGpsStorageTest|revokedOrWrongCellResponseDoesNotReplaceLastSaved
+          ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest|positiveZeroLegacyCacheKeepsOrdinaryFieldsAndFavoriteWrite
+          ru.dikora.app.data.weather.WeatherLegacyCacheZeroMigrationTest|signedZeroLegacyCacheAllowsUnrelatedFavoriteWriteWithoutLoss
+          ru.dikora.app.data.weather.WeatherOutlookTest|changingZoneRegroupsSamplesAcrossMidnightWithoutInventingCoverage
+          ru.dikora.app.data.weather.WeatherOutlookTest|invalidMetricOrWrongRegionCannotEnterMetCache
+          ru.dikora.app.data.weather.WeatherOutlookTest|solarEventsRespectCivilDateAcrossAntimeridianAndMissingPolarSupport
+          ru.dikora.app.data.weather.WeatherOutlookTest|staleIsHistoryAndFutureReceiptOrOtherRegionIsRejected
+          ru.dikora.app.data.weather.WeatherPrecipitationChartSeriesTest|hourlySeriesUsesOnlyKnownOneHourValuesAndKeepsTimeGaps
+          ru.dikora.app.data.weather.WeatherPrecipitationChartSeriesTest|sixHourFallbackNeverIncludesTheOneHourValueOrFillsNull
+          ru.dikora.app.data.weather.WeatherPrecipitationChartSeriesTest|traceAndTrueZeroUseTheirActualMaximumAndInvalidValuesAreNotPoints
+          ru.dikora.app.data.weather.WeatherUncertainWriteTest|failedCommitCannotAuthorizePhotoDeletionOrAnotherWriter
+          ru.dikora.app.data.weather.V273GfsGatewayDecoderTest|actualFullHorizonDecodesAsDistinctProviderWithoutInventingValues
+          ru.dikora.app.data.weather.V273GfsGatewayDecoderTest|wrongSourceRegionGridLicenseOrFreshnessFailsClosed
+          ru.dikora.app.data.weather.V275GfsStorageTest|roundTripPreservesGfsMetadataAndExistingMetCacheWithoutCoordinateSubstitution
+          EOF
+          cat > /tmp/v304-weather.txt <<'EOF'
+          ru.dikora.app.ui.V298GfsHomePrecisionUiTest|realGfsHomeUsesReadableTenthsWithoutChangingStoredPrecision
+          ru.dikora.app.ui.V281GfsPresentationUiTest|gfsCreditIsCentralAndRealForecastRemainsVisible
+          ru.dikora.app.ui.V281GfsPresentationUiTest|actualGfsAverageCloudIsSelectableNotInstantCloud
+          ru.dikora.app.ui.V281GfsPresentationUiTest|centralCreditsIncludeExactGfsAttributionAndLicense
+          ru.dikora.app.ui.ReleaseV102SettingsLicensesAccessUiTest|settingsOpensNaturalEarthRawNoticeAndReturns
+          ru.dikora.app.ui.ReleaseV102SettingsLicensesAccessUiTest|compactSettingsLicenseRouteUsesActual320dpAnd200PercentConfiguration
+          ru.dikora.app.ui.V263HourlyControlsUiTest|hourlyControlsFitPhoneWidthAndEveryMetricIsReachable
+          ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest|actualMountedHomeReclassifiesAtExpiryAndHidesFutureReceiptThenRecovers
+          ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest|actualPickerChangesRegionWithoutShowingCachedForeignValues
+          ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest|emptyCacheCompletesActualLocalReadAndOpensHub
+          ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest|staleFutureOnlyCacheKeepsCreditButDoesNotDisplayFutureSampleAsHistorical
+          ru.dikora.app.ui.ReleaseV102HomeWeatherShellUiTest|validDecodedCacheShowsSourceTraceAndIndependentFieldsInActualShell
+          ru.dikora.app.ui.ReleaseV104VisualUiTest|compactEditorialHeroAndPhotoCatalogAreRealNavigation
+          ru.dikora.app.ui.ReleaseV2HomeScreenTest|curatedNewsHasOrderedUniqueTrustedSources
+          ru.dikora.app.ui.ReleaseV2HomeScreenTest|homeShowsHonestWeatherAndOpensOnlyExplicitSource
+          ru.dikora.app.ui.ReleaseWeatherMoonTest|moonFromHomeReturnsToWeatherThenHome
+          ru.dikora.app.ui.V145HomeModernUiTest|activeHomeHasOnlyWeatherAndNewsAndPreparationMovesToMapTools
+          ru.dikora.app.ui.V145HomeModernUiTest|compactWeatherUsesExplicitDetailActionWithoutInventingForecast
+          ru.dikora.app.ui.V145HomeModernUiTest|newsRowsOpenLocalDetailsButOnlyExplicitSourceOpensUrl
+          ru.dikora.app.ui.V146WeatherModernUiTest|compactCurrentWeatherStackKeepsKnownMetricsAndDetailTabs
+          ru.dikora.app.ui.V146WeatherModernUiTest|currentWeatherUsesEqualMetricCellsAndActualSourceValues
+          ru.dikora.app.ui.V149WeatherCancellationUiTest|cancelForegroundRequestNeverCommitsLateCapturedForecast
+          ru.dikora.app.ui.V149WeatherConnectionUiTest|regionFetchRequiresConsentAndHomeReusesActualDecodedCache
+          ru.dikora.app.ui.V154GpsWeatherUiTest|deniedGpsPermissionDoesNotAcquireOrFetch
+          ru.dikora.app.ui.V154GpsWeatherUiTest|gpsConsentLoadsOneCoarseForecastAndOffRestoresSelectedRegion
+          ru.dikora.app.ui.V154GpsWeatherUiTest|presentationNeverRelabelsForeignOrFutureCells
+          ru.dikora.app.ui.V154GpsWeatherUiTest|revokingGpsDuringFetchKeepsDedicatedCacheEmpty
+          ru.dikora.app.ui.V155ReferenceWeatherUiTest|nowHasInlineHourlyPreviewBeforeWeeklyAndMoon
+          ru.dikora.app.ui.V156HomeReferenceUiTest|weatherPhotoSharesPanelWithStatusInsteadOfSeparateBanner
+          ru.dikora.app.ui.V158WeatherReferenceUiTest|brandedWeatherShowsFiveReachableTabsAndEqualThreeMetricCells
+          ru.dikora.app.ui.V163CompactVisualUiTest|detailedForecastShowsDataBeforeFullCredit
+          ru.dikora.app.ui.V163CompactVisualUiTest|homeCompactCreditRemainsAccessible
+          ru.dikora.app.ui.V165SystemChromeUiTest|appThemeControlsStatusAndNavigationIconContrast
+          ru.dikora.app.ui.V169ReferenceDensityUiTest|detailShowsCompactCurrentAndHourlyPreviewWithoutFirstScroll
+          ru.dikora.app.ui.V169ReferenceDensityUiTest|homeHeroAndThreeNewsRowsFitReferenceViewport
+          ru.dikora.app.ui.V171ReferenceGraphUiTest|confirmedHourlyConditionsAndCompactGraphMatchReference
+          ru.dikora.app.ui.V182ReferenceViewportUiTest|completeWeatherOverviewFitsTheFirstViewport
+          ru.dikora.app.ui.V191ReferenceTypographyUiTest|detailedWeatherUsesCompactPillAndStillShowsCredit
+          ru.dikora.app.ui.V191ReferenceTypographyUiTest|homeSingleStatusPillLeavesSourceDisclosureBelowWeatherMetrics
+          ru.dikora.app.ui.V201HomeButtonUiTest|detailsLabelHasSafeInsetInsideClickableButton
+          ru.dikora.app.ui.V212ReferenceAlignmentUiTest|homeDetailActionMatchesReferenceSingleLineWithCredit
+          ru.dikora.app.ui.V212ReferenceAlignmentUiTest|hourlyHeaderAndBothPlotsHaveSharedHorizontalExtent
+          ru.dikora.app.ui.V212ReferenceAlignmentUiTest|missingGustAndFeelsLikeUseHonestSymmetricSlots
+          ru.dikora.app.ui.V238HomeNoDataUiTest|chosenRegionWithoutForecastShowsNoDataAndRealReason
+          ru.dikora.app.ui.V246GpsWeeklyPriorityUiTest|freshGpsWeekDoesNotInheritStaleRegionAndRegionalFallbackStillHidesFuture
+          ru.dikora.app.ui.V248ReferenceTemperatureAxisUiTest|smallTemperatureRangeHasDistinctReadableAxisLabels
+          ru.dikora.app.ui.V251WeatherCentralCreditsUiTest|metAttributionLivesInSettingsWithoutCrowdingHomeOrDetail
+          ru.dikora.app.ui.WeatherHubChartLayoutTest|narrowWidthAnd200PercentFontUseConfigurationTable
+          ru.dikora.app.ui.WeatherHubChartLayoutTest|wideDaylightChartsStackWithoutOverlap
+          ru.dikora.app.ui.WeatherHubChartLayoutTest|wideNightChartsStackWithoutOverlap
+          ru.dikora.app.ui.WeatherHubChartLayoutTest|wideSixHourFallbackChartUsesItsOwnPeriodAndTrueTraceMaximum
+          ru.dikora.app.ui.WeatherHubChartLayoutTest|wideWidthAt200PercentFontStillUsesConfigurationTable
+          ru.dikora.app.ui.WeatherHubEntryUiTest|homeOpensActualOfflineWeatherAndReturnsWithoutNewBottomTab
+          ru.dikora.app.ui.WeatherHubLiveClockUiTest|mountedCacheBecomesHistoricalAtExactExpiryWithoutRefresh
+          ru.dikora.app.ui.WeatherHubLiveClockUiTest|mountedCacheWithFutureReceiptHidesNumbersAcrossTabsAndRecovers
+          ru.dikora.app.ui.WeatherHubScreenComposeTest|cachedForecastKeepsCreditsPeriodsAndHourlyTargetsWithoutInventingValues
+          ru.dikora.app.ui.WeatherHubScreenComposeTest|offlineBannerOffersOnlyRealLocalActionsAndConfiguredControlStillWorks
+          ru.dikora.app.ui.WeatherHubScreenComposeTest|staleStateNeverClaimsCurrentWeatherAndSwitchesTabsAt200PercentFont
+          ru.dikora.app.ui.screens.WeatherDetailSeriesTest|RussianNumbers
+          ru.dikora.app.ui.screens.WeatherDetailSeriesTest|broadReferenceAxisMatchesTwoDegreeGrid
+          ru.dikora.app.ui.screens.WeatherDetailSeriesTest|centersUseAllSlotsIncludingMissingEndpoints
+          ru.dikora.app.ui.screens.WeatherDetailSeriesTest|constantTemperatureIsInsideReadableAxis
+          ru.dikora.app.ui.screens.WeatherDetailSeriesTest|daylightSavingAndRegionalMidnight
+          ru.dikora.app.ui.screens.WeatherDetailSeriesTest|fractionalNegativeAxisEnclosesSamplesWithoutDuplicateLabels
+          ru.dikora.app.ui.screens.WeatherDetailSeriesTest|narrowReferenceAxisLabelsAreDistinctAndEncloseSamples
+          ru.dikora.app.ui.screens.WeatherDetailSeriesTest|noBridgeAcrossAMissingHourOrValue
+          ru.dikora.app.ui.screens.WeatherDetailSeriesTest|sparsePointsDoNotExtendTheSelectedPeriod
+          EOF
+          cat > /tmp/v304-astro.txt <<'EOF'
+          ru.dikora.app.ui.OfflineAstronomyDateModeTest|explicitUtcUsesCalendarDateWhileDefaultKeepsSolarDate
+          ru.dikora.app.ui.OfflineAstronomyDateModeTest|polarUnknownTimeStillHasNoNumericSunriseAndMoonRemainsAvailable
+          ru.dikora.app.ui.OfflineAstronomyPanelTest|selectTimezoneAndDate
+          ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest|moonDefaultsToSelectedRegionClockAndAllowsManualZone
+          ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest|moonUsesResolvedRegionZoneMissingFromStandaloneDefaults
+          EOF
+          cat > /tmp/v304-news.txt <<'EOF'
+          ru.dikora.app.ui.V190RegionalNewsUiTest|actualAstrakhanProfileShowsFederalBeforeMatchingRegionalItem
+          ru.dikora.app.ui.V190RegionalNewsUiTest|actualTatarstanProfileDoesNotMixAstrakhanOrFarEast
+          ru.dikora.app.ui.V190RegionalNewsUiTest|noProfileRegionShowsFederalOnlyWithoutForeignRegionalNews
+          ru.dikora.app.ui.V192NewsPolicyTest|everyEntryHasConsistentScopeEvidenceAndDatedSource
+          ru.dikora.app.ui.V192NewsPolicyTest|regionIdsMatchExactSubjectsAndNeverInferWholeBasinOrMoscowCity
+          ru.dikora.app.ui.V192NewsPolicyTest|scopeThenEditorialImportanceThenDateThenIdControlsOrder
+          ru.dikora.app.ui.V192NewsRegionSwitchUiTest|changingProfileRefreshesNewsIndependentlyOfWeatherRegion
+          EOF
+          cat >/tmp/v304-validate.py <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          expected={tuple(line.strip().split('|',1)) for line in open(sys.argv[1],encoding='utf-8') if line.strip()}
+          actual=set()
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml'):
+              for c in ET.parse(f).getroot().findall('testcase'):
+                  key=(c.attrib['classname'],c.attrib['name'])
+                  assert key not in actual,key
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+                  actual.add(key)
+          assert actual==expected,(len(actual),len(expected),sorted(actual-expected),sorted(expected-actual))
+          print('V304_GROUP_GREEN '+sys.argv[1]+' exact'+str(len(actual))+' noPackaging1')
+          PY
+      - name: Exact weather and settings 67 tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=/tmp/v304-weather.txt
+          mapfile -t classes < <(cut -d'|' -f1 "$expected" | LC_ALL=C sort -u)
+          args=()
+          for cls in "${classes[@]}"; do args+=(--tests "$cls"); done
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest "${args[@]}"
+          python3 /tmp/v304-validate.py "$expected"
+          test ! -d app/build/outputs/apk
+      - name: Exact news 7 tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=/tmp/v304-news.txt
+          mapfile -t classes < <(cut -d'|' -f1 "$expected" | LC_ALL=C sort -u)
+          args=()
+          for cls in "${classes[@]}"; do args+=(--tests "$cls"); done
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest "${args[@]}"
+          python3 /tmp/v304-validate.py "$expected"
+          test ! -d app/build/outputs/apk
+      - name: Lint, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V304_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V304_AGGREGATE_GREEN exact74 noPackaging1
