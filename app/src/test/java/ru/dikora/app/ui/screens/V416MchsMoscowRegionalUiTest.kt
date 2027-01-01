@@ -33,6 +33,7 @@ class V416MchsMoscowRegionalUiTest {
     private class Access(private val snapshot:MchsNewsSnapshot):MchsNewsAccess {
         val reads=AtomicInteger()
         val fetches=AtomicInteger()
+        val cancelled=AtomicInteger()
         val gate=AtomicReference<(() -> Boolean)?>(null)
         override suspend fun readCached():MchsNewsState {
             reads.incrementAndGet()
@@ -41,7 +42,7 @@ class V416MchsMoscowRegionalUiTest {
         override suspend fun refreshExplicit(isStillAllowed:()->Boolean):MchsNewsState {
             gate.set(isStillAllowed)
             fetches.incrementAndGet()
-            awaitCancellation()
+            try { awaitCancellation() } finally { cancelled.incrementAndGet() }
         }
     }
 
@@ -82,8 +83,9 @@ class V416MchsMoscowRegionalUiTest {
         compose.onNodeWithTag("mchs-news-regional-tab").performClick()
         compose.waitUntil(5_000){tatarstan.fetches.get()==1}
         compose.runOnIdle { region="RU-MOS" }
-        compose.waitUntil(5_000){tatarstan.gate.get()?.invoke()==false}
         compose.onNodeWithTag("mchs-news-regional-tab").assertTextContains("Московская область",substring=true)
+        compose.waitUntil(5_000){tatarstan.gate.get()?.invoke()==false}
+        compose.waitUntil(5_000){tatarstan.cancelled.get()==1}
         compose.onNodeWithTag("mchs-news-item-$tatarstanUrl").assertDoesNotExist()
         compose.onNodeWithTag("mchs-news-item-$moscowUrl").assertDoesNotExist()
         compose.runOnIdle { assertEquals(0,moscow.reads.get());assertEquals(0,moscow.fetches.get());assertEquals(1,federal.fetches.get()) }
@@ -91,8 +93,9 @@ class V416MchsMoscowRegionalUiTest {
         compose.waitUntil(5_000){moscow.fetches.get()==1}
         compose.onNodeWithTag("mchs-news-item-$moscowUrl").assertExists()
         compose.runOnIdle { region="RU-TVE" }
-        compose.waitUntil(5_000){moscow.gate.get()?.invoke()==false}
         compose.onNodeWithTag("mchs-news-regional-tab").assertIsNotEnabled()
+        compose.waitUntil(5_000){moscow.gate.get()?.invoke()==false}
+        compose.waitUntil(5_000){moscow.cancelled.get()==1}
         compose.onNodeWithTag("mchs-news-item-$moscowUrl").assertDoesNotExist()
         compose.runOnIdle { assertEquals(1,federal.fetches.get());assertEquals(1,tatarstan.fetches.get());assertEquals(1,moscow.fetches.get()) }
     }

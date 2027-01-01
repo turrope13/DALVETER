@@ -32,6 +32,7 @@ class V412MchsRegionalNewsUiTest {
     private class Access(private val snapshot:MchsNewsSnapshot):MchsNewsAccess {
         val reads=AtomicInteger()
         val fetches=AtomicInteger()
+        val cancelled=AtomicInteger()
         val gate=AtomicReference<(() -> Boolean)?>(null)
         override suspend fun readCached():MchsNewsState {
             reads.incrementAndGet()
@@ -40,7 +41,7 @@ class V412MchsRegionalNewsUiTest {
         override suspend fun refreshExplicit(isStillAllowed:()->Boolean):MchsNewsState {
             gate.set(isStillAllowed)
             fetches.incrementAndGet()
-            awaitCancellation()
+            try { awaitCancellation() } finally { cancelled.incrementAndGet() }
         }
     }
 
@@ -100,8 +101,10 @@ class V412MchsRegionalNewsUiTest {
         compose.onNodeWithTag("mchs-news-regional-tab").performClick()
         compose.waitUntil(5_000){regional.fetches.get()==1}
         compose.runOnIdle { region="RU-TVE" }
-        compose.waitUntil(5_000){regional.gate.get()?.invoke()==false}
+        // Synchronize on the actual changed UI before polling the retired request's token.
         compose.onNodeWithTag("mchs-news-regional-tab").assertIsNotEnabled()
+        compose.waitUntil(5_000){regional.gate.get()?.invoke()==false}
+        compose.waitUntil(5_000){regional.cancelled.get()==1}
         compose.onNodeWithTag("mchs-news-item-$regionalUrl").assertDoesNotExist()
         compose.runOnIdle { assertEquals(1,federal.fetches.get());assertEquals(1,regional.fetches.get()) }
         compose.runOnIdle { region="RU-TA" }

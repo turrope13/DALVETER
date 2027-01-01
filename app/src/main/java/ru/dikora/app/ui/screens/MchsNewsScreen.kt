@@ -39,6 +39,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
 
 private val mchsNewsTimeFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm", Locale.ROOT)
     .withZone(ZoneId.of("Europe/Moscow"))
@@ -47,6 +48,25 @@ private fun mchsNewsTime(millis: Long): String =
     mchsNewsTimeFormat.format(Instant.ofEpochMilli(millis)) + " МСК"
 
 private data class MchsNewsSelection(val source: MchsNewsSource, val refreshOnMount: Boolean)
+
+/** A committed publisher mount, distinct even on re-entry to the same publisher.
+ * The atomic flag is read by IO admission checks; bind/revoke run on the UI thread.
+ */
+internal class MchsNewsRouteLease {
+    private val current = AtomicBoolean(false)
+    private var cancel: (() -> Unit)? = null
+
+    fun activate() { current.set(true) }
+    fun isCurrent(): Boolean = current.get()
+    fun bindCancel(action: () -> Unit) { cancel = action }
+    fun clearCancel() { cancel = null }
+    fun revoke() {
+        current.set(false)
+        val action = cancel
+        cancel = null
+        action?.invoke()
+    }
+}
 
 /** Central publisher first; selected regional publisher is mounted only by explicit selection. */
 @Composable
@@ -65,9 +85,20 @@ internal fun MchsNewsHubRoute(
     SideEffect { if (selected != active) selected = active }
     val access = if (active.source != MchsNewsSource.FEDERAL && regionalAccess != null)
         regionalAccess else federalAccess
+    val lease = remember(active.source, access) { MchsNewsRouteLease() }
+    val currentLease = remember { AtomicReference<MchsNewsRouteLease?>(null) }
+    DisposableEffect(lease) {
+        // Revoke the old publisher before the new child's cache/refresh work starts.
+        currentLease.getAndSet(lease)?.revoke()
+        lease.activate()
+        onDispose {
+            lease.revoke()
+            currentLease.compareAndSet(lease, null)
+        }
+    }
     key(active.source) {
         MchsNewsRoute(
-            access = access, onBack = onBack, source = active.source,
+            access = access, onBack = onBack, source = active.source, sourceLease = lease,
             shouldRefreshOnMount = active.refreshOnMount,
             selectedRegionId = selectedRegionId, regionalSource = regionalSource,
             onSelectSource = { target ->
@@ -88,6 +119,7 @@ internal fun MchsNewsRoute(
     selectedRegionId: String? = null,
     regionalSource: MchsNewsSource? = null,
     onSelectSource: ((MchsNewsSource) -> Unit)? = null,
+    sourceLease: MchsNewsRouteLease? = null,
 ) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
@@ -108,11 +140,11 @@ internal fun MchsNewsRoute(
     }
 
     fun refresh() {
-        if (loading || !allowed.get()) return
+        if (loading || !allowed.get() || sourceLease?.isCurrent() == false) return
         val ticket = generation.incrementAndGet()
         loading = true
         request = scope.launch {
-            val admitted = { allowed.get() && generation.get() == ticket }
+            val admitted = { allowed.get() && generation.get() == ticket && sourceLease?.isCurrent() != false }
             try {
                 val result = access.refreshExplicit(admitted)
                 if (admitted()) state = result
@@ -129,7 +161,8 @@ internal fun MchsNewsRoute(
         }
     }
 
-    DisposableEffect(lifecycle, access) {
+    DisposableEffect(lifecycle, access, sourceLease) {
+        sourceLease?.bindCancel { stop() }
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_RESUME -> allowed.set(true)
@@ -140,11 +173,12 @@ internal fun MchsNewsRoute(
         lifecycle.addObserver(observer)
         onDispose {
             lifecycle.removeObserver(observer)
+            sourceLease?.clearCancel()
             stop()
         }
     }
 
-    LaunchedEffect(lifecycle, access) {
+    LaunchedEffect(lifecycle, access, sourceLease) {
         val ticket = generation.get()
         val cached = try {
             access.readCached()
@@ -154,7 +188,7 @@ internal fun MchsNewsRoute(
             MchsNewsState(status = MchsNewsStatus.UNAVAILABLE)
         }
         // A foreground departure during cache IO must not schedule its initial request later.
-        if (generation.get() == ticket) {
+        if (generation.get() == ticket && sourceLease?.isCurrent() != false) {
             state = cached
             loading = false
             if (shouldRefreshOnMount) refresh()
