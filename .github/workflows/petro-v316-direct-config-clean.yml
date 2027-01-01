@@ -1,0 +1,57 @@
+name: DALVETER V316 isolated clean direct GFS configuration
+on:
+  push:
+    branches: ['integration/dalveter-v316-direct-config-clean-20270101']
+    paths: ['.github/workflows/petro-v316-direct-config-clean.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'e6e7ff18993f27d1fb52f9cc9c918b94120140fa' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged candidate and actual passing V312 steps
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e6e7ff18993f27d1fb52f9cc9c918b94120140fa
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v316-direct-config-clean.yml
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164369132495" | jq -e '.run_id==53080584063 and .head_sha=="fbe3f970488079dac781e195fb4a9305b46e3f7a" and ([.steps[]|select(.number>=4 and .number<=9 and .conclusion=="success")]|length)==6 and ([.steps[]|select(.number==10 and .conclusion=="failure")]|length)==1' >/dev/null
+          git checkout --detach e6e7ff18993f27d1fb52f9cc9c918b94120140fa
+          test "$(git rev-parse HEAD^{tree})" = f1ba3b42682e4c7df5e986f551ca52ff862b5883
+          test "$(git rev-parse HEAD:app/build.gradle.kts)" = bb1d5b7db2edcf151e92ee8caf8ec5414cdf659d
+          test ! -d app/build
+          echo V316_UNCHANGED_SOURCE_FRESH_RUNNER noPriorVariantCompile1
+      - name: First and only valid configuration compile on fresh runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --no-build-cache --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=true -I gradle/verify-no-packaging.init.gradle :app:compileDebugKotlin
+          config=$(find app/build/generated -name BuildConfig.java -path '*/debug/*' | head -n1)
+          test -n "$config"
+          grep -Eq 'DALVETER_WEATHER_DIRECT_GFS_ENABLED[[:space:]]*=[[:space:]]*true' "$config"
+          grep -Eq 'DALVETER_WEATHER_GATEWAY_GPS_ENABLED[[:space:]]*=[[:space:]]*false' "$config"
+          test ! -d app/build/outputs/apk
+          echo V316_DIRECT_CONFIG_GREEN fresh1 compile1 noPackaging1
+      - name: Reject contradictory direct and owner gateway configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          bash gradlew --no-daemon --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=true -PdalveterWeatherGatewayHost=gw.example -PdalveterWeatherDirectGfsEnabled=true -I gradle/verify-no-packaging.init.gradle help >/tmp/v316-config-reject.txt 2>&1
+          rc=$?
+          set -e
+          test "$rc" -ne 0
+          grep -Fq 'Direct GFS requires NEXT and an empty owner gateway host with GPS disabled' /tmp/v316-config-reject.txt
+          test ! -d app/build/outputs/apk
+          echo V316_CONTRADICTORY_CONFIG_REJECTED noPackaging1
