@@ -88,6 +88,7 @@ android {
     if (nativeAiEnabled) ndkVersion = "26.3.11579264"
 
     defaultConfig {
+        testInstrumentationRunner = "ru.dikora.app.data.backup.FreshBackupDescriptorInstrumentation"
         applicationId = "ru.dikora.app"
         minSdk = 26
         targetSdk = 35
