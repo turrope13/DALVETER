@@ -1,0 +1,47 @@
+name: DALVETER V386 ordinary diary draft restoration RED
+on:
+  push:
+    branches: ['integration/dalveter-v386-diary-root-rotation-red-20270101']
+    paths: ['.github/workflows/petro-v386-diary-root-rotation-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7d04f7f7bda68d8f2726a619c0b239447b3a2ea9' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged local diary and new state-restoration test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 7d04f7f7bda68d8f2726a619c0b239447b3a2ea9
+          git checkout --detach 7d04f7f7bda68d8f2726a619c0b239447b3a2ea9
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V386OrdinaryDiaryRootRestoreUiTest.kt)" = 606b5fed9c52a83d69ff843ade51137ff55cd04b
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV111LocalJournalScreen.kt)" = 4539878a77fc6cd0f7c4fdc1d426f620137a4189
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = ccee3d457e467d923ae5e7037e173f8337ba0dd7
+      - name: Require actual unsaved editor lost upon saved-instance restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V386OrdinaryDiaryRootRestoreUiTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='1' and root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          f=root.find('testcase/failure')
+          assert f.get('type')=='java.lang.AssertionError' and 'v111-journal-editor' in f.get('message',''),f.attrib
+          assert sys.argv[1]!='0'
+          print('V386_EXPECTED_RED exact1 draftEditorLostOnRestoration1 syntheticLocalOnly1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
