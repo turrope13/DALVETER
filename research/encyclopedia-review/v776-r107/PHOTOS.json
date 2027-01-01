@@ -1,0 +1,207 @@
+{
+  "revision": 106,
+  "photos": 910,
+  "covers": 754,
+  "factsTotal": 878,
+  "photoCounts": {
+    "3": 67,
+    "2": 22,
+    "1": 665,
+    "0": 254
+  },
+  "photoRecords": [
+    {
+      "key": "third-15",
+      "articleId": "ru-gbif-2700736",
+      "sourceRevision": 1325135656,
+      "sourceWikitextSha256": "fc3c8d4c34b4f3c5a3e3387050c8180cf878b7a617e7b3212182672fc96a50cf",
+      "originalSHA1": "f55997307910882883d4494ed576054b70d7ac4c",
+      "originalSHA256VerifiedOnPC": "c42ef13d291f6cc0bf659b605d027c34e56a85a5e0cc91fbf2bff9512a38a674",
+      "originalBytesVerifiedOnPC": 7843201,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        39,
+        28
+      ],
+      "newSHA256": "1e50f6743d60d23b4acd389f24dafd595c3ed004ea175699136e3c7c1d559beb",
+      "bytes": 483478,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1e50f6743d60d23b4acd389f24dafd595c3ed004ea175699136e3c7c1d559beb.webp",
+        "sha256": "1e50f6743d60d23b4acd389f24dafd595c3ed004ea175699136e3c7c1d559beb",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luzula_pilosa_kz06.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Luzula_pilosa_kz06.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Прикорневая розетка ожики волосистой в лесной подстилке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "third-18",
+      "articleId": "ru-gbif-5369685",
+      "sourceRevision": 954528274,
+      "sourceWikitextSha256": "7134c957f73cccf4911d6fb5060c34ecc30afb76d46eadae815d43d42e4b8935",
+      "originalSHA1": "63f9c5a8b8a7d7cad1dc2cce401d628e4445e802",
+      "originalSHA256VerifiedOnPC": "03294a360b65e9844d166249a400d2a406fa532092ee87333fec7cb26904722c",
+      "originalBytesVerifiedOnPC": 7897488,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        28,
+        28
+      ],
+      "newSHA256": "e2c7875fc46291e0d035730309d0dd148459008da5ca55d5a04e6cf44b117245",
+      "bytes": 295902,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e2c7875fc46291e0d035730309d0dd148459008da5ca55d5a04e6cf44b117245.webp",
+        "sha256": "e2c7875fc46291e0d035730309d0dd148459008da5ca55d5a04e6cf44b117245",
+        "author": "Qwert1234 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geum_aleppicum_2.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Geum_aleppicum_2.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Лист гравилата алеппского крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "third-07",
+      "articleId": "ru-gbif-5409933",
+      "sourceRevision": 1142316015,
+      "sourceWikitextSha256": "1954401ac9c57ccbebf252178a559923e5bd9f99ac8209a398891c6b6e1a5f3d",
+      "originalSHA1": "79f8c828826668ad60a0832589b19b466a89d707",
+      "originalSHA256VerifiedOnPC": "811a9331d0e3e601b719adc624c03b3210865da535d06fd3192cee46ba9edb9e",
+      "originalBytesVerifiedOnPC": 8100257,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        34,
+        27
+      ],
+      "newSHA256": "d0bf18959f4011e39b2ff346f36015bdedf372666ec2a7296b3baf990627579a",
+      "bytes": 228076,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d0bf18959f4011e39b2ff346f36015bdedf372666ec2a7296b3baf990627579a.webp",
+        "sha256": "d0bf18959f4011e39b2ff346f36015bdedf372666ec2a7296b3baf990627579a",
+        "author": "C T Johansson / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Campanula_glomerata-IMG_3608.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Campanula_glomerata-IMG_3608.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Скученные цветки колокольчика и насекомое на соцветии.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "third-04",
+      "articleId": "insects-harlequin",
+      "sourceRevision": 1227188019,
+      "sourceWikitextSha256": "ee0220d56a389776043657e2c158b73b221df47cfa44123080ba861c3dca16e3",
+      "originalSHA1": "4bef3cc899336000ee3154ae572a47cae281d408",
+      "originalSHA256VerifiedOnPC": "055cd2a19cf304efb1fe9f83d03709474cc3a119e5d632b3ab4a0ba809f0ab0d",
+      "originalBytesVerifiedOnPC": 9548913,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        28,
+        22
+      ],
+      "newSHA256": "dfc4167719388f07b3fa61cafa36034bfe03b8119248fd48f0d00a6f81622c81",
+      "bytes": 191620,
+      "dimensions": [
+        1600,
+        1016
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dfc4167719388f07b3fa61cafa36034bfe03b8119248fd48f0d00a6f81622c81.webp",
+        "sha256": "dfc4167719388f07b3fa61cafa36034bfe03b8119248fd48f0d00a6f81622c81",
+        "author": "Diego Delso / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mariquita_asi%C3%A1tica_multicolor_(Harmonia_axyridis),_Hartelholz,_M%C3%BAnich,_Alemania,_2020-07-12,_DD_01-38_FS.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Mariquita_asi%C3%A1tica_multicolor_%28Harmonia_axyridis%29%2C_Hartelholz%2C_M%C3%BAnich%2C_Alemania%2C_2020-07-12%2C_DD_01-38_FS.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Жёлто-оранжевая божья коровка арлекин с другим рисунком переднеспинки; макросъёмка, совмещение кадров.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "third-23",
+      "articleId": "ru-gbif-5389029",
+      "sourceRevision": 1307597492,
+      "sourceWikitextSha256": "5835be56771bab241d877c1e106d551ca16af2948ddbcc69b99a9ad7efb605c4",
+      "originalSHA1": "edaae11d763e94fcec26132a956205a797a640ca",
+      "originalSHA256VerifiedOnPC": "475b6be04f176dde2d15a7f5341f40bfbdd2f766a63f5966cf2e91e5d7e5a44f",
+      "originalBytesVerifiedOnPC": 9869583,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        24,
+        22
+      ],
+      "newSHA256": "0975a9e0439b9ec3b19e4dd7dfecd6745d7337f2c31f78286d2ac0d82f05ef54",
+      "bytes": 470840,
+      "dimensions": [
+        1440,
+        1029
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0975a9e0439b9ec3b19e4dd7dfecd6745d7337f2c31f78286d2ac0d82f05ef54.webp",
+        "sha256": "0975a9e0439b9ec3b19e4dd7dfecd6745d7337f2c31f78286d2ac0d82f05ef54",
+        "author": "George Chernilevsky / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Solidago_canadensis_ripe_2026_G1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Solidago_canadensis_ripe_2026_G1.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Группа золотарников канадских с созревшими семенами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "third-02",
+      "articleId": "ru-gbif-3112801",
+      "sourceRevision": 1012968318,
+      "sourceWikitextSha256": "dea5a1aee220824e1045f97db5324efd5ee20afe1970482e17b8179cd80fdd93",
+      "originalSHA1": "c288bdce860f0d29e005b6b55ef6750cf9189dd6",
+      "originalSHA256VerifiedOnPC": "5dca0fd715ce44f159b3fa23184c75ef29187e4f6d6f4a5e7652780417525eab",
+      "originalBytesVerifiedOnPC": 10837149,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        24,
+        33
+      ],
+      "newSHA256": "3d51e1f9a07ba10c77ccc350415888706827636f6880813d693ab4c624ecf639",
+      "bytes": 223694,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3d51e1f9a07ba10c77ccc350415888706827636f6880813d693ab4c624ecf639.webp",
+        "sha256": "3d51e1f9a07ba10c77ccc350415888706827636f6880813d693ab4c624ecf639",
+        "author": "Uoaei1 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cirsium_vulgare_Mitterbach_20160709.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Cirsium_vulgare_Mitterbach_20160709.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Бутон бодяка обыкновенного крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}

@@ -1,0 +1,1 @@
+R106+R107 candidate: six independently reviewed licensed third-gallery images with exact source and original receipt, 18 exact scoped fish traits across 12 articles, one stale photo note removed, 910 photos and 67 complete galleries. R105 guide sources retained; duplicate packing section rejected. Pending 45 source checks, no APK.

@@ -1,0 +1,252 @@
+{
+  "revision": 107,
+  "facts": [
+    [
+      "fish-vendace",
+      "Coregonus albula",
+      "FISH",
+      "FISH_DIET",
+      "В исследованной озёрной популяции обнаружены бокоплавы, ветвистоусые и веслоногие рачки, личинки водных насекомых. Доли корма менялись.",
+      "https://www.mdpi.com/2076-2615/14/3/394"
+    ],
+    [
+      "fish-baikal-golomyanka",
+      "Comephorus baikalensis",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "Нет плавательного пузыря; у крупных особей жир в мышцах помогает поддерживать плавучесть. Крупные грудные плавники и слабая минерализация скелета характерны для обеих голомянок.",
+      "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1006/696"
+    ],
+    [
+      "fish-baikal-golomyanka",
+      "Comephorus baikalensis",
+      "FISH",
+      "NATURE_SIZE",
+      "В выборке из 189 рыб стандартная длина составляла 5,4–19,7 см; это измеренный диапазон, а не предел размера вида.",
+      "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1006/696"
+    ],
+    [
+      "fish-baikal-small-golomyanka",
+      "Comephorus dybowskii",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "Крупные грудные плавники помогают зависать в воде, скелет слабо минерализован; плавательного пузыря нет. Эти признаки общие у двух голомянок.",
+      "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1006/696"
+    ],
+    [
+      "fish-baikal-small-golomyanka",
+      "Comephorus dybowskii",
+      "FISH",
+      "NATURE_SIZE",
+      "В выборке из 401 рыбы стандартная длина составляла 4,8–12,8 см; этот диапазон не является пределом размера вида.",
+      "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1006/696"
+    ],
+    [
+      "fish-coho",
+      "Oncorhynchus kisutch",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "У взрослых рыб в морской окраске серебристое тело, мелкие пятна на спине и верхней лопасти хвоста, нижняя лопасть обычно без них; дёсны белые.",
+      "https://www.adfg.alaska.gov/index.cfm?adfg=cohosalmon.main"
+    ],
+    [
+      "fish-coho",
+      "Oncorhynchus kisutch",
+      "FISH",
+      "FISH_DIET",
+      "По описанию Аляски, молодь в пресной воде питается насекомыми и планктоном, взрослые в море преимущественно рыбой и кальмарами.",
+      "https://www.adfg.alaska.gov/index.cfm?adfg=cohosalmon.main"
+    ],
+    [
+      "fish-spined-loach",
+      "Cobitis taenia",
+      "FISH",
+      "FISH_DIET",
+      "В описании JNCC мелкие пищевые частицы рыба отбирает из донного грунта с помощью специализированного жаберного аппарата.",
+      "https://sac.jncc.gov.uk/species/S1149/"
+    ],
+    [
+      "fish-bitterling-eu",
+      "Rhodeus amarus",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "У самок в репродуктивный период имеется длинный яйцеклад, которым икра помещается в жаберную полость живого двустворчатого моллюска.",
+      "https://reichardlab.eu/pdf/MR26.pdf"
+    ],
+    [
+      "fish-baikal-omul",
+      "Coregonus migratorius",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "В исследованных выборках число жаберных тычинок первой дуги: 36–43 у придонной, 40–46 у прибрежной, 44–53 у пелагической группы. Интервалы перекрываются.",
+      "https://iopscience.iop.org/article/10.1088/1755-1315/937/2/022061"
+    ],
+    [
+      "fish-sterlet",
+      "Acipenser ruthenus",
+      "FISH",
+      "FISH_DIET",
+      "В исследовании 85 стерлядей из одной популяции основными кормами были личинки ручейников, хирономиды и некоторые бокоплавы. Доли корма нельзя обобщать на все реки.",
+      "https://reference-global.com/article/10.2478/v10086-011-0012-9?tab=abstract"
+    ],
+    [
+      "fish-chinook-salmon",
+      "Oncorhynchus tshawytscha",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "Морская окраска взрослых: зеленовато-синяя спина, серебристые бока, белое брюхо; тёмные крапинки на обеих лопастях хвоста, край дёсен тёмный.",
+      "https://www.fisheries.noaa.gov/species/chinook-salmon"
+    ],
+    [
+      "fish-chinook-salmon",
+      "Oncorhynchus tshawytscha",
+      "FISH",
+      "FISH_DIET",
+      "По данным NOAA, молодь питается насекомыми и рачками; взрослые рыбы едят преимущественно других рыб.",
+      "https://www.fisheries.noaa.gov/species/chinook-salmon"
+    ],
+    [
+      "fish-dolly-varden-malma",
+      "Salvelinus malma",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "У молоди проходной формы по региональному описанию Аляски 8–12 неровных тёмных полос пересекают боковую линию. Позднее появляются светлые или красноватые пятна.",
+      "https://www.adfg.alaska.gov/index.cfm?adfg=dollyvarden.main"
+    ],
+    [
+      "fish-arctic-grayling",
+      "Thymallus arcticus",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "По описанию Аляски, большой спинной плавник часто имеет красную окантовку и блестящий рисунок; окраска меняется, у крупных рыб особенно заметна.",
+      "https://www.adfg.alaska.gov/index.cfm?adfg=arcticgrayling.main"
+    ],
+    [
+      "fish-arctic-grayling",
+      "Thymallus arcticus",
+      "FISH",
+      "FISH_DIET",
+      "В описанных популяциях Аляски основу корма в открытой воде составляют водные насекомые; также встречаются икра и мелкая рыба.",
+      "https://www.adfg.alaska.gov/index.cfm?adfg=arcticgrayling.main"
+    ],
+    [
+      "fish-arctic-char",
+      "Salvelinus alpinus",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "В описанных популяциях Аляски верх тела обычно бурый или зеленоватый, низ светлее, пятна розово-красные; передний край нижних плавников часто белый. Окраска изменчива.",
+      "https://www.adfg.alaska.gov/index.cfm?adfg=arcticchar.main"
+    ],
+    [
+      "fish-arctic-char",
+      "Salvelinus alpinus",
+      "FISH",
+      "FISH_DIET",
+      "По данным Аляски, рацион зависит от водоёма и возраста: зоопланктон, насекомые и другие рыбы.",
+      "https://www.adfg.alaska.gov/index.cfm?adfg=arcticchar.main"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "fish-vendace",
+      "scientificName": "Coregonus albula",
+      "oldRevision": 69,
+      "sourceUrls": [
+        "https://www.mdpi.com/2076-2615/14/3/394"
+      ]
+    },
+    {
+      "id": "fish-baikal-golomyanka",
+      "scientificName": "Comephorus baikalensis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1006/696"
+      ]
+    },
+    {
+      "id": "fish-baikal-small-golomyanka",
+      "scientificName": "Comephorus dybowskii",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1006/696"
+      ]
+    },
+    {
+      "id": "fish-coho",
+      "scientificName": "Oncorhynchus kisutch",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.adfg.alaska.gov/index.cfm?adfg=cohosalmon.main"
+      ],
+      "historicalPhotoCorrection": "Прежнее фото было не этим видом и снято. Кадр кижуча с подтверждённым именем файла не нашёлся, поэтому карточка пока без фото, а не с чужим."
+    },
+    {
+      "id": "fish-spined-loach",
+      "scientificName": "Cobitis taenia",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://sac.jncc.gov.uk/species/S1149/"
+      ]
+    },
+    {
+      "id": "fish-bitterling-eu",
+      "scientificName": "Rhodeus amarus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://reichardlab.eu/pdf/MR26.pdf"
+      ]
+    },
+    {
+      "id": "fish-baikal-omul",
+      "scientificName": "Coregonus migratorius",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://iopscience.iop.org/article/10.1088/1755-1315/937/2/022061"
+      ]
+    },
+    {
+      "id": "fish-sterlet",
+      "scientificName": "Acipenser ruthenus",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://reference-global.com/article/10.2478/v10086-011-0012-9?tab=abstract"
+      ]
+    },
+    {
+      "id": "fish-chinook-salmon",
+      "scientificName": "Oncorhynchus tshawytscha",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.fisheries.noaa.gov/species/chinook-salmon"
+      ]
+    },
+    {
+      "id": "fish-dolly-varden-malma",
+      "scientificName": "Salvelinus malma",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.adfg.alaska.gov/index.cfm?adfg=dollyvarden.main"
+      ]
+    },
+    {
+      "id": "fish-arctic-grayling",
+      "scientificName": "Thymallus arcticus",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.adfg.alaska.gov/index.cfm?adfg=arcticgrayling.main"
+      ]
+    },
+    {
+      "id": "fish-arctic-char",
+      "scientificName": "Salvelinus alpinus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.adfg.alaska.gov/index.cfm?adfg=arcticchar.main"
+      ]
+    }
+  ],
+  "photoRecords": 910,
+  "factsTotal": 896,
+  "duplicateSummaryRecords": 0,
+  "reviewScope": "No targeting, legal permission, dates of harvest, or new local location information. Sample-specific statements remain scoped."
+}
