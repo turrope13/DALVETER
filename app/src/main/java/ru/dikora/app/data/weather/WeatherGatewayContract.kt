@@ -133,32 +133,49 @@ internal sealed interface WeatherGatewayHttpResult {
  * HTTPS-only transport to the owner's pinned weather gateway.
  * Rejects direct api.met.no, plain HTTP, redirects, unexpected Content-Encoding, and payloads > 2 MiB.
  */
-internal class WeatherGatewayTransport(
+internal class WeatherGatewayTransport private constructor(
     endpoint: String,
     expectedHost: String,
-    private val open: (URL) -> HttpsURLConnection = { it.openConnection() as HttpsURLConnection },
-    private val maxBytes: Int = 2 * 1024 * 1024,
+    private val open: (URL) -> HttpsURLConnection,
+    private val maxBytes: Int,
+    private val provider: Provider,
 ) {
+    private enum class Provider(val path: String) {
+        MET("/v1/weather"), GFS("/v3/weather/gfs")
+    }
+
+    constructor(
+        endpoint: String,
+        expectedHost: String,
+        open: (URL) -> HttpsURLConnection = { it.openConnection() as HttpsURLConnection },
+        maxBytes: Int = 2 * 1024 * 1024,
+    ) : this(endpoint, expectedHost, open, maxBytes, Provider.MET)
+
     companion object {
-        /** GFS route boundary under test; explicit endpoint support is not enabled yet. */
+        /** Explicit region-only GFS route on the pinned owner's HTTPS gateway. */
         fun forGfs(
             endpoint: String,
             expectedHost: String,
             open: (URL) -> HttpsURLConnection = { it.openConnection() as HttpsURLConnection },
             maxBytes: Int = 2 * 1024 * 1024,
-        ): WeatherGatewayTransport = WeatherGatewayTransport(endpoint, expectedHost, open, maxBytes)
+        ): WeatherGatewayTransport = WeatherGatewayTransport(endpoint, expectedHost, open, maxBytes, Provider.GFS)
     }
 
     private val base = URI(endpoint)
 
     init {
         require(maxBytes in 1..2 * 1024 * 1024)
-        require(expectedHost.isNotBlank() && expectedHost != "api.met.no")
+        val host = expectedHost.lowercase(Locale.ROOT).trimEnd('.')
+        val upstream = host == "api.met.no" ||
+            host == "dynamical.org" || host.endsWith(".dynamical.org") ||
+            host == "source.coop" || host.endsWith(".source.coop") ||
+            (host.startsWith("dynamical-noaa-gfs.") && host.endsWith(".amazonaws.com"))
+        require(expectedHost.isNotBlank() && !upstream)
         require(
             base.scheme == "https" &&
                 base.host == expectedHost &&
                 base.port in setOf(-1, 443) &&
-                base.rawPath == "/v1/weather" &&
+                base.rawPath == provider.path &&
                 base.rawQuery == null &&
                 base.rawFragment == null &&
                 base.rawUserInfo == null
@@ -175,6 +192,7 @@ internal class WeatherGatewayTransport(
     /** Separate fixed endpoint on the same verified host. Only canonical coarse cells can reach it. */
     fun getGpsCell(cell: WeatherGpsCell, check: () -> Unit): WeatherGatewayHttpResult {
         check()
+        require(provider == Provider.MET) { "Маршрут GFS принимает только код региона" }
         val target = URI(base.scheme, null, base.host, base.port, "/v2/weather/gps",
             "lat=${cell.latitudeKey}&lon=${cell.longitudeKey}", null)
         return request(target, check)
@@ -205,7 +223,8 @@ internal class WeatherGatewayTransport(
                 return WeatherGatewayHttpResult.RateLimited(conn.getHeaderField("Retry-After"))
             }
             if (code != 200) {
-                return WeatherGatewayHttpResult.Unavailable(code)
+                return WeatherGatewayHttpResult.Unavailable(code,
+                    if (provider == Provider.GFS && code == 202) conn.getHeaderField("Retry-After") else null)
             }
             permitted()
 
