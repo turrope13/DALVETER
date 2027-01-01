@@ -1,0 +1,751 @@
+{
+  "revision": 84,
+  "photos": 774,
+  "covers": 687,
+  "factsTotal": 660,
+  "photoCounts": {
+    "3": 39,
+    "1": 639,
+    "0": 321,
+    "2": 9
+  },
+  "photoRecords": [
+    {
+      "key": "batch-01",
+      "articleId": "ru-gbif-3083838",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1279108286,
+      "sourceWikitextSha256": "29acbc7d90f0070250e41f53e67a73568e4f0f1e6a07a7ff82acae1916ed73e8",
+      "originalSHA1": "e3fe060134521c478504d95fd18b263bc6108705",
+      "originalSHA256": "900a0e01c7b15b2f95fe0c7b290825db7ab1fdf28f4b969545c64b500817e35f",
+      "newSHA256": "444c245483f74febe52db7dcbae828d530b669ff14b57a86dd14d41d9e284e4c",
+      "bytes": 201418,
+      "dimensions": [
+        1063,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/444c245483f74febe52db7dcbae828d530b669ff14b57a86dd14d41d9e284e4c.webp",
+        "sha256": "444c245483f74febe52db7dcbae828d530b669ff14b57a86dd14d41d9e284e4c",
+        "author": "Rasbak / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melganzenvoet_bloeiwijze_Chenopodium_album.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Melganzenvoet_bloeiwijze_Chenopodium_album.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Марь белая: крупный вид верхушки с мелкими цветками и листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-02",
+      "articleId": "ru-gbif-2891782",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1328388188,
+      "sourceWikitextSha256": "2b5ca05bc97b1e0dc4d50df40722f79e3427b5b53708298b4b4127191e4a085a",
+      "originalSHA1": "ad160b7fc9763c30b2344dfede926826144d9243",
+      "originalSHA256": "bd53874a989e717a842759f3127a7a9f66ef0ac27d0aae1af290d4418205f9c7",
+      "newSHA256": "5f3014c60924ba67417095e964bb0d1ea3a0de44778c140ef59a9521d4cd6cee",
+      "bytes": 484068,
+      "dimensions": [
+        1064,
+        1600
+      ],
+      "quality": 89,
+      "credit": {
+        "assetPath": "knowledge/photos/5f3014c60924ba67417095e964bb0d1ea3a0de44778c140ef59a9521d4cd6cee.webp",
+        "sha256": "5f3014c60924ba67417095e964bb0d1ea3a0de44778c140ef59a9521d4cd6cee",
+        "author": "André Karwath aka Aka / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Impatiens_parviflora_-_plant_%28aka%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Impatiens_parviflora_-_plant_%28aka%29.jpg",
+        "license": "CC-BY-SA-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "description": "Недотрога мелкоцветковая: общий вид растения с побегами и цветками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-03",
+      "articleId": "ru-gbif-5334208",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 996958773,
+      "sourceWikitextSha256": "173e959dde6552b89555bdfb4b585b5418c352f43690f4cc553a812a462ca8a5",
+      "originalSHA1": "20ffaebdd3dc76e9d0c320f158e7dc0f51275baf",
+      "originalSHA256": "5ff38100008430b11f9f72367170c133c35059ced6de926ee5327e4234403eef",
+      "newSHA256": "f8b9596818cfb7d931bd866bd3167348cf21000f59360f881c2952a6a460e584",
+      "bytes": 326512,
+      "dimensions": [
+        984,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/f8b9596818cfb7d931bd866bd3167348cf21000f59360f881c2952a6a460e584.webp",
+        "sha256": "f8b9596818cfb7d931bd866bd3167348cf21000f59360f881c2952a6a460e584",
+        "author": "Bernd Haynold / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corydalis_solida_240406.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Corydalis_solida_240406.jpg",
+        "license": "CC-BY-2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "description": "Хохлатка плотная: лиловые цветки и рассечённые листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-21",
+      "articleId": "ru-gbif-3050364",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1101306858,
+      "sourceWikitextSha256": "302a9aa3c3a6867c6f89461d386532228127c0d55cad8e24ba9477faddead622",
+      "originalSHA1": "c8f6d1d638f049c007783fd816d6aaaac17e7803",
+      "originalSHA256": "2c9c4495df34aada18a206d13c0b8433512ad47a541c8d3de3b4a4deef2e25f4",
+      "newSHA256": "c6d9eb5e56c5dbf480f924065b3148f5d7780aa28e518ed999e98b6386a69db0",
+      "bytes": 495768,
+      "dimensions": [
+        1440,
+        1127
+      ],
+      "quality": 84,
+      "credit": {
+        "assetPath": "knowledge/photos/c6d9eb5e56c5dbf480f924065b3148f5d7780aa28e518ed999e98b6386a69db0.webp",
+        "sha256": "c6d9eb5e56c5dbf480f924065b3148f5d7780aa28e518ed999e98b6386a69db0",
+        "author": "Zeynel Cebeci / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bunias_orientalis_-_Turkish_wartycabbage_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Bunias_orientalis_-_Turkish_wartycabbage_01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Свербига восточная: ветвистые побеги и ярко-жёлтые соцветия.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 84; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/23431777cd933ebb71bec8ba19b3c7240f74f0240cb8a0b6dfcb166bfcd10143.webp",
+            "sha256": "23431777cd933ebb71bec8ba19b3c7240f74f0240cb8a0b6dfcb166bfcd10143",
+            "author": "Petr Filippov / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bunias_orientalis1.JPG",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Bunias_orientalis1.JPG",
+            "license": "CC-BY-SA-3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "description": "Свербига восточная: общий вид группы цветущих растений.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1152 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "batch-05",
+      "articleId": "ru-gbif-3050364",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1254416900,
+      "sourceWikitextSha256": "3453e5ad85d3399fa3a0d0402b708cf500c571549f64564abf568577e09233aa",
+      "originalSHA1": "d59d950801a902202d328deb33410bb6b535caa5",
+      "originalSHA256": "b2a35d5a361cec92b9444e870823865d47adef3e89b6b4b937ae5d8e96c62025",
+      "newSHA256": "23431777cd933ebb71bec8ba19b3c7240f74f0240cb8a0b6dfcb166bfcd10143",
+      "bytes": 494692,
+      "dimensions": [
+        862,
+        1152
+      ],
+      "quality": 85,
+      "credit": {
+        "assetPath": "knowledge/photos/23431777cd933ebb71bec8ba19b3c7240f74f0240cb8a0b6dfcb166bfcd10143.webp",
+        "sha256": "23431777cd933ebb71bec8ba19b3c7240f74f0240cb8a0b6dfcb166bfcd10143",
+        "author": "Petr Filippov / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bunias_orientalis1.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Bunias_orientalis1.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Свербига восточная: общий вид группы цветущих растений.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-06",
+      "articleId": "ru-gbif-2493129",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1203510520,
+      "sourceWikitextSha256": "a272e0ce9d161db8552652397a9dd409d0cc379323cfa4070a99e222372fb012",
+      "originalSHA1": "6a4f9ba8bf0046167054638bb3ed3bcd7fc74c98",
+      "originalSHA256": "3d565dd033940fd7e4f045041d688e466a48efd56c1d0527543c39685abc5655",
+      "newSHA256": "170993f788aea1b72017fa907f413e9011cf84fe8e1c67c80468140a478c4fbb",
+      "bytes": 87466,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/170993f788aea1b72017fa907f413e9011cf84fe8e1c67c80468140a478c4fbb.webp",
+        "sha256": "170993f788aea1b72017fa907f413e9011cf84fe8e1c67c80468140a478c4fbb",
+        "author": "Billy Lindblom from Hallsberg, Sweden / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acrocephalus_schoenobaenus_-Sweden-8_%281%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Acrocephalus_schoenobaenus_-Sweden-8_%281%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Камышовка-барсучок: боковой вид птицы с выраженной светлой полоской над глазом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-07",
+      "articleId": "ru-gbif-3112801",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1129769211,
+      "sourceWikitextSha256": "8788b9b662862af996c7ae6333e93dd58ac1615b3a1a5a8af1cdbc0d50869fd9",
+      "originalSHA1": "c83507036467dede2803e0d168afb4f6b0bbce6e",
+      "originalSHA256": "d5015f3883c9f4f88a12facd8887ec9745e05ee1d8593c2433ab5399f2e52371",
+      "newSHA256": "8f186ddcb786ad4d01a924700218bcfd4bee0ce3b3215ce0fa733a609851db3e",
+      "bytes": 229780,
+      "dimensions": [
+        1071,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/8f186ddcb786ad4d01a924700218bcfd4bee0ce3b3215ce0fa733a609851db3e.webp",
+        "sha256": "8f186ddcb786ad4d01a924700218bcfd4bee0ce3b3215ce0fa733a609851db3e",
+        "author": "Olivier Pichard / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cirsium_vulgare_carriere-fossoy_02_23062008_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Cirsium_vulgare_carriere-fossoy_02_23062008_02.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Бодяк обыкновенный: крупный вид фиолетовой корзинки и колючих листьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1b348cef997b34a3e4033779232501a8e4f4a54c992218c141cabb729e1666c7.webp",
+            "sha256": "1b348cef997b34a3e4033779232501a8e4f4a54c992218c141cabb729e1666c7",
+            "author": "Sciadopitys from UK / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cirsium_vulgare_Harthope.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Cirsium_vulgare_Harthope.jpg",
+            "license": "CC-BY-SA-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "description": "Бодяк обыкновенный: несколько соцветий и общий вид колючих побегов.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "batch-11",
+      "articleId": "ru-gbif-3112801",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1281859035,
+      "sourceWikitextSha256": "4cd8e6942b1bd5ae4f997dcdefd8ec30e9637c729366ec48d923ff570413853b",
+      "originalSHA1": "98ac9908378d23f0d902d5a75192f32eeeb8e374",
+      "originalSHA256": "6b93f99fc8903a08ce4afb8bfb519cbc88dc99d8b3596e1368264547156f0a53",
+      "newSHA256": "1b348cef997b34a3e4033779232501a8e4f4a54c992218c141cabb729e1666c7",
+      "bytes": 480596,
+      "dimensions": [
+        1065,
+        1280
+      ],
+      "quality": 87,
+      "credit": {
+        "assetPath": "knowledge/photos/1b348cef997b34a3e4033779232501a8e4f4a54c992218c141cabb729e1666c7.webp",
+        "sha256": "1b348cef997b34a3e4033779232501a8e4f4a54c992218c141cabb729e1666c7",
+        "author": "Sciadopitys from UK / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cirsium_vulgare_Harthope.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Cirsium_vulgare_Harthope.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Бодяк обыкновенный: несколько соцветий и общий вид колючих побегов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-08",
+      "articleId": "ru-gbif-2480495",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1254685171,
+      "sourceWikitextSha256": "6e0dfcdedaa01498d3a5a844f49f15bd496b77deba9048103b9e253df7f9d535",
+      "originalSHA1": "61145dbdfa404e6b7a232acd31dd0a8aebab476e",
+      "originalSHA256": "82766d768896d70a7603dd60835bc75baffc7d28cb7d5ac35ce1154126cb91b1",
+      "newSHA256": "2a388ba9f4c424bab3c9a475934ba688156a790a10ae4c41fef7b293dd96ed1d",
+      "bytes": 381062,
+      "dimensions": [
+        1600,
+        1213
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/2a388ba9f4c424bab3c9a475934ba688156a790a10ae4c41fef7b293dd96ed1d.webp",
+        "sha256": "2a388ba9f4c424bab3c9a475934ba688156a790a10ae4c41fef7b293dd96ed1d",
+        "author": "Donald Macauley / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_don_macauley_-_Bird_015.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Flickr_-_don_macauley_-_Bird_015.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Луговой лунь: самец с сероватым оперением, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1efcc1d7fc5e069c39c56159f5a7ea1d13bb3be252a12c78f1443807e7322999.webp",
+            "sha256": "1efcc1d7fc5e069c39c56159f5a7ea1d13bb3be252a12c78f1443807e7322999",
+            "author": "Jac. Janssen from Baarlo lb, NL / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circus_pygargus_%2833541975444%29.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Circus_pygargus_%2833541975444%29.jpg",
+            "license": "CC-BY-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "description": "Луговой лунь: самка с бурым оперением, вид со спины и головы.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "batch-18",
+      "articleId": "ru-gbif-2480495",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1101752989,
+      "sourceWikitextSha256": "27d5dd7ebd1b8888431f9c9af4fb63a572394900f91c39459d04da021e84be3c",
+      "originalSHA1": "1c1790a4f17d797986f589c10a6e1c3243f5ad4f",
+      "originalSHA256": "3eb1453d09b1c3cc40ae1a702e349001233cde45376204bdb0a4525cede5f8cf",
+      "newSHA256": "1efcc1d7fc5e069c39c56159f5a7ea1d13bb3be252a12c78f1443807e7322999",
+      "bytes": 339426,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/1efcc1d7fc5e069c39c56159f5a7ea1d13bb3be252a12c78f1443807e7322999.webp",
+        "sha256": "1efcc1d7fc5e069c39c56159f5a7ea1d13bb3be252a12c78f1443807e7322999",
+        "author": "Jac. Janssen from Baarlo lb, NL / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circus_pygargus_%2833541975444%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Circus_pygargus_%2833541975444%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Луговой лунь: самка с бурым оперением, вид со спины и головы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-09",
+      "articleId": "ru-gbif-2490307",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1128101446,
+      "sourceWikitextSha256": "07428eeb8ad082e6985b691e077327cd7e3e5bf7599e7c4cb7afdc9e4513cae0",
+      "originalSHA1": "6a6ed64ec6ea1cf923457b89bc51e2c8f6acc3fb",
+      "originalSHA256": "bcdb14196f3897f2ae3191578795b480675690b5b23a1d7e595332859fc0651e",
+      "newSHA256": "ab66d61fdd39af48b9d9e7db5993288e19e2370dec9d77e5f6d23800005c81d0",
+      "bytes": 107104,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ab66d61fdd39af48b9d9e7db5993288e19e2370dec9d77e5f6d23800005c81d0.webp",
+        "sha256": "ab66d61fdd39af48b9d9e7db5993288e19e2370dec9d77e5f6d23800005c81d0",
+        "author": "Frank Vassen from Brussels, Belgium / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Motacilla_citreola_2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Motacilla_citreola_2.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Желтоголовая трясогузка: самец, вид сбоку и со спины.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/be34ad2dfad959ed83f5b706e338b68357f8c28c9583fd3cdc91dfc9b715bf7c.webp",
+            "sha256": "be34ad2dfad959ed83f5b706e338b68357f8c28c9583fd3cdc91dfc9b715bf7c",
+            "author": "MPF / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrine_Wagtail_female%2C_Lynemouth_Flash%2C_Northumberland_7.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Citrine_Wagtail_female%2C_Lynemouth_Flash%2C_Northumberland_7.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Желтоголовая трясогузка: самка с более светлым оперением, вид сбоку.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "batch-19",
+      "articleId": "ru-gbif-2490307",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 861329425,
+      "sourceWikitextSha256": "0393c14c8f21c4d3f5418ed81f57807054459ddfb51670b4748407450a97bd3e",
+      "originalSHA1": "eade32d7116beae28d410936dd582f34df5bf7f2",
+      "originalSHA256": "0e367976d77753073c03349cca9fc3f318805de995048a5dc536931316e7c5b5",
+      "newSHA256": "be34ad2dfad959ed83f5b706e338b68357f8c28c9583fd3cdc91dfc9b715bf7c",
+      "bytes": 255698,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/be34ad2dfad959ed83f5b706e338b68357f8c28c9583fd3cdc91dfc9b715bf7c.webp",
+        "sha256": "be34ad2dfad959ed83f5b706e338b68357f8c28c9583fd3cdc91dfc9b715bf7c",
+        "author": "MPF / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrine_Wagtail_female%2C_Lynemouth_Flash%2C_Northumberland_7.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Citrine_Wagtail_female%2C_Lynemouth_Flash%2C_Northumberland_7.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Желтоголовая трясогузка: самка с более светлым оперением, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-10",
+      "articleId": "ru-gbif-2481174",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1248506047,
+      "sourceWikitextSha256": "f97828cb28e914c98008f371a6cc42222e7f8865078755f51186f2914e0101b3",
+      "originalSHA1": "586d7fa840ae5c82f5f16717d61dc2e120415992",
+      "originalSHA256": "1e98482d42c13905e0dd3f5a6a7b99f87478dd23a3c37252e64df67dfdd5e328",
+      "newSHA256": "a32788214764d93966c1c5a1689f5f94f773a0c519a350a53ecdb085c605f3ac",
+      "bytes": 307982,
+      "dimensions": [
+        1600,
+        1372
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/a32788214764d93966c1c5a1689f5f94f773a0c519a350a53ecdb085c605f3ac.webp",
+        "sha256": "a32788214764d93966c1c5a1689f5f94f773a0c519a350a53ecdb085c605f3ac",
+        "author": "Arild Vågen / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larus_fuscus_Finnboda_2012.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Larus_fuscus_Finnboda_2012.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Клуша: взрослая чайка с тёмными крыльями и жёлтыми ногами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-22",
+      "articleId": "ru-gbif-2497306",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1241555130,
+      "sourceWikitextSha256": "a2b8952f03d3d449b66c3f1d07c31809b369545e61315c1038198e7be3e3fba7",
+      "originalSHA1": "a794ef776d28149095706d5c84535edda94647aa",
+      "originalSHA256": "4d75a5243924ad47e1ab695288a53190b5082dc3ea7614c80b5930c26f2746b6",
+      "newSHA256": "c5ce0a405efb6c5cf6ee1b4f4ab75d1ad613922c7f596f0ff49be4bcd891a7c9",
+      "bytes": 340486,
+      "dimensions": [
+        967,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/c5ce0a405efb6c5cf6ee1b4f4ab75d1ad613922c7f596f0ff49be4bcd891a7c9.webp",
+        "sha256": "c5ce0a405efb6c5cf6ee1b4f4ab75d1ad613922c7f596f0ff49be4bcd891a7c9",
+        "author": "Mykola Swarnyk / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asio_otus_Downsview_Park_Toronto2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Asio_otus_Downsview_Park_Toronto2.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Ушастая сова: общий вид птицы с заметными перьевыми ушками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/e99526eda10f45e6befbb588b7c2c2df8cf09b4b8df248222d01f688d0bbf786.webp",
+            "sha256": "e99526eda10f45e6befbb588b7c2c2df8cf09b4b8df248222d01f688d0bbf786",
+            "author": "Luis nunes alberto / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asio_otus11.JPG",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Asio_otus11.JPG",
+            "license": "CC-BY-SA-3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "description": "Ушастая сова: передний вид, рисунок оперения и лицевой диск.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "batch-12",
+      "articleId": "ru-gbif-2497306",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1154148930,
+      "sourceWikitextSha256": "a54d375cacef0cccaf96a6f214e9c82ca5ded02626fba9609ddf0fd766cc611d",
+      "originalSHA1": "cd7615a10124c3151f3119f23badb894529a4848",
+      "originalSHA256": "c6c2182953c1c421485357b9495c02b682b55ed9d423dd078eaf05e31b57d060",
+      "newSHA256": "e99526eda10f45e6befbb588b7c2c2df8cf09b4b8df248222d01f688d0bbf786",
+      "bytes": 320290,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/e99526eda10f45e6befbb588b7c2c2df8cf09b4b8df248222d01f688d0bbf786.webp",
+        "sha256": "e99526eda10f45e6befbb588b7c2c2df8cf09b4b8df248222d01f688d0bbf786",
+        "author": "Luis nunes alberto / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asio_otus11.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Asio_otus11.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Ушастая сова: передний вид, рисунок оперения и лицевой диск.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-13",
+      "articleId": "ru-gbif-2971095",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1320900793,
+      "sourceWikitextSha256": "29098752401a8f8b7f209f644c7fe3fd65fbac51c252b9eb2ed436112211caf0",
+      "originalSHA1": "fed4d8794d268d930037a32943e1a42067e61ed8",
+      "originalSHA256": "030a9d3def12b51e57c023d96f6a29f2ba627979fc9788c87ea5be953f903a2c",
+      "newSHA256": "0287fc159892e01d59a05cbd15a37e2e21e8b35a5f28fc2705fd7ef8039fe000",
+      "bytes": 66604,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/0287fc159892e01d59a05cbd15a37e2e21e8b35a5f28fc2705fd7ef8039fe000.webp",
+        "sha256": "0287fc159892e01d59a05cbd15a37e2e21e8b35a5f28fc2705fd7ef8039fe000",
+        "author": "Ivar Leidus / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melilotus_albus_-_valge_mesikas.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Melilotus_albus_-_valge_mesikas.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Донник белый: крупный вид вытянутого соцветия с мелкими белыми цветками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-15",
+      "articleId": "ru-gbif-2493220",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 983056307,
+      "sourceWikitextSha256": "9ca2085037d305530d373122b765abad8152f0d7f79de627fcbf9a25d1a01b1d",
+      "originalSHA1": "18ed5319b22e741ff2d23beffbb27a26e82898e8",
+      "originalSHA256": "641c691826d872821a41611bf27fe72dbd52441646be0f47182cf18ba7b50328",
+      "newSHA256": "52fd9d130de6f6bfcfe713838478f08cc632f9f3fe8bae96a0a53c1abea78cdd",
+      "bytes": 360388,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/52fd9d130de6f6bfcfe713838478f08cc632f9f3fe8bae96a0a53c1abea78cdd.webp",
+        "sha256": "52fd9d130de6f6bfcfe713838478f08cc632f9f3fe8bae96a0a53c1abea78cdd",
+        "author": "Jevgenijs Slihto from Riga, Latvia / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hippolais_icterina%2C_Riga%2C_Latvia_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Hippolais_icterina%2C_Riga%2C_Latvia_1.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Зелёная пересмешка: птица на ветке, вид головы и нижней стороны тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-16",
+      "articleId": "ru-gbif-2493136",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1034206696,
+      "sourceWikitextSha256": "18380bb8cb119577ff65d8935009828373d30a4815c37dd3810bc1faaeb98245",
+      "originalSHA1": "3083791b3074c2fd84771456aff5314e034325bb",
+      "originalSHA256": "e93c60a091f3f0a0d09b5374d15068ebea0d0d8144c5d45a695848964be5c645",
+      "newSHA256": "571706136226af76df9e3757d0d463f062b311bc6f860e749e5455a77b22fe6c",
+      "bytes": 230716,
+      "dimensions": [
+        1600,
+        1242
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/571706136226af76df9e3757d0d463f062b311bc6f860e749e5455a77b22fe6c.webp",
+        "sha256": "571706136226af76df9e3757d0d463f062b311bc6f860e749e5455a77b22fe6c",
+        "author": "Аимаина хикари / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acrocephalus_palustris_Irpin6.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Acrocephalus_palustris_Irpin6.JPG",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Болотная камышовка: боковой вид птицы с длинным клювом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-17",
+      "articleId": "ru-gbif-2495696",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1119818213,
+      "sourceWikitextSha256": "7343c3e9fdccb5724b0bc9451b05ab5672c766b0c7a5791e0a37edf45b1ae0e5",
+      "originalSHA1": "28799238c098ce95a8a8f4d2823541c0699609e9",
+      "originalSHA256": "c82ffb33ec34018482a0ed1b04f3865374f7946757a5777cfd1c7e6edaf4a9dd",
+      "newSHA256": "92ba1b449d0968398a2d37908becd74ba1e90f5eb8dffd6000f40d8ae8bc20d6",
+      "bytes": 75822,
+      "dimensions": [
+        1600,
+        1091
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/92ba1b449d0968398a2d37908becd74ba1e90f5eb8dffd6000f40d8ae8bc20d6.webp",
+        "sha256": "92ba1b449d0968398a2d37908becd74ba1e90f5eb8dffd6000f40d8ae8bc20d6",
+        "author": "Dr. Raju Kasambe / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Collared_Dove_Streptopelia_decaocto_by_Dr._Raju_Kasambe_DSCN2357_%283%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Eurasian_Collared_Dove_Streptopelia_decaocto_by_Dr._Raju_Kasambe_DSCN2357_%283%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Кольчатая горлица: боковой вид, заметна тёмная полоска на шее.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-20",
+      "articleId": "ru-gbif-2481035",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1234684104,
+      "sourceWikitextSha256": "106244abff4d2ccd725a36bd1c8316ea6e07025d9a0678e5a122192e40123d9e",
+      "originalSHA1": "7f07be220bd9349dd77e7acf5c67f4076eb226e8",
+      "originalSHA256": "5a13cca584abc63966244e020c097773ac3ad0e6b119d56981caf8d6bf1f598c",
+      "newSHA256": "ffc7c56b5588ca8b0f9c9ea3294412b2a329ccbc4666188578552de275e5a081",
+      "bytes": 104642,
+      "dimensions": [
+        1600,
+        1173
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ffc7c56b5588ca8b0f9c9ea3294412b2a329ccbc4666188578552de275e5a081.webp",
+        "sha256": "ffc7c56b5588ca8b0f9c9ea3294412b2a329ccbc4666188578552de275e5a081",
+        "author": "Imran Shah from Islamabad, Pakistan / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Hobby_%28Falco_subbuteo%29_%2828913995607%29.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Eurasian_Hobby_%28Falco_subbuteo%29_%2828913995607%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Чеглок: сидящая птица, заметны отметины на голове и груди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-23",
+      "articleId": "ru-gbif-9409796",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1216239890,
+      "sourceWikitextSha256": "094c7c891aa2d1910784826cfa9ae21cf025b47e43919a9c80220477310bf8c9",
+      "originalSHA1": "7dff03b95f37875739c890e8063a16b12f866ec3",
+      "originalSHA256": "f031309dc10de0280688edae6e408cf47c1c0e1e88cb62990ae036c3a2aab64c",
+      "newSHA256": "b10a2628d9dcf536c15aa55c6ef50022ea1ae671c6a086f486f6c73181dd8112",
+      "bytes": 223866,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/b10a2628d9dcf536c15aa55c6ef50022ea1ae671c6a086f486f6c73181dd8112.webp",
+        "sha256": "b10a2628d9dcf536c15aa55c6ef50022ea1ae671c6a086f486f6c73181dd8112",
+        "author": "Alexis Lours / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carrion_crow_2022_04_05_05_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Carrion_crow_2022_04_05_05_02.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Чёрная ворона: общий боковой вид тёмного оперения и клюва.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-24",
+      "articleId": "ru-gbif-5739315",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1320316666,
+      "sourceWikitextSha256": "3906592cc6d4f2637352063f525d3a95e91a4c445dbba48f4c96731667433120",
+      "originalSHA1": "d2bd7d58cefb9ed22dbc0c289d953a45bb8c003b",
+      "originalSHA256": "241cb50b5151173cad6042c46d6d1a7547a5884c944c0da4d2e93326af46b50a",
+      "newSHA256": "5e53ae2ac272b334612cf41677857d8407b348c7928ce78523d27cafe4564c71",
+      "bytes": 108788,
+      "dimensions": [
+        1600,
+        1144
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/5e53ae2ac272b334612cf41677857d8407b348c7928ce78523d27cafe4564c71.webp",
+        "sha256": "5e53ae2ac272b334612cf41677857d8407b348c7928ce78523d27cafe4564c71",
+        "author": "Tisha Mukherjee / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Redstart_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Black_Redstart_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Горихвостка-чернушка: самка с буроватым оперением и рыжеватым хвостом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "batch-25",
+      "articleId": "ru-gbif-5739359",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1320325591,
+      "sourceWikitextSha256": "c4e94e69544cacaf7aafc46f94efb059ced19eb52d0c0a3caf1dd616a7ce205c",
+      "originalSHA1": "2e99b892f9fa0455712cfa90d35bffeb51b3a85f",
+      "originalSHA256": "0413b4242814619f9b30fbdec88b8c378527506176e5d5b461a9d3e5b76b0390",
+      "newSHA256": "5cfc3eafe6bfbdf667d6017439d7a235f3fcd3f728ba827e983322390ccc3c84",
+      "bytes": 137204,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/5cfc3eafe6bfbdf667d6017439d7a235f3fcd3f728ba827e983322390ccc3c84.webp",
+        "sha256": "5cfc3eafe6bfbdf667d6017439d7a235f3fcd3f728ba827e983322390ccc3c84",
+        "author": "Tisha Mukherjee / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Booted_Warbler_in_Baruipur_January_2026_by_Tisha_Mukherjee_08.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Booted_Warbler_in_Baruipur_January_2026_by_Tisha_Mukherjee_08.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Северная бормотушка: боковой вид небольшой птицы с буроватым оперением.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}

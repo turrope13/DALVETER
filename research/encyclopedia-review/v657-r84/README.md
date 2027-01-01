@@ -1,0 +1,1 @@
+R84: 23 visually reviewed licensed original photos, 18 new covers, 5 additional second gallery photos. 774 photos,687 covers,660 exact facts,1008 unique exact summaries. Source verification pending, no APK, no merge.
