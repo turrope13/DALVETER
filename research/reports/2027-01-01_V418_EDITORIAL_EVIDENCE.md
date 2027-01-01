@@ -1,0 +1,9 @@
+# V418 editorial snapshot — 2027-01-01
+
+Base V416 pure `dacc02b358338fb5341a129d589996251a917a5e`. Original blobs: Home `1c5f3feb9121446e4e2d37598b02233a8ee19d8b`, V192 policy test `36bc10eb418736ccd3e0f2e3f68dadf81b74564b`. Region IDs checked against exact V404 HomeRegionCatalog blob `d8708001e753d0686fcda1b1b07c1b3cc50c5bc0`. No changes to live MChS or Home layout.
+
+- 2026-12-08 — National park, [Lena Pillars notice](https://lena-pillars.ru/press/news/6496/). Page publication 8 December, event reported from 7 December, linked order 229. Limited visitation conditions are historical notice, not current access guarantee. RU-SA only.
+- 2026-12-07 — FGBU [Zapovednoe Podlemorye notice](https://zapovednoe-podlemorye.ru/press/news/4571/). Announcement effective from 8 December, two routes remained closed per notice; no present-day access guarantee. RU-BU only (not RU-ZAB).
+- 2026-12-07 — [Rosrybolovstvo report](https://fish.gov.ru/news/2026/12/07/na-severe-predlozhili-rasshirit-elektronnyj-uchyot-lyubitelskogo-rybolovstva/). Organizer journal then used in Arkhangelsk, rollout underway in Magadan and Sakhalin, possible online fishing vouchers under study in Murmansk. RU-ARK/RU-MUR/RU-MAG/RU-SAK only, SERVICE priority, PROPOSAL kind; no new nationwide legal requirement or currently available voucher claimed.
+
+Sources opened and checked 2027-01-01. Use original neutral factual metadata and direct source links only. No article text, headline, photo, logo, or source screenshot reproduced. [Rosrybolovstvo usage terms](https://fish.gov.ru/usage-policy/) permit noncommercial reproduction only; no commercial content license assumed. Podlemorye states rights reserved and attribution required; no commercial reuse rights assumed. Lena Pillars commercial material license not established. Existing app illustration assets retained; no source media used. Fixed editorial snapshot, not exhaustive/current legal status.

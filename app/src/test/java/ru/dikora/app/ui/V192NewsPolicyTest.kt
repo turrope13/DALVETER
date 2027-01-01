@@ -21,7 +21,16 @@ class V192NewsPolicyTest {
         assertEquals(federal + "irkutsk-ice-crossings", ids("RU-IRK"))
         assertEquals(federal + "amur-water-safety-proposal", ids("RU-AMU"))
         assertEquals(federal + "kalmykia-winter-family-safety", ids("RU-KL"))
-        for (region in listOf("RU-PRI", "RU-KHA", "RU-SAK")) assertEquals(federal + "far-east-rules", ids(region))
+        for (region in listOf("RU-PRI", "RU-KHA")) assertEquals(federal + "far-east-rules", ids(region))
+        assertEquals(federal + listOf("far-east-rules", "north-digital-fishing-proposal"), ids("RU-SAK"))
+        assertEquals(federal + "lena-pillars-winter-access", ids("RU-SA"))
+        assertEquals(federal + "baikal-park-winter-routes", ids("RU-BU"))
+        for (region in listOf("RU-ARK", "RU-MUR", "RU-MAG")) {
+            assertEquals(federal + "north-digital-fishing-proposal", ids(region))
+        }
+        // The park's name is not its geographic subject and the proposal is not nationwide.
+        assertEquals(federal, ids("RU-ZAB"))
+        assertEquals(federal, ids("RU-KO"))
     }
 
     @Test fun scopeThenEditorialImportanceThenDateThenIdControlsOrder() {
@@ -41,7 +50,7 @@ class V192NewsPolicyTest {
 
     @Test fun everyEntryHasConsistentScopeEvidenceAndDatedSource() {
         val rows=releaseV2OfficialNews
-        assertEquals(12,rows.size)
+        assertEquals(15,rows.size)
         assertEquals(rows.size,rows.map { it.url }.distinct().size)
         assertTrue(rows.all { it.publishedOn<=it.checkedOn && it.checkedOn<=RELEASE_V2_NEWS_EDITION })
         assertTrue(rows.all { (it.scope==ReleaseV2NewsScope.FEDERAL)==it.regionIds.isEmpty() })
@@ -53,5 +62,23 @@ class V192NewsPolicyTest {
         assertEquals(ReleaseV2NewsKind.REPORT, rows.single { it.id=="winter-travel-road-report" }.kind)
         assertEquals("2026-12-31",rows.single { it.id=="digital-atlas" }.checkedOn)
         assertEquals("2027-01-01",rows.single { it.id=="north-ossetia-fishing-signs" }.checkedOn)
+        val lena = rows.single { it.id == "lena-pillars-winter-access" }
+        val baikal = rows.single { it.id == "baikal-park-winter-routes" }
+        val north = rows.single { it.id == "north-digital-fishing-proposal" }
+        assertEquals(setOf("RU-SA"), lena.regionIds)
+        assertEquals(setOf("RU-BU"), baikal.regionIds)
+        assertEquals(setOf("RU-ARK", "RU-MUR", "RU-MAG", "RU-SAK"), north.regionIds)
+        assertEquals(ReleaseV2NewsKind.PROPOSAL, north.kind)
+        assertEquals(ReleaseV2NewsPriority.SERVICE, north.priority)
+        assertEquals(ReleaseV2NewsKind.SAFETY, baikal.kind)
+        assertEquals(ReleaseV2NewsPriority.ADVISORY, lena.priority)
+        assertEquals(ReleaseV2NewsPriority.ADVISORY, baikal.priority)
+        assertEquals("2026-12-08", lena.publishedOn)
+        assertEquals("2026-12-07", baikal.publishedOn)
+        assertEquals("2026-12-07", north.publishedOn)
+        assertTrue(listOf(lena, baikal, north).all { it.scope == ReleaseV2NewsScope.REGIONAL && it.checkedOn == RELEASE_V2_NEWS_EDITION })
+        assertTrue(north.summary.contains("не новые обязанности"))
+        assertTrue(lena.summary.contains("На дату сообщения"))
+        assertTrue(baikal.summary.contains("на дату сообщения"))
     }
 }

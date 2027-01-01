@@ -24,13 +24,13 @@ class ReleaseV2HomeScreenTest {
 
     @Test fun curatedNewsHasOrderedUniqueTrustedSources() {
         val rows = releaseV2OfficialNews
-        assertEquals(12, rows.size)
+        assertEquals(15, rows.size)
         assertEquals(rows.size, rows.map { it.id }.distinct().size)
         assertEquals(rows.map { it.publishedOn }.sortedDescending(), rows.map { it.publishedOn })
         assertTrue(rows.all { it.publishedOn <= it.checkedOn && it.url.startsWith("https://") })
         assertTrue(rows.any { it.category.startsWith("Охота") })
         assertTrue(rows.any { it.category.startsWith("Рыбалка") })
-        assertTrue(rows.all { java.net.URI(it.url).host.let { host -> host in setOf("fish.gov.ru", "30.rosguard.gov.ru", "epp.genproc.gov.ru", "mintrans.gov.ru", "sktu.fish.gov.ru", "deti.gov.ru") } })
+        assertTrue(rows.all { java.net.URI(it.url).host.let { host -> host in setOf("fish.gov.ru", "30.rosguard.gov.ru", "epp.genproc.gov.ru", "mintrans.gov.ru", "sktu.fish.gov.ru", "deti.gov.ru", "lena-pillars.ru", "zapovednoe-podlemorye.ru") } })
     }
 
     @Test fun homeShowsHonestWeatherAndOpensOnlyExplicitSource() {
