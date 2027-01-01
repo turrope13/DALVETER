@@ -1,0 +1,51 @@
+name: DALVETER V336 month calendar weather UI RED
+on:
+  push:
+    branches: ['integration/dalveter-v336-moon-calendar-ui-red-20270101']
+    paths: ['.github/workflows/petro-v336-moon-calendar-ui-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'db6b6cc83bde37f494830e80edfe9ac3c8cb34d6' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin month model and UI test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = db6b6cc83bde37f494830e80edfe9ac3c8cb34d6
+          test "$(git rev-parse HEAD^^)" = 9afc75976041cad93ca1b33e2b581a7a4a3190b2
+          git checkout --detach db6b6cc83bde37f494830e80edfe9ac3c8cb34d6
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V336WeatherMoonCalendarUiTest.kt)" = 61cd766e404221e4be894ee2919972fb0861c54c
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherMoonCalendar.kt)" = 680d7892504348b101f0b68c83d4b1d39c205058
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = 5985bcfc2ee4f43c8ec68f1168e0b01f4dac2df0
+      - name: Exact two UI tests, missing calendar tags expected
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V336WeatherMoonCalendarUiTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='2' and root.get('failures')=='2' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          expected={'regionCivilMonthGridSelectsRealDateAndMovesAcrossYear':'weather-moon-calendar-grid','narrowLargeTextUsesAccessibleCalendarListWithoutLosingDates':'weather-moon-calendar-list'}
+          for c in root.findall('testcase'):
+              fail=c.find('failure')
+              assert fail is not None and fail.get('type')=='java.lang.AssertionError'
+              assert expected.pop(c.get('name')) in (fail.get('message') or ''), fail.get('message')
+          assert not expected and sys.argv[1]!='0'
+          print('V336_EXPECTED_RED exact2 missingCalendarTags1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
