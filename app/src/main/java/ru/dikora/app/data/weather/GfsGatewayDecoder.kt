@@ -37,14 +37,23 @@ internal object GfsGatewayDecoder {
     fun decode(regionId: String, body: String, now: Long, check: () -> Unit = {}): WeatherForecast {
         check()
         require(now in 1..Long.MAX_VALUE - 16 * DAY_MS) { "Некорректное системное время" }
-        val center = requireNotNull(MetRegionCenters.find(regionId)) { "Регион GFS не поддерживается" }
-        val location = center.location()
-        val key = requireNotNull(location.metCoordinates())
         val root = try {
             MetJsonDocument.parse(body, check)
         } catch (invalid: IOException) {
             throw IllegalArgumentException("Некорректный ответ шлюза GFS", invalid)
         }
+        return decodeEnvelope(regionId, root, now, check)
+    }
+
+    /** The direct public point adapter constructs this same strict model envelope after source validation. */
+    internal fun decodeEnvelope(
+        regionId: String, root: Map<String, Any?>, now: Long, check: () -> Unit = {},
+    ): WeatherForecast {
+        check()
+        require(now in 1..Long.MAX_VALUE - 16 * DAY_MS) { "Некорректное системное время" }
+        val center = requireNotNull(MetRegionCenters.find(regionId)) { "Регион GFS не поддерживается" }
+        val location = center.location()
+        val key = requireNotNull(location.metCoordinates())
         require(root.keys == envelopeFields && root["schemaVersion"] == 3L &&
             root["providerId"] == GFS_PROVIDER_ID && root["regionId"] == regionId &&
             root["sourceName"] == GFS_SOURCE_NAME && root["attribution"] == GFS_ATTRIBUTION &&
