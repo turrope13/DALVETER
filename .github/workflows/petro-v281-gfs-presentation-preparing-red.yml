@@ -1,0 +1,72 @@
+name: DALVETER V281 GFS pending and presentation red
+on:
+  push:
+    branches: ['integration/dalveter-v281-gfs-presentation-preparing-red-20270101']
+    paths: ['.github/workflows/petro-v281-gfs-presentation-preparing-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'c3482465250aaf93732a139103b31922185e8bc8' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact two test files, real public receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = c3482465250aaf93732a139103b31922185e8bc8
+          test "$(git rev-parse HEAD^^)" = a74904249447ceb60567e9514cb33f46e9a635f5
+          diff -u <(printf '%s\n' 'app/src/test/java/ru/dikora/app/data/weather/V281GfsPreparationTest.kt' 'app/src/test/java/ru/dikora/app/ui/V281GfsPresentationUiTest.kt' | LC_ALL=C sort) <(git diff --name-only HEAD^^ HEAD^ | LC_ALL=C sort)
+          git checkout --detach c3482465250aaf93732a139103b31922185e8bc8
+          test "$(git rev-parse HEAD^{tree})" = 333d05eaa5283f2da401316b4f7c7a506cea13ce
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V281GfsPresentationUiTest.kt)" = 8d1bcb880b7344117e4ea85280895078c3247cc2
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V281GfsPreparationTest.kt)" = e5bf3d8b6434981b83d9ac85d48a446b37f3ae95
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GfsGatewayDecoder.kt)" = bcf97916dc67cf2e1b0a07714ec8566ea790cc69
+          test "$(git rev-parse HEAD:app/src/test/resources/v273/gfs-kirov-horizon-envelope-v3.json)" = 6615b248c8bcf5c1ecc5a0d94a994b570756c3fd
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Require actual four red assertions and two guard passes
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V281GfsPreparationTest' --tests 'ru.dikora.app.ui.V281GfsPresentationUiTest'
+          gradle_rc=$?
+          set -e
+          python3 - "$gradle_rc" <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          actual=[c for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml') for c in ET.parse(p).getroot().findall('testcase')]
+          data='ru.dikora.app.data.weather.V281GfsPreparationTest'
+          ui='ru.dikora.app.ui.V281GfsPresentationUiTest'
+          expected={(data,'queuedPublicRegionIsPreparingNotErrorOrInventedData'):'V281_GFS_PREPARING',
+          (data,'consentAndSelectionRemainGuardedForGfs'):None,
+          (data,'metAndGfsSchemasDoNotCrossAndWrongRegionCannotPersist'):None,
+          (ui,'gfsCreditIsCentralAndRealForecastRemainsVisible'):'V281_GFS_CREDIT_ONLY_SETTINGS_HOME',
+          (ui,'actualGfsAverageCloudIsSelectableNotInstantCloud'):'V281_GFS_AVERAGE_CLOUD_METRIC',
+          (ui,'centralCreditsIncludeExactGfsAttributionAndLicense'):'V281_GFS_LICENSE_CENTRAL'}
+          assert len(actual)==6,(len(actual),[(c.attrib['classname'],c.attrib['name']) for c in actual])
+          assert set((c.attrib['classname'],c.attrib['name']) for c in actual)==set(expected)
+          assert int(sys.argv[1])!=0
+          for c in actual:
+              key=(c.attrib['classname'],c.attrib['name'])
+              token=expected[key]
+              f=c.find('failure')
+              assert c.find('error') is None and c.find('skipped') is None,key
+              if token:
+                  assert f is not None and token in (f.get('message','')+(f.text or '')),(key,None if f is None else f.get('message'))
+              else:
+                  assert f is None,(key,None if f is None else f.get('message'))
+          print('V281_EXPECTED_RED exact6 expectedRed4 guardPass2 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
