@@ -1,0 +1,1 @@
+R86: 10 visual and exact-provenance checked gallery photos, 4 more articles with three photos, two clearer fish covers; 784 photos,687 covers,701 exact facts. All older photo records retained. Source verification pending, no APK, no merge.

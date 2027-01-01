@@ -1,0 +1,304 @@
+{
+  "revision": 86,
+  "photos": 784,
+  "covers": 687,
+  "factsTotal": 701,
+  "photoCounts": {
+    "3": 43,
+    "1": 633,
+    "0": 321,
+    "2": 11
+  },
+  "photoRecords": [
+    {
+      "key": "gallery-07",
+      "articleId": "fish-chub",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1225722203,
+      "sourceWikitextSha256": "66ca44ac2fe77501d47c06efbe4835951a6878f2c7976933e5e965a22088eaa4",
+      "originalSHA1": "36b303d1a75ee18347c536ab8357842041ef374a",
+      "originalSHA256": "b3cf33d26e67ae3c64f6eb0c9b1bd2b54ae18f579b9d3845529074990a5c5427",
+      "newSHA256": "a8e540efa138cb1f34b243354bacfb7d5226b9f803ed60f548a55716fe5ccb8f",
+      "bytes": 125500,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/a8e540efa138cb1f34b243354bacfb7d5226b9f803ed60f548a55716fe5ccb8f.webp",
+        "sha256": "a8e540efa138cb1f34b243354bacfb7d5226b9f803ed60f548a55716fe5ccb8f",
+        "author": "Tylwyth Eldar / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oniria_-_Squalius_cephalus_03.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Oniria_-_Squalius_cephalus_03.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Голавль: взрослый живой экземпляр в аквариуме, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-06",
+      "articleId": "fish-chub",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1005520079,
+      "sourceWikitextSha256": "1e6250dabfd140891232049814175fc7c1dc84f7100e95a7fe56d660e187e5b4",
+      "originalSHA1": "aad2ea13c0a56c2b98178f75fa21e98a7a2b9fac",
+      "originalSHA256": "a0a14c98eb96cd20f957e00872a9dc75d3851987e9bb8be807ff100e436f81b4",
+      "newSHA256": "a55c858781ce509543c97bd3c19f8d1ae8ef43ce497ed4a42dbcca9d6b1c6dc2",
+      "bytes": 142002,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/a55c858781ce509543c97bd3c19f8d1ae8ef43ce497ed4a42dbcca9d6b1c6dc2.webp",
+        "sha256": "a55c858781ce509543c97bd3c19f8d1ae8ef43ce497ed4a42dbcca9d6b1c6dc2",
+        "author": "Tylwyth Eldar / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oniria_-_Squalius_cephalus_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Oniria_-_Squalius_cephalus_01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Голавль: другая фотография живой рыбы в аквариуме, вид головы и чешуи.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-00",
+      "articleId": "ru-gbif-8925249",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1307306783,
+      "sourceWikitextSha256": "f127731e8020a0289c1e400bb0dc673369c6356096bbf1d4ea7beb76814e518a",
+      "originalSHA1": "f2842fe70bc378f6cd568d47266ca3021605fbae",
+      "originalSHA256": "59435bb21e27e6e585ce98b8d13a7d71a1ee41764a1da1fa0bf2002efd8ccc34",
+      "newSHA256": "3562fddfbd79137ded4098d031fb2e079b972f684ec6b8218cd50dd224e61698",
+      "bytes": 362270,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/3562fddfbd79137ded4098d031fb2e079b972f684ec6b8218cd50dd224e61698.webp",
+        "sha256": "3562fddfbd79137ded4098d031fb2e079b972f684ec6b8218cd50dd224e61698",
+        "author": "Stephan Sprinz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schwarze_Kr%C3%A4henbeere_(Empetrum_nigrum)_im_Herbst_05.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Schwarze_Kr%C3%A4henbeere_%28Empetrum_nigrum%29_im_Herbst_05.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Водяника чёрная: общий вид побегов с листьями осенью.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-04",
+      "articleId": "fish-bleak",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1036405796,
+      "sourceWikitextSha256": "2bbe6482c7043fa1ec4342e4355326267bc69ee8c06b72def8d986035d11d86c",
+      "originalSHA1": "2144b1253ac647636fbfaf504c8c8eff0c23e08c",
+      "originalSHA256": "4717f317b8bd8be3851d40665e0461614a8cb73d9ea751dd29b49ca685e62e49",
+      "newSHA256": "4dea7c3d93fa9f53c673ffaa89cefc516a908a9dc9ec9b6ac8d6aad1e8a953a6",
+      "bytes": 151028,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/4dea7c3d93fa9f53c673ffaa89cefc516a908a9dc9ec9b6ac8d6aad1e8a953a6.webp",
+        "sha256": "4dea7c3d93fa9f53c673ffaa89cefc516a908a9dc9ec9b6ac8d6aad1e8a953a6",
+        "author": "Björn S... / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_Bleak_-_Alburnus_alburnus_(30945826648).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Common_Bleak_-_Alburnus_alburnus_%2830945826648%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Уклейка: полный боковой вид серебристой рыбы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-15",
+      "articleId": "fish-smelt",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1268497900,
+      "sourceWikitextSha256": "7d71a078a3a6cc8c84314bc66c4efb53b03219bb62b96bbcb33994fc589eca23",
+      "originalSHA1": "5a72b2c434455291e1149e809fc7d940fe5b396f",
+      "originalSHA256": "724f0bf99563e042e225edfac2f7b7d9ee21d5e3bd570d20f7a7fff9e0509ea8",
+      "newSHA256": "ced540344c58bfe4fa57f075455a4b5134403a9158c269ee488e052e27d55ba7",
+      "bytes": 295240,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ced540344c58bfe4fa57f075455a4b5134403a9158c269ee488e052e27d55ba7.webp",
+        "sha256": "ced540344c58bfe4fa57f075455a4b5134403a9158c269ee488e052e27d55ba7",
+        "author": "Nasser Halaweh / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osmerus_eperlanus_214346016.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Osmerus_eperlanus_214346016.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Европейская корюшка: полный боковой вид одной особи.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-16",
+      "articleId": "fish-smelt",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1251268588,
+      "sourceWikitextSha256": "d42fb932eeb89fa5447d9bdba2cdef533daa74c28e983c36a451c50bc77c8b33",
+      "originalSHA1": "baa78edcef20b59917996edbc85a4ef06fe6fa33",
+      "originalSHA256": "9d42b6ec8c2b28128424a119e2551b7e5daaf7b551f6895ab947e7c558095021",
+      "newSHA256": "42c1eaee6f74b39274f89fbedf41868a0bbadc633bf94670c0e45b561e864463",
+      "bytes": 498644,
+      "dimensions": [
+        1440,
+        1080
+      ],
+      "quality": 85,
+      "credit": {
+        "assetPath": "knowledge/photos/42c1eaee6f74b39274f89fbedf41868a0bbadc633bf94670c0e45b561e864463.webp",
+        "sha256": "42c1eaee6f74b39274f89fbedf41868a0bbadc633bf94670c0e45b561e864463",
+        "author": "Виктор / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osmerus_eperlanus_117759646.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Osmerus_eperlanus_117759646.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Европейская корюшка: несколько особей, вид формы тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-02",
+      "articleId": "ru-gbif-2687929",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1231722757,
+      "sourceWikitextSha256": "3b3dd454ea5bfe4c4037efb0851816eeb8e8bcad48037b48a6957bef6520a104",
+      "originalSHA1": "a0063b30388557681f787317fe1f6c526c8c50f6",
+      "originalSHA256": "b1ee1e84b590f74c6625b60a2567f6cefc87fd2eb86f1a1cf91daf00ce74ada6",
+      "newSHA256": "54fa08837b63f5f1846d1a274f16197e306a00ff19e6bb89ec6fe9641bc525aa",
+      "bytes": 143086,
+      "dimensions": [
+        1358,
+        1600
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/54fa08837b63f5f1846d1a274f16197e306a00ff19e6bb89ec6fe9641bc525aa.webp",
+        "sha256": "54fa08837b63f5f1846d1a274f16197e306a00ff19e6bb89ec6fe9641bc525aa",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Equisetum_sylvaticum_sl14.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Equisetum_sylvaticum_sl14.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Хвощ лесной: участок стебля с веточками под увеличением, масштаб 10 мм.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-09",
+      "articleId": "fish-dace",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1118159975,
+      "sourceWikitextSha256": "e30cec183642b2096d298da920f28fb62531eaad929030302d3dfb72057e46b3",
+      "originalSHA1": "9c0e85b567b318c4b6b0e5eda291d8bc9e38b397",
+      "originalSHA256": "f6250a770a36ad7ae442aa7e0cdc7f3240b6022d1a80f34614486cebec0cc5cb",
+      "newSHA256": "ef2344a77fd58b6eb15b0e4c9b27b2289f4a7fafedf345792ca3d8caf3f655f2",
+      "bytes": 162828,
+      "dimensions": [
+        1600,
+        738
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ef2344a77fd58b6eb15b0e4c9b27b2289f4a7fafedf345792ca3d8caf3f655f2.webp",
+        "sha256": "ef2344a77fd58b6eb15b0e4c9b27b2289f4a7fafedf345792ca3d8caf3f655f2",
+        "author": "Lennart Hudel / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leuciscus_leuciscus_234393643.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Leuciscus_leuciscus_234393643.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Елец: дополнительный боковой вид живой рыбы в прозрачной ёмкости.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-10",
+      "articleId": "fish-asp",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1220345403,
+      "sourceWikitextSha256": "62468d9ad47e83ba240e85b677e9e88c2ad3dc6cdb1e3bfd5f3fd44452b6e37c",
+      "originalSHA1": "2da690c8f8841cd02697431de99e83b31a5b2918",
+      "originalSHA256": "ba7f10707c43be2049edada61945f695918b2bbc63a65b26561dfd95e15154a9",
+      "newSHA256": "f81fced74fd611ac4a3f9cacd700f841e7b5d379073ba09ab38af151fea5b791",
+      "bytes": 105158,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/f81fced74fd611ac4a3f9cacd700f841e7b5d379073ba09ab38af151fea5b791.webp",
+        "sha256": "f81fced74fd611ac4a3f9cacd700f841e7b5d379073ba09ab38af151fea5b791",
+        "author": "jujurenoult / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leuciscus_aspius_juvenile.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Leuciscus_aspius_juvenile.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Жерех: молодая рыба под водой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-12",
+      "articleId": "fish-salmon",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1317550186,
+      "sourceWikitextSha256": "1c2b532e3ea5ea86b14c9131389c7c194646b6f21a3488ecbba18e2bec43e175",
+      "originalSHA1": "c00b9ec2d6f1321cec139ab15f792d58bca5e960",
+      "originalSHA256": "6a4554f2602a6041833284b0d9f97c6c9411188dc6f5808b8e105f4424f1eb6b",
+      "newSHA256": "ce4281c709ac177dd33c1c7e5cba52ee5e770a2df0b47c7bd0fb69e660e48305",
+      "bytes": 252086,
+      "dimensions": [
+        1600,
+        1216
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/ce4281c709ac177dd33c1c7e5cba52ee5e770a2df0b47c7bd0fb69e660e48305.webp",
+        "sha256": "ce4281c709ac177dd33c1c7e5cba52ee5e770a2df0b47c7bd0fb69e660e48305",
+        "author": "Scott Shanks / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salmo_salar_566842049.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Salmo_salar_566842049.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Атлантический лосось: молодая особь, вид пятен на боках.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}
