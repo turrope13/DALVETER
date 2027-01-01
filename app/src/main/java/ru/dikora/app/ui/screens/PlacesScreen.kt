@@ -129,6 +129,7 @@ import ru.dikora.app.data.CoordinateDisplayFormat
 import ru.dikora.app.data.CoordinateInputResult
 import ru.dikora.app.data.CoordinateValidator
 import ru.dikora.app.data.map.OfflineGeodesy
+import ru.dikora.app.data.map.RouteAreaResult
 import ru.dikora.app.data.PlaceCoordinateFormatter
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.GpsFixPolicy
@@ -656,6 +657,13 @@ fun PlacesScreen(
     }
     var measurement by remember { mutableStateOf(MapMeasureDraft()) }
     val measurePoints = measurement.points
+    val contour = measurement
+    var contourArea by remember(contour) { mutableStateOf<RouteAreaResult?>(null) }
+    LaunchedEffect(contour) {
+        if (contour.closed) contourArea = withContext(Dispatchers.Default) {
+            contour.area { coroutineContext.ensureActive() }
+        }
+    }
     val mapRequest = MapViewRequest(
         externalZoomControls = true,
         points = pointsForMap.filter { showPlaceLayer },
@@ -771,11 +779,18 @@ fun PlacesScreen(
                             measureSummary = when {
                                 measurePoints.size < 2 -> "Измерение: коснитесь карты, чтобы добавить точки"
                                 measurement.closed && measurePoints.size >= 3 -> {
-                                    val area = OfflineGeodesy.polygonAreaMeters2(measurePoints)
-                                    val perimeter = OfflineGeodesy.closedPerimeterMeters(measurePoints)
-                                    "Контур: ${measurePoints.size} точек · площадь " +
-                                        (area?.let { formatArea(it) } ?: "—") +
-                                        " · периметр " + (perimeter?.let { formatMapDistance(it) } ?: "—")
+                                    when (val result = contourArea) {
+                                        null -> "Проверка контура…"
+                                        is RouteAreaResult.Measured ->
+                                            "Контур: ${measurePoints.size} точек · площадь ${formatArea(result.squareMeters)} · периметр ${formatMapDistance(result.perimeterMeters)}"
+                                        is RouteAreaResult.Unavailable -> when (result.reason) {
+                                            RouteAreaResult.Reason.SELF_INTERSECTION -> "Контур пересекает себя. Измените порядок точек."
+                                            RouteAreaResult.Reason.DUPLICATE -> "Удалите повторяющиеся точки."
+                                            RouteAreaResult.Reason.TOO_LARGE -> "Между вершинами должно быть не более 100 км."
+                                            RouteAreaResult.Reason.POINT_COUNT -> "Нужно от 3 до 500 вершин."
+                                            else -> "Проверьте координаты и форму контура."
+                                        }
+                                    }
                                 }
                                 else -> {
                                     val total = OfflineGeodesy.waypointDistance(measurePoints)
