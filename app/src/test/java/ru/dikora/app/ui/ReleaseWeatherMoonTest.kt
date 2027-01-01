@@ -69,7 +69,7 @@ class ReleaseWeatherMoonTest {
                 .performTouchInput { click(center) }
             compose.onNodeWithTag("weather-hub-screen").assertDoesNotExist()
             compose.onNodeWithTag("weather-hub-moon-screen").assertIsDisplayed()
-            compose.onNodeWithText("Луна · офлайн").assertExists()
+            compose.onNodeWithText("Фазы Луны").assertExists()
             val today = shownDate()
             compose.onNodeWithText("+1 день").performScrollTo().assertIsDisplayed()
                 .assertHeightIsAtLeast(48.dp).performTouchInput { click(center) }
