@@ -49,3 +49,38 @@ internal fun reviewedNatureEntries(catalog: KnowledgeCatalog): List<KnowledgeEnt
         KnowledgeEntry(projected, KnowledgePersonalRecord(projected.id))
     }
 }
+
+/**
+ * Do not substitute newer, unreviewed content or keep a withdrawn older row visible.
+ * The bundled edition remains the only approved text. Current public catalogue
+ * data is used solely to decide which exact reviewed rows may still be shown.
+ */
+internal fun reviewedNatureEntriesForCurrentCatalog(
+    bundled: KnowledgeCatalog,
+    current: KnowledgeLoadResult,
+): List<KnowledgeEntry> {
+    val active = current as? KnowledgeLoadResult.Success
+        ?: error("Не удалось прочитать актуальную редакцию каталога.")
+    require(active.catalogWarning == null) {
+        "Не удалось подтвердить актуальную редакцию каталога."
+    }
+    val originalById = bundled.articles.associateBy { it.id }
+    val activeById = active.entries.groupBy { it.article.id }
+    return reviewedNatureEntries(bundled).filter { entry ->
+        val original = originalById.getValue(entry.article.id)
+        val currentEntry = activeById[entry.article.id]?.singleOrNull() ?: return@filter false
+        // A revision-number-only bump does not change the reviewed material.
+        // Never ignore changes in status, availability, body, sources, or photos.
+        currentEntry.article.copy(catalogRevision = original.catalogRevision) == original
+    }
+}
+
+internal fun reviewedNatureCaption(count: Int): String {
+    val noun = when {
+        count % 100 in 11..14 -> "материалов"
+        count % 10 == 1 -> "материал"
+        count % 10 in 2..4 -> "материала"
+        else -> "материалов"
+    }
+    return "Подборка с редакционной проверкой · $count $noun. Остальная часть каталога уточняется."
+}
