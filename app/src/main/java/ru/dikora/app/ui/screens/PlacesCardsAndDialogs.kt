@@ -355,6 +355,7 @@ internal fun PlaceDetailSheetContent(
     placeVisitStore: PlaceVisitStore,
     outings: List<PlaceVisitHistoryOuting>,
     livePlaceIds: Set<String>,
+    mapOnly: Boolean = false,
     onOpenOuting: (String) -> Unit,
     onCreateOutingAtPlace: () -> Unit,
     onOpenWeather: () -> Unit,
@@ -456,11 +457,11 @@ internal fun PlaceDetailSheetContent(
                         }
                     }
                 } else Text("Фотографий нет. Добавь их через редактирование места.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                TextButton(onClick = onCreateOutingAtPlace, enabled = place.id in livePlaceIds, modifier = Modifier.fillMaxWidth()) {
+                if (!mapOnly) TextButton(onClick = onCreateOutingAtPlace, enabled = place.id in livePlaceIds, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Rounded.Add, contentDescription = null)
                     Text("  Начать выезд с этим местом")
                 }
-                TextButton(onClick = onOpenWeather, modifier = Modifier.fillMaxWidth()) {
+                if (!mapOnly) TextButton(onClick = onOpenWeather, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Rounded.Cloud, contentDescription = null)
                     Text("  Погодная история для этого места")
                 }
@@ -485,7 +486,7 @@ internal fun PlaceDetailSheetContent(
                     } else {
                         visitHistory.forEach { outing ->
                             Card(
-                                onClick = { onOpenOuting(outing.id) },
+                                onClick = { onOpenOuting(outing.id) }, enabled = !mapOnly,
                                 modifier = Modifier.fillMaxWidth().padding(top = 7.dp),
                                 shape = DikoraTokens.controlRadius,
                                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -494,10 +495,10 @@ internal fun PlaceDetailSheetContent(
                                     Text(formatPlaceDate(outing.startedAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                                     Text(outing.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                                     Text(outing.kindLabel, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    Text("Открыть выезд", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                    if (!mapOnly) Text("Открыть выезд", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                                 }
                             }
-                            TextButton(onClick = { onOpenFieldMode(outing.id) }, modifier = Modifier.fillMaxWidth()) {
+                            if (!mapOnly) TextButton(onClick = { onOpenFieldMode(outing.id) }, modifier = Modifier.fillMaxWidth()) {
                                 Text("Открыть связанную поездку в FIELD MODE")
                             }
                         }

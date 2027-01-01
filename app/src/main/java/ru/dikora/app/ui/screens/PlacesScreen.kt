@@ -217,6 +217,7 @@ fun PlacesScreen(
     onlineBasemapProvider: MapBasemapProvider? = null,
     networkMapsEnabled: Boolean = false,
     homeRegionId: String? = null,
+    mapOnly: Boolean = false,
 ) {
     val outings by remember(historySource) { historySource.observeOutings() }.collectAsState(initial = emptyList())
     var visitLinks by remember(placeVisitStore) { mutableStateOf<PlaceVisitLoadResult?>(null) }
@@ -1394,6 +1395,7 @@ fun PlacesScreen(
             placeVisitStore = placeVisitStore,
             outings = outings,
             livePlaceIds = uniqueLivePlaceIds,
+            mapOnly = mapOnly,
             onOpenOuting = onOpenOuting,
             onCreateOutingAtPlace = { onCreateOutingAtPlace(place.id) },
             onOpenWeather = { onOpenWeather(place.id) },
