@@ -49,6 +49,10 @@ class V281GfsPresentationUiTest {
             compose.onAllNodesWithTag("release-v2-weather-source").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithTag("v105-open-weather").performScrollTo().performClick()
         compose.onNodeWithTag("weather-hub-screen").assertExists()
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag("weather-now-caption").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("weather-now-caption").assertExists()
         compose.onNodeWithTag("weather-forecast-credit").assertDoesNotExist()
         compose.onNodeWithTag("weather-forecast-warning").assertExists()
     }
