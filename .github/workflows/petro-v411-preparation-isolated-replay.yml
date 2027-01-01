@@ -1,0 +1,73 @@
+name: DALVETER V411 isolated unchanged preparation regression evidence
+on:
+  push:
+    branches: ['integration/dalveter-v411-preparation-isolated-replay-20270101']
+    paths: ['.github/workflows/petro-v411-preparation-isolated-replay.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '362f5b969a7346d2b9411f8cff40471f291f57d1' && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      matrix:
+        source: ['d89db2a13dd4aa1dbbeda2c29fac00972b937767','362f5b969a7346d2b9411f8cff40471f291f57d1']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      TEST_SOURCE: ${{ matrix.source }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged app and original tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 362f5b969a7346d2b9411f8cff40471f291f57d1
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v411-preparation-isolated-replay.yml
+          git checkout --detach "$TEST_SOURCE"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV1PreparationUiTest.kt)" = eeb95591cf1a55c6473a731f0ad7d382c438aff8
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV1PreparationScreen.kt)" = aa7f841f867230b566d6b10846567118744439bc
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/gear/ReleaseV1PreparationStore.kt)" = 95ce5fced448a97746e8d99f551b3fa333520f8e
+          bash scripts/ci/cache-robolectric-sdks.sh
+      - name: Three exact unchanged methods, isolated process; preserve result
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >"$RUNNER_TEMP/isolation.init.gradle" <<'EOF'
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { p ->
+                  p.tasks.withType(Test).configureEach {
+                      forkEvery = 1L
+                      maxParallelForks = 1
+                  }
+              }
+          }
+          EOF
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/isolation.init.gradle" :app:testDebugUnitTest --tests ru.dikora.app.ui.ReleaseV1PreparationUiTest >"$RUNNER_TEMP/prep.log" 2>&1 || rc=$?
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/prep.log" | tail -15 || true
+          python3 - <<'PY'
+          import os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==1,files
+          r=ET.parse(files[0]).getroot()
+          assert r.get('name')=='ru.dikora.app.ui.ReleaseV1PreparationUiTest'
+          expected={'addCheckReopenAndDeleteAreVisible','renameMarkedItemAndReopenPreservesProgressAndOrder','renameConflictKeepsDraftAndRequiresExplicitRefresh'}
+          rows=r.findall('testcase');assert set(row.get('name') for row in rows)==expected
+          for row in rows:
+              fail=row.find('failure')
+              if fail is None: fail=row.find('error')
+              if fail is not None:
+                  print('V411_FAILURE source='+os.environ['TEST_SOURCE']+' method='+row.get('name')+' type='+str(fail.get('type'))+' message='+str(fail.get('message'))[:220])
+                  for line in (fail.text or '').splitlines():
+                      if 'ReleaseV1PreparationUiTest.kt:' in line:print(line.strip()[:300])
+              else: print('V411_PASS source='+os.environ['TEST_SOURCE']+' method='+row.get('name'))
+          assert all(r.get(k)=='0' for k in ('failures','errors','skipped')),r.attrib
+          PY
+          test "$rc" = 0
+          test ! -d app/build/outputs/apk
+          echo V411_EXACT3_GREEN noSourceChanges1 noPackaging1
