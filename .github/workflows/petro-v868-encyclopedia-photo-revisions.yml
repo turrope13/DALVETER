@@ -1,0 +1,52 @@
+name: DALVETER V868 exact authoritative Commons file revision provenance only
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v868-photo-revisions-20270102']
+    paths: ['.github/workflows/petro-v868-encyclopedia-photo-revisions.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Query 11 pinned MediaWiki file revisions in a single bounded request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,pathlib,os,urllib.request,urllib.parse,ssl,hashlib
+          expected=json.loads('{"1211730775": "Cerastium holosteoides kz08.jpg", "1122526878": "Rumex confertus Polygonaceae.jpg", "1026021492": "\\u5bc6\\u751f\\u9178\\u6a21 Rumex confertus -\\u83ef\\u6c99\\u5927\\u5b78\\u690d\\u7269\\u5712 Warsaw University Botanic Garden- (36323599041).jpg", "1291137261": "Galium odoratum Przytulia wonna 2024-05-01 Wle\\u0144 03.jpg", "1321480779": "Stellaria aquatica sl15.jpg", "1049772409": "Malva thuringiaca - geograph.org.uk - 7843304.jpg", "1269401916": "Malva thuringiaca-IMG 5609.jpg", "1114133477": "Carex pilosa sl18.jpg", "1114133823": "Carex pilosa sl9.jpg", "960321009": "Setaria viridis kz04.jpg", "1294111677": "Hasenklee (Trifolium arvense) (08) (36861195865).jpg"}')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          q={'action':'query','format':'json','formatversion':'2','prop':'revisions','revids':'|'.join(expected),'rvprop':'ids|content|sha1|timestamp','rvslots':'main','maxlag':'5'}
+          url='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(q)
+          req=urllib.request.Request(url,headers={'Accept':'application/json','Accept-Encoding':'identity','User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)'})
+          with opener.open(req,timeout=45) as r:
+              assert r.status==200 and r.headers.get_content_type()=='application/json'
+              raw=r.read(2*1024*1024+1)
+          assert len(raw)<=2*1024*1024
+          obj=json.loads(raw);assert 'error' not in obj and 'continue' not in obj,obj.get('error')
+          seen={}
+          for page in obj['query']['pages']:
+              assert page['ns']==6 and page['title'].startswith('File:')
+              for rev in page['revisions']:
+                  rid=str(rev['revid']);assert rid in expected and rid not in seen;assert page['title'].removeprefix('File:').replace('_',' ')==expected[rid].replace('_',' '),(page['title'],expected[rid])
+                  content=rev['slots']['main']['content'];assert isinstance(content,str) and content
+                  seen[rid]={'title':page['title'],'timestamp':rev['timestamp'],'revisionSha1':rev['sha1'],'wikitextSha256':hashlib.sha256(content.encode()).hexdigest()}
+          assert set(seen)==set(expected),(len(seen),len(expected))
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v868-receipt';p.mkdir()
+          (p/'commons-exact-revisions.json').write_bytes(raw)
+          (p/'receipt.json').write_text(json.dumps({'count':len(seen),'rawSha256':hashlib.sha256(raw).hexdigest(),'rows':seen},indent=2,ensure_ascii=False))
+          print('V868_EXACT_REVISION_BYTES',len(seen),len(raw),hashlib.sha256(raw).hexdigest(),'NO_ADMISSION')
+          PYCODE
+      - name: Preserve exact public source revision evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v868-commons-exact-revisions
+          path: ${{ runner.temp }}/v868-receipt/
+          retention-days: 1
+          if-no-files-found: error
