@@ -1,0 +1,590 @@
+{
+  "revision": 78,
+  "facts": [
+    [
+      "ru-gbif-2926683",
+      "Lamium album",
+      "NATURE_MORPHOLOGY",
+      "У основания чашечки часто фиолетово-бурые отметины; тычинки с тёмными пыльниками и светло-жёлтой пыльцой.",
+      "https://www.infoflora.ch/en/flora/lamium-album.html"
+    ],
+    [
+      "ru-gbif-2926683",
+      "Lamium album",
+      "NATURE_SIZE",
+      "Длина венчика 20–25 мм в ботаническом описании.",
+      "https://www.infoflora.ch/en/flora/lamium-album.html"
+    ],
+    [
+      "ru-gbif-6109535",
+      "Trifolium hybridum",
+      "NATURE_MORPHOLOGY",
+      "Широкие мелкозубчатые листочки; каждый цветок на заметной ножке, которая после цветения отгибается вниз.",
+      "https://www.infoflora.ch/en/flora/trifolium-hybridum.html"
+    ],
+    [
+      "ru-gbif-6109535",
+      "Trifolium hybridum",
+      "NATURE_SIZE",
+      "В описании высота 10–50 см, диаметр головки 1,5–3 см.",
+      "https://www.infoflora.ch/en/flora/trifolium-hybridum.html"
+    ],
+    [
+      "ru-gbif-5410564",
+      "Campanula patula",
+      "NATURE_MORPHOLOGY",
+      "В верхней половине боковых цветоножек заметна пара мелких прицветничков.",
+      "https://www.infoflora.ch/en/flora/campanula-patula.html"
+    ],
+    [
+      "ru-gbif-5410564",
+      "Campanula patula",
+      "NATURE_SIZE",
+      "Диаметр открытого венчика 1,5–4 см.",
+      "https://www.infoflora.ch/en/flora/campanula-patula.html"
+    ],
+    [
+      "ru-gbif-3189747",
+      "Plantago media",
+      "NATURE_MORPHOLOGY",
+      "Листья часто прижаты к земле и опушены, имеют 5–9 заметных жилок; цветонос не бороздчатый.",
+      "https://www.infoflora.ch/en/flora/plantago-media.html"
+    ],
+    [
+      "ru-gbif-3189747",
+      "Plantago media",
+      "NATURE_SIZE",
+      "20–40 см; колос при цветении 2–8 см.",
+      "https://www.infoflora.ch/en/flora/plantago-media.html"
+    ],
+    [
+      "ru-gbif-5358812",
+      "Trifolium medium",
+      "NATURE_MORPHOLOGY",
+      "У головок заметный собственный цветонос, цветки почти сидячие; у чашечки десять жилок.",
+      "https://www.infoflora.ch/en/flora/trifolium-medium.html"
+    ],
+    [
+      "ru-gbif-5358812",
+      "Trifolium medium",
+      "NATURE_SIZE",
+      "15–45 см; головки около 2–3 см в поперечнике.",
+      "https://www.infoflora.ch/en/flora/trifolium-medium.html"
+    ],
+    [
+      "ru-gbif-3169379",
+      "Lysimachia nummularia",
+      "NATURE_MORPHOLOGY",
+      "Побеги укореняются; листья расположены попарно, ярко-жёлтые одиночные цветки растут из пазух.",
+      "https://www.infoflora.ch/en/flora/lysimachia-nummularia.html"
+    ],
+    [
+      "ru-gbif-3169379",
+      "Lysimachia nummularia",
+      "NATURE_SIZE",
+      "Побеги до 50 см, листья до 3 см в поперечнике.",
+      "https://www.infoflora.ch/en/flora/lysimachia-nummularia.html"
+    ],
+    [
+      "ru-gbif-8272844",
+      "Lysimachia europaea",
+      "NATURE_MORPHOLOGY",
+      "У верхушки стебля листья сгруппированы почти кольцом; венчик обычно разделён на семь острых долей.",
+      "https://www.infoflora.ch/en/flora/trientalis-europaea.html"
+    ],
+    [
+      "ru-gbif-8272844",
+      "Lysimachia europaea",
+      "NATURE_SIZE",
+      "10–20 см; листья 1,5–5 см.",
+      "https://www.infoflora.ch/en/flora/trientalis-europaea.html"
+    ],
+    [
+      "ru-gbif-5369701",
+      "Geum rivale",
+      "NATURE_MORPHOLOGY",
+      "Бледно-жёлтые лепестки с красноватым краем сходятся внутрь, плод при созревании выпрямляется.",
+      "https://www.infoflora.ch/en/flora/geum-rivale.html"
+    ],
+    [
+      "ru-gbif-5369701",
+      "Geum rivale",
+      "NATURE_SIZE",
+      "Высота 30–60 см.",
+      "https://www.infoflora.ch/en/flora/geum-rivale.html"
+    ],
+    [
+      "ru-gbif-5409933",
+      "Campanula glomerata",
+      "NATURE_MORPHOLOGY",
+      "Обычно стебель не ветвится; верхние листья сидячие, нижние с черешком; дополнительные цветки бывают в пазухах.",
+      "https://www.infoflora.ch/en/flora/campanula-glomerata.html"
+    ],
+    [
+      "ru-gbif-5409933",
+      "Campanula glomerata",
+      "NATURE_SIZE",
+      "15–60 см; венчик 1,5–2,5 см.",
+      "https://www.infoflora.ch/en/flora/campanula-glomerata.html"
+    ],
+    [
+      "ru-gbif-8208358",
+      "Plantago lanceolata",
+      "NATURE_MORPHOLOGY",
+      "На листьях обычно 3–7 жилок; цветонос под соцветием бороздчатый, тычинки желтоватые.",
+      "https://www.infoflora.ch/en/flora/plantago-lanceolata.html"
+    ],
+    [
+      "ru-gbif-8208358",
+      "Plantago lanceolata",
+      "NATURE_SIZE",
+      "10–40 см; колос обычно 1–3 см длиной.",
+      "https://www.infoflora.ch/en/flora/plantago-lanceolata.html"
+    ],
+    [
+      "ru-gbif-2687942",
+      "Equisetum pratense",
+      "NATURE_MORPHOLOGY",
+      "Спороносные побеги сначала буроватые и без ветвей, позже частично зеленеют; зелёные вегетативные веточки обычно трёхгранные.",
+      "https://www.infoflora.ch/en/flora/equisetum-pratense.html"
+    ],
+    [
+      "ru-gbif-2687942",
+      "Equisetum pratense",
+      "NATURE_SIZE",
+      "Спороносные стебли 10–30 см, иногда выше; толщина 2–5 мм.",
+      "https://www.infoflora.ch/en/flora/equisetum-pratense.html"
+    ],
+    [
+      "ru-gbif-5369652",
+      "Geum urbanum",
+      "NATURE_MORPHOLOGY",
+      "У нижних листьев крупная зубчатая конечная часть; у плодов остаются крючковидные концы столбиков.",
+      "https://www.infoflora.ch/en/flora/geum-urbanum.html"
+    ],
+    [
+      "ru-gbif-5369652",
+      "Geum urbanum",
+      "NATURE_SIZE",
+      "25–90 см; диаметр цветка 1–2 см.",
+      "https://www.infoflora.ch/en/flora/geum-urbanum.html"
+    ],
+    [
+      "ru-gbif-2926684",
+      "Lamium maculatum",
+      "NATURE_MORPHOLOGY",
+      "Сердцевидно-яйцевидные листья с крупными неровными зубцами; цветки собраны вокруг стебля в верхних пазухах листьев.",
+      "https://www.infoflora.ch/en/flora/lamium-maculatum.html"
+    ],
+    [
+      "ru-gbif-2926684",
+      "Lamium maculatum",
+      "NATURE_SIZE",
+      "Обычно 20–50 см высотой; венчик около 20–30 мм.",
+      "https://www.infoflora.ch/en/flora/lamium-maculatum.html"
+    ],
+    [
+      "ru-gbif-5331235",
+      "Viola arvensis",
+      "NATURE_MORPHOLOGY",
+      "Обычно ветвится снизу; у листьев выражены неглубокие выемки, прилистники напоминают листья.",
+      "https://www.infoflora.ch/en/flora/viola-arvensis.html"
+    ],
+    [
+      "ru-gbif-5331235",
+      "Viola arvensis",
+      "NATURE_SIZE",
+      "10–20 см, нижний лепесток вместе со шпорцем 8–15 мм.",
+      "https://www.infoflora.ch/en/flora/viola-arvensis.html"
+    ],
+    [
+      "ru-gbif-5410436",
+      "Campanula rapunculoides",
+      "NATURE_MORPHOLOGY",
+      "Стебель тупоребристый, чашелистики узкие и отклонены от венчика или отогнуты назад.",
+      "https://www.infoflora.ch/en/flora/campanula-rapunculoides.html"
+    ],
+    [
+      "ru-gbif-5410436",
+      "Campanula rapunculoides",
+      "NATURE_SIZE",
+      "30–70 см высотой; венчик 2–3 см.",
+      "https://www.infoflora.ch/en/flora/campanula-rapunculoides.html"
+    ],
+    [
+      "ru-gbif-5410907",
+      "Campanula rotundifolia",
+      "NATURE_MORPHOLOGY",
+      "Выше на стебле листья гораздо уже; одиночные сине-фиолетовые цветки на тонких цветоножках, плод поникающий.",
+      "https://www.infoflora.ch/en/flora/campanula-rotundifolia.html"
+    ],
+    [
+      "ru-gbif-5410907",
+      "Campanula rotundifolia",
+      "NATURE_SIZE",
+      "10–40 см; длина венчика 1–2 см.",
+      "https://www.infoflora.ch/en/flora/campanula-rotundifolia.html"
+    ],
+    [
+      "ru-gbif-3117449",
+      "Erigeron annuus",
+      "NATURE_MORPHOLOGY",
+      "Верх стебля ветвится; корзинки собраны в рыхлое щитковидное соцветие с жёлтыми центральными цветками.",
+      "https://www.infoflora.ch/en/flora/erigeron-annuus.html"
+    ],
+    [
+      "ru-gbif-3117449",
+      "Erigeron annuus",
+      "NATURE_SIZE",
+      "Обычно 30–100 см; корзинки 1–2 см в поперечнике.",
+      "https://www.infoflora.ch/en/flora/erigeron-annuus.html"
+    ],
+    [
+      "ru-gbif-2687927",
+      "Equisetum hyemale",
+      "NATURE_MORPHOLOGY",
+      "Стебли шероховатые, остаются зелёными зимой; на влагалищах хорошо видны тёмные полосы, верхушечный колосок заострён.",
+      "https://www.infoflora.ch/en/flora/equisetum-hyemale.html"
+    ],
+    [
+      "ru-gbif-2687927",
+      "Equisetum hyemale",
+      "NATURE_SIZE",
+      "50–150 см высотой; стебель 3–6 мм толщиной.",
+      "https://www.infoflora.ch/en/flora/equisetum-hyemale.html"
+    ],
+    [
+      "ru-gbif-2706056",
+      "Hordeum vulgare",
+      "NATURE_MORPHOLOGY",
+      "У листьев длинные серповидные ушки, охватывающие стебель; одноцветковые колоски располагаются группами по три.",
+      "https://www.infoflora.ch/en/flora/hordeum-vulgare.html"
+    ],
+    [
+      "ru-gbif-2706056",
+      "Hordeum vulgare",
+      "NATURE_SIZE",
+      "50–150 см; колос длиной 5–10 см, ости до 15 см.",
+      "https://www.infoflora.ch/en/flora/hordeum-vulgare.html"
+    ],
+    [
+      "ru-gbif-5331268",
+      "Viola mirabilis",
+      "NATURE_MORPHOLOGY",
+      "Крупные широкие листья с оттянутым кончиком; помимо прикорневых цветков, в пазухах образуются мелкие закрытые цветки.",
+      "https://www.infoflora.ch/en/flora/viola-mirabilis.html"
+    ],
+    [
+      "ru-gbif-5331268",
+      "Viola mirabilis",
+      "NATURE_SIZE",
+      "Стебель при плодоношении до 30 см; длина цветка со шпорцем 16–22 мм.",
+      "https://www.infoflora.ch/en/flora/viola-mirabilis.html"
+    ],
+    [
+      "ru-gbif-5411475",
+      "Campanula persicifolia",
+      "NATURE_MORPHOLOGY",
+      "Узкие почти цельнокрайние стеблевые листья, цветки обычно по 3–6 в рыхлой кисти; плод направлен вверх.",
+      "https://www.infoflora.ch/en/flora/campanula-persicifolia.html"
+    ],
+    [
+      "ru-gbif-5411475",
+      "Campanula persicifolia",
+      "NATURE_SIZE",
+      "40–100 см; венчик 2,5–4 см длиной.",
+      "https://www.infoflora.ch/en/flora/campanula-persicifolia.html"
+    ],
+    [
+      "ru-gbif-5359246",
+      "Trifolium arvense",
+      "NATURE_MORPHOLOGY",
+      "Стебель густо опушён, узкие тройчатые листочки; цветки беловатые, позже розовеющие.",
+      "https://www.infoflora.ch/en/flora/trifolium-arvense.html"
+    ],
+    [
+      "ru-gbif-5359246",
+      "Trifolium arvense",
+      "NATURE_SIZE",
+      "10–40 см; головки около 1 см в поперечнике.",
+      "https://www.infoflora.ch/en/flora/trifolium-arvense.html"
+    ],
+    [
+      "ru-gbif-2706052",
+      "Hordeum jubatum",
+      "NATURE_MORPHOLOGY",
+      "Узкие листья и длинные расходящиеся при созревании ости; зрелый колос становится ломким.",
+      "https://www.infoflora.ch/en/flora/hordeum-jubatum.html"
+    ],
+    [
+      "ru-gbif-2706052",
+      "Hordeum jubatum",
+      "NATURE_SIZE",
+      "20–60 см; колос обычно 3–8 см.",
+      "https://www.infoflora.ch/en/flora/hordeum-jubatum.html"
+    ],
+    [
+      "ru-gbif-3147080",
+      "Erigeron acris",
+      "NATURE_MORPHOLOGY",
+      "Листья ланцетные, цельнокрайние; трубчатые цветки сначала желтоватые, затем краснеют, хохолок плода может быть ржавоватым.",
+      "https://www.infoflora.ch/en/flora/erigeron-acris.html"
+    ],
+    [
+      "ru-gbif-3147080",
+      "Erigeron acris",
+      "NATURE_SIZE",
+      "10–60 см; диаметр корзинки 8–15 мм.",
+      "https://www.infoflora.ch/en/flora/erigeron-acris.html"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-2926683",
+      "scientificName": "Lamium album",
+      "oldSummary": "Растение из рода Lamium. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Яснотка с белыми двугубыми цветками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/lamium-album.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-6109535",
+      "scientificName": "Trifolium hybridum",
+      "oldSummary": "Растение из рода Trifolium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Клевер с округлыми головками на длинных цветоносах.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/trifolium-hybridum.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5410564",
+      "scientificName": "Campanula patula",
+      "oldSummary": "Растение из рода Campanula. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Колокольчик с широко раскрытыми цветками и раскидистым соцветием.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/campanula-patula.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-3189747",
+      "scientificName": "Plantago media",
+      "oldSummary": "Растение из рода Plantago. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Подорожник с широкой розеткой листьев и лиловыми тычинками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/plantago-media.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5358812",
+      "scientificName": "Trifolium medium",
+      "oldSummary": "Растение из рода Trifolium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Красноцветковый клевер с удлинёнными листочками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/trifolium-medium.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-3169379",
+      "scientificName": "Lysimachia nummularia",
+      "oldSummary": "Растение из рода Lysimachia. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Стелющееся растение с округлыми листьями, напоминающими монетки.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/lysimachia-nummularia.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-8272844",
+      "scientificName": "Lysimachia europaea",
+      "oldSummary": "Растение из рода Lysimachia. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Небольшое растение с белой звёздочкой цветка.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/trientalis-europaea.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5369701",
+      "scientificName": "Geum rivale",
+      "oldSummary": "Растение из рода Geum. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Гравилат с поникающими цветками и пурпурно-бурой чашечкой.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/geum-rivale.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5409933",
+      "scientificName": "Campanula glomerata",
+      "oldSummary": "Растение из рода Campanula. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Сине-фиолетовые колокольчики собраны плотной группой на верхушке.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/campanula-glomerata.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-8208358",
+      "scientificName": "Plantago lanceolata",
+      "oldSummary": "Растение из рода Plantago. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Подорожник с узкими копьевидными листьями и компактным колосом.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/plantago-lanceolata.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-2687942",
+      "scientificName": "Equisetum pratense",
+      "oldSummary": "Растение из рода Equisetum. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Хвощ с тонкими боковыми ветвями, расположенными ярусами.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/equisetum-pratense.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5369652",
+      "scientificName": "Geum urbanum",
+      "oldSummary": "Растение из рода Geum. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Гравилат с обращёнными вверх жёлтыми цветками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/geum-urbanum.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-2926684",
+      "scientificName": "Lamium maculatum",
+      "oldSummary": "Растение из рода Lamium. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Розовые или пурпурные цветки с пятнистой нижней губой.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/lamium-maculatum.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5331235",
+      "scientificName": "Viola arvensis",
+      "oldSummary": "Растение из рода Viola. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Небольшая фиалка с бледными верхними и желтоватыми нижними лепестками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/viola-arvensis.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5410436",
+      "scientificName": "Campanula rapunculoides",
+      "oldSummary": "Растение из рода Campanula. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Колокольчик с длинной односторонней кистью цветков.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/campanula-rapunculoides.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5410907",
+      "scientificName": "Campanula rotundifolia",
+      "oldSummary": "Растение из рода Campanula. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Нежный колокольчик с округлыми прикорневыми листьями.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/campanula-rotundifolia.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-3117449",
+      "scientificName": "Erigeron annuus",
+      "oldSummary": "Растение из рода Erigeron. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Мелколепестник с белыми или светло-лиловыми краевыми цветками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/erigeron-annuus.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-2687927",
+      "scientificName": "Equisetum hyemale",
+      "oldSummary": "Растение из рода Equisetum. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Хвощ с жёсткими неветвящимися зелёными стеблями.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/equisetum-hyemale.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-2706056",
+      "scientificName": "Hordeum vulgare",
+      "oldSummary": "Растение из рода Hordeum. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Ячмень с плотным колосом, поникающим при созревании.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/hordeum-vulgare.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5331268",
+      "scientificName": "Viola mirabilis",
+      "oldSummary": "Растение из рода Viola. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Фиалка с ароматными бледно-сиреневыми цветками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/viola-mirabilis.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5411475",
+      "scientificName": "Campanula persicifolia",
+      "oldSummary": "Растение из рода Campanula. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Колокольчик с крупными светло-голубыми цветками на высоком стебле.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/campanula-persicifolia.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-5359246",
+      "scientificName": "Trifolium arvense",
+      "oldSummary": "Растение из рода Trifolium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Клевер с пушистыми продолговатыми соцветиями.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/trifolium-arvense.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-2706052",
+      "scientificName": "Hordeum jubatum",
+      "oldSummary": "Растение из рода Hordeum. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Ячмень с пушистым колосом, похожим на гриву.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/hordeum-jubatum.html"
+      ]
+    },
+    {
+      "id": "ru-gbif-3147080",
+      "scientificName": "Erigeron acris",
+      "oldSummary": "Растение из рода Erigeron. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Мелколепестник с узкими приподнятыми лиловыми краевыми цветками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.infoflora.ch/en/flora/erigeron-acris.html"
+      ]
+    }
+  ],
+  "photoRecords": 710,
+  "factsTotal": 555,
+  "duplicateSummaryRecords": 0,
+  "synonymEvidence": {
+    "Lysimachia europaea": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77100395-1",
+    "FloraWeb": "https://www.floraweb.de/php/artenhome.php?suchnr=6013"
+  }
+}

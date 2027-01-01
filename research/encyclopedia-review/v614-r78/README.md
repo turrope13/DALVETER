@@ -1,0 +1,1 @@
+R78: 24 exact formerly duplicated plant summaries replaced; 48 descriptive botanical facts with species-specific source pages; 555 total traits across 185 articles. Exact active duplicate summary count 0. No new photographs. Source tests pending. No APK, no merge. R77 photo provenance regression corrections included.
