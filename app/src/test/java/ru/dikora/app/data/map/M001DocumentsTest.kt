@@ -39,4 +39,22 @@ class M001DocumentsTest {
         }
         assertThrows(IllegalArgumentException::class.java) { decodeRouteGpx(ByteArray(MAX_ROUTE_DOCUMENT_BYTES + 1)) }
     }
+
+    @Test fun segmentedTrackCopyPreservesTimesAndOmitsUnknownXml() {
+        val raw = """<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="test">
+            <trk><name>Берег &amp; лёд</name><trkseg>
+            <trkpt lat="65.123456789" lon="179.95"><time>2026-03-01T10:12:34.120+03:00</time></trkpt>
+            <trkpt lat="65" lon="-179.95"/></trkseg><trkseg/>
+            <trkseg><trkpt lat="66" lon="130"><time>2026-03-03T08:30:00Z</time></trkpt></trkseg>
+            </trk><extensions><x xmlns="urn:note">unreviewed</x></extensions></gpx>"""
+        val original = previewTrackGpx(raw.toByteArray())
+        val copy = encodeReviewedTracks(original)
+        assertFalse(copy.decodeToString().contains("unreviewed"))
+        assertEquals(original, previewTrackGpx(copy))
+        assertEquals(setOf(0, 2), original.tracks.single().pointTimes.keys)
+        assertEquals(listOf(2, 0, 1), original.tracks.single().segments.map { it.size })
+        assertThrows(Exception::class.java) {
+            previewTrackGpx(raw.replace("2026-03-03T08:30:00Z", "bad").toByteArray())
+        }
+    }
 }
