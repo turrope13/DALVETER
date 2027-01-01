@@ -1,0 +1,271 @@
+{
+  "revision": 123,
+  "photos": 981,
+  "covers": 798,
+  "factsTotal": 1074,
+  "photoCounts": {
+    "3": 77,
+    "2": 29,
+    "1": 692,
+    "0": 210
+  },
+  "photoRecords": [
+    {
+      "key": "gallery-00",
+      "articleId": "ru-gbif-2992051",
+      "sourceRevision": 1186883144,
+      "sourceWikitextSha256": "1ce7c155529fa657fd81f884d0e68aae8959d444859a2a7da38ffd7b60af9c8c",
+      "originalSHA1": "393ab9cccf7781140ae29193466b139a1026edc0",
+      "originalSHA256VerifiedOnPC": "f5c4129a7302254bfa829d71e2793a49fac8441a77e6e1a9a9f4816a306e80fa",
+      "originalBytesVerifiedOnPC": 2104326,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        33,
+        31
+      ],
+      "newSHA256": "3cd3613375292e73041ab3d803dcda56decb217f325b60a961ded0e2c0b2aed2",
+      "bytes": 252232,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3cd3613375292e73041ab3d803dcda56decb217f325b60a961ded0e2c0b2aed2.webp",
+        "sha256": "3cd3613375292e73041ab3d803dcda56decb217f325b60a961ded0e2c0b2aed2",
+        "author": "Peite / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubus_Arcticus.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Rubus_Arcticus.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Княженика арктическая: плоды и лист; фото не подтверждает возможность употребления.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-04",
+      "articleId": "ru-gbif-2864467",
+      "sourceRevision": 1282875736,
+      "sourceWikitextSha256": "9167d6994aa755c23b8dae73b7d1452ddbfb4626b71d3da38c685968a1f7ac59",
+      "originalSHA1": "8b0e39c3bf842f8935f9b9f3204639e80be90305",
+      "originalSHA256VerifiedOnPC": "29ed66fa27b3d3981e02dc96372f7783dbaf3fe66a88e4942fb4ccf392ce98a8",
+      "originalBytesVerifiedOnPC": 2696630,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        28,
+        29
+      ],
+      "newSHA256": "75498e66b1749a5642a817c675fe3e9965a519156317cceb9b7c8c3563617d96",
+      "bytes": 253980,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/75498e66b1749a5642a817c675fe3e9965a519156317cceb9b7c8c3563617d96.webp",
+        "sha256": "75498e66b1749a5642a817c675fe3e9965a519156317cceb9b7c8c3563617d96",
+        "author": "Meneerke bloem / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butomus_umbellatus_002.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Butomus_umbellatus_002.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Сусак зонтичный: соцветие с раскрытыми и уже увядшими цветками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-07",
+      "articleId": "ru-gbif-3172049",
+      "sourceRevision": 1081704827,
+      "sourceWikitextSha256": "9eed38ef14097b0256d64a40a7a094acf0ddb6e9adfa60c59630288c0b760641",
+      "originalSHA1": "1ffb18638c1942ab80f65adf1f898e4e09c041bc",
+      "originalSHA256VerifiedOnPC": "e30794c6bd2f4246d892982583700dd9c0bff558391055bfa90ff268e877cfc1",
+      "originalBytesVerifiedOnPC": 5005531,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        32,
+        34
+      ],
+      "newSHA256": "7b65de80660ed0456202bf5e998b1b3b764f7a85c09a0516a0f1483875f766e8",
+      "bytes": 488490,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7b65de80660ed0456202bf5e998b1b3b764f7a85c09a0516a0f1483875f766e8.webp",
+        "sha256": "7b65de80660ed0456202bf5e998b1b3b764f7a85c09a0516a0f1483875f766e8",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veronica_officinalis_sl20.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Veronica_officinalis_sl20.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Вероника лекарственная: общий вид растения на открытом каменистом грунте.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-08",
+      "articleId": "ru-gbif-2926759",
+      "sourceRevision": 1002847147,
+      "sourceWikitextSha256": "efc0fea1841f0011b894a2e31fcb0fa817be7b731e534d9fb47a423ada75918e",
+      "originalSHA1": "94c04a5d61a5d160851d5c9ea3327d4ac92c8bf7",
+      "originalSHA256VerifiedOnPC": "9e76a1b6bd1f89c668d762f419d70b2cdb71f234aef195aa40380f4db110d176",
+      "originalBytesVerifiedOnPC": 1832952,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        35,
+        24
+      ],
+      "newSHA256": "78516fb53397c4a9d9b797ab82be7e156eb9de48a893e8406ff845ab290ec4e9",
+      "bytes": 242806,
+      "dimensions": [
+        1600,
+        1143
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/78516fb53397c4a9d9b797ab82be7e156eb9de48a893e8406ff845ab290ec4e9.webp",
+        "sha256": "78516fb53397c4a9d9b797ab82be7e156eb9de48a893e8406ff845ab290ec4e9",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scutellaria_galericulata_kz04.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Scutellaria_galericulata_kz04.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Шлемник обыкновенный: молодое растение на стадии всхода, видны семядоли и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-11",
+      "articleId": "ru-gbif-3048266",
+      "sourceRevision": 1232440392,
+      "sourceWikitextSha256": "afafbc79ba88f4f0760618884289ae8053277ee33bb5b616f998746804c36ec3",
+      "originalSHA1": "9b43322fed34300eb666093a7124a9378ab621cd",
+      "originalSHA256VerifiedOnPC": "eb1079e3254c91bad3dea3c4b735d47d6cdd8938e37b7156d2e4108eb2c3de69",
+      "originalBytesVerifiedOnPC": 2083980,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        32,
+        36
+      ],
+      "newSHA256": "74870f7999011fd003f87bec4a2987cbda809c8768917584f1ef75ff15d35b25",
+      "bytes": 147742,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/74870f7999011fd003f87bec4a2987cbda809c8768917584f1ef75ff15d35b25.webp",
+        "sha256": "74870f7999011fd003f87bec4a2987cbda809c8768917584f1ef75ff15d35b25",
+        "author": "Salicyna / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erysimum_cheiranthoides_2018-11-27_5136.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Erysimum_cheiranthoides_2018-11-27_5136.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Желтушник левкойный: отдельный жёлтый цветок и бутоны крупным планом, снимок в саду.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-13",
+      "articleId": "ru-gbif-3053168",
+      "sourceRevision": 1321938563,
+      "sourceWikitextSha256": "2168dc8c459fbe6abdf7706ceb8f4c90a205e32a0d86b408734ed124ab704d21",
+      "originalSHA1": "c7e5b7a1a3187da040afc69df0a69b9db9578892",
+      "originalSHA256VerifiedOnPC": "1ddd1fab46242ef928c9acdc42f66d3370e1221fb9f27d0eb96c47d9b4fd7f63",
+      "originalBytesVerifiedOnPC": 4345815,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        33,
+        24
+      ],
+      "newSHA256": "6cfba0c657bd0fd5c53ddf38bd9d62cfbf9b735741bb3d0a24b0513faa66a5ac",
+      "bytes": 417652,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6cfba0c657bd0fd5c53ddf38bd9d62cfbf9b735741bb3d0a24b0513faa66a5ac.webp",
+        "sha256": "6cfba0c657bd0fd5c53ddf38bd9d62cfbf9b735741bb3d0a24b0513faa66a5ac",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rorippa_palustris_sl27.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Rorippa_palustris_sl27.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Жеруха болотная: небольшое растение с листьями и плодами на береговом грунте.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-14",
+      "articleId": "ru-gbif-2702808",
+      "sourceRevision": 964736112,
+      "sourceWikitextSha256": "e58081dd38339c367f1b472f174e38641b24f1a6cb8b629a0bdffb6020ebf13c",
+      "originalSHA1": "cbe8feadf3fb82a49dd8796f418777c869dc6f1e",
+      "originalSHA256VerifiedOnPC": "215bfde2eb0e49d36f121127c6c6300302aeb31e06808da68d8db0f41b39132d",
+      "originalBytesVerifiedOnPC": 1285041,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        29,
+        38
+      ],
+      "newSHA256": "16c85e23fb2968768d4f51b4a4f394f8d1841ea7950ec55ceb11ed90f015ee9e",
+      "bytes": 188096,
+      "dimensions": [
+        1443,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/16c85e23fb2968768d4f51b4a4f394f8d1841ea7950ec55ceb11ed90f015ee9e.webp",
+        "sha256": "16c85e23fb2968768d4f51b4a4f394f8d1841ea7950ec55ceb11ed90f015ee9e",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Echinochloa_crus-galli_sl2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Echinochloa_crus-galli_sl2.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ежовник обыкновенный: крупный план колосков с двух ракурсов в авторском составном кадре, масштаб 5 мм.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-19",
+      "articleId": "ru-gbif-2925815",
+      "sourceRevision": 1252715401,
+      "sourceWikitextSha256": "7f9d533afd7b0cc64978378a21d0acc7b840416a107ac848754ab597aec2c0e5",
+      "originalSHA1": "f2cb728ac5b8fa738a2e7a55d0099109cafa63a8",
+      "originalSHA256VerifiedOnPC": "29bdfb3b4aa11549f428f0e729d9edbfbec414cef4888b4ae2484b52ce9bdffd",
+      "originalBytesVerifiedOnPC": 2619091,
+      "normalizedVisualReviewedIndependently": true,
+      "existingPhotoDistances": [
+        31,
+        32
+      ],
+      "newSHA256": "a896ecfc54c3183b4a845d634c4d0f188f5d042dacf6572eaa2dbb64ec0e5a58",
+      "bytes": 368860,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a896ecfc54c3183b4a845d634c4d0f188f5d042dacf6572eaa2dbb64ec0e5a58.webp",
+        "sha256": "a896ecfc54c3183b4a845d634c4d0f188f5d042dacf6572eaa2dbb64ec0e5a58",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cynoglossum_officinale_sl24.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Cynoglossum_officinale_sl24.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чернокорень лекарственный: верхняя часть цветущего побега и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}
