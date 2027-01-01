@@ -1,0 +1,73 @@
+name: DALVETER V333 monthly civil moon calendar GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v333-moon-month-calendar-green-20270101']
+    paths: ['.github/workflows/petro-v333-moon-month-calendar-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '9afc75976041cad93ca1b33e2b581a7a4a3190b2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual RED and exact calendar implementation only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 9afc75976041cad93ca1b33e2b581a7a4a3190b2
+          test "$(git rev-parse HEAD^^)" = 890de2e6534608e7af1d5c0b95433c0c217b374a
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/main/java/ru/dikora/app/data/weather/WeatherMoonCalendar.kt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53096597062" | jq -e '.head_sha=="77325255306df9cd2a68e740d18b915bbd8dccb3" and .conclusion=="success"' >/dev/null
+          git checkout --detach 9afc75976041cad93ca1b33e2b581a7a4a3190b2
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V332WeatherMoonCalendarTest.kt)" = a3168a739306311f60c5a368e04012dd3f274967
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherMoonCalendar.kt)" = 680d7892504348b101f0b68c83d4b1d39c205058
+          cat >/tmp/v333-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected=set(sys.argv[1:]); actual=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for c in ET.parse(f).getroot().findall('testcase'):
+                  key=c.get('classname')+'.'+c.get('name')
+                  assert key not in actual
+                  actual.add(key)
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+          assert expected==actual,(expected-actual,actual-expected)
+          print('V333_GROUP_GREEN exact'+str(len(actual))+' noPackaging1')
+          PY
+      - name: Exact four monthly data tests and three original moon model tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V332WeatherMoonCalendarTest --tests ru.dikora.app.data.weather.OfflineAstronomyMoonTest
+          python3 /tmp/v333-verify.py ru.dikora.app.data.weather.V332WeatherMoonCalendarTest.mondayFirstJanuaryGridContainsEveryRealDateOnce ru.dikora.app.data.weather.V332WeatherMoonCalendarTest.leapMonthAndCivilTimezoneAtUtcMidnightRemainCorrect ru.dikora.app.data.weather.V332WeatherMoonCalendarTest.phasesUseSameApproximationAtLocalNoonAndActualInstantToday ru.dikora.app.data.weather.V332WeatherMoonCalendarTest.unsupportedCalendarRangeNeverInventsDates ru.dikora.app.data.weather.OfflineAstronomyMoonTest.illuminationUsesTheSameYearGateAsPhase ru.dikora.app.data.weather.OfflineAstronomyMoonTest.newMoonIsDarkAndFullMoonIsBright ru.dikora.app.data.weather.OfflineAstronomyMoonTest.oppositeDatelineLongitudesAreNotTheSameSolarDate
+      - name: Exact five existing astronomy UI methods
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.OfflineAstronomyDateModeTest --tests ru.dikora.app.ui.OfflineAstronomyPanelTest --tests ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest
+          python3 /tmp/v333-verify.py ru.dikora.app.ui.OfflineAstronomyDateModeTest.explicitUtcUsesCalendarDateWhileDefaultKeepsSolarDate ru.dikora.app.ui.OfflineAstronomyDateModeTest.polarUnknownTimeStillHasNoNumericSunriseAndMoonRemainsAvailable ru.dikora.app.ui.OfflineAstronomyPanelTest.selectTimezoneAndDate ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest.moonDefaultsToSelectedRegionClockAndAllowsManualZone ru.dikora.app.ui.V256WeatherMoonRegionClockUiTest.moonUsesResolvedRegionZoneMissingFromStandaloneDefaults
+          test ! -d app/build/outputs/apk
+      - name: Lint, no calendar UI callsite or APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V333_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V333_MONTH_CALENDAR_GREEN exact12 noUiCallsite1 noPackaging1
