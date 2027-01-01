@@ -170,7 +170,7 @@ internal fun ReleaseV2HomeScreen(
     val canvas = if (referenceLight) Color(0xFFFCF2EC) else surfaces.canvas
     val feed = if (referenceLight) Color(0xFFFFF8F2) else surfaces.cardElevated
     val categoryInk = if (referenceLight) Color(0xFF194B2A) else tokens.accentText
-    var openError by remember { mutableStateOf(false) }
+    var openErrorId by remember(newsRegionId) { mutableStateOf<String?>(null) }
     var expandedNews by rememberSaveable(newsRegionId) { mutableStateOf<String?>(null) }
     val visibleNews = remember(newsRegionId) { releaseV2NewsForRegion(newsRegionId) }
     val dense = LocalDensity.current.fontScale < 1.5f
@@ -232,7 +232,7 @@ internal fun ReleaseV2HomeScreen(
                             val referenceRow = dense && !compact
                             val sourceLabel = "${news.source} · ${news.publishedOn.split('-').reversed().joinToString(".")}"
                             val openSource: () -> Unit = {
-                                openError = runCatching { if (openNewsUrl != null) openNewsUrl(news.url) else uriHandler.openUri(news.url) }.isFailure
+                                openErrorId = if (runCatching { if (openNewsUrl != null) openNewsUrl(news.url) else uriHandler.openUri(news.url) }.isFailure) news.id else null
                             }
                             Row(
                                 Modifier.fillMaxWidth().heightIn(min = if (referenceRow) 96.dp else 48.dp)
@@ -296,7 +296,12 @@ internal fun ReleaseV2HomeScreen(
                             Text("Источник проверен ${news.checkedOn.split('-').reversed().joinToString(".")}",
                                 style = editorialMeta, color = tokens.mutedInk)
                         }
-
+                        if (openErrorId == news.id) Text(
+                            "Не удалось открыть источник. Повторите попытку.",
+                            modifier = Modifier.padding(vertical = 4.dp).testTag("news-source-error-${news.id}"),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                     }
                 }
             }
@@ -308,13 +313,6 @@ internal fun ReleaseV2HomeScreen(
                 modifier = Modifier.testTag("v190-regional-news-empty"), style = editorialMeta, color = tokens.mutedInk)
         }
         if (dense) Text("Встроенная подборка, не обновляется автоматически.", style = editorialMeta, color = tokens.mutedInk)
-        if (openError) {
-            Text(
-                text = "Не удалось открыть источник. Проверьте подключение к интернету.",
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
         DalveterNoticeCard(
             text = "Проверяйте действующие нормативные акты и ограничения для выбранного региона.",
         )
