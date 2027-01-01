@@ -32,6 +32,13 @@ internal val natureCategories = setOf(
 internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
     val context = LocalContext.current.applicationContext
     val provider = remember(context) { AssetKnowledgeCatalogProvider(context) }
+    val repository = remember(context, provider) {
+        KnowledgeRepository(
+            SharedPreferencesKnowledgeCatalogStorage(context),
+            SharedPreferencesKnowledgePersonalStorage(context),
+            provider,
+        )
+    }
     var categoryName by rememberSaveable { mutableStateOf<String?>(null) }
     var articleId by rememberSaveable { mutableStateOf<String?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -49,9 +56,19 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
         }
     }
     BackHandler { back() }
-    val catalog by produceState<Result<List<KnowledgeEntry>>?>(null, provider, retry) {
+    val catalog by produceState<Result<List<KnowledgeEntry>>?>(null, provider, repository, retry) {
         value = null
-        value = withContext(Dispatchers.IO) { provider.load().mapCatching(::reviewedNatureEntries) }
+        value = withContext(Dispatchers.IO) {
+            try {
+                Result.success(reviewedNatureEntriesForCurrentCatalog(
+                    provider.load().getOrThrow(), repository.loadPublicCatalog(),
+                ))
+            } catch (cancelled: java.util.concurrent.CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
+        }
     }
     val page = Modifier.fillMaxSize().padding(horizontal = 12.dp)
     val control = Modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -60,15 +77,19 @@ internal fun ReleaseV109NatureLibrary(onBack: () -> Unit) {
         Column(page.verticalScroll(categoriesScroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             DalveterBackAction("Справочник", { back() }, Modifier.testTag("nature-hub-back"))
             Text(ReleaseV102Reference.NATURE.label, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-            Text("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.", style = MaterialTheme.typography.bodyMedium)
             when {
                 catalog == null -> Text("Загрузка каталога…")
                 loaded == null -> {
-                    Text("Не удалось открыть офлайн-каталог.")
+                    Text("Не удалось подтвердить актуальную редакцию офлайн-каталога.")
                     Button({ retry++ }, control) { Text("Повторить") }
                 }
 
                 else -> {
+                    Text(reviewedNatureCaption(loaded.size), style = MaterialTheme.typography.bodyMedium)
+                    if (loaded.size < reviewedNatureIds.size) {
+                        Text("Изменённые и снятые материалы временно скрыты до новой редакционной проверки.",
+                            style = MaterialTheme.typography.bodySmall)
+                    }
                     val counts = remember(loaded) {
                         knowledgeBrowseScope(loaded, natureCategories, availableOfflineOnly = true)
                             .groupingBy { it.article.category }.eachCount()

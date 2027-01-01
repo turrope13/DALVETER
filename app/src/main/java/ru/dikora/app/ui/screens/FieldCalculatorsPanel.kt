@@ -49,7 +49,7 @@ import kotlin.math.roundToInt
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun FieldCalculatorsPanel() {
+internal fun FieldCalculatorsPanel(planningOnly: Boolean = false) {
     var tool by rememberSaveable { mutableStateOf("") }
     val savedForms = rememberSaveableStateHolder()
     val scope = rememberCoroutineScope()
@@ -70,7 +70,7 @@ internal fun FieldCalculatorsPanel() {
         Triple("power", "Запас энергии", R.drawable.dv_phosphor_battery_high_bold),
         Triple("supplies", "Запасы воды и продуктов", R.drawable.dv_phosphor_drop_bold),
         Triple("budget", "Бюджет поездки", R.drawable.dv_tabler_calculator)
-    )
+    ).filter { !planningOnly || it.first in setOf("travel", "fuel", "range", "power", "supplies", "budget") }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         tools.forEach { (id, label, icon) ->
             val expanded = tool == id

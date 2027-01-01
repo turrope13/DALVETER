@@ -35,11 +35,11 @@ class ReleaseV109NatureLibraryUxA11yUiTest {
         compose.onNodeWithTag("release-v102-reference-NATURE").performScrollTo()
             .assertIsDisplayed().performClick()
         compose.onNodeWithText("Природа и библиотека").performScrollTo().assertIsDisplayed().assert(heading)
-        compose.onNodeWithText("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.")
-            .performScrollTo().assertIsDisplayed()
         compose.waitUntil(60_000) {
             compose.onAllNodesWithTag("nature-FUNGI").fetchSemanticsNodes().isNotEmpty()
         }
+        compose.onNodeWithText("Подборка с редакционной проверкой · 25 материалов. Остальная часть каталога уточняется.")
+            .performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("nature-FUNGI").performScrollTo()
             .assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertHasClickAction().performClick()
         compose.waitUntil(60_000) {
