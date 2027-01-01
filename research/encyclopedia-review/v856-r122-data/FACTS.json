@@ -1,0 +1,267 @@
+{
+  "revision": 122,
+  "facts": [
+    [
+      "plants-heather",
+      "Calluna vulgaris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Одревесневшие ветвящиеся стебли, узкие мелкие листья расположены рядами; розовые цветки тянутся вдоль побегов.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/heather"
+    ],
+    [
+      "plants-heather",
+      "Calluna vulgaris",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по британскому справочнику: до 90 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/heather"
+    ],
+    [
+      "plants-heather",
+      "Calluna vulgaris",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском справочнике описаны вересковые пустоши, болота и леса на кислых или торфяных почвах.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/heather"
+    ],
+    [
+      "plants-yarrow",
+      "Achillea millefolium",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Тёмно-зелёные рассечённые листья похожи на перья. Мелкие светлые корзинки образуют плоские группы.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/yarrow"
+    ],
+    [
+      "plants-yarrow",
+      "Achillea millefolium",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по британскому справочнику: до 50 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/yarrow"
+    ],
+    [
+      "plants-yarrow",
+      "Achillea millefolium",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском справочнике указаны луга, травянистые участки и обочины.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/yarrow"
+    ],
+    [
+      "plants-wood-anemone",
+      "Anemone nemorosa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Низкое растение с тонким красноватым стеблем, глубоко лопастными листьями и шестью-семью светлыми чашелистиками вокруг жёлтых пыльников.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/wood-anemone"
+    ],
+    [
+      "plants-wood-anemone",
+      "Anemone nemorosa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по британскому справочнику: до 25 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/wood-anemone"
+    ],
+    [
+      "plants-wood-anemone",
+      "Anemone nemorosa",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском справочнике описан прежде всего напочвенный ярус старых лесов с рассеянным светом.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/wood-anemone"
+    ],
+    [
+      "plants-tansy",
+      "Tanacetum vulgare",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "На красноватом стебле поочерёдно расположены листья из мелкозубчатых долей. Жёлтые округлые корзинки собраны группами.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/tansy"
+    ],
+    [
+      "plants-tansy",
+      "Tanacetum vulgare",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по британскому справочнику: до 90 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/tansy"
+    ],
+    [
+      "plants-tansy",
+      "Tanacetum vulgare",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском справочнике приведены нарушенные участки, травянистые берега и обочины.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/tansy"
+    ],
+    [
+      "plants-cow-parsley",
+      "Anthriscus sylvestris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Полый стебель, крупные рассечённые листья и плоские зонтики мелких белых цветков. Сходные виды не следует различать по одному признаку.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/cow-parsley"
+    ],
+    [
+      "plants-cow-parsley",
+      "Anthriscus sylvestris",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по британскому справочнику: до 1 м.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/cow-parsley"
+    ],
+    [
+      "plants-cow-parsley",
+      "Anthriscus sylvestris",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском справочнике указаны затенённые опушки, живые изгороди и обочины.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/cow-parsley"
+    ],
+    [
+      "plants-bracken",
+      "Pteridium aquilinum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Крупные разветвлённые вайи образуют заросли; молодые вайи свёрнуты, зрелые зелёные и позднее буреют.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/bracken"
+    ],
+    [
+      "plants-bracken",
+      "Pteridium aquilinum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по британскому справочнику: до 2 м.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/bracken"
+    ],
+    [
+      "plants-bracken",
+      "Pteridium aquilinum",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском справочнике отмечены сухие кислые почвы на склонах, пустошах и лесных участках.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/bracken"
+    ],
+    [
+      "plants-male-fern",
+      "Dryopteris filix-mas",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Крупные вайи образуют пучок; сужающиеся глубоко рассечённые доли отходят от центральной оси попарно.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/male-fern"
+    ],
+    [
+      "plants-male-fern",
+      "Dryopteris filix-mas",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по британскому справочнику: до 1,15 м.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/male-fern"
+    ],
+    [
+      "plants-male-fern",
+      "Dryopteris filix-mas",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском справочнике отмечены лесные участки, канавы и изгороди, в том числе сравнительно сухие тенистые места.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/male-fern"
+    ],
+    [
+      "plants-lady-fern",
+      "Athyrium filix-femina",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Нежные желтовато-зелёные трижды рассечённые вайи обычно направлены горизонтально и изгибаются вниз.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/lady-fern"
+    ],
+    [
+      "plants-lady-fern",
+      "Athyrium filix-femina",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по британскому справочнику: до 1,2 м.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/lady-fern"
+    ],
+    [
+      "plants-lady-fern",
+      "Athyrium filix-femina",
+      "PLANTS",
+      "PLANT_HABITAT",
+      "В британском справочнике отмечены влажные затенённые леса и живые изгороди; растение предпочитает кислые почвы.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/lady-fern"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "plants-heather",
+      "scientificName": "Calluna vulgaris",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/heather"
+      ]
+    },
+    {
+      "id": "plants-yarrow",
+      "scientificName": "Achillea millefolium",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/yarrow"
+      ]
+    },
+    {
+      "id": "plants-wood-anemone",
+      "scientificName": "Anemone nemorosa",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/wood-anemone"
+      ]
+    },
+    {
+      "id": "plants-tansy",
+      "scientificName": "Tanacetum vulgare",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/tansy"
+      ]
+    },
+    {
+      "id": "plants-cow-parsley",
+      "scientificName": "Anthriscus sylvestris",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/cow-parsley"
+      ]
+    },
+    {
+      "id": "plants-bracken",
+      "scientificName": "Pteridium aquilinum",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/bracken"
+      ]
+    },
+    {
+      "id": "plants-male-fern",
+      "scientificName": "Dryopteris filix-mas",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/male-fern"
+      ]
+    },
+    {
+      "id": "plants-lady-fern",
+      "scientificName": "Athyrium filix-femina",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/ferns-and-horsetails/lady-fern"
+      ]
+    }
+  ],
+  "photoRecords": 973,
+  "factsTotal": 1074,
+  "duplicateSummaryRecords": 0,
+  "scope": "Species-specific plant morphology, British guide reference heights and habitat examples; no local distribution, seasonal dates, consumption, medicine, hazard or legal claims."
+}
