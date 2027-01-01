@@ -411,10 +411,14 @@ internal fun WeatherHubScreen(
                         activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline) }
                         Text("Пока нет почасовых данных", color = tokens.mutedInk)
                     } else {
-                        if (periods.size > 1) Row(Modifier.horizontalScroll(rememberScrollState())) {
+                        if (periods.size > 1) Row(Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             periods.forEach { period ->
                                 FilterChip(selected = hours == period, onClick = { requestedHours = period },
-                                    label = { Text("$period ч") }, modifier = Modifier.heightIn(min = 48.dp))
+                                    label = { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                        Text("$period ч", maxLines = 1)
+                                    } },
+                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("weather-hourly-period-$period"))
                             }
                         }
                         val fontScale = LocalDensity.current.fontScale
@@ -427,10 +431,35 @@ internal fun WeatherHubScreen(
                                 ) {
                                     val metrics = HourMetric.entries.filter { option -> hourly.any { option.read(it) != null } }
                                     val shown = metric.takeIf { it in metrics } ?: metrics.firstOrNull()
-                                    if (metrics.size > 1) Row(Modifier.horizontalScroll(rememberScrollState())) {
-                                        metrics.forEach { option ->
-                                            FilterChip(selected = shown == option, onClick = { metric = option },
-                                                label = { Text(option.title) }, modifier = Modifier.heightIn(min = 48.dp))
+                                    if (metrics.size > 1 && shown != null) {
+                                        var metricMenuOpen by remember { mutableStateOf(false) }
+                                        Box(Modifier.fillMaxWidth()) {
+                                            OutlinedButton(
+                                                onClick = { metricMenuOpen = true },
+                                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                                    .testTag("weather-hourly-metric-selector"),
+                                                shape = RoundedCornerShape(14.dp),
+                                            ) {
+                                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                    Text(shown.title, modifier = Modifier.weight(1f))
+                                                    Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = null)
+                                                }
+                                            }
+                                            DropdownMenu(
+                                                expanded = metricMenuOpen,
+                                                onDismissRequest = { metricMenuOpen = false },
+                                                modifier = Modifier.width(this@BoxWithConstraints.maxWidth),
+                                            ) {
+                                                metrics.forEach { option ->
+                                                    DropdownMenuItem(
+                                                        text = { Text(option.title) },
+                                                        onClick = { metric = option; metricMenuOpen = false },
+                                                        modifier = Modifier.heightIn(min = 48.dp)
+                                                            .testTag("weather-hourly-metric-${option.name.lowercase(Locale.ROOT)}"),
+                                                    )
+                                                }
+                                            }
                                         }
                                     }
                                     val viewport = this@BoxWithConstraints.maxWidth
