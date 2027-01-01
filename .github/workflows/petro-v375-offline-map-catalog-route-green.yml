@@ -1,0 +1,74 @@
+name: DALVETER V375 local offline Mapsforge catalog route GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v375-offline-map-catalog-route-green-20270101']
+    paths: ['.github/workflows/petro-v375-offline-map-catalog-route-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'e3fb071ba6506fdcb2db78aa48b97f1160fd3d86' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual missing offline route RED and exact two source changes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = e3fb071ba6506fdcb2db78aa48b97f1160fd3d86
+          test "$(git diff --name-only 734ee83554dd2899199df4e4ae96409c0b9cf67 HEAD^ | sort | wc -l)" = 2
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53108514240" | jq -e '.head_sha=="aef454b61eba92a125d250477dd1b8bb0a9ce156" and .conclusion=="success"' >/dev/null
+          git checkout --detach e3fb071ba6506fdcb2db78aa48b97f1160fd3d86
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/map/V1FieldMapScreen.kt)" = 3e0392750f688eb46e84aed31859e0cdaed7b42e
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/map/V1OfflineMapScreen.kt)" = 9a774979e5d58bad6d9395109f070138d618b027
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V367OfflineCatalogRouteUiTest.kt)" = 27c8b03d16e163d6446c6ddd48e1428093af17fc
+          printf 'b9f78fa3b7d7a6dd7e72f1d4af9675949fbba0288dfd132cd24d219046438ecc  app/src/debug/assets/map/chukotka-pilot/anadyr-roads-pilot.map\n' | sha256sum --check
+          cat >/tmp/v375-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={k:int(v) for k,v in (a.split(':') for a in sys.argv[1:])}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,(expected,actual)
+          print('V375_GROUP_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+      - name: Actual local SAF import and verification with real map fixture, cancel path
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V367OfflineCatalogRouteUiTest
+          python3 /tmp/v375-verify.py V367OfflineCatalogRouteUiTest:2
+      - name: Preserve original offline overview and explicit online consent
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V1FieldMapScreenTest --tests ru.dikora.app.ui.V1FieldMapOverviewLayoutTest --tests ru.dikora.app.ui.ReleaseMapFieldToolsTest
+          python3 /tmp/v375-verify.py V1FieldMapScreenTest:3 V1FieldMapOverviewLayoutTest:4 ReleaseMapFieldToolsTest:2
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V375_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V375_OFFLINE_CATALOG_GREEN exact11 realLocalFixture1 noNetwork1 noPixelRendererClaim1 noPackaging1
