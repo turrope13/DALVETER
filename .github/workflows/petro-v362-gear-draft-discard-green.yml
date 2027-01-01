@@ -1,0 +1,80 @@
+name: DALVETER V362 ordinary gear draft discard GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v362-gear-draft-discard-green-20270101']
+    paths: ['.github/workflows/petro-v362-gear-draft-discard-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '32757816d0e2af7a24a752361a5a69ea7e32a4f9' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual dirty draft RED and exact two source changes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 32757816d0e2af7a24a752361a5a69ea7e32a4f9
+          test "$(git diff --name-only 2d90c8095b61f9ff0083230917d4f5aa012fd8ee HEAD^ | sort | wc -l)" = 2
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53106994724" | jq -e '.head_sha=="c5299c025feafc24f48536d0f6ace56772a935de" and .conclusion=="success"' >/dev/null
+          git checkout --detach 32757816d0e2af7a24a752361a5a69ea7e32a4f9
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV110OrdinaryGearScreen.kt)" = bd98c12b1f4993299d395ddbce8c06153e3ec6e4
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = 44f00bbfe147b888d2854eccd0e7970aad81145a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V357GearDraftDiscardUiTest.kt)" = 875a7583255c6963a36fe6db95bf4a7340ba913c
+          cat >/tmp/v362-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={k:int(v) for k,v in (a.split(':') for a in sys.argv[1:])}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,(expected,actual)
+          print('V362_GROUP_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+      - name: Dirty cancel confirms and preserves draft, clean cancel unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V357GearDraftDiscardUiTest
+          python3 /tmp/v362-verify.py V357GearDraftDiscardUiTest:2
+      - name: Actual root large-font ordinary gear preserves records and kit links
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.ReleaseV110OrdinaryGearRootUiTest
+          python3 /tmp/v362-verify.py ReleaseV110OrdinaryGearRootUiTest:1
+      - name: Three existing write and uncertain receipt guards
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.ReleaseV110OrdinaryGearGuardUiTest
+          python3 /tmp/v362-verify.py ReleaseV110OrdinaryGearGuardUiTest:3
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V362_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V362_GEAR_DISCARD_GREEN exact6 noPackaging1
