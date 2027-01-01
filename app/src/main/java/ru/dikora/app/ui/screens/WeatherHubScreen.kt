@@ -140,7 +140,7 @@ internal fun WeatherHubScreen(
                 style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
             OfflineAstronomyPanel(null, AstronomyPanelMode.MOON,
                 initialZone = resolvedZone.zoneId.takeIf { gpsWeather != null || center != null },
-                nowProvider = { Instant.ofEpochMilli(nowMs) })
+                nowProvider = { Instant.ofEpochMilli(nowMs) }, useWeatherCalendar = true)
         }
         return
     }
@@ -341,7 +341,10 @@ internal fun WeatherHubScreen(
                     }
                     if (sample != null) {
                         val isStale = if (gpsWeather != null) gpsWeather.stale else displayState is WeatherUiState.StaleOffline
-                        if (!isStale && showReferenceChrome) WeatherHubNowCard(sample, resolvedZone, denseReference = denseReferenceNow, embeddedState = if (embedCurrentState) displayState else null)
+                        val calculatedWindChill = remember(activeForecast, sample, isStale) {
+                            if (isStale) null else gfsCalculatedWindChillC(activeForecast, sample)
+                        }
+                        if (!isStale && showReferenceChrome) WeatherHubNowCard(sample, resolvedZone, denseReference = denseReferenceNow, embeddedState = if (embedCurrentState) displayState else null, calculatedWindChill = calculatedWindChill)
                         if (!embedCurrentState) {
                             val caption = if (isStale) "Последние сохранённые значения (не текущая погода)"
                                 else if (gpsWeather?.savedOnly == true) "Сохранённый прогноз по геопозиции (не новый GPS-фикс)"
@@ -356,7 +359,7 @@ internal fun WeatherHubScreen(
                             )
                         }
                         if (!embedCurrentState) activeForecast?.let { WeatherHubForecastCredit(it, creditInBanner = gpsWeather == null && displayState is WeatherUiState.FreshOnline, inlineCompact = denseReferenceNow && !isStale) }
-                        if (isStale || !showReferenceChrome) WeatherHubNowCard(sample, resolvedZone)
+                        if (isStale || !showReferenceChrome) WeatherHubNowCard(sample, resolvedZone, calculatedWindChill = calculatedWindChill)
                         V146WeatherDetailLink("По часам", "v146-open-hourly") { activeTab = WeatherHubTab.HOURLY }
                         // A stale snapshot never becomes a future forecast preview.
                         val previewPoints = if (isStale) emptyList() else activeForecast?.hourly.orEmpty()
@@ -772,7 +775,7 @@ private fun WeatherHubForecastCredit(forecast: WeatherForecast, creditInBanner: 
 
 /** One explicit time basis for the selected reference city and every displayed metric. */
 @Composable
-private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone, denseReference: Boolean = false, embeddedState: WeatherUiState? = null) {
+private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTimezones.ResolvedZone, denseReference: Boolean = false, embeddedState: WeatherUiState? = null, calculatedWindChill: Int? = null) {
     val panel = Color(0xFF0A2918)
     val ink = Color(0xFFF9F7F1)
     val muted = Color(0xFFD8E5DC)
@@ -834,9 +837,13 @@ private fun WeatherHubNowCard(point: WeatherForecastPoint, zone: WeatherRegionTi
                             Text("Ощущается: ${located(it)} °C", modifier = Modifier.testTag("v146-detail-metric-feels"),
                                 style = if (embeddedState != null) MaterialTheme.typography.titleSmall else meta, color = muted)
                         }
-                        if (embeddedState != null && point.feelsLikeC == null) {
+                        if (embeddedState != null && point.feelsLikeC == null && calculatedWindChill == null) {
                             Text("Ощущается —", style = MaterialTheme.typography.titleSmall, color = muted)
                         }
+                    }
+                    calculatedWindChill?.let {
+                        Text("Ощущается ≈ $it °C", modifier = Modifier.testTag("v146-detail-calculated-windchill").semantics { contentDescription = "Ощущается примерно $it градусов, локальный расчёт охлаждения ветром" },
+                            style = if (embeddedState != null) MaterialTheme.typography.titleSmall else meta, color = muted)
                     }
                 }
                 // Graphics only where actual measurements support the condition.

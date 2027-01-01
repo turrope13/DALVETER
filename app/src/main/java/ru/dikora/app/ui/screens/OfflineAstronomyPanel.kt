@@ -400,6 +400,18 @@ internal fun OfflineAstronomyPanel(
     initialZone: ZoneId?,
     nowProvider: () -> Instant = Instant::now,
 ) {
+    OfflineAstronomyPanel(location, mode, initialZone, nowProvider, useWeatherCalendar = false)
+}
+
+/** The dedicated Weather screen opts in; the separate legacy field tools retain their layout. */
+@Composable
+internal fun OfflineAstronomyPanel(
+    location: WeatherLocation?,
+    mode: AstronomyPanelMode,
+    initialZone: ZoneId?,
+    nowProvider: () -> Instant,
+    useWeatherCalendar: Boolean,
+) {
     // Preserve the exact existing Round3 combined Weather presentation; standalone modes keep their accepted direct layout.
     if (mode == AstronomyPanelMode.BOTH) {
         OfflineAstronomyPanel(location, nowProvider)
@@ -462,7 +474,7 @@ internal fun OfflineAstronomyPanel(
     val phase = remember(moonInstant) { estimateMoonPhase(moonInstant) }
     val moonLit = remember(moonInstant) { estimateMoonIlluminatedFraction(moonInstant) }
     val fmt = remember(zone) { DateTimeFormatter.ofPattern("dd.MM HH:mm XXX", Locale.ROOT).withZone(zone) }
-    if (mode == AstronomyPanelMode.MOON) {
+    if (mode == AstronomyPanelMode.MOON && useWeatherCalendar) {
         WeatherMoonCalendarPanel(now, zone, civilDate, phase, moonLit, zones, selected,
             onZone = { selected = it },
             onDate = { target ->
