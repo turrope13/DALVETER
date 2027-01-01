@@ -1,0 +1,43 @@
+{
+  "revision": 91,
+  "baseRevision": 90,
+  "baseCommit": "21e330f8d64dda323a21186dab2b8ad4807423fd",
+  "sha256": "3eeeedd53ccf99dc2f429820ac86e30d5629c34182e339077eab0930dcb04775",
+  "size": 380376,
+  "oldSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "7df1fcdd61fe1cdca7d56b04d4a71f9a70de9da326d08f9ded782383d49495ee",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "73e7764674f39c09d43eefc57a787d744c9074cfd033079c57066ec259941490",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "be00dccf5e88146ff302c1d2563391388a6c181c3394526945b2dbe983fb3207",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "e7129a98dca7515bfd270a30775238a92a066ad82f1f2c8b96097003cca48c5b",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "e37d174b3ed985def3b6a85141b19a7f404a15aae43caa3f8c67d8519b582da1",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "72d2b0503f4755bd29c9e71110ea36a478ea1dd5e08b198a727b29beb4ad7d0d",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "04344c9a5e764a2b2fbd33f8a582fcb4d994d3c0f6b8f6d9142d051f995d423d",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "f470349bc96f2095b8db46213c626914bb748ed8e2ceb578a47f6d7022a26a6b",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "96c8a997cac8ceecfa38620c0e67ba6e16bb07ae463e191d3b38519cf3695120",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "17b3ec3acf4eb8a468b23eeb6c4423ed3d8ef029a7c6a77d9323a4a7dac39608",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "9d1a31dab6e68ee695a9f3ddfbc6b3311975fb263ed75235f6c10e4c3854637c",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "49463a89075bd6871d221d690125f1e1ff04eb603d784aee3bd717afcbfbbe30"
+  },
+  "newSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "a9b0947d1795d32152da116dd03c99f74acc7222e4d9bea54e74e4938f96fcb4",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "0d46040d0afd90172c0816a0da94619ebd172374bc2da77933d5656e66ef08a8",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "13d795fbdd0e6d6467e9a5d01f3c57049d36ac96f309fd67764f14173548b460",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "ce9475af01c0480e7deb4c14b47383d183a95c106a3f8710b38b6c46d200d01c",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "890d58b88131450838c610a3c7e1d2ec3edb3f2c843b22d19406cd9792b08ba9",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "49e7147d613bdb22d67145431a8782c3c4962a2e731cc7563c37d07f3da45a59",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "d74b46772d1993e4080a5dacd3b14a26f141d85fbfcd935ba959696c2c50296e",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "a8ea29d1753856e1829f684fee6b74a1747b58bb54fa8cb4b631cffb21e77ddd",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "c3c2e989c0caaa60313024a6f52f1fb4281efcac4d20e36a01486bed745af713",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "33616d75547ee0b22d8ca9bc717fff0d02f2e7db37d5567f63dc75fab126aee4",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "dd7ae711e17a59133b2ad9784ab2cdacbb004a205ab74dff85b0b85a0da0d96e",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "957f43f826c683540e52860eff493045636210b1d8cdc8f0a552d079409a5a60"
+  },
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 380376,
+      "sha256": "3eeeedd53ccf99dc2f429820ac86e30d5629c34182e339077eab0930dcb04775",
+      "gitBlob": "96b42947e91b54362271698185ccba2347d33f7a"
+    }
+  ]
+}

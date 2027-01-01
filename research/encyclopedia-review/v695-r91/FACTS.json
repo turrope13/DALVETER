@@ -1,0 +1,314 @@
+{
+  "revision": 91,
+  "facts": [
+    [
+      "ru-gbif-2480524",
+      "Buteo lagopus",
+      "NATURE_MORPHOLOGY",
+      "В оперении бурой спины заметны светлые края перьев; низ крыла и основание хвоста светлее.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=42"
+    ],
+    [
+      "ru-gbif-2480524",
+      "Buteo lagopus",
+      "BIRD_DIET",
+      "В рационе преобладают мелкие грызуны, в том числе полёвки.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/kanyuki"
+    ],
+    [
+      "ru-gbif-2481035",
+      "Falco subbuteo",
+      "NATURE_MORPHOLOGY",
+      "Голова тёмная, горло беловатое; у взрослых тёмные усы и рыжие перья на бёдрах и под хвостом.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=48"
+    ],
+    [
+      "ru-gbif-2481035",
+      "Falco subbuteo",
+      "NATURE_SIZE",
+      "Длина тела до 34 см по региональной энциклопедии.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/sokolinye"
+    ],
+    [
+      "ru-gbif-9444556",
+      "Lanius excubitor",
+      "NATURE_MORPHOLOGY",
+      "Для сорокопутов характерны длинный ступенчатый хвост и крепкий клюв с загнутым концом; у этого вида окраска преимущественно серая.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/sorokoputy"
+    ],
+    [
+      "ru-gbif-9444556",
+      "Lanius excubitor",
+      "NATURE_SIZE",
+      "В справочнике для серого сорокопута приведена масса до 80 г.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/sorokoputy"
+    ],
+    [
+      "ru-gbif-9444556",
+      "Lanius excubitor",
+      "BIRD_DIET",
+      "Включает насекомых и других небольших животных.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/sorokoputy"
+    ],
+    [
+      "ru-gbif-2487843",
+      "Poecile palustris",
+      "NATURE_MORPHOLOGY",
+      "Спина серо-бурая; на горле маленькая тёмная отметина, нижняя сторона светлая.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=156"
+    ],
+    [
+      "ru-gbif-2487843",
+      "Poecile palustris",
+      "NATURE_SIZE",
+      "Мельче воробья.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=156"
+    ],
+    [
+      "ru-gbif-2487843",
+      "Poecile palustris",
+      "BIRD_HABITAT",
+      "Лиственные и смешанные леса; встречается в пойменных зарослях.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=156"
+    ],
+    [
+      "ru-gbif-2493084",
+      "Phylloscopus trochiloides",
+      "NATURE_MORPHOLOGY",
+      "Как у других пеночек, клюв тонкий, над глазом светлая бровь; сходные виды надёжнее различать по голосу.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/penochki"
+    ],
+    [
+      "ru-gbif-2493084",
+      "Phylloscopus trochiloides",
+      "BIRD_DIET",
+      "Питается небольшими беспозвоночными, главным образом насекомыми.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/penochki"
+    ],
+    [
+      "ru-gbif-2480420",
+      "Pernis apivorus",
+      "NATURE_MORPHOLOGY",
+      "Нижняя сторона туловища более светлая, с тёмными отметинами; на хвосте широкие поперечные полосы.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=42"
+    ],
+    [
+      "ru-gbif-2480420",
+      "Pernis apivorus",
+      "NATURE_SIZE",
+      "По общему размеру сопоставим с уткой.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=42"
+    ],
+    [
+      "ru-gbif-2481119",
+      "Chlidonias niger",
+      "NATURE_MORPHOLOGY",
+      "Крылья и спина сероватые, нижняя сторона крыла и подхвостье светлее; хвост с выемкой.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=90"
+    ],
+    [
+      "ru-gbif-2481119",
+      "Chlidonias niger",
+      "NATURE_SIZE",
+      "Примерно размером со скворца.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=90"
+    ],
+    [
+      "ru-gbif-2480500",
+      "Aquila heliaca",
+      "NATURE_MORPHOLOGY",
+      "Хвост относительно короткий, с почти ровным краем.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/mogilnik"
+    ],
+    [
+      "ru-gbif-2480500",
+      "Aquila heliaca",
+      "NATURE_SIZE",
+      "Длина тела примерно 70–80 см, размах крыльев до двух метров.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/mogilnik"
+    ],
+    [
+      "ru-gbif-2480500",
+      "Aquila heliaca",
+      "BIRD_DIET",
+      "Рацион включает небольших и средних млекопитающих, птиц и падаль.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/mogilnik"
+    ],
+    [
+      "ru-gbif-2497306",
+      "Asio otus",
+      "NATURE_MORPHOLOGY",
+      "Спина обычно темнее, чем нижняя часть тела; на рыжеватом брюшке выражены тёмные пестрины.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/sovinye"
+    ],
+    [
+      "ru-gbif-2482065",
+      "Podiceps nigricollis",
+      "NATURE_MORPHOLOGY",
+      "В брачном наряде за глазами заметны золотистые перья, клюв тонкий и слегка направлен вверх.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=10"
+    ],
+    [
+      "ru-gbif-2482065",
+      "Podiceps nigricollis",
+      "NATURE_SIZE",
+      "По величине сопоставима с голубем.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=10"
+    ],
+    [
+      "ru-gbif-2497509",
+      "Strix uralensis",
+      "NATURE_MORPHOLOGY",
+      "На светлом оперении выделяются продольные отметины; глаза тёмные, клюв желтоватый.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=102"
+    ],
+    [
+      "ru-gbif-2497509",
+      "Strix uralensis",
+      "NATURE_SIZE",
+      "Размер несколько меньше утки по сравнению в региональном атласе.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=102"
+    ],
+    [
+      "ru-gbif-2487385",
+      "Remiz pendulinus",
+      "NATURE_MORPHOLOGY",
+      "Голова сероватая, спина коричневая, нижняя сторона тела светлая с розоватым тоном.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=160"
+    ],
+    [
+      "ru-gbif-2487385",
+      "Remiz pendulinus",
+      "NATURE_SIZE",
+      "Заметно мельче воробья.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=160"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-2480524",
+      "scientificName": "Buteo lagopus",
+      "oldSummary": "Птица из рода Buteo. Больше всего российских записей с указанным месяцем приходится на октябрь.",
+      "newSummary": "Зимняк — хищная птица с оперённой почти до пальцев цевкой.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=42",
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/kanyuki"
+      ]
+    },
+    {
+      "id": "ru-gbif-2481035",
+      "scientificName": "Falco subbuteo",
+      "oldSummary": "Птица из рода Falco. Больше всего российских записей с указанным месяцем приходится на август.",
+      "newSummary": "Чеглок — небольшой сокол с контрастной окраской и длинными узкими крыльями.",
+      "oldRevision": 84,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=48",
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/sokolinye"
+      ]
+    },
+    {
+      "id": "ru-gbif-9444556",
+      "scientificName": "Lanius excubitor",
+      "oldSummary": "Птица из рода Lanius. Больше всего российских записей с указанным месяцем приходится на октябрь.",
+      "newSummary": "Серый сорокопут — крупный представитель сорокопутов с контрастным оперением.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/sorokoputy"
+      ]
+    },
+    {
+      "id": "ru-gbif-2487843",
+      "scientificName": "Poecile palustris",
+      "oldSummary": "Птица из рода Poecile. Больше всего российских записей с указанным месяцем приходится на январь.",
+      "newSummary": "Черноголовая гаичка — небольшая лесная птица с чёрным верхом головы и светлыми щеками.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=156"
+      ]
+    },
+    {
+      "id": "ru-gbif-2493084",
+      "scientificName": "Phylloscopus trochiloides",
+      "oldSummary": "Птица из рода Phylloscopus. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Зелёная пеночка — мелкая птица, у которой на крыле заметна светлая поперечная полоска.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/penochki"
+      ]
+    },
+    {
+      "id": "ru-gbif-2480420",
+      "scientificName": "Pernis apivorus",
+      "oldSummary": "Птица из рода Pernis. Больше всего российских записей с указанным месяцем приходится на август.",
+      "newSummary": "Осоед — бурый хищник с широкими крыльями и полосатым хвостом.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=42"
+      ]
+    },
+    {
+      "id": "ru-gbif-2481119",
+      "scientificName": "Chlidonias niger",
+      "oldSummary": "Птица из рода Chlidonias. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Чёрная крачка — небольшая водная птица, в брачном пере с тёмной головой и грудью.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=90"
+      ]
+    },
+    {
+      "id": "ru-gbif-2480500",
+      "scientificName": "Aquila heliaca",
+      "oldSummary": "Птица из рода Aquila. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Орёл-могильник — крупная хищная птица с тёмно-бурым оперением.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/mogilnik"
+      ]
+    },
+    {
+      "id": "ru-gbif-2497306",
+      "scientificName": "Asio otus",
+      "oldSummary": "Птица из рода Asio. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Ушастая сова — сова с пёстрым буро-рыжим оперением.",
+      "oldRevision": 84,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/sovinye"
+      ]
+    },
+    {
+      "id": "ru-gbif-2482065",
+      "scientificName": "Podiceps nigricollis",
+      "oldSummary": "Птица из рода Podiceps. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Черношейная поганка — небольшая ныряющая птица с тёмной шеей в брачном пере.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=10"
+      ]
+    },
+    {
+      "id": "ru-gbif-2497509",
+      "scientificName": "Strix uralensis",
+      "oldSummary": "Птица из рода Strix. Больше всего российских записей с указанным месяцем приходится на январь.",
+      "newSummary": "Длиннохвостая неясыть — крупная светло-серая сова с длинным хвостом.",
+      "oldRevision": 87,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=102"
+      ]
+    },
+    {
+      "id": "ru-gbif-2487385",
+      "scientificName": "Remiz pendulinus",
+      "oldSummary": "Птица из рода Remiz. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Ремез — маленькая птица с широкой чёрной полосой через глаз.",
+      "oldRevision": 89,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=160"
+      ]
+    }
+  ],
+  "photoRecords": 814,
+  "factsTotal": 763,
+  "duplicateSummaryRecords": 0
+}

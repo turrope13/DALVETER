@@ -1,0 +1,1 @@
+R91: 26 new source-checked descriptive bird facts and twelve concise summaries. 763 total facts, unchanged 814 photos/713 covers. No site-level occurrence, hunting or legal claims. Source CI pending, no APK or merge.
