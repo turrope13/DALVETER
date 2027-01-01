@@ -528,6 +528,7 @@ internal fun WeatherHubScreen(
                                     Text(timeLabel, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = tokens.ink)
                                     val line = buildList {
                                         pt.cloudCoverPercent?.let { add("облачность $it%") }
+                                        pt.cloudCoverPreviousIntervalPercent?.let { add("средняя облачность за интервал ${fmt(it)}%") }
                                         pt.visibilityKm?.let { add("видимость ${fmt(it)} км") }
                                         pt.precipitationProbabilityPercent?.let { add("вероятность осадков за 1 ч $it%") }
                                         pt.temperatureC?.let { add("${fmt(it)} °C") }
@@ -743,11 +744,11 @@ internal fun WeatherHubScreen(
     }
 }
 
-/** MET attribution is in Settings; retain the compact outdoor-safety notice. */
+/** Recognized model attribution is in Settings; retain the compact outdoor-safety notice. */
 @Composable
 private fun WeatherHubForecastCredit(forecast: WeatherForecast, creditInBanner: Boolean, inlineCompact: Boolean = false) {
     val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
-    if (forecast.sourceName == MET_SOURCE_NAME) {
+    if (hasCentralWeatherCredit(forecast)) {
         Text(
             "Штормовые предупреждения не включены.",
             style = if (inlineCompact || LocalDensity.current.fontScale < 1.5f)
@@ -954,6 +955,7 @@ private fun weatherNowMetrics(point: WeatherForecastPoint, zone: WeatherRegionTi
         point.pressureHpa?.let { add("pressure" to "Давление на уровне моря: ${located(it)} гПа") }
         point.humidityPercent?.let { add("humidity" to "Влажность: $it%") }
         point.cloudCoverPercent?.let { add("cloud" to "Облачность: $it%") }
+        point.cloudCoverPreviousIntervalPercent?.let { add("cloud_average" to "Средняя облачность за интервал: ${located(it)}%") }
         point.visibilityKm?.let { add("visibility" to "Видимость: ${located(it)} км") }
         point.precipitationProbabilityPercent?.let { add("probability" to "Вероятность осадков за 1 ч: $it%") }
         point.precipitationMm?.let { add("precip1" to "Осадки за 1 ч: ${weatherSixHourPrecipitationAmount(it)} мм") }
@@ -1277,7 +1279,8 @@ private enum class HourMetric(val title: String, val read: (WeatherForecastPoint
     HUMIDITY("Влажность, %", { it.humidityPercent?.toDouble() }),
     WIND("Ветер, м/с", { it.windSpeedMps }),
     GUST("Порывы, м/с", { it.windGustMps }),
-    CLOUD("Облачность, %", { it.cloudCoverPercent?.toDouble() })
+    CLOUD("Облачность, %", { it.cloudCoverPercent?.toDouble() }),
+    CLOUD_AVERAGE("Средняя облачность за интервал, %", { it.cloudCoverPreviousIntervalPercent })
 }
 
 private fun Modifier.selectSlot(count: Int, preview: Boolean, select: (Int) -> Unit): Modifier =

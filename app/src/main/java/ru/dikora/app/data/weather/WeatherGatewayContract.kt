@@ -320,7 +320,8 @@ internal class WeatherGatewayRepositoryBridge private constructor(
                 is WeatherGatewayHttpResult.Unavailable -> {
                     fallbackOrError(
                         center, cached, clock(),
-                        WeatherUiState.ProviderUnavailable(center, "Погодный сервис временно недоступен (HTTP ${response.statusCode})."),
+                        if (provider == Provider.GFS && response.statusCode == 202) WeatherUiState.Loading(center)
+                        else WeatherUiState.ProviderUnavailable(center, "Погодный сервис временно недоступен (HTTP ${response.statusCode})."),
                     )
                 }
                 is WeatherGatewayHttpResult.Ok -> {

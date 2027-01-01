@@ -130,7 +130,7 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
                                 Text(entry.title, style = MaterialTheme.typography.titleSmall)
                                 Text(entry.note, style = MaterialTheme.typography.bodySmall)
                                 CreditLink("Источник", entry.url)
-                                CreditLink("Лицензия", entry.license)
+                                CreditLink(entry.licenseLabel, entry.license)
                                 HorizontalDivider()
                             }
                         }

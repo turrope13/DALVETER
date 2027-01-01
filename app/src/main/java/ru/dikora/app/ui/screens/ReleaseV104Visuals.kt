@@ -182,11 +182,11 @@ internal fun ReleaseV104WeatherHero(
                                 Text(center.label, style = metadataStyle, color = heroMuted,
                                     modifier = Modifier.testTag("release-v2-weather-region"))
                             }
-                            if (forecast != null && (referenceActions || forecast.sourceName == MET_SOURCE_NAME)) {
+                            if (forecast != null && (referenceActions || hasCentralWeatherCredit(forecast))) {
                                 val zone = WeatherRegionTimezones.resolve(weatherRegionId)
                                 val received = WeatherRegionTimezones.formatFull(forecast.fetchedAt, zone)
                                 Text("· $received", style = metadataStyle, color = heroMuted,
-                                    modifier = Modifier.then(if (forecast.sourceName == MET_SOURCE_NAME)
+                                    modifier = Modifier.then(if (hasCentralWeatherCredit(forecast))
                                         Modifier.testTag("release-v2-weather-receipt") else Modifier)
                                         .clearAndSetSemantics { text = AnnotatedString("Получено $received") })
                             }
@@ -216,7 +216,7 @@ internal fun ReleaseV104WeatherHero(
                                 Text(chip, color = heroMuted, style = metadataStyle, fontWeight = FontWeight.Bold)
                             }
                         }
-                        if (forecast.sourceName == MET_SOURCE_NAME) {
+                        if (hasCentralWeatherCredit(forecast)) {
                             Text("Получено $received", style = metadataStyle, color = heroMuted,
                                 modifier = Modifier.weight(1.1f).testTag("release-v2-weather-receipt"))
                         } else WeatherSourceDisclosure(
@@ -399,8 +399,8 @@ internal fun ReleaseV104WeatherHero(
                     val credit = listOf(forecast.sourceName, forecast.attribution).filter(String::isNotBlank).distinct()
                         .joinToString(" · ")
                     val sourceShort = if (forecast.sourceName == MET_SOURCE_NAME) "MET Norway · CC BY 4.0" else forecast.sourceName
-                    if (forecast.sourceName == MET_SOURCE_NAME) {
-                        // Full provider attribution is in Settings → Источники и лицензии.
+                    if (hasCentralWeatherCredit(forecast)) {
+                        // Full recognized provider attribution is in Settings → Источники и лицензии.
                         if (!referencePill && !compactSource) Text("Получено $received", style = metadataStyle,
                             color = heroMuted, modifier = Modifier.testTag("release-v2-weather-receipt"))
                     } else if (!referenceActions && (referencePill || !compactSource)) WeatherSourceDisclosure(
@@ -409,7 +409,7 @@ internal fun ReleaseV104WeatherHero(
                         fullText = "${point}Получено $received (${zone.basis.label}) · $credit",
                         tag = "release-v2-weather-source", foreground = heroMuted, isMet = false,
                     )
-                    if (forecast.sourceName == MET_SOURCE_NAME) Text(
+                    if (hasCentralWeatherCredit(forecast)) Text(
                         text = "Штормовые предупреждения не включены.",
                         style = metadataStyle,
                         color = heroMuted,
@@ -435,7 +435,7 @@ internal fun ReleaseV104WeatherHero(
                                     }
                                 }
                             }
-                            if (forecast.sourceName == MET_SOURCE_NAME) Spacer(Modifier.weight(0.70f))
+                            if (hasCentralWeatherCredit(forecast)) Spacer(Modifier.weight(0.70f))
                             else WeatherSourceDisclosure(
                                 summary = sourceShort,
                                 fullText = "${point}Получено $received (${zone.basis.label}) · $credit",

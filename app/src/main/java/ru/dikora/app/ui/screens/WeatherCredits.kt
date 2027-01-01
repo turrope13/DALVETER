@@ -4,6 +4,10 @@ import android.content.res.AssetManager
 import org.json.JSONObject
 import ru.dikora.app.data.core.huntingSources
 import ru.dikora.app.data.knowledge.KnowledgeSourceStatus
+import ru.dikora.app.data.weather.GFS_ATTRIBUTION
+import ru.dikora.app.data.weather.GFS_SOURCE_NAME
+import ru.dikora.app.data.weather.MET_SOURCE_NAME
+import ru.dikora.app.data.weather.WeatherForecast
 
 internal enum class CreditGroup(val title: String) {
     FORECAST("Погода и астрономия"),
@@ -21,7 +25,12 @@ internal fun licenseGroup(file: String) = when {
     else -> CreditGroup.TYPE
 }
 
-internal data class Credit(val title: String, val note: String, val url: String = "", val license: String = "")
+internal data class Credit(val title: String, val note: String, val url: String = "", val license: String = "", val licenseLabel: String = "Лицензия")
+
+/** Only recognized model providers with centralized attribution; unknown sources keep their disclosure. */
+internal fun hasCentralWeatherCredit(forecast: WeatherForecast): Boolean =
+    forecast.sourceName == MET_SOURCE_NAME ||
+        (forecast.sourceName == GFS_SOURCE_NAME && forecast.attribution == GFS_ATTRIBUTION && forecast.gfsCache != null)
 
 internal fun AssetManager.loadCredits(group: CreditGroup): List<Credit> {
     fun json(file: String) = open("knowledge/$file.json").bufferedReader().use { JSONObject(it.readText()) }
@@ -31,6 +40,8 @@ internal fun AssetManager.loadCredits(group: CreditGroup): List<Credit> {
                 "https://api.met.no/weatherapi/locationforecast/2.0/", "https://creativecommons.org/licenses/by/4.0/"),
             Credit("Условия MET Norway", "Штормовые предупреждения этим источником не передаются.",
                 "https://docs.api.met.no/doc/TermsOfService.html", "https://docs.api.met.no/doc/License.html"),
+            Credit("NOAA GFS · dynamical.org", "CC BY 4.0 · NOAA NWS NCEP GFS data processed by dynamical.org. Модельный прогноз преобразован для отображения. Облачность — среднее за предыдущий 1–6-часовой интервал модели. Суммы осадков объединены только при полном покрытии. Штормовые предупреждения не включены.",
+                "https://dynamical.org/catalog/noaa-gfs-forecast/", "https://creativecommons.org/licenses/by/4.0/", licenseLabel = "Лицензия GFS"),
             Credit("Солнце и Луна · DALVETER", "Локальные приближённые расчёты. Восход и закат даны для открытого горизонта без поправки на рельеф. Фаза Луны не является наблюдением MET.")
         )
         CreditGroup.MAPS -> listOf(
