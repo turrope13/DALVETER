@@ -79,3 +79,15 @@ internal fun overviewFrameLabel(scale: Float): String {
     val nearest = shown.toInt().toFloat()
     return if (abs(shown - nearest) < 0.05f) nearest.toInt().toString() else String.format(Locale.ROOT, "%.1f", shown)
 }
+
+/** Anchor is the previous centroid. Translate only after zoom so pan stays in display pixels. */
+internal fun overviewGesture(
+    camera: OverviewCamera, width: Int, height: Int, x: Float, y: Float, dx: Float, dy: Float, zoom: Float,
+): OverviewCamera {
+    if (width <= 0 || height <= 0 || !zoom.isFinite() || zoom <= 0f ||
+        !x.isFinite() || !y.isFinite() || !dx.isFinite() || !dy.isFinite()) return camera
+    val scale = (camera.scale * zoom).coerceIn(OVERVIEW_MIN_SCALE, OVERVIEW_MAX_SCALE)
+    val (ax, ay) = overviewImageFraction(camera, x / width, y / height)
+    return overviewCamera(scale, ax - ((x + dx) / width - 0.5f) / scale,
+        ay - ((y + dy) / height - 0.5f) / scale)
+}

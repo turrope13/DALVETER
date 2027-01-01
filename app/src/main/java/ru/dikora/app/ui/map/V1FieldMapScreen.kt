@@ -35,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -298,7 +299,15 @@ internal fun V1FieldMapScreen(
                             .fillMaxWidth()
                             .aspectRatio(2f)
                             .clip(RoundedCornerShape(DalveterRadius.control))
-                            .testTag("overview-viewport"),
+                            .testTag("overview-viewport")
+                            .pointerInput(Unit) {
+                                mapGestures({ overviewScale > 1f }) { anchor, pan, zoom, _ ->
+                                    moveOverview(overviewGesture(
+                                        OverviewCamera(overviewScale, overviewFocusX, overviewFocusY),
+                                        size.width, size.height, anchor.x, anchor.y, pan.x, pan.y, zoom,
+                                    ))
+                                }
+                            },
                     ) {
                         Image(
                             painter = painterResource(R.drawable.dv_starter_basemap),
