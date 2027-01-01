@@ -32,6 +32,13 @@ internal class DynamicalPointTransport(
 
     init { require(maxBytes in 1..2 * 1024 * 1024) }
 
+    @Suppress("UNUSED_PARAMETER")
+    fun getGps(cell: WeatherGpsCell, now: Long, check: () -> Unit): WeatherGatewayHttpResult {
+        check()
+        require(cell.kind == WeatherGpsCellKind.GFS)
+        return WeatherGatewayHttpResult.Unavailable(503)
+    }
+
     fun get(regionId: String, now: Long, check: () -> Unit): WeatherGatewayHttpResult {
         check()
         require(now in 1..Long.MAX_VALUE - 170 * HOUR)
