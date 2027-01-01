@@ -1,0 +1,63 @@
+name: DALVETER V290 corrected direct decoder red replay
+on:
+  push:
+    branches: ['integration/dalveter-v290-direct-point-decoder-red-20270101']
+    paths: ['.github/workflows/petro-v290-direct-point-decoder-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '770a758d1c0ca1cd5b68c3de81a69088283e5000' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact test-only correction and original real receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 770a758d1c0ca1cd5b68c3de81a69088283e5000
+          test "$(git rev-parse HEAD^^)" = 22aad13ee7a38c89aea58478cd2eb4558d2cbcc4
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/test/java/ru/dikora/app/data/weather/V286DynamicalPointDecoderTest.kt
+          git checkout --detach 770a758d1c0ca1cd5b68c3de81a69088283e5000
+          test "$(git rev-parse HEAD^{tree})" = b2259b9ac994e9fb2960a2571d323af5ff5f7153
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalPointDecoder.kt)" = 595499d4a15660cd121d081318a79d6dea514324
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V286DynamicalPointDecoderTest.kt)" = dff19b4b370fbfe1aea3fd61768e5a69a7363544
+          test "$(git rev-parse HEAD:app/src/test/resources/v286/gfs-point-kirov-v285.json)" = 742e3df033165a95ceaa8698e62d1190e4970ef3
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+      - name: Require actual targeted missing decoder red
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          set +e
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.V286DynamicalPointDecoderTest'
+          gradle_rc=$?
+          set -e
+          python3 - "$gradle_rc" <<'PY'
+          import sys,glob,xml.etree.ElementTree as ET
+          actual=[c for p in glob.glob('app/build/test-results/testDebugUnitTest/TEST-*.xml') for c in ET.parse(p).getroot().findall('testcase')]
+          expected={'realPointApiDataNormalizesToSameModelWithoutInventedMetrics':'V286_ACTUAL_POINT_API_DECODE',
+                    'rejectsWrongIdentityUnitsGridOrTimeAndUnknownReceipt':None}
+          assert len(actual)==2,len(actual)
+          assert set(c.attrib['name'] for c in actual)==set(expected)
+          assert int(sys.argv[1])!=0
+          for c in actual:
+              assert c.attrib['classname']=='ru.dikora.app.data.weather.V286DynamicalPointDecoderTest'
+              f=c.find('failure')
+              token=expected[c.attrib['name']]
+              if token: assert f is not None and token in (f.get('message','')+(f.text or '')),(c.attrib['name'],None if f is None else f.get('message'))
+              else: assert f is None,(c.attrib['name'],None if f is None else f.get('message'))
+              assert c.find('error') is None and c.find('skipped') is None
+          print('V290_EXPECTED_RED exact2 actualAssertion1 guardPass1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
