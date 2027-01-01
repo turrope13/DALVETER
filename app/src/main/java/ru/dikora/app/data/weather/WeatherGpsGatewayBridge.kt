@@ -13,7 +13,10 @@ internal class WeatherGpsGatewayBridge(
     private val storage: WeatherStorage,
     private val fetch: (WeatherGpsCell, () -> Unit) -> WeatherGatewayHttpResult,
     private val clock: () -> Long = System::currentTimeMillis,
-) {
+) : GpsForecastBridge {
+    override fun cellForCoordinates(latitude: Double, longitude: Double): WeatherGpsCell? =
+        WeatherGpsCell.fromCoordinates(latitude, longitude)
+
     private data class Saved(val cell: WeatherGpsCell, val forecast: WeatherForecast)
 
     private fun verified(snapshot: WeatherSnapshot): Saved? {
@@ -38,15 +41,15 @@ internal class WeatherGpsGatewayBridge(
     }
 
     /** Explicitly last saved cell, never masquerades as a fresh device fix. Does not dispatch. */
-    fun lastSaved(): GpsWeatherResult {
+    override fun lastSaved(): GpsWeatherResult {
         val saved = read().getOrElse { return GpsWeatherResult.Unavailable("Не удалось прочитать GPS-кэш") }
             ?: return GpsWeatherResult.Unavailable("Нет сохранённого прогноза по геопозиции")
         if (!forecastCacheUsable(saved.forecast, clock())) return GpsWeatherResult.Unavailable("Время или содержимое сохранённого прогноза не подтверждено")
         return GpsWeatherResult.Available(saved.cell, saved.forecast, savedOnly = true)
     }
 
-    fun refresh(cell: WeatherGpsCell, isConsentGranted: () -> Boolean, isSelectionStillCurrent: () -> Boolean,
-                checkCancellation: () -> Unit = {}): GpsWeatherResult {
+    override fun refresh(cell: WeatherGpsCell, isConsentGranted: () -> Boolean, isSelectionStillCurrent: () -> Boolean,
+                checkCancellation: () -> Unit): GpsWeatherResult {
         checkCancellation()
         if (cell.kind != WeatherGpsCellKind.MET) return GpsWeatherResult.Unavailable("MET GPS требует ячейку своего источника")
         val now = clock()
