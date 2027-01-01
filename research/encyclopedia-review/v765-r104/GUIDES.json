@@ -1,0 +1,159 @@
+{
+  "revision": 103,
+  "changes": [
+    {
+      "id": "guide-first-outing",
+      "from": 57,
+      "bodySha256": "4dcfb2fe2fb9cbff9dae4ca8dc9802ec861eed988b640de7b62d7846594ceb51",
+      "sources": [
+        "https://www.nps.gov/articles/hiking-safety.htm",
+        "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm",
+        "https://www.nps.gov/articles/10essentials.htm"
+      ]
+    },
+    {
+      "id": "gear-headlamp",
+      "from": 56,
+      "bodySha256": "9c59c70db80774c6350ac0c9db5e2e08fb7dbedb6aca49dd5d3cb25cd8ee799b",
+      "sources": [
+        "https://www.nps.gov/articles/10essentials.htm"
+      ]
+    },
+    {
+      "id": "gear-powerbank",
+      "from": 57,
+      "bodySha256": "14171965c199456a9d081579b811e1ce8e62b1c703337455ffa24a3f85363ba9",
+      "sources": [
+        "https://www.nps.gov/articles/10essentials.htm",
+        "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm"
+      ]
+    },
+    {
+      "id": "gear-rainwear",
+      "from": 90,
+      "bodySha256": "7b4c5cf8e135b29b088cdce926e8d663058934a515f485181acd18de1a1f95f8",
+      "sources": [
+        "https://www.nps.gov/articles/10essentials.htm"
+      ]
+    },
+    {
+      "id": "gear-socks",
+      "from": 56,
+      "bodySha256": "d8c721a649b0721955396226f9e8afeaa0b026feeec0faa636c05a4c8b2b89e0",
+      "sources": [
+        "https://www.nps.gov/articles/hiking-safety.htm"
+      ]
+    },
+    {
+      "id": "gear-repair-kit",
+      "from": 56,
+      "bodySha256": "5f603d22bd879278ac703decd6c6741219584f4764a58dc7034bced3509d5a30",
+      "sources": [
+        "https://www.nps.gov/articles/10essentials.htm"
+      ]
+    },
+    {
+      "id": "gear-compass",
+      "from": 56,
+      "bodySha256": "8808117a9bda439f10479774540fcfa4b850a8231fbb05e7046fab3621577ca6",
+      "sources": [
+        "https://www.nps.gov/articles/10essentials.htm",
+        "https://www.nps.gov/articles/gtgemergencyplan.htm"
+      ]
+    },
+    {
+      "id": "gear-first-aid-kit",
+      "from": 56,
+      "bodySha256": "102401b4e1744549da13e345eeb2e6263bde11854cfa585a16b2b08b425c4925",
+      "sources": [
+        "https://www.nps.gov/articles/10essentials.htm"
+      ]
+    },
+    {
+      "id": "gear-whistle",
+      "from": 56,
+      "bodySha256": "2a749f7d72cd688e0b9e4e83527bd54431ea83e8319167b3a0b7e34500243342",
+      "sources": [
+        "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm",
+        "https://www.nps.gov/articles/gtgemergencyplan.htm"
+      ]
+    },
+    {
+      "id": "gear-gear-check",
+      "from": 57,
+      "bodySha256": "5f7401ebdf62e9c9ddd5cfcb7b6a452db805fd74373481ae7665ae3a96a29086",
+      "sources": [
+        "https://www.nps.gov/articles/hiking-safety.htm",
+        "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm"
+      ]
+    },
+    {
+      "id": "guides-packing-list",
+      "from": 57,
+      "bodySha256": "efc5b976333f6a7d281f53f3b9a8634b743e8bc3696e00cbc42f0d52c157e100",
+      "sources": [
+        "https://www.nps.gov/articles/10essentials.htm",
+        "https://www.nps.gov/articles/hiking-safety.htm"
+      ]
+    },
+    {
+      "id": "guides-turnaround",
+      "from": 57,
+      "bodySha256": "8e01adcc758a0166682fb02cf12e5035f2f42be610daef8b89bc9bf7034307a8",
+      "sources": [
+        "https://www.nps.gov/articles/hiking-safety.htm"
+      ]
+    },
+    {
+      "id": "guides-offline-check",
+      "from": 57,
+      "bodySha256": "b5f13063ddac817fda9682fd7941774c78cfcb90f9480a9f351bd80ce9ef87b4",
+      "sources": [
+        "https://www.nps.gov/articles/10essentials.htm",
+        "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm"
+      ]
+    },
+    {
+      "id": "guides-route-alternatives",
+      "from": 57,
+      "bodySha256": "00384e5477222290d77446dbdeda2c1a8c654a4a3678a6f8033847b63f121f68",
+      "sources": [
+        "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm"
+      ]
+    },
+    {
+      "id": "guides-rest-planning",
+      "from": 57,
+      "bodySha256": "85bd1c65584ad8eb2332b1c5ebc846ce270212e2a5da236a63c954e7d88fa0ab",
+      "sources": [
+        "https://www.nps.gov/articles/hiking-safety.htm",
+        "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm"
+      ]
+    },
+    {
+      "id": "guides-map-reading",
+      "from": 57,
+      "bodySha256": "fa62c2bf8593ca8628653f448e92433b8607498f084d9ed3073be586a0144f70",
+      "sources": []
+    },
+    {
+      "id": "safety-lost-forest-stop",
+      "from": 20,
+      "bodySha256": "b254b5c95cc37658a2bfb9f61c19263ff808cf3133a6d2e95455ce965562f403",
+      "sources": [
+        "https://www.nps.gov/articles/gtgemergencyplan.htm"
+      ]
+    }
+  ],
+  "packing": [
+    "Карта и компас",
+    "Заряженный телефон и резерв питания",
+    "Вода и запас еды",
+    "Тёплый слой и дождевик",
+    "Фонарь и запас питания",
+    "Аптечка по потребностям участников",
+    "Свисток"
+  ],
+  "unchangedPhotos": 892,
+  "unchangedFacts": 878
+}
