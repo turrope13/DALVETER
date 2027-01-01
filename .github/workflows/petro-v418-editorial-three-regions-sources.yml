@@ -1,0 +1,114 @@
+name: DALVETER V418 source-linked three regional editorial items
+on:
+  push:
+    branches: ['integration/dalveter-v418-editorial-three-regions-sources-20270101']
+    paths: ['.github/workflows/petro-v418-editorial-three-regions-sources.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'f99cfa7c247c206da26e83f6979fac9a7a3a3a6a' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact V418 editorial-only delta
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f99cfa7c247c206da26e83f6979fac9a7a3a3a6a
+          test "$(git rev-parse HEAD^^)" = dacc02b358338fb5341a129d589996251a917a5e
+          test "$(git rev-parse f99cfa7c247c206da26e83f6979fac9a7a3a3a6a^{tree})" = eb38f575a64849566bedc4011437442ff050e4da
+          test "$(git diff --name-only HEAD^^ HEAD^ | wc -l)" = 4
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/petro-v418-editorial-three-regions-sources.yml
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53114558080" | jq -e '.conclusion=="success"' >/dev/null
+          git checkout --detach f99cfa7c247c206da26e83f6979fac9a7a3a3a6a
+          test "$(git rev-parse HEAD:research/reports/2027-01-01_V418_EDITORIAL_EVIDENCE.md)" = 92eb79da9afb36bb2af2d42e54aab1fd7f8ae6f0
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV2HomeScreen.kt)" = e5966751b74a4691df16c2ea918f90892ddb9acf
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ReleaseV2HomeScreenTest.kt)" = 9526bc291643452484877dba6ecd994918ac7b45
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V192NewsPolicyTest.kt)" = 4b21d6122c18984a747b14c578e2368c15065f44
+          echo V418_EXACT_EDITORIAL_ONLY
+          cat >/tmp/v418-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={k:int(v) for k,v in (a.split(':') for a in sys.argv[1:])}
+          actual={}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              root=ET.parse(f).getroot()
+              name=root.get('name').split('.')[-1]
+              assert name not in actual
+              actual[name]=int(root.get('tests'))
+              assert all(root.get(key)=='0' for key in ('failures','errors','skipped')),root.attrib
+          assert expected==actual,(expected,actual)
+          print('V418_GROUP_GREEN exact'+str(sum(actual.values()))+' noPackaging1')
+          PY
+      - name: Actual source failure, successful retry, region change
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.V388NewsSourceRowErrorUiTest
+          python3 /tmp/v418-verify.py V388NewsSourceRowErrorUiTest:1
+      - name: Actual profile geography and federal-first ordering
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V190RegionalNewsUiTest
+          python3 /tmp/v418-verify.py V190RegionalNewsUiTest:3
+      - name: Policy and source requirements
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V192NewsPolicyTest
+          python3 /tmp/v418-verify.py V192NewsPolicyTest:3
+      - name: Profile news refresh independent of weather
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V192NewsRegionSwitchUiTest
+          python3 /tmp/v418-verify.py V192NewsRegionSwitchUiTest:1
+      - name: Existing Home layout and actual source clicks
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.ReleaseV2HomeScreenTest
+          python3 /tmp/v418-verify.py ReleaseV2HomeScreenTest:2
+      - name: Recent Home and weather typography and button
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V191ReferenceTypographyUiTest --tests ru.dikora.app.ui.V201HomeButtonUiTest
+          python3 /tmp/v418-verify.py V191ReferenceTypographyUiTest:2 V201HomeButtonUiTest:1
+      - name: New regional item ordering and proposed law label
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.V400ExpandedRegionalNewsUiTest
+          python3 /tmp/v418-verify.py V400ExpandedRegionalNewsUiTest:1
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V418_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V418_EDITORIAL_NEWS_GREEN exact14 fifteenItems1 sixteenRegions1 federalThenRegion1 sourceRetry1 noPackaging1
