@@ -40,6 +40,7 @@ internal fun ReleaseV110OrdinaryGearScreen(
     repository: GearRepository,
     busy: MutableState<Boolean>,
     notice: MutableState<String?>,
+    onDraftDirtyChanged: (Boolean) -> Unit = {},
     onBack: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -49,6 +50,17 @@ internal fun ReleaseV110OrdinaryGearScreen(
     var editor by remember { mutableStateOf<OrdinaryGearEditor?>(null) }
     var name by remember { mutableStateOf("") }
     var quantity by remember { mutableStateOf("1") }
+    var discardConfirm by remember { mutableStateOf(false) }
+    val latestDirtyCallback by rememberUpdatedState(onDraftDirtyChanged)
+    DisposableEffect(Unit) { onDispose { latestDirtyCallback(false) } }
+    fun dirty(): Boolean = editor?.let { current ->
+        name != current.original?.name.orEmpty() || quantity != (current.original?.quantity?.toString() ?: "1")
+    } == true
+    fun notifyDirty() { latestDirtyCallback(dirty()) }
+    fun closeEditor() {
+        editor = null; name = ""; quantity = "1"; discardConfirm = false
+        latestDirtyCallback(false)
+    }
     val uncertain = notice.value == UNCERTAIN_GEAR
 
     suspend fun readSnapshot(): GearSnapshot? = try {
@@ -71,11 +83,16 @@ internal fun ReleaseV110OrdinaryGearScreen(
         editor = OrdinaryGearEditor(item, current.kits.filter { item != null && item.id in it.itemIds }.mapTo(mutableSetOf()) { it.id })
         name = item?.name.orEmpty()
         quantity = item?.quantity?.toString() ?: "1"
+        discardConfirm = false
+        notifyDirty()
     }
 
     fun back() {
         if (busy.value) return
-        if (editor != null) editor = null else onBack()
+        if (discardConfirm) { discardConfirm = false; return }
+        if (editor == null) onBack()
+        else if (dirty()) discardConfirm = true
+        else closeEditor()
     }
     BackHandler { back() }
 
@@ -85,7 +102,7 @@ internal fun ReleaseV110OrdinaryGearScreen(
     fun save() {
         val request = editor ?: return
         val count = quantity.toIntOrNull()?.takeIf { it >= 0 } ?: return
-        if (busy.value || reading || snapshot == null || !nameValid) return
+        if (busy.value || reading || snapshot == null || !nameValid || discardConfirm) return
         val old = request.original
         if (old != null && (!ordinary(old) || !canonicalHiddenFields(old))) return
         val draft = GearDraft(
@@ -100,7 +117,7 @@ internal fun ReleaseV110OrdinaryGearScreen(
         // Synchronous before launching IO. Every root/back callback reads this live state.
         busy.value = true
         notice.value = UNCERTAIN_GEAR
-        editor = null
+        closeEditor()
         scope.launch {
             try {
                 val receipt = try {
@@ -132,11 +149,13 @@ internal fun ReleaseV110OrdinaryGearScreen(
             Text(if (editor?.original == null) "Новый предмет" else "Изменить предмет",
                 style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                 modifier = Modifier.semantics { heading() })
-            OutlinedTextField(name, { name = it }, enabled = !busy.value, singleLine = true,
+            OutlinedTextField(name, { if (!busy.value && editor != null && !discardConfirm) { name = it; notifyDirty() } },
+                enabled = !busy.value && !discardConfirm, singleLine = true,
                 label = { Text("Название") }, modifier = Modifier.fillMaxWidth().testTag("v110-gear-name"))
-            OutlinedTextField(quantity, { quantity = it }, enabled = !busy.value, singleLine = true,
+            OutlinedTextField(quantity, { if (!busy.value && editor != null && !discardConfirm) { quantity = it; notifyDirty() } },
+                enabled = !busy.value && !discardConfirm, singleLine = true,
                 label = { Text("Количество") }, modifier = Modifier.fillMaxWidth().testTag("v110-gear-quantity"))
-            Button(onClick = ::save, enabled = !busy.value && nameValid && parsed != null,
+            Button(onClick = ::save, enabled = !busy.value && !discardConfirm && nameValid && parsed != null,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v110-gear-save")) { Text("Сохранить") }
             OutlinedButton(onClick = ::back, enabled = !busy.value,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("v110-gear-cancel")) { Text("Отмена") }
@@ -187,5 +206,21 @@ internal fun ReleaseV110OrdinaryGearScreen(
                 }
             }
         }
+    }
+    if (discardConfirm && editor != null) {
+        AlertDialog(
+            onDismissRequest = { discardConfirm = false },
+            modifier = Modifier.testTag("v110-gear-discard-dialog"),
+            title = { Text("Отменить изменения?") },
+            text = { Text("Несохранённое название и количество будут потеряны.") },
+            confirmButton = {
+                TextButton(onClick = { if (!busy.value) closeEditor() }, enabled = !busy.value,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("v110-gear-discard-confirm")) { Text("Отменить изменения") }
+            },
+            dismissButton = {
+                TextButton(onClick = { discardConfirm = false },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("v110-gear-discard-continue")) { Text("Продолжить редактирование") }
+            },
+        )
     }
 }
