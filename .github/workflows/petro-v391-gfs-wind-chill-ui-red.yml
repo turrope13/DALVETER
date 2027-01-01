@@ -1,0 +1,46 @@
+name: DALVETER V391 cold GFS source local wind chill UI RED
+on:
+  push:
+    branches: ['integration/dalveter-v391-gfs-wind-chill-ui-red-20270101']
+    paths: ['.github/workflows/petro-v391-gfs-wind-chill-ui-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '1b1b0021119ee66b3e1d395c0d5282be269456e0' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged Home weather and actual model fixture test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 1b1b0021119ee66b3e1d395c0d5282be269456e0
+          git checkout --detach 1b1b0021119ee66b3e1d395c0d5282be269456e0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V391GfsWindChillPresentationUiTest.kt)" = 5e8a7b6793713056b3ebef3dcd03b5f05600629d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ReleaseV104Visuals.kt)" = 60a1190e0c93a3197a08ed1c8639a9cc15b68751
+      - name: Require missing local cooling indicator after genuine consent and historical source decode
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V391GfsWindChillPresentationUiTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='1' and root.get('failures')=='1' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          f=root.find('testcase/failure')
+          assert f.get('type')=='java.lang.AssertionError' and 'weather-calculated-windchill' in f.get('message',''),f.attrib
+          assert sys.argv[1]!='0'
+          print('V391_EXPECTED_RED exact1 missingWindChill1 historicalPublicForecast1 noLiveNetwork1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
