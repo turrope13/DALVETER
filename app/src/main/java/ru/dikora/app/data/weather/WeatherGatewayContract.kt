@@ -241,11 +241,29 @@ internal class WeatherGatewayTransport(
  * - Live consent + region selection check before HTTP, after HTTP, and inside the durable commit transaction.
  * - Revocation or region switch A->B->A prevents persistence and never corrupts last-good cache.
  */
-internal class WeatherGatewayRepositoryBridge(
+internal class WeatherGatewayRepositoryBridge private constructor(
     private val storage: WeatherStorage,
     private val fetch: (regionId: String, check: () -> Unit) -> WeatherGatewayHttpResult,
-    private val clock: () -> Long = System::currentTimeMillis,
+    private val provider: Provider,
+    private val clock: () -> Long,
 ) {
+    private enum class Provider { MET, GFS }
+
+    constructor(
+        storage: WeatherStorage,
+        fetch: (regionId: String, check: () -> Unit) -> WeatherGatewayHttpResult,
+        clock: () -> Long = System::currentTimeMillis,
+    ) : this(storage, fetch, Provider.MET, clock)
+
+    companion object {
+        /** Opt-in GFS decoder; existing MET callers remain strict and unchanged. */
+        fun forGfs(
+            storage: WeatherStorage,
+            fetch: (regionId: String, check: () -> Unit) -> WeatherGatewayHttpResult,
+            clock: () -> Long,
+        ): WeatherGatewayRepositoryBridge =
+            WeatherGatewayRepositoryBridge(storage, fetch, Provider.GFS, clock)
+    }
     fun refreshRegion(
         regionId: String,
         isConsentGranted: () -> Boolean,
@@ -308,7 +326,19 @@ internal class WeatherGatewayRepositoryBridge(
                 is WeatherGatewayHttpResult.Ok -> {
                     checkPermitted()
                     val nowAfter = clock()
-                    val decoded = WeatherGatewayDecoder.decode(regionId, response.body, nowAfter, ::checkPermitted)
+                    val decoded = when (provider) {
+                        Provider.MET -> WeatherGatewayDecoder.decode(regionId, response.body, nowAfter, ::checkPermitted)
+                        Provider.GFS -> {
+                            val forecast = GfsGatewayDecoder.decode(regionId, response.body, nowAfter, ::checkPermitted)
+                            WeatherGatewayDecoder.DecodedGatewayForecast(
+                                regionId = regionId,
+                                locationLabel = center.label,
+                                timezoneId = WeatherRegionTimezones.ianaIdFor(regionId),
+                                sourceTimeMs = forecast.gfsCache?.modelRunAt,
+                                forecast = forecast,
+                            )
+                        }
+                    }
                     val write = storage.updateGuarded(beforeCommit = {
                         checkCancellation()
                         permitted()
