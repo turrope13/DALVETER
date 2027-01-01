@@ -1,0 +1,473 @@
+{
+  "revision": 81,
+  "facts": [
+    [
+      "fish-bleak",
+      "Alburnus alburnus",
+      "NATURE_MORPHOLOGY",
+      "Рот слегка направлен вверх; анальный плавник длинный, с 17–20 разветвлёнными лучами по европейскому определителю.",
+      "https://www.fishbase.se/summary/4730"
+    ],
+    [
+      "fish-bleak",
+      "Alburnus alburnus",
+      "NATURE_SIZE",
+      "Обычная общая длина около 15 см; в научной базе приводится максимум 30 см без хвостового плавника.",
+      "https://www.fishbase.se/summary/4730"
+    ],
+    [
+      "fish-bleak",
+      "Alburnus alburnus",
+      "FISH_DIET",
+      "Молодь поедает планктон и насекомых, попавших в воду.",
+      "https://www.fishbase.se/summary/4730"
+    ],
+    [
+      "fish-chub",
+      "Squalius cephalus",
+      "NATURE_MORPHOLOGY",
+      "По краям крупной боковой чешуи располагаются тёмные пигментные отметины, создающие сетчатый рисунок; рот конечный.",
+      "https://www.fishbase.se/summary/4482"
+    ],
+    [
+      "fish-chub",
+      "Squalius cephalus",
+      "NATURE_SIZE",
+      "Обычная общая длина около 30 см; максимальная опубликованная масса 8 кг.",
+      "https://www.fishbase.se/summary/4482"
+    ],
+    [
+      "fish-chub",
+      "Squalius cephalus",
+      "FISH_DIET",
+      "Питается водными и наземными животными и растительным материалом; крупные особи часто переходят на рыбу.",
+      "https://www.fishbase.se/summary/4482"
+    ],
+    [
+      "fish-grayling",
+      "Thymallus thymallus",
+      "NATURE_MORPHOLOGY",
+      "От сибирского хариуса отличается в том числе более длинной головой; рот конечный.",
+      "https://ipae.uran.ru/sites/default/files/publications/ipae/0308_2006_BogdanovEtAlsm2.pdf#page=23"
+    ],
+    [
+      "fish-grayling",
+      "Thymallus thymallus",
+      "NATURE_SIZE",
+      "В региональной Красной книге приведены длина до 50 см и масса 0,5–1,0 кг.",
+      "https://www.redbook56.orenlib.ru/zhivotnye/ryby/evropejskij-harius.html"
+    ],
+    [
+      "fish-grayling",
+      "Thymallus thymallus",
+      "FISH_DIET",
+      "В научном исследовании северо-запада России у молоди отмечены личинки ручейников и взрослые двукрылые насекомые; старшие особи поедают также моллюсков и рыбу.",
+      "https://press.psu.ru/index.php/bio/article/view/1850"
+    ],
+    [
+      "fish-salmon",
+      "Salmo salar",
+      "NATURE_MORPHOLOGY",
+      "Возрастные рыбы имеют более высокое тело, хвостовой стебель остаётся относительно тонким. На спине есть жировой плавник.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109040"
+    ],
+    [
+      "fish-salmon",
+      "Salmo salar",
+      "NATURE_SIZE",
+      "Музейный определитель указывает обычно 40–130 см; известны особи около 150 см.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109040"
+    ],
+    [
+      "fish-salmon",
+      "Salmo salar",
+      "FISH_DIET",
+      "Молодь в пресной воде поедает личинок водных насекомых, морские взрослые рыбы — ракообразных и мелких рыб.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109040"
+    ],
+    [
+      "fish-trout",
+      "Salmo trutta",
+      "NATURE_MORPHOLOGY",
+      "Чёрные пятна могут располагаться как выше, так и ниже боковой линии, бывают красные пятна со светлой окантовкой; хвостовой стебель сравнительно высокий.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109041"
+    ],
+    [
+      "fish-trout",
+      "Salmo trutta",
+      "NATURE_SIZE",
+      "В музейном определителе для пресноводных форм указана длина до 40 см, для проходных — значительно больше.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109041"
+    ],
+    [
+      "fish-trout",
+      "Salmo trutta",
+      "FISH_DIET",
+      "Молодь питается личинками насекомых; взрослые пресноводные рыбы также поедают мелких рыб и ракообразных.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109041"
+    ],
+    [
+      "fish-eel",
+      "Anguilla anguilla",
+      "NATURE_MORPHOLOGY",
+      "Спинной и анальный плавники соединены с хвостовым; брюшных плавников нет, мелкие чешуйки погружены в кожу.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108841"
+    ],
+    [
+      "fish-eel",
+      "Anguilla anguilla",
+      "NATURE_SIZE",
+      "В музейном определителе типичные размеры самок 20–80 см, самцов 30–40 см; самки могут вырастать свыше метра.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108841"
+    ],
+    [
+      "fish-eel",
+      "Anguilla anguilla",
+      "FISH_DIET",
+      "Подросшие угри поедают личинок насекомых, ракообразных и рыбу; рацион зависит от стадии развития.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108841"
+    ],
+    [
+      "fish-smelt",
+      "Osmerus eperlanus",
+      "NATURE_MORPHOLOGY",
+      "Тело длинное, чешуя относительно крупная, боковая линия неполная.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109031"
+    ],
+    [
+      "fish-smelt",
+      "Osmerus eperlanus",
+      "NATURE_SIZE",
+      "В музейном определителе приведена максимальная длина до 45 см.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109031"
+    ],
+    [
+      "fish-smelt",
+      "Osmerus eperlanus",
+      "FISH_DIET",
+      "Пища включает мелких рыб и ракообразных, например креветок и веслоногих рачков.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109031"
+    ],
+    [
+      "fish-stickleback",
+      "Gasterosteus aculeatus",
+      "NATURE_MORPHOLOGY",
+      "Количество боковых костных пластинок изменчиво у разных популяций.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109234"
+    ],
+    [
+      "fish-stickleback",
+      "Gasterosteus aculeatus",
+      "NATURE_SIZE",
+      "По музейному определителю редко превышает 8 см без хвоста.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109234"
+    ],
+    [
+      "fish-stickleback",
+      "Gasterosteus aculeatus",
+      "FISH_DIET",
+      "Различные беспозвоночные и мелкая рыба.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109234"
+    ],
+    [
+      "fish-nine-spined",
+      "Pungitius pungitius",
+      "NATURE_MORPHOLOGY",
+      "Перед спинным плавником обычно девять или десять свободных колючек; у хвостового стебля хорошо заметен боковой киль.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109236"
+    ],
+    [
+      "fish-nine-spined",
+      "Pungitius pungitius",
+      "NATURE_SIZE",
+      "Размер в музейном определителе обычно менее 7 см без хвостового плавника.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109236"
+    ],
+    [
+      "fish-nine-spined",
+      "Pungitius pungitius",
+      "FISH_DIET",
+      "Мелкие беспозвоночные.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109236"
+    ],
+    [
+      "fish-flounder",
+      "Platichthys flesus",
+      "NATURE_MORPHOLOGY",
+      "Окраска глазной стороны изменчива: серая, бурая или оливковая, иногда с неяркими красноватыми пятнышками.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109759"
+    ],
+    [
+      "fish-flounder",
+      "Platichthys flesus",
+      "NATURE_SIZE",
+      "По музейному определителю до 50 см без хвоста, но рыбы свыше 30 см встречаются редко.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109759"
+    ],
+    [
+      "fish-flounder",
+      "Platichthys flesus",
+      "FISH_DIET",
+      "Мелкая рыба и беспозвоночные.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109759"
+    ],
+    [
+      "fish-herring",
+      "Clupea harengus",
+      "NATURE_MORPHOLOGY",
+      "Бока серебристые без тёмных пятен, на брюхе сравнительно округлый киль из чешуек, нижняя челюсть выступает.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108989"
+    ],
+    [
+      "fish-herring",
+      "Clupea harengus",
+      "NATURE_SIZE",
+      "Обычно 20–25 см; в музейном определителе максимум 40 см.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108989"
+    ],
+    [
+      "fish-herring",
+      "Clupea harengus",
+      "FISH_DIET",
+      "Преимущественно мелкие планктонные рачки; у взрослых в пище бывают также другие беспозвоночные и мелкая рыба.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108989"
+    ],
+    [
+      "fish-sprat",
+      "Sprattus sprattus",
+      "NATURE_MORPHOLOGY",
+      "Нижняя челюсть выступает, брюшные плавники расположены под началом спинного или немного впереди него.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108997"
+    ],
+    [
+      "fish-sprat",
+      "Sprattus sprattus",
+      "NATURE_SIZE",
+      "Чаще 8–12 см, в музейном определителе отмечены особи до 16 см.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108997"
+    ],
+    [
+      "fish-sprat",
+      "Sprattus sprattus",
+      "FISH_DIET",
+      "Взрослые особи питаются планктонными ракообразными, молодь — мелкими водорослями и ранними стадиями рачков.",
+      "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108997"
+    ],
+    [
+      "fish-gudgeon",
+      "Gobio gobio",
+      "NATURE_MORPHOLOGY",
+      "Усик обычно достигает уровня глаза; грудная область между грудными плавниками без чешуи.",
+      "https://www.fishbase.org/summary/gobio-gobio.html"
+    ],
+    [
+      "fish-gudgeon",
+      "Gobio gobio",
+      "NATURE_SIZE",
+      "Обычная общая длина около 12 см, отмечены особи до 21 см.",
+      "https://www.fishbase.org/summary/gobio-gobio.html"
+    ],
+    [
+      "fish-gudgeon",
+      "Gobio gobio",
+      "FISH_DIET",
+      "Личинки насекомых, моллюски и ракообразные.",
+      "https://www.fishbase.org/summary/gobio-gobio.html"
+    ],
+    [
+      "fish-dace",
+      "Leuciscus leuciscus",
+      "NATURE_MORPHOLOGY",
+      "Верхняя челюсть немного длиннее нижней; рот небольшой, близкий к нижнему.",
+      "https://www.fishbase.org/summary/Leuciscus_leuciscus.html"
+    ],
+    [
+      "fish-dace",
+      "Leuciscus leuciscus",
+      "NATURE_SIZE",
+      "Обычная общая длина около 15 см; в справочной базе зарегистрированы особи до 40 см.",
+      "https://www.fishbase.org/summary/Leuciscus_leuciscus.html"
+    ],
+    [
+      "fish-asp",
+      "Leuciscus aspius",
+      "NATURE_MORPHOLOGY",
+      "Спина синевато-серая; брюшные и анальный плавники с красноватым оттенком, глоточные зубы крючковидные.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/zhereh"
+    ],
+    [
+      "fish-asp",
+      "Leuciscus aspius",
+      "NATURE_SIZE",
+      "В Татарской энциклопедии сообщается о длине до 80 см и массе свыше 5 кг.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/zhereh"
+    ],
+    [
+      "fish-asp",
+      "Leuciscus aspius",
+      "FISH_DIET",
+      "Молодь поедает планктон и насекомых, взрослые особи — преимущественно мелкую рыбу.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/zhereh"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "fish-bleak",
+      "scientificName": "Alburnus alburnus",
+      "oldSummary": "Серебристое вытянутое тело и направленный вверх рот.",
+      "newSummary": "Мелкая серебристая рыба с удлинённым, сжатым с боков телом.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.fishbase.se/summary/4730"
+      ]
+    },
+    {
+      "id": "fish-chub",
+      "scientificName": "Squalius cephalus",
+      "oldSummary": "Широкая голова и крупная чешуя; цвет плавников изменчив.",
+      "newSummary": "Голавль узнаваем по широкой голове и красноватым нижним плавникам.",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.fishbase.se/summary/4482"
+      ]
+    },
+    {
+      "id": "fish-grayling",
+      "scientificName": "Thymallus thymallus",
+      "oldSummary": "Высокий спинной плавник и жировой плавник; окраска изменчива.",
+      "newSummary": "Европейский хариус отличается высоким, ярко украшенным спинным плавником.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://ipae.uran.ru/sites/default/files/publications/ipae/0308_2006_BogdanovEtAlsm2.pdf#page=23",
+        "https://press.psu.ru/index.php/bio/article/view/1850",
+        "https://www.redbook56.orenlib.ru/zhivotnye/ryby/evropejskij-harius.html"
+      ]
+    },
+    {
+      "id": "fish-salmon",
+      "scientificName": "Salmo salar",
+      "oldSummary": "Сравни форму хвоста, пятна и положение челюсти; не путай с кумжей.",
+      "newSummary": "Атлантический лосось с серебристыми боками и тёмными крестовидными пятнами.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109040"
+      ]
+    },
+    {
+      "id": "fish-trout",
+      "scientificName": "Salmo trutta",
+      "oldSummary": "Пятнистость и форма тела изменяются между популяциями и стадиями жизни.",
+      "newSummary": "Кумжа с изменчивой пятнистой окраской; морские формы обычно более серебристые.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109041"
+      ]
+    },
+    {
+      "id": "fish-eel",
+      "scientificName": "Anguilla anguilla",
+      "oldSummary": "Змеевидное тело, длинные непарные плавники, отсутствие брюшных плавников.",
+      "newSummary": "Европейский угорь имеет длинное змеевидное тело и слитные непарные плавники.",
+      "oldRevision": 74,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108841"
+      ]
+    },
+    {
+      "id": "fish-smelt",
+      "scientificName": "Osmerus eperlanus",
+      "oldSummary": "Удлинённое серебристое тело и жировой плавник.",
+      "newSummary": "Европейская корюшка — стройная рыба с заострённой головой и жировым плавником.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109031"
+      ]
+    },
+    {
+      "id": "fish-stickleback",
+      "scientificName": "Gasterosteus aculeatus",
+      "oldSummary": "Отдельные колючки перед спинным плавником и костные пластинки.",
+      "newSummary": "Трёхиглая колюшка имеет обычно три отдельные колючки перед спинным плавником.",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109234"
+      ]
+    },
+    {
+      "id": "fish-nine-spined",
+      "scientificName": "Pungitius pungitius",
+      "oldSummary": "Несколько отдельных спинных колючек и небольшое вытянутое тело.",
+      "newSummary": "Девятииглая колюшка — мелкая вытянутая рыба с несколькими короткими спинными колючками.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109236"
+      ]
+    },
+    {
+      "id": "fish-flounder",
+      "scientificName": "Platichthys flesus",
+      "oldSummary": "Уплощённое асимметричное тело, глаза на одной стороне; возможны близкие виды.",
+      "newSummary": "Речная камбала имеет плоское тело и оба глаза на одной стороне.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=109759"
+      ]
+    },
+    {
+      "id": "fish-herring",
+      "scientificName": "Clupea harengus",
+      "oldSummary": "Серебристое тело и один спинной плавник; балтийские популяции имеют особенности.",
+      "newSummary": "Атлантическая сельдь — серебристая стайная рыба с синеватой спиной.",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108989"
+      ]
+    },
+    {
+      "id": "fish-sprat",
+      "scientificName": "Sprattus sprattus",
+      "oldSummary": "Мелкая серебристая рыба с выраженным брюшным килем.",
+      "newSummary": "Европейский шпрот — небольшая серебристая рыба с острым брюшным килем.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://fishes-fnam.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=108997"
+      ]
+    },
+    {
+      "id": "fish-gudgeon",
+      "scientificName": "Gobio gobio",
+      "oldSummary": "Нижний рот с усиками и пятна на боках.",
+      "newSummary": "Обыкновенный пескарь — донная рыба с нижним ртом и парой усиков.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.fishbase.org/summary/gobio-gobio.html"
+      ]
+    },
+    {
+      "id": "fish-dace",
+      "scientificName": "Leuciscus leuciscus",
+      "oldSummary": "Вытянутое серебристое тело и небольшой рот.",
+      "newSummary": "Елец — некрупная серебристая рыба с маленьким ртом и вытянутым телом.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.fishbase.org/summary/Leuciscus_leuciscus.html"
+      ]
+    },
+    {
+      "id": "fish-asp",
+      "scientificName": "Leuciscus aspius",
+      "oldSummary": "Вытянутое тело и крупный рот без зубов на челюстях.",
+      "newSummary": "Жерех имеет вытянутое серебристое тело и крупный беззубый рот.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/zhereh"
+      ]
+    }
+  ],
+  "photoRecords": 727,
+  "factsTotal": 632,
+  "duplicateSummaryRecords": 0,
+  "synonymEvidence": {
+    "Leuciscus aspius": "https://www.marinespecies.org/aphia.php?p=taxlist&tName=Aspius"
+  }
+}
