@@ -58,6 +58,7 @@ class V363GearDraftShellLockUiTest {
                 is Boolean -> editor.putBoolean(k,v)
                 is Float -> editor.putFloat(k,v)
                 is Set<*> -> editor.putStringSet(k,v.filterIsInstance<String>().toSet())
+                else -> Unit
             } }
             assertTrue(editor.commit())
         }
