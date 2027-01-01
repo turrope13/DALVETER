@@ -1,0 +1,1 @@
+R83: 28 exact new descriptive bird facts, 12 unique independently reviewed short summaries, 660 exact facts across 224 articles, 751 photos and 669 covers. 1008 unique exact summaries. Source verification pending, no APK, no merge.

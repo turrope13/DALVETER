@@ -1,0 +1,330 @@
+{
+  "revision": 83,
+  "facts": [
+    [
+      "ru-gbif-2495414",
+      "Columba livia",
+      "NATURE_MORPHOLOGY",
+      "У птиц природной окраски две тёмные полосы поперёк крыла; городские формы могут заметно отличаться.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=94"
+    ],
+    [
+      "ru-gbif-2495414",
+      "Columba livia",
+      "NATURE_SIZE",
+      "Длина взрослой птицы 30–35 см, масса около 250–300 г.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/golub-sizyj"
+    ],
+    [
+      "ru-gbif-2495414",
+      "Columba livia",
+      "BIRD_DIET",
+      "Основу питания могут составлять семена и зерно.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/golub-sizyj"
+    ],
+    [
+      "ru-gbif-5229167",
+      "Milvus migrans",
+      "NATURE_MORPHOLOGY",
+      "Тёмно-бурая спина, более светлое рыжеватое брюшко; в полёте хорошо заметна выемка хвоста.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=36"
+    ],
+    [
+      "ru-gbif-5229167",
+      "Milvus migrans",
+      "NATURE_SIZE",
+      "По размеру сопоставим с уткой.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=36"
+    ],
+    [
+      "ru-gbif-5231630",
+      "Acanthis flammea",
+      "NATURE_MORPHOLOGY",
+      "Светлая нижняя часть тела у многих птиц с тёмными продольными штрихами; у взрослых самцов возможна розоватая грудь.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/chechyotki"
+    ],
+    [
+      "ru-gbif-5231630",
+      "Acanthis flammea",
+      "NATURE_SIZE",
+      "Мельче домового воробья.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=164"
+    ],
+    [
+      "ru-gbif-4408732",
+      "Luscinia svecica",
+      "NATURE_MORPHOLOGY",
+      "Рыжеватые перья хвоста с бурой серединой и тёмным концом; синее горло окаймлено рыжей и тёмной полосками.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/solovi"
+    ],
+    [
+      "ru-gbif-4408732",
+      "Luscinia svecica",
+      "BIRD_DIET",
+      "Главным образом мелкие насекомые; ягоды также входят в рацион.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/solovi"
+    ],
+    [
+      "ru-gbif-2498015",
+      "Tadorna ferruginea",
+      "NATURE_MORPHOLOGY",
+      "На крыльях заметен белый участок; маховые перья и хвост чёрные, у самца может быть узкое тёмное кольцо на шее.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=20"
+    ],
+    [
+      "ru-gbif-2498015",
+      "Tadorna ferruginea",
+      "NATURE_SIZE",
+      "По общему размеру близок к крупным уткам.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=20"
+    ],
+    [
+      "ru-gbif-8104397",
+      "Linaria cannabina",
+      "NATURE_MORPHOLOGY",
+      "Самка обычно неприметнее; у самца сероватая голова и розово-красные участки на лбу и груди.",
+      "https://www.bto.org/learn/about-birds/birdfacts/linnet"
+    ],
+    [
+      "ru-gbif-8104397",
+      "Linaria cannabina",
+      "NATURE_SIZE",
+      "Британская орнитологическая сводка приводит массу около 19 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/linnet"
+    ],
+    [
+      "ru-gbif-8104397",
+      "Linaria cannabina",
+      "BIRD_DIET",
+      "Питается в основном семенами растений.",
+      "https://www.bto.org/learn/about-birds/birdfacts/linnet"
+    ],
+    [
+      "ru-gbif-2494459",
+      "Carpodacus erythrinus",
+      "NATURE_MORPHOLOGY",
+      "Клюв крепкий и конический; самка серовато-коричневая, у самца грудь красноватая.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=166"
+    ],
+    [
+      "ru-gbif-2494459",
+      "Carpodacus erythrinus",
+      "NATURE_SIZE",
+      "Близка по величине к воробью.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=166"
+    ],
+    [
+      "ru-gbif-5231240",
+      "Oenanthe oenanthe",
+      "NATURE_MORPHOLOGY",
+      "У взрослого самца сероватые спина и макушка, тёмная полоска через глаз; у самки окраска более бурая.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=150"
+    ],
+    [
+      "ru-gbif-5231240",
+      "Oenanthe oenanthe",
+      "NATURE_SIZE",
+      "По длине приблизительно как воробей.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=150"
+    ],
+    [
+      "ru-gbif-9752617",
+      "Ardea alba",
+      "NATURE_MORPHOLOGY",
+      "В полёте шея обычно согнута; длинный клюв чаще жёлтый, ноги тёмные.",
+      "https://animaldiversity.org/accounts/Ardea_alba/"
+    ],
+    [
+      "ru-gbif-9752617",
+      "Ardea alba",
+      "NATURE_SIZE",
+      "В зоологической сводке приведён размах крыльев примерно 1,5 м и масса 0,9–1,1 кг.",
+      "https://animaldiversity.org/accounts/Ardea_alba/"
+    ],
+    [
+      "ru-gbif-9752617",
+      "Ardea alba",
+      "BIRD_DIET",
+      "Поедает небольших рыб, земноводных, ракообразных и насекомых.",
+      "https://animaldiversity.org/accounts/Ardea_alba/"
+    ],
+    [
+      "ru-gbif-9015784",
+      "Dryobates minor",
+      "NATURE_MORPHOLOGY",
+      "У взрослых характерно контрастное чёрно-белое оперение; у самцов красный верх головы.",
+      "https://www.bto.org/learn/about-birds/birdfacts/lesser-spotted-woodpecker"
+    ],
+    [
+      "ru-gbif-9015784",
+      "Dryobates minor",
+      "NATURE_SIZE",
+      "Размер сопоставим с воробьём; в сводке BTO масса около 21 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/lesser-spotted-woodpecker"
+    ],
+    [
+      "ru-gbif-9015784",
+      "Dryobates minor",
+      "BIRD_DIET",
+      "Рацион включает небольших насекомых, в том числе тлей, гусениц и личинок жуков.",
+      "https://datazone.birdlife.org/species/factsheet/lesser-spotted-woodpecker-dryobates-minor"
+    ],
+    [
+      "ru-gbif-9274012",
+      "Spatula querquedula",
+      "NATURE_MORPHOLOGY",
+      "У селезня в брачном пере коричневая голова, серые бока и контрастные чёрно-белые перья на спине.",
+      "https://www.bto.org/learn/about-birds/birdfacts/garganey"
+    ],
+    [
+      "ru-gbif-9274012",
+      "Spatula querquedula",
+      "NATURE_SIZE",
+      "В орнитологических данных BTO масса примерно 375 г.",
+      "https://www.bto.org/learn/about-birds/birdfacts/garganey"
+    ],
+    [
+      "ru-gbif-2498027",
+      "Anser fabalis",
+      "NATURE_SIZE",
+      "Масса около 3,1 кг по сводке Британского орнитологического траста.",
+      "https://www.bto.org/learn/about-birds/birdfacts/taiga-bean-goose"
+    ],
+    [
+      "ru-gbif-2498027",
+      "Anser fabalis",
+      "NATURE_MORPHOLOGY",
+      "У номинативной формы клюв преимущественно чёрный с оранжевой полосой; интенсивность оранжевого варьирует.",
+      "https://animaldiversity.org/accounts/Anser_fabalis/"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-2495414",
+      "scientificName": "Columba livia",
+      "oldSummary": "Птица из рода Columba. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Сизый голубь: обычны серые перья и зеленоватый перелив на шее.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=94",
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/golub-sizyj"
+      ]
+    },
+    {
+      "id": "ru-gbif-5229167",
+      "scientificName": "Milvus migrans",
+      "oldSummary": "Птица из рода Milvus. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Чёрный коршун — бурый хищник с характерно выемчатым хвостом.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=36"
+      ]
+    },
+    {
+      "id": "ru-gbif-5231630",
+      "scientificName": "Acanthis flammea",
+      "oldSummary": "Птица из рода Acanthis. Больше всего российских записей с указанным месяцем приходится на февраль.",
+      "newSummary": "Обыкновенная чечётка — небольшая птичка с красным пятном на темени.",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=164",
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/chechyotki"
+      ]
+    },
+    {
+      "id": "ru-gbif-4408732",
+      "scientificName": "Luscinia svecica",
+      "oldSummary": "Птица из рода Luscinia. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Варакушка: у самца горло обычно синего цвета с контрастным рисунком.",
+      "oldRevision": 64,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/solovi"
+      ]
+    },
+    {
+      "id": "ru-gbif-2498015",
+      "scientificName": "Tadorna ferruginea",
+      "oldSummary": "Птица из рода Tadorna. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Огарь — крупная рыжевато-оранжевая утка со светлой головой.",
+      "oldRevision": 64,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=20"
+      ]
+    },
+    {
+      "id": "ru-gbif-8104397",
+      "scientificName": "Linaria cannabina",
+      "oldSummary": "Птица из рода Linaria. Больше всего российских записей с указанным месяцем приходится на апрель.",
+      "newSummary": "Коноплянка — маленький вьюрок, у самцов яркие красноватые отметины.",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/linnet"
+      ]
+    },
+    {
+      "id": "ru-gbif-2494459",
+      "scientificName": "Carpodacus erythrinus",
+      "oldSummary": "Птица из рода Carpodacus. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "У обыкновенной чечевицы взрослый самец заметен по красному оперению головы.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=166"
+      ]
+    },
+    {
+      "id": "ru-gbif-5231240",
+      "scientificName": "Oenanthe oenanthe",
+      "oldSummary": "Птица из рода Oenanthe. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Обыкновенная каменка: светлое основание хвоста контрастирует с тёмной оконечностью.",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=150"
+      ]
+    },
+    {
+      "id": "ru-gbif-9752617",
+      "scientificName": "Ardea alba",
+      "oldSummary": "Птица из рода Ardea. Больше всего российских записей с указанным месяцем приходится на август.",
+      "newSummary": "Большая белая цапля — длинноногая птица с полностью белым оперением.",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Ardea_alba/"
+      ]
+    },
+    {
+      "id": "ru-gbif-9015784",
+      "scientificName": "Dryobates minor",
+      "oldSummary": "Птица из рода Dryobates. Больше всего российских записей с указанным месяцем приходится на апрель.",
+      "newSummary": "Малый пёстрый дятел — миниатюрная чёрно-белая птица семейства дятловых.",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://datazone.birdlife.org/species/factsheet/lesser-spotted-woodpecker-dryobates-minor",
+        "https://www.bto.org/learn/about-birds/birdfacts/lesser-spotted-woodpecker"
+      ]
+    },
+    {
+      "id": "ru-gbif-9274012",
+      "scientificName": "Spatula querquedula",
+      "oldSummary": "Птица из рода Spatula. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Чирок-трескунок: у самца характерная широкая светлая «бровь».",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/garganey"
+      ]
+    },
+    {
+      "id": "ru-gbif-2498027",
+      "scientificName": "Anser fabalis",
+      "oldSummary": "Птица из рода Anser. Больше всего российских записей с указанным месяцем приходится на сентябрь.",
+      "newSummary": "Таёжный гуменник — крупный серо-бурый гусь; не следует смешивать его с тундровым гуменником.",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Anser_fabalis/",
+        "https://www.bto.org/learn/about-birds/birdfacts/taiga-bean-goose"
+      ]
+    }
+  ],
+  "photoRecords": 751,
+  "factsTotal": 660,
+  "duplicateSummaryRecords": 0
+}
