@@ -1,0 +1,1 @@
+R126 candidate: five real guide and park photos with four first covers; restore exact practical source revision bindings for guide, compass and socks; update raw UI acceptance for real guide photo. No APK.

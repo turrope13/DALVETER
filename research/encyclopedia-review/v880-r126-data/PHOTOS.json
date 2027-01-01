@@ -1,0 +1,179 @@
+{
+  "revision": 126,
+  "photos": 998,
+  "covers": 811,
+  "factsTotal": 1074,
+  "photoCounts": {
+    "3": 78,
+    "2": 31,
+    "1": 702,
+    "0": 197
+  },
+  "photoRecords": [
+    {
+      "key": "cover-00",
+      "articleId": "guide-first-outing",
+      "subjectTerm": "hikers",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1298303834,
+      "sourceWikitextSha256": "dff921fc7aa946a8ad5762a2b76932feebe5caa10557ba38bfacc5d4be7de230",
+      "originalSHA1": "152a8075f94caea458ea78110ae6a6d1b620f881",
+      "originalSHA256VerifiedOnPC": "0171f84125b8afa770b57dcafe9aa47c12bd2d00bebf34e0dc11d8e77275ec92",
+      "originalBytesVerifiedOnPC": 338459,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ba3c407a4c8dc7e9594ba7d52a0a9d05c2157a856b099eeae7cfb70bd8c9a03f",
+      "bytes": 350656,
+      "dimensions": [
+        1600,
+        1027
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ba3c407a4c8dc7e9594ba7d52a0a9d05c2157a856b099eeae7cfb70bd8c9a03f.webp",
+        "sha256": "ba3c407a4c8dc7e9594ba7d52a0a9d05c2157a856b099eeae7cfb70bd8c9a03f",
+        "author": "Kafziel / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hikers_with_packs.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Hikers_with_packs.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Пример пешего похода с рюкзаками: туристы на лесной тропе за пределами России; не описание конкретного российского маршрута.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-02",
+      "articleId": "guides-birdwatching",
+      "subjectTerm": "birdwatching",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 824616190,
+      "sourceWikitextSha256": "6adfc2dbd42e2f52c7f13924d81740ad53f09b9f0ec8a18111214b4e23d021bf",
+      "originalSHA1": "b7ad89f12909248a7b3fe54a2f8cca76e5402630",
+      "originalSHA256VerifiedOnPC": "aff78f407de1a6b2ef2c7defcf115902250c83c0d7f6749aca0f335abcc6982d",
+      "originalBytesVerifiedOnPC": 5871406,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7e041bdf44e32cac245599ee45dca507ac68ee84ee4f64dd1e725fddd5a2703d",
+      "bytes": 231766,
+      "dimensions": [
+        1600,
+        1060
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7e041bdf44e32cac245599ee45dca507ac68ee84ee4f64dd1e725fddd5a2703d.webp",
+        "sha256": "7e041bdf44e32cac245599ee45dca507ac68ee84ee4f64dd1e725fddd5a2703d",
+        "author": "PJeganathan / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birdwatching_India_04.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Birdwatching_India_04.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример наблюдения за птицами через зрительную трубу на штативе, съёмка за пределами России.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/8600d764eb45c632dbf60a526c137165cf935c0400dc5f4a4499a9130244952c.webp",
+            "sha256": "8600d764eb45c632dbf60a526c137165cf935c0400dc5f4a4499a9130244952c",
+            "author": "PJeganathan / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birdwatcher_digibinning_to_take_bird_photos_JEG1105.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Birdwatcher_digibinning_to_take_bird_photos_JEG1105.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример наблюдения с помощью бинокля и смартфона, съёмка за пределами России.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-08",
+      "articleId": "guides-birdwatching",
+      "subjectTerm": "birdwatcher",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1173452118,
+      "sourceWikitextSha256": "51c8885dd3a3c99b21d340be49edc924c484a5bee944e3e88652cf511406dda8",
+      "originalSHA1": "1d7fcaa2cb61b81c4da551cd46724c422e0d5493",
+      "originalSHA256VerifiedOnPC": "717bb4e5f331f3a892b34dddd2775082ca5ddb08091757712711684f1f5fb030",
+      "originalBytesVerifiedOnPC": 4606740,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "8600d764eb45c632dbf60a526c137165cf935c0400dc5f4a4499a9130244952c",
+      "bytes": 101164,
+      "dimensions": [
+        1600,
+        1060
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/8600d764eb45c632dbf60a526c137165cf935c0400dc5f4a4499a9130244952c.webp",
+        "sha256": "8600d764eb45c632dbf60a526c137165cf935c0400dc5f4a4499a9130244952c",
+        "author": "PJeganathan / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birdwatcher_digibinning_to_take_bird_photos_JEG1105.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Birdwatcher_digibinning_to_take_bird_photos_JEG1105.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример наблюдения с помощью бинокля и смартфона, съёмка за пределами России.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-03",
+      "articleId": "guides-forest-observation",
+      "subjectTerm": "лес",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1119603992,
+      "sourceWikitextSha256": "3cdf528974fe2aba4cd0cb0fd4897af262b44c11832c45d47caa730953d66573",
+      "originalSHA1": "f1d971869e9cabcbd8013ca5060007e124e02910",
+      "originalSHA256VerifiedOnPC": "2a46fbbad66e906f70e69ad650465341f2a033b4ce02920a1c26594531b658aa",
+      "originalBytesVerifiedOnPC": 5556107,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1dbad8d1487eda457fe67680ea0673560c616799ba73d7231d44dfaf8fb6c56e",
+      "bytes": 477640,
+      "dimensions": [
+        1600,
+        1065
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1dbad8d1487eda457fe67680ea0673560c616799ba73d7231d44dfaf8fb6c56e.webp",
+        "sha256": "1dbad8d1487eda457fe67680ea0673560c616799ba73d7231d44dfaf8fb6c56e",
+        "author": "Alexart18 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_%D0%B2_%D0%BB%D0%B5%D1%81.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_%D0%B2_%D0%BB%D0%B5%D1%81.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Лесная опушка и травяная дорога в Раисинском лесоболотном ландшафте; фотография не подтверждает текущий доступ к территории.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-04",
+      "articleId": "guide-park-kurshskaya-kosa",
+      "subjectTerm": "Танцующий лес",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1289046720,
+      "sourceWikitextSha256": "9bffdbc3c0f59a6fd6785b63e6fd08bff12d25826b9558c01b12ddcc5b6dd2fb",
+      "originalSHA1": "638efdad07bdc9f2a1eae0b6395a081640c84520",
+      "originalSHA256VerifiedOnPC": "ccdf4c5fc6e308c3b439ee0cda00d5f456e1067bbd25bbdec433ef6e801965dc",
+      "originalBytesVerifiedOnPC": 5324992,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "eaf5e2ab1ed499c910a28888ccb70aeaf853ce7d917e617973beee246d7d5790",
+      "bytes": 481066,
+      "dimensions": [
+        1440,
+        810
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/eaf5e2ab1ed499c910a28888ccb70aeaf853ce7d917e617973beee246d7d5790.webp",
+        "sha256": "eaf5e2ab1ed499c910a28888ccb70aeaf853ce7d917e617973beee246d7d5790",
+        "author": "VladFedotov / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%D0%9A%D1%83%D1%80%D1%88%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BE%D1%81%D0%B0._%D0%A2%D0%B0%D0%BD%D1%86%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%D0%9A%D1%83%D1%80%D1%88%D1%81%D0%BA%D0%B0%D1%8F_%D0%BA%D0%BE%D1%81%D0%B0._%D0%A2%D0%B0%D0%BD%D1%86%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Куршская коса, Танцующий лес: ограждённые участки леса; архивное фото, режим доступа необходимо сверять отдельно.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 85; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}
