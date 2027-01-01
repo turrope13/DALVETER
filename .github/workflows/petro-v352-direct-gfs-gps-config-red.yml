@@ -1,0 +1,41 @@
+name: DALVETER V352 independent direct GPS BuildConfig RED
+on:
+  push:
+    branches: ['integration/dalveter-v352-direct-gfs-gps-config-red-20270101']
+    paths: ['.github/workflows/petro-v352-direct-gfs-gps-config-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '6f431ab1755697b7268d2b906f1f438f93c196b0' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin unchanged configuration and show absent direct GPS flag
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 6f431ab1755697b7268d2b906f1f438f93c196b0
+          git checkout --detach 6f431ab1755697b7268d2b906f1f438f93c196b0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=true -PdalveterWeatherDirectGfsGpsEnabled=true -I gradle/verify-no-packaging.init.gradle :app:generateDebugBuildConfig
+          f="$(find app/build/generated -name BuildConfig.java -path '*/debug/*' -print -quit)"
+          test -n "$f"
+          grep -Eq 'DALVETER_WEATHER_DIRECT_GFS_ENABLED *= *true' "$f"
+          ! grep -q 'DALVETER_WEATHER_DIRECT_GFS_GPS_ENABLED' "$f"
+          echo V352_MISSING_FLAG_RED existingDirectRegion1 missingGpsFlag1
+      - name: Contradictory flag currently accepted, must be rejected in GREEN
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -PdalveterWeatherDirectGfsGpsEnabled=true -I gradle/verify-no-packaging.init.gradle :app:generateDebugBuildConfig
+          f="$(find app/build/generated -name BuildConfig.java -path '*/debug/*' -print -quit)"
+          grep -Eq 'DALVETER_WEATHER_DIRECT_GFS_ENABLED *= *false' "$f"
+          ! grep -q 'DALVETER_WEATHER_DIRECT_GFS_GPS_ENABLED' "$f"
+          test ! -d app/build/outputs/apk
+          echo V352_EXPECTED_CONFIG_RED twoMissingBehaviors1 noPackaging1
