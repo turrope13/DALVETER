@@ -1,0 +1,58 @@
+name: DALVETER V399 isolated pre-existing map test in weather regression, no map edits
+on:
+  push:
+    branches: ['integration/dalveter-v399-weather-regression-isolated-map-diagnostic-20270101']
+    paths: ['.github/workflows/petro-v399-weather-regression-isolated-map-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'd89db2a13dd4aa1dbbeda2c29fac00972b937767' && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - source: d89db2a13dd4aa1dbbeda2c29fac00972b937767
+            label: weather
+          - source: f9b9550186823da89dcfd1eecda245071eac2aca
+            label: baseline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact candidate and unchanged map source, no product changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = d89db2a13dd4aa1dbbeda2c29fac00972b937767
+          test -z "$(git diff --name-only f9b9550186823da89dcfd1eecda245071eac2aca d89db2a13dd4aa1dbbeda2c29fac00972b937767 -- app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/data/map app/src/test/java/ru/dikora/app/ui/ReleaseV113WorldOverviewFailureUiTest.kt)"
+          git checkout --detach ${{ matrix.source }}
+      - name: Replay one exact failure in a fresh JVM without modifying map module
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.ReleaseV113WorldOverviewFailureUiTest.existingForeignClaimIsPreservedAndOnlyExplicitRetryCanOpen' || rc=$?
+          python3 - "$rc" "${{ matrix.label }}" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='1' and root.get('skipped')=='0' and root.get('errors')=='0',root.attrib
+          case=root.find('testcase')
+          assert case.get('name')=='existingForeignClaimIsPreservedAndOnlyExplicitRetryCanOpen'
+          failure=case.find('failure')
+          if failure is None:
+              assert sys.argv[1]=='0'
+              print('V399_DIAGNOSTIC '+sys.argv[2]+' exact1 pass1 noMapCodeChange1')
+          else:
+              assert sys.argv[1]!='0'
+              print('V399_DIAGNOSTIC '+sys.argv[2]+' exact1 pass0 failed1 failureType='+failure.get('type','')+' noMapCodeChange1')
+          PY
+          test ! -d app/build/outputs/apk
