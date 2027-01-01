@@ -50,7 +50,7 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
     weatherGatewayFetchOverride: ((String, () -> Unit) -> WeatherGatewayHttpResult)? = null,
     gpsTestHooks: V154GpsTestHooks? = null,
     directGfsTestTransport: DynamicalPointTransport? = null,
-    @Suppress("UNUSED_PARAMETER") directGfsGpsTestEnabled: Boolean = false) {
+    directGfsGpsTestEnabled: Boolean = false) {
     val appContext = context.applicationContext
     val repository = remember(appContext) {
         KnowledgeRepository(
@@ -90,6 +90,8 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
         WeatherRepository(weatherStorage, WeatherPhotoStore(appContext))
     }
     val directGfs = BuildConfig.DALVETER_WEATHER_DIRECT_GFS_ENABLED || directGfsTestTransport != null
+    val directGfsGps = directGfs && (BuildConfig.DALVETER_WEATHER_DIRECT_GFS_GPS_ENABLED ||
+        (directGfsTestTransport != null && directGfsGpsTestEnabled))
     val weatherTransport = remember(directGfs) {
         val host = BuildConfig.DALVETER_WEATHER_GATEWAY_HOST
         if (directGfs || host.isBlank()) null else WeatherGatewayTransport("https://$host/v1/weather", host)
@@ -110,8 +112,13 @@ internal fun ReleaseV102App(context: Context, store: LocalStore, gearRepositoryO
             fetch?.let { WeatherGatewayRepositoryBridge(weatherStorage, it) { weatherNowOverride ?: System.currentTimeMillis() } }
         }
     }
-    val gpsBridge = remember(appContext, gpsTestHooks, weatherTransport, weatherNowOverride, directGfs) {
-        if (directGfs) null else {
+    val gpsBridge: GpsForecastBridge? = remember(appContext, gpsTestHooks, weatherTransport, weatherNowOverride, directGfs, directGfsGps, directClient) {
+        if (directGfsGps && directClient != null) {
+            GfsRussiaCoverage.load(appContext)?.let { coverage ->
+                GfsGpsForecastBridge(coverage, SharedPreferencesWeatherStorage.gfsGpsForecastCache(appContext),
+                    { cell, check -> directClient.getGps(cell, check) }) { weatherNowOverride ?: System.currentTimeMillis() }
+            }
+        } else if (directGfs) null else {
             val fetch = gpsTestHooks?.fetchCell ?: weatherTransport?.takeIf { BuildConfig.DALVETER_WEATHER_GATEWAY_GPS_ENABLED }?.let { t ->
                 { cell: WeatherGpsCell, check: () -> Unit -> t.getGpsCell(cell, check) }
             }
