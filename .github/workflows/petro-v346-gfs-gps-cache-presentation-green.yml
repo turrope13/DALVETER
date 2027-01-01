@@ -1,0 +1,74 @@
+name: DALVETER V346 typed GPS coverage cache and presentation GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v346-gfs-gps-cache-presentation-green-20270101']
+    paths: ['.github/workflows/petro-v346-gfs-gps-cache-presentation-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '0b3d8d763a23135147b2ce6adb6396ef4da96af0' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual RED and exact two product implementations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 0b3d8d763a23135147b2ce6adb6396ef4da96af0
+          test "$(git rev-parse HEAD^^^)" = 51ba72178143614fe03efbbb3a8c40b7de00a0c7
+          test "$(git diff --name-only HEAD^^^ HEAD^ | sort | wc -l)" = 2
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53104271643" | jq -e '.head_sha=="af8e97842ed96baa6da62770e090f006125597ac" and .conclusion=="success"' >/dev/null
+          git checkout --detach 0b3d8d763a23135147b2ce6adb6396ef4da96af0
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GfsGpsForecastBridge.kt)" = 976fb698e1304d7dd08e4a131418e21990c74886
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/GpsWeatherPresentation.kt)" = 2008e6c409cf0ecd37eae16eb387457ff0e0e813
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V342GfsGpsCachePresentationTest.kt)" = e6890de821f60f4229c730ca91485dfd5f9d72c6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = e2f4583fd4469444c8baecea14f14592469af240
+          cat >/tmp/v346-verify.py <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected=set(sys.argv[1:]); actual=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for c in ET.parse(f).getroot().findall('testcase'):
+                  key=c.get('classname')+'.'+c.get('name')
+                  assert key not in actual
+                  actual.add(key)
+                  assert all(c.find(x) is None for x in ('failure','error','skipped')),key
+          assert expected==actual,(expected-actual,actual-expected)
+          print('V346_GROUP_GREEN exact'+str(len(actual))+' noPackaging1')
+          PY
+      - name: Exact six actual isolated cache and GFS presentation scenarios
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V342GfsGpsCachePresentationTest
+          python3 /tmp/v346-verify.py ru.dikora.app.data.weather.V342GfsGpsCachePresentationTest.locationIsLocallyCoveredBeforeRoundingAndForeignCellsNeverDispatch ru.dikora.app.data.weather.V342GfsGpsCachePresentationTest.currentModelPersistsOnlyDedicatedCoarseCacheAndReusesWithoutDispatch ru.dikora.app.data.weather.V342GfsGpsCachePresentationTest.expiredSameCellFallbackIsSavedOnlyAndDifferentCellNeverReusesIt ru.dikora.app.data.weather.V342GfsGpsCachePresentationTest.consentRevocationInsideGuardedTransactionDoesNotReplaceAnyCache ru.dikora.app.data.weather.V342GfsGpsCachePresentationTest.rejectsRegionalCacheInGpsStoreWithoutOverwritingIt ru.dikora.app.data.weather.V342GfsGpsCachePresentationTest.gfsPresentationBindsCellAndHonestFreshnessWithoutMetMetadata
+      - name: Original MET GPS presentation remains unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/build/test-results/testDebugUnitTest
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests 'ru.dikora.app.ui.V154GpsWeatherUiTest.presentationNeverRelabelsForeignOrFutureCells'
+          python3 /tmp/v346-verify.py ru.dikora.app.ui.V154GpsWeatherUiTest.presentationNeverRelabelsForeignOrFutureCells
+      - name: Lint, no APK or live GPS
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V346_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
+          echo V346_GFS_GPS_CACHE_PRESENTATION_GREEN exact7 actualStoreFakeHttp1 noUserGps1 noPackaging1
