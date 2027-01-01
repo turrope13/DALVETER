@@ -941,6 +941,8 @@ private fun CommunityDraftEditorDialog(
     var disclosureMenu by remember { mutableStateOf(false) }
     var privacyReviewOpen by remember(initial.id) { mutableStateOf(false) }
     var confirmClose by remember(initial.id) { mutableStateOf(false) }
+    var knowledgePickerOpen by remember(initial.id) { mutableStateOf(false) }
+    val editorScroll = rememberScrollState()
 
     fun toDraft() = initial.copy(
         title = title, body = body, type = type, photoFileNames = photoFileNames,
@@ -957,11 +959,13 @@ private fun CommunityDraftEditorDialog(
         if (hasUnsavedChanges) confirmClose = true else onDismiss()
     }
     AlertDialog(
-        onDismissRequest = ::requestClose,
+        onDismissRequest = { if (knowledgePickerOpen) knowledgePickerOpen = false else requestClose() },
         properties = DialogProperties(usePlatformDefaultWidth = false),
-        title = { Text(if (initial.title.isBlank() && initial.body.isBlank()) "Новая публикация · локально" else "Редактировать черновик") },
+        title = { Text(if (knowledgePickerOpen) "Выбор материала" else if (initial.title.isBlank() && initial.body.isBlank()) "Новая публикация · локально" else "Редактировать черновик") },
         text = {
-            Column(Modifier.fillMaxWidth(0.94f).heightIn(max = 680.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            if (knowledgePickerOpen) CommunityKnowledgeReferenceContent(knowledgeId, references) { id ->
+                knowledgeId = id; knowledgePickerOpen = false
+            } else Column(Modifier.fillMaxWidth(0.94f).heightIn(max = 680.dp).verticalScroll(editorScroll), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 CommunityNotice("По умолчанию это личный черновик. Создание или подготовка не отправляет его в сеть.")
                 if (initial.status == CommunityDraftStatus.READY_FOR_PUBLICATION && hasUnsavedChanges) CommunityNotice("После изменения материал снова станет черновиком и потребует повторной проверки приватности.", warning = true)
                 Text(saveState.ifBlank { "Изменения появятся на устройстве после автосохранения" }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
@@ -989,7 +993,11 @@ private fun CommunityDraftEditorDialog(
                 if (disclosure == CommunityPlaceDisclosure.GENERAL_REGION) OutlinedTextField(value = region, onValueChange = { region = it.take(100) }, label = { Text("Общий регион · не точный адрес") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 CommunityReferencePicker("Предмет GEAR", CommunityReferenceKind.GEAR_ITEM, gearItemId, references, { gearItemId = it })
                 CommunityReferencePicker("Комплект GEAR", CommunityReferenceKind.GEAR_KIT, gearKitId, references, { gearKitId = it })
-                CommunityReferencePicker("Материал KNOWLEDGE · ссылка, не копия фактов", CommunityReferenceKind.KNOWLEDGE_ARTICLE, knowledgeId, references, { knowledgeId = it })
+                val selectedKnowledge = references.singleOrNull { it.kind == CommunityReferenceKind.KNOWLEDGE_ARTICLE && it.id == knowledgeId }
+                OutlinedButton(onClick = { knowledgePickerOpen = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Материал KNOWLEDGE · ссылка, не копия фактов · " + (if (knowledgeId == null) "не выбрано" else selectedKnowledge?.title ?: "ссылка пока недоступна"),
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
                 CommunityReferencePicker("Наблюдение WEATHER · не прогноз", CommunityReferenceKind.WEATHER_OBSERVATION, weatherId, references, { weatherId = it })
                 if (disclosure == CommunityPlaceDisclosure.HIDDEN) OutlinedTextField(value = region, onValueChange = { region = it.take(100) }, label = { Text("Регион · необязательно, только если сам укажешь") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 CommunityNotice("Только выбранные тобой фото копируются в приватное хранилище COMMUNITY для сохранения черновика. Оригиналы и фото JOURNAL/MAP/GEAR/WEATHER автоматически не копируются и не удаляются; EXIF сохраняется.", warning = true)
@@ -1008,12 +1016,16 @@ private fun CommunityDraftEditorDialog(
             }
         },
         confirmButton = {
-            Column(horizontalAlignment = Alignment.End) {
+            if (knowledgePickerOpen) TextButton(onClick = { knowledgePickerOpen = false }) { Text("Закрыть выбор") }
+            else Column(horizontalAlignment = Alignment.End) {
                 TextButton(onClick = { confirmClose = false; onSave(draftSnapshot) }) { Text("Сохранить личный черновик") }
                 TextButton(onClick = { privacyReviewOpen = true }, enabled = title.isNotBlank() && body.isNotBlank()) { Text("Проверить приватность") }
             }
         },
-        dismissButton = { TextButton(onClick = ::requestClose) { Text("Закрыть") } }
+        dismissButton = {
+            if (knowledgePickerOpen) TextButton(onClick = { knowledgeId = null; knowledgePickerOpen = false }) { Text("Не связывать") }
+            else TextButton(onClick = ::requestClose) { Text("Закрыть") }
+        }
     )
     if (privacyReviewOpen) CommunityPrivacyReviewDialog(
         draft = draftSnapshot,
@@ -1121,17 +1133,14 @@ private fun CommunityPrivacyReviewDialog(
 @Composable
 private fun CommunityReferencePicker(label: String, kind: CommunityReferenceKind, selectedId: String?, references: List<CommunityReference>, onSelect: (String?) -> Unit) {
     var expanded by remember(kind) { mutableStateOf(false) }
-    var query by remember(kind) { mutableStateOf("") }
-    var page by remember(kind) { mutableIntStateOf(0) }
     val allKindReferences = references.filter { it.kind == kind }
     val available = allKindReferences.filter { it.canSelect || it.id == selectedId }
     val selected = allKindReferences.singleOrNull { it.id == selectedId }
-    val searchable = kind == CommunityReferenceKind.KNOWLEDGE_ARTICLE
     Box {
-        OutlinedButton(onClick = { query = ""; page = 0; expanded = true }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
             Text(if (selectedId == null) "$label · не выбрано" else "$label · ${selected?.title ?: "ссылка пока недоступна"}", maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        if (!searchable) DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(text = { Text("Не связывать") }, onClick = { onSelect(null); expanded = false })
             available.forEach { item ->
                 DropdownMenuItem(text = {
@@ -1144,55 +1153,55 @@ private fun CommunityReferencePicker(label: String, kind: CommunityReferenceKind
             if (available.isEmpty()) DropdownMenuItem(text = { Text("Доступных записей нет") }, enabled = false, onClick = { expanded = false })
         }
     }
-    if (expanded && searchable) {
-        fun normalize(value: String) = value.trim().lowercase(Locale.ROOT).replace('ё', 'е')
-        val term = normalize(query)
-        val matching = remember(available, term) {
-            if (term.isEmpty()) available else available.filter { normalize(it.title).contains(term) }
-        }
-        val pageSize = 12
-        val pageCount = ((matching.size + pageSize - 1) / pageSize).coerceAtLeast(1)
-        val displayedPage = page.coerceIn(0, pageCount - 1)
-        val pageRows = matching.drop(displayedPage * pageSize).take(pageSize)
-        AlertDialog(
-            onDismissRequest = { expanded = false },
-            title = { Text("Выбор материала") },
-            text = {
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(query, { query = it.take(128); page = 0 },
-                        label = { Text("Поиск по названию") }, singleLine = true,
-                        modifier = Modifier.fillMaxWidth().testTag("community-reference-search-${kind.name}"))
-                    Text("Найдено: ${matching.size} из ${available.size}", style = MaterialTheme.typography.labelMedium)
-                    when {
-                        available.isEmpty() -> Text("Доступных записей нет")
-                        matching.isEmpty() -> Text("Ничего не найдено")
-                        else -> key(term, displayedPage) {
-                            Column(Modifier.fillMaxWidth().heightIn(max = 280.dp).verticalScroll(rememberScrollState())) {
-                                pageRows.forEach { item ->
-                                    DropdownMenuItem(text = {
-                                        Column {
-                                            Text(item.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                            if (item.detail.isNotBlank()) Text(item.detail, style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                        }
-                                    }, enabled = item.canSelect, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                                        onClick = { onSelect(item.id); expanded = false })
-                                }
+}
+
+/** Exclusive content inside the editor's existing dialog, avoiding overlapping windows. */
+@Composable
+private fun CommunityKnowledgeReferenceContent(selectedId: String?, references: List<CommunityReference>, onSelect: (String?) -> Unit) {
+    var query by remember { mutableStateOf("") }
+    var page by remember { mutableIntStateOf(0) }
+    val kind = CommunityReferenceKind.KNOWLEDGE_ARTICLE
+    val available = references.filter { it.kind == kind && (it.canSelect || it.id == selectedId) }
+    fun normalize(value: String) = value.trim().lowercase(Locale.ROOT).replace('ё', 'е')
+    val term = normalize(query)
+    val matching = remember(available, term) {
+        if (term.isEmpty()) available else available.filter { normalize(it.title).contains(term) }
+    }
+    val pageSize = 12
+    val pageCount = ((matching.size + pageSize - 1) / pageSize).coerceAtLeast(1)
+    val displayedPage = page.coerceIn(0, pageCount - 1)
+    val pageRows = matching.drop(displayedPage * pageSize).take(pageSize)
+    Column(Modifier.fillMaxWidth(0.94f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(query, { query = it.take(128); page = 0 },
+            label = { Text("Поиск по названию") }, singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("community-reference-search-${kind.name}"))
+        Text("Найдено: ${matching.size} из ${available.size}", style = MaterialTheme.typography.labelMedium)
+        when {
+            available.isEmpty() -> Text("Доступных записей нет")
+            matching.isEmpty() -> Text("Ничего не найдено")
+            else -> key(term, displayedPage) {
+                Column(Modifier.fillMaxWidth().heightIn(max = 280.dp).verticalScroll(rememberScrollState())) {
+                    pageRows.forEach { item ->
+                        DropdownMenuItem(text = {
+                            Column {
+                                Text(item.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                if (item.detail.isNotBlank()) Text(item.detail, style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
-                        }
-                    }
-                    if (pageCount > 1) Row(Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick = { page = displayedPage - 1 }, enabled = displayedPage > 0, modifier = Modifier.testTag("community-reference-page-prev")) { Text("Назад") }
-                        Text("Страница ${displayedPage + 1} из $pageCount", style = MaterialTheme.typography.labelMedium)
-                        TextButton(onClick = { page = displayedPage + 1 }, enabled = displayedPage < pageCount - 1, modifier = Modifier.testTag("community-reference-page-next")) { Text("Далее") }
+                        }, enabled = item.canSelect, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                            onClick = { onSelect(item.id) })
                     }
                 }
-            },
-            confirmButton = { TextButton(onClick = { expanded = false }) { Text("Закрыть выбор") } },
-            dismissButton = { TextButton(onClick = { onSelect(null); expanded = false }) { Text("Не связывать") } },
-        )
+            }
+        }
+        if (pageCount > 1) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = { page = displayedPage - 1 }, enabled = displayedPage > 0,
+                modifier = Modifier.testTag("community-reference-page-prev")) { Text("Назад") }
+            Text("Страница ${displayedPage + 1} из $pageCount", style = MaterialTheme.typography.labelMedium)
+            TextButton(onClick = { page = displayedPage + 1 }, enabled = displayedPage < pageCount - 1,
+                modifier = Modifier.testTag("community-reference-page-next")) { Text("Далее") }
+        }
     }
 }
 
