@@ -1,0 +1,1 @@
+R99 candidate: 24 exact species descriptive facts and 8 unique useful Russian summaries; exact species names and source links checked, GBIF synonym for Lyrurus tetrix. R98 base, 878 facts total, no APK.

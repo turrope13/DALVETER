@@ -1,0 +1,294 @@
+{
+  "revision": 99,
+  "facts": [
+    [
+      "bird-mallard",
+      "Anas platyrhynchos",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Тело удлинённое, клюв широкий; у самок пёстрое бурое оперение и фиолетовый участок крыла.",
+      "https://www.rspb.org.uk/birds-and-wildlife/mallard"
+    ],
+    [
+      "bird-mallard",
+      "Anas platyrhynchos",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела по орнитологическому справочнику 51–62 см.",
+      "https://www.rspb.org.uk/birds-and-wildlife/mallard"
+    ],
+    [
+      "bird-mallard",
+      "Anas platyrhynchos",
+      "BIRDS",
+      "BIRD_DIET",
+      "Семена, плоды растений, насекомые и небольшие водные беспозвоночные.",
+      "https://www.rspb.org.uk/birds-and-wildlife/mallard"
+    ],
+    [
+      "bird-capercaillie",
+      "Tetrao urogallus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослого самца тёмное оперение, светлый клюв и красная область над глазом; самка менее контрастна и пёстрая.",
+      "https://www.bto.org/learn/about-birds/birdfacts/capercaillie"
+    ],
+    [
+      "bird-capercaillie",
+      "Tetrao urogallus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 60–87 см по орнитологическому справочнику.",
+      "https://www.rspb.org.uk/birds-and-wildlife/capercaillie"
+    ],
+    [
+      "bird-capercaillie",
+      "Tetrao urogallus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Питается растительной пищей: побегами, стеблями и ягодами.",
+      "https://www.rspb.org.uk/birds-and-wildlife/capercaillie"
+    ],
+    [
+      "bird-whooper-swan",
+      "Cygnus cygnus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослой птицы жёлтая часть клюва имеет треугольную форму, шея выглядит прямой.",
+      "https://www.bto.org/learn/about-birds/birdfacts/whooper-swan"
+    ],
+    [
+      "bird-whooper-swan",
+      "Cygnus cygnus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Пример характерной массы взрослой птицы в орнитологической сводке — около 9 кг.",
+      "https://www.bto.org/learn/about-birds/birdfacts/whooper-swan"
+    ],
+    [
+      "bird-whooper-swan",
+      "Cygnus cygnus",
+      "BIRDS",
+      "BIRD_DIET",
+      "В рационе есть водная растительность, а также растительный корм наземных участков.",
+      "https://www.rspb.org.uk/birds-and-wildlife/whooper-swan"
+    ],
+    [
+      "birds-teal",
+      "Anas crecca",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца коричневая голова с широкой зелёной полосой через глаз; у самки оперение бурое и пёстрое.",
+      "https://www.bto.org/learn/about-birds/birdfacts/teal"
+    ],
+    [
+      "birds-teal",
+      "Anas crecca",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 34–38 см по видовому справочнику.",
+      "https://www.rspb.org.uk/birds-and-wildlife/teal"
+    ],
+    [
+      "birds-teal",
+      "Anas crecca",
+      "BIRDS",
+      "BIRD_DIET",
+      "Семена растений и мелкие беспозвоночные.",
+      "https://www.rspb.org.uk/birds-and-wildlife/teal"
+    ],
+    [
+      "birds-goldeneye",
+      "Bucephala clangula",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослого самца тёмная голова с зеленоватым отливом и круглое белое пятно около глаза; у самки голова коричневая, тело серое.",
+      "https://www.rspb.org.uk/birds-and-wildlife/goldeneye"
+    ],
+    [
+      "birds-goldeneye",
+      "Bucephala clangula",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 42–50 см по видовому справочнику.",
+      "https://www.rspb.org.uk/birds-and-wildlife/goldeneye"
+    ],
+    [
+      "birds-goldeneye",
+      "Bucephala clangula",
+      "BIRDS",
+      "BIRD_DIET",
+      "Питается моллюсками, личинками насекомых, мелкой рыбой и растительным кормом.",
+      "https://www.rspb.org.uk/birds-and-wildlife/goldeneye"
+    ],
+    [
+      "birds-tufted-duck",
+      "Aythya fuligula",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Взрослый самец преимущественно чёрно-белый, самка буроватая; хохолок имеется у обоих полов.",
+      "https://www.bto.org/learn/about-birds/birdfacts/tufted-duck"
+    ],
+    [
+      "birds-tufted-duck",
+      "Aythya fuligula",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 40–47 см; меньше кряквы.",
+      "https://www.rspb.org.uk/birds-and-wildlife/tufted-duck"
+    ],
+    [
+      "birds-tufted-duck",
+      "Aythya fuligula",
+      "BIRDS",
+      "BIRD_DIET",
+      "Рацион включает моллюсков, водных насекомых и некоторые растения.",
+      "https://www.rspb.org.uk/birds-and-wildlife/tufted-duck"
+    ],
+    [
+      "birds-goosander",
+      "Mergus merganser",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца тёмно-зелёная блестящая голова и светлое тело, у самки и молодых птиц рыжеватая голова резко отделена от серого туловища.",
+      "https://www.bto.org/learn/about-birds/birdfacts/goosander"
+    ],
+    [
+      "birds-goosander",
+      "Mergus merganser",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 58–66 см, размах крыльев 82–97 см по справочнику.",
+      "https://www.rspb.org.uk/birds-and-wildlife/goosander"
+    ],
+    [
+      "birds-goosander",
+      "Mergus merganser",
+      "BIRDS",
+      "BIRD_DIET",
+      "Основной корм — рыба; в рационе также встречаются водные беспозвоночные.",
+      "https://www.bto.org/learn/about-birds/birdfacts/goosander"
+    ],
+    [
+      "birds-black-grouse",
+      "Lyrurus tetrix",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца белые перья под хвостом и узкие светлые полосы крыла; самка буро-пёстрая.",
+      "https://www.bto.org/learn/about-birds/birdfacts/black-grouse"
+    ],
+    [
+      "birds-black-grouse",
+      "Lyrurus tetrix",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 40–55 см по орнитологическому справочнику.",
+      "https://www.rspb.org.uk/birds-and-wildlife/black-grouse"
+    ],
+    [
+      "birds-black-grouse",
+      "Lyrurus tetrix",
+      "BIRDS",
+      "BIRD_DIET",
+      "Почки, молодые побеги, серёжки деревьев и ягоды.",
+      "https://www.rspb.org.uk/birds-and-wildlife/black-grouse"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "bird-mallard",
+      "scientificName": "Anas platyrhynchos",
+      "oldSummary": "Обычная утка водоёмов; окраска самца и самки различается, а сезонное оперение может затруднить определение.",
+      "newSummary": "Кряква — крупная речная утка с широким клювом и заметным цветным зеркальцем на крыле.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/mallard"
+      ]
+    },
+    {
+      "id": "bird-capercaillie",
+      "scientificName": "Tetrao urogallus",
+      "oldSummary": "Крупная лесная куриная птица; при наблюдении важнее силуэт, местообитание и несколько признаков вместе.",
+      "newSummary": "Глухарь — крупная куриная птица, самец заметно массивнее самки.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/capercaillie",
+        "https://www.rspb.org.uk/birds-and-wildlife/capercaillie"
+      ]
+    },
+    {
+      "id": "bird-whooper-swan",
+      "scientificName": "Cygnus cygnus",
+      "oldSummary": "Крупный белый водоплавающий вид; наблюдать лучше с дистанции, особенно возле гнезда и выводка.",
+      "newSummary": "Лебедь-кликун — большой белый лебедь с жёлто-чёрным клювом и прямой посадкой шеи.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/whooper-swan",
+        "https://www.rspb.org.uk/birds-and-wildlife/whooper-swan"
+      ]
+    },
+    {
+      "id": "birds-teal",
+      "scientificName": "Anas crecca",
+      "oldSummary": "Небольшая утка; у самца характерный рисунок головы, у самки важны рисунок крыла и силуэт.",
+      "newSummary": "Чирок-свистунок — небольшая утка, у которой на крыле заметен зелёный участок оперения.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/teal",
+        "https://www.rspb.org.uk/birds-and-wildlife/teal"
+      ]
+    },
+    {
+      "id": "birds-goldeneye",
+      "scientificName": "Bucephala clangula",
+      "oldSummary": "Нырковая утка с округлой головой; самцы и самки различаются окраской.",
+      "newSummary": "Обыкновенный гоголь — нырковая утка с округлой головой и контрастной окраской взрослого самца.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/goldeneye"
+      ]
+    },
+    {
+      "id": "birds-tufted-duck",
+      "scientificName": "Aythya fuligula",
+      "oldSummary": "Хохол и контраст боков заметнее у самцов; наблюдай форму головы.",
+      "newSummary": "Хохлатая чернеть — нырковая утка с характерным хохолком на затылке.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/tufted-duck",
+        "https://www.rspb.org.uk/birds-and-wildlife/tufted-duck"
+      ]
+    },
+    {
+      "id": "birds-goosander",
+      "scientificName": "Mergus merganser",
+      "oldSummary": "Удлинённый узкий клюв и вытянутое тело.",
+      "newSummary": "Большой крохаль — крупная нырковая утка с узким красноватым клювом.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/goosander",
+        "https://www.rspb.org.uk/birds-and-wildlife/goosander"
+      ]
+    },
+    {
+      "id": "birds-black-grouse",
+      "scientificName": "Lyrurus tetrix",
+      "oldSummary": "У самца лировидный хвост; самки имеют пёстрое защитное оперение.",
+      "newSummary": "Тетерев — лесная куриная птица с чёрным оперением самца и лировидным хвостом.",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.bto.org/learn/about-birds/birdfacts/black-grouse",
+        "https://www.rspb.org.uk/birds-and-wildlife/black-grouse"
+      ]
+    }
+  ],
+  "photoRecords": 868,
+  "factsTotal": 878,
+  "duplicateSummaryRecords": 0,
+  "synonymEvidence": {
+    "Lyrurus tetrix": {
+      "sourceName": "Tetrao tetrix",
+      "url": "https://www.gbif.org/taxon/3WTTR"
+    }
+  }
+}
