@@ -1,0 +1,59 @@
+name: DALVETER V376 safe fresh backup document descriptor GREEN
+on:
+  push:
+    branches: ['integration/dalveter-v376-fresh-backup-document-green-20270101']
+    paths: ['.github/workflows/petro-v376-fresh-backup-document-green.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == 'a5b98de7473cc274714e743060204fa455903d39' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require actual missing descriptor implementation RED
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a5b98de7473cc274714e743060204fa455903d39
+          test "$(git diff --name-only HEAD^^ HEAD^)" = app/src/main/java/ru/dikora/app/data/backup/BackupFreshDocument.kt
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53108880456" | jq -e '.head_sha=="647d64ab6f7487c9cdab5c6e9d5a2d238186197c" and .conclusion=="success"' >/dev/null
+          git checkout --detach a5b98de7473cc274714e743060204fa455903d39
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupFreshDocument.kt)" = 578682210a4a9e85ae41a6c2fd1dcd352b4b69ac
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/backup/V369FreshBackupDocumentTest.kt)" = 17b894f2db5e55ae58e690b5cf3d6bebd632846c
+      - name: Exact four fresh document synthetic file/descriptor checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.backup.V369FreshBackupDocumentTest
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='4' and root.get('failures')=='0' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          assert {c.get('name') for c in root.findall('testcase')}=={'emptyDescriptorAcceptsWriteAndRejectsExistingBytesOnSecondOpen','concurrentForeignBytesAreAppendedToRatherThanOverwritten','nonemptyAndUnknownSizeRefuseBeforeAnyWrite','cancellationBeforeOpenDoesNotTouchDescriptor'}
+          print('V376_FRESH_DOCUMENT_GREEN exact4 noUserFiles1 noPackaging1')
+          PY
+      - name: Lint, no APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -I gradle/verify-no-packaging.init.gradle :app:lintDebug
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          issues=ET.parse('app/build/reports/lint-results-debug.xml').getroot().findall('issue')
+          assert not [i for i in issues if i.get('severity') in ('Error','Fatal')]
+          print('V376_LINT_GREEN error0 fatal0 total='+str(len(issues)))
+          PY
+          test ! -d app/build/outputs/apk
