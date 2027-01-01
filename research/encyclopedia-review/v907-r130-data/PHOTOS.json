@@ -1,0 +1,353 @@
+{
+  "revision": 130,
+  "photos": 1015,
+  "covers": 822,
+  "factsTotal": 1111,
+  "photoCounts": {
+    "3": 80,
+    "2": 33,
+    "1": 709,
+    "0": 186
+  },
+  "photoRecords": [
+    {
+      "key": "cover-01",
+      "articleId": "ru-gbif-2730185",
+      "sourceRevision": 1190089407,
+      "sourceWikitextSha256": "b0c53f0733f3ce74a5dc6f89c2722d76d83e108e632b59dec42a36ea752cfb78",
+      "originalSHA1": "e23aa33d989f0da3a78ce9b53c8a9e49306a3e71",
+      "originalSHA256VerifiedHosted": "ada904f505ad7fd582f1766aa1fba6226727a2a3de09d9ab9b41492d555ba65c",
+      "originalBytesVerifiedHosted": 6123614,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "632656111326092240ef5c0aee3d98f9610b3b7f4c972285c02c06dc80f855bd",
+      "bytes": 478026,
+      "dimensions": [
+        1440,
+        960
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/632656111326092240ef5c0aee3d98f9610b3b7f4c972285c02c06dc80f855bd.webp",
+        "sha256": "632656111326092240ef5c0aee3d98f9610b3b7f4c972285c02c06dc80f855bd",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eriophorum_vaginatum_kz13.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Eriophorum_vaginatum_kz13.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пушица влагалищная: общий вид кочки и светлые соплодия.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-03",
+      "articleId": "ru-gbif-7103891",
+      "sourceRevision": 1291538937,
+      "sourceWikitextSha256": "04244b55484a014e3c4194d044914e839771bb7b748f7a5c45d150ac9e35be22",
+      "originalSHA1": "8652aa990f0bf3e87acb5a4d387d80bf8a31fd47",
+      "originalSHA256VerifiedHosted": "74cf5b54a25dbc130e6c2cfdcce44bd9fc9b6f2f88fb1214597199241f1c2905",
+      "originalBytesVerifiedHosted": 1226125,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "497e9f248230fcf0d6d6f72ab35107c441d24d1c0093c079263eb66d99419261",
+      "bytes": 190756,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/497e9f248230fcf0d6d6f72ab35107c441d24d1c0093c079263eb66d99419261.webp",
+        "sha256": "497e9f248230fcf0d6d6f72ab35107c441d24d1c0093c079263eb66d99419261",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_triandra_Wierzba_tr%C3%B3jpr%C4%99cikowa_2022-05-08_So%C5%82tysowice_18.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Salix_triandra_Wierzba_tr%C3%B3jpr%C4%99cikowa_2022-05-08_So%C5%82tysowice_18.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ива трёхтычинковая: листья на побеге.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-04",
+      "articleId": "ru-gbif-2706052",
+      "sourceRevision": 1026769727,
+      "sourceWikitextSha256": "5ba279e371045819bef00c8a556387d1c95b44d1d387d36b32e300b0eaed629c",
+      "originalSHA1": "729ed85dc28ae7a93acca2d2043c5c7093e3cdb7",
+      "originalSHA256VerifiedHosted": "e73250e87577f67e66ebd6b858c70774b33658b2e6dacd949c4940426f81d12b",
+      "originalBytesVerifiedHosted": 9554652,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e136a668ff06d3b12ff976979ceb2a725082564875da5ad99beffab374cb016c",
+      "bytes": 488886,
+      "dimensions": [
+        960,
+        1440
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e136a668ff06d3b12ff976979ceb2a725082564875da5ad99beffab374cb016c.webp",
+        "sha256": "e136a668ff06d3b12ff976979ceb2a725082564875da5ad99beffab374cb016c",
+        "author": "Diego Delso / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hordeum_jubatum,_Refugio_Nacional_de_Vida_Silvestre_Tetlin,_Alaska,_Estados_Unidos,_2017-08-24,_DD_33.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Hordeum_jubatum%2C_Refugio_Nacional_de_Vida_Silvestre_Tetlin%2C_Alaska%2C_Estados_Unidos%2C_2017-08-24%2C_DD_33.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ячмень гривастый: общий вид растения с длинными остями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/6c42da7e88f2c88bec63af95dc1ef4d278c021243faead16260604ae2335ef23.webp",
+            "sha256": "6c42da7e88f2c88bec63af95dc1ef4d278c021243faead16260604ae2335ef23",
+            "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hordeum_jubatum_kz01.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Hordeum_jubatum_kz01.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Ячмень гривастый: растение в ботаническом саду, иной ракурс.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-05",
+      "articleId": "ru-gbif-2706052",
+      "sourceRevision": 1302446928,
+      "sourceWikitextSha256": "f703244bea33d48ff761d155bc527bb4c638e59a585e8f6df6bd3e516853f654",
+      "originalSHA1": "300706ad8a30faf091ceec8257b849af43aeb22b",
+      "originalSHA256VerifiedHosted": "57532b9f52783db55d94f0b4fd198961aea99f3da078aff2d74cbffaad9e8fe1",
+      "originalBytesVerifiedHosted": 4058354,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "6c42da7e88f2c88bec63af95dc1ef4d278c021243faead16260604ae2335ef23",
+      "bytes": 477534,
+      "dimensions": [
+        1143,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6c42da7e88f2c88bec63af95dc1ef4d278c021243faead16260604ae2335ef23.webp",
+        "sha256": "6c42da7e88f2c88bec63af95dc1ef4d278c021243faead16260604ae2335ef23",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hordeum_jubatum_kz01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Hordeum_jubatum_kz01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ячмень гривастый: растение в ботаническом саду, иной ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-07",
+      "articleId": "ru-gbif-5356522",
+      "sourceRevision": 1150957648,
+      "sourceWikitextSha256": "ed5407673d1421d1f0821c754f3ac122f81b723cc5e54e640a01cce78dd00cce",
+      "originalSHA1": "5cac84984ea452ee2be269f7ba2abb5b637247c5",
+      "originalSHA256VerifiedHosted": "2c509b6da794daf8bdbc3d4d964e077dc1ebef97a1a576554500ae3bc3a570b4",
+      "originalBytesVerifiedHosted": 10714163,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "0d2921a28588f8ad86bff34f786025a577acd1b6096d8f2860d357c09d1b238d",
+      "bytes": 119502,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0d2921a28588f8ad86bff34f786025a577acd1b6096d8f2860d357c09d1b238d.webp",
+        "sha256": "0d2921a28588f8ad86bff34f786025a577acd1b6096d8f2860d357c09d1b238d",
+        "author": "Krzysztof Golik / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lathyrus_tuberosus_04.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Lathyrus_tuberosus_04.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чина клубневая: розово-пурпурные цветки крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-09",
+      "articleId": "ru-gbif-3147080",
+      "sourceRevision": 1231989031,
+      "sourceWikitextSha256": "d6d1b46c28b198c9de3cd21e015cfe98e09a795d9dbc4e116d73490c2f50932a",
+      "originalSHA1": "b69ff844a0b5c0c5ba0cb089c311149f69945183",
+      "originalSHA256VerifiedHosted": "ffbd6d501eddd97f408b705881737acb523bd0545558d09d6ec23187469c7aad",
+      "originalBytesVerifiedHosted": 2450580,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "9090e7fdd4da859f3f8ef719446ff98b9856c67016b62478bca05a5e8aeccc24",
+      "bytes": 361028,
+      "dimensions": [
+        1143,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9090e7fdd4da859f3f8ef719446ff98b9856c67016b62478bca05a5e8aeccc24.webp",
+        "sha256": "9090e7fdd4da859f3f8ef719446ff98b9856c67016b62478bca05a5e8aeccc24",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erigeron_acris_kz03.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Erigeron_acris_kz03.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Мелколепестник едкий: плодоносящий побег с пушистыми корзинками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-11",
+      "articleId": "ru-gbif-3034714",
+      "sourceRevision": 1250500834,
+      "sourceWikitextSha256": "e6dbf4623a87b14db90b2fc6373e555686b4ac413294c2ed1f1a06fd73857360",
+      "originalSHA1": "48f28f4a175da9386332e8b39456d1fa8db346f5",
+      "originalSHA256VerifiedHosted": "88082dfffb6319c3fa4887561601f934c3c1fa372e8695f61f4ac8049816d170",
+      "originalBytesVerifiedHosted": 2527298,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "596ee39af0cf3f632784db2da6b09b13bf90aab291f92a07be68677be98b47df",
+      "bytes": 498026,
+      "dimensions": [
+        1206,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/596ee39af0cf3f632784db2da6b09b13bf90aab291f92a07be68677be98b47df.webp",
+        "sha256": "596ee39af0cf3f632784db2da6b09b13bf90aab291f92a07be68677be98b47df",
+        "author": "Anneli Salo / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caraway_Carum_carvi_Kerava_VI08_H5457_C.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Caraway_Carum_carvi_Kerava_VI08_H5457_C.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Тмин обыкновенный: цветущее растение с белыми зонтиками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-13",
+      "articleId": "ru-gbif-2913130",
+      "sourceRevision": 1291463509,
+      "sourceWikitextSha256": "808ee2cbc768de970b5d12df0f43f305c0d9f640a5617a6f368d78b8ffdb014a",
+      "originalSHA1": "8f15b5d767c9f1bef8f1b4973a40c8716296bc17",
+      "originalSHA256VerifiedHosted": "69692dd87300ef4a5d2ad1a0670d64a5d348511655d7790f05899c1e82a36a49",
+      "originalBytesVerifiedHosted": 2522108,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "53b63568f784108f0ca5bb547adbdcdbbe01b27544971b2892f93f288b4b8ca1",
+      "bytes": 268880,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/53b63568f784108f0ca5bb547adbdcdbbe01b27544971b2892f93f288b4b8ca1.webp",
+        "sha256": "53b63568f784108f0ca5bb547adbdcdbbe01b27544971b2892f93f288b4b8ca1",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galium_palustre_Przytulia_b%C5%82otna_Rezerwat_przyrody_%C5%81azy_2022-06-20_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Galium_palustre_Przytulia_b%C5%82otna_Rezerwat_przyrody_%C5%81azy_2022-06-20_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Подмаренник болотный: мелкие белые цветки, рядом другие виды растений.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-15",
+      "articleId": "ru-gbif-2890536",
+      "sourceRevision": 1281063763,
+      "sourceWikitextSha256": "ae76854ffb8c8a56948e1dc4a4f6f1655db0b8afcfe223d190cfaa3740b81ce2",
+      "originalSHA1": "a59e68026c705a435e8b3657f4e1ffb69e9167f1",
+      "originalSHA256VerifiedHosted": "b854591620992058ec470b988a5e7c4443d292da7693df4481c097691a67414c",
+      "originalBytesVerifiedHosted": 7539668,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7d66dee72722a08a473b925c6e475d6a29662aef54c764894f1a0738efbdfaff",
+      "bytes": 305638,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7d66dee72722a08a473b925c6e475d6a29662aef54c764894f1a0738efbdfaff.webp",
+        "sha256": "7d66dee72722a08a473b925c6e475d6a29662aef54c764894f1a0738efbdfaff",
+        "author": "Agnes Monkelbaan / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bloem_van_een_Geranium_palustre._03-07-2021_(actm.).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Bloem_van_een_Geranium_palustre._03-07-2021_%28actm.%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Герань болотная: цветок крупным планом; авторский фокус-стекинг из 32 фотографий.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/b296d014bf33f25a332aa61db20b4835b249356e384df5473086d9e1a1102fc2.webp",
+            "sha256": "b296d014bf33f25a332aa61db20b4835b249356e384df5473086d9e1a1102fc2",
+            "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geranium_palustre_kz11.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Geranium_palustre_kz11.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Герань болотная: общий вид цветущего побега.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-16",
+      "articleId": "ru-gbif-2890536",
+      "sourceRevision": 995530404,
+      "sourceWikitextSha256": "03ed88b5892f4d6ff2f83ddd479b29edc8e6ccb914c8e32d4b0d195fe33ad4e4",
+      "originalSHA1": "19a94fd18000773f2f0148c93e593f69a8703dc3",
+      "originalSHA256VerifiedHosted": "9c717aa236e2fe6f6727474a5833f2aae3048efcabd2b002f829dfc35b74ca49",
+      "originalBytesVerifiedHosted": 1514445,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "b296d014bf33f25a332aa61db20b4835b249356e384df5473086d9e1a1102fc2",
+      "bytes": 111778,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b296d014bf33f25a332aa61db20b4835b249356e384df5473086d9e1a1102fc2.webp",
+        "sha256": "b296d014bf33f25a332aa61db20b4835b249356e384df5473086d9e1a1102fc2",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geranium_palustre_kz11.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Geranium_palustre_kz11.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Герань болотная: общий вид цветущего побега.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-17",
+      "articleId": "ru-gbif-6391461",
+      "sourceRevision": 1226200308,
+      "sourceWikitextSha256": "2e06579ba7e9f1f6c8d43a49a10a877cf015a56e4f3221a564fd5137010a7025",
+      "originalSHA1": "d5156f8b0a7d9bf971e1da3d730e7595dcc5c7c9",
+      "originalSHA256VerifiedHosted": "19f04389e5e54c2f127e66e5261b13d2f975e7996f6cba834a98b127cbc3289f",
+      "originalBytesVerifiedHosted": 5384915,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "876d69b5d434aac3caa7609cbadbd3104d9f1ae753f1192080fe476c8a95ccbc",
+      "bytes": 498886,
+      "dimensions": [
+        1080,
+        1440
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/876d69b5d434aac3caa7609cbadbd3104d9f1ae753f1192080fe476c8a95ccbc.webp",
+        "sha256": "876d69b5d434aac3caa7609cbadbd3104d9f1ae753f1192080fe476c8a95ccbc",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fallopia_convolvulus_kz09.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Fallopia_convolvulus_kz09.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Горец вьюнковый: стелющиеся побеги, листья и соцветия.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 84; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {
+    "cover-14": "HOLD: не достаточно различимая фотография Delphinium consolida; не принята"
+  }
+}
