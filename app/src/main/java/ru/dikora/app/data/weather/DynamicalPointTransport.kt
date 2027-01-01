@@ -10,7 +10,7 @@ import java.util.Locale
 import javax.net.ssl.HttpsURLConnection
 
 /**
- * Fixed public point-source endpoint. It accepts a selected public reference region, never GPS coordinates.
+ * Fixed public point-source endpoint. Accepts an allowlisted region or explicitly typed coarse model cell, never raw GPS.
  * The caller must enforce consent and durable admission before invoking it, and decode the returned model.
  */
 internal class DynamicalPointTransport(
@@ -34,19 +34,30 @@ internal class DynamicalPointTransport(
 
     fun get(regionId: String, now: Long, check: () -> Unit): WeatherGatewayHttpResult {
         check()
-        require(now in 1..Long.MAX_VALUE - 170 * HOUR)
         val center = requireNotNull(WeatherGatewayDecoder.centerFor(regionId)) { "Регион вне списка опорных городов" }
         val point = center.location()
-        val latitude = requireNotNull(point.latitude)
-        val longitude = requireNotNull(point.longitude)
+        return getPoint(requireNotNull(point.latitude), requireNotNull(point.longitude), queryIdFor(regionId), now, check)
+    }
+
+    /** Only the typed coarse model point. Local coverage, consent and admission remain caller checks. */
+    fun getGps(cell: WeatherGpsCell, now: Long, check: () -> Unit): WeatherGatewayHttpResult {
+        check()
+        require(cell.kind == WeatherGpsCellKind.GFS)
+        return getPoint(cell.latitudeKey.toDouble(), cell.longitudeKey.toDouble(), "DALVETER_GPS_GRID", now, check)
+    }
+
+    private fun getPoint(latitude: Double, longitude: Double, queryId: String, now: Long,
+                         check: () -> Unit): WeatherGatewayHttpResult {
+        check()
+        require(now in 1..Long.MAX_VALUE - 170 * HOUR)
         require(latitude.isFinite() && longitude.isFinite() && latitude in -90.0..90.0 && longitude in -180.0..180.0)
         val start = now / HOUR * HOUR
         val from = Instant.ofEpochMilli(start).toString()
         val end = Instant.ofEpochMilli(start + 169 * HOUR).toString()
         val variableJson = VARIABLES.joinToString(",") { "\"$it\"" }
-        // Every interpolated value is an allowlisted region ID, a finite reference coordinate,
+        // Every interpolated value is a fixed query ID, a finite public-reference or coarse cell coordinate,
         // a fixed variable name, or an ISO UTC timestamp. No external URL or user input is interpolated.
-        val request = """{"queries":[{"dataProductId":"noaa-gfs-forecast","location":{"latitude":$latitude,"longitude":$longitude},"queryId":"${queryIdFor(regionId)}","initTime":"latest","validTimeStart":"$from","validTimeEnd":"$end","variables":[$variableJson]}]}"""
+        val request = """{"queries":[{"dataProductId":"noaa-gfs-forecast","location":{"latitude":$latitude,"longitude":$longitude},"queryId":"$queryId","initTime":"latest","validTimeStart":"$from","validTimeEnd":"$end","variables":[$variableJson]}]}"""
             .toByteArray(Charsets.UTF_8)
         require(request.size <= 4096)
 

@@ -47,6 +47,8 @@ internal class WeatherGpsGatewayBridge(
 
     fun refresh(cell: WeatherGpsCell, isConsentGranted: () -> Boolean, isSelectionStillCurrent: () -> Boolean,
                 checkCancellation: () -> Unit = {}): GpsWeatherResult {
+        checkCancellation()
+        if (cell.kind != WeatherGpsCellKind.MET) return GpsWeatherResult.Unavailable("MET GPS требует ячейку своего источника")
         val now = clock()
         if (now <= 0L) return GpsWeatherResult.Unavailable("Проверьте системное время")
         val saved = read().getOrElse { return GpsWeatherResult.Unavailable("GPS-кэш не прочитан; исходные данные не изменены") }

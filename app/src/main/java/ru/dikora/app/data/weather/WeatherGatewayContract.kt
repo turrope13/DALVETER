@@ -192,7 +192,7 @@ internal class WeatherGatewayTransport private constructor(
     /** Separate fixed endpoint on the same verified host. Only canonical coarse cells can reach it. */
     fun getGpsCell(cell: WeatherGpsCell, check: () -> Unit): WeatherGatewayHttpResult {
         check()
-        require(provider == Provider.MET) { "Маршрут GFS принимает только код региона" }
+        require(provider == Provider.MET && cell.kind == WeatherGpsCellKind.MET) { "MET GPS требует ячейку своего источника" }
         val target = URI(base.scheme, null, base.host, base.port, "/v2/weather/gps",
             "lat=${cell.latitudeKey}&lon=${cell.longitudeKey}", null)
         return request(target, check)

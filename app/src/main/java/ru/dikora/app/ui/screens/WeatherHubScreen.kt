@@ -128,7 +128,7 @@ internal fun WeatherHubScreen(
     BackHandler(enabled = moonOpen) { moonOpen = false }
     if (moonOpen) {
         Column(
-            modifier.fillMaxSize().background(tokens.canvas).safeDrawingPadding()
+            modifier.fillMaxSize().background(canvas).safeDrawingPadding()
                 .verticalScroll(rememberScrollState()).padding(16.dp).testTag("weather-hub-moon-screen"),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -137,7 +137,7 @@ internal fun WeatherHubScreen(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("weather-hub-moon-back"),
             ) { Text("Назад к погоде") }
             Text("Фазы Луны", modifier = Modifier.semantics { heading() },
-                style = MaterialTheme.typography.titleLarge, color = tokens.ink)
+                style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = tokens.ink)
             OfflineAstronomyPanel(null, AstronomyPanelMode.MOON,
                 initialZone = resolvedZone.zoneId.takeIf { gpsWeather != null || center != null },
                 nowProvider = { Instant.ofEpochMilli(nowMs) })

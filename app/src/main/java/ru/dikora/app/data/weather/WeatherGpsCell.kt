@@ -61,6 +61,7 @@ internal object WeatherGpsCellDecoder {
 
     fun decode(cell: WeatherGpsCell, body: String, now: Long, check: () -> Unit = {}): Decoded {
         check()
+        require(cell.kind == WeatherGpsCellKind.MET) { "MET требует ячейку своего источника" }
         require(now in 1..Long.MAX_VALUE - 10 * DAY_MS)
         val root = try { MetJsonDocument.parse(body, check) } catch (e: IOException) { throw IllegalArgumentException("Некорректный конверт ячейки прогноза", e) }
         require(root.keys == fields && root["schemaVersion"] == 3L && root["targetKind"] == "GPS_CELL")
