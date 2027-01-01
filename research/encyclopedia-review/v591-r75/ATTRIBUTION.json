@@ -1,0 +1,95 @@
+{
+  "revision": 75,
+  "photos": 705,
+  "coverArticles": 630,
+  "recordCount": 434,
+  "counts": {
+    "3": 35,
+    "1": 590,
+    "0": 378,
+    "2": 5
+  },
+  "records": [
+    {
+      "key": "third-mammal-01",
+      "articleId": "mammals-red-deer",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1183169051,
+      "originalSHA1": "6223e352e2333766263cf61f1203564e14bfe193",
+      "newSHA256": "75ea936659f7464ef0bbc37ac4f361afd2e04dd1df7d111287299c5229dcccf1",
+      "bytes": 495552,
+      "dimensions": [
+        1600,
+        1193
+      ],
+      "quality": 90,
+      "credit": {
+        "assetPath": "knowledge/photos/75ea936659f7464ef0bbc37ac4f361afd2e04dd1df7d111287299c5229dcccf1.webp",
+        "sha256": "75ea936659f7464ef0bbc37ac4f361afd2e04dd1df7d111287299c5229dcccf1",
+        "author": "gailhampshire from Cradley, Malvern, U.K / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Deer_Cervus_elaphus_male_(24248253677).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Red_Deer_Cervus_elaphus_male_%2824248253677%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Благородный олень, самец с растущими рогами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "third-mammal-02",
+      "articleId": "mammals-roe-deer",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1091500526,
+      "originalSHA1": "dac7e32b7f5048d64fc3647d059c4216997c7e37",
+      "newSHA256": "74455987b6f1b7204e76f8b8c28f0f69838a0eb73fd97df763da34a1f520cbe4",
+      "bytes": 495406,
+      "dimensions": [
+        1600,
+        1137
+      ],
+      "quality": 87,
+      "credit": {
+        "assetPath": "knowledge/photos/74455987b6f1b7204e76f8b8c28f0f69838a0eb73fd97df763da34a1f520cbe4.webp",
+        "sha256": "74455987b6f1b7204e76f8b8c28f0f69838a0eb73fd97df763da34a1f520cbe4",
+        "author": "hedera.baltica from Wrocław, Poland / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roe_deer_(30324637558).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Roe_deer_%2830324637558%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Европейская косуля, самка у листвы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "third-mammal-03",
+      "articleId": "mammal-brown-bear",
+      "identityAndSourceReviewed": true,
+      "visualReviewed": true,
+      "sourceRevision": 1233871723,
+      "originalSHA1": "08f43ded705380b50369486fe6eee0e4501a526f",
+      "newSHA256": "0db68e4b0384ef46da0df0bc583f4026597514e7cc4b72b42b2b83d491a5c328",
+      "bytes": 482560,
+      "dimensions": [
+        1440,
+        1090
+      ],
+      "quality": 87,
+      "credit": {
+        "assetPath": "knowledge/photos/0db68e4b0384ef46da0df0bc583f4026597514e7cc4b72b42b2b83d491a5c328.webp",
+        "sha256": "0db68e4b0384ef46da0df0bc583f4026597514e7cc4b72b42b2b83d491a5c328",
+        "author": "Charles J. Sharp / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_mother_and_cub.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Eurasian_brown_bear_%28Ursus_arctos_arctos%29_mother_and_cub.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Бурый медведь, самка с медвежонком среди камней.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ]
+}
