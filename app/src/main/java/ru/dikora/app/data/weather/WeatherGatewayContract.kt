@@ -126,7 +126,7 @@ internal object WeatherGatewayDecoder {
 internal sealed interface WeatherGatewayHttpResult {
     data class Ok(val body: String) : WeatherGatewayHttpResult
     data class RateLimited(val retryAfterHeader: String?) : WeatherGatewayHttpResult
-    data class Unavailable(val statusCode: Int) : WeatherGatewayHttpResult
+    data class Unavailable(val statusCode: Int, val retryAfterHeader: String? = null) : WeatherGatewayHttpResult
 }
 
 /**
@@ -139,6 +139,16 @@ internal class WeatherGatewayTransport(
     private val open: (URL) -> HttpsURLConnection = { it.openConnection() as HttpsURLConnection },
     private val maxBytes: Int = 2 * 1024 * 1024,
 ) {
+    companion object {
+        /** GFS route boundary under test; explicit endpoint support is not enabled yet. */
+        fun forGfs(
+            endpoint: String,
+            expectedHost: String,
+            open: (URL) -> HttpsURLConnection = { it.openConnection() as HttpsURLConnection },
+            maxBytes: Int = 2 * 1024 * 1024,
+        ): WeatherGatewayTransport = WeatherGatewayTransport(endpoint, expectedHost, open, maxBytes)
+    }
+
     private val base = URI(endpoint)
 
     init {
