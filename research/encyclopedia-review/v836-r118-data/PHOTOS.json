@@ -1,0 +1,479 @@
+{
+  "revision": 118,
+  "photos": 959,
+  "covers": 789,
+  "factsTotal": 1020,
+  "photoCounts": {
+    "3": 68,
+    "2": 34,
+    "1": 687,
+    "0": 219
+  },
+  "photoRecords": [
+    {
+      "key": "cover-00",
+      "articleId": "ru-gbif-5298231",
+      "sourceRevision": 1293218152,
+      "sourceWikitextSha256": "11829e8caff99c06e64ed53eadf11e34d14693bbfe79fda500253bf07dab1ce9",
+      "originalSHA1": "ab2524edd8d103deff8398b51a1848b1df8ed79e",
+      "originalSHA256VerifiedOnPC": "8e28ead74726557c448832f8faa690097545e184c6c9cce4f999f47488f57e95",
+      "originalBytesVerifiedOnPC": 13596671,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "4f8c337b53c060c740291083baa4f317867ccc602f804f3926877ec93116d6ed",
+      "bytes": 485276,
+      "dimensions": [
+        960,
+        1280
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4f8c337b53c060c740291083baa4f317867ccc602f804f3926877ec93116d6ed.webp",
+        "sha256": "4f8c337b53c060c740291083baa4f317867ccc602f804f3926877ec93116d6ed",
+        "author": "JackyM59 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iris_Jaunes_(Iris_pseudacorus).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Iris_Jaunes_%28Iris_pseudacorus%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ирис болотный: цветущие растения с длинными листьями среди прибрежной травы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-02",
+      "articleId": "ru-gbif-2992051",
+      "sourceRevision": 1281650979,
+      "sourceWikitextSha256": "97b8eb21246b9e5307b396cc03d70984fcaee99a9c2eb2712534d7c98c4a804e",
+      "originalSHA1": "21f197ba2bd1ad3ba824ebb72670b20ac7489f10",
+      "originalSHA256VerifiedOnPC": "040e620373c0136674a1a5313817279b1310f65046a2e70d4e8aa9bcb97737c6",
+      "originalBytesVerifiedOnPC": 6634804,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "30089a31501127bc055ac37bfc1fdaec6fb0099510c5e05e0616f9be9c44fef0",
+      "bytes": 213244,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/30089a31501127bc055ac37bfc1fdaec6fb0099510c5e05e0616f9be9c44fef0.webp",
+        "sha256": "30089a31501127bc055ac37bfc1fdaec6fb0099510c5e05e0616f9be9c44fef0",
+        "author": "Calle Eklund/ V-wolf / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubus_arcticus_Orsa_Finnmark.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Rubus_arcticus_Orsa_Finnmark.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Княженика арктическая: розовый цветок и листья крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/2256721a6c71588769bfd12acfc3d26dfd5f1237dc1025579d98d94525f7d137.webp",
+            "sha256": "2256721a6c71588769bfd12acfc3d26dfd5f1237dc1025579d98d94525f7d137",
+            "author": "Marko Vainu / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubus_arcticus_in_Estonia.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Rubus_arcticus_in_Estonia.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Княженика арктическая: цветущее растение среди травы.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "cover-04",
+      "articleId": "ru-gbif-5334269",
+      "sourceRevision": 1091270018,
+      "sourceWikitextSha256": "fcaf5dc33c039c86f69afc058afacb92199620993d87ce34621b55235251c0f0",
+      "originalSHA1": "551025343b4ed03d79cff6bd1215a8ad1023ff52",
+      "originalSHA256VerifiedOnPC": "8240b3f20ffd87e6339ba1bbb1b6ca67ed2a0d4184de4b47bcb7551be4b1b273",
+      "originalBytesVerifiedOnPC": 2252407,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "46ca0a7601e0e7f6133daaaa098a5b717f0fa368d665a9131c842689e6302516",
+      "bytes": 125110,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/46ca0a7601e0e7f6133daaaa098a5b717f0fa368d665a9131c842689e6302516.webp",
+        "sha256": "46ca0a7601e0e7f6133daaaa098a5b717f0fa368d665a9131c842689e6302516",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lonicera_caerulea_subsp._edulis_2018-04-15_03.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Lonicera_caerulea_subsp._edulis_2018-04-15_03.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Жимолость голубая, культурный подвид Lonicera caerulea subsp. edulis: цветущая ветвь в ботаническом саду.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-07",
+      "articleId": "ru-gbif-3189843",
+      "sourceRevision": 1091580561,
+      "sourceWikitextSha256": "4c540c60c014e45894be2234228976a6f0ec3c9cc2b9c9cd970a48b35407b9f0",
+      "originalSHA1": "1b006d9dadc45353cf9a76644312415cd3cd5a4f",
+      "originalSHA256VerifiedOnPC": "c109981aa5de87bec9bffb3276888507dd857d0a1449c64da09620b4aa8375ec",
+      "originalBytesVerifiedOnPC": 2097145,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "b5d5eccfc9395d49ae70eb09703dfd3f22abd8a1c366f24df96085235f161c60",
+      "bytes": 265650,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b5d5eccfc9395d49ae70eb09703dfd3f22abd8a1c366f24df96085235f161c60.webp",
+        "sha256": "b5d5eccfc9395d49ae70eb09703dfd3f22abd8a1c366f24df96085235f161c60",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acer_tataricum_Klon_tatarski_2023-10-30_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Acer_tataricum_Klon_tatarski_2023-10-30_01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Клён татарский: осенняя листва дерева в ботаническом саду.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/9265737c947187f236ad499107dad6d4e1cc5f655d6547111c34de89edd68722.webp",
+            "sha256": "9265737c947187f236ad499107dad6d4e1cc5f655d6547111c34de89edd68722",
+            "author": "Gmihail at Serbian Wikipedia / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acer_tataricum_ad_and_abaxial_leaf.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Acer_tataricum_ad_and_abaxial_leaf.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Клён татарский: две стороны листа, совмещённые автором на одном изображении.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "cover-08",
+      "articleId": "ru-gbif-2864467",
+      "sourceRevision": 1146398711,
+      "sourceWikitextSha256": "845b3c0cd34f9721ff828d3c6bd02b27e30b20804a1822ad230aaaab961eed94",
+      "originalSHA1": "40621e7a06c0e94583c705a2c30f3207e8eb4f54",
+      "originalSHA256VerifiedOnPC": "e30f4123e6d07db248366983f4680cc23f21ae0d4d10f0827c3870189f4affea",
+      "originalBytesVerifiedOnPC": 6275780,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "208c65b37ddb8f95a7bddca5d449c10c834049f05867903c4295948fb183d2a2",
+      "bytes": 154582,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/208c65b37ddb8f95a7bddca5d449c10c834049f05867903c4295948fb183d2a2.webp",
+        "sha256": "208c65b37ddb8f95a7bddca5d449c10c834049f05867903c4295948fb183d2a2",
+        "author": "Kleuske / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butomus_umbellatus,_flower.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Butomus_umbellatus%2C_flower.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Сусак зонтичный: соцветие с цветками и бутонами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1eaa6c6424fd9a85556740ffc790e8d71c77af09554ecc0861afd302bd131659.webp",
+            "sha256": "1eaa6c6424fd9a85556740ffc790e8d71c77af09554ecc0861afd302bd131659",
+            "author": "Dominicus Johannes Bergsma. / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bloem_van_een_Zwanenbloem_(Butomus_umbellatus),_16-06-2026._(d.j.b.).jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bloem_van_een_Zwanenbloem_%28Butomus_umbellatus%29%2C_16-06-2026._%28d.j.b.%29.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Сусак зонтичный: отдельный цветок крупным планом; авторское сложение фокуса из 15 снимков.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "cover-10",
+      "articleId": "ru-gbif-2888763",
+      "sourceRevision": 1194696985,
+      "sourceWikitextSha256": "a72f0bf85afec2639d321fcf52011ab3d39c74a67c3054a9978fffe12742c234",
+      "originalSHA1": "4cd8319bd47b3d08238b009e83a55deba1e13f59",
+      "originalSHA256VerifiedOnPC": "2f5aeb97976873b271c09ba6b7036158823e8f8c64e2cf469d7f947581a03265",
+      "originalBytesVerifiedOnPC": 2744632,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "af960d97aab448b22a2481282a5d77f6e75b6612bca53d5f45a0b867c821df87",
+      "bytes": 241340,
+      "dimensions": [
+        1600,
+        1252
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/af960d97aab448b22a2481282a5d77f6e75b6612bca53d5f45a0b867c821df87.webp",
+        "sha256": "af960d97aab448b22a2481282a5d77f6e75b6612bca53d5f45a0b867c821df87",
+        "author": "Arkelin / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_(Maschwander_Allmend).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Valeriana_officinalis_%28Maschwander_Allmend%29.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Валериана лекарственная: разветвлённое соцветие.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-13",
+      "articleId": "ru-gbif-5359047",
+      "sourceRevision": 1320062490,
+      "sourceWikitextSha256": "eb454575afa1c5a4052a0a08a4afd550e0ff5dd323e107d43272b7985abfde20",
+      "originalSHA1": "b297583e3fd43c9b199f8f8b78e2d33c31450c4a",
+      "originalSHA256VerifiedOnPC": "83136d1d46fad2b04428e1f7e3b73da5c07f77034bfa70afc01198e1d424f797",
+      "originalBytesVerifiedOnPC": 5689766,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "5507c0b75e332edc6c5bb4e1855e59ee5d1ca6b792e59b8d292ab7d608374a82",
+      "bytes": 117748,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/5507c0b75e332edc6c5bb4e1855e59ee5d1ca6b792e59b8d292ab7d608374a82.webp",
+        "sha256": "5507c0b75e332edc6c5bb4e1855e59ee5d1ca6b792e59b8d292ab7d608374a82",
+        "author": "Bjoertvedt / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trifolium_montanum_IMG_8835_bakkekl%C3%B6ver_hoved%C3%B6ya.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Trifolium_montanum_IMG_8835_bakkekl%C3%B6ver_hoved%C3%B6ya.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Клевер горный: белые соцветия, стебель и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-15",
+      "articleId": "ru-gbif-3172049",
+      "sourceRevision": 1086388692,
+      "sourceWikitextSha256": "4fd8ac63c93e2413dd99cc880fe61edd1662b16d769002052050660c0c3921b4",
+      "originalSHA1": "ca85122c7dc4b9eb276fe51a8056e0b2a4523176",
+      "originalSHA256VerifiedOnPC": "d3464a15709c0f2fdc5b67ecd14edd2854cbf3cea82ce234b5a6adeaedeea37e",
+      "originalBytesVerifiedOnPC": 5689544,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d08037725a3f3ae8d91b154341b07c647d8dca0d8a2829b589773eba2759eab7",
+      "bytes": 132064,
+      "dimensions": [
+        900,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d08037725a3f3ae8d91b154341b07c647d8dca0d8a2829b589773eba2759eab7.webp",
+        "sha256": "d08037725a3f3ae8d91b154341b07c647d8dca0d8a2829b589773eba2759eab7",
+        "author": "Stephan Sprinz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Echter_Ehrenpreis_(Veronica_officinalis)_auf_Norderney.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Echter_Ehrenpreis_%28Veronica_officinalis%29_auf_Norderney.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вероника лекарственная: цветущий побег; фотография со сложением фокуса.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/715a327257a4e617a452d0b02ed5fda56d9f0ebab9e1d8054574344628c290bf.webp",
+            "sha256": "715a327257a4e617a452d0b02ed5fda56d9f0ebab9e1d8054574344628c290bf",
+            "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veronica_officinalis_Przetacznik_le%C5%9Bny_2018-08-25_Wi%C4%85zownica_02.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Veronica_officinalis_Przetacznik_le%C5%9Bny_2018-08-25_Wi%C4%85zownica_02.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Вероника лекарственная: листья и стелющиеся побеги в смешанном лесу.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "cover-16",
+      "articleId": "ru-gbif-2926759",
+      "sourceRevision": 785898039,
+      "sourceWikitextSha256": "f5772c0f4a6546f3c83207303d07c0931776041a1296185f0c3eb51d2e07ec6b",
+      "originalSHA1": "ebe032c8c9c56c94ec6ac4fdef295af8cce3cd97",
+      "originalSHA256VerifiedOnPC": "9dac00eca225d3a49f6c3e55cafd194dfc4244d0c2fc0c337aa374dec9e10467",
+      "originalBytesVerifiedOnPC": 9829005,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f774ac2cfc6e6be58be3e3705789fb618096244b3ffbb1dbe964486ff9e834fd",
+      "bytes": 161914,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f774ac2cfc6e6be58be3e3705789fb618096244b3ffbb1dbe964486ff9e834fd.webp",
+        "sha256": "f774ac2cfc6e6be58be3e3705789fb618096244b3ffbb1dbe964486ff9e834fd",
+        "author": "Rudolphous / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schiermonnikoog_-_Blauw_glidkruid_(Scutellaria_galericulata)_v2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Schiermonnikoog_-_Blauw_glidkruid_%28Scutellaria_galericulata%29_v2.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Шлемник обыкновенный: цветки и листья на побеге.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/4118a5cd65058a303de72e46e8991b9236c4b6f404593b5590a76fc5a09ba6cb.webp",
+            "sha256": "4118a5cd65058a303de72e46e8991b9236c4b6f404593b5590a76fc5a09ba6cb",
+            "author": "Stefan.lefnaer / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scutellaria_galericulata_sl1.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Scutellaria_galericulata_sl1.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Шлемник обыкновенный: крупный план цветка и узла стебля с масштабной линейкой.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-03",
+      "articleId": "ru-gbif-2992051",
+      "sourceRevision": 1054005952,
+      "sourceWikitextSha256": "0ab030bb38af8a47f60765818d94c7a9f4e9e1a95f728fc9a0a305de1d320575",
+      "originalSHA1": "2b7af6a6d7eb9315a885006168ddc4cc4fb48923",
+      "originalSHA256VerifiedOnPC": "2aeadbaf9059132a860694213db8cc8f69e9e50a3e9484527c2b313f44cdadbb",
+      "originalBytesVerifiedOnPC": 4322553,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "2256721a6c71588769bfd12acfc3d26dfd5f1237dc1025579d98d94525f7d137",
+      "bytes": 172640,
+      "dimensions": [
+        1600,
+        1066
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2256721a6c71588769bfd12acfc3d26dfd5f1237dc1025579d98d94525f7d137.webp",
+        "sha256": "2256721a6c71588769bfd12acfc3d26dfd5f1237dc1025579d98d94525f7d137",
+        "author": "Marko Vainu / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rubus_arcticus_in_Estonia.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/Rubus_arcticus_in_Estonia.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Княженика арктическая: цветущее растение среди травы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-06",
+      "articleId": "ru-gbif-3189843",
+      "sourceRevision": 1005003621,
+      "sourceWikitextSha256": "d980b06b37aeb426049500bbaad57a5cd53cc792c9a70b606794654d48e5e5f3",
+      "originalSHA1": "f972630f080e4fc4a653ea5b1be73929a096e914",
+      "originalSHA256VerifiedOnPC": "e9ebd7160a9b82fb0f918a37bdcd177d889b0965e93b7496c66fc60b829ee84c",
+      "originalBytesVerifiedOnPC": 7545185,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "9265737c947187f236ad499107dad6d4e1cc5f655d6547111c34de89edd68722",
+      "bytes": 490664,
+      "dimensions": [
+        1280,
+        1070
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9265737c947187f236ad499107dad6d4e1cc5f655d6547111c34de89edd68722.webp",
+        "sha256": "9265737c947187f236ad499107dad6d4e1cc5f655d6547111c34de89edd68722",
+        "author": "Gmihail at Serbian Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acer_tataricum_ad_and_abaxial_leaf.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Acer_tataricum_ad_and_abaxial_leaf.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Клён татарский: две стороны листа, совмещённые автором на одном изображении.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-09",
+      "articleId": "ru-gbif-2864467",
+      "sourceRevision": 1304262280,
+      "sourceWikitextSha256": "9531ef8819133f715d536fbc531f5d5ded1f3a3515979f61f2cdc319d665e3be",
+      "originalSHA1": "ba2b60a8912843d09f2906bff41a56c9ea1910b8",
+      "originalSHA256VerifiedOnPC": "42786339e7a6f11cc7fd6b19aacde68cef6c93674084f35d134e69dc1fdcb422",
+      "originalBytesVerifiedOnPC": 8516833,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1eaa6c6424fd9a85556740ffc790e8d71c77af09554ecc0861afd302bd131659",
+      "bytes": 288022,
+      "dimensions": [
+        1600,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1eaa6c6424fd9a85556740ffc790e8d71c77af09554ecc0861afd302bd131659.webp",
+        "sha256": "1eaa6c6424fd9a85556740ffc790e8d71c77af09554ecc0861afd302bd131659",
+        "author": "Dominicus Johannes Bergsma. / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bloem_van_een_Zwanenbloem_(Butomus_umbellatus),_16-06-2026._(d.j.b.).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bloem_van_een_Zwanenbloem_%28Butomus_umbellatus%29%2C_16-06-2026._%28d.j.b.%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Сусак зонтичный: отдельный цветок крупным планом; авторское сложение фокуса из 15 снимков.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-14",
+      "articleId": "ru-gbif-3172049",
+      "sourceRevision": 1293244113,
+      "sourceWikitextSha256": "a7b9700811da71b71ad468c37999aabd6cf6d95d9980f5585218c15b9b047821",
+      "originalSHA1": "f8ede52b53582463d3a14fe0202b72e76b13120b",
+      "originalSHA256VerifiedOnPC": "1cc19ac298777047532341dcb555372fa408fae14dfcc269d06bd14cf5a03913",
+      "originalBytesVerifiedOnPC": 3237822,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "715a327257a4e617a452d0b02ed5fda56d9f0ebab9e1d8054574344628c290bf",
+      "bytes": 424842,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/715a327257a4e617a452d0b02ed5fda56d9f0ebab9e1d8054574344628c290bf.webp",
+        "sha256": "715a327257a4e617a452d0b02ed5fda56d9f0ebab9e1d8054574344628c290bf",
+        "author": "Agnieszka Kwiecień, Nova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veronica_officinalis_Przetacznik_le%C5%9Bny_2018-08-25_Wi%C4%85zownica_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Veronica_officinalis_Przetacznik_le%C5%9Bny_2018-08-25_Wi%C4%85zownica_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Вероника лекарственная: листья и стелющиеся побеги в смешанном лесу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gallery-17",
+      "articleId": "ru-gbif-2926759",
+      "sourceRevision": 1207477029,
+      "sourceWikitextSha256": "fea4a86a285fafbec79cf3595d2b91901da545e696a706e9dc06ffe4a0a5b005",
+      "originalSHA1": "5324997e9cb5d005f91585c91126a17fe54c87cc",
+      "originalSHA256VerifiedOnPC": "6c833e784aa6998bd7a03b426b36e6b5968a2f0a75052d77819ed38416cf799e",
+      "originalBytesVerifiedOnPC": 1400093,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "4118a5cd65058a303de72e46e8991b9236c4b6f404593b5590a76fc5a09ba6cb",
+      "bytes": 317504,
+      "dimensions": [
+        1495,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4118a5cd65058a303de72e46e8991b9236c4b6f404593b5590a76fc5a09ba6cb.webp",
+        "sha256": "4118a5cd65058a303de72e46e8991b9236c4b6f404593b5590a76fc5a09ba6cb",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scutellaria_galericulata_sl1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Scutellaria_galericulata_sl1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Шлемник обыкновенный: крупный план цветка и узла стебля с масштабной линейкой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {
+    "cover-19": "HOLD: слишком мелкий объект и слабая различимость отдельных признаков"
+  }
+}
