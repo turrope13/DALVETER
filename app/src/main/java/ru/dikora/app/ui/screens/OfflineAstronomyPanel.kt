@@ -462,6 +462,14 @@ internal fun OfflineAstronomyPanel(
     val phase = remember(moonInstant) { estimateMoonPhase(moonInstant) }
     val moonLit = remember(moonInstant) { estimateMoonIlluminatedFraction(moonInstant) }
     val fmt = remember(zone) { DateTimeFormatter.ofPattern("dd.MM HH:mm XXX", Locale.ROOT).withZone(zone) }
+    if (mode == AstronomyPanelMode.MOON) {
+        WeatherMoonCalendarPanel(now, zone, civilDate, phase, moonLit, zones, selected,
+            onZone = { selected = it },
+            onDate = { target ->
+                shift = java.time.temporal.ChronoUnit.DAYS.between(now.atZone(zone).toLocalDate(), target).toInt()
+            })
+        return
+    }
     OutlinedCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Text(when (mode) {
