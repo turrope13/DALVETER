@@ -1,0 +1,49 @@
+name: DALVETER V351 direct GFS GPS root RED pin correction
+on:
+  push:
+    branches: ['integration/dalveter-v351-direct-gfs-gps-root-red-pin-fix-20270101']
+    paths: ['.github/workflows/petro-v351-direct-gfs-gps-root-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '8bcb8dff88e6eb93382b19b24f44c64ec132fcf7' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin provisional component tree and exact root test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 8bcb8dff88e6eb93382b19b24f44c64ec132fcf7
+          test "$(git rev-parse HEAD^^)" = 119656eaa70890cdf7fab30e8ca7b4971dd9014a
+          test "$(git rev-parse HEAD^^^)" = 6f431ab1755697b7268d2b906f1f438f93c196b0
+          test "$(git rev-parse '6f431ab1755697b7268d2b906f1f438f93c196b0^{tree}')" = ed02b48aa5acefd1739ccc22434566096f508dc2
+          git checkout --detach 8bcb8dff88e6eb93382b19b24f44c64ec132fcf7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/V349DirectGfsGpsRootUiTest.kt)" = 851b0fbda35025654d20e9e915b6a2a921a66e35
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ReleaseV102App.kt)" = 3cbe8fc3274e6765991751ffe77c89aca9368083
+      - name: Five actual root route tests, four expected missing GPS consent switch assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.V349DirectGfsGpsRootUiTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='5' and root.get('failures')=='4' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          assert {c.get('name') for c in root.findall('testcase') if c.find('failure') is not None}=={'directGpsOptInUsesOnlyGfsCacheAndOffRestoresSelectedRegion','deniedGpsPermissionDoesNotAcquireOrDispatch','outOfCoverageCoarseCellFallsBackWithoutDispatch','revokingDirectGpsDuringFakeRequestKeepsCacheEmpty'}
+          assert all(c.find('failure').get('type')=='java.lang.AssertionError' and 'weather-gps-consent-switch' in (c.find('failure').get('message') or '') for c in root.findall('testcase') if c.find('failure') is not None)
+          assert sys.argv[1]!='0'
+          print('V351_EXPECTED_RED exact5 failed4 missingGpsConsentSwitch1 fakeHttps1 noUserGps1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
