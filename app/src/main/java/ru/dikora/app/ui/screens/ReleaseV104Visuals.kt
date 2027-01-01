@@ -467,8 +467,8 @@ internal fun ReleaseV104WeatherHero(
     }
 }
 
-private fun homeWeatherNumber(value: Double): String =
-    java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString().replace('.', ',')
+/** Match the detail's readable tenths; keep full source precision in the stored model. */
+private fun homeWeatherNumber(value: Double): String = weatherNumber(value)
 
 /** Clean, symmetrical expedition preparation card with V106 3D backpack icon and unified chevron. */
 @Composable
