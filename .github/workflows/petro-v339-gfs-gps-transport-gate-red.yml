@@ -1,0 +1,49 @@
+name: DALVETER V339 coarse GFS GPS transport and durable gate RED
+on:
+  push:
+    branches: ['integration/dalveter-v339-gfs-gps-transport-gate-red-20270101']
+    paths: ['.github/workflows/petro-v339-gfs-gps-transport-gate-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify-red:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '84126a05c4668d05d378612511e904cac3dbc07d' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin synthetic GPS test and fail-closed seams
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 84126a05c4668d05d378612511e904cac3dbc07d
+          test "$(git rev-parse HEAD^^^)" = d4fcd32a47917c782c024c6d940871b48dfb16c4
+          git checkout --detach 84126a05c4668d05d378612511e904cac3dbc07d
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/V339GfsGpsTransportGateTest.kt)" = 06ffc16f526551b2e3b1698b1803107059466362
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalPointTransport.kt)" = e063f2161c5b3fb6a94093293f90ad88fef59b63
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/DynamicalRequestGate.kt)" = 6d120b0ce960ad1d017324ca451af052624ca7bf
+      - name: Five synthetic tests, exact three expected assertion failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --console=plain -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false -PdalveterReleaseV1=true -PdalveterReleaseNext=true -PdalveterWeatherGatewayGpsEnabled=false -PdalveterWeatherGatewayHost= -PdalveterWeatherDirectGfsEnabled=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.data.weather.V339GfsGpsTransportGateTest || rc=$?
+          python3 - "$rc" <<'PY'
+          import sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1,files
+          root=ET.parse(files[0]).getroot()
+          assert root.get('tests')=='5' and root.get('failures')=='3' and root.get('errors')=='0' and root.get('skipped')=='0',root.attrib
+          failed={c.get('name') for c in root.findall('testcase') if c.find('failure') is not None}
+          assert failed=={'exactFixedEndpointAndQueryContainsOnlyCoarseCell','durableGpsAdmissionNeverPersistsCoordinatesAndSharesGlobalGate','providerGpsBackoffAlsoStopsRegionAdmissionAndNeverShortens'},failed
+          assert all(c.find('failure').get('type')=='java.lang.AssertionError' for c in root.findall('testcase') if c.get('name') in failed)
+          assert sys.argv[1]!='0'
+          print('V339_EXPECTED_RED exact5 failed3 expectedAssertions1 fakeHttps1 noRealGps1 noPackaging1')
+          PY
+          test ! -d app/build/outputs/apk
