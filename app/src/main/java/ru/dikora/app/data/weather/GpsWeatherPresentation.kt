@@ -18,9 +18,19 @@ internal fun gpsWeatherPresentation(
     if (currentCell != null && available.cell != currentCell) return null
     if (currentCell == null && (!allowLastSaved || !available.savedOnly)) return null
     val forecast = available.forecast
-    if (!forecast.belongsTo(available.cell.location(forecast.fetchedAt)) || forecast.metCache == null ||
-        forecast.sourceName != MetForecastAdapter.SOURCE || forecast.attribution != MetForecastAdapter.CREDIT ||
+    if (!forecast.belongsTo(available.cell.location(forecast.fetchedAt)) ||
         !forecastCacheUsable(forecast, now)) return null
+    val correctProvider = when (available.cell.kind) {
+        WeatherGpsCellKind.MET -> forecast.metCache != null && forecast.gfsCache == null &&
+            forecast.sourceName == MetForecastAdapter.SOURCE && forecast.attribution == MetForecastAdapter.CREDIT
+        WeatherGpsCellKind.GFS -> forecast.gfsCache?.let { meta ->
+            forecast.metCache == null && forecast.sourceName == GFS_SOURCE_NAME &&
+                forecast.attribution == GFS_ATTRIBUTION && forecast.gfsProvenanceValid() &&
+                meta.gridLatitude == available.cell.latitudeKey.toDouble() &&
+                meta.gridLongitude == available.cell.longitudeKey.toDouble()
+        } == true
+    }
+    if (!correctProvider) return null
     val stale = !forecastMayServeWithoutRequest(forecast, now)
     val sample = if (stale) forecast.hourly.lastOrNull { it.time <= now && forecastPointHasData(it) }
         else forecast.nearbySample(now)?.point
