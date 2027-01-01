@@ -125,6 +125,15 @@ internal fun DalveterLicensesDialog(onDismiss: () -> Unit) {
                                 Text(licenseTitles.getValue(file))
                             }
                         }
+                        if (current.title == "Погода и астрономия") item {
+                            Column {
+                                Text("Ощущаемая температура · расчёт охлаждения ветром", style = MaterialTheme.typography.titleSmall)
+                                Text("Знак ≈ означает локальную оценку по температуре воздуха и ветру на высоте 10 м. Показатель рассчитывается только для подходящих холодных условий; это не измерение и не исходное поле прогноза.", style = MaterialTheme.typography.bodySmall)
+                                CreditLink("Формула (Environment and Climate Change Canada)", "https://climate.weather.gc.ca/glossary_e.html")
+                                CreditLink("Границы применимости (NOAA NWS)", "https://www.weather.gov/safety/cold-faqs")
+                                HorizontalDivider()
+                            }
+                        }
                         items(entries.orEmpty()) { entry ->
                             Column {
                                 Text(entry.title, style = MaterialTheme.typography.titleSmall)
