@@ -1,0 +1,131 @@
+{
+  "revision": 226,
+  "facts": [
+    {
+      "articleId": "animal-siberian-musk-deer",
+      "scientificName": "Moschus moschiferus",
+      "category": "MAMMALS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Задние ноги длиннее передних, поэтому крестец выше плеч. Рогов нет у обоих полов.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Moschus_moschiferus/",
+      "sourceSha256": "ddd047f531c4c6e8fe96e6dc6d1ca693b6aa09de8711cf4d43ba7b965e22cec8",
+      "evidenceMarker": "Neither sex has antlers.",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-tarbagan",
+      "scientificName": "Marmota sibirica",
+      "category": "MAMMALS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Коренастое туловище, короткие лапы, густой бурый мех и пушистый хвост.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Marmota_sibirica/",
+      "sourceSha256": "b81379999b277633404d70b096f9ac5c84ea021fe0fb18081e12e5750d6b2002",
+      "evidenceMarker": "stout bodies and short limbs",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-tarbagan",
+      "scientificName": "Marmota sibirica",
+      "category": "MAMMALS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 50–60 см, масса 6–8 кг.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Marmota_sibirica/",
+      "sourceSha256": "b81379999b277633404d70b096f9ac5c84ea021fe0fb18081e12e5750d6b2002",
+      "evidenceMarker": "weigh between 6 and 8 kg and measure 50 to 60 cm in length",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-tiger",
+      "scientificName": "Panthera tigris",
+      "category": "MAMMALS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Рыжеватая шерсть с вертикальными чёрными полосами; горло, живот и внутренняя сторона лап светлые.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Panthera_tigris/",
+      "sourceSha256": "af8adf5cfc9be99b9857bf9621ea557f3fbb39f3c49e6ca5e9691572cddaa93a",
+      "evidenceMarker": "Tigers have a reddish-orange coat with vertical black stripes",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-leopard",
+      "scientificName": "Panthera pardus",
+      "category": "MAMMALS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Удлинённое тело, округлые уши; на туловище тёмные розетки, на морде и лапах отдельные пятна.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Panthera_pardus/",
+      "sourceSha256": "d95cbdc11d012b3164fc353d5f85cb5e00375c6531305725f9d929ddded9f47d",
+      "evidenceMarker": "Their body is covered with black rosettes",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-siberian-ibex",
+      "scientificName": "Capra sibirica",
+      "category": "MAMMALS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Плотное телосложение и короткая шея; дугообразные рога с поперечными выступами.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Capra_sibirica/",
+      "sourceSha256": "5222cf40a4a5abea311e71098a4f7133cd6b41bb0bb42d8bdf326ec99d16bc34",
+      "evidenceMarker": "anterior surface of Siberian ibex horns are segmented by transverse ridges",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-siberian-ibex",
+      "scientificName": "Capra sibirica",
+      "category": "MAMMALS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела взрослых самцов 130–165 см, масса 80–100 кг; самки мельче.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Capra_sibirica/",
+      "sourceSha256": "5222cf40a4a5abea311e71098a4f7133cd6b41bb0bb42d8bdf326ec99d16bc34",
+      "evidenceMarker": "Mass is 80 to 100 kg in males and 30 to 40 kg in females",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-caspian-seal",
+      "scientificName": "Pusa caspica",
+      "category": "MAMMALS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Серая окраска с пятнами и более светлым брюхом; ласты сравнительно короткие.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Pusa_caspica/",
+      "sourceSha256": "cce67a712d43a10836702990bddd00a515d837f91d61549e7bca4a28310d9392",
+      "evidenceMarker": "Both males and females have relatively short flippers",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-caspian-seal",
+      "scientificName": "Pusa caspica",
+      "category": "MAMMALS",
+      "key": "NATURE_SIZE",
+      "value": "Взрослые самцы достигают примерно 1,5 м, самки — 1,4 м.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Pusa_caspica/",
+      "sourceSha256": "cce67a712d43a10836702990bddd00a515d837f91d61549e7bca4a28310d9392",
+      "evidenceMarker": "Males grow to 1.5 meters in length",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-snow-leopard-irbis",
+      "scientificName": "Panthera uncia",
+      "category": "MAMMALS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Густая сероватая шерсть с тёмными розетками и пятнами, длинный пушистый хвост.",
+      "sourceUrl": "https://www.catsg.org/living-species-snowleopard",
+      "sourceSha256": "1f51ff5f8a5ca4584ab273f3973d8e957a45ad10c95a168e3d77d43647e332b3",
+      "evidenceMarker": "Its fur is white-grey or grey-brown, patterned with dark grey or black spots and rosettes",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "mammal-snow-leopard-irbis",
+      "scientificName": "Panthera uncia",
+      "category": "MAMMALS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 90–120 см, масса 30–50 кг.",
+      "sourceUrl": "https://www.catsg.org/living-species-snowleopard",
+      "sourceSha256": "1f51ff5f8a5ca4584ab273f3973d8e957a45ad10c95a168e3d77d43647e332b3",
+      "evidenceMarker": "Body Length 90 - 120 cm",
+      "checkedOn": "2027-01-02"
+    }
+  ],
+  "domainBindings": 2064,
+  "photoRecords": 1489,
+  "sourceReceiptSha256": "a7b6eac75dd1add36f6f87e3d7f59b3a62505db4140c1e0d7c3a1427fa6f3edf",
+  "catalogSHA256": "032c4d1fd329ed842af061eb5bfddb91d34a66bad2a97530f45c6330e58cf6c8",
+  "scope": "Natural morphology and broad dimensions only. No locations, collection, hunting or legal guidance."
+}

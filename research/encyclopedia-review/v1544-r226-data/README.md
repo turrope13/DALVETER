@@ -1,0 +1,1 @@
+R226 candidate: 11 independently checked neutral morphological and dimension facts for seven mammal species; 78/79 mammal articles have descriptive fields, 2064 domain bindings. 1489 photos unchanged. Local 7/7 route tests. No APK.
