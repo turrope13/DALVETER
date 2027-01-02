@@ -1,0 +1,501 @@
+{
+  "revision": 173,
+  "photos": 1254,
+  "covers": 910,
+  "factsTotal": 1448,
+  "photoCounts": {
+    "3": 132,
+    "2": 80,
+    "1": 698,
+    "0": 98
+  },
+  "photoRecords": [
+    {
+      "index": 2,
+      "articleId": "safety-ice-thaw",
+      "sourceTaxon": "Ice drifting on the Northern Dvina River",
+      "receipt": {
+        "articleId": "safety-ice-thaw",
+        "scientificName": null,
+        "sourceTaxon": "Ice drifting on the Northern Dvina River",
+        "fileName": "Ice drifting on the Northern Dvina River.jpg",
+        "index": 2,
+        "description": "Ледоход на Северной Двине; архивная фотография.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ice_drifting_on_the_Northern_Dvina_River.jpg",
+        "oldid": 1035303446,
+        "author": "Yulia Kolosova",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Ice_drifting_on_the_Northern_Dvina_River.jpg",
+        "sourceSHA1": "d3ba1c528fa7edfc2b6fb0c09232128ab63dad61",
+        "originalBytes": 6094922,
+        "originalDimensions": [
+          5352,
+          3403
+        ],
+        "file": "commons-02.webp",
+        "originalSHA256": "4e5faf7b697b9a15cc5fce87160f989bd772ade58144a94b10ac1e11ab7a1297",
+        "derivativeSha256": "78b6ac621d36692a3bc94cd90aed6c3c639f020ff775aafce5dfab54b1f58601",
+        "derivativeDimensions": [
+          1600,
+          1017
+        ],
+        "derivativeBytes": 424822,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "78b6ac621d36692a3bc94cd90aed6c3c639f020ff775aafce5dfab54b1f58601",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/78b6ac621d36692a3bc94cd90aed6c3c639f020ff775aafce5dfab54b1f58601.webp",
+        "sha256": "78b6ac621d36692a3bc94cd90aed6c3c639f020ff775aafce5dfab54b1f58601",
+        "author": "Yulia Kolosova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ice_drifting_on_the_Northern_Dvina_River.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Ice_drifting_on_the_Northern_Dvina_River.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пример условий на архивном снимке. Ледоход на Северной Двине; архивная фотография.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1f1152bc8bc88a23425d8a3c25fb144a2afb497fa4d37f111d4f4f965bbe7060.webp",
+            "sha256": "1f1152bc8bc88a23425d8a3c25fb144a2afb497fa4d37f111d4f4f965bbe7060",
+            "author": "А.Н. Рудой / Heljqfy at Russian Wikipedia / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%B4%D0%BE%D1%85%D0%BE%D0%B4.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/%D0%9B%D0%B5%D0%B4%D0%BE%D1%85%D0%BE%D0%B4.jpg",
+            "license": "CC-BY-SA-3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "description": "Пример условий на архивном снимке. Весенний ледоход на Томи; архивная фотография.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/eb3e52c29a5709a32ba7a976d7300de6ec97baff75aa92563ca3808a04a85f13.webp",
+            "sha256": "eb3e52c29a5709a32ba7a976d7300de6ec97baff75aa92563ca3808a04a85f13",
+            "author": "Кравцов Андрей Эдуардович / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%92%D0%BE%D0%BB%D0%B3%D0%B5.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%92%D0%BE%D0%BB%D0%B3%D0%B5.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Пример условий на архивном снимке. Ледоход на Волге; архивная фотография.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "safety-ice-thaw",
+      "sourceTaxon": "Западной Сибири",
+      "receipt": {
+        "articleId": "safety-ice-thaw",
+        "scientificName": null,
+        "sourceTaxon": "Западной Сибири",
+        "fileName": "Ледоход.jpg",
+        "index": 1,
+        "description": "Весенний ледоход на Томи; архивная фотография.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "Heljqfy at Russian Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%B4%D0%BE%D1%85%D0%BE%D0%B4.jpg",
+        "oldid": 1117192996,
+        "author": "А.Н. Рудой",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/%D0%9B%D0%B5%D0%B4%D0%BE%D1%85%D0%BE%D0%B4.jpg",
+        "sourceSHA1": "6ae48c68adac9714d4884859c288445d8058c559",
+        "originalBytes": 4281486,
+        "originalDimensions": [
+          3282,
+          2466
+        ],
+        "file": "commons-01.webp",
+        "originalSHA256": "0648df53d75136a43fb7a279bba30107c54c7472327065db1fcdb49f34855ff1",
+        "derivativeSha256": "1f1152bc8bc88a23425d8a3c25fb144a2afb497fa4d37f111d4f4f965bbe7060",
+        "derivativeDimensions": [
+          1280,
+          962
+        ],
+        "derivativeBytes": 482028,
+        "quality": 85,
+        "edge": 1280
+      },
+      "newSHA256": "1f1152bc8bc88a23425d8a3c25fb144a2afb497fa4d37f111d4f4f965bbe7060",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1f1152bc8bc88a23425d8a3c25fb144a2afb497fa4d37f111d4f4f965bbe7060.webp",
+        "sha256": "1f1152bc8bc88a23425d8a3c25fb144a2afb497fa4d37f111d4f4f965bbe7060",
+        "author": "А.Н. Рудой / Heljqfy at Russian Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B5%D0%B4%D0%BE%D1%85%D0%BE%D0%B4.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/%D0%9B%D0%B5%D0%B4%D0%BE%D1%85%D0%BE%D0%B4.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Пример условий на архивном снимке. Весенний ледоход на Томи; архивная фотография.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 0,
+      "articleId": "safety-ice-thaw",
+      "sourceTaxon": "Ice drift on the Volga",
+      "receipt": {
+        "articleId": "safety-ice-thaw",
+        "scientificName": null,
+        "sourceTaxon": "Ice drift on the Volga",
+        "fileName": "Весенний лед на Волге.jpg",
+        "index": 0,
+        "description": "Ледоход на Волге; архивная фотография.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%92%D0%BE%D0%BB%D0%B3%D0%B5.jpg",
+        "oldid": 931348028,
+        "author": "Кравцов Андрей Эдуардович",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%92%D0%BE%D0%BB%D0%B3%D0%B5.jpg",
+        "sourceSHA1": "a2c27dd731654e4737653b7587ead2aec85978a1",
+        "originalBytes": 3745931,
+        "originalDimensions": [
+          2304,
+          3456
+        ],
+        "file": "commons-00.webp",
+        "originalSHA256": "acb1746d59ab42a58479de53f9a069fa3f0e5547f8c840c09859721f9fd18564",
+        "derivativeSha256": "eb3e52c29a5709a32ba7a976d7300de6ec97baff75aa92563ca3808a04a85f13",
+        "derivativeDimensions": [
+          1067,
+          1600
+        ],
+        "derivativeBytes": 164048,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "eb3e52c29a5709a32ba7a976d7300de6ec97baff75aa92563ca3808a04a85f13",
+      "dHashDistances": [
+        37,
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/eb3e52c29a5709a32ba7a976d7300de6ec97baff75aa92563ca3808a04a85f13.webp",
+        "sha256": "eb3e52c29a5709a32ba7a976d7300de6ec97baff75aa92563ca3808a04a85f13",
+        "author": "Кравцов Андрей Эдуардович / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%92%D0%BE%D0%BB%D0%B3%D0%B5.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D0%B4_%D0%BD%D0%B0_%D0%92%D0%BE%D0%BB%D0%B3%D0%B5.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пример условий на архивном снимке. Ледоход на Волге; архивная фотография.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "safety-thunderstorm-trip",
+      "sourceTaxon": "Clouds over the steppe",
+      "receipt": {
+        "articleId": "safety-thunderstorm-trip",
+        "scientificName": null,
+        "sourceTaxon": "Clouds over the steppe",
+        "fileName": "Непогода в степи.jpg",
+        "index": 4,
+        "description": "Грозовые облака над степью.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%BF%D0%BE%D0%B3%D0%BE%D0%B4%D0%B0_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B8.jpg",
+        "oldid": 968330745,
+        "author": "Ted.ns",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/%D0%9D%D0%B5%D0%BF%D0%BE%D0%B3%D0%BE%D0%B4%D0%B0_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B8.jpg",
+        "sourceSHA1": "085fb1ab7d0299c3dc3eda0972ca069d21464ca3",
+        "originalBytes": 7953596,
+        "originalDimensions": [
+          5506,
+          3671
+        ],
+        "file": "commons-04.webp",
+        "originalSHA256": "f1bb90c57e11328205e180d4e7b3d8e1647e262acaff5c27eed6b1f5181893c7",
+        "derivativeSha256": "8429cfe597f26bd8436b0c260150ee0592c207cdc0bdd321d70a536ab3fb6363",
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 114144,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8429cfe597f26bd8436b0c260150ee0592c207cdc0bdd321d70a536ab3fb6363",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/8429cfe597f26bd8436b0c260150ee0592c207cdc0bdd321d70a536ab3fb6363.webp",
+        "sha256": "8429cfe597f26bd8436b0c260150ee0592c207cdc0bdd321d70a536ab3fb6363",
+        "author": "Ted.ns / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%BF%D0%BE%D0%B3%D0%BE%D0%B4%D0%B0_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B8.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/%D0%9D%D0%B5%D0%BF%D0%BE%D0%B3%D0%BE%D0%B4%D0%B0_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B8.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пример условий на архивном снимке. Грозовые облака над степью.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/654d1fd45c269b535599acec94da2662dffe2db295dfd34d5f4a09d30fe605ab.webp",
+            "sha256": "654d1fd45c269b535599acec94da2662dffe2db295dfd34d5f4a09d30fe605ab",
+            "author": "Ганжа Константин / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%83%D1%80%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%82%D0%B5%D0%BF%D1%8C._%D0%93%D1%80%D0%BE%D0%B7%D0%B0.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%9A%D1%83%D1%80%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%82%D0%B5%D0%BF%D1%8C._%D0%93%D1%80%D0%BE%D0%B7%D0%B0.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример условий на архивном снимке. Гроза над Курайской степью.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/7214161dd7eca4fd18e97a45989051aabba652312f4ee3ac8a0267fcfde45d71.webp",
+            "sha256": "7214161dd7eca4fd18e97a45989051aabba652312f4ee3ac8a0267fcfde45d71",
+            "author": "Юрина Татьяна / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5_%D1%82%D1%83%D1%87%D0%B8.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/%D0%93%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5_%D1%82%D1%83%D1%87%D0%B8.jpg",
+            "license": "CC0-1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "description": "Пример условий на архивном снимке. Грозовые облака, Пензенская область.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "safety-thunderstorm-trip",
+      "sourceTaxon": "Kurai steppe",
+      "receipt": {
+        "articleId": "safety-thunderstorm-trip",
+        "scientificName": null,
+        "sourceTaxon": "Kurai steppe",
+        "fileName": "Курайская степь. Гроза.jpg",
+        "index": 5,
+        "description": "Гроза над Курайской степью.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%83%D1%80%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%82%D0%B5%D0%BF%D1%8C._%D0%93%D1%80%D0%BE%D0%B7%D0%B0.jpg",
+        "oldid": 857445106,
+        "author": "Ганжа Константин",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%9A%D1%83%D1%80%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%82%D0%B5%D0%BF%D1%8C._%D0%93%D1%80%D0%BE%D0%B7%D0%B0.jpg",
+        "sourceSHA1": "a285928cce7b9dbd29b91642b75ae487379247c5",
+        "originalBytes": 3883191,
+        "originalDimensions": [
+          2375,
+          1581
+        ],
+        "file": "commons-05.webp",
+        "originalSHA256": "939f4c3b8964cde18cba80de961d62c6ea1adb44dc3f2c92de36ad53e3e4de30",
+        "derivativeSha256": "654d1fd45c269b535599acec94da2662dffe2db295dfd34d5f4a09d30fe605ab",
+        "derivativeDimensions": [
+          1280,
+          852
+        ],
+        "derivativeBytes": 487420,
+        "quality": 90,
+        "edge": 1280
+      },
+      "newSHA256": "654d1fd45c269b535599acec94da2662dffe2db295dfd34d5f4a09d30fe605ab",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/654d1fd45c269b535599acec94da2662dffe2db295dfd34d5f4a09d30fe605ab.webp",
+        "sha256": "654d1fd45c269b535599acec94da2662dffe2db295dfd34d5f4a09d30fe605ab",
+        "author": "Ганжа Константин / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%83%D1%80%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%82%D0%B5%D0%BF%D1%8C._%D0%93%D1%80%D0%BE%D0%B7%D0%B0.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%9A%D1%83%D1%80%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%82%D0%B5%D0%BF%D1%8C._%D0%93%D1%80%D0%BE%D0%B7%D0%B0.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Гроза над Курайской степью.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "safety-thunderstorm-trip",
+      "sourceTaxon": "Пензенской области",
+      "receipt": {
+        "articleId": "safety-thunderstorm-trip",
+        "scientificName": null,
+        "sourceTaxon": "Пензенской области",
+        "fileName": "Грозовые тучи.jpg",
+        "index": 3,
+        "description": "Грозовые облака, Пензенская область.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5_%D1%82%D1%83%D1%87%D0%B8.jpg",
+        "oldid": 1324240064,
+        "author": "Юрина Татьяна",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/%D0%93%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5_%D1%82%D1%83%D1%87%D0%B8.jpg",
+        "sourceSHA1": "ba26355af2bcc307c2ee43a9b25a8142f0ca79cb",
+        "originalBytes": 998811,
+        "originalDimensions": [
+          2838,
+          1185
+        ],
+        "file": "commons-03.webp",
+        "originalSHA256": "59e132f448d93600416a58b6966906e11f12b0d9655676e5d661df2d018eae76",
+        "derivativeSha256": "7214161dd7eca4fd18e97a45989051aabba652312f4ee3ac8a0267fcfde45d71",
+        "derivativeDimensions": [
+          1600,
+          668
+        ],
+        "derivativeBytes": 35524,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "7214161dd7eca4fd18e97a45989051aabba652312f4ee3ac8a0267fcfde45d71",
+      "dHashDistances": [
+        18,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7214161dd7eca4fd18e97a45989051aabba652312f4ee3ac8a0267fcfde45d71.webp",
+        "sha256": "7214161dd7eca4fd18e97a45989051aabba652312f4ee3ac8a0267fcfde45d71",
+        "author": "Юрина Татьяна / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5_%D1%82%D1%83%D1%87%D0%B8.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/%D0%93%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D1%8B%D0%B5_%D1%82%D1%83%D1%87%D0%B8.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Пример условий на архивном снимке. Грозовые облака, Пензенская область.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "guide-autumn-forest-visibility",
+      "sourceTaxon": "Moscow region, Russia",
+      "receipt": {
+        "articleId": "guide-autumn-forest-visibility",
+        "scientificName": null,
+        "sourceTaxon": "Moscow region, Russia",
+        "fileName": "Foggy autumn forest in the morning 2.jpg",
+        "index": 6,
+        "description": "Туман в осеннем лесу, Московская область.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "© Sergey Pesterev / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Foggy_autumn_forest_in_the_morning_2.jpg",
+        "oldid": 1255656045,
+        "author": "Sergey Pesterev",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Foggy_autumn_forest_in_the_morning_2.jpg",
+        "sourceSHA1": "ffa4cedb40b7d8deb800bdcd90544b2672e2731a",
+        "originalBytes": 11025020,
+        "originalDimensions": [
+          3602,
+          5398
+        ],
+        "file": "commons-06.webp",
+        "originalSHA256": "46b3d48383b931f8bb7294cc83a6084500f68ee4c7cf82a4f841de0baf5e1ea2",
+        "derivativeSha256": "85269aa628e33f90bb7a9a9f8a07152b3acef1107ca9fade42e2731a81954527",
+        "derivativeDimensions": [
+          1068,
+          1600
+        ],
+        "derivativeBytes": 486388,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "85269aa628e33f90bb7a9a9f8a07152b3acef1107ca9fade42e2731a81954527",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/85269aa628e33f90bb7a9a9f8a07152b3acef1107ca9fade42e2731a81954527.webp",
+        "sha256": "85269aa628e33f90bb7a9a9f8a07152b3acef1107ca9fade42e2731a81954527",
+        "author": "© Sergey Pesterev / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Foggy_autumn_forest_in_the_morning_2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Foggy_autumn_forest_in_the_morning_2.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Туман в осеннем лесу, Московская область.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/a92a0ddfadb1d0d995beae8c4ff3eba3ae3614e43d16c30d66040bc21edbaad6.webp",
+            "sha256": "a92a0ddfadb1d0d995beae8c4ff3eba3ae3614e43d16c30d66040bc21edbaad6",
+            "author": "Victor Gleim / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:North_Shore_of_Neva_Gulf_-_Autumn_Path.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/North_Shore_of_Neva_Gulf_-_Autumn_Path.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример условий на архивном снимке. Осенняя лесная тропа, берег Невской губы.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1152 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "guide-autumn-forest-visibility",
+      "sourceTaxon": "North Shore of Neva Gulf",
+      "receipt": {
+        "articleId": "guide-autumn-forest-visibility",
+        "scientificName": null,
+        "sourceTaxon": "North Shore of Neva Gulf",
+        "fileName": "North Shore of Neva Gulf - Autumn Path.jpg",
+        "index": 8,
+        "description": "Осенняя лесная тропа, берег Невской губы.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:North_Shore_of_Neva_Gulf_-_Autumn_Path.jpg",
+        "oldid": 876281783,
+        "author": "Victor Gleim",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/North_Shore_of_Neva_Gulf_-_Autumn_Path.jpg",
+        "sourceSHA1": "1c7fd35913d3c2625eedc12aca7046a7db19faa9",
+        "originalBytes": 13532885,
+        "originalDimensions": [
+          3840,
+          2560
+        ],
+        "file": "commons-08.webp",
+        "originalSHA256": "42e55a2bedd357e983f84ac0c3604217578bcc3852e964ad64dfaad73a3b28f2",
+        "derivativeSha256": "a92a0ddfadb1d0d995beae8c4ff3eba3ae3614e43d16c30d66040bc21edbaad6",
+        "derivativeDimensions": [
+          1152,
+          768
+        ],
+        "derivativeBytes": 494184,
+        "quality": 88,
+        "edge": 1152
+      },
+      "newSHA256": "a92a0ddfadb1d0d995beae8c4ff3eba3ae3614e43d16c30d66040bc21edbaad6",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a92a0ddfadb1d0d995beae8c4ff3eba3ae3614e43d16c30d66040bc21edbaad6.webp",
+        "sha256": "a92a0ddfadb1d0d995beae8c4ff3eba3ae3614e43d16c30d66040bc21edbaad6",
+        "author": "Victor Gleim / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:North_Shore_of_Neva_Gulf_-_Autumn_Path.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/North_Shore_of_Neva_Gulf_-_Autumn_Path.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Осенняя лесная тропа, берег Невской губы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Eight genuine photographs from Russian sources for three safety and guide articles. Exact source SHA1, license, author and mandatory attribution retained; visible watermark preserved. Index 7 rejected (building dominant, forest title misleading). Archive caption is explicit; image does not imply current weather/ice safety."
+}
