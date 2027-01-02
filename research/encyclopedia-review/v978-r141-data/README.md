@@ -1,0 +1,1 @@
+R141 candidate: Fourteen high-resolution, visually reviewed first covers, exact licensed iNaturalist photo metadata and original-byte receipts. All 1264 source bindings locally exact; no location claims. No APK.
