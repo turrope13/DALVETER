@@ -1,0 +1,1413 @@
+{
+  "revision": 250,
+  "photos": 1587,
+  "covers": 940,
+  "domainBindings": 2182,
+  "photoCounts": {
+    "3": 281,
+    "2": 85,
+    "1": 574,
+    "0": 68
+  },
+  "photoRecords": [
+    {
+      "articleId": "plants-marsh-cinquefoil",
+      "scientificName": "Comarum palustre",
+      "receipt": {
+        "articleId": "plants-marsh-cinquefoil",
+        "index": 0,
+        "photoId": 289270832,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1421155,
+        "originalSHA1": "983ce1a0e85c58aa615f5d5ed4302f2090e820f1",
+        "originalSHA256": "38bdfcdbe81c161b03e2769bd0af29528cef5e996b274644ac704ff3f70663a7",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 260064,
+        "derivativeSha256": "62d4b0c2cf3f34628283f91539231bbe85f556f2404020edfaebfd4d47ce23ea",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-marsh-cinquefoil",
+        "scientificName": "Comarum palustre",
+        "taxonId": 62213,
+        "photoId": 289270832,
+        "photoSource": "https://www.inaturalist.org/photos/289270832",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) arthur_haendler, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/289270832/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/289270832/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "previewDHash": "de356dcfb33390f9",
+        "previewSha256": "904a8484986491725954a408ca0a91775ecb43efe1db7dd38d1aaa12bb2023c2",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/62d4b0c2cf3f34628283f91539231bbe85f556f2404020edfaebfd4d47ce23ea.webp",
+        "sha256": "62d4b0c2cf3f34628283f91539231bbe85f556f2404020edfaebfd4d47ce23ea",
+        "author": "arthur_haendler / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/289270832",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/289270832/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сабельник болотный: Раскрытые цветки, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ]
+    },
+    {
+      "articleId": "plants-marsh-cinquefoil",
+      "scientificName": "Comarum palustre",
+      "receipt": {
+        "articleId": "plants-marsh-cinquefoil",
+        "index": 2,
+        "photoId": 604089335,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 663424,
+        "originalSHA1": "9e12ddb3b05f0a63efe7eb2d3bbf1f2418817fe8",
+        "originalSHA256": "f6af98239645db6be18c947e2b85dea35e2634e68a66d86d725e35f1a7412914",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          1532,
+          2048
+        ],
+        "derivativeDimensions": [
+          1197,
+          1600
+        ],
+        "derivativeBytes": 377512,
+        "derivativeSha256": "be171d6219d1acfbccc92a3f8b55507a20b835741a55430c7f113b60a8e467a0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-marsh-cinquefoil",
+        "scientificName": "Comarum palustre",
+        "taxonId": 62213,
+        "photoId": 604089335,
+        "photoSource": "https://www.inaturalist.org/photos/604089335",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Patrice Dupont, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/604089335/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/604089335/original.jpg",
+        "width": 1532,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "previewDHash": "cda9d19a1cc4d90c",
+        "previewSha256": "8ebdc460148ad50106f19b4117de344566a59cfae370b17be4a52ecfe5a4fb67",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/be171d6219d1acfbccc92a3f8b55507a20b835741a55430c7f113b60a8e467a0.webp",
+        "sha256": "be171d6219d1acfbccc92a3f8b55507a20b835741a55430c7f113b60a8e467a0",
+        "author": "Patrice Dupont / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/604089335",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/604089335/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сабельник болотный: Общий вид растения, листья и несколько цветков.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        39,
+        38
+      ]
+    },
+    {
+      "articleId": "plants-orchard-grass",
+      "scientificName": "Dactylis glomerata",
+      "receipt": {
+        "articleId": "plants-orchard-grass",
+        "index": 4,
+        "photoId": 569096731,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 418408,
+        "originalSHA1": "51d80962004299388450589134f50b23b58f7341",
+        "originalSHA256": "35a27aef2b5f72d87ce56b3f3f68964edc2e852ea11cbef6a4f96c100d7e274f",
+        "previewDHashDistance": 0,
+        "file": "inat-04.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 151614,
+        "derivativeSha256": "4ec13d339ad994838e9a46218b7da8de63208592b0bb2038bf62739af17c8b81",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-orchard-grass",
+        "scientificName": "Dactylis glomerata",
+        "taxonId": 52720,
+        "photoId": 569096731,
+        "photoSource": "https://www.inaturalist.org/photos/569096731",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/569096731/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/569096731/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 4,
+        "previewDHash": "ac81436626ae96b6",
+        "previewSha256": "f3f65d35d58bae4ba3fdb16a21815beb3bd8587758832c3cc7ef9c493e757331",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/4ec13d339ad994838e9a46218b7da8de63208592b0bb2038bf62739af17c8b81.webp",
+        "sha256": "4ec13d339ad994838e9a46218b7da8de63208592b0bb2038bf62739af17c8b81",
+        "author": "zebedeugalinha / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/569096731",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/569096731/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ежа сборная: Крупный план соцветия.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ]
+    },
+    {
+      "articleId": "plants-orchard-grass",
+      "scientificName": "Dactylis glomerata",
+      "receipt": {
+        "articleId": "plants-orchard-grass",
+        "index": 5,
+        "photoId": 76630030,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2514893,
+        "originalSHA1": "175f11eceae4c6b7a072378c9b84c9d39de9c278",
+        "originalSHA256": "b0f1eb6f08fab599cafa74c07f31a1fe3e888a62702ce74c3d383a0b8d7466a0",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          1345,
+          2048
+        ],
+        "derivativeDimensions": [
+          1051,
+          1600
+        ],
+        "derivativeBytes": 387488,
+        "derivativeSha256": "6540b37b16d22930722fb6eb72276125da0001cefefeb4ad4897015646b3bc60",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-orchard-grass",
+        "scientificName": "Dactylis glomerata",
+        "taxonId": 52720,
+        "photoId": 76630030,
+        "photoSource": "https://www.inaturalist.org/photos/76630030",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Oleg Kosterin, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/76630030/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/76630030/original.jpg",
+        "width": 1345,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "previewDHash": "667cb474716ece4e",
+        "previewSha256": "b09ffcd02080bd8ebcaaf6fdeb3f89e25a72844cec890d4e6b163ff38466468c",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/6540b37b16d22930722fb6eb72276125da0001cefefeb4ad4897015646b3bc60.webp",
+        "sha256": "6540b37b16d22930722fb6eb72276125da0001cefefeb4ad4897015646b3bc60",
+        "author": "Oleg Kosterin / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/76630030",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/76630030/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ежа сборная: Общий вид группы растений.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        36,
+        35
+      ]
+    },
+    {
+      "articleId": "plants-lady-fern",
+      "scientificName": "Athyrium filix-femina",
+      "receipt": {
+        "articleId": "plants-lady-fern",
+        "index": 14,
+        "photoId": 246841138,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 570270,
+        "originalSHA1": "110061bf30110b3522aca4a0e0c90bfccc899964",
+        "originalSHA256": "727aa70da5a130a145c78597ae8538f6a7a5f7ac3b021c2ee67e83c137a66423",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 193306,
+        "derivativeSha256": "ec318b8607082ea23f96860e09fd44850f10abc071da5c50105f1a1f7a3c93e5",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-lady-fern",
+        "scientificName": "Athyrium filix-femina",
+        "taxonId": 52669,
+        "photoId": 246841138,
+        "photoSource": "https://www.inaturalist.org/photos/246841138",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Татьяна Максимова, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/246841138/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/246841138/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "previewDHash": "908be0f0f0e8fcf0",
+        "previewSha256": "09cba9e469469afd4b41991a2b2d011da904328c67670edad30b3f9ab40a5e5d",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/ec318b8607082ea23f96860e09fd44850f10abc071da5c50105f1a1f7a3c93e5.webp",
+        "sha256": "ec318b8607082ea23f96860e09fd44850f10abc071da5c50105f1a1f7a3c93e5",
+        "author": "Татьяна Максимова / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/246841138",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/246841138/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кочедыжник женский: Нижняя сторона вайи с сорусами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        20
+      ]
+    },
+    {
+      "articleId": "plants-field-horsetail",
+      "scientificName": "Equisetum arvense",
+      "receipt": {
+        "articleId": "plants-field-horsetail",
+        "index": 16,
+        "photoId": 500564905,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2937713,
+        "originalSHA1": "c154d82381bea83220025f86062a132f07408fb6",
+        "originalSHA256": "7f7713291d42393f0ffb8ab96c3074ce753104384f68972b154bb313e5c11082",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 250864,
+        "derivativeSha256": "04ed286d086436fd95cc6a4355e94a1ad3c70fc7a4f61caf9a1da56e078c13f2",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-field-horsetail",
+        "scientificName": "Equisetum arvense",
+        "taxonId": 52724,
+        "photoId": 500564905,
+        "photoSource": "https://www.inaturalist.org/photos/500564905",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) mrdace, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/500564905/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/500564905/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "previewDHash": "d8dc850761bb9ac3",
+        "previewSha256": "ee3c066233a872bc06cb2ddc04fc25c810d7d144c1db6bd3b5b37bec8f5cecb3",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/04ed286d086436fd95cc6a4355e94a1ad3c70fc7a4f61caf9a1da56e078c13f2.webp",
+        "sha256": "04ed286d086436fd95cc6a4355e94a1ad3c70fc7a4f61caf9a1da56e078c13f2",
+        "author": "mrdace / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/500564905",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/500564905/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Хвощ полевой: Ветвистый зелёный побег крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        28
+      ]
+    },
+    {
+      "articleId": "plants-field-horsetail",
+      "scientificName": "Equisetum arvense",
+      "receipt": {
+        "articleId": "plants-field-horsetail",
+        "index": 17,
+        "photoId": 648860425,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1159778,
+        "originalSHA1": "41aaa2e3fac58ba7e2f83532574e032e69396eb7",
+        "originalSHA256": "07e3ab84d264c0b47e25c57b66f8430ebe59d1cb33547848ecbe3c638b67e6ee",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 491600,
+        "derivativeSha256": "1483c9924b4f3ecffc959e87780daa292545ee48c3cc1c2f9489bfc09a02894d",
+        "quality": 88,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-field-horsetail",
+        "scientificName": "Equisetum arvense",
+        "taxonId": 52724,
+        "photoId": 648860425,
+        "photoSource": "https://www.inaturalist.org/photos/648860425",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Scavo, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/648860425/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/648860425/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "previewDHash": "335b3240c9a52527",
+        "previewSha256": "c45f2a104eb17317842fc1a964c38a9c91e754151e436fc405c162b8c4748047",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/1483c9924b4f3ecffc959e87780daa292545ee48c3cc1c2f9489bfc09a02894d.webp",
+        "sha256": "1483c9924b4f3ecffc959e87780daa292545ee48c3cc1c2f9489bfc09a02894d",
+        "author": "Tom Scavo / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/648860425",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/648860425/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Хвощ полевой: Отдельный спороносный побег.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        37,
+        37
+      ]
+    },
+    {
+      "articleId": "plants-haircap-moss",
+      "scientificName": "Polytrichum commune",
+      "receipt": {
+        "articleId": "plants-haircap-moss",
+        "index": 18,
+        "photoId": 20330870,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 485161,
+        "originalSHA1": "b886e0c88c45f539ba75c74a943191c06f93e456",
+        "originalSHA256": "a4b81fad88973a2896fc71a695b1646ac9bbc13125df9075e66dff29a3bfcebe",
+        "previewDHashDistance": 0,
+        "file": "inat-18.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 61882,
+        "derivativeSha256": "bed15bd231568ee502ac124b265ab0e1793efc2991438f17522634c2a3b29d40",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-haircap-moss",
+        "scientificName": "Polytrichum commune",
+        "taxonId": 68293,
+        "photoId": 20330870,
+        "photoSource": "https://www.inaturalist.org/photos/20330870",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Micki Colbeck, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/20330870/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/20330870/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 18,
+        "previewDHash": "2eece4a426b4747d",
+        "previewSha256": "8c5de0dfc7ebee5a35d61ae93b75533ba19e0fd75f9fa6fae20127f801f8c096",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/bed15bd231568ee502ac124b265ab0e1793efc2991438f17522634c2a3b29d40.webp",
+        "sha256": "bed15bd231568ee502ac124b265ab0e1793efc2991438f17522634c2a3b29d40",
+        "author": "Micki Colbeck / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/20330870",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/20330870/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кукушкин лён обыкновенный: Коробочка крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33
+      ]
+    },
+    {
+      "articleId": "plants-haircap-moss",
+      "scientificName": "Polytrichum commune",
+      "receipt": {
+        "articleId": "plants-haircap-moss",
+        "index": 19,
+        "photoId": 109519514,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1101680,
+        "originalSHA1": "13a07ab14e89c863f8bed0935dd8620deffe52e7",
+        "originalSHA256": "f46e98c917055232b51b24988479549ad89f6a3e3c5a067b619b502bd90de57a",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          2048,
+          1152
+        ],
+        "derivativeDimensions": [
+          1600,
+          900
+        ],
+        "derivativeBytes": 396346,
+        "derivativeSha256": "c7b2bb5de7dcd7f67642dd8d6639403ab03ab59ef6ae535292816ece33cebeed",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-haircap-moss",
+        "scientificName": "Polytrichum commune",
+        "taxonId": 68293,
+        "photoId": 109519514,
+        "photoSource": "https://www.inaturalist.org/photos/109519514",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Zihao Wang, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/109519514/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/109519514/original.jpg",
+        "width": 2048,
+        "height": 1152,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "previewDHash": "c8f0b2da62f37d7c",
+        "previewSha256": "e12b2f155bbb7d50e17d66941282c05cf525209eefff9ead2a3979eecabffd55",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/c7b2bb5de7dcd7f67642dd8d6639403ab03ab59ef6ae535292816ece33cebeed.webp",
+        "sha256": "c7b2bb5de7dcd7f67642dd8d6639403ab03ab59ef6ae535292816ece33cebeed",
+        "author": "Zihao Wang / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/109519514",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/109519514/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кукушкин лён обыкновенный: Зелёные побеги, вид сверху.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30,
+        27
+      ]
+    },
+    {
+      "articleId": "plants-feather-moss",
+      "scientificName": "Pleurozium schreberi",
+      "receipt": {
+        "articleId": "plants-feather-moss",
+        "index": 21,
+        "photoId": 53320730,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1064680,
+        "originalSHA1": "63e30ec025f70e6f3c4f5596b4c57b427d40630c",
+        "originalSHA256": "e5eff5cc7ebed2da128000d87f05d3f2cb7ca173d4677a4da43523648d989ff2",
+        "previewDHashDistance": 0,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 322060,
+        "derivativeSha256": "6c2b190dfa30614bb424d21c91dfe75b6a1a300da782be1199205585538e69d3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-feather-moss",
+        "scientificName": "Pleurozium schreberi",
+        "taxonId": 130677,
+        "photoId": 53320730,
+        "photoSource": "https://www.inaturalist.org/photos/53320730",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Andrew Melton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/53320730/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/53320730/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "previewDHash": "5560c243663c2c9a",
+        "previewSha256": "e0968704689c5ad9964333a8e20c94001764ffbc11864d5fbc7fe59b8ea14b5d",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/6c2b190dfa30614bb424d21c91dfe75b6a1a300da782be1199205585538e69d3.webp",
+        "sha256": "6c2b190dfa30614bb424d21c91dfe75b6a1a300da782be1199205585538e69d3",
+        "author": "Andrew Melton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/53320730",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/53320730/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Плевроциум Шребера: Крупный план ветвящихся побегов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        37
+      ]
+    },
+    {
+      "articleId": "ru-gbif-3113414",
+      "scientificName": "Cirsium arvense",
+      "receipt": {
+        "articleId": "ru-gbif-3113414",
+        "index": 24,
+        "photoId": 179789027,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1812731,
+        "originalSHA1": "e3dd58b8572ab41033bb7e4bebefe2f0d0f028f6",
+        "originalSHA256": "55346988c1e328b7d196d364841215a1b5fdf58d2fbc80bfd3af1d9467fbc986",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 364608,
+        "derivativeSha256": "7dcc66944b8a9951f6ac46020b2a35311b2c8d030af1d42c966550cc488333d3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-3113414",
+        "scientificName": "Cirsium arvense",
+        "taxonId": 60132,
+        "photoId": 179789027,
+        "photoSource": "https://www.inaturalist.org/photos/179789027",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Colin Meurk, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/179789027/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/179789027/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "previewDHash": "8d8d9737ac0c0306",
+        "previewSha256": "9b89873c0c2329cadb48ee23e3d35b3eb4338008ffc29b135ed7abe9b9ebc8d7",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/7dcc66944b8a9951f6ac46020b2a35311b2c8d030af1d42c966550cc488333d3.webp",
+        "sha256": "7dcc66944b8a9951f6ac46020b2a35311b2c8d030af1d42c966550cc488333d3",
+        "author": "Colin Meurk / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/179789027",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/179789027/original.jpeg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Бодяк полевой: Молодой побег и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        41
+      ]
+    },
+    {
+      "articleId": "ru-gbif-3113414",
+      "scientificName": "Cirsium arvense",
+      "receipt": {
+        "articleId": "ru-gbif-3113414",
+        "index": 25,
+        "photoId": 178220769,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 830723,
+        "originalSHA1": "e280cfd9199faa25fdcaf22f8e59513b21498ec9",
+        "originalSHA256": "5827c8f3f678245f1bfc27b3bd06d1d5e2e20499239851888cb4736a0c3c4ee8",
+        "previewDHashDistance": 0,
+        "file": "inat-25.webp",
+        "originalDimensions": [
+          2048,
+          1371
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 113792,
+        "derivativeSha256": "b593294f6738a9c936ba52f1265878de48af5c2454ca948a89b3899a9fd90137",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-3113414",
+        "scientificName": "Cirsium arvense",
+        "taxonId": 60132,
+        "photoId": 178220769,
+        "photoSource": "https://www.inaturalist.org/photos/178220769",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/178220769/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/178220769/original.jpg",
+        "width": 2048,
+        "height": 1371,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 25,
+        "previewDHash": "3672e9e9f8717016",
+        "previewSha256": "a5fdf97a27a8b7c8f0f4d872177f1e26c3133236be8a2a8f318080d6dd83568d",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/b593294f6738a9c936ba52f1265878de48af5c2454ca948a89b3899a9fd90137.webp",
+        "sha256": "b593294f6738a9c936ba52f1265878de48af5c2454ca948a89b3899a9fd90137",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/178220769",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/178220769/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Бодяк полевой: Цветочная корзинка крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        27,
+        42
+      ]
+    },
+    {
+      "articleId": "ru-gbif-3189866",
+      "scientificName": "Acer negundo",
+      "receipt": {
+        "articleId": "ru-gbif-3189866",
+        "index": 29,
+        "photoId": 621186559,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 973609,
+        "originalSHA1": "0a4bd20366c3b7da1814f2adda9506177ca75748",
+        "originalSHA256": "9d2b4c4d5c7844133de05a76692f410f5331220381ba497f0acb934e9a8b424a",
+        "previewDHashDistance": 0,
+        "file": "inat-29.webp",
+        "originalDimensions": [
+          1371,
+          2048
+        ],
+        "derivativeDimensions": [
+          1071,
+          1600
+        ],
+        "derivativeBytes": 77216,
+        "derivativeSha256": "e30aeb370064ed9c270919a69374ffe45584f01cfd51ef21a1096207840ddf74",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-3189866",
+        "scientificName": "Acer negundo",
+        "taxonId": 47726,
+        "photoId": 621186559,
+        "photoSource": "https://www.inaturalist.org/photos/621186559",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/621186559/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/621186559/original.jpg",
+        "width": 1371,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 29,
+        "previewDHash": "3131313232323232",
+        "previewSha256": "d155d1e76d8a43ca3e5272e016c7ededaea8588533ae8f15219b3426e167eb6b",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/e30aeb370064ed9c270919a69374ffe45584f01cfd51ef21a1096207840ddf74.webp",
+        "sha256": "e30aeb370064ed9c270919a69374ffe45584f01cfd51ef21a1096207840ddf74",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/621186559",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/621186559/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Клён ясенелистный: Верхушка побега с почкой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        34
+      ]
+    },
+    {
+      "articleId": "ru-gbif-3034620",
+      "scientificName": "Aegopodium podagraria",
+      "receipt": {
+        "articleId": "ru-gbif-3034620",
+        "index": 32,
+        "photoId": 9248575,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2005445,
+        "originalSHA1": "af4fd8f4a7711e34d9b50b23dc666e69fbd5cbfa",
+        "originalSHA256": "fbde1790bd4656af37d2ab14ce2132c23c0e5dbd2ba86ce49f2a5663258f2d23",
+        "previewDHashDistance": 0,
+        "file": "inat-32.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 343856,
+        "derivativeSha256": "0855b4c73b092b5ed71a66c72833963aa1443c4496009c34b80c7c1098e5b7b6",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-3034620",
+        "scientificName": "Aegopodium podagraria",
+        "taxonId": 51741,
+        "photoId": 9248575,
+        "photoSource": "https://www.inaturalist.org/photos/9248575",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) ape, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9248575/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/9248575/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 32,
+        "previewDHash": "ac6868c4c449b110",
+        "previewSha256": "8547a46ae3707279acd03a11cbe836e1c2ff71d2c984fc4d89da016f1caa75a3",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/0855b4c73b092b5ed71a66c72833963aa1443c4496009c34b80c7c1098e5b7b6.webp",
+        "sha256": "0855b4c73b092b5ed71a66c72833963aa1443c4496009c34b80c7c1098e5b7b6",
+        "author": "ape / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/9248575",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9248575/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сныть обыкновенная: Соцветие крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2926557",
+      "scientificName": "Glechoma hederacea",
+      "receipt": {
+        "articleId": "ru-gbif-2926557",
+        "index": 33,
+        "photoId": 185978282,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1222856,
+        "originalSHA1": "846c456f0ade784eb5d9ea69f3efc87544dd67fb",
+        "originalSHA256": "9b6013999a1780e40083439443335007b088d2c9f48d0a0b59773ef892583ff8",
+        "previewDHashDistance": 0,
+        "file": "inat-33.webp",
+        "originalDimensions": [
+          2048,
+          1152
+        ],
+        "derivativeDimensions": [
+          1600,
+          900
+        ],
+        "derivativeBytes": 164786,
+        "derivativeSha256": "bf68ae9cb4270ddc51f93c7e97ac7a271e253d2a4d657501b3064c77cc7803fa",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-2926557",
+        "scientificName": "Glechoma hederacea",
+        "taxonId": 55830,
+        "photoId": 185978282,
+        "photoSource": "https://www.inaturalist.org/photos/185978282",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Gavin Slater, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/185978282/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/185978282/original.jpeg",
+        "width": 2048,
+        "height": 1152,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 33,
+        "previewDHash": "640e1b5b3abbc5c5",
+        "previewSha256": "c827c5ce22719fc0fed14b54d2d895d2657d915907c12a7413347c2f1cb7e5e8",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/bf68ae9cb4270ddc51f93c7e97ac7a271e253d2a4d657501b3064c77cc7803fa.webp",
+        "sha256": "bf68ae9cb4270ddc51f93c7e97ac7a271e253d2a4d657501b3064c77cc7803fa",
+        "author": "Gavin Slater / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/185978282",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/185978282/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Будра плющевидная: Цветок и листья крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5356704",
+      "scientificName": "Lathyrus vernus",
+      "receipt": {
+        "articleId": "ru-gbif-5356704",
+        "index": 43,
+        "photoId": 128611645,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1170897,
+        "originalSHA1": "7bc06482ad002ed74e8494e5d38cd148d88f8e6f",
+        "originalSHA256": "4ffbe8e320ec8391b7230b509f4faa62c85e84762591eef0f75cc736f5ce48f1",
+        "previewDHashDistance": 0,
+        "file": "inat-43.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 481626,
+        "derivativeSha256": "de8c32b772ff550fcc81d70db40f9b213d3bcb1484f6fd4d858bc31d7575c3db",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-5356704",
+        "scientificName": "Lathyrus vernus",
+        "taxonId": 126756,
+        "photoId": 128611645,
+        "photoSource": "https://www.inaturalist.org/photos/128611645",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Marko Tähtinen, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/128611645/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/128611645/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 43,
+        "previewDHash": "2a3d2c580905cc9a",
+        "previewSha256": "1484ec1172ba1a723aba5219e9c18348b2a4eb1cffbc2886f7d00275582a95f8",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/de8c32b772ff550fcc81d70db40f9b213d3bcb1484f6fd4d858bc31d7575c3db.webp",
+        "sha256": "de8c32b772ff550fcc81d70db40f9b213d3bcb1484f6fd4d858bc31d7575c3db",
+        "author": "Marko Tähtinen / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/128611645",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/128611645/original.jpeg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чина весенняя: Цветущие растения, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5356704",
+      "scientificName": "Lathyrus vernus",
+      "receipt": {
+        "articleId": "ru-gbif-5356704",
+        "index": 44,
+        "photoId": 286588442,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1221715,
+        "originalSHA1": "752bbd57792b69e42b464c6aad0348d2ed67bb3b",
+        "originalSHA256": "f89f328279bcd88e6464d114f77f8e7de8352e36699a2bdf9395dcafa7be1f1c",
+        "previewDHashDistance": 0,
+        "file": "inat-44.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 467368,
+        "derivativeSha256": "e244fbe9b75ea79fbebe5153826356e5f54237efcef857853b7c34ebc1d2b022",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-5356704",
+        "scientificName": "Lathyrus vernus",
+        "taxonId": 126756,
+        "photoId": 286588442,
+        "photoSource": "https://www.inaturalist.org/photos/286588442",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Katrin Simon, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/286588442/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/286588442/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 44,
+        "previewDHash": "873c7bba6c708d45",
+        "previewSha256": "fb6f796fd7fb3ffc03004e3263cdfbb44d4a710ff03e8a995d43bbac1f67c487",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/e244fbe9b75ea79fbebe5153826356e5f54237efcef857853b7c34ebc1d2b022.webp",
+        "sha256": "e244fbe9b75ea79fbebe5153826356e5f54237efcef857853b7c34ebc1d2b022",
+        "author": "Katrin Simon / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/286588442",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/286588442/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Чина весенняя: Общий вид цветущего растения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32,
+        33
+      ]
+    },
+    {
+      "articleId": "ru-gbif-3053522",
+      "scientificName": "Berteroa incana",
+      "receipt": {
+        "articleId": "ru-gbif-3053522",
+        "index": 45,
+        "photoId": 52107870,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1226160,
+        "originalSHA1": "4e3d3b9c24e58acc66cb6750fc1bb78cc7cd70a5",
+        "originalSHA256": "1ebb8fa15bdd92ee73c2a9988be56627fa6fda76cb50917365f72a5f93459863",
+        "previewDHashDistance": 0,
+        "file": "inat-45.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 125572,
+        "derivativeSha256": "c60ccac5beb649a5b6bbf13f4e0513e8cc8c51be342a5a3bdb517a7027cd1a8d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-3053522",
+        "scientificName": "Berteroa incana",
+        "taxonId": 75762,
+        "photoId": 52107870,
+        "photoSource": "https://www.inaturalist.org/photos/52107870",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/52107870/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/52107870/original.jpeg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 45,
+        "previewDHash": "c903916cf0cd2cad",
+        "previewSha256": "c02a3d5c88d3d481d720c39d874370a8bdd3ce8685573db57eeb6bd205685d7f",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/c60ccac5beb649a5b6bbf13f4e0513e8cc8c51be342a5a3bdb517a7027cd1a8d.webp",
+        "sha256": "c60ccac5beb649a5b6bbf13f4e0513e8cc8c51be342a5a3bdb517a7027cd1a8d",
+        "author": "Tom Norton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/52107870",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/52107870/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Икотник серый: Белые цветки крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5341297",
+      "scientificName": "Prunella vulgaris",
+      "receipt": {
+        "articleId": "ru-gbif-5341297",
+        "index": 48,
+        "photoId": 497367631,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 390659,
+        "originalSHA1": "18101684bbd16d3ae8e36ce01f25418777be8bde",
+        "originalSHA256": "eee6be2fb7548a434a2e7a0ccd1ca42956fe6ea7da2b263918a2fa6f33ada0e1",
+        "previewDHashDistance": 0,
+        "file": "inat-48.webp",
+        "originalDimensions": [
+          2048,
+          1361
+        ],
+        "derivativeDimensions": [
+          1600,
+          1063
+        ],
+        "derivativeBytes": 116408,
+        "derivativeSha256": "536dfd46c302253b537a7c64749fb9527767a644b1eac29ed8cf3897d41f7131",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-5341297",
+        "scientificName": "Prunella vulgaris",
+        "taxonId": 52764,
+        "photoId": 497367631,
+        "photoSource": "https://www.inaturalist.org/photos/497367631",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Millie Basden, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/497367631/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/497367631/original.jpeg",
+        "width": 2048,
+        "height": 1361,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 48,
+        "previewDHash": "a4ad4cce746beb33",
+        "previewSha256": "4fa726c5026a762ee9bf2c7b9eb2f0fb6f1d1fbfc9ac14c88f23a6b56f49362e",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/536dfd46c302253b537a7c64749fb9527767a644b1eac29ed8cf3897d41f7131.webp",
+        "sha256": "536dfd46c302253b537a7c64749fb9527767a644b1eac29ed8cf3897d41f7131",
+        "author": "Millie Basden / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/497367631",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/497367631/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Черноголовка обыкновенная: Соцветие и листья на стебле.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5341297",
+      "scientificName": "Prunella vulgaris",
+      "receipt": {
+        "articleId": "ru-gbif-5341297",
+        "index": 49,
+        "photoId": 336474555,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 693900,
+        "originalSHA1": "2d5725c142de8dadb1e137c6635632793439a840",
+        "originalSHA256": "66626082bf59163cdf7242224a33ae08a28ad59b01e977e03a16359308c26e26",
+        "previewDHashDistance": 0,
+        "file": "inat-49.webp",
+        "originalDimensions": [
+          2048,
+          1371
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 80962,
+        "derivativeSha256": "36faf556693c3ee576af367a7f2664443de6a0f1d83b66631c1a8ce23ea9e8cb",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-5341297",
+        "scientificName": "Prunella vulgaris",
+        "taxonId": 52764,
+        "photoId": 336474555,
+        "photoSource": "https://www.inaturalist.org/photos/336474555",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/336474555/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/336474555/original.jpg",
+        "width": 2048,
+        "height": 1371,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 49,
+        "previewDHash": "71f8d8ec64f13230",
+        "previewSha256": "fa99db2d91b2c06d33f9225d75a8ae3e9911780cdba502b8b243e0ff428faebf",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/36faf556693c3ee576af367a7f2664443de6a0f1d83b66631c1a8ce23ea9e8cb.webp",
+        "sha256": "36faf556693c3ee576af367a7f2664443de6a0f1d83b66631c1a8ce23ea9e8cb",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/336474555",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/336474555/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Черноголовка обыкновенная: Отдельные цветки крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30,
+        26
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2888605",
+      "scientificName": "Viburnum opulus",
+      "receipt": {
+        "articleId": "ru-gbif-2888605",
+        "index": 51,
+        "photoId": 167101616,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1368197,
+        "originalSHA1": "dcd4bf147d8f7d66f48c7ef2926060b5d2859309",
+        "originalSHA256": "9ab91c68178de576e9d993ae265944cb81055de3cdbb880f11e8d7da436ce761",
+        "previewDHashDistance": 0,
+        "file": "inat-51.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 94354,
+        "derivativeSha256": "9049518ca43e8590a0e1acaef83b48df8872427a315713f221f09fc6d6cbb2d5",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-2888605",
+        "scientificName": "Viburnum opulus",
+        "taxonId": 55969,
+        "photoId": 167101616,
+        "photoSource": "https://www.inaturalist.org/photos/167101616",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alina Bryleva, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/167101616/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/167101616/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 51,
+        "previewDHash": "68688b96d37372fb",
+        "previewSha256": "0880b1e0c45a88a72ab8b1f4ceeac04fc9256e5a31304dd66ede714d185513e1",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/9049518ca43e8590a0e1acaef83b48df8872427a315713f221f09fc6d6cbb2d5.webp",
+        "sha256": "9049518ca43e8590a0e1acaef83b48df8872427a315713f221f09fc6d6cbb2d5",
+        "author": "Alina Bryleva / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/167101616",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/167101616/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Калина обыкновенная: Отдельная группа красных плодов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2888605",
+      "scientificName": "Viburnum opulus",
+      "receipt": {
+        "articleId": "ru-gbif-2888605",
+        "index": 53,
+        "photoId": 51178581,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1655406,
+        "originalSHA1": "e452e8d848e53f54f2a8a0f9ea1fff8a2b3ac8b3",
+        "originalSHA256": "2944824e0874d30828496954922b6191ce94ecaa50de9c574e06b4531d27912f",
+        "previewDHashDistance": 0,
+        "file": "inat-53.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 265520,
+        "derivativeSha256": "0e54321a99e292c6d398c75cfa35d9bf0d65da66724d771feaee77d5b609f792",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-2888605",
+        "scientificName": "Viburnum opulus",
+        "taxonId": 55969,
+        "photoId": 51178581,
+        "photoSource": "https://www.inaturalist.org/photos/51178581",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/51178581/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/51178581/original.jpeg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 53,
+        "previewDHash": "98e0e8832595969d",
+        "previewSha256": "a6e92438379be702ce7cc342a1cf99ea21c46692f320d31b96bb9e6cfda3d3db",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "9ea785cecbe8f6506c0c546d39b00ece37314e80f81c39793d1a9c97b8674cea"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/0e54321a99e292c6d398c75cfa35d9bf0d65da66724d771feaee77d5b609f792.webp",
+        "sha256": "0e54321a99e292c6d398c75cfa35d9bf0d65da66724d771feaee77d5b609f792",
+        "author": "Tom Norton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/51178581",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/51178581/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Калина обыкновенная: Плоды и листья на ветвях.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        27,
+        32
+      ]
+    }
+  ],
+  "sourceReceiptSHA256": "36eed28f2f2822b3c078a5c5f798e6c522784555d1e9969655ba31f7a662c96c",
+  "previousSourceReceiptSHA256": "51868329aee70432e173f0f15a7de36870cf89fccfc3218d897381a7d01e279b",
+  "catalogSHA256": "5c796d50af70d11a7084387783a7edc2e8091f606a2cb601a83d93692b73bf60",
+  "creditSHA256": "71f11d1ad805ac990651993186b02f3d2d1f9aeb970fb2f5db83c8406eb6974a",
+  "scope": "22 distinct reviewed plant photographs for 14 exact taxa. Seven held for size or clarity; no GPS data. No body changes."
+}
