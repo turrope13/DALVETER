@@ -1,0 +1,983 @@
+{
+  "revision": 263,
+  "photos": 1681,
+  "covers": 948,
+  "domainBindings": 2185,
+  "photoCounts": {
+    "3": 309,
+    "2": 115,
+    "1": 524,
+    "0": 60
+  },
+  "photoRecords": [
+    {
+      "articleId": "fungi-slippery-jack",
+      "scientificName": "Suillus luteus",
+      "receipt": {
+        "articleId": "fungi-slippery-jack",
+        "index": 0,
+        "photoId": 12435226,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 828077,
+        "originalSHA1": "af76282a2be0bc811f1a10c3e2551459007038b2",
+        "originalSHA256": "d76dacdfa466846de71ce9c47c7deb984f797de5db3685eaa3004d9305d168b1",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 396856,
+        "derivativeSha256": "56bca9fe2a3a8ba34f3a9bccc73c16d57ebfb03ced052a426aa0c5555419f23d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-slippery-jack",
+        "scientificName": "Suillus luteus",
+        "taxonId": 53488,
+        "photoId": 12435226,
+        "photoSource": "https://www.inaturalist.org/photos/12435226",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Tim Sage, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/12435226/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/12435226/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "previewDHash": "34ecfcbcbed4d3ae",
+        "previewSha256": "fe579bed7d540c23d65eaeb63001c9d88cb1b7f49766085074e2dcd69eea446f",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/56bca9fe2a3a8ba34f3a9bccc73c16d57ebfb03ced052a426aa0c5555419f23d.webp",
+        "sha256": "56bca9fe2a3a8ba34f3a9bccc73c16d57ebfb03ced052a426aa0c5555419f23d",
+        "author": "Tim Sage / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/12435226",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/12435226/original.jpeg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Маслёнок обыкновенный: Несколько плодовых тел крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        20
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "fungi-slippery-jack",
+      "scientificName": "Suillus luteus",
+      "receipt": {
+        "articleId": "fungi-slippery-jack",
+        "index": 2,
+        "photoId": 56939063,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1951507,
+        "originalSHA1": "578bff1c1ec7ae2387f7c177bf05e5be8ea42020",
+        "originalSHA256": "3d5054dfe5b968836a7d2e8e7975dba6738b71e14c7fb8355d8c8a514ef25c8c",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 279424,
+        "derivativeSha256": "cbad217868192828f9ac7decf4f623356e861c2a75e8477477401d4b76547941",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-slippery-jack",
+        "scientificName": "Suillus luteus",
+        "taxonId": 53488,
+        "photoId": 56939063,
+        "photoSource": "https://www.inaturalist.org/photos/56939063",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jenny Kirkpatrick, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/56939063/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/56939063/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "previewDHash": "0b336b2f0e961a1c",
+        "previewSha256": "4a693c7c116ed1d85657303f1d98e47bcb91d256846d4444f84325a283ad4d90",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/cbad217868192828f9ac7decf4f623356e861c2a75e8477477401d4b76547941.webp",
+        "sha256": "cbad217868192828f9ac7decf4f623356e861c2a75e8477477401d4b76547941",
+        "author": "Jenny Kirkpatrick / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/56939063",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/56939063/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Маслёнок обыкновенный: Отдельное плодовое тело в естественной обстановке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        39,
+        35
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "fungi-velvet-bolete",
+      "scientificName": "Xerocomus subtomentosus",
+      "receipt": {
+        "articleId": "fungi-velvet-bolete",
+        "index": 3,
+        "photoId": 737407938,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3566025,
+        "originalSHA1": "01ad6bdfc248c1fd621554d1a5946b8409057979",
+        "originalSHA256": "742140f1a391f99c88dabbe0cc0d98ddd5bd1920930f2ae2af07ab84fe78c71f",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 493706,
+        "derivativeSha256": "fbd1be6c263af4093655a549b567c96465cb76142e5fb14a2d16d5afd267cf6d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-velvet-bolete",
+        "scientificName": "Xerocomus subtomentosus",
+        "taxonId": 485374,
+        "photoId": 737407938,
+        "photoSource": "https://www.inaturalist.org/photos/737407938",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tony, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/737407938/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/737407938/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "previewDHash": "29f0c19cd97138ab",
+        "previewSha256": "1eca6b02aa1f29db9e9f7e4f69b3c269fd0568245e66be03803388a36e7406ac",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/fbd1be6c263af4093655a549b567c96465cb76142e5fb14a2d16d5afd267cf6d.webp",
+        "sha256": "fbd1be6c263af4093655a549b567c96465cb76142e5fb14a2d16d5afd267cf6d",
+        "author": "Tony / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/737407938",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/737407938/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Моховик зелёный: Крупный план плодового тела и трубчатой поверхности; архивный образец.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "fungi-chanterelle",
+      "scientificName": "Cantharellus cibarius",
+      "receipt": {
+        "articleId": "fungi-chanterelle",
+        "index": 9,
+        "photoId": 430849322,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1802644,
+        "originalSHA1": "7d8a4a9dfadaa60a0f2f5e2f4035304ad5d22de4",
+        "originalSHA256": "683623625f0bac4e52d5e7ca5c19e12a5ac9568fbb4e118e4281e5ecc686d75a",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          1542,
+          2048
+        ],
+        "derivativeDimensions": [
+          1205,
+          1600
+        ],
+        "derivativeBytes": 299566,
+        "derivativeSha256": "42d2a92aba45b0dc80145adb877074bbd360359cfc992a7618c894ab0ba9ce2c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-chanterelle",
+        "scientificName": "Cantharellus cibarius",
+        "taxonId": 47347,
+        "photoId": 430849322,
+        "photoSource": "https://www.inaturalist.org/photos/430849322",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/430849322/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/430849322/original.jpeg",
+        "width": 1542,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "previewDHash": "327373f0e0e84579",
+        "previewSha256": "7db9fdb81e3b44276ffbcec8a17714efae5cc92e3857324403687bda820de898",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/42d2a92aba45b0dc80145adb877074bbd360359cfc992a7618c894ab0ba9ce2c.webp",
+        "sha256": "42d2a92aba45b0dc80145adb877074bbd360359cfc992a7618c894ab0ba9ce2c",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/430849322",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/430849322/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Лисичка обыкновенная: Нижняя сторона плодового тела, крупный план.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        37
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "fungi-chanterelle",
+      "scientificName": "Cantharellus cibarius",
+      "receipt": {
+        "articleId": "fungi-chanterelle",
+        "index": 10,
+        "photoId": 242562705,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1581541,
+        "originalSHA1": "455ef784583a3f6114dbd5510f874cbc8fff1d2b",
+        "originalSHA256": "a592cfc54bc43d6f56017a9192727b419b28efe530b6e91da24904ace167f591",
+        "previewDHashDistance": 0,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 140494,
+        "derivativeSha256": "ee4608eecac4524eaf6dd814e365969e42642150be7acaea9b9c135a8884c275",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-chanterelle",
+        "scientificName": "Cantharellus cibarius",
+        "taxonId": 47347,
+        "photoId": 242562705,
+        "photoSource": "https://www.inaturalist.org/photos/242562705",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ewa Olchanowska, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/242562705/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/242562705/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "previewDHash": "8644271a0c0d63eb",
+        "previewSha256": "bb19053b3f6ebd3f725a5b2e93514f0f5de4bfaa333cde2612c2d36b44b44c3b",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/ee4608eecac4524eaf6dd814e365969e42642150be7acaea9b9c135a8884c275.webp",
+        "sha256": "ee4608eecac4524eaf6dd814e365969e42642150be7acaea9b9c135a8884c275",
+        "author": "Ewa Olchanowska / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/242562705",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/242562705/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лисичка обыкновенная: Несколько архивных образцов, вид снизу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        38,
+        33
+      ],
+      "globalNearestDHash": 20
+    },
+    {
+      "articleId": "fungi-false-chanterelle",
+      "scientificName": "Hygrophoropsis aurantiaca",
+      "receipt": {
+        "articleId": "fungi-false-chanterelle",
+        "index": 14,
+        "photoId": 307121260,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1025719,
+        "originalSHA1": "abb69a255be71fa0464d29758f969a713b1096f1",
+        "originalSHA256": "35bc46ba26bc64ab2c53111564caef9f492018710832161efa28c4ebc3b669b2",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 373998,
+        "derivativeSha256": "e00e02d754cc7dae70de259faa03986d17a53e1b5df5d2bd649fae5d09e3cc3e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-false-chanterelle",
+        "scientificName": "Hygrophoropsis aurantiaca",
+        "taxonId": 63538,
+        "photoId": 307121260,
+        "photoSource": "https://www.inaturalist.org/photos/307121260",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Teemu Kurppa, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/307121260/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/307121260/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "previewDHash": "ded9c9ad2487c691",
+        "previewSha256": "44b2b124bb6a2c5bd8b4c8b2e67da75eba29c0a78445dbba925e2ac58cfb8760",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/e00e02d754cc7dae70de259faa03986d17a53e1b5df5d2bd649fae5d09e3cc3e.webp",
+        "sha256": "e00e02d754cc7dae70de259faa03986d17a53e1b5df5d2bd649fae5d09e3cc3e",
+        "author": "Teemu Kurppa / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/307121260",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/307121260/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ложная лисичка: Два плодовых тела с разных сторон.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "fungi-black-trumpet",
+      "scientificName": "Craterellus cornucopioides",
+      "receipt": {
+        "articleId": "fungi-black-trumpet",
+        "index": 19,
+        "photoId": 578187483,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 740313,
+        "originalSHA1": "5a2dc07aa55a54221680d6d7878e132bf2db44d4",
+        "originalSHA256": "b44c55acfbd7ca6e463b47d5de12c5a6fdb94f467dc76cd37b3d59c3056bf88b",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 190804,
+        "derivativeSha256": "b0e550e3ed83953ce622907ab1df01cca29832993fb9f0710a58053d91804dfc",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-black-trumpet",
+        "scientificName": "Craterellus cornucopioides",
+        "taxonId": 48607,
+        "photoId": 578187483,
+        "photoSource": "https://www.inaturalist.org/photos/578187483",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Cara Ennis, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/578187483/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/578187483/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "previewDHash": "b94fcfca2d0ca31b",
+        "previewSha256": "92b276402290bb672e1a83bfe967611754546ac8e1bd805167d7a215ee87d038",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/b0e550e3ed83953ce622907ab1df01cca29832993fb9f0710a58053d91804dfc.webp",
+        "sha256": "b0e550e3ed83953ce622907ab1df01cca29832993fb9f0710a58053d91804dfc",
+        "author": "Cara Ennis / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/578187483",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/578187483/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вороночник рожковидный: Плодовые тела на лесной подстилке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "fungi-black-trumpet",
+      "scientificName": "Craterellus cornucopioides",
+      "receipt": {
+        "articleId": "fungi-black-trumpet",
+        "index": 20,
+        "photoId": 629918720,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2463448,
+        "originalSHA1": "786bdb5b0b32bc571a8f26e58c704be21c7f0ad6",
+        "originalSHA256": "37d57ea26a81b8fef9bc7db5c0cdabd8d0d74b6346c737ce270000f2936f95df",
+        "previewDHashDistance": 1,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          1275,
+          2048
+        ],
+        "derivativeDimensions": [
+          996,
+          1600
+        ],
+        "derivativeBytes": 489074,
+        "derivativeSha256": "156a0fcede934e8c04a7920495f90eb2a5d7d7547248424e580236a33e4134f9",
+        "quality": 87,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-black-trumpet",
+        "scientificName": "Craterellus cornucopioides",
+        "taxonId": 48607,
+        "photoId": 629918720,
+        "photoSource": "https://www.inaturalist.org/photos/629918720",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paula Nimigean, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/629918720/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/629918720/original.jpg",
+        "width": 1275,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "previewDHash": "67af470b2977acf3",
+        "previewSha256": "a2bdf568d8e09fdc1842718c29c8deb7a2f960674f72b8319a1dea62f8ff8a6c",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/156a0fcede934e8c04a7920495f90eb2a5d7d7547248424e580236a33e4134f9.webp",
+        "sha256": "156a0fcede934e8c04a7920495f90eb2a5d7d7547248424e580236a33e4134f9",
+        "author": "Paula Nimigean / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/629918720",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/629918720/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вороночник рожковидный: Группа плодовых тел среди мха.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33,
+        29
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "fungi-hedgehog-fungus",
+      "scientificName": "Hydnum repandum",
+      "receipt": {
+        "articleId": "fungi-hedgehog-fungus",
+        "index": 22,
+        "photoId": 608952499,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1784996,
+        "originalSHA1": "9f49a05e0ca5f30e8b606f764b0107397e9e6fec",
+        "originalSHA256": "5262341b9f7c72e0503d301a134d9b7c0552f003dbb13271a5f7c1133db9e757",
+        "previewDHashDistance": 0,
+        "file": "inat-22.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 302586,
+        "derivativeSha256": "35a65bb8c981a9bd6841ab4f067f83fd453d498094e80485d9480b32f39dc25b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-hedgehog-fungus",
+        "scientificName": "Hydnum repandum",
+        "taxonId": 48641,
+        "photoId": 608952499,
+        "photoSource": "https://www.inaturalist.org/photos/608952499",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Carminda Santos, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/608952499/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/608952499/original.jpg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 22,
+        "previewDHash": "89092cdc78180b03",
+        "previewSha256": "3f016d1393744a38c0d07fa25c01884207de6a79d93f40ed5fc8dae695e6b258",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/35a65bb8c981a9bd6841ab4f067f83fd453d498094e80485d9480b32f39dc25b.webp",
+        "sha256": "35a65bb8c981a9bd6841ab4f067f83fd453d498094e80485d9480b32f39dc25b",
+        "author": "Carminda Santos / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/608952499",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/608952499/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ежовик жёлтый: Вид снизу и ножка плодового тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30
+      ],
+      "globalNearestDHash": 14
+    },
+    {
+      "articleId": "fungi-hedgehog-fungus",
+      "scientificName": "Hydnum repandum",
+      "receipt": {
+        "articleId": "fungi-hedgehog-fungus",
+        "index": 23,
+        "photoId": 616292006,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1126837,
+        "originalSHA1": "d9220ec2cdd707802141d3b4ee5ab41355634609",
+        "originalSHA256": "00dae246ed55ee34b8190ff56d0ff0200b80e72d67c09d4d59e777b367e52a6b",
+        "previewDHashDistance": 0,
+        "file": "inat-23.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 170664,
+        "derivativeSha256": "5d845a44a87a529bf534cc0d6f52393307e60c89b991bf3db0f365b2a525781a",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-hedgehog-fungus",
+        "scientificName": "Hydnum repandum",
+        "taxonId": 48641,
+        "photoId": 616292006,
+        "photoSource": "https://www.inaturalist.org/photos/616292006",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Chaym Turak, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/616292006/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/616292006/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 23,
+        "previewDHash": "376750b1b4ce9ec6",
+        "previewSha256": "fb3242401021535ee9eb4aa8330ae247289f0236c8be57c53a39f3e31b655436",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/5d845a44a87a529bf534cc0d6f52393307e60c89b991bf3db0f365b2a525781a.webp",
+        "sha256": "5d845a44a87a529bf534cc0d6f52393307e60c89b991bf3db0f365b2a525781a",
+        "author": "Chaym Turak / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/616292006",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/616292006/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ежовик жёлтый: Крупный план нижней стороны плодового тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33,
+        39
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "fungi-fly-agaric",
+      "scientificName": "Amanita muscaria",
+      "receipt": {
+        "articleId": "fungi-fly-agaric",
+        "index": 24,
+        "photoId": 432197409,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1991235,
+        "originalSHA1": "7f7ff73dbc64665ebceef1cb1685a7a25277f401",
+        "originalSHA256": "78047ca4553b0d51767ed007a5a460e645af1872bb11bb78aba6f456f74f9e69",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 243148,
+        "derivativeSha256": "461025c515b3a881bc2905e1739ff5b799cc6bf702f1232573851e014a6bc783",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-fly-agaric",
+        "scientificName": "Amanita muscaria",
+        "taxonId": 48715,
+        "photoId": 432197409,
+        "photoSource": "https://www.inaturalist.org/photos/432197409",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Johan Adler, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/432197409/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/432197409/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "previewDHash": "3170f4f2e8e47071",
+        "previewSha256": "fe941ab5af1707b37c3b1b7b056b5f6648dc1150d3a6c1b59511c3c8b3a99ad0",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/461025c515b3a881bc2905e1739ff5b799cc6bf702f1232573851e014a6bc783.webp",
+        "sha256": "461025c515b3a881bc2905e1739ff5b799cc6bf702f1232573851e014a6bc783",
+        "author": "Johan Adler / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/432197409",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/432197409/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Мухомор красный: Вид шляпки сверху.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        21
+      ],
+      "globalNearestDHash": 14
+    },
+    {
+      "articleId": "fungi-fly-agaric",
+      "scientificName": "Amanita muscaria",
+      "receipt": {
+        "articleId": "fungi-fly-agaric",
+        "index": 26,
+        "photoId": 572490695,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2079671,
+        "originalSHA1": "6da6342053a26e1f90f70c9cf89492a0d1d573a1",
+        "originalSHA256": "7fd748c2d32f693aad8850feacddc79d678b1aee7922c067b24364c5c8beaa05",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 289284,
+        "derivativeSha256": "cdf95026941a863573b25b6de76ead7b523eccc5b365d51d9e72bbd9e7390bad",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-fly-agaric",
+        "scientificName": "Amanita muscaria",
+        "taxonId": 48715,
+        "photoId": 572490695,
+        "photoSource": "https://www.inaturalist.org/photos/572490695",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jarro Nevsbaru, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/572490695/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/572490695/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "previewDHash": "e6d733e1ec745317",
+        "previewSha256": "dd156e5347ec043fe3690c09a37c27b4b1ae23172f54241b6e756f6d95883a32",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/cdf95026941a863573b25b6de76ead7b523eccc5b365d51d9e72bbd9e7390bad.webp",
+        "sha256": "cdf95026941a863573b25b6de76ead7b523eccc5b365d51d9e72bbd9e7390bad",
+        "author": "Jarro Nevsbaru / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/572490695",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/572490695/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Мухомор красный: Плодовое тело на лесной подстилке, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33,
+        30
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "fungi-oyster",
+      "scientificName": "Pleurotus ostreatus",
+      "receipt": {
+        "articleId": "fungi-oyster",
+        "index": 46,
+        "photoId": 7573196,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1233100,
+        "originalSHA1": "a90ce962ff8ac7cda115c77d5fbeb05efca29233",
+        "originalSHA256": "bb27203ada4a5edde675679cc634d2a4b0ff279f86c601da84c9b45af09c9a53",
+        "previewDHashDistance": 0,
+        "file": "inat-46.webp",
+        "originalDimensions": [
+          2048,
+          1152
+        ],
+        "derivativeDimensions": [
+          1600,
+          900
+        ],
+        "derivativeBytes": 154706,
+        "derivativeSha256": "d2c4f273a19ba804cb443c63793d95333878848235eadc50b85695c1b1fa5106",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-oyster",
+        "scientificName": "Pleurotus ostreatus",
+        "taxonId": 48494,
+        "photoId": 7573196,
+        "photoSource": "https://www.inaturalist.org/photos/7573196",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/7573196/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/7573196/original.jpeg",
+        "width": 2048,
+        "height": 1152,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 46,
+        "previewDHash": "0f0e396813891734",
+        "previewSha256": "9e6fcf62aab44cb2d1b93e2b46f4287ff5a8061f98d87189238d6dc5010393a8",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/d2c4f273a19ba804cb443c63793d95333878848235eadc50b85695c1b1fa5106.webp",
+        "sha256": "d2c4f273a19ba804cb443c63793d95333878848235eadc50b85695c1b1fa5106",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/7573196",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/7573196/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Вёшенка обыкновенная: Плодовые тела на древесине, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        26
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "fungi-oyster",
+      "scientificName": "Pleurotus ostreatus",
+      "receipt": {
+        "articleId": "fungi-oyster",
+        "index": 47,
+        "photoId": 171608399,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1115836,
+        "originalSHA1": "5893881e3491fa06f472cf5e5f000d62bbc618ee",
+        "originalSHA256": "3613033a0f6e6df295a4eec2752f03b762f6c74f7d2b90cd1357959e2c2b737b",
+        "previewDHashDistance": 0,
+        "file": "inat-47.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 413344,
+        "derivativeSha256": "10b66f024a2062305df17c55bdfd72139cfb5e95ec0fee782a146e04d34c96ee",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-oyster",
+        "scientificName": "Pleurotus ostreatus",
+        "taxonId": 48494,
+        "photoId": 171608399,
+        "photoSource": "https://www.inaturalist.org/photos/171608399",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Annie Weissman, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/171608399/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/171608399/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 47,
+        "previewDHash": "53162079e500704f",
+        "previewSha256": "e21a1f46e6351d17c757177c208cdcd20514f1d3e5f01e46a4fa780e3767599f",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/10b66f024a2062305df17c55bdfd72139cfb5e95ec0fee782a146e04d34c96ee.webp",
+        "sha256": "10b66f024a2062305df17c55bdfd72139cfb5e95ec0fee782a146e04d34c96ee",
+        "author": "Annie Weissman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/171608399",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/171608399/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вёшенка обыкновенная: Группа плодовых тел на древесине.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33,
+        31
+      ],
+      "globalNearestDHash": 20
+    },
+    {
+      "articleId": "fungi-birch-polypore",
+      "scientificName": "Fomitopsis betulina",
+      "receipt": {
+        "articleId": "fungi-birch-polypore",
+        "index": 48,
+        "photoId": 96149815,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 912034,
+        "originalSHA1": "97dd98bd8e6d49433a99d707ab205fb4297a8ab9",
+        "originalSHA256": "890e9fd8c402530c47d315190af46c0e715eb0ef7cf5ec4ea1051c91511794d8",
+        "previewDHashDistance": 0,
+        "file": "inat-48.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 315412,
+        "derivativeSha256": "74629cf65fcfb996dbd16c320223bf56c4b64c3a179fe82455b781e377ccdddb",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "fungi-birch-polypore",
+        "scientificName": "Fomitopsis betulina",
+        "taxonId": 775410,
+        "photoId": 96149815,
+        "photoSource": "https://www.inaturalist.org/photos/96149815",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Deana Tempest Thomas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/96149815/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/96149815/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 48,
+        "previewDHash": "cc29634606132100",
+        "previewSha256": "aad77ea5321147772fc169986919eeed524ce1cbabee905469b5d52c1fa183b4",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "062cf49ea975778588d412f0a5d72c2162be5f22cba3b023dd60d054e6d67079"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/74629cf65fcfb996dbd16c320223bf56c4b64c3a179fe82455b781e377ccdddb.webp",
+        "sha256": "74629cf65fcfb996dbd16c320223bf56c4b64c3a179fe82455b781e377ccdddb",
+        "author": "Deana Tempest Thomas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/96149815",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/96149815/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Берёзовый трутовик: Общий вид группы плодовых тел на стволе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        38
+      ],
+      "globalNearestDHash": 18
+    }
+  ],
+  "catalogSHA256": "a8a67ee2b4551946dfba781e537d4ae3739684a83e71638a130eb26c90791601",
+  "creditSHA256": "a1ffe74aad05a9981d466b4140478af4d113ccdbba05caa91fbcae0610dc7cc8",
+  "scope": "Fifteen PC-sourced original iNaturalist fungi photographs, nine taxa and six completed galleries; no edits to facts, identity, food, collection or location claims. Three candidates held for quality or redundant views."
+}

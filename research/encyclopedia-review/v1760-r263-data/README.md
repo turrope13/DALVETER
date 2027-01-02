@@ -1,0 +1,1 @@
+R263: 15 genuine home-PC audited fungi images across nine taxa, six full galleries. Exact old route/photo/toxicity witnesses retained and rebound; no species identity, food, region or legal claims. Local 7/7. No APK/no merge.
