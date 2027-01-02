@@ -1,0 +1,349 @@
+{
+  "revision": 223,
+  "facts": [
+    [
+      "bird-harlequin-duck",
+      "Histrionicus histrionicus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца серо-синее оперение с белыми отметинами и каштановыми боками. У самки светлые пятна около глаза.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130444"
+    ],
+    [
+      "bird-harlequin-duck",
+      "Histrionicus histrionicus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 38–45 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130444"
+    ],
+    [
+      "bird-white-headed-duck",
+      "Oxyura leucocephala",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Короткая шея, массивная голова и жёсткий хвост; у взрослого самца белая голова с чёрным теменем и голубой клюв.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130459"
+    ],
+    [
+      "bird-white-headed-duck",
+      "Oxyura leucocephala",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 43–48 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130459"
+    ],
+    [
+      "bird-little-bustard",
+      "Tetrax tetrax",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Верх тела песочно-бурый с пестринами, низ светлый. У самца в ярком наряде шея чёрная с белыми полосами.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130567"
+    ],
+    [
+      "bird-little-bustard",
+      "Tetrax tetrax",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 40–45 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130567"
+    ],
+    [
+      "bird-siberian-crane",
+      "Grus leucogeranus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых птиц белое оперение и чёрные концы крыльев, передняя часть головы красная.",
+      "https://savingcranes.org/species/siberian-crane/"
+    ],
+    [
+      "bird-siberian-crane",
+      "Grus leucogeranus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Высота около 140 см, масса около 6 кг (Международный фонд охраны журавлей).",
+      "https://savingcranes.org/species/siberian-crane/"
+    ],
+    [
+      "bird-daurian-crane",
+      "Grus vipio",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Серо-белая шея, серое тело, серебристо-серые крылья; на лице красноватая кожа.",
+      "https://savingcranes.org/species/white-naped-crane/"
+    ],
+    [
+      "bird-daurian-crane",
+      "Grus vipio",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Высота около 130 см, масса около 5,6 кг (Международный фонд охраны журавлей).",
+      "https://savingcranes.org/species/white-naped-crane/"
+    ],
+    [
+      "bird-red-crowned-crane",
+      "Grus japonensis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослой птицы белое оперение, чёрная передняя часть шеи и красная отметина на голове.",
+      "https://savingcranes.org/species/red-crowned-crane/"
+    ],
+    [
+      "bird-red-crowned-crane",
+      "Grus japonensis",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Высота около 158 см, масса около 7,5 кг (Международный фонд охраны журавлей).",
+      "https://savingcranes.org/species/red-crowned-crane/"
+    ],
+    [
+      "bird-stellers-sea-eagle",
+      "Haliaeetus pelagicus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Тёмное оперение, белые плечи и клиновидный белый хвост; массивный жёлтый клюв.",
+      "https://animaldiversity.org/accounts/Haliaeetus_pelagicus/"
+    ],
+    [
+      "bird-stellers-sea-eagle",
+      "Haliaeetus pelagicus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 85–94 см по справочнику Мичиганского университета (Animal Diversity Web).",
+      "https://animaldiversity.org/accounts/Haliaeetus_pelagicus/"
+    ],
+    [
+      "bird-horned-puffin",
+      "Fratercula corniculata",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Белое брюхо; над глазами у взрослых птиц характерные чёрные мясистые выросты.",
+      "https://www.nps.gov/places/south-marble-island-horned-puffin.htm"
+    ],
+    [
+      "bird-horned-puffin",
+      "Fratercula corniculata",
+      "BIRDS",
+      "NATURE_SIZE",
+      "В справочнике Службы национальных парков США приведена длина около 38 см (15 дюймов) и масса 620 г.",
+      "https://www.nps.gov/places/south-marble-island-horned-puffin.htm"
+    ]
+  ],
+  "changed": [
+    "bird-daurian-crane",
+    "bird-harlequin-duck",
+    "bird-horned-puffin",
+    "bird-little-bustard",
+    "bird-red-crowned-crane",
+    "bird-siberian-crane",
+    "bird-stellers-sea-eagle",
+    "bird-white-headed-duck"
+  ],
+  "factsTotal": 2045,
+  "photoRecords": 1474,
+  "scope": "16 neutral bird morphology and size fields for eight species; exact institutional sources, one independently verified taxonomic synonym; no locations, hunting, safety/legal claims",
+  "sourceCandidateSha256": "8268bd52e0a5457b702c8f8a19076c7c554d46e68305419f0ff42e9b8fb98ce6",
+  "sourceEvidence": [
+    {
+      "articleId": "bird-harlequin-duck",
+      "scientificName": "Histrionicus histrionicus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У самца серо-синее оперение с белыми отметинами и каштановыми боками. У самки светлые пятна около глаза.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130444",
+      "evidence": "Plumage of male dark grey-blue",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "chestnut-brown flanks",
+        "two whitish patches in front of eye"
+      ]
+    },
+    {
+      "articleId": "bird-harlequin-duck",
+      "scientificName": "Histrionicus histrionicus",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 38–45 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130444",
+      "evidence": "Field characters . 38-45 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-white-headed-duck",
+      "scientificName": "Oxyura leucocephala",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Короткая шея, массивная голова и жёсткий хвост; у взрослого самца белая голова с чёрным теменем и голубой клюв.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130459",
+      "evidence": "large head, dumpy body, and long, stiff tail",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "white head with black crown and bright blue bill"
+      ]
+    },
+    {
+      "articleId": "bird-white-headed-duck",
+      "scientificName": "Oxyura leucocephala",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 43–48 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130459",
+      "evidence": "Field characters . 43-48 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-little-bustard",
+      "scientificName": "Tetrax tetrax",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Верх тела песочно-бурый с пестринами, низ светлый. У самца в ярком наряде шея чёрная с белыми полосами.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130567",
+      "evidence": "mottled sandy-brown mantle and white underparts",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "thick, black neck outlined by white bands"
+      ]
+    },
+    {
+      "articleId": "bird-little-bustard",
+      "scientificName": "Tetrax tetrax",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 40–45 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130567",
+      "evidence": "Field characters . 40-45 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-siberian-crane",
+      "scientificName": "Grus leucogeranus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У взрослых птиц белое оперение и чёрные концы крыльев, передняя часть головы красная.",
+      "sourceUrl": "https://savingcranes.org/species/siberian-crane/",
+      "evidence": "red skin on forehead, face and sides of the head, white plumage with black wingtips",
+      "checkedOn": "2027-01-02",
+      "sourceName": "Leucogeranus leucogeranus",
+      "synonymSource": "https://api.gbif.org/v1/species/match?name=Leucogeranus+leucogeranus&strict=true",
+      "synonymVerifiedBy": "GBIF strict exact synonym acceptedUsageKey 2474961"
+    },
+    {
+      "articleId": "bird-siberian-crane",
+      "scientificName": "Grus leucogeranus",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Высота около 140 см, масса около 6 кг (Международный фонд охраны журавлей).",
+      "sourceUrl": "https://savingcranes.org/species/siberian-crane/",
+      "evidence": "HEIGHT: 140 cm",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "WEIGHT: 6 kg"
+      ],
+      "sourceName": "Leucogeranus leucogeranus",
+      "synonymSource": "https://api.gbif.org/v1/species/match?name=Leucogeranus+leucogeranus&strict=true",
+      "synonymVerifiedBy": "GBIF strict exact synonym acceptedUsageKey 2474961"
+    },
+    {
+      "articleId": "bird-daurian-crane",
+      "scientificName": "Grus vipio",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Серо-белая шея, серое тело, серебристо-серые крылья; на лице красноватая кожа.",
+      "sourceUrl": "https://savingcranes.org/species/white-naped-crane/",
+      "evidence": "dark grey and white striped neck",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "reddish face patch",
+        "wings are silvery grey"
+      ]
+    },
+    {
+      "articleId": "bird-daurian-crane",
+      "scientificName": "Grus vipio",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Высота около 130 см, масса около 5,6 кг (Международный фонд охраны журавлей).",
+      "sourceUrl": "https://savingcranes.org/species/white-naped-crane/",
+      "evidence": "HEIGHT: ~ 130 cm",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "WEIGHT: ~ 5.6 kg"
+      ]
+    },
+    {
+      "articleId": "bird-red-crowned-crane",
+      "scientificName": "Grus japonensis",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У взрослой птицы белое оперение, чёрная передняя часть шеи и красная отметина на голове.",
+      "sourceUrl": "https://savingcranes.org/species/red-crowned-crane/",
+      "evidence": "red patch on forehead",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "black band stretching from bill to front of the neck",
+        "white plumage"
+      ]
+    },
+    {
+      "articleId": "bird-red-crowned-crane",
+      "scientificName": "Grus japonensis",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Высота около 158 см, масса около 7,5 кг (Международный фонд охраны журавлей).",
+      "sourceUrl": "https://savingcranes.org/species/red-crowned-crane/",
+      "evidence": "HEIGHT: ~ 158 cm",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "WEIGHT: ~ 7.5 kg"
+      ]
+    },
+    {
+      "articleId": "bird-stellers-sea-eagle",
+      "scientificName": "Haliaeetus pelagicus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Тёмное оперение, белые плечи и клиновидный белый хвост; массивный жёлтый клюв.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Haliaeetus_pelagicus/",
+      "evidence": "dark brown to black feathers",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "white on the shoulders",
+        "wedged-shaped, white tails, very large yellow beaks"
+      ]
+    },
+    {
+      "articleId": "bird-stellers-sea-eagle",
+      "scientificName": "Haliaeetus pelagicus",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 85–94 см по справочнику Мичиганского университета (Animal Diversity Web).",
+      "sourceUrl": "https://animaldiversity.org/accounts/Haliaeetus_pelagicus/",
+      "evidence": "Body length of both males and females ranges between 85 and 94 centimeters",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-horned-puffin",
+      "scientificName": "Fratercula corniculata",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Белое брюхо; над глазами у взрослых птиц характерные чёрные мясистые выросты.",
+      "sourceUrl": "https://www.nps.gov/places/south-marble-island-horned-puffin.htm",
+      "evidence": "white bellies",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "black fleshy spikes above each eye"
+      ]
+    },
+    {
+      "articleId": "bird-horned-puffin",
+      "scientificName": "Fratercula corniculata",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "В справочнике Службы национальных парков США приведена длина около 38 см (15 дюймов) и масса 620 г.",
+      "sourceUrl": "https://www.nps.gov/places/south-marble-island-horned-puffin.htm",
+      "evidence": "Measurements Wingspan Length Weight 23\" 15\" 1.4 lbs/620 g",
+      "checkedOn": "2027-01-02"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+R223 candidate: 16 independently checked neutral bird morphology and size fields for 8 species; all 79 template leads source-bound; 1474 photos, 933 covers, 1971 descriptive/previous fields plus 74 canonical classes =2045 bindings. No APK.
