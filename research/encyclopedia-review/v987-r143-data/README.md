@@ -1,0 +1,1 @@
+R143 candidate: Fifteen high-resolution visually reviewed additional plant and bird photographs, exact licensed iNaturalist metadata and original-byte receipts, distinct from existing galleries. All 1264 source bindings locally exact; no location claims. No APK.

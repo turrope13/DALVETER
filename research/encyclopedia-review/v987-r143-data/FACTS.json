@@ -1,0 +1,1085 @@
+{
+  "revision": 143,
+  "photos": 1084,
+  "covers": 857,
+  "factsTotal": 1264,
+  "photoCounts": {
+    "3": 87,
+    "2": 53,
+    "1": 717,
+    "0": 151
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "ru-gbif-3146791",
+      "photoId": 435538891,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3146791",
+        "scientificName": "Erigeron canadensis",
+        "taxonId": 76907,
+        "photoId": 435538891,
+        "photoSource": "https://www.inaturalist.org/photos/435538891",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Chris Reardon, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/435538891/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/435538891/original.jpeg",
+        "width": 1542,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Небольшие раскрытые цветки и бутоны.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "e639a0ae972fdd5e3116f7df9086bedff41345b22a3e4d9059dae3f68081f4ff",
+        "previewDimensions": [
+          376,
+          500
+        ],
+        "previewDHash": "4647621283b9e2f0",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3146791",
+        "index": 0,
+        "photoId": 435538891,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1712858,
+        "originalSHA1": "de1f5131cca5989b492351bc01a0c54598427d60",
+        "originalSHA256": "ab352993f5d4f78c22e04ddaeda146e8a73f811d1176e5fba70253878670c38f",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          1542,
+          2048
+        ],
+        "derivativeDimensions": [
+          1205,
+          1600
+        ],
+        "derivativeBytes": 226756,
+        "derivativeSha256": "e34aecc0cd0f03455e00d4b4845f36866f567020e7a15bacbbe74f7d3cbe49e8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e34aecc0cd0f03455e00d4b4845f36866f567020e7a15bacbbe74f7d3cbe49e8",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e34aecc0cd0f03455e00d4b4845f36866f567020e7a15bacbbe74f7d3cbe49e8.webp",
+        "sha256": "e34aecc0cd0f03455e00d4b4845f36866f567020e7a15bacbbe74f7d3cbe49e8",
+        "author": "Chris Reardon / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/435538891",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/435538891/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кониза канадская: Небольшие раскрытые цветки и бутоны.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "ru-gbif-3146791",
+      "photoId": 46854296,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3146791",
+        "scientificName": "Erigeron canadensis",
+        "taxonId": 76907,
+        "photoId": 46854296,
+        "photoSource": "https://www.inaturalist.org/photos/46854296",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Andrew St. Paul, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/46854296/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/46854296/original.jpeg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Вид растения целиком, соцветие.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "fc852687ee82f672d557615c0d3cdf7681456fce1b0f534b1744fe4f5564e807",
+        "previewDimensions": [
+          281,
+          500
+        ],
+        "previewDHash": "1c0640481098d84d",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3146791",
+        "index": 1,
+        "photoId": 46854296,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1581817,
+        "originalSHA1": "a91638860fb4a6e498c1890cac03a29132ccee68",
+        "originalSHA256": "3fe83eda09e90f21840a8e0238558ba96eaf9936f981aae84095facc88bf43ea",
+        "previewDHashDistance": 0,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 270226,
+        "derivativeSha256": "523de90a75404ff92bab743640be659fd1e66f2320261bb4c02b3e8ef71f2b3e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "523de90a75404ff92bab743640be659fd1e66f2320261bb4c02b3e8ef71f2b3e",
+      "dHashDistances": [
+        30,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/523de90a75404ff92bab743640be659fd1e66f2320261bb4c02b3e8ef71f2b3e.webp",
+        "sha256": "523de90a75404ff92bab743640be659fd1e66f2320261bb4c02b3e8ef71f2b3e",
+        "author": "Andrew St. Paul / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/46854296",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/46854296/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кониза канадская: Вид растения целиком, соцветие.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "ru-gbif-5439925",
+      "photoId": 187155554,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5439925",
+        "scientificName": "Pulmonaria obscura",
+        "taxonId": 245677,
+        "photoId": 187155554,
+        "photoSource": "https://www.inaturalist.org/photos/187155554",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Татьяна Максимова, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/187155554/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/187155554/original.jpeg",
+        "width": 921,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Розовые цветки и листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9a81ffa355923f396ef5864e1c471ea75380c101d9c71693bad30cdaf3cc12b5",
+        "previewDimensions": [
+          225,
+          500
+        ],
+        "previewDHash": "cd661230cc601c59",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5439925",
+        "index": 2,
+        "photoId": 187155554,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1066203,
+        "originalSHA1": "e2cd0f179055a6b64c7dc9ac48789485eea670c2",
+        "originalSHA256": "aa85429b187c136d11d9fb9b4198786a2e2ac5e5b264a546cd50d391effb00a5",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          921,
+          2048
+        ],
+        "derivativeDimensions": [
+          720,
+          1600
+        ],
+        "derivativeBytes": 150174,
+        "derivativeSha256": "540d26df202f8001f6bd0bcb8f4e29b21804643a1ce74241c15392ae0412b061",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "540d26df202f8001f6bd0bcb8f4e29b21804643a1ce74241c15392ae0412b061",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/540d26df202f8001f6bd0bcb8f4e29b21804643a1ce74241c15392ae0412b061.webp",
+        "sha256": "540d26df202f8001f6bd0bcb8f4e29b21804643a1ce74241c15392ae0412b061",
+        "author": "Татьяна Максимова / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/187155554",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/187155554/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Медуница тёмная: Розовые цветки и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "ru-gbif-11071158",
+      "photoId": 66280338,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-11071158",
+        "scientificName": "Rabelera holostea",
+        "taxonId": 1024536,
+        "photoId": 66280338,
+        "photoSource": "https://www.inaturalist.org/photos/66280338",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Dr. Nasser Halaweh, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/66280338/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/66280338/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Соцветия и узкие листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "7846af39328d16969a241e3365b1e2f0538ba0360ef5a25f58c7695ab77aad8f",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "95bb68682424242d",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-11071158",
+        "index": 3,
+        "photoId": 66280338,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 508267,
+        "originalSHA1": "b4bd1ecddbd06df97b39314179ef2fbfcee23f9b",
+        "originalSHA256": "aabfb5e5622c4172451500d9b86f0808a7385e86d79e5a1bf9835b923cbc6a35",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 111732,
+        "derivativeSha256": "483c2786463ed2799ece39aba4a2937adb752da259f8dcc0f0e14d931c0f89e2",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "483c2786463ed2799ece39aba4a2937adb752da259f8dcc0f0e14d931c0f89e2",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/483c2786463ed2799ece39aba4a2937adb752da259f8dcc0f0e14d931c0f89e2.webp",
+        "sha256": "483c2786463ed2799ece39aba4a2937adb752da259f8dcc0f0e14d931c0f89e2",
+        "author": "Dr. Nasser Halaweh / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/66280338",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/66280338/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Звездчатка жестколистная: Соцветия и узкие листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "ru-gbif-11071158",
+      "photoId": 197773053,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-11071158",
+        "scientificName": "Rabelera holostea",
+        "taxonId": 1024536,
+        "photoId": 197773053,
+        "photoSource": "https://www.inaturalist.org/photos/197773053",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Анна Митрошенкова, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/197773053/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/197773053/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 4,
+        "description": "Листья и одиночный цветок.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "0a1c9e85840f51b034cd7c82cfdf6efff766ace549c40cfbf3fbc8e3c659f921",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "1e76aa36b1e1a8bb",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-11071158",
+        "index": 4,
+        "photoId": 197773053,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2118310,
+        "originalSHA1": "848af80b52bf3e1e24dbae8f1b2629901ef932b2",
+        "originalSHA256": "71c023c18214be8cb7c5c505ddbef2deb0520044ef08d5dc4c8d4cfe81a2231d",
+        "previewDHashDistance": 0,
+        "file": "inat-04.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 270186,
+        "derivativeSha256": "ad572315e3ed568a15011702dea4c8c09b2ec06432a7973b3cf8cfd4563f3a9b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ad572315e3ed568a15011702dea4c8c09b2ec06432a7973b3cf8cfd4563f3a9b",
+      "dHashDistances": [
+        30,
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ad572315e3ed568a15011702dea4c8c09b2ec06432a7973b3cf8cfd4563f3a9b.webp",
+        "sha256": "ad572315e3ed568a15011702dea4c8c09b2ec06432a7973b3cf8cfd4563f3a9b",
+        "author": "Анна Митрошенкова / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/197773053",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/197773053/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Звездчатка жестколистная: Листья и одиночный цветок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "ru-gbif-8400458",
+      "photoId": 274857735,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-8400458",
+        "scientificName": "Fragaria viridis",
+        "taxonId": 447812,
+        "photoId": 274857735,
+        "photoSource": "https://www.inaturalist.org/photos/274857735",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Michael Andresek, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/274857735/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/274857735/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Цветки и тройчатые листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d2dffc6eee0e7196ae28616f421271655c541bdf443ef7cacbf710ddda2429ea",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "b144f29299d87a77",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-8400458",
+        "index": 5,
+        "photoId": 274857735,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1471966,
+        "originalSHA1": "22a3441e95ae6bccac653dd32b14202d0d011bf0",
+        "originalSHA256": "a351339ffe2d8256ddfda199b1b350a35bd25a1ec7ebbc7bae2dee9733f483db",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 239006,
+        "derivativeSha256": "9c598943c9f64f691c6ba44655282bf9902b5bee8098dff8482a2c8200925f9b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "9c598943c9f64f691c6ba44655282bf9902b5bee8098dff8482a2c8200925f9b",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9c598943c9f64f691c6ba44655282bf9902b5bee8098dff8482a2c8200925f9b.webp",
+        "sha256": "9c598943c9f64f691c6ba44655282bf9902b5bee8098dff8482a2c8200925f9b",
+        "author": "Michael Andresek / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/274857735",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/274857735/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Земляника зелёная: Цветки и тройчатые листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "ru-gbif-6109535",
+      "photoId": 392307122,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-6109535",
+        "scientificName": "Trifolium hybridum",
+        "taxonId": 61824,
+        "photoId": 392307122,
+        "photoSource": "https://www.inaturalist.org/photos/392307122",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/392307122/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/392307122/original.jpeg",
+        "width": 1200,
+        "height": 1600,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Группа растений с соцветиями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "2ff727b715aa83cc3a1fef5c3a80a588211da49d8808cd55f1d93730f156851b",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "1513659616e67464",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-6109535",
+        "index": 6,
+        "photoId": 392307122,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1542730,
+        "originalSHA1": "b66390097c7de677047d04e0a6ddc211d1ac9300",
+        "originalSHA256": "3ef63297d32c8592b883ebed415fdf8b3ce88116764db914d109aa8f8fa6e8ad",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 489492,
+        "derivativeSha256": "de0e60cdc8119c7e454c815036f74113f91416e45f95dfcdf63eb5b5fa30007e",
+        "quality": 84,
+        "edge": 1600
+      },
+      "newSHA256": "de0e60cdc8119c7e454c815036f74113f91416e45f95dfcdf63eb5b5fa30007e",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/de0e60cdc8119c7e454c815036f74113f91416e45f95dfcdf63eb5b5fa30007e.webp",
+        "sha256": "de0e60cdc8119c7e454c815036f74113f91416e45f95dfcdf63eb5b5fa30007e",
+        "author": "Tom Norton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/392307122",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/392307122/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клевер гибридный: Группа растений с соцветиями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 7,
+      "articleId": "ru-gbif-6109535",
+      "photoId": 564921599,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-6109535",
+        "scientificName": "Trifolium hybridum",
+        "taxonId": 61824,
+        "photoId": 564921599,
+        "photoSource": "https://www.inaturalist.org/photos/564921599",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/564921599/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/564921599/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 7,
+        "description": "Розоватое соцветие сбоку.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "d7cf6046718d2c7fec75c56b5e6f5eead11dba5dacfd3d6371c074fe4a7bf0b0",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "6635696172435b46",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-6109535",
+        "index": 7,
+        "photoId": 564921599,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1697951,
+        "originalSHA1": "59757325ba22431f9643320c47f058bae38451b5",
+        "originalSHA256": "30d1a188775af4dc41d11a244c8e73ddd1bdab94d5f6d970c0097c9af93a50f5",
+        "previewDHashDistance": 0,
+        "file": "inat-07.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 161508,
+        "derivativeSha256": "5c66488728de843257672b2959f5cdb3556f05180067d77a9a9891764ab5a280",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "5c66488728de843257672b2959f5cdb3556f05180067d77a9a9891764ab5a280",
+      "dHashDistances": [
+        31,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/5c66488728de843257672b2959f5cdb3556f05180067d77a9a9891764ab5a280.webp",
+        "sha256": "5c66488728de843257672b2959f5cdb3556f05180067d77a9a9891764ab5a280",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/564921599",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/564921599/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Клевер гибридный: Розоватое соцветие сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "ru-gbif-5410564",
+      "photoId": 75678672,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5410564",
+        "scientificName": "Campanula patula",
+        "taxonId": 159763,
+        "photoId": 75678672,
+        "photoSource": "https://www.inaturalist.org/photos/75678672",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/75678672/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/75678672/original.jpg",
+        "width": 2048,
+        "height": 1529,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Общий вид цветущего растения.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "374e71ecdcb7d2129872f621164fcd40350f8492e990d5e8e33a16be21ee95d6",
+        "previewDimensions": [
+          500,
+          373
+        ],
+        "previewDHash": "69c9696a6369a963",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5410564",
+        "index": 8,
+        "photoId": 75678672,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2161606,
+        "originalSHA1": "7e8afb903374f000d2d087ec43fb2974b7d5a030",
+        "originalSHA256": "42a7dd8ed46fc852e393e5932699bc20748421b3f275fd14c64c18e2713ecee7",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          2048,
+          1529
+        ],
+        "derivativeDimensions": [
+          1600,
+          1195
+        ],
+        "derivativeBytes": 200920,
+        "derivativeSha256": "88f7f765078190b67c41cf6cc8df6a4b661e23bea8f829cdac640cc19d0f5169",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "88f7f765078190b67c41cf6cc8df6a4b661e23bea8f829cdac640cc19d0f5169",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/88f7f765078190b67c41cf6cc8df6a4b661e23bea8f829cdac640cc19d0f5169.webp",
+        "sha256": "88f7f765078190b67c41cf6cc8df6a4b661e23bea8f829cdac640cc19d0f5169",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/75678672",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/75678672/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Колокольчик раскидистый: Общий вид цветущего растения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "ru-gbif-5410564",
+      "photoId": 89394530,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5410564",
+        "scientificName": "Campanula patula",
+        "taxonId": 159763,
+        "photoId": 89394530,
+        "photoSource": "https://www.inaturalist.org/photos/89394530",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Emanuele Santarelli, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/89394530/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/89394530/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Одиночный цветок спереди.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "f25c1020d37e139784d13be038d2daefb312439c79844ae979a644a179da6e48",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "216458d9f95bcd95",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5410564",
+        "index": 9,
+        "photoId": 89394530,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 620148,
+        "originalSHA1": "c86d9f7808fcd1fb1a4c14f495b8564d26abac6a",
+        "originalSHA256": "cdcf07793f1d15ae0351501b948bb83793fb25ea6b0828b8ddcc20f99037c65f",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 93646,
+        "derivativeSha256": "49f80fc9e1a64e9efcfbd2e5d9c2aa53758a48f00def9ab3b40aabf23a21254f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "49f80fc9e1a64e9efcfbd2e5d9c2aa53758a48f00def9ab3b40aabf23a21254f",
+      "dHashDistances": [
+        39,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/49f80fc9e1a64e9efcfbd2e5d9c2aa53758a48f00def9ab3b40aabf23a21254f.webp",
+        "sha256": "49f80fc9e1a64e9efcfbd2e5d9c2aa53758a48f00def9ab3b40aabf23a21254f",
+        "author": "Emanuele Santarelli / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/89394530",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/89394530/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Колокольчик раскидистый: Одиночный цветок спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 10,
+      "articleId": "ru-gbif-2888310",
+      "photoId": 319994402,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2888310",
+        "scientificName": "Orthilia secunda",
+        "taxonId": 78288,
+        "photoId": 319994402,
+        "photoSource": "https://www.inaturalist.org/photos/319994402",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/319994402/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/319994402/original.jpeg",
+        "width": 2048,
+        "height": 1898,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "description": "Односторонняя кисть цветков.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "58d771c0fba366a2f9ecb3b837571197fcac3b9c690bbada2e7a2e55f5d7fbe9",
+        "previewDimensions": [
+          500,
+          463
+        ],
+        "previewDHash": "20cceaa469987673",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2888310",
+        "index": 10,
+        "photoId": 319994402,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 771230,
+        "originalSHA1": "279c598e5fd73296e81b6924990df96367d0dde5",
+        "originalSHA256": "a31d8bdece54849b0cdbe47a8072ec38fe4c3cdab2adf6438d3080bdb6ace638",
+        "previewDHashDistance": 1,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          2048,
+          1898
+        ],
+        "derivativeDimensions": [
+          1600,
+          1483
+        ],
+        "derivativeBytes": 347790,
+        "derivativeSha256": "429f9a082bb48f384a133005d1ad2d4bc2c5c8f5a2f6c6a2c7f385ff626ab226",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "429f9a082bb48f384a133005d1ad2d4bc2c5c8f5a2f6c6a2c7f385ff626ab226",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/429f9a082bb48f384a133005d1ad2d4bc2c5c8f5a2f6c6a2c7f385ff626ab226.webp",
+        "sha256": "429f9a082bb48f384a133005d1ad2d4bc2c5c8f5a2f6c6a2c7f385ff626ab226",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/319994402",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/319994402/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Ортилия однобокая: Односторонняя кисть крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "ru-gbif-5358812",
+      "photoId": 80524313,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5358812",
+        "scientificName": "Trifolium medium",
+        "taxonId": 85065,
+        "photoId": 80524313,
+        "photoSource": "https://www.inaturalist.org/photos/80524313",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Andrew Melton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/80524313/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/80524313/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Тройчатые листья крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "fa5d1ece05a59c65b508a9bf3dc6f9e7a5dc5a89eb814fb5c70bcb8f2871a5f3",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "4fcb4973595c9ba0",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5358812",
+        "index": 11,
+        "photoId": 80524313,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1027221,
+        "originalSHA1": "94634e29e68636d7a574254a8a7026c5f00e54c5",
+        "originalSHA256": "176481618183340f3bc3b654826ed2511a126f46ee564aa9ac7703199647ef8f",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 352956,
+        "derivativeSha256": "c9e24eb9f3b74a7245e254500e685d4abd30803d3da11f6e17e7857aea295a9f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c9e24eb9f3b74a7245e254500e685d4abd30803d3da11f6e17e7857aea295a9f",
+      "dHashDistances": [
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c9e24eb9f3b74a7245e254500e685d4abd30803d3da11f6e17e7857aea295a9f.webp",
+        "sha256": "c9e24eb9f3b74a7245e254500e685d4abd30803d3da11f6e17e7857aea295a9f",
+        "author": "Andrew Melton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/80524313",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/80524313/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клевер средний: Тройчатые листья крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 12,
+      "articleId": "ru-gbif-5358812",
+      "photoId": 212069527,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5358812",
+        "scientificName": "Trifolium medium",
+        "taxonId": 85065,
+        "photoId": 212069527,
+        "photoSource": "https://www.inaturalist.org/photos/212069527",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) agujaceratops, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/212069527/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/212069527/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 12,
+        "description": "Красноватое соцветие и листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d0aaec22c7b001298b04c6b0f7b1c619e514ec3d86542a768c38ca87997c50bd",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "fbf2d6d2963ea434",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "a4b36f5712c27af1a7576626ac68593195870c5da4ecf8c0d841a05db339907d"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5358812",
+        "index": 12,
+        "photoId": 212069527,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 686102,
+        "originalSHA1": "870f4b3274e8e2b89f51b9dcd76fab65cfb39827",
+        "originalSHA256": "6cef2272cbf896e6f45ce5d307d0463c1008f29fc2212b761fe912271529850a",
+        "previewDHashDistance": 0,
+        "file": "inat-12.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 344336,
+        "derivativeSha256": "d8ac37ae7cb4d7256b2b6e30dcd93bc8df038db1dd5bf6e34fbf35d77dbc3386",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d8ac37ae7cb4d7256b2b6e30dcd93bc8df038db1dd5bf6e34fbf35d77dbc3386",
+      "dHashDistances": [
+        33,
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d8ac37ae7cb4d7256b2b6e30dcd93bc8df038db1dd5bf6e34fbf35d77dbc3386.webp",
+        "sha256": "d8ac37ae7cb4d7256b2b6e30dcd93bc8df038db1dd5bf6e34fbf35d77dbc3386",
+        "author": "agujaceratops / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/212069527",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/212069527/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клевер средний: Красноватое соцветие и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 13,
+      "articleId": "ru-gbif-9444556",
+      "photoId": 333127797,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-9444556",
+        "scientificName": "Lanius excubitor",
+        "taxonId": 559070,
+        "photoId": 333127797,
+        "photoSource": "https://www.inaturalist.org/photos/333127797",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Шальнов Кирилл, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/333127797/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/333127797/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 13,
+        "description": "Птица с расправленными крыльями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "22d023ee78f50e1bfaa7a41739186befd0632b5682e3f42e26098001d8255d81",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "f5eac6e7c3e6fafc",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "bf1e36cdf320d8123676668c44a1807b0662506c274a477945a2ebf28eadd6d1"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-9444556",
+        "index": 13,
+        "photoId": 333127797,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 214512,
+        "originalSHA1": "d239cde7753164afc2bd9d66fceccc649e116e0a",
+        "originalSHA256": "633a90157e8f04adf7401d8c582429199b957a7343574b84629931a5c09bd69d",
+        "previewDHashDistance": 2,
+        "file": "inat-13.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 33690,
+        "derivativeSha256": "6a0d81e0d6de19124e5f3a5a7d11200977021fe7cf57b94f780dabcbc00ed368",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "6a0d81e0d6de19124e5f3a5a7d11200977021fe7cf57b94f780dabcbc00ed368",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6a0d81e0d6de19124e5f3a5a7d11200977021fe7cf57b94f780dabcbc00ed368.webp",
+        "sha256": "6a0d81e0d6de19124e5f3a5a7d11200977021fe7cf57b94f780dabcbc00ed368",
+        "author": "Шальнов Кирилл / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/333127797",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/333127797/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Серый сорокопут: Птица с расправленными крыльями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 14,
+      "articleId": "ru-gbif-2480420",
+      "photoId": 144717339,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2480420",
+        "scientificName": "Pernis apivorus",
+        "taxonId": 5325,
+        "photoId": 144717339,
+        "photoSource": "https://www.inaturalist.org/photos/144717339",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Viktor N. Chekan, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/144717339/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/144717339/original.jpg",
+        "width": 2048,
+        "height": 1360,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "description": "Вид летящей птицы снизу.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d49472938380e699e659f1943b330945331fff878f77dcf23eafd5c8c0668c5e",
+        "previewDimensions": [
+          500,
+          332
+        ],
+        "previewDHash": "a0f0e8e8ece8f0e0",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "bf1e36cdf320d8123676668c44a1807b0662506c274a477945a2ebf28eadd6d1"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2480420",
+        "index": 14,
+        "photoId": 144717339,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 702364,
+        "originalSHA1": "223d674e198b6ae63781ce700d9665c29bdb3f84",
+        "originalSHA256": "0449337648ba21674ecf1d193fb5b697230df677761dde4db1350a82fa470fa0",
+        "previewDHashDistance": 2,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          1360
+        ],
+        "derivativeDimensions": [
+          1600,
+          1063
+        ],
+        "derivativeBytes": 231918,
+        "derivativeSha256": "fc601be4186a69dcd1406901021e978776372a778f46b8690239365e14645d75",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "fc601be4186a69dcd1406901021e978776372a778f46b8690239365e14645d75",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fc601be4186a69dcd1406901021e978776372a778f46b8690239365e14645d75.webp",
+        "sha256": "fc601be4186a69dcd1406901021e978776372a778f46b8690239365e14645d75",
+        "author": "Viktor N. Chekan / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/144717339",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/144717339/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Осоед: Вид летящей птицы снизу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review; no locations, source metadata upstream SHA1 unavailable."
+}
