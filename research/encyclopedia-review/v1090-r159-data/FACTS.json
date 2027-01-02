@@ -1,0 +1,658 @@
+{
+  "revision": 159,
+  "photos": 1186,
+  "covers": 898,
+  "factsTotal": 1354,
+  "photoCounts": {
+    "3": 106,
+    "2": 76,
+    "1": 716,
+    "0": 110
+  },
+  "photoRecords": [
+    {
+      "index": 1,
+      "articleId": "birds-crested-tit",
+      "photoId": 27650205,
+      "exactPhotoMetadata": {
+        "articleId": "birds-crested-tit",
+        "scientificName": "Lophophanes cristatus",
+        "taxonId": 144830,
+        "photoId": 27650205,
+        "photoSource": "https://www.inaturalist.org/photos/27650205",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paolo Zucca, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/27650205/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/27650205/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Боковой вид; хорошо заметен чёрно-белый хохолок.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "380e257d1e6e2fde4ca1271dbff8db8bfc28d8f97a4c5e319465f5c216c90169",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "1d00a160ccccc5c9",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "9600473a9eded4ca75698e7eb47e9a18fc34b55bb127882cfd1db3b0c6ac0476"
+      },
+      "receipt": {
+        "articleId": "birds-crested-tit",
+        "index": 1,
+        "photoId": 27650205,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 933974,
+        "originalSHA1": "e4b5acc4e0af96713a386a9489dbff552143a8db",
+        "originalSHA256": "e43d7f411f31c8d12ff5fa6c0206f62d4d18c79d63b3810d2f3226893c0e52d4",
+        "previewDHashDistance": 2,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 305156,
+        "derivativeSha256": "a38e2780d38097fd941f4ed190fdaf579755f036d7972ccf6b7d195e42359eff",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a38e2780d38097fd941f4ed190fdaf579755f036d7972ccf6b7d195e42359eff",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a38e2780d38097fd941f4ed190fdaf579755f036d7972ccf6b7d195e42359eff.webp",
+        "sha256": "a38e2780d38097fd941f4ed190fdaf579755f036d7972ccf6b7d195e42359eff",
+        "author": "Paolo Zucca / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/27650205",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/27650205/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Хохлатая синица: Боковой вид; хорошо заметен чёрно-белый хохолок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "birds-crested-tit",
+      "photoId": 94743373,
+      "exactPhotoMetadata": {
+        "articleId": "birds-crested-tit",
+        "scientificName": "Lophophanes cristatus",
+        "taxonId": 144830,
+        "photoId": 94743373,
+        "photoSource": "https://www.inaturalist.org/photos/94743373",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/94743373/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/94743373/original.jpeg",
+        "width": 2048,
+        "height": 1370,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Боковой вид птицы на снегу, виден хохолок.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "a32963c31ae11ddb8f43ef7185ab2204dd55ba94483e2cd5c7d03e9d72cadb7f",
+        "previewDimensions": [
+          500,
+          334
+        ],
+        "previewDHash": "9a900f0b1e0e6e88",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "9600473a9eded4ca75698e7eb47e9a18fc34b55bb127882cfd1db3b0c6ac0476"
+      },
+      "receipt": {
+        "articleId": "birds-crested-tit",
+        "index": 2,
+        "photoId": 94743373,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1242570,
+        "originalSHA1": "771916336005094a383518d37854f4f748149f43",
+        "originalSHA256": "d49e5403acdda2bdef387a3f59251355ea659c4c168eac7b059e6f43d6e91a65",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1370
+        ],
+        "derivativeDimensions": [
+          1600,
+          1070
+        ],
+        "derivativeBytes": 139916,
+        "derivativeSha256": "6498bf1e26bc1e96f997af96d168b9c41704d51f0748604f48a477817534dff3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "6498bf1e26bc1e96f997af96d168b9c41704d51f0748604f48a477817534dff3",
+      "dHashDistances": [
+        22,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6498bf1e26bc1e96f997af96d168b9c41704d51f0748604f48a477817534dff3.webp",
+        "sha256": "6498bf1e26bc1e96f997af96d168b9c41704d51f0748604f48a477817534dff3",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/94743373",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/94743373/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Хохлатая синица: Боковой вид птицы на снегу, виден хохолок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "birds-willow-tit",
+      "photoId": 590694591,
+      "exactPhotoMetadata": {
+        "articleId": "birds-willow-tit",
+        "scientificName": "Poecile montanus",
+        "taxonId": 144812,
+        "photoId": 590694591,
+        "photoSource": "https://www.inaturalist.org/photos/590694591",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ксения Волянская, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/590694591/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/590694591/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Боковой вид птицы на пне, заметна чёрная шапочка.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "0d76239da1b10167ef6d39fecebd0f0ac70e329fe1f7c41caaf0f59946b9075b",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "0c093c1c313a2322",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "9600473a9eded4ca75698e7eb47e9a18fc34b55bb127882cfd1db3b0c6ac0476"
+      },
+      "receipt": {
+        "articleId": "birds-willow-tit",
+        "index": 5,
+        "photoId": 590694591,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1222557,
+        "originalSHA1": "22e5dc0751ba79acf0b4283125e120b0a373bccf",
+        "originalSHA256": "b84b9c0e3d7be00514c53dc0e8c338abb1c1ea0add603b0a74b7dce7da1ba852",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 280370,
+        "derivativeSha256": "02f146cd6c415ab7e2ac4f715ef88e1cdd0a0bc8cca0aef28a9687fa79d8be2a",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "02f146cd6c415ab7e2ac4f715ef88e1cdd0a0bc8cca0aef28a9687fa79d8be2a",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/02f146cd6c415ab7e2ac4f715ef88e1cdd0a0bc8cca0aef28a9687fa79d8be2a.webp",
+        "sha256": "02f146cd6c415ab7e2ac4f715ef88e1cdd0a0bc8cca0aef28a9687fa79d8be2a",
+        "author": "Ксения Волянская / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/590694591",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/590694591/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пухляк: Боковой вид птицы на пне, заметна чёрная шапочка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "birds-willow-tit",
+      "photoId": 114926621,
+      "exactPhotoMetadata": {
+        "articleId": "birds-willow-tit",
+        "scientificName": "Poecile montanus",
+        "taxonId": 144812,
+        "photoId": 114926621,
+        "photoSource": "https://www.inaturalist.org/photos/114926621",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Matt Pilkington, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/114926621/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/114926621/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Птица на ветке; видны светлые щёки и чёрная шапочка.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "e80071d8b7399ea1d4af1c7d3720548eda8f7eb1cd9aace817f2e4e907af397d",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "99c8cecece4a6ad3",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "9600473a9eded4ca75698e7eb47e9a18fc34b55bb127882cfd1db3b0c6ac0476"
+      },
+      "receipt": {
+        "articleId": "birds-willow-tit",
+        "index": 6,
+        "photoId": 114926621,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1586006,
+        "originalSHA1": "1116e0ead6c5cca67cfef4e3dc1b062ce7dc9424",
+        "originalSHA256": "4a9b244dac3e13e0338971d5a51054088e1a9353e0ae1833cb69c11760571442",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 223016,
+        "derivativeSha256": "df866a8028d60c3f281e4f11e992d5117121b8a50fc6a4fb7fb1f5e79370e795",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "df866a8028d60c3f281e4f11e992d5117121b8a50fc6a4fb7fb1f5e79370e795",
+      "dHashDistances": [
+        34,
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/df866a8028d60c3f281e4f11e992d5117121b8a50fc6a4fb7fb1f5e79370e795.webp",
+        "sha256": "df866a8028d60c3f281e4f11e992d5117121b8a50fc6a4fb7fb1f5e79370e795",
+        "author": "Matt Pilkington / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/114926621",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/114926621/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пухляк: Птица на ветке; видны светлые щёки и чёрная шапочка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "birds-whitethroat",
+      "photoId": 193151533,
+      "exactPhotoMetadata": {
+        "articleId": "birds-whitethroat",
+        "scientificName": "Curruca communis",
+        "taxonId": 1289470,
+        "photoId": 193151533,
+        "photoSource": "https://www.inaturalist.org/photos/193151533",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexis Lours, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/193151533/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/193151533/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Птица в листве, видны светлое горло и бурые крылья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9493da7df6124fe262ab2b6416cdd68d315c176b79b4c8daac0e898b1462fbf2",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "ad67e7decfabe731",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "9600473a9eded4ca75698e7eb47e9a18fc34b55bb127882cfd1db3b0c6ac0476"
+      },
+      "receipt": {
+        "articleId": "birds-whitethroat",
+        "index": 8,
+        "photoId": 193151533,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2668140,
+        "originalSHA1": "9960850b6d04ad7c581d049100e548f1b284d440",
+        "originalSHA256": "d831219711aaa68f56ba1bb7403902c61f77a0a2748778739c66281d59ff8a27",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 401394,
+        "derivativeSha256": "d68ffdcbc6f236c0951f87f499fa75e11abfd16e8f4445746560ec2e98289da6",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d68ffdcbc6f236c0951f87f499fa75e11abfd16e8f4445746560ec2e98289da6",
+      "dHashDistances": [
+        40
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d68ffdcbc6f236c0951f87f499fa75e11abfd16e8f4445746560ec2e98289da6.webp",
+        "sha256": "d68ffdcbc6f236c0951f87f499fa75e11abfd16e8f4445746560ec2e98289da6",
+        "author": "Alexis Lours / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/193151533",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/193151533/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Серая славка: Птица в листве, видны светлое горло и бурые крылья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "birds-whitethroat",
+      "photoId": 94739729,
+      "exactPhotoMetadata": {
+        "articleId": "birds-whitethroat",
+        "scientificName": "Curruca communis",
+        "taxonId": 1289470,
+        "photoId": 94739729,
+        "photoSource": "https://www.inaturalist.org/photos/94739729",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paul Lewis, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/94739729/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/94739729/original.jpg",
+        "width": 2048,
+        "height": 1273,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Боковой вид на ветке; видны сероватая голова и светлое горло.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a79175fd4a14960e788d131c45b54aa1627e14af12afb483ad788448d201096c",
+        "previewDimensions": [
+          500,
+          311
+        ],
+        "previewDHash": "302745e3e6a43c89",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "9600473a9eded4ca75698e7eb47e9a18fc34b55bb127882cfd1db3b0c6ac0476"
+      },
+      "receipt": {
+        "articleId": "birds-whitethroat",
+        "index": 9,
+        "photoId": 94739729,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2362014,
+        "originalSHA1": "2b104f2e1717d4d88f2767c6a04f4acd8943a665",
+        "originalSHA256": "2382b38eb462bc13d63fffc0136bf98b58b9b8c675be3180d6dba42e73b0761c",
+        "previewDHashDistance": 1,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          2048,
+          1273
+        ],
+        "derivativeDimensions": [
+          1600,
+          995
+        ],
+        "derivativeBytes": 260582,
+        "derivativeSha256": "941ca07bc0bd3ba1fd99771de2f561e718edd792b0a7d7b36df8e35289b367a3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "941ca07bc0bd3ba1fd99771de2f561e718edd792b0a7d7b36df8e35289b367a3",
+      "dHashDistances": [
+        36,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/941ca07bc0bd3ba1fd99771de2f561e718edd792b0a7d7b36df8e35289b367a3.webp",
+        "sha256": "941ca07bc0bd3ba1fd99771de2f561e718edd792b0a7d7b36df8e35289b367a3",
+        "author": "Paul Lewis / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/94739729",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/94739729/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Серая славка: Боковой вид на ветке; видны сероватая голова и светлое горло.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 10,
+      "articleId": "birds-house-martin",
+      "photoId": 120619248,
+      "exactPhotoMetadata": {
+        "articleId": "birds-house-martin",
+        "scientificName": "Delichon urbicum",
+        "taxonId": 64705,
+        "photoId": 120619248,
+        "photoSource": "https://www.inaturalist.org/photos/120619248",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) egorbirder, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/120619248/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/120619248/original.jpg",
+        "width": 1500,
+        "height": 1000,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "description": "В полёте; видны белое надхвостье и форма крыльев.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b01fe63bf3b8d2978ab15667c8c04be5909e9cc1dbc780ba2cf28ccafc62af21",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "debbf4e6e6f6f6f5",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "9600473a9eded4ca75698e7eb47e9a18fc34b55bb127882cfd1db3b0c6ac0476"
+      },
+      "receipt": {
+        "articleId": "birds-house-martin",
+        "index": 10,
+        "photoId": 120619248,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 746251,
+        "originalSHA1": "296314a97b0f799b4813046f66ff40264e4d6ef3",
+        "originalSHA256": "f816147cb8d4f735e047be6138ad04a128e208e030aa1229d3d5a30784137896",
+        "previewDHashDistance": 1,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeBytes": 130520,
+        "derivativeSha256": "19da16958140851735000f69944c35163448576c03e61bf521f9aa1f202dd633",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "19da16958140851735000f69944c35163448576c03e61bf521f9aa1f202dd633",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/19da16958140851735000f69944c35163448576c03e61bf521f9aa1f202dd633.webp",
+        "sha256": "19da16958140851735000f69944c35163448576c03e61bf521f9aa1f202dd633",
+        "author": "egorbirder / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/120619248",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/120619248/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Городская ласточка: В полёте; видны белое надхвостье и форма крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 18,
+      "articleId": "birds-jackdaw",
+      "photoId": 620283278,
+      "exactPhotoMetadata": {
+        "articleId": "birds-jackdaw",
+        "scientificName": "Coloeus monedula",
+        "taxonId": 336399,
+        "photoId": 620283278,
+        "photoSource": "https://www.inaturalist.org/photos/620283278",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Radu Teodoreanu, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/620283278/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/620283278/original.jpg",
+        "width": 1365,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 18,
+        "description": "Птица на ветке, заметны светлые глаза и серый затылок.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "5e785b8236da73d5693689b58f118e660d018a6907db508bddae03afdbbe179a",
+        "previewDimensions": [
+          333,
+          500
+        ],
+        "previewDHash": "68838687069f3635",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "9600473a9eded4ca75698e7eb47e9a18fc34b55bb127882cfd1db3b0c6ac0476"
+      },
+      "receipt": {
+        "articleId": "birds-jackdaw",
+        "index": 18,
+        "photoId": 620283278,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1781111,
+        "originalSHA1": "ac0be112af783d8681c4ca515056db2e48224215",
+        "originalSHA256": "2bdf6416cd8fb4943c571dea5a6d6c061dac9b9282a89cb5d37d84b2daf2ed50",
+        "previewDHashDistance": 0,
+        "file": "inat-18.webp",
+        "originalDimensions": [
+          1365,
+          2048
+        ],
+        "derivativeDimensions": [
+          1066,
+          1600
+        ],
+        "derivativeBytes": 199278,
+        "derivativeSha256": "f128f1c0c3efbb84322ed2ee3dae2a4a072b97b3263d4a8af9eb0fd8164fe7ce",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f128f1c0c3efbb84322ed2ee3dae2a4a072b97b3263d4a8af9eb0fd8164fe7ce",
+      "dHashDistances": [
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f128f1c0c3efbb84322ed2ee3dae2a4a072b97b3263d4a8af9eb0fd8164fe7ce.webp",
+        "sha256": "f128f1c0c3efbb84322ed2ee3dae2a4a072b97b3263d4a8af9eb0fd8164fe7ce",
+        "author": "Radu Teodoreanu / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/620283278",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/620283278/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Галка: Птица на ветке, заметны светлые глаза и серый затылок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 19,
+      "articleId": "birds-jackdaw",
+      "photoId": 66946657,
+      "exactPhotoMetadata": {
+        "articleId": "birds-jackdaw",
+        "scientificName": "Coloeus monedula",
+        "taxonId": 336399,
+        "photoId": 66946657,
+        "photoSource": "https://www.inaturalist.org/photos/66946657",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Gergely Nigg, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/66946657/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/66946657/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "description": "Боковой вид, хорошо различима форма головы и оперение.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1ed1723aee6b4ec3ca273bd620003025ebce88423030babd35a00e5010a5dffa",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "8b8b0b870d3c34c4",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "9600473a9eded4ca75698e7eb47e9a18fc34b55bb127882cfd1db3b0c6ac0476"
+      },
+      "receipt": {
+        "articleId": "birds-jackdaw",
+        "index": 19,
+        "photoId": 66946657,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1176493,
+        "originalSHA1": "5a7f416d172bdecc205b20aaca7fc751e554aeda",
+        "originalSHA256": "4046cc4e5bc10272d635dd609e37d5acad09c62d5b4e1b96dd06ae6789ac6ffa",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 101958,
+        "derivativeSha256": "18b62c88687c60a8d62d04654b5a4846409df15f1f82ef599272b8fd1feb2e0d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "18b62c88687c60a8d62d04654b5a4846409df15f1f82ef599272b8fd1feb2e0d",
+      "dHashDistances": [
+        31,
+        23
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/18b62c88687c60a8d62d04654b5a4846409df15f1f82ef599272b8fd1feb2e0d.webp",
+        "sha256": "18b62c88687c60a8d62d04654b5a4846409df15f1f82ef599272b8fd1feb2e0d",
+        "author": "Gergely Nigg / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/66946657",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/66946657/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Галка: Боковой вид, хорошо различима форма головы и оперение.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Visible copyright signature on crested tit photo index 1 retained unmodified; no metadata. All original covers retained; separate replacements needed for subthreshold resolution. No locations, source metadata upstream SHA1 unavailable."
+}

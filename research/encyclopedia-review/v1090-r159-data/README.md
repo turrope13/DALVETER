@@ -1,0 +1,1 @@
+R159 candidate: nine independently reviewed licensed bird gallery photos for five species; all original images checked on home PC, distinct dHash, exact source revision bindings and no EXIF. 1354 fields, 1186 photographs. No APK.
