@@ -1,0 +1,44 @@
+{
+  "revision": 198,
+  "baseRevision": 197,
+  "baseCommit": "8f09cbea8783157a00cf9bd6ad867674a4a9deca",
+  "sha256": "6bef66d746be62cb13c7bcf91d3aea388c73f007d8b0977fabac5eb8ce3db602",
+  "size": 609775,
+  "oldSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "0effff6499c8c400b1bca9b9692919570585c94ec13f3576daeef5e191e94523",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "4f7bcb672e4aa64b5e6b0f34d0c5558852e396f129628192ca7c99c1007581a9",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "9fe40428b0731de75ea187fe62f15818b56146de8fd7c1587fb5a5b4d599eae3",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "9f52b8a448371da0c2b2f77e95c9962b12617f0bd5d2654de361785e4e98d7d2",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002PresentationV438Test.kt": "cf892baf31fe494b17a60d17b116e9c78caaefdab1397d992c641270d29fa443",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "3d2131bb3bdbfaa02665f7145b685aa8e65f854cb29497aa4f7a568f6579d9fe",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "660c8f43e902ce27a6dd5402a6af2392f4e2b05704f7f961df32cdbf7f610079",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "da6e80a3e325b0e3d4c8c6748317c13f253cad11b416a114b659eb1fca6aabd1",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "194109acc71c477dcda078c6e5d34b4707c1ac8051718bf54fccc5c5e7dd72ce",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "2ba8fbc592672a5f4a26c6b41068fcd46610f9a9eab10e65242997580d83b360",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "9055ac0b9c8b88595b77e80fd05370f4caee860bbc9b5a8f7327982e35e9c572",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "1028a210be8758232b5a02255aacca0b37d192a1bfc0fb5d30071c73b815a977",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "23a90825c81cc12a4f01e77f7eecb30a62a3df07a3d3a5864df9af135585d2ca"
+  },
+  "newSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "7b50e9559d09bf89ea854382e643606473a5a3fb6fc7536a3ba392ba0b5c3223",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "b24d2de7139f335141dc34932cec523c0cf76564be6238c77a2b9258709a8a6d",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "e1864b59610e6ab3cf5d13ba48da1d7dce678871bf0122ae6a01549b4b4cbc5e",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "9a913e3288ff07930094fe2e09c9de6060614006d81c6ef01865179900c7fba7",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002PresentationV438Test.kt": "0b0589388cbc0260343c79ff72f866942e6a11996547f50f2fb1bb6b5985f4fd",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "14fcab605139ac15560d2ded7b1a709773f539abb6707de3e441b4dbaf470f00",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "4f95d22eec383435b653411d7b963feea454689f2bea7d6bde2062e25a37f9b7",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "16f6bcece0404cedff0930d756d48ac8bdd1b852be24e8eea00363eb76649328",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "ed616b546e999aca8a9bf0c8b7f5e06166125f7762e03678ec0eb5d54a778db8",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "7c81bea0772439ab8022f52edc93554af64d101c1ba3803224d7cdb33b778588",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "a8e245c1aa5e1d852cde8870516d2660262a89b0f4a461d38e5f0b9dd66021f5",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "8b6120d359f289dfcf99a6124555f8823cfc896b184ffd465c7d7e640e7fb902",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "d355006117450e4a6ca53e7e10babe7ed94cacfd5c712efbe62b766d7b8eeeb6"
+  },
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 609775,
+      "sha256": "6bef66d746be62cb13c7bcf91d3aea388c73f007d8b0977fabac5eb8ce3db602"
+    }
+  ]
+}

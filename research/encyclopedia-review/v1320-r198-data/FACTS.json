@@ -1,0 +1,277 @@
+{
+  "revision": 198,
+  "facts": [
+    [
+      "insects-migrant-hawker",
+      "Aeshna isoceles",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Зелёные глаза и жёлтая треугольная отметина у основания бурого брюшка.",
+      "https://british-dragonflies.org.uk/species/norfolk-hawker/"
+    ],
+    [
+      "insects-migrant-hawker",
+      "Aeshna isoceles",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина взрослой стрекозы по справочнику около 67 мм.",
+      "https://british-dragonflies.org.uk/species/norfolk-hawker/"
+    ],
+    [
+      "insects-blue-tailed",
+      "Coenagrion pulchellum",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У самцов рисунок на втором сегменте брюшка напоминает бокал и может варьировать. Самки бывают голубыми с чёрным или почти полностью тёмными.",
+      "https://british-dragonflies.org.uk/species/variable-damselfly/"
+    ],
+    [
+      "insects-german-wasp",
+      "Vespula germanica",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "На лбу нередко одна или три чёрные точки; пятна брюшка обычно окружены жёлтым рисунком. По одному признаку вид не подтверждается.",
+      "https://naturblick.museumfuernaturkunde.berlin/species/portrait/642?lang=en"
+    ],
+    [
+      "insects-housefly",
+      "Musca domestica",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина взрослой мухи 6–7 мм.",
+      "https://entnemdept.ufl.edu/projex/gallery/dl/Beneficial_Arthropods_Parasitoids/TEXT/DIP_House_fly_Musca_domestica.html"
+    ],
+    [
+      "insects-housefly",
+      "Musca domestica",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "На серой груди четыре тёмные полосы, идущие продольно.",
+      "https://entnemdept.ufl.edu/projex/gallery/dl/Beneficial_Arthropods_Parasitoids/TEXT/DIP_House_fly_Musca_domestica.html"
+    ],
+    [
+      "insects-dybowski-swallowtail",
+      "Papilio xuthus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по музейному справочнику около 65–90 мм.",
+      "https://www.takao599museum.jp/treasures/selected/3348/?lang=en"
+    ],
+    [
+      "insects-dybowski-swallowtail",
+      "Papilio xuthus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Нижняя часть задних крыльев украшена синими и красными элементами рисунка.",
+      "https://www.takao599museum.jp/treasures/selected/3348/?lang=en"
+    ],
+    [
+      "insects-maack-swallowtail",
+      "Papilio maackii",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Размах крыльев по музейному справочнику около 90–120 мм.",
+      "https://www.takao599museum.jp/treasures/selected/3323/?lang=en"
+    ],
+    [
+      "insects-maack-swallowtail",
+      "Papilio maackii",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "На крыльях заметен яркий поперечный рисунок; у части особей он выражен слабее.",
+      "https://www.takao599museum.jp/treasures/selected/3323/?lang=en"
+    ],
+    [
+      "reptiles-eastern-slow-worm",
+      "Anguis colchica",
+      "REPTILES",
+      "NATURE_MORPHOLOGY",
+      "В сравнительной выборке среднее число рядов чешуй вокруг середины туловища было около 28. Наружные слуховые отверстия встречались у большинства, но не у всех особей.",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11716018/"
+    ],
+    [
+      "reptiles-grass-snake",
+      "Natrix natrix",
+      "REPTILES",
+      "NATURE_MORPHOLOGY",
+      "Зрачки круглые; на затылке характерны два светло-жёлтых полулунных пятна, особенно заметные у молодых особей. По отдельному признаку вид не подтверждается.",
+      "https://naturblick.museumfuernaturkunde.berlin/species/portrait/686?lang=en"
+    ],
+    [
+      "reptiles-pond-turtle",
+      "Emys orbicularis",
+      "REPTILES",
+      "NATURE_MORPHOLOGY",
+      "Окраска изменчива: на тёмном фоне часто заметны светлые крапинки. У молодых особей панцирь округлый с шероховатыми щитками.",
+      "https://animaldiversity.org/accounts/Emys_orbicularis/"
+    ],
+    [
+      "reptiles-red-eared-slider",
+      "Trachemys scripta",
+      "REPTILES",
+      "NATURE_SIZE",
+      "У только что вылупившихся особей вида длина панциря обычно 23–35 мм.",
+      "https://animaldiversity.org/accounts/Trachemys_scripta/"
+    ],
+    [
+      "reptiles-red-eared-slider",
+      "Trachemys scripta",
+      "REPTILES",
+      "NATURE_MORPHOLOGY",
+      "Верхняя часть панциря обычно овальной формы, с неровными щитками и выраженным краем.",
+      "https://animaldiversity.org/accounts/Trachemys_scripta/"
+    ],
+    [
+      "arachnids-cross-spider",
+      "Araneus diadematus",
+      "ARACHNIDS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику: самцы 4–8 мм, самки 10–18 мм.",
+      "https://britishspiders.org.uk/sites/default/files/2024-08/Garden_spider_printable_rev18%20%20180824.pdf#page=2"
+    ],
+    [
+      "arachnids-cross-spider",
+      "Araneus diadematus",
+      "ARACHNIDS",
+      "NATURE_MORPHOLOGY",
+      "На изменчивом по окраске брюшке светлые пятна часто образуют крестообразный рисунок.",
+      "https://britishspiders.org.uk/araneus-diadematus"
+    ],
+    [
+      "arachnids-four-spot",
+      "Araneus quadratus",
+      "ARACHNIDS",
+      "NATURE_SIZE",
+      "Длина тела самки до 17 мм; самец примерно вдвое короче.",
+      "https://www.naturespot.org/species/four-spotted-orb-weaver"
+    ],
+    [
+      "arachnids-four-spot",
+      "Araneus quadratus",
+      "ARACHNIDS",
+      "NATURE_MORPHOLOGY",
+      "Четыре светлых пятна на брюшке обычно заметны у обоих полов; фон бывает бурым, оранжевым или желтовато-зелёным.",
+      "https://www.naturespot.org/species/four-spotted-orb-weaver"
+    ],
+    [
+      "arachnids-wasp-spider",
+      "Argiope bruennichi",
+      "ARACHNIDS",
+      "NATURE_SIZE",
+      "В справочнике длина тела крупной самки до 20 мм, самца около 5 мм.",
+      "https://britishspiders.org.uk/wasp-spider"
+    ],
+    [
+      "arachnids-wasp-spider",
+      "Argiope bruennichi",
+      "ARACHNIDS",
+      "NATURE_MORPHOLOGY",
+      "Брюшко самки с контрастными жёлтыми, белыми и чёрными поперечными полосами.",
+      "https://britishspiders.org.uk/sites/default/files/2023-07/Bug%20Club%20Mag.%20Vol.31%20No.2%202023.pdf#page=3"
+    ],
+    [
+      "arachnids-zebra-jumper",
+      "Salticus scenicus",
+      "ARACHNIDS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику 5–7 мм.",
+      "https://www.buglife.org.uk/bugs/bug-directory/zebra-jumping-spider/"
+    ],
+    [
+      "arachnids-zebra-jumper",
+      "Salticus scenicus",
+      "ARACHNIDS",
+      "NATURE_MORPHOLOGY",
+      "На тёмном теле светлый полосатый рисунок. По одному рисунку близкие виды не различают.",
+      "https://www.buglife.org.uk/bugs/bug-directory/zebra-jumping-spider/"
+    ],
+    [
+      "arachnids-flower-crab",
+      "Misumena vatia",
+      "ARACHNIDS",
+      "NATURE_SIZE",
+      "Длина тела самки 9–11 мм, самца 3–4 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/spiders/flower-crab-spider"
+    ],
+    [
+      "arachnids-flower-crab",
+      "Misumena vatia",
+      "ARACHNIDS",
+      "NATURE_MORPHOLOGY",
+      "Округлое брюшко; передние ноги более длинные и мощные. У самки окраска может меняться.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/spiders/flower-crab-spider"
+    ],
+    [
+      "arachnids-nursery-web",
+      "Pisaura mirabilis",
+      "ARACHNIDS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику около 15 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/spiders/nursery-web-spider"
+    ],
+    [
+      "arachnids-nursery-web",
+      "Pisaura mirabilis",
+      "ARACHNIDS",
+      "NATURE_MORPHOLOGY",
+      "Стройное серовато-бурое тело с продольными полосами тёмного оттенка.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/spiders/nursery-web-spider"
+    ],
+    [
+      "arachnids-cellar-spider",
+      "Pholcus phalangioides",
+      "ARACHNIDS",
+      "NATURE_SIZE",
+      "Длина тела самцов 7–10 мм, самок 8–10 мм.",
+      "https://britishspiders.org.uk/sites/default/files/2020-08/Daddy_long-legs_spider_printable_rev18.pdf#page=2"
+    ],
+    [
+      "arachnids-cellar-spider",
+      "Pholcus phalangioides",
+      "ARACHNIDS",
+      "NATURE_MORPHOLOGY",
+      "Сероватое вытянутое брюшко; передняя пара ног примерно в пять раз длиннее тела.",
+      "https://britishspiders.org.uk/sites/default/files/2020-08/Daddy_long-legs_spider_printable_rev18.pdf#page=2"
+    ],
+    [
+      "arachnids-water-spider",
+      "Argyroneta aquatica",
+      "ARACHNIDS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику 8–15 мм.",
+      "https://britishspiders.org.uk/system/files/2020-12/Course_notes_British_spider_families.pdf#page=23"
+    ],
+    [
+      "arachnids-water-spider",
+      "Argyroneta aquatica",
+      "ARACHNIDS",
+      "NATURE_MORPHOLOGY",
+      "Длинные волоски на двух задних парах ног отличаются от более коротких на передних. Под водой воздух между волосками брюшка придаёт серебристый вид.",
+      "https://britishspiders.org.uk/system/files/2020-12/Course_notes_British_spider_families.pdf#page=23"
+    ]
+  ],
+  "changed": [
+    "arachnids-cellar-spider",
+    "arachnids-cross-spider",
+    "arachnids-flower-crab",
+    "arachnids-four-spot",
+    "arachnids-nursery-web",
+    "arachnids-wasp-spider",
+    "arachnids-water-spider",
+    "arachnids-zebra-jumper",
+    "insects-blue-tailed",
+    "insects-dybowski-swallowtail",
+    "insects-german-wasp",
+    "insects-housefly",
+    "insects-maack-swallowtail",
+    "insects-migrant-hawker",
+    "reptiles-eastern-slow-worm",
+    "reptiles-grass-snake",
+    "reptiles-pond-turtle",
+    "reptiles-red-eared-slider"
+  ],
+  "factsTotal": 1716,
+  "photoRecords": 1380,
+  "scope": "31 source-scoped morphology/size fields for 18 exact insect, reptile and arachnid species; no locations, hunting or safety/legal claims",
+  "sourceCandidateSha256": "335b4e1520fb699873f19be38759d6d1c642e923fecf1beae5045832034b8b98"
+}
