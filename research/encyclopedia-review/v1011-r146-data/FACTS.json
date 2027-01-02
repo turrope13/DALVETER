@@ -1,0 +1,225 @@
+{
+  "revision": 146,
+  "photos": 1112,
+  "covers": 869,
+  "factsTotal": 1264,
+  "photoCounts": {
+    "3": 92,
+    "2": 59,
+    "1": 718,
+    "0": 139
+  },
+  "photoRecords": [
+    {
+      "key": "gear-01",
+      "articleId": "gear-socks",
+      "subjectTerm": "Узорчатые носки на ногах",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1292456660,
+      "workEvidenceSha256": "dcfb4b050a3c1588268dbeacf03797f8d1c5e74a9a8d779411e5b75c13bd83bd",
+      "originalSHA1": "a841836084b1367b88b7cc559410a8c645eace28",
+      "originalSHA256VerifiedOnPC": "8d18c14712e2fa46d0484cbd8205841ca5793bcca2075a7945769797fe9da07b",
+      "originalBytesVerifiedOnPC": 292073,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "738c70416d1bea92115a68faf47ba0337e92a0a17525b541fd740c4e87464149",
+      "bytes": 315420,
+      "dimensions": [
+        1582,
+        1582
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/738c70416d1bea92115a68faf47ba0337e92a0a17525b541fd740c4e87464149.webp",
+        "sha256": "738c70416d1bea92115a68faf47ba0337e92a0a17525b541fd740c4e87464149",
+        "author": "Kara Babcock / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herbstblatt_Socken.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Herbstblatt_Socken.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Пример вязаных носков; фото не подтверждает специальных свойств материала.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-02",
+      "articleId": "gear-sleeping-pad",
+      "subjectTerm": "Рулоны пеноковриков",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1163258225,
+      "workEvidenceSha256": "dcfb4b050a3c1588268dbeacf03797f8d1c5e74a9a8d779411e5b75c13bd83bd",
+      "originalSHA1": "4b4e6fc4e1680744d0cc3474bc7868084387168b",
+      "originalSHA256VerifiedOnPC": "e767f9c99bc4f3f77430450980481f96717c361515859ec370bb12f6856915e6",
+      "originalBytesVerifiedOnPC": 4155116,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "6deb7ca35e2fabcb810b04bdc5ad3d622a6176b63eefca0f3b714c1a65755afd",
+      "bytes": 479132,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6deb7ca35e2fabcb810b04bdc5ad3d622a6176b63eefca0f3b714c1a65755afd.webp",
+        "sha256": "6deb7ca35e2fabcb810b04bdc5ad3d622a6176b63eefca0f3b714c1a65755afd",
+        "author": "Superbass / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Isomatten_klassisch.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Isomatten_klassisch.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Рулоны пеноматериальных туристических ковриков.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-03",
+      "articleId": "gear-sleeping-bag",
+      "subjectTerm": "Чёрный спальник на стенде",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1312478411,
+      "workEvidenceSha256": "dcfb4b050a3c1588268dbeacf03797f8d1c5e74a9a8d779411e5b75c13bd83bd",
+      "originalSHA1": "76e560ac41c72a6de3332c7acbf0877b295f1cf1",
+      "originalSHA256VerifiedOnPC": "f72e901ed691d7ed7faa6f1b345256286cafce35dde809266121e5557b787136",
+      "originalBytesVerifiedOnPC": 12068128,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "0bfc787555e8d321544d7b632988c30b5417e7adcc023ea434f86372234c6dd4",
+      "bytes": 329374,
+      "dimensions": [
+        1067,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0bfc787555e8d321544d7b632988c30b5417e7adcc023ea434f86372234c6dd4.webp",
+        "sha256": "0bfc787555e8d321544d7b632988c30b5417e7adcc023ea434f86372234c6dd4",
+        "author": "Matti Blume / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nomad,_OutDoor_2018,_Friedrichshafen_(1X7A0320).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Nomad%2C_OutDoor_2018%2C_Friedrichshafen_%281X7A0320%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример развёрнутого спального мешка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-04",
+      "articleId": "gear-sleeping-bag",
+      "subjectTerm": "Спальник в упаковке",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1192696443,
+      "workEvidenceSha256": "dcfb4b050a3c1588268dbeacf03797f8d1c5e74a9a8d779411e5b75c13bd83bd",
+      "originalSHA1": "c9482faf27b7dfc9d6bbff5a517822e212b1202c",
+      "originalSHA256VerifiedOnPC": "5b7018fa04c025ab154b4acd32dcae80610f34d5a1362fcfb0da5b950c4000a0",
+      "originalBytesVerifiedOnPC": 4890103,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ea500cdfce40cdf6cd0acf6af2a25cbbcc17a16b5cb084959b468736abae8cc8",
+      "bytes": 222918,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ea500cdfce40cdf6cd0acf6af2a25cbbcc17a16b5cb084959b468736abae8cc8.webp",
+        "sha256": "ea500cdfce40cdf6cd0acf6af2a25cbbcc17a16b5cb084959b468736abae8cc8",
+        "author": "Виктор Пинчук / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B5%D1%88%D0%BE%D0%BA.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/%D0%A1%D0%BF%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B5%D1%88%D0%BE%D0%BA.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример спального мешка в чехле.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-05",
+      "articleId": "gear-compass",
+      "subjectTerm": "Компас с откидной крышкой",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 958940434,
+      "workEvidenceSha256": "dcfb4b050a3c1588268dbeacf03797f8d1c5e74a9a8d779411e5b75c13bd83bd",
+      "originalSHA1": "02bd0c364476a06f84f32d81933a7da616280cd8",
+      "originalSHA256VerifiedOnPC": "ed2f9cfd3619c9a0606ece093ae7bf24840d9c45a9115bf2f55d8b0b5010b9a5",
+      "originalBytesVerifiedOnPC": 2508469,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1c55bb7ec3ca9cc4765e4c1616d60fa3db8960b661f51156a64a5611016d9b34",
+      "bytes": 170764,
+      "dimensions": [
+        1600,
+        1440
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1c55bb7ec3ca9cc4765e4c1616d60fa3db8960b661f51156a64a5611016d9b34.webp",
+        "sha256": "1c55bb7ec3ca9cc4765e4c1616d60fa3db8960b661f51156a64a5611016d9b34",
+        "author": "Jacek Halicki / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Busola.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/2016_Busola.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример компаса с откидной защитной крышкой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-06",
+      "articleId": "gear-first-aid-kit",
+      "subjectTerm": "Красная сумка с надписью First Aid Kit",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1253537556,
+      "workEvidenceSha256": "dcfb4b050a3c1588268dbeacf03797f8d1c5e74a9a8d779411e5b75c13bd83bd",
+      "originalSHA1": "856ed9de1c1daea4a3c59aa980b1aca6b57dcf85",
+      "originalSHA256VerifiedOnPC": "7aed8da2955adb6d811a70820f79424005ca0f7378e0a02ef0d06b1bdf83d69b",
+      "originalBytesVerifiedOnPC": 3557188,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "4a99fd6220bd25bb4bc2bdf4d54f5b594a2adbf43ef1af0a8c04c0dafb343ae1",
+      "bytes": 475432,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4a99fd6220bd25bb4bc2bdf4d54f5b594a2adbf43ef1af0a8c04c0dafb343ae1.webp",
+        "sha256": "4a99fd6220bd25bb4bc2bdf4d54f5b594a2adbf43ef1af0a8c04c0dafb343ae1",
+        "author": "ProjectManhattan / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_aid_bag.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/First_aid_bag.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Пример сумки для аптечки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-07",
+      "articleId": "gear-first-aid-kit",
+      "subjectTerm": "Аптечка SOS на траве",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1253537832,
+      "workEvidenceSha256": "dcfb4b050a3c1588268dbeacf03797f8d1c5e74a9a8d779411e5b75c13bd83bd",
+      "originalSHA1": "8b5d2b47dd8d51c1b46a54fcbd1398fb2b6d775b",
+      "originalSHA256VerifiedOnPC": "7a950e27688cfc03e2d722f39d5d54fad98ed6d2e5e58617afa56b879d36a889",
+      "originalBytesVerifiedOnPC": 8110734,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7c5adb0d3c5536c3110fbd00b070ead4f3f2c72b7b5add00fbf60d58ae42f3c5",
+      "bytes": 462870,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7c5adb0d3c5536c3110fbd00b070ead4f3f2c72b7b5add00fbf60d58ae42f3c5.webp",
+        "sha256": "7c5adb0d3c5536c3110fbd00b070ead4f3f2c72b7b5add00fbf60d58ae42f3c5",
+        "author": "Santeri Viinamäki / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_aid_kit.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/First_aid_kit.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример компактного чехла для аптечки; содержимое на фото не показано.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}
