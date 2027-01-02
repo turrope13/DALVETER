@@ -1,0 +1,1 @@
+R157 candidate: 16 independently verified RSPB descriptive fields for eight species, grouped from 32 Codex candidates. All primary references and photo credits unchanged, no UK-specific legal or distribution inference. 1354 fields, 1174 photographs. No APK.

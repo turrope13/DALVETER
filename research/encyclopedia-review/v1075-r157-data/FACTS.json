@@ -1,0 +1,203 @@
+{
+  "revision": 157,
+  "facts": [
+    [
+      "birds-buzzard",
+      "Buteo buteo",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Широкие округлые крылья, короткий хвост с тонкими полосами. Окраска изменчива: концы крыльев тёмные.",
+      "https://www.rspb.org.uk/birds-and-wildlife/buzzard"
+    ],
+    [
+      "birds-buzzard",
+      "Buteo buteo",
+      "BIRDS",
+      "BIRD_DIET",
+      "Ест мелких млекопитающих, пресмыкающихся, дождевых червей и падаль.",
+      "https://www.rspb.org.uk/birds-and-wildlife/buzzard"
+    ],
+    [
+      "birds-crested-tit",
+      "Lophophanes cristatus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "На голове заметен высокий чёрно-белый хохолок.",
+      "https://www.rspb.org.uk/birds-and-wildlife/crested-tit"
+    ],
+    [
+      "birds-crested-tit",
+      "Lophophanes cristatus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Ест насекомых и семена сосны.",
+      "https://www.rspb.org.uk/birds-and-wildlife/crested-tit"
+    ],
+    [
+      "birds-willow-tit",
+      "Poecile montanus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Чёрная шапочка до затылка, неровное чёрное пятно под клювом, беловатые щёки. На бурых крыльях выделяется светлое поле.",
+      "https://www.rspb.org.uk/birds-and-wildlife/willow-tit"
+    ],
+    [
+      "birds-whitethroat",
+      "Curruca communis",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По величине сопоставима с большой синицей.",
+      "https://www.rspb.org.uk/birds-and-wildlife/whitethroat"
+    ],
+    [
+      "birds-whitethroat",
+      "Curruca communis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Хвост длинный; у самца сероватая голова, белое горло и бурая спина.",
+      "https://www.rspb.org.uk/birds-and-wildlife/whitethroat"
+    ],
+    [
+      "birds-whitethroat",
+      "Curruca communis",
+      "BIRDS",
+      "BIRD_DIET",
+      "В рацион входят жуки, гусеницы и другие насекомые, а также ягоды.",
+      "https://www.rspb.org.uk/birds-and-wildlife/whitethroat"
+    ],
+    [
+      "birds-house-martin",
+      "Delichon urbicum",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Верх тела блестящий иссиня-чёрный, низ и надхвостье белые. Хвост с выемкой, ноги покрыты белыми перьями.",
+      "https://www.rspb.org.uk/birds-and-wildlife/house-martin"
+    ],
+    [
+      "birds-house-martin",
+      "Delichon urbicum",
+      "BIRDS",
+      "BIRD_DIET",
+      "Ловит летающих насекомых, в том числе мух и жуков.",
+      "https://www.rspb.org.uk/birds-and-wildlife/house-martin"
+    ],
+    [
+      "birds-swift",
+      "Apus apus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Тёмно-бурое оперение, светлое горло, изогнутые крылья и хвост с выемкой.",
+      "https://www.rspb.org.uk/birds-and-wildlife/swift"
+    ],
+    [
+      "birds-swift",
+      "Apus apus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Питается насекомыми и пауками, которых ловит в воздухе.",
+      "https://www.rspb.org.uk/birds-and-wildlife/swift"
+    ],
+    [
+      "birds-wood-pigeon",
+      "Columba palumbus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Серое оперение, белое пятно на шее и белые полосы на крыльях.",
+      "https://www.rspb.org.uk/birds-and-wildlife/woodpigeon"
+    ],
+    [
+      "birds-wood-pigeon",
+      "Columba palumbus",
+      "BIRDS",
+      "BIRD_HABITAT",
+      "Связан с лесами; встречается также в парках и на сельскохозяйственных угодьях.",
+      "https://www.rspb.org.uk/birds-and-wildlife/woodpigeon"
+    ],
+    [
+      "birds-jackdaw",
+      "Coloeus monedula",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Некрупная тёмная птица с серым затылком и светлыми глазами.",
+      "https://www.rspb.org.uk/birds-and-wildlife/jackdaw"
+    ],
+    [
+      "birds-jackdaw",
+      "Coloeus monedula",
+      "BIRDS",
+      "BIRD_DIET",
+      "Всеядна: ест насекомых, семена, плоды и другую пищу.",
+      "https://www.rspb.org.uk/birds-and-wildlife/jackdaw"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "birds-buzzard",
+      "scientificName": "Buteo buteo",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/buzzard"
+      ]
+    },
+    {
+      "id": "birds-crested-tit",
+      "scientificName": "Lophophanes cristatus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/crested-tit"
+      ]
+    },
+    {
+      "id": "birds-willow-tit",
+      "scientificName": "Poecile montanus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/willow-tit"
+      ]
+    },
+    {
+      "id": "birds-whitethroat",
+      "scientificName": "Curruca communis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/whitethroat"
+      ]
+    },
+    {
+      "id": "birds-house-martin",
+      "scientificName": "Delichon urbicum",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/house-martin"
+      ]
+    },
+    {
+      "id": "birds-swift",
+      "scientificName": "Apus apus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/swift"
+      ]
+    },
+    {
+      "id": "birds-wood-pigeon",
+      "scientificName": "Columba palumbus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/woodpigeon"
+      ]
+    },
+    {
+      "id": "birds-jackdaw",
+      "scientificName": "Coloeus monedula",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/jackdaw"
+      ]
+    }
+  ],
+  "factsTotal": 1354,
+  "photoRecords": 1174,
+  "exactTuples": 1354,
+  "scope": "16 independently checked RSPB source-scoped descriptive bird fields (32 Codex facts grouped into distinct presentation slots; no UK-specific legal or distribution inference); no exact location, legal, harvest or targeting claims"
+}
