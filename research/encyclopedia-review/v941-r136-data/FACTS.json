@@ -1,0 +1,131 @@
+{
+  "revision": 136,
+  "facts": [
+    [
+      "fungi-fly-agaric",
+      "Amanita muscaria",
+      "FUNGI",
+      "FUNGI_TOXICITY",
+      "true",
+      "https://www.fda.gov/food/post-market-determinations-use-substance-not-gras/letter-industry-use-amanita-muscaria-or-its-constituents-food"
+    ],
+    [
+      "fungi-panther-cap",
+      "Amanita pantherina",
+      "FUNGI",
+      "FUNGI_TOXICITY",
+      "true",
+      "https://pubmed.ncbi.nlm.nih.gov/22010435/"
+    ],
+    [
+      "fungi-death-cap",
+      "Amanita phalloides",
+      "FUNGI",
+      "FUNGI_TOXICITY",
+      "true",
+      "https://www.cdc.gov/mmwr/volumes/66/wr/mm6621a1.htm/"
+    ],
+    [
+      "fungi-destroying-angel",
+      "Amanita virosa",
+      "FUNGI",
+      "FUNGI_TOXICITY",
+      "true",
+      "https://pubmed.ncbi.nlm.nih.gov/12092067/"
+    ],
+    [
+      "fungi-funeral-bell",
+      "Galerina marginata",
+      "FUNGI",
+      "FUNGI_TOXICITY",
+      "true",
+      "https://mdc.mo.gov/discover-nature/field-guide/deadly-galerina"
+    ],
+    [
+      "fungi-funeral-bell",
+      "Galerina marginata",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Шляпка буроватая, клейкая; пластинки желтоватые, затем ржаво-бурые. На ножке может быть кольцо.",
+      "https://mdc.mo.gov/discover-nature/field-guide/deadly-galerina"
+    ],
+    [
+      "fungi-funeral-bell",
+      "Galerina marginata",
+      "FUNGI",
+      "FUNGI_ECOLOGY",
+      "Разлагает отмершую древесину; может расти на погребённой древесине.",
+      "https://mdc.mo.gov/discover-nature/field-guide/deadly-galerina"
+    ],
+    [
+      "fungi-false-morel",
+      "Gyromitra esculenta",
+      "FUNGI",
+      "FUNGI_TOXICITY",
+      "true",
+      "https://www.michigan.gov/en/dnr/things-to-do/morels/morel-identification"
+    ],
+    [
+      "fungi-false-morel",
+      "Gyromitra esculenta",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Темноватое красновато-бурое плодовое тело со складчатой, напоминающей мозг поверхностью.",
+      "https://www.michigan.gov/en/dnr/things-to-do/morels/morel-identification"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "fungi-fly-agaric",
+      "scientificName": "Amanita muscaria",
+      "oldRevision": 57,
+      "sourceUrls": [
+        "https://www.fda.gov/food/post-market-determinations-use-substance-not-gras/letter-industry-use-amanita-muscaria-or-its-constituents-food"
+      ]
+    },
+    {
+      "id": "fungi-panther-cap",
+      "scientificName": "Amanita pantherina",
+      "oldRevision": 57,
+      "sourceUrls": [
+        "https://pubmed.ncbi.nlm.nih.gov/22010435/"
+      ]
+    },
+    {
+      "id": "fungi-death-cap",
+      "scientificName": "Amanita phalloides",
+      "oldRevision": 57,
+      "sourceUrls": [
+        "https://www.cdc.gov/mmwr/volumes/66/wr/mm6621a1.htm/"
+      ]
+    },
+    {
+      "id": "fungi-destroying-angel",
+      "scientificName": "Amanita virosa",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://pubmed.ncbi.nlm.nih.gov/12092067/"
+      ]
+    },
+    {
+      "id": "fungi-funeral-bell",
+      "scientificName": "Galerina marginata",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://mdc.mo.gov/discover-nature/field-guide/deadly-galerina"
+      ]
+    },
+    {
+      "id": "fungi-false-morel",
+      "scientificName": "Gyromitra esculenta",
+      "oldRevision": 89,
+      "sourceUrls": [
+        "https://www.michigan.gov/en/dnr/things-to-do/morels/morel-identification"
+      ]
+    }
+  ],
+  "factsTotal": 1210,
+  "photoRecords": 1025,
+  "exactTuples": 1210,
+  "scope": "Six exact poisonous fungus warnings, three descriptive traits. No edibility, preparation, dose or location."
+}
