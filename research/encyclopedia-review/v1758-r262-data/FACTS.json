@@ -1,0 +1,40 @@
+{
+  "revision": 262,
+  "facts": [
+    {
+      "articleId": "fungi-chicken-of-the-woods",
+      "category": "FUNGI",
+      "scientificName": "Laetiporus sulphureus",
+      "baseArticleRevision": 240,
+      "sourceUrl": "https://elis.psu.ru/node/642851/pdfbook/download/Mikologiya.pdf#page=67",
+      "checkedOn": "2027-01-02",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Однолетние плодовые тела растут поодиночке или ярусами; свежие шляпки обычно жёлтые, иногда с оранжевыми участками."
+    },
+    {
+      "articleId": "fungi-chicken-of-the-woods",
+      "category": "FUNGI",
+      "scientificName": "Laetiporus sulphureus",
+      "baseArticleRevision": 240,
+      "sourceUrl": "https://elis.psu.ru/node/642851/pdfbook/download/Mikologiya.pdf#page=67",
+      "checkedOn": "2027-01-02",
+      "key": "NATURE_SIZE",
+      "value": "В учебном описании отдельные веерообразные шляпки достигают 40 см в ширину и 7 см толщины у основания."
+    },
+    {
+      "articleId": "fungi-chicken-of-the-woods",
+      "category": "FUNGI",
+      "scientificName": "Laetiporus sulphureus",
+      "baseArticleRevision": 240,
+      "sourceUrl": "https://elis.psu.ru/node/642851/pdfbook/download/Mikologiya.pdf#page=67",
+      "checkedOn": "2027-01-02",
+      "key": "FUNGI_ECOLOGY",
+      "value": "Разлагает внутреннюю древесину ствола, вызывая бурую сердцевинную гниль."
+    }
+  ],
+  "domainBindings": 2185,
+  "photoRecords": 1666,
+  "sourceReceiptSHA256": "1a2337ea96f73488a1cc13c56cd045bdceede83537816d7e00ff44142c7666f5",
+  "catalogSHA256": "fff2e6997cac3dc6103fbb3cbbb618ad5c47cc4a455bcdf7c57c4bf7560b941f",
+  "scope": "Three source-bound descriptive fields for Laetiporus sulphureus (PSU mycology textbook p67); no edibility, legal or regional claims; two other fungi held for taxonomy."
+}
