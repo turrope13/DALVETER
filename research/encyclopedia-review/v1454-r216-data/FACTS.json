@@ -1,0 +1,547 @@
+{
+  "revision": 216,
+  "facts": [
+    [
+      "ru-gbif-2702808",
+      "Echinochloa crus-galli",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья шероховатые, без язычка; соцветие в виде метёлки.",
+      "https://www.infoflora.ch/de/flora/echinochloa-crus-galli.html"
+    ],
+    [
+      "ru-gbif-2702808",
+      "Echinochloa crus-galli",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина метёлки до 20 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/echinochloa-crus-galli.html"
+    ],
+    [
+      "ru-gbif-3053168",
+      "Rorippa palustris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебель чаще прямостоячий, простой или разветвлённый вверху.",
+      "https://www.infoflora.ch/de/flora/rorippa-palustris.html"
+    ],
+    [
+      "ru-gbif-3053168",
+      "Rorippa palustris",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 10–60 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/rorippa-palustris.html"
+    ],
+    [
+      "ru-gbif-2925815",
+      "Cynoglossum officinale",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Цветки сначала фиолетовые, затем становятся буро-красными.",
+      "https://www.infoflora.ch/de/flora/cynoglossum-officinale.html"
+    ],
+    [
+      "ru-gbif-2925815",
+      "Cynoglossum officinale",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 20–90 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/cynoglossum-officinale.html"
+    ],
+    [
+      "ru-gbif-7339315",
+      "Chrysosplenium alternifolium",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Жёлтые верхушечные листья окружают мелкие жёлтые цветки без лепестков.",
+      "https://www.infoflora.ch/de/flora/chrysosplenium-alternifolium.html"
+    ],
+    [
+      "ru-gbif-7339315",
+      "Chrysosplenium alternifolium",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Прикорневые листья диаметром до 5 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/chrysosplenium-alternifolium.html"
+    ],
+    [
+      "ru-gbif-2705290",
+      "Avena sativa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Рыхлая метёлка; колоски после цветения поникают.",
+      "https://www.infoflora.ch/de/flora/avena-sativa.html"
+    ],
+    [
+      "ru-gbif-2705290",
+      "Avena sativa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 60–150 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/avena-sativa.html"
+    ],
+    [
+      "ru-gbif-6364031",
+      "Cerastium holosteoides",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебель с отстоящими волосками; соцветие без железистого опушения.",
+      "https://www.infoflora.ch/de/flora/cerastium-fontanum-subsp-vulgare.html"
+    ],
+    [
+      "ru-gbif-6364031",
+      "Cerastium holosteoides",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина лепестков 4–7 мм (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/cerastium-fontanum-subsp-vulgare.html"
+    ],
+    [
+      "ru-gbif-5359047",
+      "Trifolium montanum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья тройчатые; цветки белые, иногда желтоватые, редко розоватые.",
+      "https://www.infoflora.ch/de/flora/trifolium-montanum.html"
+    ],
+    [
+      "ru-gbif-5359047",
+      "Trifolium montanum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Диаметр головок соцветий 1–1,5 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/trifolium-montanum.html"
+    ],
+    [
+      "ru-gbif-3172049",
+      "Veronica officinalis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебель стелющийся, укореняющийся; соцветия направлены вверх.",
+      "https://www.infoflora.ch/de/flora/veronica-officinalis.html"
+    ],
+    [
+      "ru-gbif-3172049",
+      "Veronica officinalis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Диаметр венчика 6–7 мм (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/veronica-officinalis.html"
+    ],
+    [
+      "ru-gbif-2768885",
+      "Asparagus officinalis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Одиночные колокольчатые цветки свисают с тонких цветоножек.",
+      "https://www.infoflora.ch/de/flora/asparagus-officinalis.html"
+    ],
+    [
+      "ru-gbif-2768885",
+      "Asparagus officinalis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 30–80 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/asparagus-officinalis.html"
+    ],
+    [
+      "ru-gbif-2926759",
+      "Scutellaria galericulata",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Сине-фиолетовые цветки образуют пары в пазухах верхних листьев.",
+      "https://www.infoflora.ch/de/flora/scutellaria-galericulata.html"
+    ],
+    [
+      "ru-gbif-2926759",
+      "Scutellaria galericulata",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина венчика 10–15 мм (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/scutellaria-galericulata.html"
+    ],
+    [
+      "ru-gbif-2914642",
+      "Galium odoratum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Ланцетные листья расположены мутовками по 6–8, иногда до 10.",
+      "https://www.infoflora.ch/de/flora/galium-odoratum.html"
+    ],
+    [
+      "ru-gbif-2914642",
+      "Galium odoratum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина листьев 2–4 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/galium-odoratum.html"
+    ],
+    [
+      "ru-gbif-5384501",
+      "Stellaria aquatica",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Белые лепестки рассечены почти до основания на две доли.",
+      "https://www.infoflora.ch/de/flora/myosoton-aquaticum.html"
+    ],
+    [
+      "ru-gbif-5384501",
+      "Stellaria aquatica",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина стебля 20–90 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/myosoton-aquaticum.html"
+    ],
+    [
+      "ru-gbif-2704178",
+      "Poa pratensis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья плоские или желобчатые, соцветие не более чем вдвое длиннее своей ширины.",
+      "https://www.infoflora.ch/de/flora/poa-pratensis.html"
+    ],
+    [
+      "ru-gbif-2704178",
+      "Poa pratensis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Ширина листьев 3–5 мм (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/poa-pratensis.html"
+    ],
+    [
+      "ru-gbif-3134857",
+      "Lapsana communis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Многочисленные корзинки с жёлтыми язычковыми цветками; верхние листья обычно сидячие.",
+      "https://www.infoflora.ch/de/flora/lapsana-communis.html"
+    ],
+    [
+      "ru-gbif-3134857",
+      "Lapsana communis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 20–120 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/lapsana-communis.html"
+    ]
+  ],
+  "changed": [
+    "ru-gbif-2702808",
+    "ru-gbif-2704178",
+    "ru-gbif-2705290",
+    "ru-gbif-2768885",
+    "ru-gbif-2914642",
+    "ru-gbif-2925815",
+    "ru-gbif-2926759",
+    "ru-gbif-3053168",
+    "ru-gbif-3134857",
+    "ru-gbif-3172049",
+    "ru-gbif-5359047",
+    "ru-gbif-5384501",
+    "ru-gbif-6364031",
+    "ru-gbif-7339315"
+  ],
+  "factsTotal": 1938,
+  "photoRecords": 1457,
+  "scope": "28 neutral morphology/size fields for fourteen plants; source aliases independently verified on Kew; no locations, hunting, safety/legal claims",
+  "sourceCandidateSha256": "efc3f4629b807b6f35be05caa848d331c5f9de7959d78da31a3416a17194e95d",
+  "sourceEvidence": [
+    {
+      "articleId": "ru-gbif-2702808",
+      "scientificName": "Echinochloa crus-galli",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья шероховатые, без язычка; соцветие в виде метёлки.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/echinochloa-crus-galli.html",
+      "evidence": "Blätter bis 15 mm breit, rau. Kein Blatthäutchen . Blütenstand eine bis 20 cm lange Rispe",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2702808",
+      "scientificName": "Echinochloa crus-galli",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина метёлки до 20 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/echinochloa-crus-galli.html",
+      "evidence": "Blütenstand eine bis 20 cm lange Rispe",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3053168",
+      "scientificName": "Rorippa palustris",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Стебель чаще прямостоячий, простой или разветвлённый вверху.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/rorippa-palustris.html",
+      "evidence": "Stängel meist aufrecht, unverzweigt oder oben verzweigt",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3053168",
+      "scientificName": "Rorippa palustris",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 10–60 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/rorippa-palustris.html",
+      "evidence": "10-60 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2925815",
+      "scientificName": "Cynoglossum officinale",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Цветки сначала фиолетовые, затем становятся буро-красными.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/cynoglossum-officinale.html",
+      "evidence": "zuerst violett, dann braunrot",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2925815",
+      "scientificName": "Cynoglossum officinale",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 20–90 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/cynoglossum-officinale.html",
+      "evidence": "20-90 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-7339315",
+      "scientificName": "Chrysosplenium alternifolium",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Жёлтые верхушечные листья окружают мелкие жёлтые цветки без лепестков.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/chrysosplenium-alternifolium.html",
+      "evidence": "Gelbe Hochblätter bilden eine Scheinblütenhülle um die unscheinbaren gelben, kronblattlosen Blüten",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-7339315",
+      "scientificName": "Chrysosplenium alternifolium",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Прикорневые листья диаметром до 5 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/chrysosplenium-alternifolium.html",
+      "evidence": "Durchmesser bis 5 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2705290",
+      "scientificName": "Avena sativa",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Рыхлая метёлка; колоски после цветения поникают.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/avena-sativa.html",
+      "evidence": "Blütenstand eine lockere Rispe . Ährchen meist über 2 cm lang, 2blütig, nach dem Blühen hängend",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2705290",
+      "scientificName": "Avena sativa",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 60–150 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/avena-sativa.html",
+      "evidence": "60-150 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-6364031",
+      "scientificName": "Cerastium holosteoides",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Стебель с отстоящими волосками; соцветие без железистого опушения.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/cerastium-fontanum-subsp-vulgare.html",
+      "evidence": "Stängel bis 0,5 mm lang abstehend behaart , oft auch mit Drüsenhaaren, aber Blütenstand drüsenlos",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:920635-1",
+      "sourceName": "Cerastium fontanum subsp. vulgare",
+      "synonymVerifiedBy": "Kew POWO web exact synonym statement"
+    },
+    {
+      "articleId": "ru-gbif-6364031",
+      "scientificName": "Cerastium holosteoides",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина лепестков 4–7 мм (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/cerastium-fontanum-subsp-vulgare.html",
+      "evidence": "Kronblätter 4-7 mm lang",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:920635-1",
+      "sourceName": "Cerastium fontanum subsp. vulgare",
+      "synonymVerifiedBy": "Kew POWO web exact synonym statement"
+    },
+    {
+      "articleId": "ru-gbif-5359047",
+      "scientificName": "Trifolium montanum",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья тройчатые; цветки белые, иногда желтоватые, редко розоватые.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/trifolium-montanum.html",
+      "evidence": "Blätter 3zählig",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Blüten weiss , oft etwas gelblich, selten rötlich"
+    },
+    {
+      "articleId": "ru-gbif-5359047",
+      "scientificName": "Trifolium montanum",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Диаметр головок соцветий 1–1,5 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/trifolium-montanum.html",
+      "evidence": "Blütenstände kugelig bis eiförmig, Durchmesser 1-1,5 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3172049",
+      "scientificName": "Veronica officinalis",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Стебель стелющийся, укореняющийся; соцветия направлены вверх.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/veronica-officinalis.html",
+      "evidence": "niederliegend und wurzelnd, behaart, die Blütenstände aufrecht",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3172049",
+      "scientificName": "Veronica officinalis",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Диаметр венчика 6–7 мм (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/veronica-officinalis.html",
+      "evidence": "Durchmesser 6-7 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2768885",
+      "scientificName": "Asparagus officinalis",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Одиночные колокольчатые цветки свисают с тонких цветоножек.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/asparagus-officinalis.html",
+      "evidence": "Blüten einzeln, glockig , an dünnen, nahe der Mitte gegliederten Stielen hängend",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2768885",
+      "scientificName": "Asparagus officinalis",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 30–80 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/asparagus-officinalis.html",
+      "evidence": "30-80 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2926759",
+      "scientificName": "Scutellaria galericulata",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Сине-фиолетовые цветки образуют пары в пазухах верхних листьев.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/scutellaria-galericulata.html",
+      "evidence": "Blüten in wenigen einseitswendigen Paaren in den oberen Blattwinkeln",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Krone violettblau"
+    },
+    {
+      "articleId": "ru-gbif-2926759",
+      "scientificName": "Scutellaria galericulata",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина венчика 10–15 мм (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/scutellaria-galericulata.html",
+      "evidence": "Krone violettblau, 10-15 mm lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2914642",
+      "scientificName": "Galium odoratum",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Ланцетные листья расположены мутовками по 6–8, иногда до 10.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/galium-odoratum.html",
+      "evidence": "Blätter zu 6-8 (-10) im Quirl, lanzettlich",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2914642",
+      "scientificName": "Galium odoratum",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина листьев 2–4 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/galium-odoratum.html",
+      "evidence": "2-4 cm lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5384501",
+      "scientificName": "Stellaria aquatica",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Белые лепестки рассечены почти до основания на две доли.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/myosoton-aquaticum.html",
+      "evidence": "Kronblätter weiss, bis fast zum Grund 2teilig",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:155819-1",
+      "sourceName": "Myosoton aquaticum",
+      "synonymVerifiedBy": "Kew POWO web exact synonym statement"
+    },
+    {
+      "articleId": "ru-gbif-5384501",
+      "scientificName": "Stellaria aquatica",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина стебля 20–90 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/myosoton-aquaticum.html",
+      "evidence": "Stängel 20-90 cm",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:155819-1",
+      "sourceName": "Myosoton aquaticum",
+      "synonymVerifiedBy": "Kew POWO web exact synonym statement"
+    },
+    {
+      "articleId": "ru-gbif-2704178",
+      "scientificName": "Poa pratensis",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья плоские или желобчатые, соцветие не более чем вдвое длиннее своей ширины.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/poa-pratensis.html",
+      "evidence": "Rispe höchstens doppelt so lang wie breit",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "flach oder rinnig"
+    },
+    {
+      "articleId": "ru-gbif-2704178",
+      "scientificName": "Poa pratensis",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Ширина листьев 3–5 мм (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/poa-pratensis.html",
+      "evidence": "Blätter 3-5 mm breit",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3134857",
+      "scientificName": "Lapsana communis",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Многочисленные корзинки с жёлтыми язычковыми цветками; верхние листья обычно сидячие.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/lapsana-communis.html",
+      "evidence": "Blüten gelb, zungenförmig",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "obere sitzend und oft ganzrandig"
+    },
+    {
+      "articleId": "ru-gbif-3134857",
+      "scientificName": "Lapsana communis",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 20–120 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/lapsana-communis.html",
+      "evidence": "20-120 cm hoch",
+      "checkedOn": "2027-01-02"
+    }
+  ]
+}
