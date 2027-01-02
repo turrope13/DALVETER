@@ -1,0 +1,363 @@
+{
+  "revision": 181,
+  "facts": [
+    [
+      "birds-stock-dove",
+      "Columba oenas",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Сизый голубь с розоватой грудью и зеленоватым переливом на шее. Белых пятен на шее и крыльях, характерных для вяхиря, нет.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/stock-dove"
+    ],
+    [
+      "birds-stock-dove",
+      "Columba oenas",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 32–34 см; размах около 66 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/stock-dove"
+    ],
+    [
+      "birds-stock-dove",
+      "Columba oenas",
+      "BIRDS",
+      "BIRD_DIET",
+      "Семена, зелёные части растений, плоды и зёрна.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/stock-dove"
+    ],
+    [
+      "birds-black-throated-diver",
+      "Gavia arctica",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Прямой заострённый клюв. В брачном наряде тёмное горло, серая голова и чёрно-белый рисунок на спине; в другом наряде светлый низ и тёмный верх.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/grebes-and-divers/black-throated-diver"
+    ],
+    [
+      "birds-black-throated-diver",
+      "Gavia arctica",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: Около 66 см; размах около 1,2 м.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/grebes-and-divers/black-throated-diver"
+    ],
+    [
+      "birds-black-throated-diver",
+      "Gavia arctica",
+      "BIRDS",
+      "BIRD_DIET",
+      "Рыба.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/grebes-and-divers/black-throated-diver"
+    ],
+    [
+      "birds-pintail",
+      "Anas acuta",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Стройная утка с удлинёнными шеей и заострённым хвостом. У селезня каштановая голова, светлая шея и серое тело; у самки бурые пестрины.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pintail"
+    ],
+    [
+      "birds-pintail",
+      "Anas acuta",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 55–65 см; размах около 88 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pintail"
+    ],
+    [
+      "birds-pintail",
+      "Anas acuta",
+      "BIRDS",
+      "BIRD_DIET",
+      "Растительная пища, а также насекомые и моллюски.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pintail"
+    ],
+    [
+      "birds-wigeon",
+      "Mareca penelope",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У селезня светлый лоб на рыжеватой голове, розоватая грудь, серые бока и заметные белые участки крыльев. Самка рыжевато-бурая.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/wigeon"
+    ],
+    [
+      "birds-wigeon",
+      "Mareca penelope",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 43–48 см; размах около 80 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/wigeon"
+    ],
+    [
+      "birds-wigeon",
+      "Mareca penelope",
+      "BIRDS",
+      "BIRD_DIET",
+      "Растения и семена.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/wigeon"
+    ],
+    [
+      "birds-pochard",
+      "Aythya ferina",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Плотно сложенная утка: самец с рыжей головой, чёрной грудью и серыми боками; самка серовато-бурая.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pochard"
+    ],
+    [
+      "birds-pochard",
+      "Aythya ferina",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 44–48 см; размах около 77 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pochard"
+    ],
+    [
+      "birds-pochard",
+      "Aythya ferina",
+      "BIRDS",
+      "BIRD_DIET",
+      "Семена, водные растения, улитки и другие беспозвоночные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pochard"
+    ],
+    [
+      "birds-scaup",
+      "Aythya marila",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Округлая голова без хохолка, плотное телосложение. У самцов светло-серая спина с волнистыми штрихами; самки бурые, обычно с белой отметиной у клюва.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/scaup"
+    ],
+    [
+      "birds-scaup",
+      "Aythya marila",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 42–51 см; размах 71–80 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/scaup"
+    ],
+    [
+      "birds-scaup",
+      "Aythya marila",
+      "BIRDS",
+      "BIRD_DIET",
+      "Моллюски, в том числе мидии.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/scaup"
+    ],
+    [
+      "birds-long-tailed-duck",
+      "Clangula hyemalis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослого селезня очень длинные тёмные рулевые перья и розовая полоса на клюве; окраска меняется. Самка буро-белая и короткохвостая.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/long-tailed-duck"
+    ],
+    [
+      "birds-long-tailed-duck",
+      "Clangula hyemalis",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: Около 44 см; размах около 76 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/long-tailed-duck"
+    ],
+    [
+      "birds-long-tailed-duck",
+      "Clangula hyemalis",
+      "BIRDS",
+      "BIRD_DIET",
+      "Моллюски, ракообразные, черви и мелкая рыба.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/long-tailed-duck"
+    ],
+    [
+      "birds-common-scoter",
+      "Melanitta nigra",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Селезень чёрный с небольшим жёлтым пятном на клюве; самка тёмно-бурая, со светлыми щеками.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/common-scoter"
+    ],
+    [
+      "birds-common-scoter",
+      "Melanitta nigra",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 46–50 см; размах около 84 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/common-scoter"
+    ],
+    [
+      "birds-common-scoter",
+      "Melanitta nigra",
+      "BIRDS",
+      "BIRD_DIET",
+      "Мелкие водные беспозвоночные, в том числе моллюски.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/common-scoter"
+    ],
+    [
+      "birds-red-breasted-merganser",
+      "Mergus serrator",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Удлинённое тело и узкий клюв с зубчатым краем. У самца тёмно-зелёный хохолок, серые бока и рыжевато-бурая грудь.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/red-breasted-merganser"
+    ],
+    [
+      "birds-red-breasted-merganser",
+      "Mergus serrator",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 50–60 см; размах около 78 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/red-breasted-merganser"
+    ],
+    [
+      "birds-red-breasted-merganser",
+      "Mergus serrator",
+      "BIRDS",
+      "BIRD_DIET",
+      "Рыба.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/red-breasted-merganser"
+    ],
+    [
+      "birds-smew",
+      "Mergellus albellus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Небольшая нырковая утка. Самец белый с чёрными полосами и пятнами у глаз; у самки каштановая голова, белые щёки и горло, серое тело.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/smew"
+    ],
+    [
+      "birds-smew",
+      "Mergellus albellus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: Около 41 см; размах около 62 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/smew"
+    ],
+    [
+      "birds-smew",
+      "Mergellus albellus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Водные насекомые и мелкая рыба.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/smew"
+    ],
+    [
+      "birds-shelduck",
+      "Tadorna tadorna",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "На белом теле выделяется рыже-бурая полоса поперёк груди, голова тёмно-зелёная, клюв красный, на крыльях чёрные участки.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/shelduck"
+    ],
+    [
+      "birds-shelduck",
+      "Tadorna tadorna",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 58–64 см; размах около 1,1 м.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/shelduck"
+    ],
+    [
+      "birds-shelduck",
+      "Tadorna tadorna",
+      "BIRDS",
+      "BIRD_DIET",
+      "Мелкие беспозвоночные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/shelduck"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "birds-stock-dove",
+      "scientificName": "Columba oenas",
+      "oldRevision": 168,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/stock-dove"
+      ]
+    },
+    {
+      "id": "birds-black-throated-diver",
+      "scientificName": "Gavia arctica",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/grebes-and-divers/black-throated-diver"
+      ]
+    },
+    {
+      "id": "birds-pintail",
+      "scientificName": "Anas acuta",
+      "oldRevision": 176,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pintail"
+      ]
+    },
+    {
+      "id": "birds-wigeon",
+      "scientificName": "Mareca penelope",
+      "oldRevision": 176,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/wigeon"
+      ]
+    },
+    {
+      "id": "birds-pochard",
+      "scientificName": "Aythya ferina",
+      "oldRevision": 168,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/pochard"
+      ]
+    },
+    {
+      "id": "birds-scaup",
+      "scientificName": "Aythya marila",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/scaup"
+      ]
+    },
+    {
+      "id": "birds-long-tailed-duck",
+      "scientificName": "Clangula hyemalis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/long-tailed-duck"
+      ]
+    },
+    {
+      "id": "birds-common-scoter",
+      "scientificName": "Melanitta nigra",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/common-scoter"
+      ]
+    },
+    {
+      "id": "birds-red-breasted-merganser",
+      "scientificName": "Mergus serrator",
+      "oldRevision": 179,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/red-breasted-merganser"
+      ]
+    },
+    {
+      "id": "birds-smew",
+      "scientificName": "Mergellus albellus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/smew"
+      ]
+    },
+    {
+      "id": "birds-shelduck",
+      "scientificName": "Tadorna tadorna",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/shelduck"
+      ]
+    }
+  ],
+  "factsTotal": 1568,
+  "photoRecords": 1279,
+  "exactTuples": 1568,
+  "scope": "33 independently reviewed Wildlife Trusts descriptive bird fields for eleven exact species; morphology, source-scoped size and general diet only. No timing, distribution, nest, access, hunting or targeting claims."
+}
