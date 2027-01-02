@@ -1,0 +1,100 @@
+{
+  "revision": 183,
+  "factsTotal": 1599,
+  "photoRecords": 1279,
+  "summaries": [
+    {
+      "articleId": "ru-gbif-8073364",
+      "oldRevision": 141,
+      "oldSummary": "Растение из рода Vaccinium. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Кустарник с сизоватой нижней стороной листьев и мелкими светлыми цветками.",
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/rastitelnost/golubika"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2865100",
+      "oldRevision": 145,
+      "oldSummary": "Растение из рода Alisma. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Водное растение с прикорневой розеткой листьев и белыми цветками на высокой метёлке.",
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/97910/alisma-plantago-aquatica/details"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2687937",
+      "oldRevision": 145,
+      "oldSummary": "Растение из рода Equisetum. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Членистый полый стебель с мутовками тонких ветвей.",
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/177800/equisetum-fluviatile/details"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5376075",
+      "oldRevision": 145,
+      "oldSummary": "Растение из рода Alliaria. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Зубчатые сердцевидные листья, белые цветки и вытянутые плоды.",
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/41250/alliaria-petiolata/details"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-7303616",
+      "oldRevision": 145,
+      "oldSummary": "Растение из рода Ulmus. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Дерево с несимметричными у основания листьями и крылатыми плодами.",
+      "sourceUrls": [
+        "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laevis/"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2943190",
+      "oldRevision": 145,
+      "oldSummary": "Растение из рода Caragana. Больше всего российских записей с указанным месяцем приходится на май.",
+      "newSummary": "Колючие ветви, сложные листья и ярко-жёлтые цветки.",
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/3015/caragana-arborescens/details"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5372605",
+      "oldRevision": 145,
+      "oldSummary": "Растение из рода Salix. Больше всего российских записей с указанным месяцем приходится на июль.",
+      "newSummary": "Серая кора, опушённые молодые побеги и мягкие снизу листья.",
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/16238/salix-cinerea/details"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2985865",
+      "oldRevision": 145,
+      "oldSummary": "Растение из рода Hylotelephium. Больше всего российских записей с указанным месяцем приходится на август.",
+      "newSummary": "Мясистые серо-зелёные листья и плотные розовые соцветия.",
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/159312/hylotelephium-telephium/details"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5331404",
+      "oldRevision": 145,
+      "oldSummary": "Растение из рода Echinocystis. Больше всего российских записей с указанным месяцем приходится на август.",
+      "newSummary": "Вьющиеся побеги с усиками, лопастные листья и вздутые колючие плоды.",
+      "sourceUrls": [
+        "https://climbers.lsa.umich.edu/echinocystis-lobata/",
+        "https://hort.extension.wisc.edu/articles/wild-cucumber-echinocystis-lobata/",
+        "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Echinocystis+lobata"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2882940",
+      "oldRevision": 112,
+      "oldSummary": "Растение из рода Vaccinium. Больше всего российских записей с указанным месяцем приходится на июнь.",
+      "newSummary": "Низкорослый вечнозелёный кустарничек с гибкими побегами и розовыми цветками.",
+      "sourceUrls": [
+        "https://plant-atlas.kpfu.ru/plant/313"
+      ]
+    }
+  ],
+  "note": "Ten previous repetitive genus/month descriptions replaced with concise descriptive summaries from exact previously source-reviewed morphology and life form. No new facts or location, use or collection claims. Existing evidence values/sources unchanged."
+}
