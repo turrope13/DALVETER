@@ -1,0 +1,299 @@
+{
+  "revision": 171,
+  "facts": [
+    [
+      "insects-four-spotted",
+      "Libellula quadrimaculata",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Бурое брюшко темнеет к концу, вдоль боков жёлтые пятнышки; на каждом крыле заметна дополнительная тёмная отметина.",
+      "https://british-dragonflies.org.uk/species/four-spotted-chaser/"
+    ],
+    [
+      "insects-four-spotted",
+      "Libellula quadrimaculata",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: 39–48 мм.",
+      "https://british-dragonflies.org.uk/species/four-spotted-chaser/"
+    ],
+    [
+      "insects-broad-bodied",
+      "Libellula depressa",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Брюшко широкое, уплощённое. У зрелого самца оно голубое с жёлтыми краями; у самки — буровато-золотистое.",
+      "https://british-dragonflies.org.uk/species/broad-bodied-chaser/"
+    ],
+    [
+      "insects-broad-bodied",
+      "Libellula depressa",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: 39–48 мм.",
+      "https://british-dragonflies.org.uk/species/broad-bodied-chaser/"
+    ],
+    [
+      "insects-black-tailed",
+      "Orthetrum cancellatum",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Брюшко сужается к концу. У самца оно голубое с чёрным концом; у самки жёлтое с парными тёмными отметинами.",
+      "https://british-dragonflies.org.uk/species/black-tailed-skimmer/"
+    ],
+    [
+      "insects-black-tailed",
+      "Orthetrum cancellatum",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: 44–49 мм.",
+      "https://british-dragonflies.org.uk/species/black-tailed-skimmer/"
+    ],
+    [
+      "insects-ruddy-darter",
+      "Sympetrum sanguineum",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Самец ярко-красный, брюшко расширено к концу. У самки брюшко охристое с чёрным рисунком, без такого расширения.",
+      "https://british-dragonflies.org.uk/species/ruddy-darter/"
+    ],
+    [
+      "insects-ruddy-darter",
+      "Sympetrum sanguineum",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: 34–36 мм.",
+      "https://british-dragonflies.org.uk/species/ruddy-darter/"
+    ],
+    [
+      "insects-black-darter",
+      "Sympetrum danae",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У зрелого самца тело почти чёрное с жёлтыми участками; у самки преобладают охристо-жёлтые тона с чёрными отметинами.",
+      "https://british-dragonflies.org.uk/species/black-darter/"
+    ],
+    [
+      "insects-black-darter",
+      "Sympetrum danae",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: 29–34 мм.",
+      "https://british-dragonflies.org.uk/species/black-darter/"
+    ],
+    [
+      "insects-brown-hawker",
+      "Aeshna grandis",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Крупная бурая стрекоза с золотисто-бурыми крыльями. У самца мелкие голубые и жёлтые отметины, у самки жёлтые.",
+      "https://british-dragonflies.org.uk/species/brown-hawker/"
+    ],
+    [
+      "insects-brown-hawker",
+      "Aeshna grandis",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: около 73 мм.",
+      "https://british-dragonflies.org.uk/species/brown-hawker/"
+    ],
+    [
+      "insects-southern-hawker",
+      "Aeshna cyanea",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Самец тёмный с яркими зелёными и голубыми пятнами; самка бурая с зелёными отметинами.",
+      "https://british-dragonflies.org.uk/species/southern-hawker/"
+    ],
+    [
+      "insects-southern-hawker",
+      "Aeshna cyanea",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: около 70 мм.",
+      "https://british-dragonflies.org.uk/species/southern-hawker/"
+    ],
+    [
+      "insects-emperor-dragonfly",
+      "Anax imperator",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У самца брюшко голубое, у самки чаще зелёное; вдоль середины проходит тёмная полоса.",
+      "https://british-dragonflies.org.uk/species/emperor-dragonfly/"
+    ],
+    [
+      "insects-emperor-dragonfly",
+      "Anax imperator",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: около 78 мм.",
+      "https://british-dragonflies.org.uk/species/emperor-dragonfly/"
+    ],
+    [
+      "insects-banded-demoiselle",
+      "Calopteryx splendens",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Самец с металлически-синим телом и широкой тёмной перевязью на крыльях; самка зеленоватая с прозрачными зеленоватыми крыльями.",
+      "https://british-dragonflies.org.uk/species/banded-demoiselle/"
+    ],
+    [
+      "insects-banded-demoiselle",
+      "Calopteryx splendens",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: около 45 мм.",
+      "https://british-dragonflies.org.uk/species/banded-demoiselle/"
+    ],
+    [
+      "insects-beautiful-demoiselle",
+      "Calopteryx virgo",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Самец металлически-синий с тёмными крыльями; самка зеленовато-бронзовая с полупрозрачными бурыми крыльями.",
+      "https://british-dragonflies.org.uk/species/beautiful-demoiselle/"
+    ],
+    [
+      "insects-beautiful-demoiselle",
+      "Calopteryx virgo",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: около 45 мм.",
+      "https://british-dragonflies.org.uk/species/beautiful-demoiselle/"
+    ],
+    [
+      "insects-azure-damselfly",
+      "Coenagrion puella",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У самца голубое тело с чёрным рисунком и U-образной отметиной у основания брюшка; самка обычно зелёно-чёрная.",
+      "https://british-dragonflies.org.uk/species/azure-damselfly/"
+    ],
+    [
+      "insects-azure-damselfly",
+      "Coenagrion puella",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: около 33 мм.",
+      "https://british-dragonflies.org.uk/species/azure-damselfly/"
+    ],
+    [
+      "insects-large-red",
+      "Pyrrhosoma nymphula",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Самец красно-чёрный; у самок окраска варьирует от почти красной до преимущественно чёрной, с мелкими жёлтыми отметинами.",
+      "https://british-dragonflies.org.uk/species/large-red-damselfly/"
+    ],
+    [
+      "insects-large-red",
+      "Pyrrhosoma nymphula",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику British Dragonfly Society: 33–36 мм.",
+      "https://british-dragonflies.org.uk/species/large-red-damselfly/"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "insects-four-spotted",
+      "scientificName": "Libellula quadrimaculata",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/four-spotted-chaser/"
+      ]
+    },
+    {
+      "id": "insects-broad-bodied",
+      "scientificName": "Libellula depressa",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/broad-bodied-chaser/"
+      ]
+    },
+    {
+      "id": "insects-black-tailed",
+      "scientificName": "Orthetrum cancellatum",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/black-tailed-skimmer/"
+      ]
+    },
+    {
+      "id": "insects-ruddy-darter",
+      "scientificName": "Sympetrum sanguineum",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/ruddy-darter/"
+      ]
+    },
+    {
+      "id": "insects-black-darter",
+      "scientificName": "Sympetrum danae",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/black-darter/"
+      ]
+    },
+    {
+      "id": "insects-brown-hawker",
+      "scientificName": "Aeshna grandis",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/brown-hawker/"
+      ]
+    },
+    {
+      "id": "insects-southern-hawker",
+      "scientificName": "Aeshna cyanea",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/southern-hawker/"
+      ]
+    },
+    {
+      "id": "insects-emperor-dragonfly",
+      "scientificName": "Anax imperator",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/emperor-dragonfly/"
+      ]
+    },
+    {
+      "id": "insects-banded-demoiselle",
+      "scientificName": "Calopteryx splendens",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/banded-demoiselle/"
+      ]
+    },
+    {
+      "id": "insects-beautiful-demoiselle",
+      "scientificName": "Calopteryx virgo",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/beautiful-demoiselle/"
+      ]
+    },
+    {
+      "id": "insects-azure-damselfly",
+      "scientificName": "Coenagrion puella",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/azure-damselfly/"
+      ]
+    },
+    {
+      "id": "insects-large-red",
+      "scientificName": "Pyrrhosoma nymphula",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://british-dragonflies.org.uk/species/large-red-damselfly/"
+      ]
+    }
+  ],
+  "factsTotal": 1448,
+  "photoRecords": 1236,
+  "exactTuples": 1448,
+  "scope": "24 independently reviewed British Dragonfly Society descriptive fields for twelve exact species; adult morphology and explicitly source-scoped body length only; no UK-specific regional inference"
+}
