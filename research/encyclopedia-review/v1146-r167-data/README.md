@@ -1,0 +1,1 @@
+R167 candidate: three exact illustration covers retired, six genuine source-reviewed photographs admitted. Pure context caption logic; UI rendering integrated only in separate reviewed UI overlay. 1401 fields, 1213 photo assets. No APK.

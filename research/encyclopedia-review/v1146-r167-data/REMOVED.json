@@ -1,0 +1,68 @@
+[
+  {
+    "articleId": "fungi-saffron-milkcap",
+    "assetPath": "knowledge/photos/ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34.webp",
+    "sha256": "ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34",
+    "credit": {
+      "author": "Marc Serra",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=31095831",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Lactarius_deliciosus_%28il%C2%B7lustraci%C3%B3_cient%C3%ADfica%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Рыжик настоящий. Научная иллюстрация Марка Серры из Wikimedia Commons.",
+      "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+      "identityReviewed": true,
+      "assetPath": "knowledge/photos/ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34.webp",
+      "sha256": "ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34"
+    },
+    "priorDimensions": [
+      768,
+      1024
+    ],
+    "reason": "Illustration, not a photograph; replaced by two authenticated genuine photos"
+  },
+  {
+    "articleId": "plants-baneberry",
+    "assetPath": "knowledge/photos/bfb6256584afb989b5448742be246de4c059973d176f0e3a7abdb1bc75cc3558.webp",
+    "sha256": "bfb6256584afb989b5448742be246de4c059973d176f0e3a7abdb1bc75cc3558",
+    "credit": {
+      "author": "Otto Wilhelm Thomé · Flora von Deutschland, Österreich und der Schweiz (1885)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Actaea_spicata0.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Illustration_Actaea_spicata0.jpg",
+      "license": "Public-domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "description": "Воронец колосистый. Actaea spicata. Файл Wikimedia «Illustration_Actaea_spicata0.jpg».",
+      "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
+      "identityReviewed": true,
+      "sha256": "bfb6256584afb989b5448742be246de4c059973d176f0e3a7abdb1bc75cc3558",
+      "assetPath": "knowledge/photos/bfb6256584afb989b5448742be246de4c059973d176f0e3a7abdb1bc75cc3558.webp"
+    },
+    "priorDimensions": [
+      672,
+      1024
+    ],
+    "reason": "Illustration, not a photograph; replaced by two authenticated genuine photos"
+  },
+  {
+    "articleId": "plants-angelica",
+    "assetPath": "knowledge/photos/d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91.webp",
+    "sha256": "d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91",
+    "credit": {
+      "author": "Otto Wilhelm Thomé · Flora von Deutschland, Österreich und der Schweiz (1885)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Angelica_silvestris0.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Illustration_Angelica_silvestris0.jpg",
+      "license": "Public-domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "description": "Дягили. Angelica sylvestris. Файл Wikimedia «Illustration Angelica silvestris0.jpg».",
+      "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
+      "identityReviewed": true,
+      "sha256": "d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91",
+      "assetPath": "knowledge/photos/d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91.webp"
+    },
+    "priorDimensions": [
+      630,
+      1024
+    ],
+    "reason": "Illustration, not a photograph; replaced by two authenticated genuine photos"
+  }
+]
