@@ -1,0 +1,1 @@
+R229 candidate: eleven independently verified limited scientific morphology and size fields for six fungus species, Codex candidate intake; 42/66 fungus articles with reviewed fields, four uncertain taxa withheld. No consumption, foraging, treatment, locations or legal claims; no APK. Local 7/7.

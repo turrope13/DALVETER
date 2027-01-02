@@ -1,0 +1,142 @@
+{
+  "revision": 229,
+  "facts": [
+    {
+      "articleId": "fungi-blusher",
+      "scientificName": "Amanita rubescens",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Молодая шляпка полушаровидная, у старых плодовых тел она плоская и слегка волнистая.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Amanita-rubescens/",
+      "checkedOn": "2027-01-02",
+      "evidence": "v mládí je polokulovitý, později nízce vyklenutý, ve stáří plochý, mírně zvlněný",
+      "sourceSha256": "5c77ba2b64239ec342b422c77e9006c970dcaa363375ec013b5a1b7d4755491d",
+      "encoding": "windows-1250"
+    },
+    {
+      "articleId": "fungi-blusher",
+      "scientificName": "Amanita rubescens",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 50–200 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Amanita-rubescens/",
+      "checkedOn": "2027-01-02",
+      "evidence": "Klobouk je masitý, široký 50–200 mm",
+      "sourceSha256": "5c77ba2b64239ec342b422c77e9006c970dcaa363375ec013b5a1b7d4755491d",
+      "encoding": "windows-1250"
+    },
+    {
+      "articleId": "fungi-sulphur-tuft",
+      "scientificName": "Hypholoma fasciculare",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Цвет шляпки варьирует от серно-жёлтого до зеленовато-жёлтого.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Hypholoma-fasciculare/",
+      "checkedOn": "2027-01-02",
+      "evidence": "sírově žlutý až zelenožlutý",
+      "sourceSha256": "517559803b2a50ed7612b0c5646a79b6dc99042b84b9bc86a520e69902d0ceb3",
+      "encoding": "windows-1250"
+    },
+    {
+      "articleId": "fungi-sulphur-tuft",
+      "scientificName": "Hypholoma fasciculare",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 20–70 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Hypholoma-fasciculare/",
+      "checkedOn": "2027-01-02",
+      "evidence": "Klobouk je 20–70 mm široký",
+      "sourceSha256": "517559803b2a50ed7612b0c5646a79b6dc99042b84b9bc86a520e69902d0ceb3",
+      "encoding": "windows-1250"
+    },
+    {
+      "articleId": "fungi-brick-tuft",
+      "scientificName": "Hypholoma lateritium",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Середина шляпки кирпично-красная или красно-бурая, край желтовато-охристый.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Hypholoma-lateritium/",
+      "checkedOn": "2027-01-02",
+      "evidence": "ve středu cihlově červený až červenohnědý, při okraji žlutookrový",
+      "sourceSha256": "04a553312bcfc22aa4d52af0dd5a2a0211c90367ff539bb96c537f083baa8043",
+      "encoding": "windows-1250"
+    },
+    {
+      "articleId": "fungi-brick-tuft",
+      "scientificName": "Hypholoma lateritium",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 30–100 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Hypholoma-lateritium/",
+      "checkedOn": "2027-01-02",
+      "evidence": "Klobouk je široký 30–100 mm",
+      "sourceSha256": "04a553312bcfc22aa4d52af0dd5a2a0211c90367ff539bb96c537f083baa8043",
+      "encoding": "windows-1250"
+    },
+    {
+      "articleId": "fungi-tinder",
+      "scientificName": "Fomes fomentarius",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "В исследованной выборке (n = 9) на 1 см поверхности гименофора приходилось 27–30 пор в ряду.",
+      "sourceUrl": "https://link.springer.com/article/10.1186/s43008-019-0016-4",
+      "checkedOn": "2027-01-02",
+      "evidence": "The basidiomes of F. fomentarius have 27–30 pores / cm (MW ± SD: 27.9 ± 0.9 pores / cm, n = 9)",
+      "sourceSha256": "a9e8f985b1746f0acf751f601afc92f67afa66725e8e3c51f70c43af7715d7d0",
+      "encoding": "utf-8"
+    },
+    {
+      "articleId": "fungi-earthball",
+      "scientificName": "Scleroderma citrinum",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Плодовое тело округлое или клубневидное, слегка уплощённое сверху.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Scleroderma-citrinum/",
+      "checkedOn": "2027-01-02",
+      "evidence": "kulovité až bramborovité, na temeni trochu zploštělé",
+      "sourceSha256": "b0b0ef13fcf9956512bbf24b30150ce363a33b7ac4e1f4afa2abc7a8d374cfc5",
+      "encoding": "windows-1250"
+    },
+    {
+      "articleId": "fungi-earthball",
+      "scientificName": "Scleroderma citrinum",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Диаметр плодового тела обычно 30–100 мм, иногда до 150 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Scleroderma-citrinum/",
+      "checkedOn": "2027-01-02",
+      "evidence": "Plodnice jsou o průměru 30–100 (150) mm",
+      "sourceSha256": "b0b0ef13fcf9956512bbf24b30150ce363a33b7ac4e1f4afa2abc7a8d374cfc5",
+      "encoding": "windows-1250"
+    },
+    {
+      "articleId": "fungi-jelly-ear",
+      "scientificName": "Auricularia auricula-judae",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Молодое плодовое тело напоминает чашу или раковину, позднее становится волнистым.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Auricularia-auricula-judae/",
+      "checkedOn": "2027-01-02",
+      "evidence": "v mládí pohárovitý, miskovitý až mušlovitý, později nepravidelně zprohýbaný (zvlněný)",
+      "sourceSha256": "554c00939a0d4377e4b0d0c3fbb7e375031060ac4dba205403e6976392fb88e9",
+      "encoding": "windows-1250"
+    },
+    {
+      "articleId": "fungi-jelly-ear",
+      "scientificName": "Auricularia auricula-judae",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки обычно 30–100 мм, иногда до 130 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Auricularia-auricula-judae/",
+      "checkedOn": "2027-01-02",
+      "evidence": "Klobouk je široký 30–100 (130) mm",
+      "sourceSha256": "554c00939a0d4377e4b0d0c3fbb7e375031060ac4dba205403e6976392fb88e9",
+      "encoding": "windows-1250"
+    }
+  ],
+  "domainBindings": 2081,
+  "photoRecords": 1499,
+  "sourceReceiptSha256": "2723464b1d7606dba4ab7379d39a7ca26174ecfb327c6ebe67051a4ea8dd385c",
+  "catalogSHA256": "3e850e97134c21316930e89556c0f0dee514f2eeb19b0ebc543ab7b303af5151",
+  "scope": "Natural morphology and documented dimensions only; not for deciding consumption, collection or treatment. All safety and source status preserved, 4 ambiguous species held."
+}
