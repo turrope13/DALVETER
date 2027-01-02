@@ -1,0 +1,70 @@
+name: DALVETER V1009 small iNaturalist common plant species licensed photo candidate metadata only
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v1009-inat-photo-metadata-20270102']
+    paths: ['.github/workflows/petro-v1009-encyclopedia-inat-photo-metadata.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Query seven exact taxa once each; retain only licensed photo metadata without locations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib,re,ssl,time,urllib.request,urllib.parse,urllib.error
+          subjects={'ru-gbif-2705290': 'Avena sativa', 'ru-gbif-2768885': 'Asparagus officinalis', 'ru-gbif-2704178': 'Poa pratensis', 'ru-gbif-5289756': 'Phalaris arundinacea', 'ru-gbif-3033836': 'Delphinium consolida', 'ru-gbif-3063016': 'Mercurialis perennis', 'ru-gbif-3002003': 'Agrimonia pilosa'}
+          licenses={'cc0','cc-by','cc-by-sa'}
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          results=[];candidates=[]
+          for aid,taxon in subjects.items():
+              time.sleep(7)
+              q={'taxon_name':taxon,'quality_grade':'research','photos':'true','photo_license':'cc0,cc-by,cc-by-sa','per_page':'15','order_by':'votes','order':'desc'}
+              req=urllib.request.Request('https://api.inaturalist.org/v1/observations?'+urllib.parse.urlencode(q),headers={'User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)','Accept':'application/json','Accept-Encoding':'identity'})
+              try:
+                  with opener.open(req,timeout=25) as response:
+                      assert response.status==200 and response.headers.get_content_type()=='application/json'
+                      raw=response.read(5*1024*1024+1)
+                  assert len(raw)<=5*1024*1024
+                  d=json.loads(raw);accepted=[];authors=set()
+                  for obs in d.get('results',[])[:15]:
+                      t=obs.get('taxon') or {}
+                      if t.get('name')!=taxon or t.get('rank')!='species' or obs.get('quality_grade')!='research':continue
+                      # Keep only photo source info. No observer location, coordinates, dates or observation IDs.
+                      for p in obs.get('photos',[]):
+                          lid=p.get('license_code');at=p.get('attribution');pid=p.get('id');url=p.get('url')
+                          if lid not in licenses or not isinstance(pid,int) or not isinstance(at,str) or not at.strip() or not isinstance(url,str):continue
+                          u=urllib.parse.urlsplit(url)
+                          if u.scheme!='https' or u.hostname not in ('inaturalist-open-data.s3.amazonaws.com','static.inaturalist.org') or not re.fullmatch(r'/photos/'+str(pid)+r'/[a-z]+\.(?:jpg|jpeg|png)',u.path):continue
+                          if any(x['photoId']==pid for x in accepted) or at in authors:continue
+                          dims=p.get('original_dimensions') or {}
+                          w=dims.get('width');h=dims.get('height')
+                          if not isinstance(w,int) or not isinstance(h,int) or max(w,h)<1500 or min(w,h)<800:continue
+                          if u.hostname!='inaturalist-open-data.s3.amazonaws.com':continue
+                          authors.add(at)
+                          accepted.append({'articleId':aid,'scientificName':taxon,'taxonId':t.get('id'),'photoId':pid,'photoSource':'https://www.inaturalist.org/photos/'+str(pid),'photoLicenseCode':lid,'attribution':at,'previewUrl':urllib.parse.urlunsplit(u._replace(path=re.sub(r'/[a-z]+(\.(?:jpg|jpeg|png))$',r'/medium\1',u.path),query='',fragment='')),'originalUrlCandidate':urllib.parse.urlunsplit(u._replace(path=re.sub(r'/[a-z]+(\.(?:jpg|jpeg|png))$',r'/original\1',u.path),query='',fragment='')),'width':dims.get('width'),'height':dims.get('height'),'status':'HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING'})
+                          break
+                      if len(accepted)>=3:break
+                  candidates+=accepted;results.append({'articleId':aid,'scientificName':taxon,'apiTotal':d.get('total_results'),'candidates':len(accepted),'status':'METADATA_ONLY'})
+              except urllib.error.HTTPError as ex:
+                  results.append({'articleId':aid,'status':'STOP_HTTP_NO_RETRY','code':ex.code});break
+              except Exception as ex:
+                  results.append({'articleId':aid,'status':'STOP_ERROR_NO_RETRY','type':type(ex).__name__});break
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1009-photos';p.mkdir()
+          (p/'candidate-metadata.json').write_text(json.dumps({'requested':len(subjects),'results':results,'candidates':candidates,'visualReviewed':0,'admitted':0},indent=2,ensure_ascii=False))
+          print('V1009_SMALL_METADATA_ONLY',len(results),len(candidates),'LOCATION_FIELDS_OMITTED','NO_ADMISSION')
+          PY
+      - name: Preserve sanitized candidate metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v1009-inat-photo-metadata
+          path: ${{ runner.temp }}/v1009-photos/
+          retention-days: 1
+          if-no-files-found: error
