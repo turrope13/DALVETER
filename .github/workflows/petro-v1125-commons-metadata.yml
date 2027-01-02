@@ -1,0 +1,76 @@
+name: DALVETER V1125 independent Commons metadata of six already reviewed photo candidates
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v1125-commons-metadata-20270102']
+    paths: ['.github/workflows/petro-v1125-commons-metadata.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '1234f87cbe609fb3344420000a65871a7899adc0' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Query six exact source file metadata, no locations or originals fetched
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import urllib.request,urllib.parse,ssl,hashlib,base64,gzip,json,os,pathlib,re,html,time
+          from html.parser import HTMLParser
+          items=json.loads(gzip.decompress(base64.b64decode('H4sIAAAAAAACA8WXbWsbRxDHv8ohCLQQ+3ZnnwOlpKGGQtIXKX1RShGzu7PSNmeduDs5NSXfvXOOU0u2kxgrJAg9zGl2Znbvd//Z/fPfRakd/YrntHjWLF5imnCou7HJ1NVU+5F/njTdZd2sTv/erhZPm8WYKm2mWmr61Kgrz343JPp96Gan9TRtx2dtm/rz834znr6tb+o55Yqn/bBqZ6s940qe/R9seRNsebI8KGGgizrWfvOw0G3dZPrndLve/th3ueYfpDRCO+WUnYP1Q13VDXa3gu22XY/5njK3s/UhVytbKduH1Iy7ad0Pc4afO8JxxGG+yt60Ga9W8cWL5qc/Tn573qhTsffX7TkOhFO9oA9znau69hzbeHkyYns9/m3N05qHShc8m2uqq/U021ZqtuPlRCObWjoZ5gvjGuWcKQrQBkI0AASyFB8hR+csKErGuuAoBbJKLd6PAWPnUZ6U4lDOaygOBKSSXTRBxJLYHYoWgOS0csL7oFSwzhtpCWxSpKLGqyUappo6+iXPActus6o8nVKGfnNyXrs3CbeLd0+bBxE79dvmotLbbwstV7Hcr+JYbiF4fgHI47kNbUjtA8v+ZuiC8PoA3aDdPrraKmv20BU2aJt1JiJVKBbkt5QenchZCYcJdXBJhUN0RTCYVEL07CdMCsWjtsZARgSi6I0OPkqlIUpRJLsbDTqQNJQFJ3osus958QmbcVsTTthA8/rs47geOj8a1PdhltdhlrC8yXksnEJJLYRW/ng4qaXQfqLUGyBf95GGqTnr+hXuxpMz/pjug7PRR5DZ6kMsldUHigrcSfawBOlBXV35wCWkGIWXTnDPyQShBEFGCwekPCYWTOcDf+MtLo2HwhyqWFTO3rAGY3AGjUAiY0uUibGOwfhABOhcLDq5nEgZRj3mO1xuO9xM40nEDfGqDZefRbIMuzo13wn4/muDeZV5uZ/5SDydl9zVhFfH05nbHNt7630CXsATCHc5fb7JzFjzqh/6j2mnPlI7b0EqA4gDSI0Ve5Bab4UQe4xiKqymAo3NjKJP1kMAbtjZaRAhBIrRkbPikFEwIrqAJXgpNBUbgpVSpCINkAzISZLEZBOaRL4wmORjQhl1iLxVMOExjG5Wc7Ni5C67CxqnoY6NEPAJQu8OeDym17GWN7GWe8mPb/BaBwnGf5EGb9vPlHvD5yvaEA1vqIldT+dfqb1r8Ac6qkDu66gyMhgh9xlVOWamEXMyIUQJwoUUvDAshVZEy2sXPZg7/b2gNMqhRwAPtiRKPrN+Gq9IqASWXCajCuupF3mW6jKH4r2uFPK9YtzHKF4v7sMQlToofjqM+Xag3inh+JYPMiijvwCupS3UPqjoPWhrWlPXvJxvxAV1+SspK4jD9s9s7WOrrbUH3V9ZGwpvMYXgXQEjnXjXiJEFNqISUvGpiCRqNLeo9QKjQYWAMSenqGBBR8R2kGgKq3LMkc9UfMLSlCCWLJw23ht+AJT3n6f2r/8AQso+3/0PAAA=')))
+          assert len(items)==6
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+           def redirect_request(self,*a,**kw): return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          def fetch(url,host,cap):
+           u=urllib.parse.urlsplit(url);assert u.scheme=='https' and u.hostname==host and not u.username and not u.password and u.port in (None,443)
+           req=urllib.request.Request(url,headers={'Accept-Encoding':'identity','User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)'})
+           with opener.open(req,timeout=30) as resp:
+            assert resp.status==200;data=resp.read(cap+1)
+           assert 0<len(data)<=cap
+           return data
+          class Plain(HTMLParser):
+           def __init__(self):super().__init__();self.buf=[]
+           def handle_data(self,d):self.buf.append(d)
+          def plain(s):
+           p=Plain();p.feed(s);return ' '.join(''.join(p.buf).split())
+          q={'action':'query','format':'json','formatversion':'2','prop':'imageinfo|revisions|categories','iiprop':'url|size|sha1|extmetadata','iiextmetadatafilter':'Artist|LicenseShortName|LicenseUrl|ImageDescription|Attribution','rvprop':'ids','cllimit':'100','titles':'|'.join('File:'+a['fileName'] for a in items)}
+          results=[]
+          try:
+           obj=json.loads(fetch('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(q),'commons.wikimedia.org',1600000))
+           assert 'error' not in obj and 'continue' not in obj
+           pages={a['title']:a for a in obj['query']['pages']}
+          except Exception as e:
+           print('V1125_METADATA_HOLD',type(e).__name__,getattr(e,'code',None),flush=True);pages={}
+          for a in items:
+           rr={'fileName':a['fileName'],'articleId':a['articleId'],'status':'HOLD'}
+           try:
+            p=pages['File:'+a['fileName']];assert p.get('missing') is not True
+            ii=p['imageinfo'][0];meta=ii['extmetadata'];rev=p['revisions'][0]['revid']
+            expected_rev=int(urllib.parse.parse_qs(urllib.parse.urlsplit(a['revisionUrl']).query)['oldid'][0])
+            assert rev==expected_rev,(rev,expected_rev)
+            get=lambda key:plain(meta[key]['value'])
+            artist=get('Artist');lic=get('LicenseShortName');url=get('LicenseUrl');desc=get('ImageDescription')
+            assert a['author'].casefold() in artist.casefold() or a['author'].casefold() in get('Attribution').casefold()
+            assert lic==a['license'] and url.rstrip('/')==a['licenseUrl'].rstrip('/')
+            assert ii['width']==a['width'] and ii['height']==a['height'] and ii['size']==a['bytes']
+            api_sha=ii['sha1'];hexsha=api_sha if len(api_sha)==40 and re.fullmatch('[a-f0-9]{40}',api_sha) else f'{int(api_sha,36):040x}'
+            assert hexsha==a['sha1'] and ii['url']==a['originalUrl']
+            assert a['scientificName'].casefold() in (' '.join([p['title'],desc]+[c['title'] for c in p.get('categories',[])]).casefold())
+            rr.update(status='EXACT_CURRENT_METADATA',revision=rev,sha1=hexsha,author=a['author'],license=lic,licenseUrl=url,originalUrl=ii['url'],width=ii['width'],height=ii['height'],bytes=ii['size'])
+           except Exception as e:
+            rr.update(errorType=type(e).__name__)
+           results.append(rr);print('V1125_METADATA_RECEIPT '+json.dumps(rr,ensure_ascii=True),flush=True)
+          d=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1125';d.mkdir()
+          (d/'receipt.json').write_text(json.dumps({'sources':items,'results':results},ensure_ascii=False,indent=2),encoding='utf-8')
+          print('V1125_METADATA_EXACT_COUNT',sum(r['status']=='EXACT_CURRENT_METADATA' for r in results),flush=True)
+          PY
+      - name: Preserve exact minimal source evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v1125-commons-metadata
+          path: ${{ runner.temp }}/v1125/receipt.json
+          retention-days: 1
+          if-no-files-found: error
