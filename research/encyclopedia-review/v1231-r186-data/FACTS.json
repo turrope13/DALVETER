@@ -1,0 +1,235 @@
+{
+  "revision": 186,
+  "photos": 1299,
+  "covers": 919,
+  "factsTotal": 1599,
+  "photoCounts": {
+    "3": 152,
+    "2": 76,
+    "1": 691,
+    "0": 89
+  },
+  "photoRecords": [
+    {
+      "index": 2,
+      "articleId": "season-autumn-daylight",
+      "sourceTaxon": "Алтайский край",
+      "receipt": {
+        "articleId": "season-autumn-daylight",
+        "scientificName": null,
+        "sourceTaxon": "Алтайский край",
+        "fileName": "Осенний закат на озере Горькое-Перешеечное, район с.Новоегорьевское, Алтайский край.jpg",
+        "index": 2,
+        "description": "Осенний закат над водоёмом.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%B5_%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B5-%D0%9F%D0%B5%D1%80%D0%B5%D1%88%D0%B5%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%2C_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD_%D1%81.%D0%9D%D0%BE%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+        "oldid": 1237886863,
+        "author": "Konstantin Smirnov",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%B5_%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B5-%D0%9F%D0%B5%D1%80%D0%B5%D1%88%D0%B5%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%2C_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD_%D1%81.%D0%9D%D0%BE%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+        "sourceSHA1": "03f5dd1755f27fb9d6a6f6917a42921696fec6e2",
+        "originalBytes": 339177,
+        "originalDimensions": [
+          1200,
+          1200
+        ],
+        "file": "commons-02.webp",
+        "originalSHA256": "497e839e63cf63338aee788e467f870cc0582bf5f0a36cd44f6fddf9f2d30a2e",
+        "derivativeSha256": "72d3d6b5d05c5b7c79912ea7d564a825a9ba0726a66f3e44d6ac7d3593774f1f",
+        "derivativeDimensions": [
+          1200,
+          1200
+        ],
+        "derivativeBytes": 276928,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "72d3d6b5d05c5b7c79912ea7d564a825a9ba0726a66f3e44d6ac7d3593774f1f",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/72d3d6b5d05c5b7c79912ea7d564a825a9ba0726a66f3e44d6ac7d3593774f1f.webp",
+        "sha256": "72d3d6b5d05c5b7c79912ea7d564a825a9ba0726a66f3e44d6ac7d3593774f1f",
+        "author": "Konstantin Smirnov / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%B5_%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B5-%D0%9F%D0%B5%D1%80%D0%B5%D1%88%D0%B5%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%2C_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD_%D1%81.%D0%9D%D0%BE%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%B5_%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B5-%D0%9F%D0%B5%D1%80%D0%B5%D1%88%D0%B5%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%2C_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD_%D1%81.%D0%9D%D0%BE%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%D1%80%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Берег в тёплом вечернем свете.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/9c69f5781383a677efab8baf2d4e7eb0196de6ef2a5c9347cedc3440b0af77fa.webp",
+            "sha256": "9c69f5781383a677efab8baf2d4e7eb0196de6ef2a5c9347cedc3440b0af77fa",
+            "author": "nordcaps / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%98%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B5_-_panoramio.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%98%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B5_-_panoramio.jpg",
+            "license": "CC-BY-SA-3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "description": "Пример условий на архивном снимке. Осенний закат над озером.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "season-autumn-daylight",
+      "sourceTaxon": "Имандре",
+      "receipt": {
+        "articleId": "season-autumn-daylight",
+        "scientificName": null,
+        "sourceTaxon": "Имандре",
+        "fileName": "Осенний закат на Имандре - panoramio.jpg",
+        "index": 1,
+        "description": "Осенний закат над озером.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "nordcaps",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%98%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B5_-_panoramio.jpg",
+        "oldid": 1188404147,
+        "author": "nordcaps",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%98%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B5_-_panoramio.jpg",
+        "sourceSHA1": "df254a499f50e108c3d54788beacc473b0f22db7",
+        "originalBytes": 656939,
+        "originalDimensions": [
+          2848,
+          2136
+        ],
+        "file": "commons-01.webp",
+        "originalSHA256": "235ffe2efc82eff720270902654715f707f940911b2ca0d8758cd9cbc7e90f09",
+        "derivativeSha256": "9c69f5781383a677efab8baf2d4e7eb0196de6ef2a5c9347cedc3440b0af77fa",
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 260802,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "9c69f5781383a677efab8baf2d4e7eb0196de6ef2a5c9347cedc3440b0af77fa",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9c69f5781383a677efab8baf2d4e7eb0196de6ef2a5c9347cedc3440b0af77fa.webp",
+        "sha256": "9c69f5781383a677efab8baf2d4e7eb0196de6ef2a5c9347cedc3440b0af77fa",
+        "author": "nordcaps / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%98%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B5_-_panoramio.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82_%D0%BD%D0%B0_%D0%98%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B5_-_panoramio.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Пример условий на архивном снимке. Осенний закат над озером.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "season-spring-thaw",
+      "sourceTaxon": "Весенняя распутица",
+      "receipt": {
+        "articleId": "season-spring-thaw",
+        "scientificName": null,
+        "sourceTaxon": "Весенняя распутица",
+        "fileName": "Весенняя распутица - panoramio.jpg",
+        "index": 4,
+        "description": "Грязный грунт во время распутицы.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "msdte",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D1%8F%D1%8F_%D1%80%D0%B0%D1%81%D0%BF%D1%83%D1%82%D0%B8%D1%86%D0%B0_-_panoramio.jpg",
+        "oldid": 1172088337,
+        "author": "msdte",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D1%8F%D1%8F_%D1%80%D0%B0%D1%81%D0%BF%D1%83%D1%82%D0%B8%D1%86%D0%B0_-_panoramio.jpg",
+        "sourceSHA1": "4044a8df68390bc1b55aa6a29d6813baa3a7e7c8",
+        "originalBytes": 2675615,
+        "originalDimensions": [
+          2736,
+          3648
+        ],
+        "file": "commons-04.webp",
+        "originalSHA256": "d71d07f6f885d456bffe9ce00c2b552d7f8c465d542bfe7f8d0c67e3eb5a318b",
+        "derivativeSha256": "1ebba27673c9ba1ca3f15fc839d7e848bebbb7ec21085e7b314725a85ff155fc",
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 481904,
+        "quality": 87,
+        "edge": 1600
+      },
+      "newSHA256": "1ebba27673c9ba1ca3f15fc839d7e848bebbb7ec21085e7b314725a85ff155fc",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/1ebba27673c9ba1ca3f15fc839d7e848bebbb7ec21085e7b314725a85ff155fc.webp",
+        "sha256": "1ebba27673c9ba1ca3f15fc839d7e848bebbb7ec21085e7b314725a85ff155fc",
+        "author": "msdte / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D1%8F%D1%8F_%D1%80%D0%B0%D1%81%D0%BF%D1%83%D1%82%D0%B8%D1%86%D0%B0_-_panoramio.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D1%8F%D1%8F_%D1%80%D0%B0%D1%81%D0%BF%D1%83%D1%82%D0%B8%D1%86%D0%B0_-_panoramio.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Пример условий на архивном снимке. Мокрая дорога и остатки снега.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "seasonal-freeze-thaw",
+      "sourceTaxon": "Glaze ice in Moscow",
+      "receipt": {
+        "articleId": "seasonal-freeze-thaw",
+        "scientificName": null,
+        "sourceTaxon": "Glaze ice in Moscow",
+        "fileName": "Moscow 2010-2011 glaze ice.jpg",
+        "index": 6,
+        "description": "Обледенение ветвей после дождя.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow_2010-2011_glaze_ice.jpg",
+        "oldid": 1201779031,
+        "author": "Incnis Mrsi",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Moscow_2010-2011_glaze_ice.jpg",
+        "sourceSHA1": "f6f2b1de78b4636c06d8f484456ec38b63902c90",
+        "originalBytes": 1482915,
+        "originalDimensions": [
+          2272,
+          1704
+        ],
+        "file": "commons-06.webp",
+        "originalSHA256": "e14575ca80964a1271cb9cec70df3aaabb3a83c9fb7e0f876b604fdc7de82487",
+        "derivativeSha256": "7ad32a3268cc7fc8bb66e9203eb68d59e9bc964e394eadfb29754faf54011185",
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 493624,
+        "quality": 84,
+        "edge": 1600
+      },
+      "newSHA256": "7ad32a3268cc7fc8bb66e9203eb68d59e9bc964e394eadfb29754faf54011185",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/7ad32a3268cc7fc8bb66e9203eb68d59e9bc964e394eadfb29754faf54011185.webp",
+        "sha256": "7ad32a3268cc7fc8bb66e9203eb68d59e9bc964e394eadfb29754faf54011185",
+        "author": "Incnis Mrsi / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow_2010-2011_glaze_ice.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Moscow_2010-2011_glaze_ice.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Пример условий на архивном снимке. Обледенение ветвей после дождя.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Four genuine Russian archive photographs for three seasonal education cards. Exact source SHA1, license and author retained. Indices 0,3,5 held after visual review for poor clarity or altered appearance. Archive caption does not imply current season or local conditions."
+}
