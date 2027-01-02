@@ -1,0 +1,192 @@
+{
+  "revision": 225,
+  "facts": [
+    [
+      "bird-baikal-teal",
+      "Sibirionetta formosa",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца в ярком наряде золотистые щёки, тёмные полосы на голове и голубовато-серые бока; у самки бурое пятнистое оперение.",
+      "https://animaldiversity.org/accounts/Anas_formosa/"
+    ],
+    [
+      "bird-baikal-teal",
+      "Sibirionetta formosa",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Обычная длина тела 39–43 см по справочнику Мичиганского университета (Animal Diversity Web).",
+      "https://animaldiversity.org/accounts/Anas_formosa/"
+    ],
+    [
+      "bird-mandarin",
+      "Aix galericulata",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослого самца заметны поднятые оранжевые перья на спине и широкая белая полоса около глаза; самка сероватая со светлой изогнутой полоской за глазом.",
+      "https://animaldiversity.org/accounts/Aix_galericulata/"
+    ],
+    [
+      "bird-mandarin",
+      "Aix galericulata",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Масса 428–693 г по справочнику Мичиганского университета (Animal Diversity Web).",
+      "https://animaldiversity.org/accounts/Aix_galericulata/"
+    ],
+    [
+      "bird-spectacled-guillemot",
+      "Cepphus carbo",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Почти чёрное оперение, красные лапы и белая каплевидная отметина вокруг глаза; белых пятен на крыльях нет.",
+      "https://birds.ibpn.ru/cepphus-carbo"
+    ],
+    [
+      "bird-spectacled-guillemot",
+      "Cepphus carbo",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Масса 550–650 г по справочнику Института биологических проблем Севера ДВО РАН.",
+      "https://birds.ibpn.ru/cepphus-carbo"
+    ],
+    [
+      "bird-grey-tailed-tattler",
+      "Tringa brevipes",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Пепельно-серый верх и крылья, белый низ тела; короткие желтоватые ноги и светлая полоска над глазом.",
+      "https://birds.ibpn.ru/heteroscelus-brevipes"
+    ],
+    [
+      "bird-grey-tailed-tattler",
+      "Tringa brevipes",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Приведённая масса около 110 г (Институт биологических проблем Севера ДВО РАН).",
+      "https://birds.ibpn.ru/heteroscelus-brevipes"
+    ]
+  ],
+  "changed": [
+    "bird-baikal-teal",
+    "bird-grey-tailed-tattler",
+    "bird-mandarin",
+    "bird-spectacled-guillemot"
+  ],
+  "factsTotal": 2053,
+  "photoRecords": 1489,
+  "scope": "8 neutral morphology and size fields for final four bird species; exact ADW and IBPN institutional sources, two independently verified taxonomic synonyms; no locations, hunting, safety/legal claims",
+  "sourceCandidateSha256": "8101d2e93e3388d626d8456d9a601e0d52a09149004c8db2c0b54a7e6eee4f52",
+  "sourceEvidence": [
+    {
+      "articleId": "bird-baikal-teal",
+      "scientificName": "Sibirionetta formosa",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У самца в ярком наряде золотистые щёки, тёмные полосы на голове и голубовато-серые бока; у самки бурое пятнистое оперение.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Anas_formosa/",
+      "evidence": "gold on each cheek",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "black stripe on the top of the head",
+        "blue-grey sides",
+        "Females are mostly brown covered with dark spots"
+      ],
+      "sourceName": "Anas formosa",
+      "synonymSource": "https://api.gbif.org/v1/species/match?name=Anas+formosa&strict=true",
+      "synonymVerifiedBy": "GBIF strict exact synonym acceptedUsageKey 9235549"
+    },
+    {
+      "articleId": "bird-baikal-teal",
+      "scientificName": "Sibirionetta formosa",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Обычная длина тела 39–43 см по справочнику Мичиганского университета (Animal Diversity Web).",
+      "sourceUrl": "https://animaldiversity.org/accounts/Anas_formosa/",
+      "evidence": "typical length of the duck is 39 to 43 cm",
+      "checkedOn": "2027-01-02",
+      "sourceName": "Anas formosa",
+      "synonymSource": "https://api.gbif.org/v1/species/match?name=Anas+formosa&strict=true",
+      "synonymVerifiedBy": "GBIF strict exact synonym acceptedUsageKey 9235549"
+    },
+    {
+      "articleId": "bird-mandarin",
+      "scientificName": "Aix galericulata",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У взрослого самца заметны поднятые оранжевые перья на спине и широкая белая полоса около глаза; самка сероватая со светлой изогнутой полоской за глазом.",
+      "sourceUrl": "https://animaldiversity.org/accounts/Aix_galericulata/",
+      "evidence": "a pair of \"sail\" feathers",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "crest of orange and cream feathers",
+        "broad white eye-stripe",
+        "overall grey appearance marked by a curving white stripe behind the eye"
+      ]
+    },
+    {
+      "articleId": "bird-mandarin",
+      "scientificName": "Aix galericulata",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Масса 428–693 г по справочнику Мичиганского университета (Animal Diversity Web).",
+      "sourceUrl": "https://animaldiversity.org/accounts/Aix_galericulata/",
+      "evidence": "Range mass 428 to 693 g",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-spectacled-guillemot",
+      "scientificName": "Cepphus carbo",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Почти чёрное оперение, красные лапы и белая каплевидная отметина вокруг глаза; белых пятен на крыльях нет.",
+      "sourceUrl": "https://birds.ibpn.ru/cepphus-carbo",
+      "evidence": "красными лапами",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "белым каплевидным пятном вокруг глаза",
+        "На крыльях нет белых меток"
+      ]
+    },
+    {
+      "articleId": "bird-spectacled-guillemot",
+      "scientificName": "Cepphus carbo",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Масса 550–650 г по справочнику Института биологических проблем Севера ДВО РАН.",
+      "sourceUrl": "https://birds.ibpn.ru/cepphus-carbo",
+      "evidence": "550−650 г",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-grey-tailed-tattler",
+      "scientificName": "Tringa brevipes",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Пепельно-серый верх и крылья, белый низ тела; короткие желтоватые ноги и светлая полоска над глазом.",
+      "sourceUrl": "https://birds.ibpn.ru/heteroscelus-brevipes",
+      "evidence": "относительно короткими желтыми лапами",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "монотонно пепельно-серые",
+        "живот и подхвостье белые",
+        "От клюва над глазом тянется белая полоска"
+      ],
+      "sourceName": "Heteroscelus brevipes",
+      "synonymSource": "https://api.gbif.org/v1/species/match?name=Heteroscelus+brevipes&strict=true",
+      "synonymVerifiedBy": "GBIF strict exact synonym acceptedUsageKey 2481722"
+    },
+    {
+      "articleId": "bird-grey-tailed-tattler",
+      "scientificName": "Tringa brevipes",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Приведённая масса около 110 г (Институт биологических проблем Севера ДВО РАН).",
+      "sourceUrl": "https://birds.ibpn.ru/heteroscelus-brevipes",
+      "evidence": "110 г",
+      "checkedOn": "2027-01-02",
+      "sourceName": "Heteroscelus brevipes",
+      "synonymSource": "https://api.gbif.org/v1/species/match?name=Heteroscelus+brevipes&strict=true",
+      "synonymVerifiedBy": "GBIF strict exact synonym acceptedUsageKey 2481722"
+    }
+  ]
+}

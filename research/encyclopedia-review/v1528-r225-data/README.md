@@ -1,0 +1,1 @@
+R225 candidate: Eight exact reviewed neutral facts for final four bird species; all 208 bird cards have reviewed morphology; all 79 template leads source-bound; 1489 photos, 933 covers, 1979 descriptive/previous fields plus 74 canonical classes =2053 bindings. No APK.
