@@ -1,0 +1,1541 @@
+{
+  "revision": 244,
+  "photos": 1562,
+  "covers": 938,
+  "domainBindings": 2126,
+  "photoCounts": {
+    "3": 273,
+    "2": 78,
+    "1": 587,
+    "0": 70
+  },
+  "photoRecords": [
+    {
+      "articleId": "insects-green-hairstreak",
+      "scientificName": "Callophrys rubi",
+      "receipt": {
+        "articleId": "insects-green-hairstreak",
+        "index": 0,
+        "photoId": 499171671,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2388289,
+        "originalSHA1": "25184bf9adb0a25ca37d0c18723261170b07e8d5",
+        "originalSHA256": "ab879aa7cf9018320c69f4e6d469c90c1c51d209f635c5ab625769385e97b6c5",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 479166,
+        "derivativeSha256": "1ea9b4eb323a59dbe037a813c9e55b7d4caa8464682dcf923b2760a0ec68f40e",
+        "quality": 88,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-green-hairstreak",
+        "scientificName": "Callophrys rubi",
+        "taxonId": 60896,
+        "photoId": 499171671,
+        "photoSource": "https://www.inaturalist.org/photos/499171671",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Petr Knotek, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/499171671/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/499171671/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "previewDHash": "8d1d2965b2a2aa2e",
+        "previewSha256": "1f747780f8b8a0116618f5ecdb8d93a7ea39dd31042236f2ecba8633acb8597e",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/1ea9b4eb323a59dbe037a813c9e55b7d4caa8464682dcf923b2760a0ec68f40e.webp",
+        "sha256": "1ea9b4eb323a59dbe037a813c9e55b7d4caa8464682dcf923b2760a0ec68f40e",
+        "author": "Petr Knotek / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/499171671",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/499171671/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Малинница: Бабочка на листе, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ]
+    },
+    {
+      "articleId": "insects-green-hairstreak",
+      "scientificName": "Callophrys rubi",
+      "receipt": {
+        "articleId": "insects-green-hairstreak",
+        "index": 1,
+        "photoId": 277448285,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 635877,
+        "originalSHA1": "511e5170f0dd4dce37edc7d6ef8f85856bf0f4fe",
+        "originalSHA256": "8d3927ff6e4b1408ab1d8f7b68300d13ecdc32456ad2cc5a28434a970e4ea80b",
+        "previewDHashDistance": 1,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 293620,
+        "derivativeSha256": "9349f5cc199af1f171c0750ec3bb7a8b933c7e66ea8fa3dc9cb1f78b71229b93",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-green-hairstreak",
+        "scientificName": "Callophrys rubi",
+        "taxonId": 60896,
+        "photoId": 277448285,
+        "photoSource": "https://www.inaturalist.org/photos/277448285",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) SteveM4560, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/277448285/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/277448285/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "previewDHash": "cec69a9ede9e0e4c",
+        "previewSha256": "c25de02625e60e941ce9138213ded9fa018acc788d27670134cef13f6ca0ad47",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/9349f5cc199af1f171c0750ec3bb7a8b933c7e66ea8fa3dc9cb1f78b71229b93.webp",
+        "sha256": "9349f5cc199af1f171c0750ec3bb7a8b933c7e66ea8fa3dc9cb1f78b71229b93",
+        "author": "SteveM4560 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/277448285",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/277448285/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Малинница: Бабочка на светлом цветке, крупный план сложенных крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29,
+        34
+      ]
+    },
+    {
+      "articleId": "insects-silver-washed-fritillary",
+      "scientificName": "Argynnis paphia",
+      "receipt": {
+        "articleId": "insects-silver-washed-fritillary",
+        "index": 5,
+        "photoId": 216068934,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 233249,
+        "originalSHA1": "ef8df8067b21d59efa304e547f7c7def51bf2bb1",
+        "originalSHA256": "88cd47b8ecf99f43e47525f756115e9fea799fdb4176b2795e276b828e7f1b11",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          2000,
+          1498
+        ],
+        "derivativeDimensions": [
+          1600,
+          1198
+        ],
+        "derivativeBytes": 132394,
+        "derivativeSha256": "bdd55f5a34d448545705078042fcd00c3da5cf05e2442118a1e5644097204f43",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-silver-washed-fritillary",
+        "scientificName": "Argynnis paphia",
+        "taxonId": 123628,
+        "photoId": 216068934,
+        "photoSource": "https://www.inaturalist.org/photos/216068934",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Gilles San Martin, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/216068934/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/216068934/original.jpg",
+        "width": 2000,
+        "height": 1498,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "previewDHash": "99bf2f2f2f0f93c3",
+        "previewSha256": "23daadcff220b2af3984d4a86de9aa74545113c8a101dba0f778b1438e1f7013",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/bdd55f5a34d448545705078042fcd00c3da5cf05e2442118a1e5644097204f43.webp",
+        "sha256": "bdd55f5a34d448545705078042fcd00c3da5cf05e2442118a1e5644097204f43",
+        "author": "Gilles San Martin / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/216068934",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/216068934/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Перламутровка большая: Бабочка на соцветии, нижняя сторона крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        41
+      ]
+    },
+    {
+      "articleId": "insects-speckled-wood",
+      "scientificName": "Pararge aegeria",
+      "receipt": {
+        "articleId": "insects-speckled-wood",
+        "index": 7,
+        "photoId": 680213916,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1243781,
+        "originalSHA1": "7400a869f60465a946409e35a99981cff6067a5a",
+        "originalSHA256": "1b3af8338750b84c1c8cf7f54df69960b2ccdcff26db1bf57ddf560e0b6879fc",
+        "previewDHashDistance": 0,
+        "file": "inat-07.webp",
+        "originalDimensions": [
+          1172,
+          2048
+        ],
+        "derivativeDimensions": [
+          916,
+          1600
+        ],
+        "derivativeBytes": 170250,
+        "derivativeSha256": "5c204352152370b27298984a8002fe4620ab8cdbbdb985cb164a05ddb49c0cd9",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-speckled-wood",
+        "scientificName": "Pararge aegeria",
+        "taxonId": 52592,
+        "photoId": 680213916,
+        "photoSource": "https://www.inaturalist.org/photos/680213916",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Gianni Del Bufalo bygdb, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/680213916/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/680213916/original.jpg",
+        "width": 1172,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 7,
+        "previewDHash": "87836376783a0b17",
+        "previewSha256": "764d02b85573d668175f40d191f759bd748e395c391c95d1a01c3f579f0cfa14",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/5c204352152370b27298984a8002fe4620ab8cdbbdb985cb164a05ddb49c0cd9.webp",
+        "sha256": "5c204352152370b27298984a8002fe4620ab8cdbbdb985cb164a05ddb49c0cd9",
+        "author": "Gianni Del Bufalo bygdb / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/680213916",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/680213916/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Краеглазка Эгерия: Бабочка на листе, солнечный боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        40
+      ]
+    },
+    {
+      "articleId": "insects-speckled-wood",
+      "scientificName": "Pararge aegeria",
+      "receipt": {
+        "articleId": "insects-speckled-wood",
+        "index": 8,
+        "photoId": 748313461,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2274770,
+        "originalSHA1": "294cc4709bd547f5b5816282a92af5b909b81686",
+        "originalSHA256": "30bfe16bee9576ccfd0865c1234addb22fe9ccdd58327ac050ec5f1173388c91",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          1930,
+          1930
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 493684,
+        "derivativeSha256": "33ac8e35c7c832b59df1879cf64d675218b30e9eb6e12523a8a3705b26a41f2c",
+        "quality": 86,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-speckled-wood",
+        "scientificName": "Pararge aegeria",
+        "taxonId": 52592,
+        "photoId": 748313461,
+        "photoSource": "https://www.inaturalist.org/photos/748313461",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sofia Voynovskaya, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/748313461/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/748313461/original.jpg",
+        "width": 1930,
+        "height": 1930,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "previewDHash": "3a1b64cca96d2c61",
+        "previewSha256": "dcaa44ac44d5be3b57122b6b95accab04e1287a9934b2821622a117fdc8b4b67",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/33ac8e35c7c832b59df1879cf64d675218b30e9eb6e12523a8a3705b26a41f2c.webp",
+        "sha256": "33ac8e35c7c832b59df1879cf64d675218b30e9eb6e12523a8a3705b26a41f2c",
+        "author": "Sofia Voynovskaya / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/748313461",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/748313461/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Краеглазка Эгерия: Спинная сторона раскрытых крыльев на лесной подстилке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        26,
+        34
+      ]
+    },
+    {
+      "articleId": "insects-ringlet",
+      "scientificName": "Aphantopus hyperantus",
+      "receipt": {
+        "articleId": "insects-ringlet",
+        "index": 10,
+        "photoId": 710376002,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2880696,
+        "originalSHA1": "ba30d17e2629a71ef02af3dedf330c2ca54f8aad",
+        "originalSHA256": "803ce777961efec3561f0e46885d7b9e68f152085c29319dccfa4f13ea853d07",
+        "previewDHashDistance": 0,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 455964,
+        "derivativeSha256": "8ba0ecd9fa0d3f6ec843b0d9babab74e169156b418efa34f27251ffe6df80715",
+        "quality": 89,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-ringlet",
+        "scientificName": "Aphantopus hyperantus",
+        "taxonId": 62426,
+        "photoId": 710376002,
+        "photoSource": "https://www.inaturalist.org/photos/710376002",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) J. A. S., some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/710376002/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/710376002/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "previewDHash": "c664d0c0c3c3cfc4",
+        "previewSha256": "27fe2aa43a3d1d9a8e8324358caf415579f13eb891faa7ff36ce5cbd4b473954",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/8ba0ecd9fa0d3f6ec843b0d9babab74e169156b418efa34f27251ffe6df80715.webp",
+        "sha256": "8ba0ecd9fa0d3f6ec843b0d9babab74e169156b418efa34f27251ffe6df80715",
+        "author": "J. A. S. / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/710376002",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/710376002/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Глазок цветочный: Бабочка со сложенными крыльями, глазчатые пятна.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 89; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        25
+      ]
+    },
+    {
+      "articleId": "insects-ringlet",
+      "scientificName": "Aphantopus hyperantus",
+      "receipt": {
+        "articleId": "insects-ringlet",
+        "index": 11,
+        "photoId": 547493929,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2137236,
+        "originalSHA1": "01c5925c927152b0b6688a06ba6d7aea3d29df6c",
+        "originalSHA256": "86fbc74df8c4d5380780c226c2f31f246be19c7b618f8c0a908d3ddc5d088d3d",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          2048,
+          1552
+        ],
+        "derivativeDimensions": [
+          1600,
+          1213
+        ],
+        "derivativeBytes": 272730,
+        "derivativeSha256": "01e48372e1c324ea09a3191372dc9108335b4b2ad1cd9d52351707c726505847",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-ringlet",
+        "scientificName": "Aphantopus hyperantus",
+        "taxonId": 62426,
+        "photoId": 547493929,
+        "photoSource": "https://www.inaturalist.org/photos/547493929",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Frank, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/547493929/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/547493929/original.jpg",
+        "width": 2048,
+        "height": 1552,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "previewDHash": "6495903c3837352d",
+        "previewSha256": "3beed3208857cf7f130a7d053633faf7a4aeeed302cfd4b61c327643f59a60d1",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/01e48372e1c324ea09a3191372dc9108335b4b2ad1cd9d52351707c726505847.webp",
+        "sha256": "01e48372e1c324ea09a3191372dc9108335b4b2ad1cd9d52351707c726505847",
+        "author": "Frank / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/547493929",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/547493929/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Глазок цветочный: Бабочка на розовых соцветиях, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35,
+        40
+      ]
+    },
+    {
+      "articleId": "insects-small-heath",
+      "scientificName": "Coenonympha pamphilus",
+      "receipt": {
+        "articleId": "insects-small-heath",
+        "index": 16,
+        "photoId": 282723983,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1264684,
+        "originalSHA1": "b18135d60aea159298a1d528a8051266d5178c40",
+        "originalSHA256": "4f1b9ae31933dca19ec7bfed229faf9ec998ef788bac084ea768508f09752852",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 279968,
+        "derivativeSha256": "cff6ab171359e4958f062a09cc2507c264a2cf728a526db60a2eb30067adec0e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-small-heath",
+        "scientificName": "Coenonympha pamphilus",
+        "taxonId": 52589,
+        "photoId": 282723983,
+        "photoSource": "https://www.inaturalist.org/photos/282723983",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) SteveM4560, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/282723983/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/282723983/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "previewDHash": "c96b9c394949b9f9",
+        "previewSha256": "3b6a3a7b888442e29488a392a767561e137c71c67c6482d2a763051f703dd1b3",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/cff6ab171359e4958f062a09cc2507c264a2cf728a526db60a2eb30067adec0e.webp",
+        "sha256": "cff6ab171359e4958f062a09cc2507c264a2cf728a526db60a2eb30067adec0e",
+        "author": "SteveM4560 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/282723983",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/282723983/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сенница Памфил: Верхняя сторона раскрытых крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30
+      ]
+    },
+    {
+      "articleId": "insects-small-heath",
+      "scientificName": "Coenonympha pamphilus",
+      "receipt": {
+        "articleId": "insects-small-heath",
+        "index": 17,
+        "photoId": 529831031,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 887827,
+        "originalSHA1": "c218d4ec365f917371da5e3a3514633c330edd9c",
+        "originalSHA256": "faac909a4109f7bbc65bcce1712cd96d7dc9801ae07ed153c2b672805f9a9bf5",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 178528,
+        "derivativeSha256": "78ecff7a3fbae217bbfce9b9b37518f3099f5139702db149a7806db6cf5cf3f8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-small-heath",
+        "scientificName": "Coenonympha pamphilus",
+        "taxonId": 52589,
+        "photoId": 529831031,
+        "photoSource": "https://www.inaturalist.org/photos/529831031",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Mikael Nyman, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/529831031/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/529831031/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "previewDHash": "9896878f8f1f0713",
+        "previewSha256": "8f4a9866066b651ff79f1c63584c79be1df09fe40178fd2d0c8cc5435048c647",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/78ecff7a3fbae217bbfce9b9b37518f3099f5139702db149a7806db6cf5cf3f8.webp",
+        "sha256": "78ecff7a3fbae217bbfce9b9b37518f3099f5139702db149a7806db6cf5cf3f8",
+        "author": "Mikael Nyman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/529831031",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/529831031/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сенница Памфил: Нижняя сторона крыльев на травяном соцветии.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        39,
+        37
+      ]
+    },
+    {
+      "articleId": "insects-large-skipper",
+      "scientificName": "Ochlodes sylvanus",
+      "receipt": {
+        "articleId": "insects-large-skipper",
+        "index": 19,
+        "photoId": 139329076,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 949175,
+        "originalSHA1": "8d81597e9c956e0b10d720815659699a2d21f908",
+        "originalSHA256": "2d0b294971c54a5ad4d860866c73b86d9dd8c9e3aed76ae8859963f460036f45",
+        "previewDHashDistance": 1,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 287934,
+        "derivativeSha256": "e694e4791984f68bf3c8ba1ac2a7d211c5c5bacd97cfa153b8bbd020fbb363f0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-large-skipper",
+        "scientificName": "Ochlodes sylvanus",
+        "taxonId": 61781,
+        "photoId": 139329076,
+        "photoSource": "https://www.inaturalist.org/photos/139329076",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paul Cook, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/139329076/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/139329076/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "previewDHash": "3abc916383b98a12",
+        "previewSha256": "9449f76c30b1197a1ab5929d0a0e38eb81c99a95b7f8b934a5c7e71f02d5cc24",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/e694e4791984f68bf3c8ba1ac2a7d211c5c5bacd97cfa153b8bbd020fbb363f0.webp",
+        "sha256": "e694e4791984f68bf3c8ba1ac2a7d211c5c5bacd97cfa153b8bbd020fbb363f0",
+        "author": "Paul Cook / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/139329076",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/139329076/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Толстоголовка фавн: Бабочка на соцветии, крылья частично раскрыты.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ]
+    },
+    {
+      "articleId": "insects-large-skipper",
+      "scientificName": "Ochlodes sylvanus",
+      "receipt": {
+        "articleId": "insects-large-skipper",
+        "index": 20,
+        "photoId": 12709166,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 185814,
+        "originalSHA1": "42e1a4127fc1995015ecf202c8375b5588f653a3",
+        "originalSHA256": "136c089f58f2a747fec9e81fef1a75e27773f24c444c8c1dfda3099a3cc2daec",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          1653,
+          1423
+        ],
+        "derivativeDimensions": [
+          1600,
+          1377
+        ],
+        "derivativeBytes": 166074,
+        "derivativeSha256": "473c3e1ac5107334260e94e0a886a35dba6802a527a8765baf6061240fe63393",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-large-skipper",
+        "scientificName": "Ochlodes sylvanus",
+        "taxonId": 61781,
+        "photoId": 12709166,
+        "photoSource": "https://www.inaturalist.org/photos/12709166",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Katya, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/12709166/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/12709166/original.jpg",
+        "width": 1653,
+        "height": 1423,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "previewDHash": "58d8dada992189c9",
+        "previewSha256": "e574b94fc296913cbbfb2380640e08230732cf3d4476f5239dbd7706ae0aa4a9",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/473c3e1ac5107334260e94e0a886a35dba6802a527a8765baf6061240fe63393.webp",
+        "sha256": "473c3e1ac5107334260e94e0a886a35dba6802a527a8765baf6061240fe63393",
+        "author": "Katya / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/12709166",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/12709166/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Толстоголовка фавн: Бабочка на травинке, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30,
+        29
+      ]
+    },
+    {
+      "articleId": "insects-small-skipper",
+      "scientificName": "Thymelicus sylvestris",
+      "receipt": {
+        "articleId": "insects-small-skipper",
+        "index": 21,
+        "photoId": 307818722,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 854446,
+        "originalSHA1": "e11fb4b764766936db04c2a40c09e3e17869e134",
+        "originalSHA256": "db9513096d9ae3b66affc3803941fcd266c16107069fc2865875f1570db7e579",
+        "previewDHashDistance": 1,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 458674,
+        "derivativeSha256": "b9cadc7acd5708651e63ee78590df963b4068495f257b7d1a625d3c23399f555",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-small-skipper",
+        "scientificName": "Thymelicus sylvestris",
+        "taxonId": 128544,
+        "photoId": 307818722,
+        "photoSource": "https://www.inaturalist.org/photos/307818722",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) SteveM4560, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/307818722/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/307818722/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "previewDHash": "d081652717373607",
+        "previewSha256": "9b3ddf3468aad3c6e675bf9a60378dd8c3b2dd4a3064830f577fbb9b0cf93ce6",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/b9cadc7acd5708651e63ee78590df963b4068495f257b7d1a625d3c23399f555.webp",
+        "sha256": "b9cadc7acd5708651e63ee78590df963b4068495f257b7d1a625d3c23399f555",
+        "author": "SteveM4560 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/307818722",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/307818722/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Толстоголовка лесная: Бабочка на голубом цветке, сложенные крылья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ]
+    },
+    {
+      "articleId": "insects-small-skipper",
+      "scientificName": "Thymelicus sylvestris",
+      "receipt": {
+        "articleId": "insects-small-skipper",
+        "index": 23,
+        "photoId": 20473683,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1175717,
+        "originalSHA1": "48f3076807a511b476c1f90c27ffcc0dcc48342d",
+        "originalSHA256": "4856e60182d00cf49a9aee5842ae42dc34860f75e67983ce2bd08fcc890c4ffa",
+        "previewDHashDistance": 0,
+        "file": "inat-23.webp",
+        "originalDimensions": [
+          2048,
+          1463
+        ],
+        "derivativeDimensions": [
+          1600,
+          1143
+        ],
+        "derivativeBytes": 486458,
+        "derivativeSha256": "29cd005951b15487c51d8c3a8833d7eb4cbb17708819521a16f9e0893c1abc08",
+        "quality": 88,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-small-skipper",
+        "scientificName": "Thymelicus sylvestris",
+        "taxonId": 128544,
+        "photoId": 20473683,
+        "photoSource": "https://www.inaturalist.org/photos/20473683",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Frank Sengpiel, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/20473683/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/20473683/original.jpg",
+        "width": 2048,
+        "height": 1463,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 23,
+        "previewDHash": "71f0f213186472f2",
+        "previewSha256": "f79a3eddee97344b37c2840aa192c52fde2e7c2dac6ef1b78290fd8e11a95102",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/29cd005951b15487c51d8c3a8833d7eb4cbb17708819521a16f9e0893c1abc08.webp",
+        "sha256": "29cd005951b15487c51d8c3a8833d7eb4cbb17708819521a16f9e0893c1abc08",
+        "author": "Frank Sengpiel / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/20473683",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/20473683/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Толстоголовка лесная: Бабочка на фиолетовом соцветии, крупный план.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        36,
+        29
+      ]
+    },
+    {
+      "articleId": "insects-elephant-hawk",
+      "scientificName": "Deilephila elpenor",
+      "receipt": {
+        "articleId": "insects-elephant-hawk",
+        "index": 24,
+        "photoId": 316813281,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 933669,
+        "originalSHA1": "563c0010671077521b7007866c3fc594eaa5d967",
+        "originalSHA256": "0b79d9e7f12616a8d9a40057c3ae504534207a7d81f22983cf84ea92335eb1f1",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 230046,
+        "derivativeSha256": "9231f4f6bcbcbebac306b2a6e0d793707b1243825ac0afd7f9b0580492944dcc",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-elephant-hawk",
+        "scientificName": "Deilephila elpenor",
+        "taxonId": 55996,
+        "photoId": 316813281,
+        "photoSource": "https://www.inaturalist.org/photos/316813281",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Javier Sánchez Álvarez, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/316813281/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/316813281/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "previewDHash": "bf4c9d1b9b0bacd3",
+        "previewSha256": "b60f5d7043ad52c07ae4d3656d54b1662d501f527a9776d60f5bf98b7e517b08",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/9231f4f6bcbcbebac306b2a6e0d793707b1243825ac0afd7f9b0580492944dcc.webp",
+        "sha256": "9231f4f6bcbcbebac306b2a6e0d793707b1243825ac0afd7f9b0580492944dcc",
+        "author": "Javier Sánchez Álvarez / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/316813281",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/316813281/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Бражник средний винный: Гусеница на стебле, заметны глазчатые пятна.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        28
+      ]
+    },
+    {
+      "articleId": "insects-elephant-hawk",
+      "scientificName": "Deilephila elpenor",
+      "receipt": {
+        "articleId": "insects-elephant-hawk",
+        "index": 26,
+        "photoId": 440139297,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 716390,
+        "originalSHA1": "240a8b673cb27b64131f761f030e42e297dba5d8",
+        "originalSHA256": "7b82e3b4f547937299df129d0ecb44f014a446dedc3df6a9a226bf723a075074",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          2048,
+          1371
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 176328,
+        "derivativeSha256": "5b12f49de442f14766ee8a252cfecdf368ebccf7505fbf76544cf0750f6bcf09",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-elephant-hawk",
+        "scientificName": "Deilephila elpenor",
+        "taxonId": 55996,
+        "photoId": 440139297,
+        "photoSource": "https://www.inaturalist.org/photos/440139297",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sylvain Montagner, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/440139297/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/440139297/original.jpeg",
+        "width": 2048,
+        "height": 1371,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "previewDHash": "b5b3fbf6fcd8b6a5",
+        "previewSha256": "5f73509eb4b6f005e7ba718f652ae6ef4f4229a047130321fd18e02aba25e655",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/5b12f49de442f14766ee8a252cfecdf368ebccf7505fbf76544cf0750f6bcf09.webp",
+        "sha256": "5b12f49de442f14766ee8a252cfecdf368ebccf7505fbf76544cf0750f6bcf09",
+        "author": "Sylvain Montagner / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/440139297",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/440139297/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Бражник средний винный: Крупный план головы взрослой бабочки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32,
+        38
+      ]
+    },
+    {
+      "articleId": "insects-poplar-hawk",
+      "scientificName": "Laothoe populi",
+      "receipt": {
+        "articleId": "insects-poplar-hawk",
+        "index": 27,
+        "photoId": 131089005,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2357604,
+        "originalSHA1": "d5d1cfbdeda35ef350b8440e3405f27951e40213",
+        "originalSHA256": "2b044e8023ba786351a1f0a1e14f24bc3ac9ae0ba8726242ec6a792f805c6e0c",
+        "previewDHashDistance": 0,
+        "file": "inat-27.webp",
+        "originalDimensions": [
+          2048,
+          1608
+        ],
+        "derivativeDimensions": [
+          1600,
+          1256
+        ],
+        "derivativeBytes": 418652,
+        "derivativeSha256": "37de56add53ad8d686c5ac9e3b7b600606f34308d3cd107c6c5164e25b442095",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-poplar-hawk",
+        "scientificName": "Laothoe populi",
+        "taxonId": 62331,
+        "photoId": 131089005,
+        "photoSource": "https://www.inaturalist.org/photos/131089005",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/131089005/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/131089005/original.jpg",
+        "width": 2048,
+        "height": 1608,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 27,
+        "previewDHash": "331b96dcc8b3f147",
+        "previewSha256": "9b6cbb000377cd69c346caa932bf2ca5b302a387fc9258dc35a47a24543cc659",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/37de56add53ad8d686c5ac9e3b7b600606f34308d3cd107c6c5164e25b442095.webp",
+        "sha256": "37de56add53ad8d686c5ac9e3b7b600606f34308d3cd107c6c5164e25b442095",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/131089005",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/131089005/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Бражник тополёвый: Взрослая бабочка с раскрытыми крыльями на тёмном фоне.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ]
+    },
+    {
+      "articleId": "insects-poplar-hawk",
+      "scientificName": "Laothoe populi",
+      "receipt": {
+        "articleId": "insects-poplar-hawk",
+        "index": 29,
+        "photoId": 513353137,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1730363,
+        "originalSHA1": "86f0349ada6fb59d7f826edc8e025dc215cf81f2",
+        "originalSHA256": "a7db5e678b8cb99dc1ea861761c07cb40802f33a15c7585ce7a78b1cb663e158",
+        "previewDHashDistance": 0,
+        "file": "inat-29.webp",
+        "originalDimensions": [
+          2048,
+          2048
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 390044,
+        "derivativeSha256": "d717a4c1354916c81af19bc540f9d8d202a1d4aa1712a83afa75fc875b91b29f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-poplar-hawk",
+        "scientificName": "Laothoe populi",
+        "taxonId": 62331,
+        "photoId": 513353137,
+        "photoSource": "https://www.inaturalist.org/photos/513353137",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) SteveM4560, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/513353137/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/513353137/original.jpg",
+        "width": 2048,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 29,
+        "previewDHash": "f1ec3096e4e4ccec",
+        "previewSha256": "f4e92b430d18d9608fb6a644ecb958d7bc0fa87c2724e512c83135e4f91cf2ae",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/d717a4c1354916c81af19bc540f9d8d202a1d4aa1712a83afa75fc875b91b29f.webp",
+        "sha256": "d717a4c1354916c81af19bc540f9d8d202a1d4aa1712a83afa75fc875b91b29f",
+        "author": "SteveM4560 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/513353137",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/513353137/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Бражник тополёвый: Взрослая бабочка на листе, вид сверху.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        37,
+        34
+      ]
+    },
+    {
+      "articleId": "insects-hummingbird-hawk",
+      "scientificName": "Macroglossum stellatarum",
+      "receipt": {
+        "articleId": "insects-hummingbird-hawk",
+        "index": 33,
+        "photoId": 523184422,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 502918,
+        "originalSHA1": "55226dc0c73e88e100cea1f51960e55f33b12720",
+        "originalSHA256": "ff49c598ff9370e3eccbc0e0e4ff89eacc595f09ceabdd6d06c7de3492007706",
+        "previewDHashDistance": 0,
+        "file": "inat-33.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 143684,
+        "derivativeSha256": "e595d4eb2801dcaf1554b2f53f78deac056915a4e39cce78b332e2e6b1ce9af8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-hummingbird-hawk",
+        "scientificName": "Macroglossum stellatarum",
+        "taxonId": 56293,
+        "photoId": 523184422,
+        "photoSource": "https://www.inaturalist.org/photos/523184422",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Hannes Dahm, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/523184422/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/523184422/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 33,
+        "previewDHash": "0808a09012921808",
+        "previewSha256": "00a7e52f332c107b59f1902114c50e2b39420cd482bde8de2b69a9842c84e18d",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/e595d4eb2801dcaf1554b2f53f78deac056915a4e39cce78b332e2e6b1ce9af8.webp",
+        "sha256": "e595d4eb2801dcaf1554b2f53f78deac056915a4e39cce78b332e2e6b1ce9af8",
+        "author": "Hannes Dahm / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/523184422",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/523184422/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Языкан обыкновенный: Бабочка в полёте у цветочного венчика.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33
+      ]
+    },
+    {
+      "articleId": "insects-hummingbird-hawk",
+      "scientificName": "Macroglossum stellatarum",
+      "receipt": {
+        "articleId": "insects-hummingbird-hawk",
+        "index": 34,
+        "photoId": 241949898,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2204481,
+        "originalSHA1": "d8e2566e7aa8d28cd64c2ba367065d8b5e161b4d",
+        "originalSHA256": "af91ea34b018116104b901f09a7204fb3627775d64cba076d5e10ca6cd32b4c6",
+        "previewDHashDistance": 0,
+        "file": "inat-34.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 462508,
+        "derivativeSha256": "b7f215abbc7c7d62051d6a8651abfd3fdb17b60db8a27a4d42ccf6c2b8b24a8a",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "insects-hummingbird-hawk",
+        "scientificName": "Macroglossum stellatarum",
+        "taxonId": 56293,
+        "photoId": 241949898,
+        "photoSource": "https://www.inaturalist.org/photos/241949898",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Céline, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/241949898/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/241949898/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 34,
+        "previewDHash": "20218407474c4c0c",
+        "previewSha256": "60318b273a3a6e018f35a3c8f296278df1f1e2b5b419cfc21113b7c8c5ce32e2",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/b7f215abbc7c7d62051d6a8651abfd3fdb17b60db8a27a4d42ccf6c2b8b24a8a.webp",
+        "sha256": "b7f215abbc7c7d62051d6a8651abfd3fdb17b60db8a27a4d42ccf6c2b8b24a8a",
+        "author": "Céline / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/241949898",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/241949898/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Языкан обыкновенный: Покоящаяся взрослая бабочка на деревянной поверхности.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29,
+        26
+      ]
+    },
+    {
+      "articleId": "plants-tansy",
+      "scientificName": "Tanacetum vulgare",
+      "receipt": {
+        "articleId": "plants-tansy",
+        "index": 37,
+        "photoId": 454440750,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1504861,
+        "originalSHA1": "d049b4fa01b1ee0e92b9788eae35d1aab149da7a",
+        "originalSHA256": "3a0828d88514c1bbb7bec1cd0f3d2c2784932b472f1d8294e27acae14b93705c",
+        "previewDHashDistance": 0,
+        "file": "inat-37.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 157472,
+        "derivativeSha256": "e5bad57973f503b686d599efdcffab9a7814ea1c1b1d4b66573b98e33a36f23a",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-tansy",
+        "scientificName": "Tanacetum vulgare",
+        "taxonId": 55971,
+        "photoId": 454440750,
+        "photoSource": "https://www.inaturalist.org/photos/454440750",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) P Holroyd, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/454440750/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/454440750/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 37,
+        "previewDHash": "8ec91135f050a283",
+        "previewSha256": "bff782c62bbf6934712d214dd9f61787a6b95e170c37dd1ebd3dec6f6cf0e33e",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/e5bad57973f503b686d599efdcffab9a7814ea1c1b1d4b66573b98e33a36f23a.webp",
+        "sha256": "e5bad57973f503b686d599efdcffab9a7814ea1c1b1d4b66573b98e33a36f23a",
+        "author": "P Holroyd / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/454440750",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/454440750/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пижма обыкновенная: Жёлтые соцветия крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        34
+      ]
+    },
+    {
+      "articleId": "plants-tansy",
+      "scientificName": "Tanacetum vulgare",
+      "receipt": {
+        "articleId": "plants-tansy",
+        "index": 38,
+        "photoId": 473508879,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 664270,
+        "originalSHA1": "6a4e82f468d22f497b51936addb20f2a73860009",
+        "originalSHA256": "cecd5ee0b79bfc7ef62d7a22ef88f98f0366847c08ba542d6c7b011c2668da7b",
+        "previewDHashDistance": 0,
+        "file": "inat-38.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 246918,
+        "derivativeSha256": "1816861df0949da254e04e0ce5ca52fa695456f29428058390f13dac5c51a48f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-tansy",
+        "scientificName": "Tanacetum vulgare",
+        "taxonId": 55971,
+        "photoId": 473508879,
+        "photoSource": "https://www.inaturalist.org/photos/473508879",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) lazarus, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/473508879/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/473508879/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 38,
+        "previewDHash": "840c0c19929040d0",
+        "previewSha256": "c9e68e57168d237a9f3c01b52ce21215b5a948568110e04b725bf81f6d11b8e3",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/1816861df0949da254e04e0ce5ca52fa695456f29428058390f13dac5c51a48f.webp",
+        "sha256": "1816861df0949da254e04e0ce5ca52fa695456f29428058390f13dac5c51a48f",
+        "author": "lazarus / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/473508879",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/473508879/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пижма обыкновенная: Листья и общий вид молодых побегов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        26,
+        26
+      ]
+    },
+    {
+      "articleId": "plants-cow-parsley",
+      "scientificName": "Anthriscus sylvestris",
+      "receipt": {
+        "articleId": "plants-cow-parsley",
+        "index": 43,
+        "photoId": 9249677,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2059613,
+        "originalSHA1": "af839c74f620c1300b6c592deb9dc4560149c658",
+        "originalSHA256": "ed7ec26da5a4189a007c5944246e5ac4d31934c1acd4d38f5d9909af7a3831df",
+        "previewDHashDistance": 0,
+        "file": "inat-43.webp",
+        "originalDimensions": [
+          1947,
+          2048
+        ],
+        "derivativeDimensions": [
+          1521,
+          1600
+        ],
+        "derivativeBytes": 383158,
+        "derivativeSha256": "b4c220159de94b45ec2ef88dfefc1a1259528aeea3b4aa960af6b80d8358c1c0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-cow-parsley",
+        "scientificName": "Anthriscus sylvestris",
+        "taxonId": 124544,
+        "photoId": 9249677,
+        "photoSource": "https://www.inaturalist.org/photos/9249677",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) ape, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9249677/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/9249677/original.jpg",
+        "width": 1947,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 43,
+        "previewDHash": "0dbebeb191989878",
+        "previewSha256": "44efd2c4e4982a13282a87fa3d8ba26a9a3b77673b22715011e3b71e5d1ddf8b",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/b4c220159de94b45ec2ef88dfefc1a1259528aeea3b4aa960af6b80d8358c1c0.webp",
+        "sha256": "b4c220159de94b45ec2ef88dfefc1a1259528aeea3b4aa960af6b80d8358c1c0",
+        "author": "ape / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/9249677",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9249677/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Купырь лесной: Соцветия крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ]
+    },
+    {
+      "articleId": "plants-bogbean",
+      "scientificName": "Menyanthes trifoliata",
+      "receipt": {
+        "articleId": "plants-bogbean",
+        "index": 45,
+        "photoId": 17833329,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1679057,
+        "originalSHA1": "43ba603bfb56c5fb6bb4d6b8086754f04be168e2",
+        "originalSHA256": "7e61d0c851cc1eeec4c7aec0f175603476b28dbf433ec64ae354b42283b84775",
+        "previewDHashDistance": 0,
+        "file": "inat-45.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 287576,
+        "derivativeSha256": "61531780f7c2672129861ecaed99498d9bebb6cc71956baadada36ce9d805186",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-bogbean",
+        "scientificName": "Menyanthes trifoliata",
+        "taxonId": 78016,
+        "photoId": 17833329,
+        "photoSource": "https://www.inaturalist.org/photos/17833329",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/17833329/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/17833329/original.jpeg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 45,
+        "previewDHash": "e86f6be4ecf4f42f",
+        "previewSha256": "5d51c5c6a96c8a98a5b628421d866844e37b9de54740978e6b11aa24ad117a30",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/61531780f7c2672129861ecaed99498d9bebb6cc71956baadada36ce9d805186.webp",
+        "sha256": "61531780f7c2672129861ecaed99498d9bebb6cc71956baadada36ce9d805186",
+        "author": "Tom Norton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/17833329",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/17833329/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вахта трёхлистная: Общий вид растения с раскрытыми соцветиями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33
+      ]
+    },
+    {
+      "articleId": "plants-bogbean",
+      "scientificName": "Menyanthes trifoliata",
+      "receipt": {
+        "articleId": "plants-bogbean",
+        "index": 47,
+        "photoId": 343653765,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 160224,
+        "originalSHA1": "97a8d814545a00ba66e317b8eb54aacf2b8f5a27",
+        "originalSHA256": "7d708397e82e623cf5771ece9f2488682edd704c4d1bc5b90ddcdfdde5564e76",
+        "previewDHashDistance": 3,
+        "file": "inat-47.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 97648,
+        "derivativeSha256": "11e6c54a200614a6cd33918d660e8bbf2d93c79c319a40e44df6012e638622ee",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "plants-bogbean",
+        "scientificName": "Menyanthes trifoliata",
+        "taxonId": 78016,
+        "photoId": 343653765,
+        "photoSource": "https://www.inaturalist.org/photos/343653765",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/343653765/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/343653765/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 47,
+        "previewDHash": "270dab2b30aa3866",
+        "previewSha256": "7dd70486679a106a7adcf4a2a7ffac5fb0633a16068df10003056144e524d6e5",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "b705b986065989ce6759d3b6a7666e6b342765fae7c5d3cee5c4eebbe64df1b2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/11e6c54a200614a6cd33918d660e8bbf2d93c79c319a40e44df6012e638622ee.webp",
+        "sha256": "11e6c54a200614a6cd33918d660e8bbf2d93c79c319a40e44df6012e638622ee",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/343653765",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/343653765/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Вахта трёхлистная: Цветки и листья крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32,
+        31
+      ]
+    }
+  ],
+  "sourceReceiptSha256": "abd38cfb6783346d5c73adba281167c71cd568aec34a3a051536202f6fda9365",
+  "catalogSHA256": "b3699d24b769f893cdf2352b1970b4c13a56bc6eb269fb6f7d9573088a34c5ed",
+  "creditSHA256": "5c8e0a09c615319f9974d47e0b74e828847fbdd782ade8e18f2ad28bdf2e6baf",
+  "scope": "24 distinct reviewed nature photographs for 13 exact taxa; no location metadata or collection/pursuit guidance."
+}
