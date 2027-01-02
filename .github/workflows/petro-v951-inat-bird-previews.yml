@@ -1,0 +1,63 @@
+name: DALVETER V951 exact bird replacement preview candidates (no admission)
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v951-inat-bird-previews-20270102']
+    paths: ['.github/workflows/petro-v951-inat-bird-previews.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch twelve public open-data previews with exact photo IDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,base64,gzip,os,pathlib,re,ssl,time,urllib.request,urllib.parse,urllib.error,hashlib,html
+          c=json.loads(gzip.decompress(base64.b64decode('H4sIAAAAAAACA+XXTW/bNhgH8K8i+NQCsS3q1epNtd3Eg+MMcVogGAaBlhibi0QKJGU3GQZ0h50D7FT0tsPuwYABRYf2si8gf6PSiSW7rVPUgqU2282g9PD/WPrhkfTDzzXIBPZD1Atqj2ojzAJejzEK6mfhhQ+FP0GstlfjPkZE4DPsD2CE5IlPsI+CJITK5CKmIUp8KM8S8Dkli3001TCBtleLJ1TQxQLQdLNlqk5ruTakCfMX+0yEiPmjZnM2mzUwgSJhMMRcNCgbN2/O5M28trYs7stswlGbBosdfF+VB6AQDI8SgSmRa4QqDI8ngisMccSmKFjUMjTFaPaUhWu5a5l1GiNSD6CADa43YAQvKYEz3vBp9EkrzQgFOIkaP8VoLLemMk3uFMq925AEWG6CdhCSbZvFzHAgJjdXV17HCVr8Q3lpTd2SN0jICC4zD476He+4O+y6x+0Db//Y7XS9w+6J23FPXO9o0D/1+r12dzDses+6x8Pe0cBzBx3vWW/41O1733cHnd5gv/bLXjUsdM2xLEtvFWGR197Foj66+ATGA/+hcjpFXHkM+Z7CaYQ+hqI8aLeVx6cPdwMmb7JMMKuQLwRj2/cVDFAtYKhmSy0yR7LabcF8l4QYKoeUYDKuAk3eaKlTJg/55qYMERCHm7C4BHIF+on4AInl6Pr6TDF1W7WBbhaZKVnttkQO5ZLyBIUxYphUMliyTldGdj9X8ow1IncL0a37IgTIedmyi8yQrPTrv4pknZT6YMky/mMjwrYN1dItxykgIK/ddkS0KSGUKQcQk+AMozCoYkzk3ZY4JlYZXzgmzGqUMPnyMWIIciF/RIiNobxNG19CDuXBhCvyKIOCsg/lONaaHMMGhqZZplZATl67rZyTCY2k6n0Yohk/x1W4yXst0c0q4//gRjMd0zZbhdwsa7d1c8k0YFejZdlhqVqyjLu0aM66FlO/11r0lmOoRjEtt7XbaulgNKbKPiWX//4RokulQ2Ps04r43LZcLp9lxmY+wLLX+QDgVMNnFEL/vD6jNIiRf74ZToddUJ/G0k602EC2tEYH2K38U+eGErANWwd6kSdUXvsZO3UON/KBUx7Q6We51IfujsTkjZYoZpWxWYyjgRWY22fVvQRjOrYGHNPRC4DJa7cdNunL+Yv0dfo2vVbSP9N389/mL+ZX6Zv0XfpXel3FzMk7L1HQKuPbesHZOSHDVIHmOIW+qPParQm9mv+a/i0JvZ5fKenvks4/ktBbufgmvZ5fVfLgynov8yN8FfL1vsJ/fA9kv/V6JxoAAA==')))
+          assert len(c)==12 and len({x['photoId'] for x in c})==12
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v951-inat-previews';assert not root.exists();root.mkdir()
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          agent='DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)'
+          lic={'cc-by':'https://creativecommons.org/licenses/by/4.0/','cc-by-sa':'https://creativecommons.org/licenses/by-sa/4.0/','cc0':'https://creativecommons.org/publicdomain/zero/1.0/'}
+          receipts=[];total=0
+          # Each album candidate is explicitly licensed at photo level in the public research-grade API.
+          # The live project's shared license module maps these exact codes to the URL versions.
+          # Photo page direct verification is checked separately; no geographic detail is retained.
+          for i,x in enumerate(c):
+              assert x['photoLicenseCode'] in lic
+              assert x['photoSource']=='https://www.inaturalist.org/photos/'+str(x['photoId'])
+              u=urllib.parse.urlsplit(x['previewUrl'])
+              assert u.scheme=='https' and u.hostname=='inaturalist-open-data.s3.amazonaws.com' and re.fullmatch('/photos/'+str(x['photoId'])+r'/medium\.(jpg|jpeg|png)',u.path) and not u.query and not u.fragment
+              time.sleep(6)
+              try:
+                  req=urllib.request.Request(x['previewUrl'],headers={'User-Agent':agent,'Accept-Encoding':'identity','Accept':'image/jpeg,image/png'})
+                  with opener.open(req,timeout=25) as res:
+                      assert res.status==200
+                      mime=res.headers.get_content_type();raw=res.read(1024*1024+1)
+                  assert 0<len(raw)<=1024*1024
+                  assert (mime=='image/jpeg' and raw[:2]==b'\xff\xd8') or (mime=='image/png' and raw[:8]==b'\x89PNG\r\n\x1a\n')
+                  assert total+len(raw)<=18*1024*1024
+                  name=f'preview-{i:02d}.'+('jpg' if mime=='image/jpeg' else 'png')
+                  (root/name).write_bytes(raw);total+=len(raw)
+                  receipts.append({'candidateIndex':i,'photoId':x['photoId'],'state':'PREVIEW_BYTES_ONLY','file':name,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'licenseMappingUrl':lic[x['photoLicenseCode']]})
+              except urllib.error.HTTPError as ex:
+                  receipts.append({'candidateIndex':i,'photoId':x['photoId'],'state':'STOP_HTTP_NO_RETRY','code':ex.code});break
+              except Exception as ex:
+                  receipts.append({'candidateIndex':i,'photoId':x['photoId'],'state':'STOP_ERROR_NO_RETRY','type':type(ex).__name__});break
+          (root/'receipts.json').write_text(json.dumps({'requested':12,'candidates':c,'receipts':receipts,'licenseMappingBlob':'0fba8c7870f89a84f3d0f021a4706c7742ef9761','photoPageVerified':0,'admitted':0},ensure_ascii=False,indent=2),encoding='utf-8')
+          print('V951_HOSTED_PREVIEWS',sum(q['state']=='PREVIEW_BYTES_ONLY' for q in receipts),'OF',len(c),'NO_ADMISSION',flush=True)
+          PY
+      - name: Preserve bounded previews and sanitized receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v951-inat-bird-previews
+          path: ${{ runner.temp }}/v951-inat-previews/
+          retention-days: 1
+          if-no-files-found: error
