@@ -1,0 +1,483 @@
+{
+  "revision": 254,
+  "photos": 1624,
+  "covers": 943,
+  "domainBindings": 2182,
+  "photoCounts": {
+    "3": 294,
+    "2": 93,
+    "1": 556,
+    "0": 65
+  },
+  "photoRecords": [
+    {
+      "articleId": "birds-redwing",
+      "scientificName": "Turdus iliacus",
+      "receipt": {
+        "index": 3,
+        "articleId": "birds-redwing",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "1f08624df09a03a14fc3df82736f5808a51225ea0679e0682c2ab4c633993af7",
+        "originalSha1": "0ad0fa46b4a82573c617c6979b74296fac1896a9",
+        "originalBytes": 3697908,
+        "pageSha256": "40fccabe2f2de26d82955fff3881f3823146004fb5f45a278361a82d78ca11a6",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1257553327",
+        "derivativeSha256": "ea5560f49a255d9bdfc79e1f1f2eaf9607df72d9380f1ea3d4965b91b7f34a03",
+        "derivativeBytes": 243656,
+        "dimensions": [
+          1600,
+          1287
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-3.webp"
+      },
+      "source": {
+        "articleId": "birds-redwing",
+        "scientificName": "Turdus iliacus",
+        "title": "File:Cotoneaster frigidus Turdus iliacus 1.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cotoneaster_frigidus_Turdus_iliacus_1.jpg",
+        "pageid": 8964619,
+        "oldid": 1257553327,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Cotoneaster_frigidus_Turdus_iliacus_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Cotoneaster_frigidus_Turdus_iliacus_1.jpg/960px-Cotoneaster_frigidus_Turdus_iliacus_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3192,
+        "height": 2568,
+        "size": 3697908,
+        "sha1": "0ad0fa46b4a82573c617c6979b74296fac1896a9",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "author": "MPF",
+        "description": "Turdus iliacus feeding on Cotoneaster frigidus berries in snow. Jesmond Dene, Northumberland, UK. Map location slightly inaccurate for privacy."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/ea5560f49a255d9bdfc79e1f1f2eaf9607df72d9380f1ea3d4965b91b7f34a03.webp",
+        "sha256": "ea5560f49a255d9bdfc79e1f1f2eaf9607df72d9380f1ea3d4965b91b7f34a03",
+        "author": "MPF / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cotoneaster_frigidus_Turdus_iliacus_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Cotoneaster_frigidus_Turdus_iliacus_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Белобровик: Птица среди заснеженных ветвей с ягодами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        22
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-mistle-thrush",
+      "scientificName": "Turdus viscivorus",
+      "receipt": {
+        "index": 7,
+        "articleId": "birds-mistle-thrush",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "8af6a4502e6f03f3db5e14cf035b2b80ac08dc2a9b8726fb9b8e4c41a9617be4",
+        "originalSha1": "46f9cb65ec6c86875b6184fc1d97e8e99454e484",
+        "originalBytes": 4899314,
+        "pageSha256": "8324249d9867d4228eb803a23a5921720e9985c92d0a149554b3e1283739301a",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=909457482",
+        "derivativeSha256": "130941c0d1363596ec7ee9cad02a007e6d8f99c25e987f182b3e4198c1005127",
+        "derivativeBytes": 210026,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-7.webp"
+      },
+      "source": {
+        "articleId": "birds-mistle-thrush",
+        "scientificName": "Turdus viscivorus",
+        "title": "File:2020-01-01 Mistle Thrush with Rowan berries, Jesmond Dene 1.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020-01-01_Mistle_Thrush_with_Rowan_berries,_Jesmond_Dene_1.jpg",
+        "pageid": 88231375,
+        "oldid": 909457482,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/2020-01-01_Mistle_Thrush_with_Rowan_berries%2C_Jesmond_Dene_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/2020-01-01_Mistle_Thrush_with_Rowan_berries%2C_Jesmond_Dene_1.jpg/960px-2020-01-01_Mistle_Thrush_with_Rowan_berries%2C_Jesmond_Dene_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3600,
+        "height": 2700,
+        "size": 4899314,
+        "sha1": "46f9cb65ec6c86875b6184fc1d97e8e99454e484",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "MPF",
+        "description": "Mistle Thrush Turdus viscivorus with Rowan Sorbus aucuparia berries, Jesmond Dene, Northumberland"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/130941c0d1363596ec7ee9cad02a007e6d8f99c25e987f182b3e4198c1005127.webp",
+        "sha256": "130941c0d1363596ec7ee9cad02a007e6d8f99c25e987f182b3e4198c1005127",
+        "author": "MPF / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020-01-01_Mistle_Thrush_with_Rowan_berries,_Jesmond_Dene_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/2020-01-01_Mistle_Thrush_with_Rowan_berries%2C_Jesmond_Dene_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Дрозд-деряба: Птица на ветке, хорошо виден пятнистый рисунок груди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "birds-yellowhammer",
+      "scientificName": "Emberiza citrinella",
+      "receipt": {
+        "index": 9,
+        "articleId": "birds-yellowhammer",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "27773126130731946f5acc77db571c07fda9cfbda247d6afc5b79914301bbb04",
+        "originalSha1": "5b7c1c8c65185aa0d18ab0d5b9c2a0e10d4d5390",
+        "originalBytes": 3028885,
+        "pageSha256": "f4ee4237d3d42be8b70c30d488feff9335c7e24764df4c924072aafeee0f98ec",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1143086867",
+        "derivativeSha256": "1a7417448261b6a5a92dbfb9d65fb2388282cf81bf869d07ab48d957f002c099",
+        "derivativeBytes": 419952,
+        "dimensions": [
+          1600,
+          1384
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-9.webp"
+      },
+      "source": {
+        "articleId": "birds-yellowhammer",
+        "scientificName": "Emberiza citrinella",
+        "title": "File:2017.03.26.-01-Rhein Lampertheim--Goldammer-Maennchen.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017.03.26.-01-Rhein_Lampertheim--Goldammer-Maennchen.jpg",
+        "pageid": 67374628,
+        "oldid": 1143086867,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/2017.03.26.-01-Rhein_Lampertheim--Goldammer-Maennchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/2017.03.26.-01-Rhein_Lampertheim--Goldammer-Maennchen.jpg/960px-2017.03.26.-01-Rhein_Lampertheim--Goldammer-Maennchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1924,
+        "height": 1664,
+        "size": 3028885,
+        "sha1": "5b7c1c8c65185aa0d18ab0d5b9c2a0e10d4d5390",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Andreas Eichler",
+        "description": "Yellowhammer - Emberiza citrinella, male. Taken by the Rhine in Lampertheim, Hesse, Germany."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/1a7417448261b6a5a92dbfb9d65fb2388282cf81bf869d07ab48d957f002c099.webp",
+        "sha256": "1a7417448261b6a5a92dbfb9d65fb2388282cf81bf869d07ab48d957f002c099",
+        "author": "Andreas Eichler / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017.03.26.-01-Rhein_Lampertheim--Goldammer-Maennchen.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/2017.03.26.-01-Rhein_Lampertheim--Goldammer-Maennchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Обыкновенная овсянка: Птица на земле, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "birds-yellowhammer",
+      "scientificName": "Emberiza citrinella",
+      "receipt": {
+        "index": 11,
+        "articleId": "birds-yellowhammer",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "b8c118d23a49d8fd08153ad858bbb5356d6b8ee2ea503ff8d505a4551b1262c0",
+        "originalSha1": "ccd77949d17ebc105467882e0cb5a4387ea7bca3",
+        "originalBytes": 3227053,
+        "pageSha256": "87b7a864e14c09f1a3faf6bde1439d36bd0d47c80ac8941f9e956c3234164296",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1280636949",
+        "derivativeSha256": "87cff9ae6138d5f65013ff764f9cb75b96af215b4099f7631e787f877db8d814",
+        "derivativeBytes": 224466,
+        "dimensions": [
+          1600,
+          1068
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-11.webp"
+      },
+      "source": {
+        "articleId": "birds-yellowhammer",
+        "scientificName": "Emberiza citrinella",
+        "title": "File:20200601 Trznadel, ścieżka ornitologiczna w Kamieniu 1048 2357.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200601_Trznadel,_%C5%9Bcie%C5%BCka_ornitologiczna_w_Kamieniu_1048_2357.jpg",
+        "pageid": 90993281,
+        "oldid": 1280636949,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/20200601_Trznadel%2C_%C5%9Bcie%C5%BCka_ornitologiczna_w_Kamieniu_1048_2357.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/20200601_Trznadel%2C_%C5%9Bcie%C5%BCka_ornitologiczna_w_Kamieniu_1048_2357.jpg/960px-20200601_Trznadel%2C_%C5%9Bcie%C5%BCka_ornitologiczna_w_Kamieniu_1048_2357.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1980,
+        "height": 1322,
+        "size": 3227053,
+        "sha1": "ccd77949d17ebc105467882e0cb5a4387ea7bca3",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Jakub Hałun",
+        "description": "Yellowhammer ( Emberiza citrinella ), ornithological trail in Kamień, Lesser Poland Voivodeship"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/87cff9ae6138d5f65013ff764f9cb75b96af215b4099f7631e787f877db8d814.webp",
+        "sha256": "87cff9ae6138d5f65013ff764f9cb75b96af215b4099f7631e787f877db8d814",
+        "author": "Jakub Hałun / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20200601_Trznadel,_%C5%9Bcie%C5%BCka_ornitologiczna_w_Kamieniu_1048_2357.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/20200601_Trznadel%2C_%C5%9Bcie%C5%BCka_ornitologiczna_w_Kamieniu_1048_2357.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Обыкновенная овсянка: Птица на опоре, вид со спины и головы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        34,
+        33
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "birds-tree-pipit",
+      "scientificName": "Anthus trivialis",
+      "receipt": {
+        "index": 15,
+        "articleId": "birds-tree-pipit",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "25ec09ae3252bf087f7b0672f65accad0b1be55cdb94838de612594b46dbf48a",
+        "originalSha1": "2a463777f61f0fb642c945e1d4de95edf759329a",
+        "originalBytes": 1698671,
+        "pageSha256": "403f0b187a67c8100753edb26f52d7b0e38798e78f246e25983aac962430d8ae",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=957726201",
+        "derivativeSha256": "083347651a4446fd334d729f89cfe6910b96616a471935ca946e9030a360919d",
+        "derivativeBytes": 208884,
+        "dimensions": [
+          1600,
+          1069
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-15.webp"
+      },
+      "source": {
+        "articleId": "birds-tree-pipit",
+        "scientificName": "Anthus trivialis",
+        "title": "File:2015-04-21 Anthus trivialis, Abernethy Forest 1 (cropped).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015-04-21_Anthus_trivialis,_Abernethy_Forest_1_(cropped).jpg",
+        "pageid": 62099024,
+        "oldid": 957726201,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/2015-04-21_Anthus_trivialis%2C_Abernethy_Forest_1_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/2015-04-21_Anthus_trivialis%2C_Abernethy_Forest_1_%28cropped%29.jpg/960px-2015-04-21_Anthus_trivialis%2C_Abernethy_Forest_1_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2560,
+        "height": 1710,
+        "size": 1698671,
+        "sha1": "2a463777f61f0fb642c945e1d4de95edf759329a",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "author": "MPF",
+        "description": "Tree Pipit Anthus trivialis , Abernethy Forest, Scotland, UK."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/083347651a4446fd334d729f89cfe6910b96616a471935ca946e9030a360919d.webp",
+        "sha256": "083347651a4446fd334d729f89cfe6910b96616a471935ca946e9030a360919d",
+        "author": "MPF / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015-04-21_Anthus_trivialis,_Abernethy_Forest_1_(cropped).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/2015-04-21_Anthus_trivialis%2C_Abernethy_Forest_1_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Лесной конёк: Крупный план птицы на ветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        37
+      ],
+      "globalNearestDHash": 13
+    },
+    {
+      "articleId": "birds-tree-pipit",
+      "scientificName": "Anthus trivialis",
+      "receipt": {
+        "index": 16,
+        "articleId": "birds-tree-pipit",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "fb6f52fd59fa5bb40a1cd2db017fa23e10b3a193a49b68911ae36e5a649aacdd",
+        "originalSha1": "f285afabee969644d5f2f3b863ce7d300735b5c4",
+        "originalBytes": 1793713,
+        "pageSha256": "f88509c1a1fae14ea790f4443a833d9c1741b23c5876f9ef0b6bd6317ea66c95",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=879047424",
+        "derivativeSha256": "9a4338421ad4a3217da295e89d4f53c5fe58667346db49f0244bb0c47eaa0fe5",
+        "derivativeBytes": 316942,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-16.webp"
+      },
+      "source": {
+        "articleId": "birds-tree-pipit",
+        "scientificName": "Anthus trivialis",
+        "title": "File:Aa Pipit des arbres Anthus trivialis DSC 1574 (51408193329).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aa_Pipit_des_arbres_Anthus_trivialis_DSC_1574_(51408193329).jpg",
+        "pageid": 109820179,
+        "oldid": 879047424,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Aa_Pipit_des_arbres_Anthus_trivialis_DSC_1574_%2851408193329%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Aa_Pipit_des_arbres_Anthus_trivialis_DSC_1574_%2851408193329%29.jpg/960px-Aa_Pipit_des_arbres_Anthus_trivialis_DSC_1574_%2851408193329%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1800,
+        "height": 1200,
+        "size": 1793713,
+        "sha1": "f285afabee969644d5f2f3b863ce7d300735b5c4",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "author": "Pierre-Marie Epiney",
+        "description": "Le chant sibilant du Pipit des arbres, réputé comme l’un des plus mélodieux de tous, s’est tu en deux décennies à peine dans nos plaines, devenues des déserts sans âme. Contrairement à ce que son nom suggère, l’éradication de l’espèce aux basses altitudes n’est pas liée à la disparition des arbres mais bien à celle des prairies extensives où il fait son nid,"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/9a4338421ad4a3217da295e89d4f53c5fe58667346db49f0244bb0c47eaa0fe5.webp",
+        "sha256": "9a4338421ad4a3217da295e89d4f53c5fe58667346db49f0244bb0c47eaa0fe5",
+        "author": "Pierre-Marie Epiney / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aa_Pipit_des_arbres_Anthus_trivialis_DSC_1574_(51408193329).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Aa_Pipit_des_arbres_Anthus_trivialis_DSC_1574_%2851408193329%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Лесной конёк: Птица среди хвои, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        41,
+        26
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-meadow-pipit",
+      "scientificName": "Anthus pratensis",
+      "receipt": {
+        "index": 18,
+        "articleId": "birds-meadow-pipit",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "dcebd41172b7353bae64add191ec3dff7da3a4ec636f4eab388373810c521c63",
+        "originalSha1": "71c1a8ef870dc846da8d73e52dbc85ad1413d790",
+        "originalBytes": 873157,
+        "pageSha256": "7c6d6901e0479e4a7ac833c1a415fb550344a030ab294cff83acd58388c38313",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1055435046",
+        "derivativeSha256": "6126a87927ccf010da10d16b35c4e90905de0f436649bcfefcf530e5c54604d7",
+        "derivativeBytes": 67672,
+        "dimensions": [
+          1600,
+          1068
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-18.webp"
+      },
+      "source": {
+        "articleId": "birds-meadow-pipit",
+        "scientificName": "Anthus pratensis",
+        "title": "File:Anthus pratensis (32950327474).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthus_pratensis_(32950327474).jpg",
+        "pageid": 63746700,
+        "oldid": 1055435046,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Anthus_pratensis_%2832950327474%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Anthus_pratensis_%2832950327474%29.jpg/960px-Anthus_pratensis_%2832950327474%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2933,
+        "height": 1957,
+        "size": 873157,
+        "sha1": "71c1a8ef870dc846da8d73e52dbc85ad1413d790",
+        "mime": "image/jpeg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "author": "Donald Hobern from Copenhagen, Denmark",
+        "description": "Anthus pratensis (Linnaeus, 1758), Meadow Pipit, The Naze, Walton-on-the-Naze, Essex, 2 April 2017"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/6126a87927ccf010da10d16b35c4e90905de0f436649bcfefcf530e5c54604d7.webp",
+        "sha256": "6126a87927ccf010da10d16b35c4e90905de0f436649bcfefcf530e5c54604d7",
+        "author": "Donald Hobern from Copenhagen, Denmark / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anthus_pratensis_(32950327474).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Anthus_pratensis_%2832950327474%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Луговой конёк: Птица в профиль на ветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30
+      ],
+      "globalNearestDHash": 13
+    },
+    {
+      "articleId": "birds-spotted-flycatcher",
+      "scientificName": "Muscicapa striata",
+      "receipt": {
+        "index": 21,
+        "articleId": "birds-spotted-flycatcher",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "4e1e4e2573a80485934e9385403226d156affaf4d21216c9026a2bbdb503e2b4",
+        "originalSha1": "8261685558fd517ba5d8c6e84dd44d6516c7b409",
+        "originalBytes": 5659787,
+        "pageSha256": "80772a94a066bfc7d7ca592773fd5c89cfe0884632f1d49b7d1e7627312e7c39",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1310002228",
+        "derivativeSha256": "a8b69c7b9ea4ae966c5ddcfb88574ae0c6fb00162c9e806f4e271a048021adce",
+        "derivativeBytes": 77924,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-21.webp"
+      },
+      "source": {
+        "articleId": "birds-spotted-flycatcher",
+        "scientificName": "Muscicapa striata",
+        "title": "File:Chirping flycatcher on wire.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chirping_flycatcher_on_wire.jpg",
+        "pageid": 132325958,
+        "oldid": 1310002228,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Chirping_flycatcher_on_wire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Chirping_flycatcher_on_wire.jpg/960px-Chirping_flycatcher_on_wire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4896,
+        "height": 3672,
+        "size": 5659787,
+        "sha1": "8261685558fd517ba5d8c6e84dd44d6516c7b409",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Badadaba",
+        "description": "Spotted Flycatcher ( Muscicapa striata ) while chirping in Lipari, Italy, Thyrrenian sea."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/a8b69c7b9ea4ae966c5ddcfb88574ae0c6fb00162c9e806f4e271a048021adce.webp",
+        "sha256": "a8b69c7b9ea4ae966c5ddcfb88574ae0c6fb00162c9e806f4e271a048021adce",
+        "author": "Badadaba / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chirping_flycatcher_on_wire.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Chirping_flycatcher_on_wire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Серая мухоловка: Птица на тонкой горизонтальной опоре, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ],
+      "globalNearestDHash": 16
+    }
+  ],
+  "catalogSHA256": "0ed5b6865fc79efd4696d28c953519f62f1dccee6b290260e4d257b72bc66307",
+  "creditSHA256": "8f0a9cbadd0d3b56996e0f3b3fbdaae1561fe4ce5d53ece54cd02dc1d48968d3",
+  "scope": "Eight original Commons birds for six exact taxa. No current occurrence or geographic inferences. Two near dHash=13 visually compared and unrelated."
+}
