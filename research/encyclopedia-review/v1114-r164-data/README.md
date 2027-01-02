@@ -1,0 +1,1 @@
+R164 candidate: retire exact low-resolution sable drawing, replace with licensed live sable photograph plus labeled historical 1964 captive photograph. All source and species bindings preserved, one explicit historical removed asset receipt. 1388 fields, 1200 photographs. No APK.

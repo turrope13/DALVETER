@@ -1,0 +1,117 @@
+{
+  "revision": 164,
+  "photos": 1200,
+  "covers": 900,
+  "factsTotal": 1388,
+  "photoCounts": {
+    "3": 109,
+    "2": 82,
+    "1": 709,
+    "0": 108
+  },
+  "photoRecords": [
+    {
+      "key": "sable-00",
+      "articleId": "mammal-sable",
+      "sourceRevision": 1218882112,
+      "originalSHA1": "8ebba58184ddf0e84e941971290b787abd582433",
+      "originalSHA256": "93d0ccea7bc5ce86b02dd27ff447e8e894e282b64e3b81de71e66ffbe3616a50",
+      "originalBytes": 819250,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "9aa3c2612563afbe5395dd92571a642ff3b58c4a54c162068857e6a94c0e1004",
+      "bytes": 170928,
+      "dimensions": [
+        1200,
+        800
+      ],
+      "dHashDistances": [
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9aa3c2612563afbe5395dd92571a642ff3b58c4a54c162068857e6a94c0e1004.webp",
+        "sha256": "9aa3c2612563afbe5395dd92571a642ff3b58c4a54c162068857e6a94c0e1004",
+        "author": "NadezhdaKhaustova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B1%D0%BE%D0%BB%D1%8C_%D0%BD%D0%B0_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%B5.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/%D0%A1%D0%BE%D0%B1%D0%BE%D0%BB%D1%8C_%D0%BD%D0%B0_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%B5.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Соболь на берёзе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/d5d5899b5d654f509d3aa930bc52034575e255373dda7890445f8fba3c11c3f5.webp",
+            "sha256": "d5d5899b5d654f509d3aa930bc52034575e255373dda7890445f8fba3c11c3f5",
+            "author": "Touring Club Italiano (фотограф неизвестен) / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photo_An_exemplar_of_sable_held_in_captivity_1964_-_Touring_Club_Italiano_2_5292.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Photo_An_exemplar_of_sable_held_in_captivity_1964_-_Touring_Club_Italiano_2_5292.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Соболь в неволе. Архивная фотография 1964 года.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "sable-03",
+      "articleId": "mammal-sable",
+      "sourceRevision": 1186345922,
+      "originalSHA1": "17c6abe00181393dffb8c54c893ff2b1ea4d99b8",
+      "originalSHA256": "1266e4564dc03ae6ba24c02ee49cb25a2bb18ab04976bc861f7821f8d9a83edc",
+      "originalBytes": 365099,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d5d5899b5d654f509d3aa930bc52034575e255373dda7890445f8fba3c11c3f5",
+      "bytes": 107568,
+      "dimensions": [
+        1600,
+        1091
+      ],
+      "dHashDistances": [
+        25,
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d5d5899b5d654f509d3aa930bc52034575e255373dda7890445f8fba3c11c3f5.webp",
+        "sha256": "d5d5899b5d654f509d3aa930bc52034575e255373dda7890445f8fba3c11c3f5",
+        "author": "Touring Club Italiano (фотограф неизвестен) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photo_An_exemplar_of_sable_held_in_captivity_1964_-_Touring_Club_Italiano_2_5292.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Photo_An_exemplar_of_sable_held_in_captivity_1964_-_Touring_Club_Italiano_2_5292.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Соболь в неволе. Архивная фотография 1964 года.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "retired": [
+    {
+      "articleId": "mammal-sable",
+      "assetPath": "knowledge/photos/9657e1a0bc129b99165671885b046c7268714bd07676b0a68b3c82bfeca23822.webp",
+      "sha256": "9657e1a0bc129b99165671885b046c7268714bd07676b0a68b3c82bfeca23822",
+      "credit": {
+        "author": "No machine-readable author provided. GifTagger assumed (based on copyright claims).",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=96129617",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Sable_-_2_%28flipped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+        "description": "Соболь. Рисунок из Wikimedia Commons.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/9657e1a0bc129b99165671885b046c7268714bd07676b0a68b3c82bfeca23822.webp",
+        "sha256": "9657e1a0bc129b99165671885b046c7268714bd07676b0a68b3c82bfeca23822"
+      },
+      "priorDimensions": [
+        596,
+        269
+      ],
+      "reason": "Historical illustration, not a photograph; replaced by authenticated live sable photograph"
+    }
+  ],
+  "heldKeys": {
+    "sable-01": "Head obstructed, too dark",
+    "sable-02": "Cage and dark shadow obscure body"
+  }
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "articleId": "mammal-sable",
+    "assetPath": "knowledge/photos/9657e1a0bc129b99165671885b046c7268714bd07676b0a68b3c82bfeca23822.webp",
+    "sha256": "9657e1a0bc129b99165671885b046c7268714bd07676b0a68b3c82bfeca23822",
+    "credit": {
+      "author": "No machine-readable author provided. GifTagger assumed (based on copyright claims).",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=96129617",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Sable_-_2_%28flipped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "description": "Соболь. Рисунок из Wikimedia Commons.",
+      "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+      "identityReviewed": true,
+      "assetPath": "knowledge/photos/9657e1a0bc129b99165671885b046c7268714bd07676b0a68b3c82bfeca23822.webp",
+      "sha256": "9657e1a0bc129b99165671885b046c7268714bd07676b0a68b3c82bfeca23822"
+    },
+    "priorDimensions": [
+      596,
+      269
+    ],
+    "reason": "Historical illustration, not a photograph; replaced by authenticated live sable photograph"
+  }
+]
