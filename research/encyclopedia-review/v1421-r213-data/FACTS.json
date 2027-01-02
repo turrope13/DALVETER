@@ -1,0 +1,199 @@
+{
+  "revision": 213,
+  "facts": [
+    [
+      "ru-gbif-2888605",
+      "Viburnum opulus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья трёхлопастные, расположены попарно друг напротив друга.",
+      "https://www.infoflora.ch/de/flora/2135-viburnum-opulus.html"
+    ],
+    [
+      "ru-gbif-2888605",
+      "Viburnum opulus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Диаметр бесплодных краевых цветков 1,5–2,5 см. (Швейцария, Flora Helvetica)",
+      "https://www.infoflora.ch/de/flora/2135-viburnum-opulus.html"
+    ],
+    [
+      "ru-gbif-2770228",
+      "Polygonatum odoratum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "У стебля острые грани, цветки почти всегда одиночные.",
+      "https://www.infoflora.ch/de/flora/polygonatum-odoratum.html"
+    ],
+    [
+      "ru-gbif-2770228",
+      "Polygonatum odoratum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота растения 20–40 см. (Швейцария, Flora Helvetica)",
+      "https://www.infoflora.ch/de/flora/polygonatum-odoratum.html"
+    ],
+    [
+      "ru-gbif-2481181",
+      "Larus cachinnans",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых чаек белая голова, длинный светлый клюв и длинные крылья.",
+      "https://www.bto.org/learn/about-birds/birdfacts/caspian-gull"
+    ],
+    [
+      "ru-gbif-3033129",
+      "Thalictrum minus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья дважды, трижды или четырежды перистые.",
+      "https://www.infoflora.ch/de/flora/thalictrum-minus.html"
+    ],
+    [
+      "ru-gbif-3033129",
+      "Thalictrum minus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина листочков околоцветника 4–5 мм. (Швейцария, Flora Helvetica)",
+      "https://www.infoflora.ch/de/flora/thalictrum-minus.html"
+    ],
+    [
+      "ru-gbif-10010617",
+      "Pentanema britannicum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Узкие ланцетные листья без черешков охватывают стебель основанием.",
+      "https://plants.ces.ncsu.edu/plants/pentanema-britannicum/"
+    ],
+    [
+      "ru-gbif-8228544",
+      "Sonchus oleraceus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья матовые, тёмно-зелёные, снизу светлее.",
+      "https://www.infoflora.ch/de/flora/2485-sonchus-oleraceus.html"
+    ],
+    [
+      "ru-gbif-8228544",
+      "Sonchus oleraceus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина обёртки корзинки 10–15 мм. (Швейцария, Flora Helvetica)",
+      "https://www.infoflora.ch/de/flora/2485-sonchus-oleraceus.html"
+    ],
+    [
+      "ru-gbif-8059811",
+      "Deschampsia cespitosa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Язычок у основания листовой пластинки перепончатый.",
+      "https://gobotany.nativeplanttrust.org/species/deschampsia/cespitosa/"
+    ],
+    [
+      "ru-gbif-8059811",
+      "Deschampsia cespitosa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина колоска 2,5–7 мм. (Новая Англия, Go Botany)",
+      "https://gobotany.nativeplanttrust.org/species/deschampsia/cespitosa/"
+    ],
+    [
+      "ru-gbif-3140490",
+      "Lactuca serriola",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Верхние листья сидячие, острыми лопастями охватывают стебель.",
+      "https://www.infoflora.ch/de/flora/lactuca-serriola.html"
+    ],
+    [
+      "ru-gbif-3140490",
+      "Lactuca serriola",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина обёртки корзинки 8–12 мм. (Швейцария, Flora Helvetica)",
+      "https://www.infoflora.ch/de/flora/lactuca-serriola.html"
+    ],
+    [
+      "ru-gbif-8773033",
+      "Dendrocoptes medius",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Темя ярко-красное, бока в пестринах. У самца красный цвет чуть интенсивнее.",
+      "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/mittelspecht"
+    ],
+    [
+      "ru-gbif-8773033",
+      "Dendrocoptes medius",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 19,5–22 см. (Германия, NABU)",
+      "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/mittelspecht"
+    ],
+    [
+      "ru-gbif-5362007",
+      "Sedum acre",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья выпуклые снизу и плоские сверху, растут плотными продольными рядами.",
+      "https://www.infoflora.ch/de/flora/sedum-acre.html"
+    ],
+    [
+      "ru-gbif-5362007",
+      "Sedum acre",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина лепестков 6–8 мм. (Швейцария, Flora Helvetica)",
+      "https://www.infoflora.ch/de/flora/sedum-acre.html"
+    ],
+    [
+      "ru-gbif-7294644",
+      "Nonea pulla",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Венчик тёмный, буро-фиолетовый, очень редко желтоватый.",
+      "https://www.burgenlandflora.at/flora/detail/nonea-pulla/"
+    ],
+    [
+      "ru-gbif-7294644",
+      "Nonea pulla",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота растения 20–50 см. (Австрия, Бургенланд)",
+      "https://www.burgenlandflora.at/flora/detail/nonea-pulla/"
+    ],
+    [
+      "ru-gbif-5341303",
+      "Galeopsis bifida",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Средняя лопасть нижней губы венчика прямоугольная, с заметной выемкой на конце.",
+      "https://www.infoflora.ch/de/flora/galeopsis-bifida.html"
+    ],
+    [
+      "ru-gbif-5341303",
+      "Galeopsis bifida",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина венчика 1–1,5 см. (Швейцария, Flora Helvetica)",
+      "https://www.infoflora.ch/de/flora/galeopsis-bifida.html"
+    ]
+  ],
+  "changed": [
+    "ru-gbif-10010617",
+    "ru-gbif-2481181",
+    "ru-gbif-2770228",
+    "ru-gbif-2888605",
+    "ru-gbif-3033129",
+    "ru-gbif-3140490",
+    "ru-gbif-5341303",
+    "ru-gbif-5362007",
+    "ru-gbif-7294644",
+    "ru-gbif-8059811",
+    "ru-gbif-8228544",
+    "ru-gbif-8773033"
+  ],
+  "factsTotal": 1888,
+  "photoRecords": 1449,
+  "scope": "22 source-scoped neutral morphology/size fields for ten plants and two birds; prior toxicity and growth classes rebound exactly; no locations, hunting or safety/legal claims",
+  "sourceCandidateSha256": "88bc87b4d03cc9aa54e02705a344581b622b20835b70712315228c2400098a5a"
+}
