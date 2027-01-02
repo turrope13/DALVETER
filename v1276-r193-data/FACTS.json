@@ -1,0 +1,415 @@
+{
+  "revision": 193,
+  "facts": [
+    [
+      "ru-gbif-3033623",
+      "Pulsatilla patens",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья в прикорневой розетке пальчато разделены. Цветок одиночный, широкий, колокольчатый; стебель и листья густо опушены серебристыми волосками.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/prostrel"
+    ],
+    [
+      "ru-gbif-3033623",
+      "Pulsatilla patens",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию Татарской энциклопедии: 15–50 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/prostrel"
+    ],
+    [
+      "ru-gbif-3033623",
+      "Pulsatilla patens",
+      "PLANTS",
+      "PLANT_TOXICITY",
+      "true",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/prostrel"
+    ],
+    [
+      "ru-gbif-2869101",
+      "Calla palustris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья заострённые, сердцевидные, на длинных черешках. Мелкие цветки образуют початок, окружённый белым покрывалом; плоды ярко-красные.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/belokrylnik"
+    ],
+    [
+      "ru-gbif-2869101",
+      "Calla palustris",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Стебель по Татарской энциклопедии: 15–30 см.",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/belokrylnik"
+    ],
+    [
+      "ru-gbif-2869101",
+      "Calla palustris",
+      "PLANTS",
+      "PLANT_TOXICITY",
+      "true",
+      "https://tatarica.org/ru/razdely/priroda/rastitelnost/belokrylnik"
+    ],
+    [
+      "ru-gbif-2932737",
+      "Solanum dulcamara",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебли угловатые и плетистые, листья заострённые, продолговатые; у основания иногда заметны две небольшие доли. Цветки преимущественно лиловые.",
+      "https://plant-atlas.kpfu.ru/plant/217"
+    ],
+    [
+      "ru-gbif-2932737",
+      "Solanum dulcamara",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По атласу КФУ: 30–180 см.",
+      "https://plant-atlas.kpfu.ru/plant/217"
+    ],
+    [
+      "ru-gbif-2932737",
+      "Solanum dulcamara",
+      "PLANTS",
+      "PLANT_TOXICITY",
+      "true",
+      "https://plant-atlas.kpfu.ru/plant/217"
+    ],
+    [
+      "ru-gbif-3085360",
+      "Saponaria officinalis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Узловатые прямые стебли несут супротивные овальные листья; цветки белые или розовые, собраны в разветвлённое соцветие.",
+      "https://plant-atlas.kpfu.ru/plant/191"
+    ],
+    [
+      "ru-gbif-3085360",
+      "Saponaria officinalis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По атласу КФУ: 30–60 см.",
+      "https://plant-atlas.kpfu.ru/plant/191"
+    ],
+    [
+      "ru-gbif-3085360",
+      "Saponaria officinalis",
+      "PLANTS",
+      "PLANT_TOXICITY",
+      "true",
+      "https://plant-atlas.kpfu.ru/plant/191"
+    ],
+    [
+      "ru-gbif-5439925",
+      "Pulmonaria obscura",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебель прямой, растение покрыто жёсткими волосками. Нижние листья вытянутые, с заострённой верхушкой и длинным черешком; стеблевые листья без черешка.",
+      "https://plant-atlas.kpfu.ru/plant/161"
+    ],
+    [
+      "ru-gbif-5439925",
+      "Pulmonaria obscura",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По атласу КФУ: 30–60 см.",
+      "https://plant-atlas.kpfu.ru/plant/161"
+    ],
+    [
+      "ru-gbif-5367246",
+      "Argentina anserina",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Красноватые побеги стелются по земле; перистые листья сверху зелёные, снизу светлые из-за опушения. Цветки жёлтые, на отдельных цветоножках.",
+      "https://plant-atlas.kpfu.ru/plant/125"
+    ],
+    [
+      "ru-gbif-5367246",
+      "Argentina anserina",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По атласу КФУ: 15–45 см.",
+      "https://plant-atlas.kpfu.ru/plant/125"
+    ],
+    [
+      "ru-gbif-2927192",
+      "Mentha arvensis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебли прямые или приподнятые, покрыты волосками. Листья на коротких черешках, яйцевидной или вытянуто-ланцетной формы; мелкие цветки собраны вокруг стебля в пазухах листьев.",
+      "https://plant-atlas.kpfu.ru/plant/194"
+    ],
+    [
+      "ru-gbif-2927192",
+      "Mentha arvensis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По атласу КФУ: 15–40 см.",
+      "https://plant-atlas.kpfu.ru/plant/194"
+    ],
+    [
+      "ru-gbif-2927245",
+      "Stachys palustris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебель четырёхгранный, листья тёмно-зелёные, волосистые. Цветки двугубые, образуют сужающееся кверху соцветие.",
+      "https://www.rhs.org.uk/plants/84117/stachys-palustris/details"
+    ],
+    [
+      "ru-gbif-2927245",
+      "Stachys palustris",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По справочнику RHS: предельная высота 0,5–1 м.",
+      "https://www.rhs.org.uk/plants/84117/stachys-palustris/details"
+    ],
+    [
+      "ru-gbif-5334208",
+      "Corydalis solida",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Клубневый многолетник с разделёнными серовато-зелёными листьями. Цветки около 2 см длиной собраны на верхушке побега в плотную узкую кисть.",
+      "https://www.rhs.org.uk/plants/30695/corydalis-solida/details"
+    ],
+    [
+      "ru-gbif-5334208",
+      "Corydalis solida",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По справочнику RHS: до 25 см.",
+      "https://www.rhs.org.uk/plants/30695/corydalis-solida/details"
+    ],
+    [
+      "ru-gbif-2964355",
+      "Lupinus polyphyllus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья на длинных черешках разделены на узкие листочки; мотыльковые цветки собраны в высокие соцветия.",
+      "https://www.rhs.org.uk/plants/10573/lupinus-polyphyllus/details"
+    ],
+    [
+      "ru-gbif-2964355",
+      "Lupinus polyphyllus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По справочнику RHS: до 1,5 м, соцветия до 40 см.",
+      "https://www.rhs.org.uk/plants/10573/lupinus-polyphyllus/details"
+    ]
+  ],
+  "changed": [
+    {
+      "articleId": "ru-gbif-3033623",
+      "category": "PLANTS",
+      "articleRevision": 82,
+      "scientificName": "Pulsatilla patens",
+      "summary": "Опушённое растение с одиночным фиолетовым цветком и жёлтой серединой.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Листья в прикорневой розетке пальчато разделены. Цветок одиночный, широкий, колокольчатый; стебель и листья густо опушены серебристыми волосками.",
+          "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/prostrel"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По описанию Татарской энциклопедии: 15–50 см.",
+          "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/prostrel"
+        },
+        {
+          "key": "PLANT_TOXICITY",
+          "value": "true",
+          "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/prostrel"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2869101",
+      "category": "PLANTS",
+      "articleRevision": 64,
+      "scientificName": "Calla palustris",
+      "summary": "Болотное растение с блестящими сердцевидными листьями и белым покрывалом соцветия.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Листья заострённые, сердцевидные, на длинных черешках. Мелкие цветки образуют початок, окружённый белым покрывалом; плоды ярко-красные.",
+          "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/belokrylnik"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Стебель по Татарской энциклопедии: 15–30 см.",
+          "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/belokrylnik"
+        },
+        {
+          "key": "PLANT_TOXICITY",
+          "value": "true",
+          "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/belokrylnik"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2932737",
+      "category": "PLANTS",
+      "articleRevision": 87,
+      "scientificName": "Solanum dulcamara",
+      "summary": "Вьющийся полукустарник с лиловыми цветками и ягодообразными плодами.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Стебли угловатые и плетистые, листья заострённые, продолговатые; у основания иногда заметны две небольшие доли. Цветки преимущественно лиловые.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/217"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По атласу КФУ: 30–180 см.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/217"
+        },
+        {
+          "key": "PLANT_TOXICITY",
+          "value": "true",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/217"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-3085360",
+      "category": "PLANTS",
+      "articleRevision": 112,
+      "scientificName": "Saponaria officinalis",
+      "summary": "Травянистый многолетник с парными заострёнными листьями и светлыми душистыми цветками.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Узловатые прямые стебли несут супротивные овальные листья; цветки белые или розовые, собраны в разветвлённое соцветие.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/191"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По атласу КФУ: 30–60 см.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/191"
+        },
+        {
+          "key": "PLANT_TOXICITY",
+          "value": "true",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/191"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5439925",
+      "category": "PLANTS",
+      "articleRevision": 143,
+      "scientificName": "Pulmonaria obscura",
+      "summary": "Опушённый многолетник; розовые бутоны раскрываются в фиолетово-синие или розово-фиолетовые цветки.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Стебель прямой, растение покрыто жёсткими волосками. Нижние листья вытянутые, с заострённой верхушкой и длинным черешком; стеблевые листья без черешка.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/161"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По атласу КФУ: 30–60 см.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/161"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5367246",
+      "category": "PLANTS",
+      "articleRevision": 82,
+      "scientificName": "Argentina anserina",
+      "summary": "Низкое стелющееся растение с жёлтыми цветками и перистыми листьями.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Красноватые побеги стелются по земле; перистые листья сверху зелёные, снизу светлые из-за опушения. Цветки жёлтые, на отдельных цветоножках.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/125"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По атласу КФУ: 15–45 см.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/125"
+        }
+      ],
+      "taxonomicSynonymReceipt": "Potentilla anserina L. homotypic synonym of Argentina anserina per POWO https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:721546-1"
+    },
+    {
+      "articleId": "ru-gbif-2927192",
+      "category": "PLANTS",
+      "articleRevision": 104,
+      "scientificName": "Mentha arvensis",
+      "summary": "Многолетняя трава с ветвистыми побегами и розово-лиловыми цветками в пазухах листьев.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Стебли прямые или приподнятые, покрыты волосками. Листья на коротких черешках, яйцевидной или вытянуто-ланцетной формы; мелкие цветки собраны вокруг стебля в пазухах листьев.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/194"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По атласу КФУ: 15–40 см.",
+          "sourceUrl": "https://plant-atlas.kpfu.ru/plant/194"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2927245",
+      "category": "PLANTS",
+      "articleRevision": 172,
+      "scientificName": "Stachys palustris",
+      "summary": "Прямостоячее растение с розово-лиловыми цветками и опушёнными листьями.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Стебель четырёхгранный, листья тёмно-зелёные, волосистые. Цветки двугубые, образуют сужающееся кверху соцветие.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/84117/stachys-palustris/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По справочнику RHS: предельная высота 0,5–1 м.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/84117/stachys-palustris/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5334208",
+      "category": "PLANTS",
+      "articleRevision": 84,
+      "scientificName": "Corydalis solida",
+      "summary": "Низкая трава с рассечёнными сизо-зелёными листьями и плотной кистью розовых, фиолетовых или белых цветков.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Клубневый многолетник с разделёнными серовато-зелёными листьями. Цветки около 2 см длиной собраны на верхушке побега в плотную узкую кисть.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/30695/corydalis-solida/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По справочнику RHS: до 25 см.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/30695/corydalis-solida/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2964355",
+      "category": "PLANTS",
+      "articleRevision": 87,
+      "scientificName": "Lupinus polyphyllus",
+      "summary": "Высокий многолетник с пальчатыми листьями и плотными кистями синих, лиловых или красноватых цветков.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Листья на длинных черешках разделены на узкие листочки; мотыльковые цветки собраны в высокие соцветия.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/10573/lupinus-polyphyllus/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По справочнику RHS: до 1,5 м, соцветия до 40 см.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/10573/lupinus-polyphyllus/details"
+        }
+      ]
+    }
+  ],
+  "factsTotal": 1657,
+  "photoRecords": 1337,
+  "exactTuples": 1657,
+  "scope": "Ten exact botanical profiles: descriptive morphology/size, four explicit species toxicity warnings only. No ingestion, treatment, harvesting, current occurrence, targeting or legal claims; no source images. Preserve generic caution for other species.",
+  "sourceCandidateSha256": "9f0a82d6d39a681f7998634fb31b70ac2c188126a08e8dbeaada2638a2dbac30"
+}
