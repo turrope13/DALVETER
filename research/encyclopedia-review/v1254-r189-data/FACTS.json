@@ -1,0 +1,453 @@
+{
+  "revision": 189,
+  "photos": 1323,
+  "covers": 926,
+  "factsTotal": 1611,
+  "photoCounts": {
+    "3": 157,
+    "2": 83,
+    "1": 686,
+    "0": 82
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "guides-group-plan",
+      "sourceTaxon": "Central Russia",
+      "receipt": {
+        "articleId": "guides-group-plan",
+        "scientificName": null,
+        "sourceTaxon": "Central Russia",
+        "fileName": "Group of tourists in russia hiking.jpg",
+        "index": 0,
+        "description": "Группа в пешем походе. Архивный пример.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Group_of_tourists_in_russia_hiking.jpg",
+        "oldid": 1285958486,
+        "author": "Bor1 go",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Group_of_tourists_in_russia_hiking.jpg",
+        "sourceSHA1": "eab2b0efca7d548961c44b38e89f95748b1df5a6",
+        "originalBytes": 1081309,
+        "originalDimensions": [
+          1027,
+          1544
+        ],
+        "file": "commons-00.webp",
+        "originalSHA256": "182d6a3fa305147a8aa870e79adb82843b0532bf3154462e81925f7d87ed2ce6",
+        "derivativeSha256": "be8a30e4b02b25b59ca5585e84f1031d97dfce880940e7753c546ea2603f0807",
+        "derivativeDimensions": [
+          1027,
+          1544
+        ],
+        "derivativeBytes": 477444,
+        "quality": 87,
+        "edge": 1600
+      },
+      "newSHA256": "be8a30e4b02b25b59ca5585e84f1031d97dfce880940e7753c546ea2603f0807",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/be8a30e4b02b25b59ca5585e84f1031d97dfce880940e7753c546ea2603f0807.webp",
+        "sha256": "be8a30e4b02b25b59ca5585e84f1031d97dfce880940e7753c546ea2603f0807",
+        "author": "Bor1 go / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Group_of_tourists_in_russia_hiking.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Group_of_tourists_in_russia_hiking.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Пример условий на архивном снимке. Группа в пешем походе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "guides-route-alternatives",
+      "sourceTaxon": "Sayan Mountains",
+      "receipt": {
+        "articleId": "guides-route-alternatives",
+        "scientificName": null,
+        "sourceTaxon": "Sayan Mountains",
+        "fileName": "Siberia hiking.jpg",
+        "index": 1,
+        "description": "Каменистый участок горного маршрута. Архивный пример.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siberia_hiking.jpg",
+        "oldid": 1313411240,
+        "author": "VSerebrenikov",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Siberia_hiking.jpg",
+        "sourceSHA1": "5b26f8e11299002162f7fa37c30cfde5c6cc8c0f",
+        "originalBytes": 3684087,
+        "originalDimensions": [
+          3159,
+          4212
+        ],
+        "file": "commons-01.webp",
+        "originalSHA256": "875b7c8e4535c462cb98772613ad7bdbe2014adac54a7978f8deeffa4513d34a",
+        "derivativeSha256": "abbe214773c4c07e7506ee3c91d480f97ff79dfa92caa83b5c882e7038d41f47",
+        "derivativeDimensions": [
+          960,
+          1280
+        ],
+        "derivativeBytes": 485502,
+        "quality": 87,
+        "edge": 1280
+      },
+      "newSHA256": "abbe214773c4c07e7506ee3c91d480f97ff79dfa92caa83b5c882e7038d41f47",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/abbe214773c4c07e7506ee3c91d480f97ff79dfa92caa83b5c882e7038d41f47.webp",
+        "sha256": "abbe214773c4c07e7506ee3c91d480f97ff79dfa92caa83b5c882e7038d41f47",
+        "author": "VSerebrenikov / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siberia_hiking.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Siberia_hiking.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Каменистый участок горного маршрута.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "seasonal-autumn-rain",
+      "sourceTaxon": "Осенние дожди",
+      "receipt": {
+        "articleId": "seasonal-autumn-rain",
+        "scientificName": null,
+        "sourceTaxon": "Осенние дожди",
+        "fileName": "Осенние дожди. - panoramio.jpg",
+        "index": 3,
+        "description": "Осенние осадки. Архивная фотография.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "wer2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B5_%D0%B4%D0%BE%D0%B6%D0%B4%D0%B8._-_panoramio.jpg",
+        "oldid": 1311039327,
+        "author": "wer2",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B5_%D0%B4%D0%BE%D0%B6%D0%B4%D0%B8._-_panoramio.jpg",
+        "sourceSHA1": "acf7e673771942fbb3c292dd7c11a690e10533af",
+        "originalBytes": 371298,
+        "originalDimensions": [
+          1342,
+          898
+        ],
+        "file": "commons-03.webp",
+        "originalSHA256": "fa974b56da5d6cd118b4daa6de322872ce22a0ab974e30975badb1e94a14bbd0",
+        "derivativeSha256": "3ffda323d34f329db96b0913a3f752edf7de14d91eebf8732742d84a14014723",
+        "derivativeDimensions": [
+          1342,
+          898
+        ],
+        "derivativeBytes": 116198,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "3ffda323d34f329db96b0913a3f752edf7de14d91eebf8732742d84a14014723",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/3ffda323d34f329db96b0913a3f752edf7de14d91eebf8732742d84a14014723.webp",
+        "sha256": "3ffda323d34f329db96b0913a3f752edf7de14d91eebf8732742d84a14014723",
+        "author": "wer2 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B5_%D0%B4%D0%BE%D0%B6%D0%B4%D0%B8._-_panoramio.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B5_%D0%B4%D0%BE%D0%B6%D0%B4%D0%B8._-_panoramio.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Пример условий на архивном снимке. Дождевые облака над водоёмом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1782832ba65371f2a5f674b0f7eff35a1a7c792d6ee82d0ee085d4098836ff57.webp",
+            "sha256": "1782832ba65371f2a5f674b0f7eff35a1a7c792d6ee82d0ee085d4098836ff57",
+            "author": "ИринаЯ / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%B6%D0%B4%D1%8C_%D0%B8_%D0%B8%D0%B2%D0%B0_%D0%BD%D0%B0%D0%B4_%D0%B2%D0%BE%D0%B4%D0%BE%D0%B9_%D0%93%D0%BE%D1%80%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/%D0%94%D0%BE%D0%B6%D0%B4%D1%8C_%D0%B8_%D0%B8%D0%B2%D0%B0_%D0%BD%D0%B0%D0%B4_%D0%B2%D0%BE%D0%B4%D0%BE%D0%B9_%D0%93%D0%BE%D1%80%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример условий на архивном снимке. Круги от дождевых капель на воде.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "seasonal-autumn-rain",
+      "sourceTaxon": "Саратов",
+      "receipt": {
+        "articleId": "seasonal-autumn-rain",
+        "scientificName": null,
+        "sourceTaxon": "Саратов",
+        "fileName": "Дождь и ива над водой Горпарк Саратов.jpg",
+        "index": 4,
+        "description": "Дождь у водоёма. Архивная фотография.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%B6%D0%B4%D1%8C_%D0%B8_%D0%B8%D0%B2%D0%B0_%D0%BD%D0%B0%D0%B4_%D0%B2%D0%BE%D0%B4%D0%BE%D0%B9_%D0%93%D0%BE%D1%80%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2.jpg",
+        "oldid": 1277745139,
+        "author": "ИринаЯ",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/%D0%94%D0%BE%D0%B6%D0%B4%D1%8C_%D0%B8_%D0%B8%D0%B2%D0%B0_%D0%BD%D0%B0%D0%B4_%D0%B2%D0%BE%D0%B4%D0%BE%D0%B9_%D0%93%D0%BE%D1%80%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2.jpg",
+        "sourceSHA1": "07e86112ed2d3e476ad265519c6930fef03d5889",
+        "originalBytes": 2878141,
+        "originalDimensions": [
+          3800,
+          3000
+        ],
+        "file": "commons-04.webp",
+        "originalSHA256": "1ededd2dd67e79172b6c9c2391a542a7a5fb7b9178461327437c37329a4b61a8",
+        "derivativeSha256": "1782832ba65371f2a5f674b0f7eff35a1a7c792d6ee82d0ee085d4098836ff57",
+        "derivativeDimensions": [
+          1600,
+          1263
+        ],
+        "derivativeBytes": 313230,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1782832ba65371f2a5f674b0f7eff35a1a7c792d6ee82d0ee085d4098836ff57",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1782832ba65371f2a5f674b0f7eff35a1a7c792d6ee82d0ee085d4098836ff57.webp",
+        "sha256": "1782832ba65371f2a5f674b0f7eff35a1a7c792d6ee82d0ee085d4098836ff57",
+        "author": "ИринаЯ / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%B6%D0%B4%D1%8C_%D0%B8_%D0%B8%D0%B2%D0%B0_%D0%BD%D0%B0%D0%B4_%D0%B2%D0%BE%D0%B4%D0%BE%D0%B9_%D0%93%D0%BE%D1%80%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/%D0%94%D0%BE%D0%B6%D0%B4%D1%8C_%D0%B8_%D0%B8%D0%B2%D0%B0_%D0%BD%D0%B0%D0%B4_%D0%B2%D0%BE%D0%B4%D0%BE%D0%B9_%D0%93%D0%BE%D1%80%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Круги от дождевых капель на воде.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "safety-autumn-fishing-weather",
+      "sourceTaxon": "Осень на Балтике",
+      "receipt": {
+        "articleId": "safety-autumn-fishing-weather",
+        "scientificName": null,
+        "sourceTaxon": "Осень на Балтике",
+        "fileName": "Осень на Балтике-ветер и дождь - panoramio.jpg",
+        "index": 5,
+        "description": "Ветер и дождь в прибрежной зоне. Архивная фотография.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "wer2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D1%8C_%D0%BD%D0%B0_%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%BA%D0%B5-%D0%B2%D0%B5%D1%82%D0%B5%D1%80_%D0%B8_%D0%B4%D0%BE%D0%B6%D0%B4%D1%8C_-_panoramio.jpg",
+        "oldid": 953388449,
+        "author": "wer2",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/%D0%9E%D1%81%D0%B5%D0%BD%D1%8C_%D0%BD%D0%B0_%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%BA%D0%B5-%D0%B2%D0%B5%D1%82%D0%B5%D1%80_%D0%B8_%D0%B4%D0%BE%D0%B6%D0%B4%D1%8C_-_panoramio.jpg",
+        "sourceSHA1": "4796e228e9602e14e4380b627137edb3f7bb94d6",
+        "originalBytes": 552262,
+        "originalDimensions": [
+          1363,
+          689
+        ],
+        "file": "commons-05.webp",
+        "originalSHA256": "3414c3854d2cea34dd3829f21d0511775c257f67b921f6eec0f31fc9065688be",
+        "derivativeSha256": "9e1b8eb04cce3548c8ea0ed6e6dac87d0af99a6b05681fb3c536fff72734ad74",
+        "derivativeDimensions": [
+          1363,
+          689
+        ],
+        "derivativeBytes": 93508,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "9e1b8eb04cce3548c8ea0ed6e6dac87d0af99a6b05681fb3c536fff72734ad74",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/9e1b8eb04cce3548c8ea0ed6e6dac87d0af99a6b05681fb3c536fff72734ad74.webp",
+        "sha256": "9e1b8eb04cce3548c8ea0ed6e6dac87d0af99a6b05681fb3c536fff72734ad74",
+        "author": "wer2 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D1%8C_%D0%BD%D0%B0_%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%BA%D0%B5-%D0%B2%D0%B5%D1%82%D0%B5%D1%80_%D0%B8_%D0%B4%D0%BE%D0%B6%D0%B4%D1%8C_-_panoramio.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/%D0%9E%D1%81%D0%B5%D0%BD%D1%8C_%D0%BD%D0%B0_%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%BA%D0%B5-%D0%B2%D0%B5%D1%82%D0%B5%D1%80_%D0%B8_%D0%B4%D0%BE%D0%B6%D0%B4%D1%8C_-_panoramio.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Пример условий на архивном снимке. Осенний ветер и дождь у моря.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 7,
+      "articleId": "safety-cold-water",
+      "sourceTaxon": "Frozen Don River",
+      "receipt": {
+        "articleId": "safety-cold-water",
+        "scientificName": null,
+        "sourceTaxon": "Frozen Don River",
+        "fileName": "Don River in ice, Rostov-on-Don, Russia.jpg",
+        "index": 7,
+        "description": "Речной лёд и холодная вода. Архивное фото.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "© Vyacheslav Argenberg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Don_River_in_ice%2C_Rostov-on-Don%2C_Russia.jpg",
+        "oldid": 1162092924,
+        "author": "Vyacheslav Argenberg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Don_River_in_ice%2C_Rostov-on-Don%2C_Russia.jpg",
+        "sourceSHA1": "7b9a71e7fbae524e406242226786b9f40efd3015",
+        "originalBytes": 9574358,
+        "originalDimensions": [
+          4912,
+          3264
+        ],
+        "file": "commons-07.webp",
+        "originalSHA256": "573f8a10484fb68852575b7c8e5aece658fd726fd438ef78e9bab34681b1c9b7",
+        "derivativeSha256": "8d756e49cc626809cecf0d582f1af1f39e114968ba049c4f8e7e8faff2733292",
+        "derivativeDimensions": [
+          1600,
+          1063
+        ],
+        "derivativeBytes": 292486,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8d756e49cc626809cecf0d582f1af1f39e114968ba049c4f8e7e8faff2733292",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/8d756e49cc626809cecf0d582f1af1f39e114968ba049c4f8e7e8faff2733292.webp",
+        "sha256": "8d756e49cc626809cecf0d582f1af1f39e114968ba049c4f8e7e8faff2733292",
+        "author": "© Vyacheslav Argenberg / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Don_River_in_ice%2C_Rostov-on-Don%2C_Russia.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Don_River_in_ice%2C_Rostov-on-Don%2C_Russia.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пример условий на архивном снимке. Речной лёд; безопасность по снимку не оценивается.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "safety-ice-current-risk",
+      "sourceTaxon": "Confluence of Katun and Chuya",
+      "receipt": {
+        "articleId": "safety-ice-current-risk",
+        "scientificName": null,
+        "sourceTaxon": "Confluence of Katun and Chuya",
+        "fileName": "Confluence of Katun and Chuya rivers.jpg",
+        "index": 8,
+        "description": "Слияние рек зимой. Архивное фото; прочность льда по фото не оценивается.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Confluence_of_Katun_and_Chuya_rivers.jpg",
+        "oldid": 867361565,
+        "author": "KpokeJlJla",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Confluence_of_Katun_and_Chuya_rivers.jpg",
+        "sourceSHA1": "75bcb8505e9892a31c2fcfa4b6475a77178e1856",
+        "originalBytes": 19911700,
+        "originalDimensions": [
+          5616,
+          3744
+        ],
+        "file": "commons-08.webp",
+        "originalSHA256": "04c2f3d727fb15e0721bd04d04a4b352cf951ceca700b9f1f1871a7217ce7a97",
+        "derivativeSha256": "0329433ff74307750d1fcc6c184c6e36d55d931c7ccce3d03097f4f133014dcb",
+        "derivativeDimensions": [
+          1440,
+          960
+        ],
+        "derivativeBytes": 481468,
+        "quality": 86,
+        "edge": 1440
+      },
+      "newSHA256": "0329433ff74307750d1fcc6c184c6e36d55d931c7ccce3d03097f4f133014dcb",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/0329433ff74307750d1fcc6c184c6e36d55d931c7ccce3d03097f4f133014dcb.webp",
+        "sha256": "0329433ff74307750d1fcc6c184c6e36d55d931c7ccce3d03097f4f133014dcb",
+        "author": "KpokeJlJla / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Confluence_of_Katun_and_Chuya_rivers.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Confluence_of_Katun_and_Chuya_rivers.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Слияние рек зимой; прочность льда по снимку не оценивается.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "guide-route-review",
+      "sourceTaxon": "Судогда",
+      "receipt": {
+        "articleId": "guide-route-review",
+        "scientificName": null,
+        "sourceTaxon": "Судогда",
+        "fileName": "Туристы на реке Судогда в Судогодском районе.jpg",
+        "index": 9,
+        "description": "Пример участка водного маршрута. Архивная фотография.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%8B_%D0%BD%D0%B0_%D1%80%D0%B5%D0%BA%D0%B5_%D0%A1%D1%83%D0%B4%D0%BE%D0%B3%D0%B4%D0%B0_%D0%B2_%D0%A1%D1%83%D0%B4%D0%BE%D0%B3%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%BC_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5.jpg",
+        "oldid": 1171332380,
+        "author": "Ирина Мит",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/%D0%A2%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%8B_%D0%BD%D0%B0_%D1%80%D0%B5%D0%BA%D0%B5_%D0%A1%D1%83%D0%B4%D0%BE%D0%B3%D0%B4%D0%B0_%D0%B2_%D0%A1%D1%83%D0%B4%D0%BE%D0%B3%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%BC_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5.jpg",
+        "sourceSHA1": "42426394ba25cdea086d8b4f045d34aec0421907",
+        "originalBytes": 2675181,
+        "originalDimensions": [
+          4160,
+          3120
+        ],
+        "file": "commons-09.webp",
+        "originalSHA256": "c06d5494edc37a9d83590a2a74079127f35e787e20b1508825d9fa76a00ebc04",
+        "derivativeSha256": "837e009c7f5b456853d171772a72c0bb6bca8875390ac0584372c88d2866231d",
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 486264,
+        "quality": 87,
+        "edge": 1600
+      },
+      "newSHA256": "837e009c7f5b456853d171772a72c0bb6bca8875390ac0584372c88d2866231d",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/837e009c7f5b456853d171772a72c0bb6bca8875390ac0584372c88d2866231d.webp",
+        "sha256": "837e009c7f5b456853d171772a72c0bb6bca8875390ac0584372c88d2866231d",
+        "author": "Ирина Мит / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%8B_%D0%BD%D0%B0_%D1%80%D0%B5%D0%BA%D0%B5_%D0%A1%D1%83%D0%B4%D0%BE%D0%B3%D0%B4%D0%B0_%D0%B2_%D0%A1%D1%83%D0%B4%D0%BE%D0%B3%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%BC_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/%D0%A2%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%8B_%D0%BD%D0%B0_%D1%80%D0%B5%D0%BA%D0%B5_%D0%A1%D1%83%D0%B4%D0%BE%D0%B3%D0%B4%D0%B0_%D0%B2_%D0%A1%D1%83%D0%B4%D0%BE%D0%B3%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%BC_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Летний участок водного маршрута.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Eight genuine licensed Russian archive context photographs for seven practical safety, tourism and seasonal cards. Independently reviewed visual content; no current weather, safety, legal or route availability claims. No embedded location metadata; original hashes, licensing and attribution retained.",
+  "visualHeld": [
+    {
+      "index": 2,
+      "reason": "Контровой свет и неразличимые детали людей у берега."
+    },
+    {
+      "index": 6,
+      "reason": "Солнечный летний пейзаж сам по себе не подтверждает жару; слабая полезность."
+    },
+    {
+      "index": 10,
+      "reason": "HTTP error; original not downloaded, no retry."
+    }
+  ]
+}
