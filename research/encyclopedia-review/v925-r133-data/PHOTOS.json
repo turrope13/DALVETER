@@ -1,0 +1,346 @@
+{
+  "revision": 133,
+  "photos": 1025,
+  "covers": 829,
+  "factsTotal": 1179,
+  "photoCounts": {
+    "3": 80,
+    "2": 36,
+    "1": 713,
+    "0": 179
+  },
+  "photoRecords": [
+    {
+      "key": "cover-00",
+      "articleId": "ru-gbif-7693914",
+      "sourceRevision": 1099483453,
+      "sourceWikitextSha256": "59ac898ea7f7fb5de32e7c05d503f20f7dcc0080f37a743cfd59e0df332c17ce",
+      "originalSHA1": "9313e9d8c0f68f73de057bd82729956c82250eb9",
+      "originalSHA256VerifiedHosted": "fa7876c00c8e97aed82857365834c22508e9deaca37752b06658c615aa1e23d4",
+      "originalBytesVerifiedHosted": 1821589,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1bf952b712b8fbe1f125cd62a8cf47b47c8dfcd52c194373e874b7d69d95daf3",
+      "bytes": 77138,
+      "dimensions": [
+        1142,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1bf952b712b8fbe1f125cd62a8cf47b47c8dfcd52c194373e874b7d69d95daf3.webp",
+        "sha256": "1bf952b712b8fbe1f125cd62a8cf47b47c8dfcd52c194373e874b7d69d95daf3",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melampyrum_pratense_kz08.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Melampyrum_pratense_kz08.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Марьянник луговой: цветущий побег, жёлтый венчик.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/732b21c9d2d4642f2268ddf66b2d9f3e580becd05c9ee3b1f1d07d98f51f4187.webp",
+            "sha256": "732b21c9d2d4642f2268ddf66b2d9f3e580becd05c9ee3b1f1d07d98f51f4187",
+            "author": "Stefan.lefnaer / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melampyrum_pratense_sl6.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Melampyrum_pratense_sl6.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Марьянник луговой: соцветие и листья на другом снимке.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-01",
+      "articleId": "ru-gbif-7693914",
+      "sourceRevision": 1321546692,
+      "sourceWikitextSha256": "254931e92d7c7bcf4db5ee44d3c2f4bc7c133808beacb178e70a7f236d5ec710",
+      "originalSHA1": "ea4c1d1434a74f9e94f362e49b2cfb82eb5aea98",
+      "originalSHA256VerifiedHosted": "a05e869a5ec11b22734b8f1ba709ee882d71eabbd8d81371d4afb74510315da9",
+      "originalBytesVerifiedHosted": 2751069,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "732b21c9d2d4642f2268ddf66b2d9f3e580becd05c9ee3b1f1d07d98f51f4187",
+      "bytes": 111034,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/732b21c9d2d4642f2268ddf66b2d9f3e580becd05c9ee3b1f1d07d98f51f4187.webp",
+        "sha256": "732b21c9d2d4642f2268ddf66b2d9f3e580becd05c9ee3b1f1d07d98f51f4187",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melampyrum_pratense_sl6.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Melampyrum_pratense_sl6.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Марьянник луговой: соцветие и листья на другом снимке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-04",
+      "articleId": "ru-gbif-5415024",
+      "sourceRevision": 1083298557,
+      "sourceWikitextSha256": "70d9055974e858c4d9f46b2ded9002e1b40281f63fece04464183ed5074653c4",
+      "originalSHA1": "c74441aa157955bc25ac43a829c4150149738953",
+      "originalSHA256VerifiedHosted": "51b9069d93fef0239d234708e68a8a9aaff901cc03eb4f666b614bddd5f36976",
+      "originalBytesVerifiedHosted": 1479695,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "b5689fd34c19e44774cff8e253ebb445beb34321dd3547795a09a15471792753",
+      "bytes": 148154,
+      "dimensions": [
+        1143,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b5689fd34c19e44774cff8e253ebb445beb34321dd3547795a09a15471792753.webp",
+        "sha256": "b5689fd34c19e44774cff8e253ebb445beb34321dd3547795a09a15471792753",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odontites_vulgaris_kz02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Odontites_vulgaris_kz02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Зубчатка обыкновенная: розоватые цветки крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-09",
+      "articleId": "ru-gbif-2701599",
+      "sourceRevision": 1081107288,
+      "sourceWikitextSha256": "b60f779899c0e9fce5f2b75fcc01946231ef5bfa9589ddce0f9f1c182ab58301",
+      "originalSHA1": "f4206fb3f8885e930bee9c52c131eda476c715d6",
+      "originalSHA256VerifiedHosted": "1791680cd402e968e0afeda6fdfb514ff0b1ba86eb35013e831c4ed1f63bcc38",
+      "originalBytesVerifiedHosted": 1364852,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "515f6dbae0e4340097228b4e46c1beff2996d640352dfc006544871e7c88b9b9",
+      "bytes": 89310,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/515f6dbae0e4340097228b4e46c1beff2996d640352dfc006544871e7c88b9b9.webp",
+        "sha256": "515f6dbae0e4340097228b4e46c1beff2996d640352dfc006544871e7c88b9b9",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juncus_compressus_sl25.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Juncus_compressus_sl25.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ситник сплюснутый: соплодие крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/7b821a9eb6f7bb10bd89bea6b3866027cedeee98cedb8a2690be1d7d5a14a253.webp",
+            "sha256": "7b821a9eb6f7bb10bd89bea6b3866027cedeee98cedb8a2690be1d7d5a14a253",
+            "author": "Stefan.lefnaer / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juncus_compressus_sl17.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Juncus_compressus_sl17.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Ситник сплюснутый: общий вид побега и листьев.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-08",
+      "articleId": "ru-gbif-2701599",
+      "sourceRevision": 1103714448,
+      "sourceWikitextSha256": "8cc3d6f6ecda22b45123b0c40a80b121ddbd65ee7d3d0efce21e8fcefcfd7ff7",
+      "originalSHA1": "20f0f29ae162fa38cae8b03fef17ff3dd68c023d",
+      "originalSHA256VerifiedHosted": "b1df48f2a9e5be06763ff650470ac35c1a83b41fc2734a4bfb87b5d791aa2bdb",
+      "originalBytesVerifiedHosted": 1280067,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7b821a9eb6f7bb10bd89bea6b3866027cedeee98cedb8a2690be1d7d5a14a253",
+      "bytes": 70912,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7b821a9eb6f7bb10bd89bea6b3866027cedeee98cedb8a2690be1d7d5a14a253.webp",
+        "sha256": "7b821a9eb6f7bb10bd89bea6b3866027cedeee98cedb8a2690be1d7d5a14a253",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juncus_compressus_sl17.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Juncus_compressus_sl17.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ситник сплюснутый: общий вид побега и листьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-11",
+      "articleId": "ru-gbif-2704922",
+      "sourceRevision": 1288701828,
+      "sourceWikitextSha256": "ea6bbd08c5dba2d0012d7185d136168a07588542586473df72c3977025713755",
+      "originalSHA1": "c34deb22ac3ce4d89ea0c2d729d2bef2697ab5a0",
+      "originalSHA256VerifiedHosted": "c086e0f77640b8e094265e7b8f75a2f4e28c6e90cb2ca25b995a4707ac4a5a0b",
+      "originalBytesVerifiedHosted": 12781160,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "f10c69e23039e583c3eec8f0a8a3be3bd4f6aef158ea7b83d791a66505a45a5a",
+      "bytes": 483362,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f10c69e23039e583c3eec8f0a8a3be3bd4f6aef158ea7b83d791a66505a45a5a.webp",
+        "sha256": "f10c69e23039e583c3eec8f0a8a3be3bd4f6aef158ea7b83d791a66505a45a5a",
+        "author": "Krzysztof Golik / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Festuca_rubra_in_Jardin_botanique_de_la_Charme.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Festuca_rubra_in_Jardin_botanique_de_la_Charme.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Овсяница красная: куртина растения в ботаническом саду.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-12",
+      "articleId": "ru-gbif-5390618",
+      "sourceRevision": 1203445473,
+      "sourceWikitextSha256": "1c6b93063c61eab9cf015f5cdd8edfadeffd9d4ee5fead140240553cb38956cb",
+      "originalSHA1": "3f13e7debde2eb43b8ef8dfaeb7d107a62ed8d81",
+      "originalSHA256VerifiedHosted": "38428b0f296829242379eb6a260c020896cc9ad3a912a59538315686397926c4",
+      "originalBytesVerifiedHosted": 2859212,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "1f14c32e2dbe2a16105af0bb86d5ef2e34d5cec30bf614b62abcf9991284b40f",
+      "bytes": 156150,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1f14c32e2dbe2a16105af0bb86d5ef2e34d5cec30bf614b62abcf9991284b40f.webp",
+        "sha256": "1f14c32e2dbe2a16105af0bb86d5ef2e34d5cec30bf614b62abcf9991284b40f",
+        "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cota_tinctoria_kz03.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Cota_tinctoria_kz03.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пупавка красильная: жёлтые соцветия.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-15",
+      "articleId": "ru-gbif-5384781",
+      "sourceRevision": 1304249610,
+      "sourceWikitextSha256": "a37b022870d5bdd8f85222762e2784d6400070ecc8bcf0428971be037657d5d4",
+      "originalSHA1": "782608ce8a92a90b16cb554998e1fdc1490b809a",
+      "originalSHA256VerifiedHosted": "de45ede06f8c6f51b8c8ee28545872837ab055080fc60947b9cf27f9ca524239",
+      "originalBytesVerifiedHosted": 5247927,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "05669f12a85a8bcf90715fa73bea8b5ef7057b007047910c13a26db9bb3ffc69",
+      "bytes": 74384,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/05669f12a85a8bcf90715fa73bea8b5ef7057b007047910c13a26db9bb3ffc69.webp",
+        "sha256": "05669f12a85a8bcf90715fa73bea8b5ef7057b007047910c13a26db9bb3ffc69",
+        "author": "Rudolphous / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silene_nutans_(Nachtsilene)_-_Noordwijk,_South_Holland,_NL_v3.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Silene_nutans_%28Nachtsilene%29_-_Noordwijk%2C_South_Holland%2C_NL_v3.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Смолёвка поникшая: повислые цветки и длинные чашечки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "cover-16",
+      "articleId": "ru-gbif-5334242",
+      "sourceRevision": 1304821042,
+      "sourceWikitextSha256": "b499a1ae44c6e470c6905a1ad0fe1ac03666ef987773d2fad5e2e8fa1b771fa2",
+      "originalSHA1": "a5c6ad83032daba1621ee92c1d0eb6b6c827874e",
+      "originalSHA256VerifiedHosted": "f35aeece506f161e734ca1270b1b69a864b1cb4472bf6b5a788c2ac791864c10",
+      "originalBytesVerifiedHosted": 13393676,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "3d43b34c80b09666fa71b650383dccd6ea9e7ccc24f3d9a68693b7ce1d724234",
+      "bytes": 276826,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3d43b34c80b09666fa71b650383dccd6ea9e7ccc24f3d9a68693b7ce1d724234.webp",
+        "sha256": "3d43b34c80b09666fa71b650383dccd6ea9e7ccc24f3d9a68693b7ce1d724234",
+        "author": "Cephas / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lonicera_tatarica_UL_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Lonicera_tatarica_UL_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Жимолость татарская: ветви с листьями и оранжево-красными плодами. Плоды не употреблять в пищу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/2db30afb699fae51aa85cc39b60572ee718256bc3d9ab75fbdfea2257c8ca605.webp",
+            "sha256": "2db30afb699fae51aa85cc39b60572ee718256bc3d9ab75fbdfea2257c8ca605",
+            "author": "Cephas / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lonicera_tatarica_UL_04.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Lonicera_tatarica_UL_04.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Жимолость татарская: вид плодов крупным планом. Плоды не употреблять в пищу.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery-17",
+      "articleId": "ru-gbif-5334242",
+      "sourceRevision": 1169709542,
+      "sourceWikitextSha256": "4753d4e99e0c0b6a2680b743974bb5d2b1cf4dd0df0ba70953a9a1991713e509",
+      "originalSHA1": "ec0408746db868cd6e4db031ea45c39df38e6fac",
+      "originalSHA256VerifiedHosted": "55d973fb1ae0fada2118ec5337abd05e608d5785d3c4b9d5f4e51c08314afec5",
+      "originalBytesVerifiedHosted": 7673706,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "2db30afb699fae51aa85cc39b60572ee718256bc3d9ab75fbdfea2257c8ca605",
+      "bytes": 104090,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2db30afb699fae51aa85cc39b60572ee718256bc3d9ab75fbdfea2257c8ca605.webp",
+        "sha256": "2db30afb699fae51aa85cc39b60572ee718256bc3d9ab75fbdfea2257c8ca605",
+        "author": "Cephas / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lonicera_tatarica_UL_04.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Lonicera_tatarica_UL_04.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Жимолость татарская: вид плодов крупным планом. Плоды не употреблять в пищу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {
+    "cover-02": "HOLD: Mercurialis perennis — композиция плодов и пейзаж недостаточны как обложка",
+    "cover-06": "HOLD: Agrimonia pilosa var. japonica — узкий таксон требует уточнения",
+    "cover-10": "HOLD: гербарный образец Festuca rubra не фото живого растения"
+  },
+  "newToxicityEvidence": {
+    "articleId": "ru-gbif-5334242",
+    "source": "https://plants.ces.ncsu.edu/plants/lonicera-tatarica/",
+    "scope": "Плоды ядовиты, не употреблять; точное научное название, без вывода о других видах"
+  }
+}

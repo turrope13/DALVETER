@@ -1,0 +1,1 @@
+R133 candidate: ten source-pinned botanical originals independently normalized and visually reviewed, seven new covers, three gallery companions; exact Lonicera tatarica toxicity flag from NC State; no local occurrence or edibility inference. No APK.
