@@ -1,0 +1,299 @@
+{
+  "revision": 150,
+  "facts": [
+    [
+      "mammals-bank-vole",
+      "Clethrionomys glareolus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Светлое брюшко; хвост пропорционально длиннее, чем у пашенной полёвки.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/bank-vole"
+    ],
+    [
+      "mammals-bank-vole",
+      "Clethrionomys glareolus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Ест плоды, орехи и мелких насекомых.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/bank-vole"
+    ],
+    [
+      "mammals-bank-vole",
+      "Clethrionomys glareolus",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Встречается в лесах, живых изгородях, парках и садах.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/bank-vole"
+    ],
+    [
+      "mammals-yellow-necked-mouse",
+      "Apodemus flavicollis",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Шерсть обычно более рыжеватая, чем у лесной мыши; жёлтая полоса лежит между передними лапами.",
+      "https://ptes.org/get-informed/facts-figures/yellow-necked-mouse/"
+    ],
+    [
+      "mammals-yellow-necked-mouse",
+      "Apodemus flavicollis",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела с головой, без хвоста — 10–12 см.",
+      "https://ptes.org/get-informed/facts-figures/yellow-necked-mouse/"
+    ],
+    [
+      "mammals-yellow-necked-mouse",
+      "Apodemus flavicollis",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "В рацион входят насекомые, всходы растений, почки и плоды.",
+      "https://ptes.org/get-informed/facts-figures/yellow-necked-mouse/"
+    ],
+    [
+      "mammals-yellow-necked-mouse",
+      "Apodemus flavicollis",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Обычно лесной вид; встречается также в живых изгородях и плодовых садах.",
+      "https://ptes.org/get-informed/facts-figures/yellow-necked-mouse/"
+    ],
+    [
+      "mammals-field-mouse",
+      "Apodemus agrarius",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Желтовато-бурая спина с контрастной чёрной полосой точно по центру.",
+      "https://animaldiversity.org/accounts/Apodemus_agrarius/"
+    ],
+    [
+      "mammals-field-mouse",
+      "Apodemus agrarius",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Ест корни, зерно, семена, ягоды, орехи и насекомых.",
+      "https://animaldiversity.org/accounts/Apodemus_agrarius/"
+    ],
+    [
+      "mammals-field-mouse",
+      "Apodemus agrarius",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Встречается на травянистых полях, сельхозугодьях и в лесах.",
+      "https://animaldiversity.org/accounts/Apodemus_agrarius/"
+    ],
+    [
+      "mammals-house-mouse",
+      "Mus musculus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Хвост покрыт редкими волосками и рядами чешуек.",
+      "https://animaldiversity.org/accounts/Mus_musculus/"
+    ],
+    [
+      "mammals-house-mouse",
+      "Mus musculus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела без хвоста — 65–95 мм.",
+      "https://animaldiversity.org/accounts/Mus_musculus/"
+    ],
+    [
+      "mammals-house-mouse",
+      "Mus musculus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "В природе ест семена, сочные корни, листья и стебли.",
+      "https://animaldiversity.org/accounts/Mus_musculus/"
+    ],
+    [
+      "mammals-house-mouse",
+      "Mus musculus",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Часто живёт в домах, сараях и зернохранилищах.",
+      "https://animaldiversity.org/accounts/Mus_musculus/"
+    ],
+    [
+      "mammals-brown-rat",
+      "Rattus norvegicus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "У диких крыс на спине грубый буроватый мех.",
+      "https://animaldiversity.org/accounts/Rattus_norvegicus/"
+    ],
+    [
+      "mammals-brown-rat",
+      "Rattus norvegicus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Масса тела — 140–500 г.",
+      "https://animaldiversity.org/accounts/Rattus_norvegicus/"
+    ],
+    [
+      "mammals-brown-rat",
+      "Rattus norvegicus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "В крупных городах основу питания часто составляют пищевые отходы.",
+      "https://animaldiversity.org/accounts/Rattus_norvegicus/"
+    ],
+    [
+      "mammals-brown-rat",
+      "Rattus norvegicus",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Встречается на открытых полях, в лесах и подвалах.",
+      "https://animaldiversity.org/accounts/Rattus_norvegicus/"
+    ],
+    [
+      "mammals-field-vole",
+      "Microtus agrestis",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Спина серовато-бурая, брюшко светло-серое.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/field-vole"
+    ],
+    [
+      "mammals-field-vole",
+      "Microtus agrestis",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина хвоста меньше 30 % длины тела.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/field-vole"
+    ],
+    [
+      "mammals-field-vole",
+      "Microtus agrestis",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Ест семена, корни и листья.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/field-vole"
+    ],
+    [
+      "mammals-field-vole",
+      "Microtus agrestis",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Обычна на травянистых участках и вересковых пустошах.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/field-vole"
+    ],
+    [
+      "mammals-common-vole",
+      "Microtus arvalis",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Округлые уши скрыты в шерсти.",
+      "https://animaldiversity.org/accounts/Microtus_arvalis/"
+    ],
+    [
+      "mammals-common-vole",
+      "Microtus arvalis",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Питается травянистыми растениями, в том числе злаками.",
+      "https://animaldiversity.org/accounts/Microtus_arvalis/"
+    ],
+    [
+      "mammals-common-vole",
+      "Microtus arvalis",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Встречается в лесах, на пастбищах, лугах и сельхозугодьях.",
+      "https://animaldiversity.org/accounts/Microtus_arvalis/"
+    ],
+    [
+      "mammals-root-vole",
+      "Microtus oeconomus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Хвост сверху темнее, чем снизу.",
+      "https://animaldiversity.org/accounts/Microtus_oeconomus/"
+    ],
+    [
+      "mammals-root-vole",
+      "Microtus oeconomus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Предпочитает осоки.",
+      "https://animaldiversity.org/accounts/Microtus_oeconomus/"
+    ],
+    [
+      "mammals-root-vole",
+      "Microtus oeconomus",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Влажные луга с осоками; также участки таёжных и лесостепных сообществ с подходящей влажностью.",
+      "https://animaldiversity.org/accounts/Microtus_oeconomus/"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "mammals-bank-vole",
+      "scientificName": "Clethrionomys glareolus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/bank-vole"
+      ]
+    },
+    {
+      "id": "mammals-yellow-necked-mouse",
+      "scientificName": "Apodemus flavicollis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://ptes.org/get-informed/facts-figures/yellow-necked-mouse/"
+      ]
+    },
+    {
+      "id": "mammals-field-mouse",
+      "scientificName": "Apodemus agrarius",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Apodemus_agrarius/"
+      ]
+    },
+    {
+      "id": "mammals-house-mouse",
+      "scientificName": "Mus musculus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Mus_musculus/"
+      ]
+    },
+    {
+      "id": "mammals-brown-rat",
+      "scientificName": "Rattus norvegicus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Rattus_norvegicus/"
+      ]
+    },
+    {
+      "id": "mammals-field-vole",
+      "scientificName": "Microtus agrestis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/field-vole"
+      ]
+    },
+    {
+      "id": "mammals-common-vole",
+      "scientificName": "Microtus arvalis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Microtus_arvalis/"
+      ]
+    },
+    {
+      "id": "mammals-root-vole",
+      "scientificName": "Microtus oeconomus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Microtus_oeconomus/"
+      ]
+    }
+  ],
+  "factsTotal": 1312,
+  "photoRecords": 1139,
+  "exactTuples": 1312,
+  "scope": "28 independently checked Codex mammal fields; bank vole synonym Clethrionomys glareolus / Myodes glareolus confirmed https://www.mammaldiversity.org/taxon/1002164/; no exact location, legal, harvest or targeting claims"
+}
