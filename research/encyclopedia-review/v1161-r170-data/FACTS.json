@@ -1,0 +1,558 @@
+{
+  "revision": 170,
+  "photos": 1236,
+  "covers": 907,
+  "factsTotal": 1424,
+  "photoCounts": {
+    "3": 120,
+    "2": 89,
+    "1": 698,
+    "0": 101
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "ru-gbif-8087525",
+      "sourceTaxon": "Centaurea scabiosa",
+      "receipt": {
+        "articleId": "ru-gbif-8087525",
+        "scientificName": "Centaurea scabiosa",
+        "sourceTaxon": "Centaurea scabiosa",
+        "fileName": "Centaurea scabiosa in Biberwier 1.jpg",
+        "index": 0,
+        "description": "Соцветие.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centaurea_scabiosa_in_Biberwier_1.jpg",
+        "oldid": 1119273223,
+        "author": "Tiia Monto",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Centaurea_scabiosa_in_Biberwier_1.jpg",
+        "sourceSHA1": "7871b0dbc0bd7c3dc2195939e06f1ddafb7589f5",
+        "originalBytes": 967506,
+        "originalDimensions": [
+          2222,
+          2105
+        ],
+        "file": "commons-00.webp",
+        "originalSHA256": "7ded74cacd4318024c9df399c56ede4dcc77c1b3d49027b5d40d9150945334ce",
+        "derivativeSha256": "a5d2f1177ee88ef7c5e9fac9f74e53661d12911697a324ee0f3fee7c183ea163",
+        "derivativeDimensions": [
+          1600,
+          1516
+        ],
+        "derivativeBytes": 240568,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a5d2f1177ee88ef7c5e9fac9f74e53661d12911697a324ee0f3fee7c183ea163",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/a5d2f1177ee88ef7c5e9fac9f74e53661d12911697a324ee0f3fee7c183ea163.webp",
+        "sha256": "a5d2f1177ee88ef7c5e9fac9f74e53661d12911697a324ee0f3fee7c183ea163",
+        "author": "Tiia Monto / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centaurea_scabiosa_in_Biberwier_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Centaurea_scabiosa_in_Biberwier_1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Василёк шероховатый: Соцветие.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/2709767009b805235496f1d9ecb442f7b31e371de11b8dd057e1bf090e3536d4.webp",
+            "sha256": "2709767009b805235496f1d9ecb442f7b31e371de11b8dd057e1bf090e3536d4",
+            "author": "Jozefsu / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greater_Knapweed_%28Centaurea_scabiosa%29_bud%2C_flower_and_cone.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Greater_Knapweed_%28Centaurea_scabiosa%29_bud%2C_flower_and_cone.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Василёк шероховатый: Цветочная корзинка и бутон.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/c6baa4ab94ebf1801248f1e077405e77cf2589095eb813a31bee345079173065.webp",
+            "sha256": "c6baa4ab94ebf1801248f1e077405e77cf2589095eb813a31bee345079173065",
+            "author": "Kenraiz / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centaurea_scabiosa_leaf_kz1.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Centaurea_scabiosa_leaf_kz1.jpg",
+            "license": "CC-BY-SA-3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "description": "Василёк шероховатый: Лист.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "ru-gbif-8087525",
+      "sourceTaxon": "Centaurea scabiosa",
+      "receipt": {
+        "articleId": "ru-gbif-8087525",
+        "scientificName": "Centaurea scabiosa",
+        "sourceTaxon": "Centaurea scabiosa",
+        "fileName": "Greater Knapweed (Centaurea scabiosa) bud, flower and cone.jpg",
+        "index": 1,
+        "description": "Цветочная корзинка и бутон.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greater_Knapweed_%28Centaurea_scabiosa%29_bud%2C_flower_and_cone.jpg",
+        "oldid": 1284162232,
+        "author": "Jozefsu",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Greater_Knapweed_%28Centaurea_scabiosa%29_bud%2C_flower_and_cone.jpg",
+        "sourceSHA1": "11a9abac95924a2b530c4469d477294c63fbf048",
+        "originalBytes": 700596,
+        "originalDimensions": [
+          2548,
+          3872
+        ],
+        "file": "commons-01.webp",
+        "originalSHA256": "176a46b562a81936afb432330e278677a0c6d8b461897c4ea7d53ebccf4e4853",
+        "derivativeSha256": "2709767009b805235496f1d9ecb442f7b31e371de11b8dd057e1bf090e3536d4",
+        "derivativeDimensions": [
+          1053,
+          1600
+        ],
+        "derivativeBytes": 84748,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "2709767009b805235496f1d9ecb442f7b31e371de11b8dd057e1bf090e3536d4",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2709767009b805235496f1d9ecb442f7b31e371de11b8dd057e1bf090e3536d4.webp",
+        "sha256": "2709767009b805235496f1d9ecb442f7b31e371de11b8dd057e1bf090e3536d4",
+        "author": "Jozefsu / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greater_Knapweed_%28Centaurea_scabiosa%29_bud%2C_flower_and_cone.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Greater_Knapweed_%28Centaurea_scabiosa%29_bud%2C_flower_and_cone.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Василёк шероховатый: Цветочная корзинка и бутон.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "ru-gbif-8087525",
+      "sourceTaxon": "Centaurea scabiosa",
+      "receipt": {
+        "articleId": "ru-gbif-8087525",
+        "scientificName": "Centaurea scabiosa",
+        "sourceTaxon": "Centaurea scabiosa",
+        "fileName": "Centaurea scabiosa leaf kz1.jpg",
+        "index": 2,
+        "description": "Лист.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centaurea_scabiosa_leaf_kz1.jpg",
+        "oldid": 1012959483,
+        "author": "Kenraiz",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Centaurea_scabiosa_leaf_kz1.jpg",
+        "sourceSHA1": "bce292b575991fbe324d6e9d8a6b0e776b6086b8",
+        "originalBytes": 290456,
+        "originalDimensions": [
+          1277,
+          1011
+        ],
+        "file": "commons-02.webp",
+        "originalSHA256": "740e171467159e1a716bc8cb2717141680b1f0101ffcd3960f3ef1c6b9303749",
+        "derivativeSha256": "c6baa4ab94ebf1801248f1e077405e77cf2589095eb813a31bee345079173065",
+        "derivativeDimensions": [
+          1277,
+          1011
+        ],
+        "derivativeBytes": 207772,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c6baa4ab94ebf1801248f1e077405e77cf2589095eb813a31bee345079173065",
+      "dHashDistances": [
+        30,
+        25
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c6baa4ab94ebf1801248f1e077405e77cf2589095eb813a31bee345079173065.webp",
+        "sha256": "c6baa4ab94ebf1801248f1e077405e77cf2589095eb813a31bee345079173065",
+        "author": "Kenraiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centaurea_scabiosa_leaf_kz1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Centaurea_scabiosa_leaf_kz1.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Василёк шероховатый: Лист.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "ru-gbif-10010617",
+      "sourceTaxon": "Inula britannica",
+      "receipt": {
+        "articleId": "ru-gbif-10010617",
+        "scientificName": "Pentanema britannicum",
+        "sourceTaxon": "Inula britannica",
+        "fileName": "InulaBritannicaFlower.jpg",
+        "index": 3,
+        "description": "Соцветие.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:InulaBritannicaFlower.jpg",
+        "oldid": 1269664633,
+        "author": "Christian Fischer",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/InulaBritannicaFlower.jpg",
+        "sourceSHA1": "6fb245bcbddcf77f6284fa3ded17df850c94ee4d",
+        "originalBytes": 1100373,
+        "originalDimensions": [
+          1992,
+          1897
+        ],
+        "file": "commons-03.webp",
+        "originalSHA256": "4afea80855fe9d54a8e5e7891c0a6be70d2c282c86040bafe583b8a91b746dca",
+        "derivativeSha256": "a5725177cd4e2a93893885ba901fecf67d064d1cf3c78c4d015f762b93756c5b",
+        "derivativeDimensions": [
+          1600,
+          1524
+        ],
+        "derivativeBytes": 345010,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a5725177cd4e2a93893885ba901fecf67d064d1cf3c78c4d015f762b93756c5b",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/a5725177cd4e2a93893885ba901fecf67d064d1cf3c78c4d015f762b93756c5b.webp",
+        "sha256": "a5725177cd4e2a93893885ba901fecf67d064d1cf3c78c4d015f762b93756c5b",
+        "author": "Christian Fischer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:InulaBritannicaFlower.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/InulaBritannicaFlower.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Девясил британский: Соцветие. Название в источнике: Inula britannica (синоним Pentanema britannicum).",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/90448daaddd2868200f439e0d7efbc9eb0626a25d5c591fb6e209971c2d75baa.webp",
+            "sha256": "90448daaddd2868200f439e0d7efbc9eb0626a25d5c591fb6e209971c2d75baa",
+            "author": "Stefan.lefnaer / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inula_britannica_sl14.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Inula_britannica_sl14.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Девясил британский: Общий вид растения. Название в источнике: Inula britannica (синоним Pentanema britannicum).",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/b637d752df90d2afaacaf94253bf5ba0e02dd7877b7c527695b3a8d2ee8943c5.webp",
+            "sha256": "b637d752df90d2afaacaf94253bf5ba0e02dd7877b7c527695b3a8d2ee8943c5",
+            "author": "Stefan.lefnaer / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inula_britannica_sl7.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Inula_britannica_sl7.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Девясил британский: Верхняя сторона листа. Название в источнике: Inula britannica (синоним Pentanema britannicum).",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "ru-gbif-10010617",
+      "sourceTaxon": "Inula britannica",
+      "receipt": {
+        "articleId": "ru-gbif-10010617",
+        "scientificName": "Pentanema britannicum",
+        "sourceTaxon": "Inula britannica",
+        "fileName": "Inula britannica sl14.jpg",
+        "index": 4,
+        "description": "Общий вид растения.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inula_britannica_sl14.jpg",
+        "oldid": 1319931217,
+        "author": "Stefan.lefnaer",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Inula_britannica_sl14.jpg",
+        "sourceSHA1": "498846e23981754cd4ee9de7917876648c274c97",
+        "originalBytes": 2509943,
+        "originalDimensions": [
+          3096,
+          4128
+        ],
+        "file": "commons-04.webp",
+        "originalSHA256": "11aa9f284d3c50558629f6f82afa5fdb1bb8103746aa282472f246e065ebaefc",
+        "derivativeSha256": "90448daaddd2868200f439e0d7efbc9eb0626a25d5c591fb6e209971c2d75baa",
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 382840,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "90448daaddd2868200f439e0d7efbc9eb0626a25d5c591fb6e209971c2d75baa",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/90448daaddd2868200f439e0d7efbc9eb0626a25d5c591fb6e209971c2d75baa.webp",
+        "sha256": "90448daaddd2868200f439e0d7efbc9eb0626a25d5c591fb6e209971c2d75baa",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inula_britannica_sl14.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Inula_britannica_sl14.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Девясил британский: Общий вид растения. Название в источнике: Inula britannica (синоним Pentanema britannicum).",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "ru-gbif-10010617",
+      "sourceTaxon": "Inula britannica",
+      "receipt": {
+        "articleId": "ru-gbif-10010617",
+        "scientificName": "Pentanema britannicum",
+        "sourceTaxon": "Inula britannica",
+        "fileName": "Inula britannica sl7.jpg",
+        "index": 5,
+        "description": "Верхняя сторона листа.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inula_britannica_sl7.jpg",
+        "oldid": 1323026237,
+        "author": "Stefan.lefnaer",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Inula_britannica_sl7.jpg",
+        "sourceSHA1": "d0646792e74d7a916a8810736352f34571e02021",
+        "originalBytes": 1217124,
+        "originalDimensions": [
+          2788,
+          1692
+        ],
+        "file": "commons-05.webp",
+        "originalSHA256": "ba5c7aa4c721f83e4c3b9791d07f3ab49d21e4cb0d8dbcc47402c80e877126fd",
+        "derivativeSha256": "b637d752df90d2afaacaf94253bf5ba0e02dd7877b7c527695b3a8d2ee8943c5",
+        "derivativeDimensions": [
+          1600,
+          971
+        ],
+        "derivativeBytes": 405296,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b637d752df90d2afaacaf94253bf5ba0e02dd7877b7c527695b3a8d2ee8943c5",
+      "dHashDistances": [
+        33,
+        39
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b637d752df90d2afaacaf94253bf5ba0e02dd7877b7c527695b3a8d2ee8943c5.webp",
+        "sha256": "b637d752df90d2afaacaf94253bf5ba0e02dd7877b7c527695b3a8d2ee8943c5",
+        "author": "Stefan.lefnaer / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inula_britannica_sl7.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Inula_britannica_sl7.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Девясил британский: Верхняя сторона листа. Название в источнике: Inula britannica (синоним Pentanema britannicum).",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "plants-willow",
+      "sourceTaxon": "Salix caprea",
+      "receipt": {
+        "articleId": "plants-willow",
+        "scientificName": null,
+        "sourceTaxon": "Salix caprea",
+        "fileName": "Salix caprea habitus.jpg",
+        "index": 6,
+        "description": "Пример вида: ива козья (Salix caprea). Общий вид.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_caprea_habitus.jpg",
+        "oldid": 914380540,
+        "author": "Nefronus",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Salix_caprea_habitus.jpg",
+        "sourceSHA1": "8e291e163a7c0f93892e108a4910c016b703613b",
+        "originalBytes": 839132,
+        "originalDimensions": [
+          1500,
+          1000
+        ],
+        "file": "commons-06.webp",
+        "originalSHA256": "6972041608d97210c00a27d9199a4559370b97b5569f1caaa3e678cdea2538e9",
+        "derivativeSha256": "54bd62293d800dd3e65def2e3f4a0dc884bd7feb6005113a8936f838305c5f49",
+        "derivativeDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeBytes": 494002,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "54bd62293d800dd3e65def2e3f4a0dc884bd7feb6005113a8936f838305c5f49",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/54bd62293d800dd3e65def2e3f4a0dc884bd7feb6005113a8936f838305c5f49.webp",
+        "sha256": "54bd62293d800dd3e65def2e3f4a0dc884bd7feb6005113a8936f838305c5f49",
+        "author": "Nefronus / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_caprea_habitus.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Salix_caprea_habitus.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Пример вида: ива козья (Salix caprea). Общий вид.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/ad07d9f3578d99f9ad2eaf725acc36684caedfd7a43efe025e4bb85e711eea5a.webp",
+            "sha256": "ad07d9f3578d99f9ad2eaf725acc36684caedfd7a43efe025e4bb85e711eea5a",
+            "author": "T. Kebert / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_caprea_leaves_TK_2021-05-15_1.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Salix_caprea_leaves_TK_2021-05-15_1.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример вида: ива козья (Salix caprea). Листья.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/efcb3b57e8e677180739db30ccc74f87681eb7bab4caedd3cbd9305b866840b4.webp",
+            "sha256": "efcb3b57e8e677180739db30ccc74f87681eb7bab4caedd3cbd9305b866840b4",
+            "author": "Nefronus / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_caprea_catkins_TK.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Salix_caprea_catkins_TK.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример вида: ива козья (Salix caprea). Мужские соцветия.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "articleId": "plants-willow",
+      "sourceTaxon": "Salix caprea",
+      "receipt": {
+        "articleId": "plants-willow",
+        "scientificName": null,
+        "sourceTaxon": "Salix caprea",
+        "fileName": "Salix caprea leaves TK 2021-05-15 1.jpg",
+        "index": 7,
+        "description": "Пример вида: ива козья (Salix caprea). Листья.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_caprea_leaves_TK_2021-05-15_1.jpg",
+        "oldid": 1314992208,
+        "author": "T. Kebert",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Salix_caprea_leaves_TK_2021-05-15_1.jpg",
+        "sourceSHA1": "a1129d54efb77c59f2bede8e413ff231635c2357",
+        "originalBytes": 2084207,
+        "originalDimensions": [
+          5088,
+          3392
+        ],
+        "file": "commons-07.webp",
+        "originalSHA256": "f959152b11ccbd6deabf4012c1d6b4a7a261ddad45aee4a1c68f43a9d43a6d55",
+        "derivativeSha256": "ad07d9f3578d99f9ad2eaf725acc36684caedfd7a43efe025e4bb85e711eea5a",
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 176938,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ad07d9f3578d99f9ad2eaf725acc36684caedfd7a43efe025e4bb85e711eea5a",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ad07d9f3578d99f9ad2eaf725acc36684caedfd7a43efe025e4bb85e711eea5a.webp",
+        "sha256": "ad07d9f3578d99f9ad2eaf725acc36684caedfd7a43efe025e4bb85e711eea5a",
+        "author": "T. Kebert / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_caprea_leaves_TK_2021-05-15_1.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Salix_caprea_leaves_TK_2021-05-15_1.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример вида: ива козья (Salix caprea). Листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "plants-willow",
+      "sourceTaxon": "Salix caprea",
+      "receipt": {
+        "articleId": "plants-willow",
+        "scientificName": null,
+        "sourceTaxon": "Salix caprea",
+        "fileName": "Salix caprea catkins TK.jpg",
+        "index": 8,
+        "description": "Пример вида: ива козья (Salix caprea). Мужские соцветия.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_caprea_catkins_TK.jpg",
+        "oldid": 902298329,
+        "author": "Nefronus",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Salix_caprea_catkins_TK.jpg",
+        "sourceSHA1": "5966e0dfb7256c5dad448c9f7e9e28f4f42b7861",
+        "originalBytes": 5420989,
+        "originalDimensions": [
+          4761,
+          3174
+        ],
+        "file": "commons-08.webp",
+        "originalSHA256": "5fc10f1fb3fafb186d97a7c870f2df1c8616dd90d911c3a53def1f35ef0161c9",
+        "derivativeSha256": "efcb3b57e8e677180739db30ccc74f87681eb7bab4caedd3cbd9305b866840b4",
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 126360,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "efcb3b57e8e677180739db30ccc74f87681eb7bab4caedd3cbd9305b866840b4",
+      "dHashDistances": [
+        34,
+        39
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/efcb3b57e8e677180739db30ccc74f87681eb7bab4caedd3cbd9305b866840b4.webp",
+        "sha256": "efcb3b57e8e677180739db30ccc74f87681eb7bab4caedd3cbd9305b866840b4",
+        "author": "Nefronus / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_caprea_catkins_TK.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Salix_caprea_catkins_TK.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример вида: ива козья (Salix caprea). Мужские соцветия.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Three independently reviewed genuine photographs each for three plant cards. Salix caprea is a representative species for genus-only willow. Pentanema britannicum synonym Inula britannica verified against GBIF https://www.gbif.org/taxon/76NHD; original exact SHA1, source revision, license and author retained."
+}
