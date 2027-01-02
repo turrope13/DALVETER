@@ -1,0 +1,156 @@
+{
+  "revision": 236,
+  "facts": [
+    {
+      "articleId": "fungi-mica-cap",
+      "scientificName": "Coprinellus micaceus",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шляпка жёлто-коричневая, сначала яйцевидная, позже становится колокольчатой или конической.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Coprinellus-micaceus/",
+      "sourceSha256": "d07402abf453eaf15cf9af66d3568a3dd50202e53f354491d62ccd0b27be537f",
+      "evidenceMarker": "nejprve vejčitý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-mica-cap",
+      "scientificName": "Coprinellus micaceus",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 10–50 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Coprinellus-micaceus/",
+      "sourceSha256": "d07402abf453eaf15cf9af66d3568a3dd50202e53f354491d62ccd0b27be537f",
+      "evidenceMarker": "Klobouk je široký 10–50 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-field-mushroom",
+      "scientificName": "Agaricus campestris",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шляпка сначала почти шаровидная, затем выпуклая или плоская; обычно белая, с волокнистой поверхностью.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Agaricus-campestris/",
+      "sourceSha256": "5960c0006ad1ee0c9cc973c19769ab2ae2593987930a8df085fea6d5c6f72a97",
+      "evidenceMarker": "bílý, hedvábně vláknitý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-field-mushroom",
+      "scientificName": "Agaricus campestris",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 50–120 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Agaricus-campestris/",
+      "sourceSha256": "5960c0006ad1ee0c9cc973c19769ab2ae2593987930a8df085fea6d5c6f72a97",
+      "evidenceMarker": "Klobouk je široký 50–120 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-wood-blewit",
+      "scientificName": "Lepista nuda",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Окраска шляпки фиолетовая или синевато-фиолетовая, с возрастом бледнеет до сероватых и буроватых оттенков.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Lepista-nuda/",
+      "sourceSha256": "be13911712052330b2a1e9f25fe35adb69086f1068285706814a597db79d4674",
+      "evidenceMarker": "stářím vybledající do světle fialově šedé až šedohnědé",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-wood-blewit",
+      "scientificName": "Lepista nuda",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 50–150 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Lepista-nuda/",
+      "sourceSha256": "be13911712052330b2a1e9f25fe35adb69086f1068285706814a597db79d4674",
+      "evidenceMarker": "Klobouk je široký 50–150 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-velvet-shank",
+      "scientificName": "Flammulina velutipes",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шляпка гладкая и блестящая, медово-жёлтых или оранжево-жёлтых оттенков; середина обычно темнее.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Flammulina-velutipes/",
+      "sourceSha256": "7353a7cbcf26b8440b367e79aa02bfe67a1c3a9a2b3d1cc1776f4f0a7c7012ff",
+      "evidenceMarker": "ve středu obvykle tmavší",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-velvet-shank",
+      "scientificName": "Flammulina velutipes",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 20–80 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Flammulina-velutipes/",
+      "sourceSha256": "7353a7cbcf26b8440b367e79aa02bfe67a1c3a9a2b3d1cc1776f4f0a7c7012ff",
+      "evidenceMarker": "Klobouk je široký 20–80 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-verpa-bohemica",
+      "scientificName": "Verpa bohemica",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Колокольчатая шляпка с продольными глубокими складками, окраска от жёлто-коричневой до бурой.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Verpa-bohemica/",
+      "sourceSha256": "5c23c592b15a97e7736e3ef3737e8db55d75b77f6b208a27310b9581ae03a1b6",
+      "evidenceMarker": "podélně hluboce žebrovaný",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-verpa-bohemica",
+      "scientificName": "Verpa bohemica",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Высота шляпки 20–60 мм, ширина до 40 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Verpa-bohemica/",
+      "sourceSha256": "5c23c592b15a97e7736e3ef3737e8db55d75b77f6b208a27310b9581ae03a1b6",
+      "evidenceMarker": "vysoký 20–60 mm, až 40 mm široký",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-hedgehog-sweet-tooth",
+      "scientificName": "Sarcodon imbricatus",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шляпка серо-коричневая или бурая, с крупными выступающими чешуйками, расположенными кругами.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Sarcodon-imbricatus/",
+      "sourceSha256": "1c420d2ee0e625dc71d773c4e89fad1f949dad2496011b2607000277a2e480db",
+      "evidenceMarker": "velkými, tlustými, šedohnědými a odstávajícími šupinami",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-hedgehog-sweet-tooth",
+      "scientificName": "Sarcodon imbricatus",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 60–200 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Sarcodon-imbricatus/",
+      "sourceSha256": "1c420d2ee0e625dc71d773c4e89fad1f949dad2496011b2607000277a2e480db",
+      "evidenceMarker": "Klobouk je široký 60–200 mm",
+      "checkedOn": "2027-01-02"
+    }
+  ],
+  "domainBindings": 2105,
+  "photoRecords": 1521,
+  "sourceReceiptSha256": "f282d747be3764406bc64ece5f89f2caea346747ca9dcc2a43d94ac018063d61",
+  "catalogSHA256": "5aa6ead490193ef81a7e5423a3aa6c215605207133dd27d4b10afd32094ffdb6",
+  "scope": "Natural morphology and documented dimensions only; not for deciding consumption, collection or treatment. Existing unsafe assurance of exclusion or cooking correction removed. No status uplift; no new regional claims.",
+  "bodyCorrections": {
+    "fungi-velvet-shank": [
+      "Обязательно проверяй отсутствие кольца и белый споровый порошок, чтобы исключить смертельно ядовитую галерину окаймлённую.",
+      "Сходство с другими грибами, включая смертельно ядовитые виды, нельзя исключить по отдельным признакам или фотографии."
+    ],
+    "fungi-verpa-bohemica": [
+      "Требует осторожного различения с ядовитыми строчками и обязательной термической обработки; при сомнениях не собирай.",
+      "Внешнее сходство с другими видами не позволяет установить безопасность. Термическая обработка сама по себе не подтверждает пригодность гриба к употреблению."
+    ],
+    "fungi-hedgehog-sweet-tooth": [
+      "Убраны утверждение о лёгком распознавании и оценка вкуса; сохранено предупреждение.",
+      "В справочных описаниях ежовика пёстрого отмечены крупные тёмно-бурые чешуйки на шляпке и серые шипики на нижней поверхности.\n\nНе употребляй гриб по результатам сравнения с фотографией. При подозрении на отравление срочно обратись за медицинской помощью."
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+R236: 12 source-bound descriptive facts for six fungal articles, corrected unsupported mushroom-identification assurances. No new regional, consumption or safety claims. Exact R235 base. Local routes 7/7; independent verification pending.
