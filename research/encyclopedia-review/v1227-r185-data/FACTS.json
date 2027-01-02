@@ -1,0 +1,10 @@
+{
+  "revision": 185,
+  "factsTotal": 1599,
+  "photoRecords": 1295,
+  "productionChunks": 20,
+  "testChunks": 20,
+  "exactOrderedProductionRecords": 1599,
+  "exactOrderedTestRecords": 1599,
+  "note": "R182 source compilation failed Java heap space; split both gigantic literal expressions into bounded 80-row functions preserving every record byte and order. Index by article id and trait key with groupBy (not associateBy) so duplicate rejection and all existing identity/provenance checks remain unchanged. No content/photos modified."
+}
