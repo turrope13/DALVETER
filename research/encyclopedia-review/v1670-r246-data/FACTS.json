@@ -1,0 +1,130 @@
+{
+  "revision": 246,
+  "facts": [
+    {
+      "articleId": "reptiles-adder",
+      "scientificName": "Vipera berus",
+      "category": "REPTILES",
+      "baseArticleRevision": 56,
+      "key": "NATURE_MORPHOLOGY",
+      "value": "На спине часто тёмная зигзагообразная полоса; окраска сильно варьирует, встречаются полностью чёрные особи.",
+      "sourceUrl": "https://www.lfu.bayern.de/publikationen/get_pdf.htm?art_nr=lfu_nat_00189#page=2",
+      "sourceSha256": "4fe81194bbac9570e150f5f959b67c6512a5b754d59b98691529816b5d619134",
+      "evidenceMarker": "Manche Tiere sind auch komplett schwarz",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "reptiles-adder",
+      "scientificName": "Vipera berus",
+      "category": "REPTILES",
+      "baseArticleRevision": 56,
+      "key": "NATURE_SIZE",
+      "value": "Длина взрослых особей 50–80 см по справочнику Баварского ведомства охраны природы.",
+      "sourceUrl": "https://www.lfu.bayern.de/publikationen/get_pdf.htm?art_nr=lfu_nat_00189#page=2",
+      "sourceSha256": "4fe81194bbac9570e150f5f959b67c6512a5b754d59b98691529816b5d619134",
+      "evidenceMarker": "Tiere sind 50 bis 80 Zentimeter lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "reptiles-amur-ratsnake",
+      "scientificName": "Elaphe schrenckii",
+      "category": "REPTILES",
+      "baseArticleRevision": 74,
+      "key": "NATURE_MORPHOLOGY",
+      "value": "На тёмной спине взрослой змеи заметны светлые поперечные полосы, разветвляющиеся по бокам.",
+      "sourceUrl": "https://www.zootier-lexikon.org/kriechtiere-reptilia/schlangen/land-baum-und-trugnattern/amurnatter-elaphe-schrenckii",
+      "sourceSha256": "14c8b6df1f45d61a36e67c5e2c941c563ff7a6436f93c81d8544ab5074682bc3",
+      "evidenceMarker": "Die Körperoberseite ist schwarz mit weißlichen oder gelblichen Querbinden, die sich auf den Flanken aufspalten.",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "reptiles-amur-ratsnake",
+      "scientificName": "Elaphe schrenckii",
+      "category": "REPTILES",
+      "baseArticleRevision": 74,
+      "key": "NATURE_SIZE",
+      "value": "В справочнике зоопарка Оломоуца приведена длина 140–180 см.",
+      "sourceUrl": "https://www.zoo-olomouc.cz/uzovka-amurska",
+      "sourceSha256": "30d022bf63d6387cca7024ecd531477e6ca16457f65ab01a4398540447c10e76",
+      "evidenceMarker": "Rozměr 140-180 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-taiga-tick",
+      "scientificName": "Ixodes persulcatus",
+      "category": "ARACHNIDS",
+      "baseArticleRevision": 56,
+      "key": "NATURE_MORPHOLOGY",
+      "value": "На спинной поверхности взрослых самок под увеличением заметны бороздки и точечные углубления.",
+      "sourceUrl": "https://www.esccapuk.org.uk/page/Ixodes%2Bpersulcatus/68/",
+      "sourceSha256": "291d766ff77b4746c64bdeaf7531c6cf625c00548216f089455922aa2b13386e",
+      "evidenceMarker": "Scapular grooves are present Cornua absent Tarsi I is tapered Punctations are distinct",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-taiga-tick",
+      "scientificName": "Ixodes persulcatus",
+      "category": "ARACHNIDS",
+      "baseArticleRevision": 56,
+      "key": "NATURE_SIZE",
+      "value": "До насыщения длина самок 3–3,6 мм; самцов 2,4–2,8 мм (справочник ESCCAP).",
+      "sourceUrl": "https://www.esccapuk.org.uk/page/Ixodes%2Bpersulcatus/68/",
+      "sourceSha256": "291d766ff77b4746c64bdeaf7531c6cf625c00548216f089455922aa2b13386e",
+      "evidenceMarker": "Unfed female can measure between 3.0mm and 3.6mm in length",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-ornate-tick",
+      "scientificName": "Dermacentor reticulatus",
+      "category": "ARACHNIDS",
+      "baseArticleRevision": 56,
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У взрослых обоих полов присутствует беловатый рисунок на покровах тела.",
+      "sourceUrl": "https://link.springer.com/article/10.1186/s13071-016-1599-x",
+      "sourceSha256": "37da5cade2c32956a44fff018a8c84eb66926733da6ef366a312d190013de668",
+      "evidenceMarker": "both sexes have white enamel ornamentation",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-ornate-tick",
+      "scientificName": "Dermacentor reticulatus",
+      "category": "ARACHNIDS",
+      "baseArticleRevision": 56,
+      "key": "NATURE_SIZE",
+      "value": "До насыщения самцы 4,2–4,8 мм, самки 3,8–4,2 мм; насыщенная самка может достигать 1 см.",
+      "sourceUrl": "https://link.springer.com/article/10.1186/s13071-016-1599-x",
+      "sourceSha256": "37da5cade2c32956a44fff018a8c84eb66926733da6ef366a312d190013de668",
+      "evidenceMarker": "Males (4.2–4.8 mm) are larger than females (3.8–4.2 mm) when unfed",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-bridge-spider",
+      "scientificName": "Larinioides sclopetarius",
+      "category": "ARACHNIDS",
+      "baseArticleRevision": 56,
+      "key": "NATURE_MORPHOLOGY",
+      "value": "На брюшке часто тёмный листовидный рисунок со светлым краем; ноги бывают полосатыми.",
+      "sourceUrl": "https://wiki.arages.de/index.php?title=Larinioides_sclopetarius",
+      "sourceSha256": "704f8f6fd52e13e027444e8e6b36412435b75c3baf8b447ed067c631cfc0f540",
+      "evidenceMarker": "Opisthosoma mit weiß umrandetem Folium, insgesamt oftmals sehr dunkel.",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "arachnids-bridge-spider",
+      "scientificName": "Larinioides sclopetarius",
+      "category": "ARACHNIDS",
+      "baseArticleRevision": 56,
+      "key": "NATURE_SIZE",
+      "value": "В европейском справочнике приведена длина тела самок 10–14 мм, самцов 8–9 мм.",
+      "sourceUrl": "https://wiki.arages.de/index.php?title=Larinioides_sclopetarius",
+      "sourceSha256": "704f8f6fd52e13e027444e8e6b36412435b75c3baf8b447ed067c631cfc0f540",
+      "evidenceMarker": "Weibchen erreichen 10 bis 14 mm, Männchen 8 bis 9 mm",
+      "checkedOn": "2027-01-02"
+    }
+  ],
+  "domainBindings": 2166,
+  "photoRecords": 1565,
+  "sourceReceiptSHA256": "f50dc6cd0171679af26288710a1fb2fc2c8f1b9bad08ce47d386179dc1d65d97",
+  "catalogSHA256": "1f75d015e896e904b3aafbcea4e565f3393ba612996d4fddc0834bd47fa1712c",
+  "scope": "Ten independently verified descriptive facts for five exact taxa. Article editions unchanged; all historical evidence retained exactly. No risk, handling, medical, geographic or legal claims."
+}
