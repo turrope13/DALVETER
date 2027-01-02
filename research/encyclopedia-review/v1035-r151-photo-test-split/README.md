@@ -1,0 +1,1 @@
+Test-only split to avoid JVM method size limit: one exact same named @Test, calls three private helpers with unchanged assertions and row data. 609 assertEquals, 95 assertTrue, 462 Row occurrences preserved. No production files or data changed.

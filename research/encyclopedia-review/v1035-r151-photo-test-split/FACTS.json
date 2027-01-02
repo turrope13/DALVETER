@@ -1,0 +1,13 @@
+{
+  "testOnly": true,
+  "exactMethods": 1,
+  "assertEquals": 609,
+  "assertTrue": 95,
+  "rowOccurrences": 462,
+  "old": {
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "e6cc70adf40b1e2bbba26d0b81c81adaef9081e7a120d25429b98f53b0f6e2a8"
+  },
+  "new": {
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "7566981ccb6ef4ee4dd4e3959e4a8be2089404047aa363e2232075531aebc777"
+  }
+}
