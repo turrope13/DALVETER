@@ -1,0 +1,1 @@
+R162 candidate: nine independently reviewed licensed mammal gallery photographs, all verified original bytes on home PC; exact source revision bindings and no EXIF/GPS. 1375 fields, 1199 photos; all existing original credits retained. No APK.

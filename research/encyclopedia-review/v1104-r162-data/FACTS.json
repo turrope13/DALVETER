@@ -1,0 +1,657 @@
+{
+  "revision": 162,
+  "photos": 1199,
+  "covers": 900,
+  "factsTotal": 1375,
+  "photoCounts": {
+    "3": 109,
+    "2": 81,
+    "1": 710,
+    "0": 108
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "mammals-arctic-fox",
+      "photoId": 9203,
+      "exactPhotoMetadata": {
+        "articleId": "mammals-arctic-fox",
+        "scientificName": "Vulpes lagopus",
+        "taxonId": 233598,
+        "photoId": 9203,
+        "photoSource": "https://www.inaturalist.org/photos/9203",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Drew Avery, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9203/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/9203/original.jpg",
+        "width": 1765,
+        "height": 1535,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Песец с тёмным мехом, вид спереди.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "cdaf87c36aa204e8985b27163a3fcfc628ddea58765ec19c8bf5b4ba15834850",
+        "previewDimensions": [
+          500,
+          435
+        ],
+        "previewDHash": "031e078f8f1f3390",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "243adda7170c2e219c687b0400455421b000d43b8e79e3aa9736739a53f8c336"
+      },
+      "receipt": {
+        "articleId": "mammals-arctic-fox",
+        "index": 0,
+        "photoId": 9203,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1610213,
+        "originalSHA1": "a27138da1a195d21395dda90b514952d1f85dad9",
+        "originalSHA256": "9851aee57ed2f10553bf4be24e4b4f8e996a4267999e2d287009d5a1aa9d35bb",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          1765,
+          1535
+        ],
+        "derivativeDimensions": [
+          1600,
+          1392
+        ],
+        "derivativeBytes": 288142,
+        "derivativeSha256": "06d554c44b6411ef2dd02a1edb665f1da7ef2783bbaab164d00145efae953308",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "06d554c44b6411ef2dd02a1edb665f1da7ef2783bbaab164d00145efae953308",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/06d554c44b6411ef2dd02a1edb665f1da7ef2783bbaab164d00145efae953308.webp",
+        "sha256": "06d554c44b6411ef2dd02a1edb665f1da7ef2783bbaab164d00145efae953308",
+        "author": "Drew Avery / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/9203",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9203/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Песец: Песец с тёмным мехом, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "mammals-arctic-fox",
+      "photoId": 689693889,
+      "exactPhotoMetadata": {
+        "articleId": "mammals-arctic-fox",
+        "scientificName": "Vulpes lagopus",
+        "taxonId": 233598,
+        "photoId": 689693889,
+        "photoSource": "https://www.inaturalist.org/photos/689693889",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Léo Souillard, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/689693889/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/689693889/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Боковой вид песца с неоднородной окраской меха.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c35ae5803da0d36dbcfcef0b13d1b7b33523e5037c2ff2ee5300885908a4951d",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "219152595d1dc834",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "243adda7170c2e219c687b0400455421b000d43b8e79e3aa9736739a53f8c336"
+      },
+      "receipt": {
+        "articleId": "mammals-arctic-fox",
+        "index": 1,
+        "photoId": 689693889,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1651115,
+        "originalSHA1": "326925ad715762fd15c441e0428c8a294827e5ab",
+        "originalSHA256": "69015657bfcf0a700c37963cd5e33aacf185d515a9e3d975b7f7ffbc423446ca",
+        "previewDHashDistance": 0,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 396952,
+        "derivativeSha256": "a944728eac4f5f1bc6b2fc6f8913910633f916460df2ad8fbbc4d324f4cb0492",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a944728eac4f5f1bc6b2fc6f8913910633f916460df2ad8fbbc4d324f4cb0492",
+      "dHashDistances": [
+        27,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a944728eac4f5f1bc6b2fc6f8913910633f916460df2ad8fbbc4d324f4cb0492.webp",
+        "sha256": "a944728eac4f5f1bc6b2fc6f8913910633f916460df2ad8fbbc4d324f4cb0492",
+        "author": "Léo Souillard / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/689693889",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/689693889/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Песец: Боковой вид песца с неоднородной окраской меха.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "mammal-baikal-seal",
+      "photoId": 112114246,
+      "exactPhotoMetadata": {
+        "articleId": "mammal-baikal-seal",
+        "scientificName": "Pusa sibirica",
+        "taxonId": 41689,
+        "photoId": 112114246,
+        "photoSource": "https://www.inaturalist.org/photos/112114246",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ochirnima Nimaev, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/112114246/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/112114246/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Две нерпы на каменной поверхности, передняя обращена к камере.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "ef046c7e070e830e328020319342d23bc82e2fe02a8c769d15de3d1639f92c41",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "323c0927e6d6d8bc",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "243adda7170c2e219c687b0400455421b000d43b8e79e3aa9736739a53f8c336"
+      },
+      "receipt": {
+        "articleId": "mammal-baikal-seal",
+        "index": 6,
+        "photoId": 112114246,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1621731,
+        "originalSHA1": "6e674a03409dbb43a5d3d00cb58c4fa548b3bfe0",
+        "originalSHA256": "983b927b143e07d6eefbc0ba66254158f948b0a8f9000c224148cb8dd0de2b73",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 239594,
+        "derivativeSha256": "6c1108ceaa6ca0ad6d6866e387c0d88e2d4039269939cdd8759cc8c50443845c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "6c1108ceaa6ca0ad6d6866e387c0d88e2d4039269939cdd8759cc8c50443845c",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6c1108ceaa6ca0ad6d6866e387c0d88e2d4039269939cdd8759cc8c50443845c.webp",
+        "sha256": "6c1108ceaa6ca0ad6d6866e387c0d88e2d4039269939cdd8759cc8c50443845c",
+        "author": "Ochirnima Nimaev / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/112114246",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/112114246/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Байкальская нерпа: Две нерпы на каменной поверхности, передняя обращена к камере.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 14,
+      "articleId": "mammal-siberian-chipmunk",
+      "photoId": 182454134,
+      "exactPhotoMetadata": {
+        "articleId": "mammal-siberian-chipmunk",
+        "scientificName": "Eutamias sibiricus",
+        "taxonId": 520585,
+        "photoId": 182454134,
+        "photoSource": "https://www.inaturalist.org/photos/182454134",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Dmitry Galitsyn, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/182454134/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/182454134/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "description": "Бурундук на стволе; заметны продольные полосы.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "f358d79249da2198bc44a9c01fe758940b4db3e4cdbf7f248cc86842af877d7e",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "be6d1f7d3d7dbcb4",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "243adda7170c2e219c687b0400455421b000d43b8e79e3aa9736739a53f8c336"
+      },
+      "receipt": {
+        "articleId": "mammal-siberian-chipmunk",
+        "index": 14,
+        "photoId": 182454134,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 746294,
+        "originalSHA1": "0f3b16f9b7ca0747e9274ea566ba792e6184389e",
+        "originalSHA256": "723260769bb746a2005c5c7f2d52e16d806ce89f7f735d2000238d70067ed894",
+        "previewDHashDistance": 1,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 386752,
+        "derivativeSha256": "306802a134bee3754e391bc84f3dea2dba343937b093b0ba39d5f48a370a6fe3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "306802a134bee3754e391bc84f3dea2dba343937b093b0ba39d5f48a370a6fe3",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/306802a134bee3754e391bc84f3dea2dba343937b093b0ba39d5f48a370a6fe3.webp",
+        "sha256": "306802a134bee3754e391bc84f3dea2dba343937b093b0ba39d5f48a370a6fe3",
+        "author": "Dmitry Galitsyn / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/182454134",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/182454134/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сибирский бурундук: Бурундук на стволе; заметны продольные полосы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 15,
+      "articleId": "mammal-siberian-weasel",
+      "photoId": 706215194,
+      "exactPhotoMetadata": {
+        "articleId": "mammal-siberian-weasel",
+        "scientificName": "Mustela sibirica",
+        "taxonId": 41813,
+        "photoId": 706215194,
+        "photoSource": "https://www.inaturalist.org/photos/706215194",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) 夏仲归, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/706215194/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/706215194/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Крупный план головы и окраски меха колонка.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d59b23b76a181a477774b509834d3d163f355c76c5fe12fe3fc562d4c1b8bd7b",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "d4c48cac4c50f072",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "243adda7170c2e219c687b0400455421b000d43b8e79e3aa9736739a53f8c336"
+      },
+      "receipt": {
+        "articleId": "mammal-siberian-weasel",
+        "index": 15,
+        "photoId": 706215194,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1836056,
+        "originalSHA1": "bbcc598da1055d2aee0912d230abb45cec5f1502",
+        "originalSHA256": "7a39baba65e574914f38018bcb7a4e273c2ed4815606a2a7ac7c20cfc8c1afa2",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 182506,
+        "derivativeSha256": "269a76cf8ee7effc1a003fcae80366daba52b2d75b958c5b7b70196bfbb0bcc9",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "269a76cf8ee7effc1a003fcae80366daba52b2d75b958c5b7b70196bfbb0bcc9",
+      "dHashDistances": [
+        24
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/269a76cf8ee7effc1a003fcae80366daba52b2d75b958c5b7b70196bfbb0bcc9.webp",
+        "sha256": "269a76cf8ee7effc1a003fcae80366daba52b2d75b958c5b7b70196bfbb0bcc9",
+        "author": "夏仲归 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/706215194",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/706215194/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Колонок: Крупный план головы и окраски меха колонка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 18,
+      "articleId": "mammal-bobak",
+      "photoId": 289915010,
+      "exactPhotoMetadata": {
+        "articleId": "mammal-bobak",
+        "scientificName": "Marmota bobak",
+        "taxonId": 46079,
+        "photoId": 289915010,
+        "photoSource": "https://www.inaturalist.org/photos/289915010",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Шальнов Кирилл, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/289915010/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/289915010/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 18,
+        "description": "Несколько степных сурков; видна форма тела и окраска.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "fe3d4dbacd11225a5e026accfad79f49f069043ffab1d830744e9d60e029ada1",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "d7d84a18d23d6d69",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "243adda7170c2e219c687b0400455421b000d43b8e79e3aa9736739a53f8c336"
+      },
+      "receipt": {
+        "articleId": "mammal-bobak",
+        "index": 18,
+        "photoId": 289915010,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1728300,
+        "originalSHA1": "f1279d32b8c27d8d5275ff9926a032e31bc3124b",
+        "originalSHA256": "f0030c211c9140feb4b22f85c7830be9e8cbef23cf318d12bd73e0a945f46153",
+        "previewDHashDistance": 0,
+        "file": "inat-18.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 183012,
+        "derivativeSha256": "b524d3f644d028623627d37d00dc9ced24ca673271f1a020860220459ffa34f3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b524d3f644d028623627d37d00dc9ced24ca673271f1a020860220459ffa34f3",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b524d3f644d028623627d37d00dc9ced24ca673271f1a020860220459ffa34f3.webp",
+        "sha256": "b524d3f644d028623627d37d00dc9ced24ca673271f1a020860220459ffa34f3",
+        "author": "Шальнов Кирилл / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/289915010",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/289915010/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Степной сурок (байбак): Несколько степных сурков; видна форма тела и окраска.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 20,
+      "articleId": "mammal-bobak",
+      "photoId": 291420394,
+      "exactPhotoMetadata": {
+        "articleId": "mammal-bobak",
+        "scientificName": "Marmota bobak",
+        "taxonId": 46079,
+        "photoId": 291420394,
+        "photoSource": "https://www.inaturalist.org/photos/291420394",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Светлана Шавыкина, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/291420394/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/291420394/original.jpg",
+        "width": 1500,
+        "height": 1000,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "description": "Крупный план головы степного сурка.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "0f288f2cc7ea525e8ef1a0cf011a5189857a287d5282f253003dcaaae2276bf5",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "385cccacac0c9c34",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "243adda7170c2e219c687b0400455421b000d43b8e79e3aa9736739a53f8c336"
+      },
+      "receipt": {
+        "articleId": "mammal-bobak",
+        "index": 20,
+        "photoId": 291420394,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 283138,
+        "originalSHA1": "f032101c4c9353a3d490df800dfa91cf31c33484",
+        "originalSHA256": "7411cb456bffd489d6e3dc194abcc20f28de2ee7330a2f5be702a4eb64864ff6",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeBytes": 187058,
+        "derivativeSha256": "bd07880de43a4726a7f820fc51c3b0968b927b78bcceea95d1179515624b890b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "bd07880de43a4726a7f820fc51c3b0968b927b78bcceea95d1179515624b890b",
+      "dHashDistances": [
+        41,
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/bd07880de43a4726a7f820fc51c3b0968b927b78bcceea95d1179515624b890b.webp",
+        "sha256": "bd07880de43a4726a7f820fc51c3b0968b927b78bcceea95d1179515624b890b",
+        "author": "Светлана Шавыкина / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/291420394",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/291420394/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Степной сурок (байбак): Крупный план головы степного сурка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 21,
+      "articleId": "mammal-gray-marmot",
+      "photoId": 271296543,
+      "exactPhotoMetadata": {
+        "articleId": "mammal-gray-marmot",
+        "scientificName": "Marmota baibacina",
+        "taxonId": 46083,
+        "photoId": 271296543,
+        "photoSource": "https://www.inaturalist.org/photos/271296543",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Griha Hasanov, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/271296543/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/271296543/original.jpg",
+        "width": 1600,
+        "height": 1195,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "description": "Два серых сурка; видна общая форма тела.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "484c465dc0a9c508d6c9e0036db75421a52f61c8f257a689529ae5052bf6bc51",
+        "previewDimensions": [
+          500,
+          373
+        ],
+        "previewDHash": "baf8c8985aa9fc30",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "243adda7170c2e219c687b0400455421b000d43b8e79e3aa9736739a53f8c336"
+      },
+      "receipt": {
+        "articleId": "mammal-gray-marmot",
+        "index": 21,
+        "photoId": 271296543,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2335427,
+        "originalSHA1": "5fa72f2aafc6827475d887aaa5b45b32f56c4283",
+        "originalSHA256": "b16421ce34eec1a719123984e0723f8a49d2ed42286a366ae52f4eadea9631bc",
+        "previewDHashDistance": 1,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          1600,
+          1195
+        ],
+        "derivativeDimensions": [
+          1280,
+          956
+        ],
+        "derivativeBytes": 493144,
+        "derivativeSha256": "dca0fc390944874f88fc2dec941dc47c9b61ab4aff9b4294e33031d61ccb7154",
+        "quality": 86,
+        "edge": 1280
+      },
+      "newSHA256": "dca0fc390944874f88fc2dec941dc47c9b61ab4aff9b4294e33031d61ccb7154",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dca0fc390944874f88fc2dec941dc47c9b61ab4aff9b4294e33031d61ccb7154.webp",
+        "sha256": "dca0fc390944874f88fc2dec941dc47c9b61ab4aff9b4294e33031d61ccb7154",
+        "author": "Griha Hasanov / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/271296543",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/271296543/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Серый сурок: Два серых сурка; видна общая форма тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 22,
+      "articleId": "mammal-gray-marmot",
+      "photoId": 500969592,
+      "exactPhotoMetadata": {
+        "articleId": "mammal-gray-marmot",
+        "scientificName": "Marmota baibacina",
+        "taxonId": 46083,
+        "photoId": 500969592,
+        "photoSource": "https://www.inaturalist.org/photos/500969592",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) egorbirder, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/500969592/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/500969592/original.jpg",
+        "width": 1920,
+        "height": 1280,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 22,
+        "description": "Серый сурок спереди, видна голова и передние лапы.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d020938587f99343195a087fcd45dfce433c67f78e7542eeacda818ff7d29b12",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "028a8f8ece0f3c3c",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "243adda7170c2e219c687b0400455421b000d43b8e79e3aa9736739a53f8c336"
+      },
+      "receipt": {
+        "articleId": "mammal-gray-marmot",
+        "index": 22,
+        "photoId": 500969592,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2547488,
+        "originalSHA1": "dc60ba68365023a63d525e7091410d2f6174b19d",
+        "originalSHA256": "4a04be63a13aab1404dd2abc755aefa5cf945b16ade7088ba3a36d225c29bc63",
+        "previewDHashDistance": 0,
+        "file": "inat-22.webp",
+        "originalDimensions": [
+          1920,
+          1280
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 280482,
+        "derivativeSha256": "ea49b661fc482e5515a25ea20b520694179aef9890053fda343f49463cff3671",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ea49b661fc482e5515a25ea20b520694179aef9890053fda343f49463cff3671",
+      "dHashDistances": [
+        35,
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ea49b661fc482e5515a25ea20b520694179aef9890053fda343f49463cff3671.webp",
+        "sha256": "ea49b661fc482e5515a25ea20b520694179aef9890053fda343f49463cff3671",
+        "author": "egorbirder / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/500969592",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/500969592/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Серый сурок: Серый сурок спереди, видна голова и передние лапы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Visible copyrights on bobak indices 18 and 20 retained unmodified; no embedded metadata. All original covers retained; separate replacements needed for subthreshold resolution. No locations, source metadata upstream SHA1 unavailable."
+}
