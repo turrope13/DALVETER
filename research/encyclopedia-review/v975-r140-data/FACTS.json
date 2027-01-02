@@ -1,0 +1,269 @@
+{
+  "revision": 140,
+  "facts": [
+    [
+      "ru-gbif-2865100",
+      "Alisma plantago-aquatica",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Серо-зелёные листья собраны в прикорневую розетку, белые цветки расположены на высокой разветвлённой метёлке.",
+      "https://www.rhs.org.uk/plants/97910/alisma-plantago-aquatica/details"
+    ],
+    [
+      "ru-gbif-2865100",
+      "Alisma plantago-aquatica",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В описании RHS: листья до 30 см длиной, цветки до 1,5 см в диаметре.",
+      "https://www.rhs.org.uk/plants/97910/alisma-plantago-aquatica/details"
+    ],
+    [
+      "ru-gbif-2865100",
+      "Alisma plantago-aquatica",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Водный травянистый многолетник",
+      "https://www.rhs.org.uk/plants/97910/alisma-plantago-aquatica/details"
+    ],
+    [
+      "ru-gbif-2687937",
+      "Equisetum fluviatile",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Полый членистый ребристый стебель, тонкие ветви отходят мутовками; на концах спороносных побегов тупые стробилы.",
+      "https://www.rhs.org.uk/plants/177800/equisetum-fluviatile/details"
+    ],
+    [
+      "ru-gbif-2687937",
+      "Equisetum fluviatile",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В видовом описании RHS высота около 1 м.",
+      "https://www.rhs.org.uk/plants/177800/equisetum-fluviatile/details"
+    ],
+    [
+      "ru-gbif-2687937",
+      "Equisetum fluviatile",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Корневищный травянистый многолетник",
+      "https://www.rhs.org.uk/plants/177800/equisetum-fluviatile/details"
+    ],
+    [
+      "ru-gbif-5376075",
+      "Alliaria petiolata",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Зубчатые сердцевидные или почковидные листья; белые цветки в верхушечных группах.",
+      "https://www.rhs.org.uk/plants/41250/alliaria-petiolata/details"
+    ],
+    [
+      "ru-gbif-5376075",
+      "Alliaria petiolata",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Цветки 3–5 мм, вытянутые плоды 20–70 мм (RHS).",
+      "https://www.rhs.org.uk/plants/41250/alliaria-petiolata/details"
+    ],
+    [
+      "ru-gbif-5376075",
+      "Alliaria petiolata",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Двулетнее травянистое растение",
+      "https://www.rhs.org.uk/plants/41250/alliaria-petiolata/details"
+    ],
+    [
+      "ru-gbif-7303616",
+      "Ulmus laevis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья несимметричные у основания, с двойными зубцами; плоские крылатки с реснитчатым краем на длинных поникающих ножках.",
+      "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laevis/"
+    ],
+    [
+      "ru-gbif-7303616",
+      "Ulmus laevis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Листья примерно 6–13 см; высота взрослого дерева в описании превышает 30 м.",
+      "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laevis/"
+    ],
+    [
+      "ru-gbif-7303616",
+      "Ulmus laevis",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laevis/"
+    ],
+    [
+      "ru-gbif-2943190",
+      "Caragana arborescens",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Колючие ветви, сложные листья со светло-зелёными овальными листочками, жёлтые цветки и бурые бобы.",
+      "https://www.rhs.org.uk/plants/3015/caragana-arborescens/details"
+    ],
+    [
+      "ru-gbif-2943190",
+      "Caragana arborescens",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В видовом описании RHS — до 6 м высотой.",
+      "https://www.rhs.org.uk/plants/3015/caragana-arborescens/details"
+    ],
+    [
+      "ru-gbif-2943190",
+      "Caragana arborescens",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.rhs.org.uk/plants/3015/caragana-arborescens/details"
+    ],
+    [
+      "ru-gbif-5372605",
+      "Salix cinerea",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Серая кора, молодые побеги опушены; продолговатые листья снизу мягко-волосистые, с мелкозубчатым краем.",
+      "https://www.rhs.org.uk/plants/16238/salix-cinerea/details"
+    ],
+    [
+      "ru-gbif-5372605",
+      "Salix cinerea",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В видовом описании RHS — куст до примерно 5 м.",
+      "https://www.rhs.org.uk/plants/16238/salix-cinerea/details"
+    ],
+    [
+      "ru-gbif-5372605",
+      "Salix cinerea",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.rhs.org.uk/plants/16238/salix-cinerea/details"
+    ],
+    [
+      "ru-gbif-2985865",
+      "Hylotelephium telephium",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Прямые светло-зелёные стебли, мясистые серо-зелёные листья; густые группы звёздчатых розовых цветков.",
+      "https://www.rhs.org.uk/plants/159312/hylotelephium-telephium/details"
+    ],
+    [
+      "ru-gbif-2985865",
+      "Hylotelephium telephium",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В видовом описании RHS высота до 60 см.",
+      "https://www.rhs.org.uk/plants/159312/hylotelephium-telephium/details"
+    ],
+    [
+      "ru-gbif-2985865",
+      "Hylotelephium telephium",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Травянистый многолетник",
+      "https://www.rhs.org.uk/plants/159312/hylotelephium-telephium/details"
+    ],
+    [
+      "ru-gbif-5331404",
+      "Echinocystis lobata",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Тонкие лопастные листья, вьющиеся стебли с усиками; зеленовато-белые цветки и вздутые колючие плоды.",
+      "https://climbers.lsa.umich.edu/echinocystis-lobata/"
+    ],
+    [
+      "ru-gbif-5331404",
+      "Echinocystis lobata",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Плоды длиной 3,5–5 см по описанию гербария Burke.",
+      "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Echinocystis+lobata"
+    ],
+    [
+      "ru-gbif-5331404",
+      "Echinocystis lobata",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Однолетнее вьющееся травянистое растение",
+      "https://hort.extension.wisc.edu/articles/wild-cucumber-echinocystis-lobata/"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-2865100",
+      "scientificName": "Alisma plantago-aquatica",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/97910/alisma-plantago-aquatica/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-2687937",
+      "scientificName": "Equisetum fluviatile",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/177800/equisetum-fluviatile/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-5376075",
+      "scientificName": "Alliaria petiolata",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/41250/alliaria-petiolata/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-7303616",
+      "scientificName": "Ulmus laevis",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laevis/"
+      ]
+    },
+    {
+      "id": "ru-gbif-2943190",
+      "scientificName": "Caragana arborescens",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/3015/caragana-arborescens/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-5372605",
+      "scientificName": "Salix cinerea",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/16238/salix-cinerea/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-2985865",
+      "scientificName": "Hylotelephium telephium",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/159312/hylotelephium-telephium/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-5331404",
+      "scientificName": "Echinocystis lobata",
+      "oldRevision": 58,
+      "sourceUrls": [
+        "https://climbers.lsa.umich.edu/echinocystis-lobata/",
+        "https://hort.extension.wisc.edu/articles/wild-cucumber-echinocystis-lobata/",
+        "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Echinocystis+lobata"
+      ]
+    }
+  ],
+  "factsTotal": 1264,
+  "photoRecords": 1050,
+  "exactTuples": 1264,
+  "scope": "24 source-scoped descriptive botanical facts; no exact location, legal, harvest or targeting claims"
+}
