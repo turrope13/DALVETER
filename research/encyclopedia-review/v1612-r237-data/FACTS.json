@@ -1,0 +1,270 @@
+{
+  "revision": 237,
+  "bodies": [
+    {
+      "articleId": "gear-binoculars",
+      "oldBodySha": "b80b8bba8cd74d9e72bc63e349892e7d9e94d7facee79991588818b7fbb837a1",
+      "newBodySha": "9d072fe6373dca51c8ed31eca8e15a1a4954e8cb57b5b7d07a5e987f8aaf80f4",
+      "newSource": {
+        "articleId": "gear-binoculars",
+        "articleRevision": 90,
+        "proposedBody": "## Песчинки на линзах\nСначала смахните пыль и песок мягкой кистью без следов масла.\n\n## Отпечатки пальцев\nОсторожно протрите линзу специальной оптической салфеткой без масляной пропитки. Обычная бумажная салфетка может оставить царапины.",
+        "sourceUrl": "https://imaging.nikon.com/sport-optics/guide/binoculars/using/using_04/",
+        "evidence": [
+          "soft oil-free brush",
+          "quality oil-free lens tissue",
+          "ordinary tissue, as these may scratch the lens surface"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Nikon описывает наружные поверхности линз. Разборка оптики не предусмотрена."
+      },
+      "receipt": {
+        "articleId": "gear-binoculars",
+        "url": "https://imaging.nikon.com/sport-optics/guide/binoculars/using/using_04/",
+        "final": "https://imaging.nikon.com/sport-optics/guide/binoculars/using/using_04/",
+        "status": 200,
+        "sha256": "eade23b1362e5632bc6283a6570a75add7b1e84b95a6c27812876103529526fd",
+        "file": "gear-binoculars.html",
+        "checks": [
+          [
+            "soft oil-free brush",
+            true
+          ],
+          [
+            "quality oil-free lens tissue",
+            true
+          ],
+          [
+            "ordinary tissue, as these may scratch the lens surface",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "gear-drybag",
+      "oldBodySha": "10513befd4f37e7e4116394e5a030381b8ddff375e1c872982617a35c17bdff6",
+      "newBodySha": "347de064c935d2663c7576da0abdeda95e3350792b6ee370636fa804f0f3fb83",
+      "newSource": {
+        "articleId": "gear-drybag",
+        "articleRevision": 57,
+        "proposedBody": "## Песок и пятна\nСмойте песок водой. Стойкие пятна удалите вручную мягким мылом и тщательно прополощите мешок.\n\n## Сушка\nПросушите мешок на воздухе. У моделей с проклеенными швами нагрев в сушильной машине может отслоить ленту.",
+        "sourceUrl": "https://seatosummit.com/en-ca/blogs/product-care/caring-for-your-gear",
+        "evidence": [
+          "wash the dry bags/stuff sacks/compression sacks by hand",
+          "rinse them thoroughly and air-dry them",
+          "will cause the tape to delaminate"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Sea to Summit описывает свои мешки. Ограничение машинной сушки относится к проклеенным швам."
+      },
+      "receipt": {
+        "articleId": "gear-drybag",
+        "url": "https://seatosummit.com/en-ca/blogs/product-care/caring-for-your-gear",
+        "final": "https://seatosummit.com/en-ca/blogs/product-care/caring-for-your-gear",
+        "status": 200,
+        "sha256": "badc8288d584e304b7d1290f5e8055073e84520756c1d2bf7e792b9dc9f841bb",
+        "file": "gear-drybag.html",
+        "checks": [
+          [
+            "wash the dry bags/stuff sacks/compression sacks by hand",
+            true
+          ],
+          [
+            "rinse them thoroughly and air-dry them",
+            true
+          ],
+          [
+            "will cause the tape to delaminate",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "gear-powerbank",
+      "oldBodySha": "14171965c199456a9d081579b811e1ce8e62b1c703337455ffa24a3f85363ba9",
+      "newBodySha": "b6fcd80ad423881b778d07e0969bd56810b3249335f99520bb2cb97bc462f343",
+      "newSource": {
+        "articleId": "gear-powerbank",
+        "articleRevision": 105,
+        "proposedBody": "## Заряд перед хранением\nЕсли внешний аккумулятор долго не понадобится, оставьте около половины заряда.\n\n## Место хранения\nВыберите прохладный ящик вдали от солнца. Не оставляйте аккумулятор в нагретой машине.",
+        "sourceUrl": "https://www.anker.com/ca/blogs/power-banks/how-long-does-a-power-bank-hold-a-charge",
+        "evidence": [
+          "charge it to about half full",
+          "out of direct sunlight",
+          "Avoid hot spots like cars or attics"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Совет Anker для длительного хранения литийионных аккумуляторов. Уточните режим в инструкции модели."
+      },
+      "receipt": {
+        "articleId": "gear-powerbank",
+        "url": "https://www.anker.com/ca/blogs/power-banks/how-long-does-a-power-bank-hold-a-charge",
+        "final": "https://www.anker.com/ca/blogs/power-banks/how-long-does-a-power-bank-hold-a-charge",
+        "status": 200,
+        "sha256": "f7fc1f452427f26e273fcd1ab996df649769f467ca14ea1110e40b3e63e4d084",
+        "file": "gear-powerbank.html",
+        "checks": [
+          [
+            "charge it to about half full",
+            true
+          ],
+          [
+            "out of direct sunlight",
+            true
+          ],
+          [
+            "Avoid hot spots like cars or attics",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "gear-tent",
+      "oldBodySha": "5001ffcd90d304bd86b6ec50dc39f862761f477e7e212a8dd469ec503d39d87d",
+      "newBodySha": "684e56578cac02410dcc08d9a68740722877b8720bc37f1b1d528e4e25805756",
+      "newSource": {
+        "articleId": "gear-tent",
+        "articleRevision": 56,
+        "proposedBody": "## После промывки\nМягко отожмите воду из ткани без скручивания.\n\n## Перед хранением\nРаспределите палатку по сушильной стойке, не подвешивая за углы. Уберите только полностью сухую ткань.",
+        "sourceUrl": "https://cascadedesigns.com/blogs/msr-gear-guides/how-to-wash-a-tent",
+        "evidence": [
+          "do not twist it out",
+          "drape it over a clothes-drying rack",
+          "Do not hang the tent by its corners",
+          "bone dry"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "MSR описывает уход после ручной мойки палатки и тента."
+      },
+      "receipt": {
+        "articleId": "gear-tent",
+        "url": "https://cascadedesigns.com/blogs/msr-gear-guides/how-to-wash-a-tent",
+        "final": "https://cascadedesigns.com/blogs/msr-gear-guides/how-to-wash-a-tent",
+        "status": 200,
+        "sha256": "44ea99fcaa22467936ffccc20c9abbe92c56653f9f981641090be2739e85d879",
+        "file": "gear-tent.html",
+        "checks": [
+          [
+            "do not twist it out",
+            true
+          ],
+          [
+            "drape it over a clothes-drying rack",
+            true
+          ],
+          [
+            "Do not hang the tent by its corners",
+            true
+          ],
+          [
+            "bone dry",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "gear-trekking-poles",
+      "oldBodySha": "5ac101746d665d7498c7268c2adb3b5fc0db35c3fc60065ec0cf7eb3b78cbe40",
+      "newBodySha": "ec9f9c5c8d6512d82088f46a729b0fe2834ab15684b7e9a768cb59762815c5a2",
+      "newSource": {
+        "articleId": "gear-trekking-poles",
+        "articleRevision": 56,
+        "proposedBody": "## После маршрута\nУ разборных телескопических палок LEKI разъедините секции и просушите трубки по отдельности.\n\n## Уход за секциями\nПротрите трубки сухой тканью. Не смазывайте их маслом или жиром.",
+        "sourceUrl": "https://www.leki.com/int/en/Poles/Service/Care-and-maintenance-of-poles",
+        "evidence": [
+          "separate segments and letting them dry",
+          "a dry cloth",
+          "do not use any lubricants, oils or fats"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Для телескопических LEKI. Складные палки с внутренним тросом требуют другого порядка ухода."
+      },
+      "receipt": {
+        "articleId": "gear-trekking-poles",
+        "url": "https://www.leki.com/int/en/Poles/Service/Care-and-maintenance-of-poles",
+        "final": "https://www.leki.com/int/en/Poles/Service/Care-and-maintenance-of-poles",
+        "status": 200,
+        "sha256": "fded4418e87659dcedc29bc839e17fec24b9e334c25a8e453e85cc1dc7b376a8",
+        "file": "gear-trekking-poles.html",
+        "checks": [
+          [
+            "separate segments and letting them dry",
+            true
+          ],
+          [
+            "a dry cloth",
+            true
+          ],
+          [
+            "do not use any lubricants, oils or fats",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "articleId": "gear-water-container",
+      "oldBodySha": "8af68ed9103421a24b73c6f4d3ba377b469403f9cd710366bbd22f2983ec09c3",
+      "newBodySha": "997c1ec65b3c395d58650eab99c273944528f4e2b5d4b55de8d2db6550a3021a",
+      "newSource": {
+        "articleId": "gear-water-container",
+        "articleRevision": 90,
+        "proposedBody": "## Трубка питьевой системы\nУ Osprey Hydraulics отсоедините шланг от резервуара и снимите клапан. Пройдите внутри шланга узким ёршиком.\n\n## Клапан\nСнимите силиконовую накладку. Промойте её и клапан тёплой мыльной водой, ополосните чистой прохладной водой. Просушите шланг и клапан при хорошей вентиляции.",
+        "sourceUrl": "https://www.osprey.com/gb/blog/post/how-to-clean-your-reservoir",
+        "evidence": [
+          "scrub the interior of the hose",
+          "silicone bite valve cover",
+          "warm soapy water",
+          "cool, clean water",
+          "well-ventilated area"
+        ],
+        "checkedOn": "2027-01-02",
+        "sourceLimit": "Только для питьевых систем Osprey со съёмным шлангом и разборным клапаном."
+      },
+      "receipt": {
+        "articleId": "gear-water-container",
+        "url": "https://www.osprey.com/gb/blog/post/how-to-clean-your-reservoir",
+        "final": "https://www.osprey.com/gb/blog/post/how-to-clean-your-reservoir",
+        "status": 200,
+        "sha256": "08e684c122cb8b54bb3f3c3e755beb4dc2c7ccc6ff055769974381abf78558b1",
+        "file": "gear-water-container.html",
+        "checks": [
+          [
+            "scrub the interior of the hose",
+            true
+          ],
+          [
+            "silicone bite valve cover",
+            true
+          ],
+          [
+            "warm soapy water",
+            true
+          ],
+          [
+            "cool, clean water",
+            true
+          ],
+          [
+            "well-ventilated area",
+            true
+          ]
+        ]
+      }
+    }
+  ],
+  "hold": [
+    {
+      "articleId": "gear-reflective",
+      "reason": "403 on independent direct PDF check; no bypass"
+    }
+  ],
+  "domainBindings": 2105,
+  "photoRecords": 1521,
+  "catalogSHA256": "a3c8763f5e86cbbae28a93e58dce7eae6883e7fa4453703f38f117377430ea50",
+  "scope": "6 practical gear bodies expanded with model-scoped care guidance, original content and reviewed sources preserved. No new legal, species-identification, safety guarantee or collection instructions."
+}

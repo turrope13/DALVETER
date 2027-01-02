@@ -1,0 +1,1 @@
+R237: six practical gear bodies expanded with independently verified model-specific manufacturer care sources. One candidate held after source 403. No photo changes; local 7/7 route checks; independent verification pending.
