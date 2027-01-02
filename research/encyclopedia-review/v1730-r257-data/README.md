@@ -1,0 +1,1 @@
+R257: ten original Commons photographs, seven exact bird taxa, three completed galleries. 1,634 photos/943 covers/297 complete galleries; 2,182 existing facts unchanged, revisions rebound. Original byte, license, author, visual and derivative checks. Local 7/7. No APK, no merge.

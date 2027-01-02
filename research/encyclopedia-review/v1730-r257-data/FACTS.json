@@ -1,0 +1,600 @@
+{
+  "revision": 257,
+  "photos": 1634,
+  "covers": 943,
+  "domainBindings": 2182,
+  "photoCounts": {
+    "3": 297,
+    "2": 97,
+    "1": 549,
+    "0": 65
+  },
+  "photoRecords": [
+    {
+      "articleId": "birds-great-crested-grebe",
+      "scientificName": "Podiceps cristatus",
+      "receipt": {
+        "index": 1,
+        "articleId": "birds-great-crested-grebe",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "5e635fd2e97443d3b393c5dc4576d19bfb059eccce1598c3e0c982327557f46c",
+        "originalSha1": "69bfe99cc8c7f3a75a3e9a0711d01b3a1987a2fc",
+        "originalBytes": 1693785,
+        "pageSha256": "76b094f5805d6b13c790b3ecbc12274839d4044baf04b5af6bd60ba8a7557484",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1308127267",
+        "derivativeSha256": "015a7fbb9378b371143ed669068e3f0144408cee83a3069ab0d27c4bd358378f",
+        "derivativeBytes": 164474,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-1.webp"
+      },
+      "source": {
+        "articleId": "birds-great-crested-grebe",
+        "scientificName": "Podiceps cristatus",
+        "title": "File:Two male grebes fighting for territory - Flickr - Berilyon.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Two_male_grebes_fighting_for_territory_-_Flickr_-_Berilyon.jpg",
+        "pageid": 196086418,
+        "oldid": 1308127267,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Two_male_grebes_fighting_for_territory_-_Flickr_-_Berilyon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Two_male_grebes_fighting_for_territory_-_Flickr_-_Berilyon.jpg/960px-Two_male_grebes_fighting_for_territory_-_Flickr_-_Berilyon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2560,
+        "height": 1707,
+        "size": 1693785,
+        "sha1": "69bfe99cc8c7f3a75a3e9a0711d01b3a1987a2fc",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "Berilyon",
+        "description": "Great Crested Grebe (Podiceps cristatus)"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/015a7fbb9378b371143ed669068e3f0144408cee83a3069ab0d27c4bd358378f.webp",
+        "sha256": "015a7fbb9378b371143ed669068e3f0144408cee83a3069ab0d27c4bd358378f",
+        "author": "Berilyon / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Two_male_grebes_fighting_for_territory_-_Flickr_-_Berilyon.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Two_male_grebes_fighting_for_territory_-_Flickr_-_Berilyon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Большая поганка: Две птицы на воде с расправленными крыльями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        25
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-great-crested-grebe",
+      "scientificName": "Podiceps cristatus",
+      "receipt": {
+        "index": 2,
+        "articleId": "birds-great-crested-grebe",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "f800bbae7969ddafd0a78debc773034fde572ff0da470b85688a11ed9ce6b320",
+        "originalSha1": "14134c50bbb1d9e4db27ef012636bf3e49dcd75f",
+        "originalBytes": 2396590,
+        "pageSha256": "8dbd63b40a1fbef4141b860fcff0b3a603e93e414cc3dbd33c50f0cacf04938c",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1220799313",
+        "derivativeSha256": "fcb44b1fdf5e6c9f7bf7709d1c604a08727d5599d13743a16b7b483126c7bf3d",
+        "derivativeBytes": 72840,
+        "dimensions": [
+          1600,
+          1070
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-2.webp"
+      },
+      "source": {
+        "articleId": "birds-great-crested-grebe",
+        "scientificName": "Podiceps cristatus",
+        "title": "File:Great Crested Grebe in Gajoldoba February 2026 by Tisha Mukherjee 13.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Crested_Grebe_in_Gajoldoba_February_2026_by_Tisha_Mukherjee_13.jpg",
+        "pageid": 186465293,
+        "oldid": 1220799313,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Great_Crested_Grebe_in_Gajoldoba_February_2026_by_Tisha_Mukherjee_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Great_Crested_Grebe_in_Gajoldoba_February_2026_by_Tisha_Mukherjee_13.jpg/960px-Great_Crested_Grebe_in_Gajoldoba_February_2026_by_Tisha_Mukherjee_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3632,
+        "height": 2430,
+        "size": 2396590,
+        "sha1": "14134c50bbb1d9e4db27ef012636bf3e49dcd75f",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Tisha Mukherjee",
+        "description": "Great Crested Grebe ( Podiceps cristatus , Podicipedidae , Podicipediformes ) in Gajoldoba , West Bengal, India."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/fcb44b1fdf5e6c9f7bf7709d1c604a08727d5599d13743a16b7b483126c7bf3d.webp",
+        "sha256": "fcb44b1fdf5e6c9f7bf7709d1c604a08727d5599d13743a16b7b483126c7bf3d",
+        "author": "Tisha Mukherjee / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Crested_Grebe_in_Gajoldoba_February_2026_by_Tisha_Mukherjee_13.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Great_Crested_Grebe_in_Gajoldoba_February_2026_by_Tisha_Mukherjee_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Большая поганка: Птица в полёте над водой, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        41,
+        36
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "birds-eider",
+      "scientificName": "Somateria mollissima",
+      "receipt": {
+        "index": 3,
+        "articleId": "birds-eider",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "03341060f60b618bfbdff78957d0a7c7da9669f3a3e1b16228992271d8701aa1",
+        "originalSha1": "344680324befdf415cf804b4f70e11b90f35c9b9",
+        "originalBytes": 4620402,
+        "pageSha256": "08367654de1869f4eae77a0d43280c34b176b53aa08c1886d7d1c64ad50b17a1",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1254725325",
+        "derivativeSha256": "c9ab5786eed8b4cd213f301d29dcc163b244f458bf73b7f92300d70c2cbbdad3",
+        "derivativeBytes": 214216,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-3.webp"
+      },
+      "source": {
+        "articleId": "birds-eider",
+        "scientificName": "Somateria mollissima",
+        "title": "File:Somateria mollissima (male), Streymoy.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Somateria_mollissima_(male),_Streymoy.jpg",
+        "pageid": 196517562,
+        "oldid": 1254725325,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Somateria_mollissima_%28male%29%2C_Streymoy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Somateria_mollissima_%28male%29%2C_Streymoy.jpg/960px-Somateria_mollissima_%28male%29%2C_Streymoy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5184,
+        "height": 3888,
+        "size": 4620402,
+        "sha1": "344680324befdf415cf804b4f70e11b90f35c9b9",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "Raf24~commonswiki",
+        "description": "Common eider on Streymor island"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/c9ab5786eed8b4cd213f301d29dcc163b244f458bf73b7f92300d70c2cbbdad3.webp",
+        "sha256": "c9ab5786eed8b4cd213f301d29dcc163b244f458bf73b7f92300d70c2cbbdad3",
+        "author": "Raf24~commonswiki / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Somateria_mollissima_(male),_Streymoy.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Somateria_mollissima_%28male%29%2C_Streymoy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Обыкновенная гага: Птица на камне, видна форма клюва и рисунок оперения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        25
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "birds-smew",
+      "scientificName": "Mergellus albellus",
+      "receipt": {
+        "index": 5,
+        "articleId": "birds-smew",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "f7d9a26a3b228e474fb020ad10d5aff69904ae62e8e6946090747e604694804c",
+        "originalSha1": "24638fbc2dabaa897bec467a8571a37bca268f2b",
+        "originalBytes": 756591,
+        "pageSha256": "68d07684ff5fe3a1816cf871b426c8beb770ed0dde62f0417a2de8e9bcc1a991",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1321210380",
+        "derivativeSha256": "2dd545f68e056dc1ef70b64c59f4f9ecf00f614be61fb3444e3164881e4dd9f1",
+        "derivativeBytes": 260556,
+        "dimensions": [
+          1600,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-5.webp"
+      },
+      "source": {
+        "articleId": "birds-smew",
+        "scientificName": "Mergellus albellus",
+        "title": "File:Mergellus albellus (female s2).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mergellus_albellus_(female_s2).jpg",
+        "pageid": 159411268,
+        "oldid": 1321210380,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Mergellus_albellus_%28female_s2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Mergellus_albellus_%28female_s2%29.jpg/960px-Mergellus_albellus_%28female_s2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2175,
+        "height": 2175,
+        "size": 756591,
+        "sha1": "24638fbc2dabaa897bec467a8571a37bca268f2b",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Alpsdake",
+        "description": "Female of Mergellus albellus in Toda River, Nagaoya, Aichi Prefecture, Japan."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/2dd545f68e056dc1ef70b64c59f4f9ecf00f614be61fb3444e3164881e4dd9f1.webp",
+        "sha256": "2dd545f68e056dc1ef70b64c59f4f9ecf00f614be61fb3444e3164881e4dd9f1",
+        "author": "Alpsdake / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mergellus_albellus_(female_s2).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Mergellus_albellus_%28female_s2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Луток: Самки на воде; одна расправила крылья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        32
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "birds-shelduck",
+      "scientificName": "Tadorna tadorna",
+      "receipt": {
+        "index": 7,
+        "articleId": "birds-shelduck",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "a0910d89d674c80a8b10988207bd81d4ff1db7ee420d3a45e12f8176c0ead275",
+        "originalSha1": "faba8000504101274fa5cf3b217ba79a6a12beb3",
+        "originalBytes": 9536453,
+        "pageSha256": "4547c62377d0cda3fc6a88ee2d275e4c37f56d339d423890e8aedf490e78de5c",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1290143092",
+        "derivativeSha256": "55b5a8b2adbe01f3605fcb2e2c270a6110c627faf5b48805bbe3134a4eace21d",
+        "derivativeBytes": 286010,
+        "dimensions": [
+          1600,
+          1065
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-7.webp"
+      },
+      "source": {
+        "articleId": "birds-shelduck",
+        "scientificName": "Tadorna tadorna",
+        "title": "File:Bergeend 8031 16-4-2026.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bergeend_8031_16-4-2026.jpg",
+        "pageid": 201838856,
+        "oldid": 1290143092,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Bergeend_8031_16-4-2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Bergeend_8031_16-4-2026.jpg/960px-Bergeend_8031_16-4-2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3514,
+        "height": 2340,
+        "size": 9536453,
+        "sha1": "faba8000504101274fa5cf3b217ba79a6a12beb3",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Fred Twisk",
+        "description": "Common Shelduck (Tadorna tadorna) Schiermonnikoog."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/55b5a8b2adbe01f3605fcb2e2c270a6110c627faf5b48805bbe3134a4eace21d.webp",
+        "sha256": "55b5a8b2adbe01f3605fcb2e2c270a6110c627faf5b48805bbe3134a4eace21d",
+        "author": "Fred Twisk / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bergeend_8031_16-4-2026.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Bergeend_8031_16-4-2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пеганка: Две птицы на берегу, хорошо видны окраска и ноги.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        34
+      ],
+      "globalNearestDHash": 18
+    },
+    {
+      "articleId": "birds-shelduck",
+      "scientificName": "Tadorna tadorna",
+      "receipt": {
+        "index": 9,
+        "articleId": "birds-shelduck",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "e31c6a3692a2367c391ba5e099ae3c2614807835be41315cd5568fa483aa97a3",
+        "originalSha1": "036eecf0e7be8a7b26a6aebddb6d0cf1caccf7c5",
+        "originalBytes": 2738602,
+        "pageSha256": "1b661efe2bd48c90eec4997addba94b0f3d89fa05ed46455bc830e09a2c43b29",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1326964909",
+        "derivativeSha256": "cd8400c39d0a34fc2a67078f12a27fe9511366dd72b75e4d1a0863699ea25245",
+        "derivativeBytes": 189644,
+        "dimensions": [
+          1374,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-9.webp"
+      },
+      "source": {
+        "articleId": "birds-shelduck",
+        "scientificName": "Tadorna tadorna",
+        "title": "File:Tadorna tadorna 3.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tadorna_tadorna_3.jpg",
+        "pageid": 12779277,
+        "oldid": 1326964909,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Tadorna_tadorna_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Tadorna_tadorna_3.jpg/960px-Tadorna_tadorna_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2136,
+        "height": 2488,
+        "size": 2738602,
+        "sha1": "036eecf0e7be8a7b26a6aebddb6d0cf1caccf7c5",
+        "mime": "image/jpeg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "author": "Tony Hisgett from Birmingham, UK",
+        "description": "Tadorna tadorna"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/cd8400c39d0a34fc2a67078f12a27fe9511366dd72b75e4d1a0863699ea25245.webp",
+        "sha256": "cd8400c39d0a34fc2a67078f12a27fe9511366dd72b75e4d1a0863699ea25245",
+        "author": "Tony Hisgett from Birmingham, UK / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tadorna_tadorna_3.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Tadorna_tadorna_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Пеганка: Птица на воде, ракурс спереди и сверху.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        24,
+        32
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "birds-oystercatcher",
+      "scientificName": "Haematopus ostralegus",
+      "receipt": {
+        "index": 10,
+        "articleId": "birds-oystercatcher",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "3b6ffa8bdb2bd9999929a0c9e16b63dad5116bccd364218034f4a5d4ac76dee1",
+        "originalSha1": "b3b0ddf66f15ac348aa4f4d49c356c43fa433ebb",
+        "originalBytes": 1241857,
+        "pageSha256": "f5bfc3fefa7b72ebc73e687c474520ffc13a1d53928146bea45c63725e75a729",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1306899422",
+        "derivativeSha256": "864e75921fb71f4628b9b4ca36adedef2924664b87a770dc6f248cac11632109",
+        "derivativeBytes": 124718,
+        "dimensions": [
+          1600,
+          1068
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-10.webp"
+      },
+      "source": {
+        "articleId": "birds-oystercatcher",
+        "scientificName": "Haematopus ostralegus",
+        "title": "File:Haematopus ostralegus (iNaturalist 208421356).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_(iNaturalist_208421356).jpg",
+        "pageid": 203585910,
+        "oldid": 1306899422,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Haematopus_ostralegus_%28iNaturalist_208421356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Haematopus_ostralegus_%28iNaturalist_208421356%29.jpg/960px-Haematopus_ostralegus_%28iNaturalist_208421356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1790,
+        "height": 1195,
+        "size": 1241857,
+        "sha1": "b3b0ddf66f15ac348aa4f4d49c356c43fa433ebb",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "amirekul",
+        "description": "Haematopus ostralegus ."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/864e75921fb71f4628b9b4ca36adedef2924664b87a770dc6f248cac11632109.webp",
+        "sha256": "864e75921fb71f4628b9b4ca36adedef2924664b87a770dc6f248cac11632109",
+        "author": "amirekul / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_(iNaturalist_208421356).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Haematopus_ostralegus_%28iNaturalist_208421356%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Кулик-сорока: Птица в полёте, виден рисунок крыла.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        34
+      ],
+      "globalNearestDHash": 12
+    },
+    {
+      "articleId": "birds-oystercatcher",
+      "scientificName": "Haematopus ostralegus",
+      "receipt": {
+        "index": 12,
+        "articleId": "birds-oystercatcher",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "10c60d4613bc7f4d220b8a3ca25d875ebeb93ed3bb48bccc7fa4e18835902677",
+        "originalSha1": "27bcff80eca72e34db1c089fa5d84e475a83ed01",
+        "originalBytes": 1469503,
+        "pageSha256": "3e811f40353565179ab34099b41ccf974fc41a38e7f833558fb27e1f178389af",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1290669667",
+        "derivativeSha256": "1c5db701075a96cffd934469d066f7805ae3d1a26aec2aabd9cf73111d81993d",
+        "derivativeBytes": 304266,
+        "dimensions": [
+          1600,
+          1202
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-12.webp"
+      },
+      "source": {
+        "articleId": "birds-oystercatcher",
+        "scientificName": "Haematopus ostralegus",
+        "title": "File:Haematopus ostralegus Oulu 20260511 05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_Oulu_20260511_05.jpg",
+        "pageid": 191861589,
+        "oldid": 1290669667,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Haematopus_ostralegus_Oulu_20260511_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Haematopus_ostralegus_Oulu_20260511_05.jpg/960px-Haematopus_ostralegus_Oulu_20260511_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2700,
+        "height": 2028,
+        "size": 1469503,
+        "sha1": "27bcff80eca72e34db1c089fa5d84e475a83ed01",
+        "mime": "image/jpeg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "author": "Estormiz",
+        "description": "Eurasian Oystercatcher in the Pokkinen Park in Oulu."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/1c5db701075a96cffd934469d066f7805ae3d1a26aec2aabd9cf73111d81993d.webp",
+        "sha256": "1c5db701075a96cffd934469d066f7805ae3d1a26aec2aabd9cf73111d81993d",
+        "author": "Estormiz / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_Oulu_20260511_05.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Haematopus_ostralegus_Oulu_20260511_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Кулик-сорока: Птица на берегу, вид сбоку, чётко видны клюв и ноги.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        36,
+        30
+      ],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "birds-ringed-plover",
+      "scientificName": "Charadrius hiaticula",
+      "receipt": {
+        "index": 15,
+        "articleId": "birds-ringed-plover",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "d89968a1765a7f772e227771837e1c720258aa4c437bcbdccf7f203156aded58",
+        "originalSha1": "c71bbf0f3ccda194c7a2457160d8bbfadbebda95",
+        "originalBytes": 3630979,
+        "pageSha256": "7cb52927b71e862ed4659444333cd09a009ab82175bbfd9389ae3d7e82586785",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1169382258",
+        "derivativeSha256": "07e2e77ab539ed697f1a57c12959fd42da0249d4db954626f76b24071743d22f",
+        "derivativeBytes": 98982,
+        "dimensions": [
+          1600,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-15.webp"
+      },
+      "source": {
+        "articleId": "birds-ringed-plover",
+        "scientificName": "Charadrius hiaticula",
+        "title": "File:Sieweczka obrożna.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sieweczka_obro%C5%BCna.jpg",
+        "pageid": 180008285,
+        "oldid": 1169382258,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Sieweczka_obro%C5%BCna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Sieweczka_obro%C5%BCna.jpg/960px-Sieweczka_obro%C5%BCna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3036,
+        "height": 3036,
+        "size": 3630979,
+        "sha1": "c71bbf0f3ccda194c7a2457160d8bbfadbebda95",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "Aneta p",
+        "description": "Common ringed plover (Charadrius hiaticula) feeding in a wash margin, Beka Reserve, September 2024"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/07e2e77ab539ed697f1a57c12959fd42da0249d4db954626f76b24071743d22f.webp",
+        "sha256": "07e2e77ab539ed697f1a57c12959fd42da0249d4db954626f76b24071743d22f",
+        "author": "Aneta p / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sieweczka_obro%C5%BCna.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Sieweczka_obro%C5%BCna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Галстучник: Птица сбоку, чёткий рисунок лица и груди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "birds-little-ringed-plover",
+      "scientificName": "Charadrius dubius",
+      "receipt": {
+        "index": 17,
+        "articleId": "birds-little-ringed-plover",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "f372fde56f86f59205f4325f0afc4da12520ffc3d2446b9907f7529dc9d825e4",
+        "originalSha1": "01d33347b7e7a02c16015ff8205203630c39c671",
+        "originalBytes": 2143251,
+        "pageSha256": "075c1f03687c213db888f1582c73a5b629dc8243cdae0d4c2aa5e7471d0aacd9",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1120238606",
+        "derivativeSha256": "db56dae4c049adcc9d5e6da587e1fd86053ac42eb7aaa24d6794aee794413b06",
+        "derivativeBytes": 103474,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-17.webp"
+      },
+      "source": {
+        "articleId": "birds-little-ringed-plover",
+        "scientificName": "Charadrius dubius",
+        "title": "File:Charadrius dubius056.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charadrius_dubius056.jpg",
+        "pageid": 154927906,
+        "oldid": 1120238606,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Charadrius_dubius056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Charadrius_dubius056.jpg/960px-Charadrius_dubius056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5472,
+        "height": 3648,
+        "size": 2143251,
+        "sha1": "01d33347b7e7a02c16015ff8205203630c39c671",
+        "mime": "image/jpeg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "author": "Zerocool.marko",
+        "description": "The Fauna of the Peštersko polјe Special Nature Reserve"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/db56dae4c049adcc9d5e6da587e1fd86053ac42eb7aaa24d6794aee794413b06.webp",
+        "sha256": "db56dae4c049adcc9d5e6da587e1fd86053ac42eb7aaa24d6794aee794413b06",
+        "author": "Zerocool.marko / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charadrius_dubius056.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Charadrius_dubius056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Малый зуёк: Птица у воды на галечном берегу, вид спереди и сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        31
+      ],
+      "globalNearestDHash": 14
+    }
+  ],
+  "catalogSHA256": "4a479af989bc64f9f367377b9b072f1fd9021fcfca9a6a3f7c1b2028715b2817",
+  "creditSHA256": "70fb08344c2b57dac5def993d7cb51c6bff742d4c496c015c7467ff2e97be933",
+  "scope": "Ten genuine Commons photographs for seven exact taxa; one near dHash=12 visually reviewed against an unrelated bear photo. No current occurrence or geographic inferences."
+}
