@@ -1,0 +1,517 @@
+{
+  "revision": 144,
+  "photos": 1087,
+  "covers": 857,
+  "factsTotal": 1264,
+  "photoCounts": {
+    "3": 88,
+    "2": 54,
+    "1": 715,
+    "0": 151
+  },
+  "photoRecords": [
+    {
+      "index": 15,
+      "articleId": "birds-great-grey-owl",
+      "photoId": 205267375,
+      "exactPhotoMetadata": {
+        "articleId": "birds-great-grey-owl",
+        "scientificName": "Strix nebulosa",
+        "taxonId": 19890,
+        "photoId": 205267375,
+        "photoSource": "https://www.inaturalist.org/photos/205267375",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/205267375/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/205267375/original.jpg",
+        "width": 1366,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Бородатая неясыть крупным планом.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "5c7f100bc2feb4ef70294f33e259aba0b16286d2c110b37bf98de9ded1dc3ad1",
+        "previewDimensions": [
+          333,
+          500
+        ],
+        "previewDHash": "632551c7e3f3b327",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "bf1e36cdf320d8123676668c44a1807b0662506c274a477945a2ebf28eadd6d1"
+      },
+      "receipt": {
+        "articleId": "birds-great-grey-owl",
+        "index": 15,
+        "photoId": 205267375,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2015743,
+        "originalSHA1": "fdf7bf121af7cd81c0550543fbf8bb2ef9a7cfac",
+        "originalSHA256": "36a58fbacc08965d4a9dc7bf51d16c6f18c64132f6c77aa6a7b2c7188c51e7c9",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          1366,
+          2048
+        ],
+        "derivativeDimensions": [
+          1067,
+          1600
+        ],
+        "derivativeBytes": 305106,
+        "derivativeSha256": "1c4efd56c0377be672dc7866eda232b4a2c05e8d7479924fb5a23e27d68c34b3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1c4efd56c0377be672dc7866eda232b4a2c05e8d7479924fb5a23e27d68c34b3",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/1c4efd56c0377be672dc7866eda232b4a2c05e8d7479924fb5a23e27d68c34b3.webp",
+        "sha256": "1c4efd56c0377be672dc7866eda232b4a2c05e8d7479924fb5a23e27d68c34b3",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/205267375",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/205267375/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Бородатая неясыть: Бородатая неясыть крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 16,
+      "articleId": "birds-sparrowhawk",
+      "photoId": 19906041,
+      "exactPhotoMetadata": {
+        "articleId": "birds-sparrowhawk",
+        "scientificName": "Accipiter nisus",
+        "taxonId": 5106,
+        "photoId": 19906041,
+        "photoSource": "https://www.inaturalist.org/photos/19906041",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paul Lewis, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/19906041/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/19906041/original.jpg",
+        "width": 2048,
+        "height": 1404,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Перепелятник в профиль на ветке.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c3f4284133ce6bd5d9df00901d6ccff0c9be084cdeea37783fd877a72daf289d",
+        "previewDimensions": [
+          500,
+          343
+        ],
+        "previewDHash": "e6d4b4939292350d",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "bf1e36cdf320d8123676668c44a1807b0662506c274a477945a2ebf28eadd6d1"
+      },
+      "receipt": {
+        "articleId": "birds-sparrowhawk",
+        "index": 16,
+        "photoId": 19906041,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1015372,
+        "originalSHA1": "e004c7b46062159bd039993e1b27dcb7c9ac26ac",
+        "originalSHA256": "505cfdeee05e2bebbf0900f00812d7a1e28f195bff82e369e1ed5978f4b75b4c",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          2048,
+          1404
+        ],
+        "derivativeDimensions": [
+          1600,
+          1097
+        ],
+        "derivativeBytes": 244026,
+        "derivativeSha256": "8ac1616c530005385293b96481c22ef9b9879b3e3e54bd5eb2cad1e52d23875c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8ac1616c530005385293b96481c22ef9b9879b3e3e54bd5eb2cad1e52d23875c",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/8ac1616c530005385293b96481c22ef9b9879b3e3e54bd5eb2cad1e52d23875c.webp",
+        "sha256": "8ac1616c530005385293b96481c22ef9b9879b3e3e54bd5eb2cad1e52d23875c",
+        "author": "Paul Lewis / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/19906041",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/19906041/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Перепелятник: Перепелятник в профиль на ветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 17,
+      "articleId": "birds-blackbird",
+      "photoId": 186757278,
+      "exactPhotoMetadata": {
+        "articleId": "birds-blackbird",
+        "scientificName": "Turdus merula",
+        "taxonId": 12716,
+        "photoId": 186757278,
+        "photoSource": "https://www.inaturalist.org/photos/186757278",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Codrin Bucur, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/186757278/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/186757278/original.jpeg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "description": "Чёрный дрозд, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "571a9ec1ece06bbfc500146ee6fbc35a4b67b8c6e47314cf79bd0412cbdcfc10",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "99d3e66666e5e0e0",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "bf1e36cdf320d8123676668c44a1807b0662506c274a477945a2ebf28eadd6d1"
+      },
+      "receipt": {
+        "articleId": "birds-blackbird",
+        "index": 17,
+        "photoId": 186757278,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2312194,
+        "originalSHA1": "13a3f436be8d316ac1094a04b46507a8685d024c",
+        "originalSHA256": "f19d481492ef167aa16d067c45b3b7283210dcb15c6f7d1e6f5b6593ce959b23",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 146004,
+        "derivativeSha256": "a7872c1ffa8d9f273d2943e50cd72ad6128b3a27f9d2ae257e67b6fd13b4382b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a7872c1ffa8d9f273d2943e50cd72ad6128b3a27f9d2ae257e67b6fd13b4382b",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a7872c1ffa8d9f273d2943e50cd72ad6128b3a27f9d2ae257e67b6fd13b4382b.webp",
+        "sha256": "a7872c1ffa8d9f273d2943e50cd72ad6128b3a27f9d2ae257e67b6fd13b4382b",
+        "author": "Codrin Bucur / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/186757278",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/186757278/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Чёрный дрозд: Чёрный дрозд, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/6aebd0ad4b9013eab42eed312990dbfeaea4edd1f4867702efc9c6c714683ff0.webp",
+            "sha256": "6aebd0ad4b9013eab42eed312990dbfeaea4edd1f4867702efc9c6c714683ff0",
+            "author": "Musicaline / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turdus_merula_1294.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Turdus_merula_1294.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Чёрный дрозд, вид сбоку.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 115,
+      "articleId": "birds-great-grey-owl",
+      "photoId": 4754477,
+      "exactPhotoMetadata": {
+        "articleId": "birds-great-grey-owl",
+        "scientificName": "Strix nebulosa",
+        "taxonId": 19890,
+        "photoId": 4754477,
+        "photoSource": "https://www.inaturalist.org/photos/4754477",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Nigel Voaden, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/4754477/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/4754477/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Бородатая неясыть на стволе.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "37c2e9896f85ae110a8ea49b5a3c516571b36f5f27c566561d028c2e73c550a9",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "726a7a7232343633",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "bf1e36cdf320d8123676668c44a1807b0662506c274a477945a2ebf28eadd6d1"
+      },
+      "receipt": {
+        "articleId": "birds-great-grey-owl",
+        "index": 15,
+        "photoId": 4754477,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2407140,
+        "originalSHA1": "bdb41a67d34a3f6ffc23b1fffa45f1703ce172d3",
+        "originalSHA256": "c206737719deb26cf671a38ed0f306b1f09ac631ab00bf3d93dc6699a604168f",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 264296,
+        "derivativeSha256": "72a17334d1e0b87c57b60dc61d4e80cde5e09babd8e683520d572829feabece6",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "72a17334d1e0b87c57b60dc61d4e80cde5e09babd8e683520d572829feabece6",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/72a17334d1e0b87c57b60dc61d4e80cde5e09babd8e683520d572829feabece6.webp",
+        "sha256": "72a17334d1e0b87c57b60dc61d4e80cde5e09babd8e683520d572829feabece6",
+        "author": "Nigel Voaden / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/4754477",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/4754477/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Бородатая неясыть: Бородатая неясыть на стволе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 116,
+      "articleId": "birds-sparrowhawk",
+      "photoId": 472741648,
+      "exactPhotoMetadata": {
+        "articleId": "birds-sparrowhawk",
+        "scientificName": "Accipiter nisus",
+        "taxonId": 5106,
+        "photoId": 472741648,
+        "photoSource": "https://www.inaturalist.org/photos/472741648",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/472741648/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/472741648/original.jpg",
+        "width": 2048,
+        "height": 1638,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Голова перепелятника крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b5b66e118ee70ddecbb312933bc595eb9bee616a142b1ea2f5f2976b79a0ddce",
+        "previewDimensions": [
+          500,
+          400
+        ],
+        "previewDHash": "a9d999187258faf2",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "bf1e36cdf320d8123676668c44a1807b0662506c274a477945a2ebf28eadd6d1"
+      },
+      "receipt": {
+        "articleId": "birds-sparrowhawk",
+        "index": 16,
+        "photoId": 472741648,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2259629,
+        "originalSHA1": "aa4cb64e0ca5f4474d4c9361bd6f64d6108df792",
+        "originalSHA256": "c6d6d25eba134c53869af3cdb98fbc5d5f0f0d248d4bac3cc9efa5ae1f6a534f",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          2048,
+          1638
+        ],
+        "derivativeDimensions": [
+          1600,
+          1280
+        ],
+        "derivativeBytes": 253234,
+        "derivativeSha256": "8438d7cdf7aab2587c996d16e97a050ccb79ed2db63d5eb44d432c335e6fe4ad",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8438d7cdf7aab2587c996d16e97a050ccb79ed2db63d5eb44d432c335e6fe4ad",
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/8438d7cdf7aab2587c996d16e97a050ccb79ed2db63d5eb44d432c335e6fe4ad.webp",
+        "sha256": "8438d7cdf7aab2587c996d16e97a050ccb79ed2db63d5eb44d432c335e6fe4ad",
+        "author": "Alexis Tinker-Tsavalas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/472741648",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/472741648/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Перепелятник: Голова перепелятника крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 117,
+      "articleId": "birds-blackbird",
+      "photoId": 31623386,
+      "exactPhotoMetadata": {
+        "articleId": "birds-blackbird",
+        "scientificName": "Turdus merula",
+        "taxonId": 12716,
+        "photoId": 31623386,
+        "photoSource": "https://www.inaturalist.org/photos/31623386",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/31623386/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/31623386/original.jpeg",
+        "width": 2048,
+        "height": 1538,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "description": "Чёрный дрозд спереди.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "94b1df424cbd31f7f66850e899d0d8eb16062ace402db13ef4aff01ace7a6d63",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "d8b80b0f1f0f63f3",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "bf1e36cdf320d8123676668c44a1807b0662506c274a477945a2ebf28eadd6d1"
+      },
+      "receipt": {
+        "articleId": "birds-blackbird",
+        "index": 17,
+        "photoId": 31623386,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1578980,
+        "originalSHA1": "43466d09c17bbbb294b7ca35ae35e4665923265b",
+        "originalSHA256": "0a9c55bc8e39730cdbfddb16212ff5a19f4afff7f846847fad90f8de257c83f6",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          2048,
+          1538
+        ],
+        "derivativeDimensions": [
+          1600,
+          1202
+        ],
+        "derivativeBytes": 122294,
+        "derivativeSha256": "df92fee748631b1e69846230d8dd7d656ab01a72007569a2c59c577be3e04d9b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "df92fee748631b1e69846230d8dd7d656ab01a72007569a2c59c577be3e04d9b",
+      "dHashDistances": [
+        33,
+        24
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/df92fee748631b1e69846230d8dd7d656ab01a72007569a2c59c577be3e04d9b.webp",
+        "sha256": "df92fee748631b1e69846230d8dd7d656ab01a72007569a2c59c577be3e04d9b",
+        "author": "Alexis Tinker-Tsavalas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/31623386",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/31623386/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Чёрный дрозд: Чёрный дрозд спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "retiredLowResolutionPhotos": [
+    {
+      "articleId": "birds-great-grey-owl",
+      "assetPath": "knowledge/photos/a979f23cbf7161b1e098be8938b6c5325d13da1e5c7b2293a6af4409f1f53ac4.webp",
+      "sha256": "a979f23cbf7161b1e098be8938b6c5325d13da1e5c7b2293a6af4409f1f53ac4",
+      "credit": {
+        "author": "Dion Art",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%D1%82%D0%B0%D1%8F_%D0%BD%D0%B5%D1%8F%D1%81%D1%8B%D1%82%D1%8C_%28Strix_nebulosa%2C_m%29%2C_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%D1%82%D0%B0%D1%8F_%D0%BD%D0%B5%D1%8F%D1%81%D1%8B%D1%82%D1%8C_%28Strix_nebulosa%2C_m%29%2C_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Бородатая неясыть (Strix nebulosa). Бородатая неясыть (Strix nebulosa, m), Ботанический сад.jpg",
+        "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/a979f23cbf7161b1e098be8938b6c5325d13da1e5c7b2293a6af4409f1f53ac4.webp",
+        "sha256": "a979f23cbf7161b1e098be8938b6c5325d13da1e5c7b2293a6af4409f1f53ac4"
+      },
+      "priorDimensions": [
+        500,
+        660
+      ]
+    },
+    {
+      "articleId": "birds-sparrowhawk",
+      "assetPath": "knowledge/photos/ff38a904ddfe2b365bd17720df9caa29b54eac6c654e22ebd89fffffa99d2e85.webp",
+      "sha256": "ff38a904ddfe2b365bd17720df9caa29b54eac6c654e22ebd89fffffa99d2e85",
+      "credit": {
+        "author": "Dion Art",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%AF%D1%81%D1%82%D1%80%D0%B5%D0%B1-%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%B5%D0%BB%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%28Accipiter_nisus%2C_m%29%2C_%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/%D0%AF%D1%81%D1%82%D1%80%D0%B5%D0%B1-%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%B5%D0%BB%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%28Accipiter_nisus%2C_m%29%2C_%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Перепелятник (Accipiter nisus). Ястреб-перепелятник (Accipiter nisus, m), Измайловский парк.jpg",
+        "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/ff38a904ddfe2b365bd17720df9caa29b54eac6c654e22ebd89fffffa99d2e85.webp",
+        "sha256": "ff38a904ddfe2b365bd17720df9caa29b54eac6c654e22ebd89fffffa99d2e85"
+      },
+      "priorDimensions": [
+        500,
+        744
+      ]
+    },
+    {
+      "articleId": "birds-blackbird",
+      "assetPath": "knowledge/photos/5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931.webp",
+      "sha256": "5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931",
+      "credit": {
+        "author": "Kahvilokki",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20190722%20Turdus%20Merula%2002.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/20190722_Turdus_Merula_02.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Чёрный дрозд. Turdus merula. Файл Wikimedia «20190722 Turdus Merula 02.jpg».",
+        "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
+        "identityReviewed": true,
+        "sha256": "5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931",
+        "assetPath": "knowledge/photos/5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931.webp"
+      },
+      "priorDimensions": [
+        1024,
+        576
+      ]
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review; no locations, source metadata upstream SHA1 unavailable."
+}

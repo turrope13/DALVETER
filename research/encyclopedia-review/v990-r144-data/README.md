@@ -1,0 +1,1 @@
+R144 candidate: Six distinct open-license bird originals replace three low-resolution covers. Three exact superseded assets are retired via REMOVED.json after verification; prior historical hashes and high-quality blackbird companion preserved. All 1264 facts preserved. No APK.

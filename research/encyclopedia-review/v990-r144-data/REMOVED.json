@@ -1,0 +1,65 @@
+[
+  {
+    "articleId": "birds-great-grey-owl",
+    "assetPath": "knowledge/photos/a979f23cbf7161b1e098be8938b6c5325d13da1e5c7b2293a6af4409f1f53ac4.webp",
+    "sha256": "a979f23cbf7161b1e098be8938b6c5325d13da1e5c7b2293a6af4409f1f53ac4",
+    "credit": {
+      "author": "Dion Art",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%D1%82%D0%B0%D1%8F_%D0%BD%D0%B5%D1%8F%D1%81%D1%8B%D1%82%D1%8C_%28Strix_nebulosa%2C_m%29%2C_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%D1%82%D0%B0%D1%8F_%D0%BD%D0%B5%D1%8F%D1%81%D1%8B%D1%82%D1%8C_%28Strix_nebulosa%2C_m%29%2C_%D0%91%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4.jpg",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Бородатая неясыть (Strix nebulosa). Бородатая неясыть (Strix nebulosa, m), Ботанический сад.jpg",
+      "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+      "identityReviewed": true,
+      "assetPath": "knowledge/photos/a979f23cbf7161b1e098be8938b6c5325d13da1e5c7b2293a6af4409f1f53ac4.webp",
+      "sha256": "a979f23cbf7161b1e098be8938b6c5325d13da1e5c7b2293a6af4409f1f53ac4"
+    },
+    "priorDimensions": [
+      500,
+      660
+    ]
+  },
+  {
+    "articleId": "birds-sparrowhawk",
+    "assetPath": "knowledge/photos/ff38a904ddfe2b365bd17720df9caa29b54eac6c654e22ebd89fffffa99d2e85.webp",
+    "sha256": "ff38a904ddfe2b365bd17720df9caa29b54eac6c654e22ebd89fffffa99d2e85",
+    "credit": {
+      "author": "Dion Art",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%AF%D1%81%D1%82%D1%80%D0%B5%D0%B1-%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%B5%D0%BB%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%28Accipiter_nisus%2C_m%29%2C_%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/%D0%AF%D1%81%D1%82%D1%80%D0%B5%D0%B1-%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%B5%D0%BB%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%28Accipiter_nisus%2C_m%29%2C_%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA.jpg",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Перепелятник (Accipiter nisus). Ястреб-перепелятник (Accipiter nisus, m), Измайловский парк.jpg",
+      "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+      "identityReviewed": true,
+      "assetPath": "knowledge/photos/ff38a904ddfe2b365bd17720df9caa29b54eac6c654e22ebd89fffffa99d2e85.webp",
+      "sha256": "ff38a904ddfe2b365bd17720df9caa29b54eac6c654e22ebd89fffffa99d2e85"
+    },
+    "priorDimensions": [
+      500,
+      744
+    ]
+  },
+  {
+    "articleId": "birds-blackbird",
+    "assetPath": "knowledge/photos/5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931.webp",
+    "sha256": "5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931",
+    "credit": {
+      "author": "Kahvilokki",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20190722%20Turdus%20Merula%2002.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/20190722_Turdus_Merula_02.jpg",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Чёрный дрозд. Turdus merula. Файл Wikimedia «20190722 Turdus Merula 02.jpg».",
+      "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
+      "identityReviewed": true,
+      "sha256": "5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931",
+      "assetPath": "knowledge/photos/5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931.webp"
+    },
+    "priorDimensions": [
+      1024,
+      576
+    ]
+  }
+]
