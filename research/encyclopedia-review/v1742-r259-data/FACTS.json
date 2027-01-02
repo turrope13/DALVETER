@@ -1,0 +1,447 @@
+{
+  "revision": 259,
+  "photos": 1657,
+  "covers": 948,
+  "domainBindings": 2182,
+  "photoCounts": {
+    "3": 300,
+    "2": 109,
+    "1": 539,
+    "0": 60
+  },
+  "photoRecords": [
+    {
+      "articleId": "guides-fishing-spin",
+      "receipt": {
+        "index": 2,
+        "articleId": "guides-fishing-spin",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "d91089a4ff3ab8d3a55040b6934e306d654519ddf91053d3216a65ada163df46",
+        "originalSha1": "5e282b741ba1ca6af257557aba4186a7e9ac1b45",
+        "originalBytes": 2653680,
+        "pageSha256": "3c5d93fa33b57cbb393467797799018a3059caa8eeb81afb66f1e16b9546baa9",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1255049889",
+        "derivativeSha256": "2867a2cc22d50925885648d9f73d7fbcd959576beccf85f69352e0995ba52966",
+        "derivativeBytes": 144536,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-2.webp"
+      },
+      "source": {
+        "articleId": "guides-fishing-spin",
+        "title": "File:Fishing-spinning-reel.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing-spinning-reel.JPG",
+        "pageid": 7298035,
+        "oldid": 1255049889,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Fishing-spinning-reel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 3072,
+        "height": 2304,
+        "size": 2653680,
+        "sha1": "5e282b741ba1ca6af257557aba4186a7e9ac1b45",
+        "mime": "image/jpeg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "author": "Jonathan Ewen & Stephen Ewen",
+        "description": "Example of a spining reel. Model: Pflueger President Spinning Reel 10 Bearing 6735X"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/2867a2cc22d50925885648d9f73d7fbcd959576beccf85f69352e0995ba52966.webp",
+        "sha256": "2867a2cc22d50925885648d9f73d7fbcd959576beccf85f69352e0995ba52966",
+        "author": "Jonathan Ewen & Stephen Ewen / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing-spinning-reel.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Fishing-spinning-reel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Фото снаряжения. Пример безынерционной катушки, установленной на удилище. Не является рекомендацией конкретной модели или подтверждением разрешённости применения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "guides-fishing-spin",
+      "receipt": {
+        "index": 0,
+        "articleId": "guides-fishing-spin",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "ddd961096e1f9f431fb3725ed3acdcd319d173db6ea3d8d48f76a276ff3f897f",
+        "originalSha1": "22c7203d5e6c52f0acdcdf3196b157422994b139",
+        "originalBytes": 1785257,
+        "pageSha256": "51b694e4d64c19019d6a57c2b6ce1c3e338d33281eec78c2d309db014ee08f1f",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1253399425",
+        "derivativeSha256": "7c6e68699a85b33145d221a33ef605ce75036505e5a1a4daf23aac947337ff72",
+        "derivativeBytes": 66588,
+        "dimensions": [
+          1200,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-0.webp"
+      },
+      "source": {
+        "articleId": "guides-fishing-spin",
+        "title": "File:A spinning reel on a rod.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_spinning_reel_on_a_rod.jpg",
+        "pageid": 181803762,
+        "oldid": 1253399425,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/A_spinning_reel_on_a_rod.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 3000,
+        "height": 4000,
+        "size": 1785257,
+        "sha1": "22c7203d5e6c52f0acdcdf3196b157422994b139",
+        "mime": "image/jpeg",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "author": "JaredMcKenzie",
+        "description": "Picture of a spinning reel that's installed on a fishing rod"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/7c6e68699a85b33145d221a33ef605ce75036505e5a1a4daf23aac947337ff72.webp",
+        "sha256": "7c6e68699a85b33145d221a33ef605ce75036505e5a1a4daf23aac947337ff72",
+        "author": "JaredMcKenzie / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_spinning_reel_on_a_rod.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/A_spinning_reel_on_a_rod.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Фото снаряжения. Пример другого комплекта: катушка и крепление к рукояти. Не является рекомендацией конкретной модели или подтверждением разрешённости применения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        27
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "guides-fishing-bottom",
+      "receipt": {
+        "index": 1,
+        "articleId": "guides-fishing-bottom",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "ff575da88af270156c5bef7d99613158383fa077457c55a330e2e9ba4fdb54a1",
+        "originalSha1": "2f56849a16b88d41681b2a85276a353177b9fced",
+        "originalBytes": 2080027,
+        "pageSha256": "e0a14494add0a8ab7905247481d003d528ea465aac5770c52a92dd94ec5b6e75",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1161598981",
+        "derivativeSha256": "3cdb824382935efdeb2082123943268589f62c40c822a204d816bce147b49412",
+        "derivativeBytes": 404184,
+        "dimensions": [
+          1200,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-1.webp"
+      },
+      "source": {
+        "articleId": "guides-fishing-bottom",
+        "title": "File:Feeder fishing.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Feeder_fishing.JPG",
+        "pageid": 2839805,
+        "oldid": 1161598981,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Feeder_fishing.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 1536,
+        "height": 2048,
+        "size": 2080027,
+        "sha1": "2f56849a16b88d41681b2a85276a353177b9fced",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "author": "Pavel Kotrc",
+        "description": "Fishing with a feeder rod"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/3cdb824382935efdeb2082123943268589f62c40c822a204d816bce147b49412.webp",
+        "sha256": "3cdb824382935efdeb2082123943268589f62c40c822a204d816bce147b49412",
+        "author": "Pavel Kotrc / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Feeder_fishing.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Feeder_fishing.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Фото снаряжения. Пример фидерного удилища на береговой подставке. Не является рекомендацией конкретной модели или подтверждением разрешённости применения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [],
+      "globalNearestDHash": 14
+    },
+    {
+      "articleId": "guides-fishing-bottom",
+      "receipt": {
+        "index": 8,
+        "articleId": "guides-fishing-bottom",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "e54ad448d6c20a0053a1832961d6b6e84e34799846329b5a327ab2f9eb44f40d",
+        "originalSha1": "b5fd3a266018695b095ea64871c347c0f670e1ee",
+        "originalBytes": 448376,
+        "pageSha256": "c37ef51aeb5d98b204f5c546ea10c52323c3eae7321d9bca8c45fecbb4154cc5",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1182056666",
+        "derivativeSha256": "4e474ff4b69a65c3ff0245b0cd144aeb4d94c9097d8be546d0e1d3c5e49dcf9b",
+        "derivativeBytes": 73386,
+        "dimensions": [
+          1600,
+          1060
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-8.webp"
+      },
+      "source": {
+        "articleId": "guides-fishing-bottom",
+        "title": "File:Varfuri de feeder.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Varfuri_de_feeder.jpg",
+        "pageid": 45700374,
+        "oldid": 1182056666,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Varfuri_de_feeder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 4928,
+        "height": 3264,
+        "size": 448376,
+        "sha1": "b5fd3a266018695b095ea64871c347c0f670e1ee",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Banu Claudiu",
+        "description": "varfuri de lasnete de pescuit feeder"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/4e474ff4b69a65c3ff0245b0cd144aeb4d94c9097d8be546d0e1d3c5e49dcf9b.webp",
+        "sha256": "4e474ff4b69a65c3ff0245b0cd144aeb4d94c9097d8be546d0e1d3c5e49dcf9b",
+        "author": "Banu Claudiu / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Varfuri_de_feeder.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Varfuri_de_feeder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Фото снаряжения. Пример сменных вершинок фидерных удилищ. Не является рекомендацией конкретной модели или подтверждением разрешённости применения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "guides-fishing-float",
+      "receipt": {
+        "index": 4,
+        "articleId": "guides-fishing-float",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "35101743666b255d88c848c1cf2debba9f4557b109aca42529acd83fc9f727ac",
+        "originalSha1": "8ff37bde54e14c979360cdb260d3d55e1fe9ebc3",
+        "originalBytes": 2781683,
+        "pageSha256": "d56c31392924056d23a8e6f2a2fd2d6ca8f452df474af43b0f9ddf494f93d8cc",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1253730539",
+        "derivativeSha256": "6c3d5dc37784395a025476fe89750440865c6e2832ec33a3f2add0303dc03730",
+        "derivativeBytes": 153006,
+        "dimensions": [
+          1600,
+          809
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-4.webp"
+      },
+      "source": {
+        "articleId": "guides-fishing-float",
+        "title": "File:Fishing floats.png",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing_floats.png",
+        "pageid": 102030160,
+        "oldid": 1253730539,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Fishing_floats.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 2000,
+        "height": 1011,
+        "size": 2781683,
+        "sha1": "8ff37bde54e14c979360cdb260d3d55e1fe9ebc3",
+        "mime": "image/png",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "author": "User:JrawX",
+        "description": "a row of different fishing floats"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/6c3d5dc37784395a025476fe89750440865c6e2832ec33a3f2add0303dc03730.webp",
+        "sha256": "6c3d5dc37784395a025476fe89750440865c6e2832ec33a3f2add0303dc03730",
+        "author": "User:JrawX / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing_floats.png",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Fishing_floats.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Фото снаряжения. Пример нескольких видов рыболовных поплавков. Не является рекомендацией конкретной модели или подтверждением разрешённости применения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [],
+      "globalNearestDHash": 19
+    },
+    {
+      "articleId": "guides-fishing-fly",
+      "receipt": {
+        "index": 6,
+        "articleId": "guides-fishing-fly",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "e33a2f62e2ae4c6744128a6d6a19c8ec13567350188290e12ece39028b24f8ba",
+        "originalSha1": "baea833c9db3b84e059bc32d6c81cc2d23d03be9",
+        "originalBytes": 896743,
+        "pageSha256": "a57f96b3e9254f18533dd044cb43ba7a0b59f4978dfaf7307cea7b530a9efc75",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1241102491",
+        "derivativeSha256": "950e1d61b8bd8fa1646c5554da9da0b6c7cbdc9436ef7350cdbd6559e11ef4a8",
+        "derivativeBytes": 413104,
+        "dimensions": [
+          1600,
+          900
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-6.webp"
+      },
+      "source": {
+        "articleId": "guides-fishing-fly",
+        "title": "File:Fly fishing rods.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fly_fishing_rods.JPG",
+        "pageid": 35651891,
+        "oldid": 1241102491,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Fly_fishing_rods.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 1920,
+        "height": 1080,
+        "size": 896743,
+        "sha1": "baea833c9db3b84e059bc32d6c81cc2d23d03be9",
+        "mime": "image/jpeg",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "author": "Waldemarpaetz Troutster.com",
+        "description": "7 fly fishing rods sitting together. A variety of brands including Redington, Sage, G-Loomis and others."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/950e1d61b8bd8fa1646c5554da9da0b6c7cbdc9436ef7350cdbd6559e11ef4a8.webp",
+        "sha256": "950e1d61b8bd8fa1646c5554da9da0b6c7cbdc9436ef7350cdbd6559e11ef4a8",
+        "author": "Waldemarpaetz Troutster.com / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fly_fishing_rods.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Fly_fishing_rods.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Фото снаряжения. Пример нахлыстовых удилищ с катушками и шнурами. Не является рекомендацией конкретной модели или подтверждением разрешённости применения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "guides-fishing-fly",
+      "receipt": {
+        "index": 5,
+        "articleId": "guides-fishing-fly",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "b3ff08c8d417612fb449e5c245632e9e04bb77ca0bfac4876d977488f660a653",
+        "originalSha1": "8e900750bc0f84db30cc62cb626d3d6d2e5a9d6e",
+        "originalBytes": 1462785,
+        "pageSha256": "6df223e96b67448c045f53e0ff135b58ec0fc10db12f846cd10383277b8d2fff",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1249280365",
+        "derivativeSha256": "f746fbdc5b3b4c640b1ff96ef2aba766f0169c6653f98abaca30f7feb8007783",
+        "derivativeBytes": 320312,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-5.webp"
+      },
+      "source": {
+        "articleId": "guides-fishing-fly",
+        "title": "File:FlyReelsAtAFlyFishingShow.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FlyReelsAtAFlyFishingShow.jpg",
+        "pageid": 3469798,
+        "oldid": 1249280365,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/FlyReelsAtAFlyFishingShow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 3072,
+        "height": 2304,
+        "size": 1462785,
+        "sha1": "8e900750bc0f84db30cc62cb626d3d6d2e5a9d6e",
+        "mime": "image/jpeg",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "author": "Mike Cline",
+        "description": "Fly Reels In A Case At A National Fly Fishing Show"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/f746fbdc5b3b4c640b1ff96ef2aba766f0169c6653f98abaca30f7feb8007783.webp",
+        "sha256": "f746fbdc5b3b4c640b1ff96ef2aba766f0169c6653f98abaca30f7feb8007783",
+        "author": "Mike Cline / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FlyReelsAtAFlyFishingShow.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/FlyReelsAtAFlyFishingShow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "PUBLIC-DOMAIN",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "description": "Фото снаряжения. Пример нескольких нахлыстовых катушек. Не является рекомендацией конкретной модели или подтверждением разрешённости применения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "guides-fishing-jig",
+      "receipt": {
+        "index": 7,
+        "articleId": "guides-fishing-jig",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "6bc881481b1f425a29f9ce87d0a2eea602233a7664e9154316e024d7f9c9e9bc",
+        "originalSha1": "a5ede00d730b7f95a341f3755dee5b904b8eacc9",
+        "originalBytes": 596066,
+        "pageSha256": "d85d925b87f95d86194996f9ecce44278f1406540f9e0fe79863ccd7d6a37c58",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=707214342",
+        "derivativeSha256": "b668230850aab566f22a9d14ae9b0a3fa9d7a6a3877cbdbf6c84d3d309d96d13",
+        "derivativeBytes": 238324,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-7.webp"
+      },
+      "source": {
+        "articleId": "guides-fishing-jig",
+        "title": "File:Jig-Twister lure 2009 G2.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jig-Twister_lure_2009_G2.jpg",
+        "pageid": 6931546,
+        "oldid": 707214342,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Jig-Twister_lure_2009_G2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 2000,
+        "height": 1500,
+        "size": 596066,
+        "sha1": "a5ede00d730b7f95a341f3755dee5b904b8eacc9",
+        "mime": "image/jpeg",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "author": "George Chernilevsky",
+        "description": "Soft plastic lure (like Twister) with jig. Fishing equipment"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/b668230850aab566f22a9d14ae9b0a3fa9d7a6a3877cbdbf6c84d3d309d96d13.webp",
+        "sha256": "b668230850aab566f22a9d14ae9b0a3fa9d7a6a3877cbdbf6c84d3d309d96d13",
+        "author": "George Chernilevsky / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jig-Twister_lure_2009_G2.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Jig-Twister_lure_2009_G2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "PUBLIC-DOMAIN",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "description": "Фото снаряжения. Пример мягких приманок и джиговых головок. Не является рекомендацией конкретной модели или подтверждением разрешённости применения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [],
+      "globalNearestDHash": 17
+    }
+  ],
+  "catalogSHA256": "0b81510477013f6b0d38277cfcfde69020b8e84cd1ff4cb317480ee191f7668d",
+  "creditSHA256": "b0444921d8a0508a16483acfe122a6f2dababc17c72b27bdf6041bac6d7be1dc",
+  "scope": "Eight distinct genuine gear photographs for five previously unillustrated fishing educational method cards; five covers, three extra. No product recommendation or legal claims. One wide photo 1600x809 verified for clarity; five cards remain REFERENCE."
+}

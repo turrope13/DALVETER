@@ -1,0 +1,1 @@
+R259: eight real equipment photo examples for five previously unillustrated fishing guidance cards; 5 new covers, no legal claims or product recommendations. 1,657 photos, 948 covers, 300 complete galleries, 2,182 existing field bindings unchanged. Local 7/7. No APK, no merge.
