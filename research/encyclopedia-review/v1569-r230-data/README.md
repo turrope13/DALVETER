@@ -1,0 +1,1 @@
+R230 candidate: five independently verified real Work-source photos for three practical articles; 1504 photos, 934 covers, 240 complete galleries, 2081 bindings unchanged. Four misleading/unrelated images withheld. Local 7/7. No APK.

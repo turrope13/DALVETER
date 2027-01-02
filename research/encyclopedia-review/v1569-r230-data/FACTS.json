@@ -1,0 +1,317 @@
+{
+  "revision": 230,
+  "photos": 1504,
+  "covers": 934,
+  "domainBindings": 2081,
+  "photoCounts": {
+    "3": 240,
+    "2": 90,
+    "1": 604,
+    "0": 74
+  },
+  "photoRecords": [
+    {
+      "articleId": "gear-headlamp",
+      "receipt": {
+        "index": 0,
+        "articleId": "gear-headlamp",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "986b470a66784a5a2173d7ba9ad7d538a2686747e2fa9b87c672df471ce99315",
+        "originalSha1": "e5af846678e38ac533e18ad3d7742b3bf6678762",
+        "originalBytes": 1736003,
+        "pageSha256": "85f53db30cd65fc5ec57e1d117a9afb54a3745e1e69505ba88c4ab952ef16bdd",
+        "derivativeSha256": "455bc6ee9bd1713ab2478fcf15919675b42f9f458a4bfb5c60db46439b5759a0",
+        "derivativeBytes": 298240,
+        "dimensions": [
+          1600,
+          941
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-0.webp"
+      },
+      "source": {
+        "articleId": "gear-headlamp",
+        "checkedOn": "2027-01-02",
+        "status": "CANDIDATE",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1295014147",
+        "visible": "Круглый металлический налобный фонарь с отражателем и чёрной эластичной лентой на ткани.",
+        "originalVerified": true,
+        "filename": "HeadLamp.JPG",
+        "pageId": 34044596,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HeadLamp.JPG",
+        "oldid": 1295014147,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/HeadLamp.JPG",
+        "author": "Wikisafar",
+        "attribution": "Wikisafar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2000,
+        "height": 1176,
+        "bytes": 1736003,
+        "sha1": "e5af846678e38ac533e18ad3d7742b3bf6678762",
+        "sha256": "986b470a66784a5a2173d7ba9ad7d538a2686747e2fa9b87c672df471ce99315"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/455bc6ee9bd1713ab2478fcf15919675b42f9f458a4bfb5c60db46439b5759a0.webp",
+        "sha256": "455bc6ee9bd1713ab2478fcf15919675b42f9f458a4bfb5c60db46439b5759a0",
+        "author": "Wikisafar / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HeadLamp.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/HeadLamp.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Налобный фонарь: Налобный фонарь ранней конструкции с эластичной лентой; пример предмета.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29
+      ]
+    },
+    {
+      "articleId": "gear-headlamp",
+      "receipt": {
+        "index": 1,
+        "articleId": "gear-headlamp",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "30ae7cba2711ced3e5f77720d8ae3564ead668c170eca2b74ca673dcd9a05e60",
+        "originalSha1": "4a38efc713d16a3475d117aee45f8d1d5f8a822c",
+        "originalBytes": 6481903,
+        "pageSha256": "504a71f039422863b911a789b48698de13dfe12ced8940f62a1ac0a8f556302f",
+        "derivativeSha256": "5e6bcab05e2878389c2301c92b8925dcd0576094965012c0a8a95704eecf08f2",
+        "derivativeBytes": 172778,
+        "dimensions": [
+          1600,
+          1214
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-1.webp"
+      },
+      "source": {
+        "articleId": "gear-headlamp",
+        "checkedOn": "2027-01-02",
+        "status": "CANDIDATE",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1268382445",
+        "visible": "Налобный фонарь с ремешком, проводом и отдельным батарейным блоком на светлом фоне.",
+        "originalVerified": true,
+        "filename": "Head lamp (14438700480).jpg",
+        "pageId": 49108453,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_lamp_(14438700480).jpg",
+        "oldid": 1268382445,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Head_lamp_%2814438700480%29.jpg",
+        "author": "Andrew Toskin",
+        "attribution": "Andrew Toskin",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "width": 3207,
+        "height": 2434,
+        "bytes": 6481903,
+        "sha1": "4a38efc713d16a3475d117aee45f8d1d5f8a822c",
+        "sha256": "30ae7cba2711ced3e5f77720d8ae3564ead668c170eca2b74ca673dcd9a05e60"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/5e6bcab05e2878389c2301c92b8925dcd0576094965012c0a8a95704eecf08f2.webp",
+        "sha256": "5e6bcab05e2878389c2301c92b8925dcd0576094965012c0a8a95704eecf08f2",
+        "author": "Andrew Toskin / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_lamp_(14438700480).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Head_lamp_%2814438700480%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Налобный фонарь: Налобный фонарь с отдельным батарейным блоком; исторический образец.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        26,
+        25
+      ]
+    },
+    {
+      "articleId": "gear-rainwear",
+      "receipt": {
+        "index": 2,
+        "articleId": "gear-rainwear",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "931e3c5dd7120f4bf10a4284a030846d4f6ed69c2cdfb69dfcab466b23d927f2",
+        "originalSha1": "0855a8fde15124fca17dfe977ec9935e9c0cb05a",
+        "originalBytes": 3510788,
+        "pageSha256": "0c9b5c8069d237aeb4b1bf0d12cb36449bec4af250a0293f68ea47c29da4c359",
+        "derivativeSha256": "507f1eda9fc42fb4d60d082cde3117020ef87137e809d0d445a79726aceadacb",
+        "derivativeBytes": 370466,
+        "dimensions": [
+          1600,
+          901
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-2.webp"
+      },
+      "source": {
+        "articleId": "gear-rainwear",
+        "checkedOn": "2027-01-02",
+        "status": "CANDIDATE",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1047073789",
+        "visible": "Зелёная дождевая куртка, крупно видны застёжка и капюшон с утяжкой. Фрагмент изделия.",
+        "originalVerified": true,
+        "filename": "Alte Regenjacke grün aa.jpg",
+        "pageId": 157561140,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alte_Regenjacke_gr%C3%BCn_aa.jpg",
+        "oldid": 1047073789,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Alte_Regenjacke_gr%C3%BCn_aa.jpg",
+        "author": "HRdfvs2024",
+        "attribution": "HRdfvs2024",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 4000,
+        "height": 2252,
+        "bytes": 3510788,
+        "sha1": "0855a8fde15124fca17dfe977ec9935e9c0cb05a",
+        "sha256": "931e3c5dd7120f4bf10a4284a030846d4f6ed69c2cdfb69dfcab466b23d927f2"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/507f1eda9fc42fb4d60d082cde3117020ef87137e809d0d445a79726aceadacb.webp",
+        "sha256": "507f1eda9fc42fb4d60d082cde3117020ef87137e809d0d445a79726aceadacb",
+        "author": "HRdfvs2024 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alte_Regenjacke_gr%C3%BCn_aa.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Alte_Regenjacke_gr%C3%BCn_aa.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Дождевая одежда: Внутренние детали куртки с капюшоном, молнией и швами; без утверждения о водостойкости.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ]
+    },
+    {
+      "articleId": "guides-uncertain-id",
+      "receipt": {
+        "index": 5,
+        "articleId": "guides-uncertain-id",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "74c16549d6ce74e91e8538bc85d0bda111cb494fbb5be2fb629cc50c0dd2eed6",
+        "originalSha1": "e06498356812bd062a2ff5e01b4b01d4688081d1",
+        "originalBytes": 1451974,
+        "pageSha256": "9584bce1112b296c6bb589cda54ae71b88df098170fcc666ab680806a0ffb955",
+        "derivativeSha256": "eef5d013d9e7f65f5849ae7974a22161cdc72be2cce66dd6b43be5d27de584c5",
+        "derivativeBytes": 434352,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-5.webp"
+      },
+      "source": {
+        "articleId": "guides-uncertain-id",
+        "filename": "Salixsun.jpg",
+        "pageId": 79361695,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salixsun.jpg",
+        "oldid": 1325509843,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Salixsun.jpg",
+        "author": "Baranova Uliana",
+        "attribution": "Baranova Uliana",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 4272,
+        "height": 2848,
+        "bytes": 1451974,
+        "sha1": "e06498356812bd062a2ff5e01b4b01d4688081d1",
+        "sha256": "74c16549d6ce74e91e8538bc85d0bda111cb494fbb5be2fb629cc50c0dd2eed6",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1325509843",
+        "country": "RU",
+        "countryEvidence": "Spring in Russia",
+        "visible": "На ветках видны светлые пушистые серёжки. Листьев и общего силуэта растения в кадре нет. Вид не установлен.",
+        "status": "CANDIDATE",
+        "originalVerified": true,
+        "sha1Source": "Commons imageinfo"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/eef5d013d9e7f65f5849ae7974a22161cdc72be2cce66dd6b43be5d27de584c5.webp",
+        "sha256": "eef5d013d9e7f65f5849ae7974a22161cdc72be2cce66dd6b43be5d27de584c5",
+        "author": "Baranova Uliana / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salixsun.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Salixsun.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Неуверенное определение вида: Пример снимка почек и ветвей: по одному кадру вид не установлен.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": []
+    },
+    {
+      "articleId": "guides-uncertain-id",
+      "receipt": {
+        "index": 6,
+        "articleId": "guides-uncertain-id",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "fbfd466ad6c88951954e843f7a942b909ff919262c0a5cc0026b7fda84678b16",
+        "originalSha1": "b392edfc51868b3d117aaba9e45c07babbbc44a7",
+        "originalBytes": 4141062,
+        "pageSha256": "b3ac6fb1c031a2754b13ce6695a630288dc8ad70b7d5698a78167e0b8df58702",
+        "derivativeSha256": "8554a31acd83d0e8ad12576610a0fdff5dd72c13782e541d69f2fac50b80d570",
+        "derivativeBytes": 129284,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-6.webp"
+      },
+      "source": {
+        "articleId": "guides-uncertain-id",
+        "filename": "Buttercup insect.jpg",
+        "pageId": 89401792,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buttercup_insect.jpg",
+        "oldid": 840010191,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Buttercup_insect.jpg",
+        "author": "Annaalix",
+        "attribution": "Annaalix",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 4000,
+        "height": 3000,
+        "bytes": 4141062,
+        "sha1": "b392edfc51868b3d117aaba9e45c07babbbc44a7",
+        "sha256": "fbfd466ad6c88951954e843f7a942b909ff919262c0a5cc0026b7fda84678b16",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=840010191",
+        "country": "RU",
+        "countryEvidence": "Unidentified insects of Russia",
+        "visible": "Тёмное насекомое на жёлтом цветке. Вид не определён.",
+        "status": "CANDIDATE",
+        "originalVerified": true,
+        "sha1Source": "Commons imageinfo"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/8554a31acd83d0e8ad12576610a0fdff5dd72c13782e541d69f2fac50b80d570.webp",
+        "sha256": "8554a31acd83d0e8ad12576610a0fdff5dd72c13782e541d69f2fac50b80d570",
+        "author": "Annaalix / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buttercup_insect.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Buttercup_insect.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Неуверенное определение вида: Пример снимка насекомого на цветке: по одному кадру вид не установлен.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ]
+    }
+  ],
+  "sourceReceiptSha256": "ed7fb305057ebb69665d625cebc6bad413b92541e73815f37c7fe2398d2f2f10",
+  "catalogSHA256": "683f73f335826faffa9dbf3e21e20a115b1044859b4759e6328d381aa77c2211",
+  "creditSHA256": "3b66f8a654e114ecd5045e886c1bb5cfe57e96386488f5f54cf5677cdccd42fb",
+  "held": {
+    "3": "Different location cannot demonstrate repeat observation",
+    "4": "Different location cannot demonstrate repeat observation",
+    "7": "Route-specific sign does not demonstrate turnaround time",
+    "8": "Route-specific sign does not demonstrate turnaround time"
+  },
+  "scope": "Work-source real licensed photos; examples only; no claims of safety, performance, location, or species identity."
+}
