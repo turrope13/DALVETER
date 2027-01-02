@@ -1,0 +1,1014 @@
+{
+  "revision": 192,
+  "photos": 1337,
+  "covers": 926,
+  "factsTotal": 1633,
+  "photoCounts": {
+    "3": 162,
+    "2": 87,
+    "1": 677,
+    "0": 82
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "fish-vendace",
+      "photoId": 536060666,
+      "exactPhotoMetadata": {
+        "articleId": "fish-vendace",
+        "scientificName": "Coregonus albula",
+        "taxonId": 98434,
+        "photoId": 536060666,
+        "photoSource": "https://www.inaturalist.org/photos/536060666",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Denys Vynokurov, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/536060666/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/536060666/original.jpg",
+        "width": 1542,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Небольшой экземпляр, вид сбоку на ладони.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "3210d01d91e7e8b35295d83af87a7d6928abaa53f6d31f7999bf0fa88ccf6f46",
+        "previewDimensions": [
+          376,
+          500
+        ],
+        "previewDHash": "fae3c79fe76cdb37",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-vendace",
+        "index": 0,
+        "photoId": 536060666,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1825926,
+        "originalSHA1": "77547340d6a74b5e2c183468997b7e9b51c2a9e9",
+        "originalSHA256": "93427bc2643ba6567e854b0e05e5d2ce8e9f437bfb6a47e9b15d0fbf8451a1b5",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          1542,
+          2048
+        ],
+        "derivativeDimensions": [
+          1205,
+          1600
+        ],
+        "derivativeBytes": 264080,
+        "derivativeSha256": "cfc1cece6606a007d4895f47eeefc5b82a39ef441cd720b37fcf05f2b3df615e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "cfc1cece6606a007d4895f47eeefc5b82a39ef441cd720b37fcf05f2b3df615e",
+      "dHashDistances": [
+        40,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/cfc1cece6606a007d4895f47eeefc5b82a39ef441cd720b37fcf05f2b3df615e.webp",
+        "sha256": "cfc1cece6606a007d4895f47eeefc5b82a39ef441cd720b37fcf05f2b3df615e",
+        "author": "Denys Vynokurov / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/536060666",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/536060666/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ряпушка: Небольшой экземпляр, вид сбоку на ладони.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "fish-nine-spined",
+      "photoId": 720018333,
+      "exactPhotoMetadata": {
+        "articleId": "fish-nine-spined",
+        "scientificName": "Pungitius pungitius",
+        "taxonId": 48399,
+        "photoId": 720018333,
+        "photoSource": "https://www.inaturalist.org/photos/720018333",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Matt Berger, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/720018333/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/720018333/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Рыба крупным планом, вид сверху и сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "aaaec65e4a61d039c375b17f6fb3b430ef4cb4be72404205ef219b7b9a77332e",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "a0323c9cc683e1b7",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-nine-spined",
+        "index": 8,
+        "photoId": 720018333,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 808767,
+        "originalSHA1": "c457e14ded743f6de6b445bd316467eb0ea99e5a",
+        "originalSHA256": "81cd0e2d2da0b45b3bf265d6bad491558c7c02a23f5fe4c3d10f86892ba1eaa3",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 250242,
+        "derivativeSha256": "e96cae301491a403b523f3c8dac56fafba563e478f707023766ce3d1335ec6ff",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e96cae301491a403b523f3c8dac56fafba563e478f707023766ce3d1335ec6ff",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e96cae301491a403b523f3c8dac56fafba563e478f707023766ce3d1335ec6ff.webp",
+        "sha256": "e96cae301491a403b523f3c8dac56fafba563e478f707023766ce3d1335ec6ff",
+        "author": "Matt Berger / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/720018333",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/720018333/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Девятииглая колюшка: Рыба крупным планом, вид сверху и сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "fish-silver-bream",
+      "photoId": 288784038,
+      "exactPhotoMetadata": {
+        "articleId": "fish-silver-bream",
+        "scientificName": "Blicca bjoerkna",
+        "taxonId": 95811,
+        "photoId": 288784038,
+        "photoSource": "https://www.inaturalist.org/photos/288784038",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Michal Honskus, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/288784038/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/288784038/original.jpeg",
+        "width": 2048,
+        "height": 1541,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Форма тела и плавники, вид сбоку на тёмном фоне.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9a3c7d95c2e5fb5c389c35388019e639962714b6d3e35cedf7e08355dc9da9c8",
+        "previewDimensions": [
+          500,
+          376
+        ],
+        "previewDHash": "010678f0e8f0c46e",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-silver-bream",
+        "index": 9,
+        "photoId": 288784038,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2846783,
+        "originalSHA1": "180882a0c551b71ac011ef96d34cda905b0b3864",
+        "originalSHA256": "2054ddddafbe59dd8f6bcc5e2853d47bb45e922fa1f0ff852f9b72239c7c954c",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          2048,
+          1541
+        ],
+        "derivativeDimensions": [
+          1440,
+          1084
+        ],
+        "derivativeBytes": 498582,
+        "derivativeSha256": "f7eb7df7e99680c3cb1484c0ca66fa9880529a7c9b8eb0f98954fa11a51a7364",
+        "quality": 88,
+        "edge": 1440
+      },
+      "newSHA256": "f7eb7df7e99680c3cb1484c0ca66fa9880529a7c9b8eb0f98954fa11a51a7364",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f7eb7df7e99680c3cb1484c0ca66fa9880529a7c9b8eb0f98954fa11a51a7364.webp",
+        "sha256": "f7eb7df7e99680c3cb1484c0ca66fa9880529a7c9b8eb0f98954fa11a51a7364",
+        "author": "Michal Honskus / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/288784038",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/288784038/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Густера: Форма тела и плавники, вид сбоку на тёмном фоне.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 12,
+      "articleId": "fish-silver-bream",
+      "photoId": 549712403,
+      "exactPhotoMetadata": {
+        "articleId": "fish-silver-bream",
+        "scientificName": "Blicca bjoerkna",
+        "taxonId": 95811,
+        "photoId": 549712403,
+        "photoSource": "https://www.inaturalist.org/photos/549712403",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) lekhaim katalpa, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/549712403/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/549712403/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 12,
+        "description": "Небольшой экземпляр, вид сбоку на ладони.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "450e7213f59656bf6ca41e925286edabf1392c63d9eceb5c883db5d661070277",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "3180e0642c6c76f0",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-silver-bream",
+        "index": 12,
+        "photoId": 549712403,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1654593,
+        "originalSHA1": "a3a604bc331761b7a4be6d2da611b0506bc729ab",
+        "originalSHA256": "957cc516b47964225972e5121bb5907da9fdd2699bf6b2f6d648212a290c5762",
+        "previewDHashDistance": 0,
+        "file": "inat-12.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 180710,
+        "derivativeSha256": "af9f0bf4bd565dd443930fff9343e9946478cb3d07fa7a56c8cc78891b0cc7ab",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "af9f0bf4bd565dd443930fff9343e9946478cb3d07fa7a56c8cc78891b0cc7ab",
+      "dHashDistances": [
+        26,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/af9f0bf4bd565dd443930fff9343e9946478cb3d07fa7a56c8cc78891b0cc7ab.webp",
+        "sha256": "af9f0bf4bd565dd443930fff9343e9946478cb3d07fa7a56c8cc78891b0cc7ab",
+        "author": "lekhaim katalpa / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/549712403",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/549712403/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Густера: Небольшой экземпляр, вид сбоку на ладони.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 16,
+      "articleId": "fish-weatherfish",
+      "photoId": 500437353,
+      "exactPhotoMetadata": {
+        "articleId": "fish-weatherfish",
+        "scientificName": "Misgurnus fossilis",
+        "taxonId": 105910,
+        "photoId": 500437353,
+        "photoSource": "https://www.inaturalist.org/photos/500437353",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/500437353/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/500437353/original.jpeg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Вытянутое тело и полосы, вид крупным планом.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "a47bec3aac2da158b059fda3e56b3113ba8f1c5237ca4b5e44d9f3a92c2e3d10",
+        "previewDimensions": [
+          281,
+          500
+        ],
+        "previewDHash": "e3f314eccdec310f",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-weatherfish",
+        "index": 16,
+        "photoId": 500437353,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1248744,
+        "originalSHA1": "718f02244cd2338c9d18ae5ae235030a36c3412f",
+        "originalSHA256": "48bbc5fa09e40f71c853f2062bc94a48bb8f8c8ddc9a604fd73d64a875f1c2fc",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 142816,
+        "derivativeSha256": "33f196649d7401f72b90f935a9f938850510bf9ccdc692cd16e51fef5000ef60",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "33f196649d7401f72b90f935a9f938850510bf9ccdc692cd16e51fef5000ef60",
+      "dHashDistances": [
+        39
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/33f196649d7401f72b90f935a9f938850510bf9ccdc692cd16e51fef5000ef60.webp",
+        "sha256": "33f196649d7401f72b90f935a9f938850510bf9ccdc692cd16e51fef5000ef60",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/500437353",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/500437353/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Вьюн обыкновенный: Вытянутое тело и полосы, вид крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 20,
+      "articleId": "fish-spined-loach",
+      "photoId": 574957692,
+      "exactPhotoMetadata": {
+        "articleId": "fish-spined-loach",
+        "scientificName": "Cobitis taenia",
+        "taxonId": 98114,
+        "photoId": 574957692,
+        "photoSource": "https://www.inaturalist.org/photos/574957692",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Edmundas Greimas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/574957692/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/574957692/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "description": "Рыба в прозрачной ёмкости, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "5dcd7f6246ff9242aed6fd73a2feeedf49c7572983fadfaaa9a91f82ae777e28",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "c00f38093c7070f1",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-spined-loach",
+        "index": 20,
+        "photoId": 574957692,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 417154,
+        "originalSHA1": "100ff380e7612a4f52b4f38494fc5f7b10ad6ba9",
+        "originalSHA256": "369931b1d3a441a4988d03da9996ad8548b311ee63949abd5f968333f09c5cdf",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 146772,
+        "derivativeSha256": "d78c71e80342d66abc0c02d808e460a15b848c2e66c17fef44e70efb6df82dd0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d78c71e80342d66abc0c02d808e460a15b848c2e66c17fef44e70efb6df82dd0",
+      "dHashDistances": [
+        24
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d78c71e80342d66abc0c02d808e460a15b848c2e66c17fef44e70efb6df82dd0.webp",
+        "sha256": "d78c71e80342d66abc0c02d808e460a15b848c2e66c17fef44e70efb6df82dd0",
+        "author": "Edmundas Greimas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/574957692",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/574957692/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Щиповка обыкновенная: Рыба в прозрачной ёмкости, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 23,
+      "articleId": "fish-bitterling-eu",
+      "photoId": 738773144,
+      "exactPhotoMetadata": {
+        "articleId": "fish-bitterling-eu",
+        "scientificName": "Rhodeus amarus",
+        "taxonId": 111757,
+        "photoId": 738773144,
+        "photoSource": "https://www.inaturalist.org/photos/738773144",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Dr. Sven Gippner, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/738773144/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/738773144/original.jpg",
+        "width": 2048,
+        "height": 1350,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 23,
+        "description": "Небольшой экземпляр в ёмкости, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "fc2cec1b77d440490b9ec9c47769492b008711648ad90257b344573136f2de37",
+        "previewDimensions": [
+          500,
+          330
+        ],
+        "previewDHash": "0083070f1c382000",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-bitterling-eu",
+        "index": 23,
+        "photoId": 738773144,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 731539,
+        "originalSHA1": "0a83be6c03dbf0ee9da95f6f001d210170800f39",
+        "originalSHA256": "30cadadb11d85fbe421b76debdf368b27a712dcc7a2e9645f0ed0b27e2fe9423",
+        "previewDHashDistance": 0,
+        "file": "inat-23.webp",
+        "originalDimensions": [
+          2048,
+          1350
+        ],
+        "derivativeDimensions": [
+          1600,
+          1055
+        ],
+        "derivativeBytes": 55116,
+        "derivativeSha256": "3204d17398d88ebae6aead0b6e584e1a8155de94f67dfe623225ad1a7c8dd8b8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "3204d17398d88ebae6aead0b6e584e1a8155de94f67dfe623225ad1a7c8dd8b8",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3204d17398d88ebae6aead0b6e584e1a8155de94f67dfe623225ad1a7c8dd8b8.webp",
+        "sha256": "3204d17398d88ebae6aead0b6e584e1a8155de94f67dfe623225ad1a7c8dd8b8",
+        "author": "Dr. Sven Gippner / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/738773144",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/738773144/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Горчак европейский: Небольшой экземпляр в ёмкости, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 24,
+      "articleId": "fish-bitterling-eu",
+      "photoId": 106740512,
+      "exactPhotoMetadata": {
+        "articleId": "fish-bitterling-eu",
+        "scientificName": "Rhodeus amarus",
+        "taxonId": 111757,
+        "photoId": 106740512,
+        "photoSource": "https://www.inaturalist.org/photos/106740512",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Valentin Moser, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/106740512/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/106740512/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "description": "Форма тела и окраска чешуи, вид сбоку на ладони.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "78dcbd1ea0926538828390fd8aec1c5818b750169b97b222eada8429b5940ba8",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "6066655a6666c4f4",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-bitterling-eu",
+        "index": 24,
+        "photoId": 106740512,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1828664,
+        "originalSHA1": "fd461d134738b5edf8f7f4153352527ef18d1990",
+        "originalSHA256": "7fca190ac59fa537fa65af25a602095f437ac52d3fe6bfa3a638114b7138bc2d",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 202714,
+        "derivativeSha256": "e9952b31b4270b4f926d905ce9aacdc670d65771dbd7909eca25c38739794e27",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e9952b31b4270b4f926d905ce9aacdc670d65771dbd7909eca25c38739794e27",
+      "dHashDistances": [
+        29,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e9952b31b4270b4f926d905ce9aacdc670d65771dbd7909eca25c38739794e27.webp",
+        "sha256": "e9952b31b4270b4f926d905ce9aacdc670d65771dbd7909eca25c38739794e27",
+        "author": "Valentin Moser / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/106740512",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/106740512/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Горчак европейский: Форма тела и окраска чешуи, вид сбоку на ладони.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 25,
+      "articleId": "fish-common-minnow",
+      "photoId": 520803965,
+      "exactPhotoMetadata": {
+        "articleId": "fish-common-minnow",
+        "scientificName": "Phoxinus phoxinus",
+        "taxonId": 109315,
+        "photoId": 520803965,
+        "photoSource": "https://www.inaturalist.org/photos/520803965",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Justin Schoon, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/520803965/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/520803965/original.jpg",
+        "width": 946,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 25,
+        "description": "Вид сверху, окраска тела.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "83c5a10028a29d78dc6b7eae3c77bf38bf59ffbda0f1bb5ebe9e8f945b8c20ad",
+        "previewDimensions": [
+          231,
+          500
+        ],
+        "previewDHash": "de7c4c870707dc40",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-common-minnow",
+        "index": 25,
+        "photoId": 520803965,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1317223,
+        "originalSHA1": "46678fd67f121036c3e66073b524207ba7ce41cf",
+        "originalSHA256": "4e9a26ba4afb258cbcb051263a27872026fcd1b724cc119c0e386fed69d78f3e",
+        "previewDHashDistance": 0,
+        "file": "inat-25.webp",
+        "originalDimensions": [
+          946,
+          2048
+        ],
+        "derivativeDimensions": [
+          739,
+          1600
+        ],
+        "derivativeBytes": 185068,
+        "derivativeSha256": "7553abdaed6fc18ab2f8c68f904cde83c80aa9199d5a4bbe1c79ff929cf5d340",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "7553abdaed6fc18ab2f8c68f904cde83c80aa9199d5a4bbe1c79ff929cf5d340",
+      "dHashDistances": [
+        42
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7553abdaed6fc18ab2f8c68f904cde83c80aa9199d5a4bbe1c79ff929cf5d340.webp",
+        "sha256": "7553abdaed6fc18ab2f8c68f904cde83c80aa9199d5a4bbe1c79ff929cf5d340",
+        "author": "Justin Schoon / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/520803965",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/520803965/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Гольян обыкновенный: Вид сверху, окраска тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 26,
+      "articleId": "fish-common-minnow",
+      "photoId": 434486042,
+      "exactPhotoMetadata": {
+        "articleId": "fish-common-minnow",
+        "scientificName": "Phoxinus phoxinus",
+        "taxonId": 109315,
+        "photoId": 434486042,
+        "photoSource": "https://www.inaturalist.org/photos/434486042",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ludovic Trochadero, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/434486042/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/434486042/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "description": "Вид сбоку, чётко видны продольные отметины.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "18cd2997fb3696df1542d1a25c99a80b0beec063d9ac95003a02b37d11b2a087",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "8c545c6488c9636b",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-common-minnow",
+        "index": 26,
+        "photoId": 434486042,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2759517,
+        "originalSHA1": "b78edf9463b61f91322cccc8b052f90375d95255",
+        "originalSHA256": "14ebc0bca08d20b9bf4ef692a36969a5070dd85c7061b34686d10ed4c025496e",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 270048,
+        "derivativeSha256": "fa2bb17adce1f449d54b982d0c5e57bb0d96c5fd47e181bb7dfb1b6d2ba889d2",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "fa2bb17adce1f449d54b982d0c5e57bb0d96c5fd47e181bb7dfb1b6d2ba889d2",
+      "dHashDistances": [
+        36,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fa2bb17adce1f449d54b982d0c5e57bb0d96c5fd47e181bb7dfb1b6d2ba889d2.webp",
+        "sha256": "fa2bb17adce1f449d54b982d0c5e57bb0d96c5fd47e181bb7dfb1b6d2ba889d2",
+        "author": "Ludovic Trochadero / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/434486042",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/434486042/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Гольян обыкновенный: Вид сбоку, чётко видны продольные отметины.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 31,
+      "articleId": "fish-amur-sleeper",
+      "photoId": 401755573,
+      "exactPhotoMetadata": {
+        "articleId": "fish-amur-sleeper",
+        "scientificName": "Perccottus glenii",
+        "taxonId": 437871,
+        "photoId": 401755573,
+        "photoSource": "https://www.inaturalist.org/photos/401755573",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Роман D., some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/401755573/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/401755573/original.jpeg",
+        "width": 2048,
+        "height": 1129,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 31,
+        "description": "Крупный экземпляр, форма головы и тела.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "51532113006264ed9fb32516856370535c4b97db3c7d5460fcb8059b98053a57",
+        "previewDimensions": [
+          500,
+          276
+        ],
+        "previewDHash": "ef8311054383c147",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-amur-sleeper",
+        "index": 31,
+        "photoId": 401755573,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1240407,
+        "originalSHA1": "280ea1cdab831a77e4f05aeda752777f40e58056",
+        "originalSHA256": "3520d1ba5525bed12323df0ddb5268a9671663ea1e52d66d2f12543835758eb2",
+        "previewDHashDistance": 0,
+        "file": "inat-31.webp",
+        "originalDimensions": [
+          2048,
+          1129
+        ],
+        "derivativeDimensions": [
+          1600,
+          882
+        ],
+        "derivativeBytes": 186188,
+        "derivativeSha256": "c2656ab18ecfd08943f9680421f5e0847992e4692fefc85adb2ff50d6277813d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c2656ab18ecfd08943f9680421f5e0847992e4692fefc85adb2ff50d6277813d",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c2656ab18ecfd08943f9680421f5e0847992e4692fefc85adb2ff50d6277813d.webp",
+        "sha256": "c2656ab18ecfd08943f9680421f5e0847992e4692fefc85adb2ff50d6277813d",
+        "author": "Роман D. / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/401755573",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/401755573/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ротан-головешка: Крупный экземпляр, форма головы и тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 33,
+      "articleId": "fish-pink-salmon",
+      "photoId": 320428942,
+      "exactPhotoMetadata": {
+        "articleId": "fish-pink-salmon",
+        "scientificName": "Oncorhynchus gorbuscha",
+        "taxonId": 107570,
+        "photoId": 320428942,
+        "photoSource": "https://www.inaturalist.org/photos/320428942",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexis Godin, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/320428942/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/320428942/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 33,
+        "description": "Целый экземпляр на каменистом фоне.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "587f3db611d7b825f933cb6b71f7f9caacf80258791cf3b7b93fde299242460d",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "24b11b937376f076",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-pink-salmon",
+        "index": 33,
+        "photoId": 320428942,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1621837,
+        "originalSHA1": "9e0407f5542c9ace6fa37f8c9f7188869ead7782",
+        "originalSHA256": "5375d3b337327678a924eb2d08dfd1559d109ffab0c5be45d5f23f59ce9dd1fb",
+        "previewDHashDistance": 0,
+        "file": "inat-33.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1080,
+          1440
+        ],
+        "derivativeBytes": 484722,
+        "derivativeSha256": "5205dc13395975ef7729693433c2312763ba676a160a273c7506fe52d6afd3ca",
+        "quality": 86,
+        "edge": 1440
+      },
+      "newSHA256": "5205dc13395975ef7729693433c2312763ba676a160a273c7506fe52d6afd3ca",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/5205dc13395975ef7729693433c2312763ba676a160a273c7506fe52d6afd3ca.webp",
+        "sha256": "5205dc13395975ef7729693433c2312763ba676a160a273c7506fe52d6afd3ca",
+        "author": "Alexis Godin / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/320428942",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/320428942/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Горбуша: Целый экземпляр на каменистом фоне.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 37,
+      "articleId": "fish-chum",
+      "photoId": 344916293,
+      "exactPhotoMetadata": {
+        "articleId": "fish-chum",
+        "scientificName": "Oncorhynchus keta",
+        "taxonId": 107572,
+        "photoId": 344916293,
+        "photoSource": "https://www.inaturalist.org/photos/344916293",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Kevin Brix, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/344916293/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/344916293/original.jpeg",
+        "width": 2048,
+        "height": 1531,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 37,
+        "description": "Экземпляр на измерительной доске; окраска тела.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "1d6a0170ec987c091f54e2cd4c9489f3fa9b8455ccac076237b174fdf8f5849c",
+        "previewDimensions": [
+          500,
+          374
+        ],
+        "previewDHash": "c5c55ff21172b2a9",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-chum",
+        "index": 37,
+        "photoId": 344916293,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1479888,
+        "originalSHA1": "1ecf3c95300c90e408ca3426030d1ae572dde9e5",
+        "originalSHA256": "65e788fed4318b9cc923aca67f4c8a73fbed7dcd06caea737b8c030864f7788f",
+        "previewDHashDistance": 0,
+        "file": "inat-37.webp",
+        "originalDimensions": [
+          2048,
+          1531
+        ],
+        "derivativeDimensions": [
+          1440,
+          1076
+        ],
+        "derivativeBytes": 489006,
+        "derivativeSha256": "70f87a1be0047428045808ed3cea7101c9aa1e3cd117467a5e7f1ccf9a0b2248",
+        "quality": 86,
+        "edge": 1440
+      },
+      "newSHA256": "70f87a1be0047428045808ed3cea7101c9aa1e3cd117467a5e7f1ccf9a0b2248",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/70f87a1be0047428045808ed3cea7101c9aa1e3cd117467a5e7f1ccf9a0b2248.webp",
+        "sha256": "70f87a1be0047428045808ed3cea7101c9aa1e3cd117467a5e7f1ccf9a0b2248",
+        "author": "Kevin Brix / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/344916293",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/344916293/original.jpeg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Кета: Экземпляр на измерительной доске; окраска тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 39,
+      "articleId": "fish-chum",
+      "photoId": 336279503,
+      "exactPhotoMetadata": {
+        "articleId": "fish-chum",
+        "scientificName": "Oncorhynchus keta",
+        "taxonId": 107572,
+        "photoId": 336279503,
+        "photoSource": "https://www.inaturalist.org/photos/336279503",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/336279503/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/336279503/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 39,
+        "description": "Рыбы под водой, вид сбоку.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "db3c9ff5e2e8a9687d0318d8d87c4915d8130b7df132ac5d64b03f4b059588ca",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "474cbccec3d9e6c7",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6a319e2a9de5aa4ddfb411cc0f8fd1f028f06808267a2d8dd1ef5a0815f7e017"
+      },
+      "receipt": {
+        "articleId": "fish-chum",
+        "index": 39,
+        "photoId": 336279503,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1346704,
+        "originalSHA1": "61c3c86abbbfe51bec128d806bd08f08b71677b1",
+        "originalSHA256": "a6aa5285fa23fefd0fb09c66ec2afea8a5a3567f81ead14a5044c32e30d9b0f4",
+        "previewDHashDistance": 0,
+        "file": "inat-39.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 111300,
+        "derivativeSha256": "95252e7d8a2f0656f2208f7533833d57b24c6bf5564c23b33c43c5517dd90045",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "95252e7d8a2f0656f2208f7533833d57b24c6bf5564c23b33c43c5517dd90045",
+      "dHashDistances": [
+        33,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/95252e7d8a2f0656f2208f7533833d57b24c6bf5564c23b33c43c5517dd90045.webp",
+        "sha256": "95252e7d8a2f0656f2208f7533833d57b24c6bf5564c23b33c43c5517dd90045",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/336279503",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/336279503/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Кета: Рыбы под водой, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Independently reviewed common fish galleries with exact original and existing-cover comparisons; no capture guidance or current seasonal/location inference. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
