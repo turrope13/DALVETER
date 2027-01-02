@@ -1,0 +1,339 @@
+{
+  "revision": 139,
+  "facts": [
+    [
+      "birds-coal-tit",
+      "Periparus ater",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Серая спина, светлые щёки, чёрная шапочка; белое пятно на затылке и светлые полоски на крыльях.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/coal-tit"
+    ],
+    [
+      "birds-coal-tit",
+      "Periparus ater",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По британскому справочнику: длина 12 см, размах 19 см, масса около 9 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/coal-tit"
+    ],
+    [
+      "birds-coal-tit",
+      "Periparus ater",
+      "BIRDS",
+      "BIRD_DIET",
+      "В рационе встречаются насекомые и пауки.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/coal-tit"
+    ],
+    [
+      "birds-dunnock",
+      "Prunella modularis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Серо-бурое оперение с продольными пестринами, тёмно-серая голова и тонкий клюв.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/larks-sparrows-pipits-wagtails-and-dunnock/dunnock"
+    ],
+    [
+      "birds-dunnock",
+      "Prunella modularis",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По британскому справочнику: длина 14 см, размах 20 см, масса около 21 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/larks-sparrows-pipits-wagtails-and-dunnock/dunnock"
+    ],
+    [
+      "birds-dunnock",
+      "Prunella modularis",
+      "BIRDS",
+      "BIRD_DIET",
+      "Мелкие насекомые, черви и семена.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/larks-sparrows-pipits-wagtails-and-dunnock/dunnock"
+    ],
+    [
+      "birds-willow-warbler",
+      "Phylloscopus trochilus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Зеленоватая верхняя сторона тела, светло-жёлтый низ, беловатое брюхо и светлая бровь.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/willow-warbler"
+    ],
+    [
+      "birds-willow-warbler",
+      "Phylloscopus trochilus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По британскому справочнику: длина 11–13 см, размах 19 см, масса около 10 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/willow-warbler"
+    ],
+    [
+      "birds-willow-warbler",
+      "Phylloscopus trochilus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Основу рациона составляют насекомые; встречаются также ягоды и плоды.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/willow-warbler"
+    ],
+    [
+      "birds-garden-warbler",
+      "Sylvia borin",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Ровное песочно-серое оперение, светло-серая шея и светлая нижняя сторона тела.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/garden-warbler"
+    ],
+    [
+      "birds-garden-warbler",
+      "Sylvia borin",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По британскому справочнику: длина 14 см, размах 22 см, масса около 19 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/garden-warbler"
+    ],
+    [
+      "birds-garden-warbler",
+      "Sylvia borin",
+      "BIRDS",
+      "BIRD_DIET",
+      "Насекомые, а также ягоды и другие плоды.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/garden-warbler"
+    ],
+    [
+      "birds-yellowhammer",
+      "Emberiza citrinella",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца жёлтые голова и низ тела, оранжево-бурая грудь и пестринки на спине; самки окрашены скромнее.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/finches-and-buntings/yellowhammer"
+    ],
+    [
+      "birds-yellowhammer",
+      "Emberiza citrinella",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По британскому справочнику: длина 16 см, размах 26 см, масса около 31 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/finches-and-buntings/yellowhammer"
+    ],
+    [
+      "birds-yellowhammer",
+      "Emberiza citrinella",
+      "BIRDS",
+      "BIRD_DIET",
+      "Семена и беспозвоночные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/finches-and-buntings/yellowhammer"
+    ],
+    [
+      "birds-reed-bunting",
+      "Emberiza schoeniclus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Бурое пёстрое оперение. У самца в брачном наряде тёмная голова и горло, белые ошейник и полосы у клюва.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/finches-and-buntings/reed-bunting"
+    ],
+    [
+      "birds-reed-bunting",
+      "Emberiza schoeniclus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По британскому справочнику: длина 16 см, размах 24 см, масса около 21 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/finches-and-buntings/reed-bunting"
+    ],
+    [
+      "birds-reed-bunting",
+      "Emberiza schoeniclus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Семена и беспозвоночные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/finches-and-buntings/reed-bunting"
+    ],
+    [
+      "birds-skylark",
+      "Alauda arvensis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Бурое оперение с продольными пестринами, небольшой хохолок и относительно длинный хвост.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/larks-sparrows-pipits-wagtails-and-dunnock/skylark"
+    ],
+    [
+      "birds-skylark",
+      "Alauda arvensis",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По британскому справочнику: длина 18 см, размах 33 см, масса 35–42 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/larks-sparrows-pipits-wagtails-and-dunnock/skylark"
+    ],
+    [
+      "birds-skylark",
+      "Alauda arvensis",
+      "BIRDS",
+      "BIRD_HABITAT",
+      "Открытые травянистые ландшафты, включая луга и сельскохозяйственные угодья.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/larks-sparrows-pipits-wagtails-and-dunnock/skylark"
+    ],
+    [
+      "fish-common-minnow",
+      "Phoxinus phoxinus",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "Мелкие раздельные чешуйки, буро-зелёная спина; туловище короткое и относительно толстое.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/golyany"
+    ],
+    [
+      "fish-common-minnow",
+      "Phoxinus phoxinus",
+      "FISH",
+      "NATURE_SIZE",
+      "В видовом описании Татарской энциклопедии: длина 5–7 см.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/golyany"
+    ],
+    [
+      "fish-lenok-sharp-snouted",
+      "Brachymystax lenok",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "Удлинённое сжатое с боков тело; рыло выступает над ртом. На голове, спине и боках мелкие тёмные пятна.",
+      "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1001/692#page=9"
+    ],
+    [
+      "fish-lenok-sharp-snouted",
+      "Brachymystax lenok",
+      "FISH",
+      "NATURE_SIZE",
+      "В видовом описании 2022 г.: длина до 60–70 см, масса до 3–3,5 кг.",
+      "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1001/692#page=9"
+    ],
+    [
+      "fish-amur-snakehead",
+      "Channa argus",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "Удлинённое тело, несколько уплощённая голова, длинные спинной и анальный плавники.",
+      "https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=2265"
+    ],
+    [
+      "fish-amur-snakehead",
+      "Channa argus",
+      "FISH",
+      "NATURE_SIZE",
+      "Согласно видовому обзору USGS, максимальная длина превышает 85 см.",
+      "https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=2265"
+    ],
+    [
+      "fish-amur-snakehead",
+      "Channa argus",
+      "FISH",
+      "FISH_DIET",
+      "В рационе взрослых рыб отмечены другие рыбы; состав пищи изменчив.",
+      "https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=2265"
+    ],
+    [
+      "fish-tugun",
+      "Coregonus tugun",
+      "FISH",
+      "NATURE_MORPHOLOGY",
+      "Умеренно вытянутое серебристое тело, заострённое рыло; верхняя и нижняя челюсти равной длины.",
+      "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1001/692#page=8"
+    ],
+    [
+      "fish-tugun",
+      "Coregonus tugun",
+      "FISH",
+      "NATURE_SIZE",
+      "В видовом описании 2022 г.: длина до развилки хвоста до 20 см, масса до 80–100 г.",
+      "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1001/692#page=8"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "birds-coal-tit",
+      "scientificName": "Periparus ater",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/coal-tit"
+      ]
+    },
+    {
+      "id": "birds-dunnock",
+      "scientificName": "Prunella modularis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/larks-sparrows-pipits-wagtails-and-dunnock/dunnock"
+      ]
+    },
+    {
+      "id": "birds-willow-warbler",
+      "scientificName": "Phylloscopus trochilus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/willow-warbler"
+      ]
+    },
+    {
+      "id": "birds-garden-warbler",
+      "scientificName": "Sylvia borin",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/tits-crests-and-warblers/garden-warbler"
+      ]
+    },
+    {
+      "id": "birds-yellowhammer",
+      "scientificName": "Emberiza citrinella",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/finches-and-buntings/yellowhammer"
+      ]
+    },
+    {
+      "id": "birds-reed-bunting",
+      "scientificName": "Emberiza schoeniclus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/finches-and-buntings/reed-bunting"
+      ]
+    },
+    {
+      "id": "birds-skylark",
+      "scientificName": "Alauda arvensis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/larks-sparrows-pipits-wagtails-and-dunnock/skylark"
+      ]
+    },
+    {
+      "id": "fish-common-minnow",
+      "scientificName": "Phoxinus phoxinus",
+      "oldRevision": 47,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/golyany"
+      ]
+    },
+    {
+      "id": "fish-lenok-sharp-snouted",
+      "scientificName": "Brachymystax lenok",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1001/692#page=9"
+      ]
+    },
+    {
+      "id": "fish-amur-snakehead",
+      "scientificName": "Channa argus",
+      "oldRevision": 69,
+      "sourceUrls": [
+        "https://nas.er.usgs.gov/Queries/FactSheet.aspx?SpeciesID=2265"
+      ]
+    },
+    {
+      "id": "fish-tugun",
+      "scientificName": "Coregonus tugun",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://limnolfwbiol.com/index.php/LFWB/en/article/download/1001/692#page=8"
+      ]
+    }
+  ],
+  "factsTotal": 1240,
+  "photoRecords": 1050,
+  "exactTuples": 1240,
+  "scope": "30 source-scoped descriptive fish and bird facts; no exact location, legal, harvest or targeting claims"
+}
