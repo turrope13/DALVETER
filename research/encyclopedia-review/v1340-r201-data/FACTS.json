@@ -1,0 +1,164 @@
+{
+  "revision": 201,
+  "facts": [
+    [
+      "fungi-bay-bolete",
+      "Imleria badia",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Каштаново-бурая шляпка во влажную погоду становится блестящей и слизистой.",
+      "https://www.myko.cz/myko-atlas/Imleria-badia/"
+    ],
+    [
+      "fungi-bay-bolete",
+      "Imleria badia",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Ширина шляпки обычно 40–150 мм, иногда до 200 мм.",
+      "https://www.myko.cz/myko-atlas/Imleria-badia/"
+    ],
+    [
+      "fungi-granulated-bolete",
+      "Suillus granulatus",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "У молодой шляпки края подвёрнуты внутрь, с возрастом она расправляется.",
+      "https://www.myko.cz/myko-atlas/Suillus-granulatus/"
+    ],
+    [
+      "fungi-granulated-bolete",
+      "Suillus granulatus",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Ширина шляпки 40–100 мм.",
+      "https://www.myko.cz/myko-atlas/Suillus-granulatus/"
+    ],
+    [
+      "fungi-larch-bolete",
+      "Suillus grevillei",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Гладкая шляпка бывает от жёлтой до оранжево-коричневой.",
+      "https://www.myko.cz/myko-atlas/Suillus-grevillei/"
+    ],
+    [
+      "fungi-larch-bolete",
+      "Suillus grevillei",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Диаметр шляпки 30–150 мм.",
+      "https://www.myko.cz/myko-atlas/Suillus-grevillei/"
+    ],
+    [
+      "fungi-velvet-bolete",
+      "Xerocomus subtomentosus",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Поверхность шляпки матовая и бархатистая, в сухую погоду иногда растрескивается.",
+      "https://www.myko.cz/myko-atlas/Xerocomus-subtomentosus/"
+    ],
+    [
+      "fungi-velvet-bolete",
+      "Xerocomus subtomentosus",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Ширина шляпки 30–120 мм.",
+      "https://www.myko.cz/myko-atlas/Xerocomus-subtomentosus/"
+    ],
+    [
+      "fungi-bitter-bolete",
+      "Tylopilus felleus",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Белые округлые поры со временем розовеют и становятся угловатыми.",
+      "https://www.myko.cz/myko-atlas/Tylopilus-felleus/"
+    ],
+    [
+      "fungi-bitter-bolete",
+      "Tylopilus felleus",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Ширина шляпки обычно 40–150 мм, изредка больше.",
+      "https://www.myko.cz/myko-atlas/Tylopilus-felleus/"
+    ],
+    [
+      "fungi-funnel-chanterelle",
+      "Craterellus tubaeformis",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Шляпка с углублением в центре постепенно приобретает форму неровной воронки.",
+      "https://www.myko.cz/myko-atlas/Craterellus-tubaeformis/"
+    ],
+    [
+      "fungi-funnel-chanterelle",
+      "Craterellus tubaeformis",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Ширина шляпки 20–60 мм.",
+      "https://www.myko.cz/myko-atlas/Craterellus-tubaeformis/"
+    ],
+    [
+      "fungi-black-trumpet",
+      "Craterellus cornucopioides",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Полое плодовое тело расширяется кверху, у зрелого гриба край волнистый.",
+      "https://www.myko.cz/myko-atlas/Craterellus-cornucopioides/"
+    ],
+    [
+      "fungi-black-trumpet",
+      "Craterellus cornucopioides",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Высота плодового тела 30–200 мм.",
+      "https://www.myko.cz/myko-atlas/Craterellus-cornucopioides/"
+    ],
+    [
+      "fungi-hedgehog-fungus",
+      "Hydnum repandum",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "С нижней стороны шляпки на ножку спускаются шипики.",
+      "https://www.myko.cz/myko-atlas/Hydnum-repandum/"
+    ],
+    [
+      "fungi-hedgehog-fungus",
+      "Hydnum repandum",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Длина шипиков 2–6 мм.",
+      "https://www.myko.cz/myko-atlas/Hydnum-repandum/"
+    ],
+    [
+      "fungi-artist-conk",
+      "Ganoderma applanatum",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Ножки нет. Соседние шляпки часто срастаются или перекрывают друг друга.",
+      "https://www.myko.cz/myko-atlas/Ganoderma-applanatum/"
+    ],
+    [
+      "fungi-artist-conk",
+      "Ganoderma applanatum",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Толщина шляпки 20–80 мм.",
+      "https://www.myko.cz/myko-atlas/Ganoderma-applanatum/"
+    ]
+  ],
+  "changed": [
+    "fungi-artist-conk",
+    "fungi-bay-bolete",
+    "fungi-bitter-bolete",
+    "fungi-black-trumpet",
+    "fungi-funnel-chanterelle",
+    "fungi-granulated-bolete",
+    "fungi-hedgehog-fungus",
+    "fungi-larch-bolete",
+    "fungi-velvet-bolete"
+  ],
+  "factsTotal": 1734,
+  "photoRecords": 1394,
+  "scope": "18 source-scoped neutral morphology/size fields for nine exact fungus species; no locations, hunting or safety/legal claims",
+  "sourceCandidateSha256": "1d3c58a56e04bc50a7734a4da3822b2f43df3720deda5c77b9c66e4e98b2a929"
+}
