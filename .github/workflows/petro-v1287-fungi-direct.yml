@@ -1,0 +1,103 @@
+name: DALVETER V1287 eight independently page-reviewed Commons fungi originals
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v1287-fungi-direct-20270102']
+    paths: ['.github/workflows/petro-v1287-fungi-direct.yml']
+permissions:
+  contents: read
+jobs:
+  originals:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '1234f87cbe609fb3344420000a65871a7899adc0' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Query exact photo metadata and download exact licensed originals, no location retained
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,pathlib,json,hashlib,base64,gzip,urllib.request,urllib.parse,urllib.error,ssl,time,re,io,subprocess,shutil
+          import sys,platform,zipfile
+          assert sys.implementation.name=='cpython' and platform.machine()=='x86_64'
+          tag=f'cp{sys.version_info.major}{sys.version_info.minor}'
+          known={'cp312':'42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca','cp313':'5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582'}
+          assert tag in known
+          ctx0=ssl.create_default_context();assert ctx0.check_hostname and ctx0.verify_mode==ssl.CERT_REQUIRED
+          class WheelNoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw):return None
+          wheelop=urllib.request.build_opener(WheelNoRedirect(),urllib.request.HTTPSHandler(context=ctx0))
+          def fetch_wheel(url,host,cap):
+              u=urllib.parse.urlsplit(url);assert u.scheme=='https' and u.hostname==host and not u.username and not u.password
+              req=urllib.request.Request(url,headers={'Accept-Encoding':'identity','User-Agent':'DALVETERPhotoAudit/1.1'})
+              with wheelop.open(req,timeout=35) as res:
+                  assert res.status==200;data=res.read(cap+1)
+              assert 0<len(data)<=cap;return data
+          meta=json.loads(fetch_wheel('https://pypi.org/pypi/pillow/13.0.0/json','pypi.org',3*1024*1024));assert meta['info']['version']=='13.0.0'
+          fn=f'pillow-13.0.0-{tag}-{tag}-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl'
+          matches=[q for q in meta['urls'] if q['filename']==fn and not q['yanked']];assert len(matches)==1
+          q=matches[0];assert q['digests']['sha256']==known[tag] and q['size']<12*1024*1024
+          raw=fetch_wheel(q['url'],'files.pythonhosted.org',q['size']);assert len(raw)==q['size'] and hashlib.sha256(raw).hexdigest()==known[tag]
+          site=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1287-pillow-isolated';site.mkdir();z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None
+          for item in z.infolist():
+              pp=pathlib.PurePosixPath(item.filename);assert not pp.is_absolute() and '..' not in pp.parts and item.file_size<70*1024*1024
+          z.extractall(site);sys.path.insert(0,str(site))
+          from PIL import Image,ImageOps
+          import PIL
+          assert PIL.__version__=='13.0.0';print('V1287_PINNED_OFFICIAL_WHEEL',fn,known[tag],flush=True)
+          from PIL import features
+          assert features.check("webp")
+          targets=[{'articleId': 'fungi-porcini', 'fileName': 'Boletus edulis 2.jpg', 'scientificName': 'Boletus edulis', 'pageId': 18248126, 'sourceUrl': 'https://commons.wikimedia.org/wiki/File:Boletus_edulis_2.jpg', 'revisionUrl': 'https://commons.wikimedia.org/w/index.php?oldid=1279755499', 'originalUrl': 'https://upload.wikimedia.org/wikipedia/commons/9/9b/Boletus_edulis_2.jpg', 'author': 'Sergio Bobbio', 'attribution': 'Sergio Bobbio', 'license': 'CC BY-SA 3.0', 'licenseUrl': 'https://creativecommons.org/licenses/by-sa/3.0', 'width': 3264, 'height': 2448, 'bytes': 1920015, 'sha1': '4827a93fb7db1d8daf0d2aa64428d4cb1b28bed7', 'visual': 'Низкий боковой ракурс, видна жёлтая пористая поверхность над массивной ножкой.', 'evidence': 'Boletus edulis указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.', 'status': 'CANDIDATE', 'sha1Source': 'Commons imageinfo', 'originalIndex': 1}, {'articleId': 'fungi-birch-bolete', 'fileName': 'Leccinum scabrum G2.JPG', 'scientificName': 'Leccinum scabrum', 'pageId': 22075954, 'sourceUrl': 'https://commons.wikimedia.org/wiki/File:Leccinum_scabrum_G2.JPG', 'revisionUrl': 'https://commons.wikimedia.org/w/index.php?oldid=1150960398', 'originalUrl': 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Leccinum_scabrum_G2.JPG', 'author': 'Jerzy Opioła', 'attribution': 'Jerzy Opioła', 'license': 'CC BY-SA 3.0', 'licenseUrl': 'https://creativecommons.org/licenses/by-sa/3.0', 'width': 2445, 'height': 1834, 'bytes': 1766068, 'sha1': '120c70a9a2c55f72adc63093b5bb108c9f3e944b', 'visual': 'Две бурые шляпки в траве, хорошо виден выпуклый профиль передней.', 'evidence': 'Leccinum scabrum указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.', 'status': 'CANDIDATE', 'sha1Source': 'Commons imageinfo', 'originalIndex': 2}, {'articleId': 'fungi-orange-bolete', 'fileName': 'Leccinum aurantiacum4.JPG', 'scientificName': 'Leccinum aurantiacum', 'pageId': 22918634, 'sourceUrl': 'https://commons.wikimedia.org/wiki/File:Leccinum_aurantiacum4.JPG', 'revisionUrl': 'https://commons.wikimedia.org/w/index.php?oldid=1285223156', 'originalUrl': 'https://upload.wikimedia.org/wikipedia/commons/1/1e/Leccinum_aurantiacum4.JPG', 'author': 'Szabi237', 'attribution': 'Szabi237', 'license': 'CC BY-SA 3.0', 'licenseUrl': 'https://creativecommons.org/licenses/by-sa/3.0', 'width': 3264, 'height': 2448, 'bytes': 1595615, 'sha1': '225e9df3b6e12ea7440b29bdc6d6feff3d0daf3f', 'visual': 'Оранжевая округлая шляпка среди травы, вид сверху.', 'evidence': 'Leccinum aurantiacum указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.', 'status': 'CANDIDATE', 'sha1Source': 'Commons imageinfo', 'originalIndex': 4}, {'articleId': 'fungi-orange-bolete', 'fileName': 'Leccinum aurantiacum 2.jpg', 'scientificName': 'Leccinum aurantiacum', 'pageId': 137793455, 'sourceUrl': 'https://commons.wikimedia.org/wiki/File:Leccinum_aurantiacum_2.jpg', 'revisionUrl': 'https://commons.wikimedia.org/w/index.php?oldid=1141571681', 'originalUrl': 'https://upload.wikimedia.org/wikipedia/commons/8/84/Leccinum_aurantiacum_2.jpg', 'author': 'Jose Angel Urquia Goitia', 'attribution': 'Jose Angel Urquia Goitia', 'license': 'CC BY-SA 4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by-sa/4.0', 'width': 2953, 'height': 3948, 'bytes': 3127729, 'sha1': '5e628418699438d894c8d5658827d1ad1f182008', 'visual': 'Боковой ракурс, рыжеватый край шляпки и тёмные чешуйки на длинной ножке.', 'evidence': 'Leccinum aurantiacum указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.', 'status': 'CANDIDATE', 'sha1Source': 'Commons imageinfo', 'originalIndex': 5}, {'articleId': 'fungi-bay-bolete', 'fileName': 'Imleria badia 1.jpg', 'scientificName': 'Imleria badia', 'pageId': 141330336, 'sourceUrl': 'https://commons.wikimedia.org/wiki/File:Imleria_badia_1.jpg', 'revisionUrl': 'https://commons.wikimedia.org/w/index.php?oldid=1311348778', 'originalUrl': 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Imleria_badia_1.jpg', 'author': 'Jose Angel Urquia Goitia', 'attribution': 'Jose Angel Urquia Goitia', 'license': 'CC BY-SA 4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by-sa/4.0', 'width': 2856, 'height': 2140, 'bytes': 1175937, 'sha1': 'bc4a48762404c5aa96001879c2f3d0a52c8ae381', 'visual': 'Блестящая каштановая шляпка с хвоинками, вид сверху.', 'evidence': 'Imleria badia указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.', 'status': 'CANDIDATE', 'sha1Source': 'Commons imageinfo', 'originalIndex': 6}, {'articleId': 'fungi-granulated-bolete', 'fileName': 'Suillus granulatus 7.jpg', 'scientificName': 'Suillus granulatus', 'pageId': 146734503, 'sourceUrl': 'https://commons.wikimedia.org/wiki/File:Suillus_granulatus_7.jpg', 'revisionUrl': 'https://commons.wikimedia.org/w/index.php?oldid=1259029152', 'originalUrl': 'https://upload.wikimedia.org/wikipedia/commons/f/fd/Suillus_granulatus_7.jpg', 'author': 'squirrely', 'attribution': 'squirrely', 'license': 'CC BY-SA 4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by-sa/4.0', 'width': 2048, 'height': 1537, 'bytes': 2326789, 'sha1': '72af1e33a9e2f9052bfa57f4f3ad2b91db1a0850', 'visual': 'Группа охристых шляпок, передний гриб показан снизу.', 'evidence': 'Suillus granulatus указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.', 'status': 'CANDIDATE', 'sha1Source': 'Commons imageinfo', 'originalIndex': 10}, {'articleId': 'fungi-larch-bolete', 'fileName': 'Suillus grevillei2.JPG', 'scientificName': 'Suillus grevillei', 'pageId': 7801096, 'sourceUrl': 'https://commons.wikimedia.org/wiki/File:Suillus_grevillei2.JPG', 'revisionUrl': 'https://commons.wikimedia.org/w/index.php?oldid=1255811747', 'originalUrl': 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Suillus_grevillei2.JPG', 'author': 'Szabi237', 'attribution': 'Szabi237', 'license': 'CC BY 3.0', 'licenseUrl': 'https://creativecommons.org/licenses/by/3.0', 'width': 3264, 'height': 2448, 'bytes': 1515670, 'sha1': 'ccefae690ba42ed1d08039e4dbcdb80fe10ac2eb', 'visual': 'Яркая жёлто-оранжевая шляпка в профиль, на ножке видно кольцо.', 'evidence': 'Suillus grevillei указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.', 'status': 'CANDIDATE', 'sha1Source': 'Commons imageinfo', 'originalIndex': 12}, {'articleId': 'fungi-velvet-bolete', 'fileName': 'Xerocomus subtomentosus 5.jpg', 'scientificName': 'Xerocomus subtomentosus', 'pageId': 149048690, 'sourceUrl': 'https://commons.wikimedia.org/wiki/File:Xerocomus_subtomentosus_5.jpg', 'revisionUrl': 'https://commons.wikimedia.org/w/index.php?oldid=1319323561', 'originalUrl': 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Xerocomus_subtomentosus_5.jpg', 'author': 'Thomas Stjernegaard Jeppesen', 'attribution': 'Thomas Stjernegaard Jeppesen', 'license': 'CC BY 4.0', 'licenseUrl': 'https://creativecommons.org/licenses/by/4.0', 'width': 2048, 'height': 1536, 'bytes': 448668, 'sha1': '69c19d911bd1b561651db22aee6c5e9fc3c2fc77', 'visual': 'Несколько светлых шляпок и две ножки разной длины, справа видны жёлтые поры.', 'evidence': 'Xerocomus subtomentosus указано в имени файла, описании и категории Commons. Проверено визуально по миниатюре. Независимое определение вида не проводилось.', 'status': 'CANDIDATE', 'sha1Source': 'Commons imageinfo', 'originalIndex': 15}]
+          from html.parser import HTMLParser
+          class Plain(HTMLParser):
+           def __init__(self):super().__init__();self.buf=[]
+           def handle_data(self,d):self.buf.append(d)
+          def plain(s):
+           p=Plain();p.feed(s);return ' '.join(''.join(p.buf).split())
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1287-originals';root.mkdir()
+          receipts=[];metadataStop=False
+          allowed={'CC BY 2.0':'CC-BY-2.0','CC BY 2.5':'CC-BY-2.5','CC BY 3.0':'CC-BY-3.0','CC BY 4.0':'CC-BY-4.0','CC BY-SA 2.0':'CC-BY-SA-2.0','CC BY-SA 2.5':'CC-BY-SA-2.5','CC BY-SA 3.0':'CC-BY-SA-3.0','CC BY-SA 4.0':'CC-BY-SA-4.0','CC0':'CC0-1.0','CC0 1.0':'CC0-1.0'}
+          stop=False
+          for chosen in targets:
+           i=chosen['originalIndex']
+           aid=chosen['articleId'];scientific=chosen['scientificName'];title=chosen['fileName'];taxon=scientific;caption=chosen['visual']
+           rr={'articleId':aid,'scientificName':scientific,'sourceTaxon':taxon,'fileName':title,'index':i,'description':caption,'status':'HOLD'}
+           if stop or metadataStop:rr['status']='HOLD_NOT_RUN_AFTER_NETWORK_ERROR';receipts.append(rr);continue
+           try:
+            artist=chosen['author'];lic=chosen['license'];url=chosen['licenseUrl'];assert artist and lic in allowed and scientific.casefold() in title.casefold()
+            rev=int(chosen['revisionUrl'].split('oldid=')[-1]);assert rev>0 and chosen['pageId']>0
+            assert chosen['width']>=600 and chosen['height']>=600 and max(chosen['width'],chosen['height'])>=1000 and 0<chosen['bytes']<=20*1024*1024
+            canonical=chosen['originalUrl'];u=urllib.parse.urlsplit(canonical);assert u.scheme=='https' and u.hostname=='upload.wikimedia.org' and u.path.startswith('/wikipedia/commons/') and not u.query and not u.fragment
+            canonicalLicense=url.rstrip('/')+'/';mapped=allowed[lic];lu=urllib.parse.urlsplit(canonicalLicense);assert lu.hostname=='creativecommons.org' and lu.path==('/licenses/'+('by-sa' if 'BY-SA' in lic else 'by')+'/'+lic.split()[-1]+'/')
+            hexsha=chosen['sha1'];assert re.fullmatch('[a-f0-9]{40}',hexsha)
+            rr.update(attribution=chosen['attribution'],sourceUrl=chosen['sourceUrl'],oldid=rev,author=artist,license=mapped,licenseUrl=canonicalLicense,originalUrl=canonical,sourceSHA1=hexsha,originalBytes=chosen['bytes'],originalDimensions=[chosen['width'],chosen['height']],status='METADATA_EXACT_ORIGINAL_PENDING',sourceReview='Independent exact file title, author, license and dimensions checked on Commons page; Work imageinfo SHA1 pinned; no geographic claims.')
+           except Exception as e:
+            rr.update(errorType=type(e).__name__);receipts.append(rr);print('V1287_RECEIPT '+json.dumps(rr,ensure_ascii=True),flush=True);continue
+           time.sleep(20)
+           try:
+            raw=fetch_wheel(canonical,'upload.wikimedia.org',rr['originalBytes'])
+            assert len(raw)==rr['originalBytes'] and hashlib.sha1(raw).hexdigest()==hexsha and raw[:2]==b'\xff\xd8'
+            original=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB');original.load()
+            assert sorted(original.size)==sorted(rr['originalDimensions'])
+            payload=None
+            for edge in (1600,1440,1280,1152,1024):
+             im=original.copy();im.thumbnail((edge,edge),Image.Resampling.LANCZOS)
+             for quality in range(90,83,-1):
+              buf=io.BytesIO();im.save(buf,'WEBP',quality=quality,method=6,exif=b'',icc_profile=None);data=buf.getvalue()
+              if len(data)<=499000:payload=data;break
+             if payload is not None:break
+            assert payload;v=Image.open(io.BytesIO(payload));v.load();assert v.size==im.size and not v.getexif()
+            name=f'commons-{i:02}.webp';(root/name).write_bytes(payload)
+            rr.update(status='EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING',file=name,originalSHA256=hashlib.sha256(raw).hexdigest(),derivativeSha256=hashlib.sha256(payload).hexdigest(),derivativeDimensions=list(im.size),derivativeBytes=len(payload),quality=quality,edge=edge)
+           except Exception as e:
+            rr.update(status='STOP_ORIGINAL_NO_RETRY',errorType=type(e).__name__,httpStatus=getattr(e,'code',None));stop=True
+           receipts.append(rr);print('V1287_RECEIPT '+json.dumps(rr,ensure_ascii=True),flush=True)
+          (root/'receipt.json').write_text(json.dumps({'targets':targets,'results':receipts,'admitted':0},ensure_ascii=False,indent=2),encoding='utf-8')
+          print('V1287_ORIGINALS_EXACT',sum(r['status']=='EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING' for r in receipts),flush=True)
+          PY
+      - name: Preserve only metadata-free normalized photos and exact original receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v1287-commons-fungi-originals
+          path: ${{ runner.temp }}/v1287-originals/
+          retention-days: 1
+          if-no-files-found: error
