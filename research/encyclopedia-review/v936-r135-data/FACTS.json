@@ -1,0 +1,251 @@
+{
+  "revision": 135,
+  "facts": [
+    [
+      "plants-grey-alder",
+      "Alnus incana",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Нижняя сторона тёмно-зелёных листьев серовато-белая и опушённая; мужские серёжки образуют свисающие группы.",
+      "https://www.rhs.org.uk/plants/901/alnus-incana/details"
+    ],
+    [
+      "plants-grey-alder",
+      "Alnus incana",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию RHS: дерево до 20 м, лист до 10 см.",
+      "https://www.rhs.org.uk/plants/901/alnus-incana/details"
+    ],
+    [
+      "plants-grey-alder",
+      "Alnus incana",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.rhs.org.uk/plants/901/alnus-incana/details"
+    ],
+    [
+      "plants-black-alder",
+      "Alnus glutinosa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Округлые зелёные листья; серо-фиолетовые почки, у молодых деревьев ширококоническая крона.",
+      "https://www.rhs.org.uk/plants/897/alnus-glutinosa/details"
+    ],
+    [
+      "plants-black-alder",
+      "Alnus glutinosa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию RHS: высота до 25 м.",
+      "https://www.rhs.org.uk/plants/897/alnus-glutinosa/details"
+    ],
+    [
+      "plants-black-alder",
+      "Alnus glutinosa",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.rhs.org.uk/plants/897/alnus-glutinosa/details"
+    ],
+    [
+      "plants-goat-willow",
+      "Salix caprea",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Широкоэллиптические листья с сероватой нижней стороной; серебристые серёжки появляются раньше листьев.",
+      "https://www.rhs.org.uk/plants/16236/salix-caprea/details"
+    ],
+    [
+      "plants-goat-willow",
+      "Salix caprea",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию RHS: около 9 м высотой, листья до 10 см.",
+      "https://www.rhs.org.uk/plants/16236/salix-caprea/details"
+    ],
+    [
+      "plants-goat-willow",
+      "Salix caprea",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.rhs.org.uk/plants/16236/salix-caprea/details"
+    ],
+    [
+      "plant-dahurian-larch",
+      "Larix gmelinii",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Светло-зелёная хвоя в пучках, осенью желтеет и опадает; зрелые бурые шишки прямостоячие.",
+      "https://www.rhs.org.uk/plants/9838/larix-gmelinii/details"
+    ],
+    [
+      "plant-dahurian-larch",
+      "Larix gmelinii",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию RHS: дерево до 35 м, шишки около 3 см.",
+      "https://www.rhs.org.uk/plants/9838/larix-gmelinii/details"
+    ],
+    [
+      "plant-dahurian-larch",
+      "Larix gmelinii",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.rhs.org.uk/plants/9838/larix-gmelinii/details"
+    ],
+    [
+      "plant-dwarf-siberian-pine",
+      "Pinus pumila",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Вечнозелёный стелющийся кустарник; жёсткая хвоя собрана по пять, шишки яйцевидные.",
+      "https://conifersociety.org/conifers/pinus-pumila/"
+    ],
+    [
+      "plant-dwarf-siberian-pine",
+      "Pinus pumila",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По справочнику ACS: до 6 м высотой, хвоя 4–6 см; размеры зависят от формы роста.",
+      "https://conifersociety.org/conifers/pinus-pumila/"
+    ],
+    [
+      "plant-dwarf-siberian-pine",
+      "Pinus pumila",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://conifersociety.org/conifers/pinus-pumila/"
+    ],
+    [
+      "plant-siberian-spruce",
+      "Picea obovata",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Крона широкопирамидальная, хвоинки острые и четырёхгранные; коричневые зрелые шишки с округлыми краями чешуек.",
+      "https://conifersociety.org/conifers/picea-obovata"
+    ],
+    [
+      "plant-siberian-spruce",
+      "Picea obovata",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По справочнику ACS: до 40 м высотой, хвоя 1,3–2,3 см, шишки 5–11 см.",
+      "https://conifersociety.org/conifers/picea-obovata"
+    ],
+    [
+      "plant-siberian-spruce",
+      "Picea obovata",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://conifersociety.org/conifers/picea-obovata"
+    ],
+    [
+      "plant-amur-cork-tree",
+      "Phellodendron amurense",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых деревьев толстая пробковая кора; сложные блестящие листья содержат до 13 листочков.",
+      "https://www.rhs.org.uk/plants/12627/phellodendron-amurense/details"
+    ],
+    [
+      "plant-amur-cork-tree",
+      "Phellodendron amurense",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию RHS: высота около 15 м.",
+      "https://www.rhs.org.uk/plants/12627/phellodendron-amurense/details"
+    ],
+    [
+      "plant-amur-cork-tree",
+      "Phellodendron amurense",
+      "PLANTS",
+      "PLANT_LIFE_FORM",
+      "Дерево / кустарник",
+      "https://www.rhs.org.uk/plants/12627/phellodendron-amurense/details"
+    ],
+    [
+      "plant-water-hemlock-cicuta",
+      "Cicuta virosa",
+      "PLANTS",
+      "PLANT_TOXICITY",
+      "true",
+      "https://hosho.ees.hokudai.ac.jp/tsuyu/top/plt/parsley/cicuta/vir.html"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "plants-grey-alder",
+      "scientificName": "Alnus incana",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/901/alnus-incana/details"
+      ]
+    },
+    {
+      "id": "plants-black-alder",
+      "scientificName": "Alnus glutinosa",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/897/alnus-glutinosa/details"
+      ]
+    },
+    {
+      "id": "plants-goat-willow",
+      "scientificName": "Salix caprea",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/16236/salix-caprea/details"
+      ]
+    },
+    {
+      "id": "plant-dahurian-larch",
+      "scientificName": "Larix gmelinii",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/9838/larix-gmelinii/details"
+      ]
+    },
+    {
+      "id": "plant-dwarf-siberian-pine",
+      "scientificName": "Pinus pumila",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://conifersociety.org/conifers/pinus-pumila/"
+      ]
+    },
+    {
+      "id": "plant-siberian-spruce",
+      "scientificName": "Picea obovata",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://conifersociety.org/conifers/picea-obovata"
+      ]
+    },
+    {
+      "id": "plant-amur-cork-tree",
+      "scientificName": "Phellodendron amurense",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/12627/phellodendron-amurense/details"
+      ]
+    },
+    {
+      "id": "plant-water-hemlock-cicuta",
+      "scientificName": "Cicuta virosa",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://hosho.ees.hokudai.ac.jp/tsuyu/top/plt/parsley/cicuta/vir.html"
+      ]
+    }
+  ],
+  "factsTotal": 1201,
+  "photoRecords": 1025,
+  "exactTuples": 1201,
+  "scope": "species morphology and dimensions; exact Cicuta toxicity caution; no use or local occurrence"
+}
