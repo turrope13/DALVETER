@@ -1,0 +1,76 @@
+{
+  "revision": 265,
+  "photos": 1685,
+  "covers": 949,
+  "domainBindings": 2185,
+  "photoCounts": {
+    "3": 311,
+    "2": 114,
+    "1": 524,
+    "0": 59
+  },
+  "photoRecords": [
+    {
+      "articleId": "birds-cuckoo",
+      "scientificName": "Cuculus canorus",
+      "receipt": {
+        "index": 1,
+        "articleId": "birds-cuckoo",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "32a6ff9bbdba3cb63cf3b3ec7718913fce1e310cb2589f0bf3c00caa204c95dd",
+        "originalSha1": "c5e559ab526974234100677229f99e805d2797a6",
+        "originalBytes": 2030854,
+        "pageSha256": "c447e071aec339509453edabb9b0506558efa70fe117d42695e34dce7c95af83",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1277612873",
+        "derivativeSha256": "72baba5de31721c91a06740a39f17b1ebeef92294d2f20057e7ad420643339f9",
+        "derivativeBytes": 214202,
+        "dimensions": [
+          1200,
+          1600
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-1.webp"
+      },
+      "source": {
+        "articleId": "birds-cuckoo",
+        "scientificName": "Cuculus canorus",
+        "title": "File:Common Cuckoo in Kurseong August 2026 by Tisha Mukherjee 02.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_Cuckoo_in_Kurseong_August_2026_by_Tisha_Mukherjee_02.jpg",
+        "pageid": 199093534,
+        "oldid": 1277612873,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Common_Cuckoo_in_Kurseong_August_2026_by_Tisha_Mukherjee_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Common_Cuckoo_in_Kurseong_August_2026_by_Tisha_Mukherjee_02.jpg/960px-Common_Cuckoo_in_Kurseong_August_2026_by_Tisha_Mukherjee_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1653,
+        "height": 2204,
+        "size": 2030854,
+        "sha1": "c5e559ab526974234100677229f99e805d2797a6",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Tisha Mukherjee",
+        "description": "Common Cuckoo ( Cuculus canorus , Cuculidae , Cuculiformes ) in Kurseong , West Bengal, India."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/72baba5de31721c91a06740a39f17b1ebeef92294d2f20057e7ad420643339f9.webp",
+        "sha256": "72baba5de31721c91a06740a39f17b1ebeef92294d2f20057e7ad420643339f9",
+        "author": "Tisha Mukherjee / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_Cuckoo_in_Kurseong_August_2026_by_Tisha_Mukherjee_02.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Common_Cuckoo_in_Kurseong_August_2026_by_Tisha_Mukherjee_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Обыкновенная кукушка: Птица на ветке, вид спереди; полностью видны хвост и рисунок нижней стороны.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        38,
+        28
+      ],
+      "globalNearestDHash": 18
+    }
+  ],
+  "catalogSHA256": "55d30d6138b72e78c4f92dbf9feba88df82a0e116b646c6669b4a4753587730c",
+  "creditSHA256": "61809cf8ef166ec4b2fef226e59c0695a90dedc7b048afa514d13279a8af6af4",
+  "scope": "One genuine third cuckoo photo verified against retained original receipt, exact license and two existing photos; remaining interrupted or low-quality candidates held. No location or new fact claims."
+}
