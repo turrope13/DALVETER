@@ -1,0 +1,199 @@
+{
+  "revision": 205,
+  "facts": [
+    [
+      "plants-haircap-moss",
+      "Polytrichum commune",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Края листьев зубчатые и слегка завёрнуты внутрь.",
+      "https://sites.cortland.edu/bryophytes/field-guide/mosses/acrocarp/polytrichum-commune/"
+    ],
+    [
+      "plants-feather-moss",
+      "Pleurozium schreberi",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Влажный стебель ярко-красный, ветвление нерегулярно-перистое.",
+      "https://geobotany.uaf.edu/teaching/plant_keys/bryophytes.pdf#page=17"
+    ],
+    [
+      "plant-manchurian-walnut",
+      "Juglans mandshurica",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "С возрастом на коре появляются глубокие борозды.",
+      "https://www.treesandshrubsonline.org/articles/juglans/juglans-mandshurica/"
+    ],
+    [
+      "plant-manchurian-walnut",
+      "Juglans mandshurica",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота дерева достигает 25 м.",
+      "https://www.treesandshrubsonline.org/articles/juglans/juglans-mandshurica/"
+    ],
+    [
+      "plant-red-elderberry",
+      "Sambucus racemosa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Зеленовато-жёлтые цветки собраны в прямостоячие конические метёлки.",
+      "https://www.infoflora.ch/en/flora/sambucus-racemosa.html"
+    ],
+    [
+      "plant-red-elderberry",
+      "Sambucus racemosa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота соцветия до 8 см.",
+      "https://www.infoflora.ch/en/flora/sambucus-racemosa.html"
+    ],
+    [
+      "plant-marsh-labrador-tea",
+      "Rhododendron tomentosum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Жизненная форма — кустарник.",
+      "https://pladias.cz/en/taxon/data/Rhododendron%20tomentosum"
+    ],
+    [
+      "plant-marsh-labrador-tea",
+      "Rhododendron tomentosum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По данным чешской базы Pladias, высота взрослых растений составляет 0,5–1,5 м.",
+      "https://pladias.cz/en/taxon/data/Rhododendron%20tomentosum"
+    ],
+    [
+      "plant-maryin-root",
+      "Paeonia anomala",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "На каждом неветвящемся стебле по одному цветку.",
+      "https://kuzbs.ru/index.php/ru/120-semejstvo-paeoniaceae/331-paeonia-anomala-pion-uklonyayushchijsya"
+    ],
+    [
+      "plant-maryin-root",
+      "Paeonia anomala",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота стеблей до 100 см.",
+      "https://kuzbs.ru/index.php/ru/120-semejstvo-paeoniaceae/331-paeonia-anomala-pion-uklonyayushchijsya"
+    ],
+    [
+      "ru-gbif-2687929",
+      "Equisetum sylvaticum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Четырёхгранные ветви образуют мутовки боковых веточек.",
+      "https://www.infoflora.ch/de/flora/equisetum-sylvaticum.html"
+    ],
+    [
+      "ru-gbif-2687929",
+      "Equisetum sylvaticum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота спороносных стеблей 20–50 см.",
+      "https://www.infoflora.ch/de/flora/equisetum-sylvaticum.html"
+    ],
+    [
+      "ru-gbif-8400458",
+      "Fragaria viridis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "На верхушке листочка средний зубец меньше соседних.",
+      "https://www.infoflora.ch/de/flora/fragaria-viridis.html"
+    ],
+    [
+      "ru-gbif-8400458",
+      "Fragaria viridis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина отдельного листочка до 9 см.",
+      "https://www.infoflora.ch/de/flora/fragaria-viridis.html"
+    ],
+    [
+      "ru-gbif-2891782",
+      "Impatiens parviflora",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Цветки собраны в прямостоячие кисти.",
+      "https://www.infoflora.ch/de/flora/1479-impatiens-parviflora.html"
+    ],
+    [
+      "ru-gbif-2891782",
+      "Impatiens parviflora",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина плода 1,5–2 см.",
+      "https://www.infoflora.ch/de/flora/1479-impatiens-parviflora.html"
+    ],
+    [
+      "ru-gbif-3050364",
+      "Bunias orientalis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Лепестки жёлтые, округлые.",
+      "https://www.infoflora.ch/de/flora/649-bunias-orientalis.html"
+    ],
+    [
+      "ru-gbif-3050364",
+      "Bunias orientalis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина лепестков 5–6 мм.",
+      "https://www.infoflora.ch/de/flora/649-bunias-orientalis.html"
+    ],
+    [
+      "ru-gbif-2888310",
+      "Orthilia secunda",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Поникающие цветки обращены в одну сторону.",
+      "https://www.infoflora.ch/de/flora/orthilia-secunda.html"
+    ],
+    [
+      "ru-gbif-2888310",
+      "Orthilia secunda",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота растения 10–20 см.",
+      "https://www.infoflora.ch/de/flora/orthilia-secunda.html"
+    ],
+    [
+      "ru-gbif-2965201",
+      "Medicago lupulina",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья тройчатые, листочки расширяются к вершине.",
+      "https://www.infoflora.ch/en/flora/medicago-lupulina.html"
+    ],
+    [
+      "ru-gbif-2965201",
+      "Medicago lupulina",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина цветка 2–3,5 мм.",
+      "https://www.infoflora.ch/en/flora/medicago-lupulina.html"
+    ]
+  ],
+  "changed": [
+    "plant-manchurian-walnut",
+    "plant-marsh-labrador-tea",
+    "plant-maryin-root",
+    "plant-red-elderberry",
+    "plants-feather-moss",
+    "plants-haircap-moss",
+    "ru-gbif-2687929",
+    "ru-gbif-2888310",
+    "ru-gbif-2891782",
+    "ru-gbif-2965201",
+    "ru-gbif-3050364",
+    "ru-gbif-8400458"
+  ],
+  "factsTotal": 1770,
+  "photoRecords": 1414,
+  "scope": "22 source-scoped neutral morphology/size fields for twelve exact plant species; no locations, hunting or safety/legal claims",
+  "sourceCandidateSha256": "b1e918c4815b4fa2a71cb15249aa9c82ae4ba9913c97b284622f8bb8ae523cfd"
+}
