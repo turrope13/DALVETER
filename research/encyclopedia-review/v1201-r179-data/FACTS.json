@@ -1,0 +1,447 @@
+{
+  "revision": 179,
+  "photos": 1271,
+  "covers": 913,
+  "factsTotal": 1535,
+  "photoCounts": {
+    "3": 144,
+    "2": 70,
+    "1": 699,
+    "0": 95
+  },
+  "photoRecords": [
+    {
+      "index": 1,
+      "articleId": "birds-goldeneye",
+      "photoId": 31569124,
+      "exactPhotoMetadata": {
+        "articleId": "birds-goldeneye",
+        "scientificName": "Bucephala clangula",
+        "taxonId": 6990,
+        "photoId": 31569124,
+        "photoSource": "https://www.inaturalist.org/photos/31569124",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Frank Sengpiel, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/31569124/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/31569124/original.jpg",
+        "width": 2048,
+        "height": 1463,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Две птицы с различной окраской оперения на воде.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a5eb860e63c5aff561a7dda4d01fed53b48085431ee148a7852196ea7c4779bb",
+        "previewDimensions": [
+          500,
+          357
+        ],
+        "previewDHash": "9912b3939fcc2b83",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8fe73ef3a9eb2a45094adc07a29923439b856b7070d147f5c2c8cffc3e380592"
+      },
+      "receipt": {
+        "articleId": "birds-goldeneye",
+        "index": 1,
+        "photoId": 31569124,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2174023,
+        "originalSHA1": "40951d5b0f99bb7de1e3eae2aecec7c0dd21006f",
+        "originalSHA256": "67d234377a5fc3377e16ae66d8be7023065c3209ed8a07f76336b7b3b1c5cf12",
+        "previewDHashDistance": 0,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1463
+        ],
+        "derivativeDimensions": [
+          1440,
+          1029
+        ],
+        "derivativeBytes": 479212,
+        "derivativeSha256": "ad896577973768bb9b58603c79d656b66508af67e3fdd1906f5845479bb2e963",
+        "quality": 88,
+        "edge": 1440
+      },
+      "newSHA256": "ad896577973768bb9b58603c79d656b66508af67e3fdd1906f5845479bb2e963",
+      "dHashDistances": [
+        31,
+        23
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ad896577973768bb9b58603c79d656b66508af67e3fdd1906f5845479bb2e963.webp",
+        "sha256": "ad896577973768bb9b58603c79d656b66508af67e3fdd1906f5845479bb2e963",
+        "author": "Frank Sengpiel / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/31569124",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/31569124/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Обыкновенный гоголь: Две птицы с различной окраской оперения на воде.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "birds-fieldfare",
+      "photoId": 572855981,
+      "exactPhotoMetadata": {
+        "articleId": "birds-fieldfare",
+        "scientificName": "Turdus pilaris",
+        "taxonId": 12707,
+        "photoId": 572855981,
+        "photoSource": "https://www.inaturalist.org/photos/572855981",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/572855981/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/572855981/original.jpg",
+        "width": 1387,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Крупный план головы и пятнистой груди.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "0f3481fc1f8078dbe981bd9b975ca214fb072e80583aa60b0141cc8f9835fb4a",
+        "previewDimensions": [
+          339,
+          500
+        ],
+        "previewDHash": "464f63c50f0e1ce2",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8fe73ef3a9eb2a45094adc07a29923439b856b7070d147f5c2c8cffc3e380592"
+      },
+      "receipt": {
+        "articleId": "birds-fieldfare",
+        "index": 3,
+        "photoId": 572855981,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 928656,
+        "originalSHA1": "b9d3e5955f4848e5f0edb5c44079d616f9cf7617",
+        "originalSHA256": "d12791e622b01878b50be1b79cc796d52bcbaf95057ba2c62e3f352a2625d30b",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          1387,
+          2048
+        ],
+        "derivativeDimensions": [
+          1084,
+          1600
+        ],
+        "derivativeBytes": 292644,
+        "derivativeSha256": "bada50de4468e5571734d0db8ca1eb689463f5789185ed49faa7fe57c7d48c99",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "bada50de4468e5571734d0db8ca1eb689463f5789185ed49faa7fe57c7d48c99",
+      "dHashDistances": [
+        30,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/bada50de4468e5571734d0db8ca1eb689463f5789185ed49faa7fe57c7d48c99.webp",
+        "sha256": "bada50de4468e5571734d0db8ca1eb689463f5789185ed49faa7fe57c7d48c99",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/572855981",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/572855981/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Рябинник: Крупный план головы и пятнистой груди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "birds-red-breasted-merganser",
+      "photoId": 194603607,
+      "exactPhotoMetadata": {
+        "articleId": "birds-red-breasted-merganser",
+        "scientificName": "Mergus serrator",
+        "taxonId": 6996,
+        "photoId": 194603607,
+        "photoSource": "https://www.inaturalist.org/photos/194603607",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Mary Krieger, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/194603607/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/194603607/original.jpeg",
+        "width": 2048,
+        "height": 1607,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Птица с раскрытыми крыльями над водой.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1d0e9dc400841996e743156e1ed18e9f65433fdeeb0cbde9b0980b1c284430a9",
+        "previewDimensions": [
+          500,
+          392
+        ],
+        "previewDHash": "371d8e8e1d1bcbf4",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8fe73ef3a9eb2a45094adc07a29923439b856b7070d147f5c2c8cffc3e380592"
+      },
+      "receipt": {
+        "articleId": "birds-red-breasted-merganser",
+        "index": 11,
+        "photoId": 194603607,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1187165,
+        "originalSHA1": "4411ea713304a13f85a395b0f55ce37b29996cf1",
+        "originalSHA256": "2f28ee578d50cb7dbcc59edd00f23146621f65923d823cc5bc4600e7a1aef6ee",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          2048,
+          1607
+        ],
+        "derivativeDimensions": [
+          1600,
+          1255
+        ],
+        "derivativeBytes": 171850,
+        "derivativeSha256": "43b68f082d412d9d88ff531a3dcc6621a7b7708000efb562580bb93995984bc6",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "43b68f082d412d9d88ff531a3dcc6621a7b7708000efb562580bb93995984bc6",
+      "dHashDistances": [
+        31,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/43b68f082d412d9d88ff531a3dcc6621a7b7708000efb562580bb93995984bc6.webp",
+        "sha256": "43b68f082d412d9d88ff531a3dcc6621a7b7708000efb562580bb93995984bc6",
+        "author": "Mary Krieger / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/194603607",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/194603607/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Длинноносый крохаль: Птица с раскрытыми крыльями над водой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 13,
+      "articleId": "fish-dace",
+      "photoId": 563390725,
+      "exactPhotoMetadata": {
+        "articleId": "fish-dace",
+        "scientificName": "Leuciscus leuciscus",
+        "taxonId": 104526,
+        "photoId": 563390725,
+        "photoSource": "https://www.inaturalist.org/photos/563390725",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Nicola Crockford, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/563390725/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/563390725/original.jpg",
+        "width": 2048,
+        "height": 1152,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 13,
+        "description": "Живая рыба под водой, боковой ракурс.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "27adc03c5825b5fcc0005fcfdfd97abe3a8d6dbd940b1f7a885cde9fdd79871f",
+        "previewDimensions": [
+          500,
+          281
+        ],
+        "previewDHash": "0b0080805878f080",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8fe73ef3a9eb2a45094adc07a29923439b856b7070d147f5c2c8cffc3e380592"
+      },
+      "receipt": {
+        "articleId": "fish-dace",
+        "index": 13,
+        "photoId": 563390725,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 310095,
+        "originalSHA1": "87849d7bb10d9d2dc389b763418e9ebf948addac",
+        "originalSHA256": "4c495549cfdff82b62fb8b329439bb87457a08670cf923175a2a8a57ea9d587e",
+        "previewDHashDistance": 1,
+        "file": "inat-13.webp",
+        "originalDimensions": [
+          2048,
+          1152
+        ],
+        "derivativeDimensions": [
+          1600,
+          900
+        ],
+        "derivativeBytes": 98136,
+        "derivativeSha256": "fafa743a313d74be7646c448d13fe5a2505d93cf04b82448195ed78d12597676",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "fafa743a313d74be7646c448d13fe5a2505d93cf04b82448195ed78d12597676",
+      "dHashDistances": [
+        35,
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fafa743a313d74be7646c448d13fe5a2505d93cf04b82448195ed78d12597676.webp",
+        "sha256": "fafa743a313d74be7646c448d13fe5a2505d93cf04b82448195ed78d12597676",
+        "author": "Nicola Crockford / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/563390725",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/563390725/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Елец: Живая рыба под водой, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 16,
+      "articleId": "fish-asp",
+      "photoId": 632158905,
+      "exactPhotoMetadata": {
+        "articleId": "fish-asp",
+        "scientificName": "Leuciscus aspius",
+        "taxonId": 613166,
+        "photoId": 632158905,
+        "photoSource": "https://www.inaturalist.org/photos/632158905",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) mnauky, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/632158905/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/632158905/original.jpg",
+        "width": 2048,
+        "height": 1542,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Боковой вид рыбы на траве; видны плавники.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "481aa9815832441d5933ec0fd375c2796e62972cf5cb8844623dd9b70f163fc2",
+        "previewDimensions": [
+          500,
+          376
+        ],
+        "previewDHash": "259363f8638eab1a",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8fe73ef3a9eb2a45094adc07a29923439b856b7070d147f5c2c8cffc3e380592"
+      },
+      "receipt": {
+        "articleId": "fish-asp",
+        "index": 16,
+        "photoId": 632158905,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2843350,
+        "originalSHA1": "185a4122835fd5b05ab647448341e4d28bcc81a5",
+        "originalSHA256": "d0de3c183f017bc4ab3d8bbb8f4bce21dc2bba64800861c23196fdcd32169c06",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          2048,
+          1542
+        ],
+        "derivativeDimensions": [
+          1440,
+          1084
+        ],
+        "derivativeBytes": 489334,
+        "derivativeSha256": "7eecbca61434ef8c115c0e5892a681bfcfcaf5effb6e34af78363e3d228d352a",
+        "quality": 85,
+        "edge": 1440
+      },
+      "newSHA256": "7eecbca61434ef8c115c0e5892a681bfcfcaf5effb6e34af78363e3d228d352a",
+      "dHashDistances": [
+        20,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7eecbca61434ef8c115c0e5892a681bfcfcaf5effb6e34af78363e3d228d352a.webp",
+        "sha256": "7eecbca61434ef8c115c0e5892a681bfcfcaf5effb6e34af78363e3d228d352a",
+        "author": "mnauky / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/632158905",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/632158905/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Жерех: Боковой вид рыбы на траве; видны плавники.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 29,
+      "articleId": "mammal-siberian-weasel",
+      "photoId": 203783677,
+      "exactPhotoMetadata": {
+        "articleId": "mammal-siberian-weasel",
+        "scientificName": "Mustela sibirica",
+        "taxonId": 41813,
+        "photoId": 203783677,
+        "photoSource": "https://www.inaturalist.org/photos/203783677",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Wang.QG, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/203783677/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/203783677/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 29,
+        "description": "Колонок, боковой вид; заметны голова и длинный хвост.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1ff82d46434a4b15eacb57d5c3c1064786e3f7ed701e24240954aac1c7c9bc13",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "67f3525a24ed2a19",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8fe73ef3a9eb2a45094adc07a29923439b856b7070d147f5c2c8cffc3e380592"
+      },
+      "receipt": {
+        "articleId": "mammal-siberian-weasel",
+        "index": 29,
+        "photoId": 203783677,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1101196,
+        "originalSHA1": "03383140d4ec0caaf6e8e248442f0947618607f3",
+        "originalSHA256": "411b23d4c93355fc7c75bdbab6e8b8c58e4521b894819547dfddb2198fe6fbf6",
+        "previewDHashDistance": 0,
+        "file": "inat-29.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 347208,
+        "derivativeSha256": "614874cd89a132f2d19357a64154296a415dce51f9fa9901f9f963d5679bad66",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "614874cd89a132f2d19357a64154296a415dce51f9fa9901f9f963d5679bad66",
+      "dHashDistances": [
+        31,
+        41
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/614874cd89a132f2d19357a64154296a415dce51f9fa9901f9f963d5679bad66.webp",
+        "sha256": "614874cd89a132f2d19357a64154296a415dce51f9fa9901f9f963d5679bad66",
+        "author": "Wang.QG / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/203783677",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/203783677/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Колонок: Колонок, боковой вид; заметны голова и длинный хвост.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Six distinct third photographs accepted after independent visual comparison. Index 29 preserves the original author watermark. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
