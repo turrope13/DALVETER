@@ -1,0 +1,1178 @@
+{
+  "revision": 188,
+  "photos": 1315,
+  "covers": 919,
+  "factsTotal": 1611,
+  "photoCounts": {
+    "3": 157,
+    "2": 82,
+    "1": 680,
+    "0": 89
+  },
+  "photoRecords": [
+    {
+      "index": 2,
+      "articleId": "plants-spruce",
+      "photoId": 333283946,
+      "exactPhotoMetadata": {
+        "articleId": "plants-spruce",
+        "scientificName": "Picea abies",
+        "taxonId": 63567,
+        "photoId": 333283946,
+        "photoSource": "https://www.inaturalist.org/photos/333283946",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Andrew Sebastian, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/333283946/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/333283946/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Зрелая шишка крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "290270cd2d0de57555024b0613958ea6735f27a07b4410b961c55e91aa6919ba",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "8c8f470ecd4d5f5a",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-spruce",
+        "index": 2,
+        "photoId": 333283946,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 824489,
+        "originalSHA1": "939b326aa61ffb797294cffdd3775103dc4e5b43",
+        "originalSHA256": "c152f6936664a6be1ea0dd32fc557322a5ebb35d606d99899b697ef86e7d4c1b",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 237784,
+        "derivativeSha256": "dd0a9712ac6120a4bbf62382c829ea812099c5105e42aace4132e4e83f601508",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "dd0a9712ac6120a4bbf62382c829ea812099c5105e42aace4132e4e83f601508",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dd0a9712ac6120a4bbf62382c829ea812099c5105e42aace4132e4e83f601508.webp",
+        "sha256": "dd0a9712ac6120a4bbf62382c829ea812099c5105e42aace4132e4e83f601508",
+        "author": "Andrew Sebastian / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/333283946",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/333283946/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ель европейская: Зрелая шишка крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "plants-spruce",
+      "photoId": 369736539,
+      "exactPhotoMetadata": {
+        "articleId": "plants-spruce",
+        "scientificName": "Picea abies",
+        "taxonId": 63567,
+        "photoId": 369736539,
+        "photoSource": "https://www.inaturalist.org/photos/369736539",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Katrin Simon, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/369736539/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/369736539/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Молодая шишка и хвоя на побеге.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "80ae6499053e7aa398e3264a6db460d2e88f6be724bb9c929c75d836574f31c5",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "7434939a98b8b1cc",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-spruce",
+        "index": 3,
+        "photoId": 369736539,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 866140,
+        "originalSHA1": "2fd66c88b27532e3ec2631b45e7f5488216efb5a",
+        "originalSHA256": "8a4926777f6d43eccabf0fddf07f1bff444bfa191b2bd0f0a5d349d46d9cd09a",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 287528,
+        "derivativeSha256": "dc64a5a831ca51c2b65f20e7eb934254c49f82557ae673134d9e77c7695fad39",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "dc64a5a831ca51c2b65f20e7eb934254c49f82557ae673134d9e77c7695fad39",
+      "dHashDistances": [
+        28,
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dc64a5a831ca51c2b65f20e7eb934254c49f82557ae673134d9e77c7695fad39.webp",
+        "sha256": "dc64a5a831ca51c2b65f20e7eb934254c49f82557ae673134d9e77c7695fad39",
+        "author": "Katrin Simon / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/369736539",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/369736539/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ель европейская: Молодая шишка и хвоя на побеге.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "plants-heather",
+      "photoId": 465747023,
+      "exactPhotoMetadata": {
+        "articleId": "plants-heather",
+        "scientificName": "Calluna vulgaris",
+        "taxonId": 119450,
+        "photoId": 465747023,
+        "photoSource": "https://www.inaturalist.org/photos/465747023",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/465747023/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/465747023/original.jpg",
+        "width": 2048,
+        "height": 1354,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Листья и цветки на веточке крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "cfd48ef861442f451c8046824ccbb168dd891737fcc61a5e820b0a8f72184697",
+        "previewDimensions": [
+          500,
+          331
+        ],
+        "previewDHash": "d9b8b2f96c6ef27b",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-heather",
+        "index": 5,
+        "photoId": 465747023,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 318691,
+        "originalSHA1": "ce68d795019d6232fafd848134edd7716b3d316c",
+        "originalSHA256": "f3cff18aa3436815f34ecd72619296ad6e1441a185f1918ff1580bdba5f5863a",
+        "previewDHashDistance": 1,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          2048,
+          1354
+        ],
+        "derivativeDimensions": [
+          1600,
+          1058
+        ],
+        "derivativeBytes": 297660,
+        "derivativeSha256": "e736fd364676656a8be5a2a15404b8b17e51f07482e3250b2cb44c60fe3fa154",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e736fd364676656a8be5a2a15404b8b17e51f07482e3250b2cb44c60fe3fa154",
+      "dHashDistances": [
+        40
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e736fd364676656a8be5a2a15404b8b17e51f07482e3250b2cb44c60fe3fa154.webp",
+        "sha256": "e736fd364676656a8be5a2a15404b8b17e51f07482e3250b2cb44c60fe3fa154",
+        "author": "zebedeugalinha / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/465747023",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/465747023/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вереск обыкновенный: Листья и цветки на веточке крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "plants-bird-cherry",
+      "photoId": 130121494,
+      "exactPhotoMetadata": {
+        "articleId": "plants-bird-cherry",
+        "scientificName": "Prunus padus",
+        "taxonId": 143793,
+        "photoId": 130121494,
+        "photoSource": "https://www.inaturalist.org/photos/130121494",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/130121494/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/130121494/original.jpg",
+        "width": 2048,
+        "height": 1152,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Цветущая кисть и листья.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "dfd3812249cca65f2a9e2728cf275b9870fed86ec035d52f5544727c6ba7cd8e",
+        "previewDimensions": [
+          500,
+          281
+        ],
+        "previewDHash": "6f70697174b4b635",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-bird-cherry",
+        "index": 8,
+        "photoId": 130121494,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 715319,
+        "originalSHA1": "062306271eededcf9100068409ba2ba52c4955aa",
+        "originalSHA256": "0cc45711a820c4866f416f088995120c8cc08e3d5686d6d70a616104e99c514f",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          2048,
+          1152
+        ],
+        "derivativeDimensions": [
+          1600,
+          900
+        ],
+        "derivativeBytes": 322806,
+        "derivativeSha256": "b88dc590d2b9963dd2e712e3f0e97cbc73d7a8ac0d4a6f62a28fbd0cc8fe6d62",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b88dc590d2b9963dd2e712e3f0e97cbc73d7a8ac0d4a6f62a28fbd0cc8fe6d62",
+      "dHashDistances": [
+        41
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b88dc590d2b9963dd2e712e3f0e97cbc73d7a8ac0d4a6f62a28fbd0cc8fe6d62.webp",
+        "sha256": "b88dc590d2b9963dd2e712e3f0e97cbc73d7a8ac0d4a6f62a28fbd0cc8fe6d62",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/130121494",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/130121494/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Черёмуха обыкновенная: Цветущая кисть и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "plants-bird-cherry",
+      "photoId": 248748174,
+      "exactPhotoMetadata": {
+        "articleId": "plants-bird-cherry",
+        "scientificName": "Prunus padus",
+        "taxonId": 143793,
+        "photoId": 248748174,
+        "photoSource": "https://www.inaturalist.org/photos/248748174",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Татьяна Максимова, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/248748174/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/248748174/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Зрелые плоды на ветвях.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "fe2f116fd9fff673904df3d6920c0fe30189e64b565139cb9b5db684c0a9d94b",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "d8dd6262f2ca7478",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-bird-cherry",
+        "index": 11,
+        "photoId": 248748174,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 557639,
+        "originalSHA1": "69c7f810adc64d7f811f6899b782fe61515f7837",
+        "originalSHA256": "07d53ae542a71989a68f08c29f7ecaf09705d816f57e9a74fe6d882d787eee06",
+        "previewDHashDistance": 2,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 225146,
+        "derivativeSha256": "0ff9ed23e4420b02156b6ee103cfc65e4474f75840bb20a75eedd3b011a6e9a2",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "0ff9ed23e4420b02156b6ee103cfc65e4474f75840bb20a75eedd3b011a6e9a2",
+      "dHashDistances": [
+        28,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0ff9ed23e4420b02156b6ee103cfc65e4474f75840bb20a75eedd3b011a6e9a2.webp",
+        "sha256": "0ff9ed23e4420b02156b6ee103cfc65e4474f75840bb20a75eedd3b011a6e9a2",
+        "author": "Татьяна Максимова / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/248748174",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/248748174/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Черёмуха обыкновенная: Зрелые плоды на ветвях.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 12,
+      "articleId": "plants-blackcurrant",
+      "photoId": 285380376,
+      "exactPhotoMetadata": {
+        "articleId": "plants-blackcurrant",
+        "scientificName": "Ribes nigrum",
+        "taxonId": 54430,
+        "photoId": 285380376,
+        "photoSource": "https://www.inaturalist.org/photos/285380376",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tyler Hacking, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/285380376/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/285380376/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 12,
+        "description": "Листья и побеги кустарника.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a5f5ed7e27862f126441e6ea824b6e06ed9ab6ab4c84324e6d0e37c5d7312165",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "4f7895897e74e487",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-blackcurrant",
+        "index": 12,
+        "photoId": 285380376,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2171438,
+        "originalSHA1": "d8d8c95582a4aeb7939dbf4518631888303e1a06",
+        "originalSHA256": "e8b5d97270c67d5d78fb33d39216e01d1405eadaad7d7d27d56dff140e71cbb7",
+        "previewDHashDistance": 0,
+        "file": "inat-12.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 365510,
+        "derivativeSha256": "3e4561a5c1e1705addaa06e04b6ae8e959e3240050601a4be5649cd7cddfee5b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "3e4561a5c1e1705addaa06e04b6ae8e959e3240050601a4be5649cd7cddfee5b",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3e4561a5c1e1705addaa06e04b6ae8e959e3240050601a4be5649cd7cddfee5b.webp",
+        "sha256": "3e4561a5c1e1705addaa06e04b6ae8e959e3240050601a4be5649cd7cddfee5b",
+        "author": "Tyler Hacking / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/285380376",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/285380376/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Смородина чёрная: Листья и побеги кустарника.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 19,
+      "articleId": "plants-raspberry",
+      "photoId": 389136044,
+      "exactPhotoMetadata": {
+        "articleId": "plants-raspberry",
+        "scientificName": "Rubus idaeus",
+        "taxonId": 54436,
+        "photoId": 389136044,
+        "photoSource": "https://www.inaturalist.org/photos/389136044",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/389136044/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/389136044/original.jpeg",
+        "width": 1365,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "description": "Листья малины крупным планом.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "2ac71f0ed03e4eb0380079784572f93c3789e12f79bd757ad30bb969b71a1bf6",
+        "previewDimensions": [
+          333,
+          500
+        ],
+        "previewDHash": "a44c68f0c05129e5",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-raspberry",
+        "index": 19,
+        "photoId": 389136044,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1048533,
+        "originalSHA1": "208461be9937f6fd92d94a769f172e0e9e99140a",
+        "originalSHA256": "edc2050ff3de1ff403cb91e92b7561afdba4d43283d4dfd329ca03821c96b947",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          1365,
+          2048
+        ],
+        "derivativeDimensions": [
+          1066,
+          1600
+        ],
+        "derivativeBytes": 187918,
+        "derivativeSha256": "89c1743b110c5bd256127e4781fda79b4708291749f61afba6703bd54760316d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "89c1743b110c5bd256127e4781fda79b4708291749f61afba6703bd54760316d",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/89c1743b110c5bd256127e4781fda79b4708291749f61afba6703bd54760316d.webp",
+        "sha256": "89c1743b110c5bd256127e4781fda79b4708291749f61afba6703bd54760316d",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/389136044",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/389136044/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Малина обыкновенная: Листья малины крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 20,
+      "articleId": "plants-wild-strawberry",
+      "photoId": 5506545,
+      "exactPhotoMetadata": {
+        "articleId": "plants-wild-strawberry",
+        "scientificName": "Fragaria vesca",
+        "taxonId": 50298,
+        "photoId": 5506545,
+        "photoSource": "https://www.inaturalist.org/photos/5506545",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) John Barkla, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/5506545/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/5506545/original.jpg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "description": "Листья и цветки земляники.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1319363a73a4c9caa1d38fc0bd2213651730dce079a1ee927fe51885323ea739",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "c6c7762a0be16236",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-wild-strawberry",
+        "index": 20,
+        "photoId": 5506545,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 558577,
+        "originalSHA1": "515c08e38479308114953135000745b0baf1ab85",
+        "originalSHA256": "d35200fe3d2d73c706770968115039761c0ac47e105af103697f2c934e95bf53",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 363032,
+        "derivativeSha256": "6fe2ef1154181440496fce464d9ceca034fc408dbd83d2f64db21d07a1f83137",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "6fe2ef1154181440496fce464d9ceca034fc408dbd83d2f64db21d07a1f83137",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6fe2ef1154181440496fce464d9ceca034fc408dbd83d2f64db21d07a1f83137.webp",
+        "sha256": "6fe2ef1154181440496fce464d9ceca034fc408dbd83d2f64db21d07a1f83137",
+        "author": "John Barkla / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/5506545",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/5506545/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Земляника лесная: Листья и цветки земляники.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 25,
+      "articleId": "plants-wood-sorrel",
+      "photoId": 659572560,
+      "exactPhotoMetadata": {
+        "articleId": "plants-wood-sorrel",
+        "scientificName": "Oxalis acetosella",
+        "taxonId": 69624,
+        "photoId": 659572560,
+        "photoSource": "https://www.inaturalist.org/photos/659572560",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Анна, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/659572560/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/659572560/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 25,
+        "description": "Цветущая кислица с тройчатыми листьями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "92255ab51e4c5fd12f7bde4450f1e733c00764e7c061cc000c63440164b96136",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "66b958b9b2d9dd29",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-wood-sorrel",
+        "index": 25,
+        "photoId": 659572560,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2883710,
+        "originalSHA1": "62ba55bb952e94714f841781c95aa4c79b4d4edc",
+        "originalSHA256": "943d063c5a4ce479931810492ddcb5076573090577b15745fb3a3939c7a17c64",
+        "previewDHashDistance": 0,
+        "file": "inat-25.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1440,
+          1080
+        ],
+        "derivativeBytes": 491670,
+        "derivativeSha256": "c7b88cdd818c3696b505475ec910e9c00ee533e03c92a284695e495b3113a77f",
+        "quality": 88,
+        "edge": 1440
+      },
+      "newSHA256": "c7b88cdd818c3696b505475ec910e9c00ee533e03c92a284695e495b3113a77f",
+      "dHashDistances": [
+        25
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c7b88cdd818c3696b505475ec910e9c00ee533e03c92a284695e495b3113a77f.webp",
+        "sha256": "c7b88cdd818c3696b505475ec910e9c00ee533e03c92a284695e495b3113a77f",
+        "author": "Анна / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/659572560",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/659572560/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кислица обыкновенная: Цветущая кислица с тройчатыми листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 29,
+      "articleId": "plants-lily-valley",
+      "photoId": 201171821,
+      "exactPhotoMetadata": {
+        "articleId": "plants-lily-valley",
+        "scientificName": "Convallaria majalis",
+        "taxonId": 48206,
+        "photoId": 201171821,
+        "photoSource": "https://www.inaturalist.org/photos/201171821",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) J V, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/201171821/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/201171821/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 29,
+        "description": "Растение с листьями и соцветием целиком.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "e7798e4c8d29c1c84133b0c61f6cc249b12bc6a05d90e7855bb86477caa5a067",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "45870b9a47773e8c",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-lily-valley",
+        "index": 29,
+        "photoId": 201171821,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2180820,
+        "originalSHA1": "d021aebc1716e037771f56dfd99d9ae3807c2dd0",
+        "originalSHA256": "ee803f6abc939fa97e34f3436f67092c2cd9a977a66d5c20ebc26efddc08f316",
+        "previewDHashDistance": 0,
+        "file": "inat-29.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 365566,
+        "derivativeSha256": "878783231b33c5b49a8de4287d55428b1a03acf7a0d6d18e1038d3e357a0ff0d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "878783231b33c5b49a8de4287d55428b1a03acf7a0d6d18e1038d3e357a0ff0d",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/878783231b33c5b49a8de4287d55428b1a03acf7a0d6d18e1038d3e357a0ff0d.webp",
+        "sha256": "878783231b33c5b49a8de4287d55428b1a03acf7a0d6d18e1038d3e357a0ff0d",
+        "author": "J V / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/201171821",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/201171821/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ландыш майский: Растение с листьями и соцветием целиком.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 31,
+      "articleId": "plants-lily-valley",
+      "photoId": 196688665,
+      "exactPhotoMetadata": {
+        "articleId": "plants-lily-valley",
+        "scientificName": "Convallaria majalis",
+        "taxonId": 48206,
+        "photoId": 196688665,
+        "photoSource": "https://www.inaturalist.org/photos/196688665",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jay Pruett, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/196688665/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/196688665/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 31,
+        "description": "Цветки и лист ландыша.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1c69d7121e9f49878df1d87a9eef3f0d687c9c93f721b33f45458acf24886131",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "fdf4f4ece8d99a88",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-lily-valley",
+        "index": 31,
+        "photoId": 196688665,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1067670,
+        "originalSHA1": "7be79fdfc13b27ba09cab31660ed30b69f1276ff",
+        "originalSHA256": "5e1126da0ea05b5e06d4431551a63b4298403e20425c92d454e04231a9450d60",
+        "previewDHashDistance": 0,
+        "file": "inat-31.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 492978,
+        "derivativeSha256": "a023a9b5599a9113f16bbba707cc8f5994f40d88f0931d15b902f8fc9842695c",
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "a023a9b5599a9113f16bbba707cc8f5994f40d88f0931d15b902f8fc9842695c",
+      "dHashDistances": [
+        29,
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a023a9b5599a9113f16bbba707cc8f5994f40d88f0931d15b902f8fc9842695c.webp",
+        "sha256": "a023a9b5599a9113f16bbba707cc8f5994f40d88f0931d15b902f8fc9842695c",
+        "author": "Jay Pruett / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/196688665",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/196688665/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ландыш майский: Цветки и лист ландыша.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 33,
+      "articleId": "plants-nettle",
+      "photoId": 638139686,
+      "exactPhotoMetadata": {
+        "articleId": "plants-nettle",
+        "scientificName": "Urtica dioica",
+        "taxonId": 51884,
+        "photoId": 638139686,
+        "photoSource": "https://www.inaturalist.org/photos/638139686",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/638139686/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/638139686/original.jpg",
+        "width": 1365,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 33,
+        "description": "Зубчатые листья крапивы крупным планом.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "79e09af600905ceb1c944610dd227dfdb94457253fe9b746a874ffbfb804bdd0",
+        "previewDimensions": [
+          333,
+          500
+        ],
+        "previewDHash": "8b59c94049c9c952",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-nettle",
+        "index": 33,
+        "photoId": 638139686,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1675593,
+        "originalSHA1": "694b227bdc61390861ceeef07779b567482766ea",
+        "originalSHA256": "1a5142fca9f5c636f9401a67a24df58ec34dec2044913a6ef4123ad1607c422a",
+        "previewDHashDistance": 0,
+        "file": "inat-33.webp",
+        "originalDimensions": [
+          1365,
+          2048
+        ],
+        "derivativeDimensions": [
+          1066,
+          1600
+        ],
+        "derivativeBytes": 390062,
+        "derivativeSha256": "8c2021ff9bd7c4720fd520ca92a45743428a823152367e425da2dde204afa111",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8c2021ff9bd7c4720fd520ca92a45743428a823152367e425da2dde204afa111",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/8c2021ff9bd7c4720fd520ca92a45743428a823152367e425da2dde204afa111.webp",
+        "sha256": "8c2021ff9bd7c4720fd520ca92a45743428a823152367e425da2dde204afa111",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/638139686",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/638139686/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Крапива двудомная: Зубчатые листья крапивы крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 38,
+      "articleId": "plants-meadowsweet",
+      "photoId": 691385661,
+      "exactPhotoMetadata": {
+        "articleId": "plants-meadowsweet",
+        "scientificName": "Filipendula ulmaria",
+        "taxonId": 63134,
+        "photoId": 691385661,
+        "photoSource": "https://www.inaturalist.org/photos/691385661",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Igor Balashov, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/691385661/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/691385661/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 38,
+        "description": "Цветущее растение и листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "168114956521808b651a02c47b201178831b70cc2f43dfaef35f115bf919fab2",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "39daa2c5dcfcece6",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-meadowsweet",
+        "index": 38,
+        "photoId": 691385661,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1611166,
+        "originalSHA1": "6a87682bad621c3d112141c34e4ec96dab62f6ab",
+        "originalSHA256": "1ee960520bf80bb5ebdc270e1ce98b0702ef65728ce57ce4fd2eac650d9fc40e",
+        "previewDHashDistance": 0,
+        "file": "inat-38.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 220906,
+        "derivativeSha256": "73b380fa59ff2174189dc3efd489084f1f7b0777da9e61163c98a62183a279c2",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "73b380fa59ff2174189dc3efd489084f1f7b0777da9e61163c98a62183a279c2",
+      "dHashDistances": [
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/73b380fa59ff2174189dc3efd489084f1f7b0777da9e61163c98a62183a279c2.webp",
+        "sha256": "73b380fa59ff2174189dc3efd489084f1f7b0777da9e61163c98a62183a279c2",
+        "author": "Igor Balashov / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/691385661",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/691385661/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Таволга вязолистная: Цветущее растение и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 39,
+      "articleId": "plants-meadowsweet",
+      "photoId": 396861246,
+      "exactPhotoMetadata": {
+        "articleId": "plants-meadowsweet",
+        "scientificName": "Filipendula ulmaria",
+        "taxonId": 63134,
+        "photoId": 396861246,
+        "photoSource": "https://www.inaturalist.org/photos/396861246",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Hanna U., some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/396861246/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/396861246/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 39,
+        "description": "Соцветие таволги крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9d6cf1ed26f7e5ca3f24a68d38d006c5b55c30b3b038d041829578592d6dc995",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "3366e7e4721991fa",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-meadowsweet",
+        "index": 39,
+        "photoId": 396861246,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2410523,
+        "originalSHA1": "73c4397d97ab4e332841af40d539fe90c3893903",
+        "originalSHA256": "6e1ec8c394d9d4eff1c167a2f849adca7b448f08401a01243339570616ade37f",
+        "previewDHashDistance": 0,
+        "file": "inat-39.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 448992,
+        "derivativeSha256": "1bbb1caf48c81eff0785aca778a375f564932b537f0829f1f031a7035e040fae",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1bbb1caf48c81eff0785aca778a375f564932b537f0829f1f031a7035e040fae",
+      "dHashDistances": [
+        28,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1bbb1caf48c81eff0785aca778a375f564932b537f0829f1f031a7035e040fae.webp",
+        "sha256": "1bbb1caf48c81eff0785aca778a375f564932b537f0829f1f031a7035e040fae",
+        "author": "Hanna U. / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/396861246",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/396861246/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Таволга вязолистная: Соцветие таволги крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 44,
+      "articleId": "plants-yarrow",
+      "photoId": 391805083,
+      "exactPhotoMetadata": {
+        "articleId": "plants-yarrow",
+        "scientificName": "Achillea millefolium",
+        "taxonId": 52821,
+        "photoId": 391805083,
+        "photoSource": "https://www.inaturalist.org/photos/391805083",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) prosperosity, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/391805083/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/391805083/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 44,
+        "description": "Рассечённые листья тысячелистника.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "af024bb7e57335234ccee21e88ee2d5ccc45cf746b19be6f9692f00ecf40f38a",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "5e3a2bd39ed9ab8c",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-yarrow",
+        "index": 44,
+        "photoId": 391805083,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1056230,
+        "originalSHA1": "1152587fb8ad3e67307bd6c008075514c2b37ba7",
+        "originalSHA256": "4720e30360912b2154499be303916dab8888d99cbdb447d6fc6ee5118dc60949",
+        "previewDHashDistance": 0,
+        "file": "inat-44.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 496182,
+        "derivativeSha256": "2ab48f1d39411290bd55dbd36ebc36803030aa5dddbdb903dc7c8e58beee84ea",
+        "quality": 87,
+        "edge": 1600
+      },
+      "newSHA256": "2ab48f1d39411290bd55dbd36ebc36803030aa5dddbdb903dc7c8e58beee84ea",
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2ab48f1d39411290bd55dbd36ebc36803030aa5dddbdb903dc7c8e58beee84ea.webp",
+        "sha256": "2ab48f1d39411290bd55dbd36ebc36803030aa5dddbdb903dc7c8e58beee84ea",
+        "author": "prosperosity / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/391805083",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/391805083/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Тысячелистник обыкновенный: Рассечённые листья тысячелистника.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 46,
+      "articleId": "plants-yarrow",
+      "photoId": 758272,
+      "exactPhotoMetadata": {
+        "articleId": "plants-yarrow",
+        "scientificName": "Achillea millefolium",
+        "taxonId": 52821,
+        "photoId": 758272,
+        "photoSource": "https://www.inaturalist.org/photos/758272",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Justin Johnsen, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/758272/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/758272/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 46,
+        "description": "Отдельный лист тысячелистника крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "559aad0f30d5dc664ed082fde95b2da6cf4286c8a8c39c508117b3d6f66fd62c",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "6c56c60ce8e06069",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "8a1e867e4d8b73047ee269fe12cd36979bdae1635be041aaa0599e35467bb852"
+      },
+      "receipt": {
+        "articleId": "plants-yarrow",
+        "index": 46,
+        "photoId": 758272,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1555803,
+        "originalSHA1": "60bd4e72586a81d26757f8211d90f4fd8f84071d",
+        "originalSHA256": "eeaef033851f87ad4bfab4f970fd4dfd70c1cc932fe82abe00088ea447570558",
+        "previewDHashDistance": 0,
+        "file": "inat-46.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 477250,
+        "derivativeSha256": "1ec020e472289c778c4a161a3637e47b42b9f09dcd807ae8a9a18ee5f322fcfb",
+        "quality": 87,
+        "edge": 1600
+      },
+      "newSHA256": "1ec020e472289c778c4a161a3637e47b42b9f09dcd807ae8a9a18ee5f322fcfb",
+      "dHashDistances": [
+        28,
+        39
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1ec020e472289c778c4a161a3637e47b42b9f09dcd807ae8a9a18ee5f322fcfb.webp",
+        "sha256": "1ec020e472289c778c4a161a3637e47b42b9f09dcd807ae8a9a18ee5f322fcfb",
+        "author": "Justin Johnsen / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/758272",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/758272/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Тысячелистник обыкновенный: Отдельный лист тысячелистника крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Independently reviewed common plant galleries with exact original and existing-cover comparisons; no edible claims, collection or current seasonal/location inference. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable.",
+  "visualHeld": [
+    {
+      "index": 6,
+      "reason": "Цветки недостаточно резкие, много отвлекающих деталей."
+    },
+    {
+      "index": 22,
+      "reason": "Цветок слишком мал относительно кадра."
+    },
+    {
+      "index": 27,
+      "reason": "Рука и посторонние листья отвлекают от объекта."
+    },
+    {
+      "index": 32,
+      "reason": "Пересвет и слабая читаемость соцветия."
+    },
+    {
+      "index": 42,
+      "reason": "Повреждённые листья и низкая контрастность."
+    }
+  ]
+}
