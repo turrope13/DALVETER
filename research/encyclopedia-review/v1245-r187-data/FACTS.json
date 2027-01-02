@@ -1,0 +1,213 @@
+{
+  "revision": 187,
+  "facts": [
+    [
+      "ru-gbif-2495696",
+      "Streptopelia decaocto",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Оперение светлое, с серыми концами крыльев; на шее чёрное полукольцо, на плечах и конце хвоста светлые отметины.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/collared-dove"
+    ],
+    [
+      "ru-gbif-2495696",
+      "Streptopelia decaocto",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По Wildlife Trusts: 31–33 см; размах около 51 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/collared-dove"
+    ],
+    [
+      "ru-gbif-2495696",
+      "Streptopelia decaocto",
+      "BIRDS",
+      "BIRD_DIET",
+      "Семена и зёрна.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/collared-dove"
+    ],
+    [
+      "ru-gbif-9409796",
+      "Corvus corone",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Оперение целиком чёрное с блеском, чёрный клюв без светлого оголённого участка у основания. Хвост заканчивается почти ровно, не клином.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/carrion-crow"
+    ],
+    [
+      "ru-gbif-9409796",
+      "Corvus corone",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По Wildlife Trusts: около 47 см; размах около 98 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/carrion-crow"
+    ],
+    [
+      "ru-gbif-9409796",
+      "Corvus corone",
+      "BIRDS",
+      "BIRD_DIET",
+      "Разнообразная животная и растительная пища, в том числе беспозвоночные и зёрна.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/carrion-crow"
+    ],
+    [
+      "ru-gbif-2498415",
+      "Upupa epops",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Розовато-охристое тело, длинный тонкий клюв изогнут вниз. Хохолок раскрывается веером, концы его перьев чёрные; на крыльях и хвосте контрастные полосы.",
+      "https://www.rspb.org.uk/birds-and-wildlife/hoopoe"
+    ],
+    [
+      "ru-gbif-2498415",
+      "Upupa epops",
+      "BIRDS",
+      "NATURE_SIZE",
+      "По Татарской энциклопедии: длина тела до 30 см.",
+      "https://tatarica.org/application/files/1717/1775/9005/TE-rus-6.pdf#page=11"
+    ],
+    [
+      "ru-gbif-2498415",
+      "Upupa epops",
+      "BIRDS",
+      "BIRD_DIET",
+      "Преимущественно крупные насекомые и личинки, также другие беспозвоночные.",
+      "https://www.rspb.org.uk/birds-and-wildlife/hoopoe"
+    ],
+    [
+      "ru-gbif-2481912",
+      "Ciconia ciconia",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Оперение белое, маховые перья крыльев чёрные. Шея и ноги длинные, клюв и ноги красные.",
+      "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=14"
+    ],
+    [
+      "ru-gbif-4486826",
+      "Pyrrhocoris apterus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Контрастная красно-чёрная окраска тела; голова и ноги полностью чёрные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bugs/firebug"
+    ],
+    [
+      "ru-gbif-4486826",
+      "Pyrrhocoris apterus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "По Wildlife Trusts: длина 8–11 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bugs/firebug"
+    ]
+  ],
+  "changed": [
+    {
+      "articleId": "ru-gbif-2495696",
+      "category": "BIRDS",
+      "articleRevision": 84,
+      "scientificName": "Streptopelia decaocto",
+      "summary": "Светлая горлица с чёрной полоской на шее и серыми концами крыльев.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Оперение светлое, с серыми концами крыльев; на шее чёрное полукольцо, на плечах и конце хвоста светлые отметины.",
+          "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/collared-dove"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По Wildlife Trusts: 31–33 см; размах около 51 см.",
+          "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/collared-dove"
+        },
+        {
+          "key": "BIRD_DIET",
+          "value": "Семена и зёрна.",
+          "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/birds/pigeons-and-doves/collared-dove"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-9409796",
+      "category": "BIRDS",
+      "articleRevision": 84,
+      "scientificName": "Corvus corone",
+      "summary": "Чёрная птица с блестящим оперением и ровным концом хвоста.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Оперение целиком чёрное с блеском, чёрный клюв без светлого оголённого участка у основания. Хвост заканчивается почти ровно, не клином.",
+          "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/carrion-crow"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По Wildlife Trusts: около 47 см; размах около 98 см.",
+          "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/carrion-crow"
+        },
+        {
+          "key": "BIRD_DIET",
+          "value": "Разнообразная животная и растительная пища, в том числе беспозвоночные и зёрна.",
+          "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/carrion-crow"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2498415",
+      "category": "BIRDS",
+      "articleRevision": 62,
+      "scientificName": "Upupa epops",
+      "summary": "Рыжеватая птица с веерообразным хохолком и чёрно-белыми крыльями.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Розовато-охристое тело, длинный тонкий клюв изогнут вниз. Хохолок раскрывается веером, концы его перьев чёрные; на крыльях и хвосте контрастные полосы.",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/hoopoe"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По Татарской энциклопедии: длина тела до 30 см.",
+          "sourceUrl": "https://tatarica.org/application/files/1717/1775/9005/TE-rus-6.pdf#page=11"
+        },
+        {
+          "key": "BIRD_DIET",
+          "value": "Преимущественно крупные насекомые и личинки, также другие беспозвоночные.",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/hoopoe"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2481912",
+      "category": "BIRDS",
+      "articleRevision": 62,
+      "scientificName": "Ciconia ciconia",
+      "summary": "Крупная белая птица с красными клювом и ногами, тёмными маховыми перьями.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Оперение белое, маховые перья крыльев чёрные. Шея и ноги длинные, клюв и ноги красные.",
+          "sourceUrl": "https://tatarica.org/application/files/5616/6850/8571/Atlas_pticy_RT.pdf#page=14"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-4486826",
+      "category": "INSECTS",
+      "articleRevision": 82,
+      "scientificName": "Pyrrhocoris apterus",
+      "summary": "Красно-чёрный клоп с чёрными головой и ногами.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Контрастная красно-чёрная окраска тела; голова и ноги полностью чёрные.",
+          "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bugs/firebug"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По Wildlife Trusts: длина 8–11 мм.",
+          "sourceUrl": "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bugs/firebug"
+        }
+      ]
+    }
+  ],
+  "factsTotal": 1611,
+  "photoRecords": 1299,
+  "exactTuples": 1611,
+  "scope": "Descriptive morphology, source-scoped size and general diet only. No location, nesting, timing, hunting or legal claims. Summaries replace generic genus/month text, not safety warnings.",
+  "sourceCandidateSha256": "451def1d61a2ddca8300a1ceec1a96a9a52493a0e71a7c65b5657cd830a2ebf7"
+}
