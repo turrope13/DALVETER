@@ -1,0 +1,908 @@
+{
+  "revision": 218,
+  "facts": [
+    [
+      "ru-gbif-2727195",
+      "Carex pilosa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья мягкие, опушённые, по краям с ресничками.",
+      "https://www.infoflora.ch/de/flora/carex-pilosa.html"
+    ],
+    [
+      "ru-gbif-2727195",
+      "Carex pilosa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 30–50 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/carex-pilosa.html"
+    ],
+    [
+      "ru-gbif-5289684",
+      "Setaria viridis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Соцветие плотное, цилиндрическое, зеленоватое, с длинными щетинками.",
+      "https://www.infoflora.ch/de/flora/setaria-viridis.html"
+    ],
+    [
+      "ru-gbif-5289684",
+      "Setaria viridis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина соцветия без щетинок 3–10 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/setaria-viridis.html"
+    ],
+    [
+      "ru-gbif-5289756",
+      "Phalaris arundinacea",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья сравнительно широкие, часто со светлым килем.",
+      "https://www.infoflora.ch/de/flora/phalaris-arundinacea.html"
+    ],
+    [
+      "ru-gbif-5289756",
+      "Phalaris arundinacea",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 1–2 м (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/phalaris-arundinacea.html"
+    ],
+    [
+      "ru-gbif-2730185",
+      "Eriophorum vaginatum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "На верхушке стебля расположен одиночный яйцевидный колосок.",
+      "https://www.infoflora.ch/de/flora/eriophorum-vaginatum.html"
+    ],
+    [
+      "ru-gbif-2730185",
+      "Eriophorum vaginatum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота стеблей обычно 20–50 см, иногда до 70 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/eriophorum-vaginatum.html"
+    ],
+    [
+      "ru-gbif-7103891",
+      "Salix triandra",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "У старых ветвей кора отслаивается лоскутами; листья ланцетные.",
+      "https://www.infoflora.ch/de/flora/salix-triandra.html"
+    ],
+    [
+      "ru-gbif-7103891",
+      "Salix triandra",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Листья длиной 2–15 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/salix-triandra.html"
+    ],
+    [
+      "ru-gbif-5356522",
+      "Lathyrus tuberosus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Яркие карминово-красные цветки собраны в небольшие кисти.",
+      "https://www.infoflora.ch/de/flora/lathyrus-tuberosus.html"
+    ],
+    [
+      "ru-gbif-5356522",
+      "Lathyrus tuberosus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина цветков 1,3–1,8 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/lathyrus-tuberosus.html"
+    ],
+    [
+      "ru-gbif-3034714",
+      "Carum carvi",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Нижние листья дважды или трижды перистые; мелкие цветки белые или розоватые.",
+      "https://www.infoflora.ch/de/flora/carum-carvi.html"
+    ],
+    [
+      "ru-gbif-3034714",
+      "Carum carvi",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 30–60 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/carum-carvi.html"
+    ],
+    [
+      "ru-gbif-3033836",
+      "Delphinium consolida",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья рассечены на узкие доли, синие цветки собраны в рыхлое соцветие.",
+      "https://www.infoflora.ch/de/flora/consolida-regalis.html"
+    ],
+    [
+      "ru-gbif-3033836",
+      "Delphinium consolida",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 20–50 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/consolida-regalis.html"
+    ],
+    [
+      "ru-gbif-6391461",
+      "Fallopia convolvulus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебель тонкий, вьющийся; листья копьевидные или стреловидные.",
+      "https://www.infoflora.ch/de/flora/fallopia-convolvulus.html"
+    ],
+    [
+      "ru-gbif-6391461",
+      "Fallopia convolvulus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина стебля может превышать метр (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/fallopia-convolvulus.html"
+    ],
+    [
+      "ru-gbif-7693914",
+      "Melampyrum pratense",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебель четырёхгранный, опушён с двух сторон; цветки от жёлтых до белых.",
+      "https://www.infoflora.ch/de/flora/melampyrum-pratense.html"
+    ],
+    [
+      "ru-gbif-7693914",
+      "Melampyrum pratense",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина венчика 10–20 мм (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/melampyrum-pratense.html"
+    ],
+    [
+      "ru-gbif-3063016",
+      "Mercurialis perennis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья супротивные, яйцевидно-ланцетные; цветки мелкие зеленоватые, без венчика.",
+      "https://www.infoflora.ch/de/flora/mercurialis-perennis.html"
+    ],
+    [
+      "ru-gbif-3063016",
+      "Mercurialis perennis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 20–40 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/mercurialis-perennis.html"
+    ],
+    [
+      "ru-gbif-5415024",
+      "Odontites vulgaris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Ветви широко отстоящие, прицветники не выступают за цветки.",
+      "https://www.infoflora.ch/de/flora/odontites-vulgaris.html"
+    ],
+    [
+      "ru-gbif-2701599",
+      "Juncus compressus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Цветоносный стебель уплощённый, с двумя-пятью листьями.",
+      "https://www.infoflora.ch/de/flora/juncus-compressus.html"
+    ],
+    [
+      "ru-gbif-2701599",
+      "Juncus compressus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Листочки околоцветника длиной 2–3 мм (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/juncus-compressus.html"
+    ],
+    [
+      "ru-gbif-2864467",
+      "Butomus umbellatus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Цветки собраны в зонтик, шесть долей околоцветника бело-розовые с более тёмными жилками.",
+      "https://www.infoflora.ch/de/flora/butomus-umbellatus.html"
+    ],
+    [
+      "ru-gbif-2864467",
+      "Butomus umbellatus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Диаметр цветка 2–2,5 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/butomus-umbellatus.html"
+    ],
+    [
+      "ru-gbif-5384781",
+      "Silene nutans",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья мягкоопушённые, от ланцетных до лопатчатых; лепестки глубоко раздвоены.",
+      "https://www.infoflora.ch/de/flora/silene-nutans.html"
+    ],
+    [
+      "ru-gbif-5384781",
+      "Silene nutans",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина лепестков 15–25 мм (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/silene-nutans.html"
+    ],
+    [
+      "ru-gbif-5390618",
+      "Cota tinctoria",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Краевые язычковые цветки золотисто-жёлтые, трубчатые цветки в центре темнее.",
+      "https://www.infoflora.ch/de/flora/anthemis-tinctoria.html"
+    ],
+    [
+      "ru-gbif-5390618",
+      "Cota tinctoria",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Диаметр корзинок 2,5–4 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/anthemis-tinctoria.html"
+    ],
+    [
+      "ru-gbif-2704922",
+      "Festuca rubra",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листовые пластинки обычно сложены вдоль или свёрнуты; иногда бывают плоскими.",
+      "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Festuca+rubra"
+    ],
+    [
+      "ru-gbif-2704922",
+      "Festuca rubra",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина колосков обычно 7–17 мм (североамериканская Flora of North America).",
+      "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Festuca+rubra"
+    ],
+    [
+      "ru-gbif-2888943",
+      "Rumex confertus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья черешковые, треугольно-яйцевидные, с сердцевидным основанием и волнистым краем.",
+      "https://plant-atlas.kpfu.ru/plant/270"
+    ],
+    [
+      "ru-gbif-2888943",
+      "Rumex confertus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 90–150 см (атлас растений Татарстана, КФУ).",
+      "https://plant-atlas.kpfu.ru/plant/270"
+    ],
+    [
+      "ru-gbif-3002003",
+      "Agrimonia pilosa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Перистые листья, листочки снизу по жилкам с длинными волосками.",
+      "https://plant-atlas.kpfu.ru/plant/291"
+    ],
+    [
+      "ru-gbif-3002003",
+      "Agrimonia pilosa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 50–150 см (атлас растений Татарстана, КФУ).",
+      "https://plant-atlas.kpfu.ru/plant/291"
+    ],
+    [
+      "ru-gbif-3940423",
+      "Malva thuringiaca",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Серовато-зелёные опушённые листья с тремя или пятью лопастями.",
+      "https://www.rhs.org.uk/plants/389087/malva-thuringiaca/details"
+    ],
+    [
+      "ru-gbif-3940423",
+      "Malva thuringiaca",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Цветки до 8 см в диаметре (британский справочник RHS).",
+      "https://www.rhs.org.uk/plants/389087/malva-thuringiaca/details"
+    ],
+    [
+      "ru-gbif-2992051",
+      "Rubus arcticus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья тройчатые, цветки обычно одиночные, верхушечные, розовой или малиновой окраски.",
+      "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+arcticus"
+    ],
+    [
+      "ru-gbif-2992051",
+      "Rubus arcticus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина листочков 1,5–3 см (описание Burke Herbarium, Северная Америка).",
+      "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+arcticus"
+    ],
+    [
+      "ru-gbif-5333436",
+      "Chamaedaphne calyculata",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Узкие кожистые листья кустарника расположены по одному на узле стебля.",
+      "https://gobotany.nativeplanttrust.org/species/chamaedaphne/calyculata/"
+    ],
+    [
+      "ru-gbif-5333436",
+      "Chamaedaphne calyculata",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина листовой пластинки 10–50 мм (Go Botany, Новая Англия).",
+      "https://gobotany.nativeplanttrust.org/species/chamaedaphne/calyculata/"
+    ],
+    [
+      "ru-gbif-3189843",
+      "Acer tataricum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья заметно варьируют по форме: от цельных до неглубоко или глубоко лопастных.",
+      "https://www.treesandshrubsonline.org/articles/acer/acer-tataricum/"
+    ],
+    [
+      "ru-gbif-3189843",
+      "Acer tataricum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина крылаток 2,5–4 см (видовое описание Trees and Shrubs Online).",
+      "https://www.treesandshrubsonline.org/articles/acer/acer-tataricum/"
+    ],
+    [
+      "ru-gbif-7276750",
+      "Ranunculus cassubicus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Прикорневые листья крупные, округлые или почковидные, зубчатые по краю.",
+      "https://www.plantarium.ru/page/view/item/31281/part/3.html"
+    ],
+    [
+      "ru-gbif-7276750",
+      "Ranunculus cassubicus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 30–50 см (Флора СССР, т. 7, с. 379–380).",
+      "https://www.plantarium.ru/page/view/item/31281/part/3.html"
+    ]
+  ],
+  "changed": [
+    "ru-gbif-2701599",
+    "ru-gbif-2704922",
+    "ru-gbif-2727195",
+    "ru-gbif-2730185",
+    "ru-gbif-2864467",
+    "ru-gbif-2888943",
+    "ru-gbif-2992051",
+    "ru-gbif-3002003",
+    "ru-gbif-3033836",
+    "ru-gbif-3034714",
+    "ru-gbif-3063016",
+    "ru-gbif-3189843",
+    "ru-gbif-3940423",
+    "ru-gbif-5289684",
+    "ru-gbif-5289756",
+    "ru-gbif-5333436",
+    "ru-gbif-5356522",
+    "ru-gbif-5384781",
+    "ru-gbif-5390618",
+    "ru-gbif-5415024",
+    "ru-gbif-6391461",
+    "ru-gbif-7103891",
+    "ru-gbif-7276750",
+    "ru-gbif-7693914"
+  ],
+  "factsTotal": 1985,
+  "photoRecords": 1462,
+  "scope": "47 neutral morphology/size fields for 24 plants; two facts verified by exact web source from Flora USSR (direct raw timeout), others direct HTTP200; source aliases independently verified on Kew; no locations, hunting, safety/legal claims",
+  "sourceCandidateSha256": "3540bdfce44b3668ccade756996585a8e4afda3addc088f84ec55d4eef18678b",
+  "sourceEvidence": [
+    {
+      "articleId": "ru-gbif-2727195",
+      "scientificName": "Carex pilosa",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья мягкие, опушённые, по краям с ресничками.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/carex-pilosa.html",
+      "evidence": "schlaff, behaart und am Rand bewimpert",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2727195",
+      "scientificName": "Carex pilosa",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 30–50 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/carex-pilosa.html",
+      "evidence": "30-50 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5289684",
+      "scientificName": "Setaria viridis",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Соцветие плотное, цилиндрическое, зеленоватое, с длинными щетинками.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/setaria-viridis.html",
+      "evidence": "Blütenstand eine dichte, zylindrische, grüne Ährenrispe",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "überragt von grünen, grannenartigen Borsten"
+    },
+    {
+      "articleId": "ru-gbif-5289684",
+      "scientificName": "Setaria viridis",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина соцветия без щетинок 3–10 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/setaria-viridis.html",
+      "evidence": "ohne die Borsten 3-10 cm lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5289756",
+      "scientificName": "Phalaris arundinacea",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья сравнительно широкие, часто со светлым килем.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/phalaris-arundinacea.html",
+      "evidence": "Blätter 6-20 mm breit, oft mit weisslichem Kiel",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5289756",
+      "scientificName": "Phalaris arundinacea",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 1–2 м (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/phalaris-arundinacea.html",
+      "evidence": "1-2 m hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2730185",
+      "scientificName": "Eriophorum vaginatum",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "На верхушке стебля расположен одиночный яйцевидный колосок.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/eriophorum-vaginatum.html",
+      "evidence": "Ähren einzeln, endständig, aufrecht , eiförmig",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2730185",
+      "scientificName": "Eriophorum vaginatum",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота стеблей обычно 20–50 см, иногда до 70 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/eriophorum-vaginatum.html",
+      "evidence": "Stängel 20-50(-70) cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-7103891",
+      "scientificName": "Salix triandra",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У старых ветвей кора отслаивается лоскутами; листья ланцетные.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/salix-triandra.html",
+      "evidence": "Borke älterer Äste löst sich in Fetzen ab. Blätter lanzettlich",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-7103891",
+      "scientificName": "Salix triandra",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Листья длиной 2–15 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/salix-triandra.html",
+      "evidence": "2-15 cm lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5356522",
+      "scientificName": "Lathyrus tuberosus",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Яркие карминово-красные цветки собраны в небольшие кисти.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/lathyrus-tuberosus.html",
+      "evidence": "Blüten lebhaft karminrot , 1,3-1,8 cm lang, in 3-5blütigen Trauben",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5356522",
+      "scientificName": "Lathyrus tuberosus",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина цветков 1,3–1,8 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/lathyrus-tuberosus.html",
+      "evidence": "1,3-1,8 cm lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3034714",
+      "scientificName": "Carum carvi",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Нижние листья дважды или трижды перистые; мелкие цветки белые или розоватые.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/carum-carvi.html",
+      "evidence": "Untere Blätter 2-3fach gefiedert",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Blüten weiss oder rötlich"
+    },
+    {
+      "articleId": "ru-gbif-3034714",
+      "scientificName": "Carum carvi",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 30–60 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/carum-carvi.html",
+      "evidence": "30-60 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3033836",
+      "scientificName": "Delphinium consolida",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья рассечены на узкие доли, синие цветки собраны в рыхлое соцветие.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/consolida-regalis.html",
+      "evidence": "Blätter ein- bis mehrfach 3zählig zerschlitzt, mit linealen Abschnitten. Blüten blau",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "jedoch in lockerer Rispe",
+      "synonymSource": "https://powo.science.kew.org/taxon/710286-1",
+      "sourceName": "Consolida regalis",
+      "synonymVerifiedBy": "Kew POWO web exact synonym statement"
+    },
+    {
+      "articleId": "ru-gbif-3033836",
+      "scientificName": "Delphinium consolida",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 20–50 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/consolida-regalis.html",
+      "evidence": "20-50 cm hoch",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/710286-1",
+      "sourceName": "Consolida regalis",
+      "synonymVerifiedBy": "Kew POWO web exact synonym statement"
+    },
+    {
+      "articleId": "ru-gbif-6391461",
+      "scientificName": "Fallopia convolvulus",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Стебель тонкий, вьющийся; листья копьевидные или стреловидные.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/fallopia-convolvulus.html",
+      "evidence": "Blätter spiess- oder pfeilförmig",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "dünn, hin- und hergebogen, windend und kletternd"
+    },
+    {
+      "articleId": "ru-gbif-6391461",
+      "scientificName": "Fallopia convolvulus",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина стебля может превышать метр (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/fallopia-convolvulus.html",
+      "evidence": "Stängel bis über 1 m lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-7693914",
+      "scientificName": "Melampyrum pratense",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Стебель четырёхгранный, опушён с двух сторон; цветки от жёлтых до белых.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/melampyrum-pratense.html",
+      "evidence": "Der 4kantige Stängel auf 2 Seiten behaart",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "gelb bis weiss"
+    },
+    {
+      "articleId": "ru-gbif-7693914",
+      "scientificName": "Melampyrum pratense",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина венчика 10–20 мм (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/melampyrum-pratense.html",
+      "evidence": "Krone 10-20 mm lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3063016",
+      "scientificName": "Mercurialis perennis",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья супротивные, яйцевидно-ланцетные; цветки мелкие зеленоватые, без венчика.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/mercurialis-perennis.html",
+      "evidence": "Blätter gegenständig",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Blüten klein, grünlich , ohne Krone"
+    },
+    {
+      "articleId": "ru-gbif-3063016",
+      "scientificName": "Mercurialis perennis",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 20–40 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/mercurialis-perennis.html",
+      "evidence": "20-40 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5415024",
+      "scientificName": "Odontites vulgaris",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Ветви широко отстоящие, прицветники не выступают за цветки.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/odontites-vulgaris.html",
+      "evidence": "Zweige stark abstehend , Winkel grösser als 30°. Tragblätter die Blüten nicht überragend",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2701599",
+      "scientificName": "Juncus compressus",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Цветоносный стебель уплощённый, с двумя-пятью листьями.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/juncus-compressus.html",
+      "evidence": "blütentragende Stängel abgeflacht, mit 2-5 Blättern",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2701599",
+      "scientificName": "Juncus compressus",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Листочки околоцветника длиной 2–3 мм (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/juncus-compressus.html",
+      "evidence": "Perigonblätter 2-3 mm lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2864467",
+      "scientificName": "Butomus umbellatus",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Цветки собраны в зонтик, шесть долей околоцветника бело-розовые с более тёмными жилками.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/butomus-umbellatus.html",
+      "evidence": "Perigonblätter 6, weissrosa mit dunkleren Adern",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Blütenstand doldig"
+    },
+    {
+      "articleId": "ru-gbif-2864467",
+      "scientificName": "Butomus umbellatus",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Диаметр цветка 2–2,5 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/butomus-umbellatus.html",
+      "evidence": "Durchmesser 2-2,5 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5384781",
+      "scientificName": "Silene nutans",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья мягкоопушённые, от ланцетных до лопатчатых; лепестки глубоко раздвоены.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/silene-nutans.html",
+      "evidence": "Blätter lanzettlich bis spaltelförmig , weichhaarig. Kronblätter 15-25 mm lang, tief 2teilig",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5384781",
+      "scientificName": "Silene nutans",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина лепестков 15–25 мм (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/silene-nutans.html",
+      "evidence": "Kronblätter 15-25 mm lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5390618",
+      "scientificName": "Cota tinctoria",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Краевые язычковые цветки золотисто-жёлтые, трубчатые цветки в центре темнее.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/anthemis-tinctoria.html",
+      "evidence": "Zungenblüten goldgelb, ausgebreitet, Röhrenblüten dunkler gelb",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:177655-1",
+      "sourceName": "Anthemis tinctoria",
+      "synonymVerifiedBy": "Kew POWO web exact synonym statement"
+    },
+    {
+      "articleId": "ru-gbif-5390618",
+      "scientificName": "Cota tinctoria",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Диаметр корзинок 2,5–4 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/anthemis-tinctoria.html",
+      "evidence": "Durchmesser 2,5-4 cm",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:177655-1",
+      "sourceName": "Anthemis tinctoria",
+      "synonymVerifiedBy": "Kew POWO web exact synonym statement"
+    },
+    {
+      "articleId": "ru-gbif-2704922",
+      "scientificName": "Festuca rubra",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листовые пластинки обычно сложены вдоль или свёрнуты; иногда бывают плоскими.",
+      "sourceUrl": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Festuca+rubra",
+      "evidence": "blades usually conduplicate or convolute and 0.3–2.5 mm in diameter, sometimes flat",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2704922",
+      "scientificName": "Festuca rubra",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина колосков обычно 7–17 мм (североамериканская Flora of North America).",
+      "sourceUrl": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Festuca+rubra",
+      "evidence": "Spikelets (6–)7–17 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2888943",
+      "scientificName": "Rumex confertus",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья черешковые, треугольно-яйцевидные, с сердцевидным основанием и волнистым краем.",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/270",
+      "evidence": "Все листья черешковые, тупые, треугольно яйцевидные с сердцевидным основанием, по краю волнистые",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2888943",
+      "scientificName": "Rumex confertus",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 90–150 см (атлас растений Татарстана, КФУ).",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/270",
+      "evidence": "высота 90-150 см",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3002003",
+      "scientificName": "Agrimonia pilosa",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Перистые листья, листочки снизу по жилкам с длинными волосками.",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/291",
+      "evidence": "Листья черешковые, перистые, листочки в верхней половине с 3-6 зубцами с каждой стороны, снизу по жилкам с длинными волосками",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3002003",
+      "scientificName": "Agrimonia pilosa",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 50–150 см (атлас растений Татарстана, КФУ).",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/291",
+      "evidence": "высота 50-150 см",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3940423",
+      "scientificName": "Malva thuringiaca",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Серовато-зелёные опушённые листья с тремя или пятью лопастями.",
+      "sourceUrl": "https://www.rhs.org.uk/plants/389087/malva-thuringiaca/details",
+      "evidence": "downy, greyish-green leaves with three or five lobes",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3940423",
+      "scientificName": "Malva thuringiaca",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Цветки до 8 см в диаметре (британский справочник RHS).",
+      "sourceUrl": "https://www.rhs.org.uk/plants/389087/malva-thuringiaca/details",
+      "evidence": "purple-pink flowers up to 8cm across",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2992051",
+      "scientificName": "Rubus arcticus",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья тройчатые, цветки обычно одиночные, верхушечные, розовой или малиновой окраски.",
+      "sourceUrl": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+arcticus",
+      "evidence": "Flowers terminal, usually single, rarely 2",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "leaf blades trifoliate"
+    },
+    {
+      "articleId": "ru-gbif-2992051",
+      "scientificName": "Rubus arcticus",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина листочков 1,5–3 см (описание Burke Herbarium, Северная Америка).",
+      "sourceUrl": "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+arcticus",
+      "evidence": "the leaflets ovate to obovate, 1.5-3 cm long",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5333436",
+      "scientificName": "Chamaedaphne calyculata",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Узкие кожистые листья кустарника расположены по одному на узле стебля.",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/chamaedaphne/calyculata/",
+      "evidence": "The leathery, narrow leaves of this plant",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "there is one leaf per node along the stem"
+    },
+    {
+      "articleId": "ru-gbif-5333436",
+      "scientificName": "Chamaedaphne calyculata",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина листовой пластинки 10–50 мм (Go Botany, Новая Англия).",
+      "sourceUrl": "https://gobotany.nativeplanttrust.org/species/chamaedaphne/calyculata/",
+      "evidence": "Leaf blade length 10–50 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3189843",
+      "scientificName": "Acer tataricum",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья заметно варьируют по форме: от цельных до неглубоко или глубоко лопастных.",
+      "sourceUrl": "https://www.treesandshrubsonline.org/articles/acer/acer-tataricum/",
+      "evidence": "deeply or shallowly 3–5 (–7) lobed, sometimes unlobed",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3189843",
+      "scientificName": "Acer tataricum",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина крылаток 2,5–4 см (видовое описание Trees and Shrubs Online).",
+      "sourceUrl": "https://www.treesandshrubsonline.org/articles/acer/acer-tataricum/",
+      "evidence": "Samaras 2.5 to 4 cm long",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-7276750",
+      "scientificName": "Ranunculus cassubicus",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Прикорневые листья крупные, округлые или почковидные, зубчатые по краю.",
+      "sourceUrl": "https://www.plantarium.ru/page/view/item/31281/part/3.html",
+      "evidence": "в очертании округло-почковидные или округлые",
+      "checkedOn": "2027-01-02",
+      "sourceEdition": "Флора СССР, т. 7, с. 379–380",
+      "verificationMethod": "Exact published botanical description opened and verified in web retrieval, lines 66–71. Direct byte request timed out twice; no raw-byte digest claimed."
+    },
+    {
+      "articleId": "ru-gbif-7276750",
+      "scientificName": "Ranunculus cassubicus",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 30–50 см (Флора СССР, т. 7, с. 379–380).",
+      "sourceUrl": "https://www.plantarium.ru/page/view/item/31281/part/3.html",
+      "evidence": "Р. 30—50 см выс.",
+      "checkedOn": "2027-01-02",
+      "sourceEdition": "Флора СССР, т. 7, с. 379–380",
+      "verificationMethod": "Exact published botanical description opened and verified in web retrieval, lines 66–71. Direct byte request timed out twice; no raw-byte digest claimed."
+    }
+  ]
+}

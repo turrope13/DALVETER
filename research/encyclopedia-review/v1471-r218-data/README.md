@@ -1,0 +1,1 @@
+R218 candidate: 47 independently checked morphology/size fields for 24 remaining template taxa; all 79 source-bound; 1462 photos, 933 covers, 1911 descriptive/previous fields plus 74 canonical classes =1985 bindings. No APK.
