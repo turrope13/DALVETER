@@ -1,0 +1,420 @@
+{
+  "revision": 132,
+  "facts": [
+    [
+      "mammals-red-deer",
+      "Cervus elaphus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Крупное животное с рыжевато-бурым мехом и более светлой областью под хвостом. Для взрослых самцов характерны ветвистые рога.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/red-deer"
+    ],
+    [
+      "mammals-red-deer",
+      "Cervus elaphus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "В британском видовом справочнике: длина 1,7–2 м, масса 70–225 кг; размеры популяций могут различаться.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/red-deer"
+    ],
+    [
+      "mammals-red-deer",
+      "Cervus elaphus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Растительная пища: злаки, осоки, ситники и низкорослые кустарники.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/red-deer"
+    ],
+    [
+      "mammals-raccoon-dog",
+      "Nyctereutes procyonoides",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Короткие лапы, густой длинный серо-бурый мех и контрастная тёмная область на морде.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/enotovidnaya-sobaka"
+    ],
+    [
+      "mammals-raccoon-dog",
+      "Nyctereutes procyonoides",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "В региональном справочнике: тело до 80 см, хвост 15–25 см, масса 8–10 кг.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/enotovidnaya-sobaka"
+    ],
+    [
+      "mammals-raccoon-dog",
+      "Nyctereutes procyonoides",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Всеядна: в рационе насекомые, мелкие животные, моллюски, рыба и растительный корм — ягоды, корневища, семена.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/enotovidnaya-sobaka"
+    ],
+    [
+      "mammals-hedgehog",
+      "Erinaceus europaeus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Округлое тело с жёсткими иглами на спине и покрытая шерстью вытянутая мордочка.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/european-hedgehog"
+    ],
+    [
+      "mammals-hedgehog",
+      "Erinaceus europaeus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина 15–30 см, хвост 1–2 см по британскому справочнику.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/european-hedgehog"
+    ],
+    [
+      "mammals-hedgehog",
+      "Erinaceus europaeus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Разные беспозвоночные, в том числе жуки и черви; возможны и другие животные корма.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/european-hedgehog"
+    ],
+    [
+      "mammals-water-vole",
+      "Arvicola amphibius",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Бурый мех, притуплённая округлая мордочка, маленькие уши и покрытый волосками хвост; окраска бывает тёмной.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-vole"
+    ],
+    [
+      "mammals-water-vole",
+      "Arvicola amphibius",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По британскому справочнику: тело 14–22 см, хвост 9,5–14 см, масса 150–300 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-vole"
+    ],
+    [
+      "mammals-water-vole",
+      "Arvicola amphibius",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Питается растительной пищей, в том числе травами и стеблями.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-vole"
+    ],
+    [
+      "mammals-wood-mouse",
+      "Apodemus sylvaticus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Золотисто-бурая спина, светлый низ, относительно большие глаза и уши, удлинённый хвост.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/wood-mouse"
+    ],
+    [
+      "mammals-wood-mouse",
+      "Apodemus sylvaticus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По британскому справочнику: тело 8–10 см, хвост 7–9,5 см, масса около 25 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/wood-mouse"
+    ],
+    [
+      "mammals-wood-mouse",
+      "Apodemus sylvaticus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "В числе растительных кормов — ягоды и семена.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/wood-mouse"
+    ],
+    [
+      "mammals-shrew",
+      "Sorex araneus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Удлинённая заострённая мордочка, маленькие глаза и уши; тёмно-бурая спина и более светлая нижняя сторона.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/common-shrew"
+    ],
+    [
+      "mammals-shrew",
+      "Sorex araneus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина 5–8 см, хвост 2–4 см, масса 5–14 г по британскому справочнику.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/common-shrew"
+    ],
+    [
+      "mammals-shrew",
+      "Sorex araneus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Насекомые и другие беспозвоночные — черви, пауки, слизни и улитки.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/common-shrew"
+    ],
+    [
+      "mammals-mole",
+      "Talpa europaea",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Коренастое клиновидное туловище, бархатистый тёмный мех, крошечные глаза и широкие лопатообразные передние лапы.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/mole"
+    ],
+    [
+      "mammals-mole",
+      "Talpa europaea",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "В британском справочнике около 15 см плюс хвост 4 см, масса 70–130 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/mole"
+    ],
+    [
+      "mammals-mole",
+      "Talpa europaea",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Характерный корм — дождевые черви.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/mole"
+    ],
+    [
+      "mammals-harvest-mouse",
+      "Micromys minutus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Очень маленький грызун с рыжевато-светлым верхом и белым брюшком; длинный почти голый хвост способен удерживать стебель.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/harvest-mouse"
+    ],
+    [
+      "mammals-harvest-mouse",
+      "Micromys minutus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По британскому справочнику: тело 5–7 см, хвост около 6 см, масса 4–6 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/harvest-mouse"
+    ],
+    [
+      "mammals-harvest-mouse",
+      "Micromys minutus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "В основном семена и плоды, иногда беспозвоночные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/harvest-mouse"
+    ],
+    [
+      "animal-amur-lemming",
+      "Lemmus amurensis",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Летом буро-коричневая спина с тёмной продольной полосой, светлое охристое брюхо; возле ушей и основания усов могут быть рыжие пятна.",
+      "https://roev.ru/upload/iblock/b62/b62842e8aa29aab83052d82cfa276ab6.pdf#page=166"
+    ],
+    [
+      "animal-amur-lemming",
+      "Lemmus amurensis",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "В историческом видовом описании: тело до 120 мм, хвост до 14,5 мм.",
+      "https://roev.ru/upload/iblock/b62/b62842e8aa29aab83052d82cfa276ab6.pdf#page=166"
+    ],
+    [
+      "animal-amur-lemming",
+      "Lemmus amurensis",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Основу рациона составляют зелёные мхи; дополнительно осоки, пушица и другие растительные части.",
+      "https://roev.ru/upload/iblock/b62/b62842e8aa29aab83052d82cfa276ab6.pdf#page=166"
+    ],
+    [
+      "mammal-common-hamster",
+      "Cricetus cricetus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "У обычной трёхцветной формы буровато-рыжий верх, тёмное брюшко и контрастные светлые пятна на щеках и боках; существуют и чёрные особи.",
+      "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=107"
+    ],
+    [
+      "mammal-common-hamster",
+      "Cricetus cricetus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "В региональном справочнике: тело 25–28 см, хвост 6–7 см.",
+      "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/homyaki"
+    ],
+    [
+      "mammal-roborovski-hamster",
+      "Phodopus roborovskii",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Небольшое округлое тело, очень короткий густо опушённый хвост, широкие волосистые стопы; нижняя сторона светлая. Над глазами заметны белые отметины.",
+      "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=158"
+    ],
+    [
+      "mammal-roborovski-hamster",
+      "Phodopus roborovskii",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "В монографии 2025 года: голова и туловище 66–86 мм, хвост 7–11 мм, масса 10,5–19 г.",
+      "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=158"
+    ],
+    [
+      "mammal-long-tailed-hamster",
+      "Cricetulus longicaudatus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Серо-бурый верх тела без отчётливой продольной полосы, светлые лапы и низ; хвост относительно длинный, снизу светлый.",
+      "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=72"
+    ],
+    [
+      "mammal-long-tailed-hamster",
+      "Cricetulus longicaudatus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По монографии 2025 года: голова и туловище 83–126 мм, хвост 23–58 мм, масса 25–45 г.",
+      "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=72"
+    ],
+    [
+      "mammal-radde-hamster",
+      "Mesocricetus raddei",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Мех грубоватый, оттенки от серого до серо-бурого с тёмными и рыжеватыми волосками. На щеках и шее светлые отметины, у уха тёмная полоска; хвост почти скрыт мехом.",
+      "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=133"
+    ],
+    [
+      "mammal-radde-hamster",
+      "Mesocricetus raddei",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По монографии 2025 года: голова и туловище 149–280 мм, хвост 12–34 мм, масса 200–350 г.",
+      "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=133"
+    ],
+    [
+      "mammal-rat-like-hamster",
+      "Tscherskia triton",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Крупноватый хомяк с серо-бурым мехом, заметными округлыми ушами и длинным хвостом; в сравнении с серой крысой стопы короче.",
+      "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=44"
+    ],
+    [
+      "mammal-rat-like-hamster",
+      "Tscherskia triton",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Монография 2025 года: голова и туловище 135–223 мм, хвост 65–110 мм, масса 80–285 г.",
+      "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=44"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "mammals-red-deer",
+      "scientificName": "Cervus elaphus",
+      "oldRevision": 75,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/red-deer"
+      ]
+    },
+    {
+      "id": "mammals-raccoon-dog",
+      "scientificName": "Nyctereutes procyonoides",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/enotovidnaya-sobaka"
+      ]
+    },
+    {
+      "id": "mammals-hedgehog",
+      "scientificName": "Erinaceus europaeus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/european-hedgehog"
+      ]
+    },
+    {
+      "id": "mammals-water-vole",
+      "scientificName": "Arvicola amphibius",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-vole"
+      ]
+    },
+    {
+      "id": "mammals-wood-mouse",
+      "scientificName": "Apodemus sylvaticus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/wood-mouse"
+      ]
+    },
+    {
+      "id": "mammals-shrew",
+      "scientificName": "Sorex araneus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/common-shrew"
+      ]
+    },
+    {
+      "id": "mammals-mole",
+      "scientificName": "Talpa europaea",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/mole"
+      ]
+    },
+    {
+      "id": "mammals-harvest-mouse",
+      "scientificName": "Micromys minutus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/harvest-mouse"
+      ]
+    },
+    {
+      "id": "animal-amur-lemming",
+      "scientificName": "Lemmus amurensis",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://roev.ru/upload/iblock/b62/b62842e8aa29aab83052d82cfa276ab6.pdf#page=166"
+      ]
+    },
+    {
+      "id": "mammal-common-hamster",
+      "scientificName": "Cricetus cricetus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=107",
+        "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/homyaki"
+      ]
+    },
+    {
+      "id": "mammal-roborovski-hamster",
+      "scientificName": "Phodopus roborovskii",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=158"
+      ]
+    },
+    {
+      "id": "mammal-long-tailed-hamster",
+      "scientificName": "Cricetulus longicaudatus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=72"
+      ]
+    },
+    {
+      "id": "mammal-radde-hamster",
+      "scientificName": "Mesocricetus raddei",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=133"
+      ]
+    },
+    {
+      "id": "mammal-rat-like-hamster",
+      "scientificName": "Tscherskia triton",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://press.um.si/index.php/ump/en/catalog/view/932/1377/4564#page=44"
+      ]
+    }
+  ],
+  "photoRecords": 1015,
+  "factsTotal": 1178,
+  "duplicateSummaryRecords": 0,
+  "scope": "Species-specific mammal appearance, scoped reference body dimensions and diet; no precise locality, access, hunting, activity timings, hazard or legal claims."
+}
