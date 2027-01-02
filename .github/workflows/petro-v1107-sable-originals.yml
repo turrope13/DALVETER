@@ -1,0 +1,66 @@
+name: DALVETER V1107 exact three sable photo originals, licensed source verification
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v1107-sable-originals-20270102']
+    paths: ['.github/workflows/petro-v1107-sable-originals.yml']
+permissions:
+  contents: read
+jobs:
+  originals:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch three original assets only from verified source URLs with exact SHA-1 and SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,pathlib,json,hashlib,base64,gzip,urllib.request,urllib.parse,urllib.error,ssl,time,re,io,subprocess,shutil
+          from PIL import Image,ImageOps
+          from PIL import features
+          assert features.check("webp")
+          items=json.loads(gzip.decompress(base64.b64decode('H4sIAAAAAAACA9VW/27bNhB+FcFAgBaII5KSKCrAMLhxlgZN3aLtCgzDQPDHyWYrS4Yk50eHAtvQ/Tdg2yPsDbp0wYoN7TPIb7STG7tOawRD13Ybgsgk73hHHr/vI7/8uqPK2pkMpLOd7c5Yjccq61ZKZ9DZ7FRT/QBMLWsox2htfmleNr/i/5+zH9C6mFnCoatckXe2KSc4yTjIa5c6M1BjwGk30REq75HTkGUuVzi1LLLWYopDKNs8xbQ0ICdq2I6O6npSbfu+KcbjIq+2jtxDNwbr1FZRDv2253/mMtje6JONHm2/13bn39X2tY0+3RA7ct7pz79ErnhFcztZtPEbv2pvPZgMcUkpZshfrX91217zonnqYe9s9k1z1vzenJ37q2k9Kkr0HigLj0ZW3RipaVUXh+12M2cgr9pYOzvda1907/a64RZ5bZDTMlvdeAmqdoewKEC77XPPytcneDw+TvdxflG6IVY0awNIo3LrrKpXazidZIWya0o4aXuLEvvCF8T/oPWs3COQ+gSBIMdQK1ym6mwLmrCohcxI0eWwnOaICsQPtIgUoLWKBBWhtSkBEUIS0iSmLCE6FrHSNhIsDAJMceRsPZKTY8QhIxh1BG44qucDou1bqEzpJjVCdffQWcjNZac7+3l+uhi3da1dfXIHcQ5H7apSlVWAy65VPa0wxvVbB315e3fQ3x/syds78tad/b39Qe9A9gZ9uT/o77a23cE9eX//7ue9g9eILzLb8o4yKoRglLKlZUGqN6GxnhO+yy0cb01Gk0/nIT95HfEcy/IhnGCcObO7pMUeHE+Q22DvXu+xiKMtCSwxBlSsTWRAcE2YtSxO0zCMQYBIQmCCaR5CoAW1EFPgPE01BJxyFZHO481/V06GKsugPEEiTFr6vLOw3O8PrsuYxvIKJTzikQh5El19WxhaPw/9vHV+S0HYgzxX9sTbK5UZwaGXlsXYu1lUpjja9O5Mq8qtkwj27vrgs/crDomfMH9Zkw0mVna7wZLLCE4DTriILmU4tWGQIkFZahMFjICiBGgQcpWINEgZD4hi2L7A8CiM2QWGBzwUf4/ipy3Lz5rTtt+cbc4H/mibs+/w92MxPmCcEpIk9L0xfhlxLePZOsYzExurjMW/lEQ2TVJLUGa1ApsGWHOsfUCpiuMUdIpnFFs8kVgHEBhBTMD+M4wfObxqS2dU9o/Jf3tU1IXs5RKOYTzJVCmLVM73I0eQWeny8xSID0kTHsquvIeZXD6UO9lUy/1aZU7lhWQyYgl7WzbmGbxe7i0yeEXqzTN4bQbP5d4yg9dm8LreeQavzeAtMnjMW8mwFJz1vldmT5qXCPGXzTN8ujydPXlFg+d4y50i9r9F01nz4ur/4bUS+VHif6BzWitjAY+QWJerWGy40kAIFTTAmxTvRWGi0IgkSFOmKajQJom+qGIs5hdVDC/t4F1UbMtrfsIny/d4nKftG2b2o/fmcTfPcXCOpuYZjv7WPP1ISkcFD8IoYe/vbbOMuFbpgnVKRxnnEEY8tIYECrhWLDSEAYSJ0SxSTGsqlCZhEnNtBKdpjK+nVOCVJAKwpvP4q78ALhdNNiwNAAA=')));assert len(items)==3
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1107-originals';root.mkdir()
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          op=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          rows=[]
+          for r in items:
+              time.sleep(20)
+              q={'file_key':r['file_key'],'source':r['source_page'],'author':r['author'],'license':r['license'],'status':'HOLD'}
+              try:
+                  u=urllib.parse.urlsplit(r['original_url_candidate']);assert u.scheme=='https' and u.hostname=='upload.wikimedia.org' and u.path.startswith('/wikipedia/commons/') and not u.query and not u.fragment
+                  n=r['size_bytes_metadata'];assert 0<n<=16*1024*1024
+                  req=urllib.request.Request(r['original_url_candidate'],headers={'User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)','Accept':'image/jpeg','Accept-Encoding':'identity'})
+                  with op.open(req,timeout=25) as response:
+                      assert response.status==200 and response.headers.get_content_type()=='image/jpeg'
+                      raw=response.read(n+1)
+                  h1=hashlib.sha1(raw).hexdigest();h2=hashlib.sha256(raw).hexdigest();assert len(raw)==n and h1==r['sha1_metadata_unverified'] and h2==r['expectedSHA256'] and raw[:2]==b'\xff\xd8'
+                  original=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB');original.load()
+                  assert sorted(original.size)==sorted([r['width_px'],r['height_px']])
+                  payload=None
+                  for edge in (1600,1440,1280,1152,1024):
+                      im=original.copy();im.thumbnail((edge,edge),Image.Resampling.LANCZOS)
+                      for quality in range(90,83,-1):
+                          buf=io.BytesIO();im.save(buf,'WEBP',quality=quality,method=6,exif=b'',icc_profile=None);data=buf.getvalue()
+                          if len(data)<=499000:payload=data;break
+                      if payload is not None:break
+                  assert payload;v=Image.open(io.BytesIO(payload));v.load();assert v.size==im.size and not v.getexif()
+                  name=r['file_key']+'.webp';(root/name).write_bytes(payload);q.update(status='EXACT_ORIGINAL_SHA1_SIZE_DIMENSIONS_NORMALIZED_DERIVATIVE_PENDING_INDEPENDENT_VISUAL',file=name,bytes=n,actualSha1=h1,sha256=h2,originalDimensions=list(original.size),derivativeDimensions=list(im.size),derivativeBytes=len(payload),derivativeSha256=hashlib.sha256(payload).hexdigest(),quality=quality,edge=edge)
+              except Exception as e:
+                  q.update(status='STOP_NO_RETRY',errorType=type(e).__name__)
+                  if isinstance(e,urllib.error.HTTPError):q['httpStatus']=e.code
+                  rows.append(q);print('V1107_RECEIPT',json.dumps(q,ensure_ascii=True),flush=True);break
+              rows.append(q);print('V1107_RECEIPT',json.dumps(q,ensure_ascii=True),flush=True)
+          (root/'receipt.json').write_text(json.dumps({'sources':items,'results':rows},ensure_ascii=False,indent=2))
+          print('V1107_EXACT_SABLE_ORIGINALS',sum(q['status'].startswith('EXACT_') for q in rows),flush=True)
+          PY
+      - name: Preserve only metadata-free normalized photos and exact original receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v1107-sable-originals
+          path: ${{ runner.temp }}/v1107-originals/
+          retention-days: 1
+          if-no-files-found: error
