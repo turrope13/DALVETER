@@ -1,0 +1,179 @@
+{
+  "revision": 163,
+  "facts": [
+    [
+      "birds-redwing",
+      "Turdus iliacus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 21 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/thrushes-chats-flycatchers-starling-dipper-and-wren/redwing"
+    ],
+    [
+      "birds-redwing",
+      "Turdus iliacus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Белая полоса над глазом, тёмно-бурые щёки; рыжевато-красные бока и нижняя сторона крыльев.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/thrushes-chats-flycatchers-starling-dipper-and-wren/redwing"
+    ],
+    [
+      "birds-redwing",
+      "Turdus iliacus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Поедает ягоды, в том числе плоды боярышника.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/thrushes-chats-flycatchers-starling-dipper-and-wren/redwing"
+    ],
+    [
+      "birds-mistle-thrush",
+      "Turdus viscivorus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Светлая грудь с крупными тёмными пятнами; по краям хвоста беловатые перья.",
+      "https://www.rspb.org.uk/birds-and-wildlife/mistle-thrush"
+    ],
+    [
+      "birds-mistle-thrush",
+      "Turdus viscivorus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Ест червей, слизней, насекомых и ягоды.",
+      "https://www.rspb.org.uk/birds-and-wildlife/mistle-thrush"
+    ],
+    [
+      "birds-tree-pipit",
+      "Anthus trivialis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Бурые пёстрые верхние части тела и светлый низ. По сравнению с луговым коньком клюв массивнее, а задний коготь короче.",
+      "https://www.rspb.org.uk/birds-and-wildlife/tree-pipit"
+    ],
+    [
+      "birds-meadow-pipit",
+      "Anthus pratensis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Небольшая бурая птица с пестринами; крайние перья хвоста белые.",
+      "https://www.rspb.org.uk/birds-and-wildlife/meadow-pipit"
+    ],
+    [
+      "birds-hooded-crow",
+      "Corvus cornix",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина около 46 см, размах крыльев около 98 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/hooded-crow"
+    ],
+    [
+      "birds-hooded-crow",
+      "Corvus cornix",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Туловище серое, голова, крылья и хвост чёрные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/hooded-crow"
+    ],
+    [
+      "birds-crossbill",
+      "Loxia curvirostra",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Кончики верхней и нижней частей клюва перекрещиваются. У взрослых самцов оперение кирпично-красное, у самок зеленовато-бурое.",
+      "https://www.rspb.org.uk/birds-and-wildlife/crossbill"
+    ],
+    [
+      "birds-crossbill",
+      "Loxia curvirostra",
+      "BIRDS",
+      "BIRD_DIET",
+      "Питается семенами хвойных деревьев, извлекая их из шишек.",
+      "https://www.rspb.org.uk/birds-and-wildlife/crossbill"
+    ],
+    [
+      "birds-little-grebe",
+      "Tachybaptus ruficollis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Небольшая округлая птица. В летнем оперении горло и щёки каштановые, у основания клюва светлое пятно.",
+      "https://www.rspb.org.uk/birds-and-wildlife/little-grebe"
+    ],
+    [
+      "birds-great-crested-grebe",
+      "Podiceps cristatus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "На голове удлинённые декоративные перья. Лапы располагаются далеко сзади, поэтому по суше птица двигается неуклюже.",
+      "https://www.rspb.org.uk/birds-and-wildlife/great-crested-grebe"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "birds-redwing",
+      "scientificName": "Turdus iliacus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/thrushes-chats-flycatchers-starling-dipper-and-wren/redwing"
+      ]
+    },
+    {
+      "id": "birds-mistle-thrush",
+      "scientificName": "Turdus viscivorus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/mistle-thrush"
+      ]
+    },
+    {
+      "id": "birds-tree-pipit",
+      "scientificName": "Anthus trivialis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/tree-pipit"
+      ]
+    },
+    {
+      "id": "birds-meadow-pipit",
+      "scientificName": "Anthus pratensis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/meadow-pipit"
+      ]
+    },
+    {
+      "id": "birds-hooded-crow",
+      "scientificName": "Corvus cornix",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/hooded-crow"
+      ]
+    },
+    {
+      "id": "birds-crossbill",
+      "scientificName": "Loxia curvirostra",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/crossbill"
+      ]
+    },
+    {
+      "id": "birds-little-grebe",
+      "scientificName": "Tachybaptus ruficollis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/little-grebe"
+      ]
+    },
+    {
+      "id": "birds-great-crested-grebe",
+      "scientificName": "Podiceps cristatus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.rspb.org.uk/birds-and-wildlife/great-crested-grebe"
+      ]
+    }
+  ],
+  "factsTotal": 1388,
+  "photoRecords": 1199,
+  "exactTuples": 1388,
+  "scope": "13 independently checked RSPB and Wildlife Trusts descriptive bird fields, grouped from 24 Codex proposals; no UK-specific legal or geographic inference; no exact location, legal, harvest or targeting claims"
+}
