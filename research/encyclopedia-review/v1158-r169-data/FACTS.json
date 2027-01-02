@@ -1,0 +1,259 @@
+{
+  "revision": 169,
+  "facts": [
+    [
+      "mammals-water-shrew",
+      "Neomys fodiens",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела 6–9,5 см, масса 12–18 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-shrew"
+    ],
+    [
+      "mammals-water-shrew",
+      "Neomys fodiens",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Задние лапы крупные; жёсткие волоски на лапах и хвосте помогают плавать.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-shrew"
+    ],
+    [
+      "mammals-water-shrew",
+      "Neomys fodiens",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Поедает мелких беспозвоночных, в том числе личинок ручейников и подёнок.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-shrew"
+    ],
+    [
+      "mammals-pygmy-shrew",
+      "Sorex minutus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела 4–6 см, масса 2–6 г.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/pygmy-shrew"
+    ],
+    [
+      "mammals-pygmy-shrew",
+      "Sorex minutus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Шерсть сверху тёмно-бурая, снизу сероватая или серебристая.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/pygmy-shrew"
+    ],
+    [
+      "mammals-pygmy-shrew",
+      "Sorex minutus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Питается насекомыми, пауками и мокрицами.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/mammals/pygmy-shrew"
+    ],
+    [
+      "mammals-daubenton-bat",
+      "Myotis daubentonii",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По данным британского справочника: тело 45–55 мм, размах крыльев 240–275 мм, масса 7–12 г.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/daubentons-bat"
+    ],
+    [
+      "mammals-daubenton-bat",
+      "Myotis daubentonii",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Шерсть сверху рыжевато-бурая, снизу светлее; мордочка розоватая.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/daubentons-bat"
+    ],
+    [
+      "mammals-daubenton-bat",
+      "Myotis daubentonii",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Поедает мелких двукрылых, в том числе комаров-звонцов, а также ручейников и подёнок.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/daubentons-bat"
+    ],
+    [
+      "mammals-brown-long-eared-bat",
+      "Plecotus auritus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По данным британского справочника: тело 37–52 мм, размах крыльев 230–285 мм, масса 6–12 г.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/brown-long-eared-bat"
+    ],
+    [
+      "mammals-brown-long-eared-bat",
+      "Plecotus auritus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых светло-бурая шерсть со светлым низом тела; у молодых окраска сероватая.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/brown-long-eared-bat"
+    ],
+    [
+      "mammals-brown-long-eared-bat",
+      "Plecotus auritus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "В рационе ночные бабочки, жуки, мухи, уховёртки и пауки.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/brown-long-eared-bat"
+    ],
+    [
+      "mammals-common-pipistrelle",
+      "Pipistrellus pipistrellus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По данным британского справочника: тело 35–45 мм, размах крыльев 200–235 мм, масса 3–8 г.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/common-pipistrelle"
+    ],
+    [
+      "mammals-common-pipistrelle",
+      "Pipistrellus pipistrellus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Шерсть от бурой до тёмно-бурой, мордочка и область вокруг глаз обычно тёмные.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/common-pipistrelle"
+    ],
+    [
+      "mammals-common-pipistrelle",
+      "Pipistrellus pipistrellus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Питается преимущественно мелкими двукрылыми, в том числе комарами и мошками.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/common-pipistrelle"
+    ],
+    [
+      "mammals-noctule",
+      "Nyctalus noctula",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По данным британского справочника: тело 60–82 мм, размах крыльев 320–400 мм, масса 18–40 г.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/noctule"
+    ],
+    [
+      "mammals-noctule",
+      "Nyctalus noctula",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых окраска обычно насыщенно-бурая с гладкой блестящей шерстью.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/noctule"
+    ],
+    [
+      "mammals-noctule",
+      "Nyctalus noctula",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Поедает мелких летающих насекомых, жуков и ночных бабочек.",
+      "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/noctule"
+    ],
+    [
+      "animal-stellers-sea-lion",
+      "Eumetopias jubatus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "По данным NOAA, взрослые самцы могут достигать около 3,35 м и 1130 кг, самки — до 2,9 м и 360 кг; это верхние значения.",
+      "https://www.fisheries.noaa.gov/species/steller-sea-lion"
+    ],
+    [
+      "animal-stellers-sea-lion",
+      "Eumetopias jubatus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых самцов особенно массивные шея и грудь, на плечах и груди более длинная грубая шерсть.",
+      "https://www.fisheries.noaa.gov/species/steller-sea-lion"
+    ],
+    [
+      "animal-stellers-sea-lion",
+      "Eumetopias jubatus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Рацион включает различные виды рыбы и головоногих моллюсков: кальмаров и осьминогов.",
+      "https://www.fisheries.noaa.gov/species/steller-sea-lion"
+    ],
+    [
+      "animal-sea-otter",
+      "Enhydra lutris",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Прибрежные морские воды, в том числе заросли крупных водорослей.",
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sea-otter"
+    ],
+    [
+      "animal-sea-otter",
+      "Enhydra lutris",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Поедает морских беспозвоночных: крабов, моллюсков и морских ежей.",
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sea-otter"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "mammals-water-shrew",
+      "scientificName": "Neomys fodiens",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/water-shrew"
+      ]
+    },
+    {
+      "id": "mammals-pygmy-shrew",
+      "scientificName": "Sorex minutus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/mammals/pygmy-shrew"
+      ]
+    },
+    {
+      "id": "mammals-daubenton-bat",
+      "scientificName": "Myotis daubentonii",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/daubentons-bat"
+      ]
+    },
+    {
+      "id": "mammals-brown-long-eared-bat",
+      "scientificName": "Plecotus auritus",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/brown-long-eared-bat"
+      ]
+    },
+    {
+      "id": "mammals-common-pipistrelle",
+      "scientificName": "Pipistrellus pipistrellus",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/common-pipistrelle"
+      ]
+    },
+    {
+      "id": "mammals-noctule",
+      "scientificName": "Nyctalus noctula",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/noctule"
+      ]
+    },
+    {
+      "id": "animal-stellers-sea-lion",
+      "scientificName": "Eumetopias jubatus",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.fisheries.noaa.gov/species/steller-sea-lion"
+      ]
+    },
+    {
+      "id": "animal-sea-otter",
+      "scientificName": "Enhydra lutris",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sea-otter"
+      ]
+    }
+  ],
+  "factsTotal": 1424,
+  "photoRecords": 1227,
+  "exactTuples": 1424,
+  "scope": "23 independent Wildlife Trusts, Bat Conservation Trust, NOAA and Monterey Bay Aquarium descriptive mammal fields; no UK-specific legal or geographic inference; no exact location, legal, harvest or targeting claims"
+}
