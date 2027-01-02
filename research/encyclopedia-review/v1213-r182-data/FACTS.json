@@ -1,0 +1,339 @@
+{
+  "revision": 182,
+  "facts": [
+    [
+      "ru-gbif-7313595",
+      "Asarum europaeum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Блестящие тёмно-зелёные листья почковидной формы; небольшие цветки скрыты под листвой, их окраска меняется от зелёной к пурпурной.",
+      "https://www.rhs.org.uk/plants/1680/asarum-europaeum/details"
+    ],
+    [
+      "ru-gbif-7313595",
+      "Asarum europaeum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS — до 10 см.",
+      "https://www.rhs.org.uk/plants/1680/asarum-europaeum/details"
+    ],
+    [
+      "ru-gbif-7313595",
+      "Asarum europaeum",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Стелющийся вечнозелёный травянистый многолетник.",
+      "https://www.rhs.org.uk/plants/1680/asarum-europaeum/details"
+    ],
+    [
+      "ru-gbif-7313595",
+      "Asarum europaeum",
+      "PLANTS",
+      "PLANT_TOXICITY",
+      "true",
+      "https://www.rhs.org.uk/plants/1680/asarum-europaeum/details"
+    ],
+    [
+      "ru-gbif-3121319",
+      "Artemisia absinthium",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Серо-зелёная сильно рассечённая листва, прямостоячие побеги и мелкие желтоватые соцветия; листья ароматные.",
+      "https://www.rhs.org.uk/plants/1625/artemisia-absinthium/details"
+    ],
+    [
+      "ru-gbif-3121319",
+      "Artemisia absinthium",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS — 0,5–1 м.",
+      "https://www.rhs.org.uk/plants/1625/artemisia-absinthium/details"
+    ],
+    [
+      "ru-gbif-3121319",
+      "Artemisia absinthium",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Травянистый многолетник с отмирающей листвой.",
+      "https://www.rhs.org.uk/plants/1625/artemisia-absinthium/details"
+    ],
+    [
+      "ru-gbif-7723078",
+      "Euonymus verrucosus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "На молодых ветвях заметны многочисленные бородавчатые бугорки; листья овальные, мелкозубчатые. Цветки мелкие буро-пурпурные, коробочки розовые.",
+      "https://www.rhs.org.uk/plants/32715/euonymus-verrucosus/details"
+    ],
+    [
+      "ru-gbif-7723078",
+      "Euonymus verrucosus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию RHS — куст до 3 м.",
+      "https://www.rhs.org.uk/plants/32715/euonymus-verrucosus/details"
+    ],
+    [
+      "ru-gbif-7723078",
+      "Euonymus verrucosus",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Листопадный кустарник.",
+      "https://www.rhs.org.uk/plants/32715/euonymus-verrucosus/details"
+    ],
+    [
+      "ru-gbif-2888808",
+      "Knautia arvensis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Опушённые стебли и зелёные листья, цельные либо перисто-лопастные. Сиренево-голубые цветки собраны в головки.",
+      "https://www.rhs.org.uk/plants/9742/knautia-arvensis/details"
+    ],
+    [
+      "ru-gbif-2888808",
+      "Knautia arvensis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В описании RHS — высота около 1,5 м, соцветия до 4 см.",
+      "https://www.rhs.org.uk/plants/9742/knautia-arvensis/details"
+    ],
+    [
+      "ru-gbif-2888808",
+      "Knautia arvensis",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Травянистый многолетник.",
+      "https://www.rhs.org.uk/plants/9742/knautia-arvensis/details"
+    ],
+    [
+      "ru-gbif-9094061",
+      "Ficaria verna",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Глянцевые зелёные листья иногда имеют серебристые либо бронзовые отметины. Одиночные чашевидные цветки золотисто-жёлтые; у стареющих цветков окраска светлеет.",
+      "https://www.rhs.org.uk/plants/337208/ficaria-verna/details"
+    ],
+    [
+      "ru-gbif-9094061",
+      "Ficaria verna",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS — до 10 см.",
+      "https://www.rhs.org.uk/plants/337208/ficaria-verna/details"
+    ],
+    [
+      "ru-gbif-9094061",
+      "Ficaria verna",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Низкорослое клубневое многолетнее травянистое растение.",
+      "https://www.rhs.org.uk/plants/337208/ficaria-verna/details"
+    ],
+    [
+      "ru-gbif-5356701",
+      "Lathyrus pratensis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Гранистые стебли, парные узкие листочки с усиками; по 5–12 жёлтых мотыльковых цветков в соцветии. Плоды — тёмные бобы.",
+      "https://www.rhs.org.uk/plants/9861/lathyrus-pratensis/details"
+    ],
+    [
+      "ru-gbif-5356701",
+      "Lathyrus pratensis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию RHS — стебли до 1,2 м.",
+      "https://www.rhs.org.uk/plants/9861/lathyrus-pratensis/details"
+    ],
+    [
+      "ru-gbif-5356701",
+      "Lathyrus pratensis",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Цепляющийся и стелющийся травянистый многолетник.",
+      "https://www.rhs.org.uk/plants/9861/lathyrus-pratensis/details"
+    ],
+    [
+      "ru-gbif-5384616",
+      "Stellaria graminea",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Тонкие ломкие побеги от ползучего корневища, узкие ланцетные листья и рыхлые соцветия белых звёздчатых цветков.",
+      "https://www.rhs.org.uk/plants/48842/stellaria-graminea/details"
+    ],
+    [
+      "ru-gbif-5384616",
+      "Stellaria graminea",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS — 0,1–0,5 м.",
+      "https://www.rhs.org.uk/plants/48842/stellaria-graminea/details"
+    ],
+    [
+      "ru-gbif-5384616",
+      "Stellaria graminea",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Корневищный травянистый многолетник.",
+      "https://www.rhs.org.uk/plants/48842/stellaria-graminea/details"
+    ],
+    [
+      "ru-gbif-3172118",
+      "Veronica longifolia",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "На прямых стеблях узкие листья растут парами или мутовками по три; мелкие сине-фиолетовые трубчатые цветки образуют плотные вытянутые соцветия.",
+      "https://www.rhs.org.uk/plants/18847/veronica-longifolia/details"
+    ],
+    [
+      "ru-gbif-3172118",
+      "Veronica longifolia",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию RHS — до 1,2 м.",
+      "https://www.rhs.org.uk/plants/18847/veronica-longifolia/details"
+    ],
+    [
+      "ru-gbif-3172118",
+      "Veronica longifolia",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Прямостоячий травянистый многолетник.",
+      "https://www.rhs.org.uk/plants/18847/veronica-longifolia/details"
+    ],
+    [
+      "ru-gbif-3033266",
+      "Anemone ranunculoides",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Глубоко рассечённые листья, тонкое корневище; одиночные золотистые цветки обычно с 5–6 долями околоцветника.",
+      "https://www.rhs.org.uk/plants/1256/anemone-ranunculoides/details"
+    ],
+    [
+      "ru-gbif-3033266",
+      "Anemone ranunculoides",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По RHS высота до 10 см, цветок 2–2,5 см.",
+      "https://www.rhs.org.uk/plants/1256/anemone-ranunculoides/details"
+    ],
+    [
+      "ru-gbif-3033266",
+      "Anemone ranunculoides",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Корневищный травянистый многолетник.",
+      "https://www.rhs.org.uk/plants/1256/anemone-ranunculoides/details"
+    ],
+    [
+      "ru-gbif-3083838",
+      "Chenopodium album",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Ветвистое прямостоячее растение. Серо-зелёные слегка зубчатые листья с беловатым мучнистым низом, выше по стеблю они уже. Цветки маленькие, зеленоватые, в плотных группах.",
+      "https://www.rhs.org.uk/plants/105499/chenopodium-album/details"
+    ],
+    [
+      "ru-gbif-3083838",
+      "Chenopodium album",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию RHS — высота до 2 м.",
+      "https://www.rhs.org.uk/plants/105499/chenopodium-album/details"
+    ],
+    [
+      "ru-gbif-3083838",
+      "Chenopodium album",
+      "PLANTS",
+      "PLANT_GROWTH_FORM",
+      "Однолетнее травянистое растение.",
+      "https://www.rhs.org.uk/plants/105499/chenopodium-album/details"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "ru-gbif-7313595",
+      "scientificName": "Asarum europaeum",
+      "oldRevision": 80,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/1680/asarum-europaeum/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-3121319",
+      "scientificName": "Artemisia absinthium",
+      "oldRevision": 82,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/1625/artemisia-absinthium/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-7723078",
+      "scientificName": "Euonymus verrucosus",
+      "oldRevision": 68,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/32715/euonymus-verrucosus/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-2888808",
+      "scientificName": "Knautia arvensis",
+      "oldRevision": 79,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/9742/knautia-arvensis/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-9094061",
+      "scientificName": "Ficaria verna",
+      "oldRevision": 87,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/337208/ficaria-verna/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-5356701",
+      "scientificName": "Lathyrus pratensis",
+      "oldRevision": 79,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/9861/lathyrus-pratensis/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-5384616",
+      "scientificName": "Stellaria graminea",
+      "oldRevision": 80,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/48842/stellaria-graminea/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-3172118",
+      "scientificName": "Veronica longifolia",
+      "oldRevision": 79,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/18847/veronica-longifolia/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-3033266",
+      "scientificName": "Anemone ranunculoides",
+      "oldRevision": 70,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/1256/anemone-ranunculoides/details"
+      ]
+    },
+    {
+      "id": "ru-gbif-3083838",
+      "scientificName": "Chenopodium album",
+      "oldRevision": 84,
+      "sourceUrls": [
+        "https://www.rhs.org.uk/plants/105499/chenopodium-album/details"
+      ]
+    }
+  ],
+  "factsTotal": 1599,
+  "photoRecords": 1279,
+  "exactTuples": 1599,
+  "scope": "31 exact RHS facts on ten species; morphology, source-scoped size/growth form and explicit Asarum toxicity. Ten old genus/month summaries replaced with concise source-grounded summaries. No edible, harvesting, medical instruction, or UK distribution inference."
+}
