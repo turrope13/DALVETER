@@ -1,0 +1,435 @@
+{
+  "revision": 175,
+  "facts": [
+    [
+      "insects-musk-beetle",
+      "Aromia moschata",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Удлинённое металлически сине-зелёное тело и длинные усики.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/musk-beetle"
+    ],
+    [
+      "insects-musk-beetle",
+      "Aromia moschata",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: до 34 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/musk-beetle"
+    ],
+    [
+      "insects-honeybee",
+      "Apis mellifera",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Золотисто-бурое и тёмное полосатое тело; у похожих журчалок глаза заметно крупнее.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/honey-bee"
+    ],
+    [
+      "insects-honeybee",
+      "Apis mellifera",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: около 12 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/honey-bee"
+    ],
+    [
+      "insects-honeybee",
+      "Apis mellifera",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "В зимний период личинок выкармливают запасами пыльцы и мёда.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/honey-bee"
+    ],
+    [
+      "insects-buff-tailed",
+      "Bombus terrestris",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Жёлтая перевязь на груди и на брюшке; у матки конец брюшка бежевый, у рабочих преимущественно белый.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/buff-tailed-bumblebee"
+    ],
+    [
+      "insects-buff-tailed",
+      "Bombus terrestris",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: 20–22 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/buff-tailed-bumblebee"
+    ],
+    [
+      "insects-buff-tailed",
+      "Bombus terrestris",
+      "INSECTS",
+      "INSECT_DIET",
+      "Нектар цветков, в том числе с открытыми соцветиями.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/buff-tailed-bumblebee"
+    ],
+    [
+      "insects-red-tailed",
+      "Bombus lapidarius",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "У самок чёрное тело с красным концом брюшка; самцы мельче, у некоторых есть жёлтые перевязи.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/red-tailed-bumblebee"
+    ],
+    [
+      "insects-red-tailed",
+      "Bombus lapidarius",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: около 22 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/red-tailed-bumblebee"
+    ],
+    [
+      "insects-red-tailed",
+      "Bombus lapidarius",
+      "INSECTS",
+      "INSECT_DIET",
+      "Пища связана с цветущими растениями.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/red-tailed-bumblebee"
+    ],
+    [
+      "insects-tree-bumblebee",
+      "Bombus hypnorum",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Рыжевато-бурая опушка груди, чёрное брюшко с белым концом.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/tree-bumblebee"
+    ],
+    [
+      "insects-tree-bumblebee",
+      "Bombus hypnorum",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: 10–16 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/tree-bumblebee"
+    ],
+    [
+      "insects-common-wasp",
+      "Vespula vulgaris",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Жёлто-чёрное полосатое тело с узкой перетяжкой; на передней части головы характерная тёмная отметина.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/common-wasp"
+    ],
+    [
+      "insects-common-wasp",
+      "Vespula vulgaris",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: до 20 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/common-wasp"
+    ],
+    [
+      "insects-common-wasp",
+      "Vespula vulgaris",
+      "INSECTS",
+      "INSECT_DIET",
+      "Взрослые используют нектар и сахаристую пищу, включая перезрелые плоды.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/common-wasp"
+    ],
+    [
+      "insects-common-wasp",
+      "Vespula vulgaris",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Личинки получают мелких насекомых.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/common-wasp"
+    ],
+    [
+      "insects-hornet",
+      "Vespa crabro",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Крупная общественная оса с бурой грудью, жёлто-бурыми полосами на брюшке и выраженной перетяжкой тела.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/hornet"
+    ],
+    [
+      "insects-hornet",
+      "Vespa crabro",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: до 35 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/hornet"
+    ],
+    [
+      "insects-hornet",
+      "Vespa crabro",
+      "INSECTS",
+      "INSECT_DIET",
+      "Взрослые потребляют нектар и сок растений.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/hornet"
+    ],
+    [
+      "insects-hornet",
+      "Vespa crabro",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Личинкам рабочие приносят пойманных беспозвоночных.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/hornet"
+    ],
+    [
+      "insects-wood-ant",
+      "Formica rufa",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Крупный рыже-чёрный муравей с тёмной головой и мощными жвалами; близкие виды внешне схожи.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/southern-wood-ant"
+    ],
+    [
+      "insects-wood-ant",
+      "Formica rufa",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: до 10 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/southern-wood-ant"
+    ],
+    [
+      "insects-wood-ant",
+      "Formica rufa",
+      "INSECTS",
+      "INSECT_DIET",
+      "Рабочие питаются различными беспозвоночными.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/southern-wood-ant"
+    ],
+    [
+      "insects-black-ant",
+      "Lasius niger",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Рабочие мелкие, бескрылые, буро-чёрные, с узкой перетяжкой; крылатые взрослые более крупные и буроватые.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/black-garden-ant"
+    ],
+    [
+      "insects-black-ant",
+      "Lasius niger",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: около 3 мм (справочное значение).",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/black-garden-ant"
+    ],
+    [
+      "insects-black-ant",
+      "Lasius niger",
+      "INSECTS",
+      "INSECT_DIET",
+      "Питание разнообразное, в том числе медвяная роса тлей.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/black-garden-ant"
+    ],
+    [
+      "insects-red-ant",
+      "Myrmica rubra",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Красновато-бурое тело и более тёмная голова.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/red-ant"
+    ],
+    [
+      "insects-red-ant",
+      "Myrmica rubra",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: 4–6 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/red-ant"
+    ],
+    [
+      "insects-marmalade-hoverfly",
+      "Episyrphus balteatus",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Оранжевое брюшко с чередующимися широкими и узкими чёрными перевязями.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/marmalade-fly"
+    ],
+    [
+      "insects-marmalade-hoverfly",
+      "Episyrphus balteatus",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: 9–12 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/marmalade-fly"
+    ],
+    [
+      "insects-marmalade-hoverfly",
+      "Episyrphus balteatus",
+      "INSECTS",
+      "INSECT_DIET",
+      "Взрослые питаются цветочным нектаром.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/marmalade-fly"
+    ],
+    [
+      "insects-marmalade-hoverfly",
+      "Episyrphus balteatus",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Личинки питаются тлями.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/marmalade-fly"
+    ],
+    [
+      "insects-drone-fly",
+      "Eristalis tenax",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Бурое тело с оранжевыми пятнами и опушением, одна пара крыльев; внешне напоминает пчелу.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/drone-fly"
+    ],
+    [
+      "insects-drone-fly",
+      "Eristalis tenax",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: 10–12 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/drone-fly"
+    ],
+    [
+      "insects-drone-fly",
+      "Eristalis tenax",
+      "INSECTS",
+      "INSECT_DIET",
+      "Взрослые питаются нектаром.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/drone-fly"
+    ],
+    [
+      "insects-drone-fly",
+      "Eristalis tenax",
+      "INSECTS",
+      "INSECT_LARVAL_DIET",
+      "Личинки живут в воде с большим количеством органических остатков и питаются разлагающимся органическим веществом.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/drone-fly"
+    ],
+    [
+      "insects-earwig",
+      "Forficula auricularia",
+      "INSECTS",
+      "NATURE_MORPHOLOGY",
+      "Удлинённое тёмно-бурое тело с парными придатками на конце брюшка, у самцов они изогнуты сильнее.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/other-insects/common-earwig"
+    ],
+    [
+      "insects-earwig",
+      "Forficula auricularia",
+      "INSECTS",
+      "NATURE_SIZE",
+      "Длина тела по справочнику Wildlife Trusts: 13–18 мм.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/other-insects/common-earwig"
+    ],
+    [
+      "insects-earwig",
+      "Forficula auricularia",
+      "INSECTS",
+      "INSECT_DIET",
+      "Питается остатками растений и животных.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/other-insects/common-earwig"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "insects-musk-beetle",
+      "scientificName": "Aromia moschata",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/beetles/musk-beetle"
+      ]
+    },
+    {
+      "id": "insects-honeybee",
+      "scientificName": "Apis mellifera",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/honey-bee"
+      ]
+    },
+    {
+      "id": "insects-buff-tailed",
+      "scientificName": "Bombus terrestris",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/buff-tailed-bumblebee"
+      ]
+    },
+    {
+      "id": "insects-red-tailed",
+      "scientificName": "Bombus lapidarius",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/red-tailed-bumblebee"
+      ]
+    },
+    {
+      "id": "insects-tree-bumblebee",
+      "scientificName": "Bombus hypnorum",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/tree-bumblebee"
+      ]
+    },
+    {
+      "id": "insects-common-wasp",
+      "scientificName": "Vespula vulgaris",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/common-wasp"
+      ]
+    },
+    {
+      "id": "insects-hornet",
+      "scientificName": "Vespa crabro",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/bees-and-wasps/hornet"
+      ]
+    },
+    {
+      "id": "insects-wood-ant",
+      "scientificName": "Formica rufa",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/southern-wood-ant"
+      ]
+    },
+    {
+      "id": "insects-black-ant",
+      "scientificName": "Lasius niger",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/black-garden-ant"
+      ]
+    },
+    {
+      "id": "insects-red-ant",
+      "scientificName": "Myrmica rubra",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/ants/red-ant"
+      ]
+    },
+    {
+      "id": "insects-marmalade-hoverfly",
+      "scientificName": "Episyrphus balteatus",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/marmalade-fly"
+      ]
+    },
+    {
+      "id": "insects-drone-fly",
+      "scientificName": "Eristalis tenax",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/flies/drone-fly"
+      ]
+    },
+    {
+      "id": "insects-earwig",
+      "scientificName": "Forficula auricularia",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/other-insects/common-earwig"
+      ]
+    }
+  ],
+  "factsTotal": 1503,
+  "photoRecords": 1254,
+  "exactTuples": 1503,
+  "scope": "40 source-reviewed Wildlife Trusts descriptive and feeding facts for thirteen exact species. No regional occurrence, risk, medical, nest location or treatment inference."
+}
