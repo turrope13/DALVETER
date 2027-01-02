@@ -1,0 +1,1 @@
+R220 candidate: 20 independently checked bird morphology/size fields for 13 species, corrected exact historical porcini review revision; all 79 template leads source-bound; 1462 photos, 933 covers, 1955 descriptive/previous fields plus 74 canonical classes =2029 bindings. No APK.

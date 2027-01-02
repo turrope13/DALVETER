@@ -1,0 +1,418 @@
+{
+  "revision": 220,
+  "facts": [
+    [
+      "birds-coot",
+      "Fulica atra",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослой лысухи тёмное оперение, белый клюв и белая лобная бляшка.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130559"
+    ],
+    [
+      "birds-corncrake",
+      "Crex crex",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Серовато-бурый верх тела с тёмными продольными штрихами; крылья каштанового оттенка.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130553"
+    ],
+    [
+      "bird-white-throated-dipper",
+      "Cinclus cinclus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Белое горло и грудь резко выделяются на тёмно-буром фоне оперения.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130835"
+    ],
+    [
+      "bird-white-throated-dipper",
+      "Cinclus cinclus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 18 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130835"
+    ],
+    [
+      "bird-eurasian-three-toed-woodpecker",
+      "Picoides tridactylus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца темя жёлтое, у самки серо-чёрное; по спине проходит широкая белая полоса.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130785"
+    ],
+    [
+      "bird-eurasian-three-toed-woodpecker",
+      "Picoides tridactylus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 22 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130785"
+    ],
+    [
+      "bird-eurasian-wryneck",
+      "Jynx torquilla",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Мелкие тёмные пестрины на серо-буром верхе, поперечные полосы на шее и груди, округлый хвост.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130772"
+    ],
+    [
+      "bird-eurasian-wryneck",
+      "Jynx torquilla",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 17 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130772"
+    ],
+    [
+      "bird-siberian-jay",
+      "Perisoreus infaustus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Тёмно-бурая шапочка на голове, сероватое оперение, рыжевато-охристые крайние перья хвоста.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130981"
+    ],
+    [
+      "bird-siberian-jay",
+      "Perisoreus infaustus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 30 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130981"
+    ],
+    [
+      "bird-brant-goose",
+      "Branta bernicla",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Тёмная голова и шея, светлые отметины сбоку шеи у взрослых птиц.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130414"
+    ],
+    [
+      "bird-brant-goose",
+      "Branta bernicla",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 55–60 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130414"
+    ],
+    [
+      "bird-snowy-owl",
+      "Bubo scandiacus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Белое оперение без перьевых ушек, жёлтые глаза и оперённые лапы; у самок больше тёмных поперечных отметин.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130727"
+    ],
+    [
+      "bird-snowy-owl",
+      "Bubo scandiacus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 53–66 см; самки крупнее самцов (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130727"
+    ],
+    [
+      "bird-king-eider",
+      "Somateria spectabilis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослого самца оранжево-красный клюв, лобный нарост, сероватое темя и зеленоватые щёки.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130440"
+    ],
+    [
+      "bird-king-eider",
+      "Somateria spectabilis",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 47–63 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130440"
+    ],
+    [
+      "ru-gbif-7745240",
+      "Lanius collurio",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца сероватое темя и рыжевато-бурая спина, через глаз проходит тёмная полоса.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130971"
+    ],
+    [
+      "ru-gbif-2477927",
+      "Dendrocopos leucotos",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца красное темя, у самки чёрное; белый цвет спины особенно выражен у северной формы.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130782"
+    ],
+    [
+      "ru-gbif-2478548",
+      "Picus canus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Серая голова с небольшой чёрной полоской у клюва; красное пятно на лбу характерно для самца.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130774"
+    ],
+    [
+      "ru-gbif-2488949",
+      "Oriolus oriolus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослого самца ярко-жёлтое оперение с чёрными крыльями; у самки верх тела зеленовато-жёлтый.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130968"
+    ]
+  ],
+  "changed": [
+    "bird-brant-goose",
+    "bird-eurasian-three-toed-woodpecker",
+    "bird-eurasian-wryneck",
+    "bird-king-eider",
+    "bird-siberian-jay",
+    "bird-snowy-owl",
+    "bird-white-throated-dipper",
+    "birds-coot",
+    "birds-corncrake",
+    "ru-gbif-2477927",
+    "ru-gbif-2478548",
+    "ru-gbif-2488949",
+    "ru-gbif-7745240"
+  ],
+  "factsTotal": 2029,
+  "photoRecords": 1462,
+  "scope": "20 neutral bird morphology and size fields for thirteen species; exact Naturalis descriptions with independently checked identity; no locations, hunting, safety/legal claims",
+  "sourceCandidateSha256": "e60827592d9d5049a107c39668f524f2a43416f288d0cff83c8be4bbd7a46d53",
+  "sourceEvidence": [
+    {
+      "articleId": "birds-coot",
+      "scientificName": "Fulica atra",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У взрослой лысухи тёмное оперение, белый клюв и белая лобная бляшка.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130559",
+      "evidence": "white frontal shield and bill",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-corncrake",
+      "scientificName": "Crex crex",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Серовато-бурый верх тела с тёмными продольными штрихами; крылья каштанового оттенка.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130553",
+      "evidence": "Upperparts grey-brown, with brown-black centres to the feathers forming lines on mantle and scapulars",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "Bright chestnut wings"
+      ]
+    },
+    {
+      "articleId": "bird-white-throated-dipper",
+      "scientificName": "Cinclus cinclus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Белое горло и грудь резко выделяются на тёмно-буром фоне оперения.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130835",
+      "evidence": "throat and chest pure white",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-white-throated-dipper",
+      "scientificName": "Cinclus cinclus",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 18 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130835",
+      "evidence": "Field characters . 18 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-eurasian-three-toed-woodpecker",
+      "scientificName": "Picoides tridactylus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У самца темя жёлтое, у самки серо-чёрное; по спине проходит широкая белая полоса.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130785",
+      "evidence": "Crown yellow in male, grey and black in female",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "Broad white stripe from neck to rump"
+      ]
+    },
+    {
+      "articleId": "bird-eurasian-three-toed-woodpecker",
+      "scientificName": "Picoides tridactylus",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 22 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130785",
+      "evidence": "Field characters . 22 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-eurasian-wryneck",
+      "scientificName": "Jynx torquilla",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Мелкие тёмные пестрины на серо-буром верхе, поперечные полосы на шее и груди, округлый хвост.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130772",
+      "evidence": "dense dark barring on yellow ground",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "Tail long and rounded",
+        "grey and black flecking"
+      ]
+    },
+    {
+      "articleId": "bird-eurasian-wryneck",
+      "scientificName": "Jynx torquilla",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 17 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130772",
+      "evidence": "Field characters . 17 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-siberian-jay",
+      "scientificName": "Perisoreus infaustus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Тёмно-бурая шапочка на голове, сероватое оперение, рыжевато-охристые крайние перья хвоста.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130981",
+      "evidence": "Outer tail feathers, rump, underwing, undertail coverts",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "orange-fawn"
+      ]
+    },
+    {
+      "articleId": "bird-siberian-jay",
+      "scientificName": "Perisoreus infaustus",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 30 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130981",
+      "evidence": "Field characters . 30 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-brant-goose",
+      "scientificName": "Branta bernicla",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Тёмная голова и шея, светлые отметины сбоку шеи у взрослых птиц.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130414",
+      "evidence": "dull black head, neck and upper breast",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "a whitish patch on sides of neck"
+      ]
+    },
+    {
+      "articleId": "bird-brant-goose",
+      "scientificName": "Branta bernicla",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 55–60 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130414",
+      "evidence": "Field characters . 55-60 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-snowy-owl",
+      "scientificName": "Bubo scandiacus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Белое оперение без перьевых ушек, жёлтые глаза и оперённые лапы; у самок больше тёмных поперечных отметин.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130727",
+      "evidence": "mainly white owl without ear tufts",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "Yellow iris. Feet completely feathered",
+        "Female heavier barred black"
+      ]
+    },
+    {
+      "articleId": "bird-snowy-owl",
+      "scientificName": "Bubo scandiacus",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 53–66 см; самки крупнее самцов (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130727",
+      "evidence": "Field characters . 53-66 cm. Female larger than male",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-king-eider",
+      "scientificName": "Somateria spectabilis",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У взрослого самца оранжево-красный клюв, лобный нарост, сероватое темя и зеленоватые щёки.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130440",
+      "evidence": "orange-red bill and shield on forehead, green upper cheeks and pearl-grey crown",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "bird-king-eider",
+      "scientificName": "Somateria spectabilis",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 47–63 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130440",
+      "evidence": "Field characters . 47-63 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-7745240",
+      "scientificName": "Lanius collurio",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У самца сероватое темя и рыжевато-бурая спина, через глаз проходит тёмная полоса.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130971",
+      "evidence": "Male with grey crown and neck, rufous-brown upperparts",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "forming mask"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2477927",
+      "scientificName": "Dendrocopos leucotos",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У самца красное темя, у самки чёрное; белый цвет спины особенно выражен у северной формы.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130782",
+      "evidence": "red cap in male (but black in female)",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "Northern race leucotos with much white"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2478548",
+      "scientificName": "Picus canus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Серая голова с небольшой чёрной полоской у клюва; красное пятно на лбу характерно для самца.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130774",
+      "evidence": "head mainly grey with red forehead (only in male)",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "small black moustachial stripe"
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2488949",
+      "scientificName": "Oriolus oriolus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У взрослого самца ярко-жёлтое оперение с чёрными крыльями; у самки верх тела зеленовато-жёлтый.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130968",
+      "evidence": "plumage bright yellow with black lores, wings",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": [
+        "upperparts, flanks and vent greenish yellow"
+      ]
+    }
+  ]
+}
