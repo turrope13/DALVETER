@@ -1,0 +1,949 @@
+{
+  "revision": 200,
+  "photos": 1394,
+  "covers": 928,
+  "factsTotal": 1716,
+  "photoCounts": {
+    "3": 181,
+    "2": 104,
+    "1": 643,
+    "0": 80
+  },
+  "photoRecords": [
+    {
+      "index": 3,
+      "articleId": "fish-herring",
+      "photoId": 420893815,
+      "exactPhotoMetadata": {
+        "articleId": "fish-herring",
+        "scientificName": "Clupea harengus",
+        "taxonId": 97990,
+        "photoId": 420893815,
+        "photoSource": "https://www.inaturalist.org/photos/420893815",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/420893815/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/420893815/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Рыба сбоку; видны форма тела и головы.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "8b773a187f082b6451a5982000ef21adea2619e96f7d697233a6eb729d412789",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "e89899914b29b515",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-herring",
+        "index": 3,
+        "photoId": 420893815,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 523620,
+        "originalSHA1": "1f12f9c5e09b90e78b162d344b5af129924710b8",
+        "originalSHA256": "9e4f3d5dcd867ab892f89b07b8e28a43139adbd4092f5e3fdee0a7e3bf0b8e4b",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 275866,
+        "derivativeSha256": "4b8031a9ffa1c0979c3c2c6b22682eb3274d74e1e477c6652fbc89835f348797",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "4b8031a9ffa1c0979c3c2c6b22682eb3274d74e1e477c6652fbc89835f348797",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4b8031a9ffa1c0979c3c2c6b22682eb3274d74e1e477c6652fbc89835f348797.webp",
+        "sha256": "4b8031a9ffa1c0979c3c2c6b22682eb3274d74e1e477c6652fbc89835f348797",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/420893815",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/420893815/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Атлантическая сельдь: Рыба сбоку; видны форма тела и головы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "fish-sprat",
+      "photoId": 397779588,
+      "exactPhotoMetadata": {
+        "articleId": "fish-sprat",
+        "scientificName": "Sprattus sprattus",
+        "taxonId": 324532,
+        "photoId": 397779588,
+        "photoSource": "https://www.inaturalist.org/photos/397779588",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Andy Jordan, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/397779588/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/397779588/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 4,
+        "description": "Мелкая рыба в профиль, видны контур и серебристая боковая поверхность.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "e85d675ea5b28bb945ba5aae2bb6a4d6211ffe4877311623df3878db47693117",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "343632721c9b9b83",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-sprat",
+        "index": 4,
+        "photoId": 397779588,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 851878,
+        "originalSHA1": "35e08d506f6f6ddcff33042e418140d553d9eacb",
+        "originalSHA256": "f8792eb1a53f6bf53fb62c38ccbc76b6fc1acd4849c25d8954a66842ea0456e7",
+        "previewDHashDistance": 0,
+        "file": "inat-04.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 278258,
+        "derivativeSha256": "f48aa006e25e31f11434d4ceba0ba73b0c886ab10665b9a558746465c77e6702",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f48aa006e25e31f11434d4ceba0ba73b0c886ab10665b9a558746465c77e6702",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f48aa006e25e31f11434d4ceba0ba73b0c886ab10665b9a558746465c77e6702.webp",
+        "sha256": "f48aa006e25e31f11434d4ceba0ba73b0c886ab10665b9a558746465c77e6702",
+        "author": "Andy Jordan / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/397779588",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/397779588/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Европейский шпрот: Мелкая рыба в профиль, видны контур и серебристая боковая поверхность.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 7,
+      "articleId": "fish-amur-catfish",
+      "photoId": 625227204,
+      "exactPhotoMetadata": {
+        "articleId": "fish-amur-catfish",
+        "scientificName": "Silurus asotus",
+        "taxonId": 188404,
+        "photoId": 625227204,
+        "photoSource": "https://www.inaturalist.org/photos/625227204",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Nick Tobler (Cowturtle), some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/625227204/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/625227204/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 7,
+        "description": "Рыба сбоку в воде; видны форма головы и усики.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "e77ddb889af10906cde24f89a3f380541d6681b3b5b66b8e2e765915ba0fa5fb",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "163617164f211b0b",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-amur-catfish",
+        "index": 7,
+        "photoId": 625227204,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1203156,
+        "originalSHA1": "11e43f200afd909b74ce4b01dd92c1b24d235ec7",
+        "originalSHA256": "6e631c9e5578d1bd8d8c61a0d0419e9a4e648861f126498870dfe13c08a93096",
+        "previewDHashDistance": 0,
+        "file": "inat-07.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 457338,
+        "derivativeSha256": "1dbc8dcfe3fc87d3ce291aa80e6969d22c17a3b07e313e65eb938d1b2ef497bf",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1dbc8dcfe3fc87d3ce291aa80e6969d22c17a3b07e313e65eb938d1b2ef497bf",
+      "dHashDistances": [
+        41
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1dbc8dcfe3fc87d3ce291aa80e6969d22c17a3b07e313e65eb938d1b2ef497bf.webp",
+        "sha256": "1dbc8dcfe3fc87d3ce291aa80e6969d22c17a3b07e313e65eb938d1b2ef497bf",
+        "author": "Nick Tobler (Cowturtle) / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/625227204",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/625227204/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Амурский сом: Рыба сбоку в воде; видны форма головы и усики.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 16,
+      "articleId": "fish-sockeye",
+      "photoId": 580724222,
+      "exactPhotoMetadata": {
+        "articleId": "fish-sockeye",
+        "scientificName": "Oncorhynchus nerka",
+        "taxonId": 69922,
+        "photoId": 580724222,
+        "photoSource": "https://www.inaturalist.org/photos/580724222",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Spencer Hurt, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/580724222/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/580724222/original.jpg",
+        "width": 2048,
+        "height": 1702,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Рыба в естественном движении, боковой ракурс.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a6211e1e97dec1560b9be8ebab4756965ceb88055521da936b59cf3c3a729adc",
+        "previewDimensions": [
+          500,
+          416
+        ],
+        "previewDHash": "010800194e465b23",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-sockeye",
+        "index": 16,
+        "photoId": 580724222,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 4188200,
+        "originalSHA1": "1ebc73a25c375896d2795deabf503802e41a8199",
+        "originalSHA256": "dde434775c2162f4c3d3d6a79fd7be58ff9a5443e19d3fec712ea06ecc02f418",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          2048,
+          1702
+        ],
+        "derivativeDimensions": [
+          1600,
+          1330
+        ],
+        "derivativeBytes": 328084,
+        "derivativeSha256": "8c6cf49edeea4335a70915a01b5cf0c0648455129e9ea214efa3b0930e01f525",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8c6cf49edeea4335a70915a01b5cf0c0648455129e9ea214efa3b0930e01f525",
+      "dHashDistances": [
+        22
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/8c6cf49edeea4335a70915a01b5cf0c0648455129e9ea214efa3b0930e01f525.webp",
+        "sha256": "8c6cf49edeea4335a70915a01b5cf0c0648455129e9ea214efa3b0930e01f525",
+        "author": "Spencer Hurt / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/580724222",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/580724222/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Нерка: Рыба в естественном движении, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 18,
+      "articleId": "fish-coho",
+      "photoId": 52661001,
+      "exactPhotoMetadata": {
+        "articleId": "fish-coho",
+        "scientificName": "Oncorhynchus kisutch",
+        "taxonId": 53692,
+        "photoId": 52661001,
+        "photoSource": "https://www.inaturalist.org/photos/52661001",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Rob Foster, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/52661001/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/52661001/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 18,
+        "description": "Рыба в профиль, видны пропорции тела.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "79c8e878d6468d62cc3400f4a0d8160ac404032060097e467b44c3c3845a3888",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "f8d186aa464229e3",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-coho",
+        "index": 18,
+        "photoId": 52661001,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 689356,
+        "originalSHA1": "9a5154d770293047a31edcc8cf92b2b030930b08",
+        "originalSHA256": "de88425f019c261353ae292915e161b500141fc4f97f913ca8ed4eb27cc585dc",
+        "previewDHashDistance": 0,
+        "file": "inat-18.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 436872,
+        "derivativeSha256": "723e854060db60275bf4ad9c184208739db6853a3b13a417e12c5adaa53a3f1c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "723e854060db60275bf4ad9c184208739db6853a3b13a417e12c5adaa53a3f1c",
+      "dHashDistances": [
+        26
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/723e854060db60275bf4ad9c184208739db6853a3b13a417e12c5adaa53a3f1c.webp",
+        "sha256": "723e854060db60275bf4ad9c184208739db6853a3b13a417e12c5adaa53a3f1c",
+        "author": "Rob Foster / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/52661001",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/52661001/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кижуч: Рыба в профиль, видны пропорции тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 19,
+      "articleId": "fish-coho",
+      "photoId": 44157745,
+      "exactPhotoMetadata": {
+        "articleId": "fish-coho",
+        "scientificName": "Oncorhynchus kisutch",
+        "taxonId": 53692,
+        "photoId": 44157745,
+        "photoSource": "https://www.inaturalist.org/photos/44157745",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jason Grant, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/44157745/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/44157745/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "description": "Рыба сверху и сбоку, видна окраска.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "4ac929de4f5d230b8d84dd5cb0c2a6ad88785c115d2a9461b1dcbe2ce6db0fd5",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "072371f0c68e2f3b",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-coho",
+        "index": 19,
+        "photoId": 44157745,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1891953,
+        "originalSHA1": "a0e0e04d2db1dc1600a41aef4a6b74d3fd5d58e6",
+        "originalSHA256": "90f65b0a547ef3b32fa0a340ff916a70d8dab3e322022bd8e8881ed5d9e8212e",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1152,
+          864
+        ],
+        "derivativeBytes": 496712,
+        "derivativeSha256": "62c047bd31ef5107ed53a21ec6af8faecd420b3177213b8da0b8d1b7e4df36b4",
+        "quality": 88,
+        "edge": 1152
+      },
+      "newSHA256": "62c047bd31ef5107ed53a21ec6af8faecd420b3177213b8da0b8d1b7e4df36b4",
+      "dHashDistances": [
+        41,
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/62c047bd31ef5107ed53a21ec6af8faecd420b3177213b8da0b8d1b7e4df36b4.webp",
+        "sha256": "62c047bd31ef5107ed53a21ec6af8faecd420b3177213b8da0b8d1b7e4df36b4",
+        "author": "Jason Grant / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/44157745",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/44157745/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кижуч: Рыба сверху и сбоку, видна окраска.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 26,
+      "articleId": "fish-atlantic-cod",
+      "photoId": 101475386,
+      "exactPhotoMetadata": {
+        "articleId": "fish-atlantic-cod",
+        "scientificName": "Gadus morhua",
+        "taxonId": 63740,
+        "photoId": 101475386,
+        "photoSource": "https://www.inaturalist.org/photos/101475386",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Klaus Kevin Kristensen, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/101475386/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/101475386/original.jpeg",
+        "width": 2048,
+        "height": 1538,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "description": "Подводный ракурс, видны голова и боковая поверхность.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "5a8ed76c9a090df1f96b21490f5f2e89a25edbbf544a561aee6ec3bce1fbcfdd",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "f8fc3cbed3d3b3bb",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-atlantic-cod",
+        "index": 26,
+        "photoId": 101475386,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2714208,
+        "originalSHA1": "b9f4a3bffd9942b08ebc34a96674a77685ea0694",
+        "originalSHA256": "4ef3a54560d9e292fbc5bc3d9f2af14a58b78d013880435daa89c83a6cf83530",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          2048,
+          1538
+        ],
+        "derivativeDimensions": [
+          1600,
+          1202
+        ],
+        "derivativeBytes": 483582,
+        "derivativeSha256": "36a804c34677f1fad74e3162e19ba578c4745ac78b79045bef29d19184e548b1",
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "36a804c34677f1fad74e3162e19ba578c4745ac78b79045bef29d19184e548b1",
+      "dHashDistances": [
+        23
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/36a804c34677f1fad74e3162e19ba578c4745ac78b79045bef29d19184e548b1.webp",
+        "sha256": "36a804c34677f1fad74e3162e19ba578c4745ac78b79045bef29d19184e548b1",
+        "author": "Klaus Kevin Kristensen / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/101475386",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/101475386/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Атлантическая треска: Подводный ракурс, видны голова и боковая поверхность.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 28,
+      "articleId": "fish-atlantic-cod",
+      "photoId": 580735194,
+      "exactPhotoMetadata": {
+        "articleId": "fish-atlantic-cod",
+        "scientificName": "Gadus morhua",
+        "taxonId": 63740,
+        "photoId": 580735194,
+        "photoSource": "https://www.inaturalist.org/photos/580735194",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Julien Savoie, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/580735194/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/580735194/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 28,
+        "description": "Рыба в профиль, контрастный цвет и плавники.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "00886748ab8f66d8660aef19034494b5cc3d36e46c8b588f20a338a703418225",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "9332e86a39d8f0f0",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-atlantic-cod",
+        "index": 28,
+        "photoId": 580735194,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 977425,
+        "originalSHA1": "151136531a1f20f70ead5a77f4aef19f6fd829e2",
+        "originalSHA256": "5e451994c2224430145c912ac916bdc8b864d1c03d4c67d1f06961353c87a25d",
+        "previewDHashDistance": 0,
+        "file": "inat-28.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 484940,
+        "derivativeSha256": "6ab3ddc5b7098c9b141801b00d1316997ef84e8d813235df40d31518c9d8cb9a",
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "6ab3ddc5b7098c9b141801b00d1316997ef84e8d813235df40d31518c9d8cb9a",
+      "dHashDistances": [
+        24,
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6ab3ddc5b7098c9b141801b00d1316997ef84e8d813235df40d31518c9d8cb9a.webp",
+        "sha256": "6ab3ddc5b7098c9b141801b00d1316997ef84e8d813235df40d31518c9d8cb9a",
+        "author": "Julien Savoie / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/580735194",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/580735194/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Атлантическая треска: Рыба в профиль, контрастный цвет и плавники.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 30,
+      "articleId": "fish-pacific-cod",
+      "photoId": 511571439,
+      "exactPhotoMetadata": {
+        "articleId": "fish-pacific-cod",
+        "scientificName": "Gadus macrocephalus",
+        "taxonId": 180029,
+        "photoId": 511571439,
+        "photoSource": "https://www.inaturalist.org/photos/511571439",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/511571439/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/511571439/original.jpg",
+        "width": 2047,
+        "height": 1522,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 30,
+        "description": "Боковой ракурс, видны голова и плавники.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "61c7110c22141c863607f33cd46a2bb87b51866e1b04724f1f50a092a0609bd1",
+        "previewDimensions": [
+          500,
+          372
+        ],
+        "previewDHash": "20b1f0c13733f174",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-pacific-cod",
+        "index": 30,
+        "photoId": 511571439,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3124821,
+        "originalSHA1": "cbc8d53309209214945219337c013e4f4a988ce9",
+        "originalSHA256": "17f3dd3fd44d929c713c578beca528ebcd024bbb8697b3e3a40b4290f77f36b5",
+        "previewDHashDistance": 1,
+        "file": "inat-30.webp",
+        "originalDimensions": [
+          2047,
+          1522
+        ],
+        "derivativeDimensions": [
+          1600,
+          1190
+        ],
+        "derivativeBytes": 467134,
+        "derivativeSha256": "f1dab133a6d527bc046f1c2253558b8b570036b48f4d3a9d12a5a9a72266c84a",
+        "quality": 87,
+        "edge": 1600
+      },
+      "newSHA256": "f1dab133a6d527bc046f1c2253558b8b570036b48f4d3a9d12a5a9a72266c84a",
+      "dHashDistances": [
+        25
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f1dab133a6d527bc046f1c2253558b8b570036b48f4d3a9d12a5a9a72266c84a.webp",
+        "sha256": "f1dab133a6d527bc046f1c2253558b8b570036b48f4d3a9d12a5a9a72266c84a",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/511571439",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/511571439/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Тихоокеанская треска: Боковой ракурс, видны голова и плавники.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 36,
+      "articleId": "fish-halibut",
+      "photoId": 297128375,
+      "exactPhotoMetadata": {
+        "articleId": "fish-halibut",
+        "scientificName": "Hippoglossus hippoglossus",
+        "taxonId": 82349,
+        "photoId": 297128375,
+        "photoSource": "https://www.inaturalist.org/photos/297128375",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Vsevolod Rudyi, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/297128375/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/297128375/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 36,
+        "description": "Крупный план головы и глаза плоской рыбы.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "30134911423ad6d85e386c67f936187005a90ba2b7151bada2999a0826855474",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "03103cdcdcccf170",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-halibut",
+        "index": 36,
+        "photoId": 297128375,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2468068,
+        "originalSHA1": "4d1fbaee5d3247ab8171687f7062da96356e33ef",
+        "originalSHA256": "c30366b7b6499e7f24841d5536c170629029570f23ef425b30bef046daad720f",
+        "previewDHashDistance": 0,
+        "file": "inat-36.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 234520,
+        "derivativeSha256": "2a80b1e7ce63bd676fe5dfd34f6a7e8f4eb5faf56a17036045a7e40dfbfca627",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "2a80b1e7ce63bd676fe5dfd34f6a7e8f4eb5faf56a17036045a7e40dfbfca627",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2a80b1e7ce63bd676fe5dfd34f6a7e8f4eb5faf56a17036045a7e40dfbfca627.webp",
+        "sha256": "2a80b1e7ce63bd676fe5dfd34f6a7e8f4eb5faf56a17036045a7e40dfbfca627",
+        "author": "Vsevolod Rudyi / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/297128375",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/297128375/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Белокорый палтус: Крупный план головы и глаза плоской рыбы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 37,
+      "articleId": "fish-halibut",
+      "photoId": 574715742,
+      "exactPhotoMetadata": {
+        "articleId": "fish-halibut",
+        "scientificName": "Hippoglossus hippoglossus",
+        "taxonId": 82349,
+        "photoId": 574715742,
+        "photoSource": "https://www.inaturalist.org/photos/574715742",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/574715742/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/574715742/original.jpg",
+        "width": 1542,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 37,
+        "description": "Общий вид широкой стороны тела плоской рыбы.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "94d96c05a6926aeddc14b705aad960d2193974f1f56feb0787d59aa127ac942d",
+        "previewDimensions": [
+          376,
+          500
+        ],
+        "previewDHash": "e8cc9c0c3c1cc84d",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "6c87fbd5e8d7697b5b44cf8b0e42e3835a37df83990b06526d27d9f311f54a39"
+      },
+      "receipt": {
+        "articleId": "fish-halibut",
+        "index": 37,
+        "photoId": 574715742,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2369741,
+        "originalSHA1": "835a7e9027f30c59ecbcf4e471af44d3034fe474",
+        "originalSHA256": "de855f46601dd594eb963b862fe4249affda6e1f490ee413e372a937b4d8352f",
+        "previewDHashDistance": 0,
+        "file": "inat-37.webp",
+        "originalDimensions": [
+          1542,
+          2048
+        ],
+        "derivativeDimensions": [
+          1205,
+          1600
+        ],
+        "derivativeBytes": 456076,
+        "derivativeSha256": "4e4cbed026bf1acefdb660ba14079a71cace86d88a72a0d14cc0f888d3623961",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "4e4cbed026bf1acefdb660ba14079a71cace86d88a72a0d14cc0f888d3623961",
+      "dHashDistances": [
+        37,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4e4cbed026bf1acefdb660ba14079a71cace86d88a72a0d14cc0f888d3623961.webp",
+        "sha256": "4e4cbed026bf1acefdb660ba14079a71cace86d88a72a0d14cc0f888d3623961",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/574715742",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/574715742/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Белокорый палтус: Общий вид широкой стороны тела плоской рыбы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "guide-water-planning",
+      "credit": {
+        "assetPath": "knowledge/photos/99ec9e10220f67866d61625f0eb75a3fef52ab3f09794d97fab770996f97ce47.webp",
+        "sha256": "99ec9e10220f67866d61625f0eb75a3fef52ab3f09794d97fab770996f97ce47",
+        "author": "Olgierd (Creative Commons licensed only) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/w/index.php?oldid=1144930108",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Nalgene_Wide_Mouth_water_bottle_%2849110583652%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Пример ёмкости для питьевой воды с крышкой на скамье.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены, без кадрирования.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35.webp",
+            "sha256": "d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35",
+            "author": "BrokenSphere / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/w/index.php?oldid=1254460753",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Blue_1000_ml_Nalgene_everyday_wide_mouth_bottle_1.JPG",
+            "license": "CC-BY-SA-3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "description": "Пример ёмкости с мерной шкалой и крышкой.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены, без кадрирования.",
+            "identityReviewed": true
+          }
+        ]
+      },
+      "newSHA256": "99ec9e10220f67866d61625f0eb75a3fef52ab3f09794d97fab770996f97ce47",
+      "sourceReceipt": {
+        "articleId": "guide-water-planning",
+        "metadata": {
+          "articleId": "guide-water-planning",
+          "status": "CANDIDATE",
+          "kind": "Фото",
+          "filename": "Nalgene Wide Mouth water bottle (49110583652).jpg",
+          "pageId": 132155307,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nalgene_Wide_Mouth_water_bottle_(49110583652).jpg",
+          "oldid": 1144930108,
+          "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Nalgene_Wide_Mouth_water_bottle_%2849110583652%29.jpg",
+          "author": "Olgierd (Creative Commons licensed only)",
+          "attribution": "Olgierd (Creative Commons licensed only)",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "width": 1500,
+          "height": 1127,
+          "bytes": 465504,
+          "sha1": "46af54367710014658729b1ca2363973c7acbeee",
+          "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1144930108",
+          "visible": "Красная бутылка с крышкой на деревянной скамье, общий план на фоне леса.",
+          "scope": "Два отдельных примера ёмкостей. Не показывают резервный запас вместе, состав содержимого или качество воды."
+        },
+        "originalSHA256": "3aca7077157bbd0fe2c3d120895c15e4645b9f6908f4eb21662b7840396da350",
+        "derivativeSHA256": "99ec9e10220f67866d61625f0eb75a3fef52ab3f09794d97fab770996f97ce47",
+        "derivativeBytes": 261258,
+        "derivativeDimensions": [
+          1500,
+          1127
+        ],
+        "credit": {
+          "assetPath": "knowledge/photos/99ec9e10220f67866d61625f0eb75a3fef52ab3f09794d97fab770996f97ce47.webp",
+          "sha256": "99ec9e10220f67866d61625f0eb75a3fef52ab3f09794d97fab770996f97ce47",
+          "author": "Olgierd (Creative Commons licensed only) / Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?oldid=1144930108",
+          "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Nalgene_Wide_Mouth_water_bottle_%2849110583652%29.jpg",
+          "license": "CC-BY-2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "description": "Пример ёмкости для питьевой воды с крышкой на скамье.",
+          "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены, без кадрирования.",
+          "identityReviewed": true,
+          "gallery": [
+            {
+              "assetPath": "knowledge/photos/d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35.webp",
+              "sha256": "d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35",
+              "author": "BrokenSphere / Wikimedia Commons",
+              "sourceUrl": "https://commons.wikimedia.org/w/index.php?oldid=1254460753",
+              "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Blue_1000_ml_Nalgene_everyday_wide_mouth_bottle_1.JPG",
+              "license": "CC-BY-SA-3.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "description": "Пример ёмкости с мерной шкалой и крышкой.",
+              "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены, без кадрирования.",
+              "identityReviewed": true
+            }
+          ]
+        },
+        "file": "bottle1.webp",
+        "note": "Official oldid authors and license link independently checked 2027-01-02; visual photo of bottle only, not water safety or reserve sufficiency."
+      }
+    },
+    {
+      "articleId": "guide-water-planning",
+      "credit": {
+        "assetPath": "knowledge/photos/d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35.webp",
+        "sha256": "d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35",
+        "author": "BrokenSphere / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/w/index.php?oldid=1254460753",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Blue_1000_ml_Nalgene_everyday_wide_mouth_bottle_1.JPG",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Пример ёмкости с мерной шкалой и крышкой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены, без кадрирования.",
+        "identityReviewed": true
+      },
+      "newSHA256": "d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35",
+      "sourceReceipt": {
+        "articleId": "guide-water-planning",
+        "metadata": {
+          "articleId": "guide-water-planning",
+          "status": "CANDIDATE",
+          "kind": "Фото",
+          "filename": "Blue 1000 ml Nalgene everyday wide mouth bottle 1.JPG",
+          "pageId": 6843987,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_1000_ml_Nalgene_everyday_wide_mouth_bottle_1.JPG",
+          "oldid": 1254460753,
+          "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Blue_1000_ml_Nalgene_everyday_wide_mouth_bottle_1.JPG",
+          "author": "BrokenSphere",
+          "attribution": "BrokenSphere",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "width": 1856,
+          "height": 3264,
+          "bytes": 1306129,
+          "sha1": "e6cf7f2c7361ba22c47991eb8ec77b816023ac82",
+          "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1254460753",
+          "visible": "Синяя прозрачная бутылка крупно со стороны мерной шкалы, на крышке петля.",
+          "scope": "Два отдельных примера ёмкостей. Не показывают резервный запас вместе, состав содержимого или качество воды."
+        },
+        "originalSHA256": "45079dd0664cfcf823fb4b91508816d88a6d89620388aa32f2435a7c8057caec",
+        "derivativeSHA256": "d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35",
+        "derivativeBytes": 214244,
+        "derivativeDimensions": [
+          910,
+          1600
+        ],
+        "credit": {
+          "assetPath": "knowledge/photos/d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35.webp",
+          "sha256": "d69fc0d85e01ec7e9b7214e8b0dc8a71318e88efcb4038a40e652853a8193b35",
+          "author": "BrokenSphere / Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?oldid=1254460753",
+          "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Blue_1000_ml_Nalgene_everyday_wide_mouth_bottle_1.JPG",
+          "license": "CC-BY-SA-3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "description": "Пример ёмкости с мерной шкалой и крышкой.",
+          "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены, без кадрирования.",
+          "identityReviewed": true
+        },
+        "file": "bottle2.webp",
+        "note": "Official oldid authors and license link independently checked 2027-01-02; visual photo of bottle only, not water safety or reserve sufficiency."
+      }
+    }
+  ],
+  "note": "Two independently reviewed Commons bottle photographs and exact source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Independently reviewed common fish galleries with exact original and existing-cover comparisons; no capture guidance or current seasonal/location inference. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
