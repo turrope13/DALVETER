@@ -1,0 +1,199 @@
+{
+  "revision": 256,
+  "bodies": [
+    {
+      "articleId": "gear-fishing-float-weights",
+      "oldBodySha": "ab245f9a68c403997cb51e240c27ee7a46101f975d9822f7b92b5e496752d536",
+      "newBodySha": "1b8f6cfd5a1c1bd539f30b4ff74494ef64e48270b4a25448f43831785fe1e5f1",
+      "receipts": [
+        {
+          "key": "fishing",
+          "url": "https://www.fws.gov/story/guide-fishing-first-time",
+          "finalUrl": "https://www.fws.gov/story/guide-fishing-first-time",
+          "status": 200,
+          "sha256": "62c353cedcada6e9e61ee21f185a120480678b73f087560b389d361e1bfc1cbd",
+          "size": 147323
+        }
+      ]
+    },
+    {
+      "articleId": "gear-fishing-line-leader",
+      "oldBodySha": "a2fd88bda59c00003bcc5aa23b2bc90ffef7a9dbed56537ac3ab6157b4f4ac5e",
+      "newBodySha": "69e16827c1deed62387264adbbc4874cd8936739086d652af0db48051dbb18fe",
+      "receipts": [
+        {
+          "key": "fly-alt",
+          "url": "https://www.nps.gov/articles/fly-fishing.htm",
+          "finalUrl": "https://www.nps.gov/articles/fly-fishing.htm",
+          "status": 200,
+          "sha256": "6818e5835129394f9eb602ad722d0082ddfba5d8fefee1b87cb00ddacfee4bd8",
+          "size": 50297
+        },
+        {
+          "key": "release",
+          "url": "https://www.nps.gov/articles/catch-and-release-fishing.htm",
+          "finalUrl": "https://www.nps.gov/articles/catch-and-release-fishing.htm",
+          "status": 200,
+          "sha256": "c3f8aab64deae3d2c6b177f72ace16aef90706a046fc5ff16b5c4b4b2813e38b",
+          "size": 39809
+        }
+      ]
+    },
+    {
+      "articleId": "gear-fishing-lure-types",
+      "oldBodySha": "3d41002fb6ac25d7a7c8d71314d4fcc3b387b4aef10fd63bce0520a25be9cb4b",
+      "newBodySha": "c3a6d88bdf0b23a625e50f628409a656b02423554cae07059c44f013d0735360",
+      "receipts": [
+        {
+          "key": "spin",
+          "url": "https://www.nps.gov/articles/spin-fishing.htm",
+          "finalUrl": "https://www.nps.gov/articles/spin-fishing.htm",
+          "status": 200,
+          "sha256": "f77819e63fe78e1e03ba5b48ddbb02e3528cbfa9736d8502ace28a027d144517",
+          "size": 39090
+        },
+        {
+          "key": "fly-alt",
+          "url": "https://www.nps.gov/articles/fly-fishing.htm",
+          "finalUrl": "https://www.nps.gov/articles/fly-fishing.htm",
+          "status": 200,
+          "sha256": "6818e5835129394f9eb602ad722d0082ddfba5d8fefee1b87cb00ddacfee4bd8",
+          "size": 50297
+        },
+        {
+          "key": "release",
+          "url": "https://www.nps.gov/articles/catch-and-release-fishing.htm",
+          "finalUrl": "https://www.nps.gov/articles/catch-and-release-fishing.htm",
+          "status": 200,
+          "sha256": "c3f8aab64deae3d2c6b177f72ace16aef90706a046fc5ff16b5c4b4b2813e38b",
+          "size": 39809
+        }
+      ]
+    },
+    {
+      "articleId": "gear-fishing-rod-reel",
+      "oldBodySha": "0cd71feb5afc2548b41416da1e04d4b4e2eba31464f9ecf9197ac3c0d4ff0967",
+      "newBodySha": "876ac07722db6c524e5600491c6c9949b277feda9f601ac2bea0b73441ee9abc",
+      "receipts": [
+        {
+          "key": "fishing",
+          "url": "https://www.fws.gov/story/guide-fishing-first-time",
+          "finalUrl": "https://www.fws.gov/story/guide-fishing-first-time",
+          "status": 200,
+          "sha256": "62c353cedcada6e9e61ee21f185a120480678b73f087560b389d361e1bfc1cbd",
+          "size": 147323
+        },
+        {
+          "key": "spin",
+          "url": "https://www.nps.gov/articles/spin-fishing.htm",
+          "finalUrl": "https://www.nps.gov/articles/spin-fishing.htm",
+          "status": 200,
+          "sha256": "f77819e63fe78e1e03ba5b48ddbb02e3528cbfa9736d8502ace28a027d144517",
+          "size": 39090
+        },
+        {
+          "key": "release",
+          "url": "https://www.nps.gov/articles/catch-and-release-fishing.htm",
+          "finalUrl": "https://www.nps.gov/articles/catch-and-release-fishing.htm",
+          "status": 200,
+          "sha256": "c3f8aab64deae3d2c6b177f72ace16aef90706a046fc5ff16b5c4b4b2813e38b",
+          "size": 39809
+        }
+      ]
+    },
+    {
+      "articleId": "gear-pack-fit",
+      "oldBodySha": "63fc8bc7ade88242b29858eaa8869c0c9b1c3221b5873b605f2824d4ba82b9f8",
+      "newBodySha": "b94d8d1a67d33d3aa0fab4573419200d529b97c3df5c0bc1dc7fc13ae8869265",
+      "receipts": [
+        {
+          "key": "pack",
+          "url": "https://www.rei.com/learn/expert-advice/backpack.html",
+          "finalUrl": "https://www.rei.com/learn/expert-advice/backpack.html",
+          "status": 200,
+          "sha256": "5a665e16aee5be1b6b56d962b832c9e5e781346cec20654be899de9fbef92939",
+          "size": 272574
+        }
+      ]
+    },
+    {
+      "articleId": "season-spring-thaw",
+      "oldBodySha": "15de8047b14da3b337717d204743a6b50f3a2505ad231852386fad03f652077d",
+      "newBodySha": "14251975c900ead53bd0aaaab468d6846e6bdc9e9cecd604d3dc33c709fd7f93",
+      "receipts": [
+        {
+          "key": "water",
+          "url": "https://home.nps.gov/glac/planyourvisit/watersafety.htm",
+          "finalUrl": "https://home.nps.gov/glac/planyourvisit/watersafety.htm",
+          "status": 200,
+          "sha256": "6152e9103c8625a7c298dd021a8db251ed8d8e2d72131204d01d44cc54e59b02",
+          "size": 38152
+        },
+        {
+          "key": "hiking",
+          "url": "https://home.nps.gov/articles/hiking-safety.htm",
+          "finalUrl": "https://home.nps.gov/articles/hiking-safety.htm",
+          "status": 200,
+          "sha256": "011640dae0ffc0f265d3840b9d5676a0206c71b290d212a70a1d6bc8dac8fb0c",
+          "size": 54634
+        }
+      ]
+    },
+    {
+      "articleId": "seasonal-autumn-rain",
+      "oldBodySha": "0c3eea585f9bd4461e8693c61a1d97e802cec6a05f3ba2f6a77b8f3b8b30ad28",
+      "newBodySha": "19408d4787e6fb29f90e71d7267020900d90a27c31c36910048018ab5264a5c2",
+      "receipts": [
+        {
+          "key": "hiking",
+          "url": "https://home.nps.gov/articles/hiking-safety.htm",
+          "finalUrl": "https://home.nps.gov/articles/hiking-safety.htm",
+          "status": 200,
+          "sha256": "011640dae0ffc0f265d3840b9d5676a0206c71b290d212a70a1d6bc8dac8fb0c",
+          "size": 54634
+        },
+        {
+          "key": "water",
+          "url": "https://home.nps.gov/glac/planyourvisit/watersafety.htm",
+          "finalUrl": "https://home.nps.gov/glac/planyourvisit/watersafety.htm",
+          "status": 200,
+          "sha256": "6152e9103c8625a7c298dd021a8db251ed8d8e2d72131204d01d44cc54e59b02",
+          "size": 38152
+        }
+      ]
+    },
+    {
+      "articleId": "seasonal-freeze-thaw",
+      "oldBodySha": "580cc6136d91c62ba538fa4636267ed47cf50fd20e870982f5c82f38240ad8a6",
+      "newBodySha": "930d79a3e4d01b9cca9201e68952972e08da6621fedb16b7d0c9511441e99f1a",
+      "receipts": [
+        {
+          "key": "water",
+          "url": "https://home.nps.gov/glac/planyourvisit/watersafety.htm",
+          "finalUrl": "https://home.nps.gov/glac/planyourvisit/watersafety.htm",
+          "status": 200,
+          "sha256": "6152e9103c8625a7c298dd021a8db251ed8d8e2d72131204d01d44cc54e59b02",
+          "size": 38152
+        }
+      ]
+    },
+    {
+      "articleId": "seasonal-summer-heat",
+      "oldBodySha": "a85f7f15e460b508245bd5ac4f09355a4812fdf10d8e371d48228a2eb6f6789a",
+      "newBodySha": "4b3a6cb9ac6acccdef77b67e6ad5dcae6d4b992b925e07a26d5a278dc6f55a85",
+      "receipts": [
+        {
+          "key": "heat",
+          "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/heat-and-cold-illness-in-travelers.html",
+          "finalUrl": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/heat-and-cold-illness-in-travelers.html",
+          "status": 200,
+          "sha256": "f0bae89ecbab3d694f86addc7c66a00290f496a2db84e6403fc2952dff7aa22c",
+          "size": 87442
+        }
+      ]
+    }
+  ],
+  "domainBindings": 2182,
+  "photoRecords": 1624,
+  "catalogSHA256": "c1dfdbb803dfd9c2913d3b3003da472fe9dd868cb67568b084a025798aa5ce5b"
+}

@@ -1,0 +1,1 @@
+R256: nine individually reviewed structured educational and seasonal texts. Exact source status, taxonomy, legal evidence, photo metadata and bytes unchanged; four reference gear cards remain REFERENCE, with exact supplementary source gate. Local route test 7/7. No APK, no merge.
