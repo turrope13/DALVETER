@@ -1,0 +1,142 @@
+{
+  "revision": 243,
+  "photos": 1538,
+  "covers": 938,
+  "domainBindings": 2126,
+  "photoCounts": {
+    "3": 262,
+    "2": 76,
+    "1": 600,
+    "0": 70
+  },
+  "photoRecords": [
+    {
+      "articleId": "gear-footwear",
+      "receipt": {
+        "index": 1,
+        "articleId": "gear-footwear",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "ee92e2e94e3817f521f49da8452ce5783488998a1926110edf0a55c08e15f532",
+        "originalSha1": "54317957297b2e82949e02dcd2f06e0614f58a3a",
+        "originalBytes": 328436,
+        "pageSha256": "ac765eec424f481e33303133cea97533d781dc2e182f3158dfaf4180a2b95c51",
+        "derivativeSha256": "099dca8a97b92b2258b6f8164a990f83ab79dc1dc610f8af3f46ff8cbd56be2e",
+        "derivativeBytes": 142290,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-1.webp"
+      },
+      "source": {
+        "articleId": "gear-footwear",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=169467&picture=a-pair-of-hiking-boots",
+        "oldid": null,
+        "uploadDate": "2016-05-19",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/170000/velka/a-pair-of-hiking-boots-1463671997H5q.jpg",
+        "author": "George Hodan",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 1920,
+        "height": 1280,
+        "bytes": 328436,
+        "sha1": "54317957297b2e82949e02dcd2f06e0614f58a3a",
+        "sha256": "ee92e2e94e3817f521f49da8452ce5783488998a1926110edf0a55c08e15f532",
+        "version": "Public Domain Pictures, бесплатный Standard JPEG, дата публикации и SHA-256",
+        "visible": "Пара светлых походных ботинок спереди на белом фоне.",
+        "webp": {
+          "file": "gear-footwear-3.webp",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 132712,
+          "sha256": "066c7904cea5b0b7df119acc7d33a32f0f9e89924dadb483e7a9eb6ac67e97f0"
+        },
+        "status": "CANDIDATE"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/099dca8a97b92b2258b6f8164a990f83ab79dc1dc610f8af3f46ff8cbd56be2e.webp",
+        "sha256": "099dca8a97b92b2258b6f8164a990f83ab79dc1dc610f8af3f46ff8cbd56be2e",
+        "author": "George Hodan / PublicDomainPictures",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=169467&picture=a-pair-of-hiking-boots",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/170000/velka/a-pair-of-hiking-boots-1463671997H5q.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Обувь для маршрута: Пара походных ботинок, вид спереди: носок, шнуровка, форма обуви.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        26
+      ],
+      "globalNearestDHash": 15
+    },
+    {
+      "articleId": "gear-fishing-rod-reel",
+      "receipt": {
+        "index": 3,
+        "articleId": "gear-fishing-rod-reel",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "a48ad70d30c63f0e8e9ed98773666010920bf25ce8a98168453fc98771c54a41",
+        "originalSha1": "e61598118b848dc6b3e1f74dc2611e509bcbbc1b",
+        "originalBytes": 236438,
+        "pageSha256": "d9470859e5279e50cb33ec1b2eee4de95e4ff7e2f771ca6c503801fa7d86f8d0",
+        "derivativeSha256": "693db4cd050070788960f1e9243a802d8e9b77f8b4076a3cb2ae03c76a2f54db",
+        "derivativeBytes": 86194,
+        "dimensions": [
+          1600,
+          1063
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-3.webp"
+      },
+      "source": {
+        "articleId": "gear-fishing-rod-reel",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=107480&picture=fishing-reel",
+        "oldid": null,
+        "uploadDate": "2015-01-05",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/110000/velka/fishing-reel.jpg",
+        "author": "Paul Brennan",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 1920,
+        "height": 1276,
+        "bytes": 236438,
+        "sha1": "e61598118b848dc6b3e1f74dc2611e509bcbbc1b",
+        "sha256": "a48ad70d30c63f0e8e9ed98773666010920bf25ce8a98168453fc98771c54a41",
+        "version": "Public Domain Pictures, бесплатный Standard JPEG, дата публикации и SHA-256",
+        "visible": "Золотистая катушка на удилище со стороны рукоятки, нейтральный фон.",
+        "webp": {
+          "file": "gear-fishing-rod-reel-7.webp",
+          "width": 1600,
+          "height": 1063,
+          "bytes": 79078,
+          "sha256": "c1eb332e3ecd4054005e699c0f09455e5199fe2ebe2c7edf2182a55ab998c352"
+        },
+        "status": "CANDIDATE"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/693db4cd050070788960f1e9243a802d8e9b77f8b4076a3cb2ae03c76a2f54db.webp",
+        "sha256": "693db4cd050070788960f1e9243a802d8e9b77f8b4076a3cb2ae03c76a2f54db",
+        "author": "Paul Brennan / PublicDomainPictures",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=107480&picture=fishing-reel",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/110000/velka/fishing-reel.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Удилище и катушка: Катушка другого типа, установленная на удилище, крупный план.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30
+      ],
+      "globalNearestDHash": 15
+    }
+  ],
+  "sourceReceiptSha256": "7340d2b4b552484fd9335a036bc81975c839b9caeb90bdeef61cc32b9746525d",
+  "catalogSHA256": "cdb1ed61cb9f07088c686b519a249a4954354bf24c2dfa99a38f020571ff49cd",
+  "creditSHA256": "106e57b299d14a7de533b56bf8b45d1cc2926520aaedd73f0a4889827a9238a4",
+  "scope": "Two independently reviewed exact CC0 gear photographs; remaining Work candidates held due source rate limit or original byte/size discrepancy; no brand endorsement."
+}

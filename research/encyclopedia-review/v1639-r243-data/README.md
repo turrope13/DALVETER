@@ -1,0 +1,1 @@
+R243: two independently reviewed licensed CC0 equipment gallery photos. Four remaining candidates held after rate limit or failed independent byte/dimension checks. Original reference and safety status preserved. Local route 7/7; independent verification pending.
