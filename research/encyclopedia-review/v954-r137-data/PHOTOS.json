@@ -1,0 +1,1639 @@
+{
+  "revision": 137,
+  "photos": 1046,
+  "covers": 839,
+  "factsTotal": 1210,
+  "photoCounts": {
+    "3": 81,
+    "2": 45,
+    "1": 713,
+    "0": 169
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "ru-gbif-5394163",
+      "photoId": 40586286,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5394163",
+        "scientificName": "Taraxacum officinale",
+        "taxonId": 47602,
+        "photoId": 40586286,
+        "photoSource": "https://www.inaturalist.org/photos/40586286",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Syd Cannings, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/40586286/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/40586286/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Группа жёлтых соцветий, общий вид.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "5b8761de4f37cadee83871a4020e0023f583abaf81653921070c3db9e9199214",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "f35949aa72d2da90",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5394163",
+        "index": 0,
+        "photoId": 40586286,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2726458,
+        "originalSHA1": "3ffab0d2c2660d893acfa60ffc96d5614a022db6",
+        "originalSHA256": "7db7c7230cd84a3e960e9208d6e134aa23f551f9957370126630aa5a5024d1d7",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1440,
+          1080
+        ],
+        "derivativeBytes": 491916,
+        "derivativeSha256": "2f4332d8e17d9c4d8861398eea1655f48989cbc23ee73e31e4dc128db6e66717",
+        "quality": 87,
+        "edge": 1440
+      },
+      "newSHA256": "2f4332d8e17d9c4d8861398eea1655f48989cbc23ee73e31e4dc128db6e66717",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/2f4332d8e17d9c4d8861398eea1655f48989cbc23ee73e31e4dc128db6e66717.webp",
+        "sha256": "2f4332d8e17d9c4d8861398eea1655f48989cbc23ee73e31e4dc128db6e66717",
+        "author": "Syd Cannings / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/40586286",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/40586286/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Одуванчик аптечный: Группа жёлтых соцветий, общий вид.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/12d0ef582fde4178171853add62c9918e2b801b653651afb55b6dbe91862da14.webp",
+            "sha256": "12d0ef582fde4178171853add62c9918e2b801b653651afb55b6dbe91862da14",
+            "author": "Sandy Wolkenberg / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/102788333",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/102788333/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Одуванчик аптечный: Листовая розетка с небольшим соцветием.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "ru-gbif-5394163",
+      "photoId": 102788333,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5394163",
+        "scientificName": "Taraxacum officinale",
+        "taxonId": 47602,
+        "photoId": 102788333,
+        "photoSource": "https://www.inaturalist.org/photos/102788333",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/102788333/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/102788333/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Листовая розетка с небольшим соцветием.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "355a426aaf0059f545b76f85d9bfff17f966858ed8664e0d16e0bb7853f0154e",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "92ce6466c6941210",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5394163",
+        "index": 1,
+        "photoId": 102788333,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1646809,
+        "originalSHA1": "c275d4e2e99839a115e4415ec2a91e830f1b4a89",
+        "originalSHA256": "9dbbc7f481ae15a89a6632e2d50fb7e84a1aa098dea45ca2f09b862d7a02579e",
+        "previewDHashDistance": 0,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1080,
+          1440
+        ],
+        "derivativeBytes": 495996,
+        "derivativeSha256": "12d0ef582fde4178171853add62c9918e2b801b653651afb55b6dbe91862da14",
+        "quality": 85,
+        "edge": 1440
+      },
+      "newSHA256": "12d0ef582fde4178171853add62c9918e2b801b653651afb55b6dbe91862da14",
+      "dHashDistances": [
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/12d0ef582fde4178171853add62c9918e2b801b653651afb55b6dbe91862da14.webp",
+        "sha256": "12d0ef582fde4178171853add62c9918e2b801b653651afb55b6dbe91862da14",
+        "author": "Sandy Wolkenberg / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/102788333",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/102788333/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Одуванчик аптечный: Листовая розетка с небольшим соцветием.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "ru-gbif-5334186",
+      "photoId": 268752119,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5334186",
+        "scientificName": "Chelidonium majus",
+        "taxonId": 55757,
+        "photoId": 268752119,
+        "photoSource": "https://www.inaturalist.org/photos/268752119",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/268752119/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/268752119/original.jpg",
+        "width": 1371,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Крупный план жёлтого цветка.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "a1fabbc4e9a8ff2b19af77e9a484826183445beb8d7160fd201d11ecdb1624eb",
+        "previewDimensions": [
+          335,
+          500
+        ],
+        "previewDHash": "d5c5b87ce6338d13",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5334186",
+        "index": 3,
+        "photoId": 268752119,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 859317,
+        "originalSHA1": "51e01b3ceb9645d6fa2ffa21f19b1e965b23b7cc",
+        "originalSHA256": "6909991484b53e9ad15a4af8240149a6de48ac5f9d628e8e35f30599c6899985",
+        "previewDHashDistance": 1,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          1371,
+          2048
+        ],
+        "derivativeDimensions": [
+          1071,
+          1600
+        ],
+        "derivativeBytes": 85038,
+        "derivativeSha256": "ef54ae2c14fdecbce24e74f13cfe8513d5d5d052478db22b6a563b4e274b99b7",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ef54ae2c14fdecbce24e74f13cfe8513d5d5d052478db22b6a563b4e274b99b7",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/ef54ae2c14fdecbce24e74f13cfe8513d5d5d052478db22b6a563b4e274b99b7.webp",
+        "sha256": "ef54ae2c14fdecbce24e74f13cfe8513d5d5d052478db22b6a563b4e274b99b7",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/268752119",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/268752119/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чистотел большой: Крупный план жёлтого цветка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/c07bb1c9b96aada60c0d46aa6591aa3bf674b131d2f5cfc80e309c25dd02d876.webp",
+            "sha256": "c07bb1c9b96aada60c0d46aa6591aa3bf674b131d2f5cfc80e309c25dd02d876",
+            "author": "Sarah Faulwetter / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/286583933",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/286583933/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Чистотел большой: Общий вид растения с жёлтыми цветками у стены.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "ru-gbif-5334186",
+      "photoId": 286583933,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5334186",
+        "scientificName": "Chelidonium majus",
+        "taxonId": 55757,
+        "photoId": 286583933,
+        "photoSource": "https://www.inaturalist.org/photos/286583933",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sarah Faulwetter, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/286583933/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/286583933/original.jpg",
+        "width": 947,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Общий вид растения с жёлтыми цветками у стены.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d62be314d7e053ccd42b8a930d8235183065e4732f45029ccde612b66ba62bc4",
+        "previewDimensions": [
+          231,
+          500
+        ],
+        "previewDHash": "40c58718051d3026",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5334186",
+        "index": 5,
+        "photoId": 286583933,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1266070,
+        "originalSHA1": "38ce81c6d840e57d10251c11c8a063d9cb8b069c",
+        "originalSHA256": "cb7e3caee60264ee299ee2601598fcb2e60c5753d5198def3b87d8c2c98b66a7",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          947,
+          2048
+        ],
+        "derivativeDimensions": [
+          740,
+          1600
+        ],
+        "derivativeBytes": 491730,
+        "derivativeSha256": "c07bb1c9b96aada60c0d46aa6591aa3bf674b131d2f5cfc80e309c25dd02d876",
+        "quality": 88,
+        "edge": 1600
+      },
+      "newSHA256": "c07bb1c9b96aada60c0d46aa6591aa3bf674b131d2f5cfc80e309c25dd02d876",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c07bb1c9b96aada60c0d46aa6591aa3bf674b131d2f5cfc80e309c25dd02d876.webp",
+        "sha256": "c07bb1c9b96aada60c0d46aa6591aa3bf674b131d2f5cfc80e309c25dd02d876",
+        "author": "Sarah Faulwetter / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/286583933",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/286583933/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Чистотел большой: Общий вид растения с жёлтыми цветками у стены.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 7,
+      "articleId": "ru-gbif-3033339",
+      "photoId": 185555376,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3033339",
+        "scientificName": "Ranunculus repens",
+        "taxonId": 48229,
+        "photoId": 185555376,
+        "photoSource": "https://www.inaturalist.org/photos/185555376",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) CorentinD, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/185555376/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/185555376/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 7,
+        "description": "Несколько цветков и листья на побегах.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "dbe8850919c0ff4cb315739c644231229239958027b1b0dada840d2701f09e67",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "2c4c303930f3cd9c",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3033339",
+        "index": 7,
+        "photoId": 185555376,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1586681,
+        "originalSHA1": "c86337cefe6547ea883abb43a660c8e2dfde0679",
+        "originalSHA256": "0269593012d8662af52b3b9f514261edc75ff74d5932cf4e43288483259dbf21",
+        "previewDHashDistance": 0,
+        "file": "inat-07.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 167272,
+        "derivativeSha256": "1aeec97dba1b78bd63401fd45e6900958550b3ea2b8a365ccbe6040ddc10f9ec",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1aeec97dba1b78bd63401fd45e6900958550b3ea2b8a365ccbe6040ddc10f9ec",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/1aeec97dba1b78bd63401fd45e6900958550b3ea2b8a365ccbe6040ddc10f9ec.webp",
+        "sha256": "1aeec97dba1b78bd63401fd45e6900958550b3ea2b8a365ccbe6040ddc10f9ec",
+        "author": "CorentinD / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/185555376",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/185555376/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лютик ползучий: Несколько цветков и листья на побегах.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/b977ce28db82ac72f9f78173f36c1675cbab680aaa2fb41ff3f50bb6358bc84a.webp",
+            "sha256": "b977ce28db82ac72f9f78173f36c1675cbab680aaa2fb41ff3f50bb6358bc84a",
+            "author": "Gavin Slater / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/288380498",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/288380498/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Лютик ползучий: Цветок сбоку и сверху.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/69ea12749fbeb97ce013f2db29af917c745c303f3158d82ca9168db701e4fc37.webp",
+            "sha256": "69ea12749fbeb97ce013f2db29af917c745c303f3158d82ca9168db701e4fc37",
+            "author": "Kieran Roy Powell / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/379266302",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/379266302/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Лютик ползучий: Отдельный цветок крупным планом.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "ru-gbif-3033339",
+      "photoId": 288380498,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3033339",
+        "scientificName": "Ranunculus repens",
+        "taxonId": 48229,
+        "photoId": 288380498,
+        "photoSource": "https://www.inaturalist.org/photos/288380498",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Gavin Slater, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/288380498/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/288380498/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Цветок сбоку и сверху.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "0b5356164c003c857936d9c844feea7480d1af9a1485e62c0787198f8db0db39",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "4919b078ecf4f069",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3033339",
+        "index": 6,
+        "photoId": 288380498,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1204948,
+        "originalSHA1": "11bd105877b62d3017672775cef67faaef8dccd9",
+        "originalSHA256": "be55f569d023d63ccaa201916cdedbeaadb387a984d9f721de3510d04af3175e",
+        "previewDHashDistance": 1,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 80810,
+        "derivativeSha256": "b977ce28db82ac72f9f78173f36c1675cbab680aaa2fb41ff3f50bb6358bc84a",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b977ce28db82ac72f9f78173f36c1675cbab680aaa2fb41ff3f50bb6358bc84a",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b977ce28db82ac72f9f78173f36c1675cbab680aaa2fb41ff3f50bb6358bc84a.webp",
+        "sha256": "b977ce28db82ac72f9f78173f36c1675cbab680aaa2fb41ff3f50bb6358bc84a",
+        "author": "Gavin Slater / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/288380498",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/288380498/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лютик ползучий: Цветок сбоку и сверху.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "ru-gbif-3033339",
+      "photoId": 379266302,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3033339",
+        "scientificName": "Ranunculus repens",
+        "taxonId": 48229,
+        "photoId": 379266302,
+        "photoSource": "https://www.inaturalist.org/photos/379266302",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Kieran Roy Powell, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/379266302/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/379266302/original.jpg",
+        "width": 1869,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Отдельный цветок крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "e7886a8ac89b9de06c1b50075d78b28b595cd948c5f59b04f17a051758cfc2aa",
+        "previewDimensions": [
+          456,
+          500
+        ],
+        "previewDHash": "c271f9ccccd0d89e",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3033339",
+        "index": 8,
+        "photoId": 379266302,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 998475,
+        "originalSHA1": "bf9e90d7c3c971bcd7578897c9b97fd74edbe697",
+        "originalSHA256": "de719c2eb4d7e545ab0c33c7cbdc224aa908a373d311f9b4fb76abf0194b297b",
+        "previewDHashDistance": 1,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          1869,
+          2048
+        ],
+        "derivativeDimensions": [
+          1460,
+          1600
+        ],
+        "derivativeBytes": 296484,
+        "derivativeSha256": "69ea12749fbeb97ce013f2db29af917c745c303f3158d82ca9168db701e4fc37",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "69ea12749fbeb97ce013f2db29af917c745c303f3158d82ca9168db701e4fc37",
+      "dHashDistances": [
+        35,
+        26
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/69ea12749fbeb97ce013f2db29af917c745c303f3158d82ca9168db701e4fc37.webp",
+        "sha256": "69ea12749fbeb97ce013f2db29af917c745c303f3158d82ca9168db701e4fc37",
+        "author": "Kieran Roy Powell / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/379266302",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/379266302/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лютик ползучий: Отдельный цветок крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 10,
+      "articleId": "ru-gbif-8011540",
+      "photoId": 668380086,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-8011540",
+        "scientificName": "Potentilla argentea",
+        "taxonId": 124552,
+        "photoId": 668380086,
+        "photoSource": "https://www.inaturalist.org/photos/668380086",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/668380086/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/668380086/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "description": "Жёлтый цветок и верхушка побега.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "88c816c140b499e39f92ddbe57994d3207bc804308e30dcd2dd7221c7d5d438a",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "b0406d18b6bc978f",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-8011540",
+        "index": 10,
+        "photoId": 668380086,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 742444,
+        "originalSHA1": "573658ea3b6b8d436e964906027ef98ff44d210b",
+        "originalSHA256": "c05792c3e30c279dcfef658d3e967288a0432b346936ef3c8dfc3fbe6e05a34b",
+        "previewDHashDistance": 0,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 207202,
+        "derivativeSha256": "b39f344c3a9b156ae2e83c488c7c9302178a787145206ea8e41734e96243716c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b39f344c3a9b156ae2e83c488c7c9302178a787145206ea8e41734e96243716c",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/b39f344c3a9b156ae2e83c488c7c9302178a787145206ea8e41734e96243716c.webp",
+        "sha256": "b39f344c3a9b156ae2e83c488c7c9302178a787145206ea8e41734e96243716c",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/668380086",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/668380086/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Лапчатка серебристая: Жёлтый цветок и верхушка побега.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/3f4688d0839be8a89fef517ff966f37a212089c1a9d262ecef27e7dfc4b53c55.webp",
+            "sha256": "3f4688d0839be8a89fef517ff966f37a212089c1a9d262ecef27e7dfc4b53c55",
+            "author": "Sandy Wolkenberg / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/58519959",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/58519959/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Лапчатка серебристая: Листья, видна светлая нижняя сторона.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "ru-gbif-8011540",
+      "photoId": 58519959,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-8011540",
+        "scientificName": "Potentilla argentea",
+        "taxonId": 124552,
+        "photoId": 58519959,
+        "photoSource": "https://www.inaturalist.org/photos/58519959",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/58519959/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/58519959/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Листья, видна светлая нижняя сторона.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1cd53a8be603802b3b72ada3148046a3bef7c68f640af4a049e94287a30f3690",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "9babc9c985bc1c16",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-8011540",
+        "index": 9,
+        "photoId": 58519959,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1419399,
+        "originalSHA1": "7e27e634e683281e8d37431bfa7ff71f37ec2df6",
+        "originalSHA256": "11708c92239973d9a17f7bf409808e6a079b6be132d40e8bb8a5439578d960cc",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 489364,
+        "derivativeSha256": "3f4688d0839be8a89fef517ff966f37a212089c1a9d262ecef27e7dfc4b53c55",
+        "quality": 88,
+        "edge": 1600
+      },
+      "newSHA256": "3f4688d0839be8a89fef517ff966f37a212089c1a9d262ecef27e7dfc4b53c55",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3f4688d0839be8a89fef517ff966f37a212089c1a9d262ecef27e7dfc4b53c55.webp",
+        "sha256": "3f4688d0839be8a89fef517ff966f37a212089c1a9d262ecef27e7dfc4b53c55",
+        "author": "Sandy Wolkenberg / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/58519959",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/58519959/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лапчатка серебристая: Листья, видна светлая нижняя сторона.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 16,
+      "articleId": "ru-gbif-5375388",
+      "photoId": 175497435,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5375388",
+        "scientificName": "Capsella bursa-pastoris",
+        "taxonId": 56121,
+        "photoId": 175497435,
+        "photoSource": "https://www.inaturalist.org/photos/175497435",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Javier Sánchez Álvarez, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/175497435/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/175497435/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Белые цветки и плоды характерной формы.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "25870a90d4d0f84b22874771ed307bc52259584fedf9c32d89c5954afb67490b",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "6474554b71722856",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5375388",
+        "index": 16,
+        "photoId": 175497435,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1467268,
+        "originalSHA1": "9c83435062cbed10352a62b282e95350c71ade3e",
+        "originalSHA256": "737ff435bb14b1f6f2e3b720ce19a2b53a672286b776a495d045bf26e9f97134",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 175988,
+        "derivativeSha256": "f44d27d6bc1b09249a8096be5e73667c8b8e4f12f249174673a65e13b4fcb162",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f44d27d6bc1b09249a8096be5e73667c8b8e4f12f249174673a65e13b4fcb162",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/f44d27d6bc1b09249a8096be5e73667c8b8e4f12f249174673a65e13b4fcb162.webp",
+        "sha256": "f44d27d6bc1b09249a8096be5e73667c8b8e4f12f249174673a65e13b4fcb162",
+        "author": "Javier Sánchez Álvarez / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/175497435",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/175497435/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пастушья сумка: Белые цветки и плоды характерной формы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/3e72fec7bb3d17627f1bc0217770406141e45cf28861993da08ab41cad9bce26.webp",
+            "sha256": "3e72fec7bb3d17627f1bc0217770406141e45cf28861993da08ab41cad9bce26",
+            "author": "Sam Kieschnick / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/5467881",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/5467881/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Пастушья сумка: Плоды и стебель на фоне пальцев для масштаба.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "articleId": "ru-gbif-5375388",
+      "photoId": 5467881,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5375388",
+        "scientificName": "Capsella bursa-pastoris",
+        "taxonId": 56121,
+        "photoId": 5467881,
+        "photoSource": "https://www.inaturalist.org/photos/5467881",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sam Kieschnick, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/5467881/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/5467881/original.jpeg",
+        "width": 1600,
+        "height": 1200,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Плоды и стебель на фоне пальцев для масштаба.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "6b85628b72cc7f639105682d420083a918bdecfc97366388566f48b2e77111c7",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "cc9933e6ccd9e169",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5375388",
+        "index": 15,
+        "photoId": 5467881,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 740530,
+        "originalSHA1": "d385f47349e9dd2061fc9926008455cdae7707af",
+        "originalSHA256": "67742ebd741ae416a9f82e8d1c9ba136cda987a3cfe6bf74fc227765c42d5e5b",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 226402,
+        "derivativeSha256": "3e72fec7bb3d17627f1bc0217770406141e45cf28861993da08ab41cad9bce26",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "3e72fec7bb3d17627f1bc0217770406141e45cf28861993da08ab41cad9bce26",
+      "dHashDistances": [
+        39
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3e72fec7bb3d17627f1bc0217770406141e45cf28861993da08ab41cad9bce26.webp",
+        "sha256": "3e72fec7bb3d17627f1bc0217770406141e45cf28861993da08ab41cad9bce26",
+        "author": "Sam Kieschnick / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/5467881",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/5467881/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пастушья сумка: Плоды и стебель на фоне пальцев для масштаба.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 20,
+      "articleId": "ru-gbif-2927245",
+      "photoId": 571280193,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2927245",
+        "scientificName": "Stachys palustris",
+        "taxonId": 57457,
+        "photoId": 571280193,
+        "photoSource": "https://www.inaturalist.org/photos/571280193",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/571280193/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/571280193/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "description": "Цветущий побег с розово-лиловыми цветками.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "e0a339c00ee11acda1a3f2144701aa4b167c1c62c45ff625c548b8d5ad3e765f",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "3959992c311986c9",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2927245",
+        "index": 20,
+        "photoId": 571280193,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 789545,
+        "originalSHA1": "77e7a3a3ef2b1c8c9cd77d108863e28bfe99387c",
+        "originalSHA256": "98ca5a4840ce7e2a0e6fdaae40a848fc036f601419e6e7a2f975178fd247c65e",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 318248,
+        "derivativeSha256": "afe92b910b337cc50fc0cef1706bb92de6b1b439237b69dd6a70947da03d3b76",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "afe92b910b337cc50fc0cef1706bb92de6b1b439237b69dd6a70947da03d3b76",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/afe92b910b337cc50fc0cef1706bb92de6b1b439237b69dd6a70947da03d3b76.webp",
+        "sha256": "afe92b910b337cc50fc0cef1706bb92de6b1b439237b69dd6a70947da03d3b76",
+        "author": "zebedeugalinha / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/571280193",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/571280193/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Чистец болотный: Цветущий побег с розово-лиловыми цветками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/599d019e91849d5364a47be8fb2e5ce64c0b19a032c926efe324a86aac3ad368.webp",
+            "sha256": "599d019e91849d5364a47be8fb2e5ce64c0b19a032c926efe324a86aac3ad368",
+            "author": "Автор не указан в метаданных CC0 / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/545797916",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/545797916/original.jpg",
+            "license": "CC0-1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "description": "Чистец болотный: Крупный план чашечек на побеге.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "articleId": "ru-gbif-2927245",
+      "photoId": 545797916,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2927245",
+        "scientificName": "Stachys palustris",
+        "taxonId": 57457,
+        "photoId": 545797916,
+        "photoSource": "https://www.inaturalist.org/photos/545797916",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/545797916/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/545797916/original.jpg",
+        "width": 1542,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 18,
+        "description": "Крупный план чашечек на побеге.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "d8afea02d64f0283fea5a5d65fbf4899453279c8c0e828801f6f5295f768292c",
+        "previewDimensions": [
+          376,
+          500
+        ],
+        "previewDHash": "65416138299ec451",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2927245",
+        "index": 18,
+        "photoId": 545797916,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1387140,
+        "originalSHA1": "96fa64e02bb1044eebb8a814d5a3a2845ddc6c3f",
+        "originalSHA256": "4a7b60505da593b8812d93c9a5db5a3df9a1b7faabf112b6bf23ba6267dea887",
+        "previewDHashDistance": 0,
+        "file": "inat-18.webp",
+        "originalDimensions": [
+          1542,
+          2048
+        ],
+        "derivativeDimensions": [
+          1205,
+          1600
+        ],
+        "derivativeBytes": 197580,
+        "derivativeSha256": "599d019e91849d5364a47be8fb2e5ce64c0b19a032c926efe324a86aac3ad368",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "599d019e91849d5364a47be8fb2e5ce64c0b19a032c926efe324a86aac3ad368",
+      "dHashDistances": [
+        24
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/599d019e91849d5364a47be8fb2e5ce64c0b19a032c926efe324a86aac3ad368.webp",
+        "sha256": "599d019e91849d5364a47be8fb2e5ce64c0b19a032c926efe324a86aac3ad368",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/545797916",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/545797916/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Чистец болотный: Крупный план чашечек на побеге.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 23,
+      "articleId": "ru-gbif-2984535",
+      "photoId": 727666067,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2984535",
+        "scientificName": "Humulus lupulus",
+        "taxonId": 53779,
+        "photoId": 727666067,
+        "photoSource": "https://www.inaturalist.org/photos/727666067",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Marc-Olivier Beausoleil, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/727666067/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/727666067/original.jpg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 23,
+        "description": "Созревающие шишковидные соплодия и листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "f633af3ac3f4407a62fc4567c1f6cba13a96221622e926ad902cdbd14262e9cb",
+        "previewDimensions": [
+          281,
+          500
+        ],
+        "previewDHash": "87db0c2232cc6a2f",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2984535",
+        "index": 23,
+        "photoId": 727666067,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2003538,
+        "originalSHA1": "028e1996ff35b67b8c40a7a78c2f25f3b1712fc4",
+        "originalSHA256": "5f0b367cf98f8833fef120ccf08611f24d6436cd001818b4ed542f2aaa9a536c",
+        "previewDHashDistance": 0,
+        "file": "inat-23.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 176214,
+        "derivativeSha256": "cb3833ffc90d0830dd812cf61299ac5643d0ecad1d676e2011b0ced353f14e9b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "cb3833ffc90d0830dd812cf61299ac5643d0ecad1d676e2011b0ced353f14e9b",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/cb3833ffc90d0830dd812cf61299ac5643d0ecad1d676e2011b0ced353f14e9b.webp",
+        "sha256": "cb3833ffc90d0830dd812cf61299ac5643d0ecad1d676e2011b0ced353f14e9b",
+        "author": "Marc-Olivier Beausoleil / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/727666067",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/727666067/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Хмель обыкновенный: Созревающие шишковидные соплодия и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/0c138deeeeaf0705a625ebb492fd1194f99e82ee04910b8294c442d3827fca70.webp",
+            "sha256": "0c138deeeeaf0705a625ebb492fd1194f99e82ee04910b8294c442d3827fca70",
+            "author": "captainclover / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/218159262",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/218159262/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Хмель обыкновенный: Листья на вьющемся побеге.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "articleId": "ru-gbif-2984535",
+      "photoId": 218159262,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2984535",
+        "scientificName": "Humulus lupulus",
+        "taxonId": 53779,
+        "photoId": 218159262,
+        "photoSource": "https://www.inaturalist.org/photos/218159262",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) captainclover, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/218159262/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/218159262/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "description": "Листья на вьющемся побеге.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "425f007d743d711e1f30f6195d0090a28fcc55be63470cc0fe7a38b3082c439f",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "91765742fc1c92d1",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2984535",
+        "index": 21,
+        "photoId": 218159262,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2169285,
+        "originalSHA1": "799f2803edebebf90c4e416d5d3eccbd82488bd7",
+        "originalSHA256": "9fd75d98a51cc71537edecd66ede531bd980de7d308491c2fd9ee61f934ff73f",
+        "previewDHashDistance": 0,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 357512,
+        "derivativeSha256": "0c138deeeeaf0705a625ebb492fd1194f99e82ee04910b8294c442d3827fca70",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "0c138deeeeaf0705a625ebb492fd1194f99e82ee04910b8294c442d3827fca70",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0c138deeeeaf0705a625ebb492fd1194f99e82ee04910b8294c442d3827fca70.webp",
+        "sha256": "0c138deeeeaf0705a625ebb492fd1194f99e82ee04910b8294c442d3827fca70",
+        "author": "captainclover / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/218159262",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/218159262/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Хмель обыкновенный: Листья на вьющемся побеге.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 26,
+      "articleId": "ru-gbif-2926683",
+      "photoId": 74473772,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2926683",
+        "scientificName": "Lamium album",
+        "taxonId": 55876,
+        "photoId": 74473772,
+        "photoSource": "https://www.inaturalist.org/photos/74473772",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Peter Eriksen, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/74473772/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/74473772/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "description": "Побег с белыми цветками и листьями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "ed8c1f9981d9d21c5ab8639b6f8944f9c7bc07d772331c8290e3fcac9b1e1877",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "374e796171d86262",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2926683",
+        "index": 26,
+        "photoId": 74473772,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1103218,
+        "originalSHA1": "2cff2f05b661a0643cd24d831067ab58473ec1da",
+        "originalSHA256": "3425d5fbc7471283e6c086079cd7ca82d29eb6fe044ffa66130bfcbecb3d4712",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 312198,
+        "derivativeSha256": "362a0986e87b5feeca6ed969cf40eacefcb9049c20d19f359a19703e9ef4a16c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "362a0986e87b5feeca6ed969cf40eacefcb9049c20d19f359a19703e9ef4a16c",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/362a0986e87b5feeca6ed969cf40eacefcb9049c20d19f359a19703e9ef4a16c.webp",
+        "sha256": "362a0986e87b5feeca6ed969cf40eacefcb9049c20d19f359a19703e9ef4a16c",
+        "author": "Peter Eriksen / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/74473772",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/74473772/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Яснотка белая: Побег с белыми цветками и листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/65f1ff3214fc35df08e1c59ba2b68bc1a98adfa48a855b215a4c3ee72927ec8e.webp",
+            "sha256": "65f1ff3214fc35df08e1c59ba2b68bc1a98adfa48a855b215a4c3ee72927ec8e",
+            "author": "Christine Rampon / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/274208573",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/274208573/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Яснотка белая: Листья и небольшие белые цветки.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "articleId": "ru-gbif-2926683",
+      "photoId": 274208573,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2926683",
+        "scientificName": "Lamium album",
+        "taxonId": 55876,
+        "photoId": 274208573,
+        "photoSource": "https://www.inaturalist.org/photos/274208573",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Christine Rampon, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/274208573/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/274208573/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "description": "Листья и небольшие белые цветки.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "59454e443a45a187c2f3bb7b75072820cd4c0afd43905139abfce7050c0202a4",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "2f2cac4e86afd96a",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2926683",
+        "index": 24,
+        "photoId": 274208573,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2522857,
+        "originalSHA1": "c81cabf134c72c86c252277fad6cb107caabadd7",
+        "originalSHA256": "38f4c93f866761e86ff3c3fcad6e61970be7ea89d07dea4e89c6c9f53ad6d363",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 498820,
+        "derivativeSha256": "65f1ff3214fc35df08e1c59ba2b68bc1a98adfa48a855b215a4c3ee72927ec8e",
+        "quality": 88,
+        "edge": 1600
+      },
+      "newSHA256": "65f1ff3214fc35df08e1c59ba2b68bc1a98adfa48a855b215a4c3ee72927ec8e",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/65f1ff3214fc35df08e1c59ba2b68bc1a98adfa48a855b215a4c3ee72927ec8e.webp",
+        "sha256": "65f1ff3214fc35df08e1c59ba2b68bc1a98adfa48a855b215a4c3ee72927ec8e",
+        "author": "Christine Rampon / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/274208573",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/274208573/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Яснотка белая: Листья и небольшие белые цветки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 28,
+      "articleId": "ru-gbif-8377689",
+      "photoId": 126298361,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-8377689",
+        "scientificName": "Primula veris",
+        "taxonId": 55819,
+        "photoId": 126298361,
+        "photoSource": "https://www.inaturalist.org/photos/126298361",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Pavel Kacl, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/126298361/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/126298361/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 28,
+        "description": "Розетка листьев и жёлтые цветки, вид сверху.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a411340617e031807e3d738202b8578be681b31c4165311c9249d88dcec82820",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "5bdb6c68e45c14f1",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-8377689",
+        "index": 28,
+        "photoId": 126298361,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1102803,
+        "originalSHA1": "77dc481f50ac896a7781b02d54a6360ad72be82e",
+        "originalSHA256": "44d53fe95fca8e6d6f7a071362237363562b161b3d3dc5a5f4ca8b2fd8dba691",
+        "previewDHashDistance": 0,
+        "file": "inat-28.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 386638,
+        "derivativeSha256": "8c6c117d1797d5e9d872a16aba48a7b9da583215e8e2cc6ab9de58a6f44c5bc4",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8c6c117d1797d5e9d872a16aba48a7b9da583215e8e2cc6ab9de58a6f44c5bc4",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/8c6c117d1797d5e9d872a16aba48a7b9da583215e8e2cc6ab9de58a6f44c5bc4.webp",
+        "sha256": "8c6c117d1797d5e9d872a16aba48a7b9da583215e8e2cc6ab9de58a6f44c5bc4",
+        "author": "Pavel Kacl / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/126298361",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/126298361/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Первоцвет весенний: Розетка листьев и жёлтые цветки, вид сверху.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/752e673948780baef0dc72e33858262f5b856f60bf058d5ea819f6b9767fcb45.webp",
+            "sha256": "752e673948780baef0dc72e33858262f5b856f60bf058d5ea819f6b9767fcb45",
+            "author": "Юлия Медведько / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/36525791",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/36525791/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Первоцвет весенний: Растение целиком, вид сбоку.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "articleId": "ru-gbif-8377689",
+      "photoId": 36525791,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-8377689",
+        "scientificName": "Primula veris",
+        "taxonId": 55819,
+        "photoId": 36525791,
+        "photoSource": "https://www.inaturalist.org/photos/36525791",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Юлия Медведько, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/36525791/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/36525791/original.jpeg",
+        "width": 1805,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 29,
+        "description": "Растение целиком, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "be94e20597859af0b8119702e436e1ba53503bbe1e200adf9f19314434c70d5c",
+        "previewDimensions": [
+          441,
+          500
+        ],
+        "previewDHash": "f036371f1fe0b011",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-8377689",
+        "index": 29,
+        "photoId": 36525791,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2866825,
+        "originalSHA1": "cecaf69828827edda3fb1381ba86855e7d06ecf4",
+        "originalSHA256": "b2d0162982a2989ef1657c472e5051f0ade7e69915ed4b94da3033e018e29ce6",
+        "previewDHashDistance": 1,
+        "file": "inat-29.webp",
+        "originalDimensions": [
+          1805,
+          2048
+        ],
+        "derivativeDimensions": [
+          1410,
+          1600
+        ],
+        "derivativeBytes": 488954,
+        "derivativeSha256": "752e673948780baef0dc72e33858262f5b856f60bf058d5ea819f6b9767fcb45",
+        "quality": 86,
+        "edge": 1600
+      },
+      "newSHA256": "752e673948780baef0dc72e33858262f5b856f60bf058d5ea819f6b9767fcb45",
+      "dHashDistances": [
+        39
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/752e673948780baef0dc72e33858262f5b856f60bf058d5ea819f6b9767fcb45.webp",
+        "sha256": "752e673948780baef0dc72e33858262f5b856f60bf058d5ea819f6b9767fcb45",
+        "author": "Юлия Медведько / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/36525791",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/36525791/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Первоцвет весенний: Растение целиком, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 32,
+      "articleId": "ru-gbif-3169379",
+      "photoId": 27910442,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3169379",
+        "scientificName": "Lysimachia nummularia",
+        "taxonId": 51809,
+        "photoId": 27910442,
+        "photoSource": "https://www.inaturalist.org/photos/27910442",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Julie Travaglini, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/27910442/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/27910442/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 32,
+        "description": "Парные округлые листья на ползучих побегах.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c0a2ba569e87a299a825a8efbb07fe3ce4a4d6beb985d066da06b6c6c5c9864f",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "53cae6f3cb8f58d9",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3169379",
+        "index": 32,
+        "photoId": 27910442,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1467830,
+        "originalSHA1": "28ed9f5c11803661284cbf9e796efb5ace79dff9",
+        "originalSHA256": "e4c320bfb4e4a4a67d9a2b182eb8d576efffadeb52e69974a33edc13db79d7ab",
+        "previewDHashDistance": 0,
+        "file": "inat-32.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 494944,
+        "derivativeSha256": "f1dd7412def323a1361ebc8385a396dff0ccd1cc6bea26f38168a99291903ecc",
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "f1dd7412def323a1361ebc8385a396dff0ccd1cc6bea26f38168a99291903ecc",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/f1dd7412def323a1361ebc8385a396dff0ccd1cc6bea26f38168a99291903ecc.webp",
+        "sha256": "f1dd7412def323a1361ebc8385a396dff0ccd1cc6bea26f38168a99291903ecc",
+        "author": "Julie Travaglini / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/27910442",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/27910442/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вербейник монетный: Парные округлые листья на ползучих побегах.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/06bf49c12173fdc9b4c443168fa187465d0bde2911ad8e0ad21d501646793a68.webp",
+            "sha256": "06bf49c12173fdc9b4c443168fa187465d0bde2911ad8e0ad21d501646793a68",
+            "author": "Bryce / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/410183063",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/410183063/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Вербейник монетный: Крупный план листьев на побеге, пальцы для масштаба.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "articleId": "ru-gbif-3169379",
+      "photoId": 410183063,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3169379",
+        "scientificName": "Lysimachia nummularia",
+        "taxonId": 51809,
+        "photoId": 410183063,
+        "photoSource": "https://www.inaturalist.org/photos/410183063",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Bryce, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/410183063/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/410183063/original.jpeg",
+        "width": 2048,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 31,
+        "description": "Крупный план листьев на побеге, пальцы для масштаба.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a7e128a17a6b50c8f825c0927981f0c3d623da345207fd7dba9ea311e428a079",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "0a8cec21b7ad2373",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "167da20a364df497b5a982ad7c8a0c342be1cfb15762963da8a8cf90d5ce47bd"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3169379",
+        "index": 31,
+        "photoId": 410183063,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2580356,
+        "originalSHA1": "ef9d0d126a4bfb2ed078b848e900315f0755b202",
+        "originalSHA256": "b844c37d77d387216c1d9fc73bfc7ebe1ac49b256076572601c0c175b4cf3ea9",
+        "previewDHashDistance": 0,
+        "file": "inat-31.webp",
+        "originalDimensions": [
+          2048,
+          2048
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 354844,
+        "derivativeSha256": "06bf49c12173fdc9b4c443168fa187465d0bde2911ad8e0ad21d501646793a68",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "06bf49c12173fdc9b4c443168fa187465d0bde2911ad8e0ad21d501646793a68",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/06bf49c12173fdc9b4c443168fa187465d0bde2911ad8e0ad21d501646793a68.webp",
+        "sha256": "06bf49c12173fdc9b4c443168fa187465d0bde2911ad8e0ad21d501646793a68",
+        "author": "Bryce / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/410183063",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/410183063/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Вербейник монетный: Крупный план листьев на побеге, пальцы для масштаба.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review; no locations, source metadata upstream SHA1 unavailable."
+}

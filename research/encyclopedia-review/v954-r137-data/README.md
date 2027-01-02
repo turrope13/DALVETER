@@ -1,0 +1,1 @@
+R137 candidate: Twenty-one distinct source-licensed botanical photos, ten new covers, exact PC original byte hashes, dimensions and preview match, independent visual review. All 1210 facts preserved. No APK.
