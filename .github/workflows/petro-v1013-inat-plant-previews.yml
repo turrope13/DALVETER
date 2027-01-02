@@ -1,0 +1,63 @@
+name: DALVETER V1013 exact plant first-cover preview candidates (no admission)
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v1013-inat-plant-previews-20270102']
+    paths: ['.github/workflows/petro-v1013-inat-plant-previews.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Fetch 20 public open-data previews with exact photo IDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,base64,gzip,os,pathlib,re,ssl,time,urllib.request,urllib.parse,urllib.error,hashlib,html
+          c=json.loads(gzip.decompress(base64.b64decode('H4sIAAAAAAACA92a327iRhTGX2XE1a4UiO3x+E/uWEBJuiyJILtSWlVoYiZ4GuNBMwaSrSpVveoD9LIPEVWqVKnqO5A36rhhBtiQVWxhB3rJ4G++Y/hxzpljvvuxgnlCg4icDipHFT6pDq/oddVyDWT5RuWgIgJK4oRe06CDR0ReUp+SGAOBEzrF8v0E37I41SLXRM5BZRyyhKWvITQ96Di+WuuxCQ/SDcIkGYujw8PZbFajMU4mHEdUJDXGh4f/XSkOtbayELdpQGJBGmyQ7hAEaWQ4STi9miSUxXItZoDTYZgIwIkgfEoGqZaTKSWzjzxa8V3xrLIxiasDnOCagDU8wp9ZjGeiFrDRk1AOR2RAJ6PaD+Oh3JlJM7lRJLdu4HhA5R5kCx5q24XLjA6SsHJkIig/xZCk91c5sgzbk99LIh2EtDw5azf73VavVe82TvrH3Xqz1f/Quqg36xf1/lmnfdlvnzZanV6r/6nV7Z2edfr1TrP/6bT3sd7un7c6zdPOceWng+I4MD2ETAMZeThQ2uc4qF7dPSHhTfAWzH+f3z/8PP9r/s/8Hsx/m9/P/5j/Pf/z4ZeHXx8XD4BgI/IlMuBNowHeXb7dEjoq+iU6ZPvsaJMVdsg6PO5rweN4noc2wiPGmOPhRAB2LVfTsKlYpcgxLAetUIQMB/mm3DAHRVqblSJ5wR04oXEQRvT6ugxkdKgFZpulx+Zs84iIAuYx9+wfMI5nOrZrWjl4UdLMuLy36t+WQYkKsEBItMXuVaTtMWL5DjJc6Ns5INHarJQIOmLxmAgcJ2WwouMssggtTZ4vQq/Xwdim623i5ZxhMObyvmPxJSfQcFc5QYZn+a6TJ5lo7Vc4qQq8EZUmmwwjLMAxiwYjHH8Vl2qvvi1iVMQFppelx4tqEHTNfeLFdG3TtH2UhxetzZpXvsHBHWiEJC4jq+goi8wqS5NnssqTTmWvsopr+j4yfZgDEiV9/eOxiqTAXKEtdq0VQZbnu8jZCEGII8ypAJhP5P3HOCBrh2QHQrhWYWRnAqGdr8IobdaM8QHHExKBLjhn43EpvYiKtNBeRJvsXC+yRWCg6RuG6+bKHlqbFZhjPKUx6EXy6+HlDFAWgRY7QFEmL60yzh7ygizHQ0gu5pmfKG1WXi7YCHQYT1gpPYkOs8jZifZ4phhZhrHCipO+KocVaEDowY2sNEk0DmksPxIQsFiwSH4Gq6yYto1s6K22JshxHNPNU42UNCsrPcxvsCxJgk1xGbSoOItsXJTF/5oV24TItJGXJ7NobVZa3mO5IktROkspgxYdaJGVaGmyc5Vou8Qg13NyTfIXyhyjlHo84AQL0GXBjUgILWuYsoi4wCyjHHZtmA8NBxrmRmQ+EB5MOE3vEIwJJ3G8flI2LcdFawMV+aNAslFz8wxUlDZz9xKykSSmycnktpSZigq00JmKNtm509E2gXEsy5Q/CiNPUdLazBM4Jgg4liuEc/IZnNBhKZ2MjrfIx0HaY9eGMFtNM5a8T8vPU5mUNCszbcJl10sjIkpJMYsoCyRFW+weKIZsuOHGB4dDnjaSFIMxjZhY/zsL8vTzwcdSZHi2C/PN9pU2KyWXEmMK3qWHo3Iq0SLOYiuRMnmmEvmWud+kQM935a8hzx+ftPb1J/w6lEJh0CYvO/rA9Dn+XtFgO56FPNfPc+pZSLPP92/pCPRCLMKbchKHirTQU7LyeL0G9vt/AagqKU82KwAA')))
+          assert len(c)==20 and len({x['photoId'] for x in c})==20
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1013-inat-previews';assert not root.exists();root.mkdir()
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          agent='DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)'
+          lic={'cc-by':'https://creativecommons.org/licenses/by/4.0/','cc-by-sa':'https://creativecommons.org/licenses/by-sa/4.0/','cc0':'https://creativecommons.org/publicdomain/zero/1.0/'}
+          receipts=[];total=0
+          # Each album candidate is explicitly licensed at photo level in the public research-grade API.
+          # The live project's shared license module maps these exact codes to the URL versions.
+          # Photo page direct verification is checked separately; no geographic detail is retained.
+          for i,x in enumerate(c):
+              assert x['photoLicenseCode'] in lic
+              assert x['photoSource']=='https://www.inaturalist.org/photos/'+str(x['photoId'])
+              u=urllib.parse.urlsplit(x['previewUrl'])
+              assert u.scheme=='https' and u.hostname=='inaturalist-open-data.s3.amazonaws.com' and re.fullmatch('/photos/'+str(x['photoId'])+r'/medium\.(jpg|jpeg|png)',u.path) and not u.query and not u.fragment
+              time.sleep(6)
+              try:
+                  req=urllib.request.Request(x['previewUrl'],headers={'User-Agent':agent,'Accept-Encoding':'identity','Accept':'image/jpeg,image/png'})
+                  with opener.open(req,timeout=25) as res:
+                      assert res.status==200
+                      mime=res.headers.get_content_type();raw=res.read(1024*1024+1)
+                  assert 0<len(raw)<=1024*1024
+                  assert (mime=='image/jpeg' and raw[:2]==b'\xff\xd8') or (mime=='image/png' and raw[:8]==b'\x89PNG\r\n\x1a\n')
+                  assert total+len(raw)<=20*1024*1024
+                  name=f'preview-{i:02d}.'+('jpg' if mime=='image/jpeg' else 'png')
+                  (root/name).write_bytes(raw);total+=len(raw)
+                  receipts.append({'candidateIndex':i,'photoId':x['photoId'],'state':'PREVIEW_BYTES_ONLY','file':name,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'licenseMappingUrl':lic[x['photoLicenseCode']]})
+              except urllib.error.HTTPError as ex:
+                  receipts.append({'candidateIndex':i,'photoId':x['photoId'],'state':'STOP_HTTP_NO_RETRY','code':ex.code});break
+              except Exception as ex:
+                  receipts.append({'candidateIndex':i,'photoId':x['photoId'],'state':'STOP_ERROR_NO_RETRY','type':type(ex).__name__});break
+          (root/'receipts.json').write_text(json.dumps({'requested':20,'candidates':c,'receipts':receipts,'licenseMappingBlob':'0fba8c7870f89a84f3d0f021a4706c7742ef9761','photoPageVerified':0,'admitted':0},ensure_ascii=False,indent=2),encoding='utf-8')
+          print('V1013_HOSTED_PREVIEWS',sum(q['state']=='PREVIEW_BYTES_ONLY' for q in receipts),'OF',len(c),'NO_ADMISSION',flush=True)
+          PY
+      - name: Preserve bounded previews and sanitized receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v1013-inat-plant-previews
+          path: ${{ runner.temp }}/v1013-inat-previews/
+          retention-days: 1
+          if-no-files-found: error
