@@ -1,0 +1,700 @@
+{
+  "revision": 138,
+  "photos": 1050,
+  "covers": 839,
+  "factsTotal": 1210,
+  "photoCounts": {
+    "3": 82,
+    "2": 47,
+    "1": 710,
+    "0": 169
+  },
+  "photoRecords": [
+    {
+      "index": 1,
+      "articleId": "birds-pied-flycatcher",
+      "photoId": 329666388,
+      "exactPhotoMetadata": {
+        "articleId": "birds-pied-flycatcher",
+        "scientificName": "Ficedula hypoleuca",
+        "taxonId": 204512,
+        "photoId": 329666388,
+        "photoSource": "https://www.inaturalist.org/photos/329666388",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Yves Bas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/329666388/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/329666388/original.jpeg",
+        "width": 2048,
+        "height": 1577,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Птица на ветке, хорошо виден боковой рисунок оперения.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "cee110425e807a0c820c9de3917c5ee768b79d3a6911b164a6d5ef493c5205f0",
+        "previewDimensions": [
+          500,
+          385
+        ],
+        "previewDHash": "c0c4d78d38b08953",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f7ad1942e5574b23d036eb50355135d2acd51a9d08f5dd276c98c43a2f30fd08"
+      },
+      "receipt": {
+        "articleId": "birds-pied-flycatcher",
+        "index": 1,
+        "photoId": 329666388,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 280121,
+        "originalSHA1": "bf2169afdf05ddec0cc38981964536908d8e3e92",
+        "originalSHA256": "d3054eb537ffc0a11db6b3f78bc65b4cf0c0ab003276926c0c7c65aa242beaa7",
+        "previewDHashDistance": 1,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1577
+        ],
+        "derivativeDimensions": [
+          1600,
+          1232
+        ],
+        "derivativeBytes": 163492,
+        "derivativeSha256": "8146b2b0f22ba328795acc0cfd631c40dbbf75e8f292a15b02b33bd0f2fe3a47",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8146b2b0f22ba328795acc0cfd631c40dbbf75e8f292a15b02b33bd0f2fe3a47",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/8146b2b0f22ba328795acc0cfd631c40dbbf75e8f292a15b02b33bd0f2fe3a47.webp",
+        "sha256": "8146b2b0f22ba328795acc0cfd631c40dbbf75e8f292a15b02b33bd0f2fe3a47",
+        "author": "Yves Bas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/329666388",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/329666388/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Мухоловка-пеструшка: Птица на ветке, хорошо виден боковой рисунок оперения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/803d43894acd20fccb057455239f09aa942e1854f94ae40a8103b51a32546a58.webp",
+            "sha256": "803d43894acd20fccb057455239f09aa942e1854f94ae40a8103b51a32546a58",
+            "author": "Автор не указан в метаданных CC0 / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/123585098",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/123585098/original.jpeg",
+            "license": "CC0-1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "description": "Мухоловка-пеструшка: Самец в чёрно-белом оперении на замшелой ветке.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/129cdbb31b29f6b5f78b14ea20de9ff14eae5712c733e08242545e0828c8029d.webp",
+            "sha256": "129cdbb31b29f6b5f78b14ea20de9ff14eae5712c733e08242545e0828c8029d",
+            "author": "Julia Moning / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/106140580",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/106140580/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Мухоловка-пеструшка: Птица спереди на перекладине.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 0,
+      "articleId": "birds-pied-flycatcher",
+      "photoId": 123585098,
+      "exactPhotoMetadata": {
+        "articleId": "birds-pied-flycatcher",
+        "scientificName": "Ficedula hypoleuca",
+        "taxonId": 204512,
+        "photoId": 123585098,
+        "photoSource": "https://www.inaturalist.org/photos/123585098",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/123585098/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/123585098/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Самец в чёрно-белом оперении на замшелой ветке.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "78679076b95dce883e312740472361f44f08667981d67c9cdcbf80acde99f946",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "b626a96b2b233c67",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f7ad1942e5574b23d036eb50355135d2acd51a9d08f5dd276c98c43a2f30fd08"
+      },
+      "receipt": {
+        "articleId": "birds-pied-flycatcher",
+        "index": 0,
+        "photoId": 123585098,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2172322,
+        "originalSHA1": "2addece9bf3c76e2268edfa2b3e6bb10403c04a3",
+        "originalSHA256": "b4090c52bf55e0f056fbc957322011a878cfddfc2657e1f3da6f6263fd4fe725",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 348000,
+        "derivativeSha256": "803d43894acd20fccb057455239f09aa942e1854f94ae40a8103b51a32546a58",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "803d43894acd20fccb057455239f09aa942e1854f94ae40a8103b51a32546a58",
+      "dHashDistances": [
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/803d43894acd20fccb057455239f09aa942e1854f94ae40a8103b51a32546a58.webp",
+        "sha256": "803d43894acd20fccb057455239f09aa942e1854f94ae40a8103b51a32546a58",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/123585098",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/123585098/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Мухоловка-пеструшка: Самец в чёрно-белом оперении на замшелой ветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "birds-pied-flycatcher",
+      "photoId": 106140580,
+      "exactPhotoMetadata": {
+        "articleId": "birds-pied-flycatcher",
+        "scientificName": "Ficedula hypoleuca",
+        "taxonId": 204512,
+        "photoId": 106140580,
+        "photoSource": "https://www.inaturalist.org/photos/106140580",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Julia Moning, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/106140580/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/106140580/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Птица спереди на перекладине.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "92d8b03da1f78dfbf1125d18c42f11c4933b522d05660274f833f0f064840d53",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "d4d4a48cdcd4d495",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f7ad1942e5574b23d036eb50355135d2acd51a9d08f5dd276c98c43a2f30fd08"
+      },
+      "receipt": {
+        "articleId": "birds-pied-flycatcher",
+        "index": 2,
+        "photoId": 106140580,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 649478,
+        "originalSHA1": "1c44a766759128fb61ae3e940d0b5d37a9ec63b0",
+        "originalSHA256": "3ff45a7896384fe5542627713c70b5b20d4fc1a03ac096bca0fafaa0bbd48e6b",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 142724,
+        "derivativeSha256": "129cdbb31b29f6b5f78b14ea20de9ff14eae5712c733e08242545e0828c8029d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "129cdbb31b29f6b5f78b14ea20de9ff14eae5712c733e08242545e0828c8029d",
+      "dHashDistances": [
+        26,
+        40
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/129cdbb31b29f6b5f78b14ea20de9ff14eae5712c733e08242545e0828c8029d.webp",
+        "sha256": "129cdbb31b29f6b5f78b14ea20de9ff14eae5712c733e08242545e0828c8029d",
+        "author": "Julia Moning / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/106140580",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/106140580/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Мухоловка-пеструшка: Птица спереди на перекладине.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "birds-pintail",
+      "photoId": 353707135,
+      "exactPhotoMetadata": {
+        "articleId": "birds-pintail",
+        "scientificName": "Anas acuta",
+        "taxonId": 6933,
+        "photoId": 353707135,
+        "photoSource": "https://www.inaturalist.org/photos/353707135",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Matt Felperin, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/353707135/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/353707135/original.jpg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Самец на спокойной водной поверхности, профиль.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "14ab767c104d0840fd6372259911d5802db336798bc26277e7821d581e93dce5",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "6a9aa2b1a688a6a6",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f7ad1942e5574b23d036eb50355135d2acd51a9d08f5dd276c98c43a2f30fd08"
+      },
+      "receipt": {
+        "articleId": "birds-pintail",
+        "index": 3,
+        "photoId": 353707135,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 367071,
+        "originalSHA1": "b237c54dc859915cc7cc403b3611720e59f9b712",
+        "originalSHA256": "bd13244efc08ef3b8c343cc2ec1b0fc5a607bb8a137c374a4f9c8554ca9e86aa",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 78584,
+        "derivativeSha256": "2f87521112e896c0248db0c1c5dfea1193307c4cea6dba74158037884749dcca",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "2f87521112e896c0248db0c1c5dfea1193307c4cea6dba74158037884749dcca",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/2f87521112e896c0248db0c1c5dfea1193307c4cea6dba74158037884749dcca.webp",
+        "sha256": "2f87521112e896c0248db0c1c5dfea1193307c4cea6dba74158037884749dcca",
+        "author": "Matt Felperin / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/353707135",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/353707135/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Шилохвость: Самец на спокойной водной поверхности, профиль.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1e61be3346b560e124d7e53440b3a8a6cb32c9a749709beefd403b2e9516a379.webp",
+            "sha256": "1e61be3346b560e124d7e53440b3a8a6cb32c9a749709beefd403b2e9516a379",
+            "author": "Connor Haindfield / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/774063699",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/774063699/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Шилохвость: Самец стоит на льду, виден длинный хвост.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "birds-pintail",
+      "photoId": 774063699,
+      "exactPhotoMetadata": {
+        "articleId": "birds-pintail",
+        "scientificName": "Anas acuta",
+        "taxonId": 6933,
+        "photoId": 774063699,
+        "photoSource": "https://www.inaturalist.org/photos/774063699",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Connor Haindfield, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/774063699/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/774063699/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Самец стоит на льду, виден длинный хвост.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "44e7df9762921378fcce31bbeda1fd0819a953c21be9bf9a3bce321544cb3b02",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "f0f0f3f2f4f4f0ac",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f7ad1942e5574b23d036eb50355135d2acd51a9d08f5dd276c98c43a2f30fd08"
+      },
+      "receipt": {
+        "articleId": "birds-pintail",
+        "index": 5,
+        "photoId": 774063699,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 359539,
+        "originalSHA1": "412924e499beea4d9de94de7abc1bfb9ebbf7d99",
+        "originalSHA256": "d26d8939c7f40c5be0cbba977433d30b6948f215c0cb3133032c2031f3392f6a",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 99316,
+        "derivativeSha256": "1e61be3346b560e124d7e53440b3a8a6cb32c9a749709beefd403b2e9516a379",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1e61be3346b560e124d7e53440b3a8a6cb32c9a749709beefd403b2e9516a379",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1e61be3346b560e124d7e53440b3a8a6cb32c9a749709beefd403b2e9516a379.webp",
+        "sha256": "1e61be3346b560e124d7e53440b3a8a6cb32c9a749709beefd403b2e9516a379",
+        "author": "Connor Haindfield / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/774063699",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/774063699/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Шилохвость: Самец стоит на льду, виден длинный хвост.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "birds-red-breasted-merganser",
+      "photoId": 471422652,
+      "exactPhotoMetadata": {
+        "articleId": "birds-red-breasted-merganser",
+        "scientificName": "Mergus serrator",
+        "taxonId": 6996,
+        "photoId": 471422652,
+        "photoSource": "https://www.inaturalist.org/photos/471422652",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Thomas Galewski, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/471422652/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/471422652/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Самец на воде, хорошо различим клюв и рисунок оперения.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "594f9119e1cd6ea1ee3ef442fae433ea091c56d93aebbb917e18793743ff4d0c",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "3963cb2b6fa323e1",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f7ad1942e5574b23d036eb50355135d2acd51a9d08f5dd276c98c43a2f30fd08"
+      },
+      "receipt": {
+        "articleId": "birds-red-breasted-merganser",
+        "index": 6,
+        "photoId": 471422652,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3016729,
+        "originalSHA1": "f5f74b9865059c92032e09a90b86185e66d0f284",
+        "originalSHA256": "edaddc819cb68aeb9226c593c5fa0ddae7f562677efc0f388b14c888a4a954ef",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 360960,
+        "derivativeSha256": "9a1d7a07f16e2a1486a682be3037b27be1b8eb4926edaf90046205f9126f4d6d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "9a1d7a07f16e2a1486a682be3037b27be1b8eb4926edaf90046205f9126f4d6d",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/9a1d7a07f16e2a1486a682be3037b27be1b8eb4926edaf90046205f9126f4d6d.webp",
+        "sha256": "9a1d7a07f16e2a1486a682be3037b27be1b8eb4926edaf90046205f9126f4d6d",
+        "author": "Thomas Galewski / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/471422652",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/471422652/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Длинноносый крохаль: Самец на воде, хорошо различим клюв и рисунок оперения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/a4ef986ad6e698c6cb46673a9df21f145ab8b2f476f47c09bdf628b1236ac5ee.webp",
+            "sha256": "a4ef986ad6e698c6cb46673a9df21f145ab8b2f476f47c09bdf628b1236ac5ee",
+            "author": "Diego González Dopico / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/472389404",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/472389404/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Длинноносый крохаль: Самка на воде, боковой ракурс.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "birds-red-breasted-merganser",
+      "photoId": 472389404,
+      "exactPhotoMetadata": {
+        "articleId": "birds-red-breasted-merganser",
+        "scientificName": "Mergus serrator",
+        "taxonId": 6996,
+        "photoId": 472389404,
+        "photoSource": "https://www.inaturalist.org/photos/472389404",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Diego González Dopico, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/472389404/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/472389404/original.jpg",
+        "width": 1679,
+        "height": 1119,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Самка на воде, боковой ракурс.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c05a5ce55bc77f6cc7a36cad03cafa8c521f8bfa3ce4b9c7a72c2e05e9a2483c",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "1fdb132b9594aca4",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f7ad1942e5574b23d036eb50355135d2acd51a9d08f5dd276c98c43a2f30fd08"
+      },
+      "receipt": {
+        "articleId": "birds-red-breasted-merganser",
+        "index": 8,
+        "photoId": 472389404,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1448401,
+        "originalSHA1": "f4aa7e5ca5dc67a400da77309751b61e0ae33c54",
+        "originalSHA256": "17c7cbd395898154823da6a15202692d6ba03df60c8ddcb036c096bb0d2c0bb4",
+        "previewDHashDistance": 1,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          1679,
+          1119
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 386510,
+        "derivativeSha256": "a4ef986ad6e698c6cb46673a9df21f145ab8b2f476f47c09bdf628b1236ac5ee",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a4ef986ad6e698c6cb46673a9df21f145ab8b2f476f47c09bdf628b1236ac5ee",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a4ef986ad6e698c6cb46673a9df21f145ab8b2f476f47c09bdf628b1236ac5ee.webp",
+        "sha256": "a4ef986ad6e698c6cb46673a9df21f145ab8b2f476f47c09bdf628b1236ac5ee",
+        "author": "Diego González Dopico / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/472389404",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/472389404/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Длинноносый крохаль: Самка на воде, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "birds-black-woodpecker",
+      "photoId": 450129970,
+      "exactPhotoMetadata": {
+        "articleId": "birds-black-woodpecker",
+        "scientificName": "Dryocopus martius",
+        "taxonId": 17835,
+        "photoId": 450129970,
+        "photoSource": "https://www.inaturalist.org/photos/450129970",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ксения Волянская, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/450129970/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/450129970/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Чёрный дятел на стволе; видна красная отметина на голове.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "58ef9ad279d0105c2b258a469069da8b6243d4ad92da155870ecea2d1e66b2f1",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "506545444b596368",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f7ad1942e5574b23d036eb50355135d2acd51a9d08f5dd276c98c43a2f30fd08"
+      },
+      "receipt": {
+        "articleId": "birds-black-woodpecker",
+        "index": 11,
+        "photoId": 450129970,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1753477,
+        "originalSHA1": "77888f4cd205d8094c73833ceef2978ba6d9654c",
+        "originalSHA256": "05f40156162a2fdbf1b2e3c912d028e28268238b7961e07cfbabda5c183c8bae",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 254454,
+        "derivativeSha256": "1d6c6b53426ba3eacaa689dfb7cc10f81ff6569248fbd08a17bfbdb33e2b9d51",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1d6c6b53426ba3eacaa689dfb7cc10f81ff6569248fbd08a17bfbdb33e2b9d51",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/1d6c6b53426ba3eacaa689dfb7cc10f81ff6569248fbd08a17bfbdb33e2b9d51.webp",
+        "sha256": "1d6c6b53426ba3eacaa689dfb7cc10f81ff6569248fbd08a17bfbdb33e2b9d51",
+        "author": "Ксения Волянская / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/450129970",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/450129970/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Желна: Чёрный дятел на стволе; видна красная отметина на голове.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "retiredLowResolutionPhotos": [
+    {
+      "articleId": "birds-pied-flycatcher",
+      "assetPath": "knowledge/photos/0586d88569c0cd739d0bafee0064ecb8b32a977021888a6a1e711b2ef4a33f7f.webp",
+      "sha256": "0586d88569c0cd739d0bafee0064ecb8b32a977021888a6a1e711b2ef4a33f7f",
+      "credit": {
+        "assetPath": "knowledge/photos/0586d88569c0cd739d0bafee0064ecb8b32a977021888a6a1e711b2ef4a33f7f.webp",
+        "sha256": "0586d88569c0cd739d0bafee0064ecb8b32a977021888a6a1e711b2ef4a33f7f",
+        "identityReviewed": true,
+        "author": "Simon Eugster --Simon 18:45, 1 July 2006 (UTC)",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=912243",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Trauerschn%C3%A4pper_auf_Esche_cutted.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "description": "Мухоловка-пеструшка",
+        "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
+      }
+    },
+    {
+      "articleId": "birds-pintail",
+      "assetPath": "knowledge/photos/b8003636264e2e29d2107b73958e2c98df2dbbced2b1d7aad49fb18737e94eed.webp",
+      "sha256": "b8003636264e2e29d2107b73958e2c98df2dbbced2b1d7aad49fb18737e94eed",
+      "credit": {
+        "author": "J.M.Garg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_Pintails_%28Male_%26_Female%29_I_IMG_0911.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Northern_Pintails_%28Male_%26_Female%29_I_IMG_0911.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Шилохвость (Anas acuta). Northern Pintails (Male & Female) I IMG 0911.jpg",
+        "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/b8003636264e2e29d2107b73958e2c98df2dbbced2b1d7aad49fb18737e94eed.webp",
+        "sha256": "b8003636264e2e29d2107b73958e2c98df2dbbced2b1d7aad49fb18737e94eed"
+      }
+    },
+    {
+      "articleId": "birds-red-breasted-merganser",
+      "assetPath": "knowledge/photos/71b8d06c64a3eaf4001dff19fd409baf6c8bc9da1be841c53494b39637ebbdc2.webp",
+      "sha256": "71b8d06c64a3eaf4001dff19fd409baf6c8bc9da1be841c53494b39637ebbdc2",
+      "credit": {
+        "author": "Needsmoreritalin",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red-breasted_Merganser_male_%28Mergus_serrator%29%2C_Barnegat_Inlet%2C_New_Jersey%2C_USA.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Red-breasted_Merganser_male_%28Mergus_serrator%29%2C_Barnegat_Inlet%2C_New_Jersey%2C_USA.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Длинноносый крохаль (Mergus serrator). Red-breasted Merganser male (Mergus serrator), Barnegat Inlet, New Jersey, USA.jpg",
+        "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/71b8d06c64a3eaf4001dff19fd409baf6c8bc9da1be841c53494b39637ebbdc2.webp",
+        "sha256": "71b8d06c64a3eaf4001dff19fd409baf6c8bc9da1be841c53494b39637ebbdc2"
+      }
+    },
+    {
+      "articleId": "birds-black-woodpecker",
+      "assetPath": "knowledge/photos/027240d805e49972843146bf329db65a39559bba8a618d5c71aca497c8dd521c.webp",
+      "sha256": "027240d805e49972843146bf329db65a39559bba8a618d5c71aca497c8dd521c",
+      "credit": {
+        "author": "Dion Art",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B5%D0%BB%D0%BD%D0%B0_%28Dryocopus_martius%2C_fem%29%2C_%C2%AB%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%88%D1%83%D0%BC%D0%B0%D1%88%D0%B5%D1%88%D0%B0%D1%8F%C2%BB.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/%D0%96%D0%B5%D0%BB%D0%BD%D0%B0_%28Dryocopus_martius%2C_fem%29%2C_%C2%AB%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%88%D1%83%D0%BC%D0%B0%D1%88%D0%B5%D1%88%D0%B0%D1%8F%C2%BB.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Желна (Dryocopus martius). Желна (Dryocopus martius, fem), «Городская шумашешая».jpg",
+        "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/027240d805e49972843146bf329db65a39559bba8a618d5c71aca497c8dd521c.webp",
+        "sha256": "027240d805e49972843146bf329db65a39559bba8a618d5c71aca497c8dd521c"
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review; no locations, source metadata upstream SHA1 unavailable."
+}

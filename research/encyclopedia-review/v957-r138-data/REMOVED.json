@@ -1,0 +1,70 @@
+[
+  {
+    "articleId": "birds-pied-flycatcher",
+    "assetPath": "knowledge/photos/0586d88569c0cd739d0bafee0064ecb8b32a977021888a6a1e711b2ef4a33f7f.webp",
+    "sha256": "0586d88569c0cd739d0bafee0064ecb8b32a977021888a6a1e711b2ef4a33f7f",
+    "credit": {
+      "assetPath": "knowledge/photos/0586d88569c0cd739d0bafee0064ecb8b32a977021888a6a1e711b2ef4a33f7f.webp",
+      "sha256": "0586d88569c0cd739d0bafee0064ecb8b32a977021888a6a1e711b2ef4a33f7f",
+      "identityReviewed": true,
+      "author": "Simon Eugster --Simon 18:45, 1 July 2006 (UTC)",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/?curid=912243",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Trauerschn%C3%A4pper_auf_Esche_cutted.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "description": "Мухоловка-пеструшка",
+      "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
+    }
+  },
+  {
+    "articleId": "birds-pintail",
+    "assetPath": "knowledge/photos/b8003636264e2e29d2107b73958e2c98df2dbbced2b1d7aad49fb18737e94eed.webp",
+    "sha256": "b8003636264e2e29d2107b73958e2c98df2dbbced2b1d7aad49fb18737e94eed",
+    "credit": {
+      "author": "J.M.Garg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_Pintails_%28Male_%26_Female%29_I_IMG_0911.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Northern_Pintails_%28Male_%26_Female%29_I_IMG_0911.jpg",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "description": "Шилохвость (Anas acuta). Northern Pintails (Male & Female) I IMG 0911.jpg",
+      "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+      "identityReviewed": true,
+      "assetPath": "knowledge/photos/b8003636264e2e29d2107b73958e2c98df2dbbced2b1d7aad49fb18737e94eed.webp",
+      "sha256": "b8003636264e2e29d2107b73958e2c98df2dbbced2b1d7aad49fb18737e94eed"
+    }
+  },
+  {
+    "articleId": "birds-red-breasted-merganser",
+    "assetPath": "knowledge/photos/71b8d06c64a3eaf4001dff19fd409baf6c8bc9da1be841c53494b39637ebbdc2.webp",
+    "sha256": "71b8d06c64a3eaf4001dff19fd409baf6c8bc9da1be841c53494b39637ebbdc2",
+    "credit": {
+      "author": "Needsmoreritalin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red-breasted_Merganser_male_%28Mergus_serrator%29%2C_Barnegat_Inlet%2C_New_Jersey%2C_USA.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Red-breasted_Merganser_male_%28Mergus_serrator%29%2C_Barnegat_Inlet%2C_New_Jersey%2C_USA.jpg",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Длинноносый крохаль (Mergus serrator). Red-breasted Merganser male (Mergus serrator), Barnegat Inlet, New Jersey, USA.jpg",
+      "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+      "identityReviewed": true,
+      "assetPath": "knowledge/photos/71b8d06c64a3eaf4001dff19fd409baf6c8bc9da1be841c53494b39637ebbdc2.webp",
+      "sha256": "71b8d06c64a3eaf4001dff19fd409baf6c8bc9da1be841c53494b39637ebbdc2"
+    }
+  },
+  {
+    "articleId": "birds-black-woodpecker",
+    "assetPath": "knowledge/photos/027240d805e49972843146bf329db65a39559bba8a618d5c71aca497c8dd521c.webp",
+    "sha256": "027240d805e49972843146bf329db65a39559bba8a618d5c71aca497c8dd521c",
+    "credit": {
+      "author": "Dion Art",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B5%D0%BB%D0%BD%D0%B0_%28Dryocopus_martius%2C_fem%29%2C_%C2%AB%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%88%D1%83%D0%BC%D0%B0%D1%88%D0%B5%D1%88%D0%B0%D1%8F%C2%BB.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/%D0%96%D0%B5%D0%BB%D0%BD%D0%B0_%28Dryocopus_martius%2C_fem%29%2C_%C2%AB%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%88%D1%83%D0%BC%D0%B0%D1%88%D0%B5%D1%88%D0%B0%D1%8F%C2%BB.jpg",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "Желна (Dryocopus martius). Желна (Dryocopus martius, fem), «Городская шумашешая».jpg",
+      "transformations": "Ориентация по EXIF, до 1024 пикселей, WebP без GPS и EXIF.",
+      "identityReviewed": true,
+      "assetPath": "knowledge/photos/027240d805e49972843146bf329db65a39559bba8a618d5c71aca497c8dd521c.webp",
+      "sha256": "027240d805e49972843146bf329db65a39559bba8a618d5c71aca497c8dd521c"
+    }
+  }
+]

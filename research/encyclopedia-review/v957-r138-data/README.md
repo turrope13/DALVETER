@@ -1,0 +1,1 @@
+R138 candidate: Eight distinct open-license bird originals replace four low-resolution covers. Four exact superseded assets are retired via REMOVED.json after verification; prior historical hashes preserved. All 1210 facts preserved. No APK.
