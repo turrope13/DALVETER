@@ -1,0 +1,8 @@
+{
+  "fix": "exact historical revision assertion",
+  "id": "insects-brimstone",
+  "old": 115,
+  "new": 156,
+  "assertionsRemoved": 0,
+  "dataChanges": 0
+}

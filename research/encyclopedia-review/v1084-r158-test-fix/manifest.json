@@ -1,0 +1,20 @@
+{
+  "revision": 158,
+  "baseRevision": 158,
+  "baseCommit": "ea53a355717f79ec1ca1b9cdd5a72d2c38e0629c",
+  "sha256": "4cddb04639684ad1510faafb1a0768d41a8fad094cd1d559eab470eff24b7594",
+  "size": 88943,
+  "oldSha256": {
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "5d680deb9a5d838c66b0df5e110383df53941710b4233e0cf79a9f646ee5aa4b"
+  },
+  "newSha256": {
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "0e27c5831079372da80db2816355ba9b9dafedceb5e6fb4a7172ea258e7133b3"
+  },
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 88943,
+      "sha256": "4cddb04639684ad1510faafb1a0768d41a8fad094cd1d559eab470eff24b7594"
+    }
+  ]
+}
