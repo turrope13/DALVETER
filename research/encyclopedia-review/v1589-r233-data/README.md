@@ -1,0 +1,1 @@
+R233 test expectation correction: 934 covers instead of 933 after R230 first cover was independently verified. Existing identity, credits and status checks remain exact. No changes to article content. Local 7/7. No APK.
