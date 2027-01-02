@@ -1,0 +1,1157 @@
+{
+  "revision": 184,
+  "photos": 1295,
+  "covers": 916,
+  "factsTotal": 1599,
+  "photoCounts": {
+    "3": 152,
+    "2": 75,
+    "1": 689,
+    "0": 92
+  },
+  "photoRecords": [
+    {
+      "index": 3,
+      "articleId": "plants-pine",
+      "photoId": 779899512,
+      "exactPhotoMetadata": {
+        "articleId": "plants-pine",
+        "scientificName": "Pinus sylvestris",
+        "taxonId": 58722,
+        "photoId": 779899512,
+        "photoSource": "https://www.inaturalist.org/photos/779899512",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Max Bailey, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779899512/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/779899512/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Хвоя и участок побега крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a70f6cdff1dc6f015ed0da68e6d7b7bd54bfe1d18b3129b757d219e7c29109cf",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "713898b2e4e4c4c0",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-pine",
+        "index": 3,
+        "photoId": 779899512,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 809090,
+        "originalSHA1": "671e3b27a992d7d0018a1bd60b2f2c603c89de55",
+        "originalSHA256": "0cb6a21ffbf982c4c6e72e2a7bb9455c08f0d8636b5374e4ad99b3a4e5f7d8e1",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 206424,
+        "derivativeSha256": "e1381a0e3fafe91c11154388d9679b71b87fd36da5523dd2d96b278d2b9ee387",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e1381a0e3fafe91c11154388d9679b71b87fd36da5523dd2d96b278d2b9ee387",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e1381a0e3fafe91c11154388d9679b71b87fd36da5523dd2d96b278d2b9ee387.webp",
+        "sha256": "e1381a0e3fafe91c11154388d9679b71b87fd36da5523dd2d96b278d2b9ee387",
+        "author": "Max Bailey / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/779899512",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779899512/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сосна обыкновенная: Хвоя и участок побега крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "plants-aspen",
+      "photoId": 779571948,
+      "exactPhotoMetadata": {
+        "articleId": "plants-aspen",
+        "scientificName": "Populus tremula",
+        "taxonId": 47571,
+        "photoId": 779571948,
+        "photoSource": "https://www.inaturalist.org/photos/779571948",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Leonardo Rapisarda, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779571948/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/779571948/original.jpg",
+        "width": 1153,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Сухой лист: видна форма и жилки.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a7e3ee10285cdcf77f873ecfc5441d2d9e59fc241e9d210256ad66a5254a7e90",
+        "previewDimensions": [
+          281,
+          500
+        ],
+        "previewDHash": "8f9e2a8b0b383199",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-aspen",
+        "index": 9,
+        "photoId": 779571948,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1709939,
+        "originalSHA1": "0327f2a5ffbf388095393e1cafec3570aeb1e2a5",
+        "originalSHA256": "fcdfef835c86bc07ee2f460c635a088295958929980ea98a7517089186bc49c8",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          1153,
+          2048
+        ],
+        "derivativeDimensions": [
+          901,
+          1600
+        ],
+        "derivativeBytes": 261822,
+        "derivativeSha256": "757393f7e07fffd408da31d2a084fc06040335f4534303195c121ecb26fcd0d9",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "757393f7e07fffd408da31d2a084fc06040335f4534303195c121ecb26fcd0d9",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/757393f7e07fffd408da31d2a084fc06040335f4534303195c121ecb26fcd0d9.webp",
+        "sha256": "757393f7e07fffd408da31d2a084fc06040335f4534303195c121ecb26fcd0d9",
+        "author": "Leonardo Rapisarda / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/779571948",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779571948/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Осина: Сухой лист: видна форма и жилки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "plants-rowan",
+      "photoId": 780128587,
+      "exactPhotoMetadata": {
+        "articleId": "plants-rowan",
+        "scientificName": "Sorbus aucuparia",
+        "taxonId": 56063,
+        "photoId": 780128587,
+        "photoSource": "https://www.inaturalist.org/photos/780128587",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Cara-Lisa Schloots, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780128587/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/780128587/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Перистые листья и группа красных плодов.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "536a70744feea84ec02eeded94fa8c014930e244fc4b8929988fa305dab98827",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "f02386061b8f8943",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-rowan",
+        "index": 11,
+        "photoId": 780128587,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1494416,
+        "originalSHA1": "5ebc23ab43c1f031fc3a520ea3fee8c231195e6e",
+        "originalSHA256": "dd0fe709e1c88f6d3d2a556f28ef05e01167a3ee55d45ee0038a0179c18bea6d",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 487966,
+        "derivativeSha256": "4fd775fb5f751416d69ea3c6eef29b2659e905c7b3c00b9d79818da053170983",
+        "quality": 85,
+        "edge": 1600
+      },
+      "newSHA256": "4fd775fb5f751416d69ea3c6eef29b2659e905c7b3c00b9d79818da053170983",
+      "dHashDistances": [
+        24
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4fd775fb5f751416d69ea3c6eef29b2659e905c7b3c00b9d79818da053170983.webp",
+        "sha256": "4fd775fb5f751416d69ea3c6eef29b2659e905c7b3c00b9d79818da053170983",
+        "author": "Cara-Lisa Schloots / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/780128587",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780128587/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Рябина обыкновенная: Перистые листья и группа красных плодов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 14,
+      "articleId": "plants-rowan",
+      "photoId": 779559813,
+      "exactPhotoMetadata": {
+        "articleId": "plants-rowan",
+        "scientificName": "Sorbus aucuparia",
+        "taxonId": 56063,
+        "photoId": 779559813,
+        "photoSource": "https://www.inaturalist.org/photos/779559813",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Barry Stewart, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779559813/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/779559813/original.jpg",
+        "width": 2048,
+        "height": 922,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "description": "Белые соцветия на ветвях.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "26cc57f8a20e514dcee9214ec75aa5239f4eb11f26d2609dfc2307ec03876c6a",
+        "previewDimensions": [
+          500,
+          225
+        ],
+        "previewDHash": "a6e6e666c6e5e5a6",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-rowan",
+        "index": 14,
+        "photoId": 779559813,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 764002,
+        "originalSHA1": "6b80965184bcd234f86989dedc65cfff83c1cd59",
+        "originalSHA256": "c3000f9e9f622a1b348288784c9fe6bd5bf3017bd2fddbd2fb5f78fb19eedddc",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          922
+        ],
+        "derivativeDimensions": [
+          1600,
+          720
+        ],
+        "derivativeBytes": 414524,
+        "derivativeSha256": "7cf931ffa2c07bfb2cd9eafff4ff782b63982c8951e3ae080df7545361daf5c8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "7cf931ffa2c07bfb2cd9eafff4ff782b63982c8951e3ae080df7545361daf5c8",
+      "dHashDistances": [
+        40,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7cf931ffa2c07bfb2cd9eafff4ff782b63982c8951e3ae080df7545361daf5c8.webp",
+        "sha256": "7cf931ffa2c07bfb2cd9eafff4ff782b63982c8951e3ae080df7545361daf5c8",
+        "author": "Barry Stewart / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/779559813",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779559813/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Рябина обыкновенная: Белые соцветия на ветвях.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 15,
+      "articleId": "plants-juniper",
+      "photoId": 780234306,
+      "exactPhotoMetadata": {
+        "articleId": "plants-juniper",
+        "scientificName": "Juniperus communis",
+        "taxonId": 58725,
+        "photoId": 780234306,
+        "photoSource": "https://www.inaturalist.org/photos/780234306",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) James Heal, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780234306/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/780234306/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Общий вид ветвей с хвоей и шишкоягодами.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9da8d37feeee5adaba1bb62d93716f18fcbc798312c495e59d0f0dd7f1869df5",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "0e0e6c6aefe72ecf",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-juniper",
+        "index": 15,
+        "photoId": 780234306,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 960091,
+        "originalSHA1": "545a2ecff017a2ccf72f060c420d19bed97778c7",
+        "originalSHA256": "724652ca884168d3a55de28283b31cc7d93b0089cdbba520a8835332d239d151",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 426010,
+        "derivativeSha256": "9489066abc999eb4a83a18b598f2f51ea15023deff7150d899ed61931b3c1fde",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "9489066abc999eb4a83a18b598f2f51ea15023deff7150d899ed61931b3c1fde",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9489066abc999eb4a83a18b598f2f51ea15023deff7150d899ed61931b3c1fde.webp",
+        "sha256": "9489066abc999eb4a83a18b598f2f51ea15023deff7150d899ed61931b3c1fde",
+        "author": "James Heal / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/780234306",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780234306/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Можжевельник обыкновенный: Общий вид ветвей с хвоей и шишкоягодами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 17,
+      "articleId": "plants-juniper",
+      "photoId": 780013852,
+      "exactPhotoMetadata": {
+        "articleId": "plants-juniper",
+        "scientificName": "Juniperus communis",
+        "taxonId": 58725,
+        "photoId": 780013852,
+        "photoSource": "https://www.inaturalist.org/photos/780013852",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Louis Aureglia, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780013852/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/780013852/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "description": "Игловидная хвоя крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "031329e3cbfe0903724bbbea348b1e233b085e77b86565972cc1e9abb3a13bc1",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "ecfceaf27020e081",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-juniper",
+        "index": 17,
+        "photoId": 780013852,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 362336,
+        "originalSHA1": "fc213b3ab2cdf8d31df1ddae34842310e9370ea9",
+        "originalSHA256": "705d02694efbfd6a17d0f08d8ad81f7fabc147cf130d64f257ce38a1320e268c",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 127390,
+        "derivativeSha256": "7d29d66d8e28bc7dc6d1f4978f86de96ab6d2be0b91b8f18e4d9982aa8b3f067",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "7d29d66d8e28bc7dc6d1f4978f86de96ab6d2be0b91b8f18e4d9982aa8b3f067",
+      "dHashDistances": [
+        36,
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7d29d66d8e28bc7dc6d1f4978f86de96ab6d2be0b91b8f18e4d9982aa8b3f067.webp",
+        "sha256": "7d29d66d8e28bc7dc6d1f4978f86de96ab6d2be0b91b8f18e4d9982aa8b3f067",
+        "author": "Louis Aureglia / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/780013852",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780013852/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Можжевельник обыкновенный: Игловидная хвоя крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 21,
+      "articleId": "plants-bilberry",
+      "photoId": 778923139,
+      "exactPhotoMetadata": {
+        "articleId": "plants-bilberry",
+        "scientificName": "Vaccinium myrtillus",
+        "taxonId": 127029,
+        "photoId": 778923139,
+        "photoSource": "https://www.inaturalist.org/photos/778923139",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Barry Stewart, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/778923139/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/778923139/original.jpg",
+        "width": 2048,
+        "height": 922,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "description": "Побеги с красноватыми цветками и молодыми листьями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1a389ab5794d22c15ad268c7b85f08596aa4873405cc559e6d3116fde348cbc3",
+        "previewDimensions": [
+          500,
+          225
+        ],
+        "previewDHash": "c3d15040f9b9d190",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-bilberry",
+        "index": 21,
+        "photoId": 778923139,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 539125,
+        "originalSHA1": "34ad3402488b35a391c63dd9e4a1350790a468d0",
+        "originalSHA256": "dd5e9687e98f67c245c5ced1f5a1724efd39df5c894c986e233276c31eb4b97e",
+        "previewDHashDistance": 0,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          2048,
+          922
+        ],
+        "derivativeDimensions": [
+          1600,
+          720
+        ],
+        "derivativeBytes": 253148,
+        "derivativeSha256": "2340fd0de3d9695184a5d6fe19dda482b950f0913b4836d619f7fd05be39013d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "2340fd0de3d9695184a5d6fe19dda482b950f0913b4836d619f7fd05be39013d",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2340fd0de3d9695184a5d6fe19dda482b950f0913b4836d619f7fd05be39013d.webp",
+        "sha256": "2340fd0de3d9695184a5d6fe19dda482b950f0913b4836d619f7fd05be39013d",
+        "author": "Barry Stewart / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/778923139",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/778923139/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Черника: Побеги с красноватыми цветками и молодыми листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 25,
+      "articleId": "plants-lingonberry",
+      "photoId": 778402521,
+      "exactPhotoMetadata": {
+        "articleId": "plants-lingonberry",
+        "scientificName": "Vaccinium vitis-idaea",
+        "taxonId": 56312,
+        "photoId": 778402521,
+        "photoSource": "https://www.inaturalist.org/photos/778402521",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Pavel Kacl, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/778402521/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/778402521/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 25,
+        "description": "Группа растений на лесной подстилке.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a0fe7567ea907c4fff2499ea3c545d3b86693a2c89518b77789f32b538dd7190",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "49d5c99debb3eded",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-lingonberry",
+        "index": 25,
+        "photoId": 778402521,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1561582,
+        "originalSHA1": "2dc2e51cada528cf878d5aee574520f6db3d7f45",
+        "originalSHA256": "0f80a0c6e35031d96d5e7d0402e7de57b3b11712d86e2554c9e6521a9d99df78",
+        "previewDHashDistance": 0,
+        "file": "inat-25.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1440,
+          1080
+        ],
+        "derivativeBytes": 487616,
+        "derivativeSha256": "949421168aa9080d79a4d360521fb5ada74973628f7d783d2a7bddc9e4ba3647",
+        "quality": 86,
+        "edge": 1440
+      },
+      "newSHA256": "949421168aa9080d79a4d360521fb5ada74973628f7d783d2a7bddc9e4ba3647",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/949421168aa9080d79a4d360521fb5ada74973628f7d783d2a7bddc9e4ba3647.webp",
+        "sha256": "949421168aa9080d79a4d360521fb5ada74973628f7d783d2a7bddc9e4ba3647",
+        "author": "Pavel Kacl / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/778402521",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/778402521/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Брусника: Группа растений на лесной подстилке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 26,
+      "articleId": "plants-lingonberry",
+      "photoId": 778396175,
+      "exactPhotoMetadata": {
+        "articleId": "plants-lingonberry",
+        "scientificName": "Vaccinium vitis-idaea",
+        "taxonId": 56312,
+        "photoId": 778396175,
+        "photoSource": "https://www.inaturalist.org/photos/778396175",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/778396175/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/778396175/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "description": "Цветки и кожистые листья крупным планом.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "786cb66941b5297c33b6c3e696482be11fac37e6acc1e3a373375b637a98e3e5",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "138fa83c3c656347",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-lingonberry",
+        "index": 26,
+        "photoId": 778396175,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 917607,
+        "originalSHA1": "72aa8de35516be041cfb32c0e4e06d25772950b8",
+        "originalSHA256": "4edfb14217a0683de35b2becba63b0f4ec05b211e5796d5b691d37fff3f85c36",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 297232,
+        "derivativeSha256": "2252bc8a1c1161be45690d07bfd36bc8b25ef0c59aaff5da049a59f19389a868",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "2252bc8a1c1161be45690d07bfd36bc8b25ef0c59aaff5da049a59f19389a868",
+      "dHashDistances": [
+        30,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2252bc8a1c1161be45690d07bfd36bc8b25ef0c59aaff5da049a59f19389a868.webp",
+        "sha256": "2252bc8a1c1161be45690d07bfd36bc8b25ef0c59aaff5da049a59f19389a868",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/778396175",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/778396175/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Брусника: Цветки и кожистые листья крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 27,
+      "articleId": "plants-cloudberry",
+      "photoId": 774866646,
+      "exactPhotoMetadata": {
+        "articleId": "plants-cloudberry",
+        "scientificName": "Rubus chamaemorus",
+        "taxonId": 153003,
+        "photoId": 774866646,
+        "photoSource": "https://www.inaturalist.org/photos/774866646",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Hannah Hickli, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/774866646/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/774866646/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 27,
+        "description": "Лопастные зелёные листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1ee10a1f91d0b6f5c27641fc3030e8c251e06a493d6a21fd12c3c59d25eb8fa2",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "3643d3d3f9b9381c",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-cloudberry",
+        "index": 27,
+        "photoId": 774866646,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 577407,
+        "originalSHA1": "d76a0ab17d4dcbc04fe76d04079befd5c94a0594",
+        "originalSHA256": "d60bc11d77860e16e10d8858cd99e2d6ccd854c239bdf92e4f546d542ccddf4f",
+        "previewDHashDistance": 0,
+        "file": "inat-27.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 291586,
+        "derivativeSha256": "d3692d3fa55ae30843c486109141a02a4277e70e525521bcbdbd8a4d0c1e59a3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d3692d3fa55ae30843c486109141a02a4277e70e525521bcbdbd8a4d0c1e59a3",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d3692d3fa55ae30843c486109141a02a4277e70e525521bcbdbd8a4d0c1e59a3.webp",
+        "sha256": "d3692d3fa55ae30843c486109141a02a4277e70e525521bcbdbd8a4d0c1e59a3",
+        "author": "Hannah Hickli / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/774866646",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/774866646/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Морошка: Лопастные зелёные листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 29,
+      "articleId": "plants-cloudberry",
+      "photoId": 771984744,
+      "exactPhotoMetadata": {
+        "articleId": "plants-cloudberry",
+        "scientificName": "Rubus chamaemorus",
+        "taxonId": 153003,
+        "photoId": 771984744,
+        "photoSource": "https://www.inaturalist.org/photos/771984744",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Мария Ткаченко, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/771984744/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/771984744/original.jpg",
+        "width": 2048,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 29,
+        "description": "Оранжевый плод на живом растении.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "46b60b5abf4485371f031fe57a64fbda2d20f2937a8124a992045e5857e84df9",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "82c575562362e6a3",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-cloudberry",
+        "index": 29,
+        "photoId": 771984744,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1154568,
+        "originalSHA1": "b682b08c7e687061a85825234d9825a4deea5f16",
+        "originalSHA256": "02905e3152088473f694fcc7f4b83783dfcfc4b422716609a80ef6cac7363e4c",
+        "previewDHashDistance": 0,
+        "file": "inat-29.webp",
+        "originalDimensions": [
+          2048,
+          2048
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 488950,
+        "derivativeSha256": "c21d15b2473f5a3b1dce619195bb2bb8c8e895cd367a9e2fa35a1ceee681bb64",
+        "quality": 86,
+        "edge": 1600
+      },
+      "newSHA256": "c21d15b2473f5a3b1dce619195bb2bb8c8e895cd367a9e2fa35a1ceee681bb64",
+      "dHashDistances": [
+        34,
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c21d15b2473f5a3b1dce619195bb2bb8c8e895cd367a9e2fa35a1ceee681bb64.webp",
+        "sha256": "c21d15b2473f5a3b1dce619195bb2bb8c8e895cd367a9e2fa35a1ceee681bb64",
+        "author": "Мария Ткаченко / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/771984744",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/771984744/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Морошка: Оранжевый плод на живом растении.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 35,
+      "articleId": "plants-maple",
+      "photoId": 780279587,
+      "exactPhotoMetadata": {
+        "articleId": "plants-maple",
+        "scientificName": "Acer platanoides",
+        "taxonId": 54763,
+        "photoId": 780279587,
+        "photoSource": "https://www.inaturalist.org/photos/780279587",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Loïc Mathieu, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780279587/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/780279587/original.jpg",
+        "width": 2048,
+        "height": 1542,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 35,
+        "description": "Зелёные листья на ветках.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "3fc2a2a2839a5873fdcee2d5d849c4594ed5beb010a8b46a09ec2f7bf50461ef",
+        "previewDimensions": [
+          500,
+          376
+        ],
+        "previewDHash": "c8c9ccc86a225262",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-maple",
+        "index": 35,
+        "photoId": 780279587,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2298157,
+        "originalSHA1": "a99bb2560b0113b918ac8ae2c858201531f9a90b",
+        "originalSHA256": "147ef6aab583ac38ff559ab0d568e692ff7e1265d0767a95f20100bf9401f63d",
+        "previewDHashDistance": 0,
+        "file": "inat-35.webp",
+        "originalDimensions": [
+          2048,
+          1542
+        ],
+        "derivativeDimensions": [
+          1600,
+          1205
+        ],
+        "derivativeBytes": 369066,
+        "derivativeSha256": "ce70fb1d92afea11e0ffd4a47eca654de41975add68917135972c0beb9c07e99",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ce70fb1d92afea11e0ffd4a47eca654de41975add68917135972c0beb9c07e99",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ce70fb1d92afea11e0ffd4a47eca654de41975add68917135972c0beb9c07e99.webp",
+        "sha256": "ce70fb1d92afea11e0ffd4a47eca654de41975add68917135972c0beb9c07e99",
+        "author": "Loïc Mathieu / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/780279587",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780279587/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клён остролистный: Зелёные листья на ветках.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 38,
+      "articleId": "plants-maple",
+      "photoId": 779854529,
+      "exactPhotoMetadata": {
+        "articleId": "plants-maple",
+        "scientificName": "Acer platanoides",
+        "taxonId": 54763,
+        "photoId": 779854529,
+        "photoSource": "https://www.inaturalist.org/photos/779854529",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779854529/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/779854529/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 38,
+        "description": "Сухой лист на ветке.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "8960bccbb57e7acfd84ea115226491b73a2e552da90552c44f6ceada8f155149",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "989c9c15192d696b",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-maple",
+        "index": 38,
+        "photoId": 779854529,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1511173,
+        "originalSHA1": "85ae7e703f9faf67f176bfc0889f7ec3065fcb5a",
+        "originalSHA256": "76dcef16679c45b85489e7b6fe7e4f462ed5fe229cd5d753daf1610e417f7417",
+        "previewDHashDistance": 0,
+        "file": "inat-38.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 133086,
+        "derivativeSha256": "26b1976f14187eee2cbf51c08d2e13cb7edb3832ada8b90ba0722ccb18917b92",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "26b1976f14187eee2cbf51c08d2e13cb7edb3832ada8b90ba0722ccb18917b92",
+      "dHashDistances": [
+        36,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/26b1976f14187eee2cbf51c08d2e13cb7edb3832ada8b90ba0722ccb18917b92.webp",
+        "sha256": "26b1976f14187eee2cbf51c08d2e13cb7edb3832ada8b90ba0722ccb18917b92",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/779854529",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779854529/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Клён остролистный: Сухой лист на ветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 40,
+      "articleId": "plants-lime",
+      "photoId": 777115720,
+      "exactPhotoMetadata": {
+        "articleId": "plants-lime",
+        "scientificName": "Tilia cordata",
+        "taxonId": 132600,
+        "photoId": 777115720,
+        "photoSource": "https://www.inaturalist.org/photos/777115720",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ayesha Hargey, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/777115720/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/777115720/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 40,
+        "description": "Листья и удлинённые прицветники.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "59fc8c2b364048434e904949b54c36f46fc73aef4fe1eeff4e3fa001f5c58a39",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "eccd8b2eacb145da",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-lime",
+        "index": 40,
+        "photoId": 777115720,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1003328,
+        "originalSHA1": "4f071cd563bfab22025059c19c51501492ad8596",
+        "originalSHA256": "ead0452696f66e9d0f388f22311715faabd795489b2f94b6b0a6bfa22603041b",
+        "previewDHashDistance": 0,
+        "file": "inat-40.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 302320,
+        "derivativeSha256": "53bca985e5da755266407a3a28f37695747975c2e9b7369c9d291a08b9ac66b2",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "53bca985e5da755266407a3a28f37695747975c2e9b7369c9d291a08b9ac66b2",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/53bca985e5da755266407a3a28f37695747975c2e9b7369c9d291a08b9ac66b2.webp",
+        "sha256": "53bca985e5da755266407a3a28f37695747975c2e9b7369c9d291a08b9ac66b2",
+        "author": "Ayesha Hargey / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/777115720",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/777115720/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Липа мелколистная: Листья и удлинённые прицветники.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 41,
+      "articleId": "plants-lime",
+      "photoId": 775719126,
+      "exactPhotoMetadata": {
+        "articleId": "plants-lime",
+        "scientificName": "Tilia cordata",
+        "taxonId": 132600,
+        "photoId": 775719126,
+        "photoSource": "https://www.inaturalist.org/photos/775719126",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) U. Pajari, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/775719126/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/775719126/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 41,
+        "description": "Цветущие ветви дерева.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c7c8de2d31945a67d0aa87805bdc164555d0b3ff19854fb464bca7246b2c11ac",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "776a2da5159697c5",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-lime",
+        "index": 41,
+        "photoId": 775719126,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3004646,
+        "originalSHA1": "de63707717590b6769bba50bf5bf4bfcaaeee0e7",
+        "originalSHA256": "6094be8ba447c43a8b0ef10a30de60d050af0b87bf5bfaa5b4adfb8aa0c24e33",
+        "previewDHashDistance": 0,
+        "file": "inat-41.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1440,
+          1080
+        ],
+        "derivativeBytes": 493686,
+        "derivativeSha256": "69f854591eaa5f06c349aaba9e235492360fe448e934fcec0d568fbba54a25df",
+        "quality": 85,
+        "edge": 1440
+      },
+      "newSHA256": "69f854591eaa5f06c349aaba9e235492360fe448e934fcec0d568fbba54a25df",
+      "dHashDistances": [
+        34,
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/69f854591eaa5f06c349aaba9e235492360fe448e934fcec0d568fbba54a25df.webp",
+        "sha256": "69f854591eaa5f06c349aaba9e235492360fe448e934fcec0d568fbba54a25df",
+        "author": "U. Pajari / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/775719126",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/775719126/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Липа мелколистная: Цветущие ветви дерева.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 45,
+      "articleId": "plants-hazel",
+      "photoId": 780180142,
+      "exactPhotoMetadata": {
+        "articleId": "plants-hazel",
+        "scientificName": "Corylus avellana",
+        "taxonId": 54491,
+        "photoId": 780180142,
+        "photoSource": "https://www.inaturalist.org/photos/780180142",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Karen Fry, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780180142/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/780180142/original.jpg",
+        "width": 1542,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 45,
+        "description": "Свисающая серёжка крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1d8e1abce412f631f7049b77ecb660fcea613c5353189e83b88b7251e2358865",
+        "previewDimensions": [
+          376,
+          500
+        ],
+        "previewDHash": "b8b472707071791d",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "cf973b13469cad754668d0b31e0f5a48c5e5842039424866fc1aee2098187651"
+      },
+      "receipt": {
+        "articleId": "plants-hazel",
+        "index": 45,
+        "photoId": 780180142,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2382812,
+        "originalSHA1": "254e348a002ec084f588af4cf2cc813091be23da",
+        "originalSHA256": "e21bc94acca202708ea21e7374698ea03585baf82aaecf43138e8b6bf7376450",
+        "previewDHashDistance": 0,
+        "file": "inat-45.webp",
+        "originalDimensions": [
+          1542,
+          2048
+        ],
+        "derivativeDimensions": [
+          1205,
+          1600
+        ],
+        "derivativeBytes": 385426,
+        "derivativeSha256": "c0231b29a8ff1b5c32438e5e1cf237890afee9ea926d1369569301ed1765162c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c0231b29a8ff1b5c32438e5e1cf237890afee9ea926d1369569301ed1765162c",
+      "dHashDistances": [
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c0231b29a8ff1b5c32438e5e1cf237890afee9ea926d1369569301ed1765162c.webp",
+        "sha256": "c0231b29a8ff1b5c32438e5e1cf237890afee9ea926d1369569301ed1765162c",
+        "author": "Karen Fry / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/780180142",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780180142/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лещина обыкновенная: Свисающая серёжка крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Independently reviewed common plant galleries with exact original and existing-cover comparisons; no edible claims, collection or current seasonal/location inference. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
