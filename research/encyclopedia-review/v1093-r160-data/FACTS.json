@@ -1,0 +1,243 @@
+{
+  "revision": 160,
+  "facts": [
+    [
+      "mammals-wolverine",
+      "Gulo gulo",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела 65–105 см, масса 9–30 кг; самки обычно мельче.",
+      "https://animaldiversity.org/accounts/Gulo_gulo/"
+    ],
+    [
+      "mammals-wolverine",
+      "Gulo gulo",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Крепкое тело, короткие мощные конечности, по пять пальцев на каждой лапе.",
+      "https://animaldiversity.org/accounts/Gulo_gulo/"
+    ],
+    [
+      "mammals-arctic-fox",
+      "Vulpes lagopus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "В справочнике средняя масса песца указана около 5,2 кг.",
+      "https://animaldiversity.org/accounts/Vulpes_lagopus/"
+    ],
+    [
+      "mammals-arctic-fox",
+      "Vulpes lagopus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Предпочитает мелких млекопитающих, но ест также насекомых, ягоды и падаль.",
+      "https://animaldiversity.org/accounts/Vulpes_lagopus/"
+    ],
+    [
+      "mammals-arctic-fox",
+      "Vulpes lagopus",
+      "MAMMALS",
+      "MAMMAL_HABITAT",
+      "Характерные природные зоны — арктическая и горная тундра.",
+      "https://animaldiversity.org/accounts/Vulpes_lagopus/"
+    ],
+    [
+      "mammal-baikal-seal",
+      "Pusa sibirica",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина взрослой нерпы около 1,3 м.",
+      "https://animaldiversity.org/accounts/Pusa_sibirica/"
+    ],
+    [
+      "mammal-baikal-seal",
+      "Pusa sibirica",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Голова округлая, тело обтекаемой веретенообразной формы.",
+      "https://animaldiversity.org/accounts/Pusa_sibirica/"
+    ],
+    [
+      "mammal-baikal-seal",
+      "Pusa sibirica",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Основу питания составляет рыба, включая голомянок.",
+      "https://animaldiversity.org/accounts/Pusa_sibirica/"
+    ],
+    [
+      "mammal-sable",
+      "Martes zibellina",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела самцов 38–56 см, самок 35–51 см.",
+      "https://animaldiversity.org/accounts/Martes_zibellina/"
+    ],
+    [
+      "mammal-sable",
+      "Martes zibellina",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Оттенок меха у разных подвидов меняется от светло-коричневого до тёмно-бурого.",
+      "https://animaldiversity.org/accounts/Martes_zibellina/"
+    ],
+    [
+      "mammal-sable",
+      "Martes zibellina",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Ест мелких млекопитающих и птиц; при недостатке животной пищи — ягоды и кедровые орехи.",
+      "https://animaldiversity.org/accounts/Martes_zibellina/"
+    ],
+    [
+      "mammal-siberian-chipmunk",
+      "Eutamias sibiricus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина с хвостом 18–25 см.",
+      "https://animaldiversity.org/accounts/Tamias_sibiricus/"
+    ],
+    [
+      "mammal-siberian-chipmunk",
+      "Eutamias sibiricus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "На спине пять тёмных полос, между ними четыре светлые.",
+      "https://animaldiversity.org/accounts/Tamias_sibiricus/"
+    ],
+    [
+      "mammal-siberian-chipmunk",
+      "Eutamias sibiricus",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "В рацион входят семена, грибы, плоды и насекомые.",
+      "https://animaldiversity.org/accounts/Tamias_sibiricus/"
+    ],
+    [
+      "mammal-bobak",
+      "Marmota bobak",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела 49–57,5 см.",
+      "https://animaldiversity.org/accounts/Marmota_bobak/"
+    ],
+    [
+      "mammal-bobak",
+      "Marmota bobak",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Округлое брюхо, короткие ноги и хвост.",
+      "https://animaldiversity.org/accounts/Marmota_bobak/"
+    ],
+    [
+      "mammal-bobak",
+      "Marmota bobak",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Основная пища — дикорастущие степные травы.",
+      "https://animaldiversity.org/accounts/Marmota_bobak/"
+    ],
+    [
+      "mammal-siberian-weasel",
+      "Mustela sibirica",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина тела с головой у самцов 28–39 см, у самок 25–30,5 см.",
+      "https://animaldiversity.org/accounts/Mustela_sibirica/"
+    ],
+    [
+      "mammal-siberian-weasel",
+      "Mustela sibirica",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Спина светло-бурая, низ желтовато-бурый. Кончик хвоста бывает темнее, но не чёрный.",
+      "https://animaldiversity.org/accounts/Mustela_sibirica/"
+    ],
+    [
+      "mammal-gray-marmot",
+      "Marmota baibacina",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Общая длина 59–80,5 см, хвост 13–15 см.",
+      "https://animaldiversity.org/accounts/Marmota_baibacina/"
+    ],
+    [
+      "mammal-gray-marmot",
+      "Marmota baibacina",
+      "MAMMALS",
+      "MAMMAL_DIET",
+      "Питается преимущественно злаками и другими травянистыми растениями.",
+      "https://animaldiversity.org/accounts/Marmota_baibacina/"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "mammals-wolverine",
+      "scientificName": "Gulo gulo",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Gulo_gulo/"
+      ]
+    },
+    {
+      "id": "mammals-arctic-fox",
+      "scientificName": "Vulpes lagopus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Vulpes_lagopus/"
+      ]
+    },
+    {
+      "id": "mammal-baikal-seal",
+      "scientificName": "Pusa sibirica",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Pusa_sibirica/"
+      ]
+    },
+    {
+      "id": "mammal-sable",
+      "scientificName": "Martes zibellina",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Martes_zibellina/"
+      ]
+    },
+    {
+      "id": "mammal-siberian-chipmunk",
+      "scientificName": "Eutamias sibiricus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Tamias_sibiricus/"
+      ]
+    },
+    {
+      "id": "mammal-bobak",
+      "scientificName": "Marmota bobak",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Marmota_bobak/"
+      ]
+    },
+    {
+      "id": "mammal-siberian-weasel",
+      "scientificName": "Mustela sibirica",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Mustela_sibirica/"
+      ]
+    },
+    {
+      "id": "mammal-gray-marmot",
+      "scientificName": "Marmota baibacina",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Marmota_baibacina/"
+      ]
+    }
+  ],
+  "factsTotal": 1375,
+  "photoRecords": 1186,
+  "exactTuples": 1375,
+  "scope": "21 independently verified Animal Diversity Web mammal fields from 24 Codex proposals. NCBI homotypic synonym Tamias sibiricus / Eutamias sibiricus confirms exact chipmunk identity; no specific location, season timing, harvest or targeting.; no exact location, legal, harvest or targeting claims"
+}

@@ -1,0 +1,1 @@
+R160 candidate: 21 independently checked source-scoped descriptive mammal facts for eight cards, including exact synonym confirmation for Siberian chipmunk. 1375 fields, 1186 photographs unchanged. No APK.
