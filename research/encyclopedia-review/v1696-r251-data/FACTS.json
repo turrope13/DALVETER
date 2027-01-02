@@ -1,0 +1,113 @@
+{
+  "revision": 251,
+  "bodies": [
+    {
+      "articleId": "gear-gloves",
+      "oldBodySha": "2848dc00ed83f8c06ee0ccee0506d053c643c8b6976ac9c66deecc63dc88dbd5",
+      "newBodySha": "6c6e7e0e8f1f9254600449dce53a6f306df05b63b597ee9634618bcdec489f8a",
+      "receipt": {
+        "key": "gloves",
+        "url": "https://www.rei.com/learn/expert-advice/snow-gloves-and-mittens--how-to-choose.html?related-style-id=158114",
+        "finalUrl": "https://www.rei.com/learn/expert-advice/snow-gloves-and-mittens--how-to-choose.html?related-style-id=158114",
+        "status": 200,
+        "sha256": "ea4e607b5459b908099ee5e53c3c251c9f84ede3c9b6aab407a2c7a85995018d",
+        "size": 312815
+      }
+    },
+    {
+      "articleId": "gear-sleeping-bag",
+      "oldBodySha": "d779f8e6864aad41a757ffda06b360ac24c29e91626f35ea30e1cf932b6be780",
+      "newBodySha": "60c7ba3ff6ebfcb617195e89782da3a6f5aedd18d4ca7ee0827cfdf74f957a57",
+      "receipt": {
+        "key": "bag",
+        "url": "https://www.rei.com/learn/expert-advice/sleeping-bag-backpacking.html?related-style-id=801839",
+        "finalUrl": "https://www.rei.com/learn/expert-advice/sleeping-bag-backpacking.html?related-style-id=801839",
+        "status": 200,
+        "sha256": "204ea6a550f4b8124c593a0985c799f114e54a82dcc9c4d678f9a6e474222a93",
+        "size": 293653
+      }
+    },
+    {
+      "articleId": "gear-sleeping-pad",
+      "oldBodySha": "b2ef61f23644a15292dd6a735399b4a09920c7dae9f1e04de81330786baaae59",
+      "newBodySha": "24d2a135ce21b72abb398c85572a4f55a63d00de69881bd7ee6918b310fd3da0",
+      "receipt": {
+        "key": "pad",
+        "url": "https://www.rei.com/learn/expert-advice/sleeping-pads.html",
+        "finalUrl": "https://www.rei.com/learn/expert-advice/sleeping-pads.html",
+        "status": 200,
+        "sha256": "efe6a4017b97dd88009d5d97be69a800306cd0382fc7b0d121b72fcbf944848a",
+        "size": 329894
+      }
+    },
+    {
+      "articleId": "guides-birdwatching",
+      "oldBodySha": "0602040d5bd24ec48cf837ab71662c929d5c27471de3258dc9e68cc86fc51dd6",
+      "newBodySha": "0a37ad80c981f0be2ccba9c9d3e27b32fa2f37293645290088e7ad8ade248ad5",
+      "receipt": {
+        "key": "ethics",
+        "url": "https://www.aba.org/aba-code-of-birding-ethics/",
+        "finalUrl": "https://www.aba.org/aba-code-of-birding-ethics/",
+        "status": 200,
+        "sha256": "0168da69df449fcc354e9a2b01460bed0aec9fa0c3bfaa4dc4796c529483ed38",
+        "size": 270751
+      }
+    },
+    {
+      "articleId": "guides-forest-observation",
+      "oldBodySha": "03e04f4381fa4901c3247679c44dd41124b012ad1ec4add19423b271519f6517",
+      "newBodySha": "8d75a8713cfec8875f985c7a30a308c451991deb6d2325e4717d4720759edcc3",
+      "receipt": {
+        "key": "forest",
+        "url": "https://www.nps.gov/choh/learn/education/observation-sheet-nature-writing.htm",
+        "finalUrl": "https://www.nps.gov/choh/learn/education/observation-sheet-nature-writing.htm",
+        "status": 200,
+        "sha256": "c6035e319b4982b20e6db852f83f8a8e6bc17d74396a7de338bf0719f4dd4d02",
+        "size": 38291
+      }
+    },
+    {
+      "articleId": "seasonal-autumn-migration",
+      "oldBodySha": "717383ea4a3937ccc4d2447000b152bcefa12e9b8c0236f17004213d9c8eb79f",
+      "newBodySha": "a7f4b7c643c84016f1d513071ac916acbd16206b0b6aade5551038ad4c75be4f",
+      "receipt": {
+        "key": "checklists",
+        "url": "https://support.ebird.org/en/support/solutions/articles/48000957911-enter-sightings-on-the-ebird-website",
+        "finalUrl": "https://support.ebird.org/en/support/solutions/articles/48000957911-enter-sightings-on-the-ebird-website",
+        "status": 200,
+        "sha256": "daf6b717085aef7a3912a00e6d422a084efafee46277fdb47ef101e45f823c99",
+        "size": 37654
+      }
+    },
+    {
+      "articleId": "seasonal-spring-birds",
+      "oldBodySha": "3fff14f826615a33e98d2c445c3dc116de00d26b317b16cec67b578001becb67",
+      "newBodySha": "80a67e64cbc3cb8b2c51e96ad006f82c4ad0ed9fc3b9a25bf02d036a35af3b00",
+      "receipt": {
+        "key": "ethics",
+        "url": "https://www.aba.org/aba-code-of-birding-ethics/",
+        "finalUrl": "https://www.aba.org/aba-code-of-birding-ethics/",
+        "status": 200,
+        "sha256": "0168da69df449fcc354e9a2b01460bed0aec9fa0c3bfaa4dc4796c529483ed38",
+        "size": 270751
+      }
+    },
+    {
+      "articleId": "seasonal-winter-daylight",
+      "oldBodySha": "71855fcd5de6ea524bdb9d86f91b3bd0b65ec4b8a1285bebfe503b47898e7615",
+      "newBodySha": "ad7419d31a325f17f47e066ec4919c428a153c8d6006bd51d58c75a7cf1932de",
+      "receipt": {
+        "key": "daylight",
+        "url": "https://www.nps.gov/articles/backpackingak.htm",
+        "finalUrl": "https://www.nps.gov/articles/backpackingak.htm",
+        "status": 200,
+        "sha256": "daf1a7193ed6625eeeab02ae221efa63918bb234969d1435d5e945df9290ff89",
+        "size": 54213
+      }
+    }
+  ],
+  "domainBindings": 2182,
+  "photoRecords": 1587,
+  "catalogSHA256": "0a24f25a5f52db70bf2202998fec6f20fc406020342d71dbcdbfb5e977e07b3f",
+  "scope": "Eight distinct source-backed structured practical, gear and seasonal cards. No geographic timing, capture guidance, status upgrade or medical claims, source status unchanged."
+}

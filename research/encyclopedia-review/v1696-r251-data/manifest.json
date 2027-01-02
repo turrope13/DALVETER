@@ -1,0 +1,47 @@
+{
+  "revision": 251,
+  "baseRevision": 250,
+  "baseCommit": "837b2399d0135c10e4f71cdaa78a5f33af09c1e6",
+  "sha256": "f07dcf95749ecc18ec268b4b9fd508fde7b77ad8d856c15ddde049992a645794",
+  "size": 701289,
+  "oldSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "5c796d50af70d11a7084387783a7edc2e8091f606a2cb601a83d93692b73bf60",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "51ad254f45e7de9f96b099a1cbc52bc898486913f6a2ca9430bc33c25487ac32",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "8bedf8319c333b3469add6aa3d4cf6058a77ffe565e8f22f3dcf15d5f7aac604",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "280bd88cc37d0a3bee6737fdb616150fc31b98dbd9117286e7d483254d3f5be4",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "75aa0f83bea583222f3254c515353ee50e35a6f884f50ed27d45d6172095094a",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "5c4aa0bc1e254ca2d623f63716040b38f8d94b9499bac46e4d35f607a02bdd90",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "10283df692af0705decaec26431f4ce124d869a02daf48a07e0bab6484ea077c",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "d79aec4039954359d4cb1458087c323c92e4c63ecfe3ddb874836889b190c40a",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "db7b66fccb2a499f45bd4cc868688e258e1f745bfc2288070595dec44d14ac57",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "f3757216c73de3f4ef8297e89e6d316a89cbc15168dec33776beb61441449e4f",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "b7713a896b287cae919882a4b938838e952ebafaa5ca965938d8577688dcea2d",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "796c82d3c561400af8c801eea1230f676410627d7231e4c7f10e817a1eaf5dbb"
+  },
+  "newSha256": {
+    "app/src/main/assets/knowledge/catalog-v1.json": "0a24f25a5f52db70bf2202998fec6f20fc406020342d71dbcdbfb5e977e07b3f",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDomainProfiles.kt": "3a73dd135deb065b8ccebd06446d0b10f2b44045fe2cadfee86712abc1ede509",
+    "app/src/main/java/ru/dikora/app/ui/screens/ReleaseV109NatureReview.kt": "6c6a5f0de4c267210fba165ad2b86b21eefee760e984ddeca20cf3c24747c1ba",
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002ModelsTest.kt": "6d188c3336adc07ca1b6d139ad2148068652499225097c21a4ba0c5cd0f393a0",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt": "22516014d1e62299fdbaa5b5d2fb458c8f4539c0cf4716cafa401e94efc2d985",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR59BundledPhotosTest.kt": "91243d3cf90963bac77784fb1cca244fea69372b0e4b49bf834a998b8215fe6f",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR62PhotoIdentityV454Test.kt": "dde6025d40ade884412cb7e2656299b8c85949c970bb9a0f89fea795fb09cb0f",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeR64PhotoAdmissionV490Test.kt": "4bb8582aadc8e2b14d5ceed9b7997afa12bf7e5484741dbd2e44acccac1517df",
+    "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRussianSearchRegressionTest.kt": "79ca6bee3cd26228be3f8d924a9e3a07bfea35a2fff3c80ebfe15b3a48b65e16",
+    "app/src/test/java/ru/dikora/app/ui/ReleaseV109NatureReviewTest.kt": "1d1f3bf42a3e9a5bd676b107df1cb0d98eabd1d570a74ebfdee8c6b35fd82b9f",
+    "app/src/test/java/ru/dikora/app/ui/screens/EncyclopediaInterfacePreviewV505Test.kt": "944605abcdb2ab3594bf985bc3d7411f74317562870ba6eb0683ab4729caf931",
+    "scripts/knowledge/test_encyclopedia_a002_routes.py": "3d279dcf7a98b4239c82e07243a92281973da702199abf1265f6d33b697691bf"
+  },
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 680000,
+      "sha256": "94879819a7695ee65aaba4e27a56f1f834ff5875d8914776f73b592a04d6d352"
+    },
+    {
+      "name": "part-01.bin",
+      "size": 21289,
+      "sha256": "df398540a0e83d6ebfde683580ffca1bcd9ae601b377f3f40f9153e47ed5903e"
+    }
+  ]
+}
