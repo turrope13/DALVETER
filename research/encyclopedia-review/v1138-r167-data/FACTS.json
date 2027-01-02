@@ -1,0 +1,308 @@
+{
+  "revision": 167,
+  "photos": 1213,
+  "covers": 903,
+  "factsTotal": 1401,
+  "photoCounts": {
+    "3": 111,
+    "2": 88,
+    "1": 704,
+    "0": 105
+  },
+  "photoRecords": [
+    {
+      "key": "work-00",
+      "articleId": "fungi-saffron-milkcap",
+      "sourceRevision": 1150473736,
+      "originalSHA1": "b024529b522e21ff8b2db77623ec56797ec9e633",
+      "originalSHA256": "8e334177842f7202cfd7b590bfcc9e2f402ae74370889339678516e26c3e3b4a",
+      "originalBytes": 417194,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "9c7515477e065f26cd68a379b3478341b8f934066979fb25a69ddfc93a872c8a",
+      "bytes": 288232,
+      "dimensions": [
+        1600,
+        1436
+      ],
+      "dHashDistances": [
+        40
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9c7515477e065f26cd68a379b3478341b8f934066979fb25a69ddfc93a872c8a.webp",
+        "sha256": "9c7515477e065f26cd68a379b3478341b8f934066979fb25a69ddfc93a872c8a",
+        "author": "Eleassar / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lactarius_deliciosus_-_lying.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/Lactarius_deliciosus_-_lying.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Рыжик настоящий: шляпка снизу, пластинки и ножка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/d84c9949fbdd22b3c04b91cc1d9aa8da8a23fbd053dcaeca74d5ad607f516066.webp",
+            "sha256": "d84c9949fbdd22b3c04b91cc1d9aa8da8a23fbd053dcaeca74d5ad607f516066",
+            "author": "Eleassar / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lactarius_deliciosus_-_top_view.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Lactarius_deliciosus_-_top_view.jpg",
+            "license": "CC-BY-SA-3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "description": "Рыжик настоящий: поверхность шляпки и углубление в центре.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "work-01",
+      "articleId": "fungi-saffron-milkcap",
+      "sourceRevision": 1298989221,
+      "originalSHA1": "06946d4deee3febfaebf118a70dd307aca497c39",
+      "originalSHA256": "095ac3caa870d05c9f8a46552daa2eeb85498b1342b10f109554249e15ed0e3f",
+      "originalBytes": 446365,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d84c9949fbdd22b3c04b91cc1d9aa8da8a23fbd053dcaeca74d5ad607f516066",
+      "bytes": 249878,
+      "dimensions": [
+        1600,
+        1495
+      ],
+      "dHashDistances": [
+        42,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d84c9949fbdd22b3c04b91cc1d9aa8da8a23fbd053dcaeca74d5ad607f516066.webp",
+        "sha256": "d84c9949fbdd22b3c04b91cc1d9aa8da8a23fbd053dcaeca74d5ad607f516066",
+        "author": "Eleassar / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lactarius_deliciosus_-_top_view.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Lactarius_deliciosus_-_top_view.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Рыжик настоящий: поверхность шляпки и углубление в центре.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "work-02",
+      "articleId": "plants-baneberry",
+      "sourceRevision": 1031400438,
+      "originalSHA1": "2cbb08170373de29f90e54072e38ac2f7789ac2a",
+      "originalSHA256": "0582f6553bf3dd85776a975a50aee56fb1cdd3b9589ee2a77bf4c7dce357acbd",
+      "originalBytes": 2182336,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e5b7404ddc10c3fb7a56d385df05b424bb41a801defbff7e20ff5507690d879a",
+      "bytes": 204554,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "dHashDistances": [
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e5b7404ddc10c3fb7a56d385df05b424bb41a801defbff7e20ff5507690d879a.webp",
+        "sha256": "e5b7404ddc10c3fb7a56d385df05b424bb41a801defbff7e20ff5507690d879a",
+        "author": "Robert Flogaus-Faust / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Actaea_spicata_2_RF.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Actaea_spicata_2_RF.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "description": "Воронец колосистый: белые цветки и зубчатые листочки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/0fc7c649674e0b57ad5023222146db2ec19a11f2964f8bbb9ca23f1024bdc1f9.webp",
+            "sha256": "0fc7c649674e0b57ad5023222146db2ec19a11f2964f8bbb9ca23f1024bdc1f9",
+            "author": "Andrea Moro / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Actaea_spicata_fruit_(02).jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Actaea_spicata_fruit_%2802%29.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "description": "Воронец колосистый: молодые плоды и листья.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "work-03",
+      "articleId": "plants-baneberry",
+      "sourceRevision": 781452083,
+      "originalSHA1": "acf6360a56dac28c68292743d7420999ebb7e760",
+      "originalSHA256": "250b79af98104ef6996110cf152e19a860c1ac6ca5ce8f357e8bca1b49b78459",
+      "originalBytes": 686000,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "0fc7c649674e0b57ad5023222146db2ec19a11f2964f8bbb9ca23f1024bdc1f9",
+      "bytes": 272532,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "dHashDistances": [
+        35,
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0fc7c649674e0b57ad5023222146db2ec19a11f2964f8bbb9ca23f1024bdc1f9.webp",
+        "sha256": "0fc7c649674e0b57ad5023222146db2ec19a11f2964f8bbb9ca23f1024bdc1f9",
+        "author": "Andrea Moro / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Actaea_spicata_fruit_(02).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Actaea_spicata_fruit_%2802%29.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Воронец колосистый: молодые плоды и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "work-04",
+      "articleId": "plants-angelica",
+      "sourceRevision": 1294491258,
+      "originalSHA1": "a3dbd209adc599b12079c9805b1c60b6491b8259",
+      "originalSHA256": "09fa1537a8a22826fcec8d6fb583e03c26e7de53f1cd80dbb08f649167910183",
+      "originalBytes": 3519501,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "d3eb16fdc07488f4f626c61c5d0d6c2c71088e42eac68caf93d5e351463fd4fa",
+      "bytes": 484204,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d3eb16fdc07488f4f626c61c5d0d6c2c71088e42eac68caf93d5e351463fd4fa.webp",
+        "sha256": "d3eb16fdc07488f4f626c61c5d0d6c2c71088e42eac68caf93d5e351463fd4fa",
+        "author": "Meneerke bloem / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angelica_sylvestris_002.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Angelica_sylvestris_002.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Пример вида: дягиль лесной (Angelica sylvestris). Светлые соцветия.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/c7ae26ebdb9cb4728def884a86aa802ac839ae270bd729827f5d8e6dc1fd96a4.webp",
+            "sha256": "c7ae26ebdb9cb4728def884a86aa802ac839ae270bd729827f5d8e6dc1fd96a4",
+            "author": "Michel Langeveld / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angelica_sylvestris_149399655.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Angelica_sylvestris_149399655.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "description": "Пример вида: дягиль лесной (Angelica sylvestris). Разворачивающееся соцветие.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "work-05",
+      "articleId": "plants-angelica",
+      "sourceRevision": 1032193548,
+      "originalSHA1": "3669f5ac00336195cd0eabc68ba3013e74e1a4a5",
+      "originalSHA256": "080ab5a3a2abdc73efafa7eea2a91a5f420bdbae7bfc4ec2bfd0745885259388",
+      "originalBytes": 466636,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "c7ae26ebdb9cb4728def884a86aa802ac839ae270bd729827f5d8e6dc1fd96a4",
+      "bytes": 469618,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "dHashDistances": [
+        32,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c7ae26ebdb9cb4728def884a86aa802ac839ae270bd729827f5d8e6dc1fd96a4.webp",
+        "sha256": "c7ae26ebdb9cb4728def884a86aa802ac839ae270bd729827f5d8e6dc1fd96a4",
+        "author": "Michel Langeveld / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angelica_sylvestris_149399655.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Angelica_sylvestris_149399655.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description": "Пример вида: дягиль лесной (Angelica sylvestris). Разворачивающееся соцветие.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "retired": [
+    {
+      "articleId": "fungi-saffron-milkcap",
+      "assetPath": "knowledge/photos/ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34.webp",
+      "sha256": "ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34",
+      "credit": {
+        "author": "Marc Serra",
+        "sourceUrl": "https://commons.wikimedia.org/?curid=31095831",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Lactarius_deliciosus_%28il%C2%B7lustraci%C3%B3_cient%C3%ADfica%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "description": "Рыжик настоящий. Научная иллюстрация Марка Серры из Wikimedia Commons.",
+        "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+        "identityReviewed": true,
+        "assetPath": "knowledge/photos/ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34.webp",
+        "sha256": "ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34"
+      },
+      "priorDimensions": [
+        768,
+        1024
+      ],
+      "reason": "Illustration, not a photograph; replaced by two authenticated genuine photos"
+    },
+    {
+      "articleId": "plants-baneberry",
+      "assetPath": "knowledge/photos/bfb6256584afb989b5448742be246de4c059973d176f0e3a7abdb1bc75cc3558.webp",
+      "sha256": "bfb6256584afb989b5448742be246de4c059973d176f0e3a7abdb1bc75cc3558",
+      "credit": {
+        "author": "Otto Wilhelm Thomé · Flora von Deutschland, Österreich und der Schweiz (1885)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Actaea_spicata0.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Illustration_Actaea_spicata0.jpg",
+        "license": "Public-domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "description": "Воронец колосистый. Actaea spicata. Файл Wikimedia «Illustration_Actaea_spicata0.jpg».",
+        "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
+        "identityReviewed": true,
+        "sha256": "bfb6256584afb989b5448742be246de4c059973d176f0e3a7abdb1bc75cc3558",
+        "assetPath": "knowledge/photos/bfb6256584afb989b5448742be246de4c059973d176f0e3a7abdb1bc75cc3558.webp"
+      },
+      "priorDimensions": [
+        672,
+        1024
+      ],
+      "reason": "Illustration, not a photograph; replaced by two authenticated genuine photos"
+    },
+    {
+      "articleId": "plants-angelica",
+      "assetPath": "knowledge/photos/d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91.webp",
+      "sha256": "d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91",
+      "credit": {
+        "author": "Otto Wilhelm Thomé · Flora von Deutschland, Österreich und der Schweiz (1885)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Angelica_silvestris0.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Illustration_Angelica_silvestris0.jpg",
+        "license": "Public-domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "description": "Дягили. Angelica sylvestris. Файл Wikimedia «Illustration Angelica silvestris0.jpg».",
+        "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
+        "identityReviewed": true,
+        "sha256": "d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91",
+        "assetPath": "knowledge/photos/d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91.webp"
+      },
+      "priorDimensions": [
+        630,
+        1024
+      ],
+      "reason": "Illustration, not a photograph; replaced by two authenticated genuine photos"
+    }
+  ],
+  "metadataProof": "Six exact source metadata rows; same host/path and tracking-query-only differences, V1129 verified.json f33da0d38df70ca0c2aa0e4aa89b3ed167a281b597d55459f3563d7e516f04d2"
+}
