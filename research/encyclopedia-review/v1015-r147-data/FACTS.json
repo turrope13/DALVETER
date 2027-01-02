@@ -1,0 +1,1231 @@
+{
+  "revision": 147,
+  "photos": 1128,
+  "covers": 878,
+  "factsTotal": 1264,
+  "photoCounts": {
+    "3": 92,
+    "2": 66,
+    "1": 720,
+    "0": 130
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "ru-gbif-7795888",
+      "photoId": 78739735,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-7795888",
+        "scientificName": "Triticum aestivum",
+        "taxonId": 64161,
+        "photoId": 78739735,
+        "photoSource": "https://www.inaturalist.org/photos/78739735",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Юлия Медведько, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/78739735/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/78739735/original.jpeg",
+        "width": 1537,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Зелёные колосья крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "295102cb43a13ec6a05fade76739e46bb76c26c0c8cd729f3ae8fb6e8a4670da",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "3d2fe75f3b6b7be7",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-7795888",
+        "index": 0,
+        "photoId": 78739735,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1505952,
+        "originalSHA1": "144741913cd0917443d0c84929cf603732bfbe5c",
+        "originalSHA256": "985d6c9ccc5925bfbc2a225cf6499427646176f02bb971df7ea8525940bb8833",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          1537,
+          2048
+        ],
+        "derivativeDimensions": [
+          1201,
+          1600
+        ],
+        "derivativeBytes": 136482,
+        "derivativeSha256": "7a13464ecc46bd4e6f47954de0ea65a3ccb3b682d9221730a38cf80a5d2165f7",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "7a13464ecc46bd4e6f47954de0ea65a3ccb3b682d9221730a38cf80a5d2165f7",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/7a13464ecc46bd4e6f47954de0ea65a3ccb3b682d9221730a38cf80a5d2165f7.webp",
+        "sha256": "7a13464ecc46bd4e6f47954de0ea65a3ccb3b682d9221730a38cf80a5d2165f7",
+        "author": "Юлия Медведько / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/78739735",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/78739735/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пшеница мягкая: Зелёные колосья крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/eacd98d2de958e0f660c0e9a9c45573e11ca124257c818df0c4d8fd6cd9ba152.webp",
+            "sha256": "eacd98d2de958e0f660c0e9a9c45573e11ca124257c818df0c4d8fd6cd9ba152",
+            "author": "Автор не указан в метаданных CC0 / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/49680227",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/49680227/original.jpg",
+            "license": "CC0-1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "description": "Пшеница мягкая: Сухие зрелые колосья.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "ru-gbif-5290299",
+      "photoId": 179521155,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5290299",
+        "scientificName": "Elymus repens",
+        "taxonId": 60284,
+        "photoId": 179521155,
+        "photoSource": "https://www.inaturalist.org/photos/179521155",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/179521155/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/179521155/original.jpg",
+        "width": 1371,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Колоски крупным планом.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "db10cc7443375d648cbe3e1c42ed4121526ca65b771a590e5b42763d5728fe5b",
+        "previewDimensions": [
+          335,
+          500
+        ],
+        "previewDHash": "0e1e0e3a74d4b1c2",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5290299",
+        "index": 1,
+        "photoId": 179521155,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 715396,
+        "originalSHA1": "01e33174d53ede54cd747c4af2158c1b33e235a8",
+        "originalSHA256": "fc7d812794cab8cdebbaa3e5f92f60ff1a49b0c803c8260e46fc39bf7f92ab14",
+        "previewDHashDistance": 2,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          1371,
+          2048
+        ],
+        "derivativeDimensions": [
+          1071,
+          1600
+        ],
+        "derivativeBytes": 121184,
+        "derivativeSha256": "1d88a512386557effe89dd4537b2cb030c994287af5c6a42fa83786378e9c0d4",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1d88a512386557effe89dd4537b2cb030c994287af5c6a42fa83786378e9c0d4",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/1d88a512386557effe89dd4537b2cb030c994287af5c6a42fa83786378e9c0d4.webp",
+        "sha256": "1d88a512386557effe89dd4537b2cb030c994287af5c6a42fa83786378e9c0d4",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/179521155",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/179521155/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пырей ползучий: Колоски крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/dbe501425cb9401173a34c4bdc3c3550f488878332620059592bcc09bf8224e9.webp",
+            "sha256": "dbe501425cb9401173a34c4bdc3c3550f488878332620059592bcc09bf8224e9",
+            "author": "Автор не указан в метаданных CC0 / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/8557433",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/8557433/original.jpg",
+            "license": "CC0-1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "description": "Пырей ползучий: Колос на фоне ладони для масштаба.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "ru-gbif-3001244",
+      "photoId": 734589559,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3001244",
+        "scientificName": "Malus domestica",
+        "taxonId": 469472,
+        "photoId": 734589559,
+        "photoSource": "https://www.inaturalist.org/photos/734589559",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/734589559/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/734589559/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Зелёные плоды и листья на ветвях.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9212260fddb907705b07b3b5e43ba5abf01489be2540b810025c1be5adcd2e27",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "5f6733333b1898b9",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3001244",
+        "index": 2,
+        "photoId": 734589559,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 905337,
+        "originalSHA1": "102b87c9d0e59c1b24f98308a4db33152939b88f",
+        "originalSHA256": "8252585494288115353b9c00e1e79c88d74267b7564c5d67facb978986d949f0",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 432766,
+        "derivativeSha256": "06febbe82a8aa1b91329c9fcf9e971980ecf6f676be521c7cb170f082d709d52",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "06febbe82a8aa1b91329c9fcf9e971980ecf6f676be521c7cb170f082d709d52",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/06febbe82a8aa1b91329c9fcf9e971980ecf6f676be521c7cb170f082d709d52.webp",
+        "sha256": "06febbe82a8aa1b91329c9fcf9e971980ecf6f676be521c7cb170f082d709d52",
+        "author": "zebedeugalinha / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/734589559",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/734589559/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Яблоня домашняя: Зелёные плоды и листья на ветвях.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/086d775668aeaafc90492ea603c226a0d5298fb85e77dc3e707d508b64f45e1a.webp",
+            "sha256": "086d775668aeaafc90492ea603c226a0d5298fb85e77dc3e707d508b64f45e1a",
+            "author": "Alexander Dubynin / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/491893168",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/491893168/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Яблоня домашняя: Розовато-белый цветок.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "ru-gbif-3033129",
+      "photoId": 190058991,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3033129",
+        "scientificName": "Thalictrum minus",
+        "taxonId": 169662,
+        "photoId": 190058991,
+        "photoSource": "https://www.inaturalist.org/photos/190058991",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Иван Ковтун Ivan Kovtun, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/190058991/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/190058991/original.jpeg",
+        "width": 2048,
+        "height": 1893,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Бутоны и рассечённые листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "274314d3f290040df3fdaa2301b3aaa255aac4b004b542c3eabb30bdf71d52c5",
+        "previewDimensions": [
+          500,
+          462
+        ],
+        "previewDHash": "5933672da8931766",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3033129",
+        "index": 3,
+        "photoId": 190058991,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1876713,
+        "originalSHA1": "6e1520725b6959b2d322d913794beb5a17854a72",
+        "originalSHA256": "7dc63275621b1235dc6690c1e974e7b2c82960cab21cf51e58157fdd291ea6d9",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1893
+        ],
+        "derivativeDimensions": [
+          1600,
+          1479
+        ],
+        "derivativeBytes": 172726,
+        "derivativeSha256": "536b64fa5a5f8c2226db0a3dba4c45987398bcb7a226a840862b977bd283f6a6",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "536b64fa5a5f8c2226db0a3dba4c45987398bcb7a226a840862b977bd283f6a6",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/536b64fa5a5f8c2226db0a3dba4c45987398bcb7a226a840862b977bd283f6a6.webp",
+        "sha256": "536b64fa5a5f8c2226db0a3dba4c45987398bcb7a226a840862b977bd283f6a6",
+        "author": "Иван Ковтун Ivan Kovtun / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/190058991",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/190058991/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Василисник малый: Бутоны и рассечённые листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/60c46319f1797c45e0cb3f195a0a9c0aab3d1ae09d1a8a9a099f389fa53313c0.webp",
+            "sha256": "60c46319f1797c45e0cb3f195a0a9c0aab3d1ae09d1a8a9a099f389fa53313c0",
+            "author": "Repina Tatyana / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/45928266",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/45928266/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Василисник малый: Разветвлённое соцветие и листья.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "ru-gbif-8059811",
+      "photoId": 388363384,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-8059811",
+        "scientificName": "Deschampsia cespitosa",
+        "taxonId": 76639,
+        "photoId": 388363384,
+        "photoSource": "https://www.inaturalist.org/photos/388363384",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Étienne Léveillé-Bourret, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/388363384/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/388363384/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 4,
+        "description": "Куртина злака на каменистом грунте.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "0afd823f5dcd8ba0600c843ebd726c6811dea40f65039d01db353b33a392bd11",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "f8a1c74164ba4289",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-8059811",
+        "index": 4,
+        "photoId": 388363384,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2239507,
+        "originalSHA1": "7e2f91fe33d0dda6a68758d78500721183c84348",
+        "originalSHA256": "e17510035997f2de0f4bf669fc1114084a67e91a13e6a15e2b69919303c9753e",
+        "previewDHashDistance": 0,
+        "file": "inat-04.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          864,
+          1152
+        ],
+        "derivativeBytes": 494118,
+        "derivativeSha256": "76b352660be881628a8b4566f6ad2e6df2e66985c888fce7d27d2ce4235c8006",
+        "quality": 87,
+        "edge": 1152
+      },
+      "newSHA256": "76b352660be881628a8b4566f6ad2e6df2e66985c888fce7d27d2ce4235c8006",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/76b352660be881628a8b4566f6ad2e6df2e66985c888fce7d27d2ce4235c8006.webp",
+        "sha256": "76b352660be881628a8b4566f6ad2e6df2e66985c888fce7d27d2ce4235c8006",
+        "author": "Étienne Léveillé-Bourret / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/388363384",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/388363384/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Луговик дернистый: Куртина злака на каменистом грунте.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1e2cd73b172f0daf10085be191e0717e05cabb08728962c3c864cf0470ce08ed.webp",
+            "sha256": "1e2cd73b172f0daf10085be191e0717e05cabb08728962c3c864cf0470ce08ed",
+            "author": "Matt Lavin / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/156515221",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/156515221/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Луговик дернистый: Куртина с соцветиями.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "ru-gbif-3140490",
+      "photoId": 223832752,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3140490",
+        "scientificName": "Lactuca serriola",
+        "taxonId": 53107,
+        "photoId": 223832752,
+        "photoSource": "https://www.inaturalist.org/photos/223832752",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/223832752/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/223832752/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Плодоносящие корзинки с летучками.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "8ba11d94840c41bf7a61ef3983e3c37c8355442ad92a54c077dcd3ca8801320d",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "a68060daeeea1844",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3140490",
+        "index": 5,
+        "photoId": 223832752,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 849008,
+        "originalSHA1": "2bcca3a93f663d561f6956f85a00447c8a2a5221",
+        "originalSHA256": "228ebb76c3b87f6f102bb976fc33988e03b99c0d03351d2564ae00700ee0be85",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 281774,
+        "derivativeSha256": "63cbd22269d9c422ab1917a19b8c4b70734e984ad0e787c864a1e6a150b84bab",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "63cbd22269d9c422ab1917a19b8c4b70734e984ad0e787c864a1e6a150b84bab",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/63cbd22269d9c422ab1917a19b8c4b70734e984ad0e787c864a1e6a150b84bab.webp",
+        "sha256": "63cbd22269d9c422ab1917a19b8c4b70734e984ad0e787c864a1e6a150b84bab",
+        "author": "Sandy Wolkenberg / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/223832752",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/223832752/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Латук компасный: Плодоносящие корзинки с летучками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "ru-gbif-3117449",
+      "photoId": 138427603,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3117449",
+        "scientificName": "Erigeron annuus",
+        "taxonId": 76897,
+        "photoId": 138427603,
+        "photoSource": "https://www.inaturalist.org/photos/138427603",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/138427603/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/138427603/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Белые соцветия с жёлтой серединой.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "67f956a70f87bd9ee8e7621e50ed2c2c19c6e5ac9aedd33f487e9012b5e7b2bb",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "23e2846831313038",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3117449",
+        "index": 6,
+        "photoId": 138427603,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1106305,
+        "originalSHA1": "842a78dd80723e76593f784aafb52e50daeb55f2",
+        "originalSHA256": "f25ed9f59e50dcc36e30045e9c391c22fabfc20cae321a3759cfe4864c078128",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 405286,
+        "derivativeSha256": "f19e538153a63c2907e081383c886783f3241819b8f97712288137296f988c70",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f19e538153a63c2907e081383c886783f3241819b8f97712288137296f988c70",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/f19e538153a63c2907e081383c886783f3241819b8f97712288137296f988c70.webp",
+        "sha256": "f19e538153a63c2907e081383c886783f3241819b8f97712288137296f988c70",
+        "author": "Sandy Wolkenberg / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/138427603",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/138427603/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Мелколепестник однолетний: Белые соцветия с жёлтой серединой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/ca6fcf56a0a6f3e4b3b817510db41b63dfce5ca69e9960eecb2e50a2b8eb057d.webp",
+            "sha256": "ca6fcf56a0a6f3e4b3b817510db41b63dfce5ca69e9960eecb2e50a2b8eb057d",
+            "author": "Tom Scavo / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/349539636",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/349539636/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Мелколепестник однолетний: Листья прикорневой розетки.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "ru-gbif-2889262",
+      "photoId": 89815742,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2889262",
+        "scientificName": "Persicaria lapathifolia",
+        "taxonId": 63886,
+        "photoId": 89815742,
+        "photoSource": "https://www.inaturalist.org/photos/89815742",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ryan Donnelly, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/89815742/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/89815742/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Узкое соцветие крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "8c1fa692af086e73adc78d71db7ab33c5fe1fa5dc0f935bc3dc94a9686374a28",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "e2f3faced1b19160",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2889262",
+        "index": 8,
+        "photoId": 89815742,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 577867,
+        "originalSHA1": "dc4088e0195597a53023754e4dcae3f1344704c5",
+        "originalSHA256": "ec3b6498c9170cc54311fb363ecfaf33a28c3b119a548ad637d5f8106e375e53",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 136538,
+        "derivativeSha256": "195f6907a561943c02e7733685a9bbb93ca40ed17814bcc6bb0dce5be88f577b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "195f6907a561943c02e7733685a9bbb93ca40ed17814bcc6bb0dce5be88f577b",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/195f6907a561943c02e7733685a9bbb93ca40ed17814bcc6bb0dce5be88f577b.webp",
+        "sha256": "195f6907a561943c02e7733685a9bbb93ca40ed17814bcc6bb0dce5be88f577b",
+        "author": "Ryan Donnelly / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/89815742",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/89815742/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Горец развесистый: Узкое соцветие крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 10,
+      "articleId": "ru-gbif-7339315",
+      "photoId": 94064851,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-7339315",
+        "scientificName": "Chrysosplenium alternifolium",
+        "taxonId": 133031,
+        "photoId": 94064851,
+        "photoSource": "https://www.inaturalist.org/photos/94064851",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Oleksii Vasyliuk, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/94064851/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/94064851/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "description": "Жёлто-зелёные цветки и прицветники.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "01fc5907b61c7a2807cdf8efc269135eab6020a6ab8ddedfe795f1cc9b073638",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "83926838c84c3071",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-7339315",
+        "index": 10,
+        "photoId": 94064851,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 647937,
+        "originalSHA1": "3a96ee4e3417d62595555a0c36154c9486eabe25",
+        "originalSHA256": "880468c535d033603a65cacc20236b43dc09342bcba04e30a17f18b599c06156",
+        "previewDHashDistance": 0,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 179642,
+        "derivativeSha256": "874cd47c285ee2fdb8e601ee6e92c83f9a6038e5431984bf4594f7355679a300",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "874cd47c285ee2fdb8e601ee6e92c83f9a6038e5431984bf4594f7355679a300",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/874cd47c285ee2fdb8e601ee6e92c83f9a6038e5431984bf4594f7355679a300.webp",
+        "sha256": "874cd47c285ee2fdb8e601ee6e92c83f9a6038e5431984bf4594f7355679a300",
+        "author": "Oleksii Vasyliuk / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/94064851",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/94064851/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Селезеночник очереднолистный: Жёлто-зелёные цветки и прицветники.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1b455c69c34cf0495832a7af9190623807a09eda101cd113d28f306e4e2803d8.webp",
+            "sha256": "1b455c69c34cf0495832a7af9190623807a09eda101cd113d28f306e4e2803d8",
+            "author": "Chris Ecroyd / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/40258370",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/40258370/original.jpeg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Селезеночник очереднолистный: Цветки и плоды крупным планом.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "ru-gbif-7795888",
+      "photoId": 49680227,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-7795888",
+        "scientificName": "Triticum aestivum",
+        "taxonId": 64161,
+        "photoId": 49680227,
+        "photoSource": "https://www.inaturalist.org/photos/49680227",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/49680227/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/49680227/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Сухие зрелые колосья.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "1fb7be52011494e88629621f05fa803881082eaf224f9b56fc37712aff6ae018",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "62a62938ece86ad9",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-7795888",
+        "index": 11,
+        "photoId": 49680227,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1781246,
+        "originalSHA1": "584742c680619a9829a36cef37df5a9f4f14da87",
+        "originalSHA256": "251cee0b7e2423bfa25a3634e393576be25907b803dba82c267caeaa09fca8d0",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1080,
+          1440
+        ],
+        "derivativeBytes": 472606,
+        "derivativeSha256": "eacd98d2de958e0f660c0e9a9c45573e11ca124257c818df0c4d8fd6cd9ba152",
+        "quality": 86,
+        "edge": 1440
+      },
+      "newSHA256": "eacd98d2de958e0f660c0e9a9c45573e11ca124257c818df0c4d8fd6cd9ba152",
+      "dHashDistances": [
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/eacd98d2de958e0f660c0e9a9c45573e11ca124257c818df0c4d8fd6cd9ba152.webp",
+        "sha256": "eacd98d2de958e0f660c0e9a9c45573e11ca124257c818df0c4d8fd6cd9ba152",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/49680227",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/49680227/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Пшеница мягкая: Сухие зрелые колосья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 12,
+      "articleId": "ru-gbif-5290299",
+      "photoId": 8557433,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-5290299",
+        "scientificName": "Elymus repens",
+        "taxonId": 60284,
+        "photoId": 8557433,
+        "photoSource": "https://www.inaturalist.org/photos/8557433",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/8557433/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/8557433/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 12,
+        "description": "Колос на фоне ладони для масштаба.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "2417303150e802d49a5c553d8541bf284bbbfc85efd5de1467a257c6ecb21dbc",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "0a0e8d9c94342f0a",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5290299",
+        "index": 12,
+        "photoId": 8557433,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 875714,
+        "originalSHA1": "1c2bcfa198326a6653251086725b878e780eb6c4",
+        "originalSHA256": "40e71f9101ddca8e8443351eabd07c1c8340b5ada5ba970f8208b7533caed90a",
+        "previewDHashDistance": 0,
+        "file": "inat-12.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 201908,
+        "derivativeSha256": "dbe501425cb9401173a34c4bdc3c3550f488878332620059592bcc09bf8224e9",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "dbe501425cb9401173a34c4bdc3c3550f488878332620059592bcc09bf8224e9",
+      "dHashDistances": [
+        23
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dbe501425cb9401173a34c4bdc3c3550f488878332620059592bcc09bf8224e9.webp",
+        "sha256": "dbe501425cb9401173a34c4bdc3c3550f488878332620059592bcc09bf8224e9",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/8557433",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/8557433/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Пырей ползучий: Колос на фоне ладони для масштаба.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 13,
+      "articleId": "ru-gbif-3001244",
+      "photoId": 491893168,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3001244",
+        "scientificName": "Malus domestica",
+        "taxonId": 469472,
+        "photoId": 491893168,
+        "photoSource": "https://www.inaturalist.org/photos/491893168",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexander Dubynin, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/491893168/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/491893168/original.jpg",
+        "width": 2048,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 13,
+        "description": "Розовато-белый цветок.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "087139b01262b3893ff379d7dc681290d1d27eaa6b6eba35a364e87fb7a44a5c",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "4e653cbcbcb88406",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3001244",
+        "index": 13,
+        "photoId": 491893168,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 920861,
+        "originalSHA1": "ccef2c2fa59b519e61a228116f40dd28bf40671b",
+        "originalSHA256": "75741b65005a3fbdab46ff9e4cea0417536243c27192a74d925aca9d09517e51",
+        "previewDHashDistance": 0,
+        "file": "inat-13.webp",
+        "originalDimensions": [
+          2048,
+          2048
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 170676,
+        "derivativeSha256": "086d775668aeaafc90492ea603c226a0d5298fb85e77dc3e707d508b64f45e1a",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "086d775668aeaafc90492ea603c226a0d5298fb85e77dc3e707d508b64f45e1a",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/086d775668aeaafc90492ea603c226a0d5298fb85e77dc3e707d508b64f45e1a.webp",
+        "sha256": "086d775668aeaafc90492ea603c226a0d5298fb85e77dc3e707d508b64f45e1a",
+        "author": "Alexander Dubynin / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/491893168",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/491893168/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Яблоня домашняя: Розовато-белый цветок.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 14,
+      "articleId": "ru-gbif-3033129",
+      "photoId": 45928266,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3033129",
+        "scientificName": "Thalictrum minus",
+        "taxonId": 169662,
+        "photoId": 45928266,
+        "photoSource": "https://www.inaturalist.org/photos/45928266",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Repina Tatyana, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/45928266/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/45928266/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "description": "Разветвлённое соцветие и листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "2618a335cb61da726e8490008b4a2f3d7210310066790b1ddedf09f352079da1",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "3d69f3d57462a280",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3033129",
+        "index": 14,
+        "photoId": 45928266,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 744132,
+        "originalSHA1": "d8b934dc0cd2b4dfcc03497bc095ebd4bde388b7",
+        "originalSHA256": "b726abe14e640235e19fd82f8855e9add472f554039524b127e30ed87f0eaaf7",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 330966,
+        "derivativeSha256": "60c46319f1797c45e0cb3f195a0a9c0aab3d1ae09d1a8a9a099f389fa53313c0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "60c46319f1797c45e0cb3f195a0a9c0aab3d1ae09d1a8a9a099f389fa53313c0",
+      "dHashDistances": [
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/60c46319f1797c45e0cb3f195a0a9c0aab3d1ae09d1a8a9a099f389fa53313c0.webp",
+        "sha256": "60c46319f1797c45e0cb3f195a0a9c0aab3d1ae09d1a8a9a099f389fa53313c0",
+        "author": "Repina Tatyana / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/45928266",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/45928266/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Василисник малый: Разветвлённое соцветие и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 15,
+      "articleId": "ru-gbif-8059811",
+      "photoId": 156515221,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-8059811",
+        "scientificName": "Deschampsia cespitosa",
+        "taxonId": 76639,
+        "photoId": 156515221,
+        "photoSource": "https://www.inaturalist.org/photos/156515221",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Matt Lavin, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/156515221/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/156515221/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Куртина с соцветиями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "f19f6a9448e7c4133abdc966e673e8ce9fa0406249990e6e05be110c54102093",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "67434282b1980b0f",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-8059811",
+        "index": 15,
+        "photoId": 156515221,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1382907,
+        "originalSHA1": "82445270430205c0e64e13267f8c8c19cd65dbc7",
+        "originalSHA256": "5d46f98d02973225cf555432708cf35b92fb769e1be52dcea30b7bbfb364fce3",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1440,
+          1080
+        ],
+        "derivativeBytes": 493000,
+        "derivativeSha256": "1e2cd73b172f0daf10085be191e0717e05cabb08728962c3c864cf0470ce08ed",
+        "quality": 84,
+        "edge": 1440
+      },
+      "newSHA256": "1e2cd73b172f0daf10085be191e0717e05cabb08728962c3c864cf0470ce08ed",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1e2cd73b172f0daf10085be191e0717e05cabb08728962c3c864cf0470ce08ed.webp",
+        "sha256": "1e2cd73b172f0daf10085be191e0717e05cabb08728962c3c864cf0470ce08ed",
+        "author": "Matt Lavin / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/156515221",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/156515221/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Луговик дернистый: Куртина с соцветиями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 16,
+      "articleId": "ru-gbif-3117449",
+      "photoId": 349539636,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-3117449",
+        "scientificName": "Erigeron annuus",
+        "taxonId": 76897,
+        "photoId": 349539636,
+        "photoSource": "https://www.inaturalist.org/photos/349539636",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Scavo, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/349539636/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/349539636/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Листья прикорневой розетки.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c54c6203d389a2c1aa3f7a40563c925228d54f36851d9596338d9c5af50b68a6",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "546c6e46cefc393b",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3117449",
+        "index": 16,
+        "photoId": 349539636,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1187810,
+        "originalSHA1": "84e071d35212a3b14c97be3cf25f1d996301a9ab",
+        "originalSHA256": "d2fa7232b50113edbdf84b7bafa64a6bfba8843c0422babaa7c1bfc8533a33ff",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 494268,
+        "derivativeSha256": "ca6fcf56a0a6f3e4b3b817510db41b63dfce5ca69e9960eecb2e50a2b8eb057d",
+        "quality": 88,
+        "edge": 1600
+      },
+      "newSHA256": "ca6fcf56a0a6f3e4b3b817510db41b63dfce5ca69e9960eecb2e50a2b8eb057d",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ca6fcf56a0a6f3e4b3b817510db41b63dfce5ca69e9960eecb2e50a2b8eb057d.webp",
+        "sha256": "ca6fcf56a0a6f3e4b3b817510db41b63dfce5ca69e9960eecb2e50a2b8eb057d",
+        "author": "Tom Scavo / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/349539636",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/349539636/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Мелколепестник однолетний: Листья прикорневой розетки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 17,
+      "articleId": "ru-gbif-7339315",
+      "photoId": 40258370,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-7339315",
+        "scientificName": "Chrysosplenium alternifolium",
+        "taxonId": 133031,
+        "photoId": 40258370,
+        "photoSource": "https://www.inaturalist.org/photos/40258370",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Chris Ecroyd, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/40258370/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/40258370/original.jpeg",
+        "width": 2048,
+        "height": 1152,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "description": "Цветки и плоды крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "ea4ccfe8a6950304d36cf96f6a87b8360c3c831976eef23123d6ff46f4c69573",
+        "previewDimensions": [
+          500,
+          281
+        ],
+        "previewDHash": "b2b233e2e634678b",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "c13e4098569b500c3bd0b38d0e752a9d07df501d34f35e10d66c5a5f1d9f6bce"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-7339315",
+        "index": 17,
+        "photoId": 40258370,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1458406,
+        "originalSHA1": "60746cc83305deb2fcdcb639091cc0a9e793551c",
+        "originalSHA256": "d9eb8e71f52b9c7ce3881fc88f61fc12e5a29cc7e6a6dee31685d0223ebc17e8",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          2048,
+          1152
+        ],
+        "derivativeDimensions": [
+          1600,
+          900
+        ],
+        "derivativeBytes": 193350,
+        "derivativeSha256": "1b455c69c34cf0495832a7af9190623807a09eda101cd113d28f306e4e2803d8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1b455c69c34cf0495832a7af9190623807a09eda101cd113d28f306e4e2803d8",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1b455c69c34cf0495832a7af9190623807a09eda101cd113d28f306e4e2803d8.webp",
+        "sha256": "1b455c69c34cf0495832a7af9190623807a09eda101cd113d28f306e4e2803d8",
+        "author": "Chris Ecroyd / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/40258370",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/40258370/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Селезеночник очереднолистный: Цветки и плоды крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review; no locations, source metadata upstream SHA1 unavailable."
+}

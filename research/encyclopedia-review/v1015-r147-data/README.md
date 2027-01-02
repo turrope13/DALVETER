@@ -1,0 +1,1 @@
+R147 candidate: 16 visually reviewed botanical original photos, 9 first covers. Original dimensions, SHA, preview and license checked; two held for clarity. All 1264 source bindings locally exact. No APK.
