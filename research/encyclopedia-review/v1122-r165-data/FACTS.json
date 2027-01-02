@@ -1,0 +1,763 @@
+{
+  "revision": 165,
+  "photos": 1210,
+  "covers": 903,
+  "factsTotal": 1388,
+  "photoCounts": {
+    "3": 111,
+    "2": 85,
+    "1": 707,
+    "0": 105
+  },
+  "photoRecords": [
+    {
+      "index": 5,
+      "articleId": "ru-gbif-2965201",
+      "photoId": 212165596,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2965201",
+        "scientificName": "Medicago lupulina",
+        "taxonId": 57056,
+        "photoId": 212165596,
+        "photoSource": "https://www.inaturalist.org/photos/212165596",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Skyler Principe, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/212165596/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/212165596/original.jpeg",
+        "width": 1542,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Растение с несколькими жёлтыми соцветиями среди трав.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c8fa7c75dfebd7297362598a32759be6768af688513eda9ba38550830a1a0f3c",
+        "previewDimensions": [
+          376,
+          500
+        ],
+        "previewDHash": "c9ecd96c72972429",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2965201",
+        "index": 5,
+        "photoId": 212165596,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2233631,
+        "originalSHA1": "8b21ba6057b932259e35baaec2b989d97476e584",
+        "originalSHA256": "e8baaddd8ab68e4ed25afb6e21d8e37820cdbd3e8d8a5f2ddfbea5edc2888820",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          1542,
+          2048
+        ],
+        "derivativeDimensions": [
+          1205,
+          1600
+        ],
+        "derivativeBytes": 462550,
+        "derivativeSha256": "72c946eaf0244b21fa3a6202e4422a800519dc13bf4fed5cebd0bd7ba37dc401",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "72c946eaf0244b21fa3a6202e4422a800519dc13bf4fed5cebd0bd7ba37dc401",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/72c946eaf0244b21fa3a6202e4422a800519dc13bf4fed5cebd0bd7ba37dc401.webp",
+        "sha256": "72c946eaf0244b21fa3a6202e4422a800519dc13bf4fed5cebd0bd7ba37dc401",
+        "author": "Skyler Principe / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/212165596",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/212165596/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Люцерна хмелевидная: Растение с несколькими жёлтыми соцветиями среди трав.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/58ee962be650924b3ede356dc8d6497b00a1e8d9ee0717e5569d8db80626d056.webp",
+            "sha256": "58ee962be650924b3ede356dc8d6497b00a1e8d9ee0717e5569d8db80626d056",
+            "author": "zebedeugalinha / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/653957165",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/653957165/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Люцерна хмелевидная: Тройчатые листья и мелкое жёлтое соцветие.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "ru-gbif-2965201",
+      "photoId": 653957165,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2965201",
+        "scientificName": "Medicago lupulina",
+        "taxonId": 57056,
+        "photoId": 653957165,
+        "photoSource": "https://www.inaturalist.org/photos/653957165",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/653957165/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/653957165/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 4,
+        "description": "Тройчатые листья и мелкое жёлтое соцветие.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "795aa6e5243e3cd464606dcf7286bf8029c7b14a22378625e1ad83dc036e6700",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "213286887262460b",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2965201",
+        "index": 4,
+        "photoId": 653957165,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 712142,
+        "originalSHA1": "48a5b77254237e14040423fcc29339bed806b04d",
+        "originalSHA256": "a3eb87a78f4874cacb5b04cb3e64624efb0fcf15f59d2f40afc6ffc1a475d3c2",
+        "previewDHashDistance": 1,
+        "file": "inat-04.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 281792,
+        "derivativeSha256": "58ee962be650924b3ede356dc8d6497b00a1e8d9ee0717e5569d8db80626d056",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "58ee962be650924b3ede356dc8d6497b00a1e8d9ee0717e5569d8db80626d056",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/58ee962be650924b3ede356dc8d6497b00a1e8d9ee0717e5569d8db80626d056.webp",
+        "sha256": "58ee962be650924b3ede356dc8d6497b00a1e8d9ee0717e5569d8db80626d056",
+        "author": "zebedeugalinha / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/653957165",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/653957165/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Люцерна хмелевидная: Тройчатые листья и мелкое жёлтое соцветие.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "ru-gbif-2706056",
+      "photoId": 482687643,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2706056",
+        "scientificName": "Hordeum vulgare",
+        "taxonId": 57182,
+        "photoId": 482687643,
+        "photoSource": "https://www.inaturalist.org/photos/482687643",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Oriol Sastre, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/482687643/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/482687643/original.jpg",
+        "width": 2048,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Крупный план остистого колоса.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b8c24c6a52cb56ca19e545450e9f5b55a6d696a6af80ec9efb5e4168a1d00d08",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "4a5a1231f47472dd",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2706056",
+        "index": 11,
+        "photoId": 482687643,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1028837,
+        "originalSHA1": "1d2fbcd6a8394a892df90cfd7f2c2989efe12c88",
+        "originalSHA256": "da23d160a263d2a2be16c80aa9df9f456c25e61625a53ec853836143f0459239",
+        "previewDHashDistance": 0,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          2048,
+          2048
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 288410,
+        "derivativeSha256": "0a8fbfaeb4f72a0b551dc7449ea51474a4dceaff30e5ba55da95a8de9c58c24c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "0a8fbfaeb4f72a0b551dc7449ea51474a4dceaff30e5ba55da95a8de9c58c24c",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/0a8fbfaeb4f72a0b551dc7449ea51474a4dceaff30e5ba55da95a8de9c58c24c.webp",
+        "sha256": "0a8fbfaeb4f72a0b551dc7449ea51474a4dceaff30e5ba55da95a8de9c58c24c",
+        "author": "Oriol Sastre / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/482687643",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/482687643/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ячмень обыкновенный: Крупный план остистого колоса.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/f58c8fc0f5a6bf64eee7338d52158a25d2a013641626b3268e0c262db6085e23.webp",
+            "sha256": "f58c8fc0f5a6bf64eee7338d52158a25d2a013641626b3268e0c262db6085e23",
+            "author": "Автор не указан в метаданных CC0 / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/131047417",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/131047417/original.jpg",
+            "license": "CC0-1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "description": "Ячмень обыкновенный: Несколько зелёных остистых колосьев.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "ru-gbif-2706056",
+      "photoId": 131047417,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2706056",
+        "scientificName": "Hordeum vulgare",
+        "taxonId": 57182,
+        "photoId": 131047417,
+        "photoSource": "https://www.inaturalist.org/photos/131047417",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/131047417/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/131047417/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Несколько зелёных остистых колосьев.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "552e3b151e06d5544bac1ef964966f73b58fd2c8968095766fc00dbefce9bd87",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "a2d3d9493b7cd8c8",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2706056",
+        "index": 8,
+        "photoId": 131047417,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 556415,
+        "originalSHA1": "98a5196aa9200fb3bf7f7e69d0f1d688ed9c6b06",
+        "originalSHA256": "87f440ee6550aa191c5457bed1d648b9dc8acd9793ce67c4d708816e72475eda",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 255126,
+        "derivativeSha256": "f58c8fc0f5a6bf64eee7338d52158a25d2a013641626b3268e0c262db6085e23",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f58c8fc0f5a6bf64eee7338d52158a25d2a013641626b3268e0c262db6085e23",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f58c8fc0f5a6bf64eee7338d52158a25d2a013641626b3268e0c262db6085e23.webp",
+        "sha256": "f58c8fc0f5a6bf64eee7338d52158a25d2a013641626b3268e0c262db6085e23",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/131047417",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/131047417/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Ячмень обыкновенный: Несколько зелёных остистых колосьев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 15,
+      "articleId": "ru-gbif-7276750",
+      "photoId": 67830960,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-7276750",
+        "scientificName": "Ranunculus cassubicus",
+        "taxonId": 517575,
+        "photoId": 67830960,
+        "photoSource": "https://www.inaturalist.org/photos/67830960",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Maria Galkina, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/67830960/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/67830960/original.jpeg",
+        "width": 1518,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Общий вид растения с прикорневыми листьями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "45533587e9c9bb9056fdfece9a54f0d5f02f5e0321139664b7a9559102b1f26d",
+        "previewDimensions": [
+          371,
+          500
+        ],
+        "previewDHash": "110e99d9d0643260",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-7276750",
+        "index": 15,
+        "photoId": 67830960,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3103319,
+        "originalSHA1": "10c149bdb21905af9476f2d0b499c135a5224173",
+        "originalSHA256": "cf71550152dd6b5082947466ae3fc118a53c808d881a1c446999c0514a8fafd7",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          1518,
+          2048
+        ],
+        "derivativeDimensions": [
+          949,
+          1280
+        ],
+        "derivativeBytes": 488590,
+        "derivativeSha256": "bcbe7609501b82eecc5fecee817b908f8fae428e47a77298e3894bb8b7877491",
+        "quality": 86,
+        "edge": 1280
+      },
+      "newSHA256": "bcbe7609501b82eecc5fecee817b908f8fae428e47a77298e3894bb8b7877491",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/bcbe7609501b82eecc5fecee817b908f8fae428e47a77298e3894bb8b7877491.webp",
+        "sha256": "bcbe7609501b82eecc5fecee817b908f8fae428e47a77298e3894bb8b7877491",
+        "author": "Maria Galkina / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/67830960",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/67830960/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лютик кашубский: Общий вид растения с прикорневыми листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/217c56f05e795be5bf5d05836d9e35c0fc007af1316085d6b4cec40f1d7918e5.webp",
+            "sha256": "217c56f05e795be5bf5d05836d9e35c0fc007af1316085d6b4cec40f1d7918e5",
+            "author": "Anastasia_Surkova / iNaturalist",
+            "sourceUrl": "https://www.inaturalist.org/photos/199842866",
+            "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/199842866/original.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Лютик кашубский: Крупный план округлого прикорневого листа.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "articleId": "ru-gbif-7276750",
+      "photoId": 199842866,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-7276750",
+        "scientificName": "Ranunculus cassubicus",
+        "taxonId": 517575,
+        "photoId": 199842866,
+        "photoSource": "https://www.inaturalist.org/photos/199842866",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Anastasia_Surkova, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/199842866/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/199842866/original.jpg",
+        "width": 2048,
+        "height": 1914,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "description": "Крупный план округлого прикорневого листа.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "7106881252ef2d1a5f32bb1e58699017cc2f02b3078f90908315a09c07f4d14a",
+        "previewDimensions": [
+          500,
+          467
+        ],
+        "previewDHash": "c94462d16572f654",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-7276750",
+        "index": 14,
+        "photoId": 199842866,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2747617,
+        "originalSHA1": "0f80e0b4330b0845d164aec9228017900b753a40",
+        "originalSHA256": "0cc01aee6431a8eafdb9574d15a64564ef46739aaed091b368f06ab55687f60a",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          1914
+        ],
+        "derivativeDimensions": [
+          1600,
+          1495
+        ],
+        "derivativeBytes": 278170,
+        "derivativeSha256": "217c56f05e795be5bf5d05836d9e35c0fc007af1316085d6b4cec40f1d7918e5",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "217c56f05e795be5bf5d05836d9e35c0fc007af1316085d6b4cec40f1d7918e5",
+      "dHashDistances": [
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/217c56f05e795be5bf5d05836d9e35c0fc007af1316085d6b4cec40f1d7918e5.webp",
+        "sha256": "217c56f05e795be5bf5d05836d9e35c0fc007af1316085d6b4cec40f1d7918e5",
+        "author": "Anastasia_Surkova / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/199842866",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/199842866/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лютик кашубский: Крупный план округлого прикорневого листа.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 20,
+      "articleId": "plants-oak",
+      "photoId": 10407529,
+      "exactPhotoMetadata": {
+        "articleId": "plants-oak",
+        "scientificName": "Quercus robur",
+        "taxonId": 56133,
+        "photoId": 10407529,
+        "photoSource": "https://www.inaturalist.org/photos/10407529",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Natalya Ivanova, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/10407529/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/10407529/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "description": "Листья молодого растения, видна лопастная форма.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a8bf18d36deb3a2dbe594b20a2bf3d2f03c714bd32c5907f159c3f78d014c6d0",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "38997478e074b1e7",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "plants-oak",
+        "index": 20,
+        "photoId": 10407529,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1927882,
+        "originalSHA1": "f17a4ecd4ce52f1604cea456f01fb2fdc209a96e",
+        "originalSHA256": "b17f39fe796a8cc519ec15a52c89980f2a4018c6fa28d76a017488dd259ba2f3",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 256872,
+        "derivativeSha256": "c33bd093c1c9f87d1aa46048d317468313b9288b022d5c5c7ecb6546a9c1680b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c33bd093c1c9f87d1aa46048d317468313b9288b022d5c5c7ecb6546a9c1680b",
+      "dHashDistances": [
+        25
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c33bd093c1c9f87d1aa46048d317468313b9288b022d5c5c7ecb6546a9c1680b.webp",
+        "sha256": "c33bd093c1c9f87d1aa46048d317468313b9288b022d5c5c7ecb6546a9c1680b",
+        "author": "Natalya Ivanova / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/10407529",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/10407529/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Дуб черешчатый: Листья молодого растения, видна лопастная форма.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 23,
+      "articleId": "plants-oak",
+      "photoId": 216854955,
+      "exactPhotoMetadata": {
+        "articleId": "plants-oak",
+        "scientificName": "Quercus robur",
+        "taxonId": 56133,
+        "photoId": 216854955,
+        "photoSource": "https://www.inaturalist.org/photos/216854955",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/216854955/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/216854955/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 23,
+        "description": "Листья и жёлуди на ветви.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "f378f256208c7808673cd2a784204bc930e59d5f2ae97e04845212a8f3b447c1",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "964e4fc7c7afff22",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "plants-oak",
+        "index": 23,
+        "photoId": 216854955,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1883080,
+        "originalSHA1": "129a90fffc7a28361534b8d72106410398b31a1c",
+        "originalSHA256": "c7d5271e76e796681e7a1cefdeaeb2a6f3a84711f84ee5aff16582385c2c54ff",
+        "previewDHashDistance": 0,
+        "file": "inat-23.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 234862,
+        "derivativeSha256": "25f915c1cbe14860cfca48bebd4b093a5dd66e0cd1aac493f8132339f09c89ea",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "25f915c1cbe14860cfca48bebd4b093a5dd66e0cd1aac493f8132339f09c89ea",
+      "dHashDistances": [
+        38,
+        41
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/25f915c1cbe14860cfca48bebd4b093a5dd66e0cd1aac493f8132339f09c89ea.webp",
+        "sha256": "25f915c1cbe14860cfca48bebd4b093a5dd66e0cd1aac493f8132339f09c89ea",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/216854955",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/216854955/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Дуб черешчатый: Листья и жёлуди на ветви.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 24,
+      "articleId": "plants-silver-birch",
+      "photoId": 73723498,
+      "exactPhotoMetadata": {
+        "articleId": "plants-silver-birch",
+        "scientificName": "Betula pendula",
+        "taxonId": 83992,
+        "photoId": 73723498,
+        "photoSource": "https://www.inaturalist.org/photos/73723498",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Нурхайдарова Татьяна, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/73723498/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/73723498/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "description": "Ствол и разветвление крупной берёзы.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b21edf1a2cf3e5db7cb4b7b0cf4583f37b68850cb31128f0ce94aa469897cb58",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "f63e37382c279138",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "plants-silver-birch",
+        "index": 24,
+        "photoId": 73723498,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2270500,
+        "originalSHA1": "18203f7b56c172526a406a02a0496deee121afaf",
+        "originalSHA256": "2767bd18e6d816f3e0dc52659ca15b2e3d1e2173df85c3b0fe41ebb16a19e557",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1152,
+          864
+        ],
+        "derivativeBytes": 488520,
+        "derivativeSha256": "257f14d6d05ce7cf5dcf22dc1ee6429a5d461826a2db578290cd446aa873d9f5",
+        "quality": 89,
+        "edge": 1152
+      },
+      "newSHA256": "257f14d6d05ce7cf5dcf22dc1ee6429a5d461826a2db578290cd446aa873d9f5",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/257f14d6d05ce7cf5dcf22dc1ee6429a5d461826a2db578290cd446aa873d9f5.webp",
+        "sha256": "257f14d6d05ce7cf5dcf22dc1ee6429a5d461826a2db578290cd446aa873d9f5",
+        "author": "Нурхайдарова Татьяна / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/73723498",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/73723498/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Берёза повислая: Ствол и разветвление крупной берёзы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 25,
+      "articleId": "plants-silver-birch",
+      "photoId": 254511993,
+      "exactPhotoMetadata": {
+        "articleId": "plants-silver-birch",
+        "scientificName": "Betula pendula",
+        "taxonId": 83992,
+        "photoId": 254511993,
+        "photoSource": "https://www.inaturalist.org/photos/254511993",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/254511993/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/254511993/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 25,
+        "description": "Крупный план белой коры ствола.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b3b1ed41a0cdc42c3932a4019c8cde7835f16ce38e0bd715353052dc3c1972fd",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "ab8f0d0e8e171313",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "0f032ce9552a80c07f2c4411258d838441037bced22b5db038648b0153c1e2a7"
+      },
+      "receipt": {
+        "articleId": "plants-silver-birch",
+        "index": 25,
+        "photoId": 254511993,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2056782,
+        "originalSHA1": "29a9b4a3bff0eb7a827cd4e4e1dc0253257d7b8c",
+        "originalSHA256": "4c6d611842bef66f135c0b8b8a4f5b8943824d3ebe28a6d417ad35e712ac22f4",
+        "previewDHashDistance": 0,
+        "file": "inat-25.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          864,
+          1152
+        ],
+        "derivativeBytes": 492754,
+        "derivativeSha256": "f0cbc1ce70442fd35994bee1361e701c5493809dc48f47648a19243979cb0949",
+        "quality": 88,
+        "edge": 1152
+      },
+      "newSHA256": "f0cbc1ce70442fd35994bee1361e701c5493809dc48f47648a19243979cb0949",
+      "dHashDistances": [
+        30,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f0cbc1ce70442fd35994bee1361e701c5493809dc48f47648a19243979cb0949.webp",
+        "sha256": "f0cbc1ce70442fd35994bee1361e701c5493809dc48f47648a19243979cb0949",
+        "author": "Sandy Wolkenberg / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/254511993",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/254511993/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Берёза повислая: Крупный план белой коры ствола.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Held index 2 atypical white flower as sole cover, and index 7 soft focus. First covers for three plants and galleries for two trees; no embedded metadata; all old covers retained. No locations, source metadata upstream SHA1 unavailable."
+}
