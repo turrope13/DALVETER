@@ -1,0 +1,481 @@
+{
+  "revision": 219,
+  "facts": [
+    [
+      "birds-shoveler",
+      "Spatula clypeata",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Очень широкий, лопатообразный клюв.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130428"
+    ],
+    [
+      "birds-shoveler",
+      "Spatula clypeata",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 51 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130428"
+    ],
+    [
+      "birds-gadwall",
+      "Mareca strepera",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У птиц обоих полов номинативной формы белое зеркальце на крыле.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130423"
+    ],
+    [
+      "birds-gadwall",
+      "Mareca strepera",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 46–56 см у европейской формы (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130423"
+    ],
+    [
+      "birds-velvet-scoter",
+      "Melanitta fusca",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца небольшое белое пятно под глазом, у самки — два светлых пятна по бокам головы.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130449"
+    ],
+    [
+      "birds-velvet-scoter",
+      "Melanitta fusca",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 51–58 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130449"
+    ],
+    [
+      "birds-oystercatcher",
+      "Haematopus ostralegus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Чёрно-белое оперение, длинный оранжево-красный клюв и розовые ноги.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130573"
+    ],
+    [
+      "birds-oystercatcher",
+      "Haematopus ostralegus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 43 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130573"
+    ],
+    [
+      "birds-golden-plover",
+      "Pluvialis apricaria",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Верхняя часть тела испещрена чёрными и золотистыми пятнами.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130592"
+    ],
+    [
+      "birds-golden-plover",
+      "Pluvialis apricaria",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 26–29 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130592"
+    ],
+    [
+      "birds-grey-plover",
+      "Pluvialis squatarola",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "В брачном наряде верх тела серебристо-серый с пестринами, лицо и грудь чёрные.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130593"
+    ],
+    [
+      "birds-grey-plover",
+      "Pluvialis squatarola",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 27–30 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130593"
+    ],
+    [
+      "birds-little-stint",
+      "Calidris minuta",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Чёрные ноги; у взрослой птицы в ярком наряде спина и темя рыжевато-бурые с тёмными пестринами.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130602"
+    ],
+    [
+      "birds-little-stint",
+      "Calidris minuta",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 14 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130602"
+    ],
+    [
+      "birds-ruff",
+      "Calidris pugnax",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У самца в брачном наряде развит воротник и пучки перьев по бокам головы.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130610"
+    ],
+    [
+      "birds-ruff",
+      "Calidris pugnax",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 23–29 см, самка обычно заметно мельче (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130610"
+    ],
+    [
+      "birds-green-sandpiper",
+      "Tringa ochropus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Тёмно-бурый верх тела с редкими белыми пятнами, надхвостье белое.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130629"
+    ],
+    [
+      "birds-green-sandpiper",
+      "Tringa ochropus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 24 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130629"
+    ],
+    [
+      "birds-wood-sandpiper",
+      "Tringa glareola",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Тёмно-бурый верх тела со светлыми пестринами и выраженная белая бровь.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130630"
+    ],
+    [
+      "birds-wood-sandpiper",
+      "Tringa glareola",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 20 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130630"
+    ],
+    [
+      "birds-bar-tailed-godwit",
+      "Limosa lapponica",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Клюв длинный, слегка загнут вверх; хвост с поперечными чёрно-белыми полосами.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130620"
+    ],
+    [
+      "birds-bar-tailed-godwit",
+      "Limosa lapponica",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела 33–42 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130620"
+    ],
+    [
+      "birds-black-tailed-godwit",
+      "Limosa limosa",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Длинный прямой клюв; белый хвост с широкой чёрной полосой на конце.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130619"
+    ],
+    [
+      "birds-black-tailed-godwit",
+      "Limosa limosa",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 41 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130619"
+    ]
+  ],
+  "changed": [
+    "birds-bar-tailed-godwit",
+    "birds-black-tailed-godwit",
+    "birds-gadwall",
+    "birds-golden-plover",
+    "birds-green-sandpiper",
+    "birds-grey-plover",
+    "birds-little-stint",
+    "birds-oystercatcher",
+    "birds-ruff",
+    "birds-shoveler",
+    "birds-velvet-scoter",
+    "birds-wood-sandpiper"
+  ],
+  "factsTotal": 2009,
+  "photoRecords": 1462,
+  "scope": "24 neutral bird morphology and size fields for twelve species; exact Naturalis descriptions and three independently confirmed GBIF synonym bindings; no locations, hunting, safety/legal claims",
+  "sourceCandidateSha256": "b56b2c60a22e58727a22992e859e42bb27fe4d2829834d33643b6dbd0adb179b",
+  "sourceEvidence": [
+    {
+      "articleId": "birds-shoveler",
+      "scientificName": "Spatula clypeata",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Очень широкий, лопатообразный клюв.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130428",
+      "evidence": "very large, spatulate bill",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://api.gbif.org/v1/species/8332393",
+      "sourceName": "Anas clypeata",
+      "synonymVerifiedBy": "GBIF exact match acceptedUsageKey verified via API"
+    },
+    {
+      "articleId": "birds-shoveler",
+      "scientificName": "Spatula clypeata",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 51 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130428",
+      "evidence": "Field characters . 51 cm",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://api.gbif.org/v1/species/8332393",
+      "sourceName": "Anas clypeata",
+      "synonymVerifiedBy": "GBIF exact match acceptedUsageKey verified via API"
+    },
+    {
+      "articleId": "birds-gadwall",
+      "scientificName": "Mareca strepera",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У птиц обоих полов номинативной формы белое зеркальце на крыле.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130423",
+      "evidence": "Both sexes with white speculum",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://api.gbif.org/v1/species/9478515",
+      "sourceName": "Anas strepera",
+      "synonymVerifiedBy": "GBIF exact match acceptedUsageKey verified via API; nominal European subspecies scoped; parent species Mareca strepera"
+    },
+    {
+      "articleId": "birds-gadwall",
+      "scientificName": "Mareca strepera",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 46–56 см у европейской формы (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130423",
+      "evidence": "Field characters . 46-56 cm",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://api.gbif.org/v1/species/9478515",
+      "sourceName": "Anas strepera",
+      "synonymVerifiedBy": "GBIF exact match acceptedUsageKey verified via API; nominal European subspecies scoped; parent species Mareca strepera"
+    },
+    {
+      "articleId": "birds-velvet-scoter",
+      "scientificName": "Melanitta fusca",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У самца небольшое белое пятно под глазом, у самки — два светлых пятна по бокам головы.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130449",
+      "evidence": "Male with small white crescent just below eye",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Female differs from female Common Scoter in two whitish patches on sides of head"
+    },
+    {
+      "articleId": "birds-velvet-scoter",
+      "scientificName": "Melanitta fusca",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 51–58 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130449",
+      "evidence": "Field characters . 51-58 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-oystercatcher",
+      "scientificName": "Haematopus ostralegus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Чёрно-белое оперение, длинный оранжево-красный клюв и розовые ноги.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130573",
+      "evidence": "black-and-white wader with boldly pied plumage, long orange-red bill and pink legs",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-oystercatcher",
+      "scientificName": "Haematopus ostralegus",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 43 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130573",
+      "evidence": "Field characters . 43 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-golden-plover",
+      "scientificName": "Pluvialis apricaria",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Верхняя часть тела испещрена чёрными и золотистыми пятнами.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130592",
+      "evidence": "spangled black and golden upperparts",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-golden-plover",
+      "scientificName": "Pluvialis apricaria",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 26–29 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130592",
+      "evidence": "Field characters . 26-29 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-grey-plover",
+      "scientificName": "Pluvialis squatarola",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "В брачном наряде верх тела серебристо-серый с пестринами, лицо и грудь чёрные.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130593",
+      "evidence": "In breeding plumage with spangled silver-grey upperparts; underparts, face and breast black",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-grey-plover",
+      "scientificName": "Pluvialis squatarola",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 27–30 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130593",
+      "evidence": "Field characters . 27-30 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-little-stint",
+      "scientificName": "Calidris minuta",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Чёрные ноги; у взрослой птицы в ярком наряде спина и темя рыжевато-бурые с тёмными пестринами.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130602",
+      "evidence": "upperparts and crown are rufous, mottled black",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "legs black"
+    },
+    {
+      "articleId": "birds-little-stint",
+      "scientificName": "Calidris minuta",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 14 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130602",
+      "evidence": "Field characters . 14 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-ruff",
+      "scientificName": "Calidris pugnax",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У самца в брачном наряде развит воротник и пучки перьев по бокам головы.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130610",
+      "evidence": "Male in breeding plumage unmistakable, with extraordinary ruff and ear-tufts",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://api.gbif.org/v1/species/8250742",
+      "sourceName": "Philomachus pugnax",
+      "synonymVerifiedBy": "GBIF exact match acceptedUsageKey verified via API"
+    },
+    {
+      "articleId": "birds-ruff",
+      "scientificName": "Calidris pugnax",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 23–29 см, самка обычно заметно мельче (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130610",
+      "evidence": "Field characters . 23-29 cm. Female about 25% smaller than male",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://api.gbif.org/v1/species/8250742",
+      "sourceName": "Philomachus pugnax",
+      "synonymVerifiedBy": "GBIF exact match acceptedUsageKey verified via API"
+    },
+    {
+      "articleId": "birds-green-sandpiper",
+      "scientificName": "Tringa ochropus",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Тёмно-бурый верх тела с редкими белыми пятнами, надхвостье белое.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130629",
+      "evidence": "Upperparts black-brown, sparsely spotted with white",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "rump and remainder of underparts white"
+    },
+    {
+      "articleId": "birds-green-sandpiper",
+      "scientificName": "Tringa ochropus",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 24 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130629",
+      "evidence": "Field characters . 24 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-wood-sandpiper",
+      "scientificName": "Tringa glareola",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Тёмно-бурый верх тела со светлыми пестринами и выраженная белая бровь.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130630",
+      "evidence": "Upperparts dark brown with bold white spots",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Has a prominent white supercilium"
+    },
+    {
+      "articleId": "birds-wood-sandpiper",
+      "scientificName": "Tringa glareola",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 20 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130630",
+      "evidence": "Field characters . 20 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-bar-tailed-godwit",
+      "scientificName": "Limosa lapponica",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Клюв длинный, слегка загнут вверх; хвост с поперечными чёрно-белыми полосами.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130620",
+      "evidence": "tail barred with black and white lines",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "bill slightly upturned"
+    },
+    {
+      "articleId": "birds-bar-tailed-godwit",
+      "scientificName": "Limosa lapponica",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела 33–42 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130620",
+      "evidence": "Field characters . 33-42 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-black-tailed-godwit",
+      "scientificName": "Limosa limosa",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Длинный прямой клюв; белый хвост с широкой чёрной полосой на конце.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130619",
+      "evidence": "white tail with broad black terminal band",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "longer, straight bill"
+    },
+    {
+      "articleId": "birds-black-tailed-godwit",
+      "scientificName": "Limosa limosa",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 41 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130619",
+      "evidence": "Field characters . 41 cm",
+      "checkedOn": "2027-01-02"
+    }
+  ]
+}

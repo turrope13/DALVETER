@@ -1,0 +1,1 @@
+R219 candidate: 24 independently checked bird morphology/size fields for 12 species; all 79 template leads source-bound; 1462 photos, 933 covers, 1935 descriptive/previous fields plus 74 canonical classes =2009 bindings. No APK.
