@@ -1,0 +1,1300 @@
+{
+  "revision": 202,
+  "photos": 1412,
+  "covers": 928,
+  "factsTotal": 1734,
+  "photoCounts": {
+    "3": 188,
+    "2": 108,
+    "1": 632,
+    "0": 80
+  },
+  "photoRecords": [
+    {
+      "index": 2,
+      "articleId": "insects-large-white",
+      "photoId": 23219153,
+      "exactPhotoMetadata": {
+        "articleId": "insects-large-white",
+        "scientificName": "Pieris brassicae",
+        "taxonId": 55401,
+        "photoId": 23219153,
+        "photoSource": "https://www.inaturalist.org/photos/23219153",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Björn Sothmann, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/23219153/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/23219153/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Гусеница сбоку; видны окраска и рисунок тела.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "f4265b3cf61ab0f5cf7984c9d66ce77969dede6c5bc5968fc4544d823486cf5b",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "ac4c062e281397da",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-large-white",
+        "index": 2,
+        "photoId": 23219153,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1004517,
+        "originalSHA1": "64638fb81595fa83c9658d01b40dc3118dcd5800",
+        "originalSHA256": "0bc6a7933d3a2ec18c718062b4db6871f705f5510ed8352b531fd929adec6284",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 128462,
+        "derivativeSha256": "c50815462939062ab5f02cc852fcc356dffd6dd829745be64d8990d570422b52",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c50815462939062ab5f02cc852fcc356dffd6dd829745be64d8990d570422b52",
+      "dHashDistances": [
+        39
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c50815462939062ab5f02cc852fcc356dffd6dd829745be64d8990d570422b52.webp",
+        "sha256": "c50815462939062ab5f02cc852fcc356dffd6dd829745be64d8990d570422b52",
+        "author": "Björn Sothmann / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/23219153",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/23219153/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Капустница: Гусеница сбоку; видны окраска и рисунок тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "insects-large-white",
+      "photoId": 217911781,
+      "exactPhotoMetadata": {
+        "articleId": "insects-large-white",
+        "scientificName": "Pieris brassicae",
+        "taxonId": 55401,
+        "photoId": 217911781,
+        "photoSource": "https://www.inaturalist.org/photos/217911781",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/217911781/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/217911781/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Крупный план гусениц на листе.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "12e150d17dfaaf694d605924854103c22a2d15449c500d3500a406aa1a430ad1",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "21e3a2b4b0b3b4f2",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-large-white",
+        "index": 3,
+        "photoId": 217911781,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1714606,
+        "originalSHA1": "0253682ecdf3d47067987fbc9a611d8830512784",
+        "originalSHA256": "42bb1d38ee5cee6aa0505d58f7d4846317f4101977c96da59cce4307702eb853",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 275412,
+        "derivativeSha256": "7da702e667fe9e37559cfcf881a2bab5f833e6e0a90243d67d00cd2551266632",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "7da702e667fe9e37559cfcf881a2bab5f833e6e0a90243d67d00cd2551266632",
+      "dHashDistances": [
+        26,
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7da702e667fe9e37559cfcf881a2bab5f833e6e0a90243d67d00cd2551266632.webp",
+        "sha256": "7da702e667fe9e37559cfcf881a2bab5f833e6e0a90243d67d00cd2551266632",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/217911781",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/217911781/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Капустница: Крупный план гусениц на листе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "insects-small-white",
+      "photoId": 435816667,
+      "exactPhotoMetadata": {
+        "articleId": "insects-small-white",
+        "scientificName": "Pieris rapae",
+        "taxonId": 55626,
+        "photoId": 435816667,
+        "photoSource": "https://www.inaturalist.org/photos/435816667",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Radu Teodoreanu, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/435816667/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/435816667/original.jpeg",
+        "width": 1282,
+        "height": 1709,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Голова и усики крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d602b3cba2620b26856048a9c614791211a1fe1a444ab26e19d521e22ef4b9b8",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "6ff8cc6c1cdca589",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-small-white",
+        "index": 6,
+        "photoId": 435816667,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1017178,
+        "originalSHA1": "9025128ed9caf06fde131b55e0c7887fa2cf7427",
+        "originalSHA256": "a7625a2153617b4fa252fb48350cd5a3f14cc62f014bf27e317742ef5c749864",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          1282,
+          1709
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 165894,
+        "derivativeSha256": "614dfea273b181f257354bcefac767a6e3bc9687b330883887109b2498965d0e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "614dfea273b181f257354bcefac767a6e3bc9687b330883887109b2498965d0e",
+      "dHashDistances": [
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/614dfea273b181f257354bcefac767a6e3bc9687b330883887109b2498965d0e.webp",
+        "sha256": "614dfea273b181f257354bcefac767a6e3bc9687b330883887109b2498965d0e",
+        "author": "Radu Teodoreanu / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/435816667",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/435816667/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Репница: Голова и усики крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "insects-green-veined-white",
+      "photoId": 700489995,
+      "exactPhotoMetadata": {
+        "articleId": "insects-green-veined-white",
+        "scientificName": "Pieris napi",
+        "taxonId": 54087,
+        "photoId": 700489995,
+        "photoSource": "https://www.inaturalist.org/photos/700489995",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jose Gutierrez Higa, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/700489995/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/700489995/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Бабочка сбоку, видны жилки нижней поверхности крыльев.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b077c02fa5166552ed92754f5b0aaac9395d2042515979d59158044569e3c8e5",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "c53368fcfce912cb",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-green-veined-white",
+        "index": 9,
+        "photoId": 700489995,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3032164,
+        "originalSHA1": "81b383d1148a212f638a415fdad1b56adfb7c2f1",
+        "originalSHA256": "d03f8bc859ceedd26c05a3dd1b257107eea8372370c32ebccf2fd4fb2267334e",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 293484,
+        "derivativeSha256": "f583b978acdd3b01122054b24f2cb5a69a603b33ee3e883bc8c3164799adbea0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f583b978acdd3b01122054b24f2cb5a69a603b33ee3e883bc8c3164799adbea0",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f583b978acdd3b01122054b24f2cb5a69a603b33ee3e883bc8c3164799adbea0.webp",
+        "sha256": "f583b978acdd3b01122054b24f2cb5a69a603b33ee3e883bc8c3164799adbea0",
+        "author": "Jose Gutierrez Higa / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/700489995",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/700489995/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Брюквенница: Бабочка сбоку, видны жилки нижней поверхности крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 10,
+      "articleId": "insects-green-veined-white",
+      "photoId": 634326955,
+      "exactPhotoMetadata": {
+        "articleId": "insects-green-veined-white",
+        "scientificName": "Pieris napi",
+        "taxonId": 54087,
+        "photoId": 634326955,
+        "photoSource": "https://www.inaturalist.org/photos/634326955",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Martin Scheidleder, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/634326955/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/634326955/original.jpg",
+        "width": 2048,
+        "height": 1152,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "description": "Бабочка сбоку на белом цветке.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "889c5717dc9245abf41df966afe93c23aed9b82fda463b61d3c0e83858895e97",
+        "previewDimensions": [
+          500,
+          281
+        ],
+        "previewDHash": "e96179f972a2b938",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-green-veined-white",
+        "index": 10,
+        "photoId": 634326955,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2487740,
+        "originalSHA1": "5448e3303497d717f20333111bcaca29da690247",
+        "originalSHA256": "678751d6274baa048688eac78185d613bb796dc26671cdd9df1654a4f43b6247",
+        "previewDHashDistance": 0,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          2048,
+          1152
+        ],
+        "derivativeDimensions": [
+          1600,
+          900
+        ],
+        "derivativeBytes": 157074,
+        "derivativeSha256": "234983992e17e1e4c9db30b6b6d2c165bb910a9e58e51a1b20232ceb1da902b2",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "234983992e17e1e4c9db30b6b6d2c165bb910a9e58e51a1b20232ceb1da902b2",
+      "dHashDistances": [
+        38,
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/234983992e17e1e4c9db30b6b6d2c165bb910a9e58e51a1b20232ceb1da902b2.webp",
+        "sha256": "234983992e17e1e4c9db30b6b6d2c165bb910a9e58e51a1b20232ceb1da902b2",
+        "author": "Martin Scheidleder / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/634326955",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/634326955/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Брюквенница: Бабочка сбоку на белом цветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 14,
+      "articleId": "insects-orange-tip",
+      "photoId": 378319295,
+      "exactPhotoMetadata": {
+        "articleId": "insects-orange-tip",
+        "scientificName": "Anthocharis cardamines",
+        "taxonId": 51495,
+        "photoId": 378319295,
+        "photoSource": "https://www.inaturalist.org/photos/378319295",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tina Ellegaard Poulsen, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/378319295/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/378319295/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "description": "Взрослая бабочка сбоку, рисунок нижней поверхности крыльев.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "654f8f97c4d85a057bf35b1c1092b206af53189d11843e4c8695e3f15ba5bccc",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "33216d6cf09c5c3b",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-orange-tip",
+        "index": 14,
+        "photoId": 378319295,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 933410,
+        "originalSHA1": "9ad3209ecc722263b38df2c7c5a32b313a306acd",
+        "originalSHA256": "5fb4f72bcc00fefdb9ba6374593a0094a38ae879a26630b17206b2fb0e4edc11",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 226320,
+        "derivativeSha256": "e53616e3b45af55c02edc2fe11eadce15ae277a012b4943c613d8d70fee141f8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e53616e3b45af55c02edc2fe11eadce15ae277a012b4943c613d8d70fee141f8",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e53616e3b45af55c02edc2fe11eadce15ae277a012b4943c613d8d70fee141f8.webp",
+        "sha256": "e53616e3b45af55c02edc2fe11eadce15ae277a012b4943c613d8d70fee141f8",
+        "author": "Tina Ellegaard Poulsen / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/378319295",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/378319295/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Зорька: Взрослая бабочка сбоку, рисунок нижней поверхности крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 16,
+      "articleId": "insects-swallowtail",
+      "photoId": 431561428,
+      "exactPhotoMetadata": {
+        "articleId": "insects-swallowtail",
+        "scientificName": "Papilio machaon",
+        "taxonId": 56529,
+        "photoId": 431561428,
+        "photoSource": "https://www.inaturalist.org/photos/431561428",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Diego González Dopico, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/431561428/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/431561428/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Взрослая бабочка с другого ракурса; виден рисунок крыльев.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d8dd2fc584c7bc74fbec9ca02a1a20306de2ca74b24dcbd46a28403dbaf03146",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "dad3b3ebef9e9cdc",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-swallowtail",
+        "index": 16,
+        "photoId": 431561428,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2575446,
+        "originalSHA1": "953d0e2c26dde10b197e19921d4ea4237c502789",
+        "originalSHA256": "95d21b5fd141fd46f95ae6e7084bfa435da0fda99317770c5ac96d1015b105f6",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 405658,
+        "derivativeSha256": "07fd81e690449c7894ebfb3b0e915de321f8792ad2bb4cbd6d86f92ae7d931ff",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "07fd81e690449c7894ebfb3b0e915de321f8792ad2bb4cbd6d86f92ae7d931ff",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/07fd81e690449c7894ebfb3b0e915de321f8792ad2bb4cbd6d86f92ae7d931ff.webp",
+        "sha256": "07fd81e690449c7894ebfb3b0e915de321f8792ad2bb4cbd6d86f92ae7d931ff",
+        "author": "Diego González Dopico / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/431561428",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/431561428/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Махаон: Взрослая бабочка с другого ракурса; виден рисунок крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 17,
+      "articleId": "insects-swallowtail",
+      "photoId": 198537155,
+      "exactPhotoMetadata": {
+        "articleId": "insects-swallowtail",
+        "scientificName": "Papilio machaon",
+        "taxonId": 56529,
+        "photoId": 198537155,
+        "photoSource": "https://www.inaturalist.org/photos/198537155",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/198537155/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/198537155/original.jpeg",
+        "width": 2048,
+        "height": 1363,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "description": "Гусеница крупным планом, видны полосы и пятна.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "62166f088104879ee21434bf3c36edf50e7b9d94cd05ede41ffb3572ee004d36",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "79f19dccccc9cdc5",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-swallowtail",
+        "index": 17,
+        "photoId": 198537155,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1684456,
+        "originalSHA1": "bd7cf9c0b63c6991e3894c164e608126dca9ce30",
+        "originalSHA256": "505be75e55d5f0740598213324dd84e5fbbdde51732501efd95354bd36271246",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          2048,
+          1363
+        ],
+        "derivativeDimensions": [
+          1600,
+          1065
+        ],
+        "derivativeBytes": 219526,
+        "derivativeSha256": "a69fb80eb56ed4d6da1eb94dfa61d5631ed3309c520af9f77e3488989758446c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a69fb80eb56ed4d6da1eb94dfa61d5631ed3309c520af9f77e3488989758446c",
+      "dHashDistances": [
+        24,
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a69fb80eb56ed4d6da1eb94dfa61d5631ed3309c520af9f77e3488989758446c.webp",
+        "sha256": "a69fb80eb56ed4d6da1eb94dfa61d5631ed3309c520af9f77e3488989758446c",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/198537155",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/198537155/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Махаон: Гусеница крупным планом, видны полосы и пятна.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 20,
+      "articleId": "insects-common-blue",
+      "photoId": 541197297,
+      "exactPhotoMetadata": {
+        "articleId": "insects-common-blue",
+        "scientificName": "Polyommatus icarus",
+        "taxonId": 55641,
+        "photoId": 541197297,
+        "photoSource": "https://www.inaturalist.org/photos/541197297",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Kieran Roy Powell, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/541197297/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/541197297/original.jpg",
+        "width": 1295,
+        "height": 1727,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "description": "Верхняя поверхность раскрытых крыльев, окраска с коричневыми участками.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9024949a64fe745e2ba266ed7c13c0d83f47446505911f598cc8771d2d905ac2",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "0e9c9c6eae723ad5",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-common-blue",
+        "index": 20,
+        "photoId": 541197297,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2425115,
+        "originalSHA1": "192d6ce8581a4222019bc6937222b563c72ab047",
+        "originalSHA256": "1d6cc2119246bc0ad134573b8d952bbba786ac268cc921f9ca6c95506b3bfd8a",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          1295,
+          1727
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 416302,
+        "derivativeSha256": "b3b8ff0866e8de406edf42de403cdc30df04522572d46494e03f272ec3dede78",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b3b8ff0866e8de406edf42de403cdc30df04522572d46494e03f272ec3dede78",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b3b8ff0866e8de406edf42de403cdc30df04522572d46494e03f272ec3dede78.webp",
+        "sha256": "b3b8ff0866e8de406edf42de403cdc30df04522572d46494e03f272ec3dede78",
+        "author": "Kieran Roy Powell / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/541197297",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/541197297/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Голубянка Икар: Верхняя поверхность раскрытых крыльев, окраска с коричневыми участками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 23,
+      "articleId": "insects-common-blue",
+      "photoId": 712721126,
+      "exactPhotoMetadata": {
+        "articleId": "insects-common-blue",
+        "scientificName": "Polyommatus icarus",
+        "taxonId": 55641,
+        "photoId": 712721126,
+        "photoSource": "https://www.inaturalist.org/photos/712721126",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jose Gutierrez Higa, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/712721126/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/712721126/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 23,
+        "description": "Верхняя поверхность крыльев бурой особи.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "8cc9770f19f9daa68ba5fcfced198205934d7fc884c570056515b99d1d371102",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "cd9c4c490b99dd4e",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-common-blue",
+        "index": 23,
+        "photoId": 712721126,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2930254,
+        "originalSHA1": "0ce6840b5790bc42300c97c1dc3b1de979d11399",
+        "originalSHA256": "49d9be6d8c1e9fb3dac267b48f3f0e95162859fd1b8bd5f4403c6fedd79659d1",
+        "previewDHashDistance": 0,
+        "file": "inat-23.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 268862,
+        "derivativeSha256": "c312b34083b623c8d54195dd595535b671fc3886856ebe983b7b6510932cafa7",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c312b34083b623c8d54195dd595535b671fc3886856ebe983b7b6510932cafa7",
+      "dHashDistances": [
+        35,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c312b34083b623c8d54195dd595535b671fc3886856ebe983b7b6510932cafa7.webp",
+        "sha256": "c312b34083b623c8d54195dd595535b671fc3886856ebe983b7b6510932cafa7",
+        "author": "Jose Gutierrez Higa / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/712721126",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/712721126/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Голубянка Икар: Верхняя поверхность крыльев бурой особи.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 24,
+      "articleId": "insects-holly-blue",
+      "photoId": 388328727,
+      "exactPhotoMetadata": {
+        "articleId": "insects-holly-blue",
+        "scientificName": "Celastrina argiolus",
+        "taxonId": 55640,
+        "photoId": 388328727,
+        "photoSource": "https://www.inaturalist.org/photos/388328727",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) SteveM4560, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/388328727/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/388328727/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "description": "Нижняя поверхность сложенных крыльев крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "174ff0eb9060d30c6bd23b6b5774d762f138a99e790b341d37e384e635873e9f",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "c6c340c6c686c6ed",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-holly-blue",
+        "index": 24,
+        "photoId": 388328727,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 793387,
+        "originalSHA1": "e1093854f1aa6892f06cf82443220e82b1a7ef00",
+        "originalSHA256": "10d27124064def639e582209c074055e6a915da94b41c8d7d716378c9f7a2362",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 410286,
+        "derivativeSha256": "808e0089ef7036d01749946b3e947d60225372969ef4eb225311915a5f43987e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "808e0089ef7036d01749946b3e947d60225372969ef4eb225311915a5f43987e",
+      "dHashDistances": [
+        19
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/808e0089ef7036d01749946b3e947d60225372969ef4eb225311915a5f43987e.webp",
+        "sha256": "808e0089ef7036d01749946b3e947d60225372969ef4eb225311915a5f43987e",
+        "author": "SteveM4560 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/388328727",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/388328727/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Голубянка крушинная: Нижняя поверхность сложенных крыльев крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 26,
+      "articleId": "insects-holly-blue",
+      "photoId": 217352095,
+      "exactPhotoMetadata": {
+        "articleId": "insects-holly-blue",
+        "scientificName": "Celastrina argiolus",
+        "taxonId": 55640,
+        "photoId": 217352095,
+        "photoSource": "https://www.inaturalist.org/photos/217352095",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/217352095/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/217352095/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "description": "Бабочка сбоку на цветке.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "9e3f7f1974ff4693e88f940e891fb33447f364a55f5c209852b9b00c9dfe85f9",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "cee3dd98c860348c",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-holly-blue",
+        "index": 26,
+        "photoId": 217352095,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 727855,
+        "originalSHA1": "cc439009830f4b3d68509d92fe2968695dc57fbd",
+        "originalSHA256": "466be3099ec59aef916a0d32c7bc815e102e7095414f21735cf5739e1da0d784",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 229776,
+        "derivativeSha256": "10fd2af0285e7567acd23a427a19bd541db2fc74ebd9f7d560a82310235dd88f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "10fd2af0285e7567acd23a427a19bd541db2fc74ebd9f7d560a82310235dd88f",
+      "dHashDistances": [
+        33,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/10fd2af0285e7567acd23a427a19bd541db2fc74ebd9f7d560a82310235dd88f.webp",
+        "sha256": "10fd2af0285e7567acd23a427a19bd541db2fc74ebd9f7d560a82310235dd88f",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/217352095",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/217352095/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Голубянка крушинная: Бабочка сбоку на цветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 28,
+      "articleId": "insects-small-copper",
+      "photoId": 11119533,
+      "exactPhotoMetadata": {
+        "articleId": "insects-small-copper",
+        "scientificName": "Lycaena phlaeas",
+        "taxonId": 55655,
+        "photoId": 11119533,
+        "photoSource": "https://www.inaturalist.org/photos/11119533",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Kostas Zontanos, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/11119533/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/11119533/original.jpg",
+        "width": 1634,
+        "height": 1656,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 28,
+        "description": "Верхняя поверхность крыльев крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "dfc9d67ab1e2e6ad5f0056ba397c2737418f60d00d13d407a78558e4728d7412",
+        "previewDimensions": [
+          493,
+          500
+        ],
+        "previewDHash": "8e8e878b0b1b07b7",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-small-copper",
+        "index": 28,
+        "photoId": 11119533,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1588398,
+        "originalSHA1": "a4da20cada7bb04f9e06751417e4549fcbd1dffa",
+        "originalSHA256": "f531001890ec591ddc36d05c6ac2ebc44c574e1cf8fd973efb46be3d81b60b8d",
+        "previewDHashDistance": 0,
+        "file": "inat-28.webp",
+        "originalDimensions": [
+          1634,
+          1656
+        ],
+        "derivativeDimensions": [
+          1579,
+          1600
+        ],
+        "derivativeBytes": 492272,
+        "derivativeSha256": "1bde6de82c9adfd3433cef8b2ba612a94577f84aaca645c72cd983cca15a6ea6",
+        "quality": 88,
+        "edge": 1600
+      },
+      "newSHA256": "1bde6de82c9adfd3433cef8b2ba612a94577f84aaca645c72cd983cca15a6ea6",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1bde6de82c9adfd3433cef8b2ba612a94577f84aaca645c72cd983cca15a6ea6.webp",
+        "sha256": "1bde6de82c9adfd3433cef8b2ba612a94577f84aaca645c72cd983cca15a6ea6",
+        "author": "Kostas Zontanos / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/11119533",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/11119533/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Червонец пятнистый: Верхняя поверхность крыльев крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 29,
+      "articleId": "insects-small-copper",
+      "photoId": 703533286,
+      "exactPhotoMetadata": {
+        "articleId": "insects-small-copper",
+        "scientificName": "Lycaena phlaeas",
+        "taxonId": 55655,
+        "photoId": 703533286,
+        "photoSource": "https://www.inaturalist.org/photos/703533286",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jose Gutierrez Higa, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/703533286/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/703533286/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 29,
+        "description": "Бабочка с раскрытыми крыльями на цветке.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "2533efcd72eb2ecce616c03d10ce3b8af4981571787124ce367706df58c45009",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "d3fcc48f8ce87366",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-small-copper",
+        "index": 29,
+        "photoId": 703533286,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2573520,
+        "originalSHA1": "0d5e50071567ba455f6cc658195f352ba744b5ac",
+        "originalSHA256": "96e9b094c3589862ad92f51cba38c2157d922a56792a5ea79d0df0b536d121f3",
+        "previewDHashDistance": 0,
+        "file": "inat-29.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 178672,
+        "derivativeSha256": "cfa3108fd427f78371fd7b3c44bd5873e5ce39afeae2cd120ee4cc63e51a06d0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "cfa3108fd427f78371fd7b3c44bd5873e5ce39afeae2cd120ee4cc63e51a06d0",
+      "dHashDistances": [
+        26,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/cfa3108fd427f78371fd7b3c44bd5873e5ce39afeae2cd120ee4cc63e51a06d0.webp",
+        "sha256": "cfa3108fd427f78371fd7b3c44bd5873e5ce39afeae2cd120ee4cc63e51a06d0",
+        "author": "Jose Gutierrez Higa / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/703533286",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/703533286/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Червонец пятнистый: Бабочка с раскрытыми крыльями на цветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 33,
+      "articleId": "insects-seven-spot",
+      "photoId": 375875537,
+      "exactPhotoMetadata": {
+        "articleId": "insects-seven-spot",
+        "scientificName": "Coccinella septempunctata",
+        "taxonId": 51702,
+        "photoId": 375875537,
+        "photoSource": "https://www.inaturalist.org/photos/375875537",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Victor Heng, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/375875537/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/375875537/original.jpg",
+        "width": 2048,
+        "height": 1450,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 33,
+        "description": "Жук с раскрытыми надкрыльями и крыльями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "14a9ba5058b68d6d64455aaff3830e61bc76e8ea15e49433c7c9c2e65477b7a4",
+        "previewDimensions": [
+          500,
+          354
+        ],
+        "previewDHash": "242f0f098f8e0800",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-seven-spot",
+        "index": 33,
+        "photoId": 375875537,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1660307,
+        "originalSHA1": "2c11006aed70578c3ff87f22f11ad2f819247f19",
+        "originalSHA256": "6dba6ff840fa89398c60249b7fc4dec4557f883e8bca7c3cf1e4a85f81a6ed28",
+        "previewDHashDistance": 0,
+        "file": "inat-33.webp",
+        "originalDimensions": [
+          2048,
+          1450
+        ],
+        "derivativeDimensions": [
+          1600,
+          1133
+        ],
+        "derivativeBytes": 140682,
+        "derivativeSha256": "a845ea6f5b4f5eadd7800813254db9319775c082371285dabeff952288e51869",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a845ea6f5b4f5eadd7800813254db9319775c082371285dabeff952288e51869",
+      "dHashDistances": [
+        25
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a845ea6f5b4f5eadd7800813254db9319775c082371285dabeff952288e51869.webp",
+        "sha256": "a845ea6f5b4f5eadd7800813254db9319775c082371285dabeff952288e51869",
+        "author": "Victor Heng / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/375875537",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/375875537/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Семиточечная божья коровка: Жук с раскрытыми надкрыльями и крыльями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 42,
+      "articleId": "insects-rose-chafer",
+      "photoId": 133688105,
+      "exactPhotoMetadata": {
+        "articleId": "insects-rose-chafer",
+        "scientificName": "Cetonia aurata",
+        "taxonId": 52402,
+        "photoId": 133688105,
+        "photoSource": "https://www.inaturalist.org/photos/133688105",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Michael Knapp, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/133688105/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/133688105/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 42,
+        "description": "Жук сверху, зеленоватый металлический отлив.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1e6da45c46e62d82b6b4cccb2931b0e306c4651e82afe7246e49469eeadbee0a",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "244a8ed6cfc46466",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-rose-chafer",
+        "index": 42,
+        "photoId": 133688105,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 310665,
+        "originalSHA1": "d3cd9fe244693837bd0861c4dc7dc49b21bb3dac",
+        "originalSHA256": "ce94ade09b4a647cdb81ad43eb56127f07abe76fd735d8ecd864722ed6da532d",
+        "previewDHashDistance": 0,
+        "file": "inat-42.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 204898,
+        "derivativeSha256": "4cdc2a7d775448c27b056705540a4da0d5bba186d79a84e710b08a319a710ccc",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "4cdc2a7d775448c27b056705540a4da0d5bba186d79a84e710b08a319a710ccc",
+      "dHashDistances": [
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4cdc2a7d775448c27b056705540a4da0d5bba186d79a84e710b08a319a710ccc.webp",
+        "sha256": "4cdc2a7d775448c27b056705540a4da0d5bba186d79a84e710b08a319a710ccc",
+        "author": "Michael Knapp / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/133688105",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/133688105/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Бронзовка золотистая: Жук сверху, зеленоватый металлический отлив.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 45,
+      "articleId": "insects-lily-beetle",
+      "photoId": 502051838,
+      "exactPhotoMetadata": {
+        "articleId": "insects-lily-beetle",
+        "scientificName": "Lilioceris lilii",
+        "taxonId": 55761,
+        "photoId": 502051838,
+        "photoSource": "https://www.inaturalist.org/photos/502051838",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) eml23, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/502051838/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/502051838/original.jpg",
+        "width": 1835,
+        "height": 1768,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 45,
+        "description": "Жук сверху на листе, крупный план.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "21a7f15606aa6ce17c4c853821649b638ed9c7c173fdbf5aaea74a08d5a96a74",
+        "previewDimensions": [
+          500,
+          482
+        ],
+        "previewDHash": "87c14c4c0b138654",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-lily-beetle",
+        "index": 45,
+        "photoId": 502051838,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2026455,
+        "originalSHA1": "5fad4ef9a7ac5ffa4031afb685c52cee62f0a2b1",
+        "originalSHA256": "01a40faf981a36a6f219b297df7d5e39e36f46d6899031c75d96a453f89aa857",
+        "previewDHashDistance": 1,
+        "file": "inat-45.webp",
+        "originalDimensions": [
+          1835,
+          1768
+        ],
+        "derivativeDimensions": [
+          1600,
+          1542
+        ],
+        "derivativeBytes": 180010,
+        "derivativeSha256": "5466b681ddfe13c8d6b6595361fb6f2d780ddd7044394e5fbdb43ed65b8f7f4e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "5466b681ddfe13c8d6b6595361fb6f2d780ddd7044394e5fbdb43ed65b8f7f4e",
+      "dHashDistances": [
+        41
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/5466b681ddfe13c8d6b6595361fb6f2d780ddd7044394e5fbdb43ed65b8f7f4e.webp",
+        "sha256": "5466b681ddfe13c8d6b6595361fb6f2d780ddd7044394e5fbdb43ed65b8f7f4e",
+        "author": "eml23 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/502051838",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/502051838/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Трещалка лилейная: Жук сверху на листе, крупный план.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 46,
+      "articleId": "insects-lily-beetle",
+      "photoId": 159581375,
+      "exactPhotoMetadata": {
+        "articleId": "insects-lily-beetle",
+        "scientificName": "Lilioceris lilii",
+        "taxonId": 55761,
+        "photoId": 159581375,
+        "photoSource": "https://www.inaturalist.org/photos/159581375",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/159581375/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/159581375/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 46,
+        "description": "Боковой ракурс, видны форма тела и ноги.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "61a5f214801579638dbc8539b9eace852bb40ec12d5e886c2f5d9ead1953332f",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "0c2a03c787bf130d",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "3eda89a813a81b92e04a268f68c7fda3e83ad451ef8e204c7b9e0430b3d7b2c1"
+      },
+      "receipt": {
+        "articleId": "insects-lily-beetle",
+        "index": 46,
+        "photoId": 159581375,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1374400,
+        "originalSHA1": "2fb7bf6443f94757dd80b7a72ad76084b46f8f5e",
+        "originalSHA256": "bc9186cef5dfb92ba40594c87a42879451334317beaf2e06e4a20b57775ae4df",
+        "previewDHashDistance": 0,
+        "file": "inat-46.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 159312,
+        "derivativeSha256": "5cf8deb82492024b01e92b5f81daa68d3911ce3ca411b5a527d045a5453ccfdd",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "5cf8deb82492024b01e92b5f81daa68d3911ce3ca411b5a527d045a5453ccfdd",
+      "dHashDistances": [
+        29,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/5cf8deb82492024b01e92b5f81daa68d3911ce3ca411b5a527d045a5453ccfdd.webp",
+        "sha256": "5cf8deb82492024b01e92b5f81daa68d3911ce3ca411b5a527d045a5453ccfdd",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/159581375",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/159581375/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Трещалка лилейная: Боковой ракурс, видны форма тела и ноги.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Eighteen independently reviewed insect gallery images with exact source photo-level iNaturalist API metadata, original byte hash and dimensions, preview identity, visual review and existing exact cover byte/dHash comparison. Six held for ambiguity, damage, or stage not visually distinguishable. No location data or capture guidance. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
