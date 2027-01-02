@@ -1,0 +1,406 @@
+{
+  "revision": 190,
+  "facts": [
+    [
+      "ru-gbif-2984535",
+      "Humulus lupulus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Побеги обвивают опору; листья глубоко пальчато-лопастные. Женские соцветия имеют форму шишек.",
+      "https://www.rhs.org.uk/plants/101019/humulus-lupulus-f/details"
+    ],
+    [
+      "ru-gbif-2984535",
+      "Humulus lupulus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "По описанию женских растений RHS: побеги до 8 м.",
+      "https://www.rhs.org.uk/plants/101019/humulus-lupulus-f/details"
+    ],
+    [
+      "ru-gbif-5289423",
+      "Typha latifolia",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Прямостоячие побеги, длинные ремневидные листья, плотные тёмно-бурые соцветия цилиндрической формы.",
+      "https://www.rhs.org.uk/plants/18566/typha-latifolia/details"
+    ],
+    [
+      "ru-gbif-5289423",
+      "Typha latifolia",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS: около 2 м и более.",
+      "https://www.rhs.org.uk/plants/18566/typha-latifolia/details"
+    ],
+    [
+      "ru-gbif-5357013",
+      "Lotus corniculatus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Жёлтые мотыльковые цветки раскрываются из красноватых бутонов; плоды — удлинённые тонкие бобы.",
+      "https://www.rhs.org.uk/plants/99960/lotus-corniculatus/details"
+    ],
+    [
+      "ru-gbif-2927078",
+      "Ajuga reptans",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Расстилающиеся побеги формируют плотную куртину из тёмно-зелёных ложковидных листьев; цветки собраны в вертикальные колосовидные соцветия.",
+      "https://www.rhs.org.uk/plants/742/ajuga-reptans/details"
+    ],
+    [
+      "ru-gbif-2927078",
+      "Ajuga reptans",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS: до 15 см.",
+      "https://www.rhs.org.uk/plants/742/ajuga-reptans/details"
+    ],
+    [
+      "ru-gbif-2926612",
+      "Origanum vulgare",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Основание стеблей древеснеет; листья расположены попарно, овальные, тёмно-зелёные, длиной около 3 см.",
+      "https://www.rhs.org.uk/plants/11923/origanum-vulgare/details"
+    ],
+    [
+      "ru-gbif-2926612",
+      "Origanum vulgare",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS: 20–80 см.",
+      "https://www.rhs.org.uk/plants/11923/origanum-vulgare/details"
+    ],
+    [
+      "ru-gbif-3029627",
+      "Sanguisorba officinalis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья сложные, с овальными или продолговатыми листочками. Цветки собраны в округлые и овальные тёмно-красные соцветия.",
+      "https://www.rhs.org.uk/plants/16403/sanguisorba-officinalis/details"
+    ],
+    [
+      "ru-gbif-3029627",
+      "Sanguisorba officinalis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Предельная высота в карточке RHS: 1–1,5 м.",
+      "https://www.rhs.org.uk/plants/16403/sanguisorba-officinalis/details"
+    ],
+    [
+      "ru-gbif-5389029",
+      "Solidago canadensis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Побеги прямые и опушённые, листья ланцетные, зубчатые, покрыты волосками. Мелкие жёлтые цветки образуют широкие конусовидные метёлки.",
+      "https://www.rhs.org.uk/plants/74364/solidago-canadensis/details"
+    ],
+    [
+      "ru-gbif-5389029",
+      "Solidago canadensis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS: до 2,5 м.",
+      "https://www.rhs.org.uk/plants/74364/solidago-canadensis/details"
+    ],
+    [
+      "ru-gbif-2888763",
+      "Valeriana officinalis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Прикорневые и стеблевые листья разделены на листочки; верхушки побегов несут округлые группы небольших светло-розовых или белых цветков.",
+      "https://www.rhs.org.uk/plants/18738/valeriana-officinalis/details"
+    ],
+    [
+      "ru-gbif-2888763",
+      "Valeriana officinalis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS: до 1,5 м.",
+      "https://www.rhs.org.uk/plants/18738/valeriana-officinalis/details"
+    ],
+    [
+      "ru-gbif-3039285",
+      "Hippophae rhamnoides",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Побеги колючие, листья узкие, серебристые. Цветки мелкие, желтовато-зелёные; яркие оранжевые плоды формируются на женских растениях.",
+      "https://www.rhs.org.uk/plants/8765/hippophae-rhamnoides/details"
+    ],
+    [
+      "ru-gbif-3039285",
+      "Hippophae rhamnoides",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS: около 6 м.",
+      "https://www.rhs.org.uk/plants/8765/hippophae-rhamnoides/details"
+    ],
+    [
+      "ru-gbif-5334269",
+      "Lonicera caerulea",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья овальной формы растут парами, цветки небольшие, белые. Плоды описаны как продолговатые, синевато-чёрные, с белёсым налётом.",
+      "https://www.rhs.org.uk/plants/10446/lonicera-caerulea/details"
+    ],
+    [
+      "ru-gbif-5334269",
+      "Lonicera caerulea",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS: до 2,5 м.",
+      "https://www.rhs.org.uk/plants/10446/lonicera-caerulea/details"
+    ],
+    [
+      "ru-gbif-8925249",
+      "Empetrum nigrum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стелющиеся побеги покрыты мелкими игловидными листьями; цветки невзрачные, розоватые или пурпурные. Округлые чёрные плоды около 5 мм.",
+      "https://www.rhs.org.uk/plants/6352/empetrum-nigrum/details"
+    ],
+    [
+      "ru-gbif-8925249",
+      "Empetrum nigrum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота по RHS: около 15 см; длина листьев около 5 мм.",
+      "https://www.rhs.org.uk/plants/6352/empetrum-nigrum/details"
+    ],
+    [
+      "ru-gbif-2995209",
+      "Rubus caesius",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Одревесневшие побеги стелются по земле либо поднимаются на опоре. Цветки белые, плоды синевато-чёрные, мельче плодов обычной ежевики.",
+      "https://www.rhs.org.uk/plants/121192/rubus-caesius/details"
+    ]
+  ],
+  "changed": [
+    {
+      "articleId": "ru-gbif-2984535",
+      "category": "PLANTS",
+      "articleRevision": 172,
+      "scientificName": "Humulus lupulus",
+      "summary": "Вьющийся многолетник; женские растения образуют шишковидные соцветия.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Побеги обвивают опору; листья глубоко пальчато-лопастные. Женские соцветия имеют форму шишек.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/101019/humulus-lupulus-f/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "По описанию женских растений RHS: побеги до 8 м.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/101019/humulus-lupulus-f/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5289423",
+      "category": "PLANTS",
+      "articleRevision": 67,
+      "scientificName": "Typha latifolia",
+      "summary": "Высокое водно-прибрежное растение с длинными листьями и бурым цилиндрическим соцветием.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Прямостоячие побеги, длинные ремневидные листья, плотные тёмно-бурые соцветия цилиндрической формы.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/18566/typha-latifolia/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Высота по RHS: около 2 м и более.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/18566/typha-latifolia/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5357013",
+      "category": "PLANTS",
+      "articleRevision": 87,
+      "scientificName": "Lotus corniculatus",
+      "summary": "Травянистое растение с жёлтыми цветками и длинными узкими бобами.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Жёлтые мотыльковые цветки раскрываются из красноватых бутонов; плоды — удлинённые тонкие бобы.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/99960/lotus-corniculatus/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2927078",
+      "category": "PLANTS",
+      "articleRevision": 87,
+      "scientificName": "Ajuga reptans",
+      "summary": "Низкое стелющееся растение с округло-лопатчатыми листьями и синими соцветиями.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Расстилающиеся побеги формируют плотную куртину из тёмно-зелёных ложковидных листьев; цветки собраны в вертикальные колосовидные соцветия.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/742/ajuga-reptans/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Высота по RHS: до 15 см.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/742/ajuga-reptans/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2926612",
+      "category": "PLANTS",
+      "articleRevision": 95,
+      "scientificName": "Origanum vulgare",
+      "summary": "Ароматный многолетник с прямыми побегами и мелкими супротивными листьями.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Основание стеблей древеснеет; листья расположены попарно, овальные, тёмно-зелёные, длиной около 3 см.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/11923/origanum-vulgare/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Высота по RHS: 20–80 см.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/11923/origanum-vulgare/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-3029627",
+      "category": "PLANTS",
+      "articleRevision": 141,
+      "scientificName": "Sanguisorba officinalis",
+      "summary": "Многолетник с перистыми листьями и плотными бордовыми соцветиями.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Листья сложные, с овальными или продолговатыми листочками. Цветки собраны в округлые и овальные тёмно-красные соцветия.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/16403/sanguisorba-officinalis/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Предельная высота в карточке RHS: 1–1,5 м.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/16403/sanguisorba-officinalis/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5389029",
+      "category": "PLANTS",
+      "articleRevision": 106,
+      "scientificName": "Solidago canadensis",
+      "summary": "Высокое растение с узкими зубчатыми листьями и разветвлёнными жёлтыми соцветиями.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Побеги прямые и опушённые, листья ланцетные, зубчатые, покрыты волосками. Мелкие жёлтые цветки образуют широкие конусовидные метёлки.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/74364/solidago-canadensis/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Высота по RHS: до 2,5 м.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/74364/solidago-canadensis/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2888763",
+      "category": "PLANTS",
+      "articleRevision": 118,
+      "scientificName": "Valeriana officinalis",
+      "summary": "Высокое травянистое растение с перистыми листьями и мелкими белыми или розовыми цветками.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Прикорневые и стеблевые листья разделены на листочки; верхушки побегов несут округлые группы небольших светло-розовых или белых цветков.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/18738/valeriana-officinalis/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Высота по RHS: до 1,5 м.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/18738/valeriana-officinalis/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-3039285",
+      "category": "PLANTS",
+      "articleRevision": 64,
+      "scientificName": "Hippophae rhamnoides",
+      "summary": "Колючий кустарник с узкими серебристыми листьями и оранжевыми плодами.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Побеги колючие, листья узкие, серебристые. Цветки мелкие, желтовато-зелёные; яркие оранжевые плоды формируются на женских растениях.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/8765/hippophae-rhamnoides/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Высота по RHS: около 6 м.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/8765/hippophae-rhamnoides/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-5334269",
+      "category": "PLANTS",
+      "articleRevision": 118,
+      "scientificName": "Lonicera caerulea",
+      "summary": "Листопадный кустарник с парными овальными листьями и продолговатыми синевато-чёрными плодами.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Листья овальной формы растут парами, цветки небольшие, белые. Плоды описаны как продолговатые, синевато-чёрные, с белёсым налётом.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/10446/lonicera-caerulea/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Высота по RHS: до 2,5 м.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/10446/lonicera-caerulea/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-8925249",
+      "category": "PLANTS",
+      "articleRevision": 86,
+      "scientificName": "Empetrum nigrum",
+      "summary": "Низкий вечнозелёный кустарничек с игловидными листьями и чёрными плодами.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Стелющиеся побеги покрыты мелкими игловидными листьями; цветки невзрачные, розоватые или пурпурные. Округлые чёрные плоды около 5 мм.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/6352/empetrum-nigrum/details"
+        },
+        {
+          "key": "NATURE_SIZE",
+          "value": "Высота по RHS: около 15 см; длина листьев около 5 мм.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/6352/empetrum-nigrum/details"
+        }
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2995209",
+      "category": "PLANTS",
+      "articleRevision": 67,
+      "scientificName": "Rubus caesius",
+      "summary": "Стелющийся листопадный кустарник с белыми цветками и сизовато-чёрными плодами.",
+      "facts": [
+        {
+          "key": "NATURE_MORPHOLOGY",
+          "value": "Одревесневшие побеги стелются по земле либо поднимаются на опоре. Цветки белые, плоды синевато-чёрные, мельче плодов обычной ежевики.",
+          "sourceUrl": "https://www.rhs.org.uk/plants/121192/rubus-caesius/details"
+        }
+      ]
+    }
+  ],
+  "factsTotal": 1633,
+  "photoRecords": 1323,
+  "exactTuples": 1633,
+  "scope": "RHS exact species profiles: morphology and explicitly RHS-scoped size only. No edibility, treatment, harvesting, timing, location or legal claims; no use of RHS images.",
+  "sourceCandidateSha256": "dca01759e156711f66d69425ab86ca24b7169e6eeb95c8c456eb54079b0b07ec"
+}
