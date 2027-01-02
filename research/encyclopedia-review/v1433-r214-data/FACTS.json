@@ -1,0 +1,442 @@
+{
+  "revision": 214,
+  "facts": [
+    [
+      "ru-gbif-9213153",
+      "Platanthera bifolia",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "У основания стебля обычно два крупных листа; выше расположены мелкие узкие листья.",
+      "https://www.infoflora.ch/de/flora/platanthera-bifolia.html"
+    ],
+    [
+      "ru-gbif-9213153",
+      "Platanthera bifolia",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота стебля 20–50 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/platanthera-bifolia.html"
+    ],
+    [
+      "ru-gbif-5388602",
+      "Jacobaea vulgaris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Верхние листья перисто-рассечённые; цветки в корзинках жёлтые.",
+      "https://www.infoflora.ch/de/flora/senecio-jacobaea.html"
+    ],
+    [
+      "ru-gbif-5388602",
+      "Jacobaea vulgaris",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Корзинки диаметром 1,5–2 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/senecio-jacobaea.html"
+    ],
+    [
+      "ru-gbif-3170886",
+      "Scrophularia nodosa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Стебель четырёхгранный, листья супротивные, яйцевидные или сердцевидные.",
+      "https://www.infoflora.ch/de/flora/scrophularia-nodosa.html"
+    ],
+    [
+      "ru-gbif-3170886",
+      "Scrophularia nodosa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 40–100 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/scrophularia-nodosa.html"
+    ],
+    [
+      "ru-gbif-2889262",
+      "Persicaria lapathifolia",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "На нижней стороне листьев обычно заметны точечные железки.",
+      "https://www.infoflora.ch/de/flora/polygonum-lapathifolium.html"
+    ],
+    [
+      "ru-gbif-2889262",
+      "Persicaria lapathifolia",
+      "PLANTS",
+      "NATURE_SIZE",
+      "У крупных растений полый стебель может быть длиннее метра (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/polygonum-lapathifolium.html"
+    ],
+    [
+      "ru-gbif-2475443",
+      "Merops apiaster",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых птиц жёлтое горло, бирюзовый хвост и широкая чёрная полоса через глаз.",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130761"
+    ],
+    [
+      "ru-gbif-2475443",
+      "Merops apiaster",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела около 28 см (Birds of Europe, Naturalis).",
+      "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130761"
+    ],
+    [
+      "ru-gbif-2927280",
+      "Betonica officinalis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Прикорневые листья на длинных черешках, продолговато-сердцевидные, с крупными зубцами.",
+      "https://www.infoflora.ch/de/flora/stachys-officinalis.html"
+    ],
+    [
+      "ru-gbif-2927280",
+      "Betonica officinalis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 20–70 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/stachys-officinalis.html"
+    ],
+    [
+      "ru-gbif-3048266",
+      "Erysimum cheiranthoides",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья ланцетные, с цельным краем или редкими зубцами; цветки жёлтые.",
+      "https://www.infoflora.ch/de/flora/erysimum-cheiranthoides.html"
+    ],
+    [
+      "ru-gbif-3048266",
+      "Erysimum cheiranthoides",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина плодов 1–3 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/erysimum-cheiranthoides.html"
+    ],
+    [
+      "ru-gbif-6109534",
+      "Amaranthus retroflexus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья ромбовидные или яйцевидные; соцветия плотные, светло-зелёные.",
+      "https://www.infoflora.ch/de/flora/amaranthus-retroflexus.html"
+    ],
+    [
+      "ru-gbif-6109534",
+      "Amaranthus retroflexus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 10–100 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/amaranthus-retroflexus.html"
+    ],
+    [
+      "ru-gbif-5371711",
+      "Adonis vernalis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Листья многократно перисто-рассечённые на узкие доли; цветки одиночные, жёлтые.",
+      "https://www.infoflora.ch/de/flora/adonis-vernalis.html"
+    ],
+    [
+      "ru-gbif-5371711",
+      "Adonis vernalis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Диаметр цветка 4–8 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/adonis-vernalis.html"
+    ],
+    [
+      "ru-gbif-2753146",
+      "Lilium martagon",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Шесть светло-пурпурных долей околоцветника загнуты назад, с тёмными пятнами.",
+      "https://www.infoflora.ch/de/flora/3080-lilium-martagon.html"
+    ],
+    [
+      "ru-gbif-2753146",
+      "Lilium martagon",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота 30–90 см (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/3080-lilium-martagon.html"
+    ],
+    [
+      "ru-gbif-8998684",
+      "Epipactis helleborine",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Передняя часть губы цветка сердцевидная, её длина не превышает ширину.",
+      "https://www.infoflora.ch/de/flora/12223-epipactis-helleborine.html"
+    ],
+    [
+      "ru-gbif-8998684",
+      "Epipactis helleborine",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Наружные листочки околоцветника длиной 7–15 мм (Швейцария, Flora Helvetica).",
+      "https://www.infoflora.ch/de/flora/12223-epipactis-helleborine.html"
+    ]
+  ],
+  "changed": [
+    "ru-gbif-2475443",
+    "ru-gbif-2753146",
+    "ru-gbif-2889262",
+    "ru-gbif-2927280",
+    "ru-gbif-3048266",
+    "ru-gbif-3170886",
+    "ru-gbif-5371711",
+    "ru-gbif-5388602",
+    "ru-gbif-6109534",
+    "ru-gbif-8998684",
+    "ru-gbif-9213153"
+  ],
+  "factsTotal": 1910,
+  "photoRecords": 1449,
+  "scope": "22 neutral morphology/size fields for ten plants and one bird; source aliases independently verified on Kew; no locations, hunting, safety/legal claims",
+  "sourceCandidateSha256": "135edbcc08ba61678c041f98843315ca4f1835c9404e78c0a526b8e2b73c089a",
+  "sourceEvidence": [
+    {
+      "articleId": "ru-gbif-9213153",
+      "scientificName": "Platanthera bifolia",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У основания стебля обычно два крупных листа; выше расположены мелкие узкие листья.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/platanthera-bifolia.html",
+      "evidence": "über dem Grund mit zwei bis 15 cm langen, eilanzettlichen Blättern , weiter oben mit 1-4 kleinen, lineal-lanzettlichen Blättern",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-9213153",
+      "scientificName": "Platanthera bifolia",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота стебля 20–50 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/platanthera-bifolia.html",
+      "evidence": "Stängel 20-50 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5388602",
+      "scientificName": "Jacobaea vulgaris",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Верхние листья перисто-рассечённые; цветки в корзинках жёлтые.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/senecio-jacobaea.html",
+      "evidence": "obere fiederschnittig",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Zungenblüten 12-15, wie die Röhrenblüten gelb",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:245719-1",
+      "sourceName": "Senecio jacobaea",
+      "synonymVerifiedBy": "Kew POWO web page exact synonym statement; direct byte request 403 stopped"
+    },
+    {
+      "articleId": "ru-gbif-5388602",
+      "scientificName": "Jacobaea vulgaris",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Корзинки диаметром 1,5–2 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/senecio-jacobaea.html",
+      "evidence": "Durchmesser 1,5-2 cm",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:245719-1",
+      "sourceName": "Senecio jacobaea",
+      "synonymVerifiedBy": "Kew POWO web page exact synonym statement; direct byte request 403 stopped"
+    },
+    {
+      "articleId": "ru-gbif-3170886",
+      "scientificName": "Scrophularia nodosa",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Стебель четырёхгранный, листья супротивные, яйцевидные или сердцевидные.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/scrophularia-nodosa.html",
+      "evidence": "Stängel 4kantig, nicht geflügelt. Blätter eiförmig bis herzförmig , gegenständig",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-3170886",
+      "scientificName": "Scrophularia nodosa",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 40–100 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/scrophularia-nodosa.html",
+      "evidence": "40-100 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2889262",
+      "scientificName": "Persicaria lapathifolia",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "На нижней стороне листьев обычно заметны точечные железки.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/polygonum-lapathifolium.html",
+      "evidence": "Blätter unterseits meist drüsig punktiert",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:695964-1",
+      "sourceName": "Polygonum lapathifolium",
+      "synonymVerifiedBy": "Kew POWO web page exact synonym statement; direct byte request 403 stopped"
+    },
+    {
+      "articleId": "ru-gbif-2889262",
+      "scientificName": "Persicaria lapathifolia",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "У крупных растений полый стебель может быть длиннее метра (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/polygonum-lapathifolium.html",
+      "evidence": "Stängel bei grossen Pflanzen bis über 1 m lang, bis 1 cm dick und hohl",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:695964-1",
+      "sourceName": "Polygonum lapathifolium",
+      "synonymVerifiedBy": "Kew POWO web page exact synonym statement; direct byte request 403 stopped"
+    },
+    {
+      "articleId": "ru-gbif-2475443",
+      "scientificName": "Merops apiaster",
+      "category": "BIRDS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "У взрослых птиц жёлтое горло, бирюзовый хвост и широкая чёрная полоса через глаз.",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130761",
+      "evidence": "broad black eye-stripe (merging with dark maroon crown), sulphur-yellow throat",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "tail turquoise, with two central feathers longer than others"
+    },
+    {
+      "articleId": "ru-gbif-2475443",
+      "scientificName": "Merops apiaster",
+      "category": "BIRDS",
+      "key": "NATURE_SIZE",
+      "value": "Длина тела около 28 см (Birds of Europe, Naturalis).",
+      "sourceUrl": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130761",
+      "evidence": "Field characters . 28 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2927280",
+      "scientificName": "Betonica officinalis",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Прикорневые листья на длинных черешках, продолговато-сердцевидные, с крупными зубцами.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/stachys-officinalis.html",
+      "evidence": "Grundständige Blätter lang gestielt, länglich herz-eiförmig, grob gezähnt",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60455966-2",
+      "sourceName": "Stachys officinalis",
+      "synonymVerifiedBy": "Kew POWO web page exact synonym statement; direct byte request 403 stopped"
+    },
+    {
+      "articleId": "ru-gbif-2927280",
+      "scientificName": "Betonica officinalis",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 20–70 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/stachys-officinalis.html",
+      "evidence": "20-70 cm hoch",
+      "checkedOn": "2027-01-02",
+      "synonymSource": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60455966-2",
+      "sourceName": "Stachys officinalis",
+      "synonymVerifiedBy": "Kew POWO web page exact synonym statement; direct byte request 403 stopped"
+    },
+    {
+      "articleId": "ru-gbif-3048266",
+      "scientificName": "Erysimum cheiranthoides",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья ланцетные, с цельным краем или редкими зубцами; цветки жёлтые.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/erysimum-cheiranthoides.html",
+      "evidence": "Blätter lanzettlich, ganzrandig oder entfernt gezähnt",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Blüten gelb"
+    },
+    {
+      "articleId": "ru-gbif-3048266",
+      "scientificName": "Erysimum cheiranthoides",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Длина плодов 1–3 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/erysimum-cheiranthoides.html",
+      "evidence": "Früchte 1-3 cm lang",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-6109534",
+      "scientificName": "Amaranthus retroflexus",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья ромбовидные или яйцевидные; соцветия плотные, светло-зелёные.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/amaranthus-retroflexus.html",
+      "evidence": "Blätter rhombisch oder eiförmig",
+      "checkedOn": "2027-01-02",
+      "additionalEvidence": "Blütenstände dicht, meist verzweigt, endständig und in Blattwinkeln, hellgrün"
+    },
+    {
+      "articleId": "ru-gbif-6109534",
+      "scientificName": "Amaranthus retroflexus",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 10–100 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/amaranthus-retroflexus.html",
+      "evidence": "10-100 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5371711",
+      "scientificName": "Adonis vernalis",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Листья многократно перисто-рассечённые на узкие доли; цветки одиночные, жёлтые.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/adonis-vernalis.html",
+      "evidence": "2-3fach fiederteilig, mit ca. 1 mm breiten linealen Zipfeln . Blüten einzeln, endständig, gelb",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-5371711",
+      "scientificName": "Adonis vernalis",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Диаметр цветка 4–8 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/adonis-vernalis.html",
+      "evidence": "Durchmesser 4-8 cm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2753146",
+      "scientificName": "Lilium martagon",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шесть светло-пурпурных долей околоцветника загнуты назад, с тёмными пятнами.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/3080-lilium-martagon.html",
+      "evidence": "Perigonblätter 6, hellpurpurn mit dunklen Flecken , schmal-eiförmig, zurückgerollt",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2753146",
+      "scientificName": "Lilium martagon",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Высота 30–90 см (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/3080-lilium-martagon.html",
+      "evidence": "30-90 cm hoch",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-8998684",
+      "scientificName": "Epipactis helleborine",
+      "category": "PLANTS",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Передняя часть губы цветка сердцевидная, её длина не превышает ширину.",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/12223-epipactis-helleborine.html",
+      "evidence": "Vorderer Teil der Lippe (Epichil) herzförmig, kürzer oder so lang wie breit",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-8998684",
+      "scientificName": "Epipactis helleborine",
+      "category": "PLANTS",
+      "key": "NATURE_SIZE",
+      "value": "Наружные листочки околоцветника длиной 7–15 мм (Швейцария, Flora Helvetica).",
+      "sourceUrl": "https://www.infoflora.ch/de/flora/12223-epipactis-helleborine.html",
+      "evidence": "Äussere Perigonblätter 7-15 mm lang",
+      "checkedOn": "2027-01-02"
+    }
+  ]
+}
