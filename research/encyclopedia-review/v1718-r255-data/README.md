@@ -1,0 +1,1 @@
+R255: exact supplementary evidence gate fix, practical historical photo assertions; no article or photo changes, 1624 photos,943 covers,294 complete galleries and 2182 domain bindings. Local7/7. No APK, no merge.

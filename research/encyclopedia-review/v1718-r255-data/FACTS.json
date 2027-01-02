@@ -1,0 +1,20 @@
+{
+  "revision": 255,
+  "catalogSHA256": "2fd2c8292c434e3f104cedcddfc49a37f302557230fb956cb4f0a8ed554cf998",
+  "photos": 1624,
+  "domainBindings": 2182,
+  "scope": "R252 CI exposed one exact existing typed evidence mismatch and three older admitted practical cover expectations. Restore original typed evidence in summer-insect supplementary gate; verify exact four historical/current practical cover bytes, keep all identity, source and status checks. No article, photograph or domain trait change.",
+  "typedEvidence": [
+    {
+      "kind": "SAFETY_GUIDANCE",
+      "checkedOn": "2026-12-27",
+      "sourceUrl": "https://www.cdc.gov/ticks/prevention/"
+    }
+  ],
+  "practicalCoverHashes": {
+    "safety-ice-thaw": "78b6ac621d36692a3bc94cd90aed6c3c639f020ff775aafce5dfab54b1f58601",
+    "safety-ice-current-risk": "0329433ff74307750d1fcc6c184c6e36d55d931c7ccce3d03097f4f133014dcb",
+    "guide-mountain-route-weather": "701648b22c5d7bd149aa37da139facdc78fb89298089d31bde36626e7259c714",
+    "guide-autumn-forest-visibility": "85269aa628e33f90bb7a9a9f8a07152b3acef1107ca9fade42e2731a81954527"
+  }
+}
