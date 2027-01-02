@@ -1,0 +1,375 @@
+{
+  "revision": 176,
+  "photos": 1259,
+  "covers": 910,
+  "factsTotal": 1503,
+  "photoCounts": {
+    "3": 137,
+    "2": 75,
+    "1": 698,
+    "0": 98
+  },
+  "photoRecords": [
+    {
+      "index": 3,
+      "articleId": "birds-raven",
+      "photoId": 780347038,
+      "exactPhotoMetadata": {
+        "articleId": "birds-raven",
+        "scientificName": "Corvus corax",
+        "taxonId": 8010,
+        "photoId": 780347038,
+        "photoSource": "https://www.inaturalist.org/photos/780347038",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alec McClay, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780347038/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/780347038/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Ворон в профиль, на ограде.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "50e9784e40f08030e35d77c1bf6b7bdc1f512397c3fa7ba3ab047dd141d37b47",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "19cdc5a5e68cc1c5",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "d929413973dc25c9fae5790746ae161a0f3eac0cf62d67db7422342ab91f1930"
+      },
+      "receipt": {
+        "articleId": "birds-raven",
+        "index": 3,
+        "photoId": 780347038,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1793360,
+        "originalSHA1": "8eaf96f63958d62bf5257110eda4e5e0e8d8a886",
+        "originalSHA256": "026af6d2b71f20c667b8dee876dc2f96774b47cd96963aa9182120875af46827",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          960,
+          1280
+        ],
+        "derivativeBytes": 495150,
+        "derivativeSha256": "df53c913cd1e360ed961dfd7534673b08a5350cefbca0faad1852e70fa4eaeac",
+        "quality": 86,
+        "edge": 1280
+      },
+      "newSHA256": "df53c913cd1e360ed961dfd7534673b08a5350cefbca0faad1852e70fa4eaeac",
+      "dHashDistances": [
+        28,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/df53c913cd1e360ed961dfd7534673b08a5350cefbca0faad1852e70fa4eaeac.webp",
+        "sha256": "df53c913cd1e360ed961dfd7534673b08a5350cefbca0faad1852e70fa4eaeac",
+        "author": "Alec McClay / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/780347038",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780347038/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ворон: Ворон в профиль, на ограде.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 12,
+      "articleId": "birds-pintail",
+      "photoId": 780422015,
+      "exactPhotoMetadata": {
+        "articleId": "birds-pintail",
+        "scientificName": "Anas acuta",
+        "taxonId": 6933,
+        "photoId": 780422015,
+        "photoSource": "https://www.inaturalist.org/photos/780422015",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Brandon Johnson, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780422015/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/780422015/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 12,
+        "description": "Птица с бурым оперением на воде.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "4595a59b6a24d3e6c22205d8ab5d4fdee7747e11c81d85d56384459693b3f714",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "b6b0b9b0b0329294",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "d929413973dc25c9fae5790746ae161a0f3eac0cf62d67db7422342ab91f1930"
+      },
+      "receipt": {
+        "articleId": "birds-pintail",
+        "index": 12,
+        "photoId": 780422015,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 335188,
+        "originalSHA1": "7681d2695c55980b401dd9df7499df587ab3085e",
+        "originalSHA256": "6c16793937176472d67649a2da461d40c49c5743afec6418a096357a608357d1",
+        "previewDHashDistance": 0,
+        "file": "inat-12.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 129152,
+        "derivativeSha256": "3e19911dc0ec7747cd3329cb1d62241723bdef31043af870c47893e8570f91f8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "3e19911dc0ec7747cd3329cb1d62241723bdef31043af870c47893e8570f91f8",
+      "dHashDistances": [
+        27,
+        21
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3e19911dc0ec7747cd3329cb1d62241723bdef31043af870c47893e8570f91f8.webp",
+        "sha256": "3e19911dc0ec7747cd3329cb1d62241723bdef31043af870c47893e8570f91f8",
+        "author": "Brandon Johnson / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/780422015",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780422015/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Шилохвость: Птица с бурым оперением на воде.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 15,
+      "articleId": "birds-wigeon",
+      "photoId": 780256731,
+      "exactPhotoMetadata": {
+        "articleId": "birds-wigeon",
+        "scientificName": "Mareca penelope",
+        "taxonId": 558441,
+        "photoId": 780256731,
+        "photoSource": "https://www.inaturalist.org/photos/780256731",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Gael y Christophe Lagadec, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780256731/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/780256731/original.jpg",
+        "width": 2048,
+        "height": 1364,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Свиязь в буром оперении, боковой ракурс.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "35a73eafd21a9327ae8501e4f3deed8c2620439077018d94afa45c841d0991c2",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "f08c4cf068f0f0f0",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "d929413973dc25c9fae5790746ae161a0f3eac0cf62d67db7422342ab91f1930"
+      },
+      "receipt": {
+        "articleId": "birds-wigeon",
+        "index": 15,
+        "photoId": 780256731,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1261899,
+        "originalSHA1": "737826d0661b4d5dd483165a048490c9cda05222",
+        "originalSHA256": "6a31fbb523fa55ac23b36aa774ba1fd2c3427da0d6ceb5325dc7c9688bdc051d",
+        "previewDHashDistance": 1,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          2048,
+          1364
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 120684,
+        "derivativeSha256": "2eb6a4a17abc0d7809b17251a1009ecfbc675c75c9a9bf73bdfb1aa78201f835",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "2eb6a4a17abc0d7809b17251a1009ecfbc675c75c9a9bf73bdfb1aa78201f835",
+      "dHashDistances": [
+        31,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/2eb6a4a17abc0d7809b17251a1009ecfbc675c75c9a9bf73bdfb1aa78201f835.webp",
+        "sha256": "2eb6a4a17abc0d7809b17251a1009ecfbc675c75c9a9bf73bdfb1aa78201f835",
+        "author": "Gael y Christophe Lagadec / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/780256731",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/780256731/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Свиязь: Свиязь в буром оперении, боковой ракурс.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 21,
+      "articleId": "ru-gbif-9274012",
+      "photoId": 779196986,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-9274012",
+        "scientificName": "Spatula querquedula",
+        "taxonId": 558429,
+        "photoId": 779196986,
+        "photoSource": "https://www.inaturalist.org/photos/779196986",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779196986/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/779196986/original.jpg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "description": "Три птицы в полёте; видны крылья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "2a7a82ebafcc92ef7d0c4fde5b198c410b021eccf9fe6a5519c12d9daa07505d",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "5317262786cb4c9c",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "d929413973dc25c9fae5790746ae161a0f3eac0cf62d67db7422342ab91f1930"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-9274012",
+        "index": 21,
+        "photoId": 779196986,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1539948,
+        "originalSHA1": "0829d16274164bf23faa4821d0df5dd49c8375d3",
+        "originalSHA256": "9d2e64e7a2c3c09d5fb79a537a36c874137d7d7608b1777113899d9fdf0785bb",
+        "previewDHashDistance": 0,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 107804,
+        "derivativeSha256": "ff684bd4447a29333df017fa7aaf865337205353ba65d8f3cef104fc471d94bc",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ff684bd4447a29333df017fa7aaf865337205353ba65d8f3cef104fc471d94bc",
+      "dHashDistances": [
+        32,
+        39
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ff684bd4447a29333df017fa7aaf865337205353ba65d8f3cef104fc471d94bc.webp",
+        "sha256": "ff684bd4447a29333df017fa7aaf865337205353ba65d8f3cef104fc471d94bc",
+        "author": "Andrew Bazdyrev / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/779196986",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/779196986/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Чирок-трескунок: Три птицы в полёте; видны крылья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 30,
+      "articleId": "mammal-siberian-chipmunk",
+      "photoId": 754130058,
+      "exactPhotoMetadata": {
+        "articleId": "mammal-siberian-chipmunk",
+        "scientificName": "Eutamias sibiricus",
+        "taxonId": 520585,
+        "photoId": 754130058,
+        "photoSource": "https://www.inaturalist.org/photos/754130058",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexander A. Fomichev, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/754130058/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/754130058/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 30,
+        "description": "Бурундук на ветке; видны полосы на спине.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "749f945ea7e7bd1044ec9232fafc20f1fe4fde3ac5fb85506a2ac3005666b109",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "2c550fcdc74713c7",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "d929413973dc25c9fae5790746ae161a0f3eac0cf62d67db7422342ab91f1930"
+      },
+      "receipt": {
+        "articleId": "mammal-siberian-chipmunk",
+        "index": 30,
+        "photoId": 754130058,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2402014,
+        "originalSHA1": "24ca95bfb4490e909f8d1003c4609e17fbff8e48",
+        "originalSHA256": "458484f24b58098a72ca3c857ca8eddd1373b7ce52e34d588bb736ab0554f8d3",
+        "previewDHashDistance": 0,
+        "file": "inat-30.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 475600,
+        "derivativeSha256": "749e0c0db79db7ddb3c533d4315d7e2e5aa7b6154204afc1682f62a9e8ec5a7d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "749e0c0db79db7ddb3c533d4315d7e2e5aa7b6154204afc1682f62a9e8ec5a7d",
+      "dHashDistances": [
+        32,
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/749e0c0db79db7ddb3c533d4315d7e2e5aa7b6154204afc1682f62a9e8ec5a7d.webp",
+        "sha256": "749e0c0db79db7ddb3c533d4315d7e2e5aa7b6154204afc1682f62a9e8ec5a7d",
+        "author": "Alexander A. Fomichev / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/754130058",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/754130058/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Сибирский бурундук: Бурундук на ветке; видны полосы на спине.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Held index 2 (soft bird detail) and 28 (fish identity not independently clear in this view); five accepted as distinct third photos after exact comparison. Index 30 preserves original tiny author watermark and broad Russia label. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
