@@ -1,0 +1,501 @@
+{
+  "revision": 180,
+  "photos": 1279,
+  "covers": 916,
+  "factsTotal": 1535,
+  "photoCounts": {
+    "3": 146,
+    "2": 71,
+    "1": 699,
+    "0": 92
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "seasonal-winter-daylight",
+      "sourceTaxon": "Chuvashia",
+      "receipt": {
+        "articleId": "seasonal-winter-daylight",
+        "scientificName": null,
+        "sourceTaxon": "Chuvashia",
+        "fileName": "Sunset in winter in Chuvashia Batyrevsky Зимний закат.jpg",
+        "index": 0,
+        "description": "Зимний закат.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_in_winter_in_Chuvashia_Batyrevsky_%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82.jpg",
+        "oldid": 1188884335,
+        "author": "Algeyav",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Sunset_in_winter_in_Chuvashia_Batyrevsky_%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82.jpg",
+        "sourceSHA1": "d35ebac9ebdeac719fdeebbada54666ecd91475a",
+        "originalBytes": 3170858,
+        "originalDimensions": [
+          4000,
+          3000
+        ],
+        "file": "commons-00.webp",
+        "originalSHA256": "24fc60ef8c813d6b17b6f4c1598aa70e0bc48182dbbbb89b11feab3293994eea",
+        "derivativeSha256": "2516e9b1ef52d7602e12112c3603b250ee1f1df01302aff3d7685b6616cdfc2f",
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 93826,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "2516e9b1ef52d7602e12112c3603b250ee1f1df01302aff3d7685b6616cdfc2f",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/2516e9b1ef52d7602e12112c3603b250ee1f1df01302aff3d7685b6616cdfc2f.webp",
+        "sha256": "2516e9b1ef52d7602e12112c3603b250ee1f1df01302aff3d7685b6616cdfc2f",
+        "author": "Algeyav / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_in_winter_in_Chuvashia_Batyrevsky_%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Sunset_in_winter_in_Chuvashia_Batyrevsky_%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D1%82.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Зимний закат.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/001100bee5f1e138e348a848677f83398a9f01d50529002e09339aad381cfb09.webp",
+            "sha256": "001100bee5f1e138e348a848677f83398a9f01d50529002e09339aad381cfb09",
+            "author": "Novingalina / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%B2_%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%B2_%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример условий на архивном снимке. Зимний день в парке.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/c299aa013d1ffb932234df8fab8c46c020e967f038ca61a2711b807fd108fe80.webp",
+            "sha256": "c299aa013d1ffb932234df8fab8c46c020e967f038ca61a2711b807fd108fe80",
+            "author": "Varva26 / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winter_morning_in_Russia.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Winter_morning_in_Russia.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример условий на архивном снимке. Низкое зимнее солнце.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "seasonal-winter-daylight",
+      "sourceTaxon": "Заречный парк",
+      "receipt": {
+        "articleId": "seasonal-winter-daylight",
+        "scientificName": null,
+        "sourceTaxon": "Заречный парк",
+        "fileName": "Зимний день в Заречном парке.jpg",
+        "index": 1,
+        "description": "Зимний день в парке.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%B2_%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+        "oldid": 729986384,
+        "author": "Novingalina",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%B2_%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+        "sourceSHA1": "cc033d2fab1e2dd0551fabc8694dcfd8b1571683",
+        "originalBytes": 3146807,
+        "originalDimensions": [
+          2930,
+          1718
+        ],
+        "file": "commons-01.webp",
+        "originalSHA256": "c3bd7e57abe970764d43fd9d96c6f849070c9dcb050a6850f1311679fb3629e1",
+        "derivativeSha256": "001100bee5f1e138e348a848677f83398a9f01d50529002e09339aad381cfb09",
+        "derivativeDimensions": [
+          1600,
+          938
+        ],
+        "derivativeBytes": 356436,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "001100bee5f1e138e348a848677f83398a9f01d50529002e09339aad381cfb09",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/001100bee5f1e138e348a848677f83398a9f01d50529002e09339aad381cfb09.webp",
+        "sha256": "001100bee5f1e138e348a848677f83398a9f01d50529002e09339aad381cfb09",
+        "author": "Novingalina / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%B2_%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%B2_%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%BE%D0%BC_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Зимний день в парке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "seasonal-winter-daylight",
+      "sourceTaxon": "Perm, Russia",
+      "receipt": {
+        "articleId": "seasonal-winter-daylight",
+        "scientificName": null,
+        "sourceTaxon": "Perm, Russia",
+        "fileName": "Winter morning in Russia.jpg",
+        "index": 2,
+        "description": "Зимнее утро.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winter_morning_in_Russia.jpg",
+        "oldid": 1028152981,
+        "author": "Varva26",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Winter_morning_in_Russia.jpg",
+        "sourceSHA1": "1f5f73b3ecc69ac0529de2f8ad27296b03fca044",
+        "originalBytes": 132138,
+        "originalDimensions": [
+          1040,
+          780
+        ],
+        "file": "commons-02.webp",
+        "originalSHA256": "535fbbc7fa82ff86b32662bccb24a5aa1230260aeb0c73efc8baabebab1c94d6",
+        "derivativeSha256": "c299aa013d1ffb932234df8fab8c46c020e967f038ca61a2711b807fd108fe80",
+        "derivativeDimensions": [
+          1040,
+          780
+        ],
+        "derivativeBytes": 157616,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c299aa013d1ffb932234df8fab8c46c020e967f038ca61a2711b807fd108fe80",
+      "dHashDistances": [
+        25,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c299aa013d1ffb932234df8fab8c46c020e967f038ca61a2711b807fd108fe80.webp",
+        "sha256": "c299aa013d1ffb932234df8fab8c46c020e967f038ca61a2711b807fd108fe80",
+        "author": "Varva26 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winter_morning_in_Russia.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Winter_morning_in_Russia.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Низкое зимнее солнце.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "seasonal-spring-flowering",
+      "sourceTaxon": "сирени",
+      "receipt": {
+        "articleId": "seasonal-spring-flowering",
+        "scientificName": null,
+        "sourceTaxon": "сирени",
+        "fileName": "Весеннее цветение сирени в саду.jpg",
+        "index": 4,
+        "description": "Весеннее цветение сирени.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%B8%D1%80%D0%B5%D0%BD%D0%B8_%D0%B2_%D1%81%D0%B0%D0%B4%D1%83.jpg",
+        "oldid": 829100816,
+        "author": "Novingalina",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%B8%D1%80%D0%B5%D0%BD%D0%B8_%D0%B2_%D1%81%D0%B0%D0%B4%D1%83.jpg",
+        "sourceSHA1": "38e79335672a56501c11502712db0a91cb5d1cbd",
+        "originalBytes": 8548325,
+        "originalDimensions": [
+          5143,
+          3429
+        ],
+        "file": "commons-04.webp",
+        "originalSHA256": "9cb196cdf5537d3c1bc33b60947f2b69cbc492f91a8b729f700ca214cb0cbf89",
+        "derivativeSha256": "a4151b4dfa003d5bfbe4e3712eaf1c449ed35793846341e35e765f88f05c7708",
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 275674,
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a4151b4dfa003d5bfbe4e3712eaf1c449ed35793846341e35e765f88f05c7708",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/a4151b4dfa003d5bfbe4e3712eaf1c449ed35793846341e35e765f88f05c7708.webp",
+        "sha256": "a4151b4dfa003d5bfbe4e3712eaf1c449ed35793846341e35e765f88f05c7708",
+        "author": "Novingalina / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%B8%D1%80%D0%B5%D0%BD%D0%B8_%D0%B2_%D1%81%D0%B0%D0%B4%D1%83.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%B8%D1%80%D0%B5%D0%BD%D0%B8_%D0%B2_%D1%81%D0%B0%D0%B4%D1%83.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Весеннее цветение сирени.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/d6bb7a277600e77db5096028a398ce9c88fb9be2510215a30e48553b16456cb3.webp",
+            "sha256": "d6bb7a277600e77db5096028a398ce9c88fb9be2510215a30e48553b16456cb3",
+            "author": "Новинская Г.А. / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример условий на архивном снимке. Весеннее цветение в парке.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "seasonal-spring-flowering",
+      "sourceTaxon": "Заречный парк",
+      "receipt": {
+        "articleId": "seasonal-spring-flowering",
+        "scientificName": null,
+        "sourceTaxon": "Заречный парк",
+        "fileName": "Весеннее цветение в парке.jpg",
+        "index": 3,
+        "description": "Весеннее цветение в парке.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+        "oldid": 859578017,
+        "author": "Новинская Г.А.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+        "sourceSHA1": "799fa15dbd49f059ea521dfcbf1be69e18b3de6a",
+        "originalBytes": 10667296,
+        "originalDimensions": [
+          5018,
+          3316
+        ],
+        "file": "commons-03.webp",
+        "originalSHA256": "28e52be4d4a5e3832e47b70eea1730fbf2166b073a5f4b2b5d6b6da7be4a0934",
+        "derivativeSha256": "d6bb7a277600e77db5096028a398ce9c88fb9be2510215a30e48553b16456cb3",
+        "derivativeDimensions": [
+          1440,
+          952
+        ],
+        "derivativeBytes": 491362,
+        "quality": 87,
+        "edge": 1440
+      },
+      "newSHA256": "d6bb7a277600e77db5096028a398ce9c88fb9be2510215a30e48553b16456cb3",
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d6bb7a277600e77db5096028a398ce9c88fb9be2510215a30e48553b16456cb3.webp",
+        "sha256": "d6bb7a277600e77db5096028a398ce9c88fb9be2510215a30e48553b16456cb3",
+        "author": "Новинская Г.А. / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5_%D1%86%D0%B2%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D0%BF%D0%B0%D1%80%D0%BA%D0%B5.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Весеннее цветение в парке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "seasonal-autumn-leaves",
+      "sourceTaxon": "Заречный парк",
+      "receipt": {
+        "articleId": "seasonal-autumn-leaves",
+        "scientificName": null,
+        "sourceTaxon": "Заречный парк",
+        "fileName": "Листопад в березовой аллее парка1.jpg",
+        "index": 6,
+        "description": "Листопад в берёзовой аллее.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D1%81%D1%82%D0%BE%D0%BF%D0%B0%D0%B4_%D0%B2_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9_%D0%B0%D0%BB%D0%BB%D0%B5%D0%B5_%D0%BF%D0%B0%D1%80%D0%BA%D0%B01.jpg",
+        "oldid": 1144545934,
+        "author": "Ele-chudinovsk",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/%D0%9B%D0%B8%D1%81%D1%82%D0%BE%D0%BF%D0%B0%D0%B4_%D0%B2_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9_%D0%B0%D0%BB%D0%BB%D0%B5%D0%B5_%D0%BF%D0%B0%D1%80%D0%BA%D0%B01.jpg",
+        "sourceSHA1": "c2018dd2ccd1f4aa1b3a91a4bcced1fd08d9d81f",
+        "originalBytes": 14102451,
+        "originalDimensions": [
+          4000,
+          6004
+        ],
+        "file": "commons-06.webp",
+        "originalSHA256": "2ad6484592144f53c7bb3a75e56c93e9c0b7be57f0a6adaea186eb3a45771a7e",
+        "derivativeSha256": "7320d63672b96c40036c4223b23ccfd87b029d66b166d057ae30e092880ca19b",
+        "derivativeDimensions": [
+          767,
+          1152
+        ],
+        "derivativeBytes": 483404,
+        "quality": 87,
+        "edge": 1152
+      },
+      "newSHA256": "7320d63672b96c40036c4223b23ccfd87b029d66b166d057ae30e092880ca19b",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/7320d63672b96c40036c4223b23ccfd87b029d66b166d057ae30e092880ca19b.webp",
+        "sha256": "7320d63672b96c40036c4223b23ccfd87b029d66b166d057ae30e092880ca19b",
+        "author": "Ele-chudinovsk / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D1%81%D1%82%D0%BE%D0%BF%D0%B0%D0%B4_%D0%B2_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9_%D0%B0%D0%BB%D0%BB%D0%B5%D0%B5_%D0%BF%D0%B0%D1%80%D0%BA%D0%B01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/%D0%9B%D0%B8%D1%81%D1%82%D0%BE%D0%BF%D0%B0%D0%B4_%D0%B2_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9_%D0%B0%D0%BB%D0%BB%D0%B5%D0%B5_%D0%BF%D0%B0%D1%80%D0%BA%D0%B01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Листопад в берёзовой аллее.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1152 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/1ad160a16b11056a352e1d2adddf353dfef50c8c4012b3e2a7decebfc648bcca.webp",
+            "sha256": "1ad160a16b11056a352e1d2adddf353dfef50c8c4012b3e2a7decebfc648bcca",
+            "author": "Лариса94 / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+            "license": "CC0-1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "description": "Пример условий на архивном снимке. Осенняя окраска смешанного леса.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          },
+          {
+            "assetPath": "knowledge/photos/ba42e1a1f753f19020a6fde55d57cbc9993b704cbba51e0346112f6c2b3f8b0f.webp",
+            "sha256": "ba42e1a1f753f19020a6fde55d57cbc9993b704cbba51e0346112f6c2b3f8b0f",
+            "author": "Bgelo777 / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81_%D0%B2_%D0%B3%D0%BE%D1%80%D0%B0%D1%85_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D1%85_%D0%A1%D0%B0%D1%8F%D0%BD%2C_%D0%91%D1%83%D1%80%D1%8F%D1%82%D0%B8%D1%8F%2C_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81_%D0%B2_%D0%B3%D0%BE%D1%80%D0%B0%D1%85_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D1%85_%D0%A1%D0%B0%D1%8F%D0%BD%2C_%D0%91%D1%83%D1%80%D1%8F%D1%82%D0%B8%D1%8F%2C_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример условий на архивном снимке. Осенняя окраска хвои и леса.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "articleId": "seasonal-autumn-leaves",
+      "sourceTaxon": "Алтайский край",
+      "receipt": {
+        "articleId": "seasonal-autumn-leaves",
+        "scientificName": null,
+        "sourceTaxon": "Алтайский край",
+        "fileName": "Осенний лес, Алтайский край.jpg",
+        "index": 7,
+        "description": "Осенняя окраска смешанного леса.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+        "oldid": 1128996664,
+        "author": "Лариса94",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+        "sourceSHA1": "0469cc9e93973410e74379490c664915ef96c981",
+        "originalBytes": 908408,
+        "originalDimensions": [
+          1400,
+          1050
+        ],
+        "file": "commons-07.webp",
+        "originalSHA256": "12f13e443fb084f87097cbd997c316d01a864914d682b03c6894bcf3c38319fb",
+        "derivativeSha256": "1ad160a16b11056a352e1d2adddf353dfef50c8c4012b3e2a7decebfc648bcca",
+        "derivativeDimensions": [
+          1280,
+          960
+        ],
+        "derivativeBytes": 483482,
+        "quality": 87,
+        "edge": 1280
+      },
+      "newSHA256": "1ad160a16b11056a352e1d2adddf353dfef50c8c4012b3e2a7decebfc648bcca",
+      "dHashDistances": [
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1ad160a16b11056a352e1d2adddf353dfef50c8c4012b3e2a7decebfc648bcca.webp",
+        "sha256": "1ad160a16b11056a352e1d2adddf353dfef50c8c4012b3e2a7decebfc648bcca",
+        "author": "Лариса94 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81%2C_%D0%90%D0%BB%D1%82%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Пример условий на архивном снимке. Осенняя окраска смешанного леса.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "seasonal-autumn-leaves",
+      "sourceTaxon": "Восточных Саян",
+      "receipt": {
+        "articleId": "seasonal-autumn-leaves",
+        "scientificName": null,
+        "sourceTaxon": "Восточных Саян",
+        "fileName": "Осенний лес в горах Восточных Саян, Бурятия, Россия.jpg",
+        "index": 8,
+        "description": "Осенняя окраска леса в горах.",
+        "status": "EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING",
+        "attribution": "",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81_%D0%B2_%D0%B3%D0%BE%D1%80%D0%B0%D1%85_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D1%85_%D0%A1%D0%B0%D1%8F%D0%BD%2C_%D0%91%D1%83%D1%80%D1%8F%D1%82%D0%B8%D1%8F%2C_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F.jpg",
+        "oldid": 1320829601,
+        "author": "Bgelo777",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81_%D0%B2_%D0%B3%D0%BE%D1%80%D0%B0%D1%85_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D1%85_%D0%A1%D0%B0%D1%8F%D0%BD%2C_%D0%91%D1%83%D1%80%D1%8F%D1%82%D0%B8%D1%8F%2C_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F.jpg",
+        "sourceSHA1": "794763e1b99ceb8eed41cbbf8c21abfb9ec533f9",
+        "originalBytes": 664196,
+        "originalDimensions": [
+          1037,
+          778
+        ],
+        "file": "commons-08.webp",
+        "originalSHA256": "0e7240730103667ff288bcc4ec1e05fbc220bf70f470620128873d75363cc6b5",
+        "derivativeSha256": "ba42e1a1f753f19020a6fde55d57cbc9993b704cbba51e0346112f6c2b3f8b0f",
+        "derivativeDimensions": [
+          1037,
+          778
+        ],
+        "derivativeBytes": 484866,
+        "quality": 88,
+        "edge": 1600
+      },
+      "newSHA256": "ba42e1a1f753f19020a6fde55d57cbc9993b704cbba51e0346112f6c2b3f8b0f",
+      "dHashDistances": [
+        32,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ba42e1a1f753f19020a6fde55d57cbc9993b704cbba51e0346112f6c2b3f8b0f.webp",
+        "sha256": "ba42e1a1f753f19020a6fde55d57cbc9993b704cbba51e0346112f6c2b3f8b0f",
+        "author": "Bgelo777 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81_%D0%B2_%D0%B3%D0%BE%D1%80%D0%B0%D1%85_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D1%85_%D0%A1%D0%B0%D1%8F%D0%BD%2C_%D0%91%D1%83%D1%80%D1%8F%D1%82%D0%B8%D1%8F%2C_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81_%D0%B2_%D0%B3%D0%BE%D1%80%D0%B0%D1%85_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D1%85_%D0%A1%D0%B0%D1%8F%D0%BD%2C_%D0%91%D1%83%D1%80%D1%8F%D1%82%D0%B8%D1%8F%2C_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Осенняя окраска хвои и леса.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Eight genuine Russian archive photographs for three seasonal education cards. Exact source SHA1, license and author retained. Index 5 held after visual review because flowers are not clearly visible. Archive caption does not imply current season or local conditions."
+}
