@@ -1,0 +1,166 @@
+{
+  "revision": 161,
+  "photos": 1190,
+  "covers": 900,
+  "factsTotal": 1375,
+  "photoCounts": {
+    "3": 106,
+    "2": 78,
+    "1": 716,
+    "0": 108
+  },
+  "photoRecords": [
+    {
+      "key": "guide-00",
+      "articleId": "guides-packing-list",
+      "subjectTerm": "Список вещей",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1194784142,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "28ffa181e962fff5f600a328c59726ed1305ccb8",
+      "originalSHA256VerifiedOnPC": "2977adb8fd06c03b92f47108b133bd2b40aff6e2f66d403d6d44112c8ab0c440",
+      "originalBytesVerifiedOnPC": 3714758,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "19ff2f37be65d924f8644be387f39396772e84d7553eb021055956cc6652617c",
+      "bytes": 126276,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/19ff2f37be65d924f8644be387f39396772e84d7553eb021055956cc6652617c.webp",
+        "sha256": "19ff2f37be65d924f8644be387f39396772e84d7553eb021055956cc6652617c",
+        "author": "Konstantin Silka / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Packliste_Wandern.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Packliste_Wandern.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример разложенных перед упаковкой вещей: рюкзак, обувь, фонарь и посуда.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/ddc786e97cd231fceee124e09c0c60e59caac1735f794fad2911f2dcb21bce81.webp",
+            "sha256": "ddc786e97cd231fceee124e09c0c60e59caac1735f794fad2911f2dcb21bce81",
+            "author": "brewbooks from near Seattle, USA / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Hiking_Gear_-_UnPacked_-_Flickr_-_brewbooks.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/New_Hiking_Gear_-_UnPacked_-_Flickr_-_brewbooks.jpg",
+            "license": "CC-BY-SA-2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "description": "Пример проверки мелких принадлежностей, посуды и ёмкостей перед упаковкой.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "guide-01",
+      "articleId": "guides-packing-list",
+      "subjectTerm": "Список вещей",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1052991989,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "9be2dac63c9b12c84d4da9935a5ce532cc6a4c1e",
+      "originalSHA256VerifiedOnPC": "eeb9bad590edee15b2c3d75cc0ae46fdf4fa7af642598b81dbd88f8c556a7691",
+      "originalBytesVerifiedOnPC": 2851393,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ddc786e97cd231fceee124e09c0c60e59caac1735f794fad2911f2dcb21bce81",
+      "bytes": 480488,
+      "dimensions": [
+        1600,
+        1593
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ddc786e97cd231fceee124e09c0c60e59caac1735f794fad2911f2dcb21bce81.webp",
+        "sha256": "ddc786e97cd231fceee124e09c0c60e59caac1735f794fad2911f2dcb21bce81",
+        "author": "brewbooks from near Seattle, USA / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_Hiking_Gear_-_UnPacked_-_Flickr_-_brewbooks.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/New_Hiking_Gear_-_UnPacked_-_Flickr_-_brewbooks.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Пример проверки мелких принадлежностей, посуды и ёмкостей перед упаковкой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "guide-02",
+      "articleId": "guides-rest-planning",
+      "subjectTerm": "Планирование остановок",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 820936230,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "4b5c59b6b5be9a767462d9acdd698d984a1b84d4",
+      "originalSHA256VerifiedOnPC": "5526a717f896368e49ea577df2f439b2731514005042178bb74f8d2280be9e45",
+      "originalBytesVerifiedOnPC": 3995874,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "61d3efd3c182838e3a7569fe0978baa537e71e1becbb23cd1ada724b16fdc31c",
+      "bytes": 498528,
+      "dimensions": [
+        1280,
+        848
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/61d3efd3c182838e3a7569fe0978baa537e71e1becbb23cd1ada724b16fdc31c.webp",
+        "sha256": "61d3efd3c182838e3a7569fe0978baa537e71e1becbb23cd1ada724b16fdc31c",
+        "author": "vastateparksstaff / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bench_rest_area_natural_bridge_state_park_(30284946630).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Bench_rest_area_natural_bridge_state_park_%2830284946630%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Пример обустроенной скамьи для отдыха у лесной тропы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/fb52dc0edcb8bdd194747e4bd7cc66a1c5c847ce10d14d9f9d5971e23d8ec45f.webp",
+            "sha256": "fb52dc0edcb8bdd194747e4bd7cc66a1c5c847ce10d14d9f9d5971e23d8ec45f",
+            "author": "Asurnipal / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dafins-Wiege-Rest-01ASD.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Dafins-Wiege-Rest-01ASD.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример места для короткой остановки: стол и скамьи у лесной дороги.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "guide-03",
+      "articleId": "guides-rest-planning",
+      "subjectTerm": "Планирование остановок",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 882552321,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "a499e42e4842a4f996d86556558f32f49414fe1a",
+      "originalSHA256VerifiedOnPC": "ed9092fe501e46738b44d6cd76c85ca4f81a15ce653460877b77abf4a263e771",
+      "originalBytesVerifiedOnPC": 7962624,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "fb52dc0edcb8bdd194747e4bd7cc66a1c5c847ce10d14d9f9d5971e23d8ec45f",
+      "bytes": 489944,
+      "dimensions": [
+        1600,
+        1065
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fb52dc0edcb8bdd194747e4bd7cc66a1c5c847ce10d14d9f9d5971e23d8ec45f.webp",
+        "sha256": "fb52dc0edcb8bdd194747e4bd7cc66a1c5c847ce10d14d9f9d5971e23d8ec45f",
+        "author": "Asurnipal / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dafins-Wiege-Rest-01ASD.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Dafins-Wiege-Rest-01ASD.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример места для короткой остановки: стол и скамьи у лесной дороги.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 86; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {
+    "guide-04": "Urban snow scene too far from useful hiking stop example",
+    "guide-05": "Foreign airport clocks, not useful enough for Russia-specific weather warning"
+  }
+}

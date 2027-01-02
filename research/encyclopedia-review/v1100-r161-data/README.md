@@ -1,0 +1,1 @@
+R161 candidate: four independently verified licensed guide photos for packing and rest planning, six PC originals verified, two held. Exact revision-bound evidence and old negative gates retained. 1375 fields, 1190 photographs. No APK.
