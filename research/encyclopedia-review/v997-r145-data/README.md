@@ -1,0 +1,1 @@
+R145 candidate: Eighteen high-resolution visually reviewed plant photographs for twelve new first covers and six additional gallery images. Exact licensed iNaturalist metadata and original-byte receipts; preserves strict woody filter evidence fix. All 1264 source bindings locally exact; no location claims. No APK.
