@@ -1,0 +1,1 @@
+R247: exact test correction for historical toxicity source assertion; preserve toxicity and exact descriptive source dates/identity. No product fact/photo modifications. 7/7 local, external verification pending.
