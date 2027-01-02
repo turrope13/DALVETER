@@ -1,0 +1,381 @@
+{
+  "revision": 252,
+  "photos": 1593,
+  "covers": 942,
+  "domainBindings": 2182,
+  "photoCounts": {
+    "3": 283,
+    "2": 85,
+    "1": 574,
+    "0": 66
+  },
+  "photoRecords": [
+    {
+      "articleId": "guide-mountain-route-weather",
+      "kind": "mountain",
+      "index": 0,
+      "receipt": {
+        "index": 0,
+        "articleId": "guide-mountain-route-weather",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "8cde4fbaeecb88ccdbcf0a8ac8906042eaa7f838b6ac12393ad061e5a6dab2db",
+        "originalSha1": "e0b620b52ab6f3f4b87006878132a2adffd94fd1",
+        "originalBytes": 11804902,
+        "pageSha256": "b6645e9739654d3b4d8956b4b1c341e2cdd70920f1d3c5b46347798bb3d20898",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1177215597",
+        "derivativeSha256": "701648b22c5d7bd149aa37da139facdc78fb89298089d31bde36626e7259c714",
+        "derivativeBytes": 205768,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-0.webp"
+      },
+      "source": {
+        "articleId": "guide-mountain-route-weather",
+        "title": "File:Fog in Taganai - 2016.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fog_in_Taganai_-_2016.jpg",
+        "pageid": 69840828,
+        "oldid": 1177215597,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Fog_in_Taganai_-_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 6000,
+        "height": 4000,
+        "size": 11804902,
+        "sha1": "e0b620b52ab6f3f4b87006878132a2adffd94fd1",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Sharapov Andrey",
+        "description": "Национальный парк Таганай: Парк расположен в северной части Златоустовского и Кусинского районов Челябинской области. К южным границам парка примыкает участок Южно-Уральской железной дороги и автодорога Златоуст – Миасс. Территория национального парка включает в себя северную часть средне-высотных хребтов Южного Урала, представляющих собой обособленный горны"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/701648b22c5d7bd149aa37da139facdc78fb89298089d31bde36626e7259c714.webp",
+        "sha256": "701648b22c5d7bd149aa37da139facdc78fb89298089d31bde36626e7259c714",
+        "author": "Sharapov Andrey / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fog_in_Taganai_-_2016.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Fog_in_Taganai_-_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Скалистый горный рельеф в густом тумане.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [],
+      "globalNearestDHash": 14,
+      "newNearestDHash": 27
+    },
+    {
+      "articleId": "guide-mountain-route-weather",
+      "kind": "mountain",
+      "index": 3,
+      "receipt": {
+        "index": 3,
+        "articleId": "guide-mountain-route-weather",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "03fcde15f09bd81e558387c718c5ac9cc19273fbcef5b78d989beeb864baafeb",
+        "originalSha1": "b2fa48fd79168191fa84e0eaf414a9630891b1b4",
+        "originalBytes": 3604380,
+        "pageSha256": "6b32d0ad43ca261ea1f3b2d358eb018614f811f229417636880e1d5dde0fb1a1",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=936503561",
+        "derivativeSha256": "ab2d50a69fdf6fa0891e2221991aecff4ea6761664b5b7cbc0a8bf0e72b6ca87",
+        "derivativeBytes": 200232,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-3.webp"
+      },
+      "source": {
+        "articleId": "guide-mountain-route-weather",
+        "title": "File:Вид на Эльбрус из урочища Джилысу, сентябрь 2014 г.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D0%B8%D0%B7_%D1%83%D1%80%D0%BE%D1%87%D0%B8%D1%89%D0%B0_%D0%94%D0%B6%D0%B8%D0%BB%D1%8B%D1%81%D1%83,_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8C_2014_%D0%B3.jpg",
+        "pageid": 79253719,
+        "oldid": 936503561,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D0%B8%D0%B7_%D1%83%D1%80%D0%BE%D1%87%D0%B8%D1%89%D0%B0_%D0%94%D0%B6%D0%B8%D0%BB%D1%8B%D1%81%D1%83%2C_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8C_2014_%D0%B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 3000,
+        "height": 2000,
+        "size": 3604380,
+        "sha1": "b2fa48fd79168191fa84e0eaf414a9630891b1b4",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Igor da Bari (Игорь Сокальский)",
+        "description": "View on the Elbrus mountain from Dzhilysu"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/ab2d50a69fdf6fa0891e2221991aecff4ea6761664b5b7cbc0a8bf0e72b6ca87.webp",
+        "sha256": "ab2d50a69fdf6fa0891e2221991aecff4ea6761664b5b7cbc0a8bf0e72b6ca87",
+        "author": "Igor da Bari (Игорь Сокальский) / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D0%B8%D0%B7_%D1%83%D1%80%D0%BE%D1%87%D0%B8%D1%89%D0%B0_%D0%94%D0%B6%D0%B8%D0%BB%D1%8B%D1%81%D1%83,_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8C_2014_%D0%B3.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D0%B8%D0%B7_%D1%83%D1%80%D0%BE%D1%87%D0%B8%D1%89%D0%B0_%D0%94%D0%B6%D0%B8%D0%BB%D1%8B%D1%81%D1%83%2C_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8C_2014_%D0%B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Снежная вершина под облаками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35
+      ],
+      "globalNearestDHash": 18,
+      "newNearestDHash": 23
+    },
+    {
+      "articleId": "guide-mountain-route-weather",
+      "kind": "mountain",
+      "index": 5,
+      "receipt": {
+        "index": 5,
+        "articleId": "guide-mountain-route-weather",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "cebafbf325bde27915d666973339dcb307894eafc3a3b9f2ff4089fcebb90c8d",
+        "originalSha1": "d35fae6cc2197d1b0a5516a53cd37730ae869c84",
+        "originalBytes": 263518,
+        "pageSha256": "a90e6b9ba21804f5117f46b6823206f9b620924222b98cbaec65ae1150bf4b8d",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=828705021",
+        "derivativeSha256": "d61c61dd29d3d52876dba7749104c4de902fc22255566d6f143d232aa8e2de97",
+        "derivativeBytes": 128484,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-5.webp"
+      },
+      "source": {
+        "articleId": "guide-mountain-route-weather",
+        "title": "File:Эльбрус и Главный Кавказский хребет в облаках.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D0%B8_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%9A%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B5%D0%B1%D0%B5%D1%82_%D0%B2_%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0%D1%85.jpg",
+        "pageid": 95486598,
+        "oldid": 828705021,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D0%B8_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%9A%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B5%D0%B1%D0%B5%D1%82_%D0%B2_%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0%D1%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 1800,
+        "height": 1200,
+        "size": 263518,
+        "sha1": "d35fae6cc2197d1b0a5516a53cd37730ae869c84",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Egregiu",
+        "description": "Russia, Karachay-Cherkessia Elbrus and the Main Caucasian Ridge in the Clouds"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/d61c61dd29d3d52876dba7749104c4de902fc22255566d6f143d232aa8e2de97.webp",
+        "sha256": "d61c61dd29d3d52876dba7749104c4de902fc22255566d6f143d232aa8e2de97",
+        "author": "Egregiu / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D0%B8_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%9A%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B5%D0%B1%D0%B5%D1%82_%D0%B2_%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0%D1%85.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D0%B8_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%9A%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B5%D0%B1%D0%B5%D1%82_%D0%B2_%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0%D1%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Горный горизонт и облака, вид издалека.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        33,
+        36
+      ],
+      "globalNearestDHash": 19,
+      "newNearestDHash": 33
+    },
+    {
+      "articleId": "seasonal-summer-insects",
+      "kind": "insect",
+      "index": 0,
+      "receipt": {
+        "index": 0,
+        "articleId": "seasonal-summer-insects",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "6cb713543f998b836272317756b1e0b98c08f4681bd46b25e3000b33d9a23a6d",
+        "originalSha1": "6503d41dc3dc2dc615d52f045f19d2c5f4effdbb",
+        "originalBytes": 10226954,
+        "pageSha256": "7feeecdad7e99c93296f53ff7f79afd11ad41add5369ead70af782a93b5995e9",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1279775647",
+        "derivativeSha256": "5b149c99f40b7054882526fd48b045cdcac1f2bb4ab7af1c1c4a048ac91d9454",
+        "derivativeBytes": 116608,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-0.webp"
+      },
+      "source": {
+        "articleId": "seasonal-summer-insects",
+        "title": "File:18-07-2019. Омск. Птичья гавань (5).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:18-07-2019._%D0%9E%D0%BC%D1%81%D0%BA._%D0%9F%D1%82%D0%B8%D1%87%D1%8C%D1%8F_%D0%B3%D0%B0%D0%B2%D0%B0%D0%BD%D1%8C_(5).jpg",
+        "pageid": 107047045,
+        "oldid": 1279775647,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/18-07-2019._%D0%9E%D0%BC%D1%81%D0%BA._%D0%9F%D1%82%D0%B8%D1%87%D1%8C%D1%8F_%D0%B3%D0%B0%D0%B2%D0%B0%D0%BD%D1%8C_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 4824,
+        "height": 3216,
+        "size": 10226954,
+        "sha1": "6503d41dc3dc2dc615d52f045f19d2c5f4effdbb",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Евгений Титов",
+        "description": "Dragonfly in the \"Bird's harbor\" park: Omsk, Russia"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/5b149c99f40b7054882526fd48b045cdcac1f2bb4ab7af1c1c4a048ac91d9454.webp",
+        "sha256": "5b149c99f40b7054882526fd48b045cdcac1f2bb4ab7af1c1c4a048ac91d9454",
+        "author": "Евгений Титов / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:18-07-2019._%D0%9E%D0%BC%D1%81%D0%BA._%D0%9F%D1%82%D0%B8%D1%87%D1%8C%D1%8F_%D0%B3%D0%B0%D0%B2%D0%B0%D0%BD%D1%8C_(5).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/18-07-2019._%D0%9E%D0%BC%D1%81%D0%BA._%D0%9F%D1%82%D0%B8%D1%87%D1%8C%D1%8F_%D0%B3%D0%B0%D0%B2%D0%B0%D0%BD%D1%8C_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример условий на архивном снимке. Стрекоза на листе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [],
+      "globalNearestDHash": 17,
+      "newNearestDHash": 21
+    },
+    {
+      "articleId": "seasonal-summer-insects",
+      "kind": "insect",
+      "index": 5,
+      "receipt": {
+        "index": 5,
+        "articleId": "seasonal-summer-insects",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "dfccfa083a2b5a345443d79cefe89abec15fa5dba4a45bc935e8512c6c30a63f",
+        "originalSha1": "40458f2f3c6a52652c7ed64592f8553110206ea3",
+        "originalBytes": 1417447,
+        "pageSha256": "45f11d9a266a3dc65620f5d489c6170da9d07e2e8e8d001296bc2ee359289b5f",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1102263262",
+        "derivativeSha256": "f917115f5739a29cafcb70d0726910319a80d36d9e4ebe095f9627e18660d86c",
+        "derivativeBytes": 275484,
+        "dimensions": [
+          1600,
+          1200
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-5.webp"
+      },
+      "source": {
+        "articleId": "seasonal-summer-insects",
+        "title": "File:Butterfly Melitaea athalia.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butterfly_Melitaea_athalia.jpg",
+        "pageid": 64024038,
+        "oldid": 1102263262,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Butterfly_Melitaea_athalia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 2592,
+        "height": 1944,
+        "size": 1417447,
+        "sha1": "40458f2f3c6a52652c7ed64592f8553110206ea3",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "ElizavetaVarakina",
+        "description": "Melitaea athalia (Russia, Nizhegorodsky region)"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/f917115f5739a29cafcb70d0726910319a80d36d9e4ebe095f9627e18660d86c.webp",
+        "sha256": "f917115f5739a29cafcb70d0726910319a80d36d9e4ebe095f9627e18660d86c",
+        "author": "ElizavetaVarakina / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butterfly_Melitaea_athalia.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Butterfly_Melitaea_athalia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пример условий на архивном снимке. Бабочка с раскрытыми крыльями на листе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        21
+      ],
+      "globalNearestDHash": 19,
+      "newNearestDHash": 21
+    },
+    {
+      "articleId": "seasonal-summer-insects",
+      "kind": "bumble",
+      "index": 0,
+      "receipt": {
+        "index": 0,
+        "articleId": "seasonal-summer-insects",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "fdfed02072aa359bf792955a80306540e08d0ae1d43540abf010fcc5cf4eb8b2",
+        "originalSha1": "a53d31ef953cb0d0ede1a4b3a238158088982fe3",
+        "originalBytes": 4015565,
+        "pageSha256": "b6164eb5b972d6aad6c2fae5424af1b0efe9f48a149b911dc3d6de43cad0f140",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=838073075",
+        "derivativeSha256": "055ac686c290cce82e929d869b3bd13f4648a190c4e68ae5c93dc81a29b1eda0",
+        "derivativeBytes": 101698,
+        "dimensions": [
+          1600,
+          1067
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-0.webp"
+      },
+      "source": {
+        "articleId": "seasonal-summer-insects",
+        "title": "File:Bumble.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bumble.jpg",
+        "pageid": 132135957,
+        "oldid": 838073075,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Bumble.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 4608,
+        "height": 3072,
+        "size": 4015565,
+        "sha1": "a53d31ef953cb0d0ede1a4b3a238158088982fe3",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "Peter2764",
+        "description": "Bumblebee on a flower"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/055ac686c290cce82e929d869b3bd13f4648a190c4e68ae5c93dc81a29b1eda0.webp",
+        "sha256": "055ac686c290cce82e929d869b3bd13f4648a190c4e68ae5c93dc81a29b1eda0",
+        "author": "Peter2764 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bumble.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Bumble.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пример условий на архивном снимке. Шмель на цветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        28,
+        31
+      ],
+      "globalNearestDHash": 18,
+      "newNearestDHash": 27
+    }
+  ],
+  "catalogSHA256": "767a8ebf7da00f83fdc559ce5629c51fb7c71ec39d724d788fab3c30e6be0a18",
+  "creditSHA256": "6c9232c9e6de632368efc9123703a75a90b3a0482e07d2ab9654104aefcc950a",
+  "insectBodySourceReceipts": [
+    {
+      "key": "cdc",
+      "url": "https://www.cdc.gov/mosquitoes/prevention/",
+      "finalUrl": "https://www.cdc.gov/mosquitoes/prevention/",
+      "status": 200,
+      "sha256": "710c5786f604b744b7b02eec56cdd1cf2469fe25a8d8c24e71b31c36d7dfcdad",
+      "size": 59169
+    },
+    {
+      "key": "rpn06",
+      "url": "https://06.rospotrebnadzor.ru/content/vsemirnyy-den-komarabolezni-peredayushchiesya-cherez-kleshchey-komarov-i-drugih-nasekomyh",
+      "finalUrl": "https://06.rospotrebnadzor.ru/content/vsemirnyy-den-komarabolezni-peredayushchiesya-cherez-kleshchey-komarov-i-drugih-nasekomyh",
+      "status": 200,
+      "sha256": "0fc98483ad7fd34e78b08eddfdc5839f3f3efcba5231cfccec778ac1c892acf8",
+      "size": 80866
+    }
+  ],
+  "scope": "Six distinct licensed archival photos for two previously empty practical cards. Seasonal insect text source-backed, no regional risk inference, no product selection or medical claims, source status unchanged."
+}
