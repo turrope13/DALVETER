@@ -1,0 +1,105 @@
+{
+  "revision": 204,
+  "photos": 1414,
+  "covers": 930,
+  "factCount": 1748,
+  "counts": {
+    "3": 188,
+    "2": 108,
+    "1": 634,
+    "0": 78
+  },
+  "photoRecords": [
+    {
+      "articleId": "guides-offline-check",
+      "credit": {
+        "assetPath": "knowledge/photos/63bec75e2ad41ea519489b7f2cdc67dd744bbd14c9159ceb58c504a42ad7e3fa.webp",
+        "sha256": "63bec75e2ad41ea519489b7f2cdc67dd744bbd14c9159ceb58c504a42ad7e3fa",
+        "author": "Charles Rondeau / PublicDomainPictures",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=277778&picture=smartphone",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/280000/velka/smartphone-1544108908KRT.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Смартфон с выключенным экраном. Предметная фотография, не проверка работы без сети.",
+        "transformations": "Ориентация по EXIF; длинная сторона 1600 px, WebP; EXIF удалён. CC0 сохранена.",
+        "identityReviewed": true
+      },
+      "originalSHA1": "43ffc2b8289210c8dfd720df83ab80795a824848",
+      "originalSHA256": "b87ed914dd301fdec6385c353012c2e423ce4957e631e36d898b7d09933d6d95",
+      "originalBytes": 167299,
+      "pageSHA256": "a9d1dff782f6073fdf7c82008e9558bd808fcc0ac81e1763d034679cdc143a2f",
+      "photoMetadata": {
+        "articleId": "guides-offline-check",
+        "status": "CANDIDATE_OBJECT_ONLY",
+        "visible": "Тёмный смартфон под углом на белом фоне. Экран тёмный, видна марка производителя.",
+        "author": "Charles Rondeau",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "filePage": "https://www.publicdomainpictures.net/en/view-image.php?image=277778&picture=smartphone",
+        "sourceId": "277778",
+        "sourceFileRevision": null,
+        "uploadDate": "2018-12-06",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/280000/velka/smartphone-1544108908KRT.jpg",
+        "edition": "Standard JPEG, public contentUrl",
+        "width": 1920,
+        "height": 1280,
+        "bytes": 167299,
+        "sha1": "43ffc2b8289210c8dfd720df83ab80795a824848",
+        "sha256": "b87ed914dd301fdec6385c353012c2e423ce4957e631e36d898b7d09933d6d95"
+      },
+      "derivativeSHA256": "63bec75e2ad41ea519489b7f2cdc67dd744bbd14c9159ceb58c504a42ad7e3fa",
+      "dimensions": [
+        1600,
+        1067
+      ]
+    },
+    {
+      "articleId": "guides-field-log-quality",
+      "credit": {
+        "assetPath": "knowledge/photos/46eba95e7d53389fbe80306e899a5fdb4f0f216258f9fbdb32e6ee4e39756f22.webp",
+        "sha256": "46eba95e7d53389fbe80306e899a5fdb4f0f216258f9fbdb32e6ee4e39756f22",
+        "author": "Monika Stawowy / PublicDomainPictures",
+        "sourceUrl": "https://www.publicdomainpictures.net/en/view-image.php?image=239750&picture=notebook-with-pen-and-pencil",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/240000/velka/notebook-with-pen-and-pencil.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Блокнот и письменные принадлежности. Предметная фотография, не образец заполненной записи.",
+        "transformations": "Ориентация по EXIF; длинная сторона 1600 px, WebP; EXIF удалён. CC0 сохранена.",
+        "identityReviewed": true
+      },
+      "originalSHA1": "80f6ef9f9348e7b04c67a2cb268ef17d0a9eb71e",
+      "originalSHA256": "6e849a9d616de29e3b0830093c8b186a99a6ffb3b9e532caea648c573b116873",
+      "originalBytes": 409672,
+      "pageSHA256": "d90aab487485f862f77b9f1b319c57d995ac068b443a51d195c9749fbe028ee4",
+      "photoMetadata": {
+        "articleId": "guides-field-log-quality",
+        "status": "CANDIDATE_OBJECT_ONLY",
+        "visible": "Блокнот в клетку с цветными разделителями, ручка и карандаш. Записей нет.",
+        "author": "Monika Stawowy",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "filePage": "https://www.publicdomainpictures.net/en/view-image.php?image=239750&picture=notebook-with-pen-and-pencil",
+        "sourceId": "239750",
+        "sourceFileRevision": null,
+        "uploadDate": "2018-01-06",
+        "originalUrl": "https://www.publicdomainpictures.net/pictures/240000/velka/notebook-with-pen-and-pencil.jpg",
+        "edition": "Standard JPEG, public contentUrl",
+        "width": 1920,
+        "height": 1194,
+        "bytes": 409672,
+        "sha1": "80f6ef9f9348e7b04c67a2cb268ef17d0a9eb71e",
+        "sha256": "6e849a9d616de29e3b0830093c8b186a99a6ffb3b9e532caea648c573b116873"
+      },
+      "derivativeSHA256": "46eba95e7d53389fbe80306e899a5fdb4f0f216258f9fbdb32e6ee4e39756f22",
+      "dimensions": [
+        1600,
+        995
+      ]
+    }
+  ],
+  "held": [
+    "328632 original mismatch",
+    "167298 glare and redundant phone image"
+  ],
+  "scope": "Generic real objects only; location not stated; images do not verify practical functions or completed records; commercially reusable exact CC0 pages and original bytes."
+}
