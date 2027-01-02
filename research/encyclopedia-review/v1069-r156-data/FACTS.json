@@ -1,0 +1,872 @@
+{
+  "revision": 156,
+  "photos": 1174,
+  "covers": 896,
+  "factsTotal": 1338,
+  "photoCounts": {
+    "3": 102,
+    "2": 74,
+    "1": 720,
+    "0": 112
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "insects-brimstone",
+      "photoId": 269203776,
+      "exactPhotoMetadata": {
+        "articleId": "insects-brimstone",
+        "scientificName": "Gonepteryx rhamni",
+        "taxonId": 52771,
+        "photoId": 269203776,
+        "photoSource": "https://www.inaturalist.org/photos/269203776",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) SteveM4560, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/269203776/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/269203776/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Крупный вид нижней стороны крыла на цветке.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "2ae789ba44a201195d08079f0e35f56a0e8d719c04dce74e6dacf2c52bbd2573",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "f1b87cf8f0cc995a",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-brimstone",
+        "index": 0,
+        "photoId": 269203776,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 888550,
+        "originalSHA1": "1866ea3050df22ffb45a12df5e0491f1fc1b93ee",
+        "originalSHA256": "7a107203fea7e2db782dd7b4f045321402c5655feabb0a0b0913d6cbc1c77af9",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 475254,
+        "derivativeSha256": "e05d177152ba3d6ebe25bb2ad12940b86503b86cf4361d2301ef62493468f8ea",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e05d177152ba3d6ebe25bb2ad12940b86503b86cf4361d2301ef62493468f8ea",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e05d177152ba3d6ebe25bb2ad12940b86503b86cf4361d2301ef62493468f8ea.webp",
+        "sha256": "e05d177152ba3d6ebe25bb2ad12940b86503b86cf4361d2301ef62493468f8ea",
+        "author": "SteveM4560 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/269203776",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/269203776/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лимонница: Крупный вид нижней стороны крыла на цветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "insects-brimstone",
+      "photoId": 83816213,
+      "exactPhotoMetadata": {
+        "articleId": "insects-brimstone",
+        "scientificName": "Gonepteryx rhamni",
+        "taxonId": 52771,
+        "photoId": 83816213,
+        "photoSource": "https://www.inaturalist.org/photos/83816213",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Björn Sothmann, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/83816213/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/83816213/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Светлая нижняя сторона крыльев на растении.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "79e5e2560ae01ce60335c33fcca6472573520939d61459075d4f4b6bda01e879",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "cfb361c2e0494870",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-brimstone",
+        "index": 2,
+        "photoId": 83816213,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 957879,
+        "originalSHA1": "bf57c6853ab6a5a022162d82f05aab8d37f760e3",
+        "originalSHA256": "7a5472b83cabd28b439457a38d5143c54d223799355c5776fd1bdb1bc5b03be3",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 116392,
+        "derivativeSha256": "fde38053a2408c0b1a1897852cc46d5a575ae9ba3f0f3776407d140ac839e5f1",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "fde38053a2408c0b1a1897852cc46d5a575ae9ba3f0f3776407d140ac839e5f1",
+      "dHashDistances": [
+        31,
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fde38053a2408c0b1a1897852cc46d5a575ae9ba3f0f3776407d140ac839e5f1.webp",
+        "sha256": "fde38053a2408c0b1a1897852cc46d5a575ae9ba3f0f3776407d140ac839e5f1",
+        "author": "Björn Sothmann / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/83816213",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/83816213/original.jpeg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Лимонница: Светлая нижняя сторона крыльев на растении.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "insects-peacock",
+      "photoId": 359063525,
+      "exactPhotoMetadata": {
+        "articleId": "insects-peacock",
+        "scientificName": "Aglais io",
+        "taxonId": 207977,
+        "photoId": 359063525,
+        "photoSource": "https://www.inaturalist.org/photos/359063525",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Dimitǎr Boevski, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/359063525/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/359063525/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Раскрытые крылья на белых цветках.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a32b295d87ac290e1413f823ad693a0a9fb51af7233d9bbc0162a48713a3bc0e",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "5a1c0602070303ce",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-peacock",
+        "index": 3,
+        "photoId": 359063525,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 779746,
+        "originalSHA1": "23eef731ff038f73e075e24b1c89767c495b318c",
+        "originalSHA256": "0970bf325792ca35fa380dce332409b9b9d2191b5c49d91a182b793154b7e59e",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 307154,
+        "derivativeSha256": "24a3914cf018eb09c2815eefe0ae18ab766363fa189fa94fa42c4e83571d09c0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "24a3914cf018eb09c2815eefe0ae18ab766363fa189fa94fa42c4e83571d09c0",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/24a3914cf018eb09c2815eefe0ae18ab766363fa189fa94fa42c4e83571d09c0.webp",
+        "sha256": "24a3914cf018eb09c2815eefe0ae18ab766363fa189fa94fa42c4e83571d09c0",
+        "author": "Dimitǎr Boevski / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/359063525",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/359063525/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Павлиний глаз: Раскрытые крылья на белых цветках.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 4,
+      "articleId": "insects-peacock",
+      "photoId": 566316447,
+      "exactPhotoMetadata": {
+        "articleId": "insects-peacock",
+        "scientificName": "Aglais io",
+        "taxonId": 207977,
+        "photoId": 566316447,
+        "photoSource": "https://www.inaturalist.org/photos/566316447",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Cheongweei Gan, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/566316447/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/566316447/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 4,
+        "description": "Раскрытые крылья с глазчатыми пятнами на цветке.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d7b60fbb8c0ab2010420a7e57f5f4640197361c0deeb1bea0007fca8fdb16587",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "56564e4d4c2e2a16",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-peacock",
+        "index": 4,
+        "photoId": 566316447,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 797949,
+        "originalSHA1": "b931ed67885f10aa75e63cd8096c8c6fe86ad767",
+        "originalSHA256": "e7d345d14c1221a3acaec0bbb6c4330649a73ee554458984845aee6bc95f030e",
+        "previewDHashDistance": 0,
+        "file": "inat-04.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 301928,
+        "derivativeSha256": "dcf428b549f4e2475835ddeefbd4055096f2c91bcc4f2dfc9f6e5350c8f96f36",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "dcf428b549f4e2475835ddeefbd4055096f2c91bcc4f2dfc9f6e5350c8f96f36",
+      "dHashDistances": [
+        28,
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dcf428b549f4e2475835ddeefbd4055096f2c91bcc4f2dfc9f6e5350c8f96f36.webp",
+        "sha256": "dcf428b549f4e2475835ddeefbd4055096f2c91bcc4f2dfc9f6e5350c8f96f36",
+        "author": "Cheongweei Gan / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/566316447",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/566316447/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Павлиний глаз: Раскрытые крылья с глазчатыми пятнами на цветке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "insects-small-tortoiseshell",
+      "photoId": 48011428,
+      "exactPhotoMetadata": {
+        "articleId": "insects-small-tortoiseshell",
+        "scientificName": "Aglais urticae",
+        "taxonId": 54468,
+        "photoId": 48011428,
+        "photoSource": "https://www.inaturalist.org/photos/48011428",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jon Sullivan, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/48011428/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/48011428/original.jpg",
+        "width": 2048,
+        "height": 1535,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Раскрытые крылья сбоку на светлой поверхности.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a2672b1bb81ff74b24c55e1dea3cf013d14c4d95d62cf089e4a8cffd83f2f29b",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "e6c6ce8f8f0e3e3f",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-small-tortoiseshell",
+        "index": 6,
+        "photoId": 48011428,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 914610,
+        "originalSHA1": "1ef6f83c1b25e7300c87a34a0a63af6b75105842",
+        "originalSHA256": "ece9cb03c8bf1ed8762ab6b144a3e0fa0052fe11cefe5e40aa1c10d4864aa043",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          2048,
+          1535
+        ],
+        "derivativeDimensions": [
+          1600,
+          1199
+        ],
+        "derivativeBytes": 223828,
+        "derivativeSha256": "cdc888f2e01e6950b473eedab485c5d60d83155c8688b55761941e67c6a92474",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "cdc888f2e01e6950b473eedab485c5d60d83155c8688b55761941e67c6a92474",
+      "dHashDistances": [
+        25
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/cdc888f2e01e6950b473eedab485c5d60d83155c8688b55761941e67c6a92474.webp",
+        "sha256": "cdc888f2e01e6950b473eedab485c5d60d83155c8688b55761941e67c6a92474",
+        "author": "Jon Sullivan / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/48011428",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/48011428/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Крапивница: Раскрытые крылья сбоку на светлой поверхности.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 7,
+      "articleId": "insects-small-tortoiseshell",
+      "photoId": 157809457,
+      "exactPhotoMetadata": {
+        "articleId": "insects-small-tortoiseshell",
+        "scientificName": "Aglais urticae",
+        "taxonId": 54468,
+        "photoId": 157809457,
+        "photoSource": "https://www.inaturalist.org/photos/157809457",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Piotr Lukasik, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/157809457/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/157809457/original.jpg",
+        "width": 2000,
+        "height": 2000,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 7,
+        "description": "Верхняя сторона крыльев на жёлтых цветках.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "598fd7f0c8ba1120b027a2a3c9cc2ade187e44040238132d41106d5bc0cbb79e",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "7170e62c4949c5c7",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-small-tortoiseshell",
+        "index": 7,
+        "photoId": 157809457,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2907431,
+        "originalSHA1": "f17acc30448f70f7f01bf1682d91649d7c3c7120",
+        "originalSHA256": "3f78ef5c76c75548d062c9a2820d44b2fe09677133cc8f28479d6e7fad46a390",
+        "previewDHashDistance": 0,
+        "file": "inat-07.webp",
+        "originalDimensions": [
+          2000,
+          2000
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 367138,
+        "derivativeSha256": "c2210fa53f716c64fd06990f1bae4938df2c9d5052363d5d3a81ec913d9b904d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c2210fa53f716c64fd06990f1bae4938df2c9d5052363d5d3a81ec913d9b904d",
+      "dHashDistances": [
+        28,
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c2210fa53f716c64fd06990f1bae4938df2c9d5052363d5d3a81ec913d9b904d.webp",
+        "sha256": "c2210fa53f716c64fd06990f1bae4938df2c9d5052363d5d3a81ec913d9b904d",
+        "author": "Piotr Lukasik / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/157809457",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/157809457/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Крапивница: Верхняя сторона крыльев на жёлтых цветках.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "insects-red-admiral",
+      "photoId": 376647594,
+      "exactPhotoMetadata": {
+        "articleId": "insects-red-admiral",
+        "scientificName": "Vanessa atalanta",
+        "taxonId": 49133,
+        "photoId": 376647594,
+        "photoSource": "https://www.inaturalist.org/photos/376647594",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Shirley Zundell, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/376647594/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/376647594/original.jpeg",
+        "width": 1895,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Боковой вид нижней стороны крыльев на одуванчике.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b0df1d38363777752b9d153d474ee0c08a9438db2e86fb23b3f851a8e0819228",
+        "previewDimensions": [
+          463,
+          500
+        ],
+        "previewDHash": "a1f0c0e16b5e5a53",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-red-admiral",
+        "index": 9,
+        "photoId": 376647594,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 814701,
+        "originalSHA1": "238daba51df9c42deabfd84d488a954273dbd21b",
+        "originalSHA256": "ade103da8c65ddccdbfa2776f7779acab8011e3d64f2d22baf0e3f5eeac7cf27",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          1895,
+          2048
+        ],
+        "derivativeDimensions": [
+          1480,
+          1600
+        ],
+        "derivativeBytes": 393880,
+        "derivativeSha256": "3220a1580892d0ec8c78e9aad0b8d532c0443f61a3861840f2db7102f8cb1669",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "3220a1580892d0ec8c78e9aad0b8d532c0443f61a3861840f2db7102f8cb1669",
+      "dHashDistances": [
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3220a1580892d0ec8c78e9aad0b8d532c0443f61a3861840f2db7102f8cb1669.webp",
+        "sha256": "3220a1580892d0ec8c78e9aad0b8d532c0443f61a3861840f2db7102f8cb1669",
+        "author": "Shirley Zundell / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/376647594",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/376647594/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Адмирал: Боковой вид нижней стороны крыльев на одуванчике.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 12,
+      "articleId": "insects-painted-lady",
+      "photoId": 54031036,
+      "exactPhotoMetadata": {
+        "articleId": "insects-painted-lady",
+        "scientificName": "Vanessa cardui",
+        "taxonId": 48548,
+        "photoId": 54031036,
+        "photoSource": "https://www.inaturalist.org/photos/54031036",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Shirley Zundell, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/54031036/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/54031036/original.jpeg",
+        "width": 2048,
+        "height": 1535,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 12,
+        "description": "Несколько бабочек на розовых соцветиях.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "de2c4dd76232a0270d33f4176dbee9988fc604a74c58035580f3173bacc4c710",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "e6a3c787838e4f63",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-painted-lady",
+        "index": 12,
+        "photoId": 54031036,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1173378,
+        "originalSHA1": "5eeb16dc65d1044420a99116984c780abfc87679",
+        "originalSHA256": "35d34e5468624a2a3d1cf2016381df05ee78ee0fb9c6fb1a725af63eaab49c05",
+        "previewDHashDistance": 1,
+        "file": "inat-12.webp",
+        "originalDimensions": [
+          2048,
+          1535
+        ],
+        "derivativeDimensions": [
+          1440,
+          1079
+        ],
+        "derivativeBytes": 482338,
+        "derivativeSha256": "ffb8025a0c68341bfd34eb818145bcef325ed69b44dc501003444b8d137115f0",
+        "quality": 86,
+        "edge": 1440
+      },
+      "newSHA256": "ffb8025a0c68341bfd34eb818145bcef325ed69b44dc501003444b8d137115f0",
+      "dHashDistances": [
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ffb8025a0c68341bfd34eb818145bcef325ed69b44dc501003444b8d137115f0.webp",
+        "sha256": "ffb8025a0c68341bfd34eb818145bcef325ed69b44dc501003444b8d137115f0",
+        "author": "Shirley Zundell / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/54031036",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/54031036/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Репейница: Несколько бабочек на розовых соцветиях.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 14,
+      "articleId": "insects-painted-lady",
+      "photoId": 51110194,
+      "exactPhotoMetadata": {
+        "articleId": "insects-painted-lady",
+        "scientificName": "Vanessa cardui",
+        "taxonId": 48548,
+        "photoId": 51110194,
+        "photoSource": "https://www.inaturalist.org/photos/51110194",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/51110194/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/51110194/original.jpeg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "description": "Верхняя сторона крыльев на розовых соцветиях.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b62bdb31f4ec611ff1c4efc3bf5cb833a7140c8da62abadd7d9851dd513ceeba",
+        "previewDimensions": [
+          281,
+          500
+        ],
+        "previewDHash": "6338e8fa93797376",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-painted-lady",
+        "index": 14,
+        "photoId": 51110194,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1608371,
+        "originalSHA1": "f27549e4c7d10acafd1cdf227baab77902e10c19",
+        "originalSHA256": "9a424de954ba0a6eebb4e30825069a5b269e8125f2b284983322c8c51d947f02",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 269212,
+        "derivativeSha256": "908fb7daef8b442ffa08953a5d5fd405f23bcea2f9215a6e07b245a335bcafd6",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "908fb7daef8b442ffa08953a5d5fd405f23bcea2f9215a6e07b245a335bcafd6",
+      "dHashDistances": [
+        34,
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/908fb7daef8b442ffa08953a5d5fd405f23bcea2f9215a6e07b245a335bcafd6.webp",
+        "sha256": "908fb7daef8b442ffa08953a5d5fd405f23bcea2f9215a6e07b245a335bcafd6",
+        "author": "Tom Norton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/51110194",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/51110194/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Репейница: Верхняя сторона крыльев на розовых соцветиях.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 15,
+      "articleId": "insects-mourning-cloak",
+      "photoId": 230995584,
+      "exactPhotoMetadata": {
+        "articleId": "insects-mourning-cloak",
+        "scientificName": "Nymphalis antiopa",
+        "taxonId": 56832,
+        "photoId": 230995584,
+        "photoSource": "https://www.inaturalist.org/photos/230995584",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Matt Muir, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/230995584/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/230995584/original.jpeg",
+        "width": 2048,
+        "height": 1542,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Раскрытые крылья на коре дерева.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "0878055e17df03d8075e920c587c0e52f82ae761f27c720e7daf3783d0ed2a63",
+        "previewDimensions": [
+          500,
+          376
+        ],
+        "previewDHash": "9b9a92b62eccdcce",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-mourning-cloak",
+        "index": 15,
+        "photoId": 230995584,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2588964,
+        "originalSHA1": "656368094b7c719aeae03eed443d7848c702f9ee",
+        "originalSHA256": "c52a1348d7f0d305bc789657c3d675efe3d90defa9d0163786600472655af70d",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          2048,
+          1542
+        ],
+        "derivativeDimensions": [
+          1440,
+          1084
+        ],
+        "derivativeBytes": 493834,
+        "derivativeSha256": "9d1d2857f2b0be55bff475ee90c8d4ca210817158b02191829e79b4b99fedd84",
+        "quality": 87,
+        "edge": 1440
+      },
+      "newSHA256": "9d1d2857f2b0be55bff475ee90c8d4ca210817158b02191829e79b4b99fedd84",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9d1d2857f2b0be55bff475ee90c8d4ca210817158b02191829e79b4b99fedd84.webp",
+        "sha256": "9d1d2857f2b0be55bff475ee90c8d4ca210817158b02191829e79b4b99fedd84",
+        "author": "Matt Muir / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/230995584",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/230995584/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Траурница: Раскрытые крылья на коре дерева.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 17,
+      "articleId": "insects-mourning-cloak",
+      "photoId": 35660025,
+      "exactPhotoMetadata": {
+        "articleId": "insects-mourning-cloak",
+        "scientificName": "Nymphalis antiopa",
+        "taxonId": 56832,
+        "photoId": 35660025,
+        "photoSource": "https://www.inaturalist.org/photos/35660025",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/35660025/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/35660025/original.jpeg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 17,
+        "description": "Верхняя сторона крыльев на подстилке.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9e052c5c54e9dd5ff058388ea67bbed71e1e5594561566446421f09b87c6d5aa",
+        "previewDimensions": [
+          281,
+          500
+        ],
+        "previewDHash": "3f75658e03d3bc6c",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-mourning-cloak",
+        "index": 17,
+        "photoId": 35660025,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1704307,
+        "originalSHA1": "39350c8c72e7e6c53e83f08da0a480436647426b",
+        "originalSHA256": "36360e9481c82dbc190d78d7f171c597139a889e23b3fd2d8ed1ee32a2bc2d43",
+        "previewDHashDistance": 0,
+        "file": "inat-17.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 347406,
+        "derivativeSha256": "61978bbd112185269da2c7a100c2effbc626f453d108498931cfbb7e988d674e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "61978bbd112185269da2c7a100c2effbc626f453d108498931cfbb7e988d674e",
+      "dHashDistances": [
+        26,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/61978bbd112185269da2c7a100c2effbc626f453d108498931cfbb7e988d674e.webp",
+        "sha256": "61978bbd112185269da2c7a100c2effbc626f453d108498931cfbb7e988d674e",
+        "author": "Tom Norton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/35660025",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/35660025/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Траурница: Верхняя сторона крыльев на подстилке.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 19,
+      "articleId": "insects-comma",
+      "photoId": 136004881,
+      "exactPhotoMetadata": {
+        "articleId": "insects-comma",
+        "scientificName": "Polygonia c-album",
+        "taxonId": 56225,
+        "photoId": 136004881,
+        "photoSource": "https://www.inaturalist.org/photos/136004881",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Максим Шумских, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/136004881/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/136004881/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "description": "Зубчатый край сложенных крыльев, боковой вид.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "8f6a8d57b684b7ad50d97f0676c6950ac5c5758779ced57c78be37084e3a48ed",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "d1e18189b83dbcfc",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "26d937d1fe7c6982a9f15c5eed7f3ceea28eb1c74ba76fd731793b5c74c90598"
+      },
+      "receipt": {
+        "articleId": "insects-comma",
+        "index": 19,
+        "photoId": 136004881,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 961724,
+        "originalSHA1": "573e50d4b3ff01a555d99994e7215264a601863d",
+        "originalSHA256": "119eb7a5206acbecd5453d97cf372a113eecb474aed92e3fe0aa15f8847dadce",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 383462,
+        "derivativeSha256": "d91c03bddc4abad449f3a9294971f84e9655b9d1e42d997db3b3c74f5fbbd637",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d91c03bddc4abad449f3a9294971f84e9655b9d1e42d997db3b3c74f5fbbd637",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d91c03bddc4abad449f3a9294971f84e9655b9d1e42d997db3b3c74f5fbbd637.webp",
+        "sha256": "d91c03bddc4abad449f3a9294971f84e9655b9d1e42d997db3b3c74f5fbbd637",
+        "author": "Максим Шумских / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/136004881",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/136004881/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Углокрыльница C-белое: Зубчатый край сложенных крыльев, боковой вид.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Visible copyright signature on peacock photo index 4 retained unmodified; no metadata. Existing low-res comma museum and peacock covers retained; separately seek replacements. No locations, source metadata upstream SHA1 unavailable."
+}

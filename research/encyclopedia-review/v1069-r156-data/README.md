@@ -1,0 +1,1 @@
+R156 candidate: 12 distinct iNaturalist butterflies, seven galleries; home PC originals checks, exact normalized visual review and dHash. Retains all original cover credits and source bindings. 1338 fields, 1174 photographs. No APK.
