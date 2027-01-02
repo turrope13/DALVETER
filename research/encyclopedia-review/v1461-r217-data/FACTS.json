@@ -1,0 +1,345 @@
+{
+  "revision": 217,
+  "photos": 1462,
+  "covers": 933,
+  "factsTotal": 1938,
+  "photoCounts": {
+    "3": 212,
+    "2": 105,
+    "1": 616,
+    "0": 75
+  },
+  "photoRecords": [
+    {
+      "index": 9,
+      "articleId": "fish-pacific-cod",
+      "photoId": 501607683,
+      "exactPhotoMetadata": {
+        "articleId": "fish-pacific-cod",
+        "scientificName": "Gadus macrocephalus",
+        "taxonId": 180029,
+        "photoId": 501607683,
+        "photoSource": "https://www.inaturalist.org/photos/501607683",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/501607683/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/501607683/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "previewDHash": "b602d6d2d2d91292",
+        "previewSha256": "968385d4608daab9d3cf8d34ef56839fc62a3514a0ffe0d08943d097aacf02ba",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "receiptMappingCorrection": "V1440 workflow label typo; official iNaturalist/inaturalist license module blob 0fba8c7870f89a84f3d0f021a4706c7742ef9761 retrieved independently; only correct Creative Commons URL retained"
+      },
+      "receipt": {
+        "articleId": "fish-pacific-cod",
+        "index": 9,
+        "photoId": 501607683,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3125823,
+        "originalSHA1": "146cb82707de4ca637056cfdfbd0313c91d0ce2e",
+        "originalSHA256": "dd7729b73e95a4de7e32fa01c798a209c3cb0a8dd8f13700cf09d11a9c50a83a",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 484742,
+        "derivativeSha256": "a120fbac4476bf78140a55e9c0664fbd79b73b271cc9193f7d44cfc0db8564b1",
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "a120fbac4476bf78140a55e9c0664fbd79b73b271cc9193f7d44cfc0db8564b1",
+      "dHashDistances": [
+        34,
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a120fbac4476bf78140a55e9c0664fbd79b73b271cc9193f7d44cfc0db8564b1.webp",
+        "sha256": "a120fbac4476bf78140a55e9c0664fbd79b73b271cc9193f7d44cfc0db8564b1",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/501607683",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/501607683/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Тихоокеанская треска: Общий вид рыбы сбоку",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 34,
+      "articleId": "fungi-porcini",
+      "photoId": 1325772,
+      "exactPhotoMetadata": {
+        "articleId": "fungi-porcini",
+        "scientificName": "Boletus edulis",
+        "taxonId": 48701,
+        "photoId": 1325772,
+        "photoSource": "https://www.inaturalist.org/photos/1325772",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jerry Cooper, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/1325772/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/1325772/original.jpg",
+        "width": 2048,
+        "height": 1371,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 34,
+        "previewDHash": "12556bebebc7f7c3",
+        "previewSha256": "3d759b5d9c85f4a4a25c710e9dc99217565b1649df15cfdde4b3195d6c01d2a2",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "receiptMappingCorrection": "V1440 workflow label typo; official iNaturalist/inaturalist license module blob 0fba8c7870f89a84f3d0f021a4706c7742ef9761 retrieved independently; only correct Creative Commons URL retained"
+      },
+      "receipt": {
+        "articleId": "fungi-porcini",
+        "index": 34,
+        "photoId": 1325772,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2345293,
+        "originalSHA1": "04b04f04a306644cad3c0beb176343695dd7044c",
+        "originalSHA256": "89d9ba40abc5fbf2dc0e8bb6fd842b641f50541bc7973e32f599bac35a12ec3c",
+        "previewDHashDistance": 0,
+        "file": "inat-34.webp",
+        "originalDimensions": [
+          2048,
+          1371
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 329426,
+        "derivativeSha256": "14fd6d6941ee08d4370111daff72cfd77cc0a449362b2b32beec843c908859cd",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "14fd6d6941ee08d4370111daff72cfd77cc0a449362b2b32beec843c908859cd",
+      "dHashDistances": [
+        34,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/14fd6d6941ee08d4370111daff72cfd77cc0a449362b2b32beec843c908859cd.webp",
+        "sha256": "14fd6d6941ee08d4370111daff72cfd77cc0a449362b2b32beec843c908859cd",
+        "author": "Jerry Cooper / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/1325772",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/1325772/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Белый гриб: Шляпки и ножки двух плодовых тел",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 37,
+      "articleId": "fungi-birch-bolete",
+      "photoId": 109824748,
+      "exactPhotoMetadata": {
+        "articleId": "fungi-birch-bolete",
+        "scientificName": "Leccinum scabrum",
+        "taxonId": 63232,
+        "photoId": 109824748,
+        "photoSource": "https://www.inaturalist.org/photos/109824748",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Judith, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/109824748/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/109824748/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 37,
+        "previewDHash": "440e1e99d8f79c78",
+        "previewSha256": "c28b3afffccbaaf22b960bc1f1c0a62c4abe8976becbab66461089208655c2f8",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "receiptMappingCorrection": "V1440 workflow label typo; official iNaturalist/inaturalist license module blob 0fba8c7870f89a84f3d0f021a4706c7742ef9761 retrieved independently; only correct Creative Commons URL retained"
+      },
+      "receipt": {
+        "articleId": "fungi-birch-bolete",
+        "index": 37,
+        "photoId": 109824748,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1120674,
+        "originalSHA1": "207f368ff06d96e085fbde61dc5851c7b1fa9dfb",
+        "originalSHA256": "7e0d7c8e7074aa66d3c2acc520d3de504c60918f7d01d1ea3d7181e4a67997f2",
+        "previewDHashDistance": 0,
+        "file": "inat-37.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 495316,
+        "derivativeSha256": "5fcb4478c6788df9250e7e7050acadd03bd5040f9f9730eeabe73c35a2704a4b",
+        "quality": 87,
+        "edge": 1600
+      },
+      "newSHA256": "5fcb4478c6788df9250e7e7050acadd03bd5040f9f9730eeabe73c35a2704a4b",
+      "dHashDistances": [
+        31,
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/5fcb4478c6788df9250e7e7050acadd03bd5040f9f9730eeabe73c35a2704a4b.webp",
+        "sha256": "5fcb4478c6788df9250e7e7050acadd03bd5040f9f9730eeabe73c35a2704a4b",
+        "author": "Judith / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/109824748",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/109824748/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Подберёзовик обыкновенный: Крупный план ножки и шляпки",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 43,
+      "articleId": "fungi-granulated-bolete",
+      "photoId": 499776019,
+      "exactPhotoMetadata": {
+        "articleId": "fungi-granulated-bolete",
+        "scientificName": "Suillus granulatus",
+        "taxonId": 179065,
+        "photoId": 499776019,
+        "photoSource": "https://www.inaturalist.org/photos/499776019",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) prosperosity, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/499776019/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/499776019/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 43,
+        "previewDHash": "521c9c9ca6c1e526",
+        "previewSha256": "53d4eb2afaa05a62c866a7600fecda2905d6285b6c1a22dd208aa06052235691",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "receiptMappingCorrection": "V1440 workflow label typo; official iNaturalist/inaturalist license module blob 0fba8c7870f89a84f3d0f021a4706c7742ef9761 retrieved independently; only correct Creative Commons URL retained"
+      },
+      "receipt": {
+        "articleId": "fungi-granulated-bolete",
+        "index": 43,
+        "photoId": 499776019,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2960634,
+        "originalSHA1": "5dcc26b87f53aae22ebdcf0e08f92bfc45c3f602",
+        "originalSHA256": "e6b76b22db1b4875a872463a74b8e6af7ac42c589c3d9fcaacb48fa48f807ed1",
+        "previewDHashDistance": 1,
+        "file": "inat-43.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          960,
+          1280
+        ],
+        "derivativeBytes": 494226,
+        "derivativeSha256": "a6c8c68b6486631dc22c6e931ccc2e5035fc2e63f130e00a0a9db9988ffc0891",
+        "quality": 87,
+        "edge": 1280
+      },
+      "newSHA256": "a6c8c68b6486631dc22c6e931ccc2e5035fc2e63f130e00a0a9db9988ffc0891",
+      "dHashDistances": [
+        35,
+        22
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a6c8c68b6486631dc22c6e931ccc2e5035fc2e63f130e00a0a9db9988ffc0891.webp",
+        "sha256": "a6c8c68b6486631dc22c6e931ccc2e5035fc2e63f130e00a0a9db9988ffc0891",
+        "author": "prosperosity / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/499776019",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/499776019/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Маслёнок зернистый: Разные ракурсы плодовых тел",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 48,
+      "articleId": "fungi-larch-bolete",
+      "photoId": 6903101,
+      "exactPhotoMetadata": {
+        "articleId": "fungi-larch-bolete",
+        "scientificName": "Suillus grevillei",
+        "taxonId": 147277,
+        "photoId": 6903101,
+        "photoSource": "https://www.inaturalist.org/photos/6903101",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jerry Cooper, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/6903101/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/6903101/original.jpg",
+        "width": 2048,
+        "height": 1515,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 48,
+        "previewDHash": "64ac25b1b3b66265",
+        "previewSha256": "7f67d7345b2fe200a5522132a5ab438843043d5cf41f57738e7b2b41f0a1a5ac",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "receiptMappingCorrection": "V1440 workflow label typo; official iNaturalist/inaturalist license module blob 0fba8c7870f89a84f3d0f021a4706c7742ef9761 retrieved independently; only correct Creative Commons URL retained"
+      },
+      "receipt": {
+        "articleId": "fungi-larch-bolete",
+        "index": 48,
+        "photoId": 6903101,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2615082,
+        "originalSHA1": "8723a168518848fc542a13d1f9346700db97ac91",
+        "originalSHA256": "ed47d86629c3369a34a22bf10f3af0be7790fb69171fd65ff62c9714786b47e3",
+        "previewDHashDistance": 0,
+        "file": "inat-48.webp",
+        "originalDimensions": [
+          2048,
+          1515
+        ],
+        "derivativeDimensions": [
+          1600,
+          1184
+        ],
+        "derivativeBytes": 481562,
+        "derivativeSha256": "c2cf723e90717fcd70c5bc33f34c0e13c73d723abd92385573ff0ccdbb4eb8e1",
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "c2cf723e90717fcd70c5bc33f34c0e13c73d723abd92385573ff0ccdbb4eb8e1",
+      "dHashDistances": [
+        29,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c2cf723e90717fcd70c5bc33f34c0e13c73d723abd92385573ff0ccdbb4eb8e1.webp",
+        "sha256": "c2cf723e90717fcd70c5bc33f34c0e13c73d723abd92385573ff0ccdbb4eb8e1",
+        "author": "Jerry Cooper / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/6903101",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/6903101/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Маслёнок лиственничный: Несколько плодовых тел с разных ракурсов",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Five independently reviewed third-gallery photos with exact source photo-level iNaturalist API metadata, original byte hash and dimensions, preview identity, visual review and existing exact cover byte/dHash comparison. Five candidates held for watermark, murky subject, clipped body or ambiguous detail; official photo-license code mapping independently checked and prior preview URL label typo corrected. No location data or capture guidance. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
