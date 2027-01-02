@@ -1,0 +1,466 @@
+{
+  "revision": 239,
+  "photos": 1536,
+  "covers": 938,
+  "domainBindings": 2105,
+  "photoCounts": {
+    "3": 262,
+    "2": 74,
+    "1": 602,
+    "0": 70
+  },
+  "photoRecords": [
+    {
+      "articleId": "birds-bullfinch",
+      "scientificName": "Pyrrhula pyrrhula",
+      "receipt": {
+        "articleId": "birds-bullfinch",
+        "index": 0,
+        "photoId": 605362605,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1473148,
+        "originalSHA1": "0c63c0195fd7282259c560430f178cc1aeafa436",
+        "originalSHA256": "adf780bad2be7bb3fbd6fb4a9545ac3be623acd0c8c0eaadad588691a5cbab16",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 158196,
+        "derivativeSha256": "a8e0003740a3c5cf62cdd4faf89408453b4636b01c15422ecccb9ae506cc1c1d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "birds-bullfinch",
+        "scientificName": "Pyrrhula pyrrhula",
+        "taxonId": 9462,
+        "photoId": 605362605,
+        "photoSource": "https://www.inaturalist.org/photos/605362605",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ксения Волянская, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/605362605/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/605362605/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "previewDHash": "c2354d85b2e62665",
+        "previewSha256": "dddcaecb2a2eed8d4bddf258ff8c34202a227de9bd7c5eebd5454bff3fd7b201",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "0bf828609d6f09eedb325a85f1b2a34390a2cf18060b627b35d85d6eb5f7520d"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/a8e0003740a3c5cf62cdd4faf89408453b4636b01c15422ecccb9ae506cc1c1d.webp",
+        "sha256": "a8e0003740a3c5cf62cdd4faf89408453b4636b01c15422ecccb9ae506cc1c1d",
+        "author": "Ксения Волянская / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/605362605",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/605362605/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Снегирь: Птица на заснеженной ветке, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29,
+        27
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2490307",
+      "scientificName": "Motacilla citreola",
+      "receipt": {
+        "articleId": "ru-gbif-2490307",
+        "index": 22,
+        "photoId": 136998518,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 550658,
+        "originalSHA1": "f8626579a664ddb62ff44d0edb8ae12d936d236f",
+        "originalSHA256": "854d39a087c906f18d491219242204afd06dce58258074cac92a1650846f0dbc",
+        "previewDHashDistance": 0,
+        "file": "inat-22.webp",
+        "originalDimensions": [
+          2000,
+          1339
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 390392,
+        "derivativeSha256": "2b6f3ebc3f4c3c01a44bf4e03fd0f9497ba0f6bb2dbae87642427a77b5d7450d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-2490307",
+        "scientificName": "Motacilla citreola",
+        "taxonId": 13687,
+        "photoId": 136998518,
+        "photoSource": "https://www.inaturalist.org/photos/136998518",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Олег Юмашев, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/136998518/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/136998518/original.jpg",
+        "width": 2000,
+        "height": 1339,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 22,
+        "previewDHash": "e6e4e5f274746535",
+        "previewSha256": "e32d8e775b43f98ba1957cce7163b81932bb3450380873579ef1211593675950",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "0bf828609d6f09eedb325a85f1b2a34390a2cf18060b627b35d85d6eb5f7520d"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/2b6f3ebc3f4c3c01a44bf4e03fd0f9497ba0f6bb2dbae87642427a77b5d7450d.webp",
+        "sha256": "2b6f3ebc3f4c3c01a44bf4e03fd0f9497ba0f6bb2dbae87642427a77b5d7450d",
+        "author": "Олег Юмашев / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/136998518",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/136998518/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Желтоголовая трясогузка: Птица на растении, вид груди и головы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        22,
+        37
+      ]
+    },
+    {
+      "articleId": "ru-gbif-2493084",
+      "scientificName": "Phylloscopus trochiloides",
+      "receipt": {
+        "articleId": "ru-gbif-2493084",
+        "index": 24,
+        "photoId": 205729141,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1175549,
+        "originalSHA1": "abe6b1983b055514d30d52c13508bf47eac2a148",
+        "originalSHA256": "b58e3c133cd4b1628716bdf26b829eacf84348dd5a73f75102482684d4b0991e",
+        "previewDHashDistance": 1,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeBytes": 215528,
+        "derivativeSha256": "3d2162617ecbc5a071f1be2a1a3a68baeb38e26ff13f5eb230770a5780d94c7f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "ru-gbif-2493084",
+        "scientificName": "Phylloscopus trochiloides",
+        "taxonId": 117054,
+        "photoId": 205729141,
+        "photoSource": "https://www.inaturalist.org/photos/205729141",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) egorbirder, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/205729141/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/205729141/original.jpg",
+        "width": 1500,
+        "height": 1000,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "previewDHash": "6c6c7468f0b30632",
+        "previewSha256": "a77e6af8b6f13054e93a699595fa966922be166cefbec89c1cd23f5d37bbe798",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "0bf828609d6f09eedb325a85f1b2a34390a2cf18060b627b35d85d6eb5f7520d"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/3d2162617ecbc5a071f1be2a1a3a68baeb38e26ff13f5eb230770a5780d94c7f.webp",
+        "sha256": "3d2162617ecbc5a071f1be2a1a3a68baeb38e26ff13f5eb230770a5780d94c7f",
+        "author": "egorbirder / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/205729141",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/205729141/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Зелёная пеночка: Птица на хвойной ветке, крупный план сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        26,
+        36
+      ]
+    },
+    {
+      "articleId": "mammals-otter",
+      "scientificName": "Lutra lutra",
+      "receipt": {
+        "articleId": "mammals-otter",
+        "index": 27,
+        "photoId": 474812609,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2903054,
+        "originalSHA1": "46dd4ad1ac3f6b22332778e04d1c1f97f0eaec37",
+        "originalSHA256": "e81046ab3bc613df95962bc059d3986b1b5359514cf1b3e4ac0d72f2444113c4",
+        "previewDHashDistance": 0,
+        "file": "inat-27.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 412452,
+        "derivativeSha256": "da31832dc2809e9629a57fccf1ffb5e7ba40c466e0b26658cdba06f8087e3449",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "mammals-otter",
+        "scientificName": "Lutra lutra",
+        "taxonId": 41850,
+        "photoId": 474812609,
+        "photoSource": "https://www.inaturalist.org/photos/474812609",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Diego González Dopico, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/474812609/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/474812609/original.jpg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 27,
+        "previewDHash": "cece9e397d3d391f",
+        "previewSha256": "c8af7229f089731b0c962c9808a22b448454b72c0fe0f0d1c76d3ce44abbccef",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "0bf828609d6f09eedb325a85f1b2a34390a2cf18060b627b35d85d6eb5f7520d"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/da31832dc2809e9629a57fccf1ffb5e7ba40c466e0b26658cdba06f8087e3449.webp",
+        "sha256": "da31832dc2809e9629a57fccf1ffb5e7ba40c466e0b26658cdba06f8087e3449",
+        "author": "Diego González Dopico / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/474812609",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/474812609/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Выдра: Морда над поверхностью воды, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        36,
+        31
+      ]
+    },
+    {
+      "articleId": "mammals-raccoon-dog",
+      "scientificName": "Nyctereutes procyonoides",
+      "receipt": {
+        "articleId": "mammals-raccoon-dog",
+        "index": 30,
+        "photoId": 379771229,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2024245,
+        "originalSHA1": "774582b7908c749f896945606ddd0ef7dccb0ae3",
+        "originalSHA256": "961a7ec5c417311c399058615471c7134803d6450ad9499c3b380610659204d6",
+        "previewDHashDistance": 0,
+        "file": "inat-30.webp",
+        "originalDimensions": [
+          2048,
+          1367
+        ],
+        "derivativeDimensions": [
+          1600,
+          1068
+        ],
+        "derivativeBytes": 325458,
+        "derivativeSha256": "10275ed4015101c363ec35f72190bc2151183aee20cb316bc21e845815d66a35",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "mammals-raccoon-dog",
+        "scientificName": "Nyctereutes procyonoides",
+        "taxonId": 855311,
+        "photoId": 379771229,
+        "photoSource": "https://www.inaturalist.org/photos/379771229",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Марина Садыкова, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/379771229/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/379771229/original.jpeg",
+        "width": 2048,
+        "height": 1367,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 30,
+        "previewDHash": "301e4e868e8686a0",
+        "previewSha256": "ea3ba2cd184a407352ae32345b1769c8e134adbfad9def3fe3ea0796bd738585",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "0bf828609d6f09eedb325a85f1b2a34390a2cf18060b627b35d85d6eb5f7520d"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/10275ed4015101c363ec35f72190bc2151183aee20cb316bc21e845815d66a35.webp",
+        "sha256": "10275ed4015101c363ec35f72190bc2151183aee20cb316bc21e845815d66a35",
+        "author": "Марина Садыкова / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/379771229",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/379771229/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Енотовидная собака: Общий вид животного на открытом грунте.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        30,
+        35
+      ]
+    },
+    {
+      "articleId": "mammals-weasel",
+      "scientificName": "Mustela nivalis",
+      "receipt": {
+        "articleId": "mammals-weasel",
+        "index": 34,
+        "photoId": 258018044,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2108967,
+        "originalSHA1": "d1c9cd56ae67819bfcc2ec6ca2001ca1b3e30251",
+        "originalSHA256": "1afe960df333e2434b7ada62eb40a909886a949e8581efc63a52f4c632873d86",
+        "previewDHashDistance": 0,
+        "file": "inat-34.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 433118,
+        "derivativeSha256": "3e89553b21c2ab65f851723f4b79a61ff4dcd9cf2a99117fc76fd7d7024d16d3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "mammals-weasel",
+        "scientificName": "Mustela nivalis",
+        "taxonId": 569428,
+        "photoId": 258018044,
+        "photoSource": "https://www.inaturalist.org/photos/258018044",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Emad Tahaei, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/258018044/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/258018044/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 34,
+        "previewDHash": "787c7c6c6d07c74d",
+        "previewSha256": "f9efbbc6d0204bc074fc04a35abaf05617d1563ce21910fa74cdbd9577dc1445",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "0bf828609d6f09eedb325a85f1b2a34390a2cf18060b627b35d85d6eb5f7520d"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/3e89553b21c2ab65f851723f4b79a61ff4dcd9cf2a99117fc76fd7d7024d16d3.webp",
+        "sha256": "3e89553b21c2ab65f851723f4b79a61ff4dcd9cf2a99117fc76fd7d7024d16d3",
+        "author": "Emad Tahaei / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/258018044",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/258018044/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ласка: Положение тела и морда, вид спереди и сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29,
+        31
+      ]
+    },
+    {
+      "articleId": "mammals-pine-marten",
+      "scientificName": "Martes martes",
+      "receipt": {
+        "articleId": "mammals-pine-marten",
+        "index": 37,
+        "photoId": 60067274,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1137899,
+        "originalSHA1": "3869f9dc7e916f35b051b05dc0c7e11cca8bb319",
+        "originalSHA256": "8318f63cab73c48a8e68e47ad9f531e5de36d889c156f839bb33d5cbcff88578",
+        "previewDHashDistance": 0,
+        "file": "inat-37.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 135882,
+        "derivativeSha256": "e2c9cfa210ef67f0e7706772dcc355e9e0a7e5616211f9f1802c09c7fc0628b3",
+        "quality": 90,
+        "edge": 1600
+      },
+      "source": {
+        "articleId": "mammals-pine-marten",
+        "scientificName": "Martes martes",
+        "taxonId": 41796,
+        "photoId": 60067274,
+        "photoSource": "https://www.inaturalist.org/photos/60067274",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Christoph Moning, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/60067274/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/60067274/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 37,
+        "previewDHash": "3e0fc6db0cc4de98",
+        "previewSha256": "667bb2a7a7c2b36b37f5e98c2e2c6eb9390861e93d984822575163a1a4fe7547",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "0bf828609d6f09eedb325a85f1b2a34390a2cf18060b627b35d85d6eb5f7520d"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/e2c9cfa210ef67f0e7706772dcc355e9e0a7e5616211f9f1802c09c7fc0628b3.webp",
+        "sha256": "e2c9cfa210ef67f0e7706772dcc355e9e0a7e5616211f9f1802c09c7fc0628b3",
+        "author": "Christoph Moning / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/60067274",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/60067274/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лесная куница: Общий вид тела и светлого пятна на горле.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        35,
+        25
+      ]
+    }
+  ],
+  "sourceReceiptSha256": "50971ca1e2a865d834f84fa01144730704516a0a5503e80e9554c9908d5d5838",
+  "catalogSHA256": "ee97cd9a0604683c7f3f9fc3f76bc8a86e6af7eba15d002ef4063dad99d04144",
+  "creditSHA256": "dfffa22c562bfe4bd5238a86f9d75fc0612bf142917014da799c550f679d11f9",
+  "scope": "Seven distinct reviewed fauna photographs; no location metadata or collection/pursuit guidance."
+}

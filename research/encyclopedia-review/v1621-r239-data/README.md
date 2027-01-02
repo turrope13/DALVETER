@@ -1,0 +1,1 @@
+R239: seven independently reviewed licensed third-gallery bird and mammal photographs; no location metadata or pursuit guidance. Exact source data and revision bindings retained; local route 7/7 passed, independent source and PC verification pending.
