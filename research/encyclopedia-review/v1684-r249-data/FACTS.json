@@ -1,0 +1,87 @@
+{
+  "revision": 249,
+  "bodies": [
+    {
+      "articleId": "gear-layering",
+      "oldBodySha": "4f11276a27da25d47a5c33c7c7c4ffc568aeea3b652005877b1f579242d4c42c",
+      "newBodySha": "ff0836e95814c2e83e8a0280e1092ae9ba329e3a91baddb67fd3ad4003286258",
+      "receipt": {
+        "key": "layer-canada",
+        "url": "https://parks.canada.ca/pn-np/on/rouge/securite-safety/terrestre-land/randonnee-hiking",
+        "finalUrl": "https://parks.canada.ca/pn-np/on/rouge/securite-safety/terrestre-land/randonnee-hiking",
+        "status": 200,
+        "sha256": "8ca1aab9700e04752d34e12a21ea62327c7c19f776a855357f007c3c99bf6e5d",
+        "size": 33258
+      }
+    },
+    {
+      "articleId": "guide-mountain-route-weather",
+      "oldBodySha": "96ffc00d94832b4361a688707d83d254596d67589aca7ba48183ea6b52f802d3",
+      "newBodySha": "6b0f5c10ab17ce3813feffe0a5205c42a19a8cb53a2a18b2f06ee84d8d9f33e2",
+      "receipt": {
+        "key": "mountain",
+        "url": "https://weather.metoffice.gov.uk/guides/mountain/video",
+        "finalUrl": "https://weather.metoffice.gov.uk/guides/mountain/video",
+        "status": 200,
+        "sha256": "f3aa0813d18f0c1082b5f911b3a755a857c2ccb8bb64f5904592e5d11794646e",
+        "size": 101671
+      }
+    },
+    {
+      "articleId": "guides-map-reading",
+      "oldBodySha": "fa62c2bf8593ca8628653f448e92433b8607498f084d9ed3073be586a0144f70",
+      "newBodySha": "465f90d47524e570839325d115c1012d7805a7c1c4ccde9ea3f714e2574dd60f",
+      "receipt": {
+        "key": "map",
+        "url": "https://www.usgs.gov/ngp-standards-and-specifications/100k-ondemand-topo-cartographic-specifications-map-symbol-guide",
+        "finalUrl": "https://www.usgs.gov/ngp-standards-and-specifications/100k-ondemand-topo-cartographic-specifications-map-symbol-guide",
+        "status": 200,
+        "sha256": "0ca8c4108e079b0ce62ced89fac634adfacf4d37720c4b4ada18cefc751748a7",
+        "size": 97022
+      }
+    },
+    {
+      "articleId": "guides-phenology",
+      "oldBodySha": "b3a54af351915454a43ac9613165bf71d2bc6cb17c1b8b1a0ae43944048290a7",
+      "newBodySha": "30cedd8d2cf609a34f372c5ef23cdc2a4df389495e1df662c3c39f2124d94185",
+      "receipt": {
+        "key": "phenology-woodland",
+        "url": "https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/how-to-record-a-quick-guide/",
+        "finalUrl": "https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/how-to-record-a-quick-guide/",
+        "status": 200,
+        "sha256": "a89dc278a845287866cbde9d9729508ef2e99cc4ac04a6836276d016ae071108",
+        "size": 17549
+      }
+    },
+    {
+      "articleId": "seasonal-autumn-leaves",
+      "oldBodySha": "3a33ca2a19e2e56c802e7623fcc1b360adc78bdb0a59fa1cad4642877e16b53f",
+      "newBodySha": "a2eed70e492442376faedcbd1d96be95137d30d00d1d280ee811264f858652a6",
+      "receipt": {
+        "key": "colored-woodland",
+        "url": "https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/species-we-record/trees/oak-sessile/first-autumn-tinting/",
+        "finalUrl": "https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/species-we-record/trees/oak-sessile/first-autumn-tinting/",
+        "status": 200,
+        "sha256": "34e17ba8cfac7454464e7be279c9ed655e15b5b51763f7f24a22171a2374e6af",
+        "size": 11153
+      }
+    },
+    {
+      "articleId": "seasonal-spring-flowering",
+      "oldBodySha": "6b5ea4db31932c9e2cde6b572224d5b948f34a3005b7ae00dce55ca89710e22b",
+      "newBodySha": "f5f17fb279702d80f2ae4b2842137a44b2f399ff0fd5053a35664ccd07c9417e",
+      "receipt": {
+        "key": "flower-woodland",
+        "url": "https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/species-we-record/flowers/wood-anemone/first-flowering/",
+        "finalUrl": "https://naturescalendar.woodlandtrust.org.uk/what-we-record-and-why/species-we-record/flowers/wood-anemone/first-flowering/",
+        "status": 200,
+        "sha256": "1b626cc2cc94d481772bd8914563a4948f15e3e802396ce7ec35bb492206e23d",
+        "size": 11193
+      }
+    }
+  ],
+  "domainBindings": 2182,
+  "photoRecords": 1565,
+  "catalogSHA256": "c5999f3d8bf331b7bc2702a00918274a4125a4e82ed02962f57ae7d766315783",
+  "scope": "Six source-backed concise, structured guide/gear/seasonal cards. No regional dates, status uplift, location or medical claims, source status unchanged."
+}
