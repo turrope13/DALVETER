@@ -1,0 +1,363 @@
+{
+  "revision": 178,
+  "facts": [
+    [
+      "birds-curlew",
+      "Numenius arquata",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Пёстрое буро-серое оперение, длинные ноги и заметно изогнутый вниз длинный клюв.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/curlew"
+    ],
+    [
+      "birds-curlew",
+      "Numenius arquata",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 50–60 см; размах около 90 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/curlew"
+    ],
+    [
+      "birds-curlew",
+      "Numenius arquata",
+      "BIRDS",
+      "BIRD_DIET",
+      "Черви и другие беспозвоночные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/curlew"
+    ],
+    [
+      "birds-ringed-plover",
+      "Charadrius hiaticula",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Песчано-бурая спина, белый низ, чёрная полоса на груди; оранжевые ноги и клюв с чёрным концом.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/ringed-plover"
+    ],
+    [
+      "birds-ringed-plover",
+      "Charadrius hiaticula",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 18–20 см; размах около 52 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/ringed-plover"
+    ],
+    [
+      "birds-ringed-plover",
+      "Charadrius hiaticula",
+      "BIRDS",
+      "BIRD_DIET",
+      "Различные беспозвоночные, в том числе ракообразные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/ringed-plover"
+    ],
+    [
+      "birds-little-ringed-plover",
+      "Charadrius dubius",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Песчаный верх, белый низ и чёрная грудная перевязь; чёрный клюв, светлые ноги и жёлтое кольцо вокруг глаза.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/little-ringed-plover"
+    ],
+    [
+      "birds-little-ringed-plover",
+      "Charadrius dubius",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 14–16 см; размах около 45 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/little-ringed-plover"
+    ],
+    [
+      "birds-little-ringed-plover",
+      "Charadrius dubius",
+      "BIRDS",
+      "BIRD_DIET",
+      "Беспозвоночные, в том числе мелкие ракообразные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/little-ringed-plover"
+    ],
+    [
+      "birds-dunlin",
+      "Calidris alpina",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "В летнем оперении рыжеватые верх и чёрное пятно на брюхе, в зимнем — серый верх и белый низ. Клюв немного изогнут вниз.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/dunlin"
+    ],
+    [
+      "birds-dunlin",
+      "Calidris alpina",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 16–22 см; размах около 40 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/dunlin"
+    ],
+    [
+      "birds-dunlin",
+      "Calidris alpina",
+      "BIRDS",
+      "BIRD_DIET",
+      "Насекомые, черви и моллюски.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/dunlin"
+    ],
+    [
+      "birds-common-sandpiper",
+      "Actitis hypoleucos",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Зеленовато-бурый верх и белое брюшко; прямой серый клюв, зеленоватые ноги. На крыле заметна белая полоса.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/common-sandpiper"
+    ],
+    [
+      "birds-common-sandpiper",
+      "Actitis hypoleucos",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 19–21 см; размах около 40 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/common-sandpiper"
+    ],
+    [
+      "birds-redshank",
+      "Tringa totanus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Буроватое оперение с более светлым брюхом, ярко-красные ноги; прямой клюв красный у основания и тёмный на конце.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/redshank"
+    ],
+    [
+      "birds-redshank",
+      "Tringa totanus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 27–29 см; размах около 62 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/redshank"
+    ],
+    [
+      "birds-greenshank",
+      "Tringa nebularia",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Серо-зеленоватые ноги, длинный слегка вздёрнутый клюв; серо-оливковый верх и светлый низ с пестринами на груди.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/greenshank"
+    ],
+    [
+      "birds-greenshank",
+      "Tringa nebularia",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 30–35 см; размах около 69 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/greenshank"
+    ],
+    [
+      "birds-greenshank",
+      "Tringa nebularia",
+      "BIRDS",
+      "BIRD_DIET",
+      "Мелкие беспозвоночные и рыба.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/greenshank"
+    ],
+    [
+      "birds-whimbrel",
+      "Numenius phaeopus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Пёстрое серовато-бурое оперение, длинный изогнутый клюв; на темени светлая продольная полоса между тёмными участками.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/whimbrel"
+    ],
+    [
+      "birds-whimbrel",
+      "Numenius phaeopus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 40–46 см; размах около 82 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/whimbrel"
+    ],
+    [
+      "birds-whimbrel",
+      "Numenius phaeopus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Наземные насекомые, улитки, слизни, ракообразные и другие моллюски.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/whimbrel"
+    ],
+    [
+      "birds-arctic-tern",
+      "Sterna paradisaea",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Серебристо-серый верх, чёрная шапочка, короткие красные ноги, красный клюв и длинные крайние рулевые перья.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/arctic-tern"
+    ],
+    [
+      "birds-arctic-tern",
+      "Sterna paradisaea",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 33–35 см; размах 75–85 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/arctic-tern"
+    ],
+    [
+      "birds-little-tern",
+      "Sternula albifrons",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Серебристо-серый верх, белый низ и лоб, чёрные темя и полоса через глаз; жёлтый клюв с тёмным концом.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/little-tern"
+    ],
+    [
+      "birds-little-tern",
+      "Sternula albifrons",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 22–24 см; размах 48–55 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/little-tern"
+    ],
+    [
+      "birds-little-tern",
+      "Sternula albifrons",
+      "BIRDS",
+      "BIRD_DIET",
+      "Мелкая рыба.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/little-tern"
+    ],
+    [
+      "birds-herring-gull",
+      "Larus argentatus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Светло-серая спина, белый низ, чёрные кончики крыльев с белыми пятнами; ноги розовые, клюв жёлтый с красной отметиной.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/herring-gull"
+    ],
+    [
+      "birds-herring-gull",
+      "Larus argentatus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 55–67 см; размах 130–150 см.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/herring-gull"
+    ],
+    [
+      "birds-great-black-backed-gull",
+      "Larus marinus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Массивная чайка с мощным клювом, тёмной спиной и крыльями, белым низом и розовыми ногами.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/great-black-backed-gull"
+    ],
+    [
+      "birds-great-black-backed-gull",
+      "Larus marinus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Справочные размеры по Wildlife Trusts: 68–78 см; размах 1,5–1,6 м.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/great-black-backed-gull"
+    ],
+    [
+      "birds-great-black-backed-gull",
+      "Larus marinus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Разнообразная животная пища, в том числе моллюски и мелкие позвоночные.",
+      "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/great-black-backed-gull"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "birds-curlew",
+      "scientificName": "Numenius arquata",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/curlew"
+      ]
+    },
+    {
+      "id": "birds-ringed-plover",
+      "scientificName": "Charadrius hiaticula",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/ringed-plover"
+      ]
+    },
+    {
+      "id": "birds-little-ringed-plover",
+      "scientificName": "Charadrius dubius",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/little-ringed-plover"
+      ]
+    },
+    {
+      "id": "birds-dunlin",
+      "scientificName": "Calidris alpina",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/dunlin"
+      ]
+    },
+    {
+      "id": "birds-common-sandpiper",
+      "scientificName": "Actitis hypoleucos",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/common-sandpiper"
+      ]
+    },
+    {
+      "id": "birds-redshank",
+      "scientificName": "Tringa totanus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/redshank"
+      ]
+    },
+    {
+      "id": "birds-greenshank",
+      "scientificName": "Tringa nebularia",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/greenshank"
+      ]
+    },
+    {
+      "id": "birds-whimbrel",
+      "scientificName": "Numenius phaeopus",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/wading-birds/whimbrel"
+      ]
+    },
+    {
+      "id": "birds-arctic-tern",
+      "scientificName": "Sterna paradisaea",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/arctic-tern"
+      ]
+    },
+    {
+      "id": "birds-little-tern",
+      "scientificName": "Sternula albifrons",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/little-tern"
+      ]
+    },
+    {
+      "id": "birds-herring-gull",
+      "scientificName": "Larus argentatus",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/herring-gull"
+      ]
+    },
+    {
+      "id": "birds-great-black-backed-gull",
+      "scientificName": "Larus marinus",
+      "oldRevision": 55,
+      "sourceUrls": [
+        "https://www.wildlifetrusts.org/wildlife-explorer/birds/seabirds/great-black-backed-gull"
+      ]
+    }
+  ],
+  "factsTotal": 1535,
+  "photoRecords": 1265,
+  "exactTuples": 1535,
+  "scope": "32 independently reviewed Wildlife Trusts descriptive bird fields for twelve exact species; morphology, source-scoped size and general diet only. No timing, distribution, nest, access, hunting or targeting claims."
+}
