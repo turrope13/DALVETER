@@ -1,0 +1,1157 @@
+{
+  "revision": 210,
+  "photos": 1444,
+  "covers": 930,
+  "factsTotal": 1866,
+  "photoCounts": {
+    "3": 199,
+    "2": 116,
+    "1": 615,
+    "0": 78
+  },
+  "photoRecords": [
+    {
+      "index": 3,
+      "articleId": "plants-bog-rosemary",
+      "photoId": 184099972,
+      "exactPhotoMetadata": {
+        "articleId": "plants-bog-rosemary",
+        "scientificName": "Andromeda polifolia",
+        "taxonId": 119892,
+        "photoId": 184099972,
+        "photoSource": "https://www.inaturalist.org/photos/184099972",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Oleksandr Shynder, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/184099972/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/184099972/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Ветка с поникающими светлыми цветками и узкими листьями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9ead12a26fc9266b48244d2f85ce9116b53436a2f1a147fb826202fa213023e1",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "e330d0d4d4123935",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-bog-rosemary",
+        "index": 3,
+        "photoId": 184099972,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 872448,
+        "originalSHA1": "e2dd1b34fbce8ad91b312ab157d23fe403ae10c1",
+        "originalSHA256": "366fcd3150d80b6cad89c31aeb37f181aaab47db7b2eacdbb76ee2e5a54fd18e",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 141698,
+        "derivativeSha256": "bb099c654fb72659581305f2128ba1fa1c533bc9b2872b846e685c54be7059de",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "bb099c654fb72659581305f2128ba1fa1c533bc9b2872b846e685c54be7059de",
+      "dHashDistances": [
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/bb099c654fb72659581305f2128ba1fa1c533bc9b2872b846e685c54be7059de.webp",
+        "sha256": "bb099c654fb72659581305f2128ba1fa1c533bc9b2872b846e685c54be7059de",
+        "author": "Oleksandr Shynder / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/184099972",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/184099972/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Подбел многолистный: Ветка с поникающими светлыми цветками и узкими листьями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "plants-bog-rosemary",
+      "photoId": 394693080,
+      "exactPhotoMetadata": {
+        "articleId": "plants-bog-rosemary",
+        "scientificName": "Andromeda polifolia",
+        "taxonId": 119892,
+        "photoId": 394693080,
+        "photoSource": "https://www.inaturalist.org/photos/394693080",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/394693080/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/394693080/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Розовые поникающие цветки крупным планом.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "1783588dd81ea1f0c572ea7a324a5c9648e86e38fdc7f8a3d1af8b4db1390559",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "8b0d26c4e939ba07",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-bog-rosemary",
+        "index": 5,
+        "photoId": 394693080,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 539279,
+        "originalSHA1": "0d9eb4981d31585bbafa9ed8e470c6e70317c875",
+        "originalSHA256": "343ae101cdb3367179914c47ae32057d14af5c5ae6b648016ef6c6a6b1782626",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 90820,
+        "derivativeSha256": "76b0e1689966b0716d0b7f5beb164731d182b115d3cef8696b7da6b6f5bdd1cb",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "76b0e1689966b0716d0b7f5beb164731d182b115d3cef8696b7da6b6f5bdd1cb",
+      "dHashDistances": [
+        32,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/76b0e1689966b0716d0b7f5beb164731d182b115d3cef8696b7da6b6f5bdd1cb.webp",
+        "sha256": "76b0e1689966b0716d0b7f5beb164731d182b115d3cef8696b7da6b6f5bdd1cb",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/394693080",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/394693080/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Подбел многолистный: Розовые поникающие цветки крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "plants-buckthorn",
+      "photoId": 375462747,
+      "exactPhotoMetadata": {
+        "articleId": "plants-buckthorn",
+        "scientificName": "Frangula alnus",
+        "taxonId": 55972,
+        "photoId": 375462747,
+        "photoSource": "https://www.inaturalist.org/photos/375462747",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/375462747/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/375462747/original.jpg",
+        "width": 1371,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Тёмный плод и плодоножка крупным планом.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "8f69fdfe6de6862599327f6b99a00b0676f7f56220a94396813429aa236dc2c0",
+        "previewDimensions": [
+          335,
+          500
+        ],
+        "previewDHash": "a7a7d3d596b68680",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-buckthorn",
+        "index": 8,
+        "photoId": 375462747,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 910177,
+        "originalSHA1": "f266e7d2d18d8cb728a36396adc813d0581f8bd3",
+        "originalSHA256": "c7e5575cdb9eae7d8286f67a5a61af3d395a8eea26911dde871f7b0be90b7504",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          1371,
+          2048
+        ],
+        "derivativeDimensions": [
+          1071,
+          1600
+        ],
+        "derivativeBytes": 151916,
+        "derivativeSha256": "93f129c9a4ff7353d42878051f5463cd3119f8b041a8229b5093a7fb6bd5b6cf",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "93f129c9a4ff7353d42878051f5463cd3119f8b041a8229b5093a7fb6bd5b6cf",
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/93f129c9a4ff7353d42878051f5463cd3119f8b041a8229b5093a7fb6bd5b6cf.webp",
+        "sha256": "93f129c9a4ff7353d42878051f5463cd3119f8b041a8229b5093a7fb6bd5b6cf",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/375462747",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/375462747/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Крушина ломкая: Тёмный плод и плодоножка крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "plants-buckthorn",
+      "photoId": 354540947,
+      "exactPhotoMetadata": {
+        "articleId": "plants-buckthorn",
+        "scientificName": "Frangula alnus",
+        "taxonId": 55972,
+        "photoId": 354540947,
+        "photoSource": "https://www.inaturalist.org/photos/354540947",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Полина Полежанкина, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/354540947/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/354540947/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Ветка с листьями и плодами на светлом фоне.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "96e3c663d29d2bddda68a23834de4385d0ccd6aed1830d559b00b1f342887334",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "ccc62f0fadb9fcf4",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-buckthorn",
+        "index": 9,
+        "photoId": 354540947,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1304204,
+        "originalSHA1": "e573945c7ad753f6d5e3bd22e40ee3961bd88efc",
+        "originalSHA256": "e6d8510b7dd01b31294daf61458fd0b89a01a96ce88d31fc4ff92ec66ed75033",
+        "previewDHashDistance": 1,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 117146,
+        "derivativeSha256": "c6e561b9357ce12af89d13980c362df56f77e2ea335453561d572f54eec72636",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "c6e561b9357ce12af89d13980c362df56f77e2ea335453561d572f54eec72636",
+      "dHashDistances": [
+        24,
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c6e561b9357ce12af89d13980c362df56f77e2ea335453561d572f54eec72636.webp",
+        "sha256": "c6e561b9357ce12af89d13980c362df56f77e2ea335453561d572f54eec72636",
+        "author": "Полина Полежанкина / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/354540947",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/354540947/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Крушина ломкая: Ветка с листьями и плодами на светлом фоне.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 11,
+      "articleId": "plants-honeysuckle",
+      "photoId": 409433238,
+      "exactPhotoMetadata": {
+        "articleId": "plants-honeysuckle",
+        "scientificName": "Lonicera xylosteum",
+        "taxonId": 124548,
+        "photoId": 409433238,
+        "photoSource": "https://www.inaturalist.org/photos/409433238",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Stanislav Murashkin, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/409433238/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/409433238/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 11,
+        "description": "Листья и красные плоды на ветвях.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "f337c02ad513f9d56e9ed11893aac597ecb65005112970a9b52635d7011cb819",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "964ade4ab87b93c7",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-honeysuckle",
+        "index": 11,
+        "photoId": 409433238,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1119845,
+        "originalSHA1": "cd2a4ef7fb36a3ce902f153b67d2c8c9ba480230",
+        "originalSHA256": "f89314949e9c75c68d9d000390e6bec98cc2e096342d89ac8c4e8f60120d6c1f",
+        "previewDHashDistance": 2,
+        "file": "inat-11.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 376832,
+        "derivativeSha256": "654692d1f461dc70927e5fe7784462f710d12f8906582436e3fd139a659472cb",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "654692d1f461dc70927e5fe7784462f710d12f8906582436e3fd139a659472cb",
+      "dHashDistances": [
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/654692d1f461dc70927e5fe7784462f710d12f8906582436e3fd139a659472cb.webp",
+        "sha256": "654692d1f461dc70927e5fe7784462f710d12f8906582436e3fd139a659472cb",
+        "author": "Stanislav Murashkin / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/409433238",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/409433238/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Жимолость лесная: Листья и красные плоды на ветвях.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 14,
+      "articleId": "plants-honeysuckle",
+      "photoId": 140923323,
+      "exactPhotoMetadata": {
+        "articleId": "plants-honeysuckle",
+        "scientificName": "Lonicera xylosteum",
+        "taxonId": 124548,
+        "photoId": 140923323,
+        "photoSource": "https://www.inaturalist.org/photos/140923323",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ксения Волянская, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/140923323/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/140923323/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 14,
+        "description": "Парные красные плоды и листва крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "855268c17ad588389d2fc09211e0e2ed93ad2a5f659b09a14a3c3c473e45a762",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "694d3d25c5e47c3e",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-honeysuckle",
+        "index": 14,
+        "photoId": 140923323,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1577413,
+        "originalSHA1": "5c231c77873b058cfb6161c6b1f4cb7a12ffd60a",
+        "originalSHA256": "daf4d318664909b095d8cd58ee433f0523fdc8ca2604465242db96ef9350dcda",
+        "previewDHashDistance": 0,
+        "file": "inat-14.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 451644,
+        "derivativeSha256": "851f579dde65c1f3e75f2f1d56caaffc737a3a1ea991415555dd428ff7975463",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "851f579dde65c1f3e75f2f1d56caaffc737a3a1ea991415555dd428ff7975463",
+      "dHashDistances": [
+        27,
+        47
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/851f579dde65c1f3e75f2f1d56caaffc737a3a1ea991415555dd428ff7975463.webp",
+        "sha256": "851f579dde65c1f3e75f2f1d56caaffc737a3a1ea991415555dd428ff7975463",
+        "author": "Ксения Волянская / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/140923323",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/140923323/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Жимолость лесная: Парные красные плоды и листва крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 16,
+      "articleId": "plants-twinflower",
+      "photoId": 8957426,
+      "exactPhotoMetadata": {
+        "articleId": "plants-twinflower",
+        "scientificName": "Linnaea borealis",
+        "taxonId": 77780,
+        "photoId": 8957426,
+        "photoSource": "https://www.inaturalist.org/photos/8957426",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sigitas Juzėnas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/8957426/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/8957426/original.jpeg",
+        "width": 1365,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Общий вид группы растений со множеством поникающих цветков.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "c69b2cd20e6c797ca912c7324fb4ad776ded4bd14948ff2a4c0e3ebe7814579d",
+        "previewDimensions": [
+          333,
+          500
+        ],
+        "previewDHash": "dc5eeab563df8dc4",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-twinflower",
+        "index": 16,
+        "photoId": 8957426,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1378818,
+        "originalSHA1": "24fb590ed30f6b4e3a1c841756c3dd88489677ad",
+        "originalSHA256": "283724729f2193705fec7c1abe3511d1326fcfe6904c3c03b60dadb90c4fcffd",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          1365,
+          2048
+        ],
+        "derivativeDimensions": [
+          1066,
+          1600
+        ],
+        "derivativeBytes": 296124,
+        "derivativeSha256": "6f72fed7edd498b9d6e654b5c82299f36bd081991b2612a2eb087e4bcd3f953e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "6f72fed7edd498b9d6e654b5c82299f36bd081991b2612a2eb087e4bcd3f953e",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6f72fed7edd498b9d6e654b5c82299f36bd081991b2612a2eb087e4bcd3f953e.webp",
+        "sha256": "6f72fed7edd498b9d6e654b5c82299f36bd081991b2612a2eb087e4bcd3f953e",
+        "author": "Sigitas Juzėnas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/8957426",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/8957426/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Линнея северная: Общий вид группы растений со множеством поникающих цветков.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 19,
+      "articleId": "plants-may-lily",
+      "photoId": 77282999,
+      "exactPhotoMetadata": {
+        "articleId": "plants-may-lily",
+        "scientificName": "Maianthemum bifolium",
+        "taxonId": 50247,
+        "photoId": 77282999,
+        "photoSource": "https://www.inaturalist.org/photos/77282999",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) stolbovsky, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/77282999/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/77282999/original.jpg",
+        "width": 2048,
+        "height": 1644,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "description": "Листья и светлые соцветия крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "f9785827e856031f60107496e08fc8b9f36ade1551433320555f10a6fe600f78",
+        "previewDimensions": [
+          500,
+          401
+        ],
+        "previewDHash": "8d3933686ce939bc",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-may-lily",
+        "index": 19,
+        "photoId": 77282999,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2564739,
+        "originalSHA1": "ac3c67ff42817f4e7937d528b1054ffeddfe3412",
+        "originalSHA256": "afb2b06f7332b78d8079085ae51293bef99b89130d252a0f57f274d7efe7f9ab",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          2048,
+          1644
+        ],
+        "derivativeDimensions": [
+          1600,
+          1284
+        ],
+        "derivativeBytes": 305230,
+        "derivativeSha256": "8b19ccc23f74efa3be83747340640bc87d80ce0b319b7467137524c913dc52fd",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "8b19ccc23f74efa3be83747340640bc87d80ce0b319b7467137524c913dc52fd",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/8b19ccc23f74efa3be83747340640bc87d80ce0b319b7467137524c913dc52fd.webp",
+        "sha256": "8b19ccc23f74efa3be83747340640bc87d80ce0b319b7467137524c913dc52fd",
+        "author": "stolbovsky / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/77282999",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/77282999/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Майник двулистный: Листья и светлые соцветия крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 22,
+      "articleId": "plants-may-lily",
+      "photoId": 315695229,
+      "exactPhotoMetadata": {
+        "articleId": "plants-may-lily",
+        "scientificName": "Maianthemum bifolium",
+        "taxonId": 50247,
+        "photoId": 315695229,
+        "photoSource": "https://www.inaturalist.org/photos/315695229",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Aleksei Baushev, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/315695229/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/315695229/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 22,
+        "description": "Форма листьев на фоне лесной подстилки.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b9718ca3d761dd2f58732121db12d4542f2f1f6a358956175add893c6569110c",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "90d059b0b3b38286",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-may-lily",
+        "index": 22,
+        "photoId": 315695229,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 677259,
+        "originalSHA1": "c4b53bf79ce165a2d299a4cbc2c6dc25ab0b9956",
+        "originalSHA256": "09565263688c2d223691056cb5ac1b202b9281a1233869b8d7c2f68016d258aa",
+        "previewDHashDistance": 0,
+        "file": "inat-22.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 290240,
+        "derivativeSha256": "596100e195e67d926374037088c5531cc6571154ad05adfaccad2468de44184b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "596100e195e67d926374037088c5531cc6571154ad05adfaccad2468de44184b",
+      "dHashDistances": [
+        36,
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/596100e195e67d926374037088c5531cc6571154ad05adfaccad2468de44184b.webp",
+        "sha256": "596100e195e67d926374037088c5531cc6571154ad05adfaccad2468de44184b",
+        "author": "Aleksei Baushev / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/315695229",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/315695229/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Майник двулистный: Форма листьев на фоне лесной подстилки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 25,
+      "articleId": "plants-marsh-marigold",
+      "photoId": 50154820,
+      "exactPhotoMetadata": {
+        "articleId": "plants-marsh-marigold",
+        "scientificName": "Caltha palustris",
+        "taxonId": 56224,
+        "photoId": 50154820,
+        "photoSource": "https://www.inaturalist.org/photos/50154820",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Nolan Exe, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/50154820/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/50154820/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 25,
+        "description": "Лист с заметным рисунком жилок и зубчатым краем.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "767b991c1a20a6d9e40f5d57cbc165c3e634d8a2cf0693c45c161648bf8640b8",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "0bb2f168ec6d61d2",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-marsh-marigold",
+        "index": 25,
+        "photoId": 50154820,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 664913,
+        "originalSHA1": "60a30ece789873192b637b7fca7d291c7b920845",
+        "originalSHA256": "1f15ee76e89b8990a2bf9874527f712d730f2cdb283e1d086e50c93ba109fc29",
+        "previewDHashDistance": 0,
+        "file": "inat-25.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 279472,
+        "derivativeSha256": "1be63f73d96ee769fa744a11512cb5f8cd5c9628a6bb2194e419e2383d13141d",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1be63f73d96ee769fa744a11512cb5f8cd5c9628a6bb2194e419e2383d13141d",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1be63f73d96ee769fa744a11512cb5f8cd5c9628a6bb2194e419e2383d13141d.webp",
+        "sha256": "1be63f73d96ee769fa744a11512cb5f8cd5c9628a6bb2194e419e2383d13141d",
+        "author": "Nolan Exe / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/50154820",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/50154820/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Калужница болотная: Лист с заметным рисунком жилок и зубчатым краем.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 26,
+      "articleId": "plants-marsh-marigold",
+      "photoId": 66264943,
+      "exactPhotoMetadata": {
+        "articleId": "plants-marsh-marigold",
+        "scientificName": "Caltha palustris",
+        "taxonId": 56224,
+        "photoId": 66264943,
+        "photoSource": "https://www.inaturalist.org/photos/66264943",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Corvi Zeman, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/66264943/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/66264943/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 26,
+        "description": "Жёлтый цветок и бутоны крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "4a174b6a184167f0228b3369cf705f740084aea25be3a2a6020c78a4953e51de",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "e182c8c0d0d29294",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-marsh-marigold",
+        "index": 26,
+        "photoId": 66264943,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 716684,
+        "originalSHA1": "203dd6e12603afe557ac1aa9b07efd58002edc2d",
+        "originalSHA256": "7f1e6aa01ccacf5560b4f9a857cd4f4bc83fde9be6c28d5defa3626bb7b7bf87",
+        "previewDHashDistance": 0,
+        "file": "inat-26.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 159632,
+        "derivativeSha256": "ad1513fe65147037cd912311948657f46c9f6ebe4165b3aa248c5eec76cc67ca",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ad1513fe65147037cd912311948657f46c9f6ebe4165b3aa248c5eec76cc67ca",
+      "dHashDistances": [
+        39,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ad1513fe65147037cd912311948657f46c9f6ebe4165b3aa248c5eec76cc67ca.webp",
+        "sha256": "ad1513fe65147037cd912311948657f46c9f6ebe4165b3aa248c5eec76cc67ca",
+        "author": "Corvi Zeman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/66264943",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/66264943/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Калужница болотная: Жёлтый цветок и бутоны крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 30,
+      "articleId": "plants-globeflower",
+      "photoId": 8731483,
+      "exactPhotoMetadata": {
+        "articleId": "plants-globeflower",
+        "scientificName": "Trollius europaeus",
+        "taxonId": 59552,
+        "photoId": 8731483,
+        "photoSource": "https://www.inaturalist.org/photos/8731483",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Julien Renoult, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/8731483/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/8731483/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 30,
+        "description": "Округлый жёлтый цветок крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "dca6947fe4654f36369dea3e5c35a32f1813e19b374a5f44282be70eedb71b7c",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "be9c9cb0733274f4",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-globeflower",
+        "index": 30,
+        "photoId": 8731483,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1697131,
+        "originalSHA1": "9c4768a05dd8390c4d37d869a7be14a730242925",
+        "originalSHA256": "c94fe6b4e2d53b94582b264227cb0df97ae32b393a363fa9e527f418b7210afa",
+        "previewDHashDistance": 0,
+        "file": "inat-30.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 139156,
+        "derivativeSha256": "d2d71495bb4f09eb937e311f43ad3206bd4725ea076748aa233f1d2342902d92",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d2d71495bb4f09eb937e311f43ad3206bd4725ea076748aa233f1d2342902d92",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d2d71495bb4f09eb937e311f43ad3206bd4725ea076748aa233f1d2342902d92.webp",
+        "sha256": "d2d71495bb4f09eb937e311f43ad3206bd4725ea076748aa233f1d2342902d92",
+        "author": "Julien Renoult / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/8731483",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/8731483/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Купальница европейская: Округлый жёлтый цветок крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 32,
+      "articleId": "plants-wood-geranium",
+      "photoId": 389525325,
+      "exactPhotoMetadata": {
+        "articleId": "plants-wood-geranium",
+        "scientificName": "Geranium sylvaticum",
+        "taxonId": 85429,
+        "photoId": 389525325,
+        "photoSource": "https://www.inaturalist.org/photos/389525325",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) arthur_haendler, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/389525325/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/389525325/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 32,
+        "description": "Раскрытый цветок и листва.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "837d13ec98eefb55806266f862a2927108167249aab6d9369c8f233bfb20d5c8",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "6dadd1e1b2aadbb3",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-wood-geranium",
+        "index": 32,
+        "photoId": 389525325,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 831016,
+        "originalSHA1": "606e88ff54c571407ce8a3a220a6d86f43b5c390",
+        "originalSHA256": "a85d6ab6a339beb6ae8cf09ef899d37e551dd69e10f59830d7383315e891d5f8",
+        "previewDHashDistance": 0,
+        "file": "inat-32.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 155398,
+        "derivativeSha256": "fae767a7621856d0bcade2808458ea3f844d39559594800c74ad0874f9ef359c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "fae767a7621856d0bcade2808458ea3f844d39559594800c74ad0874f9ef359c",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fae767a7621856d0bcade2808458ea3f844d39559594800c74ad0874f9ef359c.webp",
+        "sha256": "fae767a7621856d0bcade2808458ea3f844d39559594800c74ad0874f9ef359c",
+        "author": "arthur_haendler / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/389525325",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/389525325/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Герань лесная: Раскрытый цветок и листва.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 34,
+      "articleId": "plants-wood-geranium",
+      "photoId": 404063049,
+      "exactPhotoMetadata": {
+        "articleId": "plants-wood-geranium",
+        "scientificName": "Geranium sylvaticum",
+        "taxonId": 85429,
+        "photoId": 404063049,
+        "photoSource": "https://www.inaturalist.org/photos/404063049",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Matteo Martini, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/404063049/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/404063049/original.jpeg",
+        "width": 1493,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 34,
+        "description": "Светлый раскрытый цветок на стебле.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b44d0a7b3953c81159a681bd92dd2c7e37577ab0dc3a6849660fe4251492086a",
+        "previewDimensions": [
+          365,
+          500
+        ],
+        "previewDHash": "fc7c5e9eb9f2d2c6",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-wood-geranium",
+        "index": 34,
+        "photoId": 404063049,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 877532,
+        "originalSHA1": "3256488db78fbffa8319e63351b42f5950fe3f8e",
+        "originalSHA256": "72683aca15bbf99823b8fdd205a3c5be3db4dcdd1f52245e5731836fcf2e5353",
+        "previewDHashDistance": 0,
+        "file": "inat-34.webp",
+        "originalDimensions": [
+          1493,
+          2048
+        ],
+        "derivativeDimensions": [
+          1166,
+          1600
+        ],
+        "derivativeBytes": 65056,
+        "derivativeSha256": "93ec54502cf2fb66d553e03f3171b717f2d2a0cd7d161903ec8356f1f4c46376",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "93ec54502cf2fb66d553e03f3171b717f2d2a0cd7d161903ec8356f1f4c46376",
+      "dHashDistances": [
+        33,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/93ec54502cf2fb66d553e03f3171b717f2d2a0cd7d161903ec8356f1f4c46376.webp",
+        "sha256": "93ec54502cf2fb66d553e03f3171b717f2d2a0cd7d161903ec8356f1f4c46376",
+        "author": "Matteo Martini / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/404063049",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/404063049/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Герань лесная: Светлый раскрытый цветок на стебле.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 37,
+      "articleId": "plants-plantain",
+      "photoId": 108088386,
+      "exactPhotoMetadata": {
+        "articleId": "plants-plantain",
+        "scientificName": "Plantago major",
+        "taxonId": 58961,
+        "photoId": 108088386,
+        "photoSource": "https://www.inaturalist.org/photos/108088386",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Elliot Greiner, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/108088386/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/108088386/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 37,
+        "description": "Листовая розетка, заметны жилки.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "3a20fe8f2cfdab0c7e95108274ee7a96b25487bb48898c651c698e452e0952a6",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "8899b3d4f5694d2b",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-plantain",
+        "index": 37,
+        "photoId": 108088386,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1314497,
+        "originalSHA1": "4e2c1206b5655ff1657c7ce5969be825335fd910",
+        "originalSHA256": "07557deb6544dcfcbc1801424d526606c9ed14aebe6f72f3d6fc3f3fdae07785",
+        "previewDHashDistance": 0,
+        "file": "inat-37.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 489882,
+        "derivativeSha256": "68020d3cb90984a2202c870550b92d8a7e9b72da04c6042422baf82ebad0dc0d",
+        "quality": 89,
+        "edge": 1600
+      },
+      "newSHA256": "68020d3cb90984a2202c870550b92d8a7e9b72da04c6042422baf82ebad0dc0d",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/68020d3cb90984a2202c870550b92d8a7e9b72da04c6042422baf82ebad0dc0d.webp",
+        "sha256": "68020d3cb90984a2202c870550b92d8a7e9b72da04c6042422baf82ebad0dc0d",
+        "author": "Elliot Greiner / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/108088386",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/108088386/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Подорожник большой: Листовая розетка, заметны жилки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 42,
+      "articleId": "plants-coltsfoot",
+      "photoId": 263490697,
+      "exactPhotoMetadata": {
+        "articleId": "plants-coltsfoot",
+        "scientificName": "Tussilago farfara",
+        "taxonId": 56222,
+        "photoId": 263490697,
+        "photoSource": "https://www.inaturalist.org/photos/263490697",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Lena Perova, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/263490697/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/263490697/original.jpeg",
+        "width": 1153,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 42,
+        "description": "Жёлтые соцветия на стеблях крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "7a46f0c0fdb571da83e8cc9a5491cae77011915dba322c42fe1a56e343f4dfcc",
+        "previewDimensions": [
+          281,
+          500
+        ],
+        "previewDHash": "153979848691849b",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "dde7f83915b70feb21e758081a1931ad98a94a0d211d6c7e7eaf4c1217d8d199"
+      },
+      "receipt": {
+        "articleId": "plants-coltsfoot",
+        "index": 42,
+        "photoId": 263490697,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1547852,
+        "originalSHA1": "40296719a4d744e3ff99641d02426421cbf39bc5",
+        "originalSHA256": "4d8b5301eab07682cfa8afdadd434657e2b1beeb92c6afc1c82db70e1ada74bb",
+        "previewDHashDistance": 0,
+        "file": "inat-42.webp",
+        "originalDimensions": [
+          1153,
+          2048
+        ],
+        "derivativeDimensions": [
+          901,
+          1600
+        ],
+        "derivativeBytes": 225290,
+        "derivativeSha256": "e59b7e807253f8003b5244643b25e941c826b1ffc234a55c3ae6b672fe6862a0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e59b7e807253f8003b5244643b25e941c826b1ffc234a55c3ae6b672fe6862a0",
+      "dHashDistances": [
+        22
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e59b7e807253f8003b5244643b25e941c826b1ffc234a55c3ae6b672fe6862a0.webp",
+        "sha256": "e59b7e807253f8003b5244643b25e941c826b1ffc234a55c3ae6b672fe6862a0",
+        "author": "Lena Perova / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/263490697",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/263490697/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Мать-и-мачеха: Жёлтые соцветия на стеблях крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Sixteen independently reviewed botanical gallery images with exact source photo-level iNaturalist API metadata, original byte hash and dimensions, preview identity, visual review and existing exact cover byte/dHash comparison. Three held after visual review for ambiguous detail, distant subject or atypical abnormal appearance. No location data or capture guidance. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
