@@ -1,0 +1,735 @@
+{
+  "revision": 222,
+  "photos": 1474,
+  "covers": 933,
+  "domainBindings": 2029,
+  "photoCounts": {
+    "3": 224,
+    "2": 93,
+    "1": 616,
+    "0": 75
+  },
+  "photoRecords": [
+    {
+      "articleId": "insects-rose-chafer",
+      "scientificName": "Cetonia aurata",
+      "exactSource": {
+        "articleId": "insects-rose-chafer",
+        "scientificName": "Cetonia aurata",
+        "taxonId": 52402,
+        "photoId": 771913019,
+        "photoSource": "https://www.inaturalist.org/photos/771913019",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tiago Carrapiço, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/771913019/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/771913019/original.jpg",
+        "width": 2048,
+        "height": 1298,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "previewDHash": "889899d9727f4f3e",
+        "previewSha256": "00000e3a9b47552e1e8a0ee1ec14c50983b417de20d1a2393d28ebc691094332",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "insects-rose-chafer",
+        "index": 1,
+        "photoId": 771913019,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 368111,
+        "originalSHA1": "58dfe630bb70b405864750a625a56aff5f8e9351",
+        "originalSHA256": "49fee633e5a20da6ee0d97835f2bed886def632eabdafb02c36b2e4da4e685a6",
+        "previewDHashDistance": 0,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1298
+        ],
+        "derivativeDimensions": [
+          1600,
+          1014
+        ],
+        "derivativeBytes": 138942,
+        "derivativeSha256": "897f9e651b9fef546942c31ae31aa5fd9511153846ba04ef80ab593ac2467a7f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "49fee633e5a20da6ee0d97835f2bed886def632eabdafb02c36b2e4da4e685a6",
+      "originalSHA1": "58dfe630bb70b405864750a625a56aff5f8e9351",
+      "derivativeSHA256": "897f9e651b9fef546942c31ae31aa5fd9511153846ba04ef80ab593ac2467a7f",
+      "derivativeBytes": 138942,
+      "derivativeDimensions": [
+        1600,
+        1014
+      ],
+      "dHashDistances": [
+        30,
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/897f9e651b9fef546942c31ae31aa5fd9511153846ba04ef80ab593ac2467a7f.webp",
+        "sha256": "897f9e651b9fef546942c31ae31aa5fd9511153846ba04ef80ab593ac2467a7f",
+        "author": "Tiago Carrapiço / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/771913019",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/771913019/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Бронзовка золотистая: Вид жука спереди на цветках",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "insects-small-white",
+      "scientificName": "Pieris rapae",
+      "exactSource": {
+        "articleId": "insects-small-white",
+        "scientificName": "Pieris rapae",
+        "taxonId": 55626,
+        "photoId": 699642348,
+        "photoSource": "https://www.inaturalist.org/photos/699642348",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tina Ellegaard Poulsen, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/699642348/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/699642348/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "previewDHash": "76a8785959b36b7d",
+        "previewSha256": "6eb13c8600020e68a914e9b4a841ff904c5e677fe60eb08978d10b64b8435c9e",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "insects-small-white",
+        "index": 8,
+        "photoId": 699642348,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 744427,
+        "originalSHA1": "97e051bd8a9697bc6bcd9d41494d389e0b6c494f",
+        "originalSHA256": "e1cb7fc7dade83aa86a59b0d6ef475a4f8a43ee7bfe3502b179d32933bc064d0",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 83776,
+        "derivativeSha256": "b4a510f0005aae7072f2e7f0cc55266ab015f712694422868ea32dd941fceaef",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "e1cb7fc7dade83aa86a59b0d6ef475a4f8a43ee7bfe3502b179d32933bc064d0",
+      "originalSHA1": "97e051bd8a9697bc6bcd9d41494d389e0b6c494f",
+      "derivativeSHA256": "b4a510f0005aae7072f2e7f0cc55266ab015f712694422868ea32dd941fceaef",
+      "derivativeBytes": 83776,
+      "derivativeDimensions": [
+        1600,
+        1066
+      ],
+      "dHashDistances": [
+        25,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b4a510f0005aae7072f2e7f0cc55266ab015f712694422868ea32dd941fceaef.webp",
+        "sha256": "b4a510f0005aae7072f2e7f0cc55266ab015f712694422868ea32dd941fceaef",
+        "author": "Tina Ellegaard Poulsen / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/699642348",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/699642348/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Репница: Боковой вид бабочки на цветке",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "plants-twinflower",
+      "scientificName": "Linnaea borealis",
+      "exactSource": {
+        "articleId": "plants-twinflower",
+        "scientificName": "Linnaea borealis",
+        "taxonId": 77780,
+        "photoId": 318045311,
+        "photoSource": "https://www.inaturalist.org/photos/318045311",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Jared Shorma, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/318045311/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/318045311/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "previewDHash": "bb7b7878e3e14939",
+        "previewSha256": "ba15d1911c1ad7f8747d557c672d58860fb0113f0650ab58180fd5df08d42b86",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "plants-twinflower",
+        "index": 24,
+        "photoId": 318045311,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 526976,
+        "originalSHA1": "5a1a9fd8145ed647f15e9968692ca8c7b50f56b4",
+        "originalSHA256": "ea025d4b14e4b338ff641370406c98d74053cfcdea18e019562899d6154e2a82",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 140458,
+        "derivativeSha256": "1e473172bc060fa5832fa2c9abc5ae57aabe1806511de603e1364e0c9fc72ed0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "ea025d4b14e4b338ff641370406c98d74053cfcdea18e019562899d6154e2a82",
+      "originalSHA1": "5a1a9fd8145ed647f15e9968692ca8c7b50f56b4",
+      "derivativeSHA256": "1e473172bc060fa5832fa2c9abc5ae57aabe1806511de603e1364e0c9fc72ed0",
+      "derivativeBytes": 140458,
+      "derivativeDimensions": [
+        1600,
+        1200
+      ],
+      "dHashDistances": [
+        33,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1e473172bc060fa5832fa2c9abc5ae57aabe1806511de603e1364e0c9fc72ed0.webp",
+        "sha256": "1e473172bc060fa5832fa2c9abc5ae57aabe1806511de603e1364e0c9fc72ed0",
+        "author": "Jared Shorma / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/318045311",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/318045311/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Линнея северная: Макроснимок плода и чашечки",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "plants-coltsfoot",
+      "scientificName": "Tussilago farfara",
+      "exactSource": {
+        "articleId": "plants-coltsfoot",
+        "scientificName": "Tussilago farfara",
+        "taxonId": 56222,
+        "photoId": 162934341,
+        "photoSource": "https://www.inaturalist.org/photos/162934341",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Caleb Catto, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/162934341/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/162934341/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 29,
+        "previewDHash": "a4a72f1f06c9c8be",
+        "previewSha256": "d27f4f19b61846f878c9366f0e04b7db073d6d3f55105d0145713db7d48eb6e9",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "plants-coltsfoot",
+        "index": 29,
+        "photoId": 162934341,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 779181,
+        "originalSHA1": "3bfb904beb50a9576f8633bdf4d5dfa68a895ff8",
+        "originalSHA256": "7f0c01493d77689c8a2a9c512650e6ca9f39dec3d97373f5420dc782141db3d3",
+        "previewDHashDistance": 0,
+        "file": "inat-29.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 222268,
+        "derivativeSha256": "cabc9ec9b70eabdc2c94ccf82b92aad592d606f3e7c4e208aab2d581cede454b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "7f0c01493d77689c8a2a9c512650e6ca9f39dec3d97373f5420dc782141db3d3",
+      "originalSHA1": "3bfb904beb50a9576f8633bdf4d5dfa68a895ff8",
+      "derivativeSHA256": "cabc9ec9b70eabdc2c94ccf82b92aad592d606f3e7c4e208aab2d581cede454b",
+      "derivativeBytes": 222268,
+      "derivativeDimensions": [
+        1200,
+        1600
+      ],
+      "dHashDistances": [
+        34,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/cabc9ec9b70eabdc2c94ccf82b92aad592d606f3e7c4e208aab2d581cede454b.webp",
+        "sha256": "cabc9ec9b70eabdc2c94ccf82b92aad592d606f3e7c4e208aab2d581cede454b",
+        "author": "Caleb Catto / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/162934341",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/162934341/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Мать-и-мачеха: Форма листовой пластинки",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "ru-gbif-2927078",
+      "scientificName": "Ajuga reptans",
+      "exactSource": {
+        "articleId": "ru-gbif-2927078",
+        "scientificName": "Ajuga reptans",
+        "taxonId": 56099,
+        "photoId": 123449702,
+        "photoSource": "https://www.inaturalist.org/photos/123449702",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Codrin Bucur, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/123449702/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/123449702/original.jpeg",
+        "width": 2048,
+        "height": 1356,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 32,
+        "previewDHash": "2525a5a32267c769",
+        "previewSha256": "caa7334a3318a17c9d1aa2b58fa84c01943c4d2d3ca01d100e65536d92cda422",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2927078",
+        "index": 32,
+        "photoId": 123449702,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2711630,
+        "originalSHA1": "4d14366934ef836aaf34ce6da663d4739fc0fc1a",
+        "originalSHA256": "961ff18ee08a1e8eccfacc70bd4205b55fa57f2f0822fe5d5cd866ab6b400a94",
+        "previewDHashDistance": 1,
+        "file": "inat-32.webp",
+        "originalDimensions": [
+          2048,
+          1356
+        ],
+        "derivativeDimensions": [
+          1600,
+          1059
+        ],
+        "derivativeBytes": 175304,
+        "derivativeSha256": "0586659921be021eb2dbe6e0d1811c4112c5ee0266e8e6126d958819736a2286",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "961ff18ee08a1e8eccfacc70bd4205b55fa57f2f0822fe5d5cd866ab6b400a94",
+      "originalSHA1": "4d14366934ef836aaf34ce6da663d4739fc0fc1a",
+      "derivativeSHA256": "0586659921be021eb2dbe6e0d1811c4112c5ee0266e8e6126d958819736a2286",
+      "derivativeBytes": 175304,
+      "derivativeDimensions": [
+        1600,
+        1059
+      ],
+      "dHashDistances": [
+        35,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0586659921be021eb2dbe6e0d1811c4112c5ee0266e8e6126d958819736a2286.webp",
+        "sha256": "0586659921be021eb2dbe6e0d1811c4112c5ee0266e8e6126d958819736a2286",
+        "author": "Codrin Bucur / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/123449702",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/123449702/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Живучка ползучая: Крупный план нескольких соцветий",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "ru-gbif-5384604",
+      "scientificName": "Stellaria media",
+      "exactSource": {
+        "articleId": "ru-gbif-5384604",
+        "scientificName": "Stellaria media",
+        "taxonId": 53298,
+        "photoId": 119633509,
+        "photoSource": "https://www.inaturalist.org/photos/119633509",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/119633509/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/119633509/original.jpeg",
+        "width": 2048,
+        "height": 1371,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 34,
+        "previewDHash": "d2f2727260606814",
+        "previewSha256": "d028ddba2fd3beb814393d16a1e41aca12e4a9b2ce05850393834b183d14711c",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5384604",
+        "index": 34,
+        "photoId": 119633509,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 461492,
+        "originalSHA1": "af3c1e57f54ecd865b0a5722f100ced61408e693",
+        "originalSHA256": "a9af4045c6164db77e47d493858f3af7e83701d2fee78e7686958f78a645e1d6",
+        "previewDHashDistance": 2,
+        "file": "inat-34.webp",
+        "originalDimensions": [
+          2048,
+          1371
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 56138,
+        "derivativeSha256": "df69be420445ac4a036a8156b04c1d6e3c84b608d69e946c7c82f5979bcf103c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "a9af4045c6164db77e47d493858f3af7e83701d2fee78e7686958f78a645e1d6",
+      "originalSHA1": "af3c1e57f54ecd865b0a5722f100ced61408e693",
+      "derivativeSHA256": "df69be420445ac4a036a8156b04c1d6e3c84b608d69e946c7c82f5979bcf103c",
+      "derivativeBytes": 56138,
+      "derivativeDimensions": [
+        1600,
+        1071
+      ],
+      "dHashDistances": [
+        25,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/df69be420445ac4a036a8156b04c1d6e3c84b608d69e946c7c82f5979bcf103c.webp",
+        "sha256": "df69be420445ac4a036a8156b04c1d6e3c84b608d69e946c7c82f5979bcf103c",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/119633509",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/119633509/original.jpeg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Звездчатка средняя: Макроснимок цветка",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "ru-gbif-9172281",
+      "scientificName": "Silene vulgaris",
+      "exactSource": {
+        "articleId": "ru-gbif-9172281",
+        "scientificName": "Silene vulgaris",
+        "taxonId": 55721,
+        "photoId": 460469620,
+        "photoSource": "https://www.inaturalist.org/photos/460469620",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/460469620/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/460469620/original.jpg",
+        "width": 2048,
+        "height": 1371,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 36,
+        "previewDHash": "69e8ecb8c8a9a860",
+        "previewSha256": "e46fa9c6c71e27282b32bda9e8d1b3d73a96e85d0fc4781211ce1f1e991c5bd7",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-9172281",
+        "index": 36,
+        "photoId": 460469620,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 885146,
+        "originalSHA1": "7914a5c2eef4dd4f1874c95aa364023512189a70",
+        "originalSHA256": "c94ad2c351f6fc6e34426b7ab5cda504c171bc298b58e7a285e3847ba6874923",
+        "previewDHashDistance": 0,
+        "file": "inat-36.webp",
+        "originalDimensions": [
+          2048,
+          1371
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 124452,
+        "derivativeSha256": "616f3fa60cb6ceacafc7ad438d403f7608d4b356dac01e646b32fd06ed5dd3a4",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "c94ad2c351f6fc6e34426b7ab5cda504c171bc298b58e7a285e3847ba6874923",
+      "originalSHA1": "7914a5c2eef4dd4f1874c95aa364023512189a70",
+      "derivativeSHA256": "616f3fa60cb6ceacafc7ad438d403f7608d4b356dac01e646b32fd06ed5dd3a4",
+      "derivativeBytes": 124452,
+      "derivativeDimensions": [
+        1600,
+        1071
+      ],
+      "dHashDistances": [
+        37,
+        26
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/616f3fa60cb6ceacafc7ad438d403f7608d4b356dac01e646b32fd06ed5dd3a4.webp",
+        "sha256": "616f3fa60cb6ceacafc7ad438d403f7608d4b356dac01e646b32fd06ed5dd3a4",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/460469620",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/460469620/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Смолевка обыкновенная: Цветок спереди крупным планом",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "ru-gbif-3189172",
+      "scientificName": "Epilobium hirsutum",
+      "exactSource": {
+        "articleId": "ru-gbif-3189172",
+        "scientificName": "Epilobium hirsutum",
+        "taxonId": 84517,
+        "photoId": 148935628,
+        "photoSource": "https://www.inaturalist.org/photos/148935628",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Matteo Marcandella, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/148935628/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/148935628/original.jpeg",
+        "width": 2048,
+        "height": 1368,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 40,
+        "previewDHash": "cd864240e3e753d2",
+        "previewSha256": "4376692adc529063bf94fa61d0acf1c1462663e0ed495d4d4ae0e99939dde36f",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-3189172",
+        "index": 40,
+        "photoId": 148935628,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 504330,
+        "originalSHA1": "b92be88de6854ab243bb96188198481ab7dabd85",
+        "originalSHA256": "ebeb3b16f2ed8d9f12c11fdb18b6e8564c5750f2225fd64f0391e632d67d66b1",
+        "previewDHashDistance": 1,
+        "file": "inat-40.webp",
+        "originalDimensions": [
+          2048,
+          1368
+        ],
+        "derivativeDimensions": [
+          1600,
+          1069
+        ],
+        "derivativeBytes": 124776,
+        "derivativeSha256": "d5a973d5a87f649d56941620c06ae3e281b2af353a02b1616bf678aa3d7b6192",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "ebeb3b16f2ed8d9f12c11fdb18b6e8564c5750f2225fd64f0391e632d67d66b1",
+      "originalSHA1": "b92be88de6854ab243bb96188198481ab7dabd85",
+      "derivativeSHA256": "d5a973d5a87f649d56941620c06ae3e281b2af353a02b1616bf678aa3d7b6192",
+      "derivativeBytes": 124776,
+      "derivativeDimensions": [
+        1600,
+        1069
+      ],
+      "dHashDistances": [
+        31,
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d5a973d5a87f649d56941620c06ae3e281b2af353a02b1616bf678aa3d7b6192.webp",
+        "sha256": "d5a973d5a87f649d56941620c06ae3e281b2af353a02b1616bf678aa3d7b6192",
+        "author": "Matteo Marcandella / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/148935628",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/148935628/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кипрей бархатистый: Цветки крупным планом",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "ru-gbif-5439925",
+      "scientificName": "Pulmonaria obscura",
+      "exactSource": {
+        "articleId": "ru-gbif-5439925",
+        "scientificName": "Pulmonaria obscura",
+        "taxonId": 245677,
+        "photoId": 263708288,
+        "photoSource": "https://www.inaturalist.org/photos/263708288",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/263708288/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/263708288/original.jpeg",
+        "width": 2048,
+        "height": 1152,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 46,
+        "previewDHash": "c6ca8e17979686d7",
+        "previewSha256": "4a1f05525f437fadf5b0260e7385bd8f5abb3032980dd1bbe46ceb45dbc61d79",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-5439925",
+        "index": 46,
+        "photoId": 263708288,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1485088,
+        "originalSHA1": "e1426212f2586d80123bfbc7e3330a1cc93e9b4a",
+        "originalSHA256": "7f1f71b77bf8764473cb95b81e9bae0c4837a18cc887d9d4272e32835854f6c3",
+        "previewDHashDistance": 1,
+        "file": "inat-46.webp",
+        "originalDimensions": [
+          2048,
+          1152
+        ],
+        "derivativeDimensions": [
+          1600,
+          900
+        ],
+        "derivativeBytes": 277058,
+        "derivativeSha256": "396fbeec6180a27827f5d10eab7df38246e85d3c9f5a5071a11c06986f98d9bd",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "7f1f71b77bf8764473cb95b81e9bae0c4837a18cc887d9d4272e32835854f6c3",
+      "originalSHA1": "e1426212f2586d80123bfbc7e3330a1cc93e9b4a",
+      "derivativeSHA256": "396fbeec6180a27827f5d10eab7df38246e85d3c9f5a5071a11c06986f98d9bd",
+      "derivativeBytes": 277058,
+      "derivativeDimensions": [
+        1600,
+        900
+      ],
+      "dHashDistances": [
+        32,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/396fbeec6180a27827f5d10eab7df38246e85d3c9f5a5071a11c06986f98d9bd.webp",
+        "sha256": "396fbeec6180a27827f5d10eab7df38246e85d3c9f5a5071a11c06986f98d9bd",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/263708288",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/263708288/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Медуница тёмная: Цветки с близкого расстояния",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "ru-gbif-8400458",
+      "scientificName": "Fragaria viridis",
+      "exactSource": {
+        "articleId": "ru-gbif-8400458",
+        "scientificName": "Fragaria viridis",
+        "taxonId": 447812,
+        "photoId": 243896538,
+        "photoSource": "https://www.inaturalist.org/photos/243896538",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/243896538/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/243896538/original.jpeg",
+        "width": 2048,
+        "height": 1368,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 49,
+        "previewDHash": "0d570e1c5ce4a666",
+        "previewSha256": "a57999b84ff6e2c2708f43f9b1991892a97d20221313e4cdd2376de1836ad237",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "sourceReceiptSha256": "2605f0d3827aa7271f877b8070c34a693877ab25125ba2ebccd79b8fbfda2701"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-8400458",
+        "index": 49,
+        "photoId": 243896538,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 898413,
+        "originalSHA1": "9d7fd1e9dbba94067ef675402716ba10baf5eb86",
+        "originalSHA256": "3f7bc6d1e6b7912913980a41721a18b712d2d9c11fc6d9df1a50f68ae1ed267b",
+        "previewDHashDistance": 0,
+        "file": "inat-49.webp",
+        "originalDimensions": [
+          2048,
+          1368
+        ],
+        "derivativeDimensions": [
+          1600,
+          1069
+        ],
+        "derivativeBytes": 480740,
+        "derivativeSha256": "5187e576ced14a242f1ce736a20bd584a842cecd0304b53dbcf3d14ca2b9f830",
+        "quality": 90,
+        "edge": 1600
+      },
+      "originalSHA256": "3f7bc6d1e6b7912913980a41721a18b712d2d9c11fc6d9df1a50f68ae1ed267b",
+      "originalSHA1": "9d7fd1e9dbba94067ef675402716ba10baf5eb86",
+      "derivativeSHA256": "5187e576ced14a242f1ce736a20bd584a842cecd0304b53dbcf3d14ca2b9f830",
+      "derivativeBytes": 480740,
+      "derivativeDimensions": [
+        1600,
+        1069
+      ],
+      "dHashDistances": [
+        37,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/5187e576ced14a242f1ce736a20bd584a842cecd0304b53dbcf3d14ca2b9f830.webp",
+        "sha256": "5187e576ced14a242f1ce736a20bd584a842cecd0304b53dbcf3d14ca2b9f830",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/243896538",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/243896538/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Земляника зелёная: Плоды на растении",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Ten independently visually reviewed third-gallery PC originals with exact iNaturalist photo metadata, original byte hash and dimensions, preview identity, source-compatible license and comparison to both previous photos. Four candidates held for inadequate quality or ambiguous identity. Existing photos and licenses preserved; location metadata omitted."
+}

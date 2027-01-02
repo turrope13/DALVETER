@@ -1,0 +1,1 @@
+R222 candidate: Ten exact third-gallery PC originals independently reviewed; pinned historical R220 test corrections; all 79 template leads source-bound; 1474 photos, 933 covers, 1955 descriptive/previous fields plus 74 canonical classes =2029 bindings. No APK.
