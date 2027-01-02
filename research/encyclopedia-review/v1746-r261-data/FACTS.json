@@ -1,0 +1,7 @@
+{
+  "revision": 261,
+  "scope": "Test-only historical revision correction eider 149→257, crossbill 163→258, twenty-two-spot ladybird 131→260. Exact verified trait assertions and wrong-revision/species/category gates unchanged. Catalog articles and photos unchanged.",
+  "catalogSHA256": "4fe8cb66a78cc8a538e0c13504eeca7122667831eb9a54419e73e63cc2c4628c",
+  "domainBindings": 2182,
+  "photoRecords": 1666
+}
