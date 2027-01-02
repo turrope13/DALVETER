@@ -1,0 +1,92 @@
+name: DALVETER V1135 exact six work-illustration photo originals, licensed source verification
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v1135-work-illustration-originals-20270102']
+    paths: ['.github/workflows/petro-v1135-work-illustration-originals.yml']
+permissions:
+  contents: read
+jobs:
+  originals:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '1234f87cbe609fb3344420000a65871a7899adc0' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch six original assets only from verified source URLs with exact SHA-1 and SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,pathlib,json,hashlib,base64,gzip,urllib.request,urllib.parse,urllib.error,ssl,time,re,io,subprocess,shutil
+          import sys,platform,zipfile
+          assert sys.implementation.name=='cpython' and platform.machine()=='x86_64'
+          tag=f'cp{sys.version_info.major}{sys.version_info.minor}'
+          known={'cp312':'42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca','cp313':'5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582'}
+          assert tag in known
+          ctx0=ssl.create_default_context();assert ctx0.check_hostname and ctx0.verify_mode==ssl.CERT_REQUIRED
+          class WheelNoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw):return None
+          wheelop=urllib.request.build_opener(WheelNoRedirect(),urllib.request.HTTPSHandler(context=ctx0))
+          def fetch_wheel(url,host,cap):
+              u=urllib.parse.urlsplit(url);assert u.scheme=='https' and u.hostname==host and not u.username and not u.password
+              req=urllib.request.Request(url,headers={'Accept-Encoding':'identity','User-Agent':'DALVETERPhotoAudit/1.1'})
+              with wheelop.open(req,timeout=35) as res:
+                  assert res.status==200;data=res.read(cap+1)
+              assert 0<len(data)<=cap;return data
+          meta=json.loads(fetch_wheel('https://pypi.org/pypi/pillow/13.0.0/json','pypi.org',3*1024*1024));assert meta['info']['version']=='13.0.0'
+          fn=f'pillow-13.0.0-{tag}-{tag}-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl'
+          matches=[q for q in meta['urls'] if q['filename']==fn and not q['yanked']];assert len(matches)==1
+          q=matches[0];assert q['digests']['sha256']==known[tag] and q['size']<12*1024*1024
+          raw=fetch_wheel(q['url'],'files.pythonhosted.org',q['size']);assert len(raw)==q['size'] and hashlib.sha256(raw).hexdigest()==known[tag]
+          site=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1135-pillow-isolated';site.mkdir();z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None
+          for item in z.infolist():
+              pp=pathlib.PurePosixPath(item.filename);assert not pp.is_absolute() and '..' not in pp.parts and item.file_size<70*1024*1024
+          z.extractall(site);sys.path.insert(0,str(site))
+          from PIL import Image,ImageOps
+          import PIL
+          assert PIL.__version__=='13.0.0';print('V1135_PINNED_OFFICIAL_WHEEL',fn,known[tag],flush=True)
+          from PIL import features
+          assert features.check("webp")
+          items=json.loads(gzip.decompress(base64.b64decode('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')));assert len(items)==6
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1135-originals';root.mkdir()
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          op=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          rows=[]
+          for r in items:
+              time.sleep(20)
+              q={'file_key':r['file_key'],'source':r['source_page'],'author':r['author'],'license':r['license'],'status':'HOLD'}
+              try:
+                  u=urllib.parse.urlsplit(r['original_url_candidate']);assert u.scheme=='https' and u.hostname=='upload.wikimedia.org' and u.path.startswith('/wikipedia/commons/') and not u.query and not u.fragment
+                  n=r['size_bytes_metadata'];assert 0<n<=16*1024*1024
+                  req=urllib.request.Request(r['original_url_candidate'],headers={'User-Agent':'DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)','Accept':'image/jpeg','Accept-Encoding':'identity'})
+                  with op.open(req,timeout=25) as response:
+                      assert response.status==200 and response.headers.get_content_type()=='image/jpeg'
+                      raw=response.read(n+1)
+                  h1=hashlib.sha1(raw).hexdigest();h2=hashlib.sha256(raw).hexdigest();assert len(raw)==n and h1==r['sha1_metadata_unverified'] and h2==r['expectedSHA256'] and raw[:2]==b'\xff\xd8'
+                  original=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB');original.load()
+                  assert sorted(original.size)==sorted([r['width_px'],r['height_px']])
+                  payload=None
+                  for edge in (1600,1440,1280,1152,1024):
+                      im=original.copy();im.thumbnail((edge,edge),Image.Resampling.LANCZOS)
+                      for quality in range(90,83,-1):
+                          buf=io.BytesIO();im.save(buf,'WEBP',quality=quality,method=6,exif=b'',icc_profile=None);data=buf.getvalue()
+                          if len(data)<=499000:payload=data;break
+                      if payload is not None:break
+                  assert payload;v=Image.open(io.BytesIO(payload));v.load();assert v.size==im.size and not v.getexif()
+                  name=r['file_key']+'.webp';(root/name).write_bytes(payload);q.update(status='EXACT_ORIGINAL_SHA1_SIZE_DIMENSIONS_NORMALIZED_DERIVATIVE_PENDING_INDEPENDENT_VISUAL',file=name,bytes=n,actualSha1=h1,sha256=h2,originalDimensions=list(original.size),derivativeDimensions=list(im.size),derivativeBytes=len(payload),derivativeSha256=hashlib.sha256(payload).hexdigest(),quality=quality,edge=edge)
+              except Exception as e:
+                  q.update(status='STOP_NO_RETRY',errorType=type(e).__name__)
+                  if isinstance(e,urllib.error.HTTPError):q['httpStatus']=e.code
+                  rows.append(q);print('V1135_RECEIPT',json.dumps(q,ensure_ascii=True),flush=True);break
+              rows.append(q);print('V1135_RECEIPT',json.dumps(q,ensure_ascii=True),flush=True)
+          (root/'receipt.json').write_text(json.dumps({'sources':items,'results':rows},ensure_ascii=False,indent=2))
+          print('V1135_EXACT_WORK_ORIGINALS',sum(q['status'].startswith('EXACT_') for q in rows),flush=True)
+          PY
+      - name: Preserve only metadata-free normalized photos and exact original receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v1135-work-illustration-originals
+          path: ${{ runner.temp }}/v1135-originals/
+          retention-days: 1
+          if-no-files-found: error
