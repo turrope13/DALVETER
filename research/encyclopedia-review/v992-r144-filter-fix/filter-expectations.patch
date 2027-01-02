@@ -1,0 +1,36 @@
+--- a/app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt
++++ b/app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt
+@@ -279,7 +279,7 @@
+         val reviewedPositiveIds = mapOf(
+             DomainQuickFilter.MAMMAL_UNGULATE to setOf("mammal-moose"),
+             DomainQuickFilter.PLANT_BERRIES to setOf("plants-lingonberry"),
+-            DomainQuickFilter.PLANT_TREES to setOf("plant-korean-pine", "plant-rhododendron-dauricum", "plants-grey-alder", "plants-black-alder", "plants-goat-willow", "plant-dahurian-larch", "plant-amur-cork-tree", "plant-dwarf-siberian-pine", "plant-siberian-spruce"),
++            DomainQuickFilter.PLANT_TREES to setOf("plant-korean-pine", "plant-rhododendron-dauricum", "plants-grey-alder", "plants-black-alder", "plants-goat-willow", "plant-dahurian-larch", "plant-amur-cork-tree", "plant-dwarf-siberian-pine", "plant-siberian-spruce", "ru-gbif-7303616", "ru-gbif-2943190", "ru-gbif-5372605"),
+             DomainQuickFilter.FUNGI_TUBULAR to setOf("fungi-porcini"),
+         )
+         val traitFilters = DomainQuickFilter.entries - setOf(
+@@ -290,6 +290,24 @@
+             reviewedPositiveIds[filter].orEmpty(),
+             rows.filter { matchesDomainQuickFilter(it, filter) }.map { it.article.id }.toSet(),
+         )
++        // R140 added these three explicit source-reviewed woody life forms. Every other
++        // unconfirmed entry must remain outside the positive filter.
++        val r140Woody = mapOf(
++            "ru-gbif-7303616" to ("Ulmus laevis" to "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-laevis/"),
++            "ru-gbif-2943190" to ("Caragana arborescens" to "https://www.rhs.org.uk/plants/3015/caragana-arborescens/details"),
++            "ru-gbif-5372605" to ("Salix cinerea" to "https://www.rhs.org.uk/plants/16238/salix-cinerea/details"),
++        )
++        for ((id, reviewed) in r140Woody) {
++            val a = rows.single { it.article.id == id }.article
++            assertEquals(reviewed.first, a.scientificName)
++            assertEquals(140, a.catalogRevision)
++            val life = requireNotNull(reviewedDomainTraitFor(a, DomainTraitKey.PLANT_LIFE_FORM))
++            assertEquals("Дерево / кустарник", life.value)
++            assertEquals(reviewed.second, life.sourceUrl)
++            assertTrue(matchesDomainQuickFilter(entry(a), DomainQuickFilter.PLANT_TREES))
++            assertFalse(matchesDomainQuickFilter(entry(a.copy(catalogRevision = 58)), DomainQuickFilter.PLANT_TREES))
++            assertFalse(matchesDomainQuickFilter(entry(a.copy(scientificName = "Unreviewed species")), DomainQuickFilter.PLANT_TREES))
++        }
+         assertTrue(rows.any { matchesDomainQuickFilter(it, DomainQuickFilter.FUNGI_CAUTION) })
+         assertTrue(rows.any { matchesDomainQuickFilter(it, DomainQuickFilter.PLANT_CAUTION) })
+     }

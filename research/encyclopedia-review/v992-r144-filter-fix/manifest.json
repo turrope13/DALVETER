@@ -1,0 +1,9 @@
+{
+  "revision": 144,
+  "baseCommit": "adc4faffdc19f44d6b72514094a40756d3f61975",
+  "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeDomainEvidenceBoundaryV432Test.kt",
+  "oldSha256": "6d3a5c241ca959bea9c50b107b8fad60396822b848b1558819997ad7dbcd1d44",
+  "newSha256": "74df421d9d82a2a69f3b5c9feee20d1ee473d7e49f0eabc28221c525088e9764",
+  "patchSha256": "608f67a1e004837ba7fede84e09cfe31766d74b3dbac822705b813f54f33b312",
+  "rootCause": "R140 explicitly reviewed three woody plant forms but existing exact positive membership test omitted the newly verified IDs. Preserve fail-closed set equality, add only three IDs and exact source/revision/name guards."
+}
