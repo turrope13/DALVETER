@@ -1,0 +1,54 @@
+{
+  "revision": 242,
+  "facts": [
+    {
+      "articleId": "fungi-scarlet-cup",
+      "scientificName": "Sarcoscypha coccinea",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Ближе к ножке наружная сторона чаши покрыта тонким пушком.",
+      "sourceUrl": "https://www.mycopedia.ch/literatur/various/Sarcoscypha_Baral1.pdf#page=11",
+      "sourceSha256": "a80686482f3e99aa65e02dc7b70b0bb4f1d5453838f39893786b1fd3c552a5d8",
+      "evidenceMarker": "besonders zum Stiel hin feinflaumig behaart",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-scarlet-cup",
+      "scientificName": "Sarcoscypha coccinea",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Диаметр чаши обычно 1–4 см, изредка до 8 см (по описанию Baral, 1984).",
+      "sourceUrl": "https://www.mycopedia.ch/literatur/various/Sarcoscypha_Baral1.pdf#page=11",
+      "sourceSha256": "a80686482f3e99aa65e02dc7b70b0bb4f1d5453838f39893786b1fd3c552a5d8",
+      "evidenceMarker": "Becher 1-4 (8) cm im Dm.",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-austrian-cup",
+      "scientificName": "Sarcoscypha austriaca",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Плодовые тела бывают как сидячими, так и на длинной ножке.",
+      "sourceUrl": "https://www.mycopedia.ch/literatur/various/Sarcoscypha_Baral1.pdf#page=10",
+      "sourceSha256": "a80686482f3e99aa65e02dc7b70b0bb4f1d5453838f39893786b1fd3c552a5d8",
+      "evidenceMarker": "Apothezien sitzend bis langgestielt",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-austrian-cup",
+      "scientificName": "Sarcoscypha austriaca",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Диаметр чаши обычно 1–6 см, изредка до 8 см (по описанию Baral, 1984).",
+      "sourceUrl": "https://www.mycopedia.ch/literatur/various/Sarcoscypha_Baral1.pdf#page=10",
+      "sourceSha256": "a80686482f3e99aa65e02dc7b70b0bb4f1d5453838f39893786b1fd3c552a5d8",
+      "evidenceMarker": "Becher 1-6 (8) cm",
+      "checkedOn": "2027-01-02"
+    }
+  ],
+  "domainBindings": 2126,
+  "photoRecords": 1536,
+  "sourceReceiptSha256": "65778e71964498856600952b54f1cef9d15fe7ea91cf96739b5af4e3c92f5ac4",
+  "catalogSHA256": "b25ccdd583815be7b933923fb31edf7097c586b55ceee3344457d0451d697130",
+  "scope": "Natural morphology and documented dimensions only, exact Baral 1984 separate species diagnoses. Four unresolved fungal cards held without inference. No safety, eating, collection or geographic claims."
+}

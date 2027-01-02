@@ -1,0 +1,1 @@
+R242: four scoped morphology and size facts for two Sarcoscypha species based on exact separate 1984 species diagnoses. Independent source check and local route 7/7; remaining four ambiguous fungal cards held. Source validation pending.
