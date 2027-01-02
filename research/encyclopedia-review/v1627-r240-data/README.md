@@ -1,0 +1,1 @@
+R240: twelve neutral source-bound descriptive fields for six fungi; three unsupported identification/cooking safety assurances removed, no food or collection advice. Local route 7/7; independent verification pending.

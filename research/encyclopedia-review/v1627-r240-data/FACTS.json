@@ -1,0 +1,156 @@
+{
+  "revision": 240,
+  "facts": [
+    {
+      "articleId": "fungi-grisette",
+      "scientificName": "Amanita vaginata",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шляпка меняет форму от колокольчатой у молодых плодовых тел до выпуклой или плоской; оттенки преимущественно серые.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Amanita-vaginata/",
+      "sourceSha256": "4b802f9755596b37575d75f6c4de383451f9ac469e31e2267e7c604179ff1b78",
+      "evidenceMarker": "v mládí zvonovitý, později vyklenutý až ploše rozložený",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-grisette",
+      "scientificName": "Amanita vaginata",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 30–80 мм в описании чешского микологического атласа.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Amanita-vaginata/",
+      "sourceSha256": "4b802f9755596b37575d75f6c4de383451f9ac469e31e2267e7c604179ff1b78",
+      "evidenceMarker": "Klobouk je 30–80 mm široký",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-morel",
+      "scientificName": "Morchella esculenta",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "В описании вида шляпка охристая или светло-коричневая, округлая либо яйцевидная, с неровными ячейками.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Morchella-esculenta/",
+      "sourceSha256": "1145a5b6ffeecd8ffc633464717661d9813effd3c69db156033e116e720b3594",
+      "evidenceMarker": "na povrchu s nepravidelně uspořádanými jamkami",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-morel",
+      "scientificName": "Morchella esculenta",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Высота шляпки 40–100 мм, ширина 30–80 мм по данным чешского микологического атласа.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Morchella-esculenta/",
+      "sourceSha256": "1145a5b6ffeecd8ffc633464717661d9813effd3c69db156033e116e720b3594",
+      "evidenceMarker": "40–100 mm vysoký, 30–80 mm široký",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-shaggy-parasol",
+      "scientificName": "Chlorophyllum rhacodes",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шляпка сначала закрытая, яйцевидная, затем колокольчатая или плоская; поверхность покрывается более тёмными чешуйками.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Chlorophyllum-rachodes/",
+      "sourceSha256": "2caf135be6e25857b0125261b094df939a291d3e43e68157090630d1fe749d5e",
+      "evidenceMarker": "v mládí vejčitý a uzavřený, později zvoncovitý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-shaggy-parasol",
+      "scientificName": "Chlorophyllum rhacodes",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 50–180 мм по данным чешского микологического атласа (вид приведён под синонимичным написанием).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Chlorophyllum-rachodes/",
+      "sourceSha256": "2caf135be6e25857b0125261b094df939a291d3e43e68157090630d1fe749d5e",
+      "evidenceMarker": "Klobouk je široký 50–180 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-ugly-milkcap",
+      "scientificName": "Lactarius necator",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "В справочном описании шляпка оливково-зелёная или тёмная оливково-коричневая, у взрослых плодовых тел нередко углублённая.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Lactarius-turpis/",
+      "sourceSha256": "240c050797d4878f9045cdef18b29672a0d9b258099189f013d3a1a831e397cd",
+      "evidenceMarker": "olivově zelený až tmavě olivově hnědý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-ugly-milkcap",
+      "scientificName": "Lactarius necator",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 50–150 мм в чешском микологическом атласе, где приведён синоним вида.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Lactarius-turpis/",
+      "sourceSha256": "240c050797d4878f9045cdef18b29672a0d9b258099189f013d3a1a831e397cd",
+      "evidenceMarker": "Klobouk je široký 50–150 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-giant-false-morel",
+      "scientificName": "Gyromitra gigas",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шляпка примерно округлая, с неправильными извилистыми складками; оттенки изменяются от медово-жёлто-коричневых до бурых.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Gyromitra-gigas/",
+      "sourceSha256": "455835f51c928bc0c898c8ae8483a6131a4ee45b4df9161c63739b2e7fac2ad2",
+      "evidenceMarker": "nepravidelně mozkovitě zprohýbaný",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-giant-false-morel",
+      "scientificName": "Gyromitra gigas",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 50–100 мм, иногда до 150 мм по данным чешского микологического атласа.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Gyromitra-gigas/",
+      "sourceSha256": "455835f51c928bc0c898c8ae8483a6131a4ee45b4df9161c63739b2e7fac2ad2",
+      "evidenceMarker": "Klobouk je široký 50–100 (150) mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-brown-rollrim",
+      "scientificName": "Paxillus involutus",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "В справочном описании шляпка охристо-бурая; поверхность молодых плодовых тел войлочная, позднее становится гладкой.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Paxillus-involutus/",
+      "sourceSha256": "1a7c49a8929c8b9354df48f54aeb9e8d77829b431a4dbc144ce8269a9e5ffd12",
+      "evidenceMarker": "Povrch klobouku je nejprve plstnatý, později lysý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-brown-rollrim",
+      "scientificName": "Paxillus involutus",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 20–150 мм по данным чешского микологического атласа.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Paxillus-involutus/",
+      "sourceSha256": "1a7c49a8929c8b9354df48f54aeb9e8d77829b431a4dbc144ce8269a9e5ffd12",
+      "evidenceMarker": "Klobouk je široký 20–150 mm",
+      "checkedOn": "2027-01-02"
+    }
+  ],
+  "domainBindings": 2117,
+  "photoRecords": 1536,
+  "sourceReceiptSha256": "fbc7784d0ec93b0df5b45797110b738c51e1cc1391601937fbf4e31d81d617a9",
+  "catalogSHA256": "29292c0ad75babddc1b59ab9b7f6b496710678fe49fe17dae0c7bf3a694985b9",
+  "scope": "Natural morphology and documented dimensions only; no consumption, collection or treatment decisions. Three unsupported cooking or identification assurances removed. No status uplift; no new regional claims.",
+  "bodyCorrections": {
+    "fungi-ugly-milkcap": [
+      "Из-за содержания некаторина в ряде современных справочников оценивается осторожно и не рекомендуется без вымачивания и варки.",
+      "Внешние признаки и обработка сами по себе не подтверждают пригодность гриба к употреблению."
+    ],
+    "fungi-scarletina-bolete": [
+      "(без сеточки, что отличает его от сатанинского гриба).",
+      "; по этим признакам нельзя надёжно исключить опасные сходные виды."
+    ],
+    "fungi-chicken-of-the-woods": [
+      "Образцы, растущие на хвойных породах и токсичных деревьях, могут вызывать сильные желудочные расстройства.",
+      "Тип дерева и внешний вид плодового тела не подтверждают его пригодность к употреблению."
+    ]
+  }
+}
