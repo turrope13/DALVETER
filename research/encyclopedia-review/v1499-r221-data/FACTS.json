@@ -1,0 +1,105 @@
+{
+  "revision": 221,
+  "photos": 1464,
+  "covers": 933,
+  "domainBindings": 2029,
+  "photoCounts": {
+    "3": 214,
+    "2": 103,
+    "1": 616,
+    "0": 75
+  },
+  "photoRecords": [
+    {
+      "articleId": "fungi-saffron-milkcap",
+      "scientificName": "Lactarius deliciosus",
+      "exactSource": {
+        "title": "File:Lactarius-deliciosus-Finland.jpg",
+        "pageid": 11062931,
+        "oldid": 1282238202,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Lactarius-deliciosus-Finland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Lactarius-deliciosus-Finland.jpg/960px-Lactarius-deliciosus-Finland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2714,
+        "height": 1822,
+        "size": 3701438,
+        "sha1": "02657bed1cc14f75b8e9e5f0e20ea0ee37a83fe1",
+        "author": "<a href=\"//commons.wikimedia.org/wiki/User:Petritap\" title=\"User:Petritap\">Petritap</a>",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "original-1.jpg",
+        "sha256": "cff8c2c081f616af54543e56a356bafa813e297e7a7727c56473551922d376e4",
+        "status": "ORIGINAL_BYTES_VERIFIED"
+      },
+      "originalSHA256": "cff8c2c081f616af54543e56a356bafa813e297e7a7727c56473551922d376e4",
+      "originalSHA1": "02657bed1cc14f75b8e9e5f0e20ea0ee37a83fe1",
+      "derivativeSHA256": "300be5fff4aed3e5de5078c2d2f8019d0e62f35e207e81d0771cdea9f790e466",
+      "derivativeBytes": 382738,
+      "derivativeDimensions": [
+        1600,
+        1074
+      ],
+      "dHashDistances": [
+        29,
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/300be5fff4aed3e5de5078c2d2f8019d0e62f35e207e81d0771cdea9f790e466.webp",
+        "sha256": "300be5fff4aed3e5de5078c2d2f8019d0e62f35e207e81d0771cdea9f790e466",
+        "author": "Petritap / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lactarius-deliciosus-Finland.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Lactarius-deliciosus-Finland.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Рыжик настоящий: Плодовое тело сбоку, вид пластинок и ножки",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "fungi-bay-bolete",
+      "scientificName": "Imleria badia",
+      "exactSource": {
+        "title": "File:Imleria badia in Krajna 47.jpg",
+        "pageid": 122481659,
+        "oldid": 1126445279,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Imleria_badia_in_Krajna_47.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Imleria_badia_in_Krajna_47.jpg/960px-Imleria_badia_in_Krajna_47.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2429,
+        "height": 2429,
+        "size": 5410028,
+        "sha1": "cdf87b794cf732ab32f6df836bdf533be6be1819",
+        "author": "<a href=\"//commons.wikimedia.org/wiki/User:Tournasol7\" title=\"User:Tournasol7\">Krzysztof Golik</a>",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "original-3.jpg",
+        "sha256": "2111bc8a2b99374d36b55c41c2698fd167fe31a828756eff1473056335f154e9",
+        "status": "ORIGINAL_BYTES_VERIFIED"
+      },
+      "originalSHA256": "2111bc8a2b99374d36b55c41c2698fd167fe31a828756eff1473056335f154e9",
+      "originalSHA1": "cdf87b794cf732ab32f6df836bdf533be6be1819",
+      "derivativeSHA256": "f60e085c13999c018e44c951638c9226fe61e121e756ee20663147dbddef7297",
+      "derivativeBytes": 493658,
+      "derivativeDimensions": [
+        1600,
+        1600
+      ],
+      "dHashDistances": [
+        38,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f60e085c13999c018e44c951638c9226fe61e121e756ee20663147dbddef7297.webp",
+        "sha256": "f60e085c13999c018e44c951638c9226fe61e121e756ee20663147dbddef7297",
+        "author": "Krzysztof Golik / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Imleria_badia_in_Krajna_47.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Imleria_badia_in_Krajna_47.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Польский гриб: Боковой вид плодового тела с видимой трубчатой поверхностью",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Two independently visually reviewed third-gallery photos with exact Wikimedia Commons oldid, original bytes and SHA1, source creator and commercial-compatible CC BY-SA. Existing images preserved; no geolocation, edibility or collection guidance. Third candidate held as redundant top view."
+}

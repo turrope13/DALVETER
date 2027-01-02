@@ -1,0 +1,1 @@
+R221 candidate: Two exact third-gallery high-quality Commons mushroom photographs, visual and original byte verified; all 79 template leads source-bound; 1464 photos, 933 covers, 1955 descriptive/previous fields plus 74 canonical classes =2029 bindings. No APK.
