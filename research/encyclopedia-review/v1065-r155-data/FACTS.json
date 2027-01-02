@@ -1,0 +1,139 @@
+{
+  "revision": 155,
+  "photos": 1162,
+  "covers": 896,
+  "factsTotal": 1338,
+  "photoCounts": {
+    "3": 97,
+    "2": 72,
+    "1": 727,
+    "0": 112
+  },
+  "photoRecords": [
+    {
+      "key": "guide-00",
+      "articleId": "gear-offline-navigation",
+      "subjectTerm": "Офлайн-навигация",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1265415591,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "b0a6f1e7aa9c586c368157fada882cee2adb022d",
+      "originalSHA256VerifiedOnPC": "28522253a64b60fee0e7e79c9f6704c77236a85110519b476e6448e368aa0305",
+      "originalBytesVerifiedOnPC": 348060,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "11763a89fba0820e83a41b5709d5f079595e9ca840a37cf73b8274e20b442965",
+      "bytes": 155070,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/11763a89fba0820e83a41b5709d5f079595e9ca840a37cf73b8274e20b442965.webp",
+        "sha256": "11763a89fba0820e83a41b5709d5f079595e9ca840a37cf73b8274e20b442965",
+        "author": "Vaughan Weather / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GPS_menu.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/GPS_menu.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Пример портативного навигатора: основное меню устройства.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "guide-01",
+      "articleId": "guides-waste-pack",
+      "subjectTerm": "Возврат отходов",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1222176421,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "6b0e5ed70b0353ed2b6489f6576b1a4aa5dc4677",
+      "originalSHA256VerifiedOnPC": "05cdb0f4b0e0e36f913634ad50d7b15ea2b33ef17cd95e37df7a0eeddad1d8ff",
+      "originalBytesVerifiedOnPC": 14375239,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "0d533140276fd0f680954a6b0555beeedbf65e18ce6889412e81929d23cd8325",
+      "bytes": 129994,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0d533140276fd0f680954a6b0555beeedbf65e18ce6889412e81929d23cd8325.webp",
+        "sha256": "0d533140276fd0f680954a6b0555beeedbf65e18ce6889412e81929d23cd8325",
+        "author": "Ocean Blue Project, Inc. / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Earth-day-cleanup-reusable-cotton-bags-ocean-blue-project.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Earth-day-cleanup-reusable-cotton-bags-ocean-blue-project.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Собранные отходы в многоразовом мешке; на фото только руки в перчатках.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "guide-03",
+      "articleId": "guides-gear-drying",
+      "subjectTerm": "Просушка экипировки",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1096193192,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "e5152604254174d57a6021d26c517879393954b6",
+      "originalSHA256VerifiedOnPC": "e09dfd7e16c59243fcd19820ba839496b286a4cdbbcd7e7d3919b3a63dd0ff72",
+      "originalBytesVerifiedOnPC": 2201600,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "c8c247a11a3a09be81704551d109684750bb779e43ae7e24f22ba5b227ab9828",
+      "bytes": 455206,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c8c247a11a3a09be81704551d109684750bb779e43ae7e24f22ba5b227ab9828.webp",
+        "sha256": "c8c247a11a3a09be81704551d109684750bb779e43ae7e24f22ba5b227ab9828",
+        "author": "Linda Spashett Storye book / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brackenhall_073.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Brackenhall_073.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Обувь разложена на скамье для проветривания.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "guide-05",
+      "articleId": "guides-photo-scale",
+      "subjectTerm": "Масштаб на полевой фотографии",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1110558050,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "3cb6b87d27ee7d517ed568fde621efb53b167dc3",
+      "originalSHA256VerifiedOnPC": "8373e190729da0e471942e1cf20a97a8257035039fe49a603416d86df09fd269",
+      "originalBytesVerifiedOnPC": 3186409,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "e6914a246729071d302bdb13687b968caa2ffb8a60fbd16cc07a82f8a7f2d789",
+      "bytes": 490266,
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e6914a246729071d302bdb13687b968caa2ffb8a60fbd16cc07a82f8a7f2d789.webp",
+        "sha256": "e6914a246729071d302bdb13687b968caa2ffb8a60fbd16cc07a82f8a7f2d789",
+        "author": "Clayman8392 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calcite_with_scale.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Calcite_with_scale.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Линейка рядом с неподвижным образцом: пример масштаба в кадре.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {
+    "guide-02": "Unnecessary person in photo; cleanup pile not an ideal illustration of packing",
+    "guide-04": "Ambiguous and visually poor sleeping bag image",
+    "guide-06": "Scale not visually clear"
+  }
+}

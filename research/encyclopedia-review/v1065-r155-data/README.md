@@ -1,0 +1,1 @@
+R155 candidate: four independently inspected guide/gear photos; seven original bytes verified on home PC. Three visually insufficient held. Source registry revision binding preserved. 1338 exact species-domain fields and 1162 photos. No APK.
