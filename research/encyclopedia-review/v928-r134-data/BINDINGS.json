@@ -1,0 +1,130 @@
+{
+  "revision": 134,
+  "bindingFixes": [
+    {
+      "articleId": "mammals-red-deer",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammals-raccoon-dog",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammals-hedgehog",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammals-water-vole",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammals-wood-mouse",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammals-shrew",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammals-mole",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammals-harvest-mouse",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "animal-amur-lemming",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammal-common-hamster",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammal-roborovski-hamster",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammal-long-tailed-hamster",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammal-radde-hamster",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "mammal-rat-like-hamster",
+      "previous": 129,
+      "corrected": 132
+    },
+    {
+      "articleId": "insects-seven-spot",
+      "previous": 129,
+      "corrected": 131
+    },
+    {
+      "articleId": "insects-two-spot",
+      "previous": 129,
+      "corrected": 131
+    },
+    {
+      "articleId": "insects-harlequin",
+      "previous": 129,
+      "corrected": 131
+    },
+    {
+      "articleId": "insects-twenty-two-spot",
+      "previous": 129,
+      "corrected": 131
+    },
+    {
+      "articleId": "insects-rose-chafer",
+      "previous": 129,
+      "corrected": 131
+    },
+    {
+      "articleId": "insects-cockchafer",
+      "previous": 129,
+      "corrected": 131
+    },
+    {
+      "articleId": "insects-stag-beetle",
+      "previous": 129,
+      "corrected": 131
+    },
+    {
+      "articleId": "insects-lesser-stag",
+      "previous": 129,
+      "corrected": 131
+    },
+    {
+      "articleId": "insects-tiger-beetle",
+      "previous": 129,
+      "corrected": 131
+    },
+    {
+      "articleId": "insects-great-diving",
+      "previous": 129,
+      "corrected": 131
+    }
+  ],
+  "exactTraitTuples": 1179,
+  "unresolvedTraitTuples": 0,
+  "factsUnchanged": true,
+  "photoCreditsUnchanged": true,
+  "catalogSHA256": "5333f1f9d1facd1577b672c0208f391f1ddae8308898710a1657609fb488aba7"
+}
