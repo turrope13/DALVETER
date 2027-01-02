@@ -1,0 +1,115 @@
+name: DALVETER V1198 licensed Commons Russian seasonal archive photography for three missing covers
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v1198-russia-seasonal-photos-20270102']
+    paths: ['.github/workflows/petro-v1198-russia-seasonal-photos.yml']
+permissions:
+  contents: read
+jobs:
+  originals:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '1234f87cbe609fb3344420000a65871a7899adc0' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Query exact photo metadata and download exact licensed originals, no location retained
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,pathlib,json,hashlib,base64,gzip,urllib.request,urllib.parse,urllib.error,ssl,time,re,io,subprocess,shutil
+          import sys,platform,zipfile
+          assert sys.implementation.name=='cpython' and platform.machine()=='x86_64'
+          tag=f'cp{sys.version_info.major}{sys.version_info.minor}'
+          known={'cp312':'42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca','cp313':'5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582'}
+          assert tag in known
+          ctx0=ssl.create_default_context();assert ctx0.check_hostname and ctx0.verify_mode==ssl.CERT_REQUIRED
+          class WheelNoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw):return None
+          wheelop=urllib.request.build_opener(WheelNoRedirect(),urllib.request.HTTPSHandler(context=ctx0))
+          def fetch_wheel(url,host,cap):
+              u=urllib.parse.urlsplit(url);assert u.scheme=='https' and u.hostname==host and not u.username and not u.password
+              req=urllib.request.Request(url,headers={'Accept-Encoding':'identity','User-Agent':'DALVETERPhotoAudit/1.1'})
+              with wheelop.open(req,timeout=35) as res:
+                  assert res.status==200;data=res.read(cap+1)
+              assert 0<len(data)<=cap;return data
+          meta=json.loads(fetch_wheel('https://pypi.org/pypi/pillow/13.0.0/json','pypi.org',3*1024*1024));assert meta['info']['version']=='13.0.0'
+          fn=f'pillow-13.0.0-{tag}-{tag}-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl'
+          matches=[q for q in meta['urls'] if q['filename']==fn and not q['yanked']];assert len(matches)==1
+          q=matches[0];assert q['digests']['sha256']==known[tag] and q['size']<12*1024*1024
+          raw=fetch_wheel(q['url'],'files.pythonhosted.org',q['size']);assert len(raw)==q['size'] and hashlib.sha256(raw).hexdigest()==known[tag]
+          site=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1198-pillow-isolated';site.mkdir();z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None
+          for item in z.infolist():
+              pp=pathlib.PurePosixPath(item.filename);assert not pp.is_absolute() and '..' not in pp.parts and item.file_size<70*1024*1024
+          z.extractall(site);sys.path.insert(0,str(site))
+          from PIL import Image,ImageOps
+          import PIL
+          assert PIL.__version__=='13.0.0';print('V1198_PINNED_OFFICIAL_WHEEL',fn,known[tag],flush=True)
+          from PIL import features
+          assert features.check("webp")
+          targets=[('seasonal-winter-daylight', None, 'Sunset in winter in Chuvashia Batyrevsky Зимний закат.jpg', 'Chuvashia', 'Зимний закат.'), ('seasonal-winter-daylight', None, 'Зимний день в Заречном парке.jpg', 'Заречный парк', 'Зимний день в парке.'), ('seasonal-winter-daylight', None, 'Winter morning in Russia.jpg', 'Perm, Russia', 'Зимнее утро.'), ('seasonal-spring-flowering', None, 'Весеннее цветение в парке.jpg', 'Заречный парк', 'Весеннее цветение в парке.'), ('seasonal-spring-flowering', None, 'Весеннее цветение сирени в саду.jpg', 'сирени', 'Весеннее цветение сирени.'), ('seasonal-spring-flowering', None, 'Весеннее цветение дуба.jpg', 'цветение дуба', 'Цветение дуба весной.'), ('seasonal-autumn-leaves', None, 'Листопад в березовой аллее парка1.jpg', 'Заречный парк', 'Листопад в берёзовой аллее.'), ('seasonal-autumn-leaves', None, 'Осенний лес, Алтайский край.jpg', 'Алтайский край', 'Осенняя окраска смешанного леса.'), ('seasonal-autumn-leaves', None, 'Осенний лес в горах Восточных Саян, Бурятия, Россия.jpg', 'Восточных Саян', 'Осенняя окраска леса в горах.')]
+          from html.parser import HTMLParser
+          class Plain(HTMLParser):
+           def __init__(self):super().__init__();self.buf=[]
+           def handle_data(self,d):self.buf.append(d)
+          def plain(s):
+           p=Plain();p.feed(s);return ' '.join(''.join(p.buf).split())
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v1198-originals';root.mkdir()
+          q={'action':'query','format':'json','formatversion':'2','prop':'imageinfo|revisions|categories','iiprop':'url|size|sha1|extmetadata','iiextmetadatafilter':'Artist|LicenseShortName|LicenseUrl|ImageDescription|Attribution','rvprop':'ids','cllimit':'100','titles':'|'.join('File:'+a[2] for a in targets)}
+          receipts=[]
+          try:
+           obj=json.loads(fetch_wheel('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(q),'commons.wikimedia.org',2*1024*1024));assert 'error' not in obj and 'continue' not in obj
+           pages={a['title']:a for a in obj['query']['pages']}
+          except Exception as e:
+           print('V1198_METADATA_STOP',type(e).__name__,getattr(e,'code',None),flush=True);pages={}
+          allowed={'CC BY 2.0':'CC-BY-2.0','CC BY 2.5':'CC-BY-2.5','CC BY 3.0':'CC-BY-3.0','CC BY 4.0':'CC-BY-4.0','CC BY-SA 2.0':'CC-BY-SA-2.0','CC BY-SA 2.5':'CC-BY-SA-2.5','CC BY-SA 3.0':'CC-BY-SA-3.0','CC BY-SA 4.0':'CC-BY-SA-4.0','CC0':'CC0-1.0','CC0 1.0':'CC0-1.0'}
+          stop=False
+          for i,(aid,scientific,title,taxon,caption) in enumerate(targets):
+           rr={'articleId':aid,'scientificName':scientific,'sourceTaxon':taxon,'fileName':title,'index':i,'description':caption,'status':'HOLD'}
+           if stop:rr['status']='HOLD_NOT_RUN_AFTER_NETWORK_ERROR';receipts.append(rr);continue
+           try:
+            p=pages['File:'+title];ii=p['imageinfo'][0];meta=ii['extmetadata'];rev=p['revisions'][0]['revid']
+            get=lambda key:plain(meta.get(key,{}).get('value',''))
+            artist=get('Artist');lic=get('LicenseShortName');url=get('LicenseUrl');desc=get('ImageDescription')
+            assert artist and len(artist)<=500 and lic in allowed and type(rev)==int
+            assert taxon.casefold() in (' '.join([p['title'],desc]+[c['title'] for c in p.get('categories',[])]).casefold())
+            assert ii['width']>=600 and ii['height']>=600 and max(ii['width'],ii['height'])>=1000 and 0<ii['size']<=16*1024*1024
+            u=urllib.parse.urlsplit(ii['url'])
+            assert u.scheme=='https' and u.hostname=='upload.wikimedia.org' and u.path.startswith('/wikipedia/commons/') and urllib.parse.parse_qs(u.query) in ({},{'utm_source':['commons.wikimedia.org'],'utm_campaign':['imageinfo'],'utm_content':['original']})
+            canonical=urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,'',''))
+            lu=urllib.parse.urlsplit(url);assert lu.hostname=='creativecommons.org'
+            lpath=lu.path.replace('/deed.en','').rstrip('/')
+            assert lpath==('/publicdomain/zero/1.0' if allowed[lic]=='CC0-1.0' else '/licenses/'+('by-sa' if 'BY-SA' in lic else 'by')+'/'+lic.split()[-1])
+            canonicalLicense='https://creativecommons.org'+lpath+'/'
+            api=ii['sha1'];hexsha=api if len(api)==40 and re.fullmatch('[a-f0-9]{40}',api) else f'{int(api,36):040x}'
+            rr.update(attribution=get('Attribution'),sourceUrl='https://commons.wikimedia.org/wiki/'+urllib.parse.quote(p['title'].replace(' ','_'),safe=':'),oldid=rev,author=artist,license=allowed[lic],licenseUrl=canonicalLicense,originalUrl=canonical,sourceSHA1=hexsha,originalBytes=ii['size'],originalDimensions=[ii['width'],ii['height']],status='METADATA_EXACT_ORIGINAL_PENDING')
+           except Exception as e:
+            rr.update(errorType=type(e).__name__);receipts.append(rr);print('V1198_RECEIPT '+json.dumps(rr,ensure_ascii=True),flush=True);continue
+           time.sleep(20)
+           try:
+            raw=fetch_wheel(canonical,'upload.wikimedia.org',rr['originalBytes'])
+            assert len(raw)==rr['originalBytes'] and hashlib.sha1(raw).hexdigest()==hexsha and raw[:2]==b'\xff\xd8'
+            original=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB');original.load()
+            assert sorted(original.size)==sorted(rr['originalDimensions'])
+            payload=None
+            for edge in (1600,1440,1280,1152,1024):
+             im=original.copy();im.thumbnail((edge,edge),Image.Resampling.LANCZOS)
+             for quality in range(90,83,-1):
+              buf=io.BytesIO();im.save(buf,'WEBP',quality=quality,method=6,exif=b'',icc_profile=None);data=buf.getvalue()
+              if len(data)<=499000:payload=data;break
+             if payload is not None:break
+            assert payload;v=Image.open(io.BytesIO(payload));v.load();assert v.size==im.size and not v.getexif()
+            name=f'commons-{i:02}.webp';(root/name).write_bytes(payload)
+            rr.update(status='EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING',file=name,originalSHA256=hashlib.sha256(raw).hexdigest(),derivativeSha256=hashlib.sha256(payload).hexdigest(),derivativeDimensions=list(im.size),derivativeBytes=len(payload),quality=quality,edge=edge)
+           except Exception as e:
+            rr.update(status='STOP_ORIGINAL_NO_RETRY',errorType=type(e).__name__,httpStatus=getattr(e,'code',None));stop=True
+           receipts.append(rr);print('V1198_RECEIPT '+json.dumps(rr,ensure_ascii=True),flush=True)
+          (root/'receipt.json').write_text(json.dumps({'targets':targets,'results':receipts,'admitted':0},ensure_ascii=False,indent=2),encoding='utf-8')
+          print('V1198_ORIGINALS_EXACT',sum(r['status']=='EXACT_ORIGINAL_NORMALIZED_VISUAL_PENDING' for r in receipts),flush=True)
+          PY
+      - name: Preserve only metadata-free normalized photos and exact original receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v1198-commons-seasonal-originals
+          path: ${{ runner.temp }}/v1198-originals/
+          retention-days: 1
+          if-no-files-found: error
