@@ -1,0 +1,130 @@
+{
+  "revision": 203,
+  "facts": [
+    [
+      "fungi-stinkhorn",
+      "Phallus impudicus",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Молодое плодовое тело шаровидное или яйцевидное.",
+      "https://www.myko.cz/myko-atlas/Phallus-impudicus/"
+    ],
+    [
+      "fungi-stinkhorn",
+      "Phallus impudicus",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Диаметр молодого плодового тела 30–60 мм.",
+      "https://www.myko.cz/myko-atlas/Phallus-impudicus/"
+    ],
+    [
+      "fungi-orange-peel",
+      "Aleuria aurantia",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Плодовое тело раскрывается в неглубокую чашу с волнистым краем.",
+      "https://www.myko.cz/myko-atlas/Aleuria-aurantia/"
+    ],
+    [
+      "fungi-orange-peel",
+      "Aleuria aurantia",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Ширина плодового тела 5–100 мм.",
+      "https://www.myko.cz/myko-atlas/Aleuria-aurantia/"
+    ],
+    [
+      "fungi-yellow-jelly",
+      "Tremella mesenterica",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Плодовое тело складчатое, обычно яркого золотисто-жёлтого цвета.",
+      "https://www.myko.cz/myko-atlas/Tremella-mesenterica/"
+    ],
+    [
+      "fungi-yellow-jelly",
+      "Tremella mesenterica",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Ширина плодового тела обычно 10–40 мм, иногда до 60 мм.",
+      "https://www.myko.cz/myko-atlas/Tremella-mesenterica/"
+    ],
+    [
+      "fungi-parasol",
+      "Macrolepiota procera",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Ножка цилиндрическая, с заметным клубневидным утолщением у основания.",
+      "https://www.myko.cz/myko-atlas/Macrolepiota-procera/"
+    ],
+    [
+      "fungi-parasol",
+      "Macrolepiota procera",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Диаметр шляпки 100–300 мм.",
+      "https://www.myko.cz/myko-atlas/Macrolepiota-procera/"
+    ],
+    [
+      "fungi-woolly-milkcap",
+      "Lactarius torminosus",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "У зрелого гриба шляпка плоская или воронковидная.",
+      "https://www.myko.cz/myko-atlas/Lactarius-torminosus/"
+    ],
+    [
+      "fungi-woolly-milkcap",
+      "Lactarius torminosus",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Ширина шляпки 40–120 мм.",
+      "https://www.myko.cz/myko-atlas/Lactarius-torminosus/"
+    ],
+    [
+      "fungi-shaggy-scalycap",
+      "Pholiota squarrosa",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Молодая шляпка полушаровидная, её край долго остаётся подвёрнутым.",
+      "https://www.myko.cz/myko-atlas/Pholiota-squarrosa/"
+    ],
+    [
+      "fungi-shaggy-scalycap",
+      "Pholiota squarrosa",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Ширина шляпки обычно 30–100 мм, иногда до 150 мм.",
+      "https://www.myko.cz/myko-atlas/Pholiota-squarrosa/"
+    ],
+    [
+      "fungi-red-cage",
+      "Clathrus ruber",
+      "FUNGI",
+      "NATURE_MORPHOLOGY",
+      "Зрелое плодовое тело напоминает решётку с открытыми ячейками.",
+      "https://www.mushroomexpert.com/clathrus_ruber.html"
+    ],
+    [
+      "fungi-red-cage",
+      "Clathrus ruber",
+      "FUNGI",
+      "NATURE_SIZE",
+      "Высота зрелого плодового тела 5–18 см, ширина 4–10 см.",
+      "https://www.mushroomexpert.com/clathrus_ruber.html"
+    ]
+  ],
+  "changed": [
+    "fungi-orange-peel",
+    "fungi-parasol",
+    "fungi-red-cage",
+    "fungi-shaggy-scalycap",
+    "fungi-stinkhorn",
+    "fungi-woolly-milkcap",
+    "fungi-yellow-jelly"
+  ],
+  "factsTotal": 1748,
+  "photoRecords": 1412,
+  "scope": "14 source-scoped neutral morphology/size fields for seven exact fungus species; no locations, hunting or safety/legal claims",
+  "sourceCandidateSha256": "4665a39618151211a151a4e6102484a840edd94acb50d750367eeeab6f63b7e3"
+}
