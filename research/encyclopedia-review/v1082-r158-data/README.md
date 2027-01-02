@@ -1,0 +1,1 @@
+R158 candidate: three independently reviewed licensed guide photos, two light observation examples and one cost planning illustration; all three originals exact on home PC. Three held (two maps, person and no diary). Existing guidance and evidence preserved. 1354 fields, 1177 photos. No APK.

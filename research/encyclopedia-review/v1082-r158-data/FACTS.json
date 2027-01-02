@@ -1,0 +1,123 @@
+{
+  "revision": 158,
+  "photos": 1177,
+  "covers": 898,
+  "factsTotal": 1354,
+  "photoCounts": {
+    "3": 102,
+    "2": 75,
+    "1": 721,
+    "0": 110
+  },
+  "photoRecords": [
+    {
+      "key": "guide-02",
+      "articleId": "guides-photo-light",
+      "subjectTerm": "Свет при наблюдениях",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1320730989,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "3be4d7cbafb37bdb84085f1d47767f89f7b265bc",
+      "originalSHA256VerifiedOnPC": "79c1f6d1a0a4549f47cbe78c099acf03a71e505b671a168eeabc0570ed1ee2ab",
+      "originalBytesVerifiedOnPC": 10596187,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7138017e03d2fe08fe2529e56ba978acb8e6b860e80d8b575fbe61a528df044a",
+      "bytes": 117640,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7138017e03d2fe08fe2529e56ba978acb8e6b860e80d8b575fbe61a528df044a.webp",
+        "sha256": "7138017e03d2fe08fe2529e56ba978acb8e6b860e80d8b575fbe61a528df044a",
+        "author": "MoxiMoshi / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Backlit_leaves_of_Callicarpa_americana.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Backlit_leaves_of_Callicarpa_americana.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Пример съёмки листьев на светлом фоне: видны силуэты и перекрытия.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/7414864d357cd772e49ba854f90e093d8bcd92f8c4886f88edfffc84fdf28db2.webp",
+            "sha256": "7414864d357cd772e49ba854f90e093d8bcd92f8c4886f88edfffc84fdf28db2",
+            "author": "Forest & Kim Starr / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Starr_080813-9720_Vaccinium_reticulatum.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Starr_080813-9720_Vaccinium_reticulatum.jpg",
+            "license": "CC-BY-3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "description": "Контровое освещение выделяет жилкование листьев и контуры плодов.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "guide-03",
+      "articleId": "guides-photo-light",
+      "subjectTerm": "Свет при наблюдениях",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1159909423,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "9aa594acc50f0823f1632ba296d79421d9f8e4af",
+      "originalSHA256VerifiedOnPC": "aecff7fa0affbff0c85b66ab8a3609870cd26e1a04ebbbb27f0a620c4c0745d9",
+      "originalBytesVerifiedOnPC": 2754424,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "7414864d357cd772e49ba854f90e093d8bcd92f8c4886f88edfffc84fdf28db2",
+      "bytes": 262478,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7414864d357cd772e49ba854f90e093d8bcd92f8c4886f88edfffc84fdf28db2.webp",
+        "sha256": "7414864d357cd772e49ba854f90e093d8bcd92f8c4886f88edfffc84fdf28db2",
+        "author": "Forest & Kim Starr / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Starr_080813-9720_Vaccinium_reticulatum.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Starr_080813-9720_Vaccinium_reticulatum.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Контровое освещение выделяет жилкование листьев и контуры плодов.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "guide-05",
+      "articleId": "guides-trip-budget",
+      "subjectTerm": "Планирование расходов похода",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1283005459,
+      "sourceWikitextSha256": null,
+      "originalSHA1": "7d2fc52e198ee4f0c848d2004a49cd0add352087",
+      "originalSHA256VerifiedOnPC": "40867dfdb376b34c77d1b0dc782daa464441e2404a6a4239b00875ac28b9f60c",
+      "originalBytesVerifiedOnPC": 1305676,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "68581e716e5d95360a7026e5eab0def5704c331d6162318ea253178186dcdeec",
+      "bytes": 92064,
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/68581e716e5d95360a7026e5eab0def5704c331d6162318ea253178186dcdeec.webp",
+        "sha256": "68581e716e5d95360a7026e5eab0def5704c331d6162318ea253178186dcdeec",
+        "author": "Icomparioimages / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cost_of_Driving_Your_Car.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Cost_of_Driving_Your_Car.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Условная иллюстрация расчёта транспортных расходов: модель автомобиля и калькулятор.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {
+    "guide-00": "Separate map rights unverified",
+    "guide-01": "Separate map rights unverified",
+    "guide-04": "Phenology monitoring photo does not show diary and features person"
+  }
+}
