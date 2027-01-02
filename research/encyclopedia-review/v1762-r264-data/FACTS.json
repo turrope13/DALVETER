@@ -1,0 +1,181 @@
+{
+  "revision": 264,
+  "photos": 1684,
+  "covers": 949,
+  "domainBindings": 2185,
+  "photoCounts": {
+    "3": 310,
+    "2": 115,
+    "1": 524,
+    "0": 59
+  },
+  "photoRecords": [
+    {
+      "articleId": "season-finland-overview",
+      "receipt": {
+        "index": 1,
+        "articleId": "season-finland-overview",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "32caa9ab9c11dbce143b31e24ed39e1ff627af50414b0e48004bf538b44f3e06",
+        "originalSha1": "4bcdffa4756848952fb2ea55eb4beaefec0774e1",
+        "originalBytes": 209685,
+        "pageSha256": "f427245f6699f292a072dd94a3a29a9a63035a0b7a61a7ea6c9a9d2df3cb678c",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1144272215",
+        "derivativeSha256": "f82091747a140f2dd245743749626dd5bca2d93b0215d709ea901a494545fbaa",
+        "derivativeBytes": 178144,
+        "dimensions": [
+          1546,
+          1077
+        ],
+        "quality": 90,
+        "edge": 1600,
+        "file": "normalized-1.webp"
+      },
+      "source": {
+        "articleId": "season-finland-overview",
+        "title": "File:In the beginning of spring.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_beginning_of_spring.jpg",
+        "pageid": 19211738,
+        "oldid": 1144272215,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/In_the_beginning_of_spring.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 1546,
+        "height": 1077,
+        "size": 209685,
+        "sha1": "4bcdffa4756848952fb2ea55eb4beaefec0774e1",
+        "mime": "image/jpeg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "author": "Olga Kruglova",
+        "description": "“In the beginning of spring”. Location: Russia, probably in the Moscow region, according to the photographer's Flickr page. A Corydalis species, possibly Corydalis solida . Other Corydalis photos from Russia have been identified as Corydalis solida . The general habit and the lobed bracts shown in the present image would support such an identification."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/f82091747a140f2dd245743749626dd5bca2d93b0215d709ea901a494545fbaa.webp",
+        "sha256": "f82091747a140f2dd245743749626dd5bca2d93b0215d709ea901a494545fbaa",
+        "author": "Olga Kruglova / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_beginning_of_spring.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/In_the_beginning_of_spring.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Фото сезонных наблюдений. Весеннее цветение: наблюдаемый сезонный признак, без определения вида. Сроки и конкретные места не выводятся из изображения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [],
+      "globalNearestDHash": 16
+    },
+    {
+      "articleId": "season-finland-overview",
+      "receipt": {
+        "index": 2,
+        "articleId": "season-finland-overview",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "dc6f54ac44989bc40505a7ea0cfdedc7ec70eec28f53d0df64b3dc9b4ba1762d",
+        "originalSha1": "702f77f5fb8fee348c6c8347b9ef9ea4aef0dbff",
+        "originalBytes": 3778070,
+        "pageSha256": "ca3566c0a8dd0ce7a409f570f4e32a5f2973e254f5c52510276295dde40d3edb",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1236822148",
+        "derivativeSha256": "8067851fe63a025fc5704ae0d97e07693c45a11d3396621f9240e93111d4bf22",
+        "derivativeBytes": 481768,
+        "dimensions": [
+          1600,
+          1201
+        ],
+        "quality": 84,
+        "edge": 1600,
+        "file": "normalized-2.webp"
+      },
+      "source": {
+        "articleId": "season-finland-overview",
+        "title": "File:Nizhny Novgorod. Golden Autumn in Shcholkovsky Hutor Forest Park.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nizhny_Novgorod._Golden_Autumn_in_Shcholkovsky_Hutor_Forest_Park.jpg",
+        "pageid": 40021808,
+        "oldid": 1236822148,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Nizhny_Novgorod._Golden_Autumn_in_Shcholkovsky_Hutor_Forest_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 2472,
+        "height": 1856,
+        "size": 3778070,
+        "sha1": "702f77f5fb8fee348c6c8347b9ef9ea4aef0dbff",
+        "mime": "image/jpeg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "author": "Алексей Белобородов",
+        "description": "Нижний Новгород. Золотая осень в лесопарке Щелоковский хутор."
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/8067851fe63a025fc5704ae0d97e07693c45a11d3396621f9240e93111d4bf22.webp",
+        "sha256": "8067851fe63a025fc5704ae0d97e07693c45a11d3396621f9240e93111d4bf22",
+        "author": "Алексей Белобородов / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nizhny_Novgorod._Golden_Autumn_in_Shcholkovsky_Hutor_Forest_Park.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Nizhny_Novgorod._Golden_Autumn_in_Shcholkovsky_Hutor_Forest_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Фото сезонных наблюдений. Осенняя окраска растительности у водоёма. Сроки и конкретные места не выводятся из изображения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 84; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        29
+      ],
+      "globalNearestDHash": 17
+    },
+    {
+      "articleId": "season-finland-overview",
+      "receipt": {
+        "index": 5,
+        "articleId": "season-finland-overview",
+        "state": "VISUAL_PENDING",
+        "originalSha256": "14844d484a1594cf6f05f7086d3a20109bc3ac18ae6dd2372f5bbb5f30309dd7",
+        "originalSha1": "38db3071b1d23d60b2c959b9cb3511d62e1ca5bc",
+        "originalBytes": 10430701,
+        "pageSha256": "a20efe5a50c7044188f04eadbf2576c18c1dccb76429c4de1dbb03ce5fc09a32",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1140900138",
+        "derivativeSha256": "54c37e6593091f7f886f9c9d436a7f664b8c5742cb23ecc0b4e4f19602db99e0",
+        "derivativeBytes": 497358,
+        "dimensions": [
+          1440,
+          960
+        ],
+        "quality": 87,
+        "edge": 1440,
+        "file": "normalized-5.webp"
+      },
+      "source": {
+        "articleId": "season-finland-overview",
+        "title": "File:Зимние пейзажи России.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B5_%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.jpg",
+        "pageid": 90826020,
+        "oldid": 1140900138,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B5_%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "width": 4272,
+        "height": 2848,
+        "size": 10430701,
+        "sha1": "38db3071b1d23d60b2c959b9cb3511d62e1ca5bc",
+        "mime": "image/jpeg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "author": "Evgeniya111R",
+        "description": "Deciduous forest in winter in Central Russia"
+      },
+      "credit": {
+        "assetPath": "knowledge/photos/54c37e6593091f7f886f9c9d436a7f664b8c5742cb23ecc0b4e4f19602db99e0.webp",
+        "sha256": "54c37e6593091f7f886f9c9d436a7f664b8c5742cb23ecc0b4e4f19602db99e0",
+        "author": "Evgeniya111R / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B5_%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B5_%D0%BF%D0%B5%D0%B9%D0%B7%D0%B0%D0%B6%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Фото сезонных наблюдений. Зимний лиственный лес со снежным покровом. Сроки и конкретные места не выводятся из изображения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      },
+      "priorDHashDistances": [
+        25,
+        26
+      ],
+      "globalNearestDHash": 16
+    }
+  ],
+  "catalogSHA256": "3da8cf2eca3eb5927bfb7727c26efe89b8f91cbfc818d8c37982a8db4cfb7a9e",
+  "creditSHA256": "e2233453c57300df9a0b73898d8d1da3e1a44c1cc9e7a2ae98b8976157d95333",
+  "scope": "Three distinct real seasonal photos, spring, autumn and winter, for a previously blank general Russian seasons article. No new location, species, calendar or permission claims."
+}
