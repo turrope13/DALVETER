@@ -1,0 +1,235 @@
+{
+  "revision": 149,
+  "facts": [
+    [
+      "birds-willow-ptarmigan",
+      "Lagopus lagopus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Длина тела белой куропатки составляет 28–43 см.",
+      "https://animaldiversity.org/accounts/Lagopus_lagopus/"
+    ],
+    [
+      "birds-willow-ptarmigan",
+      "Lagopus lagopus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Ноги короткие, пальцы покрыты перьями.",
+      "https://animaldiversity.org/accounts/Lagopus_lagopus/"
+    ],
+    [
+      "birds-willow-ptarmigan",
+      "Lagopus lagopus",
+      "BIRDS",
+      "BIRD_DIET",
+      "В тёплый сезон в рацион входят почки ивы, ягоды и насекомые.",
+      "https://animaldiversity.org/accounts/Lagopus_lagopus/"
+    ],
+    [
+      "birds-great-grey-owl",
+      "Strix nebulosa",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Голова круглая, без перьевых «ушек». У бородатой неясыти жёлтые глаза и клюв.",
+      "https://animaldiversity.org/accounts/Strix_nebulosa/"
+    ],
+    [
+      "birds-great-grey-owl",
+      "Strix nebulosa",
+      "BIRDS",
+      "BIRD_DIET",
+      "Основу питания составляют мелкие грызуны, в том числе полёвки.",
+      "https://animaldiversity.org/accounts/Strix_nebulosa/"
+    ],
+    [
+      "birds-eider",
+      "Somateria mollissima",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослого самца белая спина и чёрная нижняя сторона тела. У взрослой самки бурое или рыжевато-бурое оперение с частыми поперечными полосами.",
+      "https://animaldiversity.org/accounts/Somateria_mollissima/"
+    ],
+    [
+      "birds-eider",
+      "Somateria mollissima",
+      "BIRDS",
+      "BIRD_DIET",
+      "В рацион гаги входят моллюски, иглокожие и ракообразные.",
+      "https://animaldiversity.org/accounts/Somateria_mollissima/"
+    ],
+    [
+      "birds-mute-swan",
+      "Cygnus olor",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Размах крыльев лебедя-шипуна составляет 2–2,5 м.",
+      "https://animaldiversity.org/accounts/Cygnus_olor/"
+    ],
+    [
+      "birds-mute-swan",
+      "Cygnus olor",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых белое оперение и характерный нарост у основания надклювья.",
+      "https://animaldiversity.org/accounts/Cygnus_olor/"
+    ],
+    [
+      "birds-mute-swan",
+      "Cygnus olor",
+      "BIRDS",
+      "BIRD_DIET",
+      "Шипун питается главным образом водными растениями.",
+      "https://animaldiversity.org/accounts/Cygnus_olor/"
+    ],
+    [
+      "birds-greylag",
+      "Anser anser",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Оперение серовато-бурое, на верхней стороне тела у перьев светлые края. Брюхо белое, нижняя часть груди с серым оттенком.",
+      "https://animaldiversity.org/accounts/Anser_anser/"
+    ],
+    [
+      "birds-greylag",
+      "Anser anser",
+      "BIRDS",
+      "BIRD_DIET",
+      "Серый гусь ест траву, корни и корневища болотных растений.",
+      "https://animaldiversity.org/accounts/Anser_anser/"
+    ],
+    [
+      "birds-barnacle-goose",
+      "Branta leucopsis",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Округлая голова, короткая шея; светлое лицевое пятно доходит до лба и подбородка.",
+      "https://animaldiversity.org/accounts/Branta_leucopsis/"
+    ],
+    [
+      "birds-barnacle-goose",
+      "Branta leucopsis",
+      "BIRDS",
+      "BIRD_DIET",
+      "Белощёкая казарка питается травой и водными растениями.",
+      "https://animaldiversity.org/accounts/Branta_leucopsis/"
+    ],
+    [
+      "birds-kestrel",
+      "Falco tinnunculus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Самки обычно крупнее самцов.",
+      "https://animaldiversity.org/accounts/Falco_tinnunculus/"
+    ],
+    [
+      "birds-kestrel",
+      "Falco tinnunculus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Спина обычно темнее груди. И на спине, и на груди есть тёмные пятна.",
+      "https://animaldiversity.org/accounts/Falco_tinnunculus/"
+    ],
+    [
+      "birds-kestrel",
+      "Falco tinnunculus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Основная пища пустельги — мелкие млекопитающие, в том числе полёвки и мыши.",
+      "https://animaldiversity.org/accounts/Falco_tinnunculus/"
+    ],
+    [
+      "birds-sparrowhawk",
+      "Accipiter nisus",
+      "BIRDS",
+      "NATURE_SIZE",
+      "Размах крыльев самца составляет 59–64 см, самки — 67–80 см.",
+      "https://animaldiversity.org/accounts/Accipiter_nisus/"
+    ],
+    [
+      "birds-sparrowhawk",
+      "Accipiter nisus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "Небольшая голова, стройное тело; конец хвоста прямой или с выемкой.",
+      "https://animaldiversity.org/accounts/Accipiter_nisus/"
+    ],
+    [
+      "birds-sparrowhawk",
+      "Accipiter nisus",
+      "BIRDS",
+      "BIRD_DIET",
+      "Перепелятник питается преимущественно мелкими птицами.",
+      "https://animaldiversity.org/accounts/Accipiter_nisus/"
+    ]
+  ],
+  "changed": [
+    {
+      "id": "birds-willow-ptarmigan",
+      "scientificName": "Lagopus lagopus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Lagopus_lagopus/"
+      ]
+    },
+    {
+      "id": "birds-great-grey-owl",
+      "scientificName": "Strix nebulosa",
+      "oldRevision": 144,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Strix_nebulosa/"
+      ]
+    },
+    {
+      "id": "birds-eider",
+      "scientificName": "Somateria mollissima",
+      "oldRevision": 56,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Somateria_mollissima/"
+      ]
+    },
+    {
+      "id": "birds-mute-swan",
+      "scientificName": "Cygnus olor",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Cygnus_olor/"
+      ]
+    },
+    {
+      "id": "birds-greylag",
+      "scientificName": "Anser anser",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Anser_anser/"
+      ]
+    },
+    {
+      "id": "birds-barnacle-goose",
+      "scientificName": "Branta leucopsis",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Branta_leucopsis/"
+      ]
+    },
+    {
+      "id": "birds-kestrel",
+      "scientificName": "Falco tinnunculus",
+      "oldRevision": 49,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Falco_tinnunculus/"
+      ]
+    },
+    {
+      "id": "birds-sparrowhawk",
+      "scientificName": "Accipiter nisus",
+      "oldRevision": 144,
+      "sourceUrls": [
+        "https://animaldiversity.org/accounts/Accipiter_nisus/"
+      ]
+    }
+  ],
+  "factsTotal": 1284,
+  "photoRecords": 1139,
+  "exactTuples": 1284,
+  "scope": "20 independently checked source-scoped descriptive bird fields (24 Work facts grouped into distinct presentation slots); no exact location, legal, harvest or targeting claims"
+}
