@@ -1,0 +1,179 @@
+{
+  "revision": 142,
+  "photos": 1069,
+  "covers": 857,
+  "factsTotal": 1264,
+  "photoCounts": {
+    "3": 82,
+    "2": 48,
+    "1": 727,
+    "0": 151
+  },
+  "photoRecords": [
+    {
+      "key": "gear-00",
+      "articleId": "gear-reflective",
+      "subjectTerm": "reflective vest",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1271994038,
+      "sourceWikitextSha256": "2cbc2f7dc95c7a8f9e81e30b635e3a341852a9b860d3f587c75534d0bbe6718a",
+      "originalSHA1": "c19e75a412f9d03da863b29184fba97fa05b6b3d",
+      "originalSHA256VerifiedOnPC": "5b821ed79f23457b86d14d6ebcfa5d593b7d22bf5aaf0e6e085be9476d7d8f03",
+      "originalBytesVerifiedOnPC": 361581,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "67e3c7edc3b7a2c729a4664111e93734da9bcb856c320cbe6c581365f5585056",
+      "bytes": 144624,
+      "dimensions": [
+        1518,
+        1600
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/67e3c7edc3b7a2c729a4664111e93734da9bcb856c320cbe6c581365f5585056.webp",
+        "sha256": "67e3c7edc3b7a2c729a4664111e93734da9bcb856c320cbe6c581365f5585056",
+        "author": "Magnus Mertens / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Warnweste_gelb.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Warnweste_gelb.jpg",
+        "license": "CC-BY-SA-2.0-DE",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+        "description": "Сигнальный жилет со светоотражающими полосами, вид спереди.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-01",
+      "articleId": "gear-pack-fit",
+      "subjectTerm": "backpacks",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1272386435,
+      "sourceWikitextSha256": "80f0a188cdf5eb09d4402c67f0db3615121838793cf47dc0afe3db30d229106d",
+      "originalSHA1": "87250696596cdb8816208859bfbcad9b3a94fbdd",
+      "originalSHA256VerifiedOnPC": "86857ad3dda6835c96c984133a6ac4ef99607fdae472a633d71cacdd822a2db1",
+      "originalBytesVerifiedOnPC": 2720366,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "ffcedeb93447260c1c701ca87efe986cd7e8c2bd7989d0ddfa0c2aa1c92c1c80",
+      "bytes": 464522,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ffcedeb93447260c1c701ca87efe986cd7e8c2bd7989d0ddfa0c2aa1c92c1c80.webp",
+        "sha256": "ffcedeb93447260c1c701ca87efe986cd7e8c2bd7989d0ddfa0c2aa1c92c1c80",
+        "author": "Ji-Elle / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacs_%C3%A0_dos_avant_la_randonn%C3%A9e.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Sacs_%C3%A0_dos_avant_la_randonn%C3%A9e.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Походные рюкзаки разных форм: вид на лямки и спинки.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 88; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-02",
+      "articleId": "gear-repair-kit",
+      "subjectTerm": "Sewing equipement",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1199684116,
+      "sourceWikitextSha256": "24197262ad764e2886936b073556493438a73365df76dd160db5dc37e7ef95a8",
+      "originalSHA1": "488a4236370030880c185a6def6f97991f59f1e2",
+      "originalSHA256VerifiedOnPC": "1b9c53d9680797f4ce5c427a2c36b26547836933e4d4da429ecf28ec65e9d4aa",
+      "originalBytesVerifiedOnPC": 2384695,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "dd1f37e7aed7d6fdf059a0dadc3eae0084794d7177266fc4fa97f71f7812ac98",
+      "bytes": 171706,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dd1f37e7aed7d6fdf059a0dadc3eae0084794d7177266fc4fa97f71f7812ac98.webp",
+        "sha256": "dd1f37e7aed7d6fdf059a0dadc3eae0084794d7177266fc4fa97f71f7812ac98",
+        "author": "Scailyna / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sewing_equipement.JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Sewing_equipement.JPG",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример принадлежностей для мелкого ремонта ткани: иглы, нити, ножницы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/283bb9f40cb878dc58864f2e4363510eec7a685fe6ca9dd7bc41fe2d67ae5ca6.webp",
+            "sha256": "283bb9f40cb878dc58864f2e4363510eec7a685fe6ca9dd7bc41fe2d67ae5ca6",
+            "author": "Santeri Viinamäki / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duct_tape_2016.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Duct_tape_2016.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Пример прочной ремонтной клейкой ленты.",
+            "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+            "identityReviewed": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "gear-03",
+      "articleId": "gear-repair-kit",
+      "subjectTerm": "Duct tape",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1214109019,
+      "sourceWikitextSha256": "3f50ba9a7e3c6981867ea8dded168a09fea7d110be84b3a63ad85e4afd3a1cbf",
+      "originalSHA1": "153cb355666fce31ceb7545db756d5d93b94d9eb",
+      "originalSHA256VerifiedOnPC": "607ed00bfead63260c9f956f0523c8670a2bbb9d4f901c90f2b9742efa854c3d",
+      "originalBytesVerifiedOnPC": 9493436,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "283bb9f40cb878dc58864f2e4363510eec7a685fe6ca9dd7bc41fe2d67ae5ca6",
+      "bytes": 366280,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/283bb9f40cb878dc58864f2e4363510eec7a685fe6ca9dd7bc41fe2d67ae5ca6.webp",
+        "sha256": "283bb9f40cb878dc58864f2e4363510eec7a685fe6ca9dd7bc41fe2d67ae5ca6",
+        "author": "Santeri Viinamäki / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duct_tape_2016.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Duct_tape_2016.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример прочной ремонтной клейкой ленты.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 90; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "key": "gear-04",
+      "articleId": "gear-bright-forest-clothing",
+      "subjectTerm": "brightly colored fleece",
+      "objectAndSourceReviewed": true,
+      "sourceRevision": 1118570495,
+      "sourceWikitextSha256": "ba82e1c30205ebace33d2a1075c5fe44d52c628968e2188964c7a829af9c7022",
+      "originalSHA1": "8f61bb3b9684fcb703a2b2ffcb49813344f4fac7",
+      "originalSHA256VerifiedOnPC": "46d4f4b096679e412f618dcc7a58b8707c9e96f05ab53290e7d96d4d1e7c410d",
+      "originalBytesVerifiedOnPC": 6941429,
+      "normalizedVisualReviewedIndependently": true,
+      "newSHA256": "dd7eaf03e756d3e3417c6e5fbeab92541ebdddfb2a15a805f34d538775402ebb",
+      "bytes": 477954,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dd7eaf03e756d3e3417c6e5fbeab92541ebdddfb2a15a805f34d538775402ebb.webp",
+        "sha256": "dd7eaf03e756d3e3417c6e5fbeab92541ebdddfb2a15a805f34d538775402ebb",
+        "author": "WheelGun2 / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catskills_Hiking.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Catskills_Hiking.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пример яркой оранжевой верхней одежды на лесной тропе.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px без обрезки и увеличения; WebP, качество 87; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "heldKeys": {}
+}

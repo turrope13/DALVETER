@@ -1,0 +1,1 @@
+R142 candidate: Five high-resolution visually reviewed gear photos, exact licensed Commons source metadata and original SHA1/byte receipts. All 1264 source bindings locally exact; no location claims. No APK.
