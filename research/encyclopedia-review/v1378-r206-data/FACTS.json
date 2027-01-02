@@ -1,0 +1,1014 @@
+{
+  "revision": 206,
+  "photos": 1428,
+  "covers": 930,
+  "factsTotal": 1770,
+  "photoCounts": {
+    "3": 193,
+    "2": 112,
+    "1": 625,
+    "0": 78
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "birds-cuckoo",
+      "photoId": 140638774,
+      "exactPhotoMetadata": {
+        "articleId": "birds-cuckoo",
+        "scientificName": "Cuculus canorus",
+        "taxonId": 1907,
+        "photoId": 140638774,
+        "photoSource": "https://www.inaturalist.org/photos/140638774",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ramnarayan K, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/140638774/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/140638774/original.jpg",
+        "width": 1955,
+        "height": 1955,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Птица на ветке; вид спереди и полосатый низ тела.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "3228544de6dd42d0e43deb33e998e0ef19259b2ce13fb7679359eaf403b92880",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "6797850fedeedad2",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-cuckoo",
+        "index": 0,
+        "photoId": 140638774,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 774551,
+        "originalSHA1": "c3e02f0be65eb8083bb3808cce2f19a4c7ecf347",
+        "originalSHA256": "49368a2bd433afc23d054a3a404b759cacbe8f2911cfa2667ff46f78f87b6846",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          1955,
+          1955
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 346686,
+        "derivativeSha256": "9be7540e2eed72ea9765e5405aa059751098059aa0a46f65e5d6d26b71897e2f",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "9be7540e2eed72ea9765e5405aa059751098059aa0a46f65e5d6d26b71897e2f",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9be7540e2eed72ea9765e5405aa059751098059aa0a46f65e5d6d26b71897e2f.webp",
+        "sha256": "9be7540e2eed72ea9765e5405aa059751098059aa0a46f65e5d6d26b71897e2f",
+        "author": "Ramnarayan K / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/140638774",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/140638774/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Обыкновенная кукушка: Птица на ветке; вид спереди и полосатый низ тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "birds-black-woodpecker",
+      "photoId": 514113940,
+      "exactPhotoMetadata": {
+        "articleId": "birds-black-woodpecker",
+        "scientificName": "Dryocopus martius",
+        "taxonId": 17835,
+        "photoId": 514113940,
+        "photoSource": "https://www.inaturalist.org/photos/514113940",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Олеся, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/514113940/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/514113940/original.jpg",
+        "width": 1306,
+        "height": 1792,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Чёрный дятел на стволе; видны красная верхушка головы и форма клюва.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "6ac1b787e615bc04ebc4eb2e0aa9588a88795e34c2ca68ec90a1e728ef78f64b",
+        "previewDimensions": [
+          364,
+          500
+        ],
+        "previewDHash": "5846474726263048",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-black-woodpecker",
+        "index": 6,
+        "photoId": 514113940,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1448303,
+        "originalSHA1": "ff08b179871c546d88f20d789e6615bb445beff0",
+        "originalSHA256": "21745c9e61894559edceca3e878a575e7a3613d2eded267764989f2153089351",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          1306,
+          1792
+        ],
+        "derivativeDimensions": [
+          1166,
+          1600
+        ],
+        "derivativeBytes": 380322,
+        "derivativeSha256": "1b59645808c847d9467fcfa3e514ded01421b3a1473a080f34c39aceb5e8f103",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "1b59645808c847d9467fcfa3e514ded01421b3a1473a080f34c39aceb5e8f103",
+      "dHashDistances": [
+        24
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/1b59645808c847d9467fcfa3e514ded01421b3a1473a080f34c39aceb5e8f103.webp",
+        "sha256": "1b59645808c847d9467fcfa3e514ded01421b3a1473a080f34c39aceb5e8f103",
+        "author": "Олеся / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/514113940",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/514113940/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Желна: Чёрный дятел на стволе; видны красная верхушка головы и форма клюва.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 8,
+      "articleId": "birds-kingfisher",
+      "photoId": 163772236,
+      "exactPhotoMetadata": {
+        "articleId": "birds-kingfisher",
+        "scientificName": "Alcedo atthis",
+        "taxonId": 2599,
+        "photoId": 163772236,
+        "photoSource": "https://www.inaturalist.org/photos/163772236",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexis Lours, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/163772236/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/163772236/original.jpg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 8,
+        "description": "Зимородок на ветке с раскрытым крылом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1e2ac6ffd1c42fd26ad7ceec935c5ad4ed3083c8fa65ae555a321242823181ef",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "3eccaccec95c3e37",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-kingfisher",
+        "index": 8,
+        "photoId": 163772236,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 292970,
+        "originalSHA1": "d940c8ab694c91725286a17eb3e1676dab2cd370",
+        "originalSHA256": "1e8e3236ef69ee43cc4f6e21e0b073c5abcf001ce5468d4b0d33c6863f8cfa5a",
+        "previewDHashDistance": 0,
+        "file": "inat-08.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 169620,
+        "derivativeSha256": "077cee26041667272625959cb08dd54bbd1ecefcbd90c71da6ca152828e85a98",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "077cee26041667272625959cb08dd54bbd1ecefcbd90c71da6ca152828e85a98",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/077cee26041667272625959cb08dd54bbd1ecefcbd90c71da6ca152828e85a98.webp",
+        "sha256": "077cee26041667272625959cb08dd54bbd1ecefcbd90c71da6ca152828e85a98",
+        "author": "Alexis Lours / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/163772236",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/163772236/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Обыкновенный зимородок: Зимородок на ветке с раскрытым крылом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "birds-kingfisher",
+      "photoId": 347327856,
+      "exactPhotoMetadata": {
+        "articleId": "birds-kingfisher",
+        "scientificName": "Alcedo atthis",
+        "taxonId": 2599,
+        "photoId": 347327856,
+        "photoSource": "https://www.inaturalist.org/photos/347327856",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) SteveM4560, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/347327856/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/347327856/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Вид со спины и сбоку, яркое оперение.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "6a95779041671e2691393b73d865a1ce0255b1e0353082b82b4aaed9db976bed",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "874bc6c646e6945c",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-kingfisher",
+        "index": 9,
+        "photoId": 347327856,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 791800,
+        "originalSHA1": "cf0b54be642a644461b890eac7800917979ed37e",
+        "originalSHA256": "372a262f273c03ae667a023dec51f5d334f74609218db0b9cebdc6822bdecfb0",
+        "previewDHashDistance": 1,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 409748,
+        "derivativeSha256": "ce0574e1c664cfc881217385d4dc95116d0b4852f19f7576314ce90fe42eb8df",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ce0574e1c664cfc881217385d4dc95116d0b4852f19f7576314ce90fe42eb8df",
+      "dHashDistances": [
+        36,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ce0574e1c664cfc881217385d4dc95116d0b4852f19f7576314ce90fe42eb8df.webp",
+        "sha256": "ce0574e1c664cfc881217385d4dc95116d0b4852f19f7576314ce90fe42eb8df",
+        "author": "SteveM4560 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/347327856",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/347327856/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Обыкновенный зимородок: Вид со спины и сбоку, яркое оперение.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 16,
+      "articleId": "birds-starling",
+      "photoId": 9368838,
+      "exactPhotoMetadata": {
+        "articleId": "birds-starling",
+        "scientificName": "Sturnus vulgaris",
+        "taxonId": 14850,
+        "photoId": 9368838,
+        "photoSource": "https://www.inaturalist.org/photos/9368838",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Paolo Zucca, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9368838/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/9368838/original.jpg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 16,
+        "description": "Молодая птица с буроватым оперением и пятнистой грудью.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a15e0fad18381f705ea9cf0c1ee779e2a9b98201326e389201cc143ffb3dcc27",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "bc583b2e9ec7c65a",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-starling",
+        "index": 16,
+        "photoId": 9368838,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1211827,
+        "originalSHA1": "22a1bda2b5aaac404937a2ec91b138c6ef674836",
+        "originalSHA256": "ef9923e95ba9b0344be4efcf6a15d6f5431fac668ca48db583672e511c41bb54",
+        "previewDHashDistance": 0,
+        "file": "inat-16.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 426206,
+        "derivativeSha256": "f400f33f368dcc8219e08027f43e1a1c2c91488891f2016a7ef07fe055c0c328",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f400f33f368dcc8219e08027f43e1a1c2c91488891f2016a7ef07fe055c0c328",
+      "dHashDistances": [
+        24
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f400f33f368dcc8219e08027f43e1a1c2c91488891f2016a7ef07fe055c0c328.webp",
+        "sha256": "f400f33f368dcc8219e08027f43e1a1c2c91488891f2016a7ef07fe055c0c328",
+        "author": "Paolo Zucca / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/9368838",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/9368838/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Обыкновенный скворец: Молодая птица с буроватым оперением и пятнистой грудью.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 18,
+      "articleId": "birds-lapwing",
+      "photoId": 331854302,
+      "exactPhotoMetadata": {
+        "articleId": "birds-lapwing",
+        "scientificName": "Vanellus vanellus",
+        "taxonId": 4857,
+        "photoId": 331854302,
+        "photoSource": "https://www.inaturalist.org/photos/331854302",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) egorbirder, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/331854302/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/331854302/original.jpg",
+        "width": 1500,
+        "height": 1000,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 18,
+        "description": "Птица сбоку на травяном фоне; видны хохолок и рисунок оперения.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "e8c79aaa1b8f621f6937ac809da67a6a44a757da024efefe261d5bd9ecc24824",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "da6ba7a64d0b11d0",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-lapwing",
+        "index": 18,
+        "photoId": 331854302,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 911674,
+        "originalSHA1": "24deb7d05de37563786575830dfc600462ffa8f9",
+        "originalSHA256": "90edbbe6b264ca274268606605a502d81f42f5fb827b1f9905f90297e0a63642",
+        "previewDHashDistance": 0,
+        "file": "inat-18.webp",
+        "originalDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeDimensions": [
+          1500,
+          1000
+        ],
+        "derivativeBytes": 129018,
+        "derivativeSha256": "9096d2c69053b612e146e910823c45e464699df9f515789276410bf75d615499",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "9096d2c69053b612e146e910823c45e464699df9f515789276410bf75d615499",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/9096d2c69053b612e146e910823c45e464699df9f515789276410bf75d615499.webp",
+        "sha256": "9096d2c69053b612e146e910823c45e464699df9f515789276410bf75d615499",
+        "author": "egorbirder / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/331854302",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/331854302/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Чибис: Птица сбоку на травяном фоне; видны хохолок и рисунок оперения.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 21,
+      "articleId": "birds-grey-heron",
+      "photoId": 419239879,
+      "exactPhotoMetadata": {
+        "articleId": "birds-grey-heron",
+        "scientificName": "Ardea cinerea",
+        "taxonId": 4954,
+        "photoId": 419239879,
+        "photoSource": "https://www.inaturalist.org/photos/419239879",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alex Press, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/419239879/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/419239879/original.jpeg",
+        "width": 2048,
+        "height": 1363,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 21,
+        "description": "Голова и длинный клюв крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "2695139f81c7a4525b98560eb1a800856b113990b4ee84281dfcb053cc6223a4",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "f0f5f9fcfcfab8b4",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-grey-heron",
+        "index": 21,
+        "photoId": 419239879,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 694223,
+        "originalSHA1": "691399a06e7e4eaedaaab51d1624b11a13e2fb03",
+        "originalSHA256": "f60b5e1350ecacaab5b95a085f3aace5951d710b07e2ea7562083b47ec6f32d3",
+        "previewDHashDistance": 0,
+        "file": "inat-21.webp",
+        "originalDimensions": [
+          2048,
+          1363
+        ],
+        "derivativeDimensions": [
+          1600,
+          1065
+        ],
+        "derivativeBytes": 146176,
+        "derivativeSha256": "ac49db009606f828ffff0e4bc48c317219060d0aa16923bbafe0b8a13d62908b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ac49db009606f828ffff0e4bc48c317219060d0aa16923bbafe0b8a13d62908b",
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ac49db009606f828ffff0e4bc48c317219060d0aa16923bbafe0b8a13d62908b.webp",
+        "sha256": "ac49db009606f828ffff0e4bc48c317219060d0aa16923bbafe0b8a13d62908b",
+        "author": "Alex Press / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/419239879",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/419239879/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Серая цапля: Голова и длинный клюв крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 22,
+      "articleId": "birds-grey-heron",
+      "photoId": 174161523,
+      "exactPhotoMetadata": {
+        "articleId": "birds-grey-heron",
+        "scientificName": "Ardea cinerea",
+        "taxonId": 4954,
+        "photoId": 174161523,
+        "photoSource": "https://www.inaturalist.org/photos/174161523",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) joba102, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/174161523/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/174161523/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 22,
+        "description": "Вид сбоку со сложенными крыльями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "2d48ec970d290ee80dd6cd29f42b4fd05c7ce11de9d3e3f0b9a9bb48b92062a5",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "7d5dfd5c54646626",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-grey-heron",
+        "index": 22,
+        "photoId": 174161523,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1735804,
+        "originalSHA1": "282a22fb41f902c4b993d7c5a86d408d0b566314",
+        "originalSHA256": "ece7ab1dcf43ad0729901f9e303cc7b382a7888456bf874f604fafadafa21959",
+        "previewDHashDistance": 0,
+        "file": "inat-22.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 342936,
+        "derivativeSha256": "b13ac33eef79e6b0d383c39f246d837bfacd8f3f4ece79cd3ff51a240c4f814b",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b13ac33eef79e6b0d383c39f246d837bfacd8f3f4ece79cd3ff51a240c4f814b",
+      "dHashDistances": [
+        28,
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b13ac33eef79e6b0d383c39f246d837bfacd8f3f4ece79cd3ff51a240c4f814b.webp",
+        "sha256": "b13ac33eef79e6b0d383c39f246d837bfacd8f3f4ece79cd3ff51a240c4f814b",
+        "author": "joba102 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/174161523",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/174161523/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Серая цапля: Вид сбоку со сложенными крыльями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 24,
+      "articleId": "birds-coal-tit",
+      "photoId": 600015216,
+      "exactPhotoMetadata": {
+        "articleId": "birds-coal-tit",
+        "scientificName": "Periparus ater",
+        "taxonId": 144823,
+        "photoId": 600015216,
+        "photoSource": "https://www.inaturalist.org/photos/600015216",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ксения Волянская, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/600015216/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/600015216/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "description": "Птица на ветке, видны светлые щёки и форма головы.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "0e7c6bdefb6597eb91bf74fac13a2eba8800ff40d9ee40355195dd98a47be56c",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "b3db6f69ec733393",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-coal-tit",
+        "index": 24,
+        "photoId": 600015216,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1573863,
+        "originalSHA1": "9c1e3df56d66b85ecb9d397ffb13b456f15fabf0",
+        "originalSHA256": "765cf271bb092c9ec553cf3fb51955f6d86dcc654f4956236b7ee4a75129066a",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 174064,
+        "derivativeSha256": "4414dbda14961ec32c58a7f2012369f2cd4d6bdff5366186aee9af44c77aa8ba",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "4414dbda14961ec32c58a7f2012369f2cd4d6bdff5366186aee9af44c77aa8ba",
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4414dbda14961ec32c58a7f2012369f2cd4d6bdff5366186aee9af44c77aa8ba.webp",
+        "sha256": "4414dbda14961ec32c58a7f2012369f2cd4d6bdff5366186aee9af44c77aa8ba",
+        "author": "Ксения Волянская / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/600015216",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/600015216/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Московка: Птица на ветке, видны светлые щёки и форма головы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 25,
+      "articleId": "birds-coal-tit",
+      "photoId": 123425023,
+      "exactPhotoMetadata": {
+        "articleId": "birds-coal-tit",
+        "scientificName": "Periparus ater",
+        "taxonId": 144823,
+        "photoId": 123425023,
+        "photoSource": "https://www.inaturalist.org/photos/123425023",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) xulescu_g, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/123425023/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/123425023/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 25,
+        "description": "Птица среди хвои, вид сбоку.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "b15c4f9fa247d0526e8ef9791460dc0eaf88811b5889cb5af9f2daff8ab5c2c7",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "e1c0c24a59d84088",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-coal-tit",
+        "index": 25,
+        "photoId": 123425023,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1544098,
+        "originalSHA1": "b99d4c54facf61845e157080fb34699de886432f",
+        "originalSHA256": "bb16776b7a100ac64f4685473c322be8586f980221284c629d91cf94f813d481",
+        "previewDHashDistance": 0,
+        "file": "inat-25.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 360358,
+        "derivativeSha256": "74a0a9f2e766d77bb83f1a652ab624019b5aca6ff4619baf1cf74805292ff5f4",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "74a0a9f2e766d77bb83f1a652ab624019b5aca6ff4619baf1cf74805292ff5f4",
+      "dHashDistances": [
+        35,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/74a0a9f2e766d77bb83f1a652ab624019b5aca6ff4619baf1cf74805292ff5f4.webp",
+        "sha256": "74a0a9f2e766d77bb83f1a652ab624019b5aca6ff4619baf1cf74805292ff5f4",
+        "author": "xulescu_g / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/123425023",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/123425023/original.jpeg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Московка: Птица среди хвои, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 28,
+      "articleId": "birds-long-tailed-tit",
+      "photoId": 182783027,
+      "exactPhotoMetadata": {
+        "articleId": "birds-long-tailed-tit",
+        "scientificName": "Aegithalos caudatus",
+        "taxonId": 7278,
+        "photoId": 182783027,
+        "photoSource": "https://www.inaturalist.org/photos/182783027",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Валерия Ковалева, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/182783027/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/182783027/original.jpeg",
+        "width": 2047,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 28,
+        "description": "Боковой ракурс, светлая голова и длинный хвост.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a3985e2f14a1c00d11b985190d03f639eb62d312eff427260f08539d316eb59f",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "266e4853b7b448c9",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-long-tailed-tit",
+        "index": 28,
+        "photoId": 182783027,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2057390,
+        "originalSHA1": "f2f8568aa6db56042a91c6c6afc98efb69a9ad9b",
+        "originalSHA256": "d53a76424decb076541c926f24ae52fc220c9f212a12cb8a7f95dab0bdbd3a3a",
+        "previewDHashDistance": 0,
+        "file": "inat-28.webp",
+        "originalDimensions": [
+          2047,
+          2048
+        ],
+        "derivativeDimensions": [
+          1599,
+          1600
+        ],
+        "derivativeBytes": 115526,
+        "derivativeSha256": "0b0e3abbf9b7683945f91f01941f76b89836783c3798b3976d47ea69de89dda4",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "0b0e3abbf9b7683945f91f01941f76b89836783c3798b3976d47ea69de89dda4",
+      "dHashDistances": [
+        43
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0b0e3abbf9b7683945f91f01941f76b89836783c3798b3976d47ea69de89dda4.webp",
+        "sha256": "0b0e3abbf9b7683945f91f01941f76b89836783c3798b3976d47ea69de89dda4",
+        "author": "Валерия Ковалева / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/182783027",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/182783027/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ополовник: Боковой ракурс, светлая голова и длинный хвост.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 30,
+      "articleId": "birds-long-tailed-tit",
+      "photoId": 57391345,
+      "exactPhotoMetadata": {
+        "articleId": "birds-long-tailed-tit",
+        "scientificName": "Aegithalos caudatus",
+        "taxonId": 7278,
+        "photoId": 57391345,
+        "photoSource": "https://www.inaturalist.org/photos/57391345",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Алина Урусова, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/57391345/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/57391345/original.jpg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 30,
+        "description": "Боковой ракурс, тело и окраска крыльев.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "7e8146765205bf3123bc8ef51ea6cb7004b5a4256c36c3db62ec99fec5aaf3b6",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "b6b7f565f3d3dfeb",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-long-tailed-tit",
+        "index": 30,
+        "photoId": 57391345,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1679888,
+        "originalSHA1": "b2cebaaf16cc2df9b789bf6d140d839425d31c3b",
+        "originalSHA256": "51ed19e885d67c138cfd72895782dcbde61a8d263d427ce02dd512564a5bc10e",
+        "previewDHashDistance": 0,
+        "file": "inat-30.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 110602,
+        "derivativeSha256": "fd2c2544812cdf98f5ba4930068e5fa3600f051702f74a081bc8829ca3f56617",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "fd2c2544812cdf98f5ba4930068e5fa3600f051702f74a081bc8829ca3f56617",
+      "dHashDistances": [
+        29,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/fd2c2544812cdf98f5ba4930068e5fa3600f051702f74a081bc8829ca3f56617.webp",
+        "sha256": "fd2c2544812cdf98f5ba4930068e5fa3600f051702f74a081bc8829ca3f56617",
+        "author": "Алина Урусова / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/57391345",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/57391345/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ополовник: Боковой ракурс, тело и окраска крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 31,
+      "articleId": "birds-goldcrest",
+      "photoId": 110000029,
+      "exactPhotoMetadata": {
+        "articleId": "birds-goldcrest",
+        "scientificName": "Regulus regulus",
+        "taxonId": 793469,
+        "photoId": 110000029,
+        "photoSource": "https://www.inaturalist.org/photos/110000029",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Frank Sengpiel, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/110000029/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/110000029/original.jpg",
+        "width": 1997,
+        "height": 1997,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 31,
+        "description": "Голова и яркая полоса на темени крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "20c9918c3052edbf9499f321239eaecc03f7e25a166b62b700dad343845ac846",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "74488c9f32071fce",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-goldcrest",
+        "index": 31,
+        "photoId": 110000029,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 874599,
+        "originalSHA1": "a3aac1bc4ff0ace5184c5a15328335f4a6cd8528",
+        "originalSHA256": "61482f9522de10bc19c1c39930ca5b27ed6210658daa2a68803ac3cda767ba48",
+        "previewDHashDistance": 0,
+        "file": "inat-31.webp",
+        "originalDimensions": [
+          1997,
+          1997
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 273092,
+        "derivativeSha256": "409d0cdcbed1cda85bbb05527fb8a15122e018377e20f4d9572d7e8da1109b64",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "409d0cdcbed1cda85bbb05527fb8a15122e018377e20f4d9572d7e8da1109b64",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/409d0cdcbed1cda85bbb05527fb8a15122e018377e20f4d9572d7e8da1109b64.webp",
+        "sha256": "409d0cdcbed1cda85bbb05527fb8a15122e018377e20f4d9572d7e8da1109b64",
+        "author": "Frank Sengpiel / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/110000029",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/110000029/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Желтоголовый королёк: Голова и яркая полоса на темени крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 33,
+      "articleId": "birds-goldcrest",
+      "photoId": 633832553,
+      "exactPhotoMetadata": {
+        "articleId": "birds-goldcrest",
+        "scientificName": "Regulus regulus",
+        "taxonId": 793469,
+        "photoId": 633832553,
+        "photoSource": "https://www.inaturalist.org/photos/633832553",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) harry beaman, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/633832553/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/633832553/original.jpg",
+        "width": 2048,
+        "height": 1798,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 33,
+        "description": "Две птицы среди хвои, разные ракурсы.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "30958bfc2e997a188043ffe296f8375c02fc0a5049c1be63efba9f93b174a057",
+        "previewDimensions": [
+          500,
+          439
+        ],
+        "previewDHash": "c2a60cb88c8cb1a0",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "f5ae8e187e65c681f33a3718be4dab6c61e316793cf3925aa309017120808bc8"
+      },
+      "receipt": {
+        "articleId": "birds-goldcrest",
+        "index": 33,
+        "photoId": 633832553,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1755090,
+        "originalSHA1": "adb5c3ab7d6614fbfa4049db1bd93ec8bdc10574",
+        "originalSHA256": "0a93a27e8a8c713af46a7f6b9de118e288f2f501e85aba17ecfb824858358e25",
+        "previewDHashDistance": 0,
+        "file": "inat-33.webp",
+        "originalDimensions": [
+          2048,
+          1798
+        ],
+        "derivativeDimensions": [
+          1600,
+          1405
+        ],
+        "derivativeBytes": 493038,
+        "derivativeSha256": "d13005973a28994990def1434551b8e7ebc7f18bc3516ad2ce48618b5b860787",
+        "quality": 86,
+        "edge": 1600
+      },
+      "newSHA256": "d13005973a28994990def1434551b8e7ebc7f18bc3516ad2ce48618b5b860787",
+      "dHashDistances": [
+        40,
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d13005973a28994990def1434551b8e7ebc7f18bc3516ad2ce48618b5b860787.webp",
+        "sha256": "d13005973a28994990def1434551b8e7ebc7f18bc3516ad2ce48618b5b860787",
+        "author": "harry beaman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/633832553",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/633832553/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Желтоголовый королёк: Две птицы среди хвои, разные ракурсы.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Fourteen independently reviewed bird gallery images with exact source photo-level iNaturalist API metadata, original byte hash and dimensions, preview identity, visual review and existing exact cover byte/dHash comparison. One cuckoo candidate held after original visual review for juvenile identity ambiguity. No location data or capture guidance. No embedded metadata; all old images and credited originals retained. No locations, source metadata upstream SHA1 unavailable."
+}
