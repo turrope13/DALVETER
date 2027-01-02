@@ -1,0 +1,76 @@
+{
+  "revision": 228,
+  "facts": [
+    {
+      "articleId": "plants-bilberry",
+      "scientificName": "Vaccinium myrtillus",
+      "category": "PLANTS",
+      "key": "PLANT_LIFE_FORM",
+      "value": "Ягодник / плодовое",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/chernika",
+      "sourceSha256": "8a07abda7fd661dc7f8bfd5806a8f54052fb6bab3c84a4b81862065aabc1f9b5",
+      "evidenceMarker": "Плод – сочная сизовато-черная сладкая ягода",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-8073364",
+      "scientificName": "Vaccinium uliginosum",
+      "category": "PLANTS",
+      "key": "PLANT_LIFE_FORM",
+      "value": "Ягодник / плодовое",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/rastitelnost/golubika",
+      "sourceSha256": "1d7992e799e4a32f6830751c1c44a32481d09274ab925b137813be90338a7588",
+      "evidenceMarker": "Плод – овальная ягода",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "plants-blackcurrant",
+      "scientificName": "Ribes nigrum",
+      "category": "PLANTS",
+      "key": "PLANT_LIFE_FORM",
+      "value": "Ягодник / плодовое",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/167",
+      "sourceSha256": "e46a101262ec549b1f69096df79c1cd1df8efed32887de54037d44e148adc9b2",
+      "evidenceMarker": "Плод – ягода",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "plants-raspberry",
+      "scientificName": "Rubus idaeus",
+      "category": "PLANTS",
+      "key": "PLANT_LIFE_FORM",
+      "value": "Ягодник / плодовое",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/151",
+      "sourceSha256": "be3c195d901908caa19045e28ddac2a31c02770465434873eea932e98067127f",
+      "evidenceMarker": "Плод – сборная сочная костянка",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "ru-gbif-2882940",
+      "scientificName": "Vaccinium oxycoccos",
+      "category": "PLANTS",
+      "key": "PLANT_LIFE_FORM",
+      "value": "Ягодник / плодовое",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/313",
+      "sourceSha256": "a2400588f8c05fb48cdff939c9a72ddb7438c32e3b87a674ae8e0d7352238bdd",
+      "evidenceMarker": "Плод – ягода",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "plants-wild-strawberry",
+      "scientificName": "Fragaria vesca",
+      "category": "PLANTS",
+      "key": "PLANT_LIFE_FORM",
+      "value": "Ягодник / плодовое",
+      "sourceUrl": "https://plant-atlas.kpfu.ru/plant/85",
+      "sourceSha256": "03583935b980e3172572884290b92af1495ce232e523592c4f58a48c6c76d0c8",
+      "evidenceMarker": "Плод – многоорешек (земляничина)",
+      "checkedOn": "2027-01-02"
+    }
+  ],
+  "domainBindings": 2070,
+  "photoRecords": 1499,
+  "sourceReceiptSha256": "f5256f64cbb3709bba3849fac7d96b6ee5e8297282265d6e079ef1dfd6f4fdb1",
+  "catalogSHA256": "10210646141dbb25254da1aff0935e6a9f936a8b032f20779cdb994cdd7a8585",
+  "scope": "Route fix for six exact berry/fruit species verified by botanical sources; not a claim of edibility, collection permission, location or safety."
+}
