@@ -1,0 +1,275 @@
+{
+  "revision": 212,
+  "photos": 1449,
+  "covers": 933,
+  "domainBindings": 1866,
+  "counts": {
+    "3": 199,
+    "2": 118,
+    "1": 616,
+    "0": 75
+  },
+  "photoRecords": [
+    {
+      "articleId": "seasonal-winter-tracks",
+      "credit": {
+        "assetPath": "knowledge/photos/4bf6eef03aad6d7754117ffa6d167cdcf180548e219a6c6e4532f005d0c8f78e.webp",
+        "sha256": "4bf6eef03aad6d7754117ffa6d167cdcf180548e219a6c6e4532f005d0c8f78e",
+        "author": "Vitaliy VK / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BB%D0%B5%D0%B4%D1%8B_%D0%BD%D0%B0_%D1%81%D0%BD%D0%B5%D0%B3%D1%83_01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/%D0%A1%D0%BB%D0%B5%D0%B4%D1%8B_%D0%BD%D0%B0_%D1%81%D0%BD%D0%B5%D0%B3%D1%83_01.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Пересекающиеся следы на снегу. Происхождение следов по снимку не установлено.",
+        "transformations": "Ориентация по EXIF; длинная сторона 1600 px, WebP; EXIF и GPS удалены, условия исходной лицензии сохранены.",
+        "identityReviewed": true
+      },
+      "originalSHA1": "44c525d4be7ee33739b923df72ced9669ae5345f",
+      "originalSHA256": "85d98f1202c7a470cb1b1d2cb12ac6a3787528275d3773cf89ee05d73731d97d",
+      "originalBytes": 9491968,
+      "pageSHA256": "b6cc75def3911d05befd0e78041bd9d8c21ecf928a8cbf466d19da40eddc8a8b",
+      "photoMetadata": {
+        "articleId": "seasonal-winter-tracks",
+        "filename": "Следы на снегу 01.jpg",
+        "pageId": 122766948,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BB%D0%B5%D0%B4%D1%8B_%D0%BD%D0%B0_%D1%81%D0%BD%D0%B5%D0%B3%D1%83_01.jpg",
+        "oldid": 1313463057,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/%D0%A1%D0%BB%D0%B5%D0%B4%D1%8B_%D0%BD%D0%B0_%D1%81%D0%BD%D0%B5%D0%B3%D1%83_01.jpg",
+        "author": "Vitaliy VK",
+        "attribution": "Vitaliy VK",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4896,
+        "height": 3672,
+        "bytes": 9491968,
+        "sha1": "44c525d4be7ee33739b923df72ced9669ae5345f",
+        "sha256": "85d98f1202c7a470cb1b1d2cb12ac6a3787528275d3773cf89ee05d73731d97d",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1313463057",
+        "country": "RU",
+        "commonsCategory": "Footprints in snow in Russia",
+        "visible": "На снежной поверхности пересекаются несколько цепочек углублений. Боковой свет подчёркивает рельеф.",
+        "status": "CANDIDATE"
+      },
+      "derivativeSHA256": "4bf6eef03aad6d7754117ffa6d167cdcf180548e219a6c6e4532f005d0c8f78e",
+      "dimensions": [
+        1600,
+        1200
+      ]
+    },
+    {
+      "articleId": "guides-phenology",
+      "credit": {
+        "assetPath": "knowledge/photos/9fcae838e126fc9ff7ac1209ef1fde263cbe6a77be56f630a328da0f3e0d333c.webp",
+        "sha256": "9fcae838e126fc9ff7ac1209ef1fde263cbe6a77be56f630a328da0f3e0d333c",
+        "author": "Alexey Komarov / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_Apple_garden_at_Primorskaya_-_panoramio.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/In_Apple_garden_at_Primorskaya_-_panoramio.jpg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Цветущая яблоня в саду: видимый сезонный признак.",
+        "transformations": "Ориентация по EXIF; длинная сторона 1600 px, WebP; EXIF и GPS удалены, условия исходной лицензии сохранены.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/6bc4382ccd415741d7ddb52b831f7dca2ffc877b964d1f7671a9d16ea9335177.webp",
+            "sha256": "6bc4382ccd415741d7ddb52b831f7dca2ffc877b964d1f7671a9d16ea9335177",
+            "author": "Горбунова М.С. / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%AF%D0%B1%D0%BB%D0%BE%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/%D0%AF%D0%B1%D0%BB%D0%BE%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+            "license": "CC-BY-SA-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "description": "Яблоня с плодами: другой пример сезонного состояния, не тот же экземпляр.",
+            "transformations": "Ориентация по EXIF; длинная сторона 1600 px, WebP; EXIF и GPS удалены, условия исходной лицензии сохранены.",
+            "identityReviewed": true
+          }
+        ]
+      },
+      "originalSHA1": "845f643cea93d96ba327c57328fc5fee109af45d",
+      "originalSHA256": "628d503e66ad37082e687db5b16de9f3cea81ec1c93ed6eceaf7efbe32a8cb74",
+      "originalBytes": 4945394,
+      "pageSHA256": "73d9b2dd4f687ae1a3a0b25578d1c61cf10d3f6fbd885e92efb1706848d54230",
+      "photoMetadata": {
+        "articleId": "guides-phenology",
+        "filename": "In Apple garden at Primorskaya - panoramio.jpg",
+        "pageId": 57788884,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_Apple_garden_at_Primorskaya_-_panoramio.jpg",
+        "oldid": 1097793933,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/In_Apple_garden_at_Primorskaya_-_panoramio.jpg",
+        "author": "Alexey Komarov",
+        "attribution": "Alexey Komarov",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 4952,
+        "height": 3301,
+        "bytes": 4945394,
+        "sha1": "845f643cea93d96ba327c57328fc5fee109af45d",
+        "sha256": "628d503e66ad37082e687db5b16de9f3cea81ec1c93ed6eceaf7efbe32a8cb74",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1097793933",
+        "country": "RU",
+        "commonsCategory": "Malus domestica in flower in Russia",
+        "visible": "На ветви яблони среди молодых листьев видны раскрытые белые цветки. На заднем плане сад.",
+        "status": "CANDIDATE",
+        "scientificName": "Malus domestica"
+      },
+      "derivativeSHA256": "9fcae838e126fc9ff7ac1209ef1fde263cbe6a77be56f630a328da0f3e0d333c",
+      "dimensions": [
+        1600,
+        1067
+      ]
+    },
+    {
+      "articleId": "guides-phenology",
+      "credit": {
+        "assetPath": "knowledge/photos/6bc4382ccd415741d7ddb52b831f7dca2ffc877b964d1f7671a9d16ea9335177.webp",
+        "sha256": "6bc4382ccd415741d7ddb52b831f7dca2ffc877b964d1f7671a9d16ea9335177",
+        "author": "Горбунова М.С. / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%AF%D0%B1%D0%BB%D0%BE%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/%D0%AF%D0%B1%D0%BB%D0%BE%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Яблоня с плодами: другой пример сезонного состояния, не тот же экземпляр.",
+        "transformations": "Ориентация по EXIF; длинная сторона 1600 px, WebP; EXIF и GPS удалены, условия исходной лицензии сохранены.",
+        "identityReviewed": true
+      },
+      "originalSHA1": "427c5ffbc7018073d32fa2d7fe15db75fe60a967",
+      "originalSHA256": "5afd91dcb8bd5193133d013d77acc9955d88c16c3ff3ec3774c06d92e1c34182",
+      "originalBytes": 9877924,
+      "pageSHA256": "05f9aca9351bff93b03eb02688e73bf0bf2b73ff588b2113b81315d508f309a0",
+      "photoMetadata": {
+        "articleId": "guides-phenology",
+        "filename": "Яблоня вечером.jpg",
+        "pageId": 158852783,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%AF%D0%B1%D0%BB%D0%BE%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+        "oldid": 1086190158,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/%D0%AF%D0%B1%D0%BB%D0%BE%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+        "author": "Горбунова М.С.",
+        "attribution": "Горбунова М.С.",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 4928,
+        "height": 3264,
+        "bytes": 9877924,
+        "sha1": "427c5ffbc7018073d32fa2d7fe15db75fe60a967",
+        "sha256": "5afd91dcb8bd5193133d013d77acc9955d88c16c3ff3ec3774c06d92e1c34182",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1086190158",
+        "country": "RU",
+        "commonsCategory": "Malus domestica in Russia",
+        "visible": "Густая летняя крона яблони в косом свете. Другая яблоня, не повторный снимок первого дерева.",
+        "status": "CANDIDATE",
+        "scientificName": "Malus domestica"
+      },
+      "derivativeSHA256": "6bc4382ccd415741d7ddb52b831f7dca2ffc877b964d1f7671a9d16ea9335177",
+      "dimensions": [
+        1600,
+        1060
+      ]
+    },
+    {
+      "articleId": "seasonal-summer-heat",
+      "credit": {
+        "assetPath": "knowledge/photos/623c95a9df26231d1d339b653e9bc7042f7093fcc409b670aebadd000e0498f6.webp",
+        "sha256": "623c95a9df26231d1d339b653e9bc7042f7093fcc409b670aebadd000e0498f6",
+        "author": "Vasily B / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Counter_Sun_(121925011).jpeg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Counter_Sun_%28121925011%29.jpeg",
+        "license": "CC-BY-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "description": "Летнее освещение на лесной поляне. Температура воздуха по фото неизвестна.",
+        "transformations": "Ориентация по EXIF; длинная сторона 1600 px, WebP; EXIF и GPS удалены, условия исходной лицензии сохранены.",
+        "identityReviewed": true,
+        "gallery": [
+          {
+            "assetPath": "knowledge/photos/0e6cb6541f337e04df4222659b24991acbdcb5da28753daefc8a37960835e2db.webp",
+            "sha256": "0e6cb6541f337e04df4222659b24991acbdcb5da28753daefc8a37960835e2db",
+            "author": "© Vyacheslav Argenberg / Wikimedia Commons",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bagayevskaya,_Don_River,_Clouds,_Russia.jpg",
+            "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Bagayevskaya%2C_Don_River%2C_Clouds%2C_Russia.jpg",
+            "license": "CC-BY-4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "description": "Летний пейзаж у реки. Температура воздуха по фото неизвестна.",
+            "transformations": "Ориентация по EXIF; длинная сторона 1600 px, WebP; EXIF и GPS удалены, условия исходной лицензии сохранены.",
+            "identityReviewed": true
+          }
+        ]
+      },
+      "originalSHA1": "486007eaedd30f60e8c7ffed107cfa17bba50fb0",
+      "originalSHA256": "37af37827bd231c2f2db963c339127afa6bf90c17e071d73421fe5ec28332aae",
+      "originalBytes": 564811,
+      "pageSHA256": "21a0e50e7321b74b049333d12c0730947924c089107f1960e802d76570d29113",
+      "photoMetadata": {
+        "articleId": "seasonal-summer-heat",
+        "filename": "Counter Sun (121925011).jpeg",
+        "pageId": 72446273,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Counter_Sun_(121925011).jpeg",
+        "oldid": 1152907546,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Counter_Sun_%28121925011%29.jpeg",
+        "author": "Vasily B",
+        "attribution": "Vasily B",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "width": 1999,
+        "height": 1449,
+        "bytes": 564811,
+        "sha1": "486007eaedd30f60e8c7ffed107cfa17bba50fb0",
+        "sha256": "37af37827bd231c2f2db963c339127afa6bf90c17e071d73421fe5ec28332aae",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1152907546",
+        "country": "RU",
+        "commonsCategory": "Summer in Russia",
+        "visible": "Яркое солнце сквозь редкие деревья, контраст освещённой кромки леса и теней. Иллюстрация летнего освещения.",
+        "status": "CANDIDATE"
+      },
+      "derivativeSHA256": "623c95a9df26231d1d339b653e9bc7042f7093fcc409b670aebadd000e0498f6",
+      "dimensions": [
+        1600,
+        1160
+      ]
+    },
+    {
+      "articleId": "seasonal-summer-heat",
+      "credit": {
+        "assetPath": "knowledge/photos/0e6cb6541f337e04df4222659b24991acbdcb5da28753daefc8a37960835e2db.webp",
+        "sha256": "0e6cb6541f337e04df4222659b24991acbdcb5da28753daefc8a37960835e2db",
+        "author": "© Vyacheslav Argenberg / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bagayevskaya,_Don_River,_Clouds,_Russia.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Bagayevskaya%2C_Don_River%2C_Clouds%2C_Russia.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Летний пейзаж у реки. Температура воздуха по фото неизвестна.",
+        "transformations": "Ориентация по EXIF; длинная сторона 1600 px, WebP; EXIF и GPS удалены, условия исходной лицензии сохранены.",
+        "identityReviewed": true
+      },
+      "originalSHA1": "a5cb0bb541fc63ee4471b07049c031a8ced2bd4a",
+      "originalSHA256": "5fa480201e8984cbf054bcdbddd181b139519980cd45d567d5ac751b1d134cb3",
+      "originalBytes": 9072894,
+      "pageSHA256": "ec92c663df8bd420e30d0b1b68e172d92b30d08b21ddb06b35fdaf998e20ab59",
+      "photoMetadata": {
+        "articleId": "seasonal-summer-heat",
+        "filename": "Bagayevskaya, Don River, Clouds, Russia.jpg",
+        "pageId": 130347184,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bagayevskaya,_Don_River,_Clouds,_Russia.jpg",
+        "oldid": 1162095721,
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Bagayevskaya%2C_Don_River%2C_Clouds%2C_Russia.jpg",
+        "author": "Vyacheslav Argenberg",
+        "attribution": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "width": 4912,
+        "height": 3264,
+        "bytes": 9072894,
+        "sha1": "a5cb0bb541fc63ee4471b07049c031a8ced2bd4a",
+        "sha256": "5fa480201e8984cbf054bcdbddd181b139519980cd45d567d5ac751b1d134cb3",
+        "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1162095721",
+        "country": "RU",
+        "commonsCategory": "Summer in Russia",
+        "visible": "Открытая полоса светлого песка у реки, вдали деревья и крупные облака. Летний контекст.",
+        "status": "CANDIDATE"
+      },
+      "derivativeSHA256": "0e6cb6541f337e04df4222659b24991acbdcb5da28753daefc8a37960835e2db",
+      "dimensions": [
+        1600,
+        1063
+      ]
+    }
+  ],
+  "scope": "Five independently verified Russian context photographs. No temperature, species track identity, location or timing claim. Exact oldid, original bytes and source credit preserved."
+}
