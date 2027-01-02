@@ -1,0 +1,199 @@
+{
+  "revision": 207,
+  "facts": [
+    [
+      "ru-gbif-7795888",
+      "Triticum aestivum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Колос плотный, прямостоячий, с жёсткой неломкой осью.",
+      "https://www.infoflora.ch/de/flora/triticum-aestivum.html"
+    ],
+    [
+      "ru-gbif-7795888",
+      "Triticum aestivum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Ширина листа 5–15 мм.",
+      "https://www.infoflora.ch/de/flora/triticum-aestivum.html"
+    ],
+    [
+      "ru-gbif-11071158",
+      "Rabelera holostea",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "У цветка пять белых лепестков, каждый рассечён примерно до середины.",
+      "https://naturblick.museumfuernaturkunde.berlin/species/portrait/27666?lang=en"
+    ],
+    [
+      "ru-gbif-11071158",
+      "Rabelera holostea",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота растения до 50 см.",
+      "https://naturblick.museumfuernaturkunde.berlin/species/portrait/27666?lang=en"
+    ],
+    [
+      "ru-gbif-3135329",
+      "Hieracium umbellatum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Корзинка состоит только из язычковых цветков.",
+      "https://gobotany.nativeplanttrust.org/species/hieracium/umbellatum/"
+    ],
+    [
+      "ru-gbif-3135329",
+      "Hieracium umbellatum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "В североамериканском ботаническом справочнике длина листовой пластинки указана как 20–150 мм.",
+      "https://gobotany.nativeplanttrust.org/species/hieracium/umbellatum/"
+    ],
+    [
+      "ru-gbif-7307492",
+      "Leonurus quinquelobatus",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "У листа зелёная верхняя сторона и серая от густого опушения нижняя.",
+      "https://plant-atlas.kpfu.ru/plant/283"
+    ],
+    [
+      "ru-gbif-7307492",
+      "Leonurus quinquelobatus",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Высота растения 30–90 см.",
+      "https://plant-atlas.kpfu.ru/plant/283"
+    ],
+    [
+      "ru-gbif-2703670",
+      "Bromus inermis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Метёлка прямостоячая, её ветви направлены косо вверх.",
+      "https://www.infoflora.ch/de/flora/bromus-inermis.html"
+    ],
+    [
+      "ru-gbif-2703670",
+      "Bromus inermis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина метёлки 10–20 см.",
+      "https://www.infoflora.ch/de/flora/bromus-inermis.html"
+    ],
+    [
+      "ru-gbif-8262702",
+      "Pastinaca sativa",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Лист перистый, с 3–7 парами боковых листочков и одним верхушечным.",
+      "https://www.infoflora.ch/de/flora/pastinaca-sativa.html"
+    ],
+    [
+      "ru-gbif-8262702",
+      "Pastinaca sativa",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина плоского овального плода 5–7 мм.",
+      "https://www.infoflora.ch/de/flora/pastinaca-sativa.html"
+    ],
+    [
+      "ru-gbif-3105813",
+      "Sonchus arvensis",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "У основания листа широкие округлые лопасти охватывают стебель.",
+      "https://www.infoflora.ch/de/flora/sonchus-arvensis.html"
+    ],
+    [
+      "ru-gbif-3105813",
+      "Sonchus arvensis",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Ширина цветочной корзинки 4–6 см.",
+      "https://www.infoflora.ch/de/flora/sonchus-arvensis.html"
+    ],
+    [
+      "ru-gbif-5290299",
+      "Elymus repens",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Плоские сидячие колоски обращены к оси колоса широкой стороной.",
+      "https://www.infoflora.ch/de/flora/elymus-repens.html"
+    ],
+    [
+      "ru-gbif-5290299",
+      "Elymus repens",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина колоса до 15 см.",
+      "https://www.infoflora.ch/de/flora/elymus-repens.html"
+    ],
+    [
+      "ru-gbif-7690055",
+      "Carpodacus sibiricus",
+      "BIRDS",
+      "NATURE_MORPHOLOGY",
+      "У взрослых самцов белые крайние рулевые перья и широкие белые полосы на крыльях.",
+      "https://finchnetwork.org/species/rosefinches/long-tailed-rosefinch"
+    ],
+    [
+      "ru-gbif-7331666",
+      "Melampyrum nemorosum",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Ярко-фиолетовые прицветники с длинными зубцами.",
+      "https://www.infoflora.ch/de/flora/melampyrum-nemorosum.html"
+    ],
+    [
+      "ru-gbif-7331666",
+      "Melampyrum nemorosum",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина венчика 16–20 мм.",
+      "https://www.infoflora.ch/de/flora/melampyrum-nemorosum.html"
+    ],
+    [
+      "ru-gbif-3001244",
+      "Malus domestica",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "По описанию Университета Пердью, нижняя сторона листа покрыта тонкими волосками.",
+      "https://www.arboretum.purdue.edu/explorer/plants/22525/"
+    ],
+    [
+      "ru-gbif-9172281",
+      "Silene vulgaris",
+      "PLANTS",
+      "NATURE_MORPHOLOGY",
+      "Чашечка вздутая, с двадцатью жилками.",
+      "https://www.infoflora.ch/de/flora/silene-vulgaris.html"
+    ],
+    [
+      "ru-gbif-9172281",
+      "Silene vulgaris",
+      "PLANTS",
+      "NATURE_SIZE",
+      "Длина лепестков 15–25 мм.",
+      "https://www.infoflora.ch/de/flora/silene-vulgaris.html"
+    ]
+  ],
+  "changed": [
+    "ru-gbif-11071158",
+    "ru-gbif-2703670",
+    "ru-gbif-3001244",
+    "ru-gbif-3105813",
+    "ru-gbif-3135329",
+    "ru-gbif-5290299",
+    "ru-gbif-7307492",
+    "ru-gbif-7331666",
+    "ru-gbif-7690055",
+    "ru-gbif-7795888",
+    "ru-gbif-8262702",
+    "ru-gbif-9172281"
+  ],
+  "factsTotal": 1792,
+  "photoRecords": 1428,
+  "scope": "22 source-scoped neutral morphology/size fields for eleven plants and one bird; adult male scope explicitly retained; no locations, hunting or safety/legal claims",
+  "sourceCandidateSha256": "3062a14ce7aa71fd84da2ab26922d0575ea6d8b9716f3f3b1bf8fa09a38186ca"
+}
