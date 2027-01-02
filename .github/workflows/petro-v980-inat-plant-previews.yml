@@ -1,0 +1,63 @@
+name: DALVETER V980 exact plant first-cover preview candidates (no admission)
+on:
+  push:
+    branches: ['review/petro-encyclopedia-v980-inat-plant-previews-20270102']
+    paths: ['.github/workflows/petro-v980-inat-plant-previews.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.repository == 'turrope13/DALVETER' && github.actor == 'turrope13' && github.event.before == '7461bad2419a50dbe49c2873782624dbe73365d2' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Fetch 36 public open-data previews with exact photo IDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,base64,gzip,os,pathlib,re,ssl,time,urllib.request,urllib.parse,urllib.error,hashlib,html
+          c=json.loads(gzip.decompress(base64.b64decode('H4sIAAAAAAACA92bz28buRXH/xXCpwSw7CE5JGf2psiG46wt79rJFkFRGPSIkRiPhs78sCMVBRaLPRRo0e6hPXUPzT/QBvsDTdNuLsHex/9RKXuGlhNpkWE1YzkI4iiKHr9vZj55fO/x6de/XeFxKoNQbPdWPlmJs1b/SD5pEcygB72V1ZUkkCJK5RMZdPlQ6I+0o74IZcBBMgpPRZLGMtEfS/lzFU2WgMTDnrO6cjJQqZq8gXxMGWbIL947UFkcTBYapOlJ8sn6+tnZ2ZqMeJrFPJRJuqbi/vrFJ5N1Y7tSGO/IQESJ6KjeZIUgcPQ/8FT7cJSlUkX6vUiBWPYHaQJikYj4VPQmtrE4leLsURxO6U5pttSJiFo9nvK1BK/xIR+riJ8la4EavufK+lD0ZDZce3oi+npppdX0SqFeu8OjntSLiAWIlMuWMmeylw70zXRcb3VlICZXqO81pkQ/oVRLJFrz/t7OxuH+5sFme79z/3Brv72xebi7+bC90X7YPtzr7jw+3NnubHYPNg+/2Nw/2N7rHra7G4dfbB88au8cfrbZ3djubq38brV2IjDzkEchQxZEGNt5RLSORu8xcSe4C+7pi1LJGHTG6uevgvHo56+TY7kKEjUU7wID7nQ64N7ju4sBx3h8Bc7CubnSmOJmPjYE01uIDaTIIYxSm0BibKti0+U9MR70OPhUJiIUp7wJZIy3dcaaK5E5sQYix5mChk7+1gw0HmLIc91Z0OyMEjnkwUByILJYnXDBp6FhkPoum4LGcyHFhFogU1hWBaYzEPEoBLtBJxQ8HrU6+hmEPFJNcFO4XCc1pcQ8ZoiPppiBvnsLmXFdDBFkjmtBjbGtys2OevvPQNPDw6F+SLEUcRPEGHfrZOZKZC41kw2ppOZys7p11CDfgcwlmFjluYXtMuS5hSv15rmlyNIRofMoAh1nZsKir27IwYkO5ynvqxZ/lnG9wDUsqIMIns51HQKpXSgpTatGkocijjnYC4JGstvCyTqT21Jidm778aDie46+Tp/ZsFLaVi6LRPT07YuhjMDW2xdHKtZ1Uqj6jZBTulwnOkbjI2fHZT72oYttMpbCtCo5+T/y/+Svzv8M8m/zH/Mf8u8mP8//mL/O3zSSuRRu15q4lBpL143xkONhMrOs/qzgBug/A6FCfYHT5BAMmTddVTOXQbuspTStnOo+ALtKxaJ1USSF2s9eI1V14W6N8cZILFu4WRwvCGGPIAahTZpb2v4CMa2Ez4ZGRBwcpHF2Jn4RltZBe0G8GG9rzYSNyIfFmAZbdwuMMRQzlyKrvt2FZdUI80ANIg2LEGEz7boLJ+uMK4XCvLBCvRvKYqint0g2C5HNZ5lMRJoNwZMwO5U6gwnFNCMu0wXgFCNMF9Q6fHoWkJSmVSnZC0UffKqSVMQyagKU0tEaSTESS5fwLg4VyBDECHrQKmcpbCtX1XKo0sEI7AZdmabN5CuFq7WeAhiReZ0YTNHtJwYjApmPHBtiStuqxGw/fPuXVXBfxqqZg0bjaJ0bkdFYtvhCMKMOI7ML6lDyWOqSWujH816yQh0Kpzci6EC919pkK6XpzXdxS0/qDB1GY37kILecBexT4ngIWnXkLk2rRo3PMxmlIgK/kqIv4mTIm+nFXTpbJy5GYxlHWxaDi+s7vof1nmXThittqwLTDsVz/XBEDDayo1HUTCZrvK21/WZEPgiZRiOMCx3fmZmbdPjwhEdZyEGs0kzfgydKM3SteYswRFPYEIZ8qPdUmx6csa2KzQY/FU2QYhysMSu50piTldzcTrRgTjxCHOzacXJpaxNexAgcDI61e8fqtCFmLp2tl5lC44NG5iBxbiUzyPc84mOr5puxXYaphMKVeqcSSpGlm0pg2MEU0llMPAqHWQJCru/xtflJV8ONr89PUtdxHKvOvbG9JfOThbf1zk+WIvNpYbeXFl3oIzQ5zLKpfUrbqrTsqyGPQHsN7PA+H4+yY3An/3v+Jv9v/jL/CeTfrIH8b/rl9/r3v87/lL++20hxVF5NrdWREfk4Y48u/iiymvgvTS3ODLfiseireHzx4mkyDsb8uKHDw9LrWiNQqbF0R4fIdzH0ndkpTKz/b0cc8PhI6ds/eZjXx/59D70zjUuYR7BvN417aVt5uOWb/Cf96+VkuOXV+VfnX+Zvzn+f/6jfeq3D0Xf5y4aGcy+9rzENvtKYUzpBclPt/wUyhB3oeohSq0ZeaWsRgJ6qMBSxaijmGE9r3aiMyPKN7i6QGEioj10Gbc6jjW3lqPNt/lKHmleXkeeFznJ+OP9DkxHHeF7rtmVElrETjKgzsxN8oC/vOQhkJOLrXwSA1MOIXquzfIapB5lVnVXY3nzJbVypt4gqRZYumiyEBer5DoEOsWntGtvKowo8HU1i3QY/lT3VTMltnK0xV7nSWMLD5/+fFaZLQOZAq7hhbKuy8jiLpQT3eNJMZ9f4WecIlNFYuhko3yMenYnJ/VGoUhGKk4G+K8C8mgbGcx187XAaMkj0dVoltaVt5clKwSPwgAfPMpGALdVTjRw3GndrzWyNyLy96AZroUWCw6CLECaUWo24FLa3sqI23tcZfozG3IoafwwUEeJSTCmzqZCMbWWK/qpR+f4Cm1f5v6cLpteTn40cTpa+13k4aTSWL9PB0HVmfmF6MxjISAWjJJUJCNXRO8Myrkfh9JcCsEsgoszqO2vGtnJqrIagq+K0oW2rdLPWbcuILGEJtShYJum1x5BPrHLjwrYqLLs8Dlp7odQYxOCe4FmiQiHDZvLkwuda8+RSY9lav4vjBiEXeY7rWo0/lLZVuRGnPOrHciiSJlAxbtaIypXGjQ1Y/eZ/BjlG86pOAAA=')))
+          assert len(c)==36 and len({x['photoId'] for x in c})==36
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v980-inat-previews';assert not root.exists();root.mkdir()
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          ctx=ssl.create_default_context();assert ctx.verify_mode==ssl.CERT_REQUIRED and ctx.check_hostname
+          opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+          agent='DALVETERPhotoAudit/1.1 (https://github.com/turrope13/DALVETER)'
+          lic={'cc-by':'https://creativecommons.org/licenses/by/4.0/','cc-by-sa':'https://creativecommons.org/licenses/by-sa/4.0/','cc0':'https://creativecommons.org/publicdomain/zero/1.0/'}
+          receipts=[];total=0
+          # Each album candidate is explicitly licensed at photo level in the public research-grade API.
+          # The live project's shared license module maps these exact codes to the URL versions.
+          # Photo page direct verification is checked separately; no geographic detail is retained.
+          for i,x in enumerate(c):
+              assert x['photoLicenseCode'] in lic
+              assert x['photoSource']=='https://www.inaturalist.org/photos/'+str(x['photoId'])
+              u=urllib.parse.urlsplit(x['previewUrl'])
+              assert u.scheme=='https' and u.hostname=='inaturalist-open-data.s3.amazonaws.com' and re.fullmatch('/photos/'+str(x['photoId'])+r'/medium\.(jpg|jpeg|png)',u.path) and not u.query and not u.fragment
+              time.sleep(6)
+              try:
+                  req=urllib.request.Request(x['previewUrl'],headers={'User-Agent':agent,'Accept-Encoding':'identity','Accept':'image/jpeg,image/png'})
+                  with opener.open(req,timeout=25) as res:
+                      assert res.status==200
+                      mime=res.headers.get_content_type();raw=res.read(1024*1024+1)
+                  assert 0<len(raw)<=1024*1024
+                  assert (mime=='image/jpeg' and raw[:2]==b'\xff\xd8') or (mime=='image/png' and raw[:8]==b'\x89PNG\r\n\x1a\n')
+                  assert total+len(raw)<=36*1024*1024
+                  name=f'preview-{i:02d}.'+('jpg' if mime=='image/jpeg' else 'png')
+                  (root/name).write_bytes(raw);total+=len(raw)
+                  receipts.append({'candidateIndex':i,'photoId':x['photoId'],'state':'PREVIEW_BYTES_ONLY','file':name,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'licenseMappingUrl':lic[x['photoLicenseCode']]})
+              except urllib.error.HTTPError as ex:
+                  receipts.append({'candidateIndex':i,'photoId':x['photoId'],'state':'STOP_HTTP_NO_RETRY','code':ex.code});break
+              except Exception as ex:
+                  receipts.append({'candidateIndex':i,'photoId':x['photoId'],'state':'STOP_ERROR_NO_RETRY','type':type(ex).__name__});break
+          (root/'receipts.json').write_text(json.dumps({'requested':36,'candidates':c,'receipts':receipts,'licenseMappingBlob':'0fba8c7870f89a84f3d0f021a4706c7742ef9761','photoPageVerified':0,'admitted':0},ensure_ascii=False,indent=2),encoding='utf-8')
+          print('V980_HOSTED_PREVIEWS',sum(q['state']=='PREVIEW_BYTES_ONLY' for q in receipts),'OF',len(c),'NO_ADMISSION',flush=True)
+          PY
+      - name: Preserve bounded previews and sanitized receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v980-inat-plant-previews
+          path: ${{ runner.temp }}/v980-inat-previews/
+          retention-days: 1
+          if-no-files-found: error
