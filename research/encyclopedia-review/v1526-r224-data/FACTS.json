@@ -1,0 +1,710 @@
+{
+  "revision": 224,
+  "photos": 1489,
+  "covers": 933,
+  "domainBindings": 2045,
+  "photoCounts": {
+    "3": 229,
+    "2": 98,
+    "1": 606,
+    "0": 75
+  },
+  "photoRecords": [
+    {
+      "articleId": "mammals-otter",
+      "scientificName": "Lutra lutra",
+      "exactSource": {
+        "articleId": "mammals-otter",
+        "scientificName": "Lutra lutra",
+        "title": "File:Видра.jpg",
+        "pageid": 107112478,
+        "oldid": 1304606013,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/%D0%92%D0%B8%D0%B4%D1%80%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/%D0%92%D0%B8%D0%B4%D1%80%D0%B0.jpg/960px-%D0%92%D0%B8%D0%B4%D1%80%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4500,
+        "height": 3000,
+        "size": 8393116,
+        "sha1": "7a6ee49cfe6936e6d11a6257c8bbe4b9f515f352",
+        "author": "Byrdyak",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "qualityAssessment": "featured",
+        "sourceResponseSHA256": "10814f109efdb32dee0c81a1c5352e293194371708a6bdaf5156aae742ffbf1a",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "c8a1d9cec120b098349715b6c0b69ccbe3c2d07e7c378240ad555c18b1383566",
+      "originalSHA1": "7a6ee49cfe6936e6d11a6257c8bbe4b9f515f352",
+      "derivativeSHA256": "e5f4c08b73ba5377ea65659c65790f461bf37e9f08b08cc2c5dd546b12a3f747",
+      "derivativeBytes": 210132,
+      "derivativeDimensions": [
+        1600,
+        1067
+      ],
+      "dHashDistances": [
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e5f4c08b73ba5377ea65659c65790f461bf37e9f08b08cc2c5dd546b12a3f747.webp",
+        "sha256": "e5f4c08b73ba5377ea65659c65790f461bf37e9f08b08cc2c5dd546b12a3f747",
+        "author": "Byrdyak / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4%D1%80%D0%B0.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/%D0%92%D0%B8%D0%B4%D1%80%D0%B0.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Выдра: Общий вид выдры у воды",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "mammals-badger",
+      "scientificName": "Meles meles",
+      "exactSource": {
+        "articleId": "mammals-badger",
+        "scientificName": "Meles meles",
+        "title": "File:Badger 25-07-09 closer.jpg",
+        "pageid": 17198984,
+        "oldid": 1138186768,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Badger_25-07-09_closer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Badger_25-07-09_closer.jpg/960px-Badger_25-07-09_closer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3460,
+        "height": 2471,
+        "size": 4852831,
+        "sha1": "78ad87eacf6c4248506d81cb792f7a5e9cc9f4aa",
+        "author": "Chris. P",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "04bed15a49a60258bc6070dd4e4dc35416099f9725cdc008e306824de5f41f83",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "917dcb52dff60643002a0bb55f5b3c7e369822f971754d4164549887891ae318",
+      "originalSHA1": "78ad87eacf6c4248506d81cb792f7a5e9cc9f4aa",
+      "derivativeSHA256": "d1e1083f7465a01859f20047694301137d2678d91e3763af876fb7fb540cf3ca",
+      "derivativeBytes": 306672,
+      "derivativeDimensions": [
+        1600,
+        1143
+      ],
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d1e1083f7465a01859f20047694301137d2678d91e3763af876fb7fb540cf3ca.webp",
+        "sha256": "d1e1083f7465a01859f20047694301137d2678d91e3763af876fb7fb540cf3ca",
+        "author": "Chris. P / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Badger_25-07-09_closer.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Badger_25-07-09_closer.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Барсук: Вид животного сбоку",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "mammals-badger",
+      "scientificName": "Meles meles",
+      "exactSource": {
+        "articleId": "mammals-badger",
+        "scientificName": "Meles meles",
+        "title": "File:Badger-badger.jpg",
+        "pageid": 7428454,
+        "oldid": 1201185378,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Badger-badger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Badger-badger.jpg/960px-Badger-badger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2560,
+        "height": 1920,
+        "size": 2411677,
+        "sha1": "3bb4ed869542abe81b3aecbdbec51e2ba57cf1a1",
+        "author": "BadgerHero",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "04bed15a49a60258bc6070dd4e4dc35416099f9725cdc008e306824de5f41f83",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "2418d1307cd1a6888084b31ec96d8335b69386f2057d389add384afdc438d667",
+      "originalSHA1": "3bb4ed869542abe81b3aecbdbec51e2ba57cf1a1",
+      "derivativeSHA256": "eba0e36eac77266da351f871d8daf6bace606bcc76460aa98bb24b4a5647fc77",
+      "derivativeBytes": 495524,
+      "derivativeDimensions": [
+        1600,
+        1200
+      ],
+      "dHashDistances": [
+        38,
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/eba0e36eac77266da351f871d8daf6bace606bcc76460aa98bb24b4a5647fc77.webp",
+        "sha256": "eba0e36eac77266da351f871d8daf6bace606bcc76460aa98bb24b4a5647fc77",
+        "author": "BadgerHero / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Badger-badger.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Badger-badger.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Барсук: Голова и характерная окраска шерсти",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "mammals-pine-marten",
+      "scientificName": "Martes martes",
+      "exactSource": {
+        "articleId": "mammals-pine-marten",
+        "scientificName": "Martes martes",
+        "title": "File:European pine marten (Martes martes) Drenthe 4.jpg",
+        "pageid": 193263687,
+        "oldid": 1235745130,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/European_pine_marten_%28Martes_martes%29_Drenthe_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/European_pine_marten_%28Martes_martes%29_Drenthe_4.jpg/960px-European_pine_marten_%28Martes_martes%29_Drenthe_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 5434,
+        "height": 3623,
+        "size": 12112628,
+        "sha1": "1ebb13c6299049446e2dac6bb82693a3f66981b3",
+        "author": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "qualityAssessment": "quality",
+        "sourceResponseSHA256": "57af6d06b888d3a57ead3e57d90874d7cba732548113606334223bad72b1e4ff",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "d2bfdf7c05170359ef1742f5cf2ddf110253cbcff12d5f0f3a0f931046e6a434",
+      "originalSHA1": "1ebb13c6299049446e2dac6bb82693a3f66981b3",
+      "derivativeSHA256": "0d6651bd162d08d67a5491893d05281fa03abac638747c866dfecb9a3d9daf9b",
+      "derivativeBytes": 385906,
+      "derivativeDimensions": [
+        1600,
+        1067
+      ],
+      "dHashDistances": [
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0d6651bd162d08d67a5491893d05281fa03abac638747c866dfecb9a3d9daf9b.webp",
+        "sha256": "0d6651bd162d08d67a5491893d05281fa03abac638747c866dfecb9a3d9daf9b",
+        "author": "Charles J. Sharp / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_pine_marten_(Martes_martes)_Drenthe_4.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/European_pine_marten_%28Martes_martes%29_Drenthe_4.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Лесная куница: Вид спереди, светлая отметина на груди",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "mammals-weasel",
+      "scientificName": "Mustela nivalis",
+      "exactSource": {
+        "articleId": "mammals-weasel",
+        "scientificName": "Mustela nivalis",
+        "title": "File:Lasice kolčava (Mustela nivalis) (1).jpg",
+        "pageid": 33756364,
+        "oldid": 1198696571,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Lasice_kol%C4%8Dava_%28Mustela_nivalis%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Lasice_kol%C4%8Dava_%28Mustela_nivalis%29_%281%29.jpg/960px-Lasice_kol%C4%8Dava_%28Mustela_nivalis%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3872,
+        "height": 2592,
+        "size": 2521298,
+        "sha1": "05579afce7b0cee145b7978e544e55958bd2a1b0",
+        "author": "Richenza",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "17a6c9c03c1229ff025395a3ff7a25fc73253d8a0a2056c1b800db664a015fdc",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "21c6e0a959b6d614be2f164e9df841a0096b3cfc7aa4dc3a62aefd9e3ffe405c",
+      "originalSHA1": "05579afce7b0cee145b7978e544e55958bd2a1b0",
+      "derivativeSHA256": "22ec8431a068df370fe3a7978d0e2e673a8c711348ca1602d42df4557b1598c8",
+      "derivativeBytes": 273368,
+      "derivativeDimensions": [
+        1600,
+        1071
+      ],
+      "dHashDistances": [
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/22ec8431a068df370fe3a7978d0e2e673a8c711348ca1602d42df4557b1598c8.webp",
+        "sha256": "22ec8431a068df370fe3a7978d0e2e673a8c711348ca1602d42df4557b1598c8",
+        "author": "Richenza / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lasice_kol%C4%8Dava_(Mustela_nivalis)_(1).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Lasice_kol%C4%8Dava_%28Mustela_nivalis%29_%281%29.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Ласка: Голова и передняя часть туловища",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "mammals-raccoon-dog",
+      "scientificName": "Nyctereutes procyonoides",
+      "exactSource": {
+        "articleId": "mammals-raccoon-dog",
+        "scientificName": "Nyctereutes procyonoides",
+        "title": "File:Marderhund im Nationalpark Vorpommersche Boddenlandschaft.jpg",
+        "pageid": 105414691,
+        "oldid": 1162669821,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Marderhund_im_Nationalpark_Vorpommersche_Boddenlandschaft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Marderhund_im_Nationalpark_Vorpommersche_Boddenlandschaft.jpg/960px-Marderhund_im_Nationalpark_Vorpommersche_Boddenlandschaft.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3728,
+        "height": 2481,
+        "size": 7047208,
+        "sha1": "8b1c205d5b9f8ac1aafe9c551c982f20ba68db4a",
+        "author": "Galanalag",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "28ee1f2753d9f988b15ae5364f79f55f20adeeb1b55e8d9b7942ae97aed81a2e",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "5fd4971515e1db996c4ba37c39b43e97ec4648701a982065516fa7ed26345dd1",
+      "originalSHA1": "8b1c205d5b9f8ac1aafe9c551c982f20ba68db4a",
+      "derivativeSHA256": "f9425f43b69e9320b226e197331be5d8f4802a9a84709e8048807e206b2bf22a",
+      "derivativeBytes": 379764,
+      "derivativeDimensions": [
+        1600,
+        1065
+      ],
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f9425f43b69e9320b226e197331be5d8f4802a9a84709e8048807e206b2bf22a.webp",
+        "sha256": "f9425f43b69e9320b226e197331be5d8f4802a9a84709e8048807e206b2bf22a",
+        "author": "Galanalag / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marderhund_im_Nationalpark_Vorpommersche_Boddenlandschaft.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Marderhund_im_Nationalpark_Vorpommersche_Boddenlandschaft.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Енотовидная собака: Голова и туловище в профиль",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "mammals-polecat",
+      "scientificName": "Mustela putorius",
+      "exactSource": {
+        "articleId": "mammals-polecat",
+        "scientificName": "Mustela putorius",
+        "title": "File:Mustela putorius (17).JPG",
+        "pageid": 32491897,
+        "oldid": 1183822655,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Mustela_putorius_%2817%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Mustela_putorius_%2817%29.JPG/960px-Mustela_putorius_%2817%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 3336,
+        "height": 2387,
+        "size": 994200,
+        "sha1": "9b6f02bb3b4305b5e2321373a4a90b18af772935",
+        "author": "Nicolas Weghaupt",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "4fb508a21a0a2e9199bbe7c1e14f0278ba97b9579922037a2c082363a2af5091",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "b5c6adddf3039e3e6ad665f8ed37d6610f0a19e6a0baa46b6752d099b2cad702",
+      "originalSHA1": "9b6f02bb3b4305b5e2321373a4a90b18af772935",
+      "derivativeSHA256": "bf4aa29e8ae8ee8bccb6a98920b25760827606a224598a09c39b06a954148b65",
+      "derivativeBytes": 331708,
+      "derivativeDimensions": [
+        1600,
+        1145
+      ],
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/bf4aa29e8ae8ee8bccb6a98920b25760827606a224598a09c39b06a954148b65.webp",
+        "sha256": "bf4aa29e8ae8ee8bccb6a98920b25760827606a224598a09c39b06a954148b65",
+        "author": "Nicolas Weghaupt / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mustela_putorius_(17).JPG",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Mustela_putorius_%2817%29.JPG",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Лесной хорёк: Морда и окраска шерсти",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "birds-siskin",
+      "scientificName": "Spinus spinus",
+      "exactSource": {
+        "articleId": "birds-siskin",
+        "scientificName": "Spinus spinus",
+        "title": "File:Carduelis spinus - male.jpg",
+        "pageid": 31560567,
+        "oldid": 1180650224,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Carduelis_spinus_-_male.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Carduelis_spinus_-_male.jpg/960px-Carduelis_spinus_-_male.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2315,
+        "height": 2315,
+        "size": 2579446,
+        "sha1": "be7321ac309719bd48f3666052585826786ad73d",
+        "author": "Francis C. Franklin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "qualityAssessment": "quality",
+        "sourceResponseSHA256": "a8bb4f0b20922e3d7774b3c27b731cee3ea015b71207f66c23712447e472d8dc",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "6349c1e1c5c4ca02208a6b4b02f978480019f2985a537fd90e1f69649e8c739b",
+      "originalSHA1": "be7321ac309719bd48f3666052585826786ad73d",
+      "derivativeSHA256": "813bda359009c494bf345e518fcd91ddfe3655d6d67da5f0e2dcb8d2efb748cd",
+      "derivativeBytes": 172902,
+      "derivativeDimensions": [
+        1600,
+        1600
+      ],
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/813bda359009c494bf345e518fcd91ddfe3655d6d67da5f0e2dcb8d2efb748cd.webp",
+        "sha256": "813bda359009c494bf345e518fcd91ddfe3655d6d67da5f0e2dcb8d2efb748cd",
+        "author": "Francis C. Franklin / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carduelis_spinus_-_male.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Carduelis_spinus_-_male.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Чиж: Оперение и общий вид птицы",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "birds-siskin",
+      "scientificName": "Spinus spinus",
+      "exactSource": {
+        "articleId": "birds-siskin",
+        "scientificName": "Spinus spinus",
+        "title": "File:Efyrnwy - Pila gwyrdd 01LB.jpg",
+        "pageid": 106970888,
+        "oldid": 1224649791,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Efyrnwy_-_Pila_gwyrdd_01LB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Efyrnwy_-_Pila_gwyrdd_01LB.jpg/960px-Efyrnwy_-_Pila_gwyrdd_01LB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4608,
+        "height": 3456,
+        "size": 5003106,
+        "sha1": "165a3d314054fb31666ec2b22a55421f13648d5e",
+        "author": "Lesbardd",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "a8bb4f0b20922e3d7774b3c27b731cee3ea015b71207f66c23712447e472d8dc",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "733ce8b6a81d5f90e40f8e54f86640ca7b6075e928ba3b174933a6a68ee6d444",
+      "originalSHA1": "165a3d314054fb31666ec2b22a55421f13648d5e",
+      "derivativeSHA256": "20c2757be567795288871f75975cbbcbbe6c35c01d38a1b9d54fec3e43b3cb9d",
+      "derivativeBytes": 198804,
+      "derivativeDimensions": [
+        1600,
+        1200
+      ],
+      "dHashDistances": [
+        26,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/20c2757be567795288871f75975cbbcbbe6c35c01d38a1b9d54fec3e43b3cb9d.webp",
+        "sha256": "20c2757be567795288871f75975cbbcbbe6c35c01d38a1b9d54fec3e43b3cb9d",
+        "author": "Lesbardd / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Efyrnwy_-_Pila_gwyrdd_01LB.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Efyrnwy_-_Pila_gwyrdd_01LB.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Чиж: Вид птицы спереди",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "birds-treecreeper",
+      "scientificName": "Certhia familiaris",
+      "exactSource": {
+        "articleId": "birds-treecreeper",
+        "scientificName": "Certhia familiaris",
+        "title": "File:Certhia familiaris (38141380871).jpg",
+        "pageid": 74486358,
+        "oldid": 1119893557,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Certhia_familiaris_%2838141380871%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Certhia_familiaris_%2838141380871%29.jpg/960px-Certhia_familiaris_%2838141380871%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4643,
+        "height": 3095,
+        "size": 2515225,
+        "sha1": "699b816ba783ad8e60592e234e4c6f18fc347fec",
+        "author": "Rory from Glasgow, United Kingdom",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "578fbf916714e5bbd264d4431c725fdcb1be4c38580fc557f237fc860b784249",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "38782a23810c8182f5ea55291563428ea950f078d6ab3606ba3d0ec41f1853d6",
+      "originalSHA1": "699b816ba783ad8e60592e234e4c6f18fc347fec",
+      "derivativeSHA256": "d62f007e984d65934c2e6acfee4e4614e494987f1b647179c764612ef5e233e5",
+      "derivativeBytes": 366520,
+      "derivativeDimensions": [
+        1600,
+        1067
+      ],
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d62f007e984d65934c2e6acfee4e4614e494987f1b647179c764612ef5e233e5.webp",
+        "sha256": "d62f007e984d65934c2e6acfee4e4614e494987f1b647179c764612ef5e233e5",
+        "author": "Rory from Glasgow, United Kingdom / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Certhia_familiaris_(38141380871).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Certhia_familiaris_%2838141380871%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Обыкновенная пищуха: Спина и рисунок оперения",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "birds-treecreeper",
+      "scientificName": "Certhia familiaris",
+      "exactSource": {
+        "articleId": "birds-treecreeper",
+        "scientificName": "Certhia familiaris",
+        "title": "File:Certhia familiaris EM1B0410 (48689577163).jpg",
+        "pageid": 81983535,
+        "oldid": 929120139,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Certhia_familiaris_EM1B0410_%2848689577163%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Certhia_familiaris_EM1B0410_%2848689577163%29.jpg/960px-Certhia_familiaris_EM1B0410_%2848689577163%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2236,
+        "height": 2236,
+        "size": 2831649,
+        "sha1": "78bd6cb90d3d9064b4001d5905ac4e7f35ed1e7d",
+        "author": "Bengt Nyman from Vaxholm, Sweden",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "578fbf916714e5bbd264d4431c725fdcb1be4c38580fc557f237fc860b784249",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "2d63886466e65730952775e1a01bcbae03f15c6ef1e2f4cff7e50454563e1831",
+      "originalSHA1": "78bd6cb90d3d9064b4001d5905ac4e7f35ed1e7d",
+      "derivativeSHA256": "0545e3196fb1cccedaff628e1f76258d98ebd274b11a65251964820afd8443e5",
+      "derivativeBytes": 439176,
+      "derivativeDimensions": [
+        1600,
+        1600
+      ],
+      "dHashDistances": [
+        29,
+        23
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0545e3196fb1cccedaff628e1f76258d98ebd274b11a65251964820afd8443e5.webp",
+        "sha256": "0545e3196fb1cccedaff628e1f76258d98ebd274b11a65251964820afd8443e5",
+        "author": "Bengt Nyman from Vaxholm, Sweden / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Certhia_familiaris_EM1B0410_(48689577163).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Certhia_familiaris_EM1B0410_%2848689577163%29.jpg",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "description": "Обыкновенная пищуха: Боковой вид птицы",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "birds-redstart",
+      "scientificName": "Phoenicurus phoenicurus",
+      "exactSource": {
+        "articleId": "birds-redstart",
+        "scientificName": "Phoenicurus phoenicurus",
+        "title": "File:Common redstart (35299624845).jpg",
+        "pageid": 107965096,
+        "oldid": 890667286,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Common_redstart_%2835299624845%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Common_redstart_%2835299624845%29.jpg/960px-Common_redstart_%2835299624845%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2100,
+        "height": 1814,
+        "size": 2249698,
+        "sha1": "432898dba22b5474b848627e50760458138b7af8",
+        "author": "hedera.baltica from Wrocław, Poland",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "62c8d3c7153b6c3ad95500521dcd753df32382d3d2fe577309462e946bcb8c73",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "afd91cca47e8b5e4bb111ec974833fed07788999b008e94a196a12c9b1274949",
+      "originalSHA1": "432898dba22b5474b848627e50760458138b7af8",
+      "derivativeSHA256": "59c76588fd220c37f463d6736d3bbba03a27e139078bc33004b7907fdcdcd864",
+      "derivativeBytes": 426748,
+      "derivativeDimensions": [
+        1600,
+        1382
+      ],
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/59c76588fd220c37f463d6736d3bbba03a27e139078bc33004b7907fdcdcd864.webp",
+        "sha256": "59c76588fd220c37f463d6736d3bbba03a27e139078bc33004b7907fdcdcd864",
+        "author": "hedera.baltica from Wrocław, Poland / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_redstart_(35299624845).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Common_redstart_%2835299624845%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Обыкновенная горихвостка: Оперение и общий вид птицы",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "birds-redstart",
+      "scientificName": "Phoenicurus phoenicurus",
+      "exactSource": {
+        "articleId": "birds-redstart",
+        "scientificName": "Phoenicurus phoenicurus",
+        "title": "File:Aa Rougequeue à front blanc Phoenicurus phoenicurus DSC 1299 (51406686697).jpg",
+        "pageid": 109820128,
+        "oldid": 938502942,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Aa_Rougequeue_%C3%A0_front_blanc_Phoenicurus_phoenicurus_DSC_1299_%2851406686697%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Aa_Rougequeue_%C3%A0_front_blanc_Phoenicurus_phoenicurus_DSC_1299_%2851406686697%29.jpg/960px-Aa_Rougequeue_%C3%A0_front_blanc_Phoenicurus_phoenicurus_DSC_1299_%2851406686697%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 1800,
+        "height": 1200,
+        "size": 1684539,
+        "sha1": "5bea4ce84fc3df020db774a275afa397319cb829",
+        "author": "Pierre-Marie Epiney",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "62c8d3c7153b6c3ad95500521dcd753df32382d3d2fe577309462e946bcb8c73",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "135b3fef6c51fd3af1c74cd0e9481fb4432a8faffa09cdfbc14f8e1d53cf4f53",
+      "originalSHA1": "5bea4ce84fc3df020db774a275afa397319cb829",
+      "derivativeSHA256": "26dddfef1c6421e3c7f5d596ae7f75eb2fa27348e5d326f40b497e0250217378",
+      "derivativeBytes": 226664,
+      "derivativeDimensions": [
+        1600,
+        1067
+      ],
+      "dHashDistances": [
+        28,
+        25
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/26dddfef1c6421e3c7f5d596ae7f75eb2fa27348e5d326f40b497e0250217378.webp",
+        "sha256": "26dddfef1c6421e3c7f5d596ae7f75eb2fa27348e5d326f40b497e0250217378",
+        "author": "Pierre-Marie Epiney / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aa_Rougequeue_%C3%A0_front_blanc_Phoenicurus_phoenicurus_DSC_1299_(51406686697).jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Aa_Rougequeue_%C3%A0_front_blanc_Phoenicurus_phoenicurus_DSC_1299_%2851406686697%29.jpg",
+        "license": "CC-BY-SA-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "description": "Обыкновенная горихвостка: Профиль птицы на ветке",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "plants-yellow-water-lily",
+      "scientificName": "Nuphar lutea",
+      "exactSource": {
+        "articleId": "plants-yellow-water-lily",
+        "scientificName": "Nuphar lutea",
+        "title": "File:Nuphar lutea 1 ms.jpg",
+        "pageid": 47317899,
+        "oldid": 1052582365,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Nuphar_lutea_1_ms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Nuphar_lutea_1_ms.jpg/960px-Nuphar_lutea_1_ms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 4928,
+        "height": 3264,
+        "size": 2749862,
+        "sha1": "96a3ab5e0c3cf171d54f55b44adcd21d6ce1f14f",
+        "author": "Manfred Schulenburg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "2d961795d3c1a12f4eed1f00446305674cc124e09836ca8f603a4c0761fd9c88",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "208b715b9d515b0dc0a3089a3485f6a875198f1635e4a0c8f8b3ced23cd43424",
+      "originalSHA1": "96a3ab5e0c3cf171d54f55b44adcd21d6ce1f14f",
+      "derivativeSHA256": "c104b37edc8a51e3acf2f0de048880729bb5e3f7506af2fbf91f1a7a745bfb5f",
+      "derivativeBytes": 93010,
+      "derivativeDimensions": [
+        1600,
+        1060
+      ],
+      "dHashDistances": [
+        25
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c104b37edc8a51e3acf2f0de048880729bb5e3f7506af2fbf91f1a7a745bfb5f.webp",
+        "sha256": "c104b37edc8a51e3acf2f0de048880729bb5e3f7506af2fbf91f1a7a745bfb5f",
+        "author": "Manfred Schulenburg / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nuphar_lutea_1_ms.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Nuphar_lutea_1_ms.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Кубышка жёлтая: Плавающие листья и цветки",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "articleId": "plants-yellow-water-lily",
+      "scientificName": "Nuphar lutea",
+      "exactSource": {
+        "articleId": "plants-yellow-water-lily",
+        "scientificName": "Nuphar lutea",
+        "title": "File:Nuphar lutea01.jpg",
+        "pageid": 10661338,
+        "oldid": 1255726182,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Nuphar_lutea01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Nuphar_lutea01.jpg/960px-Nuphar_lutea01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 2048,
+        "height": 1536,
+        "size": 779813,
+        "sha1": "d9bc55a8a6b9652632b51b05e7d193c514a4835e",
+        "author": "Meneerke bloem",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "qualityAssessment": "",
+        "sourceResponseSHA256": "2d961795d3c1a12f4eed1f00446305674cc124e09836ca8f603a4c0761fd9c88",
+        "exactScientificLabelInDescriptionOrTitle": true
+      },
+      "originalSHA256": "ce150482b724ae8d02a6cf5c28a4e0fc3a76c660c13f1f0d543dfb142425147a",
+      "originalSHA1": "d9bc55a8a6b9652632b51b05e7d193c514a4835e",
+      "derivativeSHA256": "397c9105e2e8eb585ac769d84a04c42045310f4728f5c2059089f9ae3daefe97",
+      "derivativeBytes": 249968,
+      "derivativeDimensions": [
+        1600,
+        1200
+      ],
+      "dHashDistances": [
+        33,
+        26
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/397c9105e2e8eb585ac769d84a04c42045310f4728f5c2059089f9ae3daefe97.webp",
+        "sha256": "397c9105e2e8eb585ac769d84a04c42045310f4728f5c2059089f9ae3daefe97",
+        "author": "Meneerke bloem / Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nuphar_lutea01.jpg",
+        "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Nuphar_lutea01.jpg",
+        "license": "CC-BY-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "description": "Кубышка жёлтая: Цветок и верхняя поверхность листьев",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Fifteen independently visually reviewed second and third photographs for ten species, exact Wikimedia Commons oldid, original bytes/sha1, source creator and commercial-compatible license. Five articles now have three photographs. Existing cover images preserved; no geolocation, carcasses, tracks or hunting guidance."
+}

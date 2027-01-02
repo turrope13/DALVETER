@@ -1,0 +1,1 @@
+R224 candidate: 15 exact reviewed Commons photos for 10 species; five newly complete galleries; all 79 template leads source-bound; 1489 photos, 933 covers, 1971 descriptive/previous fields plus 74 canonical classes =2045 bindings. No APK.
