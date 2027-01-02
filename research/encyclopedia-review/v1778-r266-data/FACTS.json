@@ -1,0 +1,80 @@
+{
+  "revision": 266,
+  "facts": [
+    {
+      "articleId": "birds-tree-pipit",
+      "category": "BIRDS",
+      "scientificName": "Anthus trivialis",
+      "baseArticleRevision": 254,
+      "key": "NATURE_SIZE",
+      "value": "В выборке BTO у взрослых птиц средняя масса 21,6 г, длина крыла около 88 мм.",
+      "sourceUrl": "https://www.bto.org/learn/about-birds/birdfacts/tree-pipit",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-meadow-pipit",
+      "category": "BIRDS",
+      "scientificName": "Anthus pratensis",
+      "baseArticleRevision": 254,
+      "key": "NATURE_SIZE",
+      "value": "В выборке BTO у взрослых птиц средняя масса 18,9 г, длина крыла около 81 мм.",
+      "sourceUrl": "https://www.bto.org/learn/about-birds/birdfacts/meadow-pipit",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-little-grebe",
+      "category": "BIRDS",
+      "scientificName": "Tachybaptus ruficollis",
+      "baseArticleRevision": 163,
+      "key": "NATURE_SIZE",
+      "value": "В выборке BTO у взрослых птиц средняя масса около 225 г, длина крыла 104 мм.",
+      "sourceUrl": "https://www.bto.org/learn/about-birds/birdfacts/little-grebe",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-great-crested-grebe",
+      "category": "BIRDS",
+      "scientificName": "Podiceps cristatus",
+      "baseArticleRevision": 257,
+      "key": "NATURE_SIZE",
+      "value": "В выборке BTO средняя длина крыла взрослой птицы около 191 мм (21 измерение). Это не размах крыльев.",
+      "sourceUrl": "https://www.bto.org/learn/about-birds/birdfacts/great-crested-grebe",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-great-crested-grebe",
+      "category": "BIRDS",
+      "scientificName": "Podiceps cristatus",
+      "baseArticleRevision": 257,
+      "key": "BIRD_DIET",
+      "value": "Рацион включает рыбу и водных беспозвоночных.",
+      "sourceUrl": "https://www.bto.org/learn/about-birds/birdfacts/great-crested-grebe",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-moorhen",
+      "category": "BIRDS",
+      "scientificName": "Gallinula chloropus",
+      "baseArticleRevision": 168,
+      "key": "NATURE_SIZE",
+      "value": "В выборке BTO взрослые птицы в среднем весили около 356 г, длина крыла — около 182 мм.",
+      "sourceUrl": "https://www.bto.org/learn/about-birds/birdfacts/moorhen",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "birds-willow-tit",
+      "category": "BIRDS",
+      "scientificName": "Poecile montanus",
+      "baseArticleRevision": 159,
+      "key": "NATURE_SIZE",
+      "value": "В выборке BTO у взрослых птиц средняя масса 10 г, длина крыла около 60 мм.",
+      "sourceUrl": "https://www.bto.org/learn/about-birds/birdfacts/willow-tit",
+      "checkedOn": "2027-01-02"
+    }
+  ],
+  "domainBindings": 2192,
+  "photoRecords": 1685,
+  "sourceReceiptSHA256": "0d4d20e56dcffbf2a9e612689d04ca01f4fc6ece6470c3fbe1cc3929a853082a",
+  "catalogSHA256": "2031e2e9773790829c41567673bf0f9d78442c79b04ef459db076d6bc5437d75",
+  "scope": "Seven independent descriptive traits for six bird taxa from BTO primary species pages, British sample explicitly scoped, no local occurrence/permission or hunting claims."
+}
