@@ -1,0 +1,1016 @@
+{
+  "revision": 168,
+  "photos": 1227,
+  "covers": 904,
+  "factsTotal": 1401,
+  "photoCounts": {
+    "3": 117,
+    "2": 89,
+    "1": 698,
+    "0": 104
+  },
+  "photoRecords": [
+    {
+      "index": 1,
+      "articleId": "birds-coot",
+      "photoId": 367976669,
+      "exactPhotoMetadata": {
+        "articleId": "birds-coot",
+        "scientificName": "Fulica atra",
+        "taxonId": 482,
+        "photoId": 367976669,
+        "photoSource": "https://www.inaturalist.org/photos/367976669",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Diego González Dopico, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/367976669/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/367976669/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Взрослая птица с птенцами.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "3e7797570c1b5b7ca834220b037befdd394ba0d793c0f8849f5a7ce2bb34bb9c",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "313561f5f1a93d25",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-coot",
+        "index": 1,
+        "photoId": 367976669,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1271433,
+        "originalSHA1": "097139bb45c36f7767ac6f110d153ffd0dddf593",
+        "originalSHA256": "fb967ca3ff2180d56d682386ff5e3d5711f0de17976f92e5a7b2a5495366e16c",
+        "previewDHashDistance": 0,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 205328,
+        "derivativeSha256": "140a5f81d35458c556c2dfe8958fc0f9e720fa908b758a4db1672a036275dc91",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "140a5f81d35458c556c2dfe8958fc0f9e720fa908b758a4db1672a036275dc91",
+      "dHashDistances": [
+        40
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/140a5f81d35458c556c2dfe8958fc0f9e720fa908b758a4db1672a036275dc91.webp",
+        "sha256": "140a5f81d35458c556c2dfe8958fc0f9e720fa908b758a4db1672a036275dc91",
+        "author": "Diego González Dopico / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/367976669",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/367976669/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лысуха: Взрослая птица с птенцами.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "birds-coot",
+      "photoId": 27400305,
+      "exactPhotoMetadata": {
+        "articleId": "birds-coot",
+        "scientificName": "Fulica atra",
+        "taxonId": 482,
+        "photoId": 27400305,
+        "photoSource": "https://www.inaturalist.org/photos/27400305",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/27400305/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/27400305/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Крупно голова, белые клюв и лобная бляшка.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "44f0ac8fb7f502e4adb3c2d2825533f8eca7faaabaf0e2f89aab6fe6c24ebc1f",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "878fcf4ecee6e6c6",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-coot",
+        "index": 2,
+        "photoId": 27400305,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1449938,
+        "originalSHA1": "67bc13c23aec5e91dc45a072f4571412cc1fd332",
+        "originalSHA256": "78b3eaadc2bc9cafadad58f4e03f4c6c41f979f1ac1e69e97b0487a0297238bc",
+        "previewDHashDistance": 0,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 86718,
+        "derivativeSha256": "634a45d88f0f5c41f9a2abb7e253d912f850a863059852e7ebb8231f17ae59fb",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "634a45d88f0f5c41f9a2abb7e253d912f850a863059852e7ebb8231f17ae59fb",
+      "dHashDistances": [
+        35,
+        43
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/634a45d88f0f5c41f9a2abb7e253d912f850a863059852e7ebb8231f17ae59fb.webp",
+        "sha256": "634a45d88f0f5c41f9a2abb7e253d912f850a863059852e7ebb8231f17ae59fb",
+        "author": "Alexis Tinker-Tsavalas / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/27400305",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/27400305/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Лысуха: Крупно голова, белые клюв и лобная бляшка.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "birds-moorhen",
+      "photoId": 620282104,
+      "exactPhotoMetadata": {
+        "articleId": "birds-moorhen",
+        "scientificName": "Gallinula chloropus",
+        "taxonId": 201282,
+        "photoId": 620282104,
+        "photoSource": "https://www.inaturalist.org/photos/620282104",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Radu Teodoreanu, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/620282104/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/620282104/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Взрослая птица на воде, красно-жёлтый клюв.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "bbe82bad5a82e4cd2c5cae014105382631a2ac4ff28744acb61fbf77eec940c6",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "3a0eefcddbdea38a",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-moorhen",
+        "index": 5,
+        "photoId": 620282104,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1828746,
+        "originalSHA1": "dc5b18b52a1852c853f64eb0fad2bf48694f13ef",
+        "originalSHA256": "9c958b81b46e9ebf93a214c87ab38f6ba87f3d246c982e6406a12c602ab6df4f",
+        "previewDHashDistance": 1,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 213860,
+        "derivativeSha256": "b2ecd40e86c7b26bd17fafdbe23d4b3c0e6376ee14da94f60e54ece2a0715147",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b2ecd40e86c7b26bd17fafdbe23d4b3c0e6376ee14da94f60e54ece2a0715147",
+      "dHashDistances": [
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b2ecd40e86c7b26bd17fafdbe23d4b3c0e6376ee14da94f60e54ece2a0715147.webp",
+        "sha256": "b2ecd40e86c7b26bd17fafdbe23d4b3c0e6376ee14da94f60e54ece2a0715147",
+        "author": "Radu Teodoreanu / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/620282104",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/620282104/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Камышница: Взрослая птица на воде, красно-жёлтый клюв.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "birds-moorhen",
+      "photoId": 558565346,
+      "exactPhotoMetadata": {
+        "articleId": "birds-moorhen",
+        "scientificName": "Gallinula chloropus",
+        "taxonId": 201282,
+        "photoId": 558565346,
+        "photoSource": "https://www.inaturalist.org/photos/558565346",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Donald Davesne, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/558565346/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/558565346/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Птенец на дереве, крупный план.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "fa7675e045a6f84cc3485976b8e8acf72f8f915c80887609534cef10271f75ab",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "a6e6e6e6ece9d9ea",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-moorhen",
+        "index": 6,
+        "photoId": 558565346,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1007479,
+        "originalSHA1": "899a30eb1ddacbc3c8a3151b4a7ad78f3ed8798e",
+        "originalSHA256": "48009dff90ae5bcf844c825be71ecab33ddbccc39931b1c83e714da995652006",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 227802,
+        "derivativeSha256": "373a8bb3a42dbe5fa990bc60c0c938bcbd334a1f152c198a64ab74996bc47bf7",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "373a8bb3a42dbe5fa990bc60c0c938bcbd334a1f152c198a64ab74996bc47bf7",
+      "dHashDistances": [
+        24,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/373a8bb3a42dbe5fa990bc60c0c938bcbd334a1f152c198a64ab74996bc47bf7.webp",
+        "sha256": "373a8bb3a42dbe5fa990bc60c0c938bcbd334a1f152c198a64ab74996bc47bf7",
+        "author": "Donald Davesne / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/558565346",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/558565346/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Камышница: Птенец на дереве, крупный план.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "birds-stock-dove",
+      "photoId": 641274688,
+      "exactPhotoMetadata": {
+        "articleId": "birds-stock-dove",
+        "scientificName": "Columba oenas",
+        "taxonId": 3033,
+        "photoId": 641274688,
+        "photoSource": "https://www.inaturalist.org/photos/641274688",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ross McCallum, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/641274688/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/641274688/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Вид со спины на сидящую птицу.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a6c59a06c79c90a4033dd17b3c0502f2257b3b64d023c0cffc728249bb917007",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "1d0c8bce094b0302",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-stock-dove",
+        "index": 9,
+        "photoId": 641274688,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2039318,
+        "originalSHA1": "08509ba4a5dfad8e6cb1807b01a80e10552ab8b8",
+        "originalSHA256": "634e3b01786796d150f7cfb9fe85d5298267e6fab6ff790243412ba2e33ccdf7",
+        "previewDHashDistance": 0,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 246472,
+        "derivativeSha256": "4df2c7ba8d07f5e4e3630e3d58b22a5c7c16669d4ec77d13123279f24f6da98e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "4df2c7ba8d07f5e4e3630e3d58b22a5c7c16669d4ec77d13123279f24f6da98e",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4df2c7ba8d07f5e4e3630e3d58b22a5c7c16669d4ec77d13123279f24f6da98e.webp",
+        "sha256": "4df2c7ba8d07f5e4e3630e3d58b22a5c7c16669d4ec77d13123279f24f6da98e",
+        "author": "Ross McCallum / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/641274688",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/641274688/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клинтух: Вид со спины на сидящую птицу.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 10,
+      "articleId": "birds-stock-dove",
+      "photoId": 388581874,
+      "exactPhotoMetadata": {
+        "articleId": "birds-stock-dove",
+        "scientificName": "Columba oenas",
+        "taxonId": 3033,
+        "photoId": 388581874,
+        "photoSource": "https://www.inaturalist.org/photos/388581874",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Полина Полежанкина, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/388581874/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/388581874/original.jpg",
+        "width": 2048,
+        "height": 1825,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "description": "Птица на ветви, вид сбоку.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "adbc408f30aafde82bd7fc4d44b9c5932f2037878fc00312cff28ff1e9e5132d",
+        "previewDimensions": [
+          500,
+          446
+        ],
+        "previewDHash": "2624e236f2b00c00",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-stock-dove",
+        "index": 10,
+        "photoId": 388581874,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1623650,
+        "originalSHA1": "1bc738553844759074bcb29bb94c1dac5958cde2",
+        "originalSHA256": "1974345bccf87ac97b5f23f1410910914471dc174e8e4da4f9751eafd994d045",
+        "previewDHashDistance": 0,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          2048,
+          1825
+        ],
+        "derivativeDimensions": [
+          1600,
+          1426
+        ],
+        "derivativeBytes": 219330,
+        "derivativeSha256": "f91a6946ffd9ea6f17cb924209dcc50a9eac2e69916a40d4a1f489345f2fba74",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f91a6946ffd9ea6f17cb924209dcc50a9eac2e69916a40d4a1f489345f2fba74",
+      "dHashDistances": [
+        30,
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f91a6946ffd9ea6f17cb924209dcc50a9eac2e69916a40d4a1f489345f2fba74.webp",
+        "sha256": "f91a6946ffd9ea6f17cb924209dcc50a9eac2e69916a40d4a1f489345f2fba74",
+        "author": "Полина Полежанкина / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/388581874",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/388581874/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клинтух: Птица на ветви, вид сбоку.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 12,
+      "articleId": "birds-shoveler",
+      "photoId": 778714400,
+      "exactPhotoMetadata": {
+        "articleId": "birds-shoveler",
+        "scientificName": "Spatula clypeata",
+        "taxonId": 558438,
+        "photoId": 778714400,
+        "photoSource": "https://www.inaturalist.org/photos/778714400",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) maria_is, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/778714400/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/778714400/original.jpg",
+        "width": 2048,
+        "height": 1360,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 12,
+        "description": "Бурое оперение и широкий клюв.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "ef93a4ba978b56a3ef659003d6abd922e2286bbc084b107d81d7725f85f00301",
+        "previewDimensions": [
+          500,
+          332
+        ],
+        "previewDHash": "c83c5c1e0ce5a6c6",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-shoveler",
+        "index": 12,
+        "photoId": 778714400,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1614704,
+        "originalSHA1": "aca4c22c38b8002144c1256dcc5ddfb2a4772a4a",
+        "originalSHA256": "bd99e584eb2017e43ce12c795750c794fc82dddf0060b416712d7040bd170714",
+        "previewDHashDistance": 0,
+        "file": "inat-12.webp",
+        "originalDimensions": [
+          2048,
+          1360
+        ],
+        "derivativeDimensions": [
+          1600,
+          1063
+        ],
+        "derivativeBytes": 134604,
+        "derivativeSha256": "e974f23d1e11a6aef3c97caeca2f2528d24b0aedfc3d2c036c3004bc7f7a172c",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "e974f23d1e11a6aef3c97caeca2f2528d24b0aedfc3d2c036c3004bc7f7a172c",
+      "dHashDistances": [
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/e974f23d1e11a6aef3c97caeca2f2528d24b0aedfc3d2c036c3004bc7f7a172c.webp",
+        "sha256": "e974f23d1e11a6aef3c97caeca2f2528d24b0aedfc3d2c036c3004bc7f7a172c",
+        "author": "maria_is / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/778714400",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/778714400/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Широконоска: Бурое оперение и широкий клюв.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 15,
+      "articleId": "birds-shoveler",
+      "photoId": 342842647,
+      "exactPhotoMetadata": {
+        "articleId": "birds-shoveler",
+        "scientificName": "Spatula clypeata",
+        "taxonId": 558438,
+        "photoId": 342842647,
+        "photoSource": "https://www.inaturalist.org/photos/342842647",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/342842647/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/342842647/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Птица на воде, зелёная голова и широкий клюв.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "d1b0378f8c4388e4f107656c53c2be046840f6ca52897ac5f128dcaedadf08c9",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "938b0d9bb3f7ffff",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-shoveler",
+        "index": 15,
+        "photoId": 342842647,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1549097,
+        "originalSHA1": "63d274177a02c5ae4a93268af31d175d13a04b4c",
+        "originalSHA256": "dcfe69802bc7e9251979dd2c2b6635eedf04427dde451ada9583eb6db15a855f",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 166694,
+        "derivativeSha256": "7cd7b84fd208fb28e2375c97824bff189abda838ee4d1877cc13c8b6c75d67b7",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "7cd7b84fd208fb28e2375c97824bff189abda838ee4d1877cc13c8b6c75d67b7",
+      "dHashDistances": [
+        43,
+        34
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/7cd7b84fd208fb28e2375c97824bff189abda838ee4d1877cc13c8b6c75d67b7.webp",
+        "sha256": "7cd7b84fd208fb28e2375c97824bff189abda838ee4d1877cc13c8b6c75d67b7",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/342842647",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/342842647/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Широконоска: Птица на воде, зелёная голова и широкий клюв.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 19,
+      "articleId": "birds-wigeon",
+      "photoId": 252827295,
+      "exactPhotoMetadata": {
+        "articleId": "birds-wigeon",
+        "scientificName": "Mareca penelope",
+        "taxonId": 558441,
+        "photoId": 252827295,
+        "photoSource": "https://www.inaturalist.org/photos/252827295",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Dave, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/252827295/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/252827295/original.jpg",
+        "width": 2048,
+        "height": 1352,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "description": "Две птицы с различным оперением.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "aee480886d418bf7344a1acaaba23df534b94f6ee35bb0e4b9e10c92d622ff2f",
+        "previewDimensions": [
+          500,
+          330
+        ],
+        "previewDHash": "b2515c68e1230346",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-wigeon",
+        "index": 19,
+        "photoId": 252827295,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2301209,
+        "originalSHA1": "20009665941e9144905286d5406512be1ab540b2",
+        "originalSHA256": "2c5e68142ecd74a0b2dc4a998aa882d742fb7cfff19148482d5bf2fe2f5842ef",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          2048,
+          1352
+        ],
+        "derivativeDimensions": [
+          1600,
+          1056
+        ],
+        "derivativeBytes": 353250,
+        "derivativeSha256": "d337dfe3311cb00c3748cfca03d6dce64f413a6cbe442c130891292a28c644df",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d337dfe3311cb00c3748cfca03d6dce64f413a6cbe442c130891292a28c644df",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d337dfe3311cb00c3748cfca03d6dce64f413a6cbe442c130891292a28c644df.webp",
+        "sha256": "d337dfe3311cb00c3748cfca03d6dce64f413a6cbe442c130891292a28c644df",
+        "author": "Dave / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/252827295",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/252827295/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Свиязь: Две птицы с различным оперением.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 20,
+      "articleId": "birds-gadwall",
+      "photoId": 104221698,
+      "exactPhotoMetadata": {
+        "articleId": "birds-gadwall",
+        "scientificName": "Mareca strepera",
+        "taxonId": 558439,
+        "photoId": 104221698,
+        "photoSource": "https://www.inaturalist.org/photos/104221698",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/104221698/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/104221698/original.jpg",
+        "width": 2048,
+        "height": 1381,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "description": "Птица на воде, серовато-бурое оперение.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "fb27078cd5f55d50ac2becc9ef2dba1e091ab8a4193119f48d279443fd02dfcd",
+        "previewDimensions": [
+          500,
+          337
+        ],
+        "previewDHash": "11a8c6869686b648",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-gadwall",
+        "index": 20,
+        "photoId": 104221698,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1630245,
+        "originalSHA1": "f5f157cb5dce43727f492d53d26cfeb539e86362",
+        "originalSHA256": "c06612ae3905f0266e022201b7972aec979dd8b03f1c515a066315d5d1bb79cb",
+        "previewDHashDistance": 2,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          2048,
+          1381
+        ],
+        "derivativeDimensions": [
+          1600,
+          1079
+        ],
+        "derivativeBytes": 204432,
+        "derivativeSha256": "4c5bf7bf641d8278afa99932718a1b0605a1f0e1a2cbf5afb5a17d9cac4f1089",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "4c5bf7bf641d8278afa99932718a1b0605a1f0e1a2cbf5afb5a17d9cac4f1089",
+      "dHashDistances": [
+        40
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4c5bf7bf641d8278afa99932718a1b0605a1f0e1a2cbf5afb5a17d9cac4f1089.webp",
+        "sha256": "4c5bf7bf641d8278afa99932718a1b0605a1f0e1a2cbf5afb5a17d9cac4f1089",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/104221698",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/104221698/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Серая утка: Птица на воде, серовато-бурое оперение.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 22,
+      "articleId": "birds-gadwall",
+      "photoId": 116092130,
+      "exactPhotoMetadata": {
+        "articleId": "birds-gadwall",
+        "scientificName": "Mareca strepera",
+        "taxonId": 558439,
+        "photoId": 116092130,
+        "photoSource": "https://www.inaturalist.org/photos/116092130",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Luke, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/116092130/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/116092130/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 22,
+        "description": "Птица на камне, вид сбоку и окраска крыльев.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "42593800ce1ceb32f14e25e9944ac89648f9de4e933e961fd8c55a1c7063c1a3",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "86e6e6cb999a98d8",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-gadwall",
+        "index": 22,
+        "photoId": 116092130,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1168158,
+        "originalSHA1": "e89536a4df2007931e4aa5dd66234f9031f9a0e0",
+        "originalSHA256": "1c824b25d82da9b3ee8840047d7db37d022a07faf946b0374da8b748293037df",
+        "previewDHashDistance": 0,
+        "file": "inat-22.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 270800,
+        "derivativeSha256": "21cc651e640e438f0787a01288b98b5b28e093bee6ee2f455b5dcb9df2056af0",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "21cc651e640e438f0787a01288b98b5b28e093bee6ee2f455b5dcb9df2056af0",
+      "dHashDistances": [
+        37,
+        27
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/21cc651e640e438f0787a01288b98b5b28e093bee6ee2f455b5dcb9df2056af0.webp",
+        "sha256": "21cc651e640e438f0787a01288b98b5b28e093bee6ee2f455b5dcb9df2056af0",
+        "author": "Luke / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/116092130",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/116092130/original.jpeg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Серая утка: Птица на камне, вид сбоку и окраска крыльев.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 24,
+      "articleId": "birds-pochard",
+      "photoId": 330781096,
+      "exactPhotoMetadata": {
+        "articleId": "birds-pochard",
+        "scientificName": "Aythya ferina",
+        "taxonId": 7045,
+        "photoId": 330781096,
+        "photoSource": "https://www.inaturalist.org/photos/330781096",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/330781096/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/330781096/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 24,
+        "description": "Крупный план головы и туловища.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "52706640b0c75c568b2b5612e3b27cbf3c26dc84752d98092e6dce8169295fe3",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "8e0f869b8f8c6e96",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-pochard",
+        "index": 24,
+        "photoId": 330781096,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1177132,
+        "originalSHA1": "5363816fc72410d85411921391e23b867a42e1d0",
+        "originalSHA256": "cdb37eb0d9ff1113368d262808ff16cbbb8698ef57462f7f1a01e056deaa4031",
+        "previewDHashDistance": 0,
+        "file": "inat-24.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 221806,
+        "derivativeSha256": "994f756f9bf8fb4554939a102121ac508f03db4c667a62a8fb25051b2e3ac2a1",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "994f756f9bf8fb4554939a102121ac508f03db4c667a62a8fb25051b2e3ac2a1",
+      "dHashDistances": [
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/994f756f9bf8fb4554939a102121ac508f03db4c667a62a8fb25051b2e3ac2a1.webp",
+        "sha256": "994f756f9bf8fb4554939a102121ac508f03db4c667a62a8fb25051b2e3ac2a1",
+        "author": "Andrew Bazdyrev / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/330781096",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/330781096/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Красноголовый нырок: Крупный план головы и туловища.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 25,
+      "articleId": "birds-pochard",
+      "photoId": 98326981,
+      "exactPhotoMetadata": {
+        "articleId": "birds-pochard",
+        "scientificName": "Aythya ferina",
+        "taxonId": 7045,
+        "photoId": 98326981,
+        "photoSource": "https://www.inaturalist.org/photos/98326981",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Вячеслав Юсупов, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/98326981/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/98326981/original.jpg",
+        "width": 2048,
+        "height": 1366,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 25,
+        "description": "Птица с бурым оперением на воде.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "ce00c85a1b6ed77afb62fe591823a8cc7b016c043954f4cefe58b8b971072a74",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "2c2c86ad4d4decf8",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "birds-pochard",
+        "index": 25,
+        "photoId": 98326981,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 857240,
+        "originalSHA1": "b72a73e040582d62122fc23c72972e4b5488a984",
+        "originalSHA256": "6f1760a359d61b0c9a13b466fbec7d3d8d8d08232485e5287ac4758992ffafa7",
+        "previewDHashDistance": 0,
+        "file": "inat-25.webp",
+        "originalDimensions": [
+          2048,
+          1366
+        ],
+        "derivativeDimensions": [
+          1600,
+          1067
+        ],
+        "derivativeBytes": 276808,
+        "derivativeSha256": "dc968a66040810eb59082de2e3fcd89fe4b4dbd02790cb54a3137860022384e7",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "dc968a66040810eb59082de2e3fcd89fe4b4dbd02790cb54a3137860022384e7",
+      "dHashDistances": [
+        31,
+        21
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/dc968a66040810eb59082de2e3fcd89fe4b4dbd02790cb54a3137860022384e7.webp",
+        "sha256": "dc968a66040810eb59082de2e3fcd89fe4b4dbd02790cb54a3137860022384e7",
+        "author": "Вячеслав Юсупов / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/98326981",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/98326981/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Красноголовый нырок: Птица с бурым оперением на воде.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 29,
+      "articleId": "ru-gbif-2480500",
+      "photoId": 310107963,
+      "exactPhotoMetadata": {
+        "articleId": "ru-gbif-2480500",
+        "scientificName": "Aquila heliaca",
+        "taxonId": 5071,
+        "photoId": 310107963,
+        "photoSource": "https://www.inaturalist.org/photos/310107963",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Шальнов Кирилл, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/310107963/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/310107963/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 29,
+        "description": "Птица в полёте, вид снизу; авторская подпись сохранена.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "6af06a12336d2578ef5805c6d37a429596474a25ee664ceb4574314b48b90ee5",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "f0ec8c989890e8f0",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "ff6c855fd3e2364a370336503eddb77d403e719fa4719fd850d2fa1d5b700b3a"
+      },
+      "receipt": {
+        "articleId": "ru-gbif-2480500",
+        "index": 29,
+        "photoId": 310107963,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1113540,
+        "originalSHA1": "4812b9664bad0c991642cd92e1067a7bc1514711",
+        "originalSHA256": "4be4fe83f386bfe10b26c389d9f3837bc55e5cf10458603aa4ea7ec1a80833c2",
+        "previewDHashDistance": 0,
+        "file": "inat-29.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 44390,
+        "derivativeSha256": "ff5b4df05e16ea6cbf4e7e60e2d0208c805d9cbd926b3e9a236f653f712454cc",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "ff5b4df05e16ea6cbf4e7e60e2d0208c805d9cbd926b3e9a236f653f712454cc",
+      "dHashDistances": [],
+      "credit": {
+        "assetPath": "knowledge/photos/ff5b4df05e16ea6cbf4e7e60e2d0208c805d9cbd926b3e9a236f653f712454cc.webp",
+        "sha256": "ff5b4df05e16ea6cbf4e7e60e2d0208c805d9cbd926b3e9a236f653f712454cc",
+        "author": "Шальнов Кирилл / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/310107963",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/310107963/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Орел-могильник: Птица в полёте, вид снизу; авторская подпись сохранена.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. Bird gallery additions and first eagle cover only if individually admitted. No geographic data, no legal scope inferences; old covers retained, visible author watermark retained. No locations, source metadata upstream SHA1 unavailable. PC V1144 exact original bytes; 14 selected after independent full-image visual review. Eagle author signature retained, no crop. No location or legal conclusions.",
+  "heldIndices": {
+    "18": "Noise and soft low-contrast head detail; only one distinct wigeon photo accepted."
+  }
+}
