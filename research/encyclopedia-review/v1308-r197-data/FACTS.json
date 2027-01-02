@@ -1,0 +1,1302 @@
+{
+  "revision": 197,
+  "photos": 1380,
+  "covers": 926,
+  "factsTotal": 1685,
+  "photoCounts": {
+    "3": 178,
+    "2": 98,
+    "1": 650,
+    "0": 82
+  },
+  "photoRecords": [
+    {
+      "index": 1,
+      "articleId": "plants-ash",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-ash",
+        "scientificName": "Fraxinus excelsior",
+        "taxonId": 125440,
+        "photoId": 127782855,
+        "photoSource": "https://www.inaturalist.org/photos/127782855",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Mary E. Macaulay, P.Eng., some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/127782855/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/127782855/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Сложный лист и молодая ветвь ясеня крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "777747c4cd6bcffcf59033c44948f628fdc05591340d14c94b377cbabc1a8497",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "8cc948ead2f035b1",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-ash",
+        "index": 1,
+        "photoId": 127782855,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1269789,
+        "originalSHA1": "1729170357647edc40820fabccd63ad8e7900750",
+        "originalSHA256": "16244093e11d430d9bf750281ec97a980846345eac1c3245f50457ad6f5c241e",
+        "previewDHashDistance": 0,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 483892,
+        "derivativeSha256": "778f12d5481fc3ee82b86a297ead512873dec5522ad0182bd6022158015c34ee",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "778f12d5481fc3ee82b86a297ead512873dec5522ad0182bd6022158015c34ee",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/778f12d5481fc3ee82b86a297ead512873dec5522ad0182bd6022158015c34ee.webp",
+        "sha256": "778f12d5481fc3ee82b86a297ead512873dec5522ad0182bd6022158015c34ee",
+        "author": "Mary E. Macaulay, P.Eng. / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/127782855",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/127782855/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ясень обыкновенный: Сложный лист и молодая ветвь ясеня крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "plants-ash",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-ash",
+        "scientificName": "Fraxinus excelsior",
+        "taxonId": 125440,
+        "photoId": 117458227,
+        "photoSource": "https://www.inaturalist.org/photos/117458227",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/117458227/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/117458227/original.jpeg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Ветка ясеня с тёмными почками.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "2af0f331b03a98634d885fedf008013f71e106ecf05e46249a89dc9fb441d192",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "90d31e7863431919",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-ash",
+        "index": 3,
+        "photoId": 117458227,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 253344,
+        "originalSHA1": "3f3899336f4a7a9e9b030e79fdce21fd8c6ecd6a",
+        "originalSHA256": "09d35055d09862499dc32abe7d00e1b656b3c5cdff6c61cb4397244a2c53fc4b",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 71522,
+        "derivativeSha256": "87a2e355832fbec479eed298cd5353346a90aaa83b0744a9aacebdb80eebc047",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "87a2e355832fbec479eed298cd5353346a90aaa83b0744a9aacebdb80eebc047",
+      "dHashDistances": [
+        29,
+        28
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/87a2e355832fbec479eed298cd5353346a90aaa83b0744a9aacebdb80eebc047.webp",
+        "sha256": "87a2e355832fbec479eed298cd5353346a90aaa83b0744a9aacebdb80eebc047",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/117458227",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/117458227/original.jpeg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Ясень обыкновенный: Ветка ясеня с тёмными почками.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 5,
+      "articleId": "plants-fireweed",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-fireweed",
+        "scientificName": "Chamaenerion angustifolium",
+        "taxonId": 564969,
+        "photoId": 271082135,
+        "photoSource": "https://www.inaturalist.org/photos/271082135",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/271082135/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/271082135/original.jpg",
+        "width": 2048,
+        "height": 1371,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 5,
+        "description": "Отдельный цветок иван-чая крупным планом.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "ca21f67245bf6ea7d1d4e48a82c9180823c01665e5b729bbb9605d68e0d0e865",
+        "previewDimensions": [
+          500,
+          335
+        ],
+        "previewDHash": "6ce4e471f2e868c8",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-fireweed",
+        "index": 5,
+        "photoId": 271082135,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1080017,
+        "originalSHA1": "85c0befa9f5dd6cb312081e2dfa332a0f1214fd8",
+        "originalSHA256": "2d6ba97f61a5badae916631ec3826955a55a0ca59b4b93e7a35f616068db0985",
+        "previewDHashDistance": 0,
+        "file": "inat-05.webp",
+        "originalDimensions": [
+          2048,
+          1371
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 156522,
+        "derivativeSha256": "3a18d960b8f6a414e2b215a2d8aaf2ce24dff91e7b69900a6dd0054b6d757b77",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "3a18d960b8f6a414e2b215a2d8aaf2ce24dff91e7b69900a6dd0054b6d757b77",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/3a18d960b8f6a414e2b215a2d8aaf2ce24dff91e7b69900a6dd0054b6d757b77.webp",
+        "sha256": "3a18d960b8f6a414e2b215a2d8aaf2ce24dff91e7b69900a6dd0054b6d757b77",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/271082135",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/271082135/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Иван-чай узколистный: Отдельный цветок иван-чая крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "plants-fireweed",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-fireweed",
+        "scientificName": "Chamaenerion angustifolium",
+        "taxonId": 564969,
+        "photoId": 123788,
+        "photoSource": "https://www.inaturalist.org/photos/123788",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ken-ichi Ueda, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/123788/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/123788/original.jpg",
+        "width": 2048,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Общий вид группы растений с соцветиями.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "cb86ff1d3b9fe9ea0d5ae452d35ecb956ae59e42ee7b97b886b31bf42878e9f1",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "2e0a30e409310b01",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-fireweed",
+        "index": 6,
+        "photoId": 123788,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2713819,
+        "originalSHA1": "20881d412a7b118e235c4e0c5d2eb7eec565aa49",
+        "originalSHA256": "87bc1d90fb0f46de400311df0df91e468134d365407b7ab58f168e0eb30f9dde",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          2048,
+          2048
+        ],
+        "derivativeDimensions": [
+          1440,
+          1440
+        ],
+        "derivativeBytes": 493088,
+        "derivativeSha256": "4e6a408186627a7b7f79664dbc4b059e62a4881072c18a17057abe95a9447e77",
+        "quality": 86,
+        "edge": 1440
+      },
+      "newSHA256": "4e6a408186627a7b7f79664dbc4b059e62a4881072c18a17057abe95a9447e77",
+      "dHashDistances": [
+        31,
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4e6a408186627a7b7f79664dbc4b059e62a4881072c18a17057abe95a9447e77.webp",
+        "sha256": "4e6a408186627a7b7f79664dbc4b059e62a4881072c18a17057abe95a9447e77",
+        "author": "Ken-ichi Ueda / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/123788",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/123788/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Иван-чай узколистный: Общий вид группы растений с соцветиями.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 9,
+      "articleId": "plants-reed",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-reed",
+        "scientificName": "Phragmites australis",
+        "taxonId": 64237,
+        "photoId": 366122599,
+        "photoSource": "https://www.inaturalist.org/photos/366122599",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Stanislav Murashkin, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/366122599/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/366122599/original.jpg",
+        "width": 2048,
+        "height": 1733,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 9,
+        "description": "Группа стеблей тростника, общий вид.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b3912f444988555ea3384590497bcdb08eb02223b99a4c6682ba3e0ac80eb05e",
+        "previewDimensions": [
+          500,
+          423
+        ],
+        "previewDHash": "929280d0b8a1a392",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-reed",
+        "index": 9,
+        "photoId": 366122599,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2615858,
+        "originalSHA1": "324d8809bf72023160c261b5c839b82514401b4e",
+        "originalSHA256": "007b22081a1ef00390c7ef8029be9c58dce15157fbee2ccac0b58d143040cb9d",
+        "previewDHashDistance": 1,
+        "file": "inat-09.webp",
+        "originalDimensions": [
+          2048,
+          1733
+        ],
+        "derivativeDimensions": [
+          1280,
+          1083
+        ],
+        "derivativeBytes": 486682,
+        "derivativeSha256": "c4d993dba878524b1a61b00afc6520ee3853f24e6954a392b9eacd1305b3e58a",
+        "quality": 84,
+        "edge": 1280
+      },
+      "newSHA256": "c4d993dba878524b1a61b00afc6520ee3853f24e6954a392b9eacd1305b3e58a",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c4d993dba878524b1a61b00afc6520ee3853f24e6954a392b9eacd1305b3e58a.webp",
+        "sha256": "c4d993dba878524b1a61b00afc6520ee3853f24e6954a392b9eacd1305b3e58a",
+        "author": "Stanislav Murashkin / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/366122599",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/366122599/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Тростник обыкновенный: Группа стеблей тростника, общий вид.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 10,
+      "articleId": "plants-reed",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-reed",
+        "scientificName": "Phragmites australis",
+        "taxonId": 64237,
+        "photoId": 344497141,
+        "photoSource": "https://www.inaturalist.org/photos/344497141",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Donald Davesne, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/344497141/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/344497141/original.jpg",
+        "width": 2048,
+        "height": 1362,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 10,
+        "description": "Метёлки тростника крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "1474481ef12cda94af495e3b170d7576c27009165d1762e9e7735f1c3103bac7",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "64753abd94d24931",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-reed",
+        "index": 10,
+        "photoId": 344497141,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1652965,
+        "originalSHA1": "28fb129452de2a0cb865cd1e975d43e55051abe7",
+        "originalSHA256": "3caaf342a1da298bb355d14e844c4dc16febc54259fc7d2d36f719c354570db1",
+        "previewDHashDistance": 0,
+        "file": "inat-10.webp",
+        "originalDimensions": [
+          2048,
+          1362
+        ],
+        "derivativeDimensions": [
+          1600,
+          1064
+        ],
+        "derivativeBytes": 480274,
+        "derivativeSha256": "42559759b99799718fe7fa6c00854c54dc52f190801d08dd24ca5411419d4f66",
+        "quality": 88,
+        "edge": 1600
+      },
+      "newSHA256": "42559759b99799718fe7fa6c00854c54dc52f190801d08dd24ca5411419d4f66",
+      "dHashDistances": [
+        24,
+        41
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/42559759b99799718fe7fa6c00854c54dc52f190801d08dd24ca5411419d4f66.webp",
+        "sha256": "42559759b99799718fe7fa6c00854c54dc52f190801d08dd24ca5411419d4f66",
+        "author": "Donald Davesne / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/344497141",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/344497141/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Тростник обыкновенный: Метёлки тростника крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 15,
+      "articleId": "plants-downy-birch",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-downy-birch",
+        "scientificName": "Betula pubescens",
+        "taxonId": 119061,
+        "photoId": 392277705,
+        "photoSource": "https://www.inaturalist.org/photos/392277705",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Roman A. Lagazyuk (Роман А. Лагазюк), some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/392277705/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/392277705/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 15,
+        "description": "Листья берёзы крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "39804fd677d68007514f151b14b1a50d39010b03fdc0faa08aea8dc29ccc37cb",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "e0d992d03c3417ff",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-downy-birch",
+        "index": 15,
+        "photoId": 392277705,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1836245,
+        "originalSHA1": "5d0dcdc54b38968e7ee8471ca1d5d92dfeddb60e",
+        "originalSHA256": "c1823c364fcafafc0ad3794128bca9171bd3d3dd7fc47589cfbb70bf3a6607fe",
+        "previewDHashDistance": 0,
+        "file": "inat-15.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 224092,
+        "derivativeSha256": "0ea0706525e43c045fa07461e4abc71f46090b4d8bcb2c7bf3a1af9a8a319835",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "0ea0706525e43c045fa07461e4abc71f46090b4d8bcb2c7bf3a1af9a8a319835",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/0ea0706525e43c045fa07461e4abc71f46090b4d8bcb2c7bf3a1af9a8a319835.webp",
+        "sha256": "0ea0706525e43c045fa07461e4abc71f46090b4d8bcb2c7bf3a1af9a8a319835",
+        "author": "Roman A. Lagazyuk (Роман А. Лагазюк) / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/392277705",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/392277705/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Берёза пушистая: Листья берёзы крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 19,
+      "articleId": "plants-grey-alder",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-grey-alder",
+        "scientificName": "Alnus incana",
+        "taxonId": 75377,
+        "photoId": 62619126,
+        "photoSource": "https://www.inaturalist.org/photos/62619126",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/62619126/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/62619126/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 19,
+        "description": "Свисающая серёжка ольхи крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "a18a84f8740bbe63e0582fb4502171a4de42416fe3228319a56b6987ee04e4a8",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "cd8e8b8f8d8d8e4c",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-grey-alder",
+        "index": 19,
+        "photoId": 62619126,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 844244,
+        "originalSHA1": "aa87912045eb5f3b654c1dc334e38c5b0c18ac7a",
+        "originalSHA256": "6ad8f18fc0950c4408d66f08a318cefc06b3f2eb38f08811ddc1790f7311fae8",
+        "previewDHashDistance": 0,
+        "file": "inat-19.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 233742,
+        "derivativeSha256": "a48211654c25e918b84775ffda24209c1b3e47663e8720f631fa3cd6f20d7ab8",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "a48211654c25e918b84775ffda24209c1b3e47663e8720f631fa3cd6f20d7ab8",
+      "dHashDistances": [
+        23
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/a48211654c25e918b84775ffda24209c1b3e47663e8720f631fa3cd6f20d7ab8.webp",
+        "sha256": "a48211654c25e918b84775ffda24209c1b3e47663e8720f631fa3cd6f20d7ab8",
+        "author": "Sandy Wolkenberg / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/62619126",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/62619126/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ольха серая: Свисающая серёжка ольхи крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 20,
+      "articleId": "plants-grey-alder",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-grey-alder",
+        "scientificName": "Alnus incana",
+        "taxonId": 75377,
+        "photoId": 289025356,
+        "photoSource": "https://www.inaturalist.org/photos/289025356",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Михаил Языков, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/289025356/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/289025356/original.jpeg",
+        "width": 2048,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 20,
+        "description": "Листья ольхи на молодой ветви.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "b4e6f4d1e76da05aa367002be77ee6da1efa0261308d5f836e593cc9a7462438",
+        "previewDimensions": [
+          500,
+          500
+        ],
+        "previewDHash": "7b7e97c8cc6ed14e",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-grey-alder",
+        "index": 20,
+        "photoId": 289025356,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3168556,
+        "originalSHA1": "0458d6bd73b112a266df55fdfd97006e3fa32911",
+        "originalSHA256": "79d2d5ddcddb2adb25bd2b9821c02dd71c4ec0481e14b79fced8f4a007091cd6",
+        "previewDHashDistance": 0,
+        "file": "inat-20.webp",
+        "originalDimensions": [
+          2048,
+          2048
+        ],
+        "derivativeDimensions": [
+          1600,
+          1600
+        ],
+        "derivativeBytes": 495304,
+        "derivativeSha256": "4c93766f53e36a8a05c47b6565773f9fb42fb4e6b1f734e3704441525d6f4fcb",
+        "quality": 86,
+        "edge": 1600
+      },
+      "newSHA256": "4c93766f53e36a8a05c47b6565773f9fb42fb4e6b1f734e3704441525d6f4fcb",
+      "dHashDistances": [
+        25,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/4c93766f53e36a8a05c47b6565773f9fb42fb4e6b1f734e3704441525d6f4fcb.webp",
+        "sha256": "4c93766f53e36a8a05c47b6565773f9fb42fb4e6b1f734e3704441525d6f4fcb",
+        "author": "Михаил Языков / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/289025356",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/289025356/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ольха серая: Листья ольхи на молодой ветви.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 23,
+      "articleId": "plants-black-alder",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-black-alder",
+        "scientificName": "Alnus glutinosa",
+        "taxonId": 966205,
+        "photoId": 204625600,
+        "photoSource": "https://www.inaturalist.org/photos/204625600",
+        "photoLicenseCode": "cc-by-sa",
+        "attribution": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/204625600/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/204625600/original.jpg",
+        "width": 2048,
+        "height": 1371,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 23,
+        "description": "Созревшее соплодие чёрной ольхи крупным планом.",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "previewSHA256": "56c11cd18a50f8334e0b4dc202acc8e4857b1c93c2dd02c29843ce25f90c1d64",
+        "previewDimensions": [
+          500,
+          335
+        ],
+        "previewDHash": "f199080c0e0e8be3",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-black-alder",
+        "index": 23,
+        "photoId": 204625600,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1291303,
+        "originalSHA1": "df9e478acb6b46280877b3b709810867122d581d",
+        "originalSHA256": "2fd0e01d1ba13beb755d30db46afd6ccd81d00b92688373ee24d2e029cf56f4c",
+        "previewDHashDistance": 0,
+        "file": "inat-23.webp",
+        "originalDimensions": [
+          2048,
+          1371
+        ],
+        "derivativeDimensions": [
+          1600,
+          1071
+        ],
+        "derivativeBytes": 236090,
+        "derivativeSha256": "f65d83272a0b69094083d8dbc439f697e433302a25096851ef8a33f1a2376534",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "f65d83272a0b69094083d8dbc439f697e433302a25096851ef8a33f1a2376534",
+      "dHashDistances": [
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/f65d83272a0b69094083d8dbc439f697e433302a25096851ef8a33f1a2376534.webp",
+        "sha256": "f65d83272a0b69094083d8dbc439f697e433302a25096851ef8a33f1a2376534",
+        "author": "Douglas Goldman / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/204625600",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/204625600/original.jpg",
+        "license": "CC-BY-SA-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "description": "Ольха чёрная: Созревшее соплодие чёрной ольхи крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 25,
+      "articleId": "plants-black-alder",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-black-alder",
+        "scientificName": "Alnus glutinosa",
+        "taxonId": 966205,
+        "photoId": 299935449,
+        "photoSource": "https://www.inaturalist.org/photos/299935449",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/299935449/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/299935449/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 25,
+        "description": "Лист чёрной ольхи, вид сверху.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "32399601af538903a048e942ebf4b8008cb652946852060585436e5d41485a56",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "330314482094b838",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-black-alder",
+        "index": 25,
+        "photoId": 299935449,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 919968,
+        "originalSHA1": "b0263620f73273a3c689a6ec4aaa70326e666b49",
+        "originalSHA256": "d5133eb4f9d5dae30d3631811da1e3e1495e0e2697e0e663f7dc333243de84f1",
+        "previewDHashDistance": 0,
+        "file": "inat-25.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 240038,
+        "derivativeSha256": "34a914e8bd9cb67ce4c8ea4458bbea0ce7cf8da2815dd597941b48d04d654fbe",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "34a914e8bd9cb67ce4c8ea4458bbea0ce7cf8da2815dd597941b48d04d654fbe",
+      "dHashDistances": [
+        31,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/34a914e8bd9cb67ce4c8ea4458bbea0ce7cf8da2815dd597941b48d04d654fbe.webp",
+        "sha256": "34a914e8bd9cb67ce4c8ea4458bbea0ce7cf8da2815dd597941b48d04d654fbe",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/299935449",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/299935449/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Ольха чёрная: Лист чёрной ольхи, вид сверху.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 27,
+      "articleId": "plants-goat-willow",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-goat-willow",
+        "scientificName": "Salix caprea",
+        "taxonId": 55846,
+        "photoId": 684392833,
+        "photoSource": "https://www.inaturalist.org/photos/684392833",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Екатерина Гущина, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/684392833/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/684392833/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 27,
+        "description": "Листья ивы козьей крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "005a26e222f853a1f2566367fe269ca12bbaace482bef094360dc2c4b6ad8ecb",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "e6ddd3d1cd4b4979",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-goat-willow",
+        "index": 27,
+        "photoId": 684392833,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2450929,
+        "originalSHA1": "ca72c182556dd294910d11e2197787c08fcf29e2",
+        "originalSHA256": "b2f74879b164c47dca5a580a227a0c640b50226f3b410ae2fc1bcc2b0f225537",
+        "previewDHashDistance": 0,
+        "file": "inat-27.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 396752,
+        "derivativeSha256": "cd71f0dcf6bbaa14e8b0b3c3e2300380cce97a57b06cc7f19772ff81ce064cd1",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "cd71f0dcf6bbaa14e8b0b3c3e2300380cce97a57b06cc7f19772ff81ce064cd1",
+      "dHashDistances": [
+        36
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/cd71f0dcf6bbaa14e8b0b3c3e2300380cce97a57b06cc7f19772ff81ce064cd1.webp",
+        "sha256": "cd71f0dcf6bbaa14e8b0b3c3e2300380cce97a57b06cc7f19772ff81ce064cd1",
+        "author": "Екатерина Гущина / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/684392833",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/684392833/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ива козья: Листья ивы козьей крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 28,
+      "articleId": "plants-goat-willow",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-goat-willow",
+        "scientificName": "Salix caprea",
+        "taxonId": 55846,
+        "photoId": 6815854,
+        "photoSource": "https://www.inaturalist.org/photos/6815854",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Dilrukshan Priyantha Wijesinghe, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/6815854/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/6815854/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 28,
+        "description": "Соцветия ивы козьей крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "0818f794c3d21212e53ab5d55f510e9309f6b48fe2865a81ee83765322148ce0",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "b4cce86e24949237",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-goat-willow",
+        "index": 28,
+        "photoId": 6815854,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1919406,
+        "originalSHA1": "03720285468cc7105ee389f4d590074dbe81198a",
+        "originalSHA256": "b97a0532b4ce5e61f95696171d5e779cafb2b173b14e10a980fd2422fb5335fc",
+        "previewDHashDistance": 0,
+        "file": "inat-28.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 205656,
+        "derivativeSha256": "84679e70cc9889abaf97f5457a3e07c1e8b449216bb12f4a0553dd8a2d0da456",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "84679e70cc9889abaf97f5457a3e07c1e8b449216bb12f4a0553dd8a2d0da456",
+      "dHashDistances": [
+        34,
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/84679e70cc9889abaf97f5457a3e07c1e8b449216bb12f4a0553dd8a2d0da456.webp",
+        "sha256": "84679e70cc9889abaf97f5457a3e07c1e8b449216bb12f4a0553dd8a2d0da456",
+        "author": "Dilrukshan Priyantha Wijesinghe / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/6815854",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/6815854/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Ива козья: Соцветия ивы козьей крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 31,
+      "articleId": "plants-hepatica",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-hepatica",
+        "scientificName": "Hepatica nobilis",
+        "taxonId": 639660,
+        "photoId": 482801531,
+        "photoSource": "https://www.inaturalist.org/photos/482801531",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) mnauky, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/482801531/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/482801531/original.jpg",
+        "width": 1542,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 31,
+        "description": "Светлые цветки печёночницы и окружающая листва.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "9596fbd4b3b01f8b6bbe6701e5b341d18afc61de8d65f0aac67f393771b59d2a",
+        "previewDimensions": [
+          376,
+          500
+        ],
+        "previewDHash": "c8e3ec9cce8f0d2c",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-hepatica",
+        "index": 31,
+        "photoId": 482801531,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1160024,
+        "originalSHA1": "211bac4ca2ef0ec5cf02d76dd06decb891c23f8d",
+        "originalSHA256": "6f9e9c5c1da1cd4552905874ea73a67fee559fb3fce537db4cf02b539cd48a63",
+        "previewDHashDistance": 0,
+        "file": "inat-31.webp",
+        "originalDimensions": [
+          1542,
+          2048
+        ],
+        "derivativeDimensions": [
+          1205,
+          1600
+        ],
+        "derivativeBytes": 287898,
+        "derivativeSha256": "cd43169bb4c782a128761d1065b52927498f3dcb9bcd83fbd6b4ac7b7f95a74a",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "cd43169bb4c782a128761d1065b52927498f3dcb9bcd83fbd6b4ac7b7f95a74a",
+      "dHashDistances": [
+        31
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/cd43169bb4c782a128761d1065b52927498f3dcb9bcd83fbd6b4ac7b7f95a74a.webp",
+        "sha256": "cd43169bb4c782a128761d1065b52927498f3dcb9bcd83fbd6b4ac7b7f95a74a",
+        "author": "mnauky / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/482801531",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/482801531/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Печёночница благородная: Светлые цветки печёночницы и окружающая листва.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 32,
+      "articleId": "plants-red-clover",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-red-clover",
+        "scientificName": "Trifolium pratense",
+        "taxonId": 51875,
+        "photoId": 55619862,
+        "photoSource": "https://www.inaturalist.org/photos/55619862",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/55619862/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/55619862/original.jpeg",
+        "width": 1152,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 32,
+        "description": "Соцветие лугового клевера и листья.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "51e238b674bfd4b7de612c670833fa3807a038a8de462506bcdffcb20d515b6f",
+        "previewDimensions": [
+          281,
+          500
+        ],
+        "previewDHash": "494b32d694771227",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-red-clover",
+        "index": 32,
+        "photoId": 55619862,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1402049,
+        "originalSHA1": "554f762ec57ee92ef6a65fc6064033586e5dc15e",
+        "originalSHA256": "357bee0684d3fbdd3cdde920745c56c90c2f4f22ca7c108633aeb5395e4de9b9",
+        "previewDHashDistance": 1,
+        "file": "inat-32.webp",
+        "originalDimensions": [
+          1152,
+          2048
+        ],
+        "derivativeDimensions": [
+          900,
+          1600
+        ],
+        "derivativeBytes": 162210,
+        "derivativeSha256": "04d523da5035e5325001c2aba619d7b2af1cd1fd6587cac757ce8088753b2ded",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "04d523da5035e5325001c2aba619d7b2af1cd1fd6587cac757ce8088753b2ded",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/04d523da5035e5325001c2aba619d7b2af1cd1fd6587cac757ce8088753b2ded.webp",
+        "sha256": "04d523da5035e5325001c2aba619d7b2af1cd1fd6587cac757ce8088753b2ded",
+        "author": "Tom Norton / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/55619862",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/55619862/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клевер луговой: Соцветие лугового клевера и листья.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 34,
+      "articleId": "plants-red-clover",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-red-clover",
+        "scientificName": "Trifolium pratense",
+        "taxonId": 51875,
+        "photoId": 458215806,
+        "photoSource": "https://www.inaturalist.org/photos/458215806",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Tom Scavo, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/458215806/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/458215806/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 34,
+        "description": "Несколько цветущих растений лугового клевера, общий план.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "844f369a424750c19dcc932562ab0576f787ebda2a95ea0b6502c0592c09d4e3",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "1b536612bcc2e1cd",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-red-clover",
+        "index": 34,
+        "photoId": 458215806,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1600037,
+        "originalSHA1": "ee20195327ec908e9bd0a169d568cf3be7914a10",
+        "originalSHA256": "f7d4035b778c691554ad66bad353881025b2c53358e798225dc543a0e81b464e",
+        "previewDHashDistance": 1,
+        "file": "inat-34.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          960,
+          1280
+        ],
+        "derivativeBytes": 487790,
+        "derivativeSha256": "b062f1bfabc6b394ae53c24bf657a2eaabc952cc4840bd834996537e550855e2",
+        "quality": 86,
+        "edge": 1280
+      },
+      "newSHA256": "b062f1bfabc6b394ae53c24bf657a2eaabc952cc4840bd834996537e550855e2",
+      "dHashDistances": [
+        41,
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b062f1bfabc6b394ae53c24bf657a2eaabc952cc4840bd834996537e550855e2.webp",
+        "sha256": "b062f1bfabc6b394ae53c24bf657a2eaabc952cc4840bd834996537e550855e2",
+        "author": "Tom Scavo / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/458215806",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/458215806/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клевер луговой: Несколько цветущих растений лугового клевера, общий план.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 38,
+      "articleId": "plants-white-clover",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-white-clover",
+        "scientificName": "Trifolium repens",
+        "taxonId": 55745,
+        "photoId": 35104390,
+        "photoSource": "https://www.inaturalist.org/photos/35104390",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Leila Dasher, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/35104390/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/35104390/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 38,
+        "description": "Листья и отдельное светлое соцветие белого клевера.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "85aa94bded35801e931e521dbaa571b8e04b23bdff57f3cf287ba4430cdd6278",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "42431c5af3f7975f",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-white-clover",
+        "index": 38,
+        "photoId": 35104390,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 975895,
+        "originalSHA1": "16ddad8ec0b76beae027b1d0ba204d68b3f2ef77",
+        "originalSHA256": "299489794c69f4acf05893b0abbb47007853bc199db04682db6f86b673cc5a67",
+        "previewDHashDistance": 0,
+        "file": "inat-38.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 261822,
+        "derivativeSha256": "d37efca7f7f97a176c71e2b5d27ee461c15a15675c7cfe31e4f248630480dec6",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "d37efca7f7f97a176c71e2b5d27ee461c15a15675c7cfe31e4f248630480dec6",
+      "dHashDistances": [
+        30
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/d37efca7f7f97a176c71e2b5d27ee461c15a15675c7cfe31e4f248630480dec6.webp",
+        "sha256": "d37efca7f7f97a176c71e2b5d27ee461c15a15675c7cfe31e4f248630480dec6",
+        "author": "Leila Dasher / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/35104390",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/35104390/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клевер ползучий: Листья и отдельное светлое соцветие белого клевера.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 39,
+      "articleId": "plants-white-clover",
+      "sourceType": "iNaturalist",
+      "exactPhotoMetadata": {
+        "articleId": "plants-white-clover",
+        "scientificName": "Trifolium repens",
+        "taxonId": 55745,
+        "photoId": 77103478,
+        "photoSource": "https://www.inaturalist.org/photos/77103478",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Sandy Wolkenberg, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/77103478/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/77103478/original.jpg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 39,
+        "description": "Крупный план белого соцветия и листьев клевера.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "7fc475e7f294d81465e6e16dce1fd438d477b9c46136c0f6254082d1488e6177",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "379df9f9c3a5a248",
+        "photoSourceMetadata": "Exact prior research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "39d3def35c8c00f1b33fb451bdeeac690db3b4240967d10dcf92040d4f89f032"
+      },
+      "receipt": {
+        "articleId": "plants-white-clover",
+        "index": 39,
+        "photoId": 77103478,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 846407,
+        "originalSHA1": "2caa6a2c4414ba995d1a64474a3c4ecec9dc208e",
+        "originalSHA256": "5b317d0fd902bfcff3735afc563b508b4eff5549028f699f703ed6283a4e9863",
+        "previewDHashDistance": 0,
+        "file": "inat-39.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 196642,
+        "derivativeSha256": "51f4475054b37c864acc45d88c808c8221dc044034bfedc34bc256eddb18b010",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "51f4475054b37c864acc45d88c808c8221dc044034bfedc34bc256eddb18b010",
+      "dHashDistances": [
+        27,
+        33
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/51f4475054b37c864acc45d88c808c8221dc044034bfedc34bc256eddb18b010.webp",
+        "sha256": "51f4475054b37c864acc45d88c808c8221dc044034bfedc34bc256eddb18b010",
+        "author": "Sandy Wolkenberg / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/77103478",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/77103478/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Клевер ползучий: Крупный план белого соцветия и листьев клевера.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "held": {},
+  "note": "Independent normalized original contact-sheet review of 18 plant candidates, all accepted. All earlier images, facts, statuses, and attribution preserved; no geography or identification for consumption."
+}
