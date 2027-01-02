@@ -1,0 +1,138 @@
+{
+  "revision": 154,
+  "changes": [
+    {
+      "id": "guides-photo-scale",
+      "category": "GUIDES",
+      "primaryEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/articles/wwphotography.htm"
+        }
+      ],
+      "allEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/articles/wwphotography.htm"
+        },
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://photarch.com/method/guides/scale-in-artefact-photography"
+        }
+      ],
+      "bodySHA256": "1ff39b8eb2d449e2d0cf508e80eedc6e59dcac1f4e58a6fae52bdec1a7aa1102",
+      "oldBodySHA256": "07bc3982f2f2b5814a151258dce65f14d20ed6b4daf2097722bdbff2f0409138"
+    },
+    {
+      "id": "guides-photo-light",
+      "category": "GUIDES",
+      "primaryEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/articles/wwphotography.htm"
+        }
+      ],
+      "allEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2026-12-27",
+          "sourceUrl": "https://www.nps.gov/articles/wwphotography.htm"
+        },
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/how-to-grow-your-garden-photography-skills"
+        }
+      ],
+      "bodySHA256": "d1dca117e77ce15389f7d8a09b627fd28317142a5957b679fec11a599229d731",
+      "oldBodySHA256": "775beafd6e9d10a25aabcb12d6877d22623b0e25b9056be3711d765ce9de274b"
+    },
+    {
+      "id": "guides-waste-pack",
+      "category": "GUIDES",
+      "primaryEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://lnt.org/why/7-principles/dispose-of-waste-properly/"
+        }
+      ],
+      "allEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://lnt.org/why/7-principles/dispose-of-waste-properly/"
+        }
+      ],
+      "bodySHA256": "de25353526a47327f47b2e75eaad2b318d833ca6b84cc0e918cacec5e17da228",
+      "oldBodySHA256": "cdadb5bab1a2806cec140321e41ec0531aca54e44edb911dca13e9a7d0ef9b76"
+    },
+    {
+      "id": "guides-gear-drying",
+      "category": "GUIDES",
+      "primaryEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://www.rei.com/learn/expert-advice/how-to-store-a-sleeping-bag.html"
+        }
+      ],
+      "allEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://www.rei.com/learn/expert-advice/how-to-store-a-sleeping-bag.html"
+        }
+      ],
+      "bodySHA256": "cecb2aed992801faaecbaf9c10403702bbba30d93e6259e92ff673974a927bfa",
+      "oldBodySHA256": "b8a46a74613429416cc1e4bb80acdb34ef5ac54d5a6e38bd66d02fd6a6eb57f0"
+    },
+    {
+      "id": "guides-trip-budget",
+      "category": "GUIDES",
+      "primaryEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://extension.illinois.edu/sites/default/files/travel_spending_plan.pdf"
+        }
+      ],
+      "allEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://extension.illinois.edu/sites/default/files/travel_spending_plan.pdf"
+        }
+      ],
+      "bodySHA256": "edf41411865d65864eb558e78a79da84f79c115c824dfc0e5b57ff2f019d6680",
+      "oldBodySHA256": "bf7df8236b3530852b8ec3a58b8a462755a070bf9b19f1f811c667609892104a"
+    },
+    {
+      "id": "guides-field-log-quality",
+      "category": "GUIDES",
+      "primaryEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://biology.kenyon.edu/courses/biol229/FieldNotebook2010.pdf"
+        }
+      ],
+      "allEvidence": [
+        {
+          "kind": "SAFETY_GUIDANCE",
+          "checkedOn": "2027-01-02",
+          "sourceUrl": "https://biology.kenyon.edu/courses/biol229/FieldNotebook2010.pdf"
+        }
+      ],
+      "bodySHA256": "20a8b3f6a755f6584bcec0bc51be11a2db43e446779a2dee93761eb5bad8a2c2",
+      "oldBodySHA256": "270629d3eab3fa8cf5988cc71722dd83aaa4acfb2c6d4a571ed4b7afca872d4d"
+    }
+  ],
+  "factsTotal": 1338,
+  "photoRecords": 1158,
+  "scope": "Six independent practical guide content expansions; original limits and official primary sources retained, one exact evidence kind per card, source registry revision-bound. Unavailable UNESCO PDF not used; PHOTARCH direct page confirms scale limitation."
+}
