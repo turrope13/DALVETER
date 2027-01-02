@@ -1,0 +1,20 @@
+{
+  "revision": 154,
+  "baseRevision": 154,
+  "baseCommit": "89dffe1af1ba91d3c5725880c51c8abd7f7e8e3c",
+  "sha256": "1bcd5dc615595ae9a3954e51f005108984f4b1bc662f6d7a9402c16f3c926f3c",
+  "size": 7917,
+  "oldSha256": {
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002PresentationV438Test.kt": "52cf41ae8cea836d0a537b2be00acbc8cfe8247d9ff04de7a81fabdb18733eca"
+  },
+  "newSha256": {
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002PresentationV438Test.kt": "fe65eb0f6af6c40f614a73100e85765587c57f329f570b1a44322651261fa8ed"
+  },
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 7917,
+      "sha256": "1bcd5dc615595ae9a3954e51f005108984f4b1bc662f6d7a9402c16f3c926f3c"
+    }
+  ]
+}

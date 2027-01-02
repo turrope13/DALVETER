@@ -1,0 +1,9 @@
+{
+  "testOnly": true,
+  "old": {
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002PresentationV438Test.kt": "52cf41ae8cea836d0a537b2be00acbc8cfe8247d9ff04de7a81fabdb18733eca"
+  },
+  "new": {
+    "app/src/test/java/ru/dikora/app/data/knowledge/EncyclopediaA002PresentationV438Test.kt": "fe65eb0f6af6c40f614a73100e85765587c57f329f570b1a44322651261fa8ed"
+  }
+}
