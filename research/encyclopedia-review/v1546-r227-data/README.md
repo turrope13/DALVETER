@@ -1,0 +1,1 @@
+R227 candidate: ten original PC-sourced plant photos, exact licensed metadata, old gallery comparison and independent visual review; three lower-quality candidates rejected. 1499 distinct photos, 239 complete galleries, 2064 unchanged domain bindings, local 7/7 route checks. No APK.
