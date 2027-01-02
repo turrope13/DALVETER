@@ -1,0 +1,142 @@
+{
+  "revision": 231,
+  "facts": [
+    {
+      "articleId": "fungi-yellow-stainer",
+      "scientificName": "Agaricus xanthodermus",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шляпка сначала округлая и выпуклая, позднее становится почти плоской; цвет от белого до светло-охристого.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Agaricus-xanthodermus/",
+      "sourceSha256": "25b37a14dbd72c251c32b391d2cd55c0ed6e32abb87d7d8bcab3ea46812034d1",
+      "evidenceMarker": "v mládí často oble válcovitý a na temeni zploštělý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-yellow-stainer",
+      "scientificName": "Agaricus xanthodermus",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 50–150 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Agaricus-xanthodermus/",
+      "sourceSha256": "25b37a14dbd72c251c32b391d2cd55c0ed6e32abb87d7d8bcab3ea46812034d1",
+      "evidenceMarker": "Klobouk je široký 50–150 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-clouded-agaric",
+      "scientificName": "Clitocybe nebularis",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Мясистая шляпка сероватых оттенков, поверхность сухая и матовая.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Clitocybe-nebularis/",
+      "sourceSha256": "118bc5fe6c2fd68ed3d2fbb4bf9223558776fec1968f9a8318a43b383044509e",
+      "evidenceMarker": "bělavý, šedý až šedohnědý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-clouded-agaric",
+      "scientificName": "Clitocybe nebularis",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 50–150 мм, отдельные экземпляры до 200 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Clitocybe-nebularis/",
+      "sourceSha256": "118bc5fe6c2fd68ed3d2fbb4bf9223558776fec1968f9a8318a43b383044509e",
+      "evidenceMarker": "Klobouk je široký 50–150 (200) mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-saffron-milkcap",
+      "scientificName": "Lactarius deliciosus",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Шляпка оранжевых оттенков, по мере роста становится воронковидной.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Lactarius-deliciosus/",
+      "sourceSha256": "1429271042282abee0b91e42e887b3179e2023e44705c25c6895f1b09d4baeae",
+      "evidenceMarker": "později až nálevkovitý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-saffron-milkcap",
+      "scientificName": "Lactarius deliciosus",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 40–110 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Lactarius-deliciosus/",
+      "sourceSha256": "1429271042282abee0b91e42e887b3179e2023e44705c25c6895f1b09d4baeae",
+      "evidenceMarker": "Klobouk je široký 40–110 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-satans-bolete",
+      "scientificName": "Rubroboletus satanas",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Крупная выпуклая шляпка сероватого или оливково-серого оттенка.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Rubroboletus-satanas/",
+      "sourceSha256": "7a61a28472acf8e2a2a6f9a2b477d07c404d40ce76e9d8574afb9ec8deaa64cd",
+      "evidenceMarker": "Pokožka je v mládí bělavá nebo našedlá",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-satans-bolete",
+      "scientificName": "Rubroboletus satanas",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 80–200 мм, отдельные экземпляры до 300 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Rubroboletus-satanas/",
+      "sourceSha256": "7a61a28472acf8e2a2a6f9a2b477d07c404d40ce76e9d8574afb9ec8deaa64cd",
+      "evidenceMarker": "Klobouk je široký 80–200 (300) mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-deadly-webcap",
+      "scientificName": "Cortinarius rubellus",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Охристо-рыжевато-бурая шляпка с матовой поверхностью; её форма меняется с возрастом.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Cortinarius-rubellus/",
+      "sourceSha256": "ee71ad747de3c4bcdd7330370385c5c67ef4f60d1b60169e10075eef3cd03571",
+      "evidenceMarker": "oranžově, okrově nebo rezavě hnědý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-deadly-webcap",
+      "scientificName": "Cortinarius rubellus",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 30–80 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Cortinarius-rubellus/",
+      "sourceSha256": "ee71ad747de3c4bcdd7330370385c5c67ef4f60d1b60169e10075eef3cd03571",
+      "evidenceMarker": "Klobouk je široký 30–80 mm",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-livid-pinkgill",
+      "scientificName": "Entoloma sinuatum",
+      "category": "FUNGI",
+      "key": "NATURE_MORPHOLOGY",
+      "value": "Светлая или серовато-охристая шляпка, сначала коническая, затем более плоская.",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Entoloma-sinuatum/",
+      "sourceSha256": "077ca028e27b7cd55aef99684cfadca6dab55556ce691d7182f747e83654e5ca",
+      "evidenceMarker": "nejprve kuželovitý, později sklenutý až plochý",
+      "checkedOn": "2027-01-02"
+    },
+    {
+      "articleId": "fungi-livid-pinkgill",
+      "scientificName": "Entoloma sinuatum",
+      "category": "FUNGI",
+      "key": "NATURE_SIZE",
+      "value": "Ширина шляпки 50–150 мм, отдельные экземпляры до 300 мм (по данным чешского микологического атласа).",
+      "sourceUrl": "https://www.myko.cz/myko-atlas/Entoloma-sinuatum/",
+      "sourceSha256": "077ca028e27b7cd55aef99684cfadca6dab55556ce691d7182f747e83654e5ca",
+      "evidenceMarker": "Klobouk je široký 50–150 (300) mm",
+      "checkedOn": "2027-01-02"
+    }
+  ],
+  "domainBindings": 2093,
+  "photoRecords": 1504,
+  "sourceReceiptSha256": "12a9aec3bf11723e0a0284a1019d4642ff015d65193968e5e9f3759112efc005",
+  "catalogSHA256": "2ff0d83e851fa0fbae77363de0f1959e86e55f523622166c8fb22c01ca8fc6d3",
+  "scope": "Natural morphology and documented dimensions only; not for deciding consumption, collection or treatment. All safety and source status preserved, 2 ambiguous species held."
+}

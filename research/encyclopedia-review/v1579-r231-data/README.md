@@ -1,0 +1,1 @@
+R231 candidate: twelve neutral morphology and source-scoped size fields for six fungal species, 48/66 fungal articles with source fields; two ambiguous taxa held. Existing precautions preserved. 2093 bindings and 1504 photos. Local 7/7. No APK.
