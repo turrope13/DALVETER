@@ -1,0 +1,445 @@
+{
+  "revision": 152,
+  "photos": 1158,
+  "covers": 892,
+  "factsTotal": 1312,
+  "photoCounts": {
+    "3": 97,
+    "2": 72,
+    "1": 723,
+    "0": 116
+  },
+  "photoRecords": [
+    {
+      "index": 0,
+      "articleId": "fish-bleak",
+      "photoId": 163770725,
+      "exactPhotoMetadata": {
+        "articleId": "fish-bleak",
+        "scientificName": "Alburnus alburnus",
+        "taxonId": 93611,
+        "photoId": 163770725,
+        "photoSource": "https://www.inaturalist.org/photos/163770725",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Mehdi Chetibi, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/163770725/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/163770725/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 0,
+        "description": "Боковой вид экземпляра на камне.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "aca5a9f51f808c16ab63d9d3268f44338bbd2984487691c829515ca56fe03ed8",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "36a3c896929078e9",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "7b041766c6ed9325bb7d4e063ca016174d57a75b64b623ed1beac38a80b046c0"
+      },
+      "receipt": {
+        "articleId": "fish-bleak",
+        "index": 0,
+        "photoId": 163770725,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 2724385,
+        "originalSHA1": "b941774c27ccabd0552925cadbe4905464e408cf",
+        "originalSHA256": "6412613a43f149052c24d613a9858bfb2bba18713c7fc5a6b74a88f39c984b74",
+        "previewDHashDistance": 0,
+        "file": "inat-00.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1080,
+          1440
+        ],
+        "derivativeBytes": 485444,
+        "derivativeSha256": "c6227b1afdc49249c0805b1d0954f0c3dd07e5ac0209f52f7ae9b39353a913c0",
+        "quality": 87,
+        "edge": 1440
+      },
+      "newSHA256": "c6227b1afdc49249c0805b1d0954f0c3dd07e5ac0209f52f7ae9b39353a913c0",
+      "dHashDistances": [
+        33,
+        35
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/c6227b1afdc49249c0805b1d0954f0c3dd07e5ac0209f52f7ae9b39353a913c0.webp",
+        "sha256": "c6227b1afdc49249c0805b1d0954f0c3dd07e5ac0209f52f7ae9b39353a913c0",
+        "author": "Mehdi Chetibi / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/163770725",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/163770725/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Уклейка: Боковой вид экземпляра на камне.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1440 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 1,
+      "articleId": "fish-salmon",
+      "photoId": 608737746,
+      "exactPhotoMetadata": {
+        "articleId": "fish-salmon",
+        "scientificName": "Salmo salar",
+        "taxonId": 48648,
+        "photoId": 608737746,
+        "photoSource": "https://www.inaturalist.org/photos/608737746",
+        "photoLicenseCode": "cc0",
+        "attribution": "no rights reserved",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/608737746/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/608737746/original.jpg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 1,
+        "description": "Голова и пятна крупным планом под водой.",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "previewSHA256": "888348014a8d972393cdd2a2fb20849fd0b08b987bbfdc78ea7785a1d46b0a90",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "e1b2e0a2a68de170",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "7b041766c6ed9325bb7d4e063ca016174d57a75b64b623ed1beac38a80b046c0"
+      },
+      "receipt": {
+        "articleId": "fish-salmon",
+        "index": 1,
+        "photoId": 608737746,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 540239,
+        "originalSHA1": "4cde1b0a256df1c2cdd7c36e2eb76f7c58b03aa5",
+        "originalSHA256": "b6c38b37d099225507242cc6359aa3c3fc046361743194996d719527bf3f1a6f",
+        "previewDHashDistance": 0,
+        "file": "inat-01.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1600,
+          1200
+        ],
+        "derivativeBytes": 86926,
+        "derivativeSha256": "020f89a371093fc7837db14b07f12f88e9faa82f06290523b3b9d1750d491a8e",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "020f89a371093fc7837db14b07f12f88e9faa82f06290523b3b9d1750d491a8e",
+      "dHashDistances": [
+        31,
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/020f89a371093fc7837db14b07f12f88e9faa82f06290523b3b9d1750d491a8e.webp",
+        "sha256": "020f89a371093fc7837db14b07f12f88e9faa82f06290523b3b9d1750d491a8e",
+        "author": "Автор не указан в метаданных CC0 / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/608737746",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/608737746/original.jpg",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "description": "Атлантический лосось: Голова и пятна крупным планом под водой.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 2,
+      "articleId": "fish-trout",
+      "photoId": 34847723,
+      "exactPhotoMetadata": {
+        "articleId": "fish-trout",
+        "scientificName": "Salmo trutta",
+        "taxonId": 47518,
+        "photoId": 34847723,
+        "photoSource": "https://www.inaturalist.org/photos/34847723",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) kirk gardner, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/34847723/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/34847723/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 2,
+        "description": "Окраска и форма головы крупным планом.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "59f59bdd868313b5fbdebc53ea7d2c262b128f7fa73b728233404e6f8cb27738",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "3212186513879f1b",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "7b041766c6ed9325bb7d4e063ca016174d57a75b64b623ed1beac38a80b046c0"
+      },
+      "receipt": {
+        "articleId": "fish-trout",
+        "index": 2,
+        "photoId": 34847723,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 446054,
+        "originalSHA1": "54ccf8451efe0ca5ade37989c0a45ed7fed33c05",
+        "originalSHA256": "832c59d2e079c01e38ed1c542eab9a15962629c29ec60ffa6720b2e11fc5d142",
+        "previewDHashDistance": 1,
+        "file": "inat-02.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 138782,
+        "derivativeSha256": "b3f04893f3fb01e0b8c99eac2db934c4b41d2f74a035ba141b40f1e2b0e8b7d6",
+        "quality": 90,
+        "edge": 1600
+      },
+      "newSHA256": "b3f04893f3fb01e0b8c99eac2db934c4b41d2f74a035ba141b40f1e2b0e8b7d6",
+      "dHashDistances": [
+        29
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/b3f04893f3fb01e0b8c99eac2db934c4b41d2f74a035ba141b40f1e2b0e8b7d6.webp",
+        "sha256": "b3f04893f3fb01e0b8c99eac2db934c4b41d2f74a035ba141b40f1e2b0e8b7d6",
+        "author": "kirk gardner / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/34847723",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/34847723/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кумжа: Окраска и форма головы крупным планом.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 3,
+      "articleId": "fish-trout",
+      "photoId": 424581457,
+      "exactPhotoMetadata": {
+        "articleId": "fish-trout",
+        "scientificName": "Salmo trutta",
+        "taxonId": 47518,
+        "photoId": 424581457,
+        "photoSource": "https://www.inaturalist.org/photos/424581457",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Donald Davesne, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/424581457/medium.jpg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/424581457/original.jpg",
+        "width": 2048,
+        "height": 1365,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 3,
+        "description": "Некрупная особь в воде на фоне каменистого дна.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "414072a349bbe46987e0237af9b7bfe6a1afaed58fe3a2bdbba8ba532932894a",
+        "previewDimensions": [
+          500,
+          333
+        ],
+        "previewDHash": "0998909188e16266",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "7b041766c6ed9325bb7d4e063ca016174d57a75b64b623ed1beac38a80b046c0"
+      },
+      "receipt": {
+        "articleId": "fish-trout",
+        "index": 3,
+        "photoId": 424581457,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 1662417,
+        "originalSHA1": "021775a4d6556f207de266fad95e0e4ad5af7295",
+        "originalSHA256": "2e4703f926e70249ae6948d887485e6f54909be7dfc7aa775ee3d5a169bce225",
+        "previewDHashDistance": 0,
+        "file": "inat-03.webp",
+        "originalDimensions": [
+          2048,
+          1365
+        ],
+        "derivativeDimensions": [
+          1600,
+          1066
+        ],
+        "derivativeBytes": 479694,
+        "derivativeSha256": "6c740ecea97c39c48409d798c5bdf1b9eb8d473ff46dc0a2ad0ad377641941cb",
+        "quality": 88,
+        "edge": 1600
+      },
+      "newSHA256": "6c740ecea97c39c48409d798c5bdf1b9eb8d473ff46dc0a2ad0ad377641941cb",
+      "dHashDistances": [
+        41,
+        38
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/6c740ecea97c39c48409d798c5bdf1b9eb8d473ff46dc0a2ad0ad377641941cb.webp",
+        "sha256": "6c740ecea97c39c48409d798c5bdf1b9eb8d473ff46dc0a2ad0ad377641941cb",
+        "author": "Donald Davesne / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/424581457",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/424581457/original.jpg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Кумжа: Некрупная особь в воде на фоне каменистого дна.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 6,
+      "articleId": "fish-flounder",
+      "photoId": 408837230,
+      "exactPhotoMetadata": {
+        "articleId": "fish-flounder",
+        "scientificName": "Platichthys flesus",
+        "taxonId": 109631,
+        "photoId": 408837230,
+        "photoSource": "https://www.inaturalist.org/photos/408837230",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Daniel Benák, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/408837230/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/408837230/original.jpeg",
+        "width": 2048,
+        "height": 1536,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 6,
+        "description": "Верхняя сторона плоского тела.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "d5d930aeeed51ef5b60bce2f6785d5c703bb11b3a2c46b52967dea65cc466872",
+        "previewDimensions": [
+          500,
+          375
+        ],
+        "previewDHash": "4fdb0e449091e053",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "7b041766c6ed9325bb7d4e063ca016174d57a75b64b623ed1beac38a80b046c0"
+      },
+      "receipt": {
+        "articleId": "fish-flounder",
+        "index": 6,
+        "photoId": 408837230,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 3002252,
+        "originalSHA1": "3632f938b6b06a40295b182ba9594791e630de67",
+        "originalSHA256": "a51ec7643a3f940c90ec256f315d03546847f6265cc59c476d6b4806ef996afa",
+        "previewDHashDistance": 0,
+        "file": "inat-06.webp",
+        "originalDimensions": [
+          2048,
+          1536
+        ],
+        "derivativeDimensions": [
+          1280,
+          960
+        ],
+        "derivativeBytes": 486872,
+        "derivativeSha256": "ee0258595574a99b6153e585181c5f508cce1825a21769379f4508bc7789c7f6",
+        "quality": 85,
+        "edge": 1280
+      },
+      "newSHA256": "ee0258595574a99b6153e585181c5f508cce1825a21769379f4508bc7789c7f6",
+      "dHashDistances": [
+        37
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/ee0258595574a99b6153e585181c5f508cce1825a21769379f4508bc7789c7f6.webp",
+        "sha256": "ee0258595574a99b6153e585181c5f508cce1825a21769379f4508bc7789c7f6",
+        "author": "Daniel Benák / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/408837230",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/408837230/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Речная камбала: Верхняя сторона плоского тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1280 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    },
+    {
+      "index": 7,
+      "articleId": "fish-flounder",
+      "photoId": 434495543,
+      "exactPhotoMetadata": {
+        "articleId": "fish-flounder",
+        "scientificName": "Platichthys flesus",
+        "taxonId": 109631,
+        "photoId": 434495543,
+        "photoSource": "https://www.inaturalist.org/photos/434495543",
+        "photoLicenseCode": "cc-by",
+        "attribution": "(c) Ludovic Trochadero, some rights reserved (CC BY)",
+        "previewUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/434495543/medium.jpeg",
+        "originalUrlCandidate": "https://inaturalist-open-data.s3.amazonaws.com/photos/434495543/original.jpeg",
+        "width": 1536,
+        "height": 2048,
+        "status": "HOLD_RESEARCH_GRADE_METADATA_ONLY_LICENSE_VERSION_AND_VISUAL_PENDING",
+        "index": 7,
+        "description": "Пятнистая верхняя сторона тела.",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "previewSHA256": "602b669ae5f6d65a086f752e00ddafaf605a263763079db05e13a45ef05875b2",
+        "previewDimensions": [
+          375,
+          500
+        ],
+        "previewDHash": "018030389ccd7c7e",
+        "photoSourceMetadata": "Exact research grade photo-level API metadata; original and visual validation pending",
+        "licenseMappingBlob": "0fba8c7870f89a84f3d0f021a4706c7742ef9761",
+        "apiMetadataZipSHA256": "7b041766c6ed9325bb7d4e063ca016174d57a75b64b623ed1beac38a80b046c0"
+      },
+      "receipt": {
+        "articleId": "fish-flounder",
+        "index": 7,
+        "photoId": 434495543,
+        "status": "ORIGINAL_DIMENSIONS_AND_PREVIEW_MATCH_NORMALIZED_VISUAL_PENDING",
+        "originalBytes": 4427556,
+        "originalSHA1": "304bbf4b947efdb7dc83cc3a3ca8d0beb34c9122",
+        "originalSHA256": "142ec13bfc3771597f76a734c295eb946b683184b28742a245359228aeb2aabc",
+        "previewDHashDistance": 0,
+        "file": "inat-07.webp",
+        "originalDimensions": [
+          1536,
+          2048
+        ],
+        "derivativeDimensions": [
+          1200,
+          1600
+        ],
+        "derivativeBytes": 493096,
+        "derivativeSha256": "048d6aa509ccd77fc77bcf874a8119c9db967d0ba8ecae0a34e31cefec97788a",
+        "quality": 86,
+        "edge": 1600
+      },
+      "newSHA256": "048d6aa509ccd77fc77bcf874a8119c9db967d0ba8ecae0a34e31cefec97788a",
+      "dHashDistances": [
+        29,
+        32
+      ],
+      "credit": {
+        "assetPath": "knowledge/photos/048d6aa509ccd77fc77bcf874a8119c9db967d0ba8ecae0a34e31cefec97788a.webp",
+        "sha256": "048d6aa509ccd77fc77bcf874a8119c9db967d0ba8ecae0a34e31cefec97788a",
+        "author": "Ludovic Trochadero / iNaturalist",
+        "sourceUrl": "https://www.inaturalist.org/photos/434495543",
+        "originalUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/434495543/original.jpeg",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Речная камбала: Пятнистая верхняя сторона тела.",
+        "transformations": "Ориентация по EXIF; длинная сторона до 1600 px, WebP; EXIF и GPS удалены. Лицензия производной версии сохранена.",
+        "identityReviewed": true
+      }
+    }
+  ],
+  "note": "Source photo-level iNaturalist API metadata, mapping version verified by official source code blob, downloaded original SHA/dimensions and preview match, independent normalized visual review and exact existing photo byte/dHash comparison from pinned baseline. No locations, source metadata upstream SHA1 unavailable."
+}
