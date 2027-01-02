@@ -1,0 +1,107 @@
+{
+  "revision": 194,
+  "facts": [
+    [
+      "mammals-northern-bat",
+      "Eptesicus nilssonii",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Размах крыльев 24–28 см; масса 8–13 г.",
+      "https://fledermausschutz.ch/sites/default/files/2024-04/SpeciesFactSheet_Eptnil_0.pdf"
+    ],
+    [
+      "animal-spotted-seal",
+      "Phoca largha",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Новорождённые покрыты густым белым мехом. У молодых ларг иногда заметна тёмная полоса на спине.",
+      "https://animaldiversity.org/accounts/Phoca_largha/"
+    ],
+    [
+      "animal-spotted-seal",
+      "Phoca largha",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина взрослых самок 151–169 см.",
+      "https://animaldiversity.org/accounts/Phoca_largha/"
+    ],
+    [
+      "animal-kamchatka-marmot",
+      "Marmota camtschatica",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Чёрная полоса проходит от затылка к плечам. Волосы на спине имеют светлую середину и тёмные концы.",
+      "https://animaldiversity.org/accounts/Marmota_camtschatica/"
+    ],
+    [
+      "mammal-russian-desman",
+      "Desmana moschata",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Удлинённая гибкая мордочка с бороздками; чешуйчатый хвост широкий у основания и уплощён по бокам.",
+      "https://animaldiversity.org/accounts/Desmana_moschata/"
+    ],
+    [
+      "mammal-russian-desman",
+      "Desmana moschata",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина головы и туловища вместе 18–22 см.",
+      "https://animaldiversity.org/accounts/Desmana_moschata/"
+    ],
+    [
+      "mammal-polar-bear",
+      "Ursus maritimus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Удлинённая шея, без выраженного плечевого горба. Кожа чёрная, волосы шерсти прозрачные и не содержат пигмента.",
+      "https://animaldiversity.org/accounts/Ursus_maritimus/"
+    ],
+    [
+      "mammal-muskox",
+      "Ovibos moschatus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Бочкообразное туловище и короткие ноги. У обоих полов кремовые рога с чёрными кончиками.",
+      "https://animaldiversity.org/accounts/Ovibos_moschatus/"
+    ],
+    [
+      "mammal-walrus",
+      "Odobenus rosmarus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "Бивни — это увеличенные клыки. Детёныши обычно однотонно-серые, у взрослых оттенок кожи меняется.",
+      "https://animaldiversity.org/accounts/Odobenus_rosmarus/"
+    ],
+    [
+      "mammal-daurian-hedgehog",
+      "Mesechinus dauuricus",
+      "MAMMALS",
+      "NATURE_MORPHOLOGY",
+      "По нижней границе иглистого покрова проходит полоска длинных густых волос.",
+      "https://zoopark-chita.ru/?page_id=1055"
+    ],
+    [
+      "mammal-daurian-hedgehog",
+      "Mesechinus dauuricus",
+      "MAMMALS",
+      "NATURE_SIZE",
+      "Длина игл 20–24 мм.",
+      "https://zoopark-chita.ru/?page_id=1055"
+    ]
+  ],
+  "changed": [
+    "animal-kamchatka-marmot",
+    "animal-spotted-seal",
+    "mammal-daurian-hedgehog",
+    "mammal-muskox",
+    "mammal-polar-bear",
+    "mammal-russian-desman",
+    "mammal-walrus",
+    "mammals-northern-bat"
+  ],
+  "factsTotal": 1668,
+  "photoRecords": 1337,
+  "scope": "11 source-scoped morphology/size fields synthesized from independently reviewed 20 candidate observations; no locations, hunting or safety/legal claims",
+  "sourceCandidateSha256": "0e2a822d969fdfcc89051f672415f720cd83a80a156c70719a4298d9104fe2e2"
+}
